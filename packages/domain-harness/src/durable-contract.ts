@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { types } from 'node:util';
+import type { SQLiteDatabaseOptions, SQLiteDatabaseElement } from './standard-sqlite.js';
 import type { StandardJsonValue } from './standard-files.js';
 import type { NativeWorkflowContext, WorkflowLimits } from './native-workflow-composition.js';
 import type { WorkflowControlOptions, WorkflowCompletionPolicy } from './workflow-managed-contract.js';
@@ -343,3 +344,35 @@ export interface OperationAdapter<I,D,O> {readonly providerId:string;readonly ad
  readonly dispatch:(ref:OperationRef,input:I,signal:AbortSignal)=>Promise<StandardWorkflowOutcome<O>>;
  readonly readback:(original:OperationReadback<D>,signal:AbortSignal)=>Promise<StandardWorkflowOutcome<O>>;
  readonly classify:(original:OperationReadback<D>,outcome:StandardWorkflowOutcome<O>)=>DurableReply<OperationObservation>}
+
+type DurableConnectionMode = 'create-new' | 'open-known';
+const connectionRequests=new WeakMap<SQLiteDatabaseOptions,DurableConnectionMode>();
+interface DurableConnectionControl {readonly length:()=>number;readonly busy:(ms:number)=>void}
+const connections=new WeakMap<SQLiteDatabaseElement,DurableConnectionControl>();
+
+/** 内部一次性连接声明，包根不提供此入口，也不暴露事务控制替换机制。 */
+export function durableConnectionOptions(mode:DurableConnectionMode,busyTimeoutMs:number):SQLiteDatabaseOptions {
+  const options=Object.freeze({busyTimeoutMs});
+  connectionRequests.set(options,mode);
+  return options;
+}
+export function takeDurableConnectionMode(options:SQLiteDatabaseOptions):DurableConnectionMode|undefined {
+  const mode=connectionRequests.get(options);
+  connectionRequests.delete(options);
+  return mode;
+}
+export function registerDurableConnection(db:SQLiteDatabaseElement,control:DurableConnectionControl):void {
+  if (connections.has(db)) throw Error('DH_DURABLE_CONNECTION');
+  connections.set(db,Object.freeze(control));
+}
+export function forgetDurableConnection(db:SQLiteDatabaseElement):void {connections.delete(db);}
+export function durableSQLiteLength(db:SQLiteDatabaseElement):number {
+  const control=connections.get(db);
+  if (!control) throw Error('DH_DURABLE_CONNECTION');
+  return control.length();
+}
+export function setDurableBusyTimeout(db:SQLiteDatabaseElement,ms:number):void {
+  const control=connections.get(db);
+  if (!control || !Number.isSafeInteger(ms) || ms<1 || ms>0x7fffffff) throw Error('DH_DURABLE_CONNECTION');
+  control.busy(ms);
+}

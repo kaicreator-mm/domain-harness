@@ -1,5 +1,6 @@
 import { DatabaseSync, constants } from '@photostructure/sqlite'
 import { types } from 'node:util'
+import { takeDurableConnectionMode, registerDurableConnection, forgetDurableConnection } from './durable-contract.js'
 
 /** 数据库参数的标量值域。
  * @dhKind type
@@ -71,6 +72,37 @@ export class SQLiteDatabaseError extends Error {
 }
 
 type Driver = InstanceType<typeof DatabaseSync>
+const durableApplicationId = 0x44484c31
+function pragmaNumber(db: Driver, sql: string, key: string): number {
+  const statement = db.prepare(sql)
+  try {
+    const row = statement.get() as Record<string, unknown> | undefined
+    const n = row?.[key]
+    if (typeof n !== 'number' || !Number.isSafeInteger(n)) throw sdkError('SQL','connection')
+    return n
+  } finally { statement.close() }
+}
+
+function initializeDurableConnection(db: Driver, path: string, mode: 'create-new' | 'open-known'): void {
+  const id = pragmaNumber(db,'PRAGMA application_id','application_id')
+  if (mode === 'create-new') {
+    const statement = db.prepare('SELECT count(*) AS n FROM sqlite_schema')
+    let count: unknown
+    try { count = (statement.get() as { n?: unknown } | undefined)?.n } finally { statement.close() }
+    if (id !== 0 || count !== 0) throw sdkError('AUTH','open')
+    db.exec('PRAGMA application_id=' + String(durableApplicationId))
+    if (path !== ':memory:') db.exec('PRAGMA journal_mode=WAL')
+  } else if (id !== durableApplicationId) throw sdkError('AUTH','open')
+  db.exec('PRAGMA synchronous=FULL')
+  if (pragmaNumber(db,'PRAGMA application_id','application_id') !== durableApplicationId ||
+      pragmaNumber(db,'PRAGMA foreign_keys','foreign_keys') !== 1 ||
+      pragmaNumber(db,'PRAGMA synchronous','synchronous') !== 2) throw sdkError('SQL','open')
+  const journal = db.prepare('PRAGMA journal_mode')
+  try {
+    const row = journal.get() as { journal_mode?: unknown } | undefined
+    if (row?.journal_mode !== (path === ':memory:' ? 'memory' : 'wal')) throw sdkError('AUTH','open')
+  } finally { journal.close() }
+}
 type Statement = ReturnType<Driver['prepare']>
 type Mode = 'idle' | 'control' | 'read' | 'write'
 type ControlSql = 'BEGIN IMMEDIATE' | 'COMMIT' | 'ROLLBACK'
@@ -146,14 +178,17 @@ export class SQLiteDatabaseElement {
   #mode: Mode = 'idle'
 
   constructor(path: string, options: SQLiteDatabaseOptions = {}) {
+    const durableMode = takeDurableConnectionMode(options)
     const { readOnly = false, busyTimeoutMs = 0 } = options
     if (typeof path !== 'string' || path.length === 0 || typeof readOnly !== 'boolean' ||
-        !Number.isSafeInteger(busyTimeoutMs) || busyTimeoutMs < 0 || busyTimeoutMs > 60_000) {
+        !Number.isSafeInteger(busyTimeoutMs) || busyTimeoutMs < 0 || busyTimeoutMs > (durableMode ? 0x7fffffff : 60_000)) {
       throw sdkError('INVALID_INPUT', 'open')
     }
     let db: Driver | undefined
     try {
       db = new DatabaseSync(path, { readOnly, timeout: busyTimeoutMs, allowExtension: false })
+      if (durableMode) initializeDurableConnection(db,path,durableMode)
+      else if (pragmaNumber(db,'PRAGMA application_id','application_id') === durableApplicationId) throw sdkError('AUTH','open')
       // 真实 SQLite authorizer 控制 SQL 语义，而非 SELECT 字符串前缀。
       const reads = new Set<number>([constants.SQLITE_SELECT, constants.SQLITE_READ,
         constants.SQLITE_FUNCTION, constants.SQLITE_RECURSIVE])
@@ -166,6 +201,21 @@ export class SQLiteDatabaseElement {
         return constants.SQLITE_DENY
       })
       this.#db = db
+      if (durableMode) {
+        const driver = db
+        registerDurableConnection(this,{
+          length:()=>{ this.#assertIdle(); return driver.limits.length },
+          busy:(ms)=>{
+            this.#assertIdle()
+            this.#mode='control'
+            try {
+              driver.exec('PRAGMA busy_timeout=' + String(ms))
+              if (pragmaNumber(driver,'PRAGMA busy_timeout','timeout') !== ms) throw sdkError('SQL','connection')
+            } catch (error) { throw providerError(error,'connection') }
+            finally { this.#mode='idle' }
+          },
+        })
+      }
     } catch (error) {
       try { db?.close() } catch { /* 主错误保留；未交付连接。 */ }
       throw providerError(error, 'open')
@@ -312,7 +362,7 @@ export class SQLiteDatabaseElement {
   close(): void {
     if (this.#state === 'closed') return
     if (this.#busy) throw sdkError('REENTRANT', 'close')
-    try { this.#db.close(); this.#state = 'closed' } catch (error) {
+    try { this.#db.close(); forgetDurableConnection(this); this.#state = 'closed' } catch (error) {
       this.#state = 'poisoned'
       throw providerError(error, 'close')
     }

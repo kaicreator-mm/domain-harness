@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { canonicalPolicy, decodePolicy, defaultDurableStoreLimits, policyDigest, resolveDurableLimits, snapshotDefinitionPin, definitionPinDigest } from '../../src/durable-contract.js';
-import type { DurableValueCodec, DurableReply, DurableDeclarationRegistry, WaitSource } from '../../src/durable-contract.js';
-import { canonicalDurableJson, decodeDurableValue, encodeDurableValue, DurableRebindManifest, inspectRebindManifest } from '../../src/durable-codec.js';
+import type { DurableValueCodec, DurableReply, DurableDeclarationRegistry, WaitSource, DurableWorkflowDefinition } from '../../src/durable-contract.js';
+import { canonicalDurableJson, decodeDurableValue, encodeDurableValue, DurableRebindManifest, inspectRebindManifest, definitionManifestDigest, bindDurableDefinition } from '../../src/durable-codec.js';
 
 function value<T>(reply: DurableReply<T>): T {
   assert.equal(reply.kind, 'accepted');
@@ -117,4 +117,53 @@ test('T01a: actual native slot identity and mutation binding',()=>{
   assert.throws(()=>DurableRebindManifest.declare(r=>r.slot({...declaration,slot:{...slot}})));
   declaration.key='replacement';
   assert.equal(inspectRebindManifest(m,p).kind,'rejected');
+});
+
+function definition(id:string, manifest:DurableRebindManifest):DurableWorkflowDefinition<string,Record<never,never>,string,string,'finish'> {
+  const def:DurableWorkflowDefinition<string,Record<never,never>,string,string,'finish'> = {
+    pin:{definitionId:id,version:'1',packageId:'public-fixture',packageDigest:'a'.repeat(64),
+      schemaVersion:1,codecId:stringCodec.id,codecVersion:1,codecManifestDigest:'0'.repeat(64)},
+    input:stringCodec,state:stringCodec,output:stringCodec,memory:{},manifest,
+    limits:{maxCalls:10,maxSteps:10,maxDepth:4},control:()=>({
+      limits:{maxWork:100,maxActiveMs:1000,maxSettlementMs:100,maxNoProgress:10,maxEvents:100,maxActiveScopes:4},
+      knowledge:{current:()=>({epoch:0,context:{scope:'fixture',revisions:new Map()}}),equal:(_k,a,b)=>a===b,maxItems:10},
+      current:()=>true,
+    }),
+    completion:{goal:id,requiredKnowledge:[],terminalReads:0,validate:()=>({status:'COMPLETE',value:undefined})},
+    initialize:v=>({next:'finish',state:v}),
+    continuations:{finish:async(_ctx,v)=>({kind:'complete',outcome:{status:'COMPLETE',value:v}})},
+  };
+  return {...def,pin:{...def.pin,codecManifestDigest:value(definitionManifestDigest(def,defaultDurableStoreLimits()))}};
+}
+test('T01a: exact definition reachable native registry, pin and mutable declaration rejection',()=>{
+  const p=defaultDurableStoreLimits();
+  const wait=source('approval');
+  const local=DurableRebindManifest.declare(r=>r.wait(wait));
+  const registry=DurableRebindManifest.declare(r=>{r.wait(wait);r.wait(source('other'));});
+  const def=definition('catalog',local);
+  const b=value(bindDurableDefinition(def,registry,p));
+  assert.equal(b.current(),true);
+  assert.equal(b.pin.definitionId,'catalog');
+  assert.equal(bindDurableDefinition({...def,pin:{...def.pin,codecManifestDigest:'f'.repeat(64)}},registry,p).kind,'rejected');
+  const substitute=DurableRebindManifest.declare(r=>r.wait({...wait}));
+  assert.equal(bindDurableDefinition(def,substitute,p).kind,'rejected');
+  assert.equal(bindDurableDefinition(def,DurableRebindManifest.declare(()=>{}),p).kind,'rejected');
+  assert.equal(bindDurableDefinition({...def,limits:{...def.limits,maxSteps:11}},registry,p).kind,'rejected');
+  assert.equal(bindDurableDefinition({...def,durableLimits:{maxRuns:10}},registry,p).kind,'rejected');
+  Object.assign(wait,{pin:'modified'});
+  assert.equal(b.current(),false);
+});
+test('T01a: recursively registered child exact pin and nested declaration change',()=>{
+  const p=defaultDurableStoreLimits();
+  const wait=source('maintenance-wait');
+  const child=definition('maintenance',DurableRebindManifest.declare(r=>r.wait(wait)));
+  const childSlot={key:'maintenance-step',pin:child.pin,input:child.input,output:child.output};
+  const def=definition('parent',DurableRebindManifest.declare(r=>r.child(childSlot,child)));
+  const incomplete=DurableRebindManifest.declare(r=>r.child(childSlot,child));
+  assert.equal(bindDurableDefinition(def,incomplete,p).kind,'rejected');
+  const all=DurableRebindManifest.declare(r=>{r.child(childSlot,child);r.wait(wait);});
+  const b=value(bindDurableDefinition(def,all,p));
+  assert.equal(b.current(),true);
+  Object.assign(child.continuations,{finish:async()=>({kind:'unknown'})});
+  assert.equal(b.current(),false);
 });

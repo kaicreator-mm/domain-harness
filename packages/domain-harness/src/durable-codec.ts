@@ -6,8 +6,8 @@ import { capabilityData } from './workflow-capabilities.js';
 import type { WorkflowSlot } from './workflow-slots.js';
 import type { WorkflowCapability } from './workflow-region-contract.js';
 import type { StandardJsonValue } from './standard-files.js';
-import { accepted, rejected, snapshotDefinitionPin } from './durable-contract.js';
-import type { DurableReply, DurableStoreLimits, DurableValueCodec, DefinitionPin, DurableDeclarationRegistry } from './durable-contract.js';
+import { accepted, rejected, snapshotDefinitionPin, definitionPinDigest, resolveDurableLimits } from './durable-contract.js';
+import type { DurableReply, DurableStoreLimits, DurableValueCodec, DefinitionPin, DurableDeclarationRegistry, DurableWorkflowDefinition } from './durable-contract.js';
 
 type Bounds = Pick<DurableStoreLimits, 'maxDepth' | 'maxJsonItems' | 'maxKeyBytes'>;
 type Work = { readonly kind: 'value'; readonly value: unknown; readonly depth: number } |
@@ -16,7 +16,7 @@ const forbidden = new Set(['__proto__', 'prototype', 'constructor']);
 
 /** 规范 JSON 采用显式工作栈；拒绝隐式类型转换、访问器、循环以及无界展开。 */
 export function canonicalDurableJson(value: unknown, bounds: Bounds, maxBytes: number): DurableReply<string> {
-  if (![bounds.maxDepth, bounds.maxJsonItems, bounds.maxKeyBytes, maxBytes].every(n => Number.isSafeInteger(n) && n > 0)) {
+  if (maxBytes > constants.MAX_LENGTH || ![bounds.maxDepth, bounds.maxJsonItems, bounds.maxKeyBytes, maxBytes].every(n => Number.isSafeInteger(n) && n > 0)) {
     return rejected('BOUND_EXCEEDED');
   }
   const pending: Work[] = [{ kind: 'value', value, depth: 0 }];
@@ -29,6 +29,7 @@ export function canonicalDurableJson(value: unknown, bounds: Bounds, maxBytes: n
     const n = Buffer.byteLength(s);
     if (n > maxBytes - bytes) return false;
     bytes += n;
+    if (bytes > constants.MAX_STRING_LENGTH) return false;
     parts.push(s);
     return true;
   };
@@ -350,4 +351,141 @@ export function inspectRebindManifest(manifest: DurableRebindManifest, limits: D
     const actual=createHash('sha256').update('dh-rebind-manifest-v1\0').update(encoded.value).digest('hex');
     return actual===snapshot.digest?accepted(snapshot.digest):rejected('PIN_MISMATCH');
   } catch {return rejected('INVALID_DEFINITION');}
+}
+
+interface DefinitionDescription {
+  readonly pin: DefinitionPin;
+  readonly digest: string;
+  readonly manifest: DurableRebindManifest;
+  readonly effective: Readonly<DurableStoreLimits>;
+  readonly unchanged: () => boolean;
+}
+
+/** 生成期可复现的定义摘要不包含自身摘要字段，也不包含应用部署的可变配置。 */
+function describeDefinition(value: object, limits: DurableStoreLimits): DurableReply<DefinitionDescription> {
+  try {
+    const checks: (() => boolean)[]=[];
+    const d=snapshotOwn(value,checks);
+    const pin=pinDescriptor(d.pin,checks) as unknown as DefinitionPin;
+    if (pin.schemaVersion!==1) return rejected('PIN_MISMATCH');
+    const exactPin=snapshotDefinitionPin(pin,limits.maxKeyBytes);
+    if (exactPin.kind!=='accepted') return exactPin;
+    const input=codecDescriptor(d.input,checks);
+    const state=codecDescriptor(d.state,checks);
+    const output=codecDescriptor(d.output,checks);
+    const stateCodec=d.state as DurableValueCodec<unknown>;
+    if (stateCodec.id!==pin.codecId || stateCodec.version!==pin.codecVersion) return rejected('PIN_MISMATCH');
+    const manifest=d.manifest as DurableRebindManifest;
+    const declared=inspectRebindManifest(manifest,limits);
+    if (declared.kind!=='accepted') return declared;
+    const memory=recordDescriptor(d.memory,checks);
+    if (!d.continuations || typeof d.continuations!=='object') return rejected('INVALID_DEFINITION');
+    const steps=snapshotOwn(d.continuations,checks);
+    const names=Object.keys(steps).sort();
+    if (!names.length || names.length>limits.maxOccurrencesPerRun) return rejected('BOUND_EXCEEDED');
+    for (const name of names) {
+      if (!name.trim() || name.includes('\0') || Buffer.byteLength(name)>limits.maxKeyBytes) return rejected('INVALID_DEFINITION');
+      callback(steps[name]);
+    }
+    syncCallback(d.initialize);syncCallback(d.control);
+    if (!d.completion || typeof d.completion!=='object' || !d.limits || typeof d.limits!=='object') return rejected('INVALID_DEFINITION');
+    const completion=snapshotOwn(d.completion,checks);
+    callback(completion.validate);
+    if (completion.observe!==undefined) callback(completion.observe);
+    const native=snapshotOwn(d.limits,checks);
+    const validNative=(v:unknown):v is number=>typeof v==='number' && Number.isSafeInteger(v) && v>=0 && v<=0x7fffffff;
+    if (Object.keys(native).length!==3 || !validNative(native.maxCalls) || !validNative(native.maxSteps) ||
+        !validNative(native.maxDepth)) return rejected('BOUND_EXCEEDED');
+    const overrides=d.durableLimits as Partial<DurableStoreLimits>|undefined;
+    const effective=resolveDurableLimits(overrides,limits,'workflow');
+    if (effective.kind!=='accepted') return effective;
+    if (native.maxDepth>effective.value.maxDepth) return rejected('BOUND_EXCEEDED');
+    if (overrides!==undefined) snapshotOwn(overrides,checks);
+    if (!validNative(completion.terminalReads)) return rejected('INVALID_DEFINITION');
+    const descriptor={
+      definitionId:pin.definitionId,version:pin.version,packageId:pin.packageId,packageDigest:pin.packageDigest,
+      schemaVersion:pin.schemaVersion,codecId:pin.codecId,codecVersion:pin.codecVersion,
+      manifest:declared.value,input,state,output,memory,continuations:names,
+      limits:native,durableLimits:overrides??{},
+      completion:{goal:nonempty(completion.goal),required:declarationJson(completion.requiredKnowledge,checks),
+        terminalReads:completion.terminalReads,hasObserver:completion.observe!==undefined},
+    };
+    const encoded=canonicalDurableJson(descriptor,effective.value,effective.value.maxCheckpointBytes);
+    if (encoded.kind!=='accepted') return encoded;
+    return accepted(Object.freeze({pin:exactPin.value,manifest,effective:effective.value,
+      digest:createHash('sha256').update('dh-definition-codec-manifest-v1\0').update(encoded.value).digest('hex'),
+      unchanged:()=>checks.every(check=>check())}));
+  } catch { return rejected('INVALID_DEFINITION'); }
+}
+
+export function definitionManifestDigest(
+  definition: object, limits: DurableStoreLimits,
+): DurableReply<string> {
+  const description=describeDefinition(definition,limits);
+  return description.kind==='accepted'?accepted(description.value.digest):description;
+}
+
+export interface BoundDefinition<I,M extends object,S,O,C extends string> {
+  readonly definition: DurableWorkflowDefinition<I,M,S,O,C>;
+  readonly pin: DefinitionPin;
+  readonly key: string;
+  readonly limits: Readonly<DurableStoreLimits>;
+  readonly current: () => boolean;
+}
+
+/** 逐个校验可达定义和受信注册对象；相同摘要不能替代本进程中的真实声明身份。 */
+export function bindDurableDefinition<I,M extends object,S,O,C extends string>(
+  definition:DurableWorkflowDefinition<I,M,S,O,C>, registry:DurableRebindManifest, limits:DurableStoreLimits,
+):DurableReply<BoundDefinition<I,M,S,O,C>> {
+  const trusted=inspectRebindManifest(registry,limits);
+  if (trusted.kind!=='accepted') return trusted;
+  const registrations=issuedManifests.get(registry);
+  if (!registrations) return rejected('INVALID_DEFINITION');
+  const entries=new Map(registrations.entries.map(e=>[JSON.stringify([e.kind,e.key]),e]));
+  const queue: {value:object;depth:number;ancestors:readonly object[]}[]=[{value:definition,depth:0,ancestors:[]}];
+  const verified=new Map<object,DefinitionDescription>();
+  const pins=new Map<string,object>();
+  let examined=0;
+  while (queue.length) {
+    const next=queue.pop();
+    if (!next || ++examined>limits.maxStageSubjects || next.depth>limits.maxDepth || next.ancestors.includes(next.value)) {
+      return rejected('BOUND_EXCEEDED');
+    }
+    const cached=verified.get(next.value);
+    const description=cached?accepted(cached):describeDefinition(next.value,limits);
+    if (description.kind!=='accepted') return description;
+    const d=description.value;
+    if (d.pin.codecManifestDigest!==d.digest) return rejected('PIN_MISMATCH');
+    const identity=definitionPinDigest(d.pin,limits.maxKeyBytes);
+    if (identity.kind!=='accepted') return identity;
+    const prior=pins.get(identity.value);
+    if (prior && prior!==next.value) return rejected('PIN_MISMATCH');
+    pins.set(identity.value,next.value);
+    verified.set(next.value,d);
+    const manifest=issuedManifests.get(d.manifest);
+    if (!manifest) return rejected('INVALID_DEFINITION');
+    for (const e of manifest.entries) {
+      const registered=entries.get(JSON.stringify([e.kind,e.key]));
+      if (!registered || registered.original!==e.original || registered.childDefinition!==e.childDefinition ||
+          JSON.stringify(registered.descriptor)!==JSON.stringify(e.descriptor)) return rejected('PIN_MISMATCH');
+      if (e.childDefinition) {
+        if (queue.length+examined>=limits.maxStageSubjects) return rejected('BOUND_EXCEEDED');
+        queue.push({value:e.childDefinition,depth:next.depth+1,ancestors:[...next.ancestors,next.value]});
+      }
+    }
+  }
+  const root=verified.get(definition);
+  if (!root) return rejected('INVALID_DEFINITION');
+  const key=definitionPinDigest(root.pin,limits.maxKeyBytes);
+  if (key.kind!=='accepted') return key;
+  return accepted(Object.freeze({definition,pin:root.pin,key:key.value,limits:root.effective,
+    current:()=>{
+      try {
+        const r=inspectRebindManifest(registry,limits);
+        return r.kind==='accepted' && r.value===trusted.value && [...verified.values()].every(v=>{
+          const m=inspectRebindManifest(v.manifest,limits);
+          return m.kind==='accepted' && v.unchanged();
+        });
+      } catch { return false; }
+    }}));
 }
