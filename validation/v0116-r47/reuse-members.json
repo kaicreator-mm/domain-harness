@@ -2,10 +2,22 @@
   {
     "adversarial_cases": [
       "O61-02",
+      "O62-03",
       "O69-02"
     ],
+    "adversarial_witness": {
+      "case": "O62-03",
+      "member_id": "M01",
+      "observable": "wrong pin rejected without run or binding mutation",
+      "operation": "ClientWorkflowStoreElement.bind",
+      "polarity": "adversarial",
+      "variants": [
+        "wrong-pin"
+      ]
+    },
     "cap": "CAP01",
     "member": "ClientWorkflowStoreElement.bind",
+    "member_id": "M01",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "trusted definition/policy binding with actual independent run creation",
     "positive_cases": [
@@ -14,7 +26,17 @@
       "O63-01",
       "O69-01"
     ],
-    "primary_adversarial_case": "O63-03",
+    "positive_witness": {
+      "case": "O63-01",
+      "member_id": "M01",
+      "observable": "actual trusted definition binding and persisted matching run",
+      "operation": "ClientWorkflowStoreElement.bind",
+      "polarity": "positive",
+      "variants": [
+        "joint-four-runs-two-definitions"
+      ]
+    },
+    "primary_adversarial_case": "O62-03",
     "primary_positive_case": "O63-01",
     "qualification": "NOT_RUN",
     "require_actual_same_implementation": true,
@@ -26,18 +48,40 @@
       "O61-02",
       "O69-02"
     ],
+    "adversarial_witness": {
+      "case": "O61-02",
+      "member_id": "M02",
+      "observable": "changed canonical input cannot create a new run",
+      "operation": "DurableWorkflowElement.start",
+      "polarity": "adversarial",
+      "variants": [
+        "changed-input"
+      ]
+    },
     "cap": "CAP01",
     "member": "DurableWorkflowElement.start",
+    "member_id": "M02",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "same logical request key and actual run count",
     "positive_cases": [
       "O61-01",
+      "O61-02",
       "O61-03",
       "O63-01",
       "O69-01"
     ],
+    "positive_witness": {
+      "case": "O61-02",
+      "member_id": "M02",
+      "observable": "same logical request creates exactly one run",
+      "operation": "DurableWorkflowElement.start",
+      "polarity": "positive",
+      "variants": [
+        "same-request"
+      ]
+    },
     "primary_adversarial_case": "O61-02",
-    "primary_positive_case": "O61-01",
+    "primary_positive_case": "O61-02",
     "qualification": "NOT_RUN",
     "require_actual_same_implementation": true,
     "usage_A": "catalog order identity/progress/result",
@@ -48,8 +92,19 @@
       "O61-02",
       "O69-02"
     ],
+    "adversarial_witness": {
+      "case": "O69-02",
+      "member_id": "M03",
+      "observable": "stale epoch cannot admit, dispatch or mutate",
+      "operation": "resume",
+      "polarity": "adversarial",
+      "variants": [
+        "stale-epoch"
+      ]
+    },
     "cap": "CAP01",
     "member": "resume",
+    "member_id": "M03",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "fresh process same root, original remaining budget and current owner",
     "positive_cases": [
@@ -58,6 +113,16 @@
       "O63-01",
       "O69-01"
     ],
+    "positive_witness": {
+      "case": "O61-01",
+      "member_id": "M03",
+      "observable": "fresh process resumes original root and remaining budget",
+      "operation": "resume",
+      "polarity": "positive",
+      "variants": [
+        "force-kill-after-checkpoint"
+      ]
+    },
     "primary_adversarial_case": "O69-02",
     "primary_positive_case": "O61-01",
     "qualification": "NOT_RUN",
@@ -68,10 +133,22 @@
   {
     "adversarial_cases": [
       "O61-02",
+      "O61-03",
       "O69-02"
     ],
+    "adversarial_witness": {
+      "case": "O61-03",
+      "member_id": "M04",
+      "observable": "foreign read returns no result or metadata",
+      "operation": "readResult",
+      "polarity": "adversarial",
+      "variants": [
+        "foreign-result-read"
+      ]
+    },
     "cap": "CAP01",
     "member": "readResult",
+    "member_id": "M04",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "actual typed current terminal result and no false completion",
     "positive_cases": [
@@ -80,7 +157,17 @@
       "O63-01",
       "O69-01"
     ],
-    "primary_adversarial_case": "O61-04",
+    "positive_witness": {
+      "case": "O61-03",
+      "member_id": "M04",
+      "observable": "read typed stored terminal result repeatedly without execution",
+      "operation": "readResult",
+      "polarity": "positive",
+      "variants": [
+        "lost-ack"
+      ]
+    },
+    "primary_adversarial_case": "O61-03",
     "primary_positive_case": "O61-03",
     "qualification": "NOT_RUN",
     "require_actual_same_implementation": true,
@@ -90,10 +177,25 @@
   {
     "adversarial_cases": [
       "O61-02",
+      "O61-03",
       "O69-02"
     ],
+    "adversarial_witness": {
+      "case": "O61-03",
+      "member_id": "M05",
+      "observable": "stale, invalid, foreign and unauthorized ACK keep delivery marker unchanged",
+      "operation": "acknowledgeResult",
+      "polarity": "adversarial",
+      "variants": [
+        "stale-ack",
+        "foreign-result-ack",
+        "invalid-result-revision",
+        "unauthorized-result-ack"
+      ]
+    },
     "cap": "CAP01",
     "member": "acknowledgeResult",
+    "member_id": "M05",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "exact result revision and provider/root delivery fence",
     "positive_cases": [
@@ -102,7 +204,17 @@
       "O63-01",
       "O69-01"
     ],
-    "primary_adversarial_case": "O68-05",
+    "positive_witness": {
+      "case": "O61-03",
+      "member_id": "M05",
+      "observable": "current exact result ACK updates delivery once, repeat is no-op",
+      "operation": "acknowledgeResult",
+      "polarity": "positive",
+      "variants": [
+        "repeat-current-ack"
+      ]
+    },
+    "primary_adversarial_case": "O61-03",
     "primary_positive_case": "O61-03",
     "qualification": "NOT_RUN",
     "require_actual_same_implementation": true,
@@ -114,8 +226,19 @@
       "O61-02",
       "O69-02"
     ],
+    "adversarial_witness": {
+      "case": "O61-02",
+      "member_id": "M06",
+      "observable": "foreign ID yields sanitized denial without row or existence",
+      "operation": "ClientWorkflowStoreElement.inspect",
+      "polarity": "adversarial",
+      "variants": [
+        "foreign-run"
+      ]
+    },
     "cap": "CAP01",
     "member": "ClientWorkflowStoreElement.inspect",
+    "member_id": "M06",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "authorized actual run state and foreign ID refusal",
     "positive_cases": [
@@ -124,6 +247,16 @@
       "O63-01",
       "O69-01"
     ],
+    "positive_witness": {
+      "case": "O63-01",
+      "member_id": "M06",
+      "observable": "inspect authorized actual persisted run and revisions",
+      "operation": "ClientWorkflowStoreElement.inspect",
+      "polarity": "positive",
+      "variants": [
+        "joint-four-runs-two-definitions"
+      ]
+    },
     "primary_adversarial_case": "O61-02",
     "primary_positive_case": "O63-01",
     "qualification": "NOT_RUN",
@@ -134,10 +267,24 @@
   {
     "adversarial_cases": [
       "O61-02",
+      "O67-04",
       "O69-02"
     ],
+    "adversarial_witness": {
+      "case": "O67-04",
+      "member_id": "M07",
+      "observable": "foreign or unauthorized list yields no foreign row, identifier or continuation",
+      "operation": "list",
+      "polarity": "adversarial",
+      "variants": [
+        "foreign-list",
+        "unauthorized-list",
+        "foreign-cursor-list"
+      ]
+    },
     "cap": "CAP01",
     "member": "list",
+    "member_id": "M07",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "authorized bounded status list, no foreign row",
     "positive_cases": [
@@ -146,7 +293,17 @@
       "O63-01",
       "O69-01"
     ],
-    "primary_adversarial_case": "O64-02",
+    "positive_witness": {
+      "case": "O63-01",
+      "member_id": "M07",
+      "observable": "list bounded authorized task rows and cursor",
+      "operation": "list",
+      "polarity": "positive",
+      "variants": [
+        "joint-four-runs-two-definitions"
+      ]
+    },
+    "primary_adversarial_case": "O67-04",
     "primary_positive_case": "O63-01",
     "qualification": "NOT_RUN",
     "require_actual_same_implementation": true,
@@ -158,16 +315,38 @@
       "O61-02",
       "O69-02"
     ],
+    "adversarial_witness": {
+      "case": "O69-02",
+      "member_id": "M08",
+      "observable": "stale control leaves current status/revision unchanged",
+      "operation": "control",
+      "polarity": "adversarial",
+      "variants": [
+        "stale-control"
+      ]
+    },
     "cap": "CAP01",
     "member": "control",
+    "member_id": "M08",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "current control revision and stopped-run denial",
     "positive_cases": [
       "O61-01",
       "O61-03",
       "O63-01",
-      "O69-01"
+      "O69-01",
+      "O69-06"
     ],
+    "positive_witness": {
+      "case": "O69-06",
+      "member_id": "M08",
+      "observable": "valid current control revision changes run status",
+      "operation": "control",
+      "polarity": "positive",
+      "variants": [
+        "pause-resume"
+      ]
+    },
     "primary_adversarial_case": "O69-02",
     "primary_positive_case": "O69-06",
     "qualification": "NOT_RUN",
@@ -183,8 +362,20 @@
       "O70-07",
       "O70-09"
     ],
+    "adversarial_witness": {
+      "case": "O63-03",
+      "member_id": "M09",
+      "observable": "wrong explicit profile/missing known path does not reset or create",
+      "operation": "ClientWorkflowStoreElement.open",
+      "polarity": "adversarial",
+      "variants": [
+        "missing-known",
+        "empty-profile-mismatch"
+      ]
+    },
     "cap": "CAP02",
     "member": "ClientWorkflowStoreElement.open",
+    "member_id": "M09",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "known identity/optional config and no reset fallback",
     "positive_cases": [
@@ -197,6 +388,16 @@
       "O70-15",
       "O70-16"
     ],
+    "positive_witness": {
+      "case": "O70-05",
+      "member_id": "M09",
+      "observable": "known store opens without config using persisted policy",
+      "operation": "ClientWorkflowStoreElement.open",
+      "polarity": "positive",
+      "variants": [
+        "implicit-reopen"
+      ]
+    },
     "primary_adversarial_case": "O63-03",
     "primary_positive_case": "O70-05",
     "qualification": "NOT_RUN",
@@ -212,8 +413,20 @@
       "O70-07",
       "O70-09"
     ],
+    "adversarial_witness": {
+      "case": "O70-01",
+      "member_id": "M10",
+      "observable": "after actual fault close releases acquired resources without reset or orphaned lock",
+      "operation": "close",
+      "polarity": "adversarial",
+      "variants": [
+        "permission-denied",
+        "actual-busy"
+      ]
+    },
     "cap": "CAP02",
     "member": "close",
+    "member_id": "M10",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "actual connection/file cleanup and safe repeated reopen after faults",
     "positive_cases": [
@@ -221,11 +434,22 @@
       "O70-05",
       "O70-06",
       "O70-08",
+      "O70-11",
       "O70-13",
       "O70-14",
       "O70-15",
       "O70-16"
     ],
+    "positive_witness": {
+      "case": "O70-11",
+      "member_id": "M10",
+      "observable": "close actual connection and file resources, reopen original identity",
+      "operation": "close",
+      "polarity": "positive",
+      "variants": [
+        "default-profile-full-cycles"
+      ]
+    },
     "primary_adversarial_case": "O70-01",
     "primary_positive_case": "O70-11",
     "qualification": "NOT_RUN",
@@ -241,8 +465,19 @@
       "O70-07",
       "O70-09"
     ],
+    "adversarial_witness": {
+      "case": "O70-07",
+      "member_id": "M11",
+      "observable": "invalid untrusted policy cannot alter returned persisted snapshot",
+      "operation": "inspectLimits",
+      "polarity": "adversarial",
+      "variants": [
+        "unknown-key"
+      ]
+    },
     "cap": "CAP02",
     "member": "inspectLimits",
+    "member_id": "M11",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "exact current immutable policy snapshot, no untrusted override",
     "positive_cases": [
@@ -255,6 +490,16 @@
       "O70-15",
       "O70-16"
     ],
+    "positive_witness": {
+      "case": "O70-08",
+      "member_id": "M11",
+      "observable": "inspect exact immutable current policy and revision",
+      "operation": "inspectLimits",
+      "polarity": "positive",
+      "variants": [
+        "authorized-configure"
+      ]
+    },
     "primary_adversarial_case": "O70-07",
     "primary_positive_case": "O70-08",
     "qualification": "NOT_RUN",
@@ -268,10 +513,24 @@
       "O63-03",
       "O70-01",
       "O70-07",
+      "O70-08",
       "O70-09"
     ],
+    "adversarial_witness": {
+      "case": "O70-08",
+      "member_id": "M12",
+      "observable": "stale/foreign/nonexclusive CAS changes neither policy nor existing run",
+      "operation": "configureLimits",
+      "polarity": "adversarial",
+      "variants": [
+        "stale-revision",
+        "foreign-owner",
+        "no-exclusive-custody"
+      ]
+    },
     "cap": "CAP02",
     "member": "configureLimits",
+    "member_id": "M12",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "authorized exclusive CAS, pinned prior run and no unsafe eviction",
     "positive_cases": [
@@ -284,7 +543,18 @@
       "O70-15",
       "O70-16"
     ],
-    "primary_adversarial_case": "O70-09",
+    "positive_witness": {
+      "case": "O70-08",
+      "member_id": "M12",
+      "observable": "authorized CAS changes policy while old run remains pinned",
+      "operation": "configureLimits",
+      "polarity": "positive",
+      "variants": [
+        "authorized-configure",
+        "old-run-pinned"
+      ]
+    },
+    "primary_adversarial_case": "O70-08",
     "primary_positive_case": "O70-08",
     "qualification": "NOT_RUN",
     "require_actual_same_implementation": true,
@@ -299,8 +569,20 @@
       "O70-07",
       "O70-09"
     ],
+    "adversarial_witness": {
+      "case": "O70-07",
+      "member_id": "M13",
+      "observable": "attempt mutation and invalid override cannot affect default or persisted policy",
+      "operation": "defaultDurableStoreLimits",
+      "polarity": "adversarial",
+      "variants": [
+        "unknown-key",
+        "accessor"
+      ]
+    },
     "cap": "CAP02",
     "member": "defaultDurableStoreLimits",
+    "member_id": "M13",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "independent default field equality and immutable copy, reject mutation/invalid config",
     "positive_cases": [
@@ -313,6 +595,16 @@
       "O70-15",
       "O70-16"
     ],
+    "positive_witness": {
+      "case": "O70-05",
+      "member_id": "M13",
+      "observable": "default call returns all exact defaults and immutable independent copy",
+      "operation": "defaultDurableStoreLimits",
+      "polarity": "positive",
+      "variants": [
+        "default-copy-immutable"
+      ]
+    },
     "primary_adversarial_case": "O70-07",
     "primary_positive_case": "O70-05",
     "qualification": "NOT_RUN",
@@ -323,10 +615,23 @@
   {
     "adversarial_cases": [
       "O62-03",
-      "O63-04"
+      "O63-04",
+      "O65-02"
     ],
+    "adversarial_witness": {
+      "case": "O65-02",
+      "member_id": "M14",
+      "observable": "inferred or model candidate cannot become confirmed",
+      "operation": "WorkflowMemoryElement.capture",
+      "polarity": "adversarial",
+      "variants": [
+        "inference-unconfirmed",
+        "llm-candidate"
+      ]
+    },
     "cap": "CAP03",
     "member": "WorkflowMemoryElement.capture",
+    "member_id": "M14",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "confirmed native value tied to actual source and no inferred promotion",
     "positive_cases": [
@@ -339,6 +644,16 @@
       "O70-15",
       "O70-16"
     ],
+    "positive_witness": {
+      "case": "O65-01",
+      "member_id": "M14",
+      "observable": "capture confirmed typed value with actual trusted source",
+      "operation": "WorkflowMemoryElement.capture",
+      "polarity": "positive",
+      "variants": [
+        "confirm-and-history"
+      ]
+    },
     "primary_adversarial_case": "O65-02",
     "primary_positive_case": "O65-01",
     "qualification": "NOT_RUN",
@@ -349,10 +664,25 @@
   {
     "adversarial_cases": [
       "O62-03",
-      "O63-04"
+      "O63-04",
+      "O64-02"
     ],
+    "adversarial_witness": {
+      "case": "O64-02",
+      "member_id": "M15",
+      "observable": "foreign scope read discloses no value or metadata",
+      "operation": "read",
+      "polarity": "adversarial",
+      "variants": [
+        "foreign-user",
+        "foreign-app",
+        "foreign-session",
+        "foreign-task"
+      ]
+    },
     "cap": "CAP03",
     "member": "read",
+    "member_id": "M15",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "exact typed current ref and zero foreign value",
     "positive_cases": [
@@ -365,6 +695,16 @@
       "O70-15",
       "O70-16"
     ],
+    "positive_witness": {
+      "case": "O63-01",
+      "member_id": "M15",
+      "observable": "read exact typed current record in trusted domain",
+      "operation": "read",
+      "polarity": "positive",
+      "variants": [
+        "joint-four-runs-two-definitions"
+      ]
+    },
     "primary_adversarial_case": "O64-02",
     "primary_positive_case": "O63-01",
     "qualification": "NOT_RUN",
@@ -375,15 +715,29 @@
   {
     "adversarial_cases": [
       "O62-03",
-      "O63-04"
+      "O63-04",
+      "O64-02"
     ],
+    "adversarial_witness": {
+      "case": "O64-02",
+      "member_id": "M16",
+      "observable": "foreign scope query returns no foreign value or cursor",
+      "operation": "query",
+      "polarity": "adversarial",
+      "variants": [
+        "foreign-user",
+        "foreign-task"
+      ]
+    },
     "cap": "CAP03",
     "member": "query",
+    "member_id": "M16",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "bounded candidate/page and no foreign disclosure",
     "positive_cases": [
       "O62-01",
       "O63-01",
+      "O64-03",
       "O65-01",
       "O70-06",
       "O70-13",
@@ -391,6 +745,16 @@
       "O70-15",
       "O70-16"
     ],
+    "positive_witness": {
+      "case": "O64-03",
+      "member_id": "M16",
+      "observable": "query bounded actual candidates and valid cursor returns current facts",
+      "operation": "query",
+      "polarity": "positive",
+      "variants": [
+        "bounded-second-page"
+      ]
+    },
     "primary_adversarial_case": "O64-02",
     "primary_positive_case": "O64-03",
     "qualification": "NOT_RUN",
@@ -403,8 +767,20 @@
       "O62-03",
       "O63-04"
     ],
+    "adversarial_witness": {
+      "case": "O63-04",
+      "member_id": "M17",
+      "observable": "wrong tag/unsupported exotic leaves stored state unchanged",
+      "operation": "typed field codecs",
+      "polarity": "adversarial",
+      "variants": [
+        "wrong-tag",
+        "unsupported-exotic"
+      ]
+    },
     "cap": "CAP03",
     "member": "typed field codecs",
+    "member_id": "M17",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "native value roundtrip and wrong codec/unsupported rejection",
     "positive_cases": [
@@ -417,6 +793,16 @@
       "O70-15",
       "O70-16"
     ],
+    "positive_witness": {
+      "case": "O62-01",
+      "member_id": "M17",
+      "observable": "bigint and Date roundtrip through actual native codec",
+      "operation": "typed field codecs",
+      "polarity": "positive",
+      "variants": [
+        "native-two-children"
+      ]
+    },
     "primary_adversarial_case": "O63-04",
     "primary_positive_case": "O62-01",
     "qualification": "NOT_RUN",
@@ -429,14 +815,35 @@
       "O64-02",
       "O64-04"
     ],
+    "adversarial_witness": {
+      "case": "O64-04",
+      "member_id": "M18",
+      "observable": "handoff cannot transfer provider grant or authorize foreign action",
+      "operation": "WorkflowMemoryElement.handoff",
+      "polarity": "adversarial",
+      "variants": [
+        "no-provider-approval-inheritance"
+      ]
+    },
     "cap": "CAP04",
     "member": "WorkflowMemoryElement.handoff",
+    "member_id": "M18",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "same source reference and no copied authority",
     "positive_cases": [
       "O64-01",
       "O64-03"
     ],
+    "positive_witness": {
+      "case": "O64-01",
+      "member_id": "M18",
+      "observable": "handoff uses same exact current ref without copied authority",
+      "operation": "WorkflowMemoryElement.handoff",
+      "polarity": "positive",
+      "variants": [
+        "authorized-cross-workflow"
+      ]
+    },
     "primary_adversarial_case": "O64-04",
     "primary_positive_case": "O64-01",
     "qualification": "NOT_RUN",
@@ -449,14 +856,35 @@
       "O64-02",
       "O64-04"
     ],
+    "adversarial_witness": {
+      "case": "O64-02",
+      "member_id": "M19",
+      "observable": "foreign task cannot access shared fact without current membership",
+      "operation": "query",
+      "polarity": "adversarial",
+      "variants": [
+        "foreign-task"
+      ]
+    },
     "cap": "CAP04",
     "member": "query",
+    "member_id": "M19",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "bounded candidate/page and no foreign disclosure",
     "positive_cases": [
       "O64-01",
       "O64-03"
     ],
+    "positive_witness": {
+      "case": "O64-03",
+      "member_id": "M19",
+      "observable": "query returns current bounded shared refs",
+      "operation": "query",
+      "polarity": "positive",
+      "variants": [
+        "bounded-second-page"
+      ]
+    },
     "primary_adversarial_case": "O64-02",
     "primary_positive_case": "O64-03",
     "qualification": "NOT_RUN",
@@ -469,14 +897,37 @@
       "O64-02",
       "O64-04"
     ],
+    "adversarial_witness": {
+      "case": "O64-02",
+      "member_id": "M20",
+      "observable": "wrong domain pin/codec/version cannot accept or disclose ref",
+      "operation": "registered memory domain",
+      "polarity": "adversarial",
+      "variants": [
+        "wrong-domain-pin",
+        "wrong-codec",
+        "wrong-codec-version"
+      ]
+    },
     "cap": "CAP04",
     "member": "registered memory domain",
+    "member_id": "M20",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "actual trusted domain pin and codec identity",
     "positive_cases": [
       "O64-01",
       "O64-03"
     ],
+    "positive_witness": {
+      "case": "O64-01",
+      "member_id": "M20",
+      "observable": "registered domain pin and codec used in actual handoff",
+      "operation": "registered memory domain",
+      "polarity": "positive",
+      "variants": [
+        "authorized-cross-workflow"
+      ]
+    },
     "primary_adversarial_case": "O64-02",
     "primary_positive_case": "O64-01",
     "qualification": "NOT_RUN",
@@ -492,8 +943,19 @@
       "O65-03",
       "O65-04"
     ],
+    "adversarial_witness": {
+      "case": "O65-02",
+      "member_id": "M21",
+      "observable": "conflicting revision changes no source/derived value",
+      "operation": "WorkflowMemoryElement.correct",
+      "polarity": "adversarial",
+      "variants": [
+        "revision-conflict"
+      ]
+    },
     "cap": "CAP05",
     "member": "WorkflowMemoryElement.correct",
+    "member_id": "M21",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "current revision correction invalidates prior derived outcome",
     "positive_cases": [
@@ -505,6 +967,16 @@
       "O70-15",
       "O70-16"
     ],
+    "positive_witness": {
+      "case": "O65-01",
+      "member_id": "M21",
+      "observable": "correction updates current revision and re-evaluates business result",
+      "operation": "WorkflowMemoryElement.correct",
+      "polarity": "positive",
+      "variants": [
+        "correction-and-rebuild"
+      ]
+    },
     "primary_adversarial_case": "O65-02",
     "primary_positive_case": "O65-01",
     "qualification": "NOT_RUN",
@@ -520,8 +992,19 @@
       "O65-03",
       "O65-04"
     ],
+    "adversarial_witness": {
+      "case": "O65-03",
+      "member_id": "M22",
+      "observable": "after revoke old ref cannot be consumed in downstream outcome",
+      "operation": "revoke",
+      "polarity": "adversarial",
+      "variants": [
+        "revoke"
+      ]
+    },
     "cap": "CAP05",
     "member": "revoke",
+    "member_id": "M22",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "authorized withdrawal, no stale derived recall; positive current before revoke",
     "positive_cases": [
@@ -533,6 +1016,16 @@
       "O70-15",
       "O70-16"
     ],
+    "positive_witness": {
+      "case": "O65-01",
+      "member_id": "M22",
+      "observable": "authorized withdrawal invalidates prior recall and retains permitted history",
+      "operation": "revoke",
+      "polarity": "positive",
+      "variants": [
+        "correction-and-rebuild"
+      ]
+    },
     "primary_adversarial_case": "O65-03",
     "primary_positive_case": "O65-01",
     "qualification": "NOT_RUN",
@@ -546,10 +1039,23 @@
       "O64-04",
       "O65-02",
       "O65-03",
-      "O65-04"
+      "O65-04",
+      "O70-04"
     ],
+    "adversarial_witness": {
+      "case": "O70-04",
+      "member_id": "M23",
+      "observable": "required checkpoint or unresolved fence cannot be erased",
+      "operation": "remove",
+      "polarity": "adversarial",
+      "variants": [
+        "required-checkpoint",
+        "unknown-fence"
+      ]
+    },
     "cap": "CAP05",
     "member": "remove",
+    "member_id": "M23",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "authorized removal/retention and no unsafe erasure of required state",
     "positive_cases": [
@@ -561,7 +1067,17 @@
       "O70-15",
       "O70-16"
     ],
-    "primary_adversarial_case": "O65-03",
+    "positive_witness": {
+      "case": "O70-04",
+      "member_id": "M23",
+      "observable": "authorized removal or retention cleanup removes eligible fact",
+      "operation": "remove",
+      "polarity": "positive",
+      "variants": [
+        "retention"
+      ]
+    },
+    "primary_adversarial_case": "O70-04",
     "primary_positive_case": "O70-04",
     "qualification": "NOT_RUN",
     "require_actual_same_implementation": true,
@@ -576,8 +1092,19 @@
       "O65-03",
       "O65-04"
     ],
+    "adversarial_witness": {
+      "case": "O65-02",
+      "member_id": "M24",
+      "observable": "tombstone metadata never returns withdrawn value",
+      "operation": "metadata",
+      "polarity": "adversarial",
+      "variants": [
+        "tombstone-metadata"
+      ]
+    },
     "cap": "CAP05",
     "member": "metadata",
+    "member_id": "M24",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "authorized source history and tombstone without value",
     "positive_cases": [
@@ -589,6 +1116,16 @@
       "O70-15",
       "O70-16"
     ],
+    "positive_witness": {
+      "case": "O65-01",
+      "member_id": "M24",
+      "observable": "authorized metadata shows current source history and permitted tombstone",
+      "operation": "metadata",
+      "polarity": "positive",
+      "variants": [
+        "confirm-and-history"
+      ]
+    },
     "primary_adversarial_case": "O65-02",
     "primary_positive_case": "O65-01",
     "qualification": "NOT_RUN",
@@ -604,8 +1141,19 @@
       "O65-03",
       "O65-04"
     ],
+    "adversarial_witness": {
+      "case": "O64-02",
+      "member_id": "M25",
+      "observable": "foreign task cannot see metadata, existence or cursor",
+      "operation": "queryMetadata",
+      "polarity": "adversarial",
+      "variants": [
+        "foreign-task"
+      ]
+    },
     "cap": "CAP05",
     "member": "queryMetadata",
+    "member_id": "M25",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "bounded authorized history and no foreign metadata",
     "positive_cases": [
@@ -617,6 +1165,16 @@
       "O70-15",
       "O70-16"
     ],
+    "positive_witness": {
+      "case": "O65-01",
+      "member_id": "M25",
+      "observable": "queryMetadata returns bounded authorized history",
+      "operation": "queryMetadata",
+      "polarity": "positive",
+      "variants": [
+        "confirm-and-history"
+      ]
+    },
     "primary_adversarial_case": "O64-02",
     "primary_positive_case": "O65-01",
     "qualification": "NOT_RUN",
@@ -632,8 +1190,20 @@
       "O65-03",
       "O65-04"
     ],
+    "adversarial_witness": {
+      "case": "O65-02",
+      "member_id": "M26",
+      "observable": "forged or unconfirmed source cannot promote value",
+      "operation": "confirmation and provenance",
+      "polarity": "adversarial",
+      "variants": [
+        "forged-source",
+        "inference-unconfirmed"
+      ]
+    },
     "cap": "CAP05",
     "member": "confirmation and provenance",
+    "member_id": "M26",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "verified current source/confirmation vs candidate",
     "positive_cases": [
@@ -645,6 +1215,16 @@
       "O70-15",
       "O70-16"
     ],
+    "positive_witness": {
+      "case": "O65-01",
+      "member_id": "M26",
+      "observable": "actual source confirmation binds current verified revision",
+      "operation": "confirmation and provenance",
+      "polarity": "positive",
+      "variants": [
+        "confirm-and-history"
+      ]
+    },
     "primary_adversarial_case": "O65-02",
     "primary_positive_case": "O65-01",
     "qualification": "NOT_RUN",
@@ -661,8 +1241,19 @@
       "O69-03",
       "O69-05"
     ],
+    "adversarial_witness": {
+      "case": "O62-03",
+      "member_id": "M27",
+      "observable": "wrong pin cannot create trusted declaration or rebind",
+      "operation": "DurableRebindManifest.declare",
+      "polarity": "adversarial",
+      "variants": [
+        "wrong-pin"
+      ]
+    },
     "cap": "CAP06",
     "member": "DurableRebindManifest.declare",
+    "member_id": "M27",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "trusted registered actual native definition identity, no forged proof",
     "positive_cases": [
@@ -672,6 +1263,16 @@
       "O69-01",
       "O69-04"
     ],
+    "positive_witness": {
+      "case": "O62-01",
+      "member_id": "M27",
+      "observable": "declaration accepted with exact native definition pin",
+      "operation": "DurableRebindManifest.declare",
+      "polarity": "positive",
+      "variants": [
+        "native-two-children"
+      ]
+    },
     "primary_adversarial_case": "O62-03",
     "primary_positive_case": "O62-01",
     "qualification": "NOT_RUN",
@@ -688,8 +1289,20 @@
       "O69-03",
       "O69-05"
     ],
+    "adversarial_witness": {
+      "case": "O62-03",
+      "member_id": "M28",
+      "observable": "unregistered child or changed input on same key cannot dispatch",
+      "operation": "registry.child",
+      "polarity": "adversarial",
+      "variants": [
+        "unregistered-child",
+        "changed-instance-input"
+      ]
+    },
     "cap": "CAP06",
     "member": "registry.child",
+    "member_id": "M28",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "two actual same-definition instance keys and input binding",
     "positive_cases": [
@@ -699,6 +1312,16 @@
       "O69-01",
       "O69-04"
     ],
+    "positive_witness": {
+      "case": "O62-01",
+      "member_id": "M28",
+      "observable": "two same-definition registered child instances execute separately",
+      "operation": "registry.child",
+      "polarity": "positive",
+      "variants": [
+        "native-two-children"
+      ]
+    },
     "primary_adversarial_case": "O62-03",
     "primary_positive_case": "O62-01",
     "qualification": "NOT_RUN",
@@ -715,8 +1338,19 @@
       "O69-03",
       "O69-05"
     ],
+    "adversarial_witness": {
+      "case": "O62-03",
+      "member_id": "M29",
+      "observable": "unknown actor stage has no actor call or state advance",
+      "operation": "actor",
+      "polarity": "adversarial",
+      "variants": [
+        "unknown-actor-stage"
+      ]
+    },
     "cap": "CAP06",
     "member": "actor",
+    "member_id": "M29",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "actual XState stage and validated rebind",
     "positive_cases": [
@@ -726,6 +1360,16 @@
       "O69-01",
       "O69-04"
     ],
+    "positive_witness": {
+      "case": "O62-01",
+      "member_id": "M29",
+      "observable": "actual native XState actor stage resumes with same stage identity",
+      "operation": "actor",
+      "polarity": "positive",
+      "variants": [
+        "actual-xstate-stage-two-children"
+      ]
+    },
     "primary_adversarial_case": "O62-03",
     "primary_positive_case": "O62-01",
     "qualification": "NOT_RUN",
@@ -742,8 +1386,19 @@
       "O69-03",
       "O69-05"
     ],
+    "adversarial_witness": {
+      "case": "O62-04",
+      "member_id": "M30",
+      "observable": "proposal replacing required predecessor rejected with graph unchanged",
+      "operation": "region",
+      "polarity": "adversarial",
+      "variants": [
+        "mandatory-predecessor"
+      ]
+    },
     "cap": "CAP06",
     "member": "region",
+    "member_id": "M30",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "actual nested region and accepted graph, no forbidden edit",
     "positive_cases": [
@@ -753,6 +1408,16 @@
       "O69-01",
       "O69-04"
     ],
+    "positive_witness": {
+      "case": "O62-02",
+      "member_id": "M30",
+      "observable": "nested accepted region restores graph and required predecessor",
+      "operation": "region",
+      "polarity": "positive",
+      "variants": [
+        "nested-region-rebind"
+      ]
+    },
     "primary_adversarial_case": "O62-04",
     "primary_positive_case": "O62-02",
     "qualification": "NOT_RUN",
@@ -769,8 +1434,20 @@
       "O69-03",
       "O69-05"
     ],
+    "adversarial_witness": {
+      "case": "O62-03",
+      "member_id": "M31",
+      "observable": "forged slot or wrong codec has no accepted write",
+      "operation": "slot",
+      "polarity": "adversarial",
+      "variants": [
+        "forged-slot",
+        "codec-version"
+      ]
+    },
     "cap": "CAP06",
     "member": "slot",
+    "member_id": "M31",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "typed slot codec and provenance, no forged slot",
     "positive_cases": [
@@ -780,6 +1457,16 @@
       "O69-01",
       "O69-04"
     ],
+    "positive_witness": {
+      "case": "O62-01",
+      "member_id": "M31",
+      "observable": "typed slot value and trusted provenance survive restart",
+      "operation": "slot",
+      "polarity": "positive",
+      "variants": [
+        "native-two-children"
+      ]
+    },
     "primary_adversarial_case": "O62-03",
     "primary_positive_case": "O62-01",
     "qualification": "NOT_RUN",
@@ -796,8 +1483,19 @@
       "O69-03",
       "O69-05"
     ],
+    "adversarial_witness": {
+      "case": "O62-03",
+      "member_id": "M32",
+      "observable": "same instance changed input cannot execute second child",
+      "operation": "DurableExecutionContext.child",
+      "polarity": "adversarial",
+      "variants": [
+        "changed-instance-input"
+      ]
+    },
     "cap": "CAP06",
     "member": "DurableExecutionContext.child",
+    "member_id": "M32",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "actual child execution and retained completed child",
     "positive_cases": [
@@ -807,6 +1505,16 @@
       "O69-01",
       "O69-04"
     ],
+    "positive_witness": {
+      "case": "O62-01",
+      "member_id": "M32",
+      "observable": "child actually executes once per accepted occurrence",
+      "operation": "DurableExecutionContext.child",
+      "polarity": "positive",
+      "variants": [
+        "native-two-children"
+      ]
+    },
     "primary_adversarial_case": "O62-03",
     "primary_positive_case": "O62-01",
     "qualification": "NOT_RUN",
@@ -823,8 +1531,19 @@
       "O69-03",
       "O69-05"
     ],
+    "adversarial_witness": {
+      "case": "O62-03",
+      "member_id": "M33",
+      "observable": "unknown stage cannot dispatch actor",
+      "operation": "actor",
+      "polarity": "adversarial",
+      "variants": [
+        "unknown-actor-stage"
+      ]
+    },
     "cap": "CAP06",
     "member": "actor",
+    "member_id": "M33",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "actual XState stage and validated rebind",
     "positive_cases": [
@@ -834,6 +1553,16 @@
       "O69-01",
       "O69-04"
     ],
+    "positive_witness": {
+      "case": "O62-01",
+      "member_id": "M33",
+      "observable": "actual actor dispatch and reentry preserve accepted stage",
+      "operation": "actor",
+      "polarity": "positive",
+      "variants": [
+        "actual-xstate-stage-two-children"
+      ]
+    },
     "primary_adversarial_case": "O62-03",
     "primary_positive_case": "O62-01",
     "qualification": "NOT_RUN",
@@ -850,8 +1579,20 @@
       "O69-03",
       "O69-05"
     ],
+    "adversarial_witness": {
+      "case": "O62-03",
+      "member_id": "M34",
+      "observable": "forged edit or stale graph cannot mutate graph or charge work",
+      "operation": "region",
+      "polarity": "adversarial",
+      "variants": [
+        "forged-edit",
+        "old-graph-revision"
+      ]
+    },
     "cap": "CAP06",
     "member": "region",
+    "member_id": "M34",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "actual nested region and accepted graph, no forbidden edit",
     "positive_cases": [
@@ -861,7 +1602,17 @@
       "O69-01",
       "O69-04"
     ],
-    "primary_adversarial_case": "O62-04",
+    "positive_witness": {
+      "case": "O62-02",
+      "member_id": "M34",
+      "observable": "nested region uses previously accepted graph revision",
+      "operation": "region",
+      "polarity": "positive",
+      "variants": [
+        "nested-region-rebind"
+      ]
+    },
+    "primary_adversarial_case": "O62-03",
     "primary_positive_case": "O62-02",
     "qualification": "NOT_RUN",
     "require_actual_same_implementation": true,
@@ -877,8 +1628,20 @@
       "O69-03",
       "O69-05"
     ],
+    "adversarial_witness": {
+      "case": "O62-03",
+      "member_id": "M35",
+      "observable": "old graph or wrong pin cannot rebind or admit work",
+      "operation": "checkpoint/rebind",
+      "polarity": "adversarial",
+      "variants": [
+        "old-graph-revision",
+        "wrong-pin"
+      ]
+    },
     "cap": "CAP06",
     "member": "checkpoint/rebind",
+    "member_id": "M35",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "same accepted graph and current trusted rebind",
     "positive_cases": [
@@ -888,6 +1651,16 @@
       "O69-01",
       "O69-04"
     ],
+    "positive_witness": {
+      "case": "O62-02",
+      "member_id": "M35",
+      "observable": "current trusted checkpoint rebind retains accepted graph and remaining budget",
+      "operation": "checkpoint/rebind",
+      "polarity": "positive",
+      "variants": [
+        "nested-region-rebind"
+      ]
+    },
     "primary_adversarial_case": "O62-03",
     "primary_positive_case": "O62-02",
     "qualification": "NOT_RUN",
@@ -902,8 +1675,19 @@
       "O68-05",
       "O68-07"
     ],
+    "adversarial_witness": {
+      "case": "O68-04",
+      "member_id": "M36",
+      "observable": "unsupported same-id replay cannot redispatch provider",
+      "operation": "registry.operation",
+      "polarity": "adversarial",
+      "variants": [
+        "unsupported-same-id-replay"
+      ]
+    },
     "cap": "CAP07",
     "member": "registry.operation",
+    "member_id": "M36",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "actual registered adapter identity original descriptor and no unsupported replay",
     "positive_cases": [
@@ -911,6 +1695,16 @@
       "O68-02",
       "O68-06"
     ],
+    "positive_witness": {
+      "case": "O68-01",
+      "member_id": "M36",
+      "observable": "registered operation adapter executes actual original descriptor",
+      "operation": "registry.operation",
+      "polarity": "positive",
+      "variants": [
+        "actual-provider-commit-before-checkpoint"
+      ]
+    },
     "primary_adversarial_case": "O68-04",
     "primary_positive_case": "O68-01",
     "qualification": "NOT_RUN",
@@ -925,8 +1719,19 @@
       "O68-05",
       "O68-07"
     ],
+    "adversarial_witness": {
+      "case": "O68-05",
+      "member_id": "M37",
+      "observable": "unresolved same-resource other run cannot dispatch effect",
+      "operation": "executeDurableOperation",
+      "polarity": "adversarial",
+      "variants": [
+        "same-resource-other-run"
+      ]
+    },
     "cap": "CAP07",
     "member": "executeDurableOperation",
+    "member_id": "M37",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "actual provider effect count and conflict fence",
     "positive_cases": [
@@ -934,6 +1739,16 @@
       "O68-02",
       "O68-06"
     ],
+    "positive_witness": {
+      "case": "O68-01",
+      "member_id": "M37",
+      "observable": "actual authoritative effect count and original receipt match",
+      "operation": "executeDurableOperation",
+      "polarity": "positive",
+      "variants": [
+        "actual-provider-commit-before-checkpoint"
+      ]
+    },
     "primary_adversarial_case": "O68-05",
     "primary_positive_case": "O68-01",
     "qualification": "NOT_RUN",
@@ -948,8 +1763,19 @@
       "O68-05",
       "O68-07"
     ],
+    "adversarial_witness": {
+      "case": "O68-03",
+      "member_id": "M38",
+      "observable": "unknown original cannot be replaced with new operation ID/dispatch",
+      "operation": "ClientWorkflowStoreElement.observeOperation",
+      "polarity": "adversarial",
+      "variants": [
+        "new-id-forbidden"
+      ]
+    },
     "cap": "CAP07",
     "member": "ClientWorkflowStoreElement.observeOperation",
+    "member_id": "M38",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "terminal original-only receipt no new dispatch",
     "positive_cases": [
@@ -957,6 +1783,16 @@
       "O68-02",
       "O68-06"
     ],
+    "positive_witness": {
+      "case": "O68-02",
+      "member_id": "M38",
+      "observable": "original-only observe returns exact terminal receipt",
+      "operation": "ClientWorkflowStoreElement.observeOperation",
+      "polarity": "positive",
+      "variants": [
+        "cancel-late-receipt"
+      ]
+    },
     "primary_adversarial_case": "O68-03",
     "primary_positive_case": "O68-02",
     "qualification": "NOT_RUN",
@@ -971,8 +1807,19 @@
       "O68-05",
       "O68-07"
     ],
+    "adversarial_witness": {
+      "case": "O68-07",
+      "member_id": "M39",
+      "observable": "unprovable old backup cannot admit ordinary run or dispatch",
+      "operation": "StagedWorkflowRestore.observeOperation",
+      "polarity": "adversarial",
+      "variants": [
+        "backup-before-intent-unprovable"
+      ]
+    },
     "cap": "CAP07",
     "member": "StagedWorkflowRestore.observeOperation",
+    "member_id": "M39",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "quarantined original-only observation no ordinary admission",
     "positive_cases": [
@@ -980,6 +1827,16 @@
       "O68-02",
       "O68-06"
     ],
+    "positive_witness": {
+      "case": "O68-02",
+      "member_id": "M39",
+      "observable": "quarantined stage can observe original matching receipt",
+      "operation": "StagedWorkflowRestore.observeOperation",
+      "polarity": "positive",
+      "variants": [
+        "quarantined-observe"
+      ]
+    },
     "primary_adversarial_case": "O68-07",
     "primary_positive_case": "O68-02",
     "qualification": "NOT_RUN",
@@ -993,8 +1850,20 @@
       "O67-06",
       "O69-05"
     ],
+    "adversarial_witness": {
+      "case": "O67-04",
+      "member_id": "M40",
+      "observable": "wrong source or unauthenticated event cannot consume",
+      "operation": "registry.wait",
+      "polarity": "adversarial",
+      "variants": [
+        "wrong-source",
+        "unauthenticated"
+      ]
+    },
     "cap": "CAP08",
     "member": "registry.wait",
+    "member_id": "M40",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "actual source identity and auth rejection",
     "positive_cases": [
@@ -1005,6 +1874,16 @@
       "O69-04",
       "O69-06"
     ],
+    "positive_witness": {
+      "case": "O67-01",
+      "member_id": "M40",
+      "observable": "wait registration binds real host source and correlation",
+      "operation": "registry.wait",
+      "polarity": "positive",
+      "variants": [
+        "kill-after-wait-before-publish"
+      ]
+    },
     "primary_adversarial_case": "O67-04",
     "primary_positive_case": "O67-01",
     "qualification": "NOT_RUN",
@@ -1018,8 +1897,19 @@
       "O67-06",
       "O69-05"
     ],
+    "adversarial_witness": {
+      "case": "O67-04",
+      "member_id": "M41",
+      "observable": "wrong correlation cannot create accepted typed input",
+      "operation": "DurableExecutionContext.acceptedWait",
+      "polarity": "adversarial",
+      "variants": [
+        "wrong-correlation"
+      ]
+    },
     "cap": "CAP08",
     "member": "DurableExecutionContext.acceptedWait",
+    "member_id": "M41",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "same typed event after crash and no invalid consumption",
     "positive_cases": [
@@ -1030,6 +1920,16 @@
       "O69-04",
       "O69-06"
     ],
+    "positive_witness": {
+      "case": "O67-02",
+      "member_id": "M41",
+      "observable": "acceptedWait replays same typed consumed input after crash",
+      "operation": "DurableExecutionContext.acceptedWait",
+      "polarity": "positive",
+      "variants": [
+        "kill-after-consume-before-handler-checkpoint"
+      ]
+    },
     "primary_adversarial_case": "O67-04",
     "primary_positive_case": "O67-02",
     "qualification": "NOT_RUN",
@@ -1043,8 +1943,20 @@
       "O67-06",
       "O69-05"
     ],
+    "adversarial_witness": {
+      "case": "O67-04",
+      "member_id": "M42",
+      "observable": "foreign run or conflicting digest cannot consume or advance",
+      "operation": "DurableWorkflowElement.resolveWait",
+      "polarity": "adversarial",
+      "variants": [
+        "foreign-run",
+        "conflicting-event-digest"
+      ]
+    },
     "cap": "CAP08",
     "member": "DurableWorkflowElement.resolveWait",
+    "member_id": "M42",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "atomic event consumption and duplicate/foreign rejection",
     "positive_cases": [
@@ -1055,6 +1967,16 @@
       "O69-04",
       "O69-06"
     ],
+    "positive_witness": {
+      "case": "O67-02",
+      "member_id": "M42",
+      "observable": "resolveWait consumes real event atomically and resumes once",
+      "operation": "DurableWorkflowElement.resolveWait",
+      "polarity": "positive",
+      "variants": [
+        "kill-after-consume-before-handler-checkpoint"
+      ]
+    },
     "primary_adversarial_case": "O67-04",
     "primary_positive_case": "O67-02",
     "qualification": "NOT_RUN",
@@ -1068,8 +1990,20 @@
       "O67-06",
       "O69-05"
     ],
+    "adversarial_witness": {
+      "case": "O67-04",
+      "member_id": "M43",
+      "observable": "foreign or unauthorized pendingWait exposes no wait existence or metadata",
+      "operation": "ClientWorkflowStoreElement.pendingWait",
+      "polarity": "adversarial",
+      "variants": [
+        "foreign-pendingWait",
+        "unauthorized-pendingWait"
+      ]
+    },
     "cap": "CAP08",
     "member": "ClientWorkflowStoreElement.pendingWait",
+    "member_id": "M43",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "authorized restart-visible prompt, no foreign disclosure",
     "positive_cases": [
@@ -1080,6 +2014,16 @@
       "O69-04",
       "O69-06"
     ],
+    "positive_witness": {
+      "case": "O67-01",
+      "member_id": "M43",
+      "observable": "pendingWait returns exact authorized prompt after restart",
+      "operation": "ClientWorkflowStoreElement.pendingWait",
+      "polarity": "positive",
+      "variants": [
+        "kill-after-wait-before-publish"
+      ]
+    },
     "primary_adversarial_case": "O67-04",
     "primary_positive_case": "O67-01",
     "qualification": "NOT_RUN",
@@ -1093,8 +2037,21 @@
       "O67-06",
       "O69-05"
     ],
+    "adversarial_witness": {
+      "case": "O67-04",
+      "member_id": "M44",
+      "observable": "foreign/unauthorized scope or cursor exposes no pending row or cursor",
+      "operation": "listPendingWaits",
+      "polarity": "adversarial",
+      "variants": [
+        "foreign-listPendingWaits",
+        "unauthorized-listPendingWaits",
+        "foreign-cursor-listPendingWaits"
+      ]
+    },
     "cap": "CAP08",
     "member": "listPendingWaits",
+    "member_id": "M44",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "bounded actual pending discovery; unauthorized deny",
     "positive_cases": [
@@ -1105,6 +2062,16 @@
       "O69-04",
       "O69-06"
     ],
+    "positive_witness": {
+      "case": "O67-01",
+      "member_id": "M44",
+      "observable": "listPendingWaits returns bounded authorized current records",
+      "operation": "listPendingWaits",
+      "polarity": "positive",
+      "variants": [
+        "kill-after-wait-before-publish"
+      ]
+    },
     "primary_adversarial_case": "O67-04",
     "primary_positive_case": "O67-01",
     "qualification": "NOT_RUN",
@@ -1118,8 +2085,22 @@
       "O67-06",
       "O69-05"
     ],
+    "adversarial_witness": {
+      "case": "O67-04",
+      "member_id": "M45",
+      "observable": "wrong immutable/current run token or foreign/unauthorized ACK leaves marker unchanged",
+      "operation": "acknowledgeWaitPublication",
+      "polarity": "adversarial",
+      "variants": [
+        "wrong-immutable-publication-token",
+        "mutable-run-revision-as-token",
+        "foreign-publication-ack",
+        "unauthorized-publication-ack"
+      ]
+    },
     "cap": "CAP08",
     "member": "acknowledgeWaitPublication",
+    "member_id": "M45",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "immutable publication token, wrong token/foreign deny",
     "positive_cases": [
@@ -1130,6 +2111,17 @@
       "O69-04",
       "O69-06"
     ],
+    "positive_witness": {
+      "case": "O67-03",
+      "member_id": "M45",
+      "observable": "immutable publication token accepted after current revision change, repeated ACK no-op",
+      "operation": "acknowledgeWaitPublication",
+      "polarity": "positive",
+      "variants": [
+        "mutated-run-revision",
+        "duplicate-current-publication-ack"
+      ]
+    },
     "primary_adversarial_case": "O67-04",
     "primary_positive_case": "O67-03",
     "qualification": "NOT_RUN",
@@ -1143,8 +2135,21 @@
       "O67-06",
       "O69-05"
     ],
+    "adversarial_witness": {
+      "case": "O67-04",
+      "member_id": "M46",
+      "observable": "foreign/unauthorized scope or cursor exposes no due row or cursor",
+      "operation": "listDue",
+      "polarity": "adversarial",
+      "variants": [
+        "foreign-listDue",
+        "unauthorized-listDue",
+        "foreign-cursor-listDue"
+      ]
+    },
     "cap": "CAP08",
     "member": "listDue",
+    "member_id": "M46",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "authorized bounded due view is not event authority",
     "positive_cases": [
@@ -1155,6 +2160,16 @@
       "O69-04",
       "O69-06"
     ],
+    "positive_witness": {
+      "case": "O67-05",
+      "member_id": "M46",
+      "observable": "listDue returns authorized bounded due rows; only explicit host event advances",
+      "operation": "listDue",
+      "polarity": "positive",
+      "variants": [
+        "time"
+      ]
+    },
     "primary_adversarial_case": "O67-04",
     "primary_positive_case": "O67-05",
     "qualification": "NOT_RUN",
@@ -1168,8 +2183,20 @@
       "O67-06",
       "O69-05"
     ],
+    "adversarial_witness": {
+      "case": "O67-04",
+      "member_id": "M47",
+      "observable": "paused or canceled callback cannot consume or advance",
+      "operation": "control",
+      "polarity": "adversarial",
+      "variants": [
+        "paused",
+        "cancelled"
+      ]
+    },
     "cap": "CAP08",
     "member": "control",
+    "member_id": "M47",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "pause/cancel prevents actual new consumption/advance",
     "positive_cases": [
@@ -1180,6 +2207,17 @@
       "O69-04",
       "O69-06"
     ],
+    "positive_witness": {
+      "case": "O69-06",
+      "member_id": "M47",
+      "observable": "pause/resume and cancel current state prevent new invalid work",
+      "operation": "control",
+      "polarity": "positive",
+      "variants": [
+        "pause-resume",
+        "cancel-inflight"
+      ]
+    },
     "primary_adversarial_case": "O67-04",
     "primary_positive_case": "O69-06",
     "qualification": "NOT_RUN",
@@ -1197,8 +2235,20 @@
       "O66-07",
       "O67-06"
     ],
+    "adversarial_witness": {
+      "case": "O66-02",
+      "member_id": "M48",
+      "observable": "required unknown or item bound refuses unsafe selection",
+      "operation": "selectMemoryContext",
+      "polarity": "adversarial",
+      "variants": [
+        "required-unknown",
+        "required-item-cap"
+      ]
+    },
     "cap": "CAP09",
     "member": "selectMemoryContext",
+    "member_id": "M48",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "current required refs and explicit bound refusal",
     "positive_cases": [
@@ -1206,6 +2256,16 @@
       "O66-01",
       "O66-06"
     ],
+    "positive_witness": {
+      "case": "O66-01",
+      "member_id": "M48",
+      "observable": "selection includes actual current required refs and bounded output",
+      "operation": "selectMemoryContext",
+      "polarity": "positive",
+      "variants": [
+        "deterministic-no-network"
+      ]
+    },
     "primary_adversarial_case": "O66-02",
     "primary_positive_case": "O66-01",
     "qualification": "NOT_RUN",
@@ -1223,8 +2283,20 @@
       "O66-07",
       "O67-06"
     ],
+    "adversarial_witness": {
+      "case": "O66-02",
+      "member_id": "M49",
+      "observable": "required byte bound or receipt cannot be silently dropped",
+      "operation": "compactMemoryContext",
+      "polarity": "adversarial",
+      "variants": [
+        "required-byte-cap",
+        "required-receipt"
+      ]
+    },
     "cap": "CAP09",
     "member": "compactMemoryContext",
+    "member_id": "M49",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "retain required current facts, no unsafe truncation",
     "positive_cases": [
@@ -1232,6 +2304,16 @@
       "O66-01",
       "O66-06"
     ],
+    "positive_witness": {
+      "case": "O66-01",
+      "member_id": "M49",
+      "observable": "compaction retains required actual facts and receipt",
+      "operation": "compactMemoryContext",
+      "polarity": "positive",
+      "variants": [
+        "live-protocol"
+      ]
+    },
     "primary_adversarial_case": "O66-02",
     "primary_positive_case": "O66-01",
     "qualification": "NOT_RUN",
@@ -1249,8 +2331,20 @@
       "O66-07",
       "O67-06"
     ],
+    "adversarial_witness": {
+      "case": "O66-07",
+      "member_id": "M50",
+      "observable": "modified projection or forged handle cannot reach transport",
+      "operation": "assembleMemoryModelRequest",
+      "polarity": "adversarial",
+      "variants": [
+        "modified-projection",
+        "forged-handle"
+      ]
+    },
     "cap": "CAP09",
     "member": "assembleMemoryModelRequest",
+    "member_id": "M50",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "opaque exact current request binding and no forged projection",
     "positive_cases": [
@@ -1258,6 +2352,16 @@
       "O66-01",
       "O66-06"
     ],
+    "positive_witness": {
+      "case": "O66-01",
+      "member_id": "M50",
+      "observable": "assemble binds exact current opaque request and projection",
+      "operation": "assembleMemoryModelRequest",
+      "polarity": "positive",
+      "variants": [
+        "live-protocol"
+      ]
+    },
     "primary_adversarial_case": "O66-07",
     "primary_positive_case": "O66-01",
     "qualification": "NOT_RUN",
@@ -1275,8 +2379,20 @@
       "O66-07",
       "O67-06"
     ],
+    "adversarial_witness": {
+      "case": "O66-03",
+      "member_id": "M51",
+      "observable": "revocation before/during credential release causes zero wire dispatch",
+      "operation": "generateMemoryModel",
+      "polarity": "adversarial",
+      "variants": [
+        "revoke-before-generate",
+        "revoke-during-credential"
+      ]
+    },
     "cap": "CAP09",
     "member": "generateMemoryModel",
+    "member_id": "M51",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "actual two protocol dispatch and stale pre-send zero",
     "positive_cases": [
@@ -1284,6 +2400,16 @@
       "O66-01",
       "O66-06"
     ],
+    "positive_witness": {
+      "case": "O66-01",
+      "member_id": "M51",
+      "observable": "actual two protocol requests independently observed",
+      "operation": "generateMemoryModel",
+      "polarity": "positive",
+      "variants": [
+        "live-protocol"
+      ]
+    },
     "primary_adversarial_case": "O66-03",
     "primary_positive_case": "O66-01",
     "qualification": "NOT_RUN",
@@ -1301,8 +2427,20 @@
       "O66-07",
       "O67-06"
     ],
+    "adversarial_witness": {
+      "case": "O66-07",
+      "member_id": "M52",
+      "observable": "copied or forged handle cannot be used as issued proof",
+      "operation": "PreparedMemoryModelRequest",
+      "polarity": "adversarial",
+      "variants": [
+        "copied-handle",
+        "forged-handle"
+      ]
+    },
     "cap": "CAP09",
     "member": "PreparedMemoryModelRequest",
+    "member_id": "M52",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "opaque privately issued proof with actual request, no structural forgery",
     "positive_cases": [
@@ -1310,6 +2448,16 @@
       "O66-01",
       "O66-06"
     ],
+    "positive_witness": {
+      "case": "O66-01",
+      "member_id": "M52",
+      "observable": "privately issued prepared request binds actual current input",
+      "operation": "PreparedMemoryModelRequest",
+      "polarity": "positive",
+      "variants": [
+        "live-protocol"
+      ]
+    },
     "primary_adversarial_case": "O66-07",
     "primary_positive_case": "O66-01",
     "qualification": "NOT_RUN",
@@ -1327,8 +2475,19 @@
       "O66-07",
       "O67-06"
     ],
+    "adversarial_witness": {
+      "case": "O66-04",
+      "member_id": "M53",
+      "observable": "revocation after admission cannot accept late response or advance",
+      "operation": "guarded model transport",
+      "polarity": "adversarial",
+      "variants": [
+        "revoke-after-admission"
+      ]
+    },
     "cap": "CAP09",
     "member": "guarded model transport",
+    "member_id": "M53",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "actual body hash/attempt budget and no late stale result",
     "positive_cases": [
@@ -1336,6 +2495,16 @@
       "O66-01",
       "O66-06"
     ],
+    "positive_witness": {
+      "case": "O66-06",
+      "member_id": "M53",
+      "observable": "guarded next real reasoning request records exact body hash and attempt",
+      "operation": "guarded model transport",
+      "polarity": "positive",
+      "variants": [
+        "next-genuine-reasoning"
+      ]
+    },
     "primary_adversarial_case": "O66-04",
     "primary_positive_case": "O66-06",
     "qualification": "NOT_RUN",
@@ -1347,8 +2516,20 @@
     "adversarial_cases": [
       "O66-09"
     ],
+    "adversarial_witness": {
+      "case": "O66-09",
+      "member_id": "M54",
+      "observable": "changed bytes or foreign owner cannot validate",
+      "operation": "validateArtifactReference",
+      "polarity": "adversarial",
+      "variants": [
+        "changed-bytes",
+        "foreign-owner"
+      ]
+    },
     "cap": "CAP10",
     "member": "validateArtifactReference",
+    "member_id": "M54",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "actual resource/version/hash/current permission and changed denial",
     "positive_cases": [
@@ -1359,6 +2540,16 @@
       "O68-02",
       "O68-06"
     ],
+    "positive_witness": {
+      "case": "O66-08",
+      "member_id": "M54",
+      "observable": "current artifact actual file hash, owner and authority match",
+      "operation": "validateArtifactReference",
+      "polarity": "positive",
+      "variants": [
+        "actual-current-artifact"
+      ]
+    },
     "primary_adversarial_case": "O66-09",
     "primary_positive_case": "O66-08",
     "qualification": "NOT_RUN",
@@ -1368,10 +2559,22 @@
   },
   {
     "adversarial_cases": [
-      "O66-09"
+      "O66-09",
+      "O68-03"
     ],
+    "adversarial_witness": {
+      "case": "O68-03",
+      "member_id": "M55",
+      "observable": "unobserved original attempt cannot be represented as complete",
+      "operation": "DurableWorkflowElement.readResult",
+      "polarity": "adversarial",
+      "variants": [
+        "attempt-unobserved"
+      ]
+    },
     "cap": "CAP10",
     "member": "DurableWorkflowElement.readResult",
+    "member_id": "M55",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "actual receipt/current terminal result and no unknown as complete",
     "positive_cases": [
@@ -1382,6 +2585,17 @@
       "O68-02",
       "O68-06"
     ],
+    "positive_witness": {
+      "case": "O68-06",
+      "member_id": "M55",
+      "observable": "read actual terminal provider outcome and typed result",
+      "operation": "DurableWorkflowElement.readResult",
+      "polarity": "positive",
+      "variants": [
+        "actual-committed",
+        "actual-authoritative-no-effect"
+      ]
+    },
     "primary_adversarial_case": "O68-03",
     "primary_positive_case": "O68-06",
     "qualification": "NOT_RUN",
@@ -1390,11 +2604,53 @@
     "usage_B": "media actual derivative/registration result"
   },
   {
-    "adversarial_cases": [
-      "O66-09"
+    "additional_witnesses": [
+      {
+        "case": "O68-06",
+        "member_id": "M56",
+        "observable": "exact current ACK and repeat preserve original provider receipt and fence semantics in both authorities",
+        "operation": "acknowledgeResult",
+        "polarity": "positive",
+        "variants": [
+          "repeat-current-result-ack",
+          "lost-root-ack"
+        ]
+      },
+      {
+        "case": "O68-06",
+        "member_id": "M56",
+        "observable": "stale/foreign/invalid/unauthorized ACK leaves fence and delivery marker unchanged in both authorities",
+        "operation": "acknowledgeResult",
+        "polarity": "adversarial",
+        "variants": [
+          "stale-result-ack",
+          "foreign-result-ack",
+          "invalid-result-revision",
+          "unauthorized-result-ack"
+        ]
+      }
     ],
+    "adversarial_cases": [
+      "O61-03",
+      "O66-09",
+      "O68-06"
+    ],
+    "adversarial_witness": {
+      "case": "O61-03",
+      "member_id": "M56",
+      "observable": "stale/foreign/invalid/unauthorized ACK leaves fence and delivery marker unchanged in both authorities",
+      "operation": "acknowledgeResult",
+      "polarity": "adversarial",
+      "variants": [
+        "stale-ack",
+        "foreign-result-ack",
+        "invalid-result-revision",
+        "unauthorized-result-ack"
+      ]
+    },
     "cap": "CAP10",
     "member": "acknowledgeResult",
+    "member_id": "M56",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "actual result revision and fence across both actual authorities",
     "positive_cases": [
@@ -1405,8 +2661,18 @@
       "O68-02",
       "O68-06"
     ],
-    "primary_adversarial_case": "O68-03",
-    "primary_positive_case": "O68-06",
+    "positive_witness": {
+      "case": "O61-03",
+      "member_id": "M56",
+      "observable": "exact current ACK and repeat preserve original provider receipt and fence semantics in both authorities",
+      "operation": "acknowledgeResult",
+      "polarity": "positive",
+      "variants": [
+        "repeat-current-ack"
+      ]
+    },
+    "primary_adversarial_case": "O61-03",
+    "primary_positive_case": "O61-03",
     "qualification": "NOT_RUN",
     "require_actual_same_implementation": true,
     "usage_A": "catalog receipt/artifact actual result",
@@ -1422,8 +2688,20 @@
       "O70-10",
       "O70-12"
     ],
+    "adversarial_witness": {
+      "case": "O70-12",
+      "member_id": "M57",
+      "observable": "path alias or physical quota prevents unsafe backup publication",
+      "operation": "ClientWorkflowStoreElement.backup",
+      "polarity": "adversarial",
+      "variants": [
+        "path-alias",
+        "physical-family-quota"
+      ]
+    },
     "cap": "CAP11",
     "member": "ClientWorkflowStoreElement.backup",
+    "member_id": "M57",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "actual consistent backup and quota/path refusal",
     "positive_cases": [
@@ -1439,6 +2717,16 @@
       "O70-15",
       "O70-16"
     ],
+    "positive_witness": {
+      "case": "O70-03",
+      "member_id": "M57",
+      "observable": "backup actual consistent file family and preserved source",
+      "operation": "ClientWorkflowStoreElement.backup",
+      "polarity": "positive",
+      "variants": [
+        "valid-current-backup"
+      ]
+    },
     "primary_adversarial_case": "O70-12",
     "primary_positive_case": "O70-03",
     "qualification": "NOT_RUN",
@@ -1456,8 +2744,20 @@
       "O70-10",
       "O70-12"
     ],
+    "adversarial_witness": {
+      "case": "O65-04",
+      "member_id": "M58",
+      "observable": "corrected or withdrawn old subject cannot be activated/read",
+      "operation": "stageRestore",
+      "polarity": "adversarial",
+      "variants": [
+        "corrected",
+        "withdrawn"
+      ]
+    },
     "cap": "CAP11",
     "member": "stageRestore",
+    "member_id": "M58",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "current valid subject and old stale denial",
     "positive_cases": [
@@ -1473,6 +2773,16 @@
       "O70-15",
       "O70-16"
     ],
+    "positive_witness": {
+      "case": "O65-05",
+      "member_id": "M58",
+      "observable": "stage current independently verified subject",
+      "operation": "stageRestore",
+      "polarity": "positive",
+      "variants": [
+        "partial-current-positive"
+      ]
+    },
     "primary_adversarial_case": "O65-04",
     "primary_positive_case": "O65-05",
     "qualification": "NOT_RUN",
@@ -1490,8 +2800,19 @@
       "O70-10",
       "O70-12"
     ],
+    "adversarial_witness": {
+      "case": "O65-06",
+      "member_id": "M59",
+      "observable": "kill during pending verification cannot produce active stage",
+      "operation": "reopenStage",
+      "polarity": "adversarial",
+      "variants": [
+        "kill-pending-verification"
+      ]
+    },
     "cap": "CAP11",
     "member": "reopenStage",
+    "member_id": "M59",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "same stage identity and incomplete/pending fail closed",
     "positive_cases": [
@@ -1507,6 +2828,16 @@
       "O70-15",
       "O70-16"
     ],
+    "positive_witness": {
+      "case": "O65-05",
+      "member_id": "M59",
+      "observable": "reopen preserves exact stage identity and pending state",
+      "operation": "reopenStage",
+      "polarity": "positive",
+      "variants": [
+        "current-reopen"
+      ]
+    },
     "primary_adversarial_case": "O65-06",
     "primary_positive_case": "O65-05",
     "qualification": "NOT_RUN",
@@ -1524,8 +2855,19 @@
       "O70-10",
       "O70-12"
     ],
+    "adversarial_witness": {
+      "case": "O65-06",
+      "member_id": "M60",
+      "observable": "wrong subject digest remains quarantined, no stale value",
+      "operation": "StagedWorkflowRestore.inspect",
+      "polarity": "adversarial",
+      "variants": [
+        "wrong-subject-digest"
+      ]
+    },
     "cap": "CAP11",
     "member": "StagedWorkflowRestore.inspect",
+    "member_id": "M60",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "authorized stage metadata no stale value",
     "positive_cases": [
@@ -1541,6 +2883,16 @@
       "O70-15",
       "O70-16"
     ],
+    "positive_witness": {
+      "case": "O65-05",
+      "member_id": "M60",
+      "observable": "inspect authorized stage metadata, no quarantined value",
+      "operation": "StagedWorkflowRestore.inspect",
+      "polarity": "positive",
+      "variants": [
+        "partial-current-positive"
+      ]
+    },
     "primary_adversarial_case": "O65-06",
     "primary_positive_case": "O65-05",
     "qualification": "NOT_RUN",
@@ -1558,8 +2910,20 @@
       "O70-10",
       "O70-12"
     ],
+    "adversarial_witness": {
+      "case": "O65-06",
+      "member_id": "M61",
+      "observable": "stale attempt or missing dependency cannot activate",
+      "operation": "reconcile",
+      "polarity": "adversarial",
+      "variants": [
+        "stale-attempt-response",
+        "missing-dependency"
+      ]
+    },
     "cap": "CAP11",
     "member": "reconcile",
+    "member_id": "M61",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "exact current source and dependency closure, stale response refusal",
     "positive_cases": [
@@ -1575,6 +2939,16 @@
       "O70-15",
       "O70-16"
     ],
+    "positive_witness": {
+      "case": "O65-05",
+      "member_id": "M61",
+      "observable": "reconcile independent source and dependency closure",
+      "operation": "reconcile",
+      "polarity": "positive",
+      "variants": [
+        "dependency-quarantined"
+      ]
+    },
     "primary_adversarial_case": "O65-06",
     "primary_positive_case": "O65-05",
     "qualification": "NOT_RUN",
@@ -1592,8 +2966,19 @@
       "O70-10",
       "O70-12"
     ],
+    "adversarial_witness": {
+      "case": "O65-04",
+      "member_id": "M62",
+      "observable": "revoked access blocks old subject activation",
+      "operation": "activate",
+      "polarity": "adversarial",
+      "variants": [
+        "access-revoked"
+      ]
+    },
     "cap": "CAP11",
     "member": "activate",
+    "member_id": "M62",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "only verified independent subject, stale remains quarantined",
     "positive_cases": [
@@ -1609,6 +2994,16 @@
       "O70-15",
       "O70-16"
     ],
+    "positive_witness": {
+      "case": "O65-05",
+      "member_id": "M62",
+      "observable": "activate verified independent current subject",
+      "operation": "activate",
+      "polarity": "positive",
+      "variants": [
+        "partial-current-positive"
+      ]
+    },
     "primary_adversarial_case": "O65-04",
     "primary_positive_case": "O65-05",
     "qualification": "NOT_RUN",
@@ -1626,8 +3021,19 @@
       "O70-10",
       "O70-12"
     ],
+    "adversarial_witness": {
+      "case": "O65-06",
+      "member_id": "M63",
+      "observable": "incomplete staging close does not publish partial data or leak resources",
+      "operation": "close",
+      "polarity": "adversarial",
+      "variants": [
+        "kill-before-stage-marker"
+      ]
+    },
     "cap": "CAP11",
     "member": "close",
+    "member_id": "M63",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "actual stage close and safe recovery from incomplete staging",
     "positive_cases": [
@@ -1643,8 +3049,18 @@
       "O70-15",
       "O70-16"
     ],
+    "positive_witness": {
+      "case": "O65-05",
+      "member_id": "M63",
+      "observable": "close actual stage resources and reopen exact identity",
+      "operation": "close",
+      "polarity": "positive",
+      "variants": [
+        "current-reopen"
+      ]
+    },
     "primary_adversarial_case": "O65-06",
-    "primary_positive_case": "O70-03",
+    "primary_positive_case": "O65-05",
     "qualification": "NOT_RUN",
     "require_actual_same_implementation": true,
     "usage_A": "catalog old cancel/approval and valid restored order",
@@ -1660,10 +3076,21 @@
       "O70-10",
       "O70-12"
     ],
+    "adversarial_witness": {
+      "case": "O70-10",
+      "member_id": "M64",
+      "observable": "A-B-A old snapshot denied despite matching digest",
+      "operation": "restore currentness",
+      "polarity": "adversarial",
+      "variants": [
+        "A-to-B-to-A-old-snapshot"
+      ]
+    },
     "cap": "CAP11",
     "member": "restore currentness",
+    "member_id": "M64",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
-    "observable": "current proof including exact policy revision, A\u2192B\u2192A old backup denied",
+    "observable": "current proof including exact policy revision, A→B→A old backup denied",
     "positive_cases": [
       "O65-05",
       "O70-03",
@@ -1677,6 +3104,16 @@
       "O70-15",
       "O70-16"
     ],
+    "positive_witness": {
+      "case": "O70-03",
+      "member_id": "M64",
+      "observable": "current restore verifies exact source and policy revision",
+      "operation": "restore currentness",
+      "polarity": "positive",
+      "variants": [
+        "valid-current-backup"
+      ]
+    },
     "primary_adversarial_case": "O70-10",
     "primary_positive_case": "O70-03",
     "qualification": "NOT_RUN",
@@ -1694,8 +3131,20 @@
       "O70-10",
       "O70-12"
     ],
+    "adversarial_witness": {
+      "case": "O70-12",
+      "member_id": "M65",
+      "observable": "logical/subject quota cannot cause unsafe growth or eviction",
+      "operation": "retention/quota",
+      "polarity": "adversarial",
+      "variants": [
+        "logical-quota",
+        "subject-quota"
+      ]
+    },
     "cap": "CAP11",
     "member": "retention/quota",
+    "member_id": "M65",
     "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
     "observable": "actual cleanup bounded and preserve unresolved evidence",
     "positive_cases": [
@@ -1711,6 +3160,16 @@
       "O70-15",
       "O70-16"
     ],
+    "positive_witness": {
+      "case": "O70-04",
+      "member_id": "M65",
+      "observable": "bounded retention cleanup preserves unresolved evidence",
+      "operation": "retention/quota",
+      "polarity": "positive",
+      "variants": [
+        "retention"
+      ]
+    },
     "primary_adversarial_case": "O70-12",
     "primary_positive_case": "O70-04",
     "qualification": "NOT_RUN",
@@ -1720,16 +3179,38 @@
   },
   {
     "adversarial_cases": [
-      "O64-02",
-      "O63-04"
+      "O63-04",
+      "O64-02"
     ],
+    "adversarial_witness": {
+      "case": "O64-02",
+      "member_id": "M66",
+      "observable": "wrong domain pin or foreign task cannot read/consume",
+      "operation": "ClientWorkflowStoreElement.memory",
+      "polarity": "adversarial",
+      "variants": [
+        "wrong-domain-pin",
+        "foreign-task"
+      ]
+    },
     "cap": "CAP03",
     "member": "ClientWorkflowStoreElement.memory",
+    "member_id": "M66",
     "observable": "trusted registered memory domain, native values and exact current scope",
     "positive_cases": [
       "O63-01",
       "O65-01"
     ],
+    "positive_witness": {
+      "case": "O63-01",
+      "member_id": "M66",
+      "observable": "store memory binding uses registered exact domain and typed native value",
+      "operation": "ClientWorkflowStoreElement.memory",
+      "polarity": "positive",
+      "variants": [
+        "joint-four-runs-two-definitions"
+      ]
+    },
     "primary_adversarial_case": "O64-02",
     "primary_positive_case": "O63-01",
     "qualification": "NOT_RUN",
@@ -1741,12 +3222,34 @@
     "adversarial_cases": [
       "O64-02"
     ],
+    "adversarial_witness": {
+      "case": "O64-02",
+      "member_id": "M67",
+      "observable": "wrong pin or codec cannot bind or disclose ref",
+      "operation": "DurableDeclarationRegistry.memory",
+      "polarity": "adversarial",
+      "variants": [
+        "wrong-domain-pin",
+        "wrong-codec"
+      ]
+    },
     "cap": "CAP04",
     "member": "DurableDeclarationRegistry.memory",
+    "member_id": "M67",
     "observable": "registered domain pin/codec actual shared ref and foreign denial",
     "positive_cases": [
       "O64-01"
     ],
+    "positive_witness": {
+      "case": "O64-01",
+      "member_id": "M67",
+      "observable": "registry memory binds exact domain pin/codec to same shared ref",
+      "operation": "DurableDeclarationRegistry.memory",
+      "polarity": "positive",
+      "variants": [
+        "authorized-cross-workflow"
+      ]
+    },
     "primary_adversarial_case": "O64-02",
     "primary_positive_case": "O64-01",
     "qualification": "NOT_RUN",

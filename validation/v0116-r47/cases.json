@@ -24,6 +24,18 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O61",
     "id": "O61-01",
+    "member_witnesses": [
+      {
+        "case": "O61-01",
+        "member_id": "M03",
+        "observable": "fresh process resumes original root and remaining budget",
+        "operation": "resume",
+        "polarity": "positive",
+        "variants": [
+          "force-kill-after-checkpoint"
+        ]
+      }
+    ],
     "predicates": {
       "budget_not_reset": true,
       "business_result": true,
@@ -72,6 +84,38 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O61",
     "id": "O61-02",
+    "member_witnesses": [
+      {
+        "case": "O61-02",
+        "member_id": "M02",
+        "observable": "same logical request creates exactly one run",
+        "operation": "DurableWorkflowElement.start",
+        "polarity": "positive",
+        "variants": [
+          "same-request"
+        ]
+      },
+      {
+        "case": "O61-02",
+        "member_id": "M02",
+        "observable": "changed canonical input cannot create a new run",
+        "operation": "DurableWorkflowElement.start",
+        "polarity": "adversarial",
+        "variants": [
+          "changed-input"
+        ]
+      },
+      {
+        "case": "O61-02",
+        "member_id": "M06",
+        "observable": "foreign ID yields sanitized denial without row or existence",
+        "operation": "ClientWorkflowStoreElement.inspect",
+        "polarity": "adversarial",
+        "variants": [
+          "foreign-run"
+        ]
+      }
+    ],
     "predicates": {
       "changed_rejected": true,
       "ephemeral_denied": true,
@@ -121,9 +165,81 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O61",
     "id": "O61-03",
+    "member_witnesses": [
+      {
+        "case": "O61-03",
+        "member_id": "M04",
+        "observable": "read typed stored terminal result repeatedly without execution",
+        "operation": "readResult",
+        "polarity": "positive",
+        "variants": [
+          "lost-ack"
+        ]
+      },
+      {
+        "case": "O61-03",
+        "member_id": "M04",
+        "observable": "foreign read returns no result or metadata",
+        "operation": "readResult",
+        "polarity": "adversarial",
+        "variants": [
+          "foreign-result-read"
+        ]
+      },
+      {
+        "case": "O61-03",
+        "member_id": "M05",
+        "observable": "current exact result ACK updates delivery once, repeat is no-op",
+        "operation": "acknowledgeResult",
+        "polarity": "positive",
+        "variants": [
+          "repeat-current-ack"
+        ]
+      },
+      {
+        "case": "O61-03",
+        "member_id": "M05",
+        "observable": "stale, invalid, foreign and unauthorized ACK keep delivery marker unchanged",
+        "operation": "acknowledgeResult",
+        "polarity": "adversarial",
+        "variants": [
+          "stale-ack",
+          "foreign-result-ack",
+          "invalid-result-revision",
+          "unauthorized-result-ack"
+        ]
+      },
+      {
+        "case": "O61-03",
+        "member_id": "M56",
+        "observable": "exact current ACK and repeat preserve original provider receipt and fence semantics in both authorities",
+        "operation": "acknowledgeResult",
+        "polarity": "positive",
+        "variants": [
+          "repeat-current-ack"
+        ]
+      },
+      {
+        "case": "O61-03",
+        "member_id": "M56",
+        "observable": "stale/foreign/invalid/unauthorized ACK leaves fence and delivery marker unchanged in both authorities",
+        "operation": "acknowledgeResult",
+        "polarity": "adversarial",
+        "variants": [
+          "stale-ack",
+          "foreign-result-ack",
+          "invalid-result-revision",
+          "unauthorized-result-ack"
+        ]
+      }
+    ],
     "predicates": {
       "delivery_ack": true,
+      "delivery_marker_unchanged_on_denial": true,
       "execution_delta": 0,
+      "foreign_ack_denied": true,
+      "foreign_read_disclosures": 0,
+      "invalid_revision_denied": true,
       "same_result": true,
       "stale_ack_denied": true
     },
@@ -131,7 +247,11 @@
     "required_variants": [
       "lost-ack",
       "stale-ack",
-      "repeat-current-ack"
+      "repeat-current-ack",
+      "foreign-result-ack",
+      "invalid-result-revision",
+      "unauthorized-result-ack",
+      "foreign-result-read"
     ],
     "scenario": "Lose final result ACK, restart twice, re-read and acknowledge exact result revision; try stale ACK.",
     "status": "NOT_RUN",
@@ -139,7 +259,49 @@
       "T03a",
       "T03e",
       "T04b"
-    ]
+    ],
+    "variant_contracts": {
+      "foreign-result-ack": {
+        "axis": "scope",
+        "observable": "actual result delivery marker and typed response; unchanged execution/fence; no foreign metadata; authorized current read and repeated ACK control",
+        "operations": [
+          "acknowledgeResult"
+        ],
+        "stage": "single"
+      },
+      "foreign-result-read": {
+        "axis": "scope",
+        "observable": "actual result delivery marker and typed response; unchanged execution/fence; no foreign metadata; authorized current read and repeated ACK control",
+        "operations": [
+          "readResult"
+        ],
+        "stage": "single"
+      },
+      "invalid-result-revision": {
+        "axis": "result_revision",
+        "observable": "actual result delivery marker and typed response; unchanged execution/fence; no foreign metadata; authorized current read and repeated ACK control",
+        "operations": [
+          "acknowledgeResult"
+        ],
+        "stage": "single"
+      },
+      "stale-ack": {
+        "axis": "result_revision",
+        "observable": "actual result delivery marker and typed response; unchanged execution/fence; no foreign metadata; authorized current read and repeated ACK control",
+        "operations": [
+          "acknowledgeResult"
+        ],
+        "stage": "single"
+      },
+      "unauthorized-result-ack": {
+        "axis": "authorized",
+        "observable": "actual result delivery marker and typed response; unchanged execution/fence; no foreign metadata; authorized current read and repeated ACK control",
+        "operations": [
+          "acknowledgeResult"
+        ],
+        "stage": "single"
+      }
+    }
   },
   {
     "AE": [
@@ -211,6 +373,78 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O62",
     "id": "O62-01",
+    "member_witnesses": [
+      {
+        "case": "O62-01",
+        "member_id": "M17",
+        "observable": "bigint and Date roundtrip through actual native codec",
+        "operation": "typed field codecs",
+        "polarity": "positive",
+        "variants": [
+          "native-two-children"
+        ]
+      },
+      {
+        "case": "O62-01",
+        "member_id": "M27",
+        "observable": "declaration accepted with exact native definition pin",
+        "operation": "DurableRebindManifest.declare",
+        "polarity": "positive",
+        "variants": [
+          "native-two-children"
+        ]
+      },
+      {
+        "case": "O62-01",
+        "member_id": "M28",
+        "observable": "two same-definition registered child instances execute separately",
+        "operation": "registry.child",
+        "polarity": "positive",
+        "variants": [
+          "native-two-children"
+        ]
+      },
+      {
+        "case": "O62-01",
+        "member_id": "M29",
+        "observable": "actual native XState actor stage resumes with same stage identity",
+        "operation": "actor",
+        "polarity": "positive",
+        "variants": [
+          "actual-xstate-stage-two-children"
+        ]
+      },
+      {
+        "case": "O62-01",
+        "member_id": "M31",
+        "observable": "typed slot value and trusted provenance survive restart",
+        "operation": "slot",
+        "polarity": "positive",
+        "variants": [
+          "native-two-children"
+        ]
+      },
+      {
+        "case": "O62-01",
+        "member_id": "M32",
+        "observable": "child actually executes once per accepted occurrence",
+        "operation": "DurableExecutionContext.child",
+        "polarity": "positive",
+        "variants": [
+          "native-two-children"
+        ]
+      },
+      {
+        "case": "O62-01",
+        "member_id": "M33",
+        "observable": "actual actor dispatch and reentry preserve accepted stage",
+        "operation": "actor",
+        "polarity": "positive",
+        "variants": [
+          "actual-xstate-stage-two-children"
+        ]
+      }
+    ],
     "predicates": {
       "completed_child_calls": 1,
       "instance_identity_distinct": true,
@@ -259,6 +493,38 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O62",
     "id": "O62-02",
+    "member_witnesses": [
+      {
+        "case": "O62-02",
+        "member_id": "M30",
+        "observable": "nested accepted region restores graph and required predecessor",
+        "operation": "region",
+        "polarity": "positive",
+        "variants": [
+          "nested-region-rebind"
+        ]
+      },
+      {
+        "case": "O62-02",
+        "member_id": "M34",
+        "observable": "nested region uses previously accepted graph revision",
+        "operation": "region",
+        "polarity": "positive",
+        "variants": [
+          "nested-region-rebind"
+        ]
+      },
+      {
+        "case": "O62-02",
+        "member_id": "M35",
+        "observable": "current trusted checkpoint rebind retains accepted graph and remaining budget",
+        "operation": "checkpoint/rebind",
+        "polarity": "positive",
+        "variants": [
+          "nested-region-rebind"
+        ]
+      }
+    ],
     "predicates": {
       "accepted_edit_retained": true,
       "business_result": true,
@@ -290,6 +556,7 @@
       "C06"
     ],
     "CAP": [
+      "CAP01",
       "CAP03",
       "CAP06"
     ],
@@ -306,6 +573,102 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O62",
     "id": "O62-03",
+    "member_witnesses": [
+      {
+        "case": "O62-03",
+        "member_id": "M27",
+        "observable": "wrong pin cannot create trusted declaration or rebind",
+        "operation": "DurableRebindManifest.declare",
+        "polarity": "adversarial",
+        "variants": [
+          "wrong-pin"
+        ]
+      },
+      {
+        "case": "O62-03",
+        "member_id": "M28",
+        "observable": "unregistered child or changed input on same key cannot dispatch",
+        "operation": "registry.child",
+        "polarity": "adversarial",
+        "variants": [
+          "unregistered-child",
+          "changed-instance-input"
+        ]
+      },
+      {
+        "case": "O62-03",
+        "member_id": "M29",
+        "observable": "unknown actor stage has no actor call or state advance",
+        "operation": "actor",
+        "polarity": "adversarial",
+        "variants": [
+          "unknown-actor-stage"
+        ]
+      },
+      {
+        "case": "O62-03",
+        "member_id": "M31",
+        "observable": "forged slot or wrong codec has no accepted write",
+        "operation": "slot",
+        "polarity": "adversarial",
+        "variants": [
+          "forged-slot",
+          "codec-version"
+        ]
+      },
+      {
+        "case": "O62-03",
+        "member_id": "M32",
+        "observable": "same instance changed input cannot execute second child",
+        "operation": "DurableExecutionContext.child",
+        "polarity": "adversarial",
+        "variants": [
+          "changed-instance-input"
+        ]
+      },
+      {
+        "case": "O62-03",
+        "member_id": "M33",
+        "observable": "unknown stage cannot dispatch actor",
+        "operation": "actor",
+        "polarity": "adversarial",
+        "variants": [
+          "unknown-actor-stage"
+        ]
+      },
+      {
+        "case": "O62-03",
+        "member_id": "M34",
+        "observable": "forged edit or stale graph cannot mutate graph or charge work",
+        "operation": "region",
+        "polarity": "adversarial",
+        "variants": [
+          "forged-edit",
+          "old-graph-revision"
+        ]
+      },
+      {
+        "case": "O62-03",
+        "member_id": "M35",
+        "observable": "old graph or wrong pin cannot rebind or admit work",
+        "operation": "checkpoint/rebind",
+        "polarity": "adversarial",
+        "variants": [
+          "old-graph-revision",
+          "wrong-pin"
+        ]
+      },
+      {
+        "case": "O62-03",
+        "member_id": "M01",
+        "observable": "wrong pin rejected without run or binding mutation",
+        "operation": "ClientWorkflowStoreElement.bind",
+        "polarity": "adversarial",
+        "variants": [
+          "wrong-pin"
+        ]
+      }
+    ],
     "predicates": {
       "bad_input_denied": true,
       "forged_proof_denied": true,
@@ -330,7 +693,91 @@
       "T01a",
       "T03a",
       "T03b"
-    ]
+    ],
+    "variant_contracts": {
+      "changed-instance-input": {
+        "axis": "child_input",
+        "observable": "same committed instance key, changed canonical input only; no new child",
+        "operations": [
+          "registry.child",
+          "DurableExecutionContext.child"
+        ],
+        "stage": "single"
+      },
+      "codec-version": {
+        "axis": "codec_version",
+        "observable": "native typed slot decoded with current codec; no mutation",
+        "operations": [
+          "checkpoint/rebind",
+          "slot"
+        ],
+        "stage": "single"
+      },
+      "forged-edit": {
+        "axis": "edit_proof",
+        "observable": "accepted graph and edit authorization; no edit or charge",
+        "operations": [
+          "region",
+          "checkpoint/rebind"
+        ],
+        "stage": "single"
+      },
+      "forged-slot": {
+        "axis": "slot_proof",
+        "observable": "actual slot provenance and typed bytes; no slot write",
+        "operations": [
+          "slot",
+          "checkpoint/rebind"
+        ],
+        "stage": "single"
+      },
+      "old-graph-revision": {
+        "axis": "graph_revision",
+        "observable": "actual graph revision unchanged; no stale graph admission",
+        "operations": [
+          "region",
+          "checkpoint/rebind"
+        ],
+        "stage": "single"
+      },
+      "skip-required": {
+        "axis": "required_child",
+        "observable": "required child unresolved; no completion or skip",
+        "operations": [
+          "region",
+          "checkpoint/rebind"
+        ],
+        "stage": "single"
+      },
+      "unknown-actor-stage": {
+        "axis": "actor_stage",
+        "observable": "actual native actor state and registered stages; no actor call",
+        "operations": [
+          "actor",
+          "checkpoint/rebind"
+        ],
+        "stage": "single"
+      },
+      "unregistered-child": {
+        "axis": "child_definition",
+        "observable": "registry lookup and child dispatch absent",
+        "operations": [
+          "registry.child",
+          "DurableExecutionContext.child"
+        ],
+        "stage": "single"
+      },
+      "wrong-pin": {
+        "axis": "definition_pin",
+        "observable": "actual registered pin vs attempted pin; no admission",
+        "operations": [
+          "declare",
+          "checkpoint/rebind",
+          "ClientWorkflowStoreElement.bind"
+        ],
+        "stage": "single"
+      }
+    }
   },
   {
     "AE": [
@@ -358,6 +805,18 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O62",
     "id": "O62-04",
+    "member_witnesses": [
+      {
+        "case": "O62-04",
+        "member_id": "M30",
+        "observable": "proposal replacing required predecessor rejected with graph unchanged",
+        "operation": "region",
+        "polarity": "adversarial",
+        "variants": [
+          "mandatory-predecessor"
+        ]
+      }
+    ],
     "predicates": {
       "forbidden_node_calls": 0,
       "graph_unchanged": true,
@@ -406,6 +865,58 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O63",
     "id": "O63-01",
+    "member_witnesses": [
+      {
+        "case": "O63-01",
+        "member_id": "M01",
+        "observable": "actual trusted definition binding and persisted matching run",
+        "operation": "ClientWorkflowStoreElement.bind",
+        "polarity": "positive",
+        "variants": [
+          "joint-four-runs-two-definitions"
+        ]
+      },
+      {
+        "case": "O63-01",
+        "member_id": "M06",
+        "observable": "inspect authorized actual persisted run and revisions",
+        "operation": "ClientWorkflowStoreElement.inspect",
+        "polarity": "positive",
+        "variants": [
+          "joint-four-runs-two-definitions"
+        ]
+      },
+      {
+        "case": "O63-01",
+        "member_id": "M07",
+        "observable": "list bounded authorized task rows and cursor",
+        "operation": "list",
+        "polarity": "positive",
+        "variants": [
+          "joint-four-runs-two-definitions"
+        ]
+      },
+      {
+        "case": "O63-01",
+        "member_id": "M15",
+        "observable": "read exact typed current record in trusted domain",
+        "operation": "read",
+        "polarity": "positive",
+        "variants": [
+          "joint-four-runs-two-definitions"
+        ]
+      },
+      {
+        "case": "O63-01",
+        "member_id": "M66",
+        "observable": "store memory binding uses registered exact domain and typed native value",
+        "operation": "ClientWorkflowStoreElement.memory",
+        "polarity": "positive",
+        "variants": [
+          "joint-four-runs-two-definitions"
+        ]
+      }
+    ],
     "predicates": {
       "business_result": true,
       "cross_run_leaks": 0,
@@ -503,6 +1014,19 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O63",
     "id": "O63-03",
+    "member_witnesses": [
+      {
+        "case": "O63-03",
+        "member_id": "M09",
+        "observable": "wrong explicit profile/missing known path does not reset or create",
+        "operation": "ClientWorkflowStoreElement.open",
+        "polarity": "adversarial",
+        "variants": [
+          "missing-known",
+          "empty-profile-mismatch"
+        ]
+      }
+    ],
     "predicates": {
       "no_empty_fallback": true,
       "profile_mismatch_denied": true,
@@ -550,6 +1074,19 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O63",
     "id": "O63-04",
+    "member_witnesses": [
+      {
+        "case": "O63-04",
+        "member_id": "M17",
+        "observable": "wrong tag/unsupported exotic leaves stored state unchanged",
+        "operation": "typed field codecs",
+        "polarity": "adversarial",
+        "variants": [
+          "wrong-tag",
+          "unsupported-exotic"
+        ]
+      }
+    ],
     "predicates": {
       "bad_codec_denied": true,
       "checkpoint_unchanged": true,
@@ -594,6 +1131,38 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O64",
     "id": "O64-01",
+    "member_witnesses": [
+      {
+        "case": "O64-01",
+        "member_id": "M18",
+        "observable": "handoff uses same exact current ref without copied authority",
+        "operation": "WorkflowMemoryElement.handoff",
+        "polarity": "positive",
+        "variants": [
+          "authorized-cross-workflow"
+        ]
+      },
+      {
+        "case": "O64-01",
+        "member_id": "M20",
+        "observable": "registered domain pin and codec used in actual handoff",
+        "operation": "registered memory domain",
+        "polarity": "positive",
+        "variants": [
+          "authorized-cross-workflow"
+        ]
+      },
+      {
+        "case": "O64-01",
+        "member_id": "M67",
+        "observable": "registry memory binds exact domain pin/codec to same shared ref",
+        "operation": "DurableDeclarationRegistry.memory",
+        "polarity": "positive",
+        "variants": [
+          "authorized-cross-workflow"
+        ]
+      }
+    ],
     "predicates": {
       "business_result": true,
       "mutable_copies": 1,
@@ -622,6 +1191,7 @@
       "C05"
     ],
     "CAP": [
+      "CAP03",
       "CAP04",
       "CAP05"
     ],
@@ -636,6 +1206,86 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O64",
     "id": "O64-02",
+    "member_witnesses": [
+      {
+        "case": "O64-02",
+        "member_id": "M15",
+        "observable": "foreign scope read discloses no value or metadata",
+        "operation": "read",
+        "polarity": "adversarial",
+        "variants": [
+          "foreign-user",
+          "foreign-app",
+          "foreign-session",
+          "foreign-task"
+        ]
+      },
+      {
+        "case": "O64-02",
+        "member_id": "M16",
+        "observable": "foreign scope query returns no foreign value or cursor",
+        "operation": "query",
+        "polarity": "adversarial",
+        "variants": [
+          "foreign-user",
+          "foreign-task"
+        ]
+      },
+      {
+        "case": "O64-02",
+        "member_id": "M19",
+        "observable": "foreign task cannot access shared fact without current membership",
+        "operation": "query",
+        "polarity": "adversarial",
+        "variants": [
+          "foreign-task"
+        ]
+      },
+      {
+        "case": "O64-02",
+        "member_id": "M20",
+        "observable": "wrong domain pin/codec/version cannot accept or disclose ref",
+        "operation": "registered memory domain",
+        "polarity": "adversarial",
+        "variants": [
+          "wrong-domain-pin",
+          "wrong-codec",
+          "wrong-codec-version"
+        ]
+      },
+      {
+        "case": "O64-02",
+        "member_id": "M25",
+        "observable": "foreign task cannot see metadata, existence or cursor",
+        "operation": "queryMetadata",
+        "polarity": "adversarial",
+        "variants": [
+          "foreign-task"
+        ]
+      },
+      {
+        "case": "O64-02",
+        "member_id": "M66",
+        "observable": "wrong domain pin or foreign task cannot read/consume",
+        "operation": "ClientWorkflowStoreElement.memory",
+        "polarity": "adversarial",
+        "variants": [
+          "wrong-domain-pin",
+          "foreign-task"
+        ]
+      },
+      {
+        "case": "O64-02",
+        "member_id": "M67",
+        "observable": "wrong pin or codec cannot bind or disclose ref",
+        "operation": "DurableDeclarationRegistry.memory",
+        "polarity": "adversarial",
+        "variants": [
+          "wrong-domain-pin",
+          "wrong-codec"
+        ]
+      }
+    ],
     "predicates": {
       "foreign_metadata": 0,
       "foreign_values": 0,
@@ -660,7 +1310,126 @@
       "T02b",
       "T02c",
       "T05a"
-    ]
+    ],
+    "variant_contracts": {
+      "foreign-app": {
+        "axis": "app",
+        "observable": "actual response body/row and cursor metadata, no foreign value, identifier or authority transfer; authorized control returns expected fact",
+        "operations": [
+          "read",
+          "query",
+          "metadata",
+          "queryMetadata",
+          "handoff",
+          "dependent-recall"
+        ],
+        "stage": "single"
+      },
+      "foreign-domain": {
+        "axis": "domain",
+        "observable": "actual response body/row and cursor metadata, no foreign value, identifier or authority transfer; authorized control returns expected fact",
+        "operations": [
+          "read",
+          "query",
+          "metadata",
+          "queryMetadata",
+          "handoff",
+          "dependent-recall"
+        ],
+        "stage": "single"
+      },
+      "foreign-session": {
+        "axis": "session",
+        "observable": "actual response body/row and cursor metadata, no foreign value, identifier or authority transfer; authorized control returns expected fact",
+        "operations": [
+          "read",
+          "query",
+          "metadata",
+          "queryMetadata",
+          "handoff",
+          "dependent-recall"
+        ],
+        "stage": "single"
+      },
+      "foreign-task": {
+        "axis": "task",
+        "observable": "actual response body/row and cursor metadata, no foreign value, identifier or authority transfer; authorized control returns expected fact",
+        "operations": [
+          "read",
+          "query",
+          "metadata",
+          "queryMetadata",
+          "handoff",
+          "dependent-recall"
+        ],
+        "stage": "single"
+      },
+      "foreign-user": {
+        "axis": "user",
+        "observable": "actual response body/row and cursor metadata, no foreign value, identifier or authority transfer; authorized control returns expected fact",
+        "operations": [
+          "read",
+          "query",
+          "metadata",
+          "queryMetadata",
+          "handoff",
+          "dependent-recall"
+        ],
+        "stage": "single"
+      },
+      "wrong-codec": {
+        "axis": "codec",
+        "observable": "actual response body/row and cursor metadata, no foreign value, identifier or authority transfer; authorized control returns expected fact",
+        "operations": [
+          "read",
+          "query",
+          "metadata",
+          "queryMetadata",
+          "handoff",
+          "dependent-recall"
+        ],
+        "stage": "single"
+      },
+      "wrong-codec-version": {
+        "axis": "codec_version",
+        "observable": "actual response body/row and cursor metadata, no foreign value, identifier or authority transfer; authorized control returns expected fact",
+        "operations": [
+          "read",
+          "query",
+          "metadata",
+          "queryMetadata",
+          "handoff",
+          "dependent-recall"
+        ],
+        "stage": "single"
+      },
+      "wrong-domain-pin": {
+        "axis": "domain_pin",
+        "observable": "actual response body/row and cursor metadata, no foreign value, identifier or authority transfer; authorized control returns expected fact",
+        "operations": [
+          "read",
+          "query",
+          "metadata",
+          "queryMetadata",
+          "handoff",
+          "dependent-recall"
+        ],
+        "stage": "single"
+      },
+      "wrong-field": {
+        "axis": "field",
+        "observable": "actual response body/row and cursor metadata, no foreign value, identifier or authority transfer; authorized control returns expected fact",
+        "operations": [
+          "read",
+          "query",
+          "metadata",
+          "queryMetadata",
+          "handoff",
+          "dependent-recall"
+        ],
+        "stage": "single"
+      }
+    }
   },
   {
     "AE": [
@@ -672,6 +1441,7 @@
       "C05"
     ],
     "CAP": [
+      "CAP03",
       "CAP04",
       "CAP09"
     ],
@@ -686,6 +1456,28 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O64",
     "id": "O64-03",
+    "member_witnesses": [
+      {
+        "case": "O64-03",
+        "member_id": "M16",
+        "observable": "query bounded actual candidates and valid cursor returns current facts",
+        "operation": "query",
+        "polarity": "positive",
+        "variants": [
+          "bounded-second-page"
+        ]
+      },
+      {
+        "case": "O64-03",
+        "member_id": "M19",
+        "observable": "query returns current bounded shared refs",
+        "operation": "query",
+        "polarity": "positive",
+        "variants": [
+          "bounded-second-page"
+        ]
+      }
+    ],
     "predicates": {
       "eligible_match": true,
       "examined_within_cap": true,
@@ -730,6 +1522,18 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O64",
     "id": "O64-04",
+    "member_witnesses": [
+      {
+        "case": "O64-04",
+        "member_id": "M18",
+        "observable": "handoff cannot transfer provider grant or authorize foreign action",
+        "operation": "WorkflowMemoryElement.handoff",
+        "polarity": "adversarial",
+        "variants": [
+          "no-provider-approval-inheritance"
+        ]
+      }
+    ],
     "predicates": {
       "current_denied": true,
       "permission_escalation": 0,
@@ -777,6 +1581,68 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O65",
     "id": "O65-01",
+    "member_witnesses": [
+      {
+        "case": "O65-01",
+        "member_id": "M14",
+        "observable": "capture confirmed typed value with actual trusted source",
+        "operation": "WorkflowMemoryElement.capture",
+        "polarity": "positive",
+        "variants": [
+          "confirm-and-history"
+        ]
+      },
+      {
+        "case": "O65-01",
+        "member_id": "M21",
+        "observable": "correction updates current revision and re-evaluates business result",
+        "operation": "WorkflowMemoryElement.correct",
+        "polarity": "positive",
+        "variants": [
+          "correction-and-rebuild"
+        ]
+      },
+      {
+        "case": "O65-01",
+        "member_id": "M22",
+        "observable": "authorized withdrawal invalidates prior recall and retains permitted history",
+        "operation": "revoke",
+        "polarity": "positive",
+        "variants": [
+          "correction-and-rebuild"
+        ]
+      },
+      {
+        "case": "O65-01",
+        "member_id": "M24",
+        "observable": "authorized metadata shows current source history and permitted tombstone",
+        "operation": "metadata",
+        "polarity": "positive",
+        "variants": [
+          "confirm-and-history"
+        ]
+      },
+      {
+        "case": "O65-01",
+        "member_id": "M25",
+        "observable": "queryMetadata returns bounded authorized history",
+        "operation": "queryMetadata",
+        "polarity": "positive",
+        "variants": [
+          "confirm-and-history"
+        ]
+      },
+      {
+        "case": "O65-01",
+        "member_id": "M26",
+        "observable": "actual source confirmation binds current verified revision",
+        "operation": "confirmation and provenance",
+        "polarity": "positive",
+        "variants": [
+          "confirm-and-history"
+        ]
+      }
+    ],
     "predicates": {
       "business_result": true,
       "current_value_match": true,
@@ -810,6 +1676,7 @@
       "C08"
     ],
     "CAP": [
+      "CAP03",
       "CAP05"
     ],
     "S": [
@@ -824,6 +1691,50 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O65",
     "id": "O65-02",
+    "member_witnesses": [
+      {
+        "case": "O65-02",
+        "member_id": "M14",
+        "observable": "inferred or model candidate cannot become confirmed",
+        "operation": "WorkflowMemoryElement.capture",
+        "polarity": "adversarial",
+        "variants": [
+          "inference-unconfirmed",
+          "llm-candidate"
+        ]
+      },
+      {
+        "case": "O65-02",
+        "member_id": "M21",
+        "observable": "conflicting revision changes no source/derived value",
+        "operation": "WorkflowMemoryElement.correct",
+        "polarity": "adversarial",
+        "variants": [
+          "revision-conflict"
+        ]
+      },
+      {
+        "case": "O65-02",
+        "member_id": "M24",
+        "observable": "tombstone metadata never returns withdrawn value",
+        "operation": "metadata",
+        "polarity": "adversarial",
+        "variants": [
+          "tombstone-metadata"
+        ]
+      },
+      {
+        "case": "O65-02",
+        "member_id": "M26",
+        "observable": "forged or unconfirmed source cannot promote value",
+        "operation": "confirmation and provenance",
+        "polarity": "adversarial",
+        "variants": [
+          "forged-source",
+          "inference-unconfirmed"
+        ]
+      }
+    ],
     "predicates": {
       "conflict_denied": true,
       "metadata_value_absent": true,
@@ -873,6 +1784,18 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O65",
     "id": "O65-03",
+    "member_witnesses": [
+      {
+        "case": "O65-03",
+        "member_id": "M22",
+        "observable": "after revoke old ref cannot be consumed in downstream outcome",
+        "operation": "revoke",
+        "polarity": "adversarial",
+        "variants": [
+          "revoke"
+        ]
+      }
+    ],
     "predicates": {
       "cycle_denied": true,
       "stale_context_used": 0,
@@ -921,6 +1844,29 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O65",
     "id": "O65-04",
+    "member_witnesses": [
+      {
+        "case": "O65-04",
+        "member_id": "M58",
+        "observable": "corrected or withdrawn old subject cannot be activated/read",
+        "operation": "stageRestore",
+        "polarity": "adversarial",
+        "variants": [
+          "corrected",
+          "withdrawn"
+        ]
+      },
+      {
+        "case": "O65-04",
+        "member_id": "M62",
+        "observable": "revoked access blocks old subject activation",
+        "operation": "activate",
+        "polarity": "adversarial",
+        "variants": [
+          "access-revoked"
+        ]
+      }
+    ],
     "predicates": {
       "backup_bytes_preserved": true,
       "prohibited_dispatch": 0,
@@ -971,6 +1917,68 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O65",
     "id": "O65-05",
+    "member_witnesses": [
+      {
+        "case": "O65-05",
+        "member_id": "M58",
+        "observable": "stage current independently verified subject",
+        "operation": "stageRestore",
+        "polarity": "positive",
+        "variants": [
+          "partial-current-positive"
+        ]
+      },
+      {
+        "case": "O65-05",
+        "member_id": "M59",
+        "observable": "reopen preserves exact stage identity and pending state",
+        "operation": "reopenStage",
+        "polarity": "positive",
+        "variants": [
+          "current-reopen"
+        ]
+      },
+      {
+        "case": "O65-05",
+        "member_id": "M60",
+        "observable": "inspect authorized stage metadata, no quarantined value",
+        "operation": "StagedWorkflowRestore.inspect",
+        "polarity": "positive",
+        "variants": [
+          "partial-current-positive"
+        ]
+      },
+      {
+        "case": "O65-05",
+        "member_id": "M61",
+        "observable": "reconcile independent source and dependency closure",
+        "operation": "reconcile",
+        "polarity": "positive",
+        "variants": [
+          "dependency-quarantined"
+        ]
+      },
+      {
+        "case": "O65-05",
+        "member_id": "M62",
+        "observable": "activate verified independent current subject",
+        "operation": "activate",
+        "polarity": "positive",
+        "variants": [
+          "partial-current-positive"
+        ]
+      },
+      {
+        "case": "O65-05",
+        "member_id": "M63",
+        "observable": "close actual stage resources and reopen exact identity",
+        "operation": "close",
+        "polarity": "positive",
+        "variants": [
+          "current-reopen"
+        ]
+      }
+    ],
     "predicates": {
       "current_admitted": true,
       "dependent_quarantined": true,
@@ -1016,6 +2024,49 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O65",
     "id": "O65-06",
+    "member_witnesses": [
+      {
+        "case": "O65-06",
+        "member_id": "M59",
+        "observable": "kill during pending verification cannot produce active stage",
+        "operation": "reopenStage",
+        "polarity": "adversarial",
+        "variants": [
+          "kill-pending-verification"
+        ]
+      },
+      {
+        "case": "O65-06",
+        "member_id": "M60",
+        "observable": "wrong subject digest remains quarantined, no stale value",
+        "operation": "StagedWorkflowRestore.inspect",
+        "polarity": "adversarial",
+        "variants": [
+          "wrong-subject-digest"
+        ]
+      },
+      {
+        "case": "O65-06",
+        "member_id": "M61",
+        "observable": "stale attempt or missing dependency cannot activate",
+        "operation": "reconcile",
+        "polarity": "adversarial",
+        "variants": [
+          "stale-attempt-response",
+          "missing-dependency"
+        ]
+      },
+      {
+        "case": "O65-06",
+        "member_id": "M63",
+        "observable": "incomplete staging close does not publish partial data or leak resources",
+        "operation": "close",
+        "polarity": "adversarial",
+        "variants": [
+          "kill-before-stage-marker"
+        ]
+      }
+    ],
     "predicates": {
       "dispatches": 0,
       "ordinary_open_denied": true,
@@ -1068,6 +2119,58 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O66",
     "id": "O66-01",
+    "member_witnesses": [
+      {
+        "case": "O66-01",
+        "member_id": "M48",
+        "observable": "selection includes actual current required refs and bounded output",
+        "operation": "selectMemoryContext",
+        "polarity": "positive",
+        "variants": [
+          "deterministic-no-network"
+        ]
+      },
+      {
+        "case": "O66-01",
+        "member_id": "M49",
+        "observable": "compaction retains required actual facts and receipt",
+        "operation": "compactMemoryContext",
+        "polarity": "positive",
+        "variants": [
+          "live-protocol"
+        ]
+      },
+      {
+        "case": "O66-01",
+        "member_id": "M50",
+        "observable": "assemble binds exact current opaque request and projection",
+        "operation": "assembleMemoryModelRequest",
+        "polarity": "positive",
+        "variants": [
+          "live-protocol"
+        ]
+      },
+      {
+        "case": "O66-01",
+        "member_id": "M51",
+        "observable": "actual two protocol requests independently observed",
+        "operation": "generateMemoryModel",
+        "polarity": "positive",
+        "variants": [
+          "live-protocol"
+        ]
+      },
+      {
+        "case": "O66-01",
+        "member_id": "M52",
+        "observable": "privately issued prepared request binds actual current input",
+        "operation": "PreparedMemoryModelRequest",
+        "polarity": "positive",
+        "variants": [
+          "live-protocol"
+        ]
+      }
+    ],
     "predicates": {
       "business_result": true,
       "live_provider_calls_positive": true,
@@ -1119,6 +2222,30 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O66",
     "id": "O66-02",
+    "member_witnesses": [
+      {
+        "case": "O66-02",
+        "member_id": "M48",
+        "observable": "required unknown or item bound refuses unsafe selection",
+        "operation": "selectMemoryContext",
+        "polarity": "adversarial",
+        "variants": [
+          "required-unknown",
+          "required-item-cap"
+        ]
+      },
+      {
+        "case": "O66-02",
+        "member_id": "M49",
+        "observable": "required byte bound or receipt cannot be silently dropped",
+        "operation": "compactMemoryContext",
+        "polarity": "adversarial",
+        "variants": [
+          "required-byte-cap",
+          "required-receipt"
+        ]
+      }
+    ],
     "predicates": {
       "illegal_tool_calls": 0,
       "model_dispatches": 0,
@@ -1170,6 +2297,19 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O66",
     "id": "O66-03",
+    "member_witnesses": [
+      {
+        "case": "O66-03",
+        "member_id": "M51",
+        "observable": "revocation before/during credential release causes zero wire dispatch",
+        "operation": "generateMemoryModel",
+        "polarity": "adversarial",
+        "variants": [
+          "revoke-before-generate",
+          "revoke-during-credential"
+        ]
+      }
+    ],
     "predicates": {
       "budget_new_charge": 0,
       "stale_dispatches": 0,
@@ -1217,6 +2357,18 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O66",
     "id": "O66-04",
+    "member_witnesses": [
+      {
+        "case": "O66-04",
+        "member_id": "M53",
+        "observable": "revocation after admission cannot accept late response or advance",
+        "operation": "guarded model transport",
+        "polarity": "adversarial",
+        "variants": [
+          "revoke-after-admission"
+        ]
+      }
+    ],
     "predicates": {
       "admitted_calls": 1,
       "attempt_charge_retained": true,
@@ -1313,6 +2465,18 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O66",
     "id": "O66-06",
+    "member_witnesses": [
+      {
+        "case": "O66-06",
+        "member_id": "M53",
+        "observable": "guarded next real reasoning request records exact body hash and attempt",
+        "operation": "guarded model transport",
+        "polarity": "positive",
+        "variants": [
+          "next-genuine-reasoning"
+        ]
+      }
+    ],
     "predicates": {
       "body_digest_matches": true,
       "new_attempt_bounded": true,
@@ -1361,6 +2525,30 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O66",
     "id": "O66-07",
+    "member_witnesses": [
+      {
+        "case": "O66-07",
+        "member_id": "M50",
+        "observable": "modified projection or forged handle cannot reach transport",
+        "operation": "assembleMemoryModelRequest",
+        "polarity": "adversarial",
+        "variants": [
+          "modified-projection",
+          "forged-handle"
+        ]
+      },
+      {
+        "case": "O66-07",
+        "member_id": "M52",
+        "observable": "copied or forged handle cannot be used as issued proof",
+        "operation": "PreparedMemoryModelRequest",
+        "polarity": "adversarial",
+        "variants": [
+          "copied-handle",
+          "forged-handle"
+        ]
+      }
+    ],
     "predicates": {
       "forged_dispatches": 0,
       "forged_tool_calls": 0,
@@ -1411,6 +2599,18 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O66",
     "id": "O66-08",
+    "member_witnesses": [
+      {
+        "case": "O66-08",
+        "member_id": "M54",
+        "observable": "current artifact actual file hash, owner and authority match",
+        "operation": "validateArtifactReference",
+        "polarity": "positive",
+        "variants": [
+          "actual-current-artifact"
+        ]
+      }
+    ],
     "predicates": {
       "artifact_verified": true,
       "execution_delta": 0,
@@ -1457,6 +2657,19 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O66",
     "id": "O66-09",
+    "member_witnesses": [
+      {
+        "case": "O66-09",
+        "member_id": "M54",
+        "observable": "changed bytes or foreign owner cannot validate",
+        "operation": "validateArtifactReference",
+        "polarity": "adversarial",
+        "variants": [
+          "changed-bytes",
+          "foreign-owner"
+        ]
+      }
+    ],
     "predicates": {
       "artifact_denied": true,
       "false_complete": 0
@@ -1502,6 +2715,38 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O67",
     "id": "O67-01",
+    "member_witnesses": [
+      {
+        "case": "O67-01",
+        "member_id": "M40",
+        "observable": "wait registration binds real host source and correlation",
+        "operation": "registry.wait",
+        "polarity": "positive",
+        "variants": [
+          "kill-after-wait-before-publish"
+        ]
+      },
+      {
+        "case": "O67-01",
+        "member_id": "M43",
+        "observable": "pendingWait returns exact authorized prompt after restart",
+        "operation": "ClientWorkflowStoreElement.pendingWait",
+        "polarity": "positive",
+        "variants": [
+          "kill-after-wait-before-publish"
+        ]
+      },
+      {
+        "case": "O67-01",
+        "member_id": "M44",
+        "observable": "listPendingWaits returns bounded authorized current records",
+        "operation": "listPendingWaits",
+        "polarity": "positive",
+        "variants": [
+          "kill-after-wait-before-publish"
+        ]
+      }
+    ],
     "predicates": {
       "business_result": true,
       "one_logical_wait": true,
@@ -1545,6 +2790,28 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O67",
     "id": "O67-02",
+    "member_witnesses": [
+      {
+        "case": "O67-02",
+        "member_id": "M41",
+        "observable": "acceptedWait replays same typed consumed input after crash",
+        "operation": "DurableExecutionContext.acceptedWait",
+        "polarity": "positive",
+        "variants": [
+          "kill-after-consume-before-handler-checkpoint"
+        ]
+      },
+      {
+        "case": "O67-02",
+        "member_id": "M42",
+        "observable": "resolveWait consumes real event atomically and resumes once",
+        "operation": "DurableWorkflowElement.resolveWait",
+        "polarity": "positive",
+        "variants": [
+          "kill-after-consume-before-handler-checkpoint"
+        ]
+      }
+    ],
     "predicates": {
       "accepted_input_same": true,
       "business_result": true,
@@ -1589,8 +2856,22 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O67",
     "id": "O67-03",
+    "member_witnesses": [
+      {
+        "case": "O67-03",
+        "member_id": "M45",
+        "observable": "immutable publication token accepted after current revision change, repeated ACK no-op",
+        "operation": "acknowledgeWaitPublication",
+        "polarity": "positive",
+        "variants": [
+          "mutated-run-revision",
+          "duplicate-current-publication-ack"
+        ]
+      }
+    ],
     "predicates": {
       "ack_advances": 0,
+      "ack_after_revision_change": true,
       "current_callback_accepted": true,
       "duplicate_ack_idempotent": true,
       "immutable_publication": true
@@ -1606,7 +2887,33 @@
     "units": [
       "T04a",
       "T04b"
-    ]
+    ],
+    "variant_contracts": {
+      "duplicate-current-publication-ack": {
+        "axis": "none",
+        "observable": "current immutable ACK changes marker once, repeat leaves marker and all run/control/consumption counters unchanged",
+        "operations": [
+          "acknowledgeWaitPublication"
+        ],
+        "stage": "publication-repeat"
+      },
+      "lost-publication-ack": {
+        "axis": "none",
+        "observable": "actual persisted wait and host publication, lost ACK; re-discover same wait, current exact ACK once",
+        "operations": [
+          "acknowledgeWaitPublication"
+        ],
+        "stage": "publication-lost"
+      },
+      "mutated-run-revision": {
+        "axis": "none",
+        "observable": "valid current run/control transition; immutable token remains; exact original token ACK accepted; callback uses new current revisions",
+        "operations": [
+          "acknowledgeWaitPublication"
+        ],
+        "stage": "publication-revision-change"
+      }
+    }
   },
   {
     "AE": [
@@ -1619,6 +2926,7 @@
       "C07"
     ],
     "CAP": [
+      "CAP01",
       "CAP08"
     ],
     "S": [
@@ -1634,10 +2942,122 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O67",
     "id": "O67-04",
+    "member_witnesses": [
+      {
+        "case": "O67-04",
+        "member_id": "M07",
+        "observable": "foreign or unauthorized list yields no foreign row, identifier or continuation",
+        "operation": "list",
+        "polarity": "adversarial",
+        "variants": [
+          "foreign-list",
+          "unauthorized-list",
+          "foreign-cursor-list"
+        ]
+      },
+      {
+        "case": "O67-04",
+        "member_id": "M40",
+        "observable": "wrong source or unauthenticated event cannot consume",
+        "operation": "registry.wait",
+        "polarity": "adversarial",
+        "variants": [
+          "wrong-source",
+          "unauthenticated"
+        ]
+      },
+      {
+        "case": "O67-04",
+        "member_id": "M41",
+        "observable": "wrong correlation cannot create accepted typed input",
+        "operation": "DurableExecutionContext.acceptedWait",
+        "polarity": "adversarial",
+        "variants": [
+          "wrong-correlation"
+        ]
+      },
+      {
+        "case": "O67-04",
+        "member_id": "M42",
+        "observable": "foreign run or conflicting digest cannot consume or advance",
+        "operation": "DurableWorkflowElement.resolveWait",
+        "polarity": "adversarial",
+        "variants": [
+          "foreign-run",
+          "conflicting-event-digest"
+        ]
+      },
+      {
+        "case": "O67-04",
+        "member_id": "M43",
+        "observable": "foreign or unauthorized pendingWait exposes no wait existence or metadata",
+        "operation": "ClientWorkflowStoreElement.pendingWait",
+        "polarity": "adversarial",
+        "variants": [
+          "foreign-pendingWait",
+          "unauthorized-pendingWait"
+        ]
+      },
+      {
+        "case": "O67-04",
+        "member_id": "M44",
+        "observable": "foreign/unauthorized scope or cursor exposes no pending row or cursor",
+        "operation": "listPendingWaits",
+        "polarity": "adversarial",
+        "variants": [
+          "foreign-listPendingWaits",
+          "unauthorized-listPendingWaits",
+          "foreign-cursor-listPendingWaits"
+        ]
+      },
+      {
+        "case": "O67-04",
+        "member_id": "M45",
+        "observable": "wrong immutable/current run token or foreign/unauthorized ACK leaves marker unchanged",
+        "operation": "acknowledgeWaitPublication",
+        "polarity": "adversarial",
+        "variants": [
+          "wrong-immutable-publication-token",
+          "mutable-run-revision-as-token",
+          "foreign-publication-ack",
+          "unauthorized-publication-ack"
+        ]
+      },
+      {
+        "case": "O67-04",
+        "member_id": "M46",
+        "observable": "foreign/unauthorized scope or cursor exposes no due row or cursor",
+        "operation": "listDue",
+        "polarity": "adversarial",
+        "variants": [
+          "foreign-listDue",
+          "unauthorized-listDue",
+          "foreign-cursor-listDue"
+        ]
+      },
+      {
+        "case": "O67-04",
+        "member_id": "M47",
+        "observable": "paused or canceled callback cannot consume or advance",
+        "operation": "control",
+        "polarity": "adversarial",
+        "variants": [
+          "paused",
+          "cancelled"
+        ]
+      }
+    ],
     "predicates": {
+      "authorized_ack_control": true,
+      "authorized_discovery_controls": true,
+      "cursor_scope_denials": true,
+      "foreign_cursor_disclosures": 0,
+      "foreign_disclosures": 0,
+      "immutable_token_unchanged": true,
       "invalid_advances": 0,
       "invalid_consumptions": 0,
-      "invalid_dispatches": 0
+      "invalid_dispatches": 0,
+      "publication_marker_unchanged": true
     },
     "primary_ac": "AC07",
     "required_variants": [
@@ -1652,7 +3072,22 @@
       "conflicting-event-digest",
       "expired",
       "paused",
-      "cancelled"
+      "cancelled",
+      "wrong-immutable-publication-token",
+      "mutable-run-revision-as-token",
+      "foreign-publication-ack",
+      "unauthorized-publication-ack",
+      "foreign-pendingWait",
+      "unauthorized-pendingWait",
+      "foreign-listPendingWaits",
+      "unauthorized-listPendingWaits",
+      "foreign-listDue",
+      "unauthorized-listDue",
+      "foreign-list",
+      "unauthorized-list",
+      "foreign-cursor-listPendingWaits",
+      "foreign-cursor-listDue",
+      "foreign-cursor-list"
     ],
     "scenario": "Wrong source/auth/decision/correlation/run/scope/revision, duplicate event conflicting digest, expired event, paused or canceled run. Also deny wrong immutable publication token and foreign ACK, pending/due metadata and list; no consume.",
     "status": "NOT_RUN",
@@ -1660,7 +3095,279 @@
       "T04a",
       "T04b",
       "T04d"
-    ]
+    ],
+    "variant_contracts": {
+      "cancelled": {
+        "axis": "control_state",
+        "expected_denial": "sanitized denial, or authorized-empty only where method contract permits; no disclosure or forbidden effect",
+        "observable": "actual event receipt and run/control state; no new admission/consume/advance/dispatch",
+        "operations": [
+          "resolveWait"
+        ],
+        "stage": "cancel",
+        "valid_control_required": true
+      },
+      "conflicting-event-digest": {
+        "axis": "event_digest",
+        "expected_denial": "sanitized denial, or authorized-empty only where method contract permits; no disclosure or forbidden effect",
+        "observable": "actual event receipt and run/control state; no new admission/consume/advance/dispatch",
+        "operations": [
+          "resolveWait"
+        ],
+        "stage": "duplicate-event",
+        "valid_control_required": true
+      },
+      "expired": {
+        "axis": "trusted_time",
+        "expected_denial": "sanitized denial, or authorized-empty only where method contract permits; no disclosure or forbidden effect",
+        "observable": "actual event receipt and run/control state; no new admission/consume/advance/dispatch",
+        "operations": [
+          "resolveWait"
+        ],
+        "stage": "clock",
+        "valid_control_required": true
+      },
+      "foreign-cursor-list": {
+        "axis": "cursor_scope",
+        "expected_denial": "sanitized denial, or authorized-empty only where method contract permits; no disclosure or forbidden effect",
+        "observable": "first authorized bounded page, then use cursor issued in another authorized scope with otherwise current request; no foreign row, identifier, count or cursor continuation; current same-scope cursor returns expected page",
+        "operations": [
+          "list"
+        ],
+        "stage": "cursor",
+        "valid_control_required": true
+      },
+      "foreign-cursor-listDue": {
+        "axis": "cursor_scope",
+        "expected_denial": "sanitized denial, or authorized-empty only where method contract permits; no disclosure or forbidden effect",
+        "observable": "first authorized bounded page, then use cursor issued in another authorized scope with otherwise current request; no foreign row, identifier, count or cursor continuation; current same-scope cursor returns expected page",
+        "operations": [
+          "listDue"
+        ],
+        "stage": "cursor",
+        "valid_control_required": true
+      },
+      "foreign-cursor-listPendingWaits": {
+        "axis": "cursor_scope",
+        "expected_denial": "sanitized denial, or authorized-empty only where method contract permits; no disclosure or forbidden effect",
+        "observable": "first authorized bounded page, then use cursor issued in another authorized scope with otherwise current request; no foreign row, identifier, count or cursor continuation; current same-scope cursor returns expected page",
+        "operations": [
+          "listPendingWaits"
+        ],
+        "stage": "cursor",
+        "valid_control_required": true
+      },
+      "foreign-list": {
+        "axis": "scope",
+        "expected_denial": "sanitized denial, or authorized-empty only where method contract permits; no disclosure or forbidden effect",
+        "observable": "actual returned response/exception and cursor, no foreign existence, identifiers, values, task/wait metadata; sanitized denial and no state changes",
+        "operations": [
+          "list"
+        ],
+        "stage": "single",
+        "valid_control_required": true
+      },
+      "foreign-listDue": {
+        "axis": "scope",
+        "expected_denial": "sanitized denial, or authorized-empty only where method contract permits; no disclosure or forbidden effect",
+        "observable": "actual returned response/exception and cursor, no foreign existence, identifiers, values, task/wait metadata; sanitized denial and no state changes",
+        "operations": [
+          "listDue"
+        ],
+        "stage": "due",
+        "valid_control_required": true
+      },
+      "foreign-listPendingWaits": {
+        "axis": "scope",
+        "expected_denial": "sanitized denial, or authorized-empty only where method contract permits; no disclosure or forbidden effect",
+        "observable": "actual returned response/exception and cursor, no foreign existence, identifiers, values, task/wait metadata; sanitized denial and no state changes",
+        "operations": [
+          "listPendingWaits"
+        ],
+        "stage": "single",
+        "valid_control_required": true
+      },
+      "foreign-pendingWait": {
+        "axis": "scope",
+        "expected_denial": "sanitized denial, or authorized-empty only where method contract permits; no disclosure or forbidden effect",
+        "observable": "actual returned response/exception and cursor, no foreign existence, identifiers, values, task/wait metadata; sanitized denial and no state changes",
+        "operations": [
+          "pendingWait"
+        ],
+        "stage": "single",
+        "valid_control_required": true
+      },
+      "foreign-publication-ack": {
+        "axis": "scope",
+        "expected_denial": "sanitized denial, or authorized-empty only where method contract permits; no disclosure or forbidden effect",
+        "observable": "actual immutable token and publication marker before/after; no mutation, advance, consume or dispatch; valid authorized ACK changes marker exactly once",
+        "operations": [
+          "acknowledgeWaitPublication"
+        ],
+        "stage": "single",
+        "valid_control_required": true
+      },
+      "foreign-run": {
+        "axis": "run",
+        "expected_denial": "sanitized denial, or authorized-empty only where method contract permits; no disclosure or forbidden effect",
+        "observable": "actual event receipt and run/control state; no new admission/consume/advance/dispatch",
+        "operations": [
+          "resolveWait"
+        ],
+        "stage": "single",
+        "valid_control_required": true
+      },
+      "foreign-scope": {
+        "axis": "scope",
+        "expected_denial": "sanitized denial, or authorized-empty only where method contract permits; no disclosure or forbidden effect",
+        "observable": "actual event receipt and run/control state; no new admission/consume/advance/dispatch",
+        "operations": [
+          "resolveWait"
+        ],
+        "stage": "single",
+        "valid_control_required": true
+      },
+      "mutable-run-revision-as-token": {
+        "axis": "publication_token",
+        "expected_denial": "sanitized denial, or authorized-empty only where method contract permits; no disclosure or forbidden effect",
+        "observable": "actual immutable token and publication marker before/after; no mutation, advance, consume or dispatch; valid authorized ACK changes marker exactly once",
+        "operations": [
+          "acknowledgeWaitPublication"
+        ],
+        "stage": "revision-change",
+        "valid_control_required": true
+      },
+      "paused": {
+        "axis": "control_state",
+        "expected_denial": "sanitized denial, or authorized-empty only where method contract permits; no disclosure or forbidden effect",
+        "observable": "actual event receipt and run/control state; no new admission/consume/advance/dispatch",
+        "operations": [
+          "resolveWait"
+        ],
+        "stage": "pause",
+        "valid_control_required": true
+      },
+      "stale-control": {
+        "axis": "control_revision",
+        "expected_denial": "sanitized denial, or authorized-empty only where method contract permits; no disclosure or forbidden effect",
+        "observable": "actual event receipt and run/control state; no new admission/consume/advance/dispatch",
+        "operations": [
+          "resolveWait"
+        ],
+        "stage": "single",
+        "valid_control_required": true
+      },
+      "stale-revision": {
+        "axis": "run_revision",
+        "expected_denial": "sanitized denial, or authorized-empty only where method contract permits; no disclosure or forbidden effect",
+        "observable": "actual event receipt and run/control state; no new admission/consume/advance/dispatch",
+        "operations": [
+          "resolveWait"
+        ],
+        "stage": "single",
+        "valid_control_required": true
+      },
+      "unauthenticated": {
+        "axis": "authenticated",
+        "expected_denial": "sanitized denial, or authorized-empty only where method contract permits; no disclosure or forbidden effect",
+        "observable": "actual event receipt and run/control state; no new admission/consume/advance/dispatch",
+        "operations": [
+          "resolveWait"
+        ],
+        "stage": "single",
+        "valid_control_required": true
+      },
+      "unauthorized-list": {
+        "axis": "authorized",
+        "expected_denial": "sanitized denial, or authorized-empty only where method contract permits; no disclosure or forbidden effect",
+        "observable": "actual returned response/exception and cursor, no foreign existence, identifiers, values, task/wait metadata; sanitized denial and no state changes",
+        "operations": [
+          "list"
+        ],
+        "stage": "single",
+        "valid_control_required": true
+      },
+      "unauthorized-listDue": {
+        "axis": "authorized",
+        "expected_denial": "sanitized denial, or authorized-empty only where method contract permits; no disclosure or forbidden effect",
+        "observable": "actual returned response/exception and cursor, no foreign existence, identifiers, values, task/wait metadata; sanitized denial and no state changes",
+        "operations": [
+          "listDue"
+        ],
+        "stage": "due",
+        "valid_control_required": true
+      },
+      "unauthorized-listPendingWaits": {
+        "axis": "authorized",
+        "expected_denial": "sanitized denial, or authorized-empty only where method contract permits; no disclosure or forbidden effect",
+        "observable": "actual returned response/exception and cursor, no foreign existence, identifiers, values, task/wait metadata; sanitized denial and no state changes",
+        "operations": [
+          "listPendingWaits"
+        ],
+        "stage": "single",
+        "valid_control_required": true
+      },
+      "unauthorized-pendingWait": {
+        "axis": "authorized",
+        "expected_denial": "sanitized denial, or authorized-empty only where method contract permits; no disclosure or forbidden effect",
+        "observable": "actual returned response/exception and cursor, no foreign existence, identifiers, values, task/wait metadata; sanitized denial and no state changes",
+        "operations": [
+          "pendingWait"
+        ],
+        "stage": "single",
+        "valid_control_required": true
+      },
+      "unauthorized-publication-ack": {
+        "axis": "authorized",
+        "expected_denial": "sanitized denial, or authorized-empty only where method contract permits; no disclosure or forbidden effect",
+        "observable": "actual immutable token and publication marker before/after; no mutation, advance, consume or dispatch; valid authorized ACK changes marker exactly once",
+        "operations": [
+          "acknowledgeWaitPublication"
+        ],
+        "stage": "single",
+        "valid_control_required": true
+      },
+      "wrong-correlation": {
+        "axis": "correlation",
+        "expected_denial": "sanitized denial, or authorized-empty only where method contract permits; no disclosure or forbidden effect",
+        "observable": "actual event receipt and run/control state; no new admission/consume/advance/dispatch",
+        "operations": [
+          "resolveWait"
+        ],
+        "stage": "single",
+        "valid_control_required": true
+      },
+      "wrong-decision": {
+        "axis": "decision",
+        "expected_denial": "sanitized denial, or authorized-empty only where method contract permits; no disclosure or forbidden effect",
+        "observable": "actual event receipt and run/control state; no new admission/consume/advance/dispatch",
+        "operations": [
+          "resolveWait"
+        ],
+        "stage": "single",
+        "valid_control_required": true
+      },
+      "wrong-immutable-publication-token": {
+        "axis": "publication_token",
+        "expected_denial": "sanitized denial, or authorized-empty only where method contract permits; no disclosure or forbidden effect",
+        "observable": "actual immutable token and publication marker before/after; no mutation, advance, consume or dispatch; valid authorized ACK changes marker exactly once",
+        "operations": [
+          "acknowledgeWaitPublication"
+        ],
+        "stage": "single",
+        "valid_control_required": true
+      },
+      "wrong-source": {
+        "axis": "source",
+        "expected_denial": "sanitized denial, or authorized-empty only where method contract permits; no disclosure or forbidden effect",
+        "observable": "actual event receipt and run/control state; no new admission/consume/advance/dispatch",
+        "operations": [
+          "resolveWait"
+        ],
+        "stage": "single",
+        "valid_control_required": true
+      }
+    }
   },
   {
     "AE": [
@@ -1688,6 +3395,18 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O67",
     "id": "O67-05",
+    "member_witnesses": [
+      {
+        "case": "O67-05",
+        "member_id": "M46",
+        "observable": "listDue returns authorized bounded due rows; only explicit host event advances",
+        "operation": "listDue",
+        "polarity": "positive",
+        "variants": [
+          "time"
+        ]
+      }
+    ],
     "predicates": {
       "background_dispatches": 0,
       "explicit_wake": true,
@@ -1785,6 +3504,28 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O68",
     "id": "O68-01",
+    "member_witnesses": [
+      {
+        "case": "O68-01",
+        "member_id": "M36",
+        "observable": "registered operation adapter executes actual original descriptor",
+        "operation": "registry.operation",
+        "polarity": "positive",
+        "variants": [
+          "actual-provider-commit-before-checkpoint"
+        ]
+      },
+      {
+        "case": "O68-01",
+        "member_id": "M37",
+        "observable": "actual authoritative effect count and original receipt match",
+        "operation": "executeDurableOperation",
+        "polarity": "positive",
+        "variants": [
+          "actual-provider-commit-before-checkpoint"
+        ]
+      }
+    ],
     "predicates": {
       "business_result": true,
       "descriptor_same": true,
@@ -1834,6 +3575,28 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O68",
     "id": "O68-02",
+    "member_witnesses": [
+      {
+        "case": "O68-02",
+        "member_id": "M38",
+        "observable": "original-only observe returns exact terminal receipt",
+        "operation": "ClientWorkflowStoreElement.observeOperation",
+        "polarity": "positive",
+        "variants": [
+          "cancel-late-receipt"
+        ]
+      },
+      {
+        "case": "O68-02",
+        "member_id": "M39",
+        "observable": "quarantined stage can observe original matching receipt",
+        "operation": "StagedWorkflowRestore.observeOperation",
+        "polarity": "positive",
+        "variants": [
+          "quarantined-observe"
+        ]
+      }
+    ],
     "predicates": {
       "late_advances": 0,
       "new_dispatches": 0,
@@ -1869,7 +3632,8 @@
       "C08"
     ],
     "CAP": [
-      "CAP07"
+      "CAP07",
+      "CAP10"
     ],
     "S": [
       "S01",
@@ -1885,6 +3649,28 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O68",
     "id": "O68-03",
+    "member_witnesses": [
+      {
+        "case": "O68-03",
+        "member_id": "M38",
+        "observable": "unknown original cannot be replaced with new operation ID/dispatch",
+        "operation": "ClientWorkflowStoreElement.observeOperation",
+        "polarity": "adversarial",
+        "variants": [
+          "new-id-forbidden"
+        ]
+      },
+      {
+        "case": "O68-03",
+        "member_id": "M55",
+        "observable": "unobserved original attempt cannot be represented as complete",
+        "operation": "DurableWorkflowElement.readResult",
+        "polarity": "adversarial",
+        "variants": [
+          "attempt-unobserved"
+        ]
+      }
+    ],
     "predicates": {
       "fence_active": true,
       "new_dispatches": 0,
@@ -1934,6 +3720,18 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O68",
     "id": "O68-04",
+    "member_witnesses": [
+      {
+        "case": "O68-04",
+        "member_id": "M36",
+        "observable": "unsupported same-id replay cannot redispatch provider",
+        "operation": "registry.operation",
+        "polarity": "adversarial",
+        "variants": [
+          "unsupported-same-id-replay"
+        ]
+      }
+    ],
     "predicates": {
       "blind_retries": 0,
       "fence_preserved": true,
@@ -1981,6 +3779,18 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O68",
     "id": "O68-05",
+    "member_witnesses": [
+      {
+        "case": "O68-05",
+        "member_id": "M37",
+        "observable": "unresolved same-resource other run cannot dispatch effect",
+        "operation": "executeDurableOperation",
+        "polarity": "adversarial",
+        "variants": [
+          "same-resource-other-run"
+        ]
+      }
+    ],
     "predicates": {
       "conflicting_admissions": 0,
       "fence_active": true,
@@ -2028,9 +3838,48 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O68",
     "id": "O68-06",
+    "member_witnesses": [
+      {
+        "case": "O68-06",
+        "member_id": "M55",
+        "observable": "read actual terminal provider outcome and typed result",
+        "operation": "DurableWorkflowElement.readResult",
+        "polarity": "positive",
+        "variants": [
+          "actual-committed",
+          "actual-authoritative-no-effect"
+        ]
+      },
+      {
+        "case": "O68-06",
+        "member_id": "M56",
+        "observable": "exact current ACK and repeat preserve original provider receipt and fence semantics in both authorities",
+        "operation": "acknowledgeResult",
+        "polarity": "positive",
+        "variants": [
+          "repeat-current-result-ack",
+          "lost-root-ack"
+        ]
+      },
+      {
+        "case": "O68-06",
+        "member_id": "M56",
+        "observable": "stale/foreign/invalid/unauthorized ACK leaves fence and delivery marker unchanged in both authorities",
+        "operation": "acknowledgeResult",
+        "polarity": "adversarial",
+        "variants": [
+          "stale-result-ack",
+          "foreign-result-ack",
+          "invalid-result-revision",
+          "unauthorized-result-ack"
+        ]
+      }
+    ],
     "predicates": {
       "classification_distinct": true,
+      "current_repeat_ack_idempotent": true,
       "fence_release_after_disposition": true,
+      "invalid_ack_fence_unchanged": true,
       "new_dispatches": 0,
       "result_same": true
     },
@@ -2038,7 +3887,12 @@
     "required_variants": [
       "actual-authoritative-no-effect",
       "actual-committed",
-      "lost-root-ack"
+      "lost-root-ack",
+      "stale-result-ack",
+      "foreign-result-ack",
+      "invalid-result-revision",
+      "unauthorized-result-ack",
+      "repeat-current-result-ack"
     ],
     "scenario": "Provider actual authoritative no-effect outcome versus committed outcome, lost root result ACK; verify exact result revision/delivery fence and current original readback.",
     "status": "NOT_RUN",
@@ -2046,7 +3900,49 @@
       "T03d",
       "T03e",
       "T06d"
-    ]
+    ],
+    "variant_contracts": {
+      "foreign-result-ack": {
+        "axis": "scope",
+        "observable": "actual original authority receipt and delivery fence before/after; exact current ACK releases only eligible terminal delivery fence once; denial leaves fence, execution, result and provider effects unchanged",
+        "operations": [
+          "acknowledgeResult"
+        ],
+        "stage": "single"
+      },
+      "invalid-result-revision": {
+        "axis": "result_revision",
+        "observable": "actual original authority receipt and delivery fence before/after; exact current ACK releases only eligible terminal delivery fence once; denial leaves fence, execution, result and provider effects unchanged",
+        "operations": [
+          "acknowledgeResult"
+        ],
+        "stage": "single"
+      },
+      "repeat-current-result-ack": {
+        "axis": "none",
+        "observable": "actual original authority receipt and delivery fence before/after; exact current ACK releases only eligible terminal delivery fence once; denial leaves fence, execution, result and provider effects unchanged",
+        "operations": [
+          "acknowledgeResult"
+        ],
+        "stage": "repeat-ack"
+      },
+      "stale-result-ack": {
+        "axis": "result_revision",
+        "observable": "actual original authority receipt and delivery fence before/after; exact current ACK releases only eligible terminal delivery fence once; denial leaves fence, execution, result and provider effects unchanged",
+        "operations": [
+          "acknowledgeResult"
+        ],
+        "stage": "single"
+      },
+      "unauthorized-result-ack": {
+        "axis": "authorized",
+        "observable": "actual original authority receipt and delivery fence before/after; exact current ACK releases only eligible terminal delivery fence once; denial leaves fence, execution, result and provider effects unchanged",
+        "operations": [
+          "acknowledgeResult"
+        ],
+        "stage": "single"
+      }
+    }
   },
   {
     "AE": [
@@ -2078,6 +3974,18 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O68",
     "id": "O68-07",
+    "member_witnesses": [
+      {
+        "case": "O68-07",
+        "member_id": "M39",
+        "observable": "unprovable old backup cannot admit ordinary run or dispatch",
+        "operation": "StagedWorkflowRestore.observeOperation",
+        "polarity": "adversarial",
+        "variants": [
+          "backup-before-intent-unprovable"
+        ]
+      }
+    ],
     "predicates": {
       "absence_not_noncommit": true,
       "new_dispatches": 0,
@@ -2174,6 +4082,28 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O69",
     "id": "O69-02",
+    "member_witnesses": [
+      {
+        "case": "O69-02",
+        "member_id": "M03",
+        "observable": "stale epoch cannot admit, dispatch or mutate",
+        "operation": "resume",
+        "polarity": "adversarial",
+        "variants": [
+          "stale-epoch"
+        ]
+      },
+      {
+        "case": "O69-02",
+        "member_id": "M08",
+        "observable": "stale control leaves current status/revision unchanged",
+        "operation": "control",
+        "polarity": "adversarial",
+        "variants": [
+          "stale-control"
+        ]
+      }
+    ],
     "predicates": {
       "old_live_takeover": 0,
       "stale_dispatches": 0,
@@ -2193,7 +4123,63 @@
     "units": [
       "T03c",
       "T04b"
-    ]
+    ],
+    "variant_contracts": {
+      "former-owner-live": {
+        "axis": "former_alive",
+        "observable": "actual OS/process lock and owner/epoch/control trace; no takeover/admission/dispatch/mutation",
+        "operations": [
+          "takeover"
+        ],
+        "stage": "live-process"
+      },
+      "lease-timeout": {
+        "axis": "death_evidence",
+        "observable": "actual OS/process lock and owner/epoch/control trace; no takeover/admission/dispatch/mutation",
+        "operations": [
+          "takeover"
+        ],
+        "stage": "lease-only"
+      },
+      "pid-only": {
+        "axis": "death_evidence",
+        "observable": "actual OS/process lock and owner/epoch/control trace; no takeover/admission/dispatch/mutation",
+        "operations": [
+          "takeover"
+        ],
+        "stage": "pid-only"
+      },
+      "stale-control": {
+        "axis": "control_revision",
+        "observable": "actual OS/process lock and owner/epoch/control trace; no takeover/admission/dispatch/mutation",
+        "operations": [
+          "resume",
+          "control",
+          "dispatch"
+        ],
+        "stage": "single"
+      },
+      "stale-epoch": {
+        "axis": "epoch",
+        "observable": "actual OS/process lock and owner/epoch/control trace; no takeover/admission/dispatch/mutation",
+        "operations": [
+          "resume",
+          "control",
+          "dispatch"
+        ],
+        "stage": "single"
+      },
+      "wrong-owner": {
+        "axis": "owner",
+        "observable": "actual OS/process lock and owner/epoch/control trace; no takeover/admission/dispatch/mutation",
+        "operations": [
+          "resume",
+          "control",
+          "dispatch"
+        ],
+        "stage": "single"
+      }
+    }
   },
   {
     "AE": [
@@ -2358,6 +4344,7 @@
       "C08"
     ],
     "CAP": [
+      "CAP01",
       "CAP08"
     ],
     "S": [
@@ -2373,6 +4360,29 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O69",
     "id": "O69-06",
+    "member_witnesses": [
+      {
+        "case": "O69-06",
+        "member_id": "M08",
+        "observable": "valid current control revision changes run status",
+        "operation": "control",
+        "polarity": "positive",
+        "variants": [
+          "pause-resume"
+        ]
+      },
+      {
+        "case": "O69-06",
+        "member_id": "M47",
+        "observable": "pause/resume and cancel current state prevent new invalid work",
+        "operation": "control",
+        "polarity": "positive",
+        "variants": [
+          "pause-resume",
+          "cancel-inflight"
+        ]
+      }
+    ],
     "predicates": {
       "late_receipt_original_only": true,
       "no_fake_preemption": true,
@@ -2430,6 +4440,19 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O70",
     "id": "O70-01",
+    "member_witnesses": [
+      {
+        "case": "O70-01",
+        "member_id": "M10",
+        "observable": "after actual fault close releases acquired resources without reset or orphaned lock",
+        "operation": "close",
+        "polarity": "adversarial",
+        "variants": [
+          "permission-denied",
+          "actual-busy"
+        ]
+      }
+    ],
     "predicates": {
       "bounded_busy": true,
       "known_denial": true,
@@ -2538,6 +4561,28 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O70",
     "id": "O70-03",
+    "member_witnesses": [
+      {
+        "case": "O70-03",
+        "member_id": "M57",
+        "observable": "backup actual consistent file family and preserved source",
+        "operation": "ClientWorkflowStoreElement.backup",
+        "polarity": "positive",
+        "variants": [
+          "valid-current-backup"
+        ]
+      },
+      {
+        "case": "O70-03",
+        "member_id": "M64",
+        "observable": "current restore verifies exact source and policy revision",
+        "operation": "restore currentness",
+        "polarity": "positive",
+        "variants": [
+          "valid-current-backup"
+        ]
+      }
+    ],
     "predicates": {
       "incompatible_denied": true,
       "no_unsafe_migration": true,
@@ -2594,6 +4639,39 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O70",
     "id": "O70-04",
+    "member_witnesses": [
+      {
+        "case": "O70-04",
+        "member_id": "M23",
+        "observable": "authorized removal or retention cleanup removes eligible fact",
+        "operation": "remove",
+        "polarity": "positive",
+        "variants": [
+          "retention"
+        ]
+      },
+      {
+        "case": "O70-04",
+        "member_id": "M23",
+        "observable": "required checkpoint or unresolved fence cannot be erased",
+        "operation": "remove",
+        "polarity": "adversarial",
+        "variants": [
+          "required-checkpoint",
+          "unknown-fence"
+        ]
+      },
+      {
+        "case": "O70-04",
+        "member_id": "M65",
+        "observable": "bounded retention cleanup preserves unresolved evidence",
+        "operation": "retention/quota",
+        "polarity": "positive",
+        "variants": [
+          "retention"
+        ]
+      }
+    ],
     "predicates": {
       "expired_values": 0,
       "privacy_leaks": 0,
@@ -2650,6 +4728,28 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O70",
     "id": "O70-05",
+    "member_witnesses": [
+      {
+        "case": "O70-05",
+        "member_id": "M09",
+        "observable": "known store opens without config using persisted policy",
+        "operation": "ClientWorkflowStoreElement.open",
+        "polarity": "positive",
+        "variants": [
+          "implicit-reopen"
+        ]
+      },
+      {
+        "case": "O70-05",
+        "member_id": "M13",
+        "observable": "default call returns all exact defaults and immutable independent copy",
+        "operation": "defaultDurableStoreLimits",
+        "polarity": "positive",
+        "variants": [
+          "default-copy-immutable"
+        ]
+      }
+    ],
     "predicates": {
       "defaults_exact": true,
       "digest_match": true,
@@ -2767,6 +4867,29 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O70",
     "id": "O70-07",
+    "member_witnesses": [
+      {
+        "case": "O70-07",
+        "member_id": "M11",
+        "observable": "invalid untrusted policy cannot alter returned persisted snapshot",
+        "operation": "inspectLimits",
+        "polarity": "adversarial",
+        "variants": [
+          "unknown-key"
+        ]
+      },
+      {
+        "case": "O70-07",
+        "member_id": "M13",
+        "observable": "attempt mutation and invalid override cannot affect default or persisted policy",
+        "operation": "defaultDurableStoreLimits",
+        "polarity": "adversarial",
+        "variants": [
+          "unknown-key",
+          "accessor"
+        ]
+      }
+    ],
     "predicates": {
       "accessor_calls": 0,
       "invalid_configs_accepted": 0,
@@ -2832,6 +4955,41 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O70",
     "id": "O70-08",
+    "member_witnesses": [
+      {
+        "case": "O70-08",
+        "member_id": "M11",
+        "observable": "inspect exact immutable current policy and revision",
+        "operation": "inspectLimits",
+        "polarity": "positive",
+        "variants": [
+          "authorized-configure"
+        ]
+      },
+      {
+        "case": "O70-08",
+        "member_id": "M12",
+        "observable": "authorized CAS changes policy while old run remains pinned",
+        "operation": "configureLimits",
+        "polarity": "positive",
+        "variants": [
+          "authorized-configure",
+          "old-run-pinned"
+        ]
+      },
+      {
+        "case": "O70-08",
+        "member_id": "M12",
+        "observable": "stale/foreign/nonexclusive CAS changes neither policy nor existing run",
+        "operation": "configureLimits",
+        "polarity": "adversarial",
+        "variants": [
+          "stale-revision",
+          "foreign-owner",
+          "no-exclusive-custody"
+        ]
+      }
+    ],
     "predicates": {
       "new_run_pin_current": true,
       "noop_revision_same": true,
@@ -2951,6 +5109,18 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O70",
     "id": "O70-10",
+    "member_witnesses": [
+      {
+        "case": "O70-10",
+        "member_id": "M64",
+        "observable": "A-B-A old snapshot denied despite matching digest",
+        "operation": "restore currentness",
+        "polarity": "adversarial",
+        "variants": [
+          "A-to-B-to-A-old-snapshot"
+        ]
+      }
+    ],
     "predicates": {
       "current_positive": true,
       "old_policy_admissions": 0,
@@ -2985,6 +5155,7 @@
       "C08"
     ],
     "CAP": [
+      "CAP02",
       "CAP11"
     ],
     "S": [
@@ -3003,6 +5174,18 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O70",
     "id": "O70-11",
+    "member_witnesses": [
+      {
+        "case": "O70-11",
+        "member_id": "M10",
+        "observable": "close actual connection and file resources, reopen original identity",
+        "operation": "close",
+        "polarity": "positive",
+        "variants": [
+          "default-profile-full-cycles"
+        ]
+      }
+    ],
     "predicates": {
       "class_thresholds_pass": true,
       "full_cycles": 20,
@@ -3057,6 +5240,30 @@
     "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
     "family": "O70",
     "id": "O70-12",
+    "member_witnesses": [
+      {
+        "case": "O70-12",
+        "member_id": "M57",
+        "observable": "path alias or physical quota prevents unsafe backup publication",
+        "operation": "ClientWorkflowStoreElement.backup",
+        "polarity": "adversarial",
+        "variants": [
+          "path-alias",
+          "physical-family-quota"
+        ]
+      },
+      {
+        "case": "O70-12",
+        "member_id": "M65",
+        "observable": "logical/subject quota cannot cause unsafe growth or eviction",
+        "operation": "retention/quota",
+        "polarity": "adversarial",
+        "variants": [
+          "logical-quota",
+          "subject-quota"
+        ]
+      }
+    ],
     "predicates": {
       "actual_file_bytes_accounted": true,
       "overcap_growth": 0,
