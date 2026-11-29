@@ -3,7 +3,7 @@
   "all_product_oracles": "NOT_RUN",
   "base_head": "e36b311585908aaef9cca823792e5d5d53d24c44",
   "base_tree": "b9ffe0ba9f9b6e345e839138629ea0146a36277e",
-  "created_utc": "2026-11-29T15:37:05.446861+00:00",
+  "created_utc": "2026-11-29T16:40:11.114805+00:00",
   "files": [
     {
       "bytes": 1766,
@@ -30,10 +30,10 @@
       "sha256": "2904624dd7e52aabe5fd814a96b55074a7e1e53d426d7721fbd6071ceeabd908"
     },
     {
-      "bytes": 11783,
-      "git_blob": "1e7805977dd326d49b88b849cbf9dbeae8767f27",
+      "bytes": 13753,
+      "git_blob": "f371c08ef776f2e71418141e9f209d53c9e18545",
       "path": "execution-contract.md",
-      "sha256": "4c7217774b1b441eea4a08dace22114e7d6e29094038038f10ffdddfa5a89916"
+      "sha256": "b6da695b06764ceea803aa623a2d56a23ad08ac82a9a9290db3825f368bdf963"
     },
     {
       "bytes": 91708,
@@ -66,6 +66,12 @@
       "sha256": "f2710184ea05970c97391691543f1309afefd483996232d292efa8a57013cc26"
     },
     {
+      "bytes": 7794,
+      "git_blob": "d520680b181581fad2ac5cc9a8abfe49fcab2894",
+      "path": "semantic-assertion-contract.py",
+      "sha256": "077b9afddb982ed6156b02b65246d5c7656fa5cd06949a514d524f22a5ac74bf"
+    },
+    {
       "bytes": 481,
       "git_blob": "f3ce3d59685b372364c9f05a5f4c11eff10c4681",
       "path": "validation.json",
@@ -79,11 +85,11 @@
     }
   ],
   "g02_final_admission": "HOLD",
-  "historical_public_commit": "d55d4c96b91f13029b7bcab9725a42944153cdeb",
-  "historical_public_manifest_sha256": "eef1a8b4cb863f6e1aa862a5ed1a162fd03058b419c217394ea178d72cb51372",
-  "historical_public_tree": "71f8a3329b39a771cf1f080033e3a5d51c147041",
-  "parent": "d55d4c96b91f13029b7bcab9725a42944153cdeb",
+  "historical_public_commit": "e53a5e98f08b323db02a89ae754a8668d0b71094",
+  "historical_public_manifest_sha256": "8312ea6d0e3784e2e4767f2b7354caf91228f7f7f86553df6a5c78f6c3904815",
+  "historical_public_tree": "c5d21ce5ad84a9f6b757b05743c1ee4e643ed202",
+  "parent": "e53a5e98f08b323db02a89ae754a8668d0b71094",
   "public_contract_sha256": "e840381a81615a6674383f42865e1e64163fe3c587b4f0a05025cb1e086d8cc6",
   "role": "public-validation",
-  "version": "R53"
+  "version": "R55"
 }
