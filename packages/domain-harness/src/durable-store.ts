@@ -208,7 +208,19 @@ export class DurableClientStore {
         if (declaration.kind!=='accepted') return declaration;
       }
       const path=storagePath(options.path,mode);
-      if (mode==='create-new') reserveFile(path);
+      if (mode==='create-new') {
+        const p=proposed.value;
+        // 先验证实际同一驱动的表示范围；非法配置不能占用目标路径。
+        // 不删除任何已存在、已初始化或归属不明的文件。
+        if (!identifier(options.storeId,p.maxKeyBytes)||!identifier(options.namespace,p.maxKeyBytes)) return rejected('BOUND_EXCEEDED');
+        if (path!==':memory:') {
+          const probe=new SQLiteDatabaseElement(':memory:',durableConnectionOptions('create-new',p.busyTimeoutMs));
+          try {if (!providerSupports(probe,p)) return rejected('BOUND_EXCEEDED');}
+          finally {probe.close();}
+        }
+        timeGate(started,p.maintenanceMs);
+        reserveFile(path);
+      }
       if (!safeFamily(path)) return rejected('STORE_UNADMITTED');
       db=new SQLiteDatabaseElement(path,durableConnectionOptions(mode,proposed.value.busyTimeoutMs));
       if (mode==='create-new') {

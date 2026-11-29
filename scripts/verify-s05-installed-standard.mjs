@@ -13,6 +13,8 @@ const values = [
   'BoundedExpressionElement', 'CliElement', 'runRecognitionHandling', 'InteractionElement', 'resolveEvidence', 'invalidateEvidence', 'selectNextDecision', 'prepareCandidates', 'ClarificationElement', 'runInteractiveRecognitionHandling',
   // Frozen v0.11.5 L2 independent delta, not derived from implementation.
   'createWorkflowSlot', 'bindWorkflowFunction', 'bindWorkflowRegion', 'runWorkflowRegion', 'ModelElement',
+  // R44/R57 frozen v0.11.6 T01 delivered public foundation only.
+  'ClientWorkflowStoreElement', 'DurableWorkflowElement', 'DurableRebindManifest', 'defaultDurableStoreLimits',
 ].sort();
 const types = [
   'CorePackageMetadata', 'DomainAppContext', 'LifecycleInitContext', 'PackageInitElement',
@@ -31,11 +33,17 @@ const types = [
   'CandidateEntry', 'CandidateSource', 'CandidateAssessment', 'CandidateProjection', 'CandidatePreparation',
   'ClarificationField', 'ClarificationPreparation', 'ClarificationResponse',
   'WorkflowControlLimits', 'WorkflowControlOptions', 'WorkflowOccurrence', 'WorkflowKnowledgeFrame', 'WorkflowKnowledgePolicy', 'WorkflowCompletionPolicy', 'WorkflowContextView', 'WorkflowNodeOptions', 'WorkflowTerminalContext', 'WorkflowNode', 'WorkflowAttempt', 'WorkflowActorOptions', 'WorkflowObservation', 'WorkflowSlot', 'WorkflowSlotReader', 'WorkflowSlotWriter', 'WorkflowSlotBinding', 'WorkflowNodeProposal', 'WorkflowEdit', 'WorkflowRegionProposal', 'WorkflowRegionLimits', 'WorkflowRegionView', 'WorkflowFunctionBinding', 'WorkflowCapability', 'WorkflowRegionDefinition', 'ModelProfile', 'ModelToolDescription', 'ModelToolCall', 'ModelToolResult', 'ModelUsage', 'ModelTurn', 'ModelRequest',
+  // Frozen T01 public types; historical 93 type imports remain.
+  'DurableErrorCode', 'DurableReply', 'DefinitionPin', 'DurableValueCodec', 'DurableStoreLimits',
+  'EffectiveStorePolicy', 'RunPhase', 'RunView', 'RunPage', 'DurableWorkflowDefinition',
+  'DurableDeclarationRegistry', 'StoreOptions', 'TrustedHostPolicy', 'KnownStoreIdentity',
+  'OwnerIncarnation', 'TrustedTime', 'AccessRequest', 'MemoryScope', 'MemoryScopeKind',
 ];
 
 /** 安装后检查实际字节、公开根运行行为并准备类型探针；调用者仍须完成原有 TYPECHECK。 */
 export function verifyS05InstalledStandard({ packageDir, installed, consumer, actorConsumer, consumerNode, packedPaths, run }) {
-  assert.equal(values.length,32); assert.equal(types.length,93);
+  assert.equal(values.length,36); assert.equal(types.length,112);
+  assert.equal(new Set(values).size,36); assert.equal(new Set(types).size,112);
   assert.ok(packedPaths.includes('README.md'));
   assert.ok(packedPaths.includes('dist/standard-cli.js'));
   assert.ok(packedPaths.includes('dist/standard-cli.d.ts'));
@@ -220,6 +228,9 @@ export function verifyS05InstalledStandard({ packageDir, installed, consumer, ac
     "await delay(5);console.log('S05_FOUNDATION_PASS');",
   ].join('\n'));
   assert.equal(run('S05_FOUNDATION',consumerNode,['--unhandled-rejections=strict','s05-foundation-probe.mjs'],consumer).trim(),'S05_FOUNDATION_PASS');
+  // 同一实际安装包的公开持久能力验证，不借用仓内 SDK 源码。
+  cpSync(join(root,'scripts/fixtures/t01-installed-durable-probe.mjs'),join(consumer,'t01-installed-durable-probe.mjs'));
+  assert.equal(run('T01_DURABLE_ROOT',consumerNode,['--unhandled-rejections=strict','t01-installed-durable-probe.mjs'],consumer).trim(),'T01_DURABLE_ROOT_PASS');
   // Application-owned native actor logic requires an explicit direct XState dependency.
   writeFileSync(join(actorConsumer,'actor-types.mts'),[
     "import assert from 'node:assert/strict';",

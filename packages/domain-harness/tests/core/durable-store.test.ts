@@ -239,3 +239,26 @@ test('T01b: trusted host callbacks cannot reenter or close the same active store
     assert.ok(checks>=4);
   } finally {store?.close();}
 });
+
+test('R71 P2: unsupported provider profile leaves no file or sidecar; same path retry succeeds in both domains',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-profile-preflight-'));
+  const manifest=DurableRebindManifest.declare(()=>{});
+  try {
+    for(const domain of ['catalog','maintenance']){
+      const path=join(dir,domain+'.sqlite');
+      const options:StoreOptions={path,namespace:domain,storeId:domain,declarations:manifest,policy:host(()=>false)};
+      const invalid=DurableClientStore.open({...options,limits:{maxCheckpointBytes:600000000,maxLocalMemoryBytes:600000000,
+        maxPayloadBytes:1500000000,maxPhysicalBytes:2000000000}},'create-new');
+      assert.deepEqual(invalid,{kind:'rejected',code:'BOUND_EXCEEDED'});
+      for(const suffix of ['','-wal','-shm','-journal'])assert.equal(existsSync(path+suffix),false);
+      const store=acceptedValue(DurableClientStore.open(options,'create-new'));
+      acceptedValue(store.close());
+      const prior=readFileSync(path);
+      assert.equal(DurableClientStore.open({...options,limits:{maxCheckpointBytes:600000000,maxLocalMemoryBytes:600000000,
+        maxPayloadBytes:1500000000,maxPhysicalBytes:2000000000}},'create-new').kind,'rejected');
+      assert.deepEqual(readFileSync(path),prior);
+      assert.equal(DurableClientStore.open(options,'create-new').kind,'rejected');
+      assert.deepEqual(readFileSync(path),prior);
+    }
+  } finally {rmSync(dir,{recursive:true,force:true});}
+});
