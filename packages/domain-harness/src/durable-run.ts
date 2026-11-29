@@ -3,7 +3,7 @@ import { accepted, rejected, canonicalPolicy, policyDigest, resolveDurableLimits
 import type { DurableReply, DurableStoreLimits, EffectiveStorePolicy, RunView, DefinitionPin, TrustedHostPolicy, OwnerIncarnation, TrustedTime } from './durable-contract.js';
 import { canonicalDurableJson, durableDigest, encodeDurableValue, decodeDurableValue } from './durable-codec.js';
 import type { BoundDefinition } from './durable-codec.js';
-import { validManagedControl } from './workflow-managed-runtime.js';
+import { validManagedControl, validManagedCompletion, snapshotCompletionRequirements } from './workflow-managed-runtime.js';
 import type { WorkflowControlLimits, WorkflowControlOptions } from './workflow-managed-contract.js';
 import type { WorkflowLimits } from './native-workflow-composition.js';
 
@@ -127,7 +127,11 @@ export function prepareRunIdentity<I,M extends object,S,O,C extends string>(
     if (!control || !record(control.limits) || !record(control.knowledge) ||
         (control.evidence!==undefined && !record(control.evidence)) ||
         !validManagedControl(control as unknown as WorkflowControlOptions)) return rejected('INVALID_DEFINITION');
-    const native=nativeProfile(def.limits,control.limits as WorkflowControlLimits);
+    const managed=control as unknown as WorkflowControlOptions;
+    if (!validManagedCompletion(def.completion,managed.knowledge.maxItems)||!snapshotCompletionRequirements(def.completion)) {
+      return rejected('INVALID_DEFINITION');
+    }
+    const native=nativeProfile(def.limits,managed.limits);
     if (native.kind!=='accepted') return native;
     if (def.limits.maxDepth>effective.value.maxDepth) return rejected('BOUND_EXCEEDED');
     const nativeJson=canonicalDurableJson(native.value,effective.value,effective.value.maxCheckpointBytes);

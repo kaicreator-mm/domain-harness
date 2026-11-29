@@ -437,7 +437,7 @@ export interface OperationAdapter<I,D,O> {readonly providerId:string;readonly ad
 
 type DurableConnectionMode = 'create-new' | 'open-known';
 const connectionRequests=new WeakMap<SQLiteDatabaseOptions,DurableConnectionMode>();
-interface DurableConnectionControl {readonly length:()=>number;readonly busy:(ms:number)=>void}
+interface DurableConnectionControl {readonly length:()=>number;readonly busy:(ms:number)=>void;readonly geometry:()=>Readonly<{pageSize:number;pageCount:number}>}
 const connections=new WeakMap<SQLiteDatabaseElement,DurableConnectionControl>();
 
 /** 内部一次性连接声明，包根不提供此入口，也不暴露事务控制替换机制。 */
@@ -465,4 +465,11 @@ export function setDurableBusyTimeout(db:SQLiteDatabaseElement,ms:number):void {
   const control=connections.get(db);
   if (!control || !Number.isSafeInteger(ms) || ms<1 || ms>0x7fffffff) throw Error('DH_DURABLE_CONNECTION');
   control.busy(ms);
+}
+
+/** 只在 SDK 私有的活动短事务中读取实际页几何，不开放 PRAGMA 字符串。 */
+export function durableSQLiteGeometry(db:SQLiteDatabaseElement):Readonly<{pageSize:number;pageCount:number}> {
+  const control=connections.get(db);
+  if (!control) throw Error('DH_DURABLE_CONNECTION');
+  return control.geometry();
 }

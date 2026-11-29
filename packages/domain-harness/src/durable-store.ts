@@ -11,6 +11,7 @@ import { inspectRebindManifest, bindDurableDefinition } from './durable-codec.js
 import type { BoundDefinition } from './durable-codec.js';
 import { currentOwner, currentTrustedTime, prepareRunIdentity, initializeRun, runView } from './durable-run.js';
 import type { RunRow, RunIdentity } from './durable-run.js';
+import { requireDurableCapacity, DurableCapacityError, logicalBytes } from './durable-storage-budget.js';
 import { ownerEncoding, readOwner, validateRunClock } from './durable-admission.js';
 import { DURABLE_SCHEMA_VERSION, installDurableSchema, verifyDurableSchema, installDurableDefinition, durableDefinitionTable, durableDefinitionSql } from './durable-schema.js';
 
@@ -35,6 +36,7 @@ const runSelect = 'SELECT run_id,scope_id,root_id,parent_id,def_key,request_key,
 const metaSql = 'SELECT store_id,namespace,manifest_digest,schema_version,generation,policy_revision,policy_digest,policy_json,logical_payload_bytes,subject_count FROM dh_meta WHERE singleton=1 AND length(CAST(policy_json AS BLOB))<=8192 AND length(CAST(store_id AS BLOB))<=8192 AND length(CAST(namespace AS BLOB))<=8192 AND length(manifest_digest)=64 AND length(policy_digest)=64';
 
 function failure<T>(error: unknown): DurableReply<T> {
+  if (error instanceof DurableCapacityError) return rejected('BOUND_EXCEEDED');
   if (error instanceof SQLiteDatabaseError) {
     if (error.code==='COMMIT_UNKNOWN' || error.code==='ROLLBACK_FAILED') return {kind:'unknown',code:'COMMIT_UNKNOWN'};
     if (error.code==='BUSY' || error.code==='LOCKED') return rejected('STORE_BUSY');
@@ -132,7 +134,7 @@ function fileFamilyBytes(path:string,limits:DurableStoreLimits): boolean {
   for (const name of [path,path+'-wal',path+'-shm',path+'-journal']) {
     try {
       const info=lstatSync(name);
-      if (!info.isFile() || info.isSymbolicLink() || !natural(info.size)) return false;
+      if (!info.isFile() || info.isSymbolicLink() || info.nlink!==1 || !natural(info.size)) return false;
       if (info.size>limits.maxPhysicalBytes-total) return false;
       total+=info.size;files++;
     } catch (error) {
@@ -209,13 +211,14 @@ export class DurableClientStore {
         const manifest=inspectRebindManifest(options.declarations,p);
         if (manifest.kind!=='accepted') return manifest;
         const json=canonicalPolicy(p),digest=policyDigest(p);
-        const bytes=Buffer.byteLength(json)+Buffer.byteLength(digest)+Buffer.byteLength(manifest.value)+
-          Buffer.byteLength(options.storeId)+Buffer.byteLength(options.namespace);
+        const bytes=logicalBytes([json,digest,manifest.value,options.storeId,options.namespace]);
         if (bytes>p.maxPayloadBytes) return rejected('BOUND_EXCEEDED');
         db.transaction(tx=>{
+          requireDurableCapacity(db!,path,p,bytes);
           installDurableSchema(tx);
           tx.run('INSERT INTO dh_meta(singleton,store_id,namespace,manifest_digest,schema_version,generation,logical_payload_bytes,policy_revision,policy_digest,policy_json) VALUES(1,?,?,?,?,0,?,0,?,?)',
             [options.storeId,options.namespace,manifest.value,DURABLE_SCHEMA_VERSION,bytes,digest,json]);
+          requireDurableCapacity(db!,path,p,0);
         });
       }
       const row=db.transaction(tx=>metadata(tx));
@@ -291,9 +294,13 @@ export class DurableClientStore {
           const bytes=row.logical_payload_bytes+Buffer.byteLength(json)-Buffer.byteLength(row.policy_json);
           if (!natural(bytes) || !natural(row.policy_revision+1)) return rejected<EffectiveStorePolicy>('BOUND_EXCEEDED');
           // 限额下调允许超占用；不删除任何业务状态、未决操作、历史策略或 Run 预算。
+          const maintenanceLimits={...this.#effective.limits,maxPhysicalBytes:Math.max(this.#effective.limits.maxPhysicalBytes,next.value.maxPhysicalBytes),
+            maxManagedFiles:Math.max(this.#effective.limits.maxManagedFiles,next.value.maxManagedFiles)};
+          requireDurableCapacity(this.#db,this.#identity.path,maintenanceLimits,Math.max(0,bytes-row.logical_payload_bytes));
           const changed=tx.run('UPDATE dh_meta SET policy_revision=policy_revision+1,policy_digest=?,policy_json=?,logical_payload_bytes=? WHERE singleton=1 AND policy_revision=? AND policy_digest=?',
             [digest,json,bytes,row.policy_revision,row.policy_digest]).changes;
           if (changed!==1) return rejected<EffectiveStorePolicy>('REVISION_CONFLICT');
+          requireDurableCapacity(this.#db,this.#identity.path,maintenanceLimits,0);
           return accepted(Object.freeze({revision:row.policy_revision+1,digest,limits:next.value}));
         });
         if (result.kind!=='accepted') return result;
@@ -347,13 +354,15 @@ export class DurableClientStore {
             [pin.packageId,pin.definitionId,pin.version]);
           if (previous) return rejected<BoundDefinition<I,M,S,O,C>>('PIN_MISMATCH');
           const fields=[key,key,pin.packageId,pin.packageDigest,pin.definitionId,pin.version,pin.schemaVersion,pin.codecManifestDigest,table,JSON.stringify(pin)] as const;
-          const bytes=fields.reduce<number>((sum,v)=>sum+Buffer.byteLength(String(v)),meta.logical_payload_bytes);
+          const bytes=meta.logical_payload_bytes+logicalBytes(fields);
           if (!natural(bytes) || bytes>policy.limits.maxPayloadBytes) return rejected<BoundDefinition<I,M,S,O,C>>('BOUND_EXCEEDED');
+          requireDurableCapacity(this.#db,this.#identity.path,policy.limits,bytes-meta.logical_payload_bytes);
           installDurableDefinition(tx,key);
           tx.run('INSERT INTO dh_definitions VALUES(?,?,?,?,?,?,?,?,?,?)',fields);
           const changed=tx.run('UPDATE dh_meta SET logical_payload_bytes=? WHERE singleton=1 AND policy_revision=? AND policy_digest=?',
             [bytes,policy.revision,policy.digest]).changes;
           if (changed!==1) throw Error('DH_DURABLE_BIND_CONFLICT');
+          requireDurableCapacity(this.#db,this.#identity.path,policy.limits,0);
           return bound;
         });
         if (result.kind==='accepted') this.#bindings.set(result.value,policy);
@@ -411,16 +420,16 @@ export class DurableClientStore {
         const local=Buffer.from('{}');
         const fields=[runId,scope,runId,bound.key,requestKey,value.inputDigest,clock.value.wallMs,value.deadline,
           value.budgetJson,value.policyRevision,value.policyDigest,value.policyJson] as const;
-        const bytes=fields.reduce<number>((sum,v)=>sum+(v===null?0:Buffer.byteLength(String(v))),meta.logical_payload_bytes)
-          +Buffer.byteLength(runId)+Buffer.byteLength(scope)+Buffer.byteLength(bound.key)+Buffer.byteLength(value.continuation)
-          +value.checkpoint.byteLength+local.byteLength+Buffer.byteLength('CREATEDpendingnone')+5;
+        const bytes=meta.logical_payload_bytes+logicalBytes([...fields,runId,scope,bound.key,value.continuation,value.checkpoint,local,'CREATED','pending','none',0,0,0,0,0]);
         if (!natural(bytes)||bytes>policy.limits.maxPayloadBytes) return rejected<RunView>('BOUND_EXCEEDED');
+        requireDurableCapacity(this.#db,this.#identity.path,policy.limits,bytes-meta.logical_payload_bytes);
         tx.run("INSERT INTO dh_runs(run_id,scope_id,root_id,def_key,request_key,input_digest,last_trusted_ms,deadline_ms,budget_json,initial_policy_revision,initial_policy_digest,initial_policy_json,phase) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,'CREATED')",fields);
         tx.run('INSERT INTO '+durableDefinitionTable(bound.key)+'(run_id,scope_id,def_key,revision,memory_revision,continuation,checkpoint,local_memory) VALUES(?,?,?,0,0,?,?,?)',
           [runId,scope,bound.key,value.continuation,value.checkpoint,local]);
         const changed=tx.run('UPDATE dh_meta SET logical_payload_bytes=?,subject_count=subject_count+1 WHERE singleton=1 AND policy_revision=? AND policy_digest=?',
           [bytes,policy.revision,policy.digest]).changes;
         if (changed!==1) throw Error('DH_DURABLE_CREATE_CONFLICT');
+        requireDurableCapacity(this.#db,this.#identity.path,policy.limits,0);
         const row=tx.get<RunRow>(runSelect+' WHERE run_id=? AND scope_id=?',[runId,scope]);
         if (!row) throw Error('DH_DURABLE_CREATE_MISSING');
         const view=runView(row,bound.pin);
@@ -618,6 +627,7 @@ export class DurableClientStore {
           Buffer.byteLength(String(epoch))-Buffer.byteLength(String(row.epoch))+
           Buffer.byteLength(String(time.value.wallMs))-Buffer.byteLength(String(row.last_trusted_ms));
         if (!natural(bytes)||bytes>p.maxPayloadBytes||!fileFamilyBytes(this.#identity.path,p)) return rejected<RunView>('BOUND_EXCEEDED');
+        requireDurableCapacity(this.#db,this.#identity.path,p,Math.max(0,bytes-meta.logical_payload_bytes));
         const changed=tx.run("UPDATE dh_runs SET owner_incarnation=?,phase=?,revision=?,epoch=?,last_trusted_ms=? WHERE run_id=? AND scope_id=? AND def_key=? AND revision=? AND epoch=? AND control_revision=? AND owner_incarnation IS ? AND stop_intent='none'",
           [encoded.value,phase,revision,epoch,time.value.wallMs,runId,scope,bound.key,row.revision,row.epoch,row.control_revision,row.owner_incarnation]).changes;
         if (changed!==1) return rejected<RunView>('REVISION_CONFLICT');
@@ -625,6 +635,7 @@ export class DurableClientStore {
             [revision,runId,scope,bound.key,row.revision]).changes!==1 ||
             tx.run('UPDATE dh_meta SET logical_payload_bytes=? WHERE singleton=1 AND policy_revision=? AND policy_digest=?',
             [bytes,policy.revision,policy.digest]).changes!==1) throw Error('DH_DURABLE_CLAIM_CONFLICT');
+        requireDurableCapacity(this.#db,this.#identity.path,p,0);
         return runView({...row,phase,revision,epoch},bound.pin);
       });
     } catch (error) {return failure(error);}

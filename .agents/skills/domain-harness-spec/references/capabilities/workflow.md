@@ -65,3 +65,5 @@ API: ClientWorkflowStoreElement DurableWorkflowElement DurableRebindManifest def
 5. DefinitionPin 全量对象的摘要域前缀为 `dh-definition-pin-v1`。SDK 运行时重算并核验，表名由该摘要派生。受信 Host 需在自身连续性边界管理实际 storeId、namespace、规范路径、generation、manifestDigest、policyRevision、policyDigest；不得用回滚数据库自身的内容证明没有回滚。配置摘要域前缀为 `dh-store-policy-v1`，值是完整有效的数值配置对象。
 
 当前创建/查询基础的正例为两种明确领域定义（库存补货数量、设备巡检日期），实际执行及恢复仍由后续实施完成。生成期合同只产生数据和静态定义，SDK 才负责运行期真实身份、权限与存储核验。
+
+T01 存储限额的当前实施：逻辑载荷以明确列的 UTF-8 字节数/原始 BLOB 长度计量，不等于 SQLite 文件大小或 JS 堆。创建、定义注册、Run 所有权更新在同一短事务内更新计数；元数据中的固定管理计数器不计入载荷本身。物理预留读取实际页几何和主库/WAL/SHM/回滚日志文件族，固定写入前及提交前均检查，空间不充足拒绝增长。应用授权下调资源配置不会清除旧状态；提高额度需要当前可信独占维护。该保守预留不是 OS 硬配额或精确的 SQLite 写放大上限；备份、恢复暂存、完整容量/故障资格及时间界限验证在后续实施完成。

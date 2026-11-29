@@ -117,6 +117,30 @@ export function validManagedControl(control: WorkflowControlOptions): boolean {
       && typeof control.evidence.required === 'boolean'));
 }
 
+/** 持久创建与 native 入口使用相同完成声明验证，不执行任何业务回调。 */
+export function validManagedCompletion<T>(policy:WorkflowCompletionPolicy<T>|undefined,maxItems:number):policy is WorkflowCompletionPolicy<T> {
+    return policy !== undefined && policy !== null && boundedText(policy.goal) && array(policy.requiredKnowledge)
+      && policy.requiredKnowledge.length <= maxItems && valid(policy.terminalReads)
+      && (policy.requiredKnowledge.length === 0 || typeof policy.observe === 'function')
+      && (policy.observe === undefined || typeof policy.observe === 'function')
+      && typeof policy.validate === 'function' && !types.isAsyncFunction(policy.validate);
+}
+export function snapshotCompletionRequirements(policy:{readonly requiredKnowledge:readonly EvidenceRequirement<string>[]}):readonly EvidenceRequirement<string>[]|undefined {
+    const reqs = policy.requiredKnowledge;
+    if (!dense(reqs)) return undefined;
+    const keys = new Set<string>();
+    const result: EvidenceRequirement<string>[] = [];
+    for (const req of reqs) {
+      if (!boundedText(req.key) || keys.has(req.key) || !array(req.accepts)
+        || req.accepts.length < 1 || req.accepts.length > 4 || !dense(req.accepts)
+        || new Set(req.accepts).size !== req.accepts.length
+        || req.accepts.some(x => !['authority', 'user', 'derived', 'default'].includes(x))) return undefined;
+      keys.add(req.key);
+      result.push(Object.freeze({ key: req.key, accepts: Object.freeze([...req.accepts]) }));
+    }
+    return Object.freeze(result);
+}
+
 /** 根账本、时钟和输出归属同一个 Session；内部机制不从 SDK 根导出。 */
 export class ManagedRuntime {
   readonly runId = randomUUID();
@@ -520,28 +544,12 @@ export class ManagedRuntime {
   }
 
   public validCompletion<T>(policy: WorkflowCompletionPolicy<T> | undefined): policy is WorkflowCompletionPolicy<T> {
-    return policy !== undefined && policy !== null && boundedText(policy.goal) && array(policy.requiredKnowledge)
-      && policy.requiredKnowledge.length <= this.control.knowledge.maxItems && valid(policy.terminalReads)
-      && (policy.requiredKnowledge.length === 0 || typeof policy.observe === 'function')
-      && (policy.observe === undefined || typeof policy.observe === 'function')
-      && typeof policy.validate === 'function' && !types.isAsyncFunction(policy.validate);
+    return validManagedCompletion(policy,this.control.knowledge.maxItems);
   }
 
   /** 根入口预留后验证完整声明；在任何业务回调前拒绝重复、非法 origin。 */
   public requirements(policy: { readonly requiredKnowledge: readonly EvidenceRequirement<string>[] }): readonly EvidenceRequirement<string>[] | undefined {
-    const reqs = policy.requiredKnowledge;
-    if (!dense(reqs)) return undefined;
-    const keys = new Set<string>();
-    const result: EvidenceRequirement<string>[] = [];
-    for (const req of reqs) {
-      if (!boundedText(req.key) || keys.has(req.key) || !array(req.accepts)
-        || req.accepts.length < 1 || req.accepts.length > 4 || !dense(req.accepts)
-        || new Set(req.accepts).size !== req.accepts.length
-        || req.accepts.some(x => !['authority', 'user', 'derived', 'default'].includes(x))) return undefined;
-      keys.add(req.key);
-      result.push(Object.freeze({ key: req.key, accepts: Object.freeze([...req.accepts]) }));
-    }
-    return Object.freeze(result);
+    return snapshotCompletionRequirements(policy);
   }
 
   public async complete<T>(scope: ManagedScope, value: Outcome<T>, policy: WorkflowCompletionPolicy<T>,

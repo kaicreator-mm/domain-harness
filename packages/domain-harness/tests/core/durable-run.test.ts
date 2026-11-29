@@ -321,3 +321,114 @@ test('T01c: pinned run limits intersect a changed store policy without resetting
     } finally {raw.close();}
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+test('T01b: real physical limit lowering preserves old root and denies growth until authorized increase',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-run-physical-quota-'));
+  const path=join(dir,'client.sqlite');
+  const manifest=DurableRebindManifest.declare(()=>{});
+  const catalog=definition('physical-catalog',quantity,manifest,v=>v);
+  const maintenance=definition('physical-maintenance',deadline,manifest,v=>v);
+  let known:KnownStoreIdentity|undefined;
+  const options:StoreOptions={path,namespace:'app',storeId:'physical',declarations:manifest,policy:policy(()=>known,()=>1000)};
+  let store:DurableClientStore|undefined;
+  try {
+    store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+    const original=take(store.bind(catalog));
+    const one=take(store.createRun(original,'first',8n));
+    const reduced=take(store.configureLimits(0,{maxRecordBytes:32768,maxCheckpointBytes:65536,maxLocalMemoryBytes:65536,
+      maxPayloadBytes:131072,maxPhysicalBytes:131072}));
+    assert.equal(reduced.revision,1);known=store.identity;
+    const fresh=take(store.bind(catalog));
+    assert.deepEqual(take(store.inspect(one.id)),one);
+    const raw=new DatabaseSync(path,{readOnly:true});
+    try {
+      const before=raw.prepare('SELECT subject_count,logical_payload_bytes FROM dh_meta').get();
+      assert.deepEqual(store.createRun(fresh,'blocked',9n),{kind:'rejected',code:'BOUND_EXCEEDED'});
+      assert.deepEqual(store.bind(maintenance),{kind:'rejected',code:'BOUND_EXCEEDED'});
+      assert.deepEqual(raw.prepare('SELECT subject_count,logical_payload_bytes FROM dh_meta').get(),before);
+      assert.equal(raw.prepare('SELECT count(*) n FROM dh_runs').get()?.n,1);
+      assert.equal(raw.prepare('SELECT count(*) n FROM dh_definitions').get()?.n,1);
+    } finally {raw.close();}
+    store.close();store=take(DurableClientStore.open(options,'open-known'));
+    assert.equal(take(store.inspect(one.id)).id,one.id);
+    take(store.configureLimits(1,{maxPayloadBytes:268435456,maxPhysicalBytes:536870912}));known=store.identity;
+    const restored=take(store.bind(catalog));
+    assert.equal(take(store.createRun(restored,'blocked',9n)).phase,'CREATED');
+    assert.equal(take(store.list(10)).records.length,2);
+  } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('T01b: actual competing SQLite write lock refuses creation without partial data and allows retry',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-run-busy-'));
+  const path=join(dir,'client.sqlite');
+  const manifest=DurableRebindManifest.declare(()=>{});
+  const catalog=definition('busy-catalog',quantity,manifest,v=>v);
+  const options:StoreOptions={path,namespace:'app',storeId:'busy',declarations:manifest,policy:policy(()=>undefined,()=>1000),
+    limits:{busyTimeoutMs:10}};
+  let store:DurableClientStore|undefined;
+  try {
+    store=take(DurableClientStore.open(options,'create-new'));
+    const bound=take(store.bind(catalog));
+    const raw=new DatabaseSync(path);
+    try {
+      raw.exec('BEGIN IMMEDIATE');
+      assert.deepEqual(store.createRun(bound,'blocked',9n),{kind:'rejected',code:'STORE_BUSY'});
+      assert.equal(raw.prepare('SELECT count(*) n FROM dh_runs').get()?.n,0);
+      raw.exec('ROLLBACK');
+      assert.equal(take(store.createRun(bound,'blocked',9n)).phase,'CREATED');
+      assert.equal(raw.prepare('SELECT count(*) n FROM dh_runs').get()?.n,1);
+    } finally {raw.close();}
+  } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('T01d: same native completion validation rejects invalid durable definitions before any initializer',()=>{
+  const manifest=DurableRebindManifest.declare(()=>{});
+  let initializations=0;
+  const base=definition('native-completion',quantity,manifest,v=>{initializations++;return v;});
+  const bad={...base,completion:{...base.completion,requiredKnowledge:[{key:'inventory',accepts:['authority' as const]}]}};
+  const badPin={...bad,pin:{...bad.pin,codecManifestDigest:take(definitionManifestDigest(bad,defaultDurableStoreLimits()))}};
+  const store=take(DurableClientStore.open({path:':memory:',namespace:'app',storeId:'completion',declarations:manifest,policy:policy(()=>undefined,()=>1000)},'create-new'));
+  try {
+    const bound=take(store.bind(badPin));
+    assert.deepEqual(store.createRun(bound,'invalid-completion',1n),{kind:'rejected',code:'INVALID_DEFINITION'});
+    assert.equal(initializations,0);
+    assert.deepEqual(take(store.list(10)).records,[]);
+  } finally {store.close();}
+});
+
+test('T01b: exact logical payload accounting agrees with independent SQLite column measurement',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-run-logical-accounting-'));
+  const path=join(dir,'client.sqlite');
+  const manifest=DurableRebindManifest.declare(()=>{});
+  const catalog=definition('account-catalog',quantity,manifest,v=>v);
+  let known:KnownStoreIdentity|undefined;
+  let now=1000;
+  const options:StoreOptions={path,namespace:'app',storeId:'accounting',declarations:manifest,policy:policy(()=>known,()=>now)};
+  let store:DurableClientStore|undefined;
+  try {
+    store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+    const bound=take(store.bind(catalog));
+    const first=take(store.createRun(bound,'request-中文',11n));
+    const raw=new DatabaseSync(path,{readOnly:true});
+    try {
+      const check=()=>{
+        const measure=(table:string,cols:string[])=>{
+          // Independent SQL byte-length witness; control counters in dh_meta are not payload.
+          const expression=cols.map(c=>'coalesce(length(CAST('+c+' AS BLOB)),0)').join('+');
+          return Number(raw.prepare('SELECT coalesce(sum('+expression+'),0) AS n FROM '+table).get()?.n);
+        };
+        const expected=measure('dh_meta',['store_id','namespace','manifest_digest','policy_digest','policy_json'])+
+          measure('dh_definitions',['def_key','pin_digest','package_id','package_digest','definition_id','definition_version','schema_version','codec_manifest','physical_name','pin_json'])+
+          measure('dh_runs',['run_id','scope_id','root_id','parent_id','def_key','request_key','input_digest','revision','control_revision','epoch','owner_incarnation','phase','stop_intent','deadline_ms','last_trusted_ms','budget_json','initial_policy_revision','initial_policy_digest','initial_policy_json','outcome_json','result_revision','delivery'])+
+          measure('dh_wf_'+bound.key,['run_id','scope_id','def_key','revision','memory_revision','continuation','checkpoint','local_memory']);
+        assert.equal(raw.prepare('SELECT logical_payload_bytes FROM dh_meta').get()?.logical_payload_bytes,expected);
+      };
+      check();
+      now=2000;
+      assert.equal(take(store.claimRun(bound,first.id,0)).epoch,1);check();
+      take(store.configureLimits(0,{maxRuns:2000}));known=store.identity;check();
+      const fresh=take(store.bind(catalog));
+      take(store.createRun(fresh,'second',12n));check();
+    } finally {raw.close();}
+  } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
+});

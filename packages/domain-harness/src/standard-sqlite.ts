@@ -94,9 +94,11 @@ function initializeDurableConnection(db: Driver, path: string, mode: 'create-new
     if (path !== ':memory:') db.exec('PRAGMA journal_mode=WAL')
   } else if (id !== durableApplicationId) throw sdkError('AUTH','open')
   db.exec('PRAGMA synchronous=FULL')
+  db.exec('PRAGMA temp_store=MEMORY')
   if (pragmaNumber(db,'PRAGMA application_id','application_id') !== durableApplicationId ||
       pragmaNumber(db,'PRAGMA foreign_keys','foreign_keys') !== 1 ||
-      pragmaNumber(db,'PRAGMA synchronous','synchronous') !== 2) throw sdkError('SQL','open')
+      pragmaNumber(db,'PRAGMA synchronous','synchronous') !== 2 ||
+      pragmaNumber(db,'PRAGMA temp_store','temp_store') !== 2) throw sdkError('SQL','open')
   const journal = db.prepare('PRAGMA journal_mode')
   try {
     const row = journal.get() as { journal_mode?: unknown } | undefined
@@ -205,6 +207,14 @@ export class SQLiteDatabaseElement {
         const driver = db
         registerDurableConnection(this,{
           length:()=>{ this.#assertIdle(); return driver.limits.length },
+          geometry:()=>{
+            if (this.#state!=='open' || !this.#busy || this.#mode!=='idle' || !driver.isTransaction) throw sdkError('INACTIVE_TX','connection')
+            this.#mode='control'
+            try {
+              return Object.freeze({pageSize:pragmaNumber(driver,'PRAGMA page_size','page_size'),
+                pageCount:pragmaNumber(driver,'PRAGMA page_count','page_count')})
+            } finally { this.#mode='idle' }
+          },
           busy:(ms)=>{
             this.#assertIdle()
             this.#mode='control'
