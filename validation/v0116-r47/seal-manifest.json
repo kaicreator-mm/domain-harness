@@ -3,19 +3,19 @@
   "all_product_oracles": "NOT_RUN",
   "base_head": "e36b311585908aaef9cca823792e5d5d53d24c44",
   "base_tree": "b9ffe0ba9f9b6e345e839138629ea0146a36277e",
-  "created_utc": "2026-11-29T14:06:09.091623+00:00",
+  "created_utc": "2026-11-29T15:37:05.446861+00:00",
   "files": [
     {
-      "bytes": 1202,
-      "git_blob": "27665a7e01b0168c7c89c6c67f678cd199a9fcb5",
+      "bytes": 1766,
+      "git_blob": "4fcb9f39becc74177cd41c687bc1e1db27600aaa",
       "path": "README.md",
-      "sha256": "b719043cb642865f60199c60ef1171c0eab837a25c06ed78177696060a5c4d75"
+      "sha256": "f17250a2583331956016ddb6dbee140a143d5074a00330489b6c29e97003839f"
     },
     {
-      "bytes": 146947,
-      "git_blob": "f1437804ca5fcff33ef88f11edaa3df842c5e004",
+      "bytes": 416133,
+      "git_blob": "9744ca0b891986f7197304718d33efb47527e239",
       "path": "cases.json",
-      "sha256": "3fd2cc41ff527814bec7cef123855cb3e49ad19bc9368a61adfc627d4cacf484"
+      "sha256": "8fea05b0b2d8f683e74ccaf54691eb5b740757948b5416d9df19cf108ba4d5f1"
     },
     {
       "bytes": 4862,
@@ -30,16 +30,28 @@
       "sha256": "2904624dd7e52aabe5fd814a96b55074a7e1e53d426d7721fbd6071ceeabd908"
     },
     {
-      "bytes": 8687,
-      "git_blob": "7e6fb7cb8d6ae1a55556349dbc06aab899d2b7b4",
+      "bytes": 11783,
+      "git_blob": "1e7805977dd326d49b88b849cbf9dbeae8767f27",
       "path": "execution-contract.md",
-      "sha256": "825e5b8f0a98e8aee29d8f4a2114cd46b58e3b42ddd42e6737144603478313ea"
+      "sha256": "4c7217774b1b441eea4a08dace22114e7d6e29094038038f10ffdddfa5a89916"
     },
     {
-      "bytes": 49062,
-      "git_blob": "df924175e8845b08c87f8a0930243d7899d790a0",
+      "bytes": 91708,
+      "git_blob": "e85fd23fe5ae13f399b6cfb129da4659c477ac28",
       "path": "member-requirements.json",
-      "sha256": "b6f5ee83f9b4f6f549c051bfa0bde6f392b86e5bf3ea655abca79a1bf26519d4"
+      "sha256": "a92f8d09795d9c64c55f8a05efdb688702bdbe12246516204c79723548e63f66"
+    },
+    {
+      "bytes": 25842,
+      "git_blob": "366bd26dea1d549780a1796a50abb5c2a0b8cd28",
+      "path": "member-stage-contract.py",
+      "sha256": "cb508092236ea9c29b118846beb7db8e91d49337df7c0592b0ba43a03bb35c78"
+    },
+    {
+      "bytes": 8597,
+      "git_blob": "8c94e2b5ec3efc930ae4a3f8bc3f5197da220dbd",
+      "path": "method-signatures.py",
+      "sha256": "2f6240fba5e257f02b1f4322b5a859ef5f42a1d18e15a12f0b04189a0c3a3516"
     },
     {
       "bytes": 4311,
@@ -48,28 +60,30 @@
       "sha256": "e840381a81615a6674383f42865e1e64163fe3c587b4f0a05025cb1e086d8cc6"
     },
     {
-      "bytes": 97574,
-      "git_blob": "de1c47a659900c6d0ec84d0dedc07c9169daf353",
+      "bytes": 182694,
+      "git_blob": "703892d68738c39b1c3a02190aae307631d95847",
       "path": "reuse-members.json",
-      "sha256": "f573e24af01184a9b95e54429cb85f76070fff249436719067ff064075aad4d8"
+      "sha256": "f2710184ea05970c97391691543f1309afefd483996232d292efa8a57013cc26"
     },
     {
-      "bytes": 368,
-      "git_blob": "99ae6c4f38feea2d12ba937285d43170f8648ea7",
+      "bytes": 481,
+      "git_blob": "f3ce3d59685b372364c9f05a5f4c11eff10c4681",
       "path": "validation.json",
-      "sha256": "47e88b3c0e69577953b005a58bf680a4609dcce80ac72f8fe42505c652953799"
+      "sha256": "03f399236b19b1c4d532ad2187ae21cac201035e84c0adaee4a06df98b8cade9"
     },
     {
-      "bytes": 4823,
-      "git_blob": "78cbb6b370872330a0966263c581b1c492ac4a0a",
+      "bytes": 10185,
+      "git_blob": "3200d429a6bf20daae22d359169ff92aa707f3d3",
       "path": "verify-public.py",
-      "sha256": "5da01a6e9d38bdf51b797faf82858c7fc345226e41e8b343fab490f982afe7c6"
+      "sha256": "5e0a91f002dfcb500565b2b742c6ad356e6e71ee307ab13e842dc6b7b3968803"
     }
   ],
   "g02_final_admission": "HOLD",
-  "historical_public_commit": "08f7416fa87bdb962eec9c9a0c32f0d7fe4e8e01",
-  "parent": "08f7416fa87bdb962eec9c9a0c32f0d7fe4e8e01",
+  "historical_public_commit": "d55d4c96b91f13029b7bcab9725a42944153cdeb",
+  "historical_public_manifest_sha256": "eef1a8b4cb863f6e1aa862a5ed1a162fd03058b419c217394ea178d72cb51372",
+  "historical_public_tree": "71f8a3329b39a771cf1f080033e3a5d51c147041",
+  "parent": "d55d4c96b91f13029b7bcab9725a42944153cdeb",
   "public_contract_sha256": "e840381a81615a6674383f42865e1e64163fe3c587b4f0a05025cb1e086d8cc6",
   "role": "public-validation",
-  "version": "R50"
+  "version": "R53"
 }

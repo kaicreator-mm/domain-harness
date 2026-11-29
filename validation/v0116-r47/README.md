@@ -3,3 +3,6 @@ Exact contract identity: public-contract-manifest.json. Public case specs and cr
 
 ## R50 successor
 This directory retains its original path and R47 immutable predecessor. R50 corrects R49-P1-01, P1-02 and P2-01 without changing frozen public design bodies, source train, case identities, prior case obligations or qualification thresholds. The member-requirements ledger fixes mandatory member/operation/variant/observable references. Each positive, negative or expected-UNKNOWN witness needs actual independent observations in both required use paths. Public structural checker is not a product test. All actual product Oracles, paired reuse and consumers NOT_RUN; G02 remains HOLD pending independent successor review.
+
+## R53 scoped successor
+R53 corrects the two R51 residuals only. The R50 public and evaluator commits remain immutable; this path is retained in the new commits. The original public case/variant predicates and cumulative coverage are retained. Native method signatures and applicable guard routes are in method-signatures.py; the independent canonical member/stage contract is in member-stage-contract.py. All actual product cases, direct member reuse and consumers remain NOT_RUN; the structural checker is not SDK execution. G02 HOLD until separate R54 review.
