@@ -1,0 +1,24 @@
+{
+  "case_count": 66,
+  "domain_counts": {
+    "catalog": 65,
+    "consumer-a": 2,
+    "consumer-b": 2,
+    "media": 11,
+    "repair": 56
+  },
+  "domain_fixtures": 136,
+  "media_crc_checked": true,
+  "product_oracles": "NOT_RUN",
+  "profile_count": 3,
+  "projection_checks": {
+    "coupled_axis_mutations_rejected": 120,
+    "discriminability_instances": 128,
+    "member_witness_instances": 272,
+    "negative_checker_inputs_rejected": 6,
+    "product_oracles": "NOT_RUN",
+    "result": "PASS_INDEPENDENT_FIXTURE_PROJECTION_ONLY"
+  },
+  "result": "PASS_FIXTURE_DATA_AND_ARITHMETIC_ONLY",
+  "variant_instances": 603
+}
