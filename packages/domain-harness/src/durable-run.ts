@@ -3,8 +3,9 @@ import { accepted, rejected, canonicalPolicy, policyDigest, resolveDurableLimits
 import type { DurableReply, DurableStoreLimits, EffectiveStorePolicy, RunView, DefinitionPin, TrustedHostPolicy, OwnerIncarnation, TrustedTime } from './durable-contract.js';
 import { canonicalDurableJson, durableDigest, encodeDurableValue, decodeDurableValue } from './durable-codec.js';
 import type { BoundDefinition } from './durable-codec.js';
-import { validManagedControl, validManagedCompletion, snapshotCompletionRequirements } from './workflow-managed-runtime.js';
+import { validManagedControl, validManagedCompletion, snapshotCompletionRequirements, managedRootCharge } from './workflow-managed-runtime.js';
 import type { WorkflowControlLimits, WorkflowControlOptions } from './workflow-managed-contract.js';
+import { WorkflowResourceLedger } from './workflow-resource-control.js';
 import type { WorkflowLimits } from './native-workflow-composition.js';
 
 export interface InitialRun {
@@ -102,6 +103,36 @@ export function currentOwner(policy:TrustedHostPolicy,maxKeyBytes:number):Durabl
   } catch {return {kind:'unknown',code:'OWNER_UNPROVEN'};}
 }
 
+/** 原生控制与根准入描述的同一快照；检查不产生业务执行权限。 */
+export function prepareNativeRoot<I,M extends object,S,O,C extends string>(
+  bound:BoundDefinition<I,M,S,O,C>,limits:DurableStoreLimits,
+):DurableReply<Readonly<Record<string,unknown>>> {
+  try {
+    if (!bound.current()) return rejected('PIN_MISMATCH');
+    const def=bound.definition;
+    const control=record(def.control());
+    if (!control || !record(control.limits) || !record(control.knowledge) ||
+        (control.evidence!==undefined && !record(control.evidence)) ||
+        !validManagedControl(control as unknown as WorkflowControlOptions)) return rejected('INVALID_DEFINITION');
+    const managed=control as unknown as WorkflowControlOptions;
+    if (!validManagedCompletion(def.completion,managed.knowledge.maxItems)||!snapshotCompletionRequirements(def.completion)) {
+      return rejected('INVALID_DEFINITION');
+    }
+    const native=nativeProfile(def.limits,managed.limits);
+    if (native.kind!=='accepted') return native;
+    if (def.limits.maxDepth>limits.maxDepth) return rejected('BOUND_EXCEEDED');
+    // 此局部账本仅用原生算法预检初始容量；不签发持久票据、不扣除真实持久余额。
+    const charge=managedRootCharge(managed.knowledge.maxItems,managed.limits.maxEvents,def.completion.terminalReads,def.completion.observe!==undefined);
+    const probe=new WorkflowResourceLedger(def.limits.maxCalls,def.limits.maxSteps,managed.limits);
+    const check=probe.reserve({},charge);
+    if (!check.ok) return rejected('BUDGET_EXHAUSTED');
+    if (managed.limits.maxActiveMs===0 || managed.limits.maxWallMs===0 || managed.signal?.aborted) return rejected('CONTROL_STOPPED');
+    const nativeDescriptor=Object.freeze({...native.value,rootCharge:charge,knowledgeMaxItems:managed.knowledge.maxItems});
+    if (!bound.current()) return rejected('PIN_MISMATCH');
+    return accepted(nativeDescriptor);
+  } catch {return rejected('INVALID_DEFINITION');}
+}
+
 export interface RunIdentity {
   readonly inputDigest:string;
   readonly policyJson:string;
@@ -123,32 +154,25 @@ export function prepareRunIdentity<I,M extends object,S,O,C extends string>(
     const inputJson=encodeDurableValue(def.input,input,effective.value,effective.value.maxRecordBytes);
     if (inputJson.kind!=='accepted') return inputJson;
     if (decodeDurableValue(def.input,inputJson.value,effective.value,effective.value.maxRecordBytes).kind!=='accepted') return rejected('CODEC_INVALID');
-    const control=record(def.control());
-    if (!control || !record(control.limits) || !record(control.knowledge) ||
-        (control.evidence!==undefined && !record(control.evidence)) ||
-        !validManagedControl(control as unknown as WorkflowControlOptions)) return rejected('INVALID_DEFINITION');
-    const managed=control as unknown as WorkflowControlOptions;
-    if (!validManagedCompletion(def.completion,managed.knowledge.maxItems)||!snapshotCompletionRequirements(def.completion)) {
-      return rejected('INVALID_DEFINITION');
-    }
-    const native=nativeProfile(def.limits,managed.limits);
-    if (native.kind!=='accepted') return native;
-    if (def.limits.maxDepth>effective.value.maxDepth) return rejected('BOUND_EXCEEDED');
-    const nativeJson=canonicalDurableJson(native.value,effective.value,effective.value.maxCheckpointBytes);
+    const root=prepareNativeRoot(bound,effective.value);
+    if (root.kind!=='accepted') return root;
+    const nativeDescriptor=root.value;
+    const nativeJson=canonicalDurableJson(nativeDescriptor,effective.value,effective.value.maxCheckpointBytes);
     if (nativeJson.kind!=='accepted') return nativeJson;
     const profile=canonicalPolicy(effective.value),digest=policyDigest(effective.value);
     const key=durableDigest(JSON.stringify(['dh-run-request-v1',bound.key,inputJson.value,policy.revision,digest,nativeJson.value]));
     if (!bound.current()) return rejected('PIN_MISMATCH');
     return accepted({inputDigest:key,policyJson:profile,policyDigest:digest,policyRevision:policy.revision,
-      native:native.value,limits:effective.value,inputJson:inputJson.value});
+      native:nativeDescriptor,limits:effective.value,inputJson:inputJson.value});
   } catch {return rejected('INVALID_DEFINITION');}
 }
 
 export function initializeRun<I,M extends object,S,O,C extends string>(
-  bound:BoundDefinition<I,M,S,O,C>,identity:RunIdentity,time:TrustedTime,
+  bound:BoundDefinition<I,M,S,O,C>,identity:RunIdentity,time:TrustedTime,rootId:string,
 ):DurableReply<InitialRun> {
   try {
     const d=bound.definition,p=identity.limits;
+    if (!id(rootId,p.maxKeyBytes)) return rejected('BOUND_EXCEEDED');
     const input=decodeDurableValue(d.input,identity.inputJson,p,p.maxRecordBytes);
     if (input.kind!=='accepted') return input;
     const initial=d.initialize(input.value);
@@ -161,7 +185,7 @@ export function initializeRun<I,M extends object,S,O,C extends string>(
     const model=record(n.model);
     const deadline=n.maxWallMs===undefined?null:time.wallMs+Number(n.maxWallMs);
     if (deadline!==null && (!integer(deadline)||deadline<=time.wallMs)) return rejected('DEADLINE_EXPIRED');
-    const budget=canonicalDurableJson({native:n,clockSource:time.sourceId,remaining:{
+    const budget=canonicalDurableJson({rootId,native:n,clockSource:time.sourceId,remaining:{
       calls:n.maxCalls,steps:n.maxSteps,work:n.maxWork,events:n.maxEvents,activeScopes:n.maxActiveScopes,
       activeMs:n.maxActiveMs,modelCalls:model?.maxCalls??0,modelRetries:model?.maxRetries??0},
       requestDigest:identity.inputDigest},p,p.maxCheckpointBytes);

@@ -23,7 +23,7 @@ function definition<T>(id:string,codec:DurableValueCodec<T>,manifest:DurableRebi
     pin:{definitionId:id,version:'1',packageId:'run-fixtures',packageDigest:'a'.repeat(64),
       schemaVersion:1,codecId:codec.id,codecVersion:1,codecManifestDigest:'0'.repeat(64)},
     input:codec,state:codec,output:codec,memory:{},manifest,limits:{maxCalls:10,maxSteps:15,maxDepth:4},
-    control:()=>({limits:{maxWork:100,maxActiveMs:1000,maxWallMs:5000,maxSettlementMs:100,maxNoProgress:5,maxEvents:100,maxActiveScopes:4},
+    control:()=>({limits:{maxWork:1000000,maxActiveMs:1000,maxWallMs:5000,maxSettlementMs:100,maxNoProgress:5,maxEvents:100,maxActiveScopes:4},
       knowledge:{maxItems:10,equal:Object.is,current:()=>({epoch:0,context:{scope:id,revisions:new Map()}})},current:()=>true}),
     completion:{goal:id,requiredKnowledge:[],terminalReads:0,validate:()=>({status:'COMPLETE',value:undefined})},
     initialize:v=>({next:'finish',state:initialize(v)}),
@@ -74,7 +74,8 @@ test('T01c: atomic root and typed local state, exact duplicate, policy and input
       assert.equal(row?.deadline_ms,6000);assert.equal(row?.last_trusted_ms,1000);
       assert.equal(row?.owner_incarnation,null);
       assert.equal(row?.initial_policy_revision,0);
-      const budget=JSON.parse(String(row?.budget_json)) as {remaining:{calls:number;steps:number}};
+      const budget=JSON.parse(String(row?.budget_json)) as {rootId:string;remaining:{calls:number;steps:number}};
+      assert.equal(budget.rootId,one.rootId);
       assert.equal(budget.remaining.calls,10);assert.equal(budget.remaining.steps,15);
       const local=raw.prepare('SELECT checkpoint FROM dh_wf_'+a.key+' WHERE run_id=?').get(one.id);
       assert.equal(Buffer.from(local?.checkpoint as Uint8Array).toString(),'"24"');
@@ -431,4 +432,51 @@ test('T01b: exact logical payload accounting agrees with independent SQLite colu
       take(store.createRun(fresh,'second',12n));check();
     } finally {raw.close();}
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('T01d: native root preflight rejects insufficient budget before initializer and persists the actual charge plan',()=>{
+  const manifest=DurableRebindManifest.declare(()=>{});
+  let initialized=0;
+  const base=definition('root-budget',quantity,manifest,v=>{initialized++;return v;});
+  const short={...base,control:()=>{const c=base.control();return {...c,limits:{...c.limits,maxWork:100}};}};
+  const store=take(DurableClientStore.open({path:':memory:',namespace:'app',storeId:'root-budget',declarations:manifest,policy:policy(()=>undefined,()=>1000)},'create-new'));
+  try {
+    const bad=take(store.bind(short));
+    assert.deepEqual(store.createRun(bad,'short',1n),{kind:'rejected',code:'BUDGET_EXHAUSTED'});
+    assert.equal(initialized,0);
+    assert.deepEqual(take(store.list(10)).records,[]);
+    const good=take(store.bind(base));
+    assert.equal(take(store.createRun(good,'enough',1n)).phase,'CREATED');
+    assert.equal(initialized,1);
+  } finally {store.close();}
+});
+
+test('T01c/d: current native root profile cannot silently replace the persisted root plan at claim',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-native-plan-'));
+  const path=join(dir,'client.sqlite');
+  const manifest=DurableRebindManifest.declare(()=>{});
+  const base=definition('root-plan',quantity,manifest,v=>v);
+  let maxWork=1000000;
+  const d={...base,control:()=>{const c=base.control();return {...c,limits:{...c.limits,maxWork}};}};
+  const store=take(DurableClientStore.open({path,namespace:'app',storeId:'root-plan',declarations:manifest,policy:policy(()=>undefined,()=>1000)},'create-new'));
+  try {
+    const bound=take(store.bind(d)),run=take(store.createRun(bound,'root',1n));
+    maxWork=2000000;
+    assert.deepEqual(store.claimRun(bound,run.id,0),{kind:'rejected',code:'PIN_MISMATCH'});
+    assert.deepEqual(take(store.inspect(run.id)),run);
+    maxWork=1000000;
+    const raw=new DatabaseSync(path);
+    try {
+      const before=String(raw.prepare('SELECT budget_json FROM dh_runs WHERE run_id=?').get(run.id)?.budget_json);
+      const budget=JSON.parse(before) as {native:{rootCharge:{work:number}};remaining:{work:number}};
+      assert.ok(budget.native.rootCharge.work>100);
+      budget.remaining.work++;
+      raw.prepare('UPDATE dh_runs SET budget_json=? WHERE run_id=?').run(JSON.stringify(budget),run.id);
+      assert.deepEqual(store.claimRun(bound,run.id,0),{kind:'rejected',code:'PIN_MISMATCH'});
+      assert.equal(take(store.inspect(run.id)).epoch,0);
+      raw.prepare('UPDATE dh_runs SET budget_json=? WHERE run_id=?').run(before,run.id);
+      assert.equal(take(store.claimRun(bound,run.id,0)).epoch,1);
+      assert.equal(raw.prepare('SELECT budget_json FROM dh_runs WHERE run_id=?').get(run.id)?.budget_json,before);
+    } finally {raw.close();}
+  } finally {store.close();rmSync(dir,{recursive:true,force:true});}
 });

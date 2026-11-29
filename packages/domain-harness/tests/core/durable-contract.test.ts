@@ -125,7 +125,7 @@ function definition(id:string, manifest:DurableRebindManifest):DurableWorkflowDe
       schemaVersion:1,codecId:stringCodec.id,codecVersion:1,codecManifestDigest:'0'.repeat(64)},
     input:stringCodec,state:stringCodec,output:stringCodec,memory:{},manifest,
     limits:{maxCalls:10,maxSteps:10,maxDepth:4},control:()=>({
-      limits:{maxWork:100,maxActiveMs:1000,maxSettlementMs:100,maxNoProgress:10,maxEvents:100,maxActiveScopes:4},
+      limits:{maxWork:1000000,maxActiveMs:1000,maxSettlementMs:100,maxNoProgress:10,maxEvents:100,maxActiveScopes:4},
       knowledge:{current:()=>({epoch:0,context:{scope:'fixture',revisions:new Map()}}),equal:(_k,a,b)=>a===b,maxItems:10},
       current:()=>true,
     }),

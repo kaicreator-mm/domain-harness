@@ -1,5 +1,6 @@
 import { constants } from 'node:buffer';
 import { randomUUID } from 'node:crypto';
+import { allocateNativeRootId } from './workflow-managed-runtime.js';
 import { closeSync, lstatSync, openSync, realpathSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { types } from 'node:util';
@@ -9,10 +10,10 @@ import { accepted, rejected, canonicalPolicy, policyDigest, decodePolicy, resolv
 import type { AccessRequest, DurableReply, DurableStoreLimits, EffectiveStorePolicy, KnownStoreIdentity, StoreOptions, DurableWorkflowDefinition, RunView, DefinitionPin, RunPage } from './durable-contract.js';
 import { inspectRebindManifest, bindDurableDefinition } from './durable-codec.js';
 import type { BoundDefinition } from './durable-codec.js';
-import { currentOwner, currentTrustedTime, prepareRunIdentity, initializeRun, runView } from './durable-run.js';
+import { currentOwner, currentTrustedTime, prepareRunIdentity, prepareNativeRoot, initializeRun, runView } from './durable-run.js';
 import type { RunRow, RunIdentity } from './durable-run.js';
 import { requireDurableCapacity, DurableCapacityError, logicalBytes } from './durable-storage-budget.js';
-import { ownerEncoding, readOwner, validateRunClock } from './durable-admission.js';
+import { ownerEncoding, readOwner, validateRunClock, validateInitialNativeLedger } from './durable-admission.js';
 import { DURABLE_SCHEMA_VERSION, installDurableSchema, verifyDurableSchema, installDurableDefinition, durableDefinitionTable, durableDefinitionSql } from './durable-schema.js';
 
 type Mode = 'create-new' | 'open-known';
@@ -397,10 +398,10 @@ export class DurableClientStore {
       if (before.value!==undefined) return accepted(before.value);
       const now=currentTrustedTime(this.#options.policy,policy.limits.maxKeyBytes);
       if (now.kind!=='accepted') return now;
-      const initial=initializeRun(bound,prepared.value,now.value);
+      const runId=allocateNativeRootId();
+      const initial=initializeRun(bound,prepared.value,now.value,runId);
       if (initial.kind!=='accepted') return initial;
       const value=initial.value;
-      const runId=randomUUID();
       return this.#db.transaction(tx=>{
         const meta=metadata(tx);
         if (!this.#current(meta)) return rejected<RunView>('REVISION_CONFLICT');
@@ -575,6 +576,8 @@ export class DurableClientStore {
       if (!allowed(this.#options,'advance',runId)) return rejected('SCOPE_DENIED');
       const owner=currentOwner(this.#options.policy,p.maxKeyBytes);
       if (owner.kind!=='accepted') return owner;
+      const native=prepareNativeRoot(bound,bound.limits);
+      if (native.kind!=='accepted') return native;
       const encoded=ownerEncoding(owner.value,p);
       if (encoded.kind!=='accepted') return encoded;
       const scope=this.#options.namespace;
@@ -594,6 +597,9 @@ export class DurableClientStore {
         const intersection=intersectDurableLimits(original.value,bound.limits);
         if (intersection.kind!=='accepted') return intersection;
         const effective=intersection.value;
+        const ledger=validateInitialNativeLedger(row,native.value,effective);
+        if (ledger.kind!=='accepted') return ledger;
+        if (bound.definition.limits.maxDepth>effective.maxDepth) return rejected<RunView>('BOUND_EXCEEDED');
         const time=currentTrustedTime(this.#options.policy,effective.maxKeyBytes);
         if (time.kind!=='accepted') return time;
         const clock=validateRunClock(row,time.value,effective);

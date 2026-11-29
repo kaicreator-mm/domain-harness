@@ -141,9 +141,21 @@ export function snapshotCompletionRequirements(policy:{readonly requiredKnowledg
     return Object.freeze(result);
 }
 
+/** 原生根作用域的确定性预付计划；持久准入和原生 reserveScope 共用，不发放票据。 */
+export function managedRootCharge(maxItems:number,maxEvents:number,terminalReads:number,hasObserver:boolean):ResourceCharge {
+  if (!valid(maxItems,4096)||!valid(maxEvents,65536)||!valid(terminalReads)) throw RangeError('Invalid root charge');
+  const finalCalls=1+Number(hasObserver)+terminalReads;
+  return Object.freeze({calls:finalCalls,steps:1+finalCalls,
+    work:4+3*EVENT_SCAN_WORK+finalCalls+knowledgeScanWork(maxItems)+(8+terminalReads)*frameScanWork(maxItems)+Math.floor(maxEvents/4),
+    events:3,activeScopes:1,terminalReads});
+}
+
+/** 原生根标识由 SDK 分配；持久模式在创建事务前分配，重开时不得重新生成。 */
+export function allocateNativeRootId():string {return randomUUID();}
+
 /** 根账本、时钟和输出归属同一个 Session；内部机制不从 SDK 根导出。 */
 export class ManagedRuntime {
-  readonly runId = randomUUID();
+  readonly runId = allocateNativeRootId();
   readonly clock: WorkflowClock;
   readonly #final: WorkflowObservation[] = [];
   #seq = 0;
@@ -394,7 +406,9 @@ export class ManagedRuntime {
     const owner = {};
     const reads = completion?.terminalReads ?? 0;
     const finalCalls = completion === undefined ? 0 : 1 + Number(completion.observe !== undefined) + reads;
-    const charge: ResourceCharge = { calls: finalCalls + actorCalls, steps: 1 + finalCalls + actorCalls,
+    const charge: ResourceCharge = !parent && parentId===undefined && completion!==undefined && actorProjections===undefined && !region
+      ? managedRootCharge(this.control.knowledge.maxItems,this.control.limits.maxEvents,reads,completion.observe!==undefined)
+      : { calls: finalCalls + actorCalls, steps: 1 + finalCalls + actorCalls,
       work: 4 + 3 * EVENT_SCAN_WORK + finalCalls + (completion === undefined
         ? 4 * (this.frameChainCost(parent) + (region ? frameScanWork(region.knowledge.maxItems) : 0)) : knowledgeScanWork(this.control.knowledge.maxItems) + (8 + reads) * this.frameCost + this.progressScanCost)
         + actorCalls + P * (1 + EVENT_SCAN_WORK + this.frameChainCost(parent)),

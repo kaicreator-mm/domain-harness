@@ -169,7 +169,7 @@ function typedDefinition<T>(id:string,codec:DurableValueCodec<T>,valid:(value:T)
     pin:{definitionId:id,version:'1',packageId:'domain-fixture',packageDigest:'a'.repeat(64),schemaVersion:1,
       codecId:codec.id,codecVersion:codec.version,codecManifestDigest:'0'.repeat(64)},
     input:codec,state:codec,output:codec,memory:{},manifest,limits:{maxCalls:10,maxSteps:10,maxDepth:4},
-    control:()=>({limits:{maxWork:100,maxActiveMs:1000,maxSettlementMs:100,maxNoProgress:5,maxEvents:100,maxActiveScopes:4},
+    control:()=>({limits:{maxWork:1000000,maxActiveMs:1000,maxSettlementMs:100,maxNoProgress:5,maxEvents:100,maxActiveScopes:4},
       knowledge:{maxItems:10,equal:Object.is,current:()=>({epoch:0,context:{scope:id,revisions:new Map()}})},current:()=>true}),
     initialize:v=>({next:'validate',state:v}),completion:{goal:id,requiredKnowledge:[],terminalReads:0,
       validate:v=>valid(v)?{status:'COMPLETE',value:undefined}:{status:'REJECT',reason:{code:'DOMAIN_INVALID',message:'invalid'}}},

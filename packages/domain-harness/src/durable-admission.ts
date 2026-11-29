@@ -33,3 +33,20 @@ export function validateRunClock(row:RunRow,time:TrustedTime,limits:DurableStore
     return accepted(undefined);
   } catch {return rejected('STORE_CORRUPT');}
 }
+
+/** T01 尚无已执行的持久扣账；根初始账本必须和实际已绑定的 native 描述一致。
+ * T03 接入实际累计扣账后须使用相应的持久账本格式和剩余额度校验，不得重建初始余额。
+ */
+export function validateInitialNativeLedger(row:RunRow,native:Readonly<Record<string,unknown>>,limits:DurableStoreLimits):DurableReply<void> {
+  try {
+    const budget=JSON.parse(row.budget_json) as {native?:unknown;clockSource?:unknown;remaining?:unknown;requestDigest?:unknown};
+    const model=native.model as {maxCalls?:number;maxRetries?:number}|undefined;
+    if (row.root_id!==row.run_id || row.parent_id!==null) return rejected('STORE_CORRUPT');
+    const expected=canonicalDurableJson({rootId:row.root_id,native,clockSource:budget.clockSource,requestDigest:row.input_digest,remaining:{
+      calls:native.maxCalls,steps:native.maxSteps,work:native.maxWork,events:native.maxEvents,activeScopes:native.maxActiveScopes,
+      activeMs:native.maxActiveMs,modelCalls:model?.maxCalls??0,modelRetries:model?.maxRetries??0}},limits,limits.maxCheckpointBytes);
+    if (expected.kind!=='accepted') return expected;
+    if (expected.value!==row.budget_json) return rejected('PIN_MISMATCH');
+    return accepted(undefined);
+  } catch {return rejected('STORE_CORRUPT');}
+}
