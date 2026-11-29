@@ -1,0 +1,11 @@
+# R47 evaluator-only package — role separated by convention
+Do not provide these files to SDK/consumer implementers or include in version branches. No absolute ACL or technical blindness claim. Public validation commit is parent. fixtures.json stores concrete alternate domain inputs, business expectations and adversarial perturbations; profiles.json fixes override profiles; media files are actual fixtures. assertion-protocol.md defines independent future observation and comparison. verify-fixtures.py and fixture-validation.json are design-only data and arithmetic checks. All SDK product oracles and actual reuse NOT_RUN. Future adapters may not change sealed inputs, predicates or thresholds without new seal.
+
+## R50 successor
+Role-separated successor of the immutable R47 evaluator commit. Retains original fixture data, media and profiles; corrected target variants carry exact native method bindings, independent valid controls, target projections, derived fields, staged causal steps and required observations. The new verifier compares against the independently enumerated target axes and detects coupled invalid conditions and missing required member witnesses. This is preimplementation fixture data verification only. Do not disclose restricted values, merge this branch, or treat a fixture check as a product Oracle execution.
+
+## R53 successor
+This evaluator-only package is the successor of R50. Original business inputs, arithmetic, media, profiles, original abstract discriminators and previous case obligations remain. New native method discriminators bind actual signatures, receivers, authority/registry and exact target differences or explicit staged current guard. The new direct stage records bind 67 members to actual native operation and observation, with added exact pairs for direct registration, acceptedWait/control and other applicable direct stage obligations. Symbolic native identities are recipes for actual native materialization, not proof or SDK DTOs. All actual product behavior remains NOT_RUN.
+
+## R55
+Finite semantic assertion correction to R53 only. The typed public contract and restricted semantic-checker.py govern target-specific observations, exact native input and independent current controls. All product execution remains NOT_RUN.
