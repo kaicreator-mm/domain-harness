@@ -1,0 +1,1 @@
+{"case_count": 66, "domain_counts": {"catalog": 65, "consumer-a": 2, "consumer-b": 2, "media": 11, "repair": 56}, "domain_fixtures": 136, "product_oracles": "NOT_RUN", "profile_count": 3, "result": "PASS_FIXTURE_DATA_AND_ARITHMETIC_ONLY", "variant_instances": 555}

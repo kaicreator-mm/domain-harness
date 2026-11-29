@@ -1,0 +1,28 @@
+{
+  "actual_reuse": "NOT_RUN",
+  "all_product_oracles": "NOT_RUN",
+  "cases": 66,
+  "contract_manifest_sha256": "e840381a81615a6674383f42865e1e64163fe3c587b4f0a05025cb1e086d8cc6",
+  "domain_fixtures": 136,
+  "media_assets": [
+    {
+      "bytes": 1000,
+      "file": "media-a.png",
+      "height": 23,
+      "sha256": "a2fe1299991ee2606b3330a14290708879918a49ca2e516ee35753f3dc304862",
+      "width": 37
+    },
+    {
+      "bytes": 1098,
+      "file": "media-b.png",
+      "height": 41,
+      "sha256": "87a80d4019e961a3f856df3db707f5d555fa460228ffcf4442e6d3a940c1307a",
+      "width": 29
+    }
+  ],
+  "members": 67,
+  "roles": "same-account convention only",
+  "source_head": "e36b311585908aaef9cca823792e5d5d53d24c44",
+  "source_tree": "b9ffe0ba9f9b6e345e839138629ea0146a36277e",
+  "variant_instances": 555
+}
