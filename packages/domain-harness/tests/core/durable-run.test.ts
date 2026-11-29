@@ -480,3 +480,33 @@ test('T01c/d: current native root profile cannot silently replace the persisted 
     } finally {raw.close();}
   } finally {store.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+test('T01b: elapsed local and page operation gates reject before durable mutation or partial disclosure',()=>{
+  const manifest=DurableRebindManifest.declare(()=>{});
+  const dir=mkdtempSync(join(tmpdir(),'dh-time-gates-'));
+  const path=join(dir,'client.sqlite');
+  let slow=false,known:KnownStoreIdentity|undefined;
+  const pause=()=>{Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,70);};
+  const base=definition('time-catalog',quantity,manifest,v=>{if(slow)pause();return v;});
+  const host:TrustedHostPolicy={...policy(()=>known,()=>1000),authorize:r=>{
+    if(slow&&r.action==='read'&&r.runId)pause();
+    return {kind:'accepted',value:undefined};
+  }};
+  let store:DurableClientStore|undefined;
+  try {
+    store=take(DurableClientStore.open({path,namespace:'app',storeId:'time',declarations:manifest,policy:host,
+      limits:{pageOperationMs:30}},'create-new'));known=store.identity;
+    const b=take(store.bind(base));
+    const one=take(store.createRun(b,'ok',1n));
+    const raw=new DatabaseSync(path,{readOnly:true});
+    try {
+      slow=true;
+      assert.deepEqual(store.createRun(b,'slow',2n,{localOperationMs:30}),{kind:'rejected',code:'BOUND_EXCEEDED'});
+      assert.equal(raw.prepare('SELECT count(*) n FROM dh_runs').get()?.n,1);
+      assert.deepEqual(store.list(10),{kind:'rejected',code:'BOUND_EXCEEDED'});
+      slow=false;
+      assert.equal(take(store.list(10)).records[0]?.id,one.id);
+      assert.equal(take(store.createRun(b,'slow',2n)).phase,'CREATED');
+    } finally {raw.close();}
+  } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
+});

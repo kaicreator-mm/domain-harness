@@ -125,3 +125,96 @@ test('T01d: package-root catalog demand and maintenance scheduling create typed 
     assert.equal(continuations,0);
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+test('T01 member pairs: distinct catalog and maintenance stores exercise public configuration and custody',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-member-pairs-'));
+  const domains=['catalog','maintenance'] as const;
+  const active:ClientWorkflowStoreElement[]=[];
+  try {
+    for(const domain of domains) {
+      const path=join(realpathSync(dir),domain+'.sqlite');
+      const slot=createWorkflowSlot(domain+'-quantity',(v):v is bigint=>typeof v==='bigint'&&v>0n);
+      const entry={key:domain+'-quantity',slot,codec:positiveBigInt};
+      const manifest=DurableRebindManifest.declare(r=>r.slot(entry));
+      const manifestDigest=hash('dh-rebind-manifest-v1',[{kind:'slot',key:entry.key,descriptor:{
+        key:entry.key,slotId:slot.id,codec:{id:positiveBigInt.id,version:1}}}]);
+      let called=0;
+      const definition=fixture(domain+'-plan',manifest,manifestDigest,positiveBigInt,positiveBigInt,
+        v=>domain==='catalog'?v*7n:v*24n,()=>called++);
+      let known:KnownStoreIdentity|undefined;
+      let exclusive=false,permit=true,foreign=false,wrongOwner=false;
+      const policy:TrustedHostPolicy={
+        authorize:()=>permit&&!foreign?{kind:'accepted',value:undefined}:{kind:'rejected',code:'SCOPE_DENIED'},
+        currentOwner:()=>({id:domain,hostId:'local',processId:wrongOwner?0:process.pid,incarnationNonce:domain}),
+        trustedNow:()=>({kind:'accepted',value:{wallMs:1000,sourceId:'clock'}}),
+        confirmContinuity:i=>known&&canonical(i)===canonical(known)?{kind:'accepted',value:undefined}:{kind:'rejected',code:'RESTORE_UNPROVEN'},
+        confirmExclusiveMaintenance:()=>exclusive?{kind:'accepted',value:undefined}:{kind:'rejected',code:'OWNER_UNPROVEN'},
+        confirmFormerStopped:()=>({kind:'rejected',code:'OWNER_UNPROVEN'}),
+        verifyCurrentness:async()=>({kind:'rejected',code:'RESTORE_UNPROVEN'}),
+      };
+      const options:StoreOptions={path,namespace:domain,storeId:domain,declarations:manifest,policy,
+        limits:{maxRecordBytes:131072}};
+      assert.equal(ClientWorkflowStoreElement.open(options,'open-known').kind,'rejected');
+      let store=take(ClientWorkflowStoreElement.open(options,'create-new'));active.push(store);
+      const initial=take(store.inspectLimits());
+      known={path,namespace:domain,storeId:domain,generation:0,manifestDigest,policyRevision:initial.revision,policyDigest:initial.digest};
+      const defaults=defaultDurableStoreLimits();assert.ok(Object.isFrozen(defaults));
+      assert.notEqual(defaults,defaultDurableStoreLimits());assert.equal(defaults.maxRecordBytes,65536);
+      assert.throws(()=>Object.assign(defaults,{maxRecordBytes:1}));
+      assert.equal(store.bind({...definition,pin:{...definition.pin,codecManifestDigest:'0'.repeat(64)}}).kind,'rejected');
+      const bound=take(store.bind(definition));
+      const run=take(await bound.start(domain+'-request',3n));
+      const second=take(await bound.start(domain+'-request-2',4n));
+      const large=BigInt('1'.repeat(70000));
+      assert.equal((await bound.start(domain+'-too-large',large,{maxRecordBytes:65536})).kind,'rejected');
+      const expanded=take(await bound.start(domain+'-large',large));
+      assert.equal(expanded.phase,'CREATED');
+      assert.equal(take(await bound.start(domain+'-request',3n)).id,run.id);
+      assert.equal((await bound.start(domain+'-request',4n)).kind,'rejected');
+      assert.equal(take(store.inspect(run.id)).id,run.id);
+      const page=take(store.list(1));assert.ok(page.nextCursor);
+      assert.equal(store.list(1,'forged').kind,'rejected');
+      foreign=true;
+      assert.deepEqual(store.inspect(run.id),{kind:'rejected',code:'SCOPE_DENIED'});
+      assert.deepEqual(store.list(1,page.nextCursor),{kind:'rejected',code:'SCOPE_DENIED'});
+      assert.equal(store.configureLimits(0,{maxRuns:2000}).kind,'rejected');
+      foreign=false;
+      assert.equal(store.configureLimits(0,{maxRuns:2000}).kind,'rejected');
+      assert.deepEqual(take(store.inspectLimits()),initial);
+      exclusive=true;wrongOwner=true;
+      assert.deepEqual(store.configureLimits(0,{maxRuns:2000}),{kind:'unknown',code:'OWNER_UNPROVEN'});
+      wrongOwner=false;
+      assert.equal(store.configureLimits(0,{unknownKey:1} as never).kind,'rejected');
+      assert.equal(store.configureLimits(0,Object.defineProperty({},'maxRuns',{get:()=>{throw Error('accessor');},enumerable:true})).kind,'rejected');
+      const raw=new DatabaseSync(path,{readOnly:true});
+      try {
+        const prior=raw.prepare('SELECT initial_policy_json,initial_policy_digest,budget_json,deadline_ms FROM dh_runs WHERE run_id=?').get(run.id);
+        const configured=take(store.configureLimits(0,{maxRuns:2000}));
+        assert.equal(configured.revision,1);assert.equal(configured.limits.maxRuns,2000);
+        assert.ok(Object.isFrozen(configured.limits));
+        known={...known,policyRevision:configured.revision,policyDigest:configured.digest};
+        assert.equal(store.configureLimits(0,{maxRuns:3000}).kind,'rejected');
+        assert.deepEqual(take(store.inspectLimits()),configured);
+        assert.deepEqual(raw.prepare('SELECT initial_policy_json,initial_policy_digest,budget_json,deadline_ms FROM dh_runs WHERE run_id=?').get(run.id),prior);
+        assert.equal(raw.prepare('SELECT count(*) n FROM dh_runs').get()?.n,3);
+        const table=String(raw.prepare('SELECT physical_name FROM dh_definitions').get()?.physical_name);
+        assert.match(table,/^dh_wf_[0-9a-f]{64}$/);
+        const stored=raw.prepare('SELECT length(checkpoint) AS n FROM '+table+' WHERE run_id=?').get(expanded.id);
+        assert.ok(Number(stored?.n)>65536);
+      } finally {raw.close();}
+      take(store.close());
+      assert.equal(store.inspect(run.id).kind,'rejected');
+      assert.equal(ClientWorkflowStoreElement.open({...options,limits:{}},'open-known').kind,'rejected');
+      const {limits:unused,...implicit}=options;void unused;
+      store=take(ClientWorkflowStoreElement.open(implicit,'open-known'));active.push(store);
+      assert.equal(take(store.inspectLimits()).revision,1);
+      assert.deepEqual(take(store.inspect(run.id)),run);
+      assert.deepEqual(take(store.inspect(second.id)),second);
+      assert.deepEqual(take(store.inspect(expanded.id)),expanded);
+      assert.equal(store.list(1,page.nextCursor).kind,'rejected');
+      permit=false;assert.equal(store.list(2).kind,'rejected');permit=true;
+      assert.equal(called,0);
+      take(store.close());
+    }
+  } finally {for(const store of active)store.close();rmSync(dir,{recursive:true,force:true});}
+});

@@ -1,4 +1,5 @@
 // Actual child process owns the persisted Run until the parent observes its exit.
+import { setInterval, clearInterval } from 'node:timers';
 import { DurableClientStore } from '../../dist/durable-store.js';
 import { DurableRebindManifest, definitionManifestDigest } from '../../dist/durable-codec.js';
 import { defaultDurableStoreLimits } from '../../dist/durable-contract.js';
