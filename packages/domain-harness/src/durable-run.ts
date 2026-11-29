@@ -3,7 +3,8 @@ import { accepted, rejected, canonicalPolicy, policyDigest, resolveDurableLimits
 import type { DurableReply, DurableStoreLimits, EffectiveStorePolicy, RunView, DefinitionPin, TrustedHostPolicy, OwnerIncarnation, TrustedTime } from './durable-contract.js';
 import { canonicalDurableJson, durableDigest, encodeDurableValue, decodeDurableValue } from './durable-codec.js';
 import type { BoundDefinition } from './durable-codec.js';
-import type { WorkflowControlLimits } from './workflow-managed-contract.js';
+import { validManagedControl } from './workflow-managed-runtime.js';
+import type { WorkflowControlLimits, WorkflowControlOptions } from './workflow-managed-contract.js';
 import type { WorkflowLimits } from './native-workflow-composition.js';
 
 export interface InitialRun {
@@ -123,7 +124,9 @@ export function prepareRunIdentity<I,M extends object,S,O,C extends string>(
     if (inputJson.kind!=='accepted') return inputJson;
     if (decodeDurableValue(def.input,inputJson.value,effective.value,effective.value.maxRecordBytes).kind!=='accepted') return rejected('CODEC_INVALID');
     const control=record(def.control());
-    if (!control || !record(control.limits)) return rejected('INVALID_DEFINITION');
+    if (!control || !record(control.limits) || !record(control.knowledge) ||
+        (control.evidence!==undefined && !record(control.evidence)) ||
+        !validManagedControl(control as unknown as WorkflowControlOptions)) return rejected('INVALID_DEFINITION');
     const native=nativeProfile(def.limits,control.limits as WorkflowControlLimits);
     if (native.kind!=='accepted') return native;
     const nativeJson=canonicalDurableJson(native.value,effective.value,effective.value.maxCheckpointBytes);
@@ -165,7 +168,7 @@ export function initializeRun<I,M extends object,S,O,C extends string>(
   } catch {return rejected('INVALID_DEFINITION');}
 }
 
-export function runView(row:RunRow,pin:DefinitionPin):DurableReply<RunView> {
+export function runView(row:Pick<RunRow,'run_id'|'root_id'|'parent_id'|'revision'|'control_revision'|'epoch'|'phase'|'delivery'>,pin:DefinitionPin):DurableReply<RunView> {
   if (!phases.has(row.phase)||!integer(row.revision)||!integer(row.control_revision)||!integer(row.epoch)||
       !['pending','acknowledged','unavailable'].includes(row.delivery) || !row.run_id || !row.root_id) return rejected('STORE_CORRUPT');
   return accepted(Object.freeze({id:row.run_id,rootId:row.root_id,...(row.parent_id===null?{}:{parentId:row.parent_id}),

@@ -288,7 +288,10 @@ function manifestEntry(kind: DeclarationKind, original: object, childDefinition?
   return Object.freeze({kind,key,original,...(childDefinition?{childDefinition}:{}),descriptor,unchanged:()=>checks.every(check=>check())});
 }
 
-/** 只由同步受信声明工厂产生清单；注册器在声明回调退出后立即失效。 */
+/** 只由同步受信声明工厂产生清单；注册器在声明回调退出后立即失效。
+ * @dhKind execution-support
+ * @dhCapability workflow
+ */
 export class DurableRebindManifest {
   private constructor(token: symbol) {
     if (token!==issueManifest) invalidManifest();

@@ -105,6 +105,18 @@ export function snapshotControl(control: WorkflowControlOptions): WorkflowContro
   ...(control.evidence === undefined ? {} : { evidence: Object.freeze({ ...control.evidence }) }) });
 }
 
+/** Native 与持久定义共用此校验，不能建立无法由现有 ManagedRuntime 接纳的根。 */
+export function validManagedControl(control: WorkflowControlOptions): boolean {
+  const l = control.limits;
+  return valid(l.maxNoProgress) && valid(control.knowledge.maxItems, 4096)
+    && typeof control.current === 'function' && typeof control.knowledge.current === 'function'
+    && typeof control.knowledge.equal === 'function'
+    && (control.knowledge.rank === undefined || typeof control.knowledge.rank === 'function')
+    && (control.observe === undefined || typeof control.observe === 'function')
+    && (control.evidence === undefined || (typeof control.evidence.emit === 'function'
+      && typeof control.evidence.required === 'boolean'));
+}
+
 /** 根账本、时钟和输出归属同一个 Session；内部机制不从 SDK 根导出。 */
 export class ManagedRuntime {
   readonly runId = randomUUID();
@@ -170,13 +182,7 @@ export class ManagedRuntime {
 
   constructor(readonly control: WorkflowControlOptions, readonly ledger: WorkflowResourceLedger) {
     const l = control.limits;
-    if (!valid(l.maxNoProgress) || !valid(control.knowledge.maxItems, 4096)
-      || typeof control.current !== 'function' || typeof control.knowledge.current !== 'function'
-      || typeof control.knowledge.equal !== 'function'
-      || (control.knowledge.rank !== undefined && typeof control.knowledge.rank !== 'function')
-      || (control.observe !== undefined && typeof control.observe !== 'function')
-      || (control.evidence !== undefined && (typeof control.evidence.emit !== 'function'
-        || typeof control.evidence.required !== 'boolean'))) throw new RangeError('Invalid managed workflow options');
+    if (!validManagedControl(control)) throw new RangeError('Invalid managed workflow options');
     this.clock = new WorkflowClock(l.maxActiveMs, l.maxWallMs, l.maxSettlementMs, control.signal);
   }
 

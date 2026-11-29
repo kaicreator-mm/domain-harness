@@ -11,7 +11,7 @@ test('T01b: exact fixed schema and trusted per-definition table identity',()=>{
       assert.equal(verifyDurableSchema(tx,0),true);
       for (const [key,id] of [['a'.repeat(64),'catalog'],['b'.repeat(64),'maintenance']] as const) {
         const table=installDurableDefinition(tx,key);
-        tx.run('INSERT INTO dh_definitions VALUES(?,?,?,?,?,?,?,?,?)',[key,key,'fixture','digest',id,'1',1,'manifest',table]);
+        tx.run('INSERT INTO dh_definitions VALUES(?,?,?,?,?,?,?,?,?,?)',[key,key,'fixture','digest',id,'1',1,'manifest',table,'{}']);
       }
       assert.equal(verifyDurableSchema(tx,2),true);
       assert.equal(verifyDurableSchema(tx,1),false);

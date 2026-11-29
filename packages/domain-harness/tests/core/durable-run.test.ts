@@ -83,6 +83,9 @@ test('T01c: atomic root and typed local state, exact duplicate, policy and input
     } finally {raw.close();}
     store.close();
     store=take(DurableClientStore.open(options,'open-known'));
+    assert.deepEqual(take(store.inspect(one.id)),one);
+    assert.deepEqual(take(store.inspect(two.id)),two);
+    assert.equal(store.inspect('unknown-id').kind,'rejected');
     const reopened=take(store.bind(catalog));
     assert.deepEqual(take(store.createRun(reopened,'order-1',12n)),one);
     assert.equal(initializations,1);
@@ -93,6 +96,7 @@ test('T01c: atomic root and typed local state, exact duplicate, policy and input
     const fresh=take(store.bind(catalog));
     assert.equal(store.createRun(fresh,'order-1',12n).kind,'rejected');
     assert.equal(take(store.inspectBoundRun(fresh,one.id)).id,one.id);
+    assert.equal(take(store.inspect(one.id)).id,one.id);
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
 });
 test('T01c: actual failed initializer and scoped capacity leave no partial run rows',()=>{
@@ -236,4 +240,53 @@ test('T01c: real SQLite local insert fault rolls back already inserted root and 
       assert.equal(raw.prepare('SELECT count(*) n FROM dh_runs').get()?.n,1);
     } finally {raw.close();}
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
+});
+test('T01d foundation: authorized status and bounded opaque pages after reopen, no foreign row disclosure',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-run-page-'));
+  const path=join(dir,'client.sqlite');
+  const manifest=DurableRebindManifest.declare(()=>{});
+  const catalog=definition('page-catalog',quantity,manifest,v=>v);
+  const maintenance=definition('page-maintenance',deadline,manifest,v=>v);
+  let known:KnownStoreIdentity|undefined,denied:string|undefined;
+  const host:TrustedHostPolicy={...policy(()=>known,()=>1000),
+    authorize:r=>r.action==='read'&&r.runId===denied&&denied!==undefined?{kind:'rejected',code:'SCOPE_DENIED'}:{kind:'accepted',value:undefined}};
+  const options:StoreOptions={path,namespace:'app',storeId:'page',declarations:manifest,policy:host};
+  let store:DurableClientStore|undefined;
+  try {
+    store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+    const a=take(store.bind(catalog)),b=take(store.bind(maintenance));
+    const one=take(store.createRun(a,'order',1n)),two=take(store.createRun(b,'maintenance',new Date('2027-01-01T00:00:00Z')));
+    const ids=[one.id,two.id].sort();
+    store.close();store=take(DurableClientStore.open(options,'open-known'));
+    assert.equal(take(store.inspect(one.id)).pin.codecId,quantity.id);
+    assert.equal(take(store.inspect(two.id)).pin.codecId,deadline.id);
+    assert.equal(store.list(101).kind,'rejected');
+    const first=take(store.list(1));assert.equal(first.records[0]?.id,ids[0]);
+    assert.ok(first.nextCursor);assert.notEqual(first.nextCursor,ids[0]);
+    assert.equal(store.list(1,'forged').kind,'rejected');
+    denied=ids[1];
+    assert.deepEqual(store.list(1,first.nextCursor),{kind:'rejected',code:'SCOPE_DENIED'});
+    assert.deepEqual(store.list(2),{kind:'rejected',code:'SCOPE_DENIED'});
+    assert.deepEqual(store.inspect(ids[1]!),{kind:'rejected',code:'SCOPE_DENIED'});
+    denied=undefined;
+    const second=take(store.list(1,first.nextCursor));assert.equal(second.records[0]?.id,ids[1]);
+    assert.ok(second.nextCursor);
+    assert.equal(store.list(1,first.nextCursor).kind,'rejected');
+    const end=take(store.list(1,second.nextCursor));assert.equal(end.complete,true);assert.deepEqual(end.records,[]);
+    const old=take(store.list(1));assert.ok(old.nextCursor);
+    take(store.configureLimits(0,{maxRuns:2000}));known=store.identity;
+    assert.equal(store.list(1,old.nextCursor).kind,'rejected');
+    assert.equal(take(store.inspect(one.id)).id,one.id);
+  } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
+});
+test('T01d foundation: native managed control rejection occurs before durable root creation',()=>{
+  const manifest=DurableRebindManifest.declare(()=>{});
+  const base=definition('native-control',quantity,manifest,v=>v);
+  const invalid={...base,control:()=>{const c=base.control();return {...c,knowledge:{...c.knowledge,maxItems:4097}};}};
+  const store=take(DurableClientStore.open({path:':memory:',namespace:'app',storeId:'native',declarations:manifest,policy:policy(()=>undefined,()=>1000)},'create-new'));
+  try {
+    const bound=take(store.bind(invalid));
+    assert.deepEqual(store.createRun(bound,'invalid-native-control',1n),{kind:'rejected',code:'INVALID_DEFINITION'});
+    assert.deepEqual(take(store.list(10)).records,[]);
+  } finally {store.close();}
 });

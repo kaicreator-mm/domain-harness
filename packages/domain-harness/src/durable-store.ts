@@ -5,8 +5,8 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { types } from 'node:util';
 import { SQLiteDatabaseError, SQLiteDatabaseElement } from './standard-sqlite.js';
 import type { SQLiteTransaction } from './standard-sqlite.js';
-import { accepted, rejected, canonicalPolicy, policyDigest, decodePolicy, resolveDurableLimits, durableConnectionOptions, durableSQLiteLength, setDurableBusyTimeout } from './durable-contract.js';
-import type { AccessRequest, DurableReply, DurableStoreLimits, EffectiveStorePolicy, KnownStoreIdentity, StoreOptions, DurableWorkflowDefinition, RunView } from './durable-contract.js';
+import { accepted, rejected, canonicalPolicy, policyDigest, decodePolicy, resolveDurableLimits, durableConnectionOptions, durableSQLiteLength, setDurableBusyTimeout, snapshotDefinitionPin, definitionPinDigest } from './durable-contract.js';
+import type { AccessRequest, DurableReply, DurableStoreLimits, EffectiveStorePolicy, KnownStoreIdentity, StoreOptions, DurableWorkflowDefinition, RunView, DefinitionPin, RunPage } from './durable-contract.js';
 import { inspectRebindManifest, bindDurableDefinition } from './durable-codec.js';
 import type { BoundDefinition } from './durable-codec.js';
 import { currentOwner, currentTrustedTime, prepareRunIdentity, initializeRun, runView } from './durable-run.js';
@@ -28,6 +28,8 @@ interface Metadata {
   readonly subject_count: number;
 }
 const seal = Symbol('durable-store');
+type StatusRow = Pick<RunRow,'run_id'|'scope_id'|'root_id'|'parent_id'|'def_key'|'revision'|'control_revision'|'epoch'|'phase'|'delivery'>;
+const statusSelect='SELECT run_id,scope_id,root_id,parent_id,def_key,revision,control_revision,epoch,phase,delivery FROM dh_runs';
 const runBounds = ' AND length(CAST(budget_json AS BLOB))<=? AND length(CAST(initial_policy_json AS BLOB))<=8192 AND (owner_incarnation IS NULL OR length(CAST(owner_incarnation AS BLOB))<=?)';
 const runSelect = 'SELECT run_id,scope_id,root_id,parent_id,def_key,request_key,input_digest,revision,control_revision,epoch,owner_incarnation,phase,stop_intent,deadline_ms,last_trusted_ms,budget_json,initial_policy_revision,initial_policy_digest,initial_policy_json,delivery FROM dh_runs';
 const metaSql = 'SELECT store_id,namespace,manifest_digest,schema_version,generation,policy_revision,policy_digest,policy_json,logical_payload_bytes,subject_count FROM dh_meta WHERE singleton=1 AND length(CAST(policy_json AS BLOB))<=8192 AND length(CAST(store_id AS BLOB))<=8192 AND length(CAST(namespace AS BLOB))<=8192 AND length(manifest_digest)=64 AND length(policy_digest)=64';
@@ -168,6 +170,7 @@ export class DurableClientStore {
   #closed=false;
   #creating=false;
   readonly #bindings=new WeakMap<object,EffectiveStorePolicy>();
+  #pageCursor:Readonly<{token:string;after:string;policy:EffectiveStorePolicy}>|undefined;
   readonly #options:StoreOptions;
   readonly #db:SQLiteDatabaseElement;
   #identity:KnownStoreIdentity;
@@ -289,6 +292,7 @@ export class DurableClientStore {
         return accepted(Object.freeze({revision:row.policy_revision+1,digest,limits:next.value}));
       });
       if (result.kind!=='accepted') return result;
+      if (this.#effective!==result.value) this.#pageCursor=undefined;
       this.#effective=result.value;
       this.#identity=Object.freeze({...this.#identity,policyRevision:result.value.revision,policyDigest:result.value.digest});
       try {setDurableBusyTimeout(this.#db,result.value.limits.busyTimeoutMs);}
@@ -313,13 +317,13 @@ export class DurableClientStore {
         if (!this.#current(meta) || this.#effective!==policy) return rejected<BoundDefinition<I,M,S,O,C>>('REVISION_CONFLICT');
         if (!allowed(this.#options,'read') || !b.current()) return rejected<BoundDefinition<I,M,S,O,C>>('PIN_MISMATCH');
         const key=b.key,table=durableDefinitionTable(key);
-        const row=tx.get<{def_key:string;pin_digest:string;package_id:string;package_digest:string;definition_id:string;definition_version:string;schema_version:number;codec_manifest:string;physical_name:string}>(
-          'SELECT def_key,pin_digest,package_id,package_digest,definition_id,definition_version,schema_version,codec_manifest,physical_name FROM dh_definitions WHERE def_key=?',[key]);
+        const row=tx.get<{def_key:string;pin_digest:string;package_id:string;package_digest:string;definition_id:string;definition_version:string;schema_version:number;codec_manifest:string;physical_name:string;pin_json:string}>(
+          'SELECT def_key,pin_digest,package_id,package_digest,definition_id,definition_version,schema_version,codec_manifest,physical_name,pin_json FROM dh_definitions WHERE def_key=?',[key]);
         if (row) {
           const actual=tx.get<{sql:string}>('SELECT sql FROM sqlite_schema WHERE type=? AND name=?',['table',table]);
           return row.pin_digest===key && row.package_id===pin.packageId && row.package_digest===pin.packageDigest &&
             row.definition_id===pin.definitionId && row.definition_version===pin.version && row.schema_version===pin.schemaVersion &&
-            row.codec_manifest===pin.codecManifestDigest && row.physical_name===table && actual?.sql===durableDefinitionSql(key)
+            row.codec_manifest===pin.codecManifestDigest && row.physical_name===table && row.pin_json===JSON.stringify(pin) && actual?.sql===durableDefinitionSql(key)
             ?bound:rejected<BoundDefinition<I,M,S,O,C>>('PIN_MISMATCH');
         }
         if (!allowed(this.#options,'create')) return rejected<BoundDefinition<I,M,S,O,C>>('SCOPE_DENIED');
@@ -330,11 +334,11 @@ export class DurableClientStore {
         const previous=tx.get<{def_key:string}>('SELECT def_key FROM dh_definitions WHERE package_id=? AND definition_id=? AND definition_version=? LIMIT 1',
           [pin.packageId,pin.definitionId,pin.version]);
         if (previous) return rejected<BoundDefinition<I,M,S,O,C>>('PIN_MISMATCH');
-        const fields=[key,key,pin.packageId,pin.packageDigest,pin.definitionId,pin.version,pin.schemaVersion,pin.codecManifestDigest,table] as const;
+        const fields=[key,key,pin.packageId,pin.packageDigest,pin.definitionId,pin.version,pin.schemaVersion,pin.codecManifestDigest,table,JSON.stringify(pin)] as const;
         const bytes=fields.reduce<number>((sum,v)=>sum+Buffer.byteLength(String(v)),meta.logical_payload_bytes);
         if (!natural(bytes) || bytes>policy.limits.maxPayloadBytes) return rejected<BoundDefinition<I,M,S,O,C>>('BOUND_EXCEEDED');
         installDurableDefinition(tx,key);
-        tx.run('INSERT INTO dh_definitions VALUES(?,?,?,?,?,?,?,?,?)',fields);
+        tx.run('INSERT INTO dh_definitions VALUES(?,?,?,?,?,?,?,?,?,?)',fields);
         const changed=tx.run('UPDATE dh_meta SET logical_payload_bytes=? WHERE singleton=1 AND policy_revision=? AND policy_digest=?',
           [bytes,policy.revision,policy.digest]).changes;
         if (changed!==1) throw Error('DH_DURABLE_BIND_CONFLICT');
@@ -432,6 +436,85 @@ export class DurableClientStore {
     return runView(row,bound.pin);
   }
 
+  /** 按当前应用权限查询持久身份，不要求旧定义在本进程重新注册。 */
+  inspect(runId:string):DurableReply<RunView> {
+    if (this.#closed || this.#creating) return rejected('STORE_UNADMITTED');
+    const p=this.#effective.limits;
+    if (!identifier(runId,p.maxKeyBytes)) return rejected('INVALID_DEFINITION');
+    this.#creating=true;
+    try {
+      if (!allowed(this.#options,'read',runId)) return rejected('SCOPE_DENIED');
+      return this.#db.transaction(tx=>{
+        if (!this.#current(metadata(tx))) return rejected<RunView>('REVISION_CONFLICT');
+        if (!allowed(this.#options,'read',runId)) return rejected<RunView>('SCOPE_DENIED');
+        const row=tx.get<StatusRow>(statusSelect+' WHERE run_id=? AND scope_id=?',[runId,this.#options.namespace]);
+        if (!row) return rejected<RunView>('SCOPE_DENIED');
+        return this.#status(tx,row);
+      });
+    } catch (error) {return failure(error);}
+    finally {this.#creating=false;}
+  }
+
+  /** 单页游标为本连接签发的不透明令牌；不携带任务 ID，不授权后续读取。 */
+  list(limit:number,cursor?:string):DurableReply<RunPage> {
+    if (this.#closed || this.#creating) return rejected('STORE_UNADMITTED');
+    const policy=this.#effective,p=policy.limits;
+    if (!natural(limit)||limit<1||limit>p.maxReturnItems||limit>p.maxExaminedItems) return rejected('BOUND_EXCEEDED');
+    const prior=this.#pageCursor;
+    if (cursor!==undefined && (!prior||prior.token!==cursor||prior.policy!==policy)) return rejected('SCOPE_DENIED');
+    this.#creating=true;
+    try {
+      if (!allowed(this.#options,'read')) return rejected('SCOPE_DENIED');
+      const result=this.#db.transaction(tx=>{
+        if (!this.#current(metadata(tx))) return rejected<{page:RunPage;after?:string}>('REVISION_CONFLICT');
+        if (!allowed(this.#options,'read')) return rejected<{page:RunPage;after?:string}>('SCOPE_DENIED');
+        let after=cursor===undefined?'':prior!.after;
+        const records:RunView[]=[];
+        // 每次仅取一个有索引的记录，避免未授权记录进入返回值或暴露原始游标。
+        // 保留一次读取确认末页的额度；额度刚好耗尽则返回不透明的下一页。
+        for (let examined=0;examined<limit;examined++) {
+          const row=tx.get<StatusRow>(statusSelect+' WHERE scope_id=? AND run_id>? ORDER BY run_id LIMIT 1',[this.#options.namespace,after]);
+          if (!row) return accepted<{page:RunPage;after?:string}>({page:Object.freeze({records:Object.freeze(records),complete:true})});
+          if (!allowed(this.#options,'read',row.run_id)) return rejected<{page:RunPage;after?:string}>('SCOPE_DENIED');
+          const view=this.#status(tx,row);
+          if (view.kind!=='accepted') return view;
+          records.push(view.value);
+          after=row.run_id;
+        }
+        const token=randomUUID();
+        return accepted({page:Object.freeze({records:Object.freeze(records),complete:false,nextCursor:token}),after});
+      });
+      if (result.kind!=='accepted') return result;
+      const {page,after}=result.value;
+      this.#pageCursor=page.nextCursor&&after?Object.freeze({token:page.nextCursor,after,policy}):undefined;
+      return accepted(page);
+    } catch(error) {return failure(error);}
+    finally {this.#creating=false;}
+  }
+
+  #status(tx:SQLiteTransaction,row:StatusRow):DurableReply<RunView> {
+    const p=this.#effective.limits;
+    if (!/^[0-9a-f]{64}$/.test(row.def_key)) return rejected('STORE_CORRUPT');
+    const stored=tx.get<{pin_json:string;pin_digest:string;physical_name:string;package_id:string;package_digest:string;definition_id:string;definition_version:string;schema_version:number;codec_manifest:string}>(
+      'SELECT pin_json,pin_digest,physical_name,package_id,package_digest,definition_id,definition_version,schema_version,codec_manifest FROM dh_definitions WHERE def_key=? AND length(CAST(pin_json AS BLOB))<=?',
+      [row.def_key,p.maxCheckpointBytes]);
+    if (!stored) return rejected('STORE_CORRUPT');
+    let pin:DefinitionPin;
+    try {pin=JSON.parse(stored.pin_json) as DefinitionPin;}catch{return rejected('STORE_CORRUPT');}
+    const parsed=snapshotDefinitionPin(pin,p.maxKeyBytes);
+    if (parsed.kind!=='accepted') return parsed;
+    const exact=parsed.value,digest=definitionPinDigest(exact,p.maxKeyBytes);
+    const table=durableDefinitionTable(row.def_key);
+    if (digest.kind!=='accepted'||digest.value!==row.def_key||stored.pin_digest!==row.def_key||
+        JSON.stringify(exact)!==stored.pin_json||stored.physical_name!==table||
+        stored.package_id!==exact.packageId||stored.package_digest!==exact.packageDigest||
+        stored.definition_id!==exact.definitionId||stored.definition_version!==exact.version||
+        stored.schema_version!==exact.schemaVersion||stored.codec_manifest!==exact.codecManifestDigest) return rejected('STORE_CORRUPT');
+    const local=tx.get<{revision:number}>('SELECT revision FROM '+table+' WHERE run_id=? AND scope_id=? AND def_key=?',[row.run_id,row.scope_id,row.def_key]);
+    if (!local||local.revision!==row.revision) return rejected('STORE_CORRUPT');
+    return runView(row,exact);
+  }
+
   inspectBoundRun<I,M extends object,S,O,C extends string>(
     bound:BoundDefinition<I,M,S,O,C>,runId:string,
   ):DurableReply<RunView> {
@@ -522,7 +605,7 @@ export class DurableClientStore {
             [revision,runId,scope,bound.key,row.revision]).changes!==1 ||
             tx.run('UPDATE dh_meta SET logical_payload_bytes=? WHERE singleton=1 AND policy_revision=? AND policy_digest=?',
             [bytes,policy.revision,policy.digest]).changes!==1) throw Error('DH_DURABLE_CLAIM_CONFLICT');
-        return runView({...row,owner_incarnation:encoded.value,phase,revision,epoch,last_trusted_ms:time.value.wallMs},bound.pin);
+        return runView({...row,phase,revision,epoch},bound.pin);
       });
     } catch (error) {return failure(error);}
     finally {this.#creating=false;}
@@ -531,7 +614,7 @@ export class DurableClientStore {
   close():DurableReply<void> {
     if (this.#creating) return rejected('STORE_UNADMITTED');
     if (this.#closed) return accepted(undefined);
-    try {this.#db.close();this.#closed=true;return accepted(undefined);}
+    try {this.#db.close();this.#closed=true;this.#pageCursor=undefined;return accepted(undefined);}
     catch (error) {return failure(error);}
   }
 }

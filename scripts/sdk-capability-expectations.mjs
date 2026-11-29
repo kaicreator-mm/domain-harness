@@ -1,5 +1,8 @@
 // Reviewed independent public contract: R75 accepted target API inventory. Update only with approved API delta.
 export const expectedClasses = {
+ ClientWorkflowStoreElement:['standard-element','factory','.open','inspectLimits','configureLimits','bind','inspect','list','close'],
+ DurableWorkflowElement:['standard-element','factory','start'],
+ DurableRebindManifest:['execution-support','factory','.declare'],
  ModelElement:['standard-element','public','generate'],
  KernelLifecycle:['kdp-element','public','start','execute','run','[Symbol.asyncDispose]'],
  WorkflowElement:['abstract-contract','abstract','run'],
@@ -18,10 +21,11 @@ export const expectedClasses = {
  InteractionElement:['standard-element','public','current','cancel','submit','run','runIn'],
  ClarificationElement:['standard-element','factory','.prepare'],
 };
-export const expectedFunctions = ['routeWorkflowOutcome','readJson','readYaml','writeJson','writeYaml',
+export const expectedFunctions = ['defaultDurableStoreLimits','routeWorkflowOutcome','readJson','readYaml','writeJson','writeYaml',
  'runRecognitionHandling','resolveEvidence','invalidateEvidence','selectNextDecision','prepareCandidates',
  'runInteractiveRecognitionHandling','createWorkflowSlot','bindWorkflowFunction','bindWorkflowRegion','runWorkflowRegion'];
 export const expectedTypes = [
+ 'DurableErrorCode','DurableReply','DefinitionPin','DurableValueCodec','DurableStoreLimits','EffectiveStorePolicy','RunPhase','RunView','RunPage','DurableWorkflowDefinition','DurableDeclarationRegistry','StoreOptions','TrustedHostPolicy','KnownStoreIdentity','OwnerIncarnation','TrustedTime','AccessRequest','MemoryScope','MemoryScopeKind',
  'CorePackageMetadata','DomainAppContext','LifecycleInitContext','PackageInitElement','StaticCorePackage','LifecycleLogRecord','LifecycleLogger',
  'StandardWorkflowOutcome','WorkflowLimits','WorkflowRoutes','WorkflowControlLimits','WorkflowControlOptions','WorkflowOccurrence','WorkflowKnowledgeFrame','WorkflowKnowledgePolicy','WorkflowCompletionPolicy','WorkflowContextView','WorkflowTerminalContext','ModelUsage','WorkflowObservation','WorkflowNode','WorkflowNodeOptions','WorkflowAttempt','WorkflowActorOptions','StandardJsonValue','StandardFileOutcome',
  'BoundedQueryLimits','BoundedQueryTruncationReason','BoundedQueryResult','SQLiteScalar','SQLiteNonThenable','SQLiteTransaction',
@@ -41,7 +45,7 @@ export const expectedSupport = {
 };
 export const expectedFamilies={
  lifecycle:['KernelLifecycle','CorePackageMetadata','DomainAppContext','LifecycleInitContext','PackageInitElement','StaticCorePackage','LifecycleLogRecord','LifecycleLogger'],
- workflow:['WorkflowElement','XStateWorkflowElement','NativeWorkflowContext','StandardWorkflowSession','routeWorkflowOutcome','runRecognitionHandling','StandardWorkflowOutcome','WorkflowLimits','WorkflowRoutes','WorkflowControlLimits','WorkflowControlOptions','WorkflowOccurrence','WorkflowKnowledgeFrame','WorkflowKnowledgePolicy','WorkflowCompletionPolicy','WorkflowContextView','WorkflowTerminalContext','ModelUsage','WorkflowObservation','WorkflowNode','WorkflowNodeOptions','WorkflowAttempt','WorkflowActorOptions','createWorkflowSlot','bindWorkflowFunction','bindWorkflowRegion','runWorkflowRegion','WorkflowSlot','WorkflowSlotReader','WorkflowSlotWriter','WorkflowSlotBinding','WorkflowNodeProposal','WorkflowEdit','WorkflowRegionProposal','WorkflowRegionLimits','WorkflowRegionView','WorkflowFunctionBinding','WorkflowCapability','WorkflowRegionDefinition','ModelElement','ModelProfile','ModelToolDescription','ModelToolCall','ModelToolResult','ModelTurn','ModelRequest'],
+ workflow:['ClientWorkflowStoreElement','DurableWorkflowElement','DurableRebindManifest','defaultDurableStoreLimits','DurableErrorCode','DurableReply','DefinitionPin','DurableValueCodec','DurableStoreLimits','EffectiveStorePolicy','RunPhase','RunView','RunPage','DurableWorkflowDefinition','DurableDeclarationRegistry','StoreOptions','TrustedHostPolicy','KnownStoreIdentity','OwnerIncarnation','TrustedTime','AccessRequest','MemoryScope','MemoryScopeKind','WorkflowElement','XStateWorkflowElement','NativeWorkflowContext','StandardWorkflowSession','routeWorkflowOutcome','runRecognitionHandling','StandardWorkflowOutcome','WorkflowLimits','WorkflowRoutes','WorkflowControlLimits','WorkflowControlOptions','WorkflowOccurrence','WorkflowKnowledgeFrame','WorkflowKnowledgePolicy','WorkflowCompletionPolicy','WorkflowContextView','WorkflowTerminalContext','ModelUsage','WorkflowObservation','WorkflowNode','WorkflowNodeOptions','WorkflowAttempt','WorkflowActorOptions','createWorkflowSlot','bindWorkflowFunction','bindWorkflowRegion','runWorkflowRegion','WorkflowSlot','WorkflowSlotReader','WorkflowSlotWriter','WorkflowSlotBinding','WorkflowNodeProposal','WorkflowEdit','WorkflowRegionProposal','WorkflowRegionLimits','WorkflowRegionView','WorkflowFunctionBinding','WorkflowCapability','WorkflowRegionDefinition','ModelElement','ModelProfile','ModelToolDescription','ModelToolCall','ModelToolResult','ModelTurn','ModelRequest'],
  'structured-data':['JsonReader','YamlReader','readJson','readYaml','writeJson','writeYaml','StandardJsonValue','StandardFileOutcome'],
  query:['BoundedQueryElement','BoundedQueryLimits','BoundedQueryTruncationReason','BoundedQueryResult','VectorQueryElement','VectorCandidate','VectorQueryOptions','VectorMatch','VectorQueryResult','GraphQueryElement','TypedGraphEdge','GraphQueryLimits','GraphQueryOptions','GraphPath','GraphQueryResult'],
  database:['SQLiteDatabaseElement','SQLiteDatabaseError','SQLiteScalar','SQLiteNonThenable','SQLiteTransaction','SQLiteDatabaseOptions','SQLiteErrorCode','SQLiteFailureOrigin','SQLiteTerminalFailureDetails'],

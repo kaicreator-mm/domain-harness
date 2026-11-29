@@ -17,7 +17,7 @@ const statements = Object.freeze([
  def_key TEXT PRIMARY KEY, pin_digest TEXT NOT NULL UNIQUE,
  package_id TEXT NOT NULL, package_digest TEXT NOT NULL, definition_id TEXT NOT NULL,
  definition_version TEXT NOT NULL, schema_version INTEGER NOT NULL, codec_manifest TEXT NOT NULL,
- physical_name TEXT NOT NULL UNIQUE
+ physical_name TEXT NOT NULL UNIQUE, pin_json TEXT NOT NULL
 ) STRICT`,
   `CREATE TABLE dh_runs (
  run_id TEXT PRIMARY KEY, scope_id TEXT NOT NULL, root_id TEXT NOT NULL, parent_id TEXT,

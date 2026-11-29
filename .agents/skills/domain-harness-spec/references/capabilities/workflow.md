@@ -42,3 +42,14 @@ Function/Region 每个已接纳尝试均保存独立义务证据，即使没有�
 
 区域接受等价 skip 时，`session.dispositions()` 提供逐逻辑 occurrence 的 definitive skip（attempt 缺省、entered=false、post/effect/acceptance 不适用），candidateSeq 与区域 edit 候选相关；无实际调用或输出，不可当作已执行的 Function。必须由合法等价证据和显式重绑维持后继义务。
 入门：[受控类型化区域的实际示例](../examples/managed-region.mts)。完整受控设计见 [LIFE-20..22](../../../../../docs/specs/domain-harness/lifecycle-workflow.md)；普通无模型和模型路径使用同一根，业务负责真实目标、输入覆盖、授权及结果校验。
+
+## v0.11.6 T01 客户端持久基础（实施阶段）
+
+API: ClientWorkflowStoreElement DurableWorkflowElement DurableRebindManifest defaultDurableStoreLimits StoreOptions DurableWorkflowDefinition DefinitionPin DurableValueCodec RunView RunPage
+
+- `ClientWorkflowStoreElement.open` 显式创建新客户端存储或重开已知存储；不得在重开失败时静默重建。Host 负责真实当前授权和连续性，SQLite 不是外部业务权威。
+- `DurableRebindManifest.declare` 只接纳可信同步声明；生成期固定定义 Pin、注册声明和 Codec 清单，禁止由模型自行构造运行权限。
+- `ClientWorkflowStoreElement#bind` 绑定受信定义；`DurableWorkflowElement#start` 在基础阶段仅建立原子根 Run 与初始状态，返回 CREATED。重复同身份请求返回原 Run；不同输入、定义或有效策略冲突拒绝。
+- `ClientWorkflowStoreElement#inspect` 和 `ClientWorkflowStoreElement#list` 受当前授权限制；游标为本连接的不透明令牌，不是任务访问权。配置变更、重开或新分页可能使旧游标失效。
+- `ClientWorkflowStoreElement#configureLimits` 必须由受信 Host 明确独占维护并比较当前修订。默认值不是部署硬上限，已有 Run 的初始策略不重写。
+- 当前公开入口不执行持久 continuation，不支持恢复、等待或结果确认。相关类型合同不意味着后续运行能力已交付。普通 StandardWorkflowSession 保持原先的原生执行语义。

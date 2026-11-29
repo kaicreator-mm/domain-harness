@@ -37,3 +37,8 @@ export type { WorkflowSlotBinding, WorkflowNodeProposal, WorkflowEdit, WorkflowR
 export { runWorkflowRegion } from './workflow-region.js';
 export { ModelElement } from './model.js';
 export type { ModelProfile, ModelToolDescription, ModelToolCall, ModelToolResult, ModelTurn, ModelRequest } from './model-contract.js';
+
+export { ClientWorkflowStoreElement, DurableWorkflowElement } from './durable-workflow.js';
+export { DurableRebindManifest } from './durable-codec.js';
+export { defaultDurableStoreLimits } from './durable-contract.js';
+export type { DurableErrorCode, DurableReply, DefinitionPin, DurableValueCodec, DurableStoreLimits, EffectiveStorePolicy, RunPhase, RunView, RunPage, DurableWorkflowDefinition, DurableDeclarationRegistry, StoreOptions, TrustedHostPolicy, KnownStoreIdentity, OwnerIncarnation, TrustedTime, AccessRequest, MemoryScope, MemoryScopeKind } from './durable-contract.js';

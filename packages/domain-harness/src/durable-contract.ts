@@ -10,7 +10,10 @@ import type { WorkflowRegionDefinition } from './workflow-region-contract.js';
 import type { DurableRebindManifest } from './durable-codec.js';
 export type { DurableRebindManifest } from './durable-codec.js';
 
-/** 持久化操作的稳定脱敏错误码。 */
+/** 持久操作的脱敏错误码。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export type DurableErrorCode =
   'INVALID_DEFINITION' | 'PIN_MISMATCH' | 'CODEC_INVALID' | 'BOUND_EXCEEDED' | 'SCOPE_DENIED' |
   'REVISION_CONFLICT' | 'OWNER_UNPROVEN' | 'OWNER_BUSY' | 'STALE_EPOCH' | 'CONTROL_STOPPED' |
@@ -18,9 +21,17 @@ export type DurableErrorCode =
   'STORE_IO' | 'STORE_BUSY' | 'COMMIT_UNKNOWN' | 'RESTORE_UNPROVEN' | 'PROVIDER_UNKNOWN' |
   'MODEL_UNKNOWN' | 'ARTIFACT_STALE' | 'CLOCK_UNPROVEN' | 'DEADLINE_EXPIRED' | 'BUDGET_EXHAUSTED';
 
+/** 持久操作的接纳、拒绝或不确定结果。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export type DurableReply<T> = Readonly<{ kind: 'accepted'; value: T }> |
   Readonly<{ kind: 'rejected' | 'unknown'; code: DurableErrorCode }>;
 
+/** 定义、包及 Codec 清单的精确持久身份。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface DefinitionPin {
   readonly definitionId: string;
   readonly version: string;
@@ -32,6 +43,10 @@ export interface DefinitionPin {
   readonly codecManifestDigest: string;
 }
 
+/** 可信业务值的类型化编码与解码。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface DurableValueCodec<T> {
   readonly id: string;
   readonly version: number;
@@ -39,6 +54,10 @@ export interface DurableValueCodec<T> {
   decode(encoded: StandardJsonValue): DurableReply<T>;
 }
 
+/** 可配置的客户端存储及运行资源边界。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface DurableStoreLimits {
   readonly maxRecordBytes: number;
   readonly maxCheckpointBytes: number;
@@ -71,6 +90,10 @@ export interface DurableStoreLimits {
   readonly maxReconcileSubjectsPerCall: number;
 }
 
+/** 当前客户端配置的版本、摘要及完整限额。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface EffectiveStorePolicy {
   readonly revision: number;
   readonly digest: string;
@@ -101,7 +124,10 @@ const byteKeys = new Set<keyof DurableStoreLimits>([
   'maxPayloadBytes', 'maxPhysicalBytes',
 ]);
 
-/** 默认值是可覆盖的初始策略，不是部署硬上限。 */
+/** 默认值是可覆盖的初始策略，不是部署硬上限。
+ * @dhKind function
+ * @dhCapability workflow
+ */
 export function defaultDurableStoreLimits(): Readonly<DurableStoreLimits> {
   return Object.freeze({ ...defaults });
 }
@@ -221,14 +247,35 @@ export function definitionPinDigest(pin: DefinitionPin, maxKeyBytes: number): Du
     .update(JSON.stringify(snapshot.value)).digest('hex'));
 }
 
+/** 持久逻辑运行的操作阶段，独立于业务 Outcome。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export type RunPhase='CREATED'|'RUNNING'|'WAITING'|'PAUSED'|'RECOVERING'|'UNKNOWN'|
  'SUCCEEDED'|'FAILED'|'REJECTED'|'CANCELLED'|'TIMED_OUT';
 export type TerminalPhase=Extract<RunPhase,'SUCCEEDED'|'FAILED'|'REJECTED'|'CANCELLED'|'TIMED_OUT'>;
 
+/** 当前授权下返回的持久运行状态投影。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface RunView {readonly id:string;readonly rootId:string;readonly parentId?:string;readonly pin:DefinitionPin;
  readonly phase:RunPhase;readonly revision:number;readonly controlRevision:number;readonly epoch:number;
  readonly delivery:'pending'|'acknowledged'|'unavailable';readonly reason?:string}
+/** 有界的任务状态页及不透明游标。
+ * @dhKind type
+ * @dhCapability workflow
+ */
+export interface RunPage {readonly records:readonly RunView[];readonly complete:boolean;readonly nextCursor?:string}
+/** 持久记忆及任务授权的作用域种类.
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export type MemoryScopeKind='step'|'workflow'|'task'|'session'|'user'|'app';
+/** 领域授权所使用的明确作用域身份。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface MemoryScope {readonly kind:MemoryScopeKind;readonly id:string}
 export interface MemoryRef {readonly id:string;readonly revision:number;readonly scope:MemoryScope;readonly fieldKey:string;readonly domainId:string;readonly domainPin:string;readonly codecId:string;readonly codecVersion:number;readonly location:Readonly<{kind:'local';runId:string;definitionId:string}|{kind:'shared'}>}
 export interface SourceReference {readonly sourceId:string;readonly revision:string;readonly scope:MemoryScope;readonly validUntil?:number}
@@ -283,6 +330,10 @@ export interface PersistentActor<I,O> {readonly key:string;readonly pin:Definiti
  readonly stages:readonly string[];readonly validateStage:(stage:string,input:I)=>DurableReply<void>;readonly runStage:(stage:string,input:I,root:NativeWorkflowContext)=>Promise<StandardWorkflowOutcome<O>>}
 export interface PersistentRegion<I,O> {readonly key:string;readonly pin:DefinitionPin;readonly input:DurableValueCodec<I>;readonly output:DurableValueCodec<O>;readonly definition:WorkflowRegionDefinition<I,O>}
 
+/** 受信定义的有限声明注册器。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface DurableDeclarationRegistry {
  child<I,CM extends object,S,O,C extends string>(slot:PersistentChild<I,O>,definition:DurableWorkflowDefinition<I,CM,S,O,C>):void;
  actor<I,O>(actor:PersistentActor<I,O>):void;
@@ -300,6 +351,10 @@ export interface DurableExecutionContext<M extends object> {readonly root:Native
  acceptedWait<P>(source:WaitSource<P>):DurableReply<AcceptedWaitInput<P>|undefined>}
 type StepHandler<M extends object,S,O,C extends string>=(context:DurableExecutionContext<M>,
  state:S)=>Promise<DurableStep<S,O,C>>;
+/** 可信持久 Workflow 的类型化定义与声明合同。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface DurableWorkflowDefinition<I,M extends object,S,O,C extends string> {
  readonly pin:DefinitionPin;readonly input:DurableValueCodec<I>;readonly state:DurableValueCodec<S>;
  readonly output:DurableValueCodec<O>;readonly memory:MemoryFields<M>;
@@ -310,7 +365,15 @@ export interface DurableWorkflowDefinition<I,M extends object,S,O,C extends stri
  readonly continuations:Readonly<Record<C,StepHandler<M,S,O,C>>>;
 }
 export type ControlAction='pause'|'resume'|'cancel';
+/** 由应用授权策略检查的作用域和操作。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface AccessRequest {readonly action:'create'|'read'|'memory-read'|'memory-write'|'advance'|'dispatch'|'control'|'restore'|'settle'|'configure-limits';readonly scope:MemoryScope;readonly runId?:string}
+/** 实际 Host 进程的受信 incarnation 身份。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface OwnerIncarnation {readonly id:string;readonly hostId:string;readonly processId:number;readonly incarnationNonce:string}
 export interface RestoreSubject {readonly storeId:string;readonly namespace:string;readonly generation:number;
  readonly sourcePolicyDigest:string;readonly destinationPolicyDigest:string;readonly pinDigest:string;readonly subjectDigest:string;readonly dependencyDigest:string;readonly attemptRevision:number;
@@ -318,9 +381,21 @@ export interface RestoreSubject {readonly storeId:string;readonly namespace:stri
 export type CurrentnessEvidence =
  | Readonly<{kind:'current';sourceId:string;sourceRevision:string;subjectDigest:string}>
  | Readonly<{kind:'superseded'|'unprovable';reason:string}>;
+/** 外部可信连续性校验所使用的精确存储身份。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface KnownStoreIdentity {readonly storeId:string;readonly namespace:string;
  readonly path:string;readonly generation:number;readonly manifestDigest:string;readonly policyRevision:number;readonly policyDigest:string}
+/** 受信时钟读数及其来源。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface TrustedTime {readonly wallMs:number;readonly sourceId:string}
+/** 应用当前授权、时钟、连续性及所有权的可信边界。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface TrustedHostPolicy {readonly currentOwner:()=>OwnerIncarnation;
  readonly confirmContinuity:(identity:KnownStoreIdentity)=>DurableReply<void>;
  readonly trustedNow:()=>DurableReply<TrustedTime>;
@@ -329,6 +404,10 @@ export interface TrustedHostPolicy {readonly currentOwner:()=>OwnerIncarnation;
  readonly confirmExclusiveMaintenance:(identity:KnownStoreIdentity)=>DurableReply<void>;
  readonly confirmFormerStopped:(previous:OwnerIncarnation)=>DurableReply<void>}
 
+/** 可信 Host 提供的客户端存储启动选项。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface StoreOptions {readonly path:string;readonly namespace:string;readonly storeId:string;readonly policy:TrustedHostPolicy;
  readonly limits?:Readonly<Partial<DurableStoreLimits>>;readonly declarations:DurableRebindManifest}
 

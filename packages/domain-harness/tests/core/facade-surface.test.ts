@@ -36,6 +36,11 @@ const expected = [
   'bindWorkflowRegion',
   'runWorkflowRegion',
   'ModelElement',
+  // 0.11.6 T01: 已实现并通过实际测试的持久基础入口。
+  'ClientWorkflowStoreElement',
+  'DurableWorkflowElement',
+  'DurableRebindManifest',
+  'defaultDurableStoreLimits',
 ].sort();
 
 test('原生 SDK Root 只导出明确批准的 Standard/KDP API', () => {
