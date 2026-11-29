@@ -1,0 +1,2 @@
+# R47 public validation package
+Exact contract identity: public-contract-manifest.json. Public case specs and crosswalk contain no hidden domain values. cases.json lists cases, variants and public predicates. crosswalk.json maps AC/O/C/S/AE/CAP and 29 units/seven exits. reuse-members.json specifies paired actual uses, not executed qualification. execution-contract.md and consumer-tasks.md define independent execution. validation.json and verify-public.py prove structure only. All product cases, actual reuse, consumer execution, pack and CI remain NOT_RUN.

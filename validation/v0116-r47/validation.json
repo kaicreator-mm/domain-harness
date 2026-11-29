@@ -1,0 +1,1 @@
+{"cases": 66, "classifications": {"denial": 28, "positive": 32, "unknown": 6}, "coverage_counts": {"AE": 8, "C": 8, "CAP": 11, "S": 6, "family": 10, "primary_ac": 10}, "members": 67, "parents": 7, "product_oracles": "NOT_RUN", "result": "PASS_PUBLIC_STRUCTURE_ONLY", "units": 29}

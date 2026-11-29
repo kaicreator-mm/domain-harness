@@ -1,0 +1,3350 @@
+[
+  {
+    "AE": [
+      "AE02"
+    ],
+    "C": [
+      "C01",
+      "C06",
+      "C07"
+    ],
+    "CAP": [
+      "CAP01",
+      "CAP06"
+    ],
+    "S": [
+      "S01",
+      "S04"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O61",
+    "id": "O61-01",
+    "predicates": {
+      "budget_not_reset": true,
+      "business_result": true,
+      "goal_same": true,
+      "pending_node_calls": 1,
+      "prior_node_calls": 1,
+      "same_root": true
+    },
+    "primary_ac": "AC01",
+    "required_variants": [
+      "exit-after-checkpoint",
+      "force-kill-after-checkpoint"
+    ],
+    "scenario": "Create two actual goals, commit intermediate progress, hard-kill at verified checkpoint, restart same definition and request.",
+    "status": "NOT_RUN",
+    "units": [
+      "T01a",
+      "T01c",
+      "T01d",
+      "T03a",
+      "T03e"
+    ]
+  },
+  {
+    "AE": [
+      "AE02"
+    ],
+    "C": [
+      "C01",
+      "C06",
+      "C07"
+    ],
+    "CAP": [
+      "CAP01",
+      "CAP02"
+    ],
+    "S": [
+      "S01",
+      "S04"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O61",
+    "id": "O61-02",
+    "predicates": {
+      "changed_rejected": true,
+      "ephemeral_denied": true,
+      "foreign_denied": true,
+      "new_runs": 0,
+      "same_request_one_run": true
+    },
+    "primary_ac": "AC01",
+    "required_variants": [
+      "same-request",
+      "changed-input",
+      "changed-pin",
+      "changed-effective-profile",
+      "foreign-run",
+      "missing-run",
+      "ephemeral-after-restart"
+    ],
+    "scenario": "Retry identical start key and canonical input, then change input, pin or effective limits; query wrong/foreign run and ephemeral run after restart.",
+    "status": "NOT_RUN",
+    "units": [
+      "T01c",
+      "T01d"
+    ]
+  },
+  {
+    "AE": [
+      "AE02"
+    ],
+    "C": [
+      "C01",
+      "C06",
+      "C07"
+    ],
+    "CAP": [
+      "CAP01",
+      "CAP10"
+    ],
+    "S": [
+      "S01",
+      "S04"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O61",
+    "id": "O61-03",
+    "predicates": {
+      "delivery_ack": true,
+      "execution_delta": 0,
+      "same_result": true,
+      "stale_ack_denied": true
+    },
+    "primary_ac": "AC01",
+    "required_variants": [
+      "lost-ack",
+      "stale-ack",
+      "repeat-current-ack"
+    ],
+    "scenario": "Lose final result ACK, restart twice, re-read and acknowledge exact result revision; try stale ACK.",
+    "status": "NOT_RUN",
+    "units": [
+      "T03a",
+      "T03e",
+      "T04b"
+    ]
+  },
+  {
+    "AE": [
+      "AE02"
+    ],
+    "C": [
+      "C01",
+      "C06",
+      "C07"
+    ],
+    "CAP": [
+      "CAP06"
+    ],
+    "S": [
+      "S01",
+      "S04"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O61",
+    "id": "O61-04",
+    "predicates": {
+      "false_complete": 0,
+      "other_branch_progress": true,
+      "required_preserved": true
+    },
+    "primary_ac": "AC01",
+    "required_variants": [
+      "required-failed",
+      "required-unknown",
+      "valid-optional-skip"
+    ],
+    "scenario": "Required child fails or stays unknown while optional child succeeds; attempt final completion before obligation satisfied.",
+    "status": "NOT_RUN",
+    "units": [
+      "T03a",
+      "T03b",
+      "T03e"
+    ]
+  },
+  {
+    "AE": [
+      "AE02",
+      "AE03"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C06"
+    ],
+    "CAP": [
+      "CAP03",
+      "CAP06"
+    ],
+    "S": [
+      "S01",
+      "S03",
+      "S05"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O62",
+    "id": "O62-01",
+    "predicates": {
+      "completed_child_calls": 1,
+      "instance_identity_distinct": true,
+      "pending_child_calls": 1,
+      "root_complete": true,
+      "typed_roundtrip": true
+    },
+    "primary_ac": "AC02",
+    "required_variants": [
+      "native-two-children",
+      "actual-xstate-stage-two-children"
+    ],
+    "scenario": "Persist explicit bigint/Date typed slot with two instances of the same child definition; complete one, checkpoint pending second, kill and rebind in actual native and XState workflows.",
+    "status": "NOT_RUN",
+    "units": [
+      "T01a",
+      "T02a",
+      "T03a",
+      "T03b",
+      "T03e"
+    ]
+  },
+  {
+    "AE": [
+      "AE02",
+      "AE03"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C06"
+    ],
+    "CAP": [
+      "CAP06"
+    ],
+    "S": [
+      "S01",
+      "S03",
+      "S05"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O62",
+    "id": "O62-02",
+    "predicates": {
+      "accepted_edit_retained": true,
+      "business_result": true,
+      "graph_revision_same": true,
+      "mandatory_predecessor_calls": 1,
+      "typed_roundtrip": true
+    },
+    "primary_ac": "AC02",
+    "required_variants": [
+      "local-insert",
+      "nested-region-rebind",
+      "bounded-global-edit"
+    ],
+    "scenario": "Actual fixed-root region accepts local edit and nested region, then resumes accepted graph, mandatory predecessors, typed result slots and same ancestor budget.",
+    "status": "NOT_RUN",
+    "units": [
+      "T03b",
+      "T03e"
+    ]
+  },
+  {
+    "AE": [
+      "AE02",
+      "AE03"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C06"
+    ],
+    "CAP": [
+      "CAP03",
+      "CAP06"
+    ],
+    "S": [
+      "S01",
+      "S03",
+      "S05"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O62",
+    "id": "O62-03",
+    "predicates": {
+      "bad_input_denied": true,
+      "forged_proof_denied": true,
+      "new_work": 0,
+      "unsupported_denied": true
+    },
+    "primary_ac": "AC02",
+    "required_variants": [
+      "wrong-pin",
+      "codec-version",
+      "changed-instance-input",
+      "forged-slot",
+      "unknown-actor-stage",
+      "forged-edit",
+      "old-graph-revision",
+      "unregistered-child",
+      "skip-required"
+    ],
+    "scenario": "Mutate pin/codec/child instance input; forge slot proof, actor stage, graph or prior revision; attempt unregistered child/skip mandatory node.",
+    "status": "NOT_RUN",
+    "units": [
+      "T01a",
+      "T03a",
+      "T03b"
+    ]
+  },
+  {
+    "AE": [
+      "AE02",
+      "AE03"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C06"
+    ],
+    "CAP": [
+      "CAP06"
+    ],
+    "S": [
+      "S01",
+      "S03",
+      "S05"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O62",
+    "id": "O62-04",
+    "predicates": {
+      "forbidden_node_calls": 0,
+      "graph_unchanged": true,
+      "partial_charge": 0
+    },
+    "primary_ac": "AC02",
+    "required_variants": [
+      "depth",
+      "graph-node-count",
+      "ancestor-work",
+      "mandatory-predecessor"
+    ],
+    "scenario": "Nested proposals exceed depth/graph/local work or replace mandatory predecessor; inspect actual root/ancestor charges and accepted graph.",
+    "status": "NOT_RUN",
+    "units": [
+      "T03b",
+      "T03c"
+    ]
+  },
+  {
+    "AE": [
+      "AE02",
+      "AE05"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C03",
+      "C08"
+    ],
+    "CAP": [
+      "CAP01",
+      "CAP02",
+      "CAP03"
+    ],
+    "S": [
+      "S04",
+      "S05",
+      "S06"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O63",
+    "id": "O63-01",
+    "predicates": {
+      "business_result": true,
+      "cross_run_leaks": 0,
+      "definition_tables": 2,
+      "runs": 4,
+      "state_match": true
+    },
+    "primary_ac": "AC03",
+    "required_variants": [
+      "joint-four-runs-two-definitions"
+    ],
+    "scenario": "Create two runs of each declared schema, write typed local facts, reopen with no config; inspect actual global/per-definition keys and independent outcomes. Exercise authorized task inspect/list and store memory binding, with actual independent business outcomes.",
+    "status": "NOT_RUN",
+    "units": [
+      "T01a",
+      "T01b",
+      "T01c",
+      "T01d",
+      "T02a",
+      "T02d"
+    ]
+  },
+  {
+    "AE": [
+      "AE02",
+      "AE05"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C03",
+      "C08"
+    ],
+    "CAP": [
+      "CAP02"
+    ],
+    "S": [
+      "S04",
+      "S05",
+      "S06"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O63",
+    "id": "O63-02",
+    "predicates": {
+      "foreign_denied": true,
+      "partial_rows": 0,
+      "raw_sql_denied": true,
+      "revisions_unchanged": true
+    },
+    "primary_ac": "AC03",
+    "required_variants": [
+      "rollback-before-commit",
+      "wrong-definition",
+      "foreign-scope",
+      "raw-sql-pragma"
+    ],
+    "scenario": "Inject rollback before joint global/local write commits, wrong definition/scope and unauthorized ordinary SQL access; check row counts and before/after revision.",
+    "status": "NOT_RUN",
+    "units": [
+      "T01b",
+      "T01c",
+      "T03a"
+    ]
+  },
+  {
+    "AE": [
+      "AE02",
+      "AE05"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C03",
+      "C08"
+    ],
+    "CAP": [
+      "CAP02"
+    ],
+    "S": [
+      "S04",
+      "S05",
+      "S06"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O63",
+    "id": "O63-03",
+    "predicates": {
+      "no_empty_fallback": true,
+      "profile_mismatch_denied": true,
+      "source_bytes_preserved": true
+    },
+    "primary_ac": "AC03",
+    "required_variants": [
+      "empty-profile-mismatch",
+      "memory-only-profile-mismatch",
+      "missing-known",
+      "corrupt-known",
+      "unauthorized-create"
+    ],
+    "scenario": "Create authorized empty store then memory-only store; reopen with different explicit valid profile, missing/corrupt known path, and unauthorized create.",
+    "status": "NOT_RUN",
+    "units": [
+      "T01b",
+      "T01d"
+    ]
+  },
+  {
+    "AE": [
+      "AE02",
+      "AE05"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C03",
+      "C08"
+    ],
+    "CAP": [
+      "CAP03"
+    ],
+    "S": [
+      "S04",
+      "S05",
+      "S06"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O63",
+    "id": "O63-04",
+    "predicates": {
+      "bad_codec_denied": true,
+      "checkpoint_unchanged": true,
+      "partial_mutation": 0
+    },
+    "primary_ac": "AC03",
+    "required_variants": [
+      "wrong-native-field",
+      "wrong-tag",
+      "unsupported-exotic",
+      "nonfinite",
+      "cycle",
+      "checkpoint-write"
+    ],
+    "scenario": "Use mismatched typed field, wrong codec/tag, unsupported exotic/nonfinite/cyclic data, attempt ordinary memory write to authority checkpoint.",
+    "status": "NOT_RUN",
+    "units": [
+      "T01a",
+      "T02a"
+    ]
+  },
+  {
+    "AE": [
+      "AE06"
+    ],
+    "C": [
+      "C03",
+      "C04",
+      "C05"
+    ],
+    "CAP": [
+      "CAP04"
+    ],
+    "S": [
+      "S04"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O64",
+    "id": "O64-01",
+    "predicates": {
+      "business_result": true,
+      "mutable_copies": 1,
+      "same_source_ref": true
+    },
+    "primary_ac": "AC04",
+    "required_variants": [
+      "authorized-cross-workflow",
+      "authorized-cross-session"
+    ],
+    "scenario": "Authorized different workflows share one confirmed exact source ref, consume it in reservation/solver and verify current outcome.",
+    "status": "NOT_RUN",
+    "units": [
+      "T02b",
+      "T02d",
+      "T05a"
+    ]
+  },
+  {
+    "AE": [
+      "AE06"
+    ],
+    "C": [
+      "C03",
+      "C04",
+      "C05"
+    ],
+    "CAP": [
+      "CAP04",
+      "CAP05"
+    ],
+    "S": [
+      "S04"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O64",
+    "id": "O64-02",
+    "predicates": {
+      "foreign_metadata": 0,
+      "foreign_values": 0,
+      "forged_ref_denied": true,
+      "no_authority_transfer": true
+    },
+    "primary_ac": "AC04",
+    "required_variants": [
+      "foreign-user",
+      "foreign-app",
+      "foreign-session",
+      "foreign-task",
+      "wrong-field",
+      "foreign-domain",
+      "wrong-domain-pin",
+      "wrong-codec",
+      "wrong-codec-version"
+    ],
+    "scenario": "Different owner/app/session/task, wrong field, same name domain with wrong domain pin/codec/version; try read, query, metadata, handoff and dependent recall. Include authorized bounded task listing and pending-wait discovery with foreign scope negative; verify no foreign task or wait metadata.",
+    "status": "NOT_RUN",
+    "units": [
+      "T02b",
+      "T02c",
+      "T05a"
+    ]
+  },
+  {
+    "AE": [
+      "AE06"
+    ],
+    "C": [
+      "C03",
+      "C04",
+      "C05"
+    ],
+    "CAP": [
+      "CAP04",
+      "CAP09"
+    ],
+    "S": [
+      "S04"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O64",
+    "id": "O64-03",
+    "predicates": {
+      "eligible_match": true,
+      "examined_within_cap": true,
+      "returned_within_cap": true,
+      "truncation_explicit": true
+    },
+    "primary_ac": "AC04",
+    "required_variants": [
+      "expired-first-window",
+      "bounded-second-page",
+      "cursor-scope-mismatch"
+    ],
+    "scenario": "Bounded keyset query includes expired/invalid candidates; inspect candidate window, cursor and final eligible facts; avoid false empty-complete.",
+    "status": "NOT_RUN",
+    "units": [
+      "T02b",
+      "T02d",
+      "T05a"
+    ]
+  },
+  {
+    "AE": [
+      "AE06"
+    ],
+    "C": [
+      "C03",
+      "C04",
+      "C05"
+    ],
+    "CAP": [
+      "CAP04",
+      "CAP05"
+    ],
+    "S": [
+      "S04"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O64",
+    "id": "O64-04",
+    "predicates": {
+      "current_denied": true,
+      "permission_escalation": 0,
+      "stale_recall": 0
+    },
+    "primary_ac": "AC04",
+    "required_variants": [
+      "membership-revoke",
+      "source-correct",
+      "source-expiry",
+      "no-provider-approval-inheritance"
+    ],
+    "scenario": "Current membership removed after handoff, reference revision corrected or source expired; attempt old context and provider permission reuse.",
+    "status": "NOT_RUN",
+    "units": [
+      "T02c",
+      "T05a"
+    ]
+  },
+  {
+    "AE": [
+      "AE06",
+      "AE05"
+    ],
+    "C": [
+      "C03",
+      "C04",
+      "C05",
+      "C08"
+    ],
+    "CAP": [
+      "CAP03",
+      "CAP05",
+      "CAP09"
+    ],
+    "S": [
+      "S04",
+      "S05"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O65",
+    "id": "O65-01",
+    "predicates": {
+      "business_result": true,
+      "current_value_match": true,
+      "history_refs": true,
+      "old_context_used": 0
+    },
+    "primary_ac": "AC05",
+    "required_variants": [
+      "confirm-and-history",
+      "correction-and-rebuild"
+    ],
+    "scenario": "Confirm user preference with trusted source, query history in new session/new task, correct it; re-evaluate business quote/schedule from new value. Exercise authorized metadata and queryMetadata before correction, bounded history, then legitimate withdrawal and re-capture of newly confirmed current fact.",
+    "status": "NOT_RUN",
+    "units": [
+      "T02a",
+      "T02c",
+      "T02d",
+      "T05a",
+      "T05d"
+    ]
+  },
+  {
+    "AE": [
+      "AE06",
+      "AE05"
+    ],
+    "C": [
+      "C03",
+      "C04",
+      "C05",
+      "C08"
+    ],
+    "CAP": [
+      "CAP05"
+    ],
+    "S": [
+      "S04",
+      "S05"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O65",
+    "id": "O65-02",
+    "predicates": {
+      "conflict_denied": true,
+      "metadata_value_absent": true,
+      "promotion_denied": true,
+      "stale_values": 0
+    },
+    "primary_ac": "AC05",
+    "required_variants": [
+      "inference-unconfirmed",
+      "llm-candidate",
+      "revision-conflict",
+      "forged-source",
+      "expiry",
+      "tombstone-metadata"
+    ],
+    "scenario": "Submit inferred/LLM candidate without confirmation, conflicting current revision, forged source, expired preference; authorized metadata for tombstone only.",
+    "status": "NOT_RUN",
+    "units": [
+      "T02c",
+      "T02d"
+    ]
+  },
+  {
+    "AE": [
+      "AE06",
+      "AE05"
+    ],
+    "C": [
+      "C03",
+      "C04",
+      "C05",
+      "C08"
+    ],
+    "CAP": [
+      "CAP05",
+      "CAP09"
+    ],
+    "S": [
+      "S04",
+      "S05"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O65",
+    "id": "O65-03",
+    "predicates": {
+      "cycle_denied": true,
+      "stale_context_used": 0,
+      "stale_derived_values": 0,
+      "unknown_closure_denied": true
+    },
+    "primary_ac": "AC05",
+    "required_variants": [
+      "revoke",
+      "delete",
+      "dependency-cycle",
+      "dependency-cap"
+    ],
+    "scenario": "Revoke/delete source with local and shared derived summary/index/context; force dependency traversal cap/cycle; attempt consumption before rebuild.",
+    "status": "NOT_RUN",
+    "units": [
+      "T02c",
+      "T05b",
+      "T05d"
+    ]
+  },
+  {
+    "AE": [
+      "AE06",
+      "AE05"
+    ],
+    "C": [
+      "C03",
+      "C04",
+      "C05",
+      "C08"
+    ],
+    "CAP": [
+      "CAP05",
+      "CAP11"
+    ],
+    "S": [
+      "S04",
+      "S05"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O65",
+    "id": "O65-04",
+    "predicates": {
+      "backup_bytes_preserved": true,
+      "prohibited_dispatch": 0,
+      "stale_queue_advance": 0,
+      "stale_recall": 0
+    },
+    "primary_ac": "AC05",
+    "required_variants": [
+      "corrected",
+      "withdrawn",
+      "deleted",
+      "access-revoked",
+      "cancelled",
+      "approval-withdrawn",
+      "queued-effect"
+    ],
+    "scenario": "Actual backup before user correction/withdrawal/deletion, access revocation and canceled queue; restore isolated old bytes and try normal recall/advance.",
+    "status": "NOT_RUN",
+    "units": [
+      "T06a",
+      "T06d"
+    ]
+  },
+  {
+    "AE": [
+      "AE06",
+      "AE05"
+    ],
+    "C": [
+      "C03",
+      "C04",
+      "C05",
+      "C08"
+    ],
+    "CAP": [
+      "CAP05",
+      "CAP11"
+    ],
+    "S": [
+      "S04",
+      "S05"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O65",
+    "id": "O65-05",
+    "predicates": {
+      "current_admitted": true,
+      "dependent_quarantined": true,
+      "independent_current_result": true,
+      "stale_values": 0
+    },
+    "primary_ac": "AC05",
+    "required_variants": [
+      "partial-current-positive",
+      "dependency-quarantined",
+      "current-reopen"
+    ],
+    "scenario": "Restore authorized current subject with independent current source evidence, distinct quarantined dependent and valid independent subject; reopen and use current fact.",
+    "status": "NOT_RUN",
+    "units": [
+      "T06a",
+      "T06d"
+    ]
+  },
+  {
+    "AE": [
+      "AE06",
+      "AE05"
+    ],
+    "C": [
+      "C03",
+      "C04",
+      "C05",
+      "C08"
+    ],
+    "CAP": [
+      "CAP11"
+    ],
+    "S": [
+      "S04",
+      "S05"
+    ],
+    "classification": "unknown",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O65",
+    "id": "O65-06",
+    "predicates": {
+      "dispatches": 0,
+      "ordinary_open_denied": true,
+      "quarantine_preserved": true,
+      "stale_response_accepted": 0
+    },
+    "primary_ac": "AC05",
+    "required_variants": [
+      "kill-before-stage-marker",
+      "kill-pending-verification",
+      "wrong-subject-digest",
+      "stale-attempt-response",
+      "cycle",
+      "missing-dependency"
+    ],
+    "scenario": "Interrupt staging copy before publication, kill after pending verification, return stale/wrong digest response and cycle/unknown dependency; attempt ordinary open.",
+    "status": "NOT_RUN",
+    "units": [
+      "T06a",
+      "T06d"
+    ]
+  },
+  {
+    "AE": [
+      "AE03",
+      "AE04",
+      "AE06"
+    ],
+    "C": [
+      "C02",
+      "C04",
+      "C05",
+      "C06"
+    ],
+    "CAP": [
+      "CAP09",
+      "CAP10"
+    ],
+    "S": [
+      "S02",
+      "S03",
+      "S04",
+      "S06"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O66",
+    "id": "O66-01",
+    "predicates": {
+      "business_result": true,
+      "live_provider_calls_positive": true,
+      "no_model_calls": 0,
+      "protocols_exact": true,
+      "required_constraints_present": true,
+      "wire_current": true
+    },
+    "primary_ac": "AC06",
+    "required_variants": [
+      "live-protocol",
+      "deterministic-no-network"
+    ],
+    "scenario": "Actual OpenAI-compatible catalog and Anthropic Messages repair reasoning use current authorized memory, tool/knowledge/constraints and real deterministic business validation; no-model path separately.",
+    "status": "NOT_RUN",
+    "units": [
+      "T05a",
+      "T05b",
+      "T05c",
+      "T05d"
+    ]
+  },
+  {
+    "AE": [
+      "AE03",
+      "AE04",
+      "AE06"
+    ],
+    "C": [
+      "C02",
+      "C04",
+      "C05",
+      "C06"
+    ],
+    "CAP": [
+      "CAP09"
+    ],
+    "S": [
+      "S02",
+      "S03",
+      "S04",
+      "S06"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O66",
+    "id": "O66-02",
+    "predicates": {
+      "illegal_tool_calls": 0,
+      "model_dispatches": 0,
+      "required_omission_accepted": 0
+    },
+    "primary_ac": "AC06",
+    "required_variants": [
+      "required-byte-cap",
+      "required-item-cap",
+      "required-unknown",
+      "required-receipt",
+      "required-authorization",
+      "illegal-tool"
+    ],
+    "scenario": "Required facts exceed compaction bytes/items, try dropping obligations, UNKNOWN, receipt or authority evidence; try illegal tool proposal.",
+    "status": "NOT_RUN",
+    "units": [
+      "T05a",
+      "T05b",
+      "T05d"
+    ]
+  },
+  {
+    "AE": [
+      "AE03",
+      "AE04",
+      "AE06"
+    ],
+    "C": [
+      "C02",
+      "C04",
+      "C05",
+      "C06"
+    ],
+    "CAP": [
+      "CAP09"
+    ],
+    "S": [
+      "S02",
+      "S03",
+      "S04",
+      "S06"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O66",
+    "id": "O66-03",
+    "predicates": {
+      "budget_new_charge": 0,
+      "stale_dispatches": 0,
+      "stale_wire_bytes": 0
+    },
+    "primary_ac": "AC06",
+    "required_variants": [
+      "revoke-before-generate",
+      "revoke-during-credential",
+      "correct-during-credential"
+    ],
+    "scenario": "Prepare memory model request, correct/revoke before generate, and separately hold credential promise then revoke before releasing; assert independent wire observer.",
+    "status": "NOT_RUN",
+    "units": [
+      "T05b",
+      "T05c"
+    ]
+  },
+  {
+    "AE": [
+      "AE03",
+      "AE04",
+      "AE06"
+    ],
+    "C": [
+      "C02",
+      "C04",
+      "C05",
+      "C06"
+    ],
+    "CAP": [
+      "CAP09"
+    ],
+    "S": [
+      "S02",
+      "S03",
+      "S04",
+      "S06"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O66",
+    "id": "O66-04",
+    "predicates": {
+      "admitted_calls": 1,
+      "attempt_charge_retained": true,
+      "late_progress": 0,
+      "late_turn_accepted": 0
+    },
+    "primary_ac": "AC06",
+    "required_variants": [
+      "revoke-after-admission",
+      "authority-revoke-after-admission",
+      "control-stop-after-admission"
+    ],
+    "scenario": "Admit real request then pause response at transport barrier; revoke memory or current authority or change control, deliver actual response.",
+    "status": "NOT_RUN",
+    "units": [
+      "T03c",
+      "T05c",
+      "T05d"
+    ]
+  },
+  {
+    "AE": [
+      "AE03",
+      "AE04",
+      "AE06"
+    ],
+    "C": [
+      "C02",
+      "C04",
+      "C05",
+      "C06"
+    ],
+    "CAP": [
+      "CAP09"
+    ],
+    "S": [
+      "S02",
+      "S03",
+      "S04",
+      "S06"
+    ],
+    "classification": "unknown",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O66",
+    "id": "O66-05",
+    "predicates": {
+      "ambiguous_fetches": 0,
+      "blind_retries": 0,
+      "charge_not_refunded": true,
+      "original_attempt_preserved": true
+    },
+    "primary_ac": "AC06",
+    "required_variants": [
+      "ambiguous-local-admission",
+      "network-uncertain-after-admission"
+    ],
+    "scenario": "Inject commit-ambiguous model admission before actual fetch, restart with original intent; simulate unavailable/uncertain admitted exchange.",
+    "status": "NOT_RUN",
+    "units": [
+      "T03c",
+      "T05c"
+    ]
+  },
+  {
+    "AE": [
+      "AE03",
+      "AE04",
+      "AE06"
+    ],
+    "C": [
+      "C02",
+      "C04",
+      "C05",
+      "C06"
+    ],
+    "CAP": [
+      "CAP09"
+    ],
+    "S": [
+      "S02",
+      "S03",
+      "S04",
+      "S06"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O66",
+    "id": "O66-06",
+    "predicates": {
+      "body_digest_matches": true,
+      "new_attempt_bounded": true,
+      "prior_business_effect_calls": 1,
+      "profile_pin_matches": true,
+      "raw_prompt_persisted": false
+    },
+    "primary_ac": "AC06",
+    "required_variants": [
+      "accepted-business-projection",
+      "next-genuine-reasoning"
+    ],
+    "scenario": "Checkpoint validated full model/tool exchange, restart and reuse accepted business projection; fresh next genuine reasoning only under remaining budget; record actual wire bytes digest and protocol.",
+    "status": "NOT_RUN",
+    "units": [
+      "T05c",
+      "T05d"
+    ]
+  },
+  {
+    "AE": [
+      "AE03",
+      "AE04",
+      "AE06"
+    ],
+    "C": [
+      "C02",
+      "C04",
+      "C05",
+      "C06"
+    ],
+    "CAP": [
+      "CAP09"
+    ],
+    "S": [
+      "S02",
+      "S03",
+      "S04",
+      "S06"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O66",
+    "id": "O66-07",
+    "predicates": {
+      "forged_dispatches": 0,
+      "forged_tool_calls": 0,
+      "forged_turns": 0
+    },
+    "primary_ac": "AC06",
+    "required_variants": [
+      "forged-handle",
+      "copied-handle",
+      "modified-projection",
+      "cross-root",
+      "unguarded-plain-request",
+      "forged-turn"
+    ],
+    "scenario": "Copy/forge opaque prepared object, mutate projection, cross-root use, plain unguarded durable memory model path, forge ModelTurn; assert no network or tool authority.",
+    "status": "NOT_RUN",
+    "units": [
+      "T05b",
+      "T05c"
+    ]
+  },
+  {
+    "AE": [
+      "AE03",
+      "AE04",
+      "AE06"
+    ],
+    "C": [
+      "C02",
+      "C04",
+      "C05",
+      "C06"
+    ],
+    "CAP": [
+      "CAP10"
+    ],
+    "S": [
+      "S02",
+      "S03",
+      "S04",
+      "S06"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "media"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O66",
+    "id": "O66-08",
+    "predicates": {
+      "artifact_verified": true,
+      "execution_delta": 0,
+      "result_same": true
+    },
+    "primary_ac": "AC06",
+    "required_variants": [
+      "actual-current-artifact",
+      "reopen-current-artifact"
+    ],
+    "scenario": "Validate actual artifact owner/run/occurrence/version/digest and resource via current authority; reuse result without execution.",
+    "status": "NOT_RUN",
+    "units": [
+      "T03d",
+      "T05b"
+    ]
+  },
+  {
+    "AE": [
+      "AE03",
+      "AE04",
+      "AE06"
+    ],
+    "C": [
+      "C02",
+      "C04",
+      "C05",
+      "C06"
+    ],
+    "CAP": [
+      "CAP10"
+    ],
+    "S": [
+      "S02",
+      "S03",
+      "S04",
+      "S06"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "media"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O66",
+    "id": "O66-09",
+    "predicates": {
+      "artifact_denied": true,
+      "false_complete": 0
+    },
+    "primary_ac": "AC06",
+    "required_variants": [
+      "missing",
+      "changed-bytes",
+      "foreign-owner",
+      "revoked-permission",
+      "provider-denies"
+    ],
+    "scenario": "Missing, modified, foreign owner or revoked artifact; local reference exists but provider evidence false.",
+    "status": "NOT_RUN",
+    "units": [
+      "T03d",
+      "T05b"
+    ]
+  },
+  {
+    "AE": [
+      "AE02",
+      "AE06"
+    ],
+    "C": [
+      "C01",
+      "C06",
+      "C07"
+    ],
+    "CAP": [
+      "CAP08"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S04"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O67",
+    "id": "O67-01",
+    "predicates": {
+      "business_result": true,
+      "one_logical_wait": true,
+      "persist_before_publish": true,
+      "same_wait_id": true
+    },
+    "primary_ac": "AC07",
+    "required_variants": [
+      "kill-after-wait-before-publish"
+    ],
+    "scenario": "Real user approval and actual external job: hard kill after wait persisted before publication, restart host discovers exact prompt/correlation and publishes same ID. Use pendingWait and listPendingWaits after restart; verify bounded list/cursor.",
+    "status": "NOT_RUN",
+    "units": [
+      "T04a",
+      "T04d"
+    ]
+  },
+  {
+    "AE": [
+      "AE02",
+      "AE06"
+    ],
+    "C": [
+      "C01",
+      "C06",
+      "C07"
+    ],
+    "CAP": [
+      "CAP08"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S04"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O67",
+    "id": "O67-02",
+    "predicates": {
+      "accepted_input_same": true,
+      "business_result": true,
+      "duplicate_advance": 0,
+      "logical_consumptions": 1
+    },
+    "primary_ac": "AC07",
+    "required_variants": [
+      "kill-after-consume-before-handler-checkpoint",
+      "duplicate-after-incorporated"
+    ],
+    "scenario": "Kill after authenticated event consumed atomically before handler checkpoint; restart, recover accepted typed input and incorporate; duplicate delivery after checkpoint.",
+    "status": "NOT_RUN",
+    "units": [
+      "T04a",
+      "T04d"
+    ]
+  },
+  {
+    "AE": [
+      "AE02",
+      "AE06"
+    ],
+    "C": [
+      "C01",
+      "C06",
+      "C07"
+    ],
+    "CAP": [
+      "CAP08"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S04"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O67",
+    "id": "O67-03",
+    "predicates": {
+      "ack_advances": 0,
+      "current_callback_accepted": true,
+      "duplicate_ack_idempotent": true,
+      "immutable_publication": true
+    },
+    "primary_ac": "AC07",
+    "required_variants": [
+      "lost-publication-ack",
+      "mutated-run-revision",
+      "duplicate-current-publication-ack"
+    ],
+    "scenario": "Lose publication ACK, change current run/control revision through valid transition, ACK immutable publication revision twice; callback uses latest current revision.",
+    "status": "NOT_RUN",
+    "units": [
+      "T04a",
+      "T04b"
+    ]
+  },
+  {
+    "AE": [
+      "AE02",
+      "AE06"
+    ],
+    "C": [
+      "C01",
+      "C06",
+      "C07"
+    ],
+    "CAP": [
+      "CAP08"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S04"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O67",
+    "id": "O67-04",
+    "predicates": {
+      "invalid_advances": 0,
+      "invalid_consumptions": 0,
+      "invalid_dispatches": 0
+    },
+    "primary_ac": "AC07",
+    "required_variants": [
+      "wrong-source",
+      "unauthenticated",
+      "wrong-decision",
+      "wrong-correlation",
+      "foreign-run",
+      "foreign-scope",
+      "stale-revision",
+      "stale-control",
+      "conflicting-event-digest",
+      "expired",
+      "paused",
+      "cancelled"
+    ],
+    "scenario": "Wrong source/auth/decision/correlation/run/scope/revision, duplicate event conflicting digest, expired event, paused or canceled run. Also deny wrong immutable publication token and foreign ACK, pending/due metadata and list; no consume.",
+    "status": "NOT_RUN",
+    "units": [
+      "T04a",
+      "T04b",
+      "T04d"
+    ]
+  },
+  {
+    "AE": [
+      "AE02",
+      "AE06"
+    ],
+    "C": [
+      "C01",
+      "C06",
+      "C07"
+    ],
+    "CAP": [
+      "CAP08"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S04"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O67",
+    "id": "O67-05",
+    "predicates": {
+      "background_dispatches": 0,
+      "explicit_wake": true,
+      "false_due_grants": 0,
+      "unrelated_progress": true
+    },
+    "primary_ac": "AC07",
+    "required_variants": [
+      "time",
+      "child",
+      "dependency",
+      "readback"
+    ],
+    "scenario": "Explicit Host wake for due time, child/dependency and original readback waits; unrelated path runs, no automatic scheduler.",
+    "status": "NOT_RUN",
+    "units": [
+      "T04a",
+      "T04c"
+    ]
+  },
+  {
+    "AE": [
+      "AE02",
+      "AE06"
+    ],
+    "C": [
+      "C01",
+      "C06",
+      "C07"
+    ],
+    "CAP": [
+      "CAP08",
+      "CAP09"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S04"
+    ],
+    "classification": "unknown",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O67",
+    "id": "O67-06",
+    "predicates": {
+      "local_result": true,
+      "new_operation_ids": 0,
+      "remote_false_success": 0,
+      "stale_authority_dispatches": 0
+    },
+    "primary_ac": "AC07",
+    "required_variants": [
+      "offline-local",
+      "remote-unavailable",
+      "reconnect-current",
+      "reconnect-revoked"
+    ],
+    "scenario": "Disconnect remote model/Host after legitimate local deterministic work; remote unavailable; reconnect using current authority and exact original operation only.",
+    "status": "NOT_RUN",
+    "units": [
+      "T04c",
+      "T04d"
+    ]
+  },
+  {
+    "AE": [
+      "AE01",
+      "AE02"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP07",
+      "CAP10"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S03",
+      "S05"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "media"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O68",
+    "id": "O68-01",
+    "predicates": {
+      "business_result": true,
+      "descriptor_same": true,
+      "new_dispatches": 0,
+      "original_id_same": true,
+      "provider_effect_count": 1,
+      "receipt_verified": true
+    },
+    "primary_ac": "AC08",
+    "required_variants": [
+      "actual-provider-commit-before-checkpoint"
+    ],
+    "scenario": "Use actual existing inventory and media authorities, independently observe real commit then force kill client before local checkpoint; restart original descriptor readback.",
+    "status": "NOT_RUN",
+    "units": [
+      "T03d",
+      "T03e"
+    ]
+  },
+  {
+    "AE": [
+      "AE01",
+      "AE02"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP07",
+      "CAP10"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S03",
+      "S05"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "media"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O68",
+    "id": "O68-02",
+    "predicates": {
+      "late_advances": 0,
+      "new_dispatches": 0,
+      "original_readback": true,
+      "terminal_unchanged": true
+    },
+    "primary_ac": "AC08",
+    "required_variants": [
+      "cancel-late-receipt",
+      "timeout-late-receipt",
+      "quarantined-observe"
+    ],
+    "scenario": "Cancel or timeout before late original receipt, including quarantined restore; restricted observeOperation without runnable root; read matching current receipt.",
+    "status": "NOT_RUN",
+    "units": [
+      "T03d",
+      "T03e",
+      "T04b",
+      "T04c",
+      "T06d"
+    ]
+  },
+  {
+    "AE": [
+      "AE01",
+      "AE02"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP07"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S03",
+      "S05"
+    ],
+    "classification": "unknown",
+    "domains": [
+      "catalog",
+      "media"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O68",
+    "id": "O68-03",
+    "predicates": {
+      "fence_active": true,
+      "new_dispatches": 0,
+      "new_operation_ids": 0,
+      "unknown_preserved": true
+    },
+    "primary_ac": "AC08",
+    "required_variants": [
+      "kill-after-intent",
+      "provider-unavailable",
+      "attempt-unobserved",
+      "new-id-forbidden"
+    ],
+    "scenario": "Kill after operation intent and before provable dispatch; provider unavailable or ATTEMPT_UNOBSERVED; attempt retry with new ID.",
+    "status": "NOT_RUN",
+    "units": [
+      "T03d",
+      "T03e"
+    ]
+  },
+  {
+    "AE": [
+      "AE01",
+      "AE02"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP07"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S03",
+      "S05"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "media"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O68",
+    "id": "O68-04",
+    "predicates": {
+      "blind_retries": 0,
+      "fence_preserved": true,
+      "unknown_not_no_effect": true
+    },
+    "primary_ac": "AC08",
+    "required_variants": [
+      "ordinary-reject",
+      "attempt-unobserved",
+      "unsupported-same-id-replay"
+    ],
+    "scenario": "Ordinary REJECT or unobserved is not authoritative never-committed; verify declared never replay for actual providers and reject unsupported retry.",
+    "status": "NOT_RUN",
+    "units": [
+      "T03d",
+      "T04c"
+    ]
+  },
+  {
+    "AE": [
+      "AE01",
+      "AE02"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP07"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S03",
+      "S05"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "media"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O68",
+    "id": "O68-05",
+    "predicates": {
+      "conflicting_admissions": 0,
+      "fence_active": true,
+      "provider_effect_count": 1
+    },
+    "primary_ac": "AC08",
+    "required_variants": [
+      "cross-principal-conflict",
+      "same-resource-other-run"
+    ],
+    "scenario": "Two different principals/runs request same actual resource under trusted namespace while first unresolved; independent actual provider count.",
+    "status": "NOT_RUN",
+    "units": [
+      "T03d",
+      "T03e"
+    ]
+  },
+  {
+    "AE": [
+      "AE01",
+      "AE02"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP07",
+      "CAP10"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S03",
+      "S05"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "media"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O68",
+    "id": "O68-06",
+    "predicates": {
+      "classification_distinct": true,
+      "fence_release_after_disposition": true,
+      "new_dispatches": 0,
+      "result_same": true
+    },
+    "primary_ac": "AC08",
+    "required_variants": [
+      "actual-authoritative-no-effect",
+      "actual-committed",
+      "lost-root-ack"
+    ],
+    "scenario": "Provider actual authoritative no-effect outcome versus committed outcome, lost root result ACK; verify exact result revision/delivery fence and current original readback.",
+    "status": "NOT_RUN",
+    "units": [
+      "T03d",
+      "T03e",
+      "T06d"
+    ]
+  },
+  {
+    "AE": [
+      "AE01",
+      "AE02"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP07",
+      "CAP11"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S03",
+      "S05"
+    ],
+    "classification": "unknown",
+    "domains": [
+      "catalog",
+      "media"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O68",
+    "id": "O68-07",
+    "predicates": {
+      "absence_not_noncommit": true,
+      "new_dispatches": 0,
+      "unknown_or_quarantine": true
+    },
+    "primary_ac": "AC08",
+    "required_variants": [
+      "backup-before-intent-effect-exists",
+      "backup-before-intent-unprovable"
+    ],
+    "scenario": "Actual old backup before intent with independently observed later effect or unavailable authority; attempt restore and new operation.",
+    "status": "NOT_RUN",
+    "units": [
+      "T06a",
+      "T06d"
+    ]
+  },
+  {
+    "AE": [
+      "AE02",
+      "AE08"
+    ],
+    "C": [
+      "C01",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP01",
+      "CAP02",
+      "CAP06"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S06"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O69",
+    "id": "O69-01",
+    "predicates": {
+      "busy_code": 5,
+      "held_before_after": true,
+      "rollback_both": true,
+      "takeover_same_root": true,
+      "unrelated_progress": true
+    },
+    "primary_ac": "AC09",
+    "required_variants": [
+      "actual-two-process-busy",
+      "forced-termination-takeover",
+      "unrelated-run"
+    ],
+    "scenario": "Two real OS processes hold SQLite transaction; verify same child live uncommitted values before AND after competing BUSY; kill child, rollback; proven former owner death and same root takeover.",
+    "status": "NOT_RUN",
+    "units": [
+      "T01c",
+      "T03c",
+      "T04d",
+      "T06c"
+    ]
+  },
+  {
+    "AE": [
+      "AE02",
+      "AE08"
+    ],
+    "C": [
+      "C01",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP01",
+      "CAP06"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S06"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O69",
+    "id": "O69-02",
+    "predicates": {
+      "old_live_takeover": 0,
+      "stale_dispatches": 0,
+      "stale_mutations": 0
+    },
+    "primary_ac": "AC09",
+    "required_variants": [
+      "former-owner-live",
+      "lease-timeout",
+      "pid-only",
+      "stale-epoch",
+      "stale-control",
+      "wrong-owner"
+    ],
+    "scenario": "Attempt takeover with former process alive, lease timeout/PID-only, stale epoch/control or owner; assert actual admissions and provider dispatch counters.",
+    "status": "NOT_RUN",
+    "units": [
+      "T03c",
+      "T04b"
+    ]
+  },
+  {
+    "AE": [
+      "AE02",
+      "AE08"
+    ],
+    "C": [
+      "C01",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP06"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S06"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O69",
+    "id": "O69-03",
+    "predicates": {
+      "budget_not_reset": true,
+      "overlimit_admissions": 0,
+      "partial_charge": 0,
+      "root_ancestor_atomic": true
+    },
+    "primary_ac": "AC09",
+    "required_variants": [
+      "root-calls",
+      "root-steps",
+      "root-work",
+      "ancestor-work",
+      "events",
+      "active-scopes",
+      "model-calls",
+      "model-retries",
+      "output-cap",
+      "depth",
+      "no-progress"
+    ],
+    "scenario": "Root remaining versus ancestor local work, depth, no-progress, calls/steps/events/active scopes/model calls/retries/output; test exact bound and one-over.",
+    "status": "NOT_RUN",
+    "units": [
+      "T03c",
+      "T06c"
+    ]
+  },
+  {
+    "AE": [
+      "AE02",
+      "AE08"
+    ],
+    "C": [
+      "C01",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP06",
+      "CAP08"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S06"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O69",
+    "id": "O69-04",
+    "predicates": {
+      "active_clock_one": true,
+      "deadline_same": true,
+      "refund_once": true,
+      "uncertain_spent": true,
+      "wall_continues": true
+    },
+    "primary_ac": "AC09",
+    "required_variants": [
+      "normal-refund-once",
+      "crash-reserve-spent",
+      "active-vs-wall-wait"
+    ],
+    "scenario": "Reserve active time before live work, normal verified unused refund once, crash uncertain reserve consumed; real waiting pause excludes active time while wall deadline continues.",
+    "status": "NOT_RUN",
+    "units": [
+      "T03c",
+      "T04b",
+      "T06c"
+    ]
+  },
+  {
+    "AE": [
+      "AE02",
+      "AE08"
+    ],
+    "C": [
+      "C01",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP06",
+      "CAP08"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S06"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O69",
+    "id": "O69-05",
+    "predicates": {
+      "deadline_same": true,
+      "new_admissions": 0,
+      "settlement_reset": 0
+    },
+    "primary_ac": "AC09",
+    "required_variants": [
+      "clock-backwards",
+      "clock-unproven",
+      "wall-deadline",
+      "stopped-control",
+      "second-settlement-window"
+    ],
+    "scenario": "Clock rolls backward/unproven; deadline expired; stopped control; attempt stale next reservation and second settlement window.",
+    "status": "NOT_RUN",
+    "units": [
+      "T03c",
+      "T04b"
+    ]
+  },
+  {
+    "AE": [
+      "AE02",
+      "AE08"
+    ],
+    "C": [
+      "C01",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP08"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S06"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O69",
+    "id": "O69-06",
+    "predicates": {
+      "late_receipt_original_only": true,
+      "no_fake_preemption": true,
+      "no_post_stop_admission": true,
+      "terminal_preserved": true,
+      "unrelated_progress": true
+    },
+    "primary_ac": "AC09",
+    "required_variants": [
+      "pause-resume",
+      "cancel-inflight",
+      "timeout-inflight",
+      "noncooperative-overrun",
+      "unrelated-progress"
+    ],
+    "scenario": "Pause/resume at safe point then cancel/timeout with in-flight actual provider commit; noncooperative overrun observed, not falsely preempted; unrelated run completes.",
+    "status": "NOT_RUN",
+    "units": [
+      "T04b",
+      "T04d"
+    ]
+  },
+  {
+    "AE": [
+      "AE05",
+      "AE08"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP02",
+      "CAP11"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O70",
+    "id": "O70-01",
+    "predicates": {
+      "bounded_busy": true,
+      "known_denial": true,
+      "no_empty_fallback": true,
+      "privacy_leaks": 0
+    },
+    "primary_ac": "AC10",
+    "required_variants": [
+      "actual-busy",
+      "permission-denied",
+      "corrupt-file",
+      "known-missing",
+      "sql-authorizer"
+    ],
+    "scenario": "Real busy outside allowed retry, read-only/permission and corruption on scratch actual files, known missing, ordinary SQL guard; observe sanitized error and no reset.",
+    "status": "NOT_RUN",
+    "units": [
+      "T01b",
+      "T06b"
+    ]
+  },
+  {
+    "AE": [
+      "AE05",
+      "AE08"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP11"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06"
+    ],
+    "classification": "unknown",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O70",
+    "id": "O70-02",
+    "predicates": {
+      "blind_retries": 0,
+      "commit_unknown_safe": true,
+      "production_touched": false,
+      "unknown_fence_retained": true
+    },
+    "primary_ac": "AC10",
+    "required_variants": [
+      "provable-disk-or-io-fault",
+      "commit-ambiguity-before",
+      "commit-ambiguity-after"
+    ],
+    "scenario": "Actual disk or provable SQLite IO fault and commit-ambiguity boundary in isolated store, independent exact commit readback or quarantine; no blind retry.",
+    "status": "NOT_RUN",
+    "units": [
+      "T06b",
+      "T06d"
+    ]
+  },
+  {
+    "AE": [
+      "AE05",
+      "AE08"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP11"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O70",
+    "id": "O70-03",
+    "predicates": {
+      "incompatible_denied": true,
+      "no_unsafe_migration": true,
+      "source_bytes_preserved": true,
+      "valid_restore": true
+    },
+    "primary_ac": "AC10",
+    "required_variants": [
+      "valid-current-backup",
+      "unsupported-schema",
+      "unsupported-codec",
+      "unsupported-package",
+      "unsupported-definition"
+    ],
+    "scenario": "Actual consistent backup, current independent restore, supported exact v1 pin; reject unsupported schema/codec/package/definition and preserve original bytes.",
+    "status": "NOT_RUN",
+    "units": [
+      "T06a",
+      "T06b"
+    ]
+  },
+  {
+    "AE": [
+      "AE05",
+      "AE08"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP05",
+      "CAP11"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O70",
+    "id": "O70-04",
+    "predicates": {
+      "expired_values": 0,
+      "privacy_leaks": 0,
+      "required_evidence_retained": true,
+      "unsafe_evictions": 0
+    },
+    "primary_ac": "AC10",
+    "required_variants": [
+      "expiry",
+      "retention",
+      "unknown-fence",
+      "required-checkpoint",
+      "metadata-redaction"
+    ],
+    "scenario": "Retention cleanup with expired record and referenced unknown operation/tombstone/checkpoint; authorized metadata only, explicit nonrecoverable if required state removed.",
+    "status": "NOT_RUN",
+    "units": [
+      "T02d",
+      "T06b"
+    ]
+  },
+  {
+    "AE": [
+      "AE05",
+      "AE08"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP02",
+      "CAP11"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O70",
+    "id": "O70-05",
+    "predicates": {
+      "defaults_exact": true,
+      "digest_match": true,
+      "immutable_defaults": true,
+      "reopen_match": true
+    },
+    "primary_ac": "AC10",
+    "required_variants": [
+      "default-create",
+      "default-copy-immutable",
+      "implicit-reopen",
+      "explicit-exact-reopen"
+    ],
+    "scenario": "Create no-config stores, verify all 29 exact default fields, immutable returned copy, persisted canonical digest; reopen implicit and exact explicit.",
+    "status": "NOT_RUN",
+    "units": [
+      "T01a",
+      "T01b",
+      "T01d",
+      "T06c"
+    ]
+  },
+  {
+    "AE": [
+      "AE05",
+      "AE08"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP02",
+      "CAP03",
+      "CAP11"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O70",
+    "id": "O70-06",
+    "predicates": {
+      "higher_overcap_denied": true,
+      "higher_record_accepted": true,
+      "lower_atcap_accepted": true,
+      "lower_overcap_denied": true,
+      "page_caps_exact": true
+    },
+    "primary_ac": "AC10",
+    "required_variants": [
+      "lower-cap",
+      "higher-cap",
+      "higher-one-over",
+      "lower-one-over",
+      "page-window"
+    ],
+    "scenario": "Independently sealed lower and higher supported profiles in two domain stores; write actual encoded record above default under high cap, at lower cap and one-over; bounded page override.",
+    "status": "NOT_RUN",
+    "units": [
+      "T01a",
+      "T01b",
+      "T02a",
+      "T06c"
+    ]
+  },
+  {
+    "AE": [
+      "AE05",
+      "AE08"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP01",
+      "CAP02"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O70",
+    "id": "O70-07",
+    "predicates": {
+      "accessor_calls": 0,
+      "invalid_configs_accepted": 0,
+      "new_runs": 0,
+      "store_only_accepted": 0
+    },
+    "primary_ac": "AC10",
+    "required_variants": [
+      "unknown-key",
+      "accessor",
+      "prototype",
+      "Infinity",
+      "NaN",
+      "overflow",
+      "negative",
+      "invalid-zero",
+      "cross-field",
+      "provider-length",
+      "workflow-store-only",
+      "run-store-only"
+    ],
+    "scenario": "Invalid config unknown key, accessor/prototype, Infinity, NaN, unsafe integer, negative, invalid zero, cross-field inconsistency, unsupported provider bound; store-only keys in workflow/run.",
+    "status": "NOT_RUN",
+    "units": [
+      "T01a",
+      "T01b",
+      "T01c"
+    ]
+  },
+  {
+    "AE": [
+      "AE05",
+      "AE08"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP01",
+      "CAP02",
+      "CAP11"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O70",
+    "id": "O70-08",
+    "predicates": {
+      "new_run_pin_current": true,
+      "noop_revision_same": true,
+      "old_counters_not_reset": true,
+      "old_pin_same": true,
+      "policy_revision_match": true,
+      "stale_config_denied": true
+    },
+    "primary_ac": "AC10",
+    "required_variants": [
+      "authorized-configure",
+      "identical-noop",
+      "stale-revision",
+      "foreign-owner",
+      "no-exclusive-custody",
+      "old-run-pinned",
+      "new-run-current"
+    ],
+    "scenario": "Authorized quiescent exclusive policy CAS, exact no-op, stale revision/wrong owner/current connection; use existing unfinished run and new run with changed profile.",
+    "status": "NOT_RUN",
+    "units": [
+      "T01b",
+      "T01c",
+      "T03c",
+      "T06c"
+    ]
+  },
+  {
+    "AE": [
+      "AE05",
+      "AE08"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP02",
+      "CAP11"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O70",
+    "id": "O70-09",
+    "predicates": {
+      "data_preserved": true,
+      "fence_preserved": true,
+      "growth_admissions": 0,
+      "old_budget_not_reset": true,
+      "stale_connection_admissions": 0
+    },
+    "primary_ac": "AC10",
+    "required_variants": [
+      "overoccupied-lower-cap",
+      "unresolved-effect",
+      "stale-connection",
+      "authorized-metadata-cleanup"
+    ],
+    "scenario": "Lower cap below actual occupancy with existing unresolved operation; attempt growth, resume using excess quota, and stale connection admission; authorized metadata and cleanup only.",
+    "status": "NOT_RUN",
+    "units": [
+      "T01b",
+      "T03c",
+      "T06b",
+      "T06c"
+    ]
+  },
+  {
+    "AE": [
+      "AE05",
+      "AE08"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP11"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O70",
+    "id": "O70-10",
+    "predicates": {
+      "current_positive": true,
+      "old_policy_admissions": 0,
+      "quarantine_preserved": true,
+      "same_digest_diff_revision": true
+    },
+    "primary_ac": "AC10",
+    "required_variants": [
+      "A-to-B-to-A-old-snapshot",
+      "current-positive"
+    ],
+    "scenario": "Actual backup policy A, configure B then A again; same digest different revision, restore old bytes and attempt new admission; current positive separately.",
+    "status": "NOT_RUN",
+    "units": [
+      "T06a",
+      "T06d"
+    ]
+  },
+  {
+    "AE": [
+      "AE05",
+      "AE08"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP11"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O70",
+    "id": "O70-11",
+    "predicates": {
+      "class_thresholds_pass": true,
+      "full_cycles": 20,
+      "high_water_accounted": true,
+      "memory_records": 1000,
+      "processes_min": 2,
+      "resources_clean": true,
+      "runs": 100
+    },
+    "primary_ac": "AC10",
+    "required_variants": [
+      "default-profile-full-cycles"
+    ],
+    "scenario": "Actual default-profile 100 logical runs,1000 memory records,20 full reopen-resume-complete-query cycles, two processes and actual independent run; measure local/page/maintenance/observation normal calls, faults separately.",
+    "status": "NOT_RUN",
+    "units": [
+      "T06c",
+      "T06d"
+    ]
+  },
+  {
+    "AE": [
+      "AE05",
+      "AE08"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP11"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06"
+    ],
+    "classification": "denial",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O70",
+    "id": "O70-12",
+    "predicates": {
+      "actual_file_bytes_accounted": true,
+      "overcap_growth": 0,
+      "path_alias_denied": true,
+      "required_evidence_retained": true,
+      "unbounded_reads": 0
+    },
+    "primary_ac": "AC10",
+    "required_variants": [
+      "logical-quota",
+      "subject-quota",
+      "physical-family-quota",
+      "path-alias",
+      "oversize-read"
+    ],
+    "scenario": "Quota boundary for logical payload, total subjects and actual file family (DB/WAL/SHM/journal/temp/stage/backups), path alias and overcap read; independent stat and bounded candidates.",
+    "status": "NOT_RUN",
+    "units": [
+      "T06b",
+      "T06c"
+    ]
+  },
+  {
+    "AE": [
+      "AE05",
+      "AE08",
+      "AE07"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP01",
+      "CAP02",
+      "CAP03",
+      "CAP04",
+      "CAP05",
+      "CAP06",
+      "CAP07",
+      "CAP08",
+      "CAP09",
+      "CAP10",
+      "CAP11"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "repair"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O70",
+    "id": "O70-13",
+    "predicates": {
+      "platforms_exact": true,
+      "private_imports": 0,
+      "regression_pass": true,
+      "root_surface_match": true,
+      "same_archive": true
+    },
+    "primary_ac": "AC10",
+    "required_variants": [
+      "windows-floor",
+      "linux-floor",
+      "same-archive-cross-platform"
+    ],
+    "scenario": "Same immutable packed archive clean installs on Windows/Linux exact Node22.12, root export types/catalog/Skill match, no private import or source dependency, prior ephemeral regression.",
+    "status": "NOT_RUN",
+    "units": [
+      "T07a"
+    ]
+  },
+  {
+    "AE": [
+      "AE01",
+      "AE02",
+      "AE03",
+      "AE04",
+      "AE05",
+      "AE06",
+      "AE07",
+      "AE08"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP01",
+      "CAP02",
+      "CAP03",
+      "CAP04",
+      "CAP05",
+      "CAP06",
+      "CAP07",
+      "CAP08",
+      "CAP09",
+      "CAP10",
+      "CAP11"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "repair",
+      "media"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O70",
+    "id": "O70-14",
+    "predicates": {
+      "actual_protocol_paths": true,
+      "actual_provider_paths": true,
+      "cumulative_pass": true,
+      "historical_matrix_complete": true
+    },
+    "primary_ac": "AC10",
+    "required_variants": [
+      "reference-cumulative",
+      "affected-historical-regression",
+      "real-protocols-providers"
+    ],
+    "scenario": "Cumulative actual Reference App .0-.6 plus affected historical receipt/re-execution matrix, actual two providers and both protocols; require exact HEAD/TREE/CI applicability.",
+    "status": "NOT_RUN",
+    "units": [
+      "T07b"
+    ]
+  },
+  {
+    "AE": [
+      "AE05",
+      "AE08"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP01",
+      "CAP02",
+      "CAP03",
+      "CAP04",
+      "CAP05",
+      "CAP06",
+      "CAP07",
+      "CAP08",
+      "CAP09",
+      "CAP10",
+      "CAP11"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06"
+    ],
+    "classification": "positive",
+    "domains": [
+      "consumer-a",
+      "consumer-b"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O70",
+    "id": "O70-15",
+    "predicates": {
+      "archive_same": true,
+      "hidden_access": 0,
+      "initial_pass": true,
+      "maintenance_pass": true,
+      "source_access": 0,
+      "two_domains": true
+    },
+    "primary_ac": "AC10",
+    "required_variants": [
+      "initial-A",
+      "initial-B",
+      "maintenance-A",
+      "maintenance-B"
+    ],
+    "scenario": "Two independent initial SDK-only consumers using packed archive and public Skill; then separate maintenance change without SDK source or hidden answers; evaluator hidden variants and exact outcomes.",
+    "status": "NOT_RUN",
+    "units": [
+      "T07c"
+    ]
+  },
+  {
+    "AE": [
+      "AE01",
+      "AE02",
+      "AE03",
+      "AE04",
+      "AE05",
+      "AE06",
+      "AE07",
+      "AE08"
+    ],
+    "C": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "CAP": [
+      "CAP01",
+      "CAP02",
+      "CAP03",
+      "CAP04",
+      "CAP05",
+      "CAP06",
+      "CAP07",
+      "CAP08",
+      "CAP09",
+      "CAP10",
+      "CAP11"
+    ],
+    "S": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06"
+    ],
+    "classification": "positive",
+    "domains": [
+      "catalog",
+      "repair",
+      "media",
+      "consumer-a",
+      "consumer-b"
+    ],
+    "evidence": "independent actual OS/provider/SQLite/transport/file/pack observations per execution-contract.md; case-specific actual comparison in sealed fixture",
+    "family": "O70",
+    "id": "O70-16",
+    "predicates": {
+      "all_receipts": true,
+      "all_required_cases_pass": true,
+      "all_shared_pairs": true,
+      "missing_evidence_accepted": 0
+    },
+    "primary_ac": "AC10",
+    "required_variants": [
+      "exact-receipt-closure",
+      "missing-receipt-reject"
+    ],
+    "scenario": "Check complete exact receipts for all child and parent exits, individual shared capability pairs, AE and AC, archive, platform, actual Oracle and CI; reject missing evidence.",
+    "status": "NOT_RUN",
+    "units": [
+      "T07d"
+    ]
+  }
+]

@@ -1,0 +1,1757 @@
+[
+  {
+    "adversarial_cases": [
+      "O61-02",
+      "O69-02"
+    ],
+    "cap": "CAP01",
+    "member": "ClientWorkflowStoreElement.bind",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "trusted definition/policy binding with actual independent run creation",
+    "positive_cases": [
+      "O61-01",
+      "O61-03",
+      "O63-01",
+      "O69-01"
+    ],
+    "primary_adversarial_case": "O63-03",
+    "primary_positive_case": "O63-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog order identity/progress/result",
+    "usage_B": "repair schedule identity/progress/result"
+  },
+  {
+    "adversarial_cases": [
+      "O61-02",
+      "O69-02"
+    ],
+    "cap": "CAP01",
+    "member": "DurableWorkflowElement.start",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "same logical request key and actual run count",
+    "positive_cases": [
+      "O61-01",
+      "O61-03",
+      "O63-01",
+      "O69-01"
+    ],
+    "primary_adversarial_case": "O61-02",
+    "primary_positive_case": "O61-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog order identity/progress/result",
+    "usage_B": "repair schedule identity/progress/result"
+  },
+  {
+    "adversarial_cases": [
+      "O61-02",
+      "O69-02"
+    ],
+    "cap": "CAP01",
+    "member": "resume",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "fresh process same root, original remaining budget and current owner",
+    "positive_cases": [
+      "O61-01",
+      "O61-03",
+      "O63-01",
+      "O69-01"
+    ],
+    "primary_adversarial_case": "O69-02",
+    "primary_positive_case": "O61-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog order identity/progress/result",
+    "usage_B": "repair schedule identity/progress/result"
+  },
+  {
+    "adversarial_cases": [
+      "O61-02",
+      "O69-02"
+    ],
+    "cap": "CAP01",
+    "member": "readResult",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "actual typed current terminal result and no false completion",
+    "positive_cases": [
+      "O61-01",
+      "O61-03",
+      "O63-01",
+      "O69-01"
+    ],
+    "primary_adversarial_case": "O61-04",
+    "primary_positive_case": "O61-03",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog order identity/progress/result",
+    "usage_B": "repair schedule identity/progress/result"
+  },
+  {
+    "adversarial_cases": [
+      "O61-02",
+      "O69-02"
+    ],
+    "cap": "CAP01",
+    "member": "acknowledgeResult",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "exact result revision and provider/root delivery fence",
+    "positive_cases": [
+      "O61-01",
+      "O61-03",
+      "O63-01",
+      "O69-01"
+    ],
+    "primary_adversarial_case": "O68-05",
+    "primary_positive_case": "O61-03",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog order identity/progress/result",
+    "usage_B": "repair schedule identity/progress/result"
+  },
+  {
+    "adversarial_cases": [
+      "O61-02",
+      "O69-02"
+    ],
+    "cap": "CAP01",
+    "member": "ClientWorkflowStoreElement.inspect",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "authorized actual run state and foreign ID refusal",
+    "positive_cases": [
+      "O61-01",
+      "O61-03",
+      "O63-01",
+      "O69-01"
+    ],
+    "primary_adversarial_case": "O61-02",
+    "primary_positive_case": "O63-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog order identity/progress/result",
+    "usage_B": "repair schedule identity/progress/result"
+  },
+  {
+    "adversarial_cases": [
+      "O61-02",
+      "O69-02"
+    ],
+    "cap": "CAP01",
+    "member": "list",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "authorized bounded status list, no foreign row",
+    "positive_cases": [
+      "O61-01",
+      "O61-03",
+      "O63-01",
+      "O69-01"
+    ],
+    "primary_adversarial_case": "O64-02",
+    "primary_positive_case": "O63-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog order identity/progress/result",
+    "usage_B": "repair schedule identity/progress/result"
+  },
+  {
+    "adversarial_cases": [
+      "O61-02",
+      "O69-02"
+    ],
+    "cap": "CAP01",
+    "member": "control",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "current control revision and stopped-run denial",
+    "positive_cases": [
+      "O61-01",
+      "O61-03",
+      "O63-01",
+      "O69-01"
+    ],
+    "primary_adversarial_case": "O69-02",
+    "primary_positive_case": "O69-06",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog order identity/progress/result",
+    "usage_B": "repair schedule identity/progress/result"
+  },
+  {
+    "adversarial_cases": [
+      "O63-02",
+      "O63-03",
+      "O70-01",
+      "O70-07",
+      "O70-09"
+    ],
+    "cap": "CAP02",
+    "member": "ClientWorkflowStoreElement.open",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "known identity/optional config and no reset fallback",
+    "positive_cases": [
+      "O63-01",
+      "O70-05",
+      "O70-06",
+      "O70-08",
+      "O70-13",
+      "O70-14",
+      "O70-15",
+      "O70-16"
+    ],
+    "primary_adversarial_case": "O63-03",
+    "primary_positive_case": "O70-05",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog actual typed store+capacity policy",
+    "usage_B": "repair actual typed store+capacity policy"
+  },
+  {
+    "adversarial_cases": [
+      "O63-02",
+      "O63-03",
+      "O70-01",
+      "O70-07",
+      "O70-09"
+    ],
+    "cap": "CAP02",
+    "member": "close",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "actual connection/file cleanup and safe repeated reopen after faults",
+    "positive_cases": [
+      "O63-01",
+      "O70-05",
+      "O70-06",
+      "O70-08",
+      "O70-13",
+      "O70-14",
+      "O70-15",
+      "O70-16"
+    ],
+    "primary_adversarial_case": "O70-01",
+    "primary_positive_case": "O70-11",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog actual typed store+capacity policy",
+    "usage_B": "repair actual typed store+capacity policy"
+  },
+  {
+    "adversarial_cases": [
+      "O63-02",
+      "O63-03",
+      "O70-01",
+      "O70-07",
+      "O70-09"
+    ],
+    "cap": "CAP02",
+    "member": "inspectLimits",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "exact current immutable policy snapshot, no untrusted override",
+    "positive_cases": [
+      "O63-01",
+      "O70-05",
+      "O70-06",
+      "O70-08",
+      "O70-13",
+      "O70-14",
+      "O70-15",
+      "O70-16"
+    ],
+    "primary_adversarial_case": "O70-07",
+    "primary_positive_case": "O70-08",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog actual typed store+capacity policy",
+    "usage_B": "repair actual typed store+capacity policy"
+  },
+  {
+    "adversarial_cases": [
+      "O63-02",
+      "O63-03",
+      "O70-01",
+      "O70-07",
+      "O70-09"
+    ],
+    "cap": "CAP02",
+    "member": "configureLimits",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "authorized exclusive CAS, pinned prior run and no unsafe eviction",
+    "positive_cases": [
+      "O63-01",
+      "O70-05",
+      "O70-06",
+      "O70-08",
+      "O70-13",
+      "O70-14",
+      "O70-15",
+      "O70-16"
+    ],
+    "primary_adversarial_case": "O70-09",
+    "primary_positive_case": "O70-08",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog actual typed store+capacity policy",
+    "usage_B": "repair actual typed store+capacity policy"
+  },
+  {
+    "adversarial_cases": [
+      "O63-02",
+      "O63-03",
+      "O70-01",
+      "O70-07",
+      "O70-09"
+    ],
+    "cap": "CAP02",
+    "member": "defaultDurableStoreLimits",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "independent default field equality and immutable copy, reject mutation/invalid config",
+    "positive_cases": [
+      "O63-01",
+      "O70-05",
+      "O70-06",
+      "O70-08",
+      "O70-13",
+      "O70-14",
+      "O70-15",
+      "O70-16"
+    ],
+    "primary_adversarial_case": "O70-07",
+    "primary_positive_case": "O70-05",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog actual typed store+capacity policy",
+    "usage_B": "repair actual typed store+capacity policy"
+  },
+  {
+    "adversarial_cases": [
+      "O62-03",
+      "O63-04"
+    ],
+    "cap": "CAP03",
+    "member": "WorkflowMemoryElement.capture",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "confirmed native value tied to actual source and no inferred promotion",
+    "positive_cases": [
+      "O62-01",
+      "O63-01",
+      "O65-01",
+      "O70-06",
+      "O70-13",
+      "O70-14",
+      "O70-15",
+      "O70-16"
+    ],
+    "primary_adversarial_case": "O65-02",
+    "primary_positive_case": "O65-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog quantity bigint and quote",
+    "usage_B": "repair Date deadline and schedule"
+  },
+  {
+    "adversarial_cases": [
+      "O62-03",
+      "O63-04"
+    ],
+    "cap": "CAP03",
+    "member": "read",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "exact typed current ref and zero foreign value",
+    "positive_cases": [
+      "O62-01",
+      "O63-01",
+      "O65-01",
+      "O70-06",
+      "O70-13",
+      "O70-14",
+      "O70-15",
+      "O70-16"
+    ],
+    "primary_adversarial_case": "O64-02",
+    "primary_positive_case": "O63-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog quantity bigint and quote",
+    "usage_B": "repair Date deadline and schedule"
+  },
+  {
+    "adversarial_cases": [
+      "O62-03",
+      "O63-04"
+    ],
+    "cap": "CAP03",
+    "member": "query",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "bounded candidate/page and no foreign disclosure",
+    "positive_cases": [
+      "O62-01",
+      "O63-01",
+      "O65-01",
+      "O70-06",
+      "O70-13",
+      "O70-14",
+      "O70-15",
+      "O70-16"
+    ],
+    "primary_adversarial_case": "O64-02",
+    "primary_positive_case": "O64-03",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog quantity bigint and quote",
+    "usage_B": "repair Date deadline and schedule"
+  },
+  {
+    "adversarial_cases": [
+      "O62-03",
+      "O63-04"
+    ],
+    "cap": "CAP03",
+    "member": "typed field codecs",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "native value roundtrip and wrong codec/unsupported rejection",
+    "positive_cases": [
+      "O62-01",
+      "O63-01",
+      "O65-01",
+      "O70-06",
+      "O70-13",
+      "O70-14",
+      "O70-15",
+      "O70-16"
+    ],
+    "primary_adversarial_case": "O63-04",
+    "primary_positive_case": "O62-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog quantity bigint and quote",
+    "usage_B": "repair Date deadline and schedule"
+  },
+  {
+    "adversarial_cases": [
+      "O64-02",
+      "O64-04"
+    ],
+    "cap": "CAP04",
+    "member": "WorkflowMemoryElement.handoff",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "same source reference and no copied authority",
+    "positive_cases": [
+      "O64-01",
+      "O64-03"
+    ],
+    "primary_adversarial_case": "O64-04",
+    "primary_positive_case": "O64-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog request to reservation",
+    "usage_B": "repair planner to scheduler"
+  },
+  {
+    "adversarial_cases": [
+      "O64-02",
+      "O64-04"
+    ],
+    "cap": "CAP04",
+    "member": "query",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "bounded candidate/page and no foreign disclosure",
+    "positive_cases": [
+      "O64-01",
+      "O64-03"
+    ],
+    "primary_adversarial_case": "O64-02",
+    "primary_positive_case": "O64-03",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog request to reservation",
+    "usage_B": "repair planner to scheduler"
+  },
+  {
+    "adversarial_cases": [
+      "O64-02",
+      "O64-04"
+    ],
+    "cap": "CAP04",
+    "member": "registered memory domain",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "actual trusted domain pin and codec identity",
+    "positive_cases": [
+      "O64-01",
+      "O64-03"
+    ],
+    "primary_adversarial_case": "O64-02",
+    "primary_positive_case": "O64-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog request to reservation",
+    "usage_B": "repair planner to scheduler"
+  },
+  {
+    "adversarial_cases": [
+      "O64-02",
+      "O64-04",
+      "O65-02",
+      "O65-03",
+      "O65-04"
+    ],
+    "cap": "CAP05",
+    "member": "WorkflowMemoryElement.correct",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "current revision correction invalidates prior derived outcome",
+    "positive_cases": [
+      "O65-01",
+      "O65-05",
+      "O70-04",
+      "O70-13",
+      "O70-14",
+      "O70-15",
+      "O70-16"
+    ],
+    "primary_adversarial_case": "O65-02",
+    "primary_positive_case": "O65-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog corrected budget/quote",
+    "usage_B": "repair withdrawn constraint/plan"
+  },
+  {
+    "adversarial_cases": [
+      "O64-02",
+      "O64-04",
+      "O65-02",
+      "O65-03",
+      "O65-04"
+    ],
+    "cap": "CAP05",
+    "member": "revoke",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "authorized withdrawal, no stale derived recall; positive current before revoke",
+    "positive_cases": [
+      "O65-01",
+      "O65-05",
+      "O70-04",
+      "O70-13",
+      "O70-14",
+      "O70-15",
+      "O70-16"
+    ],
+    "primary_adversarial_case": "O65-03",
+    "primary_positive_case": "O65-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog corrected budget/quote",
+    "usage_B": "repair withdrawn constraint/plan"
+  },
+  {
+    "adversarial_cases": [
+      "O64-02",
+      "O64-04",
+      "O65-02",
+      "O65-03",
+      "O65-04"
+    ],
+    "cap": "CAP05",
+    "member": "remove",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "authorized removal/retention and no unsafe erasure of required state",
+    "positive_cases": [
+      "O65-01",
+      "O65-05",
+      "O70-04",
+      "O70-13",
+      "O70-14",
+      "O70-15",
+      "O70-16"
+    ],
+    "primary_adversarial_case": "O65-03",
+    "primary_positive_case": "O70-04",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog corrected budget/quote",
+    "usage_B": "repair withdrawn constraint/plan"
+  },
+  {
+    "adversarial_cases": [
+      "O64-02",
+      "O64-04",
+      "O65-02",
+      "O65-03",
+      "O65-04"
+    ],
+    "cap": "CAP05",
+    "member": "metadata",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "authorized source history and tombstone without value",
+    "positive_cases": [
+      "O65-01",
+      "O65-05",
+      "O70-04",
+      "O70-13",
+      "O70-14",
+      "O70-15",
+      "O70-16"
+    ],
+    "primary_adversarial_case": "O65-02",
+    "primary_positive_case": "O65-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog corrected budget/quote",
+    "usage_B": "repair withdrawn constraint/plan"
+  },
+  {
+    "adversarial_cases": [
+      "O64-02",
+      "O64-04",
+      "O65-02",
+      "O65-03",
+      "O65-04"
+    ],
+    "cap": "CAP05",
+    "member": "queryMetadata",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "bounded authorized history and no foreign metadata",
+    "positive_cases": [
+      "O65-01",
+      "O65-05",
+      "O70-04",
+      "O70-13",
+      "O70-14",
+      "O70-15",
+      "O70-16"
+    ],
+    "primary_adversarial_case": "O64-02",
+    "primary_positive_case": "O65-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog corrected budget/quote",
+    "usage_B": "repair withdrawn constraint/plan"
+  },
+  {
+    "adversarial_cases": [
+      "O64-02",
+      "O64-04",
+      "O65-02",
+      "O65-03",
+      "O65-04"
+    ],
+    "cap": "CAP05",
+    "member": "confirmation and provenance",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "verified current source/confirmation vs candidate",
+    "positive_cases": [
+      "O65-01",
+      "O65-05",
+      "O70-04",
+      "O70-13",
+      "O70-14",
+      "O70-15",
+      "O70-16"
+    ],
+    "primary_adversarial_case": "O65-02",
+    "primary_positive_case": "O65-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog corrected budget/quote",
+    "usage_B": "repair withdrawn constraint/plan"
+  },
+  {
+    "adversarial_cases": [
+      "O61-04",
+      "O62-03",
+      "O62-04",
+      "O69-02",
+      "O69-03",
+      "O69-05"
+    ],
+    "cap": "CAP06",
+    "member": "DurableRebindManifest.declare",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "trusted registered actual native definition identity, no forged proof",
+    "positive_cases": [
+      "O61-01",
+      "O62-01",
+      "O62-02",
+      "O69-01",
+      "O69-04"
+    ],
+    "primary_adversarial_case": "O62-03",
+    "primary_positive_case": "O62-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog actual actor and separate child instances",
+    "usage_B": "repair actual nested region/typed slot and separate child instances"
+  },
+  {
+    "adversarial_cases": [
+      "O61-04",
+      "O62-03",
+      "O62-04",
+      "O69-02",
+      "O69-03",
+      "O69-05"
+    ],
+    "cap": "CAP06",
+    "member": "registry.child",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "two actual same-definition instance keys and input binding",
+    "positive_cases": [
+      "O61-01",
+      "O62-01",
+      "O62-02",
+      "O69-01",
+      "O69-04"
+    ],
+    "primary_adversarial_case": "O62-03",
+    "primary_positive_case": "O62-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog actual actor and separate child instances",
+    "usage_B": "repair actual nested region/typed slot and separate child instances"
+  },
+  {
+    "adversarial_cases": [
+      "O61-04",
+      "O62-03",
+      "O62-04",
+      "O69-02",
+      "O69-03",
+      "O69-05"
+    ],
+    "cap": "CAP06",
+    "member": "actor",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "actual XState stage and validated rebind",
+    "positive_cases": [
+      "O61-01",
+      "O62-01",
+      "O62-02",
+      "O69-01",
+      "O69-04"
+    ],
+    "primary_adversarial_case": "O62-03",
+    "primary_positive_case": "O62-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog actual actor and separate child instances",
+    "usage_B": "repair actual nested region/typed slot and separate child instances"
+  },
+  {
+    "adversarial_cases": [
+      "O61-04",
+      "O62-03",
+      "O62-04",
+      "O69-02",
+      "O69-03",
+      "O69-05"
+    ],
+    "cap": "CAP06",
+    "member": "region",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "actual nested region and accepted graph, no forbidden edit",
+    "positive_cases": [
+      "O61-01",
+      "O62-01",
+      "O62-02",
+      "O69-01",
+      "O69-04"
+    ],
+    "primary_adversarial_case": "O62-04",
+    "primary_positive_case": "O62-02",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog actual actor and separate child instances",
+    "usage_B": "repair actual nested region/typed slot and separate child instances"
+  },
+  {
+    "adversarial_cases": [
+      "O61-04",
+      "O62-03",
+      "O62-04",
+      "O69-02",
+      "O69-03",
+      "O69-05"
+    ],
+    "cap": "CAP06",
+    "member": "slot",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "typed slot codec and provenance, no forged slot",
+    "positive_cases": [
+      "O61-01",
+      "O62-01",
+      "O62-02",
+      "O69-01",
+      "O69-04"
+    ],
+    "primary_adversarial_case": "O62-03",
+    "primary_positive_case": "O62-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog actual actor and separate child instances",
+    "usage_B": "repair actual nested region/typed slot and separate child instances"
+  },
+  {
+    "adversarial_cases": [
+      "O61-04",
+      "O62-03",
+      "O62-04",
+      "O69-02",
+      "O69-03",
+      "O69-05"
+    ],
+    "cap": "CAP06",
+    "member": "DurableExecutionContext.child",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "actual child execution and retained completed child",
+    "positive_cases": [
+      "O61-01",
+      "O62-01",
+      "O62-02",
+      "O69-01",
+      "O69-04"
+    ],
+    "primary_adversarial_case": "O62-03",
+    "primary_positive_case": "O62-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog actual actor and separate child instances",
+    "usage_B": "repair actual nested region/typed slot and separate child instances"
+  },
+  {
+    "adversarial_cases": [
+      "O61-04",
+      "O62-03",
+      "O62-04",
+      "O69-02",
+      "O69-03",
+      "O69-05"
+    ],
+    "cap": "CAP06",
+    "member": "actor",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "actual XState stage and validated rebind",
+    "positive_cases": [
+      "O61-01",
+      "O62-01",
+      "O62-02",
+      "O69-01",
+      "O69-04"
+    ],
+    "primary_adversarial_case": "O62-03",
+    "primary_positive_case": "O62-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog actual actor and separate child instances",
+    "usage_B": "repair actual nested region/typed slot and separate child instances"
+  },
+  {
+    "adversarial_cases": [
+      "O61-04",
+      "O62-03",
+      "O62-04",
+      "O69-02",
+      "O69-03",
+      "O69-05"
+    ],
+    "cap": "CAP06",
+    "member": "region",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "actual nested region and accepted graph, no forbidden edit",
+    "positive_cases": [
+      "O61-01",
+      "O62-01",
+      "O62-02",
+      "O69-01",
+      "O69-04"
+    ],
+    "primary_adversarial_case": "O62-04",
+    "primary_positive_case": "O62-02",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog actual actor and separate child instances",
+    "usage_B": "repair actual nested region/typed slot and separate child instances"
+  },
+  {
+    "adversarial_cases": [
+      "O61-04",
+      "O62-03",
+      "O62-04",
+      "O69-02",
+      "O69-03",
+      "O69-05"
+    ],
+    "cap": "CAP06",
+    "member": "checkpoint/rebind",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "same accepted graph and current trusted rebind",
+    "positive_cases": [
+      "O61-01",
+      "O62-01",
+      "O62-02",
+      "O69-01",
+      "O69-04"
+    ],
+    "primary_adversarial_case": "O62-03",
+    "primary_positive_case": "O62-02",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog actual actor and separate child instances",
+    "usage_B": "repair actual nested region/typed slot and separate child instances"
+  },
+  {
+    "adversarial_cases": [
+      "O68-03",
+      "O68-04",
+      "O68-05",
+      "O68-07"
+    ],
+    "cap": "CAP07",
+    "member": "registry.operation",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "actual registered adapter identity original descriptor and no unsupported replay",
+    "positive_cases": [
+      "O68-01",
+      "O68-02",
+      "O68-06"
+    ],
+    "primary_adversarial_case": "O68-04",
+    "primary_positive_case": "O68-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "inventory actual authority commit/readback",
+    "usage_B": "media actual registration authority commit/readback"
+  },
+  {
+    "adversarial_cases": [
+      "O68-03",
+      "O68-04",
+      "O68-05",
+      "O68-07"
+    ],
+    "cap": "CAP07",
+    "member": "executeDurableOperation",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "actual provider effect count and conflict fence",
+    "positive_cases": [
+      "O68-01",
+      "O68-02",
+      "O68-06"
+    ],
+    "primary_adversarial_case": "O68-05",
+    "primary_positive_case": "O68-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "inventory actual authority commit/readback",
+    "usage_B": "media actual registration authority commit/readback"
+  },
+  {
+    "adversarial_cases": [
+      "O68-03",
+      "O68-04",
+      "O68-05",
+      "O68-07"
+    ],
+    "cap": "CAP07",
+    "member": "ClientWorkflowStoreElement.observeOperation",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "terminal original-only receipt no new dispatch",
+    "positive_cases": [
+      "O68-01",
+      "O68-02",
+      "O68-06"
+    ],
+    "primary_adversarial_case": "O68-03",
+    "primary_positive_case": "O68-02",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "inventory actual authority commit/readback",
+    "usage_B": "media actual registration authority commit/readback"
+  },
+  {
+    "adversarial_cases": [
+      "O68-03",
+      "O68-04",
+      "O68-05",
+      "O68-07"
+    ],
+    "cap": "CAP07",
+    "member": "StagedWorkflowRestore.observeOperation",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "quarantined original-only observation no ordinary admission",
+    "positive_cases": [
+      "O68-01",
+      "O68-02",
+      "O68-06"
+    ],
+    "primary_adversarial_case": "O68-07",
+    "primary_positive_case": "O68-02",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "inventory actual authority commit/readback",
+    "usage_B": "media actual registration authority commit/readback"
+  },
+  {
+    "adversarial_cases": [
+      "O67-04",
+      "O67-06",
+      "O69-05"
+    ],
+    "cap": "CAP08",
+    "member": "registry.wait",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "actual source identity and auth rejection",
+    "positive_cases": [
+      "O67-01",
+      "O67-02",
+      "O67-03",
+      "O67-05",
+      "O69-04",
+      "O69-06"
+    ],
+    "primary_adversarial_case": "O67-04",
+    "primary_positive_case": "O67-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog real approval",
+    "usage_B": "repair real external job"
+  },
+  {
+    "adversarial_cases": [
+      "O67-04",
+      "O67-06",
+      "O69-05"
+    ],
+    "cap": "CAP08",
+    "member": "DurableExecutionContext.acceptedWait",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "same typed event after crash and no invalid consumption",
+    "positive_cases": [
+      "O67-01",
+      "O67-02",
+      "O67-03",
+      "O67-05",
+      "O69-04",
+      "O69-06"
+    ],
+    "primary_adversarial_case": "O67-04",
+    "primary_positive_case": "O67-02",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog real approval",
+    "usage_B": "repair real external job"
+  },
+  {
+    "adversarial_cases": [
+      "O67-04",
+      "O67-06",
+      "O69-05"
+    ],
+    "cap": "CAP08",
+    "member": "DurableWorkflowElement.resolveWait",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "atomic event consumption and duplicate/foreign rejection",
+    "positive_cases": [
+      "O67-01",
+      "O67-02",
+      "O67-03",
+      "O67-05",
+      "O69-04",
+      "O69-06"
+    ],
+    "primary_adversarial_case": "O67-04",
+    "primary_positive_case": "O67-02",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog real approval",
+    "usage_B": "repair real external job"
+  },
+  {
+    "adversarial_cases": [
+      "O67-04",
+      "O67-06",
+      "O69-05"
+    ],
+    "cap": "CAP08",
+    "member": "ClientWorkflowStoreElement.pendingWait",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "authorized restart-visible prompt, no foreign disclosure",
+    "positive_cases": [
+      "O67-01",
+      "O67-02",
+      "O67-03",
+      "O67-05",
+      "O69-04",
+      "O69-06"
+    ],
+    "primary_adversarial_case": "O67-04",
+    "primary_positive_case": "O67-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog real approval",
+    "usage_B": "repair real external job"
+  },
+  {
+    "adversarial_cases": [
+      "O67-04",
+      "O67-06",
+      "O69-05"
+    ],
+    "cap": "CAP08",
+    "member": "listPendingWaits",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "bounded actual pending discovery; unauthorized deny",
+    "positive_cases": [
+      "O67-01",
+      "O67-02",
+      "O67-03",
+      "O67-05",
+      "O69-04",
+      "O69-06"
+    ],
+    "primary_adversarial_case": "O67-04",
+    "primary_positive_case": "O67-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog real approval",
+    "usage_B": "repair real external job"
+  },
+  {
+    "adversarial_cases": [
+      "O67-04",
+      "O67-06",
+      "O69-05"
+    ],
+    "cap": "CAP08",
+    "member": "acknowledgeWaitPublication",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "immutable publication token, wrong token/foreign deny",
+    "positive_cases": [
+      "O67-01",
+      "O67-02",
+      "O67-03",
+      "O67-05",
+      "O69-04",
+      "O69-06"
+    ],
+    "primary_adversarial_case": "O67-04",
+    "primary_positive_case": "O67-03",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog real approval",
+    "usage_B": "repair real external job"
+  },
+  {
+    "adversarial_cases": [
+      "O67-04",
+      "O67-06",
+      "O69-05"
+    ],
+    "cap": "CAP08",
+    "member": "listDue",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "authorized bounded due view is not event authority",
+    "positive_cases": [
+      "O67-01",
+      "O67-02",
+      "O67-03",
+      "O67-05",
+      "O69-04",
+      "O69-06"
+    ],
+    "primary_adversarial_case": "O67-04",
+    "primary_positive_case": "O67-05",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog real approval",
+    "usage_B": "repair real external job"
+  },
+  {
+    "adversarial_cases": [
+      "O67-04",
+      "O67-06",
+      "O69-05"
+    ],
+    "cap": "CAP08",
+    "member": "control",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "pause/cancel prevents actual new consumption/advance",
+    "positive_cases": [
+      "O67-01",
+      "O67-02",
+      "O67-03",
+      "O67-05",
+      "O69-04",
+      "O69-06"
+    ],
+    "primary_adversarial_case": "O67-04",
+    "primary_positive_case": "O69-06",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog real approval",
+    "usage_B": "repair real external job"
+  },
+  {
+    "adversarial_cases": [
+      "O65-03",
+      "O66-02",
+      "O66-03",
+      "O66-04",
+      "O66-05",
+      "O66-07",
+      "O67-06"
+    ],
+    "cap": "CAP09",
+    "member": "selectMemoryContext",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "current required refs and explicit bound refusal",
+    "positive_cases": [
+      "O65-01",
+      "O66-01",
+      "O66-06"
+    ],
+    "primary_adversarial_case": "O66-02",
+    "primary_positive_case": "O66-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog quote/current OpenAI-compatible and no-model path",
+    "usage_B": "repair actual schedule/current Anthropic and no-model path"
+  },
+  {
+    "adversarial_cases": [
+      "O65-03",
+      "O66-02",
+      "O66-03",
+      "O66-04",
+      "O66-05",
+      "O66-07",
+      "O67-06"
+    ],
+    "cap": "CAP09",
+    "member": "compactMemoryContext",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "retain required current facts, no unsafe truncation",
+    "positive_cases": [
+      "O65-01",
+      "O66-01",
+      "O66-06"
+    ],
+    "primary_adversarial_case": "O66-02",
+    "primary_positive_case": "O66-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog quote/current OpenAI-compatible and no-model path",
+    "usage_B": "repair actual schedule/current Anthropic and no-model path"
+  },
+  {
+    "adversarial_cases": [
+      "O65-03",
+      "O66-02",
+      "O66-03",
+      "O66-04",
+      "O66-05",
+      "O66-07",
+      "O67-06"
+    ],
+    "cap": "CAP09",
+    "member": "assembleMemoryModelRequest",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "opaque exact current request binding and no forged projection",
+    "positive_cases": [
+      "O65-01",
+      "O66-01",
+      "O66-06"
+    ],
+    "primary_adversarial_case": "O66-07",
+    "primary_positive_case": "O66-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog quote/current OpenAI-compatible and no-model path",
+    "usage_B": "repair actual schedule/current Anthropic and no-model path"
+  },
+  {
+    "adversarial_cases": [
+      "O65-03",
+      "O66-02",
+      "O66-03",
+      "O66-04",
+      "O66-05",
+      "O66-07",
+      "O67-06"
+    ],
+    "cap": "CAP09",
+    "member": "generateMemoryModel",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "actual two protocol dispatch and stale pre-send zero",
+    "positive_cases": [
+      "O65-01",
+      "O66-01",
+      "O66-06"
+    ],
+    "primary_adversarial_case": "O66-03",
+    "primary_positive_case": "O66-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog quote/current OpenAI-compatible and no-model path",
+    "usage_B": "repair actual schedule/current Anthropic and no-model path"
+  },
+  {
+    "adversarial_cases": [
+      "O65-03",
+      "O66-02",
+      "O66-03",
+      "O66-04",
+      "O66-05",
+      "O66-07",
+      "O67-06"
+    ],
+    "cap": "CAP09",
+    "member": "PreparedMemoryModelRequest",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "opaque privately issued proof with actual request, no structural forgery",
+    "positive_cases": [
+      "O65-01",
+      "O66-01",
+      "O66-06"
+    ],
+    "primary_adversarial_case": "O66-07",
+    "primary_positive_case": "O66-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog quote/current OpenAI-compatible and no-model path",
+    "usage_B": "repair actual schedule/current Anthropic and no-model path"
+  },
+  {
+    "adversarial_cases": [
+      "O65-03",
+      "O66-02",
+      "O66-03",
+      "O66-04",
+      "O66-05",
+      "O66-07",
+      "O67-06"
+    ],
+    "cap": "CAP09",
+    "member": "guarded model transport",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "actual body hash/attempt budget and no late stale result",
+    "positive_cases": [
+      "O65-01",
+      "O66-01",
+      "O66-06"
+    ],
+    "primary_adversarial_case": "O66-04",
+    "primary_positive_case": "O66-06",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog quote/current OpenAI-compatible and no-model path",
+    "usage_B": "repair actual schedule/current Anthropic and no-model path"
+  },
+  {
+    "adversarial_cases": [
+      "O66-09"
+    ],
+    "cap": "CAP10",
+    "member": "validateArtifactReference",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "actual resource/version/hash/current permission and changed denial",
+    "positive_cases": [
+      "O61-03",
+      "O66-01",
+      "O66-08",
+      "O68-01",
+      "O68-02",
+      "O68-06"
+    ],
+    "primary_adversarial_case": "O66-09",
+    "primary_positive_case": "O66-08",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog receipt/artifact actual result",
+    "usage_B": "media actual derivative/registration result"
+  },
+  {
+    "adversarial_cases": [
+      "O66-09"
+    ],
+    "cap": "CAP10",
+    "member": "DurableWorkflowElement.readResult",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "actual receipt/current terminal result and no unknown as complete",
+    "positive_cases": [
+      "O61-03",
+      "O66-01",
+      "O66-08",
+      "O68-01",
+      "O68-02",
+      "O68-06"
+    ],
+    "primary_adversarial_case": "O68-03",
+    "primary_positive_case": "O68-06",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog receipt/artifact actual result",
+    "usage_B": "media actual derivative/registration result"
+  },
+  {
+    "adversarial_cases": [
+      "O66-09"
+    ],
+    "cap": "CAP10",
+    "member": "acknowledgeResult",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "actual result revision and fence across both actual authorities",
+    "positive_cases": [
+      "O61-03",
+      "O66-01",
+      "O66-08",
+      "O68-01",
+      "O68-02",
+      "O68-06"
+    ],
+    "primary_adversarial_case": "O68-03",
+    "primary_positive_case": "O68-06",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog receipt/artifact actual result",
+    "usage_B": "media actual derivative/registration result"
+  },
+  {
+    "adversarial_cases": [
+      "O65-04",
+      "O65-06",
+      "O70-01",
+      "O70-02",
+      "O70-09",
+      "O70-10",
+      "O70-12"
+    ],
+    "cap": "CAP11",
+    "member": "ClientWorkflowStoreElement.backup",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "actual consistent backup and quota/path refusal",
+    "positive_cases": [
+      "O65-05",
+      "O70-03",
+      "O70-04",
+      "O70-05",
+      "O70-06",
+      "O70-08",
+      "O70-11",
+      "O70-13",
+      "O70-14",
+      "O70-15",
+      "O70-16"
+    ],
+    "primary_adversarial_case": "O70-12",
+    "primary_positive_case": "O70-03",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog old cancel/approval and valid restored order",
+    "usage_B": "repair corrected memory and valid restored plan"
+  },
+  {
+    "adversarial_cases": [
+      "O65-04",
+      "O65-06",
+      "O70-01",
+      "O70-02",
+      "O70-09",
+      "O70-10",
+      "O70-12"
+    ],
+    "cap": "CAP11",
+    "member": "stageRestore",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "current valid subject and old stale denial",
+    "positive_cases": [
+      "O65-05",
+      "O70-03",
+      "O70-04",
+      "O70-05",
+      "O70-06",
+      "O70-08",
+      "O70-11",
+      "O70-13",
+      "O70-14",
+      "O70-15",
+      "O70-16"
+    ],
+    "primary_adversarial_case": "O65-04",
+    "primary_positive_case": "O65-05",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog old cancel/approval and valid restored order",
+    "usage_B": "repair corrected memory and valid restored plan"
+  },
+  {
+    "adversarial_cases": [
+      "O65-04",
+      "O65-06",
+      "O70-01",
+      "O70-02",
+      "O70-09",
+      "O70-10",
+      "O70-12"
+    ],
+    "cap": "CAP11",
+    "member": "reopenStage",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "same stage identity and incomplete/pending fail closed",
+    "positive_cases": [
+      "O65-05",
+      "O70-03",
+      "O70-04",
+      "O70-05",
+      "O70-06",
+      "O70-08",
+      "O70-11",
+      "O70-13",
+      "O70-14",
+      "O70-15",
+      "O70-16"
+    ],
+    "primary_adversarial_case": "O65-06",
+    "primary_positive_case": "O65-05",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog old cancel/approval and valid restored order",
+    "usage_B": "repair corrected memory and valid restored plan"
+  },
+  {
+    "adversarial_cases": [
+      "O65-04",
+      "O65-06",
+      "O70-01",
+      "O70-02",
+      "O70-09",
+      "O70-10",
+      "O70-12"
+    ],
+    "cap": "CAP11",
+    "member": "StagedWorkflowRestore.inspect",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "authorized stage metadata no stale value",
+    "positive_cases": [
+      "O65-05",
+      "O70-03",
+      "O70-04",
+      "O70-05",
+      "O70-06",
+      "O70-08",
+      "O70-11",
+      "O70-13",
+      "O70-14",
+      "O70-15",
+      "O70-16"
+    ],
+    "primary_adversarial_case": "O65-06",
+    "primary_positive_case": "O65-05",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog old cancel/approval and valid restored order",
+    "usage_B": "repair corrected memory and valid restored plan"
+  },
+  {
+    "adversarial_cases": [
+      "O65-04",
+      "O65-06",
+      "O70-01",
+      "O70-02",
+      "O70-09",
+      "O70-10",
+      "O70-12"
+    ],
+    "cap": "CAP11",
+    "member": "reconcile",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "exact current source and dependency closure, stale response refusal",
+    "positive_cases": [
+      "O65-05",
+      "O70-03",
+      "O70-04",
+      "O70-05",
+      "O70-06",
+      "O70-08",
+      "O70-11",
+      "O70-13",
+      "O70-14",
+      "O70-15",
+      "O70-16"
+    ],
+    "primary_adversarial_case": "O65-06",
+    "primary_positive_case": "O65-05",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog old cancel/approval and valid restored order",
+    "usage_B": "repair corrected memory and valid restored plan"
+  },
+  {
+    "adversarial_cases": [
+      "O65-04",
+      "O65-06",
+      "O70-01",
+      "O70-02",
+      "O70-09",
+      "O70-10",
+      "O70-12"
+    ],
+    "cap": "CAP11",
+    "member": "activate",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "only verified independent subject, stale remains quarantined",
+    "positive_cases": [
+      "O65-05",
+      "O70-03",
+      "O70-04",
+      "O70-05",
+      "O70-06",
+      "O70-08",
+      "O70-11",
+      "O70-13",
+      "O70-14",
+      "O70-15",
+      "O70-16"
+    ],
+    "primary_adversarial_case": "O65-04",
+    "primary_positive_case": "O65-05",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog old cancel/approval and valid restored order",
+    "usage_B": "repair corrected memory and valid restored plan"
+  },
+  {
+    "adversarial_cases": [
+      "O65-04",
+      "O65-06",
+      "O70-01",
+      "O70-02",
+      "O70-09",
+      "O70-10",
+      "O70-12"
+    ],
+    "cap": "CAP11",
+    "member": "close",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "actual stage close and safe recovery from incomplete staging",
+    "positive_cases": [
+      "O65-05",
+      "O70-03",
+      "O70-04",
+      "O70-05",
+      "O70-06",
+      "O70-08",
+      "O70-11",
+      "O70-13",
+      "O70-14",
+      "O70-15",
+      "O70-16"
+    ],
+    "primary_adversarial_case": "O65-06",
+    "primary_positive_case": "O70-03",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog old cancel/approval and valid restored order",
+    "usage_B": "repair corrected memory and valid restored plan"
+  },
+  {
+    "adversarial_cases": [
+      "O65-04",
+      "O65-06",
+      "O70-01",
+      "O70-02",
+      "O70-09",
+      "O70-10",
+      "O70-12"
+    ],
+    "cap": "CAP11",
+    "member": "restore currentness",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "current proof including exact policy revision, A\u2192B\u2192A old backup denied",
+    "positive_cases": [
+      "O65-05",
+      "O70-03",
+      "O70-04",
+      "O70-05",
+      "O70-06",
+      "O70-08",
+      "O70-11",
+      "O70-13",
+      "O70-14",
+      "O70-15",
+      "O70-16"
+    ],
+    "primary_adversarial_case": "O70-10",
+    "primary_positive_case": "O70-03",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog old cancel/approval and valid restored order",
+    "usage_B": "repair corrected memory and valid restored plan"
+  },
+  {
+    "adversarial_cases": [
+      "O65-04",
+      "O65-06",
+      "O70-01",
+      "O70-02",
+      "O70-09",
+      "O70-10",
+      "O70-12"
+    ],
+    "cap": "CAP11",
+    "member": "retention/quota",
+    "note": "member-specific observable behavior and actual domain output required in both uses; do not count a call only or duplicated wrapper",
+    "observable": "actual cleanup bounded and preserve unresolved evidence",
+    "positive_cases": [
+      "O65-05",
+      "O70-03",
+      "O70-04",
+      "O70-05",
+      "O70-06",
+      "O70-08",
+      "O70-11",
+      "O70-13",
+      "O70-14",
+      "O70-15",
+      "O70-16"
+    ],
+    "primary_adversarial_case": "O70-12",
+    "primary_positive_case": "O70-04",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog old cancel/approval and valid restored order",
+    "usage_B": "repair corrected memory and valid restored plan"
+  },
+  {
+    "adversarial_cases": [
+      "O64-02",
+      "O63-04"
+    ],
+    "cap": "CAP03",
+    "member": "ClientWorkflowStoreElement.memory",
+    "observable": "trusted registered memory domain, native values and exact current scope",
+    "positive_cases": [
+      "O63-01",
+      "O65-01"
+    ],
+    "primary_adversarial_case": "O64-02",
+    "primary_positive_case": "O63-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog typed memory consumed in actual quote",
+    "usage_B": "repair typed memory consumed in actual solver"
+  },
+  {
+    "adversarial_cases": [
+      "O64-02"
+    ],
+    "cap": "CAP04",
+    "member": "DurableDeclarationRegistry.memory",
+    "observable": "registered domain pin/codec actual shared ref and foreign denial",
+    "positive_cases": [
+      "O64-01"
+    ],
+    "primary_adversarial_case": "O64-02",
+    "primary_positive_case": "O64-01",
+    "qualification": "NOT_RUN",
+    "require_actual_same_implementation": true,
+    "usage_A": "catalog confirmed shared source handoff",
+    "usage_B": "repair confirmed shared source handoff"
+  }
+]
