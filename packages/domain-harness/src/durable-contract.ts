@@ -183,6 +183,17 @@ export function resolveDurableLimits(
   return accepted(Object.freeze(p));
 }
 
+/**
+ * 原始 Run 的限制和当前部署限制逐项取较小值。旧 Run 不获得新配置带来的额外额度。
+ * 运行局部策略与存储级预算是两种约束；此函数不创建新预算或修改持久快照。
+ */
+export function intersectDurableLimits(original:Readonly<DurableStoreLimits>,current:Readonly<DurableStoreLimits>):DurableReply<Readonly<DurableStoreLimits>> {
+  const result={...original};
+  for (const key of keys) result[key]=Math.min(original[key],current[key]);
+  // 当前局部返回额度下调不应使存储级恢复批量额度变成非法配置。
+  return resolveDurableLimits(undefined,result,'run');
+}
+
 /** 配置摘要包含完整的固定排序数字字段，版本另由持久化状态管理。 */
 export function canonicalPolicy(limits: Readonly<DurableStoreLimits>): string {
   return JSON.stringify(Object.fromEntries(keys.map(k => [k, limits[k]])));
@@ -193,12 +204,12 @@ export function policyDigest(limits: Readonly<DurableStoreLimits>): string {
 }
 
 /** 读取已持久化的完整策略时拒绝缺项或非规范编码。 */
-export function decodePolicy(json: string, digest: string): DurableReply<Readonly<DurableStoreLimits>> {
+export function decodePolicy(json: string, digest: string, level:'store'|'run'='store'): DurableReply<Readonly<DurableStoreLimits>> {
   if (typeof json !== 'string' || Buffer.byteLength(json) > 8192) return rejected('STORE_CORRUPT');
   try {
     const raw: unknown = JSON.parse(json);
-    if (raw === null || typeof raw !== 'object' || Object.keys(raw).length !== keys.length) return rejected('STORE_CORRUPT');
-    const resolved = resolveDurableLimits(raw);
+    if (raw === null || typeof raw !== 'object' || Object.keys(raw).length !== keys.length || !keys.every(key=>Object.hasOwn(raw,key))) return rejected('STORE_CORRUPT');
+    const resolved = level==='store'?resolveDurableLimits(raw):resolveDurableLimits(undefined,raw as DurableStoreLimits,'run');
     if (resolved.kind !== 'accepted' || canonicalPolicy(resolved.value) !== json ||
         policyDigest(resolved.value) !== digest) return rejected('STORE_CORRUPT');
     return resolved;

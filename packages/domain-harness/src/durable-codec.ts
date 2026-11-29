@@ -261,6 +261,16 @@ function manifestEntry(kind: DeclarationKind, original: object, childDefinition?
       } else {
         if (!v.definition || typeof v.definition!=='object') return invalidManifest();
         const region=snapshotOwn(v.definition,checks);
+        if (region.replay!=='never' && region.replay!=='pure-read-only') return invalidManifest();
+        for (const name of ['refresh','plan','admit','canSkip','canRebind','complete']) callback(region[name]);
+        syncCallback(region.current);
+        if (region.clarify!==undefined) callback(region.clarify);
+        if (!region.knowledge || typeof region.knowledge!=='object') return invalidManifest();
+        const knowledge=snapshotOwn(region.knowledge,checks);
+        syncCallback(knowledge.current);syncCallback(knowledge.equal);
+        if (knowledge.rank!==undefined) syncCallback(knowledge.rank);
+        const maxItems=knowledge.maxItems;
+        if (typeof maxItems!=='number'||!Number.isSafeInteger(maxItems)||maxItems<0||maxItems>4096) return invalidManifest();
         const caps=snapshotArray(region.capabilities,checks).map(cap=>{
           if (!cap || typeof cap!=='object') return invalidManifest();
           if (!capabilityData(cap as WorkflowCapability)) return invalidManifest();
@@ -277,7 +287,7 @@ function manifestEntry(kind: DeclarationKind, original: object, childDefinition?
           slotDeclarations({value:slot as WorkflowSlot<unknown>},1);
           return {name,id:nonempty(snapshotOwn(slot,checks).id)};
         });
-        descriptor={...common,regionId:nonempty(region.id),goal:nonempty(region.goal),
+        descriptor={...common,regionId:nonempty(region.id),goal:nonempty(region.goal),replay:region.replay,knowledgeMaxItems:maxItems,hasClarify:region.clarify!==undefined,
           constraints:declarationJson(region.constraints,checks),limits:declarationJson(region.limits,checks),
           layout:declarationJson(region.layout,checks),required:declarationJson(region.requiredKnowledge,checks),
           optional:declarationJson(region.optionalKnowledge,checks),

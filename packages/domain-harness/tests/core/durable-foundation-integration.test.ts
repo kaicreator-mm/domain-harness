@@ -4,12 +4,30 @@ import { mkdtempSync, rmSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from '@photostructure/sqlite';
+import { createHash } from 'node:crypto';
 import { ClientWorkflowStoreElement, DurableWorkflowElement, DurableRebindManifest,
   defaultDurableStoreLimits, StandardWorkflowSession } from '@kaicreator/domain-harness';
 import type { DurableReply, DurableValueCodec, DurableWorkflowDefinition, KnownStoreIdentity, StoreOptions,
   TrustedHostPolicy } from '@kaicreator/domain-harness';
-// 作者端生成期测试夹具准备；实际消费者只调用上述包根。不是独立 SDK-only 生成资格。
-import { definitionManifestDigest, inspectRebindManifest } from '../../dist/durable-codec.js';
+// 独立编写的生成期数据合同：不 import SDK 私有文件，不签发运行期权限。
+function canonical(value:unknown):string {
+  if (value===null||typeof value==='string'||typeof value==='boolean'||typeof value==='number') return JSON.stringify(value);
+  if (Array.isArray(value)) return '['+value.map(canonical).join(',')+']';
+  if (typeof value!=='object') throw Error('non-JSON fixture descriptor');
+  const data=value as Record<string,unknown>;
+  return '{'+Object.keys(data).sort().map(key=>JSON.stringify(key)+':'+canonical(data[key])).join(',')+'}';
+}
+function hash(domain:string,value:unknown):string {
+  return createHash('sha256').update(domain+'\0').update(canonical(value)).digest('hex');
+}
+const emptyManifestDigest=hash('dh-rebind-manifest-v1',[]);
+function fixturePin<I,M extends object,S,O,C extends string>(d:DurableWorkflowDefinition<I,M,S,O,C>):string {
+  const {codecManifestDigest:unused,...pin}=d.pin;void unused;
+  const codec=(value:{id:string;version:number})=>({id:value.id,version:value.version});
+  return hash('dh-definition-codec-manifest-v1',{...pin,manifest:emptyManifestDigest,
+    input:codec(d.input),state:codec(d.state),output:codec(d.output),memory:[],continuations:['finish'],
+    limits:d.limits,durableLimits:{},completion:{goal:d.completion.goal,required:[],terminalReads:0,hasObserver:false}});
+}
 
 function take<T>(reply:DurableReply<T>):T {
   if (reply.kind!=='accepted') throw Error(reply.code);
@@ -32,7 +50,7 @@ function fixture<I,S>(id:string,manifest:DurableRebindManifest,input:DurableValu
     initialize:v=>({next:'finish',state:prepare(v)}),
     continuations:{finish:async(_ctx,v)=>{onContinuation();return {kind:'complete',outcome:{status:'COMPLETE',value:v}};}},
   };
-  return {...d,pin:{...d.pin,codecManifestDigest:take(definitionManifestDigest(d,defaultDurableStoreLimits()))}};
+  return {...d,pin:{...d.pin,codecManifestDigest:fixturePin(d)}};
 }
 test('T01d: package-root catalog demand and maintenance scheduling create typed tasks and query after reopen',async()=>{
   const dir=mkdtempSync(join(tmpdir(),'dh-public-foundation-'));
@@ -60,8 +78,9 @@ test('T01d: package-root catalog demand and maintenance scheduling create typed 
   try {
     store=take(ClientWorkflowStoreElement.open(options,'create-new'));
     const p=take(store.inspectLimits());
+    assert.deepEqual(p.limits,defaultDurableStoreLimits());
     identity={path,namespace:options.namespace,storeId:options.storeId,generation:0,
-      manifestDigest:take(inspectRebindManifest(manifest,p.limits)),policyRevision:p.revision,policyDigest:p.digest};
+      manifestDigest:emptyManifestDigest,policyRevision:p.revision,policyDigest:p.digest};
     const a=take(store.bind(catalog)),b=take(store.bind(maintenance));
     assert.ok(a instanceof DurableWorkflowElement);
     const first=take(await a.start('restock-1',9n)),second=take(await b.start('schedule-1',new Date('2027-01-01T00:00:00Z')));

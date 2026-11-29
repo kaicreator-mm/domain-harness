@@ -209,3 +209,33 @@ test('T01b: actual typed definition binding persists two distinct tables and ref
     assert.equal(store.bind(revised).kind,'rejected');
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+test('T01b: trusted host callbacks cannot reenter or close the same active store',()=>{
+  const manifest=DurableRebindManifest.declare(()=>{});
+  let store:DurableClientStore|undefined;
+  let known:KnownStoreIdentity|undefined;
+  let reenter=false;
+  let checks=0;
+  const base=host(i=>JSON.stringify(i)===JSON.stringify(known));
+  const policy:TrustedHostPolicy={...base,
+    authorize:()=>{
+      if(reenter&&store){
+        checks++;
+        assert.deepEqual(store.close(),{kind:'rejected',code:'STORE_UNADMITTED'});
+        assert.deepEqual(store.inspectLimits(),{kind:'rejected',code:'STORE_UNADMITTED'});
+        assert.deepEqual(store.configureLimits(0,{maxRuns:2000}),{kind:'rejected',code:'STORE_UNADMITTED'});
+      }
+      return {kind:'accepted',value:undefined};
+    },
+    confirmExclusiveMaintenance:()=>({kind:'accepted',value:undefined}),
+  };
+  try {
+    store=acceptedValue(DurableClientStore.open({path:':memory:',storeId:'reentry',namespace:'app',declarations:manifest,policy},'create-new'));
+    known=store.identity;reenter=true;
+    assert.equal(acceptedValue(store.inspectLimits()).revision,0);
+    assert.equal(acceptedValue(store.configureLimits(0,{maxRuns:2000})).revision,1);
+    known=store.identity;
+    assert.equal(acceptedValue(store.inspectLimits()).revision,1);
+    assert.ok(checks>=4);
+  } finally {store?.close();}
+});

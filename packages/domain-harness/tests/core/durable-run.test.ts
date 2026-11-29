@@ -290,3 +290,34 @@ test('T01d foundation: native managed control rejection occurs before durable ro
     assert.deepEqual(take(store.list(10)).records,[]);
   } finally {store.close();}
 });
+
+test('T01c: pinned run limits intersect a changed store policy without resetting budget or deadline',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-run-policy-intersect-'));
+  const path=join(dir,'client.sqlite');
+  const manifest=DurableRebindManifest.declare(()=>{});
+  const catalog=definition('pinned-catalog',quantity,manifest,v=>v);
+  let known:KnownStoreIdentity|undefined;
+  let now=1000;
+  const options:StoreOptions={path,namespace:'app',storeId:'pinned',declarations:manifest,policy:policy(()=>known,()=>now)};
+  let store:DurableClientStore|undefined;
+  try {
+    store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+    const original=take(store.bind(catalog));
+    const one=take(store.createRun(original,'narrowed',5n,{maxReturnItems:10,maxRecordBytes:32768}));
+    const two=take(store.createRun(original,'expired',6n));
+    const raw=new DatabaseSync(path,{readOnly:true});
+    try {
+      const sql='SELECT initial_policy_revision,initial_policy_json,initial_policy_digest,budget_json,deadline_ms FROM dh_runs WHERE run_id=?';
+      const before=raw.prepare(sql).get(one.id);
+      take(store.configureLimits(0,{maxRuns:2000,maxRecordBytes:131072}));known=store.identity;
+      assert.equal(store.claimRun(original,one.id,0).kind,'rejected');
+      const fresh=take(store.bind(catalog));
+      assert.equal(store.createRun(fresh,'narrowed',5n,{maxReturnItems:10,maxRecordBytes:32768}).kind,'rejected');
+      assert.equal(take(store.claimRun(fresh,one.id,0)).epoch,1);
+      assert.deepEqual(raw.prepare(sql).get(one.id),before);
+      now=7000;
+      assert.deepEqual(store.claimRun(fresh,two.id,0),{kind:'rejected',code:'DEADLINE_EXPIRED'});
+      assert.equal(take(store.inspect(two.id)).epoch,0);
+    } finally {raw.close();}
+  } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
+});

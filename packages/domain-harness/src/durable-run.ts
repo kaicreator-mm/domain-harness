@@ -129,6 +129,7 @@ export function prepareRunIdentity<I,M extends object,S,O,C extends string>(
         !validManagedControl(control as unknown as WorkflowControlOptions)) return rejected('INVALID_DEFINITION');
     const native=nativeProfile(def.limits,control.limits as WorkflowControlLimits);
     if (native.kind!=='accepted') return native;
+    if (def.limits.maxDepth>effective.value.maxDepth) return rejected('BOUND_EXCEEDED');
     const nativeJson=canonicalDurableJson(native.value,effective.value,effective.value.maxCheckpointBytes);
     if (nativeJson.kind!=='accepted') return nativeJson;
     const profile=canonicalPolicy(effective.value),digest=policyDigest(effective.value);

@@ -53,3 +53,15 @@ API: ClientWorkflowStoreElement DurableWorkflowElement DurableRebindManifest def
 - `ClientWorkflowStoreElement#inspect` 和 `ClientWorkflowStoreElement#list` 受当前授权限制；游标为本连接的不透明令牌，不是任务访问权。配置变更、重开或新分页可能使旧游标失效。
 - `ClientWorkflowStoreElement#configureLimits` 必须由受信 Host 明确独占维护并比较当前修订。默认值不是部署硬上限，已有 Run 的初始策略不重写。
 - 当前公开入口不执行持久 continuation，不支持恢复、等待或结果确认。相关类型合同不意味着后续运行能力已交付。普通 StandardWorkflowSession 保持原先的原生执行语义。
+
+### T01 直接编写 Package 时的定义 Pin（生成期，不是 Runtime 权限）
+
+生成器或直接编写 Package 的作者负责对实际 Package 工件及语义版本做固定身份绑定。以下为当前 v1 规范化数据合同；不调用 SDK 私有路径，也不要求 domain-forge 才能编写定义。它不负责证明任意函数的业务正确性，不把 LLM 生成的摘要当成可信授权。
+
+1. Canonical JSON：对象按 JS 字符串键的 UTF-16 字典序递归排序，数组保留顺序，字符串/有限数字/布尔/null 使用 JSON.stringify 标量表示。拒绝非 JSON 值、负零、访问器、代理、稀疏数组、循环、危险键（__proto__、prototype、constructor）。哈希均为小写 SHA256 hex，输入 UTF-8；下述域前缀之后是一个 U+0000 字符，不是反斜线文本。
+2. Manifest 摘要：域前缀 `dh-rebind-manifest-v1`，值为数组，每项 `{kind,key,descriptor}`，按 JSON.stringify([kind,key]) 的 UTF-16 字典序排序。无声明时值为 []。每个 codec 数据描述为 {id,version}。wait: key=id，descriptor={id,pin,codec}；memory: key=id，descriptor={id,pin,fields}；fields 为按 field key 排序的 {key,codec,scopes,maxEntries,retentionMs} 数组，scopes 排序。
+3. child/actor/region 的公共 descriptor={key,pin,input,output}，input/output 为 codec 描述。child 加 childManifest=子定义 codecManifestDigest，先计算子定义；actor 加已排序 stages；region 加 regionId、goal、replay、knowledgeMaxItems（knowledge.maxItems）、hasClarify（clarify 是否存在）、constraints、limits、layout、required（requiredKnowledge）、optional（optionalKnowledge）、capabilities（按 id 排序的 {id,kind}）、slots（按字段名排序的 {name,id}）。slot: descriptor={key,slotId,codec}；operation: key=JSON.stringify([providerId,adapterId])，descriptor={providerId,adapterId,adapterPin,input,descriptor,output,replay}，其中三个 codec 值均为 codec 描述。普通结构或摘要不能替代原生 Slot/Capability 的实际签发身份。
+4. 定义 codecManifestDigest：域前缀 `dh-definition-codec-manifest-v1`，数据对象包含 definitionId、version、packageId、packageDigest、schemaVersion、codecId、codecVersion（不包含 codecManifestDigest 本身）、manifest（步骤 2 摘要）、input/state/output（三个 codec 描述）、memory（同上 fields 规则）、continuations（排序后的 continuation 名）、limits（原生 maxCalls/maxSteps/maxDepth）、durableLimits（显式声明的覆盖项或 {}）、completion={goal,required:requiredKnowledge,terminalReads,hasObserver:observe 是否存在}。仅绑定声明，不把部署期解析后的资源配置写入定义摘要。可信 Package 工件摘要必须由作者的真实工件来源确定；测试用占位摘要不是生产工件证明。
+5. DefinitionPin 全量对象的摘要域前缀为 `dh-definition-pin-v1`。SDK 运行时重算并核验，表名由该摘要派生。受信 Host 需在自身连续性边界管理实际 storeId、namespace、规范路径、generation、manifestDigest、policyRevision、policyDigest；不得用回滚数据库自身的内容证明没有回滚。配置摘要域前缀为 `dh-store-policy-v1`，值是完整有效的数值配置对象。
+
+当前创建/查询基础的正例为两种明确领域定义（库存补货数量、设备巡检日期），实际执行及恢复仍由后续实施完成。生成期合同只产生数据和静态定义，SDK 才负责运行期真实身份、权限与存储核验。

@@ -5,7 +5,7 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { types } from 'node:util';
 import { SQLiteDatabaseError, SQLiteDatabaseElement } from './standard-sqlite.js';
 import type { SQLiteTransaction } from './standard-sqlite.js';
-import { accepted, rejected, canonicalPolicy, policyDigest, decodePolicy, resolveDurableLimits, durableConnectionOptions, durableSQLiteLength, setDurableBusyTimeout, snapshotDefinitionPin, definitionPinDigest } from './durable-contract.js';
+import { accepted, rejected, canonicalPolicy, policyDigest, decodePolicy, resolveDurableLimits, intersectDurableLimits, durableConnectionOptions, durableSQLiteLength, setDurableBusyTimeout, snapshotDefinitionPin, definitionPinDigest } from './durable-contract.js';
 import type { AccessRequest, DurableReply, DurableStoreLimits, EffectiveStorePolicy, KnownStoreIdentity, StoreOptions, DurableWorkflowDefinition, RunView, DefinitionPin, RunPage } from './durable-contract.js';
 import { inspectRebindManifest, bindDurableDefinition } from './durable-codec.js';
 import type { BoundDefinition } from './durable-codec.js';
@@ -256,49 +256,59 @@ export class DurableClientStore {
   }
   inspectLimits():DurableReply<EffectiveStorePolicy> {
     if (this.#closed || this.#creating) return rejected('STORE_UNADMITTED');
-    if (!allowed(this.#options,'read')) return rejected('SCOPE_DENIED');
+    this.#creating=true;
     try {
-      const row=this.#db.transaction(tx=>metadata(tx));
-      if (!this.#current(row)) return rejected('REVISION_CONFLICT');
-      return accepted(this.#effective);
-    } catch (error) {return failure(error);}
+      if (!allowed(this.#options,'read')) return rejected('SCOPE_DENIED');
+      try {
+        const row=this.#db.transaction(tx=>allowed(this.#options,'read')?metadata(tx):undefined);
+        if (!this.#current(row)) return rejected('REVISION_CONFLICT');
+        return accepted(this.#effective);
+      } catch (error) {return failure(error);}
+    } finally {this.#creating=false;}
   }
 
   /** 只允许受信应用在明确独占维护期间变更当前策略；旧 Run 快照不得改写。 */
   configureLimits(expectedRevision:number, overrides:Readonly<Partial<DurableStoreLimits>>):DurableReply<EffectiveStorePolicy> {
     if (this.#closed || this.#creating) return rejected('STORE_UNADMITTED');
-    if (!natural(expectedRevision) || expectedRevision!==this.#effective.revision) return rejected('REVISION_CONFLICT');
-    if (!allowed(this.#options,'configure-limits')) return rejected('SCOPE_DENIED');
-    if (!trustedDecision(()=>this.#options.policy.confirmContinuity(this.#identity))) return rejected('RESTORE_UNPROVEN');
-    if (!trustedDecision(()=>this.#options.policy.confirmExclusiveMaintenance(this.#identity))) return rejected('OWNER_UNPROVEN');
-    const next=resolveDurableLimits(overrides,this.#effective.limits,'store');
-    if (next.kind!=='accepted') return next;
+    this.#creating=true;
     try {
-      if (!providerSupports(this.#db,next.value)) return rejected('BOUND_EXCEEDED');
-      const manifest=inspectRebindManifest(this.#options.declarations,next.value);
-      if (manifest.kind!=='accepted' || manifest.value!==this.#identity.manifestDigest) return rejected('PIN_MISMATCH');
-      const json=canonicalPolicy(next.value),digest=policyDigest(next.value);
-      const result=this.#db.transaction(tx=>{
-        const row=metadata(tx);
-        if (!this.#current(row) || row.policy_revision!==expectedRevision) return rejected<EffectiveStorePolicy>('REVISION_CONFLICT');
-        if (!allowed(this.#options,'configure-limits')) return rejected<EffectiveStorePolicy>('SCOPE_DENIED');
-        if (digest===row.policy_digest && json===row.policy_json) return accepted(this.#effective);
-        const bytes=row.logical_payload_bytes+Buffer.byteLength(json)-Buffer.byteLength(row.policy_json);
-        if (!natural(bytes) || !natural(row.policy_revision+1)) return rejected<EffectiveStorePolicy>('BOUND_EXCEEDED');
-        // 限额下调允许超占用；不删除任何业务状态、未决操作、历史策略或 Run 预算。
-        const changed=tx.run('UPDATE dh_meta SET policy_revision=policy_revision+1,policy_digest=?,policy_json=?,logical_payload_bytes=? WHERE singleton=1 AND policy_revision=? AND policy_digest=?',
-          [digest,json,bytes,row.policy_revision,row.policy_digest]).changes;
-        if (changed!==1) return rejected<EffectiveStorePolicy>('REVISION_CONFLICT');
-        return accepted(Object.freeze({revision:row.policy_revision+1,digest,limits:next.value}));
-      });
-      if (result.kind!=='accepted') return result;
-      if (this.#effective!==result.value) this.#pageCursor=undefined;
-      this.#effective=result.value;
-      this.#identity=Object.freeze({...this.#identity,policyRevision:result.value.revision,policyDigest:result.value.digest});
-      try {setDurableBusyTimeout(this.#db,result.value.limits.busyTimeoutMs);}
-      catch {this.close();return {kind:'unknown',code:'STORE_IO'};}
-      return result;
-    } catch (error) {return failure(error);}
+      if (!natural(expectedRevision) || expectedRevision!==this.#effective.revision) return rejected('REVISION_CONFLICT');
+      if (!allowed(this.#options,'configure-limits')) return rejected('SCOPE_DENIED');
+      if (!trustedDecision(()=>this.#options.policy.confirmContinuity(this.#identity))) return rejected('RESTORE_UNPROVEN');
+      if (!trustedDecision(()=>this.#options.policy.confirmExclusiveMaintenance(this.#identity))) return rejected('OWNER_UNPROVEN');
+      const next=resolveDurableLimits(overrides,this.#effective.limits,'store');
+      if (next.kind!=='accepted') return next;
+      try {
+        if (!providerSupports(this.#db,next.value)) return rejected('BOUND_EXCEEDED');
+        const manifest=inspectRebindManifest(this.#options.declarations,next.value);
+        if (manifest.kind!=='accepted' || manifest.value!==this.#identity.manifestDigest) return rejected('PIN_MISMATCH');
+        const json=canonicalPolicy(next.value),digest=policyDigest(next.value);
+        const result=this.#db.transaction(tx=>{
+          const row=metadata(tx);
+          if (!this.#current(row) || row.policy_revision!==expectedRevision) return rejected<EffectiveStorePolicy>('REVISION_CONFLICT');
+          if (!allowed(this.#options,'configure-limits')) return rejected<EffectiveStorePolicy>('SCOPE_DENIED');
+          if (digest===row.policy_digest && json===row.policy_json) return accepted(this.#effective);
+          const bytes=row.logical_payload_bytes+Buffer.byteLength(json)-Buffer.byteLength(row.policy_json);
+          if (!natural(bytes) || !natural(row.policy_revision+1)) return rejected<EffectiveStorePolicy>('BOUND_EXCEEDED');
+          // 限额下调允许超占用；不删除任何业务状态、未决操作、历史策略或 Run 预算。
+          const changed=tx.run('UPDATE dh_meta SET policy_revision=policy_revision+1,policy_digest=?,policy_json=?,logical_payload_bytes=? WHERE singleton=1 AND policy_revision=? AND policy_digest=?',
+            [digest,json,bytes,row.policy_revision,row.policy_digest]).changes;
+          if (changed!==1) return rejected<EffectiveStorePolicy>('REVISION_CONFLICT');
+          return accepted(Object.freeze({revision:row.policy_revision+1,digest,limits:next.value}));
+        });
+        if (result.kind!=='accepted') return result;
+        if (this.#effective!==result.value) this.#pageCursor=undefined;
+        this.#effective=result.value;
+        this.#identity=Object.freeze({...this.#identity,policyRevision:result.value.revision,policyDigest:result.value.digest});
+        try {setDurableBusyTimeout(this.#db,result.value.limits.busyTimeoutMs);}
+        catch {
+          this.#closed=true;this.#pageCursor=undefined;
+          try {this.#db.close();}catch{ /* 不再接纳操作，保留已提交策略。 */ }
+          return {kind:'unknown',code:'STORE_IO'};
+        }
+        return result;
+      } catch (error) {return failure(error);}
+    } finally {this.#creating=false;}
   }
 
   /** 实际绑定与定义表的注册共用同一连接；旧定义身份不会被静默替换。 */
@@ -306,47 +316,50 @@ export class DurableClientStore {
     definition:DurableWorkflowDefinition<I,M,S,O,C>,
   ):DurableReply<BoundDefinition<I,M,S,O,C>> {
     if (this.#closed || this.#creating) return rejected('STORE_UNADMITTED');
-    if (!allowed(this.#options,'read')) return rejected('SCOPE_DENIED');
-    const policy=this.#effective;
-    const bound=bindDurableDefinition(definition,this.#options.declarations,policy.limits);
-    if (bound.kind!=='accepted') return bound;
-    const b=bound.value,pin=b.pin;
+    this.#creating=true;
     try {
-      const result=this.#db.transaction(tx=>{
-        const meta=metadata(tx);
-        if (!this.#current(meta) || this.#effective!==policy) return rejected<BoundDefinition<I,M,S,O,C>>('REVISION_CONFLICT');
-        if (!allowed(this.#options,'read') || !b.current()) return rejected<BoundDefinition<I,M,S,O,C>>('PIN_MISMATCH');
-        const key=b.key,table=durableDefinitionTable(key);
-        const row=tx.get<{def_key:string;pin_digest:string;package_id:string;package_digest:string;definition_id:string;definition_version:string;schema_version:number;codec_manifest:string;physical_name:string;pin_json:string}>(
-          'SELECT def_key,pin_digest,package_id,package_digest,definition_id,definition_version,schema_version,codec_manifest,physical_name,pin_json FROM dh_definitions WHERE def_key=?',[key]);
-        if (row) {
-          const actual=tx.get<{sql:string}>('SELECT sql FROM sqlite_schema WHERE type=? AND name=?',['table',table]);
-          return row.pin_digest===key && row.package_id===pin.packageId && row.package_digest===pin.packageDigest &&
-            row.definition_id===pin.definitionId && row.definition_version===pin.version && row.schema_version===pin.schemaVersion &&
-            row.codec_manifest===pin.codecManifestDigest && row.physical_name===table && row.pin_json===JSON.stringify(pin) && actual?.sql===durableDefinitionSql(key)
-            ?bound:rejected<BoundDefinition<I,M,S,O,C>>('PIN_MISMATCH');
-        }
-        if (!allowed(this.#options,'create')) return rejected<BoundDefinition<I,M,S,O,C>>('SCOPE_DENIED');
-        const count=tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_definitions LIMIT ?)',[policy.limits.maxStageSubjects])?.n;
-        if (count===undefined || count>=policy.limits.maxStageSubjects || !fileFamilyBytes(this.#identity.path,policy.limits)) {
-          return rejected<BoundDefinition<I,M,S,O,C>>('BOUND_EXCEEDED');
-        }
-        const previous=tx.get<{def_key:string}>('SELECT def_key FROM dh_definitions WHERE package_id=? AND definition_id=? AND definition_version=? LIMIT 1',
-          [pin.packageId,pin.definitionId,pin.version]);
-        if (previous) return rejected<BoundDefinition<I,M,S,O,C>>('PIN_MISMATCH');
-        const fields=[key,key,pin.packageId,pin.packageDigest,pin.definitionId,pin.version,pin.schemaVersion,pin.codecManifestDigest,table,JSON.stringify(pin)] as const;
-        const bytes=fields.reduce<number>((sum,v)=>sum+Buffer.byteLength(String(v)),meta.logical_payload_bytes);
-        if (!natural(bytes) || bytes>policy.limits.maxPayloadBytes) return rejected<BoundDefinition<I,M,S,O,C>>('BOUND_EXCEEDED');
-        installDurableDefinition(tx,key);
-        tx.run('INSERT INTO dh_definitions VALUES(?,?,?,?,?,?,?,?,?,?)',fields);
-        const changed=tx.run('UPDATE dh_meta SET logical_payload_bytes=? WHERE singleton=1 AND policy_revision=? AND policy_digest=?',
-          [bytes,policy.revision,policy.digest]).changes;
-        if (changed!==1) throw Error('DH_DURABLE_BIND_CONFLICT');
-        return bound;
-      });
-      if (result.kind==='accepted') this.#bindings.set(result.value,policy);
-      return result;
-    } catch (error) {return failure(error);}
+      if (!allowed(this.#options,'read')) return rejected('SCOPE_DENIED');
+      const policy=this.#effective;
+      const bound=bindDurableDefinition(definition,this.#options.declarations,policy.limits);
+      if (bound.kind!=='accepted') return bound;
+      const b=bound.value,pin=b.pin;
+      try {
+        const result=this.#db.transaction(tx=>{
+          const meta=metadata(tx);
+          if (!this.#current(meta) || this.#effective!==policy) return rejected<BoundDefinition<I,M,S,O,C>>('REVISION_CONFLICT');
+          if (!allowed(this.#options,'read') || !b.current()) return rejected<BoundDefinition<I,M,S,O,C>>('PIN_MISMATCH');
+          const key=b.key,table=durableDefinitionTable(key);
+          const row=tx.get<{def_key:string;pin_digest:string;package_id:string;package_digest:string;definition_id:string;definition_version:string;schema_version:number;codec_manifest:string;physical_name:string;pin_json:string}>(
+            'SELECT def_key,pin_digest,package_id,package_digest,definition_id,definition_version,schema_version,codec_manifest,physical_name,pin_json FROM dh_definitions WHERE def_key=?',[key]);
+          if (row) {
+            const actual=tx.get<{sql:string}>('SELECT sql FROM sqlite_schema WHERE type=? AND name=?',['table',table]);
+            return row.pin_digest===key && row.package_id===pin.packageId && row.package_digest===pin.packageDigest &&
+              row.definition_id===pin.definitionId && row.definition_version===pin.version && row.schema_version===pin.schemaVersion &&
+              row.codec_manifest===pin.codecManifestDigest && row.physical_name===table && row.pin_json===JSON.stringify(pin) && actual?.sql===durableDefinitionSql(key)
+              ?bound:rejected<BoundDefinition<I,M,S,O,C>>('PIN_MISMATCH');
+          }
+          if (!allowed(this.#options,'create')) return rejected<BoundDefinition<I,M,S,O,C>>('SCOPE_DENIED');
+          const count=tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_definitions LIMIT ?)',[policy.limits.maxStageSubjects])?.n;
+          if (count===undefined || count>=policy.limits.maxStageSubjects || !fileFamilyBytes(this.#identity.path,policy.limits)) {
+            return rejected<BoundDefinition<I,M,S,O,C>>('BOUND_EXCEEDED');
+          }
+          const previous=tx.get<{def_key:string}>('SELECT def_key FROM dh_definitions WHERE package_id=? AND definition_id=? AND definition_version=? LIMIT 1',
+            [pin.packageId,pin.definitionId,pin.version]);
+          if (previous) return rejected<BoundDefinition<I,M,S,O,C>>('PIN_MISMATCH');
+          const fields=[key,key,pin.packageId,pin.packageDigest,pin.definitionId,pin.version,pin.schemaVersion,pin.codecManifestDigest,table,JSON.stringify(pin)] as const;
+          const bytes=fields.reduce<number>((sum,v)=>sum+Buffer.byteLength(String(v)),meta.logical_payload_bytes);
+          if (!natural(bytes) || bytes>policy.limits.maxPayloadBytes) return rejected<BoundDefinition<I,M,S,O,C>>('BOUND_EXCEEDED');
+          installDurableDefinition(tx,key);
+          tx.run('INSERT INTO dh_definitions VALUES(?,?,?,?,?,?,?,?,?,?)',fields);
+          const changed=tx.run('UPDATE dh_meta SET logical_payload_bytes=? WHERE singleton=1 AND policy_revision=? AND policy_digest=?',
+            [bytes,policy.revision,policy.digest]).changes;
+          if (changed!==1) throw Error('DH_DURABLE_BIND_CONFLICT');
+          return bound;
+        });
+        if (result.kind==='accepted') this.#bindings.set(result.value,policy);
+        return result;
+      } catch (error) {return failure(error);}
+    } finally {this.#creating=false;}
   }
 
   /** 只接收本存储签发的真实定义绑定。创建逻辑 Run 不等于执行或取得进程推进权。 */
@@ -519,19 +532,22 @@ export class DurableClientStore {
     bound:BoundDefinition<I,M,S,O,C>,runId:string,
   ):DurableReply<RunView> {
     if (this.#closed || this.#creating) return rejected('STORE_UNADMITTED');
-    if (this.#bindings.get(bound)!==this.#effective || !identifier(runId,this.#effective.limits.maxKeyBytes) || !bound.current()) return rejected('PIN_MISMATCH');
-    if (!allowed(this.#options,'read',runId)) return rejected('SCOPE_DENIED');
+    this.#creating=true;
     try {
-      return this.#db.transaction(tx=>{
-        if (!this.#current(metadata(tx))) return rejected<RunView>('REVISION_CONFLICT');
-        if (!allowed(this.#options,'read',runId)) return rejected<RunView>('SCOPE_DENIED');
-        const row=tx.get<RunRow>(runSelect+' WHERE run_id=? AND scope_id=? AND def_key=?'+runBounds,[runId,this.#options.namespace,bound.key,this.#effective.limits.maxCheckpointBytes,this.#effective.limits.maxRecordBytes]);
-        if (!row) return rejected<RunView>('SCOPE_DENIED');
-        const local=tx.get<{revision:number}>('SELECT revision FROM '+durableDefinitionTable(bound.key)+' WHERE run_id=? AND scope_id=? AND def_key=?',[runId,row.scope_id,row.def_key]);
-        if (!local || local.revision!==row.revision) return rejected<RunView>('STORE_CORRUPT');
-        return runView(row,bound.pin);
-      });
-    } catch (error) {return failure(error);}
+      if (this.#bindings.get(bound)!==this.#effective || !identifier(runId,this.#effective.limits.maxKeyBytes) || !bound.current()) return rejected('PIN_MISMATCH');
+      if (!allowed(this.#options,'read',runId)) return rejected('SCOPE_DENIED');
+      try {
+        return this.#db.transaction(tx=>{
+          if (!this.#current(metadata(tx))) return rejected<RunView>('REVISION_CONFLICT');
+          if (!allowed(this.#options,'read',runId)) return rejected<RunView>('SCOPE_DENIED');
+          const row=tx.get<RunRow>(runSelect+' WHERE run_id=? AND scope_id=? AND def_key=?'+runBounds,[runId,this.#options.namespace,bound.key,this.#effective.limits.maxCheckpointBytes,this.#effective.limits.maxRecordBytes]);
+          if (!row) return rejected<RunView>('SCOPE_DENIED');
+          const local=tx.get<{revision:number}>('SELECT revision FROM '+durableDefinitionTable(bound.key)+' WHERE run_id=? AND scope_id=? AND def_key=?',[runId,row.scope_id,row.def_key]);
+          if (!local || local.revision!==row.revision) return rejected<RunView>('STORE_CORRUPT');
+          return runView(row,bound.pin);
+        });
+      } catch (error) {return failure(error);}
+    } finally {this.#creating=false;}
   }
 
   /**
@@ -563,21 +579,22 @@ export class DurableClientStore {
         if (existingView.kind!=='accepted') return existingView;
         if (row.revision!==expectedRevision) return rejected<RunView>('REVISION_CONFLICT');
         if (row.stop_intent!=='none'||!['CREATED','RUNNING','RECOVERING'].includes(row.phase)) return rejected<RunView>('CONTROL_STOPPED');
-        // 尚未接入恢复预算，不能将旧配置的 Run 当成当前额度重新开始。
-        if (row.initial_policy_revision!==policy.revision) return rejected<RunView>('REVISION_CONFLICT');
-        const original=decodePolicy(row.initial_policy_json,row.initial_policy_digest);
+        if (row.initial_policy_revision>policy.revision) return rejected<RunView>('REVISION_CONFLICT');
+        const original=decodePolicy(row.initial_policy_json,row.initial_policy_digest,'run');
         if (original.kind!=='accepted') return original;
-        if (Object.keys(p).some(k=>original.value[k as keyof DurableStoreLimits]>p[k as keyof DurableStoreLimits])) return rejected<RunView>('BOUND_EXCEEDED');
-        const time=currentTrustedTime(this.#options.policy,p.maxKeyBytes);
+        const intersection=intersectDurableLimits(original.value,bound.limits);
+        if (intersection.kind!=='accepted') return intersection;
+        const effective=intersection.value;
+        const time=currentTrustedTime(this.#options.policy,effective.maxKeyBytes);
         if (time.kind!=='accepted') return time;
-        const clock=validateRunClock(row,time.value,original.value);
+        const clock=validateRunClock(row,time.value,effective);
         if (clock.kind!=='accepted') return clock;
         let phase:'RUNNING'|'RECOVERING';
         if (row.owner_incarnation===null) {
           if (row.phase!=='CREATED'||row.epoch!==0) return rejected<RunView>('STORE_CORRUPT');
           phase='RUNNING';
         } else {
-          const previous=readOwner(row.owner_incarnation,p);
+          const previous=readOwner(row.owner_incarnation,effective);
           if (previous.kind!=='accepted') return previous;
           if (previous.value.hostId!==owner.value.hostId) return {kind:'unknown',code:'OWNER_UNPROVEN'};
           if (row.owner_incarnation===encoded.value) return rejected<RunView>('OWNER_BUSY');
@@ -585,11 +602,14 @@ export class DurableClientStore {
           if (!trustedDecision(()=>this.#options.policy.confirmFormerStopped(previous.value))) return {kind:'unknown',code:'OWNER_UNPROVEN'};
           phase='RECOVERING';
         }
-        const current=currentOwner(this.#options.policy,p.maxKeyBytes);
+        const current=currentOwner(this.#options.policy,effective.maxKeyBytes);
         if (current.kind!=='accepted'||JSON.stringify(current.value)!==JSON.stringify(owner.value)) return {kind:'unknown',code:'OWNER_UNPROVEN'};
         if (!allowed(this.#options,'advance',runId)||!bound.current()) return rejected<RunView>('SCOPE_DENIED');
-        const local=tx.get<{revision:number}>('SELECT revision FROM '+durableDefinitionTable(bound.key)+' WHERE run_id=? AND scope_id=? AND def_key=?',[runId,scope,bound.key]);
+        const local=tx.get<{revision:number;checkpoint_bytes:number;memory_bytes:number}>('SELECT revision,length(checkpoint) AS checkpoint_bytes,length(local_memory) AS memory_bytes FROM '+durableDefinitionTable(bound.key)+' WHERE run_id=? AND scope_id=? AND def_key=?',[runId,scope,bound.key]);
         if (!local||local.revision!==row.revision) return rejected<RunView>('STORE_CORRUPT');
+        if (!natural(local.checkpoint_bytes)||!natural(local.memory_bytes)||local.checkpoint_bytes>effective.maxCheckpointBytes||
+            local.memory_bytes>effective.maxLocalMemoryBytes||Buffer.byteLength(encoded.value)>effective.maxRecordBytes||
+            !identifier(runId,effective.maxKeyBytes)) return rejected<RunView>('BOUND_EXCEEDED');
         const revision=row.revision+1,epoch=row.epoch+1;
         if (!natural(revision)||!natural(epoch)) return rejected<RunView>('BOUND_EXCEEDED');
         const bytes=meta.logical_payload_bytes+Buffer.byteLength(encoded.value)-Buffer.byteLength(row.owner_incarnation??'')+

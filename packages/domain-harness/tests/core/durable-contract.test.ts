@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { canonicalPolicy, decodePolicy, defaultDurableStoreLimits, policyDigest, resolveDurableLimits, snapshotDefinitionPin, definitionPinDigest } from '../../src/durable-contract.js';
+import { canonicalPolicy, decodePolicy, defaultDurableStoreLimits, policyDigest, resolveDurableLimits, intersectDurableLimits, snapshotDefinitionPin, definitionPinDigest } from '../../src/durable-contract.js';
 import type { DurableValueCodec, DurableReply, DurableDeclarationRegistry, WaitSource, DurableWorkflowDefinition } from '../../src/durable-contract.js';
 import { canonicalDurableJson, decodeDurableValue, encodeDurableValue, DurableRebindManifest, inspectRebindManifest, definitionManifestDigest, bindDurableDefinition } from '../../src/durable-codec.js';
 
@@ -166,4 +166,71 @@ test('T01a: recursively registered child exact pin and nested declaration change
   assert.equal(b.current(),true);
   Object.assign(child.continuations,{finish:async()=>({kind:'unknown'})});
   assert.equal(b.current(),false);
+});
+
+import { bindWorkflowFunction } from '../../src/workflow-capabilities.js';
+import type { WorkflowRegionDefinition } from '../../src/workflow-region-contract.js';
+import type { StandardWorkflowOutcome } from '../../src/standard-workflow.js';
+import type { MemoryDomain, OperationAdapter, PersistentActor, PersistentRegion } from '../../src/durable-contract.js';
+
+test('T01a: actual registry actor, memory, operation and native region declarations bind and refuse replacements',()=>{
+  const p=defaultDurableStoreLimits();
+  const pin=definition('nested',DurableRebindManifest.declare(()=>{})).pin;
+  const ok=<T>(v:T):StandardWorkflowOutcome<T>=>({status:'COMPLETE',value:v});
+  const stages=['prepare','finish'];
+  const actor:PersistentActor<string,string>={key:'actor',pin,input:stringCodec,output:stringCodec,stages,
+    validateStage:()=>({kind:'accepted',value:undefined}),runStage:async(_s,v)=>ok(v)};
+  const scopes:['workflow','user']=['workflow','user'];
+  const memory:MemoryDomain<{preference:string}>={id:'preferences',pin:'v1',fields:{preference:{
+    codec:stringCodec,scopes,maxEntries:2,retentionMs:1000,confirm:()=>({kind:'rejected',code:'SCOPE_DENIED'})}}};
+  const operation:OperationAdapter<string,string,string>={providerId:'provider',adapterId:'catalog',adapterPin:'v1',
+    resourceNamespace:()=> 'catalog',input:stringCodec,descriptor:stringCodec,output:stringCodec,
+    makeReadback:(_ref,input)=>input,resourceKey:v=>v,replay:'never',
+    dispatch:async(_ref,input)=>ok(input),readback:async original=>ok(original.descriptor),
+    classify:original=>({kind:'accepted',value:{kind:'unknown',operationId:original.original.operationId,code:'PROVIDER_UNKNOWN'}})};
+  const slot=createWorkflowSlot('value',(v):v is string=>typeof v==='string');
+  const capability=bindWorkflowFunction<string,string>({id:'lookup',description:'lookup',inputs:{value:slot},outputs:{value:slot},
+    input:r=>r.read('value',slot),node:{id:'lookup',goal:'lookup',requiredKnowledge:[],replay:'pure-read-only',
+      before:()=>ok(undefined),run:v=>ok(v),after:()=>ok(undefined),project:()=>({effect:'none',detail:null})},
+    output:(v,w)=>w.put('value',slot,v)});
+  const regionDef:WorkflowRegionDefinition<string,string>={id:'region',goal:'query',constraints:[],
+    limits:{maxWork:100,maxDescendantDepth:1,maxCandidateBytes:1024,maxJsonDepth:8,maxJsonItems:100,maxNodes:2,maxBindings:2,maxEdits:1,maxProjectionBytes:1024},
+    capabilities:[capability],knowledge:{maxItems:1,equal:Object.is,current:()=>({epoch:0,context:{scope:'region',revisions:new Map()}})},
+    current:()=>true,requiredKnowledge:[],optionalKnowledge:[],contextSlots:{value:slot},layout:[],replay:'pure-read-only',
+    refresh:()=>ok({changed:[],dependencies:[],observations:[],slotEvidence:{}}),
+    plan:v=>ok({source:'native',proposal:{runId:v.runId,regionId:v.regionId,planRevision:v.planRevision??0,factRevision:v.factRevision,action:'finish',edits:[]}}),
+    admit:()=>ok(undefined),canSkip:()=>ok(undefined),canRebind:()=>ok(undefined),complete:()=>ok('done')};
+  const region:PersistentRegion<string,string>={key:'region',pin,input:stringCodec,output:stringCodec,definition:regionDef};
+  const add=(r:DurableDeclarationRegistry)=>{r.actor(actor);r.memory(memory);r.operation(operation);r.region(region);};
+  const local=DurableRebindManifest.declare(add),registry=DurableRebindManifest.declare(add);
+  const root=definition('registry-root',local);
+  const bound=value(bindDurableDefinition(root,registry,p));
+  assert.ok(bound.current());
+  assert.equal(bindDurableDefinition(root,DurableRebindManifest.declare(r=>{r.actor(actor);r.memory(memory);r.operation(operation);}),p).kind,'rejected');
+  assert.throws(()=>DurableRebindManifest.declare(r=>r.actor({...actor,stages:['finish','finish']})));
+  assert.throws(()=>DurableRebindManifest.declare(r=>r.memory({...memory,fields:{preference:{...memory.fields.preference,scopes:['user','user']}}})));
+  assert.throws(()=>DurableRebindManifest.declare(r=>r.operation({...operation,replay:'always' as never})));
+  assert.throws(()=>DurableRebindManifest.declare(r=>r.region({...region,definition:{...regionDef,capabilities:[{...capability}]}})));
+  const changed=DurableRebindManifest.declare(r=>r.region({...region,definition:{...regionDef,replay:'never'}}));
+  const original=DurableRebindManifest.declare(r=>r.region(region));
+  assert.notEqual(value(inspectRebindManifest(changed,p)),value(inspectRebindManifest(original,p)));
+  stages.push('extra');
+  assert.equal(bound.current(),false);
+  stages.pop();assert.equal(bound.current(),true);
+  scopes.reverse();assert.equal(bound.current(),false);
+});
+
+test('T01c: narrowed durable profile survives canonical decoding and intersection cannot grant larger allowance',()=>{
+  const p=defaultDurableStoreLimits();
+  const original=value(resolveDurableLimits({maxReturnItems:10,maxRecordBytes:32768},p,'run'));
+  assert.equal(decodePolicy(canonicalPolicy(original),policyDigest(original)).kind,'rejected');
+  assert.deepEqual(value(decodePolicy(canonicalPolicy(original),policyDigest(original),'run')),original);
+  const changed=value(resolveDurableLimits({maxRecordBytes:131072,maxReturnItems:5,maxReconcileSubjectsPerCall:5}));
+  const effective=value(intersectDurableLimits(original,changed));
+  assert.equal(effective.maxRecordBytes,32768);
+  assert.equal(effective.maxReturnItems,5);
+  assert.ok(Object.isFrozen(effective));
+  assert.ok(Object.entries(effective).every(([key,n])=>n<=original[key as keyof typeof original]&&n<=changed[key as keyof typeof changed]));
+  const malformed={...original,maxRuns:'1000'} as unknown as typeof original;
+  assert.equal(decodePolicy(canonicalPolicy(malformed),policyDigest(malformed),'run').kind,'rejected');
 });
