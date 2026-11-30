@@ -14,6 +14,7 @@ export interface LocalMemoryIdentity {
 export interface LocalMemoryEntry {
   readonly ref:MemoryRef;
   readonly valueJson:string;
+  readonly origin:MemoryCandidate<unknown>['origin'];
   readonly confirmation:ConfirmationView;
   readonly provenance:readonly SourceReference[];
   readonly retentionUntil:number;
@@ -123,8 +124,8 @@ export function prepareDirectMemoryEntry<T>(ref:MemoryRef,field:MemoryField<T>,
     const validUntil=Math.min(retentionUntil,origin.validUntil??retentionUntil,typeof c.validUntil==='number'?c.validUntil:retentionUntil,dependency?memoryExpiry(dependency.view):retentionUntil);
     if (!time(retentionUntil)||validUntil<=now) return rejected('SCOPE_DENIED');
     const confirmation:ConfirmationView=Object.freeze({status:view.status as 'confirmed'|'observed'|'derived',source:evidence,
-      ...(dependency?{confirmedAt:now}:typeof view.confirmedAt==='number'?{confirmedAt:view.confirmedAt}:{})});
-    return accepted(Object.freeze({ref,valueJson:encoded.value,confirmation,provenance:Object.freeze([origin]),retentionUntil,validUntil}));
+      confirmedAt:now});
+    return accepted(Object.freeze({ref,valueJson:encoded.value,origin:c.origin as MemoryCandidate<T>['origin'],confirmation,provenance:Object.freeze([origin]),retentionUntil,validUntil}));
   } catch {return rejected('CODEC_INVALID');}
 }
 
@@ -164,7 +165,7 @@ export function inspectDirectMemoryEntry(entry:unknown,expected:MemoryRef,ref:Me
       return accepted(Object.freeze({ref,status:tombstone.status,provenance:Object.freeze([]),confirmations:Object.freeze([]),
         retentionUntil:tombstone.retentionUntil}));
     }
-    const v=record(entry,['ref','valueJson','confirmation','provenance','retentionUntil'],['validUntil']);
+    const v=record(entry,['ref','valueJson','origin','confirmation','provenance','retentionUntil'],['validUntil']);
     if (!v||!time(v.retentionUntil)||typeof v.valueJson!=='string'||Buffer.byteLength(v.valueJson)>p.maxRecordBytes) return rejected('STORE_CORRUPT');
     if (Object.hasOwn(v,'validUntil')&&(!time(v.validUntil)||v.validUntil>v.retentionUntil)) return rejected('STORE_CORRUPT');
     const supplied=canonicalDurableJson(expected,p,p.maxRecordBytes);
@@ -174,6 +175,7 @@ export function inspectDirectMemoryEntry(entry:unknown,expected:MemoryRef,ref:Me
     if (wanted.kind!=='accepted'||stored.kind!=='accepted'||wanted.value!==supplied.value||wanted.value!==stored.value) return rejected('SCOPE_DENIED');
     const confirmation=record(v.confirmation,['status','source'],['confirmedAt']);
     if (!confirmation||(confirmation.status!=='confirmed'&&confirmation.status!=='observed'&&!(allowDerived&&confirmation.status==='derived'))) return rejected('STORE_CORRUPT');
+    if (confirmation.status==='derived'?v.origin!=='derived':confirmation.status==='observed'?v.origin!=='authority':v.origin!=='user'&&v.origin!=='authority') return rejected('STORE_CORRUPT');
     const origin=source(confirmation.source,ref.scope,p);
     if (!origin||Object.hasOwn(confirmation,'confirmedAt')&&(!time(confirmation.confirmedAt)||confirmation.confirmedAt>=v.retentionUntil)) return rejected('STORE_CORRUPT');
     if (origin.validUntil!==undefined&&(v.validUntil===undefined||Number(v.validUntil)>origin.validUntil)) return rejected('STORE_CORRUPT');
@@ -200,7 +202,8 @@ export function readLocalMemoryEntry<T>(identity:LocalMemoryIdentity,fieldKey:st
   const view=inspectLocalMemoryEntry(identity,fieldKey,field,entry,expected,p);
   if (view.kind!=='accepted') return view;
   if (!currentLocalMemory(view.value,now)) return rejected('SCOPE_DENIED');
-  return decodeDurableValue(field.codec,(entry as LocalMemoryEntry).valueJson,p,p.maxRecordBytes);
+  const stored=entry as LocalMemoryEntry;
+  return revalidateMemoryValue(field,view.value,stored.origin,stored.valueJson,[],now,p);
 }
 
 /** 查询仅接受冻结合同的四个字段；游标不授权任何后续读取。 */
@@ -258,4 +261,30 @@ export function derivedMemorySource<T>(candidate:MemoryCandidate<T>,p:DurableSto
   const parsed:unknown=JSON.parse(sources.value);
   if (!Array.isArray(parsed)||parsed.length!==1||!record(parsed[0],['id','revision','scope','fieldKey','domainId','domainPin','codecId','codecVersion','location'])) return rejected('SCOPE_DENIED');
   return accepted(parsed[0] as MemoryRef);
+}
+
+/** 当前业务值使用必须再次经过受信字段确认；只核验、不续期、不替换已存储值。 */
+export function revalidateMemoryValue<T>(field:MemoryField<T>,view:MemoryMetadata,origin:MemoryCandidate<T>['origin'],
+  valueJson:string,sources:readonly MemoryRef[],now:number,p:DurableStoreLimits):DurableReply<T> {
+  if (!currentLocalMemory(view,now)) return rejected('SCOPE_DENIED');
+  const typed=decodeDurableValue(field.codec,valueJson,p,p.maxRecordBytes);
+  if (typed.kind!=='accepted') return typed;
+  try {
+    const result=field.confirm(Object.freeze({value:typed.value,origin,sources:Object.freeze([...sources]),provenance:view.provenance,
+      ...(view.validUntil===undefined?{}:{validUntil:view.validUntil})}));
+    if (types.isPromise(result)) {void Promise.prototype.then.call(result,undefined,()=>undefined);return rejected('INVALID_DEFINITION');}
+    const uncertain=record(result,['kind','code']);
+    if (uncertain?.kind==='unknown') return {kind:'unknown',code:'PROVIDER_UNKNOWN'};
+    const reply=record(result,['kind','value']);
+    if (!reply||reply.kind!=='accepted') return rejected('SCOPE_DENIED');
+    const confirmed=record(reply.value,['value','confirmation']);
+    const c=record(confirmed?.confirmation,['status','source'],['confirmedAt']);
+    if (!confirmed||!c||c.status!==view.status||Object.hasOwn(c,'confirmedAt')&&(!time(c.confirmedAt)||c.confirmedAt>now)) return rejected('SCOPE_DENIED');
+    const evidence=source(c.source,view.ref.scope,p);
+    if (!evidence||JSON.stringify(evidence)!==JSON.stringify(view.provenance[0])) return rejected('SCOPE_DENIED');
+    const encoded=encodeDurableValue(field.codec,confirmed.value as T,p,p.maxRecordBytes);
+    if (encoded.kind!=='accepted'||encoded.value!==valueJson) return rejected('CODEC_INVALID');
+    // 回调可持有已解码对象；最终重新解码防止返回被回调原地修改的对象。
+    return decodeDurableValue(field.codec,valueJson,p,p.maxRecordBytes);
+  } catch {return rejected('CODEC_INVALID');}
 }

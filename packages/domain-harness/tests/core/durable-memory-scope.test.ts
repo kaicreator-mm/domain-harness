@@ -243,11 +243,13 @@ test('T02c: direct source revision invalidates bounded derived shared record and
   const dir=mkdtempSync(join(tmpdir(),'dh-shared-derived-'));
   const path=join(dir,'client.sqlite');
   const scope:MemoryScope={kind:'user',id:'buyer'},other:MemoryScope={kind:'user',id:'other'};
-  let known:KnownStoreIdentity|undefined,now=1000,readAllowed=true;
+  let known:KnownStoreIdentity|undefined,now=1000,readAllowed=true,sourceCurrent=true,sourceUnknown=false;
   const makeDomain=<T>(id:string,codec:DurableValueCodec<T>):MemoryDomain<{plan:T}>=>({id,pin:'v1',fields:{plan:{
     codec,scopes:['user'],maxEntries:8,retentionMs:1000,confirm:c=>{
       const origin=c.provenance[0];
       if (!origin||origin.sourceId!==id+'-confirmed') return {kind:'rejected',code:'SCOPE_DENIED'};
+      if (id==='catalog'&&origin.revision==='v1'&&sourceUnknown) return {kind:'unknown',code:'PROVIDER_UNKNOWN'};
+      if (id==='catalog'&&origin.revision==='v1'&&!sourceCurrent) return {kind:'rejected',code:'SCOPE_DENIED'};
       return c.origin==='user'||c.origin==='derived'?
         {kind:'accepted',value:{value:c.value,confirmation:{status:c.origin==='user'?'confirmed':'derived',source:origin}}}:
         {kind:'rejected',code:'SCOPE_DENIED'};
@@ -296,6 +298,20 @@ test('T02c: direct source revision invalidates bounded derived shared record and
       assert.deepEqual(take(store.readSharedMemory(repair,'plan',y)),d2);
       const z=take(store.captureSharedMemory(catalog,'plan',scope,{...derived,value:48n,sources:[x]}));
       assert.equal(take(store.readSharedMemory(catalog,'plan',z)),48n);
+      sourceCurrent=false;
+      assert.equal(store.readSharedMemory(catalog,'plan',a).kind,'rejected');
+      assert.equal(store.readSharedMemory(catalog,'plan',x).kind,'rejected');
+      assert.equal(store.readSharedMemory(catalog,'plan',z).kind,'rejected');
+      assert.equal(store.handoffSharedMemory(catalog,'plan',z,{kind:'session',id:'new-session'}).kind,'rejected');
+      assert.equal(store.captureSharedMemory(catalog,'plan',scope,derived).kind,'rejected');
+      assert.equal(store.captureSharedMemory(catalog,'plan',scope,candidate('catalog',scope,12n)).kind,'rejected');
+      assert.deepEqual(take(store.readSharedMemory(repair,'plan',y)),d2);
+      sourceCurrent=true;sourceUnknown=true;
+      assert.deepEqual(store.readSharedMemory(catalog,'plan',z),{kind:'unknown',code:'PROVIDER_UNKNOWN'});
+      assert.deepEqual(store.querySharedMemory(catalog,'plan',{scope,limit:4,maxExamined:4}),{kind:'unknown',code:'PROVIDER_UNKNOWN'});
+      sourceUnknown=false;
+      assert.equal(take(store.readSharedMemory(catalog,'plan',z)),48n);
+
       const values=take(store.querySharedMemory(catalog,'plan',{scope,limit:4,maxExamined:4}));
       const derivedRecord=values.records.find(v=>v.ref.id===x.id);
       assert.equal(derivedRecord?.status,'derived');assert.deepEqual(derivedRecord?.sources,[a]);
@@ -375,7 +391,21 @@ test('T02c: direct source revision invalidates bounded derived shared record and
       const quarantined=take(store.metadataSharedMemory(repair,'plan',independentDerived));
       assert.equal(quarantined.status,'invalidated');assert.deepEqual(quarantined.provenance,[]);
       assert.equal(raw.prepare('SELECT status FROM dh_memory WHERE memory_id=?').get(independentDerived.id)?.status,'derived');
+      const beforeCleanup=raw.prepare('SELECT * FROM dh_memory WHERE memory_id=?').get(independentDerived.id);
+      const beforeCleanupMeta=raw.prepare('SELECT * FROM dh_meta').get();
+      raw.exec("CREATE TRIGGER cleanup_fault BEFORE UPDATE ON dh_memory_locator BEGIN SELECT RAISE(ABORT,'fixture'); END");
       assert.equal(store.removeSharedMemory(repair,'plan',independentDerived).kind,'rejected');
+      raw.exec('DROP TRIGGER cleanup_fault');
+      assert.deepEqual(raw.prepare('SELECT * FROM dh_memory WHERE memory_id=?').get(independentDerived.id),beforeCleanup);
+      assert.deepEqual(raw.prepare('SELECT * FROM dh_meta').get(),beforeCleanupMeta);
+      const beforeCleanupBytes=measured();
+      take(store.removeSharedMemory(repair,'plan',independentDerived));
+      const afterCleanup=raw.prepare('SELECT status,value FROM dh_memory WHERE memory_id=?').get(independentDerived.id);
+      assert.equal(afterCleanup?.status,'revoked');assert.equal(afterCleanup?.value,null);
+      const cleanupRef={...independentDerived,revision:independentDerived.revision+1};
+      assert.equal(take(store.metadataSharedMemory(repair,'plan',cleanupRef)).status,'revoked');
+      assert.equal(store.metadataSharedMemory(repair,'plan',independentDerived).kind,'rejected');
+      assert.equal(Number(raw.prepare('SELECT logical_payload_bytes FROM dh_meta').get()?.logical_payload_bytes)-Number(beforeCleanupMeta?.logical_payload_bytes),measured()-beforeCleanupBytes);
       assert.deepEqual(take(store.querySharedMemory(repair,'plan',{scope:other,limit:4,maxExamined:4})).records.map(v=>v.value),[d]);
       assert.equal(store.captureSharedMemory(repair,'plan',other,{...candidate('repair',other,d2),origin:'derived',sources:[independent]}).kind,'rejected');
       take(store.configureLimits(1,{maxDependencyEdges:4000}));known=store.identity;

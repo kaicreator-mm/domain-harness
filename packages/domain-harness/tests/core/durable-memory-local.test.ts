@@ -209,6 +209,10 @@ test('T02a: real two-domain local typed Memory, one authoritative blob, indexed 
       take(store.close());store=take(DurableClientStore.open(options,'open-known'));
       const finalA=take(store.bind(catalog)),finalB=take(store.bind(maintenance));
       assert.equal(take(store.readLocalMemory(finalA,one.id,'plan',revised)),27n);
+      denyAfterConfirm=true;
+      assert.equal(store.readLocalMemory(finalA,one.id,'plan',revised).kind,'rejected');
+      denyAfterConfirm=false;permitted=true;
+      assert.equal(take(store.readLocalMemory(finalA,one.id,'plan',revised)),27n);
       assert.deepEqual(take(store.readLocalMemory(finalB,three.id,'plan',revisedDate)),newDate);
       now=2000;
       const expired=take(store.queryLocalMemory(finalA,one.id,'plan',{scope,limit:1,maxExamined:1}));
