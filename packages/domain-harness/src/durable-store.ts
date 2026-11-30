@@ -6,7 +6,7 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { types } from 'node:util';
 import { SQLiteDatabaseError, SQLiteDatabaseElement } from './standard-sqlite.js';
 import type { SQLiteTransaction, SQLiteNonThenable } from './standard-sqlite.js';
-import { accepted, rejected, canonicalPolicy, policyDigest, decodePolicy, resolveDurableLimits, intersectDurableLimits, durableConnectionOptions, durableSQLiteLength, setDurableBusyTimeout, snapshotDefinitionPin, definitionPinDigest } from './durable-contract.js';
+import { accepted, rejected, canonicalPolicy, policyDigest, decodePolicy, resolveDurableLimits, intersectDurableLimits, durableConnectionOptions, durableSQLiteLength, durableSQLiteGeometry, setDurableBusyTimeout, snapshotDefinitionPin, definitionPinDigest } from './durable-contract.js';
 import type { AccessRequest, DurableReply, DurableStoreLimits, EffectiveStorePolicy, KnownStoreIdentity, StoreOptions, DurableWorkflowDefinition, RunView, DefinitionPin, RunPage } from './durable-contract.js';
 import { inspectRebindManifest, bindDurableDefinition } from './durable-codec.js';
 import type { BoundDefinition } from './durable-codec.js';
@@ -14,7 +14,7 @@ import { currentOwner, currentTrustedTime, prepareRunIdentity, prepareNativeRoot
 import type { RunRow, RunIdentity } from './durable-run.js';
 import { requireDurableCapacity, DurableCapacityError, logicalBytes } from './durable-storage-budget.js';
 import { ownerEncoding, readOwner, validateRunClock, validateInitialNativeLedger } from './durable-admission.js';
-import { DURABLE_SCHEMA_VERSION, installDurableSchema, verifyDurableSchema, installDurableDefinition, durableDefinitionTable, durableDefinitionSql } from './durable-schema.js';
+import { DURABLE_SCHEMA_VERSION, installDurableSchema, verifyDurableSchema, installDurableDefinition, durableDefinitionTable, durableDefinitionSql, durableStructuralDefinitionBound } from './durable-schema.js';
 
 type Mode = 'create-new' | 'open-known';
 interface Metadata {
@@ -260,7 +260,8 @@ export class DurableClientStore {
           current.policy_digest===row.policy_digest && current.generation===row.generation &&
           current.manifest_digest===row.manifest_digest &&
           tx.get<{n:number}>('SELECT count(*) AS n FROM dh_restore_manifest',[])?.n===0 &&
-          verifyDurableSchema(tx,limits.value.maxStageSubjects);
+          verifyDurableSchema(tx,durableStructuralDefinitionBound(durableSQLiteGeometry(db!).pageCount,current.logical_payload_bytes),
+            ()=>timeGate(started,limits.value.maintenanceMs));
       });
       if (!verified || !allowed(options,mode==='create-new'?'create':'read')) return rejected('STORE_UNADMITTED');
       if (mode==='create-new' && !fileFamilyBytes(path,limits.value)) return rejected('BOUND_EXCEEDED');

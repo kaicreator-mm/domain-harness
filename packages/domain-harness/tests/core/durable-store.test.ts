@@ -262,3 +262,80 @@ test('R71 P2: unsupported provider profile leaves no file or sidecar; same path 
     }
   } finally {rmSync(dir,{recursive:true,force:true});}
 });
+
+test('R73: restrictive stage cap preserves admitted schema across restart; growth still uses current cap',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-stage-overoccupancy-'));
+  const manifest=DurableRebindManifest.declare(()=>{});
+  const codec:DurableValueCodec<string>={id:'text',version:1,encode:v=>v,
+    decode:v=>typeof v==='string'?{kind:'accepted',value:v}:{kind:'rejected',code:'CODEC_INVALID'}};
+  const active:DurableClientStore[]=[];
+  try {
+    for(const domain of ['catalog','maintenance']){
+      for(const cap of [8,9]){
+        const path=join(dir,domain+'-'+cap+'.sqlite');
+        let known:KnownStoreIdentity|undefined;
+        const policy={...host(id=>JSON.stringify(id)===JSON.stringify(known)),
+          confirmExclusiveMaintenance:()=>({kind:'accepted' as const,value:undefined})};
+        const options:StoreOptions={path,namespace:domain,storeId:domain,declarations:manifest,policy};
+        let store=acceptedValue(DurableClientStore.open(options,'create-new'));active.push(store);known=store.identity;
+        const definitions=Array.from({length:10},(_,i)=>typedDefinition(domain+'-'+i,codec,v=>v.length>0,manifest));
+        for(const d of definitions.slice(0,9))acceptedValue(store.bind(d));
+        const first=definitions[0]!;
+        const run=acceptedValue(store.createRun(acceptedValue(store.bind(first)),'first','typed'));
+        const prior=acceptedValue(store.inspect(run.id));
+        const old=acceptedValue(store.inspectLimits());
+        const raw=new DatabaseSync(path,{readOnly:true});
+        const rows=()=>raw.prepare('SELECT def_key,physical_name,pin_json FROM dh_definitions ORDER BY def_key').all();
+        const before=rows();
+        try {
+          assert.equal(before.length,9);
+          const lowered=acceptedValue(store.configureLimits(0,{maxStageSubjects:cap,maxRuns:8,maxMemoryRecords:8,maxOccurrencesPerRun:8,
+            maxWaitsPerRun:8,maxOperationsPerRun:8,maxDepth:8}));
+          known=store.identity;
+          assert.deepEqual(acceptedValue(store.inspect(run.id)),prior);
+          assert.equal(store.bind(definitions[9]!).kind,'rejected');
+          assert.deepEqual(rows(),before);
+          acceptedValue(store.close());
+          assert.equal(DurableClientStore.open({...options,limits:old.limits},'open-known').kind,'rejected');
+          for(const opts of [options,{...options,limits:lowered.limits}]){
+            store=acceptedValue(DurableClientStore.open(opts,'open-known'));active.push(store);
+            assert.deepEqual(acceptedValue(store.inspect(run.id)),prior);
+            assert.deepEqual(acceptedValue(store.inspectLimits()),lowered);
+            assert.equal(store.bind(first).kind,'accepted');
+            assert.deepEqual(store.bind(definitions[9]!),{kind:'rejected',code:'BOUND_EXCEEDED'});
+            assert.deepEqual(rows(),before);
+            acceptedValue(store.close());
+          }
+          store=acceptedValue(DurableClientStore.open(options,'open-known'));active.push(store);
+          const raised=acceptedValue(store.configureLimits(1,{maxStageSubjects:10}));
+          known=store.identity;
+          assert.equal(raised.revision,2);
+          acceptedValue(store.bind(definitions[9]!));
+          assert.equal(rows().length,10);
+          assert.deepEqual(acceptedValue(store.inspect(run.id)),prior);
+        } finally {raw.close();store.close();}
+      }
+    }
+  } finally {for(const store of active)store.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('R73: structural validation still rejects rogue schema, invalid keys and insufficient structural accounting',()=>{
+  const db=new SQLiteDatabaseElement(':memory:');
+  try {
+    db.transaction(tx=>{
+      installDurableSchema(tx);
+      const key='a'.repeat(64),table=installDurableDefinition(tx,key);
+      tx.run('INSERT INTO dh_definitions VALUES(?,?,?,?,?,?,?,?,?,?)',[key,key,'fixture','digest','one','1',1,'manifest',table,'{}']);
+      assert.equal(verifyDurableSchema(tx,1),true);
+      assert.equal(verifyDurableSchema(tx,0),false);
+      tx.run("UPDATE dh_definitions SET def_key='' WHERE def_key=?",[key]);
+      assert.equal(verifyDurableSchema(tx,1),false);
+      tx.run("UPDATE dh_definitions SET def_key=? WHERE def_key='' ",[key]);
+      tx.run('CREATE VIEW rogue AS SELECT 1',[]);
+      assert.equal(verifyDurableSchema(tx,1),false);
+      tx.run('DROP VIEW rogue',[]);
+      assert.throws(()=>verifyDurableSchema(tx,1,()=>{throw Error('elapsed');}),/elapsed/);
+      assert.equal(verifyDurableSchema(tx,1),true);
+    });
+  } finally {db.close();}
+});

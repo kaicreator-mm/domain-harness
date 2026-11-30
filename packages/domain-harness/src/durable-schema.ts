@@ -209,32 +209,51 @@ export function installDurableDefinition(tx: SQLiteTransaction,key: string): str
   return name;
 }
 
-interface SchemaObject { readonly type: string; readonly name: string; readonly sql: string | null }
 
-/** 对实际 SQLite schema 进行严格比对，不允许隐式迁移、附加 trigger 或视图。 */
-export function verifyDurableSchema(tx: SQLiteTransaction, maxDefinitions:number): boolean {
+/**
+ * 已有定义的结构验证上限与可调新增配额无关。
+ * 每个已注册定义拥有独立 SQLite 表的根页，且逻辑载荷至少包括
+ * 64 字节 def_key 与 70 字节 physical_name。取实际页数与已计量载荷
+ * 给出的较小上界，不使用默认配额或当前业务配额作为重开门槛。
+ */
+export function durableStructuralDefinitionBound(pageCount:number,logicalPayloadBytes:number):number {
+  if (!Number.isSafeInteger(pageCount)||pageCount<0||
+      !Number.isSafeInteger(logicalPayloadBytes)||logicalPayloadBytes<0) throw Error('DH_DURABLE_INVALID_SCHEMA_BOUND');
+  return Math.min(pageCount,Math.floor(logicalPayloadBytes/134),0x7fffffff);
+}
+
+/** 严格验证现有 schema，逐行推进且不累计动态定义 Map；每步检查维护时限。 */
+export function verifyDurableSchema(tx: SQLiteTransaction, maxDefinitions:number, checkTime:()=>void=()=>{}): boolean {
   if (!Number.isSafeInteger(maxDefinitions) || maxDefinitions<0 || maxDefinitions>0x7fffffff) return false;
-  const expected=new Map<string,{type:string;sql:string}>();
+  const matches=(name:string,type:string,sql:string):boolean=>{
+    checkTime();
+    // 比较在 SQLite 内完成；不将未知大小的 schema SQL 返回 JS。
+    const row=tx.get<{n:number}>('SELECT 1 AS n FROM sqlite_schema WHERE name=? AND type=? AND sql=?',[name,type,sql]);
+    return row?.n===1;
+  };
   for (const sql of statements) {
     const m=/^CREATE (TABLE|(?:UNIQUE )?INDEX) ([a-z_]+) /u.exec(sql);
-    if (!m?.[1] || !m[2]) return false;
-    expected.set(m[2],{type:m[1]==='TABLE'?'table':'index',sql});
+    if (!m?.[1] || !m[2] || !matches(m[2],m[1]==='TABLE'?'table':'index',sql)) return false;
   }
-  const n=tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_definitions LIMIT ?)',[maxDefinitions+1])?.n;
-  if (n===undefined || !Number.isSafeInteger(n) || n>maxDefinitions) return false;
-  let previous='';
-  for (let i=0;i<n;i++) {
-    const row=tx.get<{def_key:string;physical_name:string}>(
-      'SELECT def_key,physical_name FROM dh_definitions WHERE def_key>? ORDER BY def_key LIMIT 1',[previous]);
-    if (!row || !/^[0-9a-f]{64}$/.test(row.def_key) || row.physical_name!==durableDefinitionTable(row.def_key)) return false;
-    expected.set(row.physical_name,{type:'table',sql:durableDefinitionSql(row.def_key)});
+  let previous:string|undefined;
+  let n=0;
+  for (;;) {
+    checkTime();
+    // 首次无下界，不能跳过非法的空键；定长字段在 SQL 中检查，避免返回任意长字段。
+    const projection="SELECT CASE WHEN length(CAST(def_key AS BLOB))=64 AND length(CAST(physical_name AS BLOB))=70 THEN def_key ELSE NULL END AS def_key, CASE WHEN length(CAST(physical_name AS BLOB))=70 THEN physical_name ELSE NULL END AS physical_name FROM dh_definitions";
+    const row: {def_key:string|null;physical_name:string|null}|undefined=previous===undefined
+      ?tx.get(projection+' ORDER BY def_key LIMIT 1',[])
+      :tx.get(projection+' WHERE def_key>? ORDER BY def_key LIMIT 1',[previous]);
+    if (!row) break;
+    if (n>=maxDefinitions || typeof row.def_key!=='string'||!/^[0-9a-f]{64}$/.test(row.def_key) ||
+        row.physical_name!==durableDefinitionTable(row.def_key)) return false;
+    if (!matches(row.physical_name,'table',durableDefinitionSql(row.def_key))) return false;
     previous=row.def_key;
+    n++;
   }
-  const actual=tx.get<{n:number}>("SELECT count(*) AS n FROM (SELECT 1 FROM sqlite_schema WHERE sql IS NOT NULL LIMIT ?)",[expected.size+1])?.n;
-  if (actual!==expected.size) return false;
-  for (const [name,wanted] of expected) {
-    const row=tx.get<SchemaObject>('SELECT type,name,sql FROM sqlite_schema WHERE name=?',[name]);
-    if (!row || row.name!==name || row.type!==wanted.type || row.sql!==wanted.sql) return false;
-  }
-  return true;
+  checkTime();
+  const expected=statements.length+n;
+  const actual=tx.get<{n:number}>("SELECT count(*) AS n FROM (SELECT 1 FROM sqlite_schema WHERE sql IS NOT NULL LIMIT ?)",[expected+1])?.n;
+  checkTime();
+  return actual===expected;
 }
