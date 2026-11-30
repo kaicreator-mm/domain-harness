@@ -8,7 +8,7 @@ import { DurableClientStore } from '../../src/durable-store.js';
 import { DurableRebindManifest, definitionManifestDigest } from '../../src/durable-codec.js';
 import { defaultDurableStoreLimits } from '../../src/durable-contract.js';
 import type { DurableReply, DurableValueCodec, DurableWorkflowDefinition, KnownStoreIdentity,
-  MemoryCandidate, MemoryField, MemoryDomain, StoreOptions, TrustedHostPolicy } from '../../src/durable-contract.js';
+  MemoryCandidate, MemoryField, MemoryDomain, MemoryMetadata, StoreOptions, TrustedHostPolicy } from '../../src/durable-contract.js';
 
 const take=<T>(r:DurableReply<T>):T=>{if(r.kind!=='accepted')throw Error(r.code);return r.value;};
 let quantityDecodes=0;
@@ -330,6 +330,104 @@ test('T02b: same shared reference across two actual admitted workflow roots with
       assert.equal(take(store.readSharedMemory(shared,'plan',expiryControl)),13n);
       now=2000;
       assert.equal(store.handoffSharedMemory(shared,'plan',expiryControl,{kind:'workflow',id:two.id}).kind,'rejected');
+    } finally {raw.close();}
+  } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('T02c: actual workflow-local mixed dependency graph, declared shared source, conservative invalidation and cleanup',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-local-derived-')),path=join(dir,'client.sqlite');
+  const scope={kind:'user' as const,id:'customer'};
+  let known:KnownStoreIdentity|undefined,now=1000,sharedRead=true,localRead=true,allowCross=true,sourceCurrent=true;
+  const shared:MemoryDomain<{due:Date}>={id:'repair',pin:'v1',fields:{due:{codec:inspection,scopes:['user'],maxEntries:8,retentionMs:1000,
+    confirm:c=>sourceCurrent&&c.origin==='user'&&c.provenance[0]?.sourceId==='repair-confirmed'?
+      {kind:'accepted',value:{value:c.value,confirmation:{status:'confirmed',source:c.provenance[0]}}}:{kind:'rejected',code:'SCOPE_DENIED'}}}};
+  const manifest=DurableRebindManifest.declare(r=>r.memory(shared));
+  const base=definition('catalog',quantity,manifest,()=>{});
+  const mixed:MemoryField<bigint>={...base.memory.plan,maxEntries:12,confirm:c=>{
+    if(c.origin==='authority') return base.memory.plan.confirm(c);
+    if(c.origin!=='derived'||!c.provenance[0]||c.sources.some(r=>r.location.kind==='shared')&&!allowCross) return {kind:'rejected',code:'SCOPE_DENIED'};
+    return {kind:'accepted',value:{value:c.value,confirmation:{status:'derived',source:c.provenance[0]}}};
+  }};
+  const rawDef={...base,memory:{plan:mixed}};
+  const def={...rawDef,pin:{...rawDef.pin,codecManifestDigest:take(definitionManifestDigest(rawDef,defaultDurableStoreLimits()))}};
+  const otherBase=definition('other',quantity,DurableRebindManifest.declare(()=>{}),()=>{});
+  const policy:TrustedHostPolicy={
+    authorize:r=>r.action==='memory-read'&&(r.scope.kind==='user'&&!sharedRead||r.scope.kind==='workflow'&&!localRead)?{kind:'rejected',code:'SCOPE_DENIED'}:{kind:'accepted',value:undefined},
+    currentOwner:()=>({id:'mixed-test',hostId:'local',processId:process.pid,incarnationNonce:'one'}),
+    trustedNow:()=>({kind:'accepted',value:{wallMs:now,sourceId:'clock'}}),
+    confirmContinuity:i=>JSON.stringify(i)===JSON.stringify(known)?{kind:'accepted',value:undefined}:{kind:'rejected',code:'RESTORE_UNPROVEN'},
+    confirmExclusiveMaintenance:()=>({kind:'accepted',value:undefined}),confirmFormerStopped:()=>({kind:'rejected',code:'OWNER_UNPROVEN'}),
+    verifyCurrentness:async()=>({kind:'rejected',code:'RESTORE_UNPROVEN'}),
+  };
+  const options:StoreOptions={path,namespace:'app',storeId:'mixed',declarations:manifest,policy};
+  let store:DurableClientStore|undefined;
+  try {
+    store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+    let bound=take(store.bind(def));
+    const unrelated=take(store.bind(otherBase));
+    const one=take(store.createRun(bound,'order',4n)),two=take(store.createRun(bound,'other-order',3n)),three=take(store.createRun(unrelated,'unrelated',5n));
+    const direct=candidate('catalog',one.id,4n),local=take(store.captureLocalMemory(bound,one.id,'plan',direct));
+    const date=new Date('2027-01-01T00:00:00Z');
+    const sourceCandidate:MemoryCandidate<Date>={value:date,origin:'user',sources:[],provenance:[{sourceId:'repair-confirmed',revision:'v1',scope,validUntil:1600}]};
+    const due=take(store.captureSharedMemory(shared,'due',scope,sourceCandidate));
+    const localDerived:MemoryCandidate<bigint>={...direct,value:8n,origin:'derived',sources:[local]};
+    const combined:MemoryCandidate<bigint>={...direct,value:12n,origin:'derived',sources:[local,due],provenance:[...direct.provenance,...sourceCandidate.provenance]};
+    assert.equal(store.captureLocalMemory(bound,two.id,'plan',combined).kind,'rejected');
+    assert.equal(store.captureLocalMemory(unrelated,three.id,'plan',{...combined,sources:[due],provenance:sourceCandidate.provenance}).kind,'rejected');
+    allowCross=false;assert.equal(store.captureLocalMemory(bound,one.id,'plan',combined).kind,'rejected');allowCross=true;
+    sharedRead=false;assert.equal(store.captureLocalMemory(bound,one.id,'plan',combined).kind,'rejected');sharedRead=true;
+    localRead=false;assert.equal(store.captureLocalMemory(bound,one.id,'plan',localDerived).kind,'rejected');localRead=true;
+    assert.equal(store.captureLocalMemory(bound,one.id,'plan',{...combined,provenance:direct.provenance}).kind,'rejected');
+    const raw=new DatabaseSync(path);
+    try {
+      const baseRows=raw.prepare('SELECT * FROM dh_wf_'+bound.key+' ORDER BY run_id').all();
+      const baseMeta=raw.prepare('SELECT * FROM dh_meta').get();
+      const dueLocator=String(raw.prepare('SELECT locator_key FROM dh_memory_locator WHERE shared_id=?').get(due.id)?.locator_key);
+      raw.exec("CREATE TRIGGER second_edge_fault BEFORE INSERT ON dh_memory_dependency WHEN NEW.source_key='"+dueLocator+"' BEGIN SELECT RAISE(ABORT,'fixture'); END");
+      assert.equal(store.captureLocalMemory(bound,one.id,'plan',combined).kind,'rejected');
+      raw.exec('DROP TRIGGER second_edge_fault');
+      assert.deepEqual(raw.prepare('SELECT * FROM dh_wf_'+bound.key+' ORDER BY run_id').all(),baseRows);
+      assert.deepEqual(raw.prepare('SELECT * FROM dh_meta').get(),baseMeta);
+      const left=take(store.captureLocalMemory(bound,one.id,'plan',localDerived));
+      const right=take(store.captureLocalMemory(bound,one.id,'plan',combined));
+      const joinRef=take(store.captureLocalMemory(bound,one.id,'plan',{...combined,value:20n,sources:[left,right]}));
+      assert.equal(take(store.readLocalMemory(bound,one.id,'plan',joinRef)),20n);
+      assert.equal(take(store.metadataLocalMemory(bound,one.id,'plan',joinRef)).validUntil,1600);
+      const page=take(store.queryLocalMemory(bound,one.id,'plan',{scope:{kind:'workflow',id:one.id},limit:8,maxExamined:8}));
+      assert.deepEqual(page.records.find(r=>r.ref.id===joinRef.id)?.sources,[left,right]);
+      assert.equal(raw.prepare('SELECT count(*) AS n FROM dh_memory').get()?.n,1);
+      assert.equal(raw.prepare('SELECT count(*) AS n FROM dh_memory_dependency').get()?.n,5);
+      sourceCurrent=false;assert.equal(store.readLocalMemory(bound,one.id,'plan',joinRef).kind,'rejected');
+      assert.equal(take(store.readLocalMemory(bound,one.id,'plan',left)),8n);sourceCurrent=true;
+      sharedRead=false;assert.equal(store.readLocalMemory(bound,one.id,'plan',right).kind,'rejected');
+      assert.equal(store.metadataLocalMemory(bound,one.id,'plan',right).kind,'rejected');sharedRead=true;
+      const before=raw.prepare('SELECT * FROM dh_meta').get();
+      const localBefore=raw.prepare('SELECT * FROM dh_wf_'+bound.key+' ORDER BY run_id').all();
+      raw.exec("CREATE TRIGGER source_fault BEFORE UPDATE ON dh_memory BEGIN SELECT RAISE(ABORT,'fixture'); END");
+      assert.equal(store.revokeSharedMemory(shared,'due',due).kind,'rejected');raw.exec('DROP TRIGGER source_fault');
+      assert.deepEqual(raw.prepare('SELECT * FROM dh_meta').get(),before);
+      assert.deepEqual(raw.prepare('SELECT * FROM dh_wf_'+bound.key+' ORDER BY run_id').all(),localBefore);
+      take(store.revokeSharedMemory(shared,'due',due));
+      const after=raw.prepare('SELECT * FROM dh_meta').get();
+      assert.ok(Number(after?.memory_validity_generation)-Number(before?.memory_validity_generation)>1);
+      for(const ref of [left,right,joinRef]){
+        assert.equal(store.readLocalMemory(bound,one.id,'plan',ref).kind,'rejected');
+        const view:MemoryMetadata=take(store.metadataLocalMemory(bound,one.id,'plan',ref));
+        assert.equal(view.status,'invalidated');assert.deepEqual(view.provenance,[]);
+      }
+      assert.equal(take(store.readLocalMemory(bound,one.id,'plan',local)),4n);
+      const rebuilt=take(store.captureLocalMemory(bound,one.id,'plan',localDerived));
+      assert.equal(take(store.readLocalMemory(bound,one.id,'plan',rebuilt)),8n);
+      take(store.removeLocalMemory(bound,one.id,'plan',right));
+      const tomb={...right,revision:right.revision+1};
+      assert.equal(take(store.metadataLocalMemory(bound,one.id,'plan',tomb)).status,'revoked');
+      take(store.close());store=take(DurableClientStore.open(options,'open-known'));bound=take(store.bind(def));
+      assert.equal(store.readLocalMemory(bound,one.id,'plan',joinRef).kind,'rejected');
+      assert.equal(take(store.readLocalMemory(bound,one.id,'plan',rebuilt)),8n);
+      const corrected=take(store.correctLocalMemory(bound,one.id,'plan',local,{...direct,value:5n,provenance:[{...direct.provenance[0]!,revision:'v2'}]}));
+      assert.equal(store.readLocalMemory(bound,one.id,'plan',rebuilt).kind,'rejected');
+      assert.equal(take(store.readLocalMemory(bound,one.id,'plan',corrected)),5n);
+      now=2000;assert.equal(store.readLocalMemory(bound,one.id,'plan',corrected).kind,'rejected');
     } finally {raw.close();}
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
 });
