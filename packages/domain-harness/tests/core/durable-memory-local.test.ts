@@ -83,6 +83,7 @@ test('T02a: real two-domain local typed Memory, one authoritative blob, indexed 
       assert.equal(store.captureLocalMemory(a,one.id,'plan',malformed).kind,'rejected');
       assert.equal(getterInvoked,false);
       const c=take(store.captureLocalMemory(a,one.id,'plan',candidate('catalog',one.id,19n)));
+      assert.equal(store.captureLocalMemory(a,one.id,'plan',candidate('catalog',one.id,19n)).kind,'rejected');
       const v=new Date('2027-01-08T00:00:00Z');
       const m=take(store.captureLocalMemory(b,three.id,'plan',candidate('maintenance',three.id,v)));
       assert.equal(take(store.readLocalMemory(a,one.id,'plan',c)),19n);
@@ -193,6 +194,7 @@ test('T02a: real two-domain local typed Memory, one authoritative blob, indexed 
       assert.deepEqual(raw.prepare('SELECT logical_payload_bytes,subject_count FROM dh_meta').get(),priorMeta);
       const revised=take(store.correctLocalMemory(currentA,one.id,'plan',c,correction));
       assert.equal(revised.id,c.id);assert.equal(revised.revision,c.revision+1);
+      assert.deepEqual(store.correctLocalMemory(currentA,one.id,'plan',revised,candidate('catalog',one.id,19n)),{kind:'rejected',code:'REVISION_CONFLICT'});
       assert.equal(take(store.readLocalMemory(currentA,one.id,'plan',revised)),27n);
       assert.equal(store.readLocalMemory(currentA,one.id,'plan',c).kind,'rejected');
       assert.equal(store.correctLocalMemory(currentA,one.id,'plan',c,correction).kind,'rejected');
@@ -245,7 +247,9 @@ test('T02a: real two-domain local typed Memory, one authoritative blob, indexed 
       const payload=JSON.parse(Buffer.from(afterRevoke?.local_memory as Uint8Array).toString()) as Record<string,unknown>;
       const revokedKey=raw.prepare('SELECT locator_key FROM dh_memory_locator WHERE local_record_id=?').get(revised.id)?.locator_key;
       assert.equal(typeof revokedKey,'string');
-      assert.deepEqual(payload[String(revokedKey)],{ref:tomb,status:'revoked',retentionUntil:view.retentionUntil});
+      const tombData=payload[String(revokedKey)] as {retired:string[]};
+      assert.deepEqual(payload[String(revokedKey)],{ref:tomb,status:'revoked',retentionUntil:view.retentionUntil,retired:tombData.retired});
+      assert.equal(tombData.retired.length,2);assert.ok(tombData.retired.every(v=>/^[0-9a-f]{64}$/.test(v)));
       assert.equal(raw.prepare('SELECT subject_count FROM dh_meta').get()?.subject_count,beforeRevokeMeta?.subject_count);
       const afterRevokeMeta=raw.prepare('SELECT logical_payload_bytes FROM dh_meta').get();
       const expectedDelta=(afterRevoke?.local_memory as Uint8Array).byteLength-(beforeRevoke?.local_memory as Uint8Array).byteLength;
@@ -278,6 +282,7 @@ test('T02b: same shared reference across two actual admitted workflow roots with
   }}};
   const manifest=DurableRebindManifest.declare(r=>r.memory(shared));
   const first=definition('request',quantity,manifest,()=>{}),second=definition('reservation',quantity,manifest,()=>{});
+  const noMemory=definition('unrelated',quantity,DurableRebindManifest.declare(()=>{}),()=>{});
   let known:KnownStoreIdentity|undefined,deniedRun:string|undefined,sourceAllowed=true,now=1000;
   const policy:TrustedHostPolicy={
     authorize:r=>r.action==='memory-read'&&((r.scope.kind==='user'&&!sourceAllowed)||
@@ -294,14 +299,20 @@ test('T02b: same shared reference across two actual admitted workflow roots with
     store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
     const a=take(store.bind(first)),b=take(store.bind(second));
     const one=take(store.createRun(a,'request-1',12n)),two=take(store.createRun(b,'reservation-1',12n));
+    const unrelated=take(store.createRun(take(store.bind(noMemory)),'unrelated-1',12n));
     const ref=take(store.captureSharedMemory(shared,'plan',user,{value:12n,origin:'user',sources:[],
       provenance:[{sourceId:'buyer-confirmed',revision:'v1',scope:user}]}));
     const raw=new DatabaseSync(path);
     try {
       const before=raw.prepare('SELECT logical_payload_bytes,subject_count FROM dh_meta').get();
+      assert.equal(store.handoffSharedMemory(shared,'plan',ref,{kind:'workflow',id:unrelated.id}).kind,'rejected');
       const sourceRef=take(store.handoffSharedMemory(shared,'plan',ref,{kind:'workflow',id:one.id}));
       const targetRef=take(store.handoffSharedMemory(shared,'plan',sourceRef,{kind:'workflow',id:two.id}));
       assert.deepEqual(targetRef,ref);
+      take(store.close());store=take(DurableClientStore.open(options,'open-known'));
+      assert.equal(store.handoffSharedMemory(shared,'plan',ref,{kind:'workflow',id:two.id}).kind,'rejected');
+      take(store.bind(second));
+      assert.deepEqual(take(store.handoffSharedMemory(shared,'plan',ref,{kind:'workflow',id:two.id})),ref);
       assert.equal(take(store.readSharedMemory(shared,'plan',targetRef)),12n);
       assert.deepEqual(raw.prepare('SELECT logical_payload_bytes,subject_count FROM dh_meta').get(),before);
       assert.equal(raw.prepare('SELECT count(*) n FROM dh_memory').get()?.n,1);

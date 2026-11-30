@@ -14,6 +14,7 @@ export interface LocalMemoryIdentity {
 export interface LocalMemoryEntry {
   readonly ref:MemoryRef;
   readonly valueJson:string;
+  readonly retired:readonly string[];
   readonly origin:MemoryCandidate<unknown>['origin'];
   readonly confirmation:ConfirmationView;
   readonly provenance:readonly SourceReference[];
@@ -24,6 +25,7 @@ export interface LocalMemoryEntry {
 export interface MemoryTombstone {
   readonly ref:MemoryRef;
   readonly status:'revoked'|'invalidated';
+  readonly retired:readonly string[];
   readonly retentionUntil:number;
 }
 export type LocalMemoryPayload=Readonly<Record<string,LocalMemoryEntry|MemoryTombstone>>;
@@ -53,6 +55,28 @@ function source(v:unknown,expected:MemoryScope,p:DurableStoreLimits):SourceRefer
   if (Object.hasOwn(s,'validUntil')&&!time(s.validUntil)) return undefined;
   return Object.freeze({sourceId:s.sourceId,revision:s.revision,scope:Object.freeze({kind:expected.kind,id:expected.id}),
     ...(typeof s.validUntil==='number'?{validUntil:s.validUntil}:{})});
+}
+
+/** 仅保留精确事实的不可逆摘要；同一来源的其他业务值不因单条撤销而自动失效。 */
+export function memoryFactDigest(view:Pick<MemoryMetadata,'ref'|'provenance'>,valueJson:string,p:DurableStoreLimits):DurableReply<string> {
+  const origin=view.provenance[0];
+  if (!origin) return rejected('STORE_CORRUPT');
+  const ref=view.ref;
+  const identity=canonicalDurableJson({domainId:ref.domainId,domainPin:ref.domainPin,fieldKey:ref.fieldKey,codecId:ref.codecId,
+    codecVersion:ref.codecVersion,scope:ref.scope,sourceId:origin.sourceId,sourceRevision:origin.revision},p,p.maxRecordBytes);
+  return identity.kind==='accepted'?accepted(createHash('sha256').update('dh-memory-fact-v1\0').update(identity.value).update('\0').update(valueJson).digest('hex')):identity;
+}
+export function memoryRetiredDigests(value:unknown,p:DurableStoreLimits):DurableReply<readonly string[]> {
+  if (!Array.isArray(value)||value.length>p.maxJsonItems||value.length>Math.floor(p.maxRecordBytes/67)) return rejected('STORE_CORRUPT');
+  const result:string[]=[];
+  for (const item of value as unknown[]) {
+    if (typeof item!=='string'||!/^[0-9a-f]{64}$/.test(item)||(result.length>0&&result[result.length-1]!>=item)) return rejected('STORE_CORRUPT');
+    result.push(item);
+  }
+  return accepted(Object.freeze(result));
+}
+export function retireMemoryFact(history:readonly string[],digest:string,p:DurableStoreLimits):DurableReply<readonly string[]> {
+  return memoryRetiredDigests([...new Set([...history,digest])].sort(),p);
 }
 
 /** 固定本地身份的完整 locator；摘要不代替授权或精确字段核验。 */
@@ -125,7 +149,7 @@ export function prepareDirectMemoryEntry<T>(ref:MemoryRef,field:MemoryField<T>,
     if (!time(retentionUntil)||validUntil<=now) return rejected('SCOPE_DENIED');
     const confirmation:ConfirmationView=Object.freeze({status:view.status as 'confirmed'|'observed'|'derived',source:evidence,
       confirmedAt:now});
-    return accepted(Object.freeze({ref,valueJson:encoded.value,origin:c.origin as MemoryCandidate<T>['origin'],confirmation,provenance:Object.freeze([origin]),retentionUntil,validUntil}));
+    return accepted(Object.freeze({ref,valueJson:encoded.value,retired:Object.freeze([]),origin:c.origin as MemoryCandidate<T>['origin'],confirmation,provenance:Object.freeze([origin]),retentionUntil,validUntil}));
   } catch {return rejected('CODEC_INVALID');}
 }
 
@@ -155,9 +179,9 @@ export function inspectLocalMemoryEntry<T>(identity:LocalMemoryIdentity,fieldKey
 /** 统一直接记录 envelope 验证。调用者必须先用实际可信声明构造 ref。 */
 export function inspectDirectMemoryEntry(entry:unknown,expected:MemoryRef,ref:MemoryRef,p:DurableStoreLimits,allowDerived=false):DurableReply<MemoryMetadata> {
   try {
-    const tombstone=record(entry,['ref','status','retentionUntil']);
+    const tombstone=record(entry,['ref','status','retentionUntil','retired']);
     if (tombstone?.status==='revoked'||tombstone?.status==='invalidated') {
-      if (!time(tombstone.retentionUntil)) return rejected('STORE_CORRUPT');
+      if (!time(tombstone.retentionUntil)||memoryRetiredDigests(tombstone.retired,p).kind!=='accepted') return rejected('STORE_CORRUPT');
       const a=canonicalDurableJson(expected,p,p.maxRecordBytes);
       const b=canonicalDurableJson(ref,p,p.maxRecordBytes);
       const c=canonicalDurableJson(tombstone.ref,p,p.maxRecordBytes);
@@ -165,8 +189,8 @@ export function inspectDirectMemoryEntry(entry:unknown,expected:MemoryRef,ref:Me
       return accepted(Object.freeze({ref,status:tombstone.status,provenance:Object.freeze([]),confirmations:Object.freeze([]),
         retentionUntil:tombstone.retentionUntil}));
     }
-    const v=record(entry,['ref','valueJson','origin','confirmation','provenance','retentionUntil'],['validUntil']);
-    if (!v||!time(v.retentionUntil)||typeof v.valueJson!=='string'||Buffer.byteLength(v.valueJson)>p.maxRecordBytes) return rejected('STORE_CORRUPT');
+    const v=record(entry,['ref','valueJson','origin','confirmation','provenance','retentionUntil','retired'],['validUntil']);
+    if (!v||memoryRetiredDigests(v.retired,p).kind!=='accepted'||!time(v.retentionUntil)||typeof v.valueJson!=='string'||Buffer.byteLength(v.valueJson)>p.maxRecordBytes) return rejected('STORE_CORRUPT');
     if (Object.hasOwn(v,'validUntil')&&(!time(v.validUntil)||v.validUntil>v.retentionUntil)) return rejected('STORE_CORRUPT');
     const supplied=canonicalDurableJson(expected,p,p.maxRecordBytes);
     if (supplied.kind!=='accepted') return supplied;
@@ -182,6 +206,11 @@ export function inspectDirectMemoryEntry(entry:unknown,expected:MemoryRef,ref:Me
     const provenance=canonicalDurableJson(v.provenance,p,p.maxRecordBytes);
     const exact=canonicalDurableJson([origin],p,p.maxRecordBytes);
     if (provenance.kind!=='accepted'||exact.kind!=='accepted'||provenance.value!==exact.value) return rejected('STORE_CORRUPT');
+    const retired=memoryRetiredDigests(v.retired,p);
+    if (retired.kind!=='accepted') return retired;
+    const current=memoryFactDigest({ref,provenance:[origin]},v.valueJson,p);
+    if (current.kind!=='accepted') return current;
+    if (retired.value.includes(current.value)||confirmation.status==='derived'&&retired.value.length!==0) return rejected('STORE_CORRUPT');
     const view:ConfirmationView=Object.freeze({status:confirmation.status,source:origin,
       ...(typeof confirmation.confirmedAt==='number'?{confirmedAt:confirmation.confirmedAt}:{})});
     return accepted(Object.freeze({ref,status:view.status,provenance:Object.freeze([origin]),confirmations:Object.freeze([view]),

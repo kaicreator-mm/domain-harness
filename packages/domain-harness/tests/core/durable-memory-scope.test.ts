@@ -32,7 +32,7 @@ test('T02b: registered shared domain direct values, scope and same codec/field i
   const path=join(dir,'client.sqlite');
   const user:MemoryScope={kind:'user',id:'alice'},other:MemoryScope={kind:'user',id:'bob'};
   const session:MemoryScope={kind:'session',id:'session-one'},app:MemoryScope={kind:'app',id:'app'};
-  let known:KnownStoreIdentity|undefined,now=1000,permit=true,allowOther=true,denyAfterConfirm=false;
+  let known:KnownStoreIdentity|undefined,now=1000,clockSource='clock',permit=true,allowOther=true,denyAfterConfirm=false;
   let decoded=0;
   const catalog=domain('catalog',{...quantity,decode:v=>{decoded++;return quantity.decode(v);}},()=>{if(denyAfterConfirm)permit=false;});
   const repair=domain('repair',date);
@@ -43,7 +43,7 @@ test('T02b: registered shared domain direct values, scope and same codec/field i
       permit&&(allowOther||r.scope.id!==other.id)?{kind:'accepted',value:undefined}:{kind:'rejected',code:'SCOPE_DENIED'}:
       {kind:'accepted',value:undefined},
     currentOwner:()=>({id:'shared-test',hostId:'local',processId:process.pid,incarnationNonce:'one'}),
-    trustedNow:()=>({kind:'accepted',value:{wallMs:now,sourceId:'clock'}}),
+    trustedNow:()=>({kind:'accepted',value:{wallMs:now,sourceId:clockSource}}),
     confirmContinuity:i=>JSON.stringify(i)===JSON.stringify(known)?{kind:'accepted',value:undefined}:{kind:'rejected',code:'RESTORE_UNPROVEN'},
     confirmExclusiveMaintenance:()=>({kind:'accepted',value:undefined}),confirmFormerStopped:()=>({kind:'rejected',code:'OWNER_UNPROVEN'}),
     verifyCurrentness:async()=>({kind:'rejected',code:'RESTORE_UNPROVEN'}),
@@ -220,7 +220,9 @@ test('T02b: registered shared domain direct values, scope and same codec/field i
       assert.deepEqual(take(store.querySharedMemoryMetadata(catalog,'plan',{scope:user,limit:5,maxExamined:5})).records,[view]);
       const stored=raw.prepare('SELECT value,status,source_json,valid_until FROM dh_memory WHERE memory_id=?').get(revised.id);
       assert.equal(stored?.value,null);assert.equal(stored?.status,'revoked');assert.equal(stored?.valid_until,null);
-      assert.deepEqual(JSON.parse(String(stored?.source_json)),{ref:tomb,status:'revoked'});
+      const tombSource=JSON.parse(String(stored?.source_json)) as {retired:string[]};
+      assert.deepEqual(tombSource,{ref:tomb,status:'revoked',retired:tombSource.retired});
+      assert.equal(tombSource.retired.length,2);assert.ok(tombSource.retired.every(v=>/^[0-9a-f]{64}$/.test(v)));
       const afterBytes=measure('dh_memory',['memory_id','scope_kind','scope_id','field_key','domain_id','domain_pin','codec_id','codec_version','revision','status','value','source_json','valid_until','retention_until'])+
         measure('dh_memory_locator',['locator_key','scope_kind','scope_id','field_key','domain_id','domain_pin','codec_id','codec_version','kind','local_run_id','local_run_scope','local_def_key','local_record_id','shared_id','revision','validity_generation','status']);
       assert.equal(Number(raw.prepare('SELECT logical_payload_bytes FROM dh_meta').get()?.logical_payload_bytes)-Number(beforeRevokeMeta?.logical_payload_bytes),afterBytes-beforeRevokeBytes);
@@ -231,9 +233,15 @@ test('T02b: registered shared domain direct values, scope and same codec/field i
       assert.equal(take(store.metadataSharedMemory(catalog,'plan',tomb)).status,'revoked');
       assert.equal(take(store.metadataSharedMemory(repair,'plan',dateTomb)).status,'revoked');
       take(store.removeSharedMemory(catalog,'plan',tomb));
+      // 即使最后的过期读取没有业务返回，当前连接也不能接受时钟回退。
       now=1000;
-      assert.equal(store.readSharedMemory(catalog,'plan',revised).kind,'rejected');
-      assert.equal(store.readSharedMemory(catalog,'plan',tomb).kind,'rejected');
+      assert.deepEqual(store.readSharedMemory(catalog,'plan',revised),{kind:'unknown',code:'CLOCK_UNPROVEN'});
+      assert.deepEqual(store.readSharedMemory(catalog,'plan',tomb),{kind:'unknown',code:'CLOCK_UNPROVEN'});
+      assert.deepEqual(store.readSharedMemory(catalog,'plan',common),{kind:'unknown',code:'CLOCK_UNPROVEN'});
+      now=2000;clockSource='unproven-other-clock';
+      assert.deepEqual(store.metadataSharedMemory(catalog,'plan',tomb),{kind:'unknown',code:'CLOCK_UNPROVEN'});
+      clockSource='clock';
+      assert.equal(take(store.metadataSharedMemory(catalog,'plan',tomb)).status,'revoked');
 
     } finally {raw.close();}
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
@@ -351,26 +359,33 @@ test('T02c: direct source revision invalidates bounded derived shared record and
       assert.equal(take(peer.querySharedMemory(catalog,'plan',{scope,limit:4,maxExamined:4})).records.length,1);
       assert.equal(take(peer.querySharedMemoryMetadata(catalog,'plan',{scope,limit:4,maxExamined:4})).records.length,3);
       assert.deepEqual(take(peer.readSharedMemory(repair,'plan',y)),d2);
-      // 跨连接等长修正不改变计量，游标仍必须失效。
+      // 跨连接修正追加退役事实摘要，旧游标仍必须失效。
       const sameSizeCursor=take(peer.querySharedMemory(catalog,'plan',q)).nextCursor!;
       const sameSizeMeta=raw.prepare('SELECT logical_payload_bytes,subject_count,memory_validity_generation FROM dh_meta').get();
       const next2=take(store.correctSharedMemory(catalog,'plan',next,{...corrected,value:14n,
         provenance:[{sourceId:'catalog-confirmed',revision:'v3',scope}]}));
       const sameSizeAfter=raw.prepare('SELECT logical_payload_bytes,subject_count,memory_validity_generation FROM dh_meta').get();
-      assert.equal(sameSizeAfter?.logical_payload_bytes,sameSizeMeta?.logical_payload_bytes);
+      assert.ok(Number(sameSizeAfter?.logical_payload_bytes)>Number(sameSizeMeta?.logical_payload_bytes));
       assert.equal(sameSizeAfter?.subject_count,sameSizeMeta?.subject_count);
       assert.equal(Number(sameSizeAfter?.memory_validity_generation),Number(sameSizeMeta?.memory_validity_generation)+1);
       assert.equal(peer.querySharedMemory(catalog,'plan',{...q,cursor:sameSizeCursor}).kind,'rejected');
       assert.equal(take(peer.readSharedMemory(catalog,'plan',next2)),14n);
+      assert.deepEqual(store.captureSharedMemory(catalog,'plan',scope,{...candidate('catalog',scope,12n),validUntil:1900}),{kind:'rejected',code:'REVISION_CONFLICT'});
+      assert.deepEqual(peer.captureSharedMemory(catalog,'plan',scope,corrected),{kind:'rejected',code:'REVISION_CONFLICT'});
+      assert.deepEqual(store.correctSharedMemory(catalog,'plan',next2,corrected),{kind:'rejected',code:'REVISION_CONFLICT'});
+      assert.deepEqual(store.captureSharedMemory(catalog,'plan',scope,{...corrected,value:14n,
+        provenance:[{sourceId:'catalog-confirmed',revision:'v3',scope}]}),{kind:'rejected',code:'REVISION_CONFLICT'});
 
       assert.equal(Number(raw.prepare('SELECT logical_payload_bytes FROM dh_meta').get()?.logical_payload_bytes)-baseBytes,measured());
       take(store.revokeSharedMemory(repair,'plan',b));
+      assert.deepEqual(peer.captureSharedMemory(repair,'plan',scope,candidate('repair',scope,d)),{kind:'rejected',code:'REVISION_CONFLICT'});
       assert.equal(peer.readSharedMemory(repair,'plan',y).kind,'rejected');
       assert.equal(take(peer.metadataSharedMemory(repair,'plan',{...y,revision:y.revision+1})).status,'invalidated');
       assert.equal(Number(raw.prepare('SELECT logical_payload_bytes FROM dh_meta').get()?.logical_payload_bytes)-baseBytes,measured());
       take(store.close());store=take(DurableClientStore.open(options,'open-known'));
       assert.equal(store.readSharedMemory(catalog,'plan',x).kind,'rejected');
       assert.equal(take(store.readSharedMemory(catalog,'plan',next2)),14n);
+      assert.deepEqual(store.captureSharedMemory(catalog,'plan',scope,candidate('catalog',scope,12n)),{kind:'rejected',code:'REVISION_CONFLICT'});
       // 降低闭包上限后仍允许撤销来源，旧纪元派生值全部隔离。
       const fresh=take(store.captureSharedMemory(catalog,'plan',other,candidate('catalog',other,30n)));
       const child=take(store.captureSharedMemory(catalog,'plan',other,{...candidate('catalog',other,60n),origin:'derived',sources:[fresh]}));

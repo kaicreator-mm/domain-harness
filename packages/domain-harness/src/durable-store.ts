@@ -7,14 +7,14 @@ import { types } from 'node:util';
 import { SQLiteDatabaseError, SQLiteDatabaseElement } from './standard-sqlite.js';
 import type { SQLiteTransaction, SQLiteNonThenable } from './standard-sqlite.js';
 import { accepted, rejected, canonicalPolicy, policyDigest, decodePolicy, resolveDurableLimits, intersectDurableLimits, durableConnectionOptions, durableSQLiteLength, durableSQLiteGeometry, setDurableBusyTimeout, snapshotDefinitionPin, definitionPinDigest } from './durable-contract.js';
-import type { AccessRequest, DurableReply, DurableStoreLimits, EffectiveStorePolicy, KnownStoreIdentity, StoreOptions, DurableWorkflowDefinition, RunView, DefinitionPin, RunPage, MemoryCandidate, MemoryRef, MemoryField, MemoryMetadata, MemoryQuery, MemoryPage, MemoryRecord, MemoryDomain, MemoryScope } from './durable-contract.js';
+import type { AccessRequest, DurableReply, DurableStoreLimits, EffectiveStorePolicy, KnownStoreIdentity, StoreOptions, DurableWorkflowDefinition, RunView, DefinitionPin, RunPage, MemoryCandidate, MemoryRef, MemoryField, MemoryMetadata, MemoryQuery, MemoryPage, MemoryRecord, MemoryDomain, MemoryScope, TrustedTime, DurableRebindManifest } from './durable-contract.js';
 import { inspectRebindManifest, bindDurableDefinition, canonicalDurableJson, registeredMemoryDomain, decodeDurableValue } from './durable-codec.js';
 import type { BoundDefinition } from './durable-codec.js';
 import { currentOwner, currentTrustedTime, prepareRunIdentity, prepareNativeRoot, initializeRun, runView } from './durable-run.js';
 import type { RunRow, RunIdentity } from './durable-run.js';
 import { requireDurableCapacity, DurableCapacityError, logicalBytes } from './durable-storage-budget.js';
-import { localMemoryRef, localMemoryLocator, prepareLocalMemoryEntry, decodeLocalMemoryPayload, readLocalMemoryEntry, inspectLocalMemoryEntry, currentLocalMemory, memoryExpiry, snapshotLocalMemoryQuery, snapshotSharedMemoryQuery, sharedMemoryRef, sharedMemoryLocator, prepareDirectMemoryEntry, inspectDirectMemoryEntry, derivedMemorySource, revalidateMemoryValue } from './workflow-memory.js';
-import type { LocalMemoryIdentity, LocalMemoryPayload } from './workflow-memory.js';
+import { localMemoryRef, localMemoryLocator, prepareLocalMemoryEntry, decodeLocalMemoryPayload, readLocalMemoryEntry, inspectLocalMemoryEntry, currentLocalMemory, memoryExpiry, snapshotLocalMemoryQuery, snapshotSharedMemoryQuery, sharedMemoryRef, sharedMemoryLocator, prepareDirectMemoryEntry, inspectDirectMemoryEntry, derivedMemorySource, revalidateMemoryValue, memoryFactDigest, memoryRetiredDigests, retireMemoryFact } from './workflow-memory.js';
+import type { LocalMemoryIdentity, LocalMemoryPayload, LocalMemoryEntry } from './workflow-memory.js';
 import { ownerEncoding, readOwner, validateRunClock, validateInitialNativeLedger } from './durable-admission.js';
 import { DURABLE_SCHEMA_VERSION, installDurableSchema, verifyDurableSchema, installDurableDefinition, durableDefinitionTable, durableDefinitionSql, durableStructuralDefinitionBound } from './durable-schema.js';
 
@@ -77,6 +77,7 @@ interface SharedMemoryEntry {
   readonly generation:number;
   readonly depth:number;
   readonly origin?:MemoryCandidate<unknown>['origin'];
+  readonly retired:readonly string[];
   readonly quarantined?:boolean;
 }
 /** 高位表示保守失效纪元，低位表示当前纪元内的写入序号；不改变冻结的物理结构。 */
@@ -235,7 +236,9 @@ export class DurableClientStore {
   #closed=false;
   #creating=false;
   readonly #bindings=new WeakMap<object,EffectiveStorePolicy>();
+  readonly #memoryTargets=new Map<string,Readonly<{policy:EffectiveStorePolicy;manifest:DurableRebindManifest;current:()=>boolean}>>();
   #memoryCursor:LocalMemoryCursor|undefined;
+  #memoryClock:TrustedTime|undefined;
   #sharedCursor:SharedMemoryCursor|undefined;
   #pageCursor:Readonly<{token:string;after:string;policy:EffectiveStorePolicy}>|undefined;
   readonly #options:StoreOptions;
@@ -424,7 +427,7 @@ export class DurableClientStore {
           return accepted(Object.freeze({revision:row.policy_revision+1,digest,limits:next.value}));
         });
         if (result.kind!=='accepted') return result;
-        if (this.#effective!==result.value) {this.#pageCursor=undefined;this.#memoryCursor=undefined;this.#sharedCursor=undefined;}
+        if (this.#effective!==result.value) {this.#memoryTargets.clear();this.#pageCursor=undefined;this.#memoryCursor=undefined;this.#sharedCursor=undefined;}
         this.#effective=result.value;
         this.#identity=Object.freeze({...this.#identity,policyRevision:result.value.revision,policyDigest:result.value.digest});
         try {setDurableBusyTimeout(this.#db,result.value.limits.busyTimeoutMs);}
@@ -486,7 +489,10 @@ export class DurableClientStore {
           requireDurableCapacity(this.#db,this.#identity.path,policy.limits,0);
           return bound;
         });
-        if (result.kind==='accepted') this.#bindings.set(result.value,policy);
+        if (result.kind==='accepted') {
+          this.#bindings.set(result.value,policy);
+          this.#memoryTargets.set(b.key,{policy,manifest:definition.manifest,current:b.current});
+        }
         return result;
       } catch (error) {return failure(error);}
     } finally {this.#creating=false;}
@@ -582,6 +588,16 @@ export class DurableClientStore {
     return runView(row,bound.pin);
   }
 
+  /** 当前连接保留可信时钟观测高水位；拒绝回退或未证明的来源切换，不把内存观测当作跨重启证明。 */
+  #observeMemoryClock(limits:DurableStoreLimits):DurableReply<TrustedTime> {
+    const clock=currentTrustedTime(this.#options.policy,limits.maxKeyBytes);
+    if (clock.kind!=='accepted') return clock;
+    if (this.#memoryClock&&(clock.value.sourceId!==this.#memoryClock.sourceId||clock.value.wallMs<this.#memoryClock.wallMs))
+      return {kind:'unknown',code:'CLOCK_UNPROVEN'};
+    this.#memoryClock=clock.value;
+    return clock;
+  }
+
   /**
    * T02a 私有存储接线：只接纳当前未执行的根 Run、受信定义中的 workflow-local 字段。
    * 后续治理/执行接线前不暴露为 SDK 公共 Memory Element。
@@ -616,7 +632,7 @@ export class DurableClientStore {
         const limits=effective.value;
         timeGate(started,page?limits.pageOperationMs:limits.localOperationMs);
         if (row.initial_policy_revision>policy.revision) return rejected<R>('REVISION_CONFLICT');
-        const clock=currentTrustedTime(this.#options.policy,limits.maxKeyBytes);
+        const clock=this.#observeMemoryClock(limits);
         if (clock.kind!=='accepted') return clock;
         const valid=validateRunClock(row,clock.value,limits);
         if (valid.kind!=='accepted') return valid;
@@ -637,7 +653,7 @@ export class DurableClientStore {
           if (!auth()||!bound.current()) throw Error('DH_DURABLE_MEMORY_AUTH_CHANGED');
           const current=currentOwner(this.#options.policy,limits.maxKeyBytes);
           if (current.kind!=='accepted'||JSON.stringify(current.value)!==JSON.stringify(owner.value)) throw Error('DH_DURABLE_MEMORY_OWNER_CHANGED');
-          const finalClock=currentTrustedTime(this.#options.policy,limits.maxKeyBytes);
+          const finalClock=this.#observeMemoryClock(limits);
           if (finalClock.kind!=='accepted'||finalClock.value.sourceId!==clock.value.sourceId||
               finalClock.value.wallMs<clock.value.wallMs) throw Error('DH_DURABLE_MEMORY_CLOCK_CHANGED');
           if (finalClock.value.wallMs>=result.value.validUntil||
@@ -656,14 +672,43 @@ export class DurableClientStore {
     } finally {this.#creating=false;}
   }
 
+  /** 防止已撤销/修正的精确事实借新记录 ID 复活；扫描同一字段的有界真实索引。 */
+  #localFactAvailable<T>(a:LocalMemoryAccess<T>,key:string,entry:LocalMemoryEntry):DurableReply<void> {
+    const digest=memoryFactDigest(entry,entry.valueJson,a.limits);
+    if (digest.kind!=='accepted') return digest;
+    let examined=0;
+    const started=performance.now();
+    for (const [locator,stored] of Object.entries(a.payload)) {
+      timeGate(started,a.limits.localOperationMs);
+      if (++examined>a.limits.maxExaminedItems) return rejected('BOUND_EXCEEDED');
+      if (stored.ref.fieldKey!==key) continue;
+      const old=this.#localEntry(a,key,stored.ref);
+      if (old.kind!=='accepted') return old;
+      const retired=memoryRetiredDigests(stored.retired,a.limits);
+      if (retired.kind!=='accepted') return retired;
+      if (retired.value.includes(digest.value)) return rejected('REVISION_CONFLICT');
+      if ('valueJson' in stored) {
+        const current=memoryFactDigest(old.value,stored.valueJson,a.limits);
+        if (current.kind!=='accepted') return current;
+        if (current.value===digest.value) return rejected('REVISION_CONFLICT');
+      }
+      const expected=localMemoryLocator(a.identity,old.value.ref,a.limits);
+      if (expected.kind!=='accepted'||expected.value!==locator) return rejected('STORE_CORRUPT');
+    }
+    return accepted(undefined);
+  }
+
   /** 内部的 T02a 直接确认记录；单一 local blob 值权威与无值 locator 同事务写入。 */
   captureLocalMemory<I,M extends object,S,O,C extends string,K extends keyof M & string>(
     bound:BoundDefinition<I,M,S,O,C>,runId:string,key:K,candidate:MemoryCandidate<M[K]>,
   ):DurableReply<MemoryRef> {
-    return this.#localMemory<I,M,S,O,C,K,MemoryRef>(bound,runId,key,'memory-write',({tx,meta,row,local,identity,field,payload,limits,now})=>{
+    return this.#localMemory<I,M,S,O,C,K,MemoryRef>(bound,runId,key,'memory-write',a=>{
+      const {tx,meta,row,local,identity,field,payload,limits,now}=a;
       const prepared=prepareLocalMemoryEntry(identity,key,field,randomUUID(),candidate,now,limits);
       if (prepared.kind!=='accepted') return prepared;
       const entry=prepared.value,ref=entry.ref;
+      const fresh=this.#localFactAvailable(a,key,entry);
+      if (fresh.kind!=='accepted') return fresh;
       const locator=localMemoryLocator(identity,ref,limits);
       if (locator.kind!=='accepted') return locator;
       const count=tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_memory_locator LIMIT ?)',[limits.maxMemoryRecords])?.n;
@@ -714,7 +759,15 @@ export class DurableClientStore {
       if (prepared.kind!=='accepted') return prepared;
       if (prepared.value.provenance[0]?.sourceId!==old.value.provenance[0]?.sourceId||
           prepared.value.provenance[0]?.revision===old.value.provenance[0]?.revision) return rejected('REVISION_CONFLICT');
-      const encoded=canonicalDurableJson({...payload,[locator.value]:prepared.value},limits,limits.maxLocalMemoryBytes);
+      const available=this.#localFactAvailable(a,key,prepared.value);
+      if (available.kind!=='accepted') return available;
+      const stored=payload[locator.value];
+      if (!stored||!('valueJson' in stored)) return rejected('STORE_CORRUPT');
+      const fingerprint=memoryFactDigest(old.value,stored.valueJson,limits);
+      if (fingerprint.kind!=='accepted') return fingerprint;
+      const retired=retireMemoryFact(stored.retired,fingerprint.value,limits);
+      if (retired.kind!=='accepted') return retired;
+      const encoded=canonicalDurableJson({...payload,[locator.value]:{...prepared.value,retired:retired.value}},limits,limits.maxLocalMemoryBytes);
       if (encoded.kind!=='accepted') return encoded;
       const blob=Buffer.from(encoded.value);
       const bytes=meta.logical_payload_bytes+blob.byteLength-local.local_memory.byteLength+
@@ -750,7 +803,13 @@ export class DurableClientStore {
       if (!natural(next)||!natural(old.value.ref.revision+1)) return rejected('BOUND_EXCEEDED');
       const newRef=localMemoryRef(identity,key,field,old.value.ref.id,old.value.ref.revision+1,limits);
       if (newRef.kind!=='accepted') return newRef;
-      const encoded=canonicalDurableJson({...payload,[locator.value]:{ref:newRef.value,status:'revoked',retentionUntil:old.value.retentionUntil}},limits,limits.maxLocalMemoryBytes);
+      const stored=payload[locator.value];
+      if (!stored||!('valueJson' in stored)) return rejected('STORE_CORRUPT');
+      const fingerprint=memoryFactDigest(old.value,stored.valueJson,limits);
+      if (fingerprint.kind!=='accepted') return fingerprint;
+      const retired=retireMemoryFact(stored.retired,fingerprint.value,limits);
+      if (retired.kind!=='accepted') return retired;
+      const encoded=canonicalDurableJson({...payload,[locator.value]:{ref:newRef.value,status:'revoked',retentionUntil:old.value.retentionUntil,retired:retired.value}},limits,limits.maxLocalMemoryBytes);
       if (encoded.kind!=='accepted') return encoded;
       const blob=Buffer.from(encoded.value);
       const bytes=meta.logical_payload_bytes+blob.byteLength-local.local_memory.byteLength+
@@ -914,14 +973,14 @@ export class DurableClientStore {
         const meta=metadata(tx);
         if (!this.#current(meta)) return rejected<R>('REVISION_CONFLICT');
         if (!auth()||registeredMemoryDomain(this.#options.declarations,domain,limits).kind!=='accepted') return rejected<R>('SCOPE_DENIED');
-        const clock=currentTrustedTime(this.#options.policy,limits.maxKeyBytes);
+        const clock=this.#observeMemoryClock(limits);
         if (clock.kind!=='accepted') return clock;
         const result=use(tx,meta,ref.value,domain.fields[key],limits,clock.value.wallMs);
         if (result.kind!=='accepted') return result;
         if (!auth()||registeredMemoryDomain(this.#options.declarations,domain,limits).kind!=='accepted') throw Error('DH_DURABLE_MEMORY_AUTH_CHANGED');
         const current=currentOwner(this.#options.policy,limits.maxKeyBytes);
         if (current.kind!=='accepted'||JSON.stringify(current.value)!==JSON.stringify(owner.value)) throw Error('DH_DURABLE_MEMORY_OWNER_CHANGED');
-        const finalClock=currentTrustedTime(this.#options.policy,limits.maxKeyBytes);
+        const finalClock=this.#observeMemoryClock(limits);
         if (finalClock.kind!=='accepted'||finalClock.value.sourceId!==clock.value.sourceId||finalClock.value.wallMs<clock.value.wallMs) throw Error('DH_DURABLE_MEMORY_CLOCK_CHANGED');
         if (finalClock.value.wallMs>=result.value.validUntil) throw Error('DH_DURABLE_MEMORY_EXPIRED');
         return accepted(result.value.value);
@@ -933,6 +992,34 @@ export class DurableClientStore {
       if (error instanceof Error&&error.message==='DH_DURABLE_MEMORY_EXPIRED') return rejected('SCOPE_DENIED');
       return failure(error);
     } finally {this.#creating=false;}
+  }
+
+  /** 按实际同域同字段同作用域索引检查精确事实历史，超限时拒绝而非忽略墓碑。 */
+  #sharedFactAvailable(tx:SQLiteTransaction,meta:Metadata,entry:LocalMemoryEntry,limits:DurableStoreLimits):DurableReply<void> {
+    const digest=memoryFactDigest(entry,entry.valueJson,limits);
+    if (digest.kind!=='accepted') return digest;
+    const ref=entry.ref,started=performance.now();
+    let after='',examined=0;
+    const args=[ref.domainId,ref.domainPin,ref.scope.kind,ref.scope.id,ref.fieldKey,ref.codecId,ref.codecVersion] as const;
+    while(true){
+      timeGate(started,limits.localOperationMs);
+      const sql='SELECT CASE WHEN length(CAST(memory_id AS BLOB))<=? THEN memory_id ELSE NULL END AS memory_id,revision FROM dh_memory WHERE domain_id=? AND domain_pin=? AND scope_kind=? AND scope_id=? AND field_key=? AND codec_id=? AND codec_version=?';
+      type Row={memory_id:string|null;revision:number};
+      const row=after===''?tx.get<Row>(sql+' ORDER BY memory_id LIMIT 1',[limits.maxKeyBytes,...args]):
+        tx.get<Row>(sql+' AND memory_id>? ORDER BY memory_id LIMIT 1',[limits.maxKeyBytes,...args,after]);
+      if (!row) return accepted(undefined);
+      if (++examined>limits.maxExaminedItems) return rejected('BOUND_EXCEEDED');
+      if (!identifier(row.memory_id,limits.maxKeyBytes)||!natural(row.revision)) return rejected('STORE_CORRUPT');
+      after=row.memory_id;
+      const old=this.#sharedEntryRow(tx,meta,Object.freeze({...ref,id:after,revision:row.revision}),limits);
+      if (old.kind!=='accepted') return old;
+      if (old.value.retired.includes(digest.value)) return rejected('REVISION_CONFLICT');
+      if (old.value.view.status==='confirmed'||old.value.view.status==='observed') {
+        const current=memoryFactDigest(old.value.view,old.value.valueJson,limits);
+        if (current.kind!=='accepted') return current;
+        if (current.value===digest.value) return rejected('REVISION_CONFLICT');
+      }
+    }
   }
 
   /** T02b 直接共享采集。值只存 dh_memory，locator 与计量在同一事务更新。 */
@@ -966,13 +1053,17 @@ export class DurableClientStore {
       const prepared=prepareDirectMemoryEntry(ref,field,candidate,now,limits,proof);
       if (prepared.kind!=='accepted') return prepared;
       const entry=prepared.value;
+      if (!proof) {
+        const fresh=this.#sharedFactAvailable(tx,meta,entry,limits);
+        if (fresh.kind!=='accepted') return fresh;
+      }
       const locator=sharedMemoryLocator(this.#options.namespace,ref,limits);
       if (locator.kind!=='accepted') return locator;
       const count=tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_memory_locator LIMIT ?)',[limits.maxMemoryRecords])?.n;
       const fieldCount=tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_memory WHERE domain_id=? AND domain_pin=? AND scope_kind=? AND scope_id=? AND field_key=? AND codec_id=? AND codec_version=? LIMIT ?)',
         [ref.domainId,ref.domainPin,ref.scope.kind,ref.scope.id,key,ref.codecId,ref.codecVersion,field.maxEntries])?.n;
       if (count===undefined||count>=limits.maxMemoryRecords||fieldCount===undefined||fieldCount>=field.maxEntries||meta.subject_count>=limits.maxStageSubjects) return rejected('BOUND_EXCEEDED');
-      const source=canonicalDurableJson({ref,origin:entry.origin,confirmation:entry.confirmation,provenance:entry.provenance,...(proof?{sources:[proof.ref]}:{})},limits,limits.maxRecordBytes);
+      const source=canonicalDurableJson({ref,origin:entry.origin,confirmation:entry.confirmation,provenance:entry.provenance,retired:entry.retired,...(proof?{sources:[proof.ref]}:{})},limits,limits.maxRecordBytes);
       if (source.kind!=='accepted') return source;
       const fields=[ref.id,ref.scope.kind,ref.scope.id,key,ref.domainId,ref.domainPin,ref.codecId,ref.codecVersion,ref.revision,
         entry.confirmation.status,Buffer.from(entry.valueJson),source.value,entry.validUntil??null,entry.retentionUntil] as const;
@@ -1008,18 +1099,20 @@ export class DurableClientStore {
       const source:unknown=JSON.parse(row.source_json);
       const checked=canonicalDurableJson(source,limits,limits.maxRecordBytes);
       if (checked.kind!=='accepted'||checked.value!==row.source_json||!source||typeof source!=='object'||Array.isArray(source)||
-          (!revoked&&(Object.keys(source).length!==(derived?5:4)||!Object.hasOwn(source,'ref')||!Object.hasOwn(source,'confirmation')||!Object.hasOwn(source,'provenance')))||
-          (revoked&&(Object.keys(source).length!==2||!Object.hasOwn(source,'ref')||!Object.hasOwn(source,'status')||row.valid_until!==null))) return rejected('STORE_CORRUPT');
+          (!revoked&&(Object.keys(source).length!==(derived?6:5)||!Object.hasOwn(source,'ref')||!Object.hasOwn(source,'confirmation')||!Object.hasOwn(source,'provenance')))||
+          (revoked&&(Object.keys(source).length!==3||!Object.hasOwn(source,'ref')||!Object.hasOwn(source,'status')||row.valid_until!==null))) return rejected('STORE_CORRUPT');
       const envelope=source as Record<string,unknown>;
       const entry=revoked?{...source,retentionUntil:row.retention_until}:
-        {ref:envelope.ref,origin:envelope.origin,confirmation:envelope.confirmation,provenance:envelope.provenance,valueJson,
+        {ref:envelope.ref,origin:envelope.origin,retired:envelope.retired,confirmation:envelope.confirmation,provenance:envelope.provenance,valueJson,
           retentionUntil:row.retention_until,...(row.valid_until===null?{}:{validUntil:row.valid_until})};
+      const retired=memoryRetiredDigests(envelope.retired,limits);
+      if (retired.kind!=='accepted') return retired;
       const view=inspectDirectMemoryEntry(entry,expected,expected,limits,derived);
       if (view.kind!=='accepted') return view;
       if (view.value.status!==row.status) return rejected('SCOPE_DENIED');
       if (derived&&memoryEpoch(row.generation)!==memoryEpoch(meta.memory_validity_generation)) {
         return accepted({view:Object.freeze({ref:expected,status:'invalidated',provenance:Object.freeze([]),confirmations:Object.freeze([]),
-          retentionUntil:view.value.retentionUntil}),valueJson:cleanup?valueJson:'',sourceJson:row.source_json,sources:Object.freeze([]),generation:row.generation,depth:1,quarantined:true});
+          retentionUntil:view.value.retentionUntil}),valueJson:cleanup?valueJson:'',sourceJson:row.source_json,sources:Object.freeze([]),generation:row.generation,depth:1,retired:retired.value,quarantined:true});
       }
       let sources:readonly MemoryRef[]=Object.freeze([]);
       if (!revoked&&!derived&&tx.get('SELECT 1 AS n FROM dh_memory_dependency WHERE dependent_key=? LIMIT 1',[locator.value])) return rejected('STORE_CORRUPT');
@@ -1032,7 +1125,7 @@ export class DurableClientStore {
         if (exact.kind!=='accepted'||actual.kind!=='accepted'||exact.value!==actual.value) return rejected('SCOPE_DENIED');
         sources=Object.freeze([wanted]);
       }
-      return accepted({view:view.value,valueJson,sourceJson:row.source_json,sources,generation:row.generation,depth:1,...(revoked?{}:{origin:envelope.origin as MemoryCandidate<unknown>['origin']})});
+      return accepted({view:view.value,valueJson,sourceJson:row.source_json,sources,generation:row.generation,depth:1,retired:retired.value,...(revoked?{}:{origin:envelope.origin as MemoryCandidate<unknown>['origin']})});
   }
 
   /** 逐层验证真实边和来源，不使用递归调用栈；链长度、顶点和边数均受当前策略限制。 */
@@ -1092,12 +1185,19 @@ export class DurableClientStore {
     if (Object.keys(recipient).length!==2||!identifier(recipient.id,limits.maxKeyBytes)||
         !['workflow','app','user','session'].includes(recipient.kind)||recipient.kind==='app'&&recipient.id!==this.#options.namespace) return rejected('SCOPE_DENIED');
     const runId=recipient.kind==='workflow'?recipient.id:undefined;
-    const targetAuth=()=>allowed(this.#options,'read',runId)&&trustedDecision(()=>this.#options.policy.authorize(
+    let declaredTarget:(()=>boolean)|undefined;
+    const targetAuth=()=> (!declaredTarget||declaredTarget())&&allowed(this.#options,'read',runId)&&trustedDecision(()=>this.#options.policy.authorize(
       {action:'memory-read',scope:recipient,...(runId?{runId}:{})}));
     return this.#sharedDirect<M,K,MemoryRef>(domain,key,supplied.scope,supplied.id,supplied.revision,'memory-read',(tx,meta,expected,_field,p,now)=>{
       const canonical=canonicalDurableJson(expected,p,p.maxRecordBytes);
       if (canonical.kind!=='accepted'||canonical.value!==snapshot.value) return rejected('SCOPE_DENIED');
-      if (runId&&!tx.get<{n:number}>("SELECT 1 AS n FROM dh_runs WHERE run_id=? AND scope_id=? AND phase='CREATED' AND owner_incarnation IS NULL AND stop_intent='none'",[runId,this.#options.namespace])) return rejected('SCOPE_DENIED');
+      if (runId) {
+        const targetRun=tx.get<{def_key:string}>("SELECT def_key FROM dh_runs WHERE run_id=? AND scope_id=? AND phase='CREATED' AND owner_incarnation IS NULL AND stop_intent='none'",[runId,this.#options.namespace]);
+        if (!targetRun) return rejected('SCOPE_DENIED');
+        const binding=this.#memoryTargets.get(targetRun.def_key);
+        declaredTarget=()=>!!binding&&binding.policy===this.#effective&&binding.current()&&registeredMemoryDomain(binding.manifest,domain,p).kind==='accepted';
+        if (!declaredTarget()) return rejected('SCOPE_DENIED');
+      }
       const old=this.#sharedEntry(tx,meta,expected,p,{field:_field,now});
       if (old.kind!=='accepted') return old;
       if (!currentLocalMemory(old.value.view,now)) return rejected('SCOPE_DENIED');
@@ -1143,7 +1243,7 @@ export class DurableClientStore {
         if (old.value.view.status!=='derived'||old.value.sources.length!==1||expected.kind!=='accepted'||actual.kind!=='accepted'||expected.value!==actual.value||
             row.source_generation!==parentEntry.value.generation||tx.get('SELECT 1 AS n FROM dh_memory_dependency WHERE dependent_key=? AND source_key<>? LIMIT 1',[after,parent.key])) return rejected('STORE_CORRUPT');
         const next={...dependent,revision:dependent.revision+1};
-        const source=canonicalDurableJson({ref:next,status:'invalidated'},limits,limits.maxRecordBytes);
+        const source=canonicalDurableJson({ref:next,status:'invalidated',retired:old.value.retired},limits,limits.maxRecordBytes);
         if (source.kind!=='accepted') return source;
         const view=old.value.view;
         delta+=logicalBytes([next.revision,'invalidated',source.value,next.revision,'invalidated'])-
@@ -1190,7 +1290,13 @@ export class DurableClientStore {
       const entry=prepared.value,view=old.value.view;
       if (entry.provenance[0]?.sourceId!==view.provenance[0]?.sourceId||
           entry.provenance[0]?.revision===view.provenance[0]?.revision) return rejected('REVISION_CONFLICT');
-      const source=canonicalDurableJson({ref:next,origin:entry.origin,confirmation:entry.confirmation,provenance:entry.provenance},limits,limits.maxRecordBytes);
+      const available=this.#sharedFactAvailable(tx,meta,entry,limits);
+      if (available.kind!=='accepted') return available;
+      const fingerprint=memoryFactDigest(view,old.value.valueJson,limits);
+      if (fingerprint.kind!=='accepted') return fingerprint;
+      const retired=retireMemoryFact(old.value.retired,fingerprint.value,limits);
+      if (retired.kind!=='accepted') return retired;
+      const source=canonicalDurableJson({ref:next,origin:entry.origin,confirmation:entry.confirmation,provenance:entry.provenance,retired:retired.value},limits,limits.maxRecordBytes);
       if (source.kind!=='accepted') return source;
       const fields=[next.revision,entry.confirmation.status,Buffer.from(entry.valueJson),source.value,entry.validUntil??null,entry.retentionUntil] as const;
       const previous=[expected.revision,view.status,Buffer.from(old.value.valueJson),old.value.sourceJson,view.validUntil??null,view.retentionUntil] as const;
@@ -1231,7 +1337,15 @@ export class DurableClientStore {
       if (!natural(nextGeneration)) return rejected('BOUND_EXCEEDED');
       if (!natural(expected.revision+1)) return rejected('BOUND_EXCEEDED');
       const next:MemoryRef=Object.freeze({...expected,revision:expected.revision+1});
-      const source=canonicalDurableJson({ref:next,status:'revoked'},limits,limits.maxRecordBytes);
+      let retired=old.value.retired;
+      if (old.value.view.status==='confirmed'||old.value.view.status==='observed') {
+        const fingerprint=memoryFactDigest(old.value.view,old.value.valueJson,limits);
+        if (fingerprint.kind!=='accepted') return fingerprint;
+        const history=retireMemoryFact(retired,fingerprint.value,limits);
+        if (history.kind!=='accepted') return history;
+        retired=history.value;
+      }
+      const source=canonicalDurableJson({ref:next,status:'revoked',retired},limits,limits.maxRecordBytes);
       if (source.kind!=='accepted') return source;
       const view=old.value.view;
       const fields=[next.revision,'revoked',null,source.value,null,view.retentionUntil] as const;
