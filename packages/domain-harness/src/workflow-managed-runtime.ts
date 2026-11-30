@@ -639,12 +639,13 @@ export class ManagedRuntime {
   public close<T>(scope: ManagedScope, value: Outcome<T>, frame?: Frame,
     resolution?: EvidenceResolution<string, unknown>, chain?: ScopeFrames): Outcome<T> {
     let result = snapshotOutcome(value);
-    let seq: number | undefined;
+    let seq: number | undefined, candidateDelivered=false;
     if (scope.ticket.event(scope.owner)) {
       const candidate = this.record(scope, 'candidate', 'WORKFLOW_SCOPE_CANDIDATE', true,
         this.control.evidence === undefined ? 'not-required' : 'pending', result);
       seq = candidate.seq;
       const delivered = this.deliver(scope, candidate);
+      candidateDelivered=delivered;
       if (!delivered && result.status === 'COMPLETE') result = managedFailure('WORKFLOW_EVIDENCE_FAILED');
     } else if (result.status === 'COMPLETE') result = managedFailure('WORKFLOW_EVENT_BUDGET');
     if (result.status === 'COMPLETE' && this.#criticalFailed) result = managedFailure('WORKFLOW_EVIDENCE_FAILED');
@@ -653,7 +654,7 @@ export class ManagedRuntime {
       if(!scope.ticket.close(scope.owner)) return managedFailure('WORKFLOW_DURABLE_ADMISSION');
       return result.status === 'COMPLETE' ? managedFailure('WORKFLOW_EVENT_BUDGET') : result;
     }
-    if(scope===this.#durableScope&&result.status==='COMPLETE'&&this.#finishDurableRoot){
+    if(scope===this.#durableScope&&this.#finishDurableRoot&&(result.status==='COMPLETE'||(['REJECT','FAILED'].includes(result.status)&&candidateDelivered&&frame!==undefined&&!this.#criticalFailed&&this.available()&&this.check(frame)))){
       try {if(!this.#finishDurableRoot(result,()=>frame!==undefined&&this.check(frame,resolution))) result=managedFailure('WORKFLOW_DURABLE_ADMISSION');}
       catch {result=managedFailure('WORKFLOW_DURABLE_ADMISSION');}
     }
@@ -694,7 +695,10 @@ export class ManagedRuntime {
     requirements: readonly EvidenceRequirement<string>[], depth: number,local=false):
     Promise<{ result: Outcome<T>; frame?: Frame; resolution?: EvidenceResolution<string, unknown>;chain?:ScopeFrames }> {
     value = snapshotOutcome(value);
-    if (value.status !== 'COMPLETE') return { result: value };
+    if (value.status !== 'COMPLETE') {
+      const frame=scope===this.#durableScope&&this.available()&&['REJECT','FAILED'].includes(value.status)?this.frame():undefined;
+      return {result:value,...(frame?{frame}:{})};
+    }
     if (!this.available()) return { result: unknown('WORKFLOW_STOPPED') };
     if(local&&(!this.#durableChildren.has(scope)||policy.observe!==undefined||policy.terminalReads!==0||requirements.length!==0)) return {result:managedFailure('WORKFLOW_DURABLE_ADMISSION')};
     const chain=local?this.frames(scope):undefined;

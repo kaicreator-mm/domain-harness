@@ -2215,3 +2215,30 @@ test('T03d/e: declared operation recovery reads original authority and resumes o
     }finally{sql.close();}
   }finally{store?.close();authority.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+test('T03: explicit business rejection and failure persist terminal result and exact ACK without replay',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-business-terminal-'));
+  try{
+    for(const status of ['REJECT','FAILED'] as const){
+      const path=join(dir,status+'.sqlite'),manifest=DurableRebindManifest.declare(()=>{});
+      const base=definition('business-'+status,quantity,manifest,v=>v);
+      const outcome=Object.freeze({status,reason:Object.freeze({code:'BUSINESS_'+status,message:'Business operation not accepted'})});
+      let steps=0,known:KnownStoreIdentity|undefined,store:DurableClientStore|undefined;
+      const root:typeof base={...base,continuations:{finish:async()=>{steps++;return {kind:'complete',outcome};}}};
+      const options:StoreOptions={path,namespace:'app',storeId:'business-'+status,declarations:manifest,policy:policy(()=>known,()=>1000)};
+      try{
+        store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+        let b=take(store.bind(root));const created=take(store.createRun(b,'request',3n));
+        const result=take(await store.resumeBound(b,created.id,created.revision));assert.equal(result.phase,status==='REJECT'?'REJECTED':'FAILED');
+        const view=take(store.readBoundResult(b,created.id));assert.deepEqual(view.outcome,outcome);assert.deepEqual(view.run,result);assert.ok(view.resultRevision!==undefined);
+        const revision=view.resultRevision;assert.equal(store.acknowledgeBoundResult(b,created.id,revision+1).kind,'rejected');
+        take(store.close());store=take(DurableClientStore.open(options,'open-known'));b=take(store.bind(root));
+        assert.deepEqual(take(store.readBoundResult(b,created.id)),view);
+        assert.notEqual((await store.resumeBound(b,created.id,result.revision)).kind,'accepted');assert.equal(steps,1);
+        const ack=take(store.acknowledgeBoundResult(b,created.id,revision));assert.equal(ack.delivery,'acknowledged');
+        assert.deepEqual(take(store.acknowledgeBoundResult(b,created.id,revision)),ack);assert.equal(steps,1);
+        assert.deepEqual(take(store.readBoundResult(b,created.id)),{...view,run:ack});
+      }finally{store?.close();}
+    }
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});

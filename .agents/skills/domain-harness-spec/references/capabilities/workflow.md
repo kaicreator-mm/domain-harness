@@ -91,6 +91,6 @@ API: validateArtifactReference ArtifactReference
 
 `validateArtifactReference(root, ref, verify)` 仅在实际持久根中借用。引用绑定当前 app owner、run/occurrence、资源类型、版本和可选摘要；verify 由可信领域进行实际外部当前性检查，成功后保存规范化引用。恢复后每次实际使用重新验证，不将旧引用作为权限；不保存文件内容和凭据。当前仅根作用域，不代表完整 T05 Artifact 失效治理或 T06 恢复资格。
 
-`ClientWorkflowStoreElement#observeOperation` 只读回已有原始操作，使用已登记原始描述符与当前授权，独立扣减观察次数；不接纳 Run 或 dispatch。`DurableWorkflowElement#acknowledgeResult` 匹配精确成功结果版本及当前 settle/read 权限，原子确认交付与已验证操作围栏；重复确认不推进业务。当前 staged restore 不开放。
+`ClientWorkflowStoreElement#observeOperation` 只读回已有原始操作，使用已登记原始描述符与当前授权，独立扣减观察次数；不接纳 Run 或 dispatch。`DurableWorkflowElement#acknowledgeResult` 匹配精确已发布业务终态结果版本及当前 settle/read 权限，原子确认交付与已验证操作围栏；重复确认不推进业务。显式 REJECT/FAILED 仅在真实静默、当前授权及外部事实已结清后发布 REJECTED/FAILED；未知操作保留恢复资格及围栏，不伪造终态。当前 staged restore 不开放。
 
 `DurableWorkflowDefinition` 的 `operationRecovery` 字段 可显式声明单次根外部操作的原始 continuation、Slot 和独立恢复 continuation；定义摘要包含声明。外部 intent 与当前 checkpoint 摘要、原始操作 ID/descriptor 摘要在同一事务封存。先独立 observe 确认外部事实，再由真实所有权、剩余预算、当前授权和原始封存证明接纳专用恢复 handler；仅允许通过同一 Slot、同一输入、已注册 Adapter 原始读回，禁止新 dispatch 或子作用域调度，实际成功读回才允许 checkpoint 或业务完成。未声明的中断仍拒绝，当前仅单操作、无子闭包的根边界，二次未封存恢复及 staged restore 未开放。

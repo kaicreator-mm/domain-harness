@@ -411,7 +411,7 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
           checkpoint=settlement.checkpoint;
         }
         if(settlement.result!==undefined){
-          if(region||checkpoint||!validSeal(settlement.result)||item.epoch!==row.epoch||settlement.result.revision!==row.revision||row.phase!=='SUCCEEDED') return rejected('STORE_CORRUPT');
+          if(region||checkpoint||!validSeal(settlement.result)||item.epoch!==row.epoch||settlement.result.revision!==row.revision||!['SUCCEEDED','REJECTED','FAILED'].includes(row.phase)) return rejected('STORE_CORRUPT');
           result=settlement.result;
         }
         if(settlement.recovery!==undefined){

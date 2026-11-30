@@ -875,6 +875,7 @@ export class StandardWorkflowSession {
       result = snapshotOutcome(result);
       const unjoined = await lifetime.close();
       result = afterJoin(result, unjoined);
+      if(unjoined&&this.checkpoint&&['REJECT','FAILED'].includes(result.status))result={status:'UNKNOWN',reason:{code:'WORKFLOW_UNJOINED_WORK',message:'Workflow returned with outstanding owned work'}};
       if(this.checkpoint?.requested()&&result.status==='COMPLETE'){
         if(frame&&!unjoined&&managed.suspendRoot(scope,this.checkpoint.prepare,frame))
           return {status:'UNKNOWN',reason:{code:'WORKFLOW_CHECKPOINT',message:'No business result published'}};
