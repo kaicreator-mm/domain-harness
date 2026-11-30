@@ -223,12 +223,13 @@ test('T02d candidate: public shared memory management supplies typed inputs to t
   const dir=mkdtempSync(join(tmpdir(),'dh-public-memory-'));
   const path=join(realpathSync(dir),'client.sqlite');
   const scope:MemoryScope={kind:'user',id:'buyer'},session:MemoryScope={kind:'session',id:'next-task'};
-  let now=1000,permit=true,targetPermit=true,sourceCurrent=true,maintenanceCurrent=true,crossAllowed=true,known:KnownStoreIdentity|undefined;
+  let now=1000,permit=true,targetPermit=true,sourceCurrent=true,maintenanceCurrent=true,sourceUnknown=false,crossAllowed=true,continuity=true,deniedRun:string|undefined,known:KnownStoreIdentity|undefined;
   function domain<T>(id:string,codec:DurableValueCodec<T>):MemoryDomain<{plan:T}> {
     return {id,pin:'v1',fields:{plan:{codec,scopes:['app','user','session'],maxEntries:8,retentionMs:1000,
       confirm:c=>{
         const source=c.provenance[0];
         if (!source||source.sourceId!==id+'-source'||id==='catalog'&&source.revision==='v1'&&!sourceCurrent) return {kind:'rejected',code:'SCOPE_DENIED'};
+        if (sourceUnknown&&id==='maintenance') return {kind:'unknown',code:'PROVIDER_UNKNOWN'};
         if (id==='maintenance'&&!maintenanceCurrent) return {kind:'rejected',code:'SCOPE_DENIED'};
         if (c.sources.some(r=>r.domainId!==id)&&(!crossAllowed||id!=='catalog'||c.sources.length!==2||
             c.sources[0]?.domainId!=='catalog'||c.sources[1]?.domainId!=='maintenance'||c.sources[1]?.fieldKey!=='plan'||
@@ -244,10 +245,10 @@ test('T02d candidate: public shared memory management supplies typed inputs to t
       scopes:['app','session','user'],maxEntries:8,retentionMs:1000}]}});
   const manifestDigest=hash('dh-rebind-manifest-v1',[descriptor(catalog),descriptor(maintenance)]);
   const policy:TrustedHostPolicy={
-    authorize:r=>!permit||r.scope.id===session.id&&!targetPermit?{kind:'rejected',code:'SCOPE_DENIED'}:{kind:'accepted',value:undefined},
+    authorize:r=>!permit||r.scope.id===session.id&&!targetPermit||r.action==='memory-read'&&r.scope.kind==='workflow'&&r.runId===deniedRun?{kind:'rejected',code:'SCOPE_DENIED'}:{kind:'accepted',value:undefined},
     currentOwner:()=>({id:'public-memory',hostId:'local',processId:process.pid,incarnationNonce:'fixture'}),
     trustedNow:()=>({kind:'accepted',value:{wallMs:now,sourceId:'clock'}}),
-    confirmContinuity:i=>known!==undefined&&Object.keys(known).every(k=>i[k as keyof KnownStoreIdentity]===known?.[k as keyof KnownStoreIdentity])?{kind:'accepted',value:undefined}:{kind:'rejected',code:'RESTORE_UNPROVEN'},
+    confirmContinuity:i=>continuity&&known!==undefined&&Object.keys(known).every(k=>i[k as keyof KnownStoreIdentity]===known?.[k as keyof KnownStoreIdentity])?{kind:'accepted',value:undefined}:{kind:'rejected',code:'RESTORE_UNPROVEN'},
     confirmExclusiveMaintenance:()=>({kind:'accepted',value:undefined}),confirmFormerStopped:()=>({kind:'rejected',code:'OWNER_UNPROVEN'}),
     verifyCurrentness:async()=>({kind:'rejected',code:'RESTORE_UNPROVEN'}),
   };
@@ -260,6 +261,21 @@ test('T02d candidate: public shared memory management supplies typed inputs to t
     const p=take(store.inspectLimits());
     known={storeId:options.storeId,namespace:options.namespace,path,generation:0,manifestDigest,policyRevision:p.revision,policyDigest:p.digest};
     const a=take(store.memory(catalog)),b=take(store.memory(maintenance));
+    // 实际接纳的请求/消费 Run；普通原生业务成员消费原引用，不将 CREATED 宣告为完成。
+    const catalogOnly=DurableRebindManifest.declare(r=>r.memory(catalog));
+    const maintenanceOnly=DurableRebindManifest.declare(r=>r.memory(maintenance));
+    const request=fixture('request',catalogOnly,hash('dh-rebind-manifest-v1',[descriptor(catalog)]),positiveBigInt,positiveBigInt,v=>v,()=>{});
+    const reserveDef=fixture('reserve',catalogOnly,hash('dh-rebind-manifest-v1',[descriptor(catalog)]),positiveBigInt,positiveBigInt,v=>v,()=>{});
+    const plan=fixture('repair-plan',maintenanceOnly,hash('dh-rebind-manifest-v1',[descriptor(maintenance)]),date,date,v=>v,()=>{});
+    const scheduleDef=fixture('schedule',maintenanceOnly,hash('dh-rebind-manifest-v1',[descriptor(maintenance)]),date,date,v=>v,()=>{});
+    const both=fixture('combined',manifest,manifestDigest,positiveBigInt,positiveBigInt,v=>v,()=>{});
+    const requestRun=take(await take(store.bind(request)).start('request',12n));
+    const reserveRun=take(await take(store.bind(reserveDef)).start('reserve',12n));
+    const planRun=take(await take(store.bind(plan)).start('repair',new Date('2027-01-01T00:00:00Z')));
+    const scheduleRun=take(await take(store.bind(scheduleDef)).start('schedule',new Date('2027-01-01T00:00:00Z')));
+    const bothRun=take(await take(store.bind(both)).start('combined',12n));
+    const target=(id:string):MemoryScope=>({kind:'workflow',id});
+
     assert.ok(a instanceof WorkflowMemoryElement);assert.ok(b instanceof WorkflowMemoryElement);
     assert.throws(()=>Reflect.construct(WorkflowMemoryElement,[Symbol('fake'),store,catalog]),/DH_DURABLE_MEMORY_UNADMITTED/);
     assert.equal(store.memory({...catalog}).kind,'rejected');
@@ -282,16 +298,38 @@ test('T02d candidate: public shared memory management supplies typed inputs to t
     assert.deepEqual(take(a.handoff(demand,session)),demand);
     assert.deepEqual(take(b.handoff(dateRef,session)),dateRef);
     targetPermit=false;assert.equal(a.handoff(demand,session).kind,'rejected');targetPermit=true;
+    assert.deepEqual(take(a.handoff(demand,target(requestRun.id))),demand);
+    assert.deepEqual(take(b.handoff(dateRef,target(planRun.id))),dateRef);
     const reserve=()=>new StandardWorkflowSession({maxCalls:1,maxSteps:3,maxDepth:0}).run(()=>{
-      const r=a.read('plan',demand);
+      const h=a.handoff(demand,target(reserveRun.id));
+      const r=h.kind==='accepted'?a.read('plan',h.value):h;
       return r.kind==='accepted'?{status:'COMPLETE' as const,value:r.value.value*7n}:{status:'REJECT' as const,reason:{code:'MEMORY_DENIED',message:'source unavailable'}};
     });
     const schedule=()=>new StandardWorkflowSession({maxCalls:1,maxSteps:3,maxDepth:0}).run(()=>{
-      const r=b.read('plan',dateRef);
+      const h=b.handoff(dateRef,target(scheduleRun.id));
+      const r=h.kind==='accepted'?b.read('plan',h.value):h;
       return r.kind==='accepted'?{status:'COMPLETE' as const,value:new Date(r.value.value.getTime()+7*86400000)}:{status:'REJECT' as const,reason:{code:'MEMORY_DENIED',message:'source unavailable'}};
     });
     assert.deepEqual(await reserve(),{status:'COMPLETE',value:84n});
     assert.deepEqual(await schedule(),{status:'COMPLETE',value:new Date('2027-01-08T00:00:00.000Z')});
+    deniedRun=reserveRun.id;
+    assert.equal((await reserve()).status,'REJECT');assert.equal((await schedule()).status,'COMPLETE');
+    deniedRun=undefined;
+    sourceUnknown=true;
+    assert.deepEqual(b.read('plan',dateRef),{kind:'unknown',code:'PROVIDER_UNKNOWN'});
+    assert.deepEqual(b.query('plan',{scope,limit:2,maxExamined:2}),{kind:'unknown',code:'PROVIDER_UNKNOWN'});
+    assert.deepEqual(b.handoff(dateRef,target(scheduleRun.id)),{kind:'unknown',code:'PROVIDER_UNKNOWN'});
+    assert.equal((await schedule()).status,'REJECT');
+    assert.equal((await reserve()).status,'COMPLETE');
+    sourceUnknown=false;
+    // 用户记忆的跨 session / 新任务交接不复制值；伪造 scope 与 LLM 推断不能晋升。
+    assert.equal(a.capture('plan',session,{...candidate('catalog',12n),origin:'inferred'}).kind,'rejected');
+    assert.equal(a.read('plan',{...demand,scope:session}).kind,'rejected');
+    const preference=take(a.capture('plan',session,{value:4n,origin:'user',sources:[],provenance:[{sourceId:'catalog-source',revision:'preference',scope:session}],validUntil:1500}));
+    assert.deepEqual(take(a.handoff(preference,target(reserveRun.id))),preference);
+    assert.equal(take(a.read('plan',preference)).value,4n);
+    assert.equal(take(a.metadata(preference)).retentionUntil,2000);
+    assert.equal(take(a.metadata(preference)).validUntil,1500);
     sourceCurrent=false;
     assert.equal((await reserve()).status,'REJECT');
     assert.equal(a.read('plan',derived).kind,'rejected');
@@ -311,6 +349,12 @@ test('T02d candidate: public shared memory management supplies typed inputs to t
     assert.deepEqual(take(a.read('plan',cross)).sources,[revised,dateRef]);
     assert.equal(take(a.read('plan',cross)).value,45n);
     assert.equal(b.read('plan',cross).kind,'rejected');
+    assert.equal(a.handoff(cross,target(reserveRun.id)).kind,'rejected');
+    assert.deepEqual(take(a.handoff(cross,target(bothRun.id))),cross);
+    sourceUnknown=true;
+    assert.deepEqual(a.read('plan',cross),{kind:'unknown',code:'PROVIDER_UNKNOWN'});
+    assert.deepEqual(a.handoff(cross,target(bothRun.id)),{kind:'unknown',code:'PROVIDER_UNKNOWN'});
+    sourceUnknown=false;
     maintenanceCurrent=false;assert.equal(a.read('plan',cross).kind,'rejected');
     assert.equal(take(a.read('plan',revised)).value,15n);
     maintenanceCurrent=true;crossAllowed=false;assert.equal(a.read('plan',cross).kind,'rejected');crossAllowed=true;
@@ -334,11 +378,20 @@ test('T02d candidate: public shared memory management supplies typed inputs to t
     permit=false;assert.equal(store.memory(catalog).kind,'rejected');assert.equal(a.read('plan',revised).kind,'rejected');permit=true;
     take(store.close());
     assert.equal(a.read('plan',revised).kind,'rejected');assert.equal(store.memory(catalog).kind,'rejected');
+    continuity=false;
+    assert.deepEqual(ClientWorkflowStoreElement.open(options,'open-known'),{kind:'rejected',code:'RESTORE_UNPROVEN'});
+    continuity=true;
     store=take(ClientWorkflowStoreElement.open(options,'open-known'));
     const reopened=take(store.memory(catalog));
     assert.equal(take(reopened.read('plan',revised)).value,15n);
     assert.equal(reopened.read('plan',demand).kind,'rejected');
+    now=1500;
+    assert.equal(reopened.read('plan',preference).kind,'rejected');
+    assert.equal(take(reopened.read('plan',revised)).value,15n);
     now=2000;
     assert.equal(reopened.read('plan',revised).kind,'rejected');
+    const reopenedMaintenance=take(store.memory(maintenance));
+    assert.equal(take(reopenedMaintenance.metadata(tomb)).status,'revoked');
+    assert.equal(reopenedMaintenance.read('plan',tomb).kind,'rejected');
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
 });
