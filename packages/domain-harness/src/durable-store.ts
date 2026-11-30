@@ -1,6 +1,10 @@
 import { constants } from 'node:buffer';
 import { randomUUID } from 'node:crypto';
-import { allocateNativeRootId } from './workflow-managed-runtime.js';
+import { allocateNativeRootId, ManagedRuntime, snapshotControl } from './workflow-managed-runtime.js';
+import { WorkflowResourceLedger } from './workflow-resource-control.js';
+import { createAdmissionBoundSession } from './native-workflow-composition.js';
+import type { StandardWorkflowSession } from './native-workflow-composition.js';
+import type { ResourceCharge } from './workflow-resource-control.js';
 import { closeSync, lstatSync, openSync, realpathSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { types } from 'node:util';
@@ -2176,6 +2180,40 @@ export class DurableClientStore {
   }
 
   readonly #rootAdmissionClocks=new WeakMap<object,{runId:string;epoch:number;revision:number;started:number}>();
+
+  /**
+   * 仅首个根作用域的原生票据接线。后续调用、子作用域和恢复运行尚未准入；
+   * 当前持久事务是唯一签发权限，内存账本只能进一步拒绝。
+   */
+  bindInitialNativeSession<I,M extends object,S,O,C extends string>(
+    bound:BoundDefinition<I,M,S,O,C>,runId:string,expected:RunView,
+  ):DurableReply<StandardWorkflowSession> {
+    if(this.#closed||this.#creating||this.#bindings.get(bound)!==this.#effective||!bound.current()) return rejected('STORE_UNADMITTED');
+    if(expected.id!==runId||expected.epoch!==1||expected.phase!=='RUNNING') return rejected('CONTROL_STOPPED');
+    try {
+      const native=prepareNativeRoot(bound,bound.limits);
+      if(native.kind!=='accepted') return native;
+      const control=snapshotControl(bound.definition.control());
+      const n=native.value,charge=n.rootCharge as ResourceCharge;
+      const keys=['calls','steps','work','events','activeScopes','modelCalls','modelRetries','outputTokens','terminalReads'] as const;
+      const ledger=new WorkflowResourceLedger(Number(n.maxCalls),Number(n.maxSteps),control.limits);
+      const l=control.limits;
+      if(l.maxWork!==n.maxWork||l.maxEvents!==n.maxEvents||l.maxActiveScopes!==n.maxActiveScopes||
+        l.maxActiveMs!==n.maxActiveMs||l.maxWallMs!==n.maxWallMs||l.maxSettlementMs!==n.maxSettlementMs||
+        l.maxNoProgress!==n.maxNoProgress||control.knowledge.maxItems!==n.knowledgeMaxItems||
+        JSON.stringify(l.model)!==JSON.stringify(n.model)) return rejected('PIN_MISMATCH');
+      const revision=Object.freeze({...expected});
+      let issued=false;
+      const runtime=new ManagedRuntime(control,ledger,{runId,reserve:(actual,local)=>{
+        if(issued||local!==undefined||keys.some(k=>(actual[k]??0)!==(charge[k]??0))) return undefined;
+        const receipt=this.reserveRootEntry(bound,runId,revision);
+        if(receipt.kind!=='accepted') return undefined;
+        issued=true;
+        return {settle:()=>this.settleRootEntry(bound,runId,receipt.value).kind==='accepted'};
+      }});
+      return accepted(createAdmissionBoundSession(bound.definition.limits,runtime));
+    } catch {return rejected('INVALID_DEFINITION');}
+  }
 
   /** 根入口真实持久预约；内部收据尚不是 native 执行票据。 */
   reserveRootEntry<I,M extends object,S,O,C extends string>(

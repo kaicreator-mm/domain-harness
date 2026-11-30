@@ -6,7 +6,7 @@ export type ResourceFailure =
   | 'WORKFLOW_INVALID_LIMIT' | 'WORKFLOW_CALL_BUDGET' | 'WORKFLOW_STEP_BUDGET'
   | 'WORKFLOW_WORK_BUDGET' | 'WORKFLOW_EVENT_BUDGET' | 'WORKFLOW_ACTIVE_SCOPE_LIMIT'
   | 'WORKFLOW_MODEL_CALL_BUDGET' | 'WORKFLOW_MODEL_RETRY_BUDGET'
-  | 'WORKFLOW_MODEL_TOKEN_BUDGET' | 'WORKFLOW_LOCAL_WORK_BUDGET';
+  | 'WORKFLOW_MODEL_TOKEN_BUDGET' | 'WORKFLOW_LOCAL_WORK_BUDGET' | 'WORKFLOW_DURABLE_ADMISSION';
 
 export interface ResourceLimits {
   readonly maxWork: number;
@@ -55,6 +55,7 @@ export class ResourceTicket {
     terminalReads: number,
     activeScopes: number,
     private readonly releaseActive: (count: number) => void,
+    private readonly settle?: () => boolean,
   ) {
     this.#events = events;
     this.#terminalReads = terminalReads;
@@ -75,7 +76,7 @@ export class ResourceTicket {
 
   /** 将已原子接纳的子作用域记录和活动占位移交给唯一子所有者，不重复扣账。 */
   public splitChild(owner: object, childOwner: object): ResourceTicket | undefined {
-    if (owner !== this.owner || this.#closed || this.#events < 3 || this.#activeScopes < 2) return undefined;
+    if (this.settle || owner !== this.owner || this.#closed || this.#events < 3 || this.#activeScopes < 2) return undefined;
     this.#events -= 3;
     this.#activeScopes--;
     return new ResourceTicket(childOwner, 3, 0, 1, this.releaseActive);
@@ -87,6 +88,8 @@ export class ResourceTicket {
     this.#closed = true;
     this.#events = 0;
     this.#terminalReads = 0;
+    // 持久结算失败时票据不再可用，但不能虚报活动占位已释放。
+    try {if (this.settle && !this.settle()) return false;} catch {return false;}
     this.releaseActive(this.#activeScopes);
     this.#activeScopes = 0;
     return true;
@@ -113,6 +116,16 @@ export function knowledgeScanWork(maxItems: number): number {
 export function leaseScanWork(maxBindings: number): number {
   if (!valid(maxBindings, 2048)) throw new RangeError('Invalid lease scan bound');
   return 1 + 4 * maxBindings;
+}
+
+/** 内部原生账本接线：持久提交先于内存扣账及票据签发。 */
+export type AdmissionBoundary=(charge:Readonly<ResourceCharge>,local:LocalWorkQuota|undefined)=>{settle:()=>boolean}|undefined;
+const admissionBoundaries=new WeakMap<WorkflowResourceLedger,AdmissionBoundary>();
+const usedLedgers=new WeakSet<WorkflowResourceLedger>();
+const admittingLedgers=new WeakSet<WorkflowResourceLedger>();
+export function installAdmissionBoundary(ledger:WorkflowResourceLedger,boundary:AdmissionBoundary):void {
+  if(usedLedgers.has(ledger)||admissionBoundaries.has(ledger)) throw Error('WORKFLOW_DURABLE_ADMISSION');
+  admissionBoundaries.set(ledger,boundary);
 }
 
 /**
@@ -192,6 +205,8 @@ export class WorkflowResourceLedger {
   }
 
   public reserve(owner: object, charge: ResourceCharge, local?: LocalWorkQuota): Admission {
+    usedLedgers.add(this);
+    if(admittingLedgers.has(this)) return denied('WORKFLOW_DURABLE_ADMISSION');
     // 每个字段只读一次；先完整验证，再同步扣除，失败不产生票据。
     const { calls, steps, work = 0, events = 0, activeScopes = 0,
       modelCalls = 0, modelRetries = 0,
@@ -225,6 +240,17 @@ export class WorkflowResourceLedger {
     }
     if (balances.some(balance => work > balance.remaining)) return denied('WORKFLOW_LOCAL_WORK_BUDGET');
 
+    const boundary=admissionBoundaries.get(this);
+    let durable:{settle:()=>boolean}|undefined;
+    if(boundary){
+      admittingLedgers.add(this);
+      try {
+        durable=boundary(Object.freeze({calls,steps,work,events,activeScopes,modelCalls,modelRetries,outputTokens,terminalReads}),local);
+      } catch {return denied('WORKFLOW_DURABLE_ADMISSION');}
+      finally {admittingLedgers.delete(this);}
+      if(!durable) return denied('WORKFLOW_DURABLE_ADMISSION');
+    }
+
     this.#calls -= calls;
     this.#steps -= steps;
     this.#work -= work;
@@ -234,7 +260,7 @@ export class WorkflowResourceLedger {
     this.#modelRetries -= modelRetries;
     for (const balance of balances) balance.remaining -= work;
     const ticket = new ResourceTicket(owner, events, terminalReads, activeScopes,
-      count => { this.#activeScopes += count; });
+      count => { this.#activeScopes += count; },durable?.settle);
     return { ok: true, ticket };
   }
 }

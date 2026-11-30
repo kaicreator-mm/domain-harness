@@ -1283,3 +1283,80 @@ test('T03c: same live receipt settles monotonic elapsed exactly once, no cumulat
     } finally {raw.close();}
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+test('T03c: original native Session root ticket is issued after durable commit and settled by actual scope close',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-native-admission-'));
+  const path=join(dir,'client.sqlite'),manifest=DurableRebindManifest.declare(()=>{});
+  let known:KnownStoreIdentity|undefined,entered=0,leafCalls=0;const now=1000;
+  const options:StoreOptions={path,namespace:'app',storeId:'native-admission',declarations:manifest,policy:policy(()=>known,()=>now)};
+  const catalog=definition('catalog-native-admission',quantity,manifest,v=>v),repair=definition('repair-native-admission',deadline,manifest,v=>v);
+  let store:DurableClientStore|undefined;
+  try {
+    store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+    const raw=new DatabaseSync(path);
+    try {
+      async function exercise<T>(d:DurableWorkflowDefinition<T,Record<never,never>,T,T,'finish'>,input:T,failSettlement:boolean):Promise<void> {
+        const bound=take(store!.bind(d)),created=take(store!.createRun(bound,d.pin.definitionId,input)),id=created.id;
+        const claimed=take(store!.claimRun(bound,id,0));
+        const snapshot=()=>({run:raw.prepare('SELECT * FROM dh_runs WHERE run_id=?').get(id),
+          local:raw.prepare('SELECT * FROM dh_wf_'+bound.key+' WHERE run_id=?').get(id),
+          reservation:raw.prepare('SELECT * FROM dh_reservation WHERE root_id=?').get(id),meta:raw.prepare('SELECT * FROM dh_meta').get()});
+        const before=snapshot(),first=take(store!.bindInitialNativeSession(bound,id,claimed));
+        const initialEntries=entered;
+        raw.exec("CREATE TRIGGER native_reserve_fault BEFORE INSERT ON dh_reservation BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
+        const denied=await first.run(()=>{entered++;return {status:'COMPLETE',value:input};},d.completion);
+        assert.equal(denied.status,'FAILED');assert.equal(entered,initialEntries);assert.deepEqual(snapshot(),before);
+        raw.exec('DROP TRIGGER native_reserve_fault');
+        const stale=take(store!.bindInitialNativeSession(bound,id,claimed));
+        const session=take(store!.bindInitialNativeSession(bound,id,claimed));
+        const result=await session.run(async root=>{
+          entered++;
+          assert.equal(root.runId,id);assert.equal(root.scopeId,id);
+          const observed=snapshot();
+          assert.equal(observed.reservation?.state,'open');
+          assert.equal(observed.run?.revision,claimed.revision+1);
+          const stored=(JSON.parse(String(observed.run?.budget_json)) as {remaining:Record<string,number>}).remaining;
+          const local=root.remaining();
+          assert.equal(local.calls,stored.calls);assert.equal(local.steps,stored.steps);
+          const deniedLeaf=await root.work(1,()=>{leafCalls++;return {status:'COMPLETE',value:input};});
+          assert.equal(deniedLeaf.status,'FAILED');
+          const deniedChild=await root.child(0,()=>{leafCalls++;return {status:'COMPLETE',value:input};});
+          assert.equal(deniedChild.status,'FAILED');assert.equal(leafCalls,0);
+          assert.deepEqual(snapshot(),observed);
+          const staleResult=await stale.run(()=>{entered++;return {status:'COMPLETE',value:input};},d.completion);
+          assert.equal(staleResult.status,'FAILED');assert.equal(entered,initialEntries+1);
+          if(failSettlement) raw.exec("CREATE TRIGGER native_settlement_fault BEFORE UPDATE ON dh_reservation BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
+          return {status:'FAILED',reason:{code:'FIXTURE_STOP',message:'No business execution admitted'}};
+        },d.completion);
+        assert.equal(entered,initialEntries+1);assert.equal(result.status,'FAILED');
+        const final=snapshot();
+        assert.equal(final.run?.outcome_json,null);
+        assert.equal(final.run?.phase,'RUNNING');
+        assert.equal(final.reservation?.state,failSettlement?'open':'settled');
+        if(failSettlement){
+          if(result.status==='FAILED') assert.equal(result.reason.code,'WORKFLOW_DURABLE_ADMISSION');
+          assert.equal(session.dispositions().some(x=>x.kind==='scope'&&x.phase==='closed'),false);
+          raw.exec('DROP TRIGGER native_settlement_fault');
+        } else {
+          if(result.status==='FAILED') assert.equal(result.reason.code,'FIXTURE_STOP');
+          assert.equal(session.dispositions().some(x=>x.kind==='scope'&&x.phase==='closed'&&x.runId===id&&x.scopeId===id),true);
+          assert.equal(final.run?.revision,claimed.revision+2);
+        }
+        assert.equal((await session.run(()=>{entered++;return {status:'COMPLETE',value:input};},d.completion)).status,'FAILED');
+        assert.equal(entered,initialEntries+1);assert.equal(leafCalls,0);
+        assert.deepEqual(snapshot(),final);
+      }
+      await exercise(catalog,12n,false);
+      await exercise(repair,new Date('2027-01-01T00:00:00Z'),true);
+      const b=take(store.bind(catalog)),run=take(store.createRun(b,'unpublished-candidate',12n));
+      const candidate=take(store.bindInitialNativeSession(b,run.id,take(store.claimRun(b,run.id,0))));
+      let completionCalls=0;
+      const result=await candidate.run(()=>({status:'COMPLETE',value:84n}),{...catalog.completion,
+        validate:()=>{completionCalls++;return {status:'COMPLETE',value:undefined};}});
+      assert.equal(result.status,'FAILED');assert.equal(completionCalls,0);
+      const row=raw.prepare('SELECT phase,outcome_json,result_revision FROM dh_runs WHERE run_id=?').get(run.id);
+      assert.equal(row?.phase,'RUNNING');assert.equal(row?.outcome_json,null);assert.equal(row?.result_revision,null);
+      assert.equal(raw.prepare('SELECT state FROM dh_reservation WHERE root_id=?').get(run.id)?.state,'settled');
+    } finally {raw.close();}
+  } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
+});

@@ -59,8 +59,8 @@ export function routeWorkflowOutcome<T, R>(
 class RootBudget {
   public readonly ledger: WorkflowResourceLedger;
 
-  constructor(limits: WorkflowLimits, control?: WorkflowControlOptions) {
-    this.ledger = new WorkflowResourceLedger(limits.maxCalls, limits.maxSteps, control?.limits);
+  constructor(limits: WorkflowLimits, control?: WorkflowControlOptions, ledger?:WorkflowResourceLedger) {
+    this.ledger = ledger??new WorkflowResourceLedger(limits.maxCalls, limits.maxSteps, control?.limits);
   }
 
   public get calls(): number { return this.ledger.remaining().calls; }
@@ -711,13 +711,21 @@ export class NativeWorkflowContext {
   }
 }
 
+let issueAdmissionBoundSession:(limits:WorkflowLimits,runtime:ManagedRuntime)=>StandardWorkflowSession;
+
+/** 内部持久准入使用原有 Session 和实际作用域关闭；不增加 SDK 根入口。 */
+export function createAdmissionBoundSession(limits:WorkflowLimits,runtime:ManagedRuntime):StandardWorkflowSession {
+  return issueAdmissionBoundSession(limits,runtime);
+}
+
 /** 每个业务根 Workflow 显式创建独立会话，内部不包含 KDP/Package Loader。
  * @dhKind execution-support
  * @dhCapability workflow
  */
 export class StandardWorkflowSession {
-  private readonly budget: RootBudget;
+  private budget: RootBudget;
   private started = false;
+  private admissionOnly = false;
 
   private readonly limits: WorkflowLimits;
   private readonly control: WorkflowControlOptions | undefined;
@@ -733,6 +741,16 @@ export class StandardWorkflowSession {
     };
     this.control = control === undefined ? undefined : snapshotControl(control);
     this.budget = new RootBudget(this.limits, this.control);
+  }
+
+  static {
+    issueAdmissionBoundSession=(limits,runtime)=>{
+      const session=new StandardWorkflowSession(limits,runtime.control);
+      session.budget=new RootBudget(session.limits,session.control,runtime.ledger);
+      session.managed=runtime;
+      session.admissionOnly=true;
+      return session;
+    };
   }
 
   public dispositions(): readonly WorkflowObservation[] { return this.managed?.dispositions() ?? Object.freeze([]); }
@@ -767,7 +785,7 @@ export class StandardWorkflowSession {
 
   private async runManaged<T>(action: WorkflowHandler<T>, completion?: WorkflowCompletionPolicy<T>): Promise<Result<T>> {
     let managed: ManagedRuntime;
-    try { managed = new ManagedRuntime(this.control!, this.budget.ledger); }
+    try { managed = this.managed??new ManagedRuntime(this.control!, this.budget.ledger); }
     catch { return managedFailure('WORKFLOW_INVALID_LIMIT'); }
     this.managed = managed;
     try {
@@ -793,6 +811,8 @@ export class StandardWorkflowSession {
       result = snapshotOutcome(result);
       const unjoined = await lifetime.close();
       result = afterJoin(result, unjoined);
+      // 持久准入接线尚未接纳结果发布；根回调的成功候选不能获得完成权限。
+      if(this.admissionOnly&&result.status==='COMPLETE') result=managedFailure('WORKFLOW_DURABLE_ADMISSION');
       if (requirements === undefined) return managed.close(scope, result);
       try {
         const final = await managed.complete(scope, result, policy, requirements, this.limits.maxDepth);
