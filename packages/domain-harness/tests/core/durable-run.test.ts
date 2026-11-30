@@ -218,6 +218,48 @@ test('T01c: live former owner denied; actual child exit permits only RECOVERING 
     store?.close();rmSync(dir,{recursive:true,force:true});
   }
 });
+test('T03a: actual process termination preserves a typed noninitial root boundary, not initial state or business success',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-root-checkpoint-kill-'));
+  const path=join(dir,'client.sqlite'),manifest=DurableRebindManifest.declare(()=>{});
+  const catalog=definition('owner-catalog',quantity,manifest,v=>v);
+  let known:KnownStoreIdentity|undefined,former:OwnerIncarnation|undefined,stopped=false;
+  const host:TrustedHostPolicy={...policy(()=>known,()=>Date.now()),confirmFormerStopped:o=>stopped&&!!former&&JSON.stringify(o)===JSON.stringify(former)?
+    {kind:'accepted',value:undefined}:{kind:'rejected',code:'OWNER_UNPROVEN'}};
+  const options:StoreOptions={path,namespace:'app',storeId:'owner',declarations:manifest,policy:host,limits:{busyTimeoutMs:1000}};
+  let store:DurableClientStore|undefined,child:ReturnType<typeof fork>|undefined;
+  try {
+    store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+    let b=take(store.bind(catalog));
+    const created=take(store.createRun(b,'order',12n));
+    const worker=fileURLToPath(new URL('../fixtures/durable-run-owner-worker.mjs',import.meta.url));
+    child=fork(worker,[path,created.id,JSON.stringify(known),randomUUID(),'checkpoint'],{execArgv:[],stdio:['ignore','ignore','inherit','ipc']});
+    const actual=child;
+    const exited=once(actual,'exit').then(([code,signal])=>{stopped=signal==='SIGKILL'||code===0;});
+    const ready=await Promise.race([once(actual,'message').then(([message])=>message as {owner:OwnerIncarnation;claimed:RunView}),
+      exited.then(()=>{throw Error('child exited before checkpoint');})]);
+    former=ready.owner;assert.equal(ready.claimed.revision,2);assert.equal(ready.claimed.epoch,1);
+    assert.deepEqual(store.rootCheckpoint(b,created.id,ready.claimed),{kind:'rejected',code:'STALE_EPOCH'});
+    assert.deepEqual(store.claimRun(b,created.id,2),{kind:'unknown',code:'OWNER_UNPROVEN'});
+    assert.equal(actual.kill('SIGKILL'),true);await exited;assert.equal(stopped,true);
+    take(store.close());store=take(DurableClientStore.open(options,'open-known'));b=take(store.bind(catalog));
+    const recovered=take(store.claimRun(b,created.id,2));
+    assert.equal(recovered.phase,'RECOVERING');assert.equal(recovered.epoch,2);assert.equal(recovered.revision,3);
+    const read=take(store.rootCheckpoint(b,created.id,recovered));
+    assert.equal(read.checkpoint.state,84n);assert.equal(read.checkpoint.next,'finish');assert.equal(read.checkpoint.occurrenceRevision,1);
+    assert.deepEqual(store.rootCheckpoint(b,created.id,ready.claimed,{next:'finish',state:100n}),{kind:'rejected',code:'STALE_EPOCH'});
+    const raw=new DatabaseSync(path,{readOnly:true});
+    try {
+      const row=raw.prepare('SELECT outcome_json,result_revision,delivery,budget_json FROM dh_runs WHERE run_id=?').get(created.id);
+      assert.equal(row?.outcome_json,null);assert.equal(row?.result_revision,null);assert.equal(row?.delivery,'pending');
+      assert.equal((JSON.parse(String(row?.budget_json)) as {remaining:{calls:number}}).remaining.calls,10);
+      assert.equal(raw.prepare('SELECT count(*) n FROM dh_runs').get()?.n,1);
+    } finally {raw.close();}
+  } finally {
+    if(child&&child.exitCode===null&&child.signalCode===null){const ended=once(child,'exit');child.kill('SIGKILL');await ended;}
+    store?.close();rmSync(dir,{recursive:true,force:true});
+  }
+});
+
 test('T01c: real SQLite local insert fault rolls back already inserted root and accounting',()=>{
   const dir=mkdtempSync(join(tmpdir(),'dh-run-atomic-'));
   const path=join(dir,'client.sqlite');
@@ -575,6 +617,65 @@ test('T03a initial boundary: typed current definition, exact root and continuati
       assert.equal(take(store.claimRun(a,first.id,0)).phase,'RUNNING');
       assert.equal(take(store.claimRun(b,repair.id,0)).phase,'RUNNING');
       assert.equal(take(store.inspect(other.id)).phase,'CREATED');
+    } finally {raw.close();}
+  } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+
+test('T03a root data-only publication: actual two typed domains, exact CAS, current authority, rollback and codec rebind',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-root-publication-'));
+  const path=join(dir,'client.sqlite'),manifest=DurableRebindManifest.declare(()=>{});
+  let known:KnownStoreIdentity|undefined,now=1000,permit=true;
+  const catalog=definition('root-data-catalog',quantity,manifest,v=>v*2n);
+  const repair=definition('root-data-repair',deadline,manifest,v=>new Date(v.getTime()+1000));
+  const host:TrustedHostPolicy={...policy(()=>known,()=>now),authorize:r=>r.action==='advance'&&!permit?
+    {kind:'rejected',code:'SCOPE_DENIED'}:{kind:'accepted',value:undefined}};
+  const options:StoreOptions={path,namespace:'app',storeId:'data-checkpoint',declarations:manifest,policy:host};
+  let store:DurableClientStore|undefined;
+  try {
+    store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+    let a=take(store.bind(catalog)),b=take(store.bind(repair));
+    const one=take(store.createRun(a,'order',12n)),two=take(store.createRun(b,'repair',new Date('2027-01-01T00:00:00Z')));
+    assert.equal(store.rootCheckpoint(a,one.id,one,{next:'finish',state:84n}).kind,'rejected');
+    const owned=take(store.claimRun(a,one.id,0)),ownedRepair=take(store.claimRun(b,two.id,0));
+    assert.equal(take(store.rootCheckpoint(a,one.id,owned)).checkpoint.state,24n);
+    const raw=new DatabaseSync(path);
+    try {
+      const table='dh_wf_'+a.key, snapshot=()=>({runs:raw.prepare('SELECT * FROM dh_runs ORDER BY run_id').all(),
+        local:raw.prepare('SELECT * FROM '+table).all(),repair:raw.prepare('SELECT * FROM dh_wf_'+b.key).all(),
+        occurrences:raw.prepare('SELECT * FROM dh_occurrences ORDER BY root_id,occurrence_id').all(),meta:raw.prepare('SELECT * FROM dh_meta').get()});
+      const before=snapshot();
+      assert.deepEqual(store.rootCheckpoint(a,one.id,{...owned,epoch:0},{next:'finish',state:84n}),{kind:'rejected',code:'STALE_EPOCH'});
+      assert.deepEqual(store.rootCheckpoint(a,one.id,{...owned,controlRevision:1},{next:'finish',state:84n}),{kind:'rejected',code:'REVISION_CONFLICT'});
+      assert.equal(store.rootCheckpoint(b,one.id,owned).kind,'rejected');
+      assert.equal(store.rootCheckpoint(a,one.id,owned,{next:'absent' as 'finish',state:84n}).kind,'rejected');
+      assert.equal(store.rootCheckpoint(a,one.id,owned,{next:'finish',state:-1n}).kind,'rejected');
+      permit=false;assert.equal(store.rootCheckpoint(a,one.id,owned,{next:'finish',state:84n}).kind,'rejected');permit=true;
+      assert.deepEqual(snapshot(),before);
+      raw.exec("CREATE TRIGGER checkpoint_occurrence_fault BEFORE UPDATE ON dh_occurrences BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
+      assert.equal(store.rootCheckpoint(a,one.id,owned,{next:'finish',state:84n}).kind,'rejected');assert.deepEqual(snapshot(),before);
+      raw.exec('DROP TRIGGER checkpoint_occurrence_fault');
+      now=2000;
+      const saved=take(store.rootCheckpoint(a,one.id,owned,{next:'finish',state:84n}));
+      assert.equal(saved.run.revision,2);assert.equal(saved.run.epoch,1);assert.equal(saved.checkpoint.occurrenceRevision,1);
+      assert.equal(saved.checkpoint.state,84n);assert.equal(saved.run.phase,'RUNNING');
+      const date=new Date('2027-01-08T00:00:00Z');
+      const scheduled=take(store.rootCheckpoint(b,two.id,ownedRepair,{next:'finish',state:date}));
+      assert.deepEqual(scheduled.checkpoint.state,date);
+      date.setUTCDate(9);
+      assert.equal(take(store.rootCheckpoint(b,two.id,scheduled.run)).checkpoint.state.toISOString(),'2027-01-08T00:00:00.000Z');
+      const updated=snapshot();
+      assert.equal(store.rootCheckpoint(a,one.id,owned,{next:'finish',state:99n}).kind,'rejected');assert.deepEqual(snapshot(),updated);
+      assert.equal(updated.runs.every(r=>r.outcome_json===null&&r.result_revision===null&&r.delivery==='pending'),true);
+      assert.equal(updated.runs.every((r,i)=>r.budget_json===before.runs[i]?.budget_json),true);
+      const row=raw.prepare('SELECT checkpoint FROM '+table+' WHERE run_id=?').get(one.id)!;
+      raw.prepare('UPDATE '+table+' SET checkpoint=? WHERE run_id=?').run(before.local[0]?.checkpoint,one.id);
+      assert.equal(store.rootCheckpoint(a,one.id,saved.run).kind,'rejected');
+      raw.prepare('UPDATE '+table+' SET checkpoint=? WHERE run_id=?').run(row.checkpoint,one.id);
+      assert.deepEqual(snapshot(),updated);
+      take(store.close());store=take(DurableClientStore.open(options,'open-known'));a=take(store.bind(catalog));b=take(store.bind(repair));
+      assert.equal(take(store.rootCheckpoint(a,one.id,saved.run)).checkpoint.state,84n);
+      assert.equal(take(store.rootCheckpoint(b,two.id,scheduled.run)).checkpoint.state.toISOString(),'2027-01-08T00:00:00.000Z');
     } finally {raw.close();}
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
 });

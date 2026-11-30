@@ -3,7 +3,7 @@ import { setInterval, clearInterval } from 'node:timers';
 import { DurableClientStore } from '../../dist/durable-store.js';
 import { DurableRebindManifest, definitionManifestDigest } from '../../dist/durable-codec.js';
 import { defaultDurableStoreLimits } from '../../dist/durable-contract.js';
-const [path,runId,encodedIdentity,nonce]=process.argv.slice(2);
+const [path,runId,encodedIdentity,nonce,checkpoint]=process.argv.slice(2);
 const known=JSON.parse(encodedIdentity);
 const ok=value=>({kind:'accepted',value});
 const deny=code=>({kind:'rejected',code});
@@ -33,6 +33,7 @@ definition.pin.codecManifestDigest=take(definitionManifestDigest(definition,defa
 const store=take(DurableClientStore.open({path,namespace:'app',storeId:'owner',declarations:manifest,policy},'open-known'));
 const bound=take(store.bind(definition));
 const claimed=take(store.claimRun(bound,runId,0));
-process.send({owner,claimed});
+const boundary=checkpoint==='checkpoint'?take(store.rootCheckpoint(bound,runId,claimed,{next:'finish',state:84n})):undefined;
+process.send({owner,claimed:boundary?.run??claimed});
 const timer=setInterval(()=>{},1000);
 process.on('disconnect',()=>{clearInterval(timer);store.close();});
