@@ -1,6 +1,6 @@
 import { DurableClientStore } from './durable-store.js';
 import { accepted } from './durable-contract.js';
-import type { DurableReply, DurableStoreLimits, DurableWorkflowDefinition, EffectiveStorePolicy, RunPage, RunView, StoreOptions } from './durable-contract.js';
+import type { DurableReply, DurableStoreLimits, DurableWorkflowDefinition, EffectiveStorePolicy, RunPage, RunView, StoreOptions, WorkflowMemoryAccess, MemoryDomain, MemoryCandidate, MemoryScope, MemoryRef, MemoryRecord, MemoryQuery, MemoryPage, MemoryMetadata } from './durable-contract.js';
 import type { BoundDefinition } from './durable-codec.js';
 
 type WorkflowFactory=<I,M extends object,S,O,C extends string>(
@@ -32,6 +32,57 @@ export class DurableWorkflowElement<I,M extends object,S,O,C extends string> {
   }
 }
 
+const memorySeal=Symbol('durable-memory');
+type MemoryFactory=<M extends object>(store:DurableClientStore,domain:MemoryDomain<M>)=>WorkflowMemoryElement<M>;
+let issueMemory:MemoryFactory;
+
+/** 受信领域的类型化记忆管理入口；句柄不授予额外作用域权限。
+ * @dhKind standard-element
+ * @dhCapability workflow
+ */
+export class WorkflowMemoryElement<M extends object> implements WorkflowMemoryAccess<M> {
+  readonly #store:DurableClientStore;
+  readonly #domain:MemoryDomain<M>;
+  private constructor(token:symbol,store:DurableClientStore,domain:MemoryDomain<M>) {
+    if (token!==memorySeal) throw Error('DH_DURABLE_MEMORY_UNADMITTED');
+    this.#store=store;this.#domain=domain;
+  }
+  static {
+    issueMemory=<M extends object>(store:DurableClientStore,domain:MemoryDomain<M>)=>new WorkflowMemoryElement(memorySeal,store,domain);
+  }
+  read<K extends keyof M & string>(key:K,ref:MemoryRef):DurableReply<MemoryRecord<M[K]>> {
+    return this.#store.readSharedMemoryRecord(this.#domain,key,ref);
+  }
+  query<K extends keyof M & string>(key:K,request:MemoryQuery):DurableReply<MemoryPage<M[K]>> {
+    return this.#store.querySharedMemory(this.#domain,key,request);
+  }
+  capture<K extends keyof M & string>(key:K,scope:MemoryScope,candidate:MemoryCandidate<M[K]>):DurableReply<MemoryRef> {
+    return this.#store.captureSharedMemory(this.#domain,key,scope,candidate);
+  }
+  correct<K extends keyof M & string>(key:K,ref:MemoryRef,candidate:MemoryCandidate<M[K]>):DurableReply<MemoryRef> {
+    return this.#store.correctSharedMemory(this.#domain,key,ref,candidate);
+  }
+  metadata(ref:MemoryRef):DurableReply<MemoryMetadata> {
+    const key=this.#store.memoryFieldKey(this.#domain,ref);
+    return key.kind==='accepted'?this.#store.metadataSharedMemory(this.#domain,key.value,ref):key;
+  }
+  queryMetadata(key:keyof M & string,request:MemoryQuery):DurableReply<Readonly<{records:readonly MemoryMetadata[];examined:number;complete:boolean;nextCursor?:string}>> {
+    return this.#store.querySharedMemoryMetadata(this.#domain,key,request);
+  }
+  revoke(ref:MemoryRef):DurableReply<void> {
+    const key=this.#store.memoryFieldKey(this.#domain,ref);
+    return key.kind==='accepted'?this.#store.revokeSharedMemory(this.#domain,key.value,ref):key;
+  }
+  remove(ref:MemoryRef):DurableReply<void> {
+    const key=this.#store.memoryFieldKey(this.#domain,ref);
+    return key.kind==='accepted'?this.#store.removeSharedMemory(this.#domain,key.value,ref):key;
+  }
+  handoff(ref:MemoryRef,target:MemoryScope):DurableReply<MemoryRef> {
+    const key=this.#store.memoryFieldKey(this.#domain,ref);
+    return key.kind==='accepted'?this.#store.handoffSharedMemory(this.#domain,key.value,ref,target):key;
+  }
+}
+
 /** 本地客户端 Memory/Workflow 状态的受信存储入口，不是外部业务数据库。
  * @dhKind standard-element
  * @dhCapability workflow
@@ -57,6 +108,11 @@ export class ClientWorkflowStoreElement {
   ):DurableReply<DurableWorkflowElement<I,M,S,O,C>> {
     const bound=this.#store.bind(definition);
     return bound.kind==='accepted'?accepted(issueWorkflow(this.#store,bound.value)):bound;
+  }
+  /** 只从已注册的真实领域声明签发管理句柄。 */
+  memory<M extends object>(domain:MemoryDomain<M>):DurableReply<WorkflowMemoryElement<M>> {
+    const admitted=this.#store.admitMemoryDomain(domain);
+    return admitted.kind==='accepted'?accepted(issueMemory(this.#store,admitted.value)):admitted;
   }
   inspect(runId:string):DurableReply<RunView> {return this.#store.inspect(runId);}
   list(limit:number,cursor?:string):DurableReply<RunPage> {return this.#store.list(limit,cursor);}

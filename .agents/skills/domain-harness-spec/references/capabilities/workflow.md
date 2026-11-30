@@ -69,3 +69,9 @@ API: ClientWorkflowStoreElement DurableWorkflowElement DurableRebindManifest def
 T01 存储限额的当前实施：逻辑载荷以明确列的 UTF-8 字节数/原始 BLOB 长度计量，不等于 SQLite 文件大小或 JS 堆。创建、定义注册、Run 所有权更新在同一短事务内更新计数；元数据中的固定管理计数器不计入载荷本身。物理预留读取实际页几何和主库/WAL/SHM/回滚日志文件族，固定写入前及提交前均检查，空间不充足拒绝增长。应用授权下调资源配置不会清除旧状态；提高额度需要当前可信独占维护。该保守预留不是 OS 硬配额或精确的 SQLite 写放大上限；备份、恢复暂存、完整容量/故障资格及时间界限验证在后续实施完成。
 
 原生根准入：持久创建和普通 ManagedRuntime 使用同一根预付计划（完成读取、调用、步骤、work、事件、活动占位），不足时在初始化之前拒绝。T01 初始持久账本绑定原生分配的 rootId、精确 native 资源描述和预付计划；取得内部所有权时重验完整初始账本、当前定义与时钟，拒绝替换或增加原额度。T01 不发放持久执行票据、不消耗实际持久余额，也不重建可运行 Session；T03 接入同一原生根的实际账本与恢复后才能执行。
+
+## 共享持久 Memory 管理（0.11.6 实施候选）
+
+API: ClientWorkflowStoreElement WorkflowMemoryElement MemoryDomain MemoryCandidate MemoryRef MemoryRecord MemoryMetadata MemoryQuery MemoryPage
+
+组合阶段注册真实领域声明，再通过 `ClientWorkflowStoreElement#memory` 获取句柄；调用 `WorkflowMemoryElement#capture`、`WorkflowMemoryElement#read`、`WorkflowMemoryElement#query`、`WorkflowMemoryElement#correct`、`WorkflowMemoryElement#metadata`、`WorkflowMemoryElement#queryMetadata`、`WorkflowMemoryElement#revoke`、`WorkflowMemoryElement#remove` 和 `WorkflowMemoryElement#handoff`。共享 task/app/user/session 使用当前授权与真实字段确认；元数据不包含业务值，交接不转移权限。task 的逻辑 owner 与收件方成员资格由受信 Host 当前授权核验，不将 task ID 当作 Run ID。当前支持同作用域内已注册领域/字段的有界多来源派生图；每个源使用自己的 Codec 和确认规则，目标确认规则必须明确接受来源。内部未执行 Run 本地支持同 Run 同字段及明确注册、授权的共享来源依赖；当前绑定的未执行 Run 支持精确混合反向闭包，无法完整验证或超限则保守隔离。任意跨作用域共享派生、持久执行上下文和完整恢复治理尚未接入。不可把候选接口当成正式版本验收。

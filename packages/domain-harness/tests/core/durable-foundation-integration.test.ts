@@ -6,9 +6,9 @@ import { join } from 'node:path';
 import { DatabaseSync } from '@photostructure/sqlite';
 import { createHash } from 'node:crypto';
 import { ClientWorkflowStoreElement, DurableWorkflowElement, DurableRebindManifest,
-  defaultDurableStoreLimits, StandardWorkflowSession, createWorkflowSlot } from '@kaicreator/domain-harness';
+  defaultDurableStoreLimits, StandardWorkflowSession, createWorkflowSlot, WorkflowMemoryElement } from '@kaicreator/domain-harness';
 import type { DurableReply, DurableValueCodec, DurableWorkflowDefinition, KnownStoreIdentity, StoreOptions,
-  TrustedHostPolicy } from '@kaicreator/domain-harness';
+  TrustedHostPolicy, MemoryDomain, MemoryScope, MemoryCandidate } from '@kaicreator/domain-harness';
 // 独立编写的生成期数据合同：不 import SDK 私有文件，不签发运行期权限。
 function canonical(value:unknown):string {
   if (value===null||typeof value==='string'||typeof value==='boolean'||typeof value==='number') return JSON.stringify(value);
@@ -217,4 +217,235 @@ test('T01 member pairs: distinct catalog and maintenance stores exercise public 
       take(store.close());
     }
   } finally {for(const store of active)store.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('T02d candidate: public shared memory management supplies typed inputs to two actual native business workflows',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-public-memory-'));
+  const path=join(realpathSync(dir),'client.sqlite');
+  const scope:MemoryScope={kind:'user',id:'buyer'},session:MemoryScope={kind:'session',id:'next-task'};
+  let now=1000,permit=true,targetPermit=true,sourceCurrent=true,maintenanceCurrent=true,sourceUnknown=false,crossAllowed=true,continuity=true,deniedRun:string|undefined,known:KnownStoreIdentity|undefined;
+  const task:MemoryScope={kind:'task',id:'order-task'},targetTask:MemoryScope={kind:'task',id:'next-task'},foreignTask:MemoryScope={kind:'task',id:'foreign-task'};
+  let taskMember=true,targetTaskMember=true,withdrawOnConfirm=false;
+  function domain<T>(id:string,codec:DurableValueCodec<T>):MemoryDomain<{plan:T}> {
+    return {id,pin:'v1',fields:{plan:{codec,scopes:['app','user','session','task'],maxEntries:8,retentionMs:1000,
+      confirm:c=>{
+        if(withdrawOnConfirm&&c.provenance[0]?.scope.kind==='task') targetTaskMember=false;
+        const source=c.provenance[0];
+        if (!source||source.sourceId!==id+'-source'||id==='catalog'&&source.revision==='v1'&&!sourceCurrent) return {kind:'rejected',code:'SCOPE_DENIED'};
+        if (sourceUnknown&&id==='maintenance') return {kind:'unknown',code:'PROVIDER_UNKNOWN'};
+        if (id==='maintenance'&&!maintenanceCurrent) return {kind:'rejected',code:'SCOPE_DENIED'};
+        if (c.sources.some(r=>r.domainId!==id)&&(!crossAllowed||id!=='catalog'||c.sources.length!==2||
+            c.sources[0]?.domainId!=='catalog'||c.sources[1]?.domainId!=='maintenance'||c.sources[1]?.fieldKey!=='plan'||
+            c.sources[1]?.codecId!==date.id)) return {kind:'rejected',code:'SCOPE_DENIED'};
+        if (c.origin!=='user'&&c.origin!=='derived') return {kind:'rejected',code:'SCOPE_DENIED'};
+        return {kind:'accepted',value:{value:c.value,confirmation:{status:c.origin==='user'?'confirmed':'derived',source}}};
+      }}}};
+  }
+  const catalog=domain('catalog',positiveBigInt),maintenance=domain('maintenance',date);
+  const manifest=DurableRebindManifest.declare(r=>{r.memory(catalog);r.memory(maintenance);});
+  const descriptor=<T>(d:MemoryDomain<{plan:T}>)=>({kind:'memory',key:d.id,descriptor:{id:d.id,pin:d.pin,
+    fields:[{key:'plan',codec:{id:d.fields.plan.codec.id,version:d.fields.plan.codec.version},
+      scopes:['app','session','task','user'],maxEntries:8,retentionMs:1000}]}});
+  const manifestDigest=hash('dh-rebind-manifest-v1',[descriptor(catalog),descriptor(maintenance)]);
+  const policy:TrustedHostPolicy={
+    authorize:r=>!permit||r.scope.kind==='session'&&r.scope.id===session.id&&!targetPermit||r.action==='memory-read'&&r.scope.kind==='workflow'&&r.runId===deniedRun||r.scope.kind==='task'&&!(r.scope.id===task.id&&taskMember||r.scope.id===targetTask.id&&targetTaskMember)?{kind:'rejected',code:'SCOPE_DENIED'}:{kind:'accepted',value:undefined},
+    currentOwner:()=>({id:'public-memory',hostId:'local',processId:process.pid,incarnationNonce:'fixture'}),
+    trustedNow:()=>({kind:'accepted',value:{wallMs:now,sourceId:'clock'}}),
+    confirmContinuity:i=>continuity&&known!==undefined&&Object.keys(known).every(k=>i[k as keyof KnownStoreIdentity]===known?.[k as keyof KnownStoreIdentity])?{kind:'accepted',value:undefined}:{kind:'rejected',code:'RESTORE_UNPROVEN'},
+    confirmExclusiveMaintenance:()=>({kind:'accepted',value:undefined}),confirmFormerStopped:()=>({kind:'rejected',code:'OWNER_UNPROVEN'}),
+    verifyCurrentness:async()=>({kind:'rejected',code:'RESTORE_UNPROVEN'}),
+  };
+  const options:StoreOptions={path,namespace:'app',storeId:'public-memory',declarations:manifest,policy};
+  const candidate=<T>(id:string,value:T,revision='v1'):MemoryCandidate<T>=>({value,origin:'user',sources:[],
+    provenance:[{sourceId:id+'-source',revision,scope}]});
+  let store:ClientWorkflowStoreElement|undefined;
+  try {
+    store=take(ClientWorkflowStoreElement.open(options,'create-new'));
+    const p=take(store.inspectLimits());
+    known={storeId:options.storeId,namespace:options.namespace,path,generation:0,manifestDigest,policyRevision:p.revision,policyDigest:p.digest};
+    const a=take(store.memory(catalog)),b=take(store.memory(maintenance));
+    // task 由受信 Host 成员资格决定，不能把 task 字符串或同名 session 当成 Run/授权。
+    const taskCandidate=<T>(id:string,value:T,revision='task-v1'):MemoryCandidate<T>=>({value,origin:'user',sources:[],
+      provenance:[{sourceId:id+'-source',revision,scope:task}]});
+    const taskDate=new Date('2027-02-01T00:00:00Z');
+    const taskQty=take(a.capture('plan',task,taskCandidate('catalog',9n)));
+    const taskDue=take(b.capture('plan',task,taskCandidate('maintenance',taskDate)));
+    const taskDerived=take(a.capture('plan',task,{value:27n,origin:'derived',sources:[taskQty,taskDue],
+      provenance:[...taskCandidate('catalog',9n).provenance,...taskCandidate('maintenance',taskDate).provenance]}));
+    const rawTask=new DatabaseSync(path);
+    try {
+      const snapshot=()=>({rows:rawTask.prepare('SELECT * FROM dh_memory ORDER BY memory_id').all(),
+        locators:rawTask.prepare('SELECT * FROM dh_memory_locator ORDER BY locator_key').all(),
+        edges:rawTask.prepare('SELECT * FROM dh_memory_dependency ORDER BY dependent_key,source_key').all(),meta:rawTask.prepare('SELECT * FROM dh_meta').get()});
+      const before=snapshot();
+      assert.equal(take(a.read('plan',taskQty)).value,9n);
+      assert.deepEqual(take(b.read('plan',taskDue)).value,taskDate);
+      assert.equal(take(a.read('plan',taskDerived)).value,27n);
+      assert.equal(take(a.query('plan',{scope:task,limit:2,maxExamined:2})).records.length,2);
+      assert.equal(take(b.queryMetadata('plan',{scope:task,limit:1,maxExamined:1})).records[0]?.ref.id,taskDue.id);
+      assert.deepEqual(take(a.handoff(taskDerived,targetTask)),taskDerived);
+      assert.deepEqual(take(b.handoff(taskDue,targetTask)),taskDue);
+      assert.equal(a.handoff(taskQty,foreignTask).kind,'rejected');
+      assert.equal(a.read('plan',{...taskQty,scope:foreignTask}).kind,'rejected');
+      assert.equal(a.read('plan',{...taskQty,scope:{kind:'session',id:task.id}}).kind,'rejected');
+      assert.equal(a.capture('plan',foreignTask,{...taskCandidate('catalog',9n),provenance:[{sourceId:'catalog-source',revision:'task-v1',scope:foreignTask}]}).kind,'rejected');
+      assert.equal(a.query('plan',{scope:foreignTask,limit:1,maxExamined:1}).kind,'rejected');
+      assert.equal(a.queryMetadata('plan',{scope:foreignTask,limit:1,maxExamined:1}).kind,'rejected');
+      targetTaskMember=false;assert.equal(a.handoff(taskDerived,targetTask).kind,'rejected');targetTaskMember=true;
+      withdrawOnConfirm=true;assert.equal(a.handoff(taskDerived,targetTask).kind,'rejected');
+      withdrawOnConfirm=false;targetTaskMember=true;
+      taskMember=false;
+      assert.equal(a.read('plan',taskQty).kind,'rejected');
+      assert.equal(a.metadata(taskQty).kind,'rejected');
+      assert.equal(a.query('plan',{scope:task,limit:1,maxExamined:1}).kind,'rejected');
+      assert.equal(a.queryMetadata('plan',{scope:task,limit:1,maxExamined:1}).kind,'rejected');
+      assert.equal(a.handoff(taskQty,targetTask).kind,'rejected');
+      assert.equal(a.correct('plan',taskQty,taskCandidate('catalog',10n,'task-v2')).kind,'rejected');
+      assert.equal(b.revoke(taskDue).kind,'rejected');
+      assert.deepEqual(snapshot(),before);
+      taskMember=true;
+      const revisedTask=take(a.correct('plan',taskQty,taskCandidate('catalog',10n,'task-v2')));
+      assert.equal(a.read('plan',taskQty).kind,'rejected');
+      assert.equal(a.read('plan',taskDerived).kind,'rejected');
+      assert.equal(take(a.read('plan',revisedTask)).value,10n);
+      assert.equal(take(a.metadata({...taskDerived,revision:taskDerived.revision+1})).status,'invalidated');
+      take(b.revoke(taskDue));
+      assert.equal(b.read('plan',taskDue).kind,'rejected');
+      assert.equal(take(b.metadata({...taskDue,revision:taskDue.revision+1})).status,'revoked');
+      assert.equal(a.capture('plan',task,taskCandidate('catalog',9n)).kind,'rejected');
+    } finally {rawTask.close();}
+
+    // 实际接纳的请求/消费 Run；普通原生业务成员消费原引用，不将 CREATED 宣告为完成。
+    const catalogOnly=DurableRebindManifest.declare(r=>r.memory(catalog));
+    const maintenanceOnly=DurableRebindManifest.declare(r=>r.memory(maintenance));
+    const request=fixture('request',catalogOnly,hash('dh-rebind-manifest-v1',[descriptor(catalog)]),positiveBigInt,positiveBigInt,v=>v,()=>{});
+    const reserveDef=fixture('reserve',catalogOnly,hash('dh-rebind-manifest-v1',[descriptor(catalog)]),positiveBigInt,positiveBigInt,v=>v,()=>{});
+    const plan=fixture('repair-plan',maintenanceOnly,hash('dh-rebind-manifest-v1',[descriptor(maintenance)]),date,date,v=>v,()=>{});
+    const scheduleDef=fixture('schedule',maintenanceOnly,hash('dh-rebind-manifest-v1',[descriptor(maintenance)]),date,date,v=>v,()=>{});
+    const both=fixture('combined',manifest,manifestDigest,positiveBigInt,positiveBigInt,v=>v,()=>{});
+    const requestRun=take(await take(store.bind(request)).start('request',12n));
+    const reserveRun=take(await take(store.bind(reserveDef)).start('reserve',12n));
+    const planRun=take(await take(store.bind(plan)).start('repair',new Date('2027-01-01T00:00:00Z')));
+    const scheduleRun=take(await take(store.bind(scheduleDef)).start('schedule',new Date('2027-01-01T00:00:00Z')));
+    const bothRun=take(await take(store.bind(both)).start('combined',12n));
+    const target=(id:string):MemoryScope=>({kind:'workflow',id});
+
+    assert.ok(a instanceof WorkflowMemoryElement);assert.ok(b instanceof WorkflowMemoryElement);
+    assert.throws(()=>Reflect.construct(WorkflowMemoryElement,[Symbol('fake'),store,catalog]),/DH_DURABLE_MEMORY_UNADMITTED/);
+    assert.equal(store.memory({...catalog}).kind,'rejected');
+    const demand=take(a.capture('plan',scope,candidate('catalog',12n)));
+    const inspection=new Date('2027-01-01T00:00:00.000Z');
+    const dateRef=take(b.capture('plan',scope,candidate('maintenance',inspection)));
+    const derived=take(a.capture('plan',scope,{...candidate('catalog',24n),origin:'derived',sources:[demand]}));
+    assert.deepEqual(take(a.read('plan',derived)).sources,[demand]);
+    assert.equal(take(a.read('plan',demand)).value,12n);
+    assert.equal(b.read('plan',demand).kind,'rejected');
+    assert.equal(b.metadata(demand).kind,'rejected');
+    assert.equal(b.revoke(demand).kind,'rejected');
+    const forged=Object.defineProperty({...demand},'fieldKey',{enumerable:true,get(){throw Error('untrusted accessor');}});
+    assert.equal(a.metadata(forged).kind,'rejected');
+    assert.equal(a.remove(forged).kind,'rejected');
+    assert.equal(a.handoff(forged,session).kind,'rejected');
+    assert.equal(a.metadata(null as never).kind,'rejected');
+    assert.equal(a.query('plan',{scope,limit:2,maxExamined:2}).kind,'accepted');
+    assert.equal(take(a.queryMetadata('plan',{scope,limit:2,maxExamined:2})).records.some(v=>Object.hasOwn(v,'value')),false);
+    assert.deepEqual(take(a.handoff(demand,session)),demand);
+    assert.deepEqual(take(b.handoff(dateRef,session)),dateRef);
+    targetPermit=false;assert.equal(a.handoff(demand,session).kind,'rejected');targetPermit=true;
+    assert.deepEqual(take(a.handoff(demand,target(requestRun.id))),demand);
+    assert.deepEqual(take(b.handoff(dateRef,target(planRun.id))),dateRef);
+    const reserve=()=>new StandardWorkflowSession({maxCalls:1,maxSteps:3,maxDepth:0}).run(()=>{
+      const h=a.handoff(demand,target(reserveRun.id));
+      const r=h.kind==='accepted'?a.read('plan',h.value):h;
+      return r.kind==='accepted'?{status:'COMPLETE' as const,value:r.value.value*7n}:{status:'REJECT' as const,reason:{code:'MEMORY_DENIED',message:'source unavailable'}};
+    });
+    const schedule=()=>new StandardWorkflowSession({maxCalls:1,maxSteps:3,maxDepth:0}).run(()=>{
+      const h=b.handoff(dateRef,target(scheduleRun.id));
+      const r=h.kind==='accepted'?b.read('plan',h.value):h;
+      return r.kind==='accepted'?{status:'COMPLETE' as const,value:new Date(r.value.value.getTime()+7*86400000)}:{status:'REJECT' as const,reason:{code:'MEMORY_DENIED',message:'source unavailable'}};
+    });
+    assert.deepEqual(await reserve(),{status:'COMPLETE',value:84n});
+    assert.deepEqual(await schedule(),{status:'COMPLETE',value:new Date('2027-01-08T00:00:00.000Z')});
+    deniedRun=reserveRun.id;
+    assert.equal((await reserve()).status,'REJECT');assert.equal((await schedule()).status,'COMPLETE');
+    deniedRun=undefined;
+    sourceUnknown=true;
+    assert.deepEqual(b.read('plan',dateRef),{kind:'unknown',code:'PROVIDER_UNKNOWN'});
+    assert.deepEqual(b.query('plan',{scope,limit:2,maxExamined:2}),{kind:'unknown',code:'PROVIDER_UNKNOWN'});
+    assert.deepEqual(b.handoff(dateRef,target(scheduleRun.id)),{kind:'unknown',code:'PROVIDER_UNKNOWN'});
+    assert.equal((await schedule()).status,'REJECT');
+    assert.equal((await reserve()).status,'COMPLETE');
+    sourceUnknown=false;
+    // 用户记忆的跨 session / 新任务交接不复制值；伪造 scope 与 LLM 推断不能晋升。
+    assert.equal(a.capture('plan',session,{...candidate('catalog',12n),origin:'inferred'}).kind,'rejected');
+    assert.equal(a.read('plan',{...demand,scope:session}).kind,'rejected');
+    const preference=take(a.capture('plan',session,{value:4n,origin:'user',sources:[],provenance:[{sourceId:'catalog-source',revision:'preference',scope:session}],validUntil:1500}));
+    assert.deepEqual(take(a.handoff(preference,target(reserveRun.id))),preference);
+    assert.equal(take(a.read('plan',preference)).value,4n);
+    assert.equal(take(a.metadata(preference)).retentionUntil,2000);
+    assert.equal(take(a.metadata(preference)).validUntil,1500);
+    sourceCurrent=false;
+    assert.equal((await reserve()).status,'REJECT');
+    assert.equal(a.read('plan',derived).kind,'rejected');
+    assert.equal((await schedule()).status,'COMPLETE');
+    sourceCurrent=true;
+    const revised=take(a.correct('plan',demand,candidate('catalog',15n,'v2')));
+    assert.equal(a.read('plan',demand).kind,'rejected');
+    assert.equal(a.read('plan',derived).kind,'rejected');
+    assert.equal(take(a.metadata({...derived,revision:derived.revision+1})).status,'invalidated');
+    assert.equal(take(a.read('plan',revised)).value,15n);
+    const crossCandidate:MemoryCandidate<bigint>={value:45n,origin:'derived',sources:[revised,dateRef],
+      provenance:[...candidate('catalog',15n,'v2').provenance,...candidate('maintenance',inspection).provenance]};
+    crossAllowed=false;assert.equal(a.capture('plan',scope,crossCandidate).kind,'rejected');crossAllowed=true;
+    assert.equal(a.capture('plan',scope,{...crossCandidate,sources:[revised,{...dateRef,domainPin:'forged'}]}).kind,'rejected');
+    assert.equal(a.capture('plan',scope,{...crossCandidate,sources:[revised,{...dateRef,codecId:positiveBigInt.id}]}).kind,'rejected');
+    const cross=take(a.capture('plan',scope,crossCandidate));
+    assert.deepEqual(take(a.read('plan',cross)).sources,[revised,dateRef]);
+    assert.equal(take(a.read('plan',cross)).value,45n);
+    assert.equal(b.read('plan',cross).kind,'rejected');
+    assert.equal(a.handoff(cross,target(reserveRun.id)).kind,'rejected');
+    assert.deepEqual(take(a.handoff(cross,target(bothRun.id))),cross);
+    sourceUnknown=true;
+    assert.deepEqual(a.read('plan',cross),{kind:'unknown',code:'PROVIDER_UNKNOWN'});
+    assert.deepEqual(a.handoff(cross,target(bothRun.id)),{kind:'unknown',code:'PROVIDER_UNKNOWN'});
+    sourceUnknown=false;
+    maintenanceCurrent=false;assert.equal(a.read('plan',cross).kind,'rejected');
+    assert.equal(take(a.read('plan',revised)).value,15n);
+    maintenanceCurrent=true;crossAllowed=false;assert.equal(a.read('plan',cross).kind,'rejected');crossAllowed=true;
+    const raw=new DatabaseSync(path);
+    try {
+      const before=raw.prepare('SELECT * FROM dh_memory ORDER BY memory_id').all();
+      const meta=raw.prepare('SELECT * FROM dh_meta').get();
+      raw.exec("CREATE TRIGGER cross_fault BEFORE UPDATE ON dh_memory WHEN OLD.status='confirmed' BEGIN SELECT RAISE(ABORT,'fixture'); END");
+      assert.equal(b.revoke(dateRef).kind,'rejected');raw.exec('DROP TRIGGER cross_fault');
+      assert.deepEqual(raw.prepare('SELECT * FROM dh_memory ORDER BY memory_id').all(),before);
+      assert.deepEqual(raw.prepare('SELECT * FROM dh_meta').get(),meta);
+    } finally {raw.close();}
+    take(b.revoke(dateRef));
+    assert.equal(a.read('plan',cross).kind,'rejected');
+    assert.equal(take(a.metadata({...cross,revision:cross.revision+1})).status,'invalidated');
+    assert.equal(take(a.read('plan',revised)).value,15n);
+    assert.equal((await schedule()).status,'REJECT');
+    const tomb={...dateRef,revision:dateRef.revision+1};
+    assert.equal(take(b.metadata(tomb)).status,'revoked');
+    take(b.remove(tomb));
+    permit=false;assert.equal(store.memory(catalog).kind,'rejected');assert.equal(a.read('plan',revised).kind,'rejected');permit=true;
+    take(store.close());
+    assert.equal(a.read('plan',revised).kind,'rejected');assert.equal(store.memory(catalog).kind,'rejected');
+    continuity=false;
+    assert.deepEqual(ClientWorkflowStoreElement.open(options,'open-known'),{kind:'rejected',code:'RESTORE_UNPROVEN'});
+    continuity=true;
+    store=take(ClientWorkflowStoreElement.open(options,'open-known'));
+    const reopened=take(store.memory(catalog));
+    assert.equal(take(reopened.read('plan',revised)).value,15n);
+    assert.equal(reopened.read('plan',demand).kind,'rejected');
+    now=1500;
+    assert.equal(reopened.read('plan',preference).kind,'rejected');
+    assert.equal(take(reopened.read('plan',revised)).value,15n);
+    now=2000;
+    assert.equal(reopened.read('plan',revised).kind,'rejected');
+    const reopenedMaintenance=take(store.memory(maintenance));
+    assert.equal(take(reopenedMaintenance.metadata(tomb)).status,'revoked');
+    assert.equal(reopenedMaintenance.read('plan',tomb).kind,'rejected');
+  } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
 });

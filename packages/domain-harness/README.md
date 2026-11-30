@@ -31,4 +31,8 @@ SDK-only 应用只安装本 SDK。需要直接 import xstate 构建原生 actor 
 
 已接入的基础入口为 `ClientWorkflowStoreElement`、`DurableWorkflowElement`、`DurableRebindManifest` 和 `defaultDurableStoreLimits`。可信应用显式选择 create-new 或 open-known、提供受信 Host 连续性/授权策略和生成期精确 Pin，不要求配置文件启动。应用级限额可以覆盖 SDK 默认值；Workflow 和 Run 不能扩大上层额度。配置修订需可信独占维护授权，旧 Run 的初始策略不得改写。
 
-T01 的 start 仅创建并返回 CREATED，inspect/list 只返回当前授权的持久状态；创建、接纳、恢复与业务完成不是同一件事。持久执行、Memory 操作、等待、结果交付和恢复仍在后续工作包实施，不得根据类型或设计文档假定已经可用。普通 StandardWorkflowSession 行为不变。当前实施分支并非完整 0.11.6 产品验收或发布。
+T01 的 start 仅创建并返回 CREATED，inspect/list 只返回当前授权的持久状态；创建、接纳、恢复与业务完成不是同一件事。持久执行、等待、结果交付和恢复仍在后续工作包实施，不得根据类型或设计文档假定已经可用。普通 StandardWorkflowSession 行为不变。当前实施分支并非完整 0.11.6 产品验收或发布。
+
+### v0.11.6 T02 共享 Memory 管理（实施候选）
+
+通过受信 `DurableRebindManifest` 注册真实 `MemoryDomain`，使用 `ClientWorkflowStoreElement#memory` 获取 `WorkflowMemoryElement`。共享 task/app/user/session 作用域支持类型化 capture/read/query/correct、元数据、撤销/移除和引用交接；句柄不授予额外权限。task 的逻辑 owner 与收件方成员资格由受信 Host 当前授权核验；不将 task ID 当成 Run ID 或转移源权限。当前派生支持同作用域内真实注册领域和字段之间的有界多来源依赖图；目标字段确认规则须明确接受来源，不能将源值转为目标 Codec 后验证。内部未执行 Run 本地 Memory 支持同 Run 同字段和定义明确注册、授权的共享来源；混合来源撤销在当前绑定的未执行 Run 内按精确闭包原子失效，无法完整验证或超限则保守隔离。任意跨作用域共享派生和持久执行上下文接线、完整恢复防复活及真实工作流运行证据仍未完成。不得将共享管理候选当成完整 T02 验收。

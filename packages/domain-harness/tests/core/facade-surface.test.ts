@@ -39,6 +39,7 @@ const expected = [
   // 0.11.6 T01: 已实现并通过实际测试的持久基础入口。
   'ClientWorkflowStoreElement',
   'DurableWorkflowElement',
+  'WorkflowMemoryElement',
   'DurableRebindManifest',
   'defaultDurableStoreLimits',
 ].sort();
