@@ -94,8 +94,8 @@ function readChildBudget(tx:SQLiteTransaction,root:RunRow,native:Readonly<Record
   if(!row||row.scope_id!==root.scope_id||row.root_id!==root.run_id||row.parent_id!==root.run_id||row.def_key!==node.pinDigest||
     row.request_key!=='child:'+node.id||row.control_revision!==0||row.stop_intent!=='none'||row.delivery!=='pending'||
     row.initial_policy_revision!==policyRevision||root.deadline_ms!==null&&(row.deadline_ms===null||row.deadline_ms>root.deadline_ms)||
-    !(node.status==='accepted'?row.phase==='SUCCEEDED'&&row.revision===2&&row.epoch===1&&row.owner_incarnation!==null:
-      row.phase==='CREATED'&&row.revision===0&&row.epoch===0&&row.owner_incarnation===null||row.phase==='RUNNING'&&row.revision===1&&row.epoch===1&&row.owner_incarnation!==null)) return undefined;
+    !(node.status==='accepted'?row.phase==='SUCCEEDED'&&row.revision===2&&row.epoch>=1&&row.epoch<=root.epoch&&row.owner_incarnation!==null:
+      row.phase==='CREATED'&&row.revision===0&&row.epoch===0&&row.owner_incarnation===null||row.phase==='RUNNING'&&row.revision===1&&row.epoch===root.epoch&&row.owner_incarnation!==null)) return undefined;
   const original=decodePolicy(row.initial_policy_json,row.initial_policy_digest,'run');
   if(original.kind!=='accepted') return undefined;
   const registered=bindDurableDefinition(def,manifest,p);
@@ -207,7 +207,7 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
       else if(item.admission_id.startsWith('child-entry:')||item.admission_id.startsWith('child-call:')){
         const match=/^(child-entry|child-call):([1-9][0-9]*):([1-9][0-9]*)$/.exec(item.admission_id),order=Number(match?.[3]);
         const child=children.get(item.occurrence_id);
-        if(!child||!match||Number(match[2])!==item.epoch||item.epoch!==1||!isInteger(order)||order>row.revision||item.active_reserved_ms!==0||
+        if(!child||!match||Number(match[2])!==item.epoch||!isInteger(order)||order>row.revision||item.active_reserved_ms!==0||
           !['RUNNING','SUCCEEDED'].includes(child.row.phase)||child.row.epoch!==item.epoch||child.row.owner_incarnation!==item.owner_incarnation) return rejected('STORE_CORRUPT');
         if(match[1]==='child-entry'){
           if(child.resultDigest&&item.state!=='settled')return rejected('STORE_CORRUPT');
@@ -604,7 +604,7 @@ export function prepareLiveChild(row:RunRow,native:Readonly<Record<string,unknow
   budget:string;fields:readonly [string,string,string,number,string,string,number,'open'|'spent'];bytes:number;local:LocalDebit
 }>> {
   const child=ledger.children.get(id),opens=ledger.history.filter(x=>x.state==='open'),prior=ledger.locals.get(id);
-  if(!child||!row.owner_incarnation||row.epoch!==1||!opens.some(x=>x.admission_id==='root:'+row.epoch)) return rejected('CONTROL_STOPPED');
+  if(!child||!row.owner_incarnation||!opens.some(x=>x.admission_id==='root:'+row.epoch)) return rejected('CONTROL_STOPPED');
   if(call?(child.row.phase!=='RUNNING'||opens.length!==2||!opens.some(x=>x.occurrence_id===id&&x.admission_id.startsWith('child-entry:'))||prior===undefined):
     (child.row.phase!=='CREATED'||opens.length!==1||prior!==undefined||ledger.history.some(x=>x.occurrence_id===id))) return rejected('CONTROL_STOPPED');
   const keys=['calls','steps','work','events','activeScopes','terminalReads','modelCalls','modelRetries','outputTokens'] as const;
@@ -640,7 +640,10 @@ export function matchesSafeHistory(ledger:RootLedger,epoch:number):boolean {
       count++;lastRevision=seal.revision;lastOccurrence=seal.occurrenceRevision;seals.set(item.epoch,seal);
     }else{
       const seal=seals.get(item.epoch),order=Number(item.admission_id.split(':')[2]);
-      if(!item.admission_id.startsWith('call:')||item.state!=='spent'||!seal||order>=seal.revision) return false;
+      const child=ledger.children.get(item.occurrence_id);
+      const safe=item.admission_id.startsWith('call:')&&item.state==='spent'||
+        !!child?.resultDigest&&(item.admission_id.startsWith('child-entry:')&&item.state==='settled'||item.admission_id.startsWith('child-call:')&&item.state==='spent');
+      if(!safe||!seal||order>=seal.revision) return false;
     }
   }
   return count===epoch;

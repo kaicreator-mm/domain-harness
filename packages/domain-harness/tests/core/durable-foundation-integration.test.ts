@@ -521,3 +521,39 @@ test('T03b: public resume/readResult executes typed two-stage roots and rejects 
     assert.equal(first,2);assert.equal(second,2);assert.equal(validated,2);
   }finally{store?.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+test('T03b: package-root child composition and accepted result reuse across reopen',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-public-child-composition-')),path=join(realpathSync(dir),'client.sqlite');
+  const empty=DurableRebindManifest.declare(()=>{}),emptyDigest=hash('dh-rebind-manifest-v1',[]);
+  let initialized=0,executed=0,rootSteps=0,identity:KnownStoreIdentity|undefined,error:unknown;
+  const child=fixture('catalog-child',empty,emptyDigest,positiveBigInt,positiveBigInt,v=>{initialized++;return v*3n;},()=>executed++);
+  const slot={key:'catalog-child',pin:child.pin,input:child.input,output:child.output};
+  const manifest=DurableRebindManifest.declare(r=>r.child(slot,child));
+  const codec={id:positiveBigInt.id,version:positiveBigInt.version};
+  const manifestDigest=hash('dh-rebind-manifest-v1',[{kind:'child',key:slot.key,descriptor:{key:slot.key,pin:child.pin,input:codec,output:codec,childManifest:child.pin.codecManifestDigest}}]);
+  const base=fixture('catalog-parent',manifest,manifestDigest,positiveBigInt,positiveBigInt,v=>v,()=>{});
+  const root:typeof base={...base,continuations:{finish:async(ctx,v)=>{
+    try{
+      rootSteps++;
+      assert.deepEqual(await ctx.child(slot,'order',12n),{status:'COMPLETE',value:36n});
+      if(v===12n)return {kind:'checkpoint',next:'finish',state:24n};
+      assert.equal(v,24n);return {kind:'complete',outcome:{status:'COMPLETE',value:36n}};
+    }catch(e){error=e;throw e;}
+  }}};
+  const options:StoreOptions={path,namespace:'domain-fixtures',storeId:'public-child',declarations:manifest,policy:{
+    authorize:()=>({kind:'accepted',value:undefined}),currentOwner:()=>({id:'public-child',hostId:'local',processId:process.pid,incarnationNonce:'one'}),trustedNow:()=>({kind:'accepted',value:{wallMs:1000,sourceId:'test-clock'}}),
+    confirmContinuity:i=>identity!==undefined&&Object.keys(identity).every(k=>i[k as keyof KnownStoreIdentity]===identity?.[k as keyof KnownStoreIdentity])?{kind:'accepted',value:undefined}:{kind:'rejected',code:'RESTORE_UNPROVEN'},
+    confirmFormerStopped:()=>({kind:'rejected',code:'OWNER_UNPROVEN'}),confirmExclusiveMaintenance:()=>({kind:'rejected',code:'OWNER_UNPROVEN'}),verifyCurrentness:async()=>({kind:'rejected',code:'RESTORE_UNPROVEN'})}};
+  let store:ClientWorkflowStoreElement|undefined;
+  try{
+    store=take(ClientWorkflowStoreElement.open(options,'create-new'));const p=take(store.inspectLimits());
+    identity={path,namespace:options.namespace,storeId:options.storeId,generation:0,manifestDigest,policyRevision:p.revision,policyDigest:p.digest};
+    let workflow=take(store.bind(root));const started=take(await workflow.start('catalog',12n));
+    const first=await workflow.resume(started.id,started.revision);if(error)throw error;
+    const suspended=take(first);assert.equal(suspended.phase,'RUNNING');assert.equal(initialized,1);assert.equal(executed,1);
+    take(store.close());store=take(ClientWorkflowStoreElement.open(options,'open-known'));workflow=take(store.bind(root));
+    const second=await workflow.resume(started.id,suspended.revision);if(error)throw error;
+    const finished=take(second);assert.equal(finished.phase,'SUCCEEDED');assert.equal(rootSteps,2);assert.equal(initialized,1);assert.equal(executed,1);
+    assert.deepEqual(take(workflow.readResult(started.id)),{run:finished,outcome:{status:'COMPLETE',value:36n},resultRevision:finished.revision});
+  }finally{store?.close();rmSync(dir,{recursive:true,force:true});}
+});

@@ -1938,3 +1938,49 @@ test('T03c: actual typed direct child continuation uses native scope and persist
     for(const mode of ['call-fault','reject','stale'] as const)await exercise('native-child-'+mode,quantity,12n,24n,36n,mode);
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('T03b/c: root continuation schedules a typed child and reuses accepted output after sealed reopen',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-public-child-'));
+  async function exercise<T>(id:string,codec:DurableValueCodec<T>,input:T,next:T,output:T):Promise<void>{
+    const empty=DurableRebindManifest.declare(()=>{}),path=join(dir,id+'.sqlite');
+    let known:KnownStoreIdentity|undefined,initializations=0,executions=0,validations=0,rootSteps=0,error:unknown;
+    const base=definition(id+'-child',codec,empty,v=>{initializations++;assert.deepEqual(v,input);return output;});
+    const child:typeof base={...base,completion:{...base.completion,validate:v=>{validations++;assert.deepEqual(v,output);return {status:'COMPLETE',value:undefined};}},
+      continuations:{finish:async(_ctx,v)=>{executions++;return {kind:'complete',outcome:{status:'COMPLETE',value:v}};}}};
+    const slot={key:'child',pin:child.pin,input:codec,output:codec},manifest=DurableRebindManifest.declare(r=>r.child(slot,child));
+    const rb=definition(id+'-root',codec,manifest,v=>v);
+    const root:typeof rb={...rb,continuations:{finish:async(ctx,v)=>{
+      try{
+        rootSteps++;
+        const result=await ctx.child(slot,'one',input);
+        assert.deepEqual(result,{status:'COMPLETE',value:output});
+        if(rootSteps===1){assert.deepEqual(v,input);return {kind:'checkpoint',next:'finish',state:next};}
+        assert.deepEqual(v,next);
+        return {kind:'complete',outcome:{status:'COMPLETE',value:output}};
+      }catch(e){error=e;throw e;}
+    }}};
+    const options:StoreOptions={path,namespace:'app',storeId:id,declarations:manifest,policy:policy(()=>known,()=>1000)};
+    let store:DurableClientStore|undefined;
+    try{
+      store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+      let b=take(store.bind(root));const created=take(store.createRun(b,'request',input));
+      const first=await store.resumeBound(b,created.id,created.revision);if(error)throw error;
+      const suspended=take(first);assert.equal(suspended.phase,'RUNNING');assert.equal(executions,1);assert.equal(initializations,1);assert.equal(validations,1);
+      const sql=new DatabaseSync(path);
+      try{
+        const childRows=()=>sql.prepare('SELECT * FROM dh_runs WHERE parent_id=?').all(created.id);
+        const entries=()=>sql.prepare("SELECT * FROM dh_reservation WHERE root_id=? AND admission_id LIKE 'child-%' ORDER BY admission_id").all(created.id);
+        const before=childRows(),charges=entries();assert.equal(before.length,1);assert.equal(before[0]?.phase,'SUCCEEDED');assert.ok(charges.length>0);
+        take(store.close());store=take(DurableClientStore.open(options,'open-known'));b=take(store.bind(root));
+        const result=await store.resumeBound(b,created.id,suspended.revision);if(error)throw error;
+        assert.equal(take(result).phase,'SUCCEEDED');assert.equal(rootSteps,2);assert.equal(executions,1);assert.equal(initializations,1);assert.equal(validations,1);
+        assert.deepEqual(childRows(),before);assert.deepEqual(entries(),charges);
+        assert.deepEqual(take(store.readBoundResult(b,created.id)).outcome,{status:'COMPLETE',value:output});
+      }finally{sql.close();}
+    }finally{store?.close();}
+  }
+  try{
+    await exercise('public-child-catalog',quantity,12n,24n,36n);
+    await exercise('public-child-repair',deadline,new Date('2027-01-01T00:00:00Z'),new Date('2027-01-02T00:00:00Z'),new Date('2027-01-08T00:00:00Z'));
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});

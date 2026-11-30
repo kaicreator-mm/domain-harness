@@ -159,8 +159,8 @@ function stageCheck(declaration:ReturnType<typeof lookupOccurrenceDeclaration> &
 /** 结构化投影不能签发运行时证明；正常恢复在预算及 native 接线之前只走 pending-only。 */
 function validateOccurrenceData(tx:SQLiteTransaction,root:string,definitionKey:string,requestDigest:string,
   manifest:DurableRebindManifest,revision:number,children:readonly OccurrenceRef[],p:DurableStoreLimits,maxDepth:number,
-  projectionOnly:boolean):DurableReply<readonly OccurrenceData[]> {
-  const rootCheck=validateRootOccurrence(tx,root,definitionKey,requestDigest,p,revision,false);
+  projectionOnly:boolean,terminal=false):DurableReply<readonly OccurrenceData[]> {
+  const rootCheck=validateRootOccurrence(tx,root,definitionKey,requestDigest,p,revision,false,terminal);
   if (rootCheck.kind!=='accepted') return rootCheck;
   if (children.length+1>p.maxOccurrencesPerRun) return rejected('BOUND_EXCEEDED');
   const count=tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_occurrences WHERE root_id=? LIMIT ?)',[root,children.length+2])?.n;
@@ -250,8 +250,8 @@ export function validatePendingClosure(tx:SQLiteTransaction,root:string,definiti
 
 /** 只用于数据投影的严格读取；调用方仍须另外证明 native 完成及当前权限。 */
 export function validateCheckpointProjection(tx:SQLiteTransaction,root:string,definitionKey:string,requestDigest:string,
-  manifest:DurableRebindManifest,revision:number,children:readonly OccurrenceRef[],p:DurableStoreLimits,maxDepth:number):DurableReply<readonly OccurrenceData[]> {
-  return validateOccurrenceData(tx,root,definitionKey,requestDigest,manifest,revision,children,p,maxDepth,true);
+  manifest:DurableRebindManifest,revision:number,children:readonly OccurrenceRef[],p:DurableStoreLimits,maxDepth:number,terminal=false):DurableReply<readonly OccurrenceData[]> {
+  return validateOccurrenceData(tx,root,definitionKey,requestDigest,manifest,revision,children,p,maxDepth,true,terminal);
 }
 
 /** 编码候选输出，不执行 SQL、不改变义务、不签发 accepted proof。 */
