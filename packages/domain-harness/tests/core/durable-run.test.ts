@@ -918,7 +918,7 @@ import type { WorkflowNodeProposal } from '../../src/workflow-region-contract.js
 test('T03a: declared slot and region progress data projections preserve typed values, anchors and obligations without issuing native proof',()=>{
   const dir=mkdtempSync(join(tmpdir(),'dh-region-projection-'));
   let invoked=0;
-  function exercise<T>(id:string,codec:DurableValueCodec<T>,guard:(v:unknown)=>v is T,input:T,output:T):void {
+  function exercise<T>(id:string,codec:DurableValueCodec<T>,guard:(v:unknown)=>v is T,input:T,output:T,localWork=250000):void {
     const token=createWorkflowSlot(id+'-slot',guard);
     const sameName=createWorkflowSlot(id+'-slot',guard);
     const slot:PersistentSlot<T>={key:'typed',slot:token,codec};
@@ -934,7 +934,7 @@ test('T03a: declared slot and region progress data projections preserve typed va
     const frame:WorkflowKnowledgeFrame={epoch:2,context:{scope:id,revisions:new Map([['authority','v2']]),asOf:1100}};
     let currentFrame=frame;
     const d:WorkflowRegionDefinition<T,T>={id:id+'-region',goal:'typed data',constraints:[],
-      limits:{maxWork:1000,maxDescendantDepth:1,maxCandidateBytes:16384,maxJsonDepth:16,maxJsonItems:2048,maxNodes:8,maxBindings:16,maxEdits:4,maxProjectionBytes:32768},
+      limits:{maxWork:localWork,maxDescendantDepth:1,maxCandidateBytes:16384,maxJsonDepth:16,maxJsonItems:2048,maxNodes:8,maxBindings:16,maxEdits:4,maxProjectionBytes:32768},
       capabilities:[cap],knowledge:{maxItems:4,equal:Object.is,current:()=>currentFrame},current:()=>true,requiredKnowledge:[],optionalKnowledge:[],
       contextSlots:{value:token},layout:[{kind:'anchor',id:'anchor',node:anchor},{kind:'gap',id:'gap',templates:[template],seed:[]}],
       replay:'pure-read-only',refresh:()=>ok({changed:[],dependencies:[],observations:[],slotEvidence:{}}),
@@ -1053,6 +1053,52 @@ test('T03a: declared slot and region progress data projections preserve typed va
         raw2.prepare('UPDATE dh_occurrences SET payload=? WHERE root_id=? AND occurrence_id=?').run(occurrence.payload,run.id,occ.id);
         assert.equal(take(store.rootCheckpoint(bound,run.id,published.run)).pending[0]?.regionProjection,data);
         assert.deepEqual(snapshot(),after);
+        const allBudget=()=>({run:raw2.prepare('SELECT * FROM dh_runs WHERE run_id=?').get(run.id),
+          local:raw2.prepare('SELECT * FROM dh_wf_'+bound.key+' WHERE run_id=?').get(run.id),
+          reservations:raw2.prepare('SELECT * FROM dh_reservation WHERE root_id=? ORDER BY admission_id').all(run.id),
+          quotas:raw2.prepare('SELECT * FROM dh_local_budget WHERE root_id=?').all(run.id),meta:raw2.prepare('SELECT * FROM dh_meta').get()});
+        const notAdmitted=allBudget();
+        assert.equal(store.reserveRegionEntry(bound,run.id,published.run,occ.id).kind,'rejected');
+        assert.deepEqual(allBudget(),notAdmitted);
+        const rootReceipt=take(store.reserveRootEntry(bound,run.id,published.run));
+        const ready=take(store.settleRootEntry(bound,run.id,rootReceipt));
+        const pre=allBudget();
+        assert.equal(store.reserveRegionEntry(bound,run.id,ready,'foreign').kind,'rejected');
+        assert.equal(store.reserveRegionEntry(bound,run.id,{...ready,epoch:0},occ.id).kind,'rejected');
+        assert.deepEqual(allBudget(),pre);
+        if(localWork===1000){
+          assert.deepEqual(store.reserveRegionEntry(bound,run.id,ready,occ.id),{kind:'rejected',code:'BUDGET_EXHAUSTED'});
+          assert.deepEqual(allBudget(),pre);
+        } else {
+          raw2.exec("CREATE TRIGGER local_budget_fault BEFORE INSERT ON dh_local_budget BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
+          assert.equal(store.reserveRegionEntry(bound,run.id,ready,occ.id).kind,'rejected');assert.deepEqual(allBudget(),pre);
+          raw2.exec('DROP TRIGGER local_budget_fault');
+          const receipt=take(store.reserveRegionEntry(bound,run.id,ready,occ.id));
+          const reserved=allBudget(),quota=reserved.quotas[0]!,entry=reserved.reservations.find(r=>r.admission_id===receipt.admissionId)!;
+          const charge=JSON.parse(String(entry.charge_json)) as {work:number;activeScopes:number;steps:number;calls:number;events:number};
+          const beforeBalance=(JSON.parse(String(pre.run?.budget_json)) as {remaining:Record<string,number>}).remaining;
+          const balance=(JSON.parse(String(reserved.run?.budget_json)) as {remaining:Record<string,number>}).remaining;
+          assert.equal(quota.occurrence_id,occ.id);assert.equal(quota.parent_occurrence,null);
+          assert.equal(quota.remaining_work,localWork-charge.work);
+          assert.equal(balance.work,beforeBalance.work!-charge.work);
+          assert.equal(balance.steps,beforeBalance.steps!-charge.steps);
+          assert.equal(balance.events,beforeBalance.events!-charge.events);
+          assert.equal(balance.activeScopes,beforeBalance.activeScopes!-charge.activeScopes);
+          assert.equal(reserved.meta?.subject_count,Number(pre.meta?.subject_count)+2);
+          const sumBudget=(v:ReturnType<typeof allBudget>)=>measure(v.run)+measure(v.local)+v.reservations.reduce((sum,x)=>sum+measure(x),0)+v.quotas.reduce((sum,x)=>sum+measure(x),0);
+          assert.equal(Number(reserved.meta?.logical_payload_bytes)-Number(pre.meta?.logical_payload_bytes),sumBudget(reserved)-sumBudget(pre));
+          assert.equal(store.reserveRegionEntry(bound,run.id,receipt.run,occ.id).kind,'rejected');
+          const done=take(store.settleRootEntry(bound,run.id,receipt)),final=allBudget();
+          assert.equal(final.quotas[0]?.remaining_work,quota.remaining_work);
+          assert.equal(final.run?.outcome_json,null);
+          take(store.close());store=take(DurableClientStore.open(options,'open-known'));bound=take(store.bind(def));
+          assert.equal(store.reserveRegionEntry(bound,run.id,done,occ.id).kind,'rejected');
+          assert.deepEqual(allBudget(),final);
+          raw2.prepare('UPDATE dh_local_budget SET remaining_work=remaining_work+1 WHERE root_id=? AND occurrence_id=?').run(run.id,occ.id);
+          assert.equal(store.reserveRegionEntry(bound,run.id,done,occ.id).kind,'rejected');
+          raw2.prepare('UPDATE dh_local_budget SET remaining_work=? WHERE root_id=? AND occurrence_id=?').run(quota.remaining_work,run.id,occ.id);
+          assert.deepEqual(allBudget(),final);
+        }
       } finally {raw2.close();}
       assert.equal(invoked,0);
     } finally {store?.close();}
@@ -1060,6 +1106,7 @@ test('T03a: declared slot and region progress data projections preserve typed va
   try {
     exercise('catalog-slot',quantity,(v):v is bigint=>typeof v==='bigint'&&v>0n,12n,84n);
     exercise('maintenance-slot',deadline,(v):v is Date=>v instanceof Date&&!Number.isNaN(v.getTime()),new Date('2027-01-01T00:00:00Z'),new Date('2027-01-08T00:00:00Z'));
+    exercise('limited-slot',quantity,(v):v is bigint=>typeof v==='bigint'&&v>0n,12n,84n,1000);
   } finally {rmSync(dir,{recursive:true,force:true});}
 });
 

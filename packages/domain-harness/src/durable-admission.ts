@@ -51,19 +51,26 @@ export function validateInitialNativeLedger(row:RunRow,native:Readonly<Record<st
   } catch {return rejected('STORE_CORRUPT');}
 }
 
-import { WorkflowResourceLedger } from './workflow-resource-control.js';
+import { WorkflowResourceLedger, frameScanWork } from './workflow-resource-control.js';
 import type { ResourceCharge } from './workflow-resource-control.js';
 import type { SQLiteTransaction } from './standard-sqlite.js';
 import { logicalBytes } from './durable-storage-budget.js';
+import { managedRegionEntryCharge } from './workflow-managed-runtime.js';
+import { lookupOccurrenceDeclaration } from './durable-codec.js';
+import type { DurableRebindManifest } from './durable-codec.js';
+import type { PendingOccurrence } from './durable-checkpoint.js';
 
-interface RootReservation {
+interface StoredReservation {
   readonly admission_id:string;readonly occurrence_id:string;readonly epoch:number;readonly owner_incarnation:string;
   readonly charge_json:string;readonly active_reserved_ms:number;readonly state:'open'|'spent'|'settled';
 }
+interface RootReservation extends StoredReservation {readonly charge:ResourceCharge}
+interface RegionBudget {readonly id:string;readonly maxWork:number;readonly charge:ResourceCharge}
+interface LocalDebit {readonly id:string;readonly prior:number|undefined;readonly remaining:number}
 interface RootLedger {
   readonly clockSource:string;readonly charge:ResourceCharge;readonly chargeJson:string;
   readonly remaining:Readonly<ReturnType<WorkflowResourceLedger['remaining']>&{activeMs:number}>;
-  readonly history:readonly RootReservation[];
+  readonly history:readonly RootReservation[];readonly regions:ReadonlyMap<string,RegionBudget>;readonly locals:ReadonlyMap<string,number>;
 }
 const initialLedger=(native:Readonly<Record<string,unknown>>)=>new WorkflowResourceLedger(Number(native.maxCalls),Number(native.maxSteps),{
   maxWork:Number(native.maxWork),maxEvents:Number(native.maxEvents),maxActiveScopes:Number(native.maxActiveScopes),
@@ -73,8 +80,9 @@ function budgetJson(row:RunRow,native:Readonly<Record<string,unknown>>,clockSour
   return canonicalDurableJson({rootId:row.root_id,native,clockSource,requestDigest:row.input_digest,remaining},p,p.maxCheckpointBytes);
 }
 
-/** 当前根入口的有限历史复算；不接受未接线的子预约、模型预约或局部额度。 */
-export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:Readonly<Record<string,unknown>>,p:DurableStoreLimits):DurableReply<RootLedger> {
+/** 按实际声明和有限预约历史复算根与局部余额；尚不允许未接线的深层作用域或模型预约。 */
+export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:Readonly<Record<string,unknown>>,p:DurableStoreLimits,
+  manifest:DurableRebindManifest,closure:readonly PendingOccurrence[]):DurableReply<RootLedger> {
   try {
     if(row.root_id!==row.run_id||row.parent_id!==null) return rejected('STORE_CORRUPT');
     const persisted=JSON.parse(row.budget_json) as {clockSource?:unknown};
@@ -82,62 +90,110 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
     const charge=native.rootCharge as ResourceCharge;
     const chargeJson=canonicalDurableJson(charge,p,p.maxRecordBytes);
     if(chargeJson.kind!=='accepted') return chargeJson;
+    const regions=new Map<string,RegionBudget>();
+    for(const node of closure) {
+      if(node.kind!=='region'||node.parentId!==row.run_id||node.regionProjection===undefined) continue;
+      const declaration=lookupOccurrenceDeclaration(manifest,'region',node.declarationKey,p);
+      if(declaration.kind!=='accepted') return declaration;
+      const d=declaration.value.regionDefinition;
+      if(!d||!isInteger(d.limits.maxWork)||d.limits.maxWork>2**31-1) return rejected('INVALID_DEFINITION');
+      regions.set(node.id,{id:node.id,maxWork:d.limits.maxWork,charge:managedRegionEntryCharge(frameScanWork(Number(native.knowledgeMaxItems)),d.knowledge.maxItems)});
+    }
     const cap=Math.min(p.maxOperationsPerRun,p.maxStageSubjects);
-    if(tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_reservation WHERE root_id=? LIMIT ?)',[row.run_id,cap+1])!.n>cap) return rejected('BOUND_EXCEEDED');
-    if(tx.get<{n:number}>('SELECT 1 AS n FROM dh_local_budget WHERE root_id=? LIMIT 1',[row.run_id])) return rejected('STORE_CORRUPT');
-    const history:RootReservation[]=[];
-    // 每个 epoch 最多一条根入口预约，使用主键精确读取，不接受遗漏或未知种类。
-    const count=tx.get<{n:number}>('SELECT count(*) AS n FROM dh_reservation WHERE root_id=?',[row.run_id])!.n;
+    const count=tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_reservation WHERE root_id=? LIMIT ?)',[row.run_id,cap+1])!.n;
+    if(count>cap) return rejected('BOUND_EXCEEDED');
+    const records:{item:StoredReservation;order:number;region?:RegionBudget}[]=[];
+    let cursor='';
+    for(let i=0;i<count;i++){
+      const item=tx.get<StoredReservation>("SELECT admission_id,occurrence_id,epoch,owner_incarnation,charge_json,active_reserved_ms,state FROM dh_reservation WHERE root_id=? AND admission_id>? AND length(CAST(admission_id AS BLOB))<=? AND length(CAST(occurrence_id AS BLOB))<=? AND length(CAST(owner_incarnation AS BLOB))<=? AND length(CAST(charge_json AS BLOB))<=? AND model_dispatch_state IS NULL ORDER BY admission_id LIMIT 1",
+        [row.run_id,cursor,p.maxKeyBytes,p.maxKeyBytes,p.maxRecordBytes,p.maxRecordBytes]);
+      if(!item||!isInteger(item.epoch)||item.epoch<1||item.epoch>row.epoch) return rejected('STORE_CORRUPT');
+      cursor=item.admission_id;
+      if(item.admission_id==='root:'+item.epoch&&item.occurrence_id===row.run_id) records.push({item,order:0});
+      else {
+        const match=/^region:([1-9][0-9]*):([1-9][0-9]*)$/.exec(item.admission_id);
+        const region=regions.get(item.occurrence_id),order=Number(match?.[2]);
+        if(!region||!match||Number(match[1])!==item.epoch||!isInteger(order)||order>row.revision) return rejected('STORE_CORRUPT');
+        records.push({item,order,region});
+      }
+    }
+    records.sort((a,b)=>a.item.epoch-b.item.epoch||a.order-b.order);
+    const history:RootReservation[]=[],locals=new Map<string,number>(),seen=new Set<string>();
     const ledger=initialLedger(native);
-    let activeMs=Number(native.maxActiveMs);
-    if(row.epoch>cap+1) return rejected('BOUND_EXCEEDED');
-    for(let epoch=1;epoch<=row.epoch;epoch++){
-      const id='root:'+epoch;
-      const item=tx.get<RootReservation>("SELECT admission_id,occurrence_id,epoch,owner_incarnation,charge_json,active_reserved_ms,state FROM dh_reservation WHERE root_id=? AND admission_id=? AND length(CAST(owner_incarnation AS BLOB))<=? AND length(CAST(charge_json AS BLOB))<=? AND model_dispatch_state IS NULL",
-        [row.run_id,id,p.maxRecordBytes,p.maxRecordBytes]);
-      if(!item) continue;
-      if(item.occurrence_id!==row.run_id||item.epoch!==epoch||readOwner(item.owner_incarnation,p).kind!=='accepted'||
-         !['open','spent','settled'].includes(item.state)||(item.state==='open'&&epoch!==row.epoch)||(item.state==='spent'&&epoch===row.epoch)||epoch===row.epoch&&item.owner_incarnation!==row.owner_incarnation||
-         item.active_reserved_ms!==Math.min(activeMs,1000)||item.active_reserved_ms<1) return rejected('STORE_CORRUPT');
-      const owner={},reserved=ledger.reserve(owner,charge);
+    let activeMs=Number(native.maxActiveMs),lastEpoch=0,lastOrder=-1,priorOpen=false,epochOwner='';
+    for(const {item,order,region} of records){
+      if(item.epoch!==lastEpoch){lastEpoch=item.epoch;lastOrder=-1;seen.clear();epochOwner=item.owner_incarnation;}
+      if(item.owner_incarnation!==epochOwner) return rejected('STORE_CORRUPT');
+      if(priorOpen||order<=lastOrder||(lastOrder<0&&order!==0)||seen.has(item.occurrence_id)) return rejected('STORE_CORRUPT');
+      lastOrder=order;seen.add(item.occurrence_id);
+      const actualCharge=region?.charge??charge;
+      const encoded=canonicalDurableJson(actualCharge,p,p.maxRecordBytes);
+      if(encoded.kind!=='accepted') return encoded;
+      if(readOwner(item.owner_incarnation,p).kind!=='accepted'||!['open','spent','settled'].includes(item.state)||
+        (item.state==='open'&&item.epoch!==row.epoch)||(item.state==='spent'&&item.epoch===row.epoch)||
+        item.epoch===row.epoch&&item.owner_incarnation!==row.owner_incarnation||
+        item.active_reserved_ms!==Math.min(activeMs,1000)||item.active_reserved_ms<1) return rejected('STORE_CORRUPT');
+      const owner={},localBefore=region?(locals.get(region.id)??region.maxWork):undefined;
+      const local=localBefore===undefined?undefined:ledger.local(localBefore);
+      const reserved=ledger.reserve(owner,actualCharge,local);
       if(!reserved.ok) return rejected('STORE_CORRUPT');
+      if(region&&localBefore!==undefined) locals.set(region.id,localBefore-(actualCharge.work??0));
       if(item.state==='settled'){
         const settlement=JSON.parse(item.charge_json) as {charge?:unknown;consumedMs?:unknown};
         if(!isInteger(settlement.consumedMs)||settlement.consumedMs<1||settlement.consumedMs>activeMs) return rejected('STORE_CORRUPT');
-        const exact=canonicalDurableJson({charge,consumedMs:settlement.consumedMs},p,p.maxRecordBytes);
+        const exact=canonicalDurableJson({charge:actualCharge,consumedMs:settlement.consumedMs},p,p.maxRecordBytes);
         if(exact.kind!=='accepted'||exact.value!==item.charge_json) return rejected('STORE_CORRUPT');
         activeMs-=settlement.consumedMs;
       } else {
-        if(item.charge_json!==chargeJson.value) return rejected('STORE_CORRUPT');
+        if(item.charge_json!==encoded.value) return rejected('STORE_CORRUPT');
         activeMs-=item.active_reserved_ms;
       }
       if(item.state!=='open') reserved.ticket.close(owner);
-      history.push(item);
+      else priorOpen=true;
+      history.push({...item,charge:actualCharge});
     }
-    if(history.length!==count) return rejected('STORE_CORRUPT');
+    const localCount=tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_local_budget WHERE root_id=? LIMIT ?)',[row.run_id,locals.size+1])?.n;
+    if(localCount!==locals.size) return rejected('STORE_CORRUPT');
+    for(const [id,remaining] of locals){
+      if(!tx.get<{n:number}>('SELECT 1 AS n FROM dh_local_budget WHERE root_id=? AND occurrence_id=? AND parent_occurrence IS NULL AND remaining_work=?',[row.run_id,id,remaining])) return rejected('STORE_CORRUPT');
+    }
     const remaining=Object.freeze({...ledger.remaining(),activeMs});
     const exact=budgetJson(row,native,persisted.clockSource,remaining,p);
     if(exact.kind!=='accepted') return exact;
     if(exact.value!==row.budget_json) return rejected('PIN_MISMATCH');
-    return accepted({clockSource:persisted.clockSource,charge,chargeJson:chargeJson.value,remaining,history:Object.freeze(history)});
+    return accepted({clockSource:persisted.clockSource,charge,chargeJson:chargeJson.value,remaining,history:Object.freeze(history),regions,locals});
   } catch {return rejected('STORE_CORRUPT');}
 }
 
-/** 根预约使用同一 native 账本扣账算法；返回持久变更，不签发运行时票据。 */
-export function prepareRootAdmission(row:RunRow,native:Readonly<Record<string,unknown>>,ledger:RootLedger,p:DurableStoreLimits):DurableReply<Readonly<{
-  budget:string;fields:readonly [string,string,string,number,string,string,number,'open'];bytes:number
+/** 同一个原生扣账算法同时检查根与已声明局部额度；仅签发持久数据收据。 */
+export function prepareRootAdmission(row:RunRow,native:Readonly<Record<string,unknown>>,ledger:RootLedger,p:DurableStoreLimits,regionId?:string):DurableReply<Readonly<{
+  budget:string;fields:readonly [string,string,string,number,string,string,number,'open'];bytes:number;local?:LocalDebit
 }>> {
-  if(!row.owner_incarnation||row.epoch<1||ledger.history.some(x=>x.epoch===row.epoch)) return rejected('REVISION_CONFLICT');
+  if(!row.owner_incarnation||row.epoch<1||ledger.history.some(x=>x.state==='open')) return rejected('REVISION_CONFLICT');
+  const region=regionId===undefined?undefined:ledger.regions.get(regionId);
+  if(regionId!==undefined&&!region) return rejected('PIN_MISMATCH');
+  const occurrence=region?.id??row.run_id;
+  if(ledger.history.some(x=>x.epoch===row.epoch&&x.occurrence_id===occurrence)) return rejected('REVISION_CONFLICT');
+  if(region&&!ledger.history.some(x=>x.epoch===row.epoch&&x.occurrence_id===row.run_id&&x.state==='settled')) return rejected('CONTROL_STOPPED');
   const r=ledger.remaining;
   if(r.activeMs<1) return rejected('BUDGET_EXHAUSTED');
   const next=new WorkflowResourceLedger(r.calls,r.steps,{maxWork:r.work,maxEvents:r.events,maxActiveScopes:r.activeScopes,
     ...(native.model===undefined?{}:{model:{maxCalls:r.modelCalls,maxRetries:r.modelRetries,maxOutputTokens:Number((native.model as {maxOutputTokens:number}).maxOutputTokens)}})});
-  if(!next.reserve({},ledger.charge).ok) return rejected('BUDGET_EXHAUSTED');
+  const actualCharge=region?.charge??ledger.charge;
+  const encoded=canonicalDurableJson(actualCharge,p,p.maxRecordBytes);
+  if(encoded.kind!=='accepted') return encoded;
+  const prior=region?ledger.locals.get(region.id):undefined,localBefore=region?(prior??region.maxWork):undefined;
+  const quota=localBefore===undefined?undefined:next.local(localBefore);
+  if(!next.reserve({},actualCharge,quota).ok) return rejected('BUDGET_EXHAUSTED');
   const slice=Math.min(r.activeMs,1000);
   const budget=budgetJson(row,native,ledger.clockSource,{...next.remaining(),activeMs:r.activeMs-slice},p);
   if(budget.kind!=='accepted') return budget;
-  const fields=[row.run_id,'root:'+row.epoch,row.run_id,row.epoch,row.owner_incarnation,ledger.chargeJson,slice,'open'] as const;
-  return accepted({budget:budget.value,fields,bytes:logicalBytes(fields)+Buffer.byteLength(budget.value)-Buffer.byteLength(row.budget_json)});
+  const id=region?'region:'+row.epoch+':'+(row.revision+1):'root:'+row.epoch;
+  if(!isKey(id,p.maxKeyBytes)) return rejected('BOUND_EXCEEDED');
+  const fields=[row.run_id,id,occurrence,row.epoch,row.owner_incarnation,encoded.value,slice,'open'] as const;
+  const local=region&&localBefore!==undefined?{id:region.id,prior,remaining:localBefore-(actualCharge.work??0)}:undefined;
+  const localBytes=local?(local.prior===undefined?logicalBytes([row.run_id,local.id,null,local.remaining]):logicalBytes([local.remaining])-logicalBytes([local.prior])):0;
+  return accepted({budget:budget.value,fields,bytes:logicalBytes(fields)+Buffer.byteLength(budget.value)-Buffer.byteLength(row.budget_json)+localBytes,...(local?{local}:{})});
 }
 
 /** 仅在 Host 证明前任已停止后关闭其占位；累计调用、工作与活动时间不退款。 */
@@ -146,7 +202,7 @@ export function prepareRootRecovery(row:RunRow,native:Readonly<Record<string,unk
 }>> {
   const open=ledger.history.find(x=>x.state==='open');
   if(!open) return accepted({budget:row.budget_json,bytes:0});
-  const scopes=ledger.remaining.activeScopes+(ledger.charge.activeScopes??0);
+  const scopes=ledger.remaining.activeScopes+(open.charge.activeScopes??0);
   if(scopes>Number(native.maxActiveScopes)) return rejected('STORE_CORRUPT');
   const budget=budgetJson(row,native,ledger.clockSource,{...ledger.remaining,activeScopes:scopes},p);
   if(budget.kind!=='accepted') return budget;
@@ -162,11 +218,11 @@ export function prepareRootSettlement(row:RunRow,native:Readonly<Record<string,u
   if(!open||!isInteger(elapsed)||elapsed<1) return rejected('REVISION_CONFLICT');
   const available=ledger.remaining.activeMs+open.active_reserved_ms;
   const consumedMs=Math.min(available,elapsed);
-  const scopes=ledger.remaining.activeScopes+(ledger.charge.activeScopes??0);
+  const scopes=ledger.remaining.activeScopes+(open.charge.activeScopes??0);
   if(scopes>Number(native.maxActiveScopes)) return rejected('STORE_CORRUPT');
   const budget=budgetJson(row,native,ledger.clockSource,{...ledger.remaining,activeScopes:scopes,activeMs:available-consumedMs},p);
   if(budget.kind!=='accepted') return budget;
-  const chargeJson=canonicalDurableJson({charge:ledger.charge,consumedMs},p,p.maxRecordBytes);
+  const chargeJson=canonicalDurableJson({charge:open.charge,consumedMs},p,p.maxRecordBytes);
   if(chargeJson.kind!=='accepted') return chargeJson;
   return accepted({budget:budget.value,open,chargeJson:chargeJson.value,bytes:Buffer.byteLength(budget.value)-Buffer.byteLength(row.budget_json)+
     Buffer.byteLength(chargeJson.value)-Buffer.byteLength(open.charge_json)+Buffer.byteLength('settled')-Buffer.byteLength('open')});

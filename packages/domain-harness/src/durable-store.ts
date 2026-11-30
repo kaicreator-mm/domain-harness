@@ -1988,8 +1988,6 @@ export class DurableClientStore {
         const effective=intersection.value;
         timeLimit=Math.min(timeLimit,effective.localOperationMs);
         timeGate(started,timeLimit);
-        const ledger=readRootAdmissionLedger(tx,row,native.value,effective);
-        if (ledger.kind!=='accepted') return ledger;
         if (bound.definition.limits.maxDepth>effective.maxDepth) return rejected<RunView>('BOUND_EXCEEDED');
         const time=currentTrustedTime(this.#options.policy,effective.maxKeyBytes);
         if (time.kind!=='accepted') return time;
@@ -2025,6 +2023,8 @@ export class DurableClientStore {
         // Codec/Host 回调之后仍核验当前所有权、授权与定义身份；初始边界只允许与根检查点一致的根 occurrence。
         const occurrence=validatePendingClosure(tx,runId,bound.key,row.input_digest,bound.definition.manifest,validated.value.occurrenceRevision,validated.value.children,effective,bound.definition.limits.maxDepth);
         if (occurrence.kind!=='accepted') return occurrence;
+        const ledger=readRootAdmissionLedger(tx,row,native.value,effective,bound.definition.manifest,occurrence.value);
+        if(ledger.kind!=='accepted') return ledger;
         const finalOwner=currentOwner(this.#options.policy,effective.maxKeyBytes);
         if (finalOwner.kind!=='accepted'||JSON.stringify(finalOwner.value)!==JSON.stringify(owner.value)) return {kind:'unknown' as const,code:'OWNER_UNPROVEN' as const};
         if (!allowed(this.#options,'advance',runId)||!bound.current()) return rejected<RunView>('SCOPE_DENIED');
@@ -2184,6 +2184,13 @@ export class DurableClientStore {
     return this.#rootAdmission(bound,runId,expected);
   }
 
+  /** 仅允许已发布的直属 Region 数据边界；内部收据不构成 native 调度授权。 */
+  reserveRegionEntry<I,M extends object,S,O,C extends string>(
+    bound:BoundDefinition<I,M,S,O,C>,runId:string,expected:Pick<RunView,'revision'|'epoch'|'controlRevision'>,occurrenceId:string,
+  ):DurableReply<Readonly<{run:RunView;admissionId:string}>> {
+    return this.#rootAdmission(bound,runId,expected,undefined,occurrenceId);
+  }
+
   /** 只结算本连接真实签发的根预约；重开不能恢复单调时间证明。 */
   settleRootEntry<I,M extends object,S,O,C extends string>(
     bound:BoundDefinition<I,M,S,O,C>,runId:string,receipt:Readonly<{run:RunView;admissionId:string}>,
@@ -2198,7 +2205,7 @@ export class DurableClientStore {
 
   #rootAdmission<I,M extends object,S,O,C extends string>(
     bound:BoundDefinition<I,M,S,O,C>,runId:string,expected:Pick<RunView,'revision'|'epoch'|'controlRevision'>,
-    settlement?:Readonly<{runId:string;epoch:number;revision:number;started:number}>,
+    settlement?:Readonly<{runId:string;epoch:number;revision:number;started:number}>,regionId?:string,
   ):DurableReply<Readonly<{run:RunView;admissionId:string}>> {
     if(this.#closed||this.#creating) return rejected('STORE_UNADMITTED');
     const policy=this.#effective,p=policy.limits,scope=this.#options.namespace;
@@ -2244,10 +2251,10 @@ export class DurableClientStore {
         if(tx.get<{n:number}>('SELECT 1 AS n FROM dh_wait WHERE run_id=? LIMIT 1',[runId])||
            tx.get<{n:number}>('SELECT 1 AS n FROM dh_operation WHERE run_id=? LIMIT 1',[runId])||
            tx.get<{n:number}>('SELECT 1 AS n FROM dh_artifact LIMIT 1',[])) return rejected('CONTROL_STOPPED');
-        const ledger=readRootAdmissionLedger(tx,row,native.value,limits);
+        const ledger=readRootAdmissionLedger(tx,row,native.value,limits,bound.definition.manifest,closure.value);
         if(ledger.kind!=='accepted') return ledger;
         if(!settlement&&(meta.subject_count>=limits.maxStageSubjects||ledger.value.history.length>=limits.maxOperationsPerRun)) return rejected('BOUND_EXCEEDED');
-        const reservation=settlement?undefined:prepareRootAdmission(row,native.value,ledger.value,limits);
+        const reservation=settlement?undefined:prepareRootAdmission(row,native.value,ledger.value,limits,regionId);
         if(reservation&&reservation.kind!=='accepted') return reservation;
         const finalOwner=currentOwner(this.#options.policy,limits.maxKeyBytes);
         if(finalOwner.kind!=='accepted'||JSON.stringify(finalOwner.value)!==JSON.stringify(owner.value)) return {kind:'unknown' as const,code:'OWNER_UNPROVEN' as const};
@@ -2261,6 +2268,9 @@ export class DurableClientStore {
         if(settled&&settled.kind!=='accepted') return settled;
         if(!reservation&&!settled) return rejected('STORE_CORRUPT');
         const mutation=settled?.value??reservation!.value;
+        const localDebit=reservation?.value.local;
+        const subjects=settlement?0:1+Number(localDebit!==undefined&&localDebit.prior===undefined);
+        if(meta.subject_count+subjects>limits.maxStageSubjects) return rejected('BOUND_EXCEEDED');
         const revision=row.revision+1;
         const bytes=meta.logical_payload_bytes+mutation.bytes+2*(Buffer.byteLength(String(revision))-Buffer.byteLength(String(row.revision)))+
           Buffer.byteLength(String(finalTime.value.wallMs))-Buffer.byteLength(String(row.last_trusted_ms));
@@ -2275,8 +2285,11 @@ export class DurableClientStore {
           (settled?tx.run("UPDATE dh_reservation SET state='settled',charge_json=? WHERE root_id=? AND admission_id=? AND epoch=? AND owner_incarnation=? AND state='open' AND charge_json=?",
             [settled.value.chargeJson,runId,settled.value.open.admission_id,row.epoch,encoded.value,settled.value.open.charge_json]).changes!==1:
             tx.run('INSERT INTO dh_reservation(root_id,admission_id,occurrence_id,epoch,owner_incarnation,charge_json,active_reserved_ms,state) VALUES(?,?,?,?,?,?,?,?)',reservation!.value.fields).changes!==1)||
+          (localDebit&&(localDebit.prior===undefined?
+            tx.run('INSERT INTO dh_local_budget(root_id,occurrence_id,parent_occurrence,remaining_work) VALUES(?,?,NULL,?)',[runId,localDebit.id,localDebit.remaining]).changes!==1:
+            tx.run('UPDATE dh_local_budget SET remaining_work=? WHERE root_id=? AND occurrence_id=? AND parent_occurrence IS NULL AND remaining_work=?',[localDebit.remaining,runId,localDebit.id,localDebit.prior]).changes!==1))||
           tx.run('UPDATE dh_meta SET logical_payload_bytes=?,subject_count=subject_count+? WHERE singleton=1 AND policy_revision=? AND policy_digest=? AND logical_payload_bytes=? AND subject_count=?',
-            [bytes,settlement?0:1,policy.revision,policy.digest,meta.logical_payload_bytes,meta.subject_count]).changes!==1) throw Error('DH_DURABLE_ROOT_RESERVATION');
+            [bytes,subjects,policy.revision,policy.digest,meta.logical_payload_bytes,meta.subject_count]).changes!==1) throw Error('DH_DURABLE_ROOT_RESERVATION');
         requireDurableCapacity(this.#db,this.#identity.path,limits,0);
         timeGate(started,limits.localOperationMs);
         return accepted(Object.freeze({run:view.value,admissionId:settled?.value.open.admission_id??reservation!.value.fields[1]}));

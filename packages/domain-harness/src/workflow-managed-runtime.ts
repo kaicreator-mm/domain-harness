@@ -150,6 +150,13 @@ export function managedRootCharge(maxItems:number,maxEvents:number,terminalReads
     events:3,activeScopes:1,terminalReads});
 }
 
+/** 原生非预付 Region 入口和持久预约共享同一个保守计费公式。 */
+export function managedRegionEntryCharge(parentFrameCost:number,maxItems:number):ResourceCharge {
+  if(!valid(parentFrameCost)||!valid(maxItems,4096)) throw RangeError('Invalid region entry charge');
+  return Object.freeze({calls:0,steps:1,work:4+3*EVENT_SCAN_WORK+4*(parentFrameCost+frameScanWork(maxItems)),
+    events:3,activeScopes:1,terminalReads:0});
+}
+
 /** 原生根标识由 SDK 分配；持久模式在创建事务前分配，重开时不得重新生成。 */
 export function allocateNativeRootId():string {return randomUUID();}
 
@@ -408,6 +415,8 @@ export class ManagedRuntime {
     const finalCalls = completion === undefined ? 0 : 1 + Number(completion.observe !== undefined) + reads;
     const charge: ResourceCharge = !parent && parentId===undefined && completion!==undefined && actorProjections===undefined && !region
       ? managedRootCharge(this.control.knowledge.maxItems,this.control.limits.maxEvents,reads,completion.observe!==undefined)
+      : region && actorProjections===undefined
+      ? managedRegionEntryCharge(this.frameChainCost(parent),region.knowledge.maxItems)
       : { calls: finalCalls + actorCalls, steps: 1 + finalCalls + actorCalls,
       work: 4 + 3 * EVENT_SCAN_WORK + finalCalls + (completion === undefined
         ? 4 * (this.frameChainCost(parent) + (region ? frameScanWork(region.knowledge.maxItems) : 0)) : knowledgeScanWork(this.control.knowledge.maxItems) + (8 + reads) * this.frameCost + this.progressScanCost)
