@@ -5,7 +5,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from '@photostructure/sqlite';
 import { DurableClientStore } from '../../src/durable-store.js';
-import { DurableRebindManifest, definitionManifestDigest } from '../../src/durable-codec.js';
+import { DurableRebindManifest, definitionManifestDigest, canonicalDurableJson, durableDigest } from '../../src/durable-codec.js';
+import type { BoundDefinition } from '../../src/durable-codec.js';
+import { decodeRootCheckpoint, decodeRootCheckpointProjection, encodeRootCheckpoint, encodeOccurrenceOutputProjection, validateCheckpointProjection, validatePendingClosure, encodeTerminalResultProjection, decodeTerminalResultProjection } from '../../src/durable-checkpoint.js';
+import type { SQLiteTransaction, SQLiteScalar } from '../../src/standard-sqlite.js';
 import { defaultDurableStoreLimits } from '../../src/durable-contract.js';
 import type { DurableReply, DurableValueCodec, DurableWorkflowDefinition, StoreOptions, KnownStoreIdentity, TrustedHostPolicy } from '../../src/durable-contract.js';
 
@@ -682,6 +685,113 @@ test('T03a root data-only publication: actual two typed domains, exact CAS, curr
 
 import type { PersistentActor, PersistentRegion } from '../../src/durable-contract.js';
 import type { WorkflowRegionDefinition } from '../../src/workflow-region-contract.js';
+// This is an actual SQLite data-format witness only. Fixture writes are rolled back;
+// they never substitute for a managed runtime completion, charged admission or terminal result.
+function exerciseAcceptedProjection<T>(path:string,store:DurableClientStore,bound:BoundDefinition<T,Record<never,never>,T,T,'finish'>,
+  run:RunView,result:T,project:(input:unknown)=>T):void {
+  const p=defaultDurableStoreLimits();
+  const before=take(store.rootCheckpoint(bound,run.id,run));
+  const table='dh_wf_'+bound.key,root=run.id;
+  const db=new DatabaseSync(path),rollback=Error('projection fixture rollback');
+  // Same raw SQLite fixture boundary as the corruption/fault cases above.
+  // Never open the protected store through the ordinary SDK database facade.
+  const fixtureTransaction=<R>(action:(tx:SQLiteTransaction)=>R):R=>{
+    db.exec('BEGIN IMMEDIATE');
+    const tx:SQLiteTransaction={active:true,
+      run:(sql,params)=>({changes:Number(db.prepare(sql).run(...params).changes)}),
+      get:<T>(sql:string,params:readonly SQLiteScalar[])=>db.prepare(sql).get(...params) as T|undefined};
+    try {return action(tx);} finally {db.exec('ROLLBACK');}
+  };
+  try {
+    assert.throws(()=>fixtureTransaction(tx=>{
+      const raw=tx.get<{input_digest:string;outcome_json:string|null;result_revision:number|null}>('SELECT input_digest,outcome_json,result_revision FROM dh_runs WHERE run_id=?',[root])!;
+      assert.equal(raw.outcome_json,null);assert.equal(raw.result_revision,null);
+      const prior=tx.get<{checkpoint:Uint8Array;continuation:string}>('SELECT checkpoint,continuation FROM '+table+' WHERE run_id=?',[root])!;
+      const digest=raw.input_digest;
+      let refs=before.checkpoint.children;
+      const read=()=>take(validateCheckpointProjection(tx,root,bound.key,digest,bound.definition.manifest,before.checkpoint.occurrenceRevision,refs,p,bound.definition.limits.maxDepth));
+      let nodes=read();
+      assert.deepEqual(nodes.map(n=>n.status),before.pending.map(()=> 'pending'));
+      const parent=nodes.find(n=>nodes.some(x=>x.parentId===n.id));
+      if(parent) assert.equal(encodeOccurrenceOutputProjection(root,bound.definition.manifest,nodes,parent.id,project(parent.input),p).kind,'rejected');
+      assert.equal(encodeOccurrenceOutputProjection(root,bound.definition.manifest,nodes,nodes[0]!.id,undefined,p).kind,'rejected');
+      const identityFor=(blob:Uint8Array,phase:RunView['phase']='SUCCEEDED')=>({rootId:root,definitionKey:bound.key,requestDigest:digest,
+        resultRevision:1,checkpointDigest:durableDigest(Buffer.from(blob).toString()),phase});
+      assert.equal(encodeTerminalResultProjection(bound,identityFor(prior.checkpoint),{status:'COMPLETE',value:result},prior.checkpoint,prior.continuation,run.revision,p).kind,'rejected');
+      // Prove parent acceptance cannot cover pending descendants, even if raw data status is forged.
+      if(parent) {
+        const fakeNodes=nodes.map(n=>n.parentId===parent.id?{...n,status:'accepted' as const,output:project(n.input)}:n);
+        const forged=take(encodeOccurrenceOutputProjection(root,bound.definition.manifest,fakeNodes,parent.id,project(parent.input),p));
+        const original=tx.get<{payload:Uint8Array}>('SELECT payload FROM dh_occurrences WHERE root_id=? AND occurrence_id=?',[root,parent.id])!;
+        tx.run("UPDATE dh_occurrences SET status='accepted',revision=1,payload=? WHERE root_id=? AND occurrence_id=?",[forged,root,parent.id]);
+        const badRefs=refs.map(r=>r.id===parent.id?{id:r.id,revision:1}:r);
+        assert.equal(validateCheckpointProjection(tx,root,bound.key,digest,bound.definition.manifest,before.checkpoint.occurrenceRevision,badRefs,p,bound.definition.limits.maxDepth).kind,'rejected');
+        tx.run("UPDATE dh_occurrences SET status='pending',revision=0,payload=? WHERE root_id=? AND occurrence_id=?",[original.payload,root,parent.id]);
+      }
+      // Bottom-up candidate projections, only in this deliberately isolated rollback transaction.
+      for (const node of [...nodes].reverse()) {
+        const payload=take(encodeOccurrenceOutputProjection(root,bound.definition.manifest,nodes,node.id,project(node.input),p));
+        assert.equal(tx.run("UPDATE dh_occurrences SET status='accepted',revision=1,payload=? WHERE root_id=? AND occurrence_id=? AND status='pending' AND revision=0",[payload,root,node.id]).changes,1);
+        refs=refs.map(r=>r.id===node.id?{id:r.id,revision:1}:r);
+        nodes=read();
+        const updated=nodes.find(v=>v.id===node.id);
+        assert.equal(updated?.status,'accepted');
+        assert.deepEqual(updated?.status==='accepted'?updated.output:undefined,project(node.input));
+      }
+      assert.equal(nodes.every(n=>n.status==='accepted'),true);
+      const candidate=take(encodeRootCheckpoint(bound,root,digest,'finish',before.checkpoint.state,p,before.checkpoint.occurrenceRevision,refs));
+      assert.equal(decodeRootCheckpoint(bound,root,digest,'finish',candidate,p,run.revision).kind,'rejected');
+      assert.equal(validatePendingClosure(tx,root,bound.key,digest,bound.definition.manifest,before.checkpoint.occurrenceRevision,refs,p,bound.definition.limits.maxDepth).kind,'rejected');
+      const decoded=take(decodeRootCheckpointProjection(bound,root,digest,'finish',candidate,p,run.revision));
+      assert.deepEqual(decoded.children,refs);
+      const identity=identityFor(candidate);
+      const terminal=take(encodeTerminalResultProjection(bound,identity,{status:'COMPLETE',value:result},candidate,'finish',run.revision,p));
+      assert.deepEqual(take(decodeTerminalResultProjection(bound,identity,terminal,candidate,'finish',run.revision,p)),{status:'COMPLETE',value:result});
+      assert.equal(decodeTerminalResultProjection(bound,{...identity,resultRevision:2},terminal,candidate,'finish',run.revision,p).kind,'rejected');
+      assert.equal(decodeTerminalResultProjection(bound,{...identity,rootId:'foreign'},terminal,candidate,'finish',run.revision,p).kind,'rejected');
+      assert.equal(decodeTerminalResultProjection(bound,identity,terminal,prior.checkpoint,'finish',run.revision,p).kind,'rejected');
+      assert.equal(decodeTerminalResultProjection(bound,{...identity,phase:'RUNNING'},terminal,candidate,'finish',run.revision,p).kind,'rejected');
+      const rejection={status:'REJECT' as const,reason:{code:'BUSINESS_DENIED',message:'request refused'}};
+      const rejectionIdentity=identityFor(prior.checkpoint,'REJECTED');
+      const rejected=take(encodeTerminalResultProjection(bound,rejectionIdentity,rejection,prior.checkpoint,'finish',run.revision,p));
+      assert.deepEqual(take(decodeTerminalResultProjection(bound,rejectionIdentity,rejected,prior.checkpoint,'finish',run.revision,p)),rejection);
+      const failure={status:'FAILED' as const,reason:{code:'BUSINESS_FAILED',message:'request failed'}};
+      const failureIdentity=identityFor(prior.checkpoint,'FAILED');
+      const failed=take(encodeTerminalResultProjection(bound,failureIdentity,failure,prior.checkpoint,'finish',run.revision,p));
+      assert.deepEqual(take(decodeTerminalResultProjection(bound,failureIdentity,failed,prior.checkpoint,'finish',run.revision,p)),failure);
+      const one=nodes[0]!,two=nodes[1]!;
+      const onePayload=tx.get<{payload:Uint8Array}>('SELECT payload FROM dh_occurrences WHERE root_id=? AND occurrence_id=?',[root,one.id])!.payload;
+      const twoPayload=tx.get<{payload:Uint8Array}>('SELECT payload FROM dh_occurrences WHERE root_id=? AND occurrence_id=?',[root,two.id])!.payload;
+      const alter=(value:unknown)=>Buffer.from(take(canonicalDurableJson(value,p,p.maxRecordBytes)));
+      const stored=JSON.parse(Buffer.from(onePayload).toString()) as {result:Record<string,unknown>};
+      for(const replacement of [twoPayload,alter({...stored,result:{...stored.result,occurrenceId:two.id}}),alter({...stored,result:{...stored.result,outputJson:'null'}})]) {
+        tx.run('UPDATE dh_occurrences SET payload=? WHERE root_id=? AND occurrence_id=?',[replacement,root,one.id]);
+        assert.equal(validateCheckpointProjection(tx,root,bound.key,digest,bound.definition.manifest,before.checkpoint.occurrenceRevision,refs,p,bound.definition.limits.maxDepth).kind,'rejected');
+      }
+      tx.run('UPDATE dh_occurrences SET payload=? WHERE root_id=? AND occurrence_id=?',[onePayload,root,one.id]);
+      assert.equal(read().length,nodes.length);
+      // Persist the terminal representation in the real existing schema only within the rollback fixture.
+      assert.equal(tx.run('UPDATE '+table+' SET checkpoint=? WHERE run_id=?',[candidate,root]).changes,1);
+      assert.equal(tx.run("UPDATE dh_runs SET outcome_json=?,result_revision=?,phase='SUCCEEDED' WHERE run_id=?",[terminal,identity.resultRevision,root]).changes,1);
+      const storedResult=tx.get<{outcome_json:string;result_revision:number;phase:RunView['phase']}>('SELECT outcome_json,result_revision,phase FROM dh_runs WHERE run_id=?',[root])!;
+      const storedCheckpoint=tx.get<{checkpoint:Uint8Array;continuation:string}>('SELECT checkpoint,continuation FROM '+table+' WHERE run_id=?',[root])!;
+      assert.deepEqual(take(decodeTerminalResultProjection(bound,{...identity,resultRevision:storedResult.result_revision,phase:storedResult.phase},
+        storedResult.outcome_json,storedCheckpoint.checkpoint,storedCheckpoint.continuation,run.revision,p)),{status:'COMPLETE',value:result});
+
+      const omitted=JSON.parse(Buffer.from(candidate).toString()) as {obligations:string[]};
+      omitted.obligations=[one.id];
+      assert.equal(decodeRootCheckpointProjection(bound,root,digest,'finish',alter(omitted),p,run.revision).kind,'rejected');
+      throw rollback;
+    }),error=>error===rollback);
+    // The actual persisted store has never published an accepted result or discharged obligations.
+    const after=take(store.rootCheckpoint(bound,root,run));
+    assert.deepEqual(after.checkpoint,before.checkpoint);
+    assert.deepEqual(after.pending,before.pending);
+    assert.equal(after.run.phase,'RUNNING');
+    assert.equal(db.prepare('SELECT outcome_json FROM dh_runs WHERE run_id=?').get(root)?.outcome_json,null);
+  } finally {db.close();}
+}
+
 test('T03a: actual registered pending child/actor/region closure, typed inputs and atomic publication across two roots',()=>{
   const dir=mkdtempSync(join(tmpdir(),'dh-pending-closure-'));
   const path=join(dir,'client.sqlite'),empty=DurableRebindManifest.declare(()=>{});
@@ -775,6 +885,7 @@ test('T03a: actual registered pending child/actor/region closure, typed inputs a
       take(store.close());store=take(DurableClientStore.open(options,'open-known'));a=take(store.bind(catalog));
       const rebound=take(store.rootCheckpoint(a,first.id,all.run));
       assert.deepEqual(rebound.pending.map(v=>[v.id,v.parentId,v.input]),all.pending.map(v=>[v.id,v.parentId,v.input]));
+      exerciseAcceptedProjection(path,store,a,all.run,84n,input=>(input as bigint)*7n);
       assert.equal(executed,0);
     } finally {raw.close();}
     take(store.close());
@@ -791,6 +902,8 @@ test('T03a: actual registered pending child/actor/region closure, typed inputs a
     const rebound=take(store.rootCheckpoint(b,created.id,next.run));
     assert.equal((rebound.pending[0]?.input as Date).toISOString(),'2027-01-01T00:00:00.000Z');
     assert.equal((rebound.pending[1]?.input as Date).toISOString(),'2027-01-01T00:00:00.000Z');
-    assert.equal(rebound.pending[1]?.kind,'region');assert.equal(executed,0);
+    assert.equal(rebound.pending[1]?.kind,'region');
+    exerciseAcceptedProjection(repairOptions.path,store,b,next.run,new Date('2027-01-08T00:00:00Z'),input=>new Date((input as Date).getTime()+7*86400000));
+    assert.equal(executed,0);
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
 });

@@ -1,6 +1,6 @@
 import { types } from 'node:util';
 import { accepted, rejected, definitionPinDigest } from './durable-contract.js';
-import type { DurableReply, DurableStoreLimits } from './durable-contract.js';
+import type { DurableReply, DurableStoreLimits, RunPhase } from './durable-contract.js';
 import { canonicalDurableJson, decodeDurableValue, encodeDurableValue, durableDigest, lookupOccurrenceDeclaration } from './durable-codec.js';
 import type { BoundDefinition, DurableRebindManifest, OccurrenceDeclarationKind } from './durable-codec.js';
 import type { SQLiteTransaction } from './standard-sqlite.js';
@@ -21,7 +21,7 @@ interface RootCheckpoint {
 
 function envelope(rootId:string,definitionKey:string,requestDigest:string,continuation:string,stateJson:string,revision:number,children:readonly OccurrenceRef[]):RootCheckpoint {
   return {version:1,kind:revision===0?'initial':'checkpoint',rootId,definitionKey,requestDigest,continuation,stateJson,
-    occurrences:[{id:rootId,revision},...children],graphRevision:0,obligations:children.map(c=>c.id)};
+    occurrences:[{id:rootId,revision},...children],graphRevision:0,obligations:children.filter(c=>c.revision===0).map(c=>c.id)};
 }
 
 /** 根数据边界仅包含已注册的 continuation 和类型化状态；不是执行成功或已接受子节点。 */
@@ -46,9 +46,9 @@ export function encodeInitialCheckpoint<I,M extends object,S,O,C extends string>
 
 export interface RootCheckpointState<S,C extends string> {readonly state:S;readonly next:C;readonly occurrenceRevision:number;readonly children:readonly OccurrenceRef[]}
 
-/** 仅验证根自身的数据边界；子节点、动态编辑及运行证明尚不能通过这个受限路径。 */
-export function decodeRootCheckpoint<I,M extends object,S,O,C extends string>(
-  bound:BoundDefinition<I,M,S,O,C>,rootId:string,requestDigest:string,next:string,blob:Uint8Array,p:DurableStoreLimits,maximumRevision:number,
+/** 已接受投影只能由数据校验专用入口解析；正常所有权与执行路径暂时只接受 pending。 */
+function decodeRootCheckpointData<I,M extends object,S,O,C extends string>(
+  bound:BoundDefinition<I,M,S,O,C>,rootId:string,requestDigest:string,next:string,blob:Uint8Array,p:DurableStoreLimits,maximumRevision:number,projectionOnly:boolean,
 ):DurableReply<RootCheckpointState<S,C>> {
   if (typeof next!=='string'||!next.trim()||next.includes('\0')||Buffer.byteLength(next)>p.maxKeyBytes||!bound.current()||!Object.hasOwn(bound.definition.continuations,next)) return rejected('PIN_MISMATCH');
   if (!(blob instanceof Uint8Array)||blob.byteLength>p.maxCheckpointBytes) return rejected('BOUND_EXCEEDED');
@@ -63,8 +63,8 @@ export function decodeRootCheckpoint<I,M extends object,S,O,C extends string>(
     const children:OccurrenceRef[]=[],seen=new Set([rootId]);
     for (const ref of (parsed.occurrences as unknown[]).slice(1)) {
       if (!ref||typeof ref!=='object'||!('id' in ref)||!('revision' in ref)||typeof ref.id!=='string'||
-          !/^[0-9a-f]{64}$/.test(ref.id)||seen.has(ref.id)||ref.revision!==0) return rejected('CODEC_INVALID');
-      seen.add(ref.id);children.push(Object.freeze({id:ref.id,revision:0}));
+          !/^[0-9a-f]{64}$/.test(ref.id)||seen.has(ref.id)||(ref.revision!==0&&(!projectionOnly||ref.revision!==1))) return rejected('CODEC_INVALID');
+      seen.add(ref.id);children.push(Object.freeze({id:ref.id,revision:ref.revision}));
     }
     if (revision===0&&children.length) return rejected('CODEC_INVALID');
     const expected=canonicalDurableJson(envelope(rootId,bound.key,requestDigest,next,parsed.stateJson,revision,children),p,p.maxCheckpointBytes);
@@ -76,6 +76,19 @@ export function decodeRootCheckpoint<I,M extends object,S,O,C extends string>(
   } catch {return rejected('CODEC_INVALID');}
 }
 
+
+export function decodeRootCheckpoint<I,M extends object,S,O,C extends string>(
+  bound:BoundDefinition<I,M,S,O,C>,rootId:string,requestDigest:string,next:string,blob:Uint8Array,p:DurableStoreLimits,maximumRevision:number,
+):DurableReply<RootCheckpointState<S,C>> {
+  return decodeRootCheckpointData(bound,rootId,requestDigest,next,blob,p,maximumRevision,false);
+}
+
+/** 数据格式验证专用：成功解析不等于恢复执行许可或已完成业务证明。 */
+export function decodeRootCheckpointProjection<I,M extends object,S,O,C extends string>(
+  bound:BoundDefinition<I,M,S,O,C>,rootId:string,requestDigest:string,next:string,blob:Uint8Array,p:DurableStoreLimits,maximumRevision:number,
+):DurableReply<RootCheckpointState<S,C>> {
+  return decodeRootCheckpointData(bound,rootId,requestDigest,next,blob,p,maximumRevision,true);
+}
 
 /** 根 occurrence 只引用根状态列，不复制 state，不构成已接受的业务结果。 */
 export function initialRootOccurrence(rootId:string,definitionKey:string,requestDigest:string,p:DurableStoreLimits):
@@ -106,9 +119,15 @@ export interface PendingOccurrenceRequest {
 interface PendingOccurrencePayload {
   readonly version:1;readonly kind:OccurrenceDeclarationKind;readonly key:string;readonly inputJson:string;readonly stage?:string;
 }
-export interface PendingOccurrence {
+interface OccurrenceDataBase {
   readonly id:string;readonly parentId:string;readonly kind:OccurrenceDeclarationKind;readonly declarationKey:string;
   readonly instanceKey:string;readonly input:unknown;readonly stage?:string;readonly manifest?:DurableRebindManifest;readonly depth:number;readonly encodedBytes:number;readonly inputDigest:string;readonly pinDigest:string;
+}
+export interface PendingOccurrence extends OccurrenceDataBase {readonly status:'pending'}
+export interface AcceptedOccurrenceProjection extends OccurrenceDataBase {readonly status:'accepted';readonly output:unknown}
+export type OccurrenceData=PendingOccurrence|AcceptedOccurrenceProjection;
+interface AcceptedOutputPayload {
+  readonly rootId:string;readonly occurrenceId:string;readonly pinDigest:string;readonly inputDigest:string;readonly outputJson:string;
 }
 type OccurrenceInsert=readonly [string,string,string,string,string,string,string,'pending',Uint8Array,0];
 const keyBound=(s:unknown,p:DurableStoreLimits):s is string=>typeof s==='string'&&!!s.trim()&&!s.includes('\0')&&Buffer.byteLength(s)<=p.maxKeyBytes;
@@ -130,20 +149,25 @@ function stageCheck(declaration:ReturnType<typeof lookupOccurrenceDeclaration> &
   } catch {return rejected('INVALID_DEFINITION');}
 }
 
-/** 只接受未执行的声明输入，不从持久数据签发 accepted 输出或运行证明。 */
-export function validatePendingClosure(tx:SQLiteTransaction,root:string,definitionKey:string,requestDigest:string,
-  manifest:DurableRebindManifest,revision:number,children:readonly OccurrenceRef[],p:DurableStoreLimits,maxDepth:number):DurableReply<readonly PendingOccurrence[]> {
+/** 结构化投影不能签发运行时证明；正常恢复在预算及 native 接线之前只走 pending-only。 */
+function validateOccurrenceData(tx:SQLiteTransaction,root:string,definitionKey:string,requestDigest:string,
+  manifest:DurableRebindManifest,revision:number,children:readonly OccurrenceRef[],p:DurableStoreLimits,maxDepth:number,
+  projectionOnly:boolean):DurableReply<readonly OccurrenceData[]> {
   const rootCheck=validateRootOccurrence(tx,root,definitionKey,requestDigest,p,revision,false);
   if (rootCheck.kind!=='accepted') return rootCheck;
   if (children.length+1>p.maxOccurrencesPerRun) return rejected('BOUND_EXCEEDED');
   const count=tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_occurrences WHERE root_id=? LIMIT ?)',[root,children.length+2])?.n;
   if (count!==children.length+1) return rejected('STORE_CORRUPT');
-  const result:PendingOccurrence[]=[],parents=new Map<string,{manifest:DurableRebindManifest;depth:number}>([[root,{manifest,depth:0}]]);
+  const result:OccurrenceData[]=[],parents=new Map<string,{manifest:DurableRebindManifest;depth:number}>([[root,{manifest,depth:0}]]);
   let bytes=0;
+  const seen=new Set([root]);
   for (const ref of children) {
+    if (seen.has(ref.id)||!keyBound(ref.id,p)||(ref.revision!==0&&(!projectionOnly||ref.revision!==1))) return rejected('STORE_CORRUPT');
+    seen.add(ref.id);
+    const status=ref.revision===0?'pending':'accepted';
     const row=tx.get<{parent_occurrence:string;declaration_key:string;instance_key:string;pin_digest:string;input_digest:string;payload:Uint8Array}>(
-      "SELECT parent_occurrence,declaration_key,instance_key,pin_digest,input_digest,payload FROM dh_occurrences WHERE root_id=? AND occurrence_id=? AND revision=? AND status='pending' AND length(payload)<=? AND length(CAST(parent_occurrence AS BLOB))<=? AND length(CAST(declaration_key AS BLOB))<=? AND length(CAST(instance_key AS BLOB))<=? AND length(pin_digest)=64 AND length(input_digest)=64",
-      [root,ref.id,ref.revision,p.maxRecordBytes,p.maxKeyBytes,p.maxKeyBytes,p.maxKeyBytes]);
+      "SELECT parent_occurrence,declaration_key,instance_key,pin_digest,input_digest,payload FROM dh_occurrences WHERE root_id=? AND occurrence_id=? AND revision=? AND status=? AND length(payload)<=? AND length(CAST(parent_occurrence AS BLOB))<=? AND length(CAST(declaration_key AS BLOB))<=? AND length(CAST(instance_key AS BLOB))<=? AND length(pin_digest)=64 AND length(input_digest)=64",
+      [root,ref.id,ref.revision,status,p.maxRecordBytes,p.maxKeyBytes,p.maxKeyBytes,p.maxKeyBytes]);
     if (!row||!keyBound(row.instance_key,p)||!(row.payload instanceof Uint8Array)) return rejected('STORE_CORRUPT');
     bytes+=row.payload.byteLength;
     if (bytes>p.maxCheckpointBytes) return rejected('BOUND_EXCEEDED');
@@ -152,9 +176,15 @@ export function validatePendingClosure(tx:SQLiteTransaction,root:string,definiti
     try {
       const text=Buffer.from(row.payload).toString('utf8');
       if (!Buffer.from(text).equals(Buffer.from(row.payload))) return rejected('CODEC_INVALID');
-      const payload=JSON.parse(text) as Partial<PendingOccurrencePayload>|null;
+      const payload=JSON.parse(text) as (Partial<PendingOccurrencePayload>&{result?:Partial<AcceptedOutputPayload>})|null;
       if (!payload||!payload.kind||!kinds.has(payload.kind)||!keyBound(payload.key,p)||typeof payload.inputJson!=='string') return rejected('CODEC_INVALID');
-      const canonical=canonicalDurableJson(pendingPayload(payload.kind,payload.key,payload.inputJson,payload.stage),p,p.maxRecordBytes);
+      const base=pendingPayload(payload.kind,payload.key,payload.inputJson,payload.stage);
+      let resultPayload:AcceptedOutputPayload|undefined;
+      if (status==='accepted') {
+        if (!payload.result||typeof payload.result.outputJson!=='string') return rejected('CODEC_INVALID');
+        resultPayload={rootId:root,occurrenceId:ref.id,pinDigest:row.pin_digest,inputDigest:row.input_digest,outputJson:payload.result.outputJson};
+      }
+      const canonical=canonicalDurableJson(resultPayload?{...base,result:resultPayload}:base,p,p.maxRecordBytes);
       if (canonical.kind!=='accepted'||canonical.value!==text||row.declaration_key!==JSON.stringify([payload.kind,payload.key])||
           occurrenceId(root,row.parent_occurrence,payload.kind,payload.key,row.instance_key)!==ref.id||
           durableDigest(payload.inputJson)!==row.input_digest) return rejected('STORE_CORRUPT');
@@ -169,14 +199,74 @@ export function validatePendingClosure(tx:SQLiteTransaction,root:string,definiti
       // 阶段检查只能验证输入，不可通过可变对象偷偷改写已保存的投影。
       const again=decodeDurableValue(declaration.value.input,payload.inputJson,p,p.maxRecordBytes);
       if (again.kind!=='accepted') return again;
-      const item=Object.freeze({id:ref.id,parentId:row.parent_occurrence,kind:payload.kind,declarationKey:payload.key,
+      const common={id:ref.id,parentId:row.parent_occurrence,kind:payload.kind,declarationKey:payload.key,
         instanceKey:row.instance_key,input:again.value,depth:parent.depth+1,encodedBytes:row.payload.byteLength,inputDigest:row.input_digest,pinDigest:row.pin_digest,
-        ...(payload.stage===undefined?{}:{stage:payload.stage}),...(declaration.value.childManifest?{manifest:declaration.value.childManifest}:{})});
+        ...(payload.stage===undefined?{}:{stage:payload.stage}),...(declaration.value.childManifest?{manifest:declaration.value.childManifest}:{})};
+      let item:OccurrenceData;
+      if (resultPayload) {
+        const output=decodeDurableValue(declaration.value.output,resultPayload.outputJson,p,p.maxRecordBytes);
+        if (output.kind!=='accepted') return output;
+        item=Object.freeze({...common,status:'accepted',output:output.value});
+      } else item=Object.freeze({...common,status:'pending'});
       result.push(item);
       if (item.manifest) parents.set(ref.id,{manifest:item.manifest,depth:item.depth});
     } catch {return rejected('CODEC_INVALID');}
   }
+  // 已完成的父节点不能掩盖仍未完成的后代；线性反向传播，禁止递归爆栈。
+  const unresolved=new Set<string>();
+  for (let i=result.length-1;i>=0;i--) {
+    const item=result[i]!;
+    if (item.status==='accepted'&&unresolved.has(item.id)) return rejected('STORE_CORRUPT');
+    if (item.status==='pending'||unresolved.has(item.id)) unresolved.add(item.parentId);
+  }
   return accepted(Object.freeze(result));
+}
+
+export function validatePendingClosure(tx:SQLiteTransaction,root:string,definitionKey:string,requestDigest:string,
+  manifest:DurableRebindManifest,revision:number,children:readonly OccurrenceRef[],p:DurableStoreLimits,maxDepth:number):DurableReply<readonly PendingOccurrence[]> {
+  const result=validateOccurrenceData(tx,root,definitionKey,requestDigest,manifest,revision,children,p,maxDepth,false);
+  if (result.kind!=='accepted') return result;
+  const pending=result.value.filter((v):v is PendingOccurrence=>v.status==='pending');
+  return pending.length===result.value.length?accepted(Object.freeze(pending)):rejected('STORE_CORRUPT');
+}
+
+/** 只用于数据投影的严格读取；调用方仍须另外证明 native 完成及当前权限。 */
+export function validateCheckpointProjection(tx:SQLiteTransaction,root:string,definitionKey:string,requestDigest:string,
+  manifest:DurableRebindManifest,revision:number,children:readonly OccurrenceRef[],p:DurableStoreLimits,maxDepth:number):DurableReply<readonly OccurrenceData[]> {
+  return validateOccurrenceData(tx,root,definitionKey,requestDigest,manifest,revision,children,p,maxDepth,true);
+}
+
+/** 编码候选输出，不执行 SQL、不改变义务、不签发 accepted proof。 */
+export function encodeOccurrenceOutputProjection(root:string,manifest:DurableRebindManifest,nodes:readonly OccurrenceData[],
+  id:string,output:unknown,p:DurableStoreLimits):DurableReply<Uint8Array> {
+  try {
+    if (nodes.length+1>p.maxOccurrencesPerRun) return rejected('BOUND_EXCEEDED');
+    const node=nodes.find(n=>n.id===id);
+    if (!node||node.status!=='pending') return rejected('REVISION_CONFLICT');
+    const parent=node.parentId===root?{manifest}:nodes.find(n=>n.id===node.parentId);
+    if (!parent?.manifest) return rejected('PIN_MISMATCH');
+    const declaration=lookupOccurrenceDeclaration(parent.manifest,node.kind,node.declarationKey,p);
+    if (declaration.kind!=='accepted') return declaration;
+    const pin=definitionPinDigest(declaration.value.pin,p.maxKeyBytes);
+    if (pin.kind!=='accepted'||pin.value!==node.pinDigest||occurrenceId(root,node.parentId,node.kind,node.declarationKey,node.instanceKey)!==id) return rejected('PIN_MISMATCH');
+    const input=encodeDurableValue(declaration.value.input,node.input,p,p.maxRecordBytes);
+    if (input.kind!=='accepted'||durableDigest(input.value)!==node.inputDigest) return rejected('CODEC_INVALID');
+    const decoded=decodeDurableValue(declaration.value.input,input.value,p,p.maxRecordBytes);
+    if (decoded.kind!=='accepted') return decoded;
+    const checked=stageCheck(declaration,node.kind,node.stage,decoded.value,p);
+    if (checked.kind!=='accepted') return checked;
+    // 父候选不能在任一直接子节点尚未接受时产生；闭包校验还检查全部后代。
+    if (nodes.some(n=>n.parentId===id&&n.status!=='accepted')) return rejected('CONTROL_STOPPED');
+    const value=encodeDurableValue(declaration.value.output,output,p,p.maxRecordBytes);
+    if (value.kind!=='accepted') return value;
+    if (decodeDurableValue(declaration.value.output,value.value,p,p.maxRecordBytes).kind!=='accepted') return rejected('CODEC_INVALID');
+    const result:AcceptedOutputPayload={rootId:root,occurrenceId:id,pinDigest:pin.value,inputDigest:node.inputDigest,outputJson:value.value};
+    const encoded=canonicalDurableJson({...pendingPayload(node.kind,node.declarationKey,input.value,node.stage),result},p,p.maxRecordBytes);
+    if (encoded.kind!=='accepted') return encoded;
+    const blob=Buffer.from(encoded.value);
+    if (nodes.reduce((sum,n)=>sum+n.encodedBytes,0)-node.encodedBytes+blob.byteLength>p.maxCheckpointBytes) return rejected('BOUND_EXCEEDED');
+    return accepted(blob);
+  } catch {return rejected('CODEC_INVALID');}
 }
 
 export function preparePendingOccurrence(root:string,manifest:DurableRebindManifest,existing:readonly PendingOccurrence[],
@@ -214,9 +304,74 @@ export function preparePendingOccurrence(root:string,manifest:DurableRebindManif
     const detached=decodeDurableValue(declaration.value.input,encoded.value,p,p.maxRecordBytes);
     if (detached.kind!=='accepted') return detached;
     const row:OccurrenceInsert=[root,id,request.parentId,declarationKey,request.instanceKey,pin.value,inputDigest,'pending',payloadBytes,0];
-    const pending:PendingOccurrence=Object.freeze({id,parentId:request.parentId,kind,declarationKey:key,instanceKey:request.instanceKey,
+    const pending:PendingOccurrence=Object.freeze({status:'pending',id,parentId:request.parentId,kind,declarationKey:key,instanceKey:request.instanceKey,
       input:detached.value,depth:parent.depth+1,encodedBytes:payloadBytes.byteLength,inputDigest,pinDigest:pin.value,...(request.stage===undefined?{}:{stage:request.stage}),
       ...(declaration.value.childManifest?{manifest:declaration.value.childManifest}:{})});
     return accepted(Object.freeze({row,pending}));
   } catch {return rejected('INVALID_DEFINITION');}
+}
+
+
+export type TerminalResultProjection<O>=Readonly<{status:'COMPLETE';value:O}>|
+  Readonly<{status:'REJECT'|'FAILED';reason:Readonly<{code:string;message:string}>}>;
+interface ResultIdentity {readonly rootId:string;readonly definitionKey:string;readonly requestDigest:string;
+  readonly resultRevision:number;readonly checkpointDigest:string;readonly phase:RunPhase}
+function resultIdentity(identity:ResultIdentity,p:DurableStoreLimits):boolean {
+  return keyBound(identity.rootId,p)&&/^[0-9a-f]{64}$/.test(identity.definitionKey)&&
+    /^[0-9a-f]{64}$/.test(identity.requestDigest)&&/^[0-9a-f]{64}$/.test(identity.checkpointDigest)&&
+    Number.isSafeInteger(identity.resultRevision)&&identity.resultRevision>0;
+}
+function terminalEnvelope(identity:ResultIdentity,result:unknown):unknown {
+  return {version:1,rootId:identity.rootId,definitionKey:identity.definitionKey,requestDigest:identity.requestDigest,
+    resultRevision:identity.resultRevision,checkpointDigest:identity.checkpointDigest,phase:identity.phase,result};
+}
+
+/** 终态数据编码不产生终态、不写入结果列；只有实际 managed completion 可以接纳该候选。 */
+export function encodeTerminalResultProjection<I,M extends object,S,O,C extends string>(bound:BoundDefinition<I,M,S,O,C>,
+  identity:ResultIdentity,outcome:TerminalResultProjection<O>,checkpoint:Uint8Array,continuation:string,runRevision:number,p:DurableStoreLimits):DurableReply<string> {
+  try {
+    if (!bound.current()||bound.key!==identity.definitionKey||!resultIdentity(identity,p)) return rejected('PIN_MISMATCH');
+    if (!(checkpoint instanceof Uint8Array)||checkpoint.byteLength>p.maxCheckpointBytes||
+        !Number.isSafeInteger(runRevision)||identity.resultRevision>runRevision||
+        durableDigest(Buffer.from(checkpoint).toString('utf8'))!==identity.checkpointDigest) return rejected('STORE_CORRUPT');
+    const boundary=decodeRootCheckpointProjection(bound,identity.rootId,identity.requestDigest,continuation,checkpoint,p,runRevision);
+    if (boundary.kind!=='accepted') return boundary;
+    let result:unknown;
+    if (outcome.status==='COMPLETE') {
+      if (identity.phase!=='SUCCEEDED'||boundary.value.children.some(ref=>ref.revision===0)) return rejected('CONTROL_STOPPED');
+      const value=encodeDurableValue(bound.definition.output,outcome.value,p,p.maxRecordBytes);
+      if (value.kind!=='accepted') return value;
+      if (decodeDurableValue(bound.definition.output,value.value,p,p.maxRecordBytes).kind!=='accepted') return rejected('CODEC_INVALID');
+      result={status:'COMPLETE',outputJson:value.value};
+    } else {
+      if (outcome.status!=='REJECT'&&outcome.status!=='FAILED') return rejected('INVALID_DEFINITION');
+      if (identity.phase!==(outcome.status==='REJECT'?'REJECTED':'FAILED')) return rejected('CONTROL_STOPPED');
+      if (!keyBound(outcome.reason.code,p)||typeof outcome.reason.message!=='string'||!outcome.reason.message.trim()||
+          Buffer.byteLength(outcome.reason.message)>p.maxRecordBytes) return rejected('CODEC_INVALID');
+      result={status:outcome.status,reason:{code:outcome.reason.code,message:outcome.reason.message}};
+    }
+    const encoded=canonicalDurableJson(terminalEnvelope(identity,result),p,p.maxRecordBytes);
+    return bound.current()?encoded:rejected('PIN_MISMATCH');
+  } catch {return rejected('CODEC_INVALID');}
+}
+
+export function decodeTerminalResultProjection<I,M extends object,S,O,C extends string>(bound:BoundDefinition<I,M,S,O,C>,
+  identity:ResultIdentity,text:string,checkpoint:Uint8Array,continuation:string,runRevision:number,p:DurableStoreLimits):DurableReply<TerminalResultProjection<O>> {
+  if (typeof text!=='string'||Buffer.byteLength(text)>p.maxRecordBytes) return rejected('BOUND_EXCEEDED');
+  try {
+    if (!bound.current()||bound.key!==identity.definitionKey||!resultIdentity(identity,p)) return rejected('PIN_MISMATCH');
+    const parsed=JSON.parse(text) as {result?:{status?:unknown;outputJson?:unknown;reason?:{code?:unknown;message?:unknown}}}|null;
+    const result=parsed?.result;
+    let outcome:TerminalResultProjection<O>;
+    if (result?.status==='COMPLETE'&&typeof result.outputJson==='string') {
+      const value=decodeDurableValue(bound.definition.output,result.outputJson,p,p.maxRecordBytes);
+      if (value.kind!=='accepted') return value;
+      outcome=Object.freeze({status:'COMPLETE',value:value.value});
+    } else if ((result?.status==='REJECT'||result?.status==='FAILED')&&typeof result.reason?.code==='string'&&typeof result.reason.message==='string') {
+      outcome=Object.freeze({status:result.status,reason:Object.freeze({code:result.reason.code,message:result.reason.message})});
+    } else return rejected('CODEC_INVALID');
+    const check=encodeTerminalResultProjection(bound,identity,outcome,checkpoint,continuation,runRevision,p);
+    if (check.kind!=='accepted') return check;
+    return check.value===text?accepted(outcome):rejected('CODEC_INVALID');
+  } catch {return rejected('CODEC_INVALID');}
 }
