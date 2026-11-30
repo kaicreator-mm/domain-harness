@@ -2069,3 +2069,43 @@ test('T03b/c: nested child composition charges every ancestor and reuses accepte
   }
   try{await exercise('nested-catalog',quantity,12n,24n,36n);await exercise('nested-repair',deadline,new Date('2027-01-01T00:00:00Z'),new Date('2027-01-02T00:00:00Z'),new Date('2027-01-08T00:00:00Z'));}finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('T03b/c: dynamic Region inserts a bound Function, persists typed Slot flow and reuses the sealed result',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-dynamic-region-'));
+  async function exercise<T>(id:string,codec:DurableValueCodec<T>,guard:(v:unknown)=>v is T,input:T,intermediate:T,output:T):Promise<void>{
+    const path=join(dir,id+'.sqlite'),empty=DurableRebindManifest.declare(()=>{}),leaf=definition(id+'-leaf',codec,empty,v=>v);
+    const token=createWorkflowSlot(id+'-slot',guard),slot:PersistentSlot<T>={key:'typed',slot:token,codec};
+    const ok=<V>(value:V)=>({status:'COMPLETE' as const,value});
+    let known:KnownStoreIdentity|undefined,calls=0,plans=0,completions=0,rootSteps=0,error:unknown;
+    const cap=bindWorkflowFunction<T,T>({id:'calculate',description:'typed transform',inputs:{value:token},outputs:{value:token},input:r=>r.read('value',token),output:(v,w)=>w.put('value',token,v),node:{id:'calculate',goal:'typed transform',requiredKnowledge:[],before:()=>ok(undefined),run:v=>{calls++;assert.deepEqual(v,calls===1?input:intermediate);return ok(calls===1?intermediate:output);},after:()=>ok(undefined),project:()=>({effect:'none',detail:null}),replay:'pure-read-only'}});
+    const anchor:WorkflowNodeProposal={alias:'required',capability:cap.id,input:{value:{kind:'context',slot:'value'}}};
+    const template:WorkflowNodeProposal={alias:'optional',capability:cap.id,input:{value:{kind:'result',node:'required',slot:'value'}}};
+    const d:WorkflowRegionDefinition<T,T>={id:id+'-region',goal:'typed flow',constraints:[],limits:{maxWork:10000000,maxDescendantDepth:1,maxCandidateBytes:4096,maxJsonDepth:16,maxJsonItems:1024,maxNodes:8,maxBindings:16,maxEdits:4,maxProjectionBytes:32768},capabilities:[cap],knowledge:{maxItems:4,equal:Object.is,current:()=>({epoch:0,context:{scope:id,revisions:new Map([['authority','v1']])}})},current:()=>true,requiredKnowledge:[{key:'value',accepts:['authority']}],optionalKnowledge:[],contextSlots:{value:token},layout:[{kind:'anchor',id:'anchor',node:anchor},{kind:'gap',id:'gap',templates:[template],seed:[]}],replay:'pure-read-only',
+      refresh:(_v,_root,_view,writer)=>{takeOutcome(writer.put('value',token,input));return ok({changed:[],dependencies:[{key:'value',dependsOn:[]}],observations:[{key:'value',origin:'authority',state:'known',value:input,source:{id:'authority',scope:id,revision:'v1'}}],slotEvidence:{value:['value']}});},
+      plan:v=>{plans++;const pending=v.progress.some(n=>n.state==='pending');const insert=v.progress.length===1&&!pending;return ok({source:'native',proposal:{runId:v.runId,regionId:v.regionId,planRevision:v.planRevision??0,factRevision:v.factRevision,action:pending||insert?'continue':'finish',edits:insert?[{kind:'insert',gap:'gap',node:{...template,input:{value:{kind:'result',node:v.progress[0]!.instanceId,slot:'value'}}}}]:[]}});},admit:()=>ok(undefined),canSkip:()=>ok(undefined),canRebind:()=>ok(undefined),complete:v=>{completions++;const n=v.progress.at(-1)!;return v.reader.read(n.instanceId+'/value',token);}};
+    function takeOutcome<V>(r:import('../../src/standard-workflow.js').StandardWorkflowOutcome<V>):V{assert.equal(r.status,'COMPLETE');if(r.status!=='COMPLETE')throw Error('outcome');return r.value;}
+    const region:PersistentRegion<T,T>={key:'region',pin:leaf.pin,input:codec,output:codec,definition:d};
+    const manifest=DurableRebindManifest.declare(r=>{r.slot(slot);r.region(region);}),base=definition(id+'-root',codec,manifest,v=>v);
+    const root0:typeof base={...base,limits:{...base.limits,maxCalls:100,maxSteps:150},control:()=>{const c=base.control();return {...c,limits:{...c.limits,maxWork:15000000,maxActiveMs:3000,maxEvents:200}};},continuations:{finish:async(ctx,v)=>{try{rootSteps++;assert.deepEqual(await ctx.region(region,'flow',input),ok(output));return rootSteps===1?{kind:'checkpoint',next:'finish',state:output}:{kind:'complete',outcome:ok(v)};}catch(e){error=e;throw e;}}}};
+    const root={...root0,pin:{...root0.pin,codecManifestDigest:take(definitionManifestDigest(root0,defaultDurableStoreLimits()))}};
+    const options:StoreOptions={path,namespace:'app',storeId:id,declarations:manifest,policy:policy(()=>known,()=>1000)};
+    let store:DurableClientStore|undefined;
+    try{
+      store=take(DurableClientStore.open(options,'create-new'));known=store.identity;let b=take(store.bind(root));const run=take(store.createRun(b,'request',input));
+      const first=await store.resumeBound(b,run.id,run.revision);if(error)throw error;const suspended=take(first);assert.equal(suspended.phase,'RUNNING');assert.equal(calls,2);assert.equal(completions,1);
+      const sql=new DatabaseSync(path);
+      try{
+        const occ=()=>sql.prepare('SELECT * FROM dh_occurrences WHERE root_id=? AND occurrence_id<>?').get(run.id,run.id)!;
+        const entries=()=>sql.prepare("SELECT * FROM dh_reservation WHERE root_id=? AND admission_id LIKE 'region-%' ORDER BY admission_id").all(run.id);
+        const before=occ(),charges=entries(),payload=JSON.parse(Buffer.from(before.payload as Uint8Array).toString()) as {regionProjection:string};
+        const graph=JSON.parse(payload.regionProjection) as {nodes:{state:string}[];slots:{data:string}[];edits:unknown[]};
+        assert.equal(before.status,'accepted');assert.deepEqual(graph.nodes.map(n=>n.state),['accepted','accepted']);assert.equal(graph.edits.length,1);assert.equal(graph.slots.length,3);
+        const actual=graph.slots.map(s=>take(codec.decode(JSON.parse((JSON.parse(s.data) as {valueJson:string}).valueJson))));assert.deepEqual(actual,[input,intermediate,output]);
+        assert.equal(charges.filter(r=>String(r.admission_id).startsWith('region-node:')&&r.state==='settled').length,2);
+        const planCount=plans;take(store.close());store=take(DurableClientStore.open(options,'open-known'));b=take(store.bind(root));
+        const result=await store.resumeBound(b,run.id,suspended.revision);if(error)throw error;assert.equal(take(result).phase,'SUCCEEDED');assert.equal(calls,2);assert.equal(plans,planCount);assert.equal(completions,1);assert.deepEqual(occ(),before);assert.deepEqual(entries(),charges);assert.deepEqual(take(store.readBoundResult(b,run.id)).outcome,ok(output));
+      }finally{sql.close();}
+    }finally{store?.close();}
+  }
+  try{await exercise('dynamic-region-catalog',quantity,(v):v is bigint=>typeof v==='bigint',12n,24n,36n);await exercise('dynamic-region-repair',deadline,(v):v is Date=>v instanceof Date,new Date('2027-01-01T00:00:00Z'),new Date('2027-01-02T00:00:00Z'),new Date('2027-01-08T00:00:00Z'));}finally{rmSync(dir,{recursive:true,force:true});}
+});

@@ -410,6 +410,11 @@ export function verifyRegionProofs(root: NativeWorkflowContext, proofs: readonly
   return lifetime.managed !== undefined && lifetime.scope !== undefined && lifetime.managed.checkDetached(lifetime.scope, proofs);
 }
 
+/** 持久完成投影使用真实原生观察序号，不产生额外观察记录。 */
+export function regionObservationSequence(root:NativeWorkflowContext):number {
+  return scopeLifetime(root).managed?.observedSequence()??0;
+}
+
 /** 实际受控后代出现已提交/未知或未接纳调用时，不得自动重执行区域。 */
 export function regionReplaySafe(root: NativeWorkflowContext): boolean {
   const scope = scopeLifetime(root).scope;

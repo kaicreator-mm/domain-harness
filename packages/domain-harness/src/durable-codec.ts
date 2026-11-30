@@ -395,6 +395,13 @@ export function lookupPersistentSlot(manifest:DurableRebindManifest,key:string,l
   return entry?accepted(entry.original as PersistentSlot<unknown>):rejected('PIN_MISMATCH');
 }
 
+/** 按真实 token 选择唯一持久 Slot 声明，不按显示名称猜测 Codec。 */
+export function lookupSlotByToken(manifest:DurableRebindManifest,slot:object,limits:DurableStoreLimits):DurableReply<PersistentSlot<unknown>> {
+  const checked=inspectRebindManifest(manifest,limits);if(checked.kind!=='accepted')return checked;
+  const entries=issuedManifests.get(manifest)?.entries.filter(e=>e.kind==='slot'&&(e.original as PersistentSlot<unknown>).slot===slot);
+  return entries?.length===1?accepted(entries[0]!.original as PersistentSlot<unknown>):rejected('PIN_MISMATCH');
+}
+
 /** 内部恢复只能解析已签发清单中的实际声明，不能用字符串创建声明权限。 */
 export type OccurrenceDeclarationKind='child'|'actor'|'region';
 export interface OccurrenceDeclaration {

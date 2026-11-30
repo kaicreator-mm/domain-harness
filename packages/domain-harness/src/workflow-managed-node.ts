@@ -114,7 +114,7 @@ export function admitNode<I, O>(runtime: ManagedRuntime, parent: ManagedScope, d
   // 预付入口和活动占位；具体局部额度在工厂返回后按实际声明扣除。
   const childWork = binding?.child ? 4 + 3 * EVENT_SCAN_WORK + 4 * (F + frameScanWork(4096)) : 0;
   const contextWork = node.context === undefined ? 0 : 4 * 4096 + Math.ceil(65536 / 256);
-  const spec=!binding&&node.replay==='pure-read-only'&&R===0?Object.freeze({nodeId:node.id,maxItems:local.knowledge.maxItems,knowledge:node.knowledge!==undefined,cleanup:node.cleanup!==undefined,context:node.context!==undefined}):undefined;
+  const spec=node.replay==='pure-read-only'&&R===0&&!binding?.child&&(!binding||binding.occurrence)?Object.freeze({nodeId:node.id,maxItems:local.knowledge.maxItems,knowledge:node.knowledge!==undefined,cleanup:node.cleanup!==undefined,context:node.context!==undefined,...(binding?{binding:{maxBindings:binding.maxBindings,predecessorWork:binding.predecessorFence?.work??0,proofWork:binding.knownProofWork??0,...binding.occurrence!}}:{})}):undefined;
   const charge={ calls: N, steps: N + Number(binding?.child === true),
     work: N + 4 + 4 * EVENT_SCAN_WORK + (16 + R) * F + knowledgeScanWork(local.knowledge.maxItems)
       + (binding ? 2 * leaseScanWork(binding.maxBindings) + 15 * (binding.knownProofWork ?? 0) : 0)

@@ -9,7 +9,7 @@ import type {
   WorkflowKnowledgeFrame, WorkflowObservation, WorkflowTerminalContext, WorkflowKnowledgePolicy, WorkflowNodeOptions,
 } from './workflow-managed-contract.js';
 import {
-  EVENT_SCAN_WORK, frameScanWork, knowledgeScanWork, WorkflowClock, installAdmissionBoundary,
+  EVENT_SCAN_WORK, frameScanWork, knowledgeScanWork, leaseScanWork, WorkflowClock, installAdmissionBoundary,
 } from './workflow-resource-control.js';
 import type { ResourceCharge, ResourceTicket, WorkflowResourceLedger, LocalWorkQuota, AdmissionBoundary } from './workflow-resource-control.js';
 
@@ -143,13 +143,14 @@ export function snapshotCompletionRequirements(policy:{readonly requiredKnowledg
 
 export interface FixedNodeChargeSpec {
   readonly nodeId:string;readonly maxItems:number;readonly knowledge:boolean;readonly cleanup:boolean;readonly context:boolean;
+  readonly binding?:Readonly<{maxBindings:number;predecessorWork:number;proofWork:number;instanceId:string;attempt:number;planRevision:number}>;
 }
 /** 与普通固定节点使用相同公式；不包含动态绑定或额外终止读取。 */
 export function fixedNodeCharge(spec:FixedNodeChargeSpec,parentFrame:number,progress:number):ResourceCharge {
-  const N=4+Number(spec.knowledge)+Number(spec.cleanup)+Number(spec.context);
-  const F=parentFrame+frameScanWork(spec.maxItems);
+  const N=4+Number(spec.knowledge)+Number(spec.cleanup)+Number(spec.context)+(spec.binding?2:0);
+  const F=parentFrame+frameScanWork(spec.maxItems)+(spec.binding?.predecessorWork??0);
   return Object.freeze({calls:N,steps:N,work:N+4+4*EVENT_SCAN_WORK+16*F+knowledgeScanWork(spec.maxItems)+
-    2*progress+(spec.context?4*4096+Math.ceil(65536/256):0),events:4,activeScopes:1,terminalReads:0});
+    2*progress+(spec.binding?2*leaseScanWork(spec.binding.maxBindings)+15*spec.binding.proofWork:0)+(spec.context?4*4096+Math.ceil(65536/256):0),events:4,activeScopes:1,terminalReads:0});
 }
 
 /** 原生根作用域的确定性预付计划；持久准入和原生 reserveScope 共用，不发放票据。 */
@@ -198,7 +199,7 @@ export function allocateNativeRootId():string {return randomUUID();}
 /** 根账本、时钟和输出归属同一个 Session；内部机制不从 SDK 根导出。 */
 export class ManagedRuntime {
   readonly runId:string;
-  #reservationKind:"root"|"call"|"node"|"actor"|"region"|"region-op"|"child-entry"|"child-call"|undefined;
+  #reservationKind:"root"|"call"|"node"|"actor"|"region"|"region-op"|"region-node"|"child-entry"|"child-call"|undefined;
   #declaredOccurrence:string|undefined;
   #regionSpec:RegionOperationChargeSpec|undefined;
   readonly #durableRegions=new WeakSet<ManagedScope>();
@@ -216,6 +217,7 @@ export class ManagedRuntime {
   readonly #progress = new Map<string, Map<string, WorkflowContextView['progress'][number]>>();
 
   public sequence(): number { return ++this.#seq; }
+  public observedSequence():number {return this.#seq;}
 
   /** 每个实际节点至少预留四个累计事件；独立于记录扫描额度预付进度复制。
    * 同一根可能并发接纳新节点，按根声明的最大事件数计算上界而非接纳时当前长度。
@@ -270,7 +272,7 @@ export class ManagedRuntime {
   #last: Frame | undefined;
 
   constructor(readonly control: WorkflowControlOptions, readonly ledger: WorkflowResourceLedger,
-    durable?:Readonly<{runId:string;reserve:(kind:"root"|"call"|"node"|"actor"|"region"|"region-op"|"child-entry"|"child-call",charge:Parameters<AdmissionBoundary>[0],local:Parameters<AdmissionBoundary>[1],spec?:FixedNodeChargeSpec,occurrenceId?:string,regionSpec?:RegionOperationChargeSpec)=>ReturnType<AdmissionBoundary>;finishRoot?:(result:Outcome<unknown>,current:()=>boolean)=>boolean;finishChild?:(id:string,result:Outcome<unknown>,current:()=>boolean)=>boolean}>) {
+    durable?:Readonly<{runId:string;reserve:(kind:"root"|"call"|"node"|"actor"|"region"|"region-op"|"region-node"|"child-entry"|"child-call",charge:Parameters<AdmissionBoundary>[0],local:Parameters<AdmissionBoundary>[1],spec?:FixedNodeChargeSpec,occurrenceId?:string,regionSpec?:RegionOperationChargeSpec)=>ReturnType<AdmissionBoundary>;finishRoot?:(result:Outcome<unknown>,current:()=>boolean)=>boolean;finishChild?:(id:string,result:Outcome<unknown>,current:()=>boolean)=>boolean}>) {
     this.runId=durable?.runId??allocateNativeRootId();
     this.#durableRoot=durable!==undefined;
     this.#finishDurableRoot=durable?.finishRoot;
@@ -513,10 +515,11 @@ export class ManagedRuntime {
   /** 固定纯只读节点使用原生预付票据；动态或嵌套节点暂不接纳。 */
   public reserveFixedNode(parent:ManagedScope,owner:object,charge:ResourceCharge,spec:FixedNodeChargeSpec|undefined):ReturnType<WorkflowResourceLedger['reserve']> {
     if(!this.#durableRoot) return this.ledger.reserve(owner,charge,parent.local);
-    if(!this.available()||this.#reservationKind!==undefined||parent!==this.#durableScope||!spec) return {ok:false,code:'WORKFLOW_DURABLE_ADMISSION'};
-    this.#reservationKind='node';this.#nodeSpec=spec;
+    if(!this.available()||this.#reservationKind!==undefined||!spec||parent!==this.#durableScope&&!(this.#durableRegions.has(parent)&&spec.binding)) return {ok:false,code:'WORKFLOW_DURABLE_ADMISSION'};
+    this.#reservationKind=spec.binding?'region-node':'node';this.#nodeSpec=spec;
+    if(spec.binding)this.#declaredOccurrence=parent.id;
     try {return this.ledger.reserve(owner,charge,parent.local);}
-    finally {this.#reservationKind=undefined;this.#nodeSpec=undefined;}
+    finally {this.#reservationKind=undefined;this.#nodeSpec=undefined;this.#declaredOccurrence=undefined;}
   }
 
   /** 持久 Region 只接纳实际原生阶段的资源申请，不接纳任意调用。 */
@@ -654,7 +657,7 @@ export class ManagedRuntime {
       try {if(!this.#finishDurableRoot(result,()=>frame!==undefined&&this.check(frame,resolution))) result=managedFailure('WORKFLOW_DURABLE_ADMISSION');}
       catch {result=managedFailure('WORKFLOW_DURABLE_ADMISSION');}
     }
-    // 上方已执行完整原生最终证明；当前持久 Region 仅支持无节点、无 Slot 的只读布局。
+    // 上方已执行完整原生最终证明；持久 Region 仅支持无副作用的已登记能力。
     // 同步提交再次检查作用域事实帧，不重复消耗 Region 最终证明。
     if((this.#durableChildren.has(scope)||this.#durableActors.has(scope)||this.#durableRegions.has(scope))&&result.status==='COMPLETE'){
       try{if(!this.#finishDurableChild?.(scope.id,result,()=>chain!==undefined&&this.checkFrames(scope,chain,resolution)))result=managedFailure('WORKFLOW_DURABLE_ADMISSION');}

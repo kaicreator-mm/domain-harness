@@ -256,7 +256,7 @@ export function validateCheckpointProjection(tx:SQLiteTransaction,root:string,de
 
 /** 编码候选输出，不执行 SQL、不改变义务、不签发 accepted proof。 */
 export function encodeOccurrenceOutputProjection(root:string,manifest:DurableRebindManifest,nodes:readonly OccurrenceData[],
-  id:string,output:unknown,p:DurableStoreLimits,allowRegion=false):DurableReply<Uint8Array> {
+  id:string,output:unknown,p:DurableStoreLimits,allowRegion=false,finalRegionProjection?:string):DurableReply<Uint8Array> {
   try {
     if (nodes.length+1>p.maxOccurrencesPerRun) return rejected('BOUND_EXCEEDED');
     const node=nodes.find(n=>n.id===id);
@@ -279,7 +279,8 @@ export function encodeOccurrenceOutputProjection(root:string,manifest:DurableReb
     if (value.kind!=='accepted') return value;
     if (decodeDurableValue(declaration.value.output,value.value,p,p.maxRecordBytes).kind!=='accepted') return rejected('CODEC_INVALID');
     const result:AcceptedOutputPayload={rootId:root,occurrenceId:id,pinDigest:pin.value,inputDigest:node.inputDigest,outputJson:value.value};
-    const encoded=canonicalDurableJson({...pendingPayload(node.kind,node.declarationKey,input.value,node.stage),...(node.regionProjection===undefined?{}:{regionProjection:node.regionProjection}),result},p,p.maxRecordBytes);
+    const projection=finalRegionProjection??node.regionProjection;
+    const encoded=canonicalDurableJson({...pendingPayload(node.kind,node.declarationKey,input.value,node.stage),...(projection===undefined?{}:{regionProjection:projection}),result},p,p.maxRecordBytes);
     if (encoded.kind!=='accepted') return encoded;
     const blob=Buffer.from(encoded.value);
     if (nodes.reduce((sum,n)=>sum+n.encodedBytes,0)-node.encodedBytes+blob.byteLength>p.maxCheckpointBytes) return rejected('BOUND_EXCEEDED');
