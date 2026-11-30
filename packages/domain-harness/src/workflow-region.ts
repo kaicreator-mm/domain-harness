@@ -631,8 +631,12 @@ export function runWorkflowRegion<I, O>(root: NativeWorkflowContext, definition:
   input: I, initial?: readonly WorkflowNodeProposal[]): Promise<Outcome<O>> {
   return runRegionWithProof(root, definition, input, initial);
 }
+/** 内部登记 Region 使用实际原生引擎，作用域标识由持久 occurrence 提供。 */
+export function runDeclaredWorkflowRegion<I,O>(root:NativeWorkflowContext,definition:WorkflowRegionDefinition<I,O>,input:I,occurrenceId:string):Promise<Outcome<O>> {
+  return runRegionWithProof(root,definition,input,undefined,undefined,occurrenceId);
+}
 async function runRegionWithProof<I, O>(root: NativeWorkflowContext, definition: WorkflowRegionDefinition<I, O>,
-  input: I, initial?: readonly WorkflowNodeProposal[], receiveProof?: (proof: DetachedRegionProof) => void): Promise<Outcome<O>> {
+  input: I, initial?: readonly WorkflowNodeProposal[], receiveProof?: (proof: DetachedRegionProof) => void,occurrenceId?:string): Promise<Outcome<O>> {
   try {
     if (!definition || !validLimits(definition.limits) || !definition.knowledge || !validLimit(definition.knowledge.maxItems, 4096)
       || !array(definition.requiredKnowledge) || !array(definition.optionalKnowledge)
@@ -648,7 +652,7 @@ async function runRegionWithProof<I, O>(root: NativeWorkflowContext, definition:
         const outcome = await region.run();
         proof = region.finalProof;
         return outcome;
-      }, receiveProof !== undefined);
+      }, receiveProof !== undefined,occurrenceId);
     if (result.status === 'COMPLETE' && receiveProof) {
       if (!proof) return fail('WORKFLOW_CHILD_PROVENANCE');
       receiveProof(proof);

@@ -55,10 +55,10 @@ import { WorkflowResourceLedger, frameScanWork } from './workflow-resource-contr
 import type { ResourceCharge } from './workflow-resource-control.js';
 import type { SQLiteTransaction } from './standard-sqlite.js';
 import { logicalBytes } from './durable-storage-budget.js';
-import { managedRegionEntryCharge, fixedNodeCharge, managedActorEntryCharge } from './workflow-managed-runtime.js';
-import { lookupOccurrenceDeclaration } from './durable-codec.js';
+import { managedRegionEntryCharge, fixedNodeCharge, managedActorEntryCharge, managedRegionOperationCharge } from './workflow-managed-runtime.js';
+import { lookupOccurrenceDeclaration, durableDigest } from './durable-codec.js';
 import type { DurableRebindManifest } from './durable-codec.js';
-import type { FixedNodeChargeSpec } from './workflow-managed-runtime.js';
+import type { FixedNodeChargeSpec, RegionOperationChargeSpec } from './workflow-managed-runtime.js';
 import type { PendingOccurrence } from './durable-checkpoint.js';
 
 interface StoredReservation {
@@ -66,7 +66,7 @@ interface StoredReservation {
   readonly charge_json:string;readonly active_reserved_ms:number;readonly state:'open'|'spent'|'settled';
 }
 interface RootReservation extends StoredReservation {readonly charge:ResourceCharge}
-interface RegionBudget {readonly id:string;readonly maxWork:number;readonly charge:ResourceCharge}
+interface RegionBudget {readonly id:string;readonly maxWork:number;readonly charge:ResourceCharge;readonly frameCost:number;readonly live:boolean;readonly pinDigest:string;readonly inputDigest:string;readonly projection:string}
 interface ActorBudget {readonly id:string;readonly pinDigest:string;readonly inputDigest:string;readonly stage:string;readonly charge:ResourceCharge}
 interface LocalDebit {readonly id:string;readonly prior:number|undefined;readonly remaining:number}
 interface RootLedger {
@@ -99,7 +99,10 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
       if(declaration.kind!=='accepted') return declaration;
       const d=declaration.value.regionDefinition;
       if(!d||!isInteger(d.limits.maxWork)||d.limits.maxWork>2**31-1) return rejected('INVALID_DEFINITION');
-      regions.set(node.id,{id:node.id,maxWork:d.limits.maxWork,charge:managedRegionEntryCharge(frameScanWork(Number(native.knowledgeMaxItems)),d.knowledge.maxItems)});
+      const frameCost=frameScanWork(Number(native.knowledgeMaxItems))+frameScanWork(d.knowledge.maxItems);
+      regions.set(node.id,{id:node.id,maxWork:d.limits.maxWork,charge:managedRegionEntryCharge(frameScanWork(Number(native.knowledgeMaxItems)),d.knowledge.maxItems),frameCost,
+        live:d.replay==='pure-read-only'&&d.layout.length===0&&d.capabilities.length===0&&Object.keys(d.contextSlots).length===0&&d.requiredKnowledge.length===0&&d.optionalKnowledge.length===0&&d.clarify===undefined,
+        pinDigest:node.pinDigest,inputDigest:node.inputDigest,projection:durableDigest(node.regionProjection)});
     }
     const actors=new Map<string,ActorBudget>();
     for(const n of closure) if(n.kind==='actor'&&n.parentId===row.run_id&&n.stage!==undefined){
@@ -109,7 +112,7 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
     const cap=Math.min(p.maxOperationsPerRun,p.maxStageSubjects);
     const count=tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_reservation WHERE root_id=? LIMIT ?)',[row.run_id,cap+1])!.n;
     if(count>cap) return rejected('BOUND_EXCEEDED');
-    const records:{item:StoredReservation;order:number;region?:RegionBudget;call?:ResourceCharge;node?:ResourceCharge;actor?:ActorBudget}[]=[];
+    const records:{item:StoredReservation;order:number;region?:RegionBudget;call?:ResourceCharge;node?:ResourceCharge;actor?:ActorBudget;liveRegion?:RegionBudget;regionOp?:ResourceCharge}[]=[];
     let cursor='';
     for(let i=0;i<count;i++){
       const item=tx.get<StoredReservation>("SELECT admission_id,occurrence_id,epoch,owner_incarnation,charge_json,active_reserved_ms,state FROM dh_reservation WHERE root_id=? AND admission_id>? AND length(CAST(admission_id AS BLOB))<=? AND length(CAST(occurrence_id AS BLOB))<=? AND length(CAST(owner_incarnation AS BLOB))<=? AND length(CAST(charge_json AS BLOB))<=? AND model_dispatch_state IS NULL ORDER BY admission_id LIMIT 1",
@@ -117,6 +120,21 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
       if(!item||!isInteger(item.epoch)||item.epoch<1||item.epoch>row.epoch) return rejected('STORE_CORRUPT');
       cursor=item.admission_id;
       if(item.admission_id==='root:'+item.epoch&&item.occurrence_id===row.run_id) records.push({item,order:0});
+      else if(item.admission_id.startsWith('region-live:')||item.admission_id.startsWith('region-op:')){
+        const match=/^(region-live|region-op):([1-9][0-9]*):([1-9][0-9]*)$/.exec(item.admission_id),order=Number(match?.[3]);
+        const region=regions.get(item.occurrence_id);
+        if(!region?.live||!match||Number(match[2])!==item.epoch||!isInteger(order)||order>row.revision||item.active_reserved_ms!==0) return rejected('STORE_CORRUPT');
+        if(match[1]==='region-live'){
+          const exact=canonicalDurableJson(regionIdentity(region),p,p.maxRecordBytes);
+          if(exact.kind!=='accepted'||exact.value!==item.charge_json||!['open','settled','spent'].includes(item.state)) return rejected('STORE_CORRUPT');
+          records.push({item,order,liveRegion:region});
+        }else{
+          const data=JSON.parse(item.charge_json) as {spec:RegionOperationChargeSpec};
+          const exact=regionOperationData(region,data.spec,p);
+          if(exact.kind!=='accepted'||exact.value.json!==item.charge_json||item.state!=='spent') return rejected('STORE_CORRUPT');
+          records.push({item,order,regionOp:exact.value.charge});
+        }
+      }
       else if(item.admission_id.startsWith('actor:')){
         const match=/^actor:([1-9][0-9]*):([1-9][0-9]*)$/.exec(item.admission_id),order=Number(match?.[2]);
         const actor=actors.get(item.occurrence_id);
@@ -155,21 +173,40 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
     const history:RootReservation[]=[],locals=new Map<string,number>(),seen=new Set<string>();
     const ledger=initialLedger(native);
     let activeMs=Number(native.maxActiveMs),lastEpoch=0,lastOrder=-1,priorOpen=false,epochOwner='',rootInEpoch=false,regionInEpoch=false,nodeOpen=false,rootState:StoredReservation['state']|undefined;
-    const actorAdmissions=new Set<string>();
-    for(const {item,order,region,call,node,actor} of records){
-      if(item.epoch!==lastEpoch){lastEpoch=item.epoch;lastOrder=-1;seen.clear();epochOwner=item.owner_incarnation;rootInEpoch=false;regionInEpoch=false;nodeOpen=false;rootState=undefined;}
+    const actorAdmissions=new Set<string>(),regionAdmissions=new Set<string>();
+    let currentRegion:string|undefined;
+    for(const {item,order,region,call,node,actor,liveRegion,regionOp} of records){
+      if(item.epoch!==lastEpoch){lastEpoch=item.epoch;lastOrder=-1;seen.clear();epochOwner=item.owner_incarnation;rootInEpoch=false;regionInEpoch=false;nodeOpen=false;rootState=undefined;currentRegion=undefined;}
       if(item.owner_incarnation!==epochOwner) return rejected('STORE_CORRUPT');
+      if(regionOp){
+        if(currentRegion!==item.occurrence_id||order<=lastOrder||!rootInEpoch||regionInEpoch||
+          readOwner(item.owner_incarnation,p).kind!=='accepted'||item.epoch===row.epoch&&item.owner_incarnation!==row.owner_incarnation) return rejected('STORE_CORRUPT');
+        const localBefore=locals.get(item.occurrence_id);
+        if(localBefore===undefined) return rejected('STORE_CORRUPT');
+        const owner={},reserved=ledger.reserve(owner,regionOp,ledger.local(localBefore));
+        if(!reserved.ok) return rejected('STORE_CORRUPT');
+        reserved.ticket.close(owner);
+        locals.set(item.occurrence_id,localBefore-(regionOp.work??0));
+        history.push({...item,charge:regionOp});lastOrder=order;continue;
+      }
+      currentRegion=undefined;
+      if(liveRegion){
+        if(regionAdmissions.has(liveRegion.id)||locals.has(liveRegion.id)) return rejected('STORE_CORRUPT');
+        regionAdmissions.add(liveRegion.id);
+        currentRegion=liveRegion.id;
+      }
       if(actor){
         if(actorAdmissions.has(actor.id)) return rejected('STORE_CORRUPT');
         actorAdmissions.add(actor.id);
       }
-      const nestedCharge=node??actor?.charge;
+      const nestedCharge=node??actor?.charge??liveRegion?.charge;
       if(nestedCharge){
         if(!rootInEpoch||regionInEpoch||nodeOpen||order<=lastOrder||Number(native.maxActiveScopes)<2||
            readOwner(item.owner_incarnation,p).kind!=='accepted'||item.epoch===row.epoch&&item.owner_incarnation!==row.owner_incarnation||
            item.state==='open'&&(item.epoch!==row.epoch||rootState!=='open')||item.state==='spent'&&(item.epoch===row.epoch||rootState!=='spent')) return rejected('STORE_CORRUPT');
-        const owner={},reserved=ledger.reserve(owner,nestedCharge);
+        const owner={},reserved=ledger.reserve(owner,nestedCharge,liveRegion?ledger.local(liveRegion.maxWork):undefined);
         if(!reserved.ok) return rejected('STORE_CORRUPT');
+        if(liveRegion) locals.set(liveRegion.id,liveRegion.maxWork-(nestedCharge.work??0));
         if(item.state==='open') nodeOpen=true;
         else reserved.ticket.close(owner);
         history.push({...item,charge:nestedCharge});lastOrder=order;continue;
@@ -275,7 +312,7 @@ export function prepareRootSettlement(row:RunRow,native:Readonly<Record<string,u
   budget:string;open:RootReservation;chargeJson:string;bytes:number
 }>> {
   const opens=ledger.history.filter(x=>x.state==='open'),open=opens[0];
-  if(opens.length!==1||!open||(open.admission_id.startsWith('node:')||open.admission_id.startsWith('actor:'))||!isInteger(elapsed)||elapsed<1) return rejected('REVISION_CONFLICT');
+  if(opens.length!==1||!open||(open.admission_id.startsWith('node:')||open.admission_id.startsWith('actor:')||open.admission_id.startsWith('region-live:'))||!isInteger(elapsed)||elapsed<1) return rejected('REVISION_CONFLICT');
   const available=ledger.remaining.activeMs+open.active_reserved_ms;
   const consumedMs=Math.min(available,elapsed);
   const scopes=ledger.remaining.activeScopes+(open.charge.activeScopes??0);
@@ -297,7 +334,7 @@ function validRootCall(c:ResourceCharge,native:Readonly<Record<string,unknown>>)
 export function prepareRootCall(row:RunRow,native:Readonly<Record<string,unknown>>,ledger:RootLedger,p:DurableStoreLimits,charge:ResourceCharge):DurableReply<Readonly<{
   budget:string;fields:readonly [string,string,string,number,string,string,number,'spent'];bytes:number;local?:never
 }>> {
-  if(!row.owner_incarnation||!validRootCall(charge,native)||ledger.history.some(x=>x.state==='open'&&(x.admission_id.startsWith('node:')||x.admission_id.startsWith('actor:')))||!ledger.history.some(x=>x.admission_id==='root:'+row.epoch&&x.state==='open'))
+  if(!row.owner_incarnation||!validRootCall(charge,native)||ledger.history.some(x=>x.state==='open'&&(x.admission_id.startsWith('node:')||x.admission_id.startsWith('actor:')||x.admission_id.startsWith('region-live:')))||!ledger.history.some(x=>x.admission_id==='root:'+row.epoch&&x.state==='open'))
     return rejected('CONTROL_STOPPED');
   const r=ledger.remaining;
   const next=new WorkflowResourceLedger(r.calls,r.steps,{maxWork:r.work,maxEvents:r.events,maxActiveScopes:r.activeScopes,
@@ -347,7 +384,7 @@ export function prepareRootNode(row:RunRow,native:Readonly<Record<string,unknown
 export function prepareNodeSettlement(row:RunRow,native:Readonly<Record<string,unknown>>,ledger:RootLedger,id:string,p:DurableStoreLimits):DurableReply<Readonly<{
   budget:string;open:RootReservation;chargeJson:string;bytes:number
 }>> {
-  const open=ledger.history.find(x=>x.admission_id===id&&x.state==='open'&&(id.startsWith('node:')||id.startsWith('actor:')));
+  const open=ledger.history.find(x=>x.admission_id===id&&x.state==='open'&&(id.startsWith('node:')||id.startsWith('actor:')||id.startsWith('region-live:')));
   if(!open||!ledger.history.some(x=>x.admission_id==='root:'+row.epoch&&x.state==='open')) return rejected('REVISION_CONFLICT');
   const scopes=ledger.remaining.activeScopes+(open.charge.activeScopes??0);
   if(scopes>Number(native.maxActiveScopes)) return rejected('STORE_CORRUPT');
@@ -378,4 +415,48 @@ export function prepareActorEntry(row:RunRow,native:Readonly<Record<string,unkno
   if(!isKey(admissionId,p.maxKeyBytes)) return rejected('BOUND_EXCEEDED');
   const fields=[row.run_id,admissionId,id,row.epoch,row.owner_incarnation,encoded.value,0,'open'] as const;
   return accepted({budget:budget.value,fields,bytes:logicalBytes(fields)+Buffer.byteLength(budget.value)-Buffer.byteLength(row.budget_json)});
+}
+
+
+function regionIdentity(region:RegionBudget){
+  return {id:region.id,pinDigest:region.pinDigest,inputDigest:region.inputDigest,projection:region.projection,charge:region.charge};
+}
+function regionOperationData(region:RegionBudget,spec:RegionOperationChargeSpec,p:DurableStoreLimits):DurableReply<{charge:ResourceCharge;json:string}> {
+  try{
+    const safe={units:spec.units,calls:spec.calls,extraChecks:spec.extraChecks,events:spec.events};
+    const charge=managedRegionOperationCharge(safe,region.frameCost);
+    const json=canonicalDurableJson({id:region.id,spec:safe,charge},p,p.maxRecordBytes);
+    return json.kind==='accepted'?accepted({charge,json:json.value}):json;
+  }catch{return rejected('INVALID_DEFINITION');}
+}
+
+/** 已登记的初始空图 Region 使用原生作用域及局部额度，不重放任何已调度 Region。 */
+export function prepareLiveRegion(row:RunRow,native:Readonly<Record<string,unknown>>,ledger:RootLedger,p:DurableStoreLimits,id:string,actual:ResourceCharge,spec?:RegionOperationChargeSpec):DurableReply<Readonly<{
+  budget:string;fields:readonly [string,string,string,number,string,string,number,'open'|'spent'];bytes:number;local:LocalDebit
+}>> {
+  const region=ledger.regions.get(id),opens=ledger.history.filter(x=>x.state==='open');
+  if(!region?.live||!row.owner_incarnation||!opens.some(x=>x.admission_id==='root:'+row.epoch)) return rejected('CONTROL_STOPPED');
+  const prior=ledger.locals.get(id);
+  if(spec?(opens.length!==2||!opens.some(x=>x.occurrence_id===id&&x.admission_id.startsWith('region-live:'))||prior===undefined):
+    (opens.length!==1||prior!==undefined||ledger.history.some(x=>x.occurrence_id===id))) return rejected('CONTROL_STOPPED');
+  const data=spec?regionOperationData(region,spec,p):undefined;
+  if(data&&data.kind!=='accepted') return data;
+  const charge=data?.value.charge??region.charge;
+  const keys=['calls','steps','work','events','activeScopes','terminalReads','modelCalls','modelRetries','outputTokens'] as const;
+  if(keys.some(k=>(actual[k]??0)!==(charge[k]??0))) return rejected('PIN_MISMATCH');
+  const r=ledger.remaining;
+  const next=new WorkflowResourceLedger(r.calls,r.steps,{maxWork:r.work,maxEvents:r.events,maxActiveScopes:r.activeScopes,
+    ...(native.model===undefined?{}:{model:{maxCalls:r.modelCalls,maxRetries:r.modelRetries,maxOutputTokens:Number((native.model as {maxOutputTokens:number}).maxOutputTokens)}})});
+  const before=prior??region.maxWork;
+  if(!next.reserve({},charge,next.local(before)).ok) return rejected('BUDGET_EXHAUSTED');
+  const budget=budgetJson(row,native,ledger.clockSource,{...next.remaining(),activeMs:r.activeMs},p);
+  if(budget.kind!=='accepted') return budget;
+  const encoded=data?accepted(data.value.json):canonicalDurableJson(regionIdentity(region),p,p.maxRecordBytes);
+  if(encoded.kind!=='accepted') return encoded;
+  const admissionId=(spec?'region-op:':'region-live:')+row.epoch+':'+(row.revision+1);
+  if(!isKey(admissionId,p.maxKeyBytes)) return rejected('BOUND_EXCEEDED');
+  const fields=[row.run_id,admissionId,id,row.epoch,row.owner_incarnation,encoded.value,0,spec?'spent':'open'] as const;
+  const local={id,prior,remaining:before-(charge.work??0)};
+  const localBytes=prior===undefined?logicalBytes([row.run_id,id,null,local.remaining]):logicalBytes([local.remaining])-logicalBytes([prior]);
+  return accepted({budget:budget.value,fields,local,bytes:logicalBytes(fields)+Buffer.byteLength(budget.value)-Buffer.byteLength(row.budget_json)+localBytes});
 }

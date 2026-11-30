@@ -1542,3 +1542,95 @@ test('T03c: declared actor stage uses exact durable occurrence identity, typed i
     await exercise('repair-actor',deadline,new Date('2027-01-01T00:00:00Z'),new Date('2027-01-08T00:00:00Z'),true);
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+import { executeDeclaredRegion } from '../../src/native-workflow-composition.js';
+
+test('T03c: declared initial Region executes native stages with exact root and local debits',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-live-region-'));
+  async function exercise<T>(id:string,codec:DurableValueCodec<T>,input:T,output:T,localWork:number,fault:boolean):Promise<void>{
+    const path=join(dir,id+'.sqlite'),empty=DurableRebindManifest.declare(()=>{});
+    const leaf=definition(id+'-leaf',codec,empty,v=>v);
+    const log:string[]=[];
+    const ok=<V>(value:V)=>({status:'COMPLETE' as const,value});
+    let check:(stage:string,scopeId:string)=>void=()=>{};
+    const frame={epoch:0,context:{scope:id,revisions:new Map<string,string>()}};
+    const d:WorkflowRegionDefinition<T,T>={id:id+'-region',goal:'typed original plan',constraints:[],
+      limits:{maxWork:localWork,maxDescendantDepth:1,maxCandidateBytes:1024,maxJsonDepth:8,maxJsonItems:100,maxNodes:2,maxBindings:2,maxEdits:1,maxProjectionBytes:1024},
+      capabilities:[],knowledge:{maxItems:1,equal:Object.is,current:()=>frame},current:()=>true,
+      requiredKnowledge:[],optionalKnowledge:[],contextSlots:{},layout:[],replay:'pure-read-only',
+      refresh:(value,scope)=>{assert.deepEqual(value,input);check('refresh',scope.scopeId);log.push('refresh');return ok({changed:[],dependencies:[],observations:[],slotEvidence:{}});},
+      plan:v=>{check('plan',v.regionId);log.push('plan');return ok({source:'native',proposal:{runId:v.runId,regionId:v.regionId,planRevision:v.planRevision??0,factRevision:v.factRevision,action:'finish',edits:[]}});},
+      admit:v=>{check('admit',v.regionId);log.push('admit');return ok(undefined);},canSkip:()=>ok(undefined),canRebind:()=>ok(undefined),
+      complete:v=>{check('complete',v.regionId);log.push('complete');return ok(output);}};
+    const region:PersistentRegion<T,T>={key:'region',pin:leaf.pin,input:codec,output:codec,definition:d};
+    const manifest=DurableRebindManifest.declare(r=>r.region(region)),base=definition(id,codec,manifest,v=>v);
+    const def={...base,control:()=>{const c=base.control();return {...c,limits:{...c.limits,maxWork:3000000}};}};
+    let known:KnownStoreIdentity|undefined,store:DurableClientStore|undefined;
+    const options:StoreOptions={path,namespace:'app',storeId:id,declarations:manifest,policy:policy(()=>known,()=>1000)};
+    try{
+      store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+      const b=take(store.bind(def)),run=take(store.createRun(b,'request',input)),claimed=take(store.claimRun(b,run.id,0));
+      const pending=take(store.rootCheckpoint(b,run.id,claimed,{next:'finish',state:input,pending:{parentId:run.id,kind:'region',declaration:region,instanceKey:'region-1',input}}));
+      const occ=pending.pending[0]!;
+      const draft={version:1,rootId:run.id,occurrenceId:occ.id,pinDigest:occ.pinDigest,scopeId:occ.id,planRevision:0,factRevision:0,feedbackRevision:0,observationSequence:0,nodes:[],slots:[],edits:[],obligations:[]};
+      const published=take(store.rootCheckpoint(b,run.id,pending.run,{next:'finish',state:input,region:{id:occ.id,projection:draft}}));
+      const session=take(store.bindInitialNativeSession(b,run.id,published.run));
+      const sql=new DatabaseSync(path);
+      try{
+        const snapshot=()=>({run:sql.prepare('SELECT * FROM dh_runs WHERE run_id=?').get(run.id),local:sql.prepare('SELECT * FROM dh_wf_'+b.key+' WHERE run_id=?').get(run.id),
+          rows:sql.prepare('SELECT * FROM dh_reservation WHERE root_id=? ORDER BY admission_id').all(run.id),quotas:sql.prepare('SELECT * FROM dh_local_budget WHERE root_id=?').all(run.id),
+          occurrence:sql.prepare('SELECT * FROM dh_occurrences WHERE root_id=? AND occurrence_id=?').get(run.id,occ.id),meta:sql.prepare('SELECT * FROM dh_meta').get()});
+        const balance=(v:ReturnType<typeof snapshot>)=>(JSON.parse(String(v.run?.budget_json)) as {remaining:Record<string,number>}).remaining;
+        const live=(v:ReturnType<typeof snapshot>)=>v.rows.find(r=>String(r.admission_id).startsWith('region-live:'));
+        const ops=(v:ReturnType<typeof snapshot>)=>v.rows.filter(r=>String(r.admission_id).startsWith('region-op:'));
+        let callbackError:unknown;
+        const result=await session.run(async root=>{
+          try {
+          const before=snapshot();
+          assert.equal((await executeDeclaredRegion(root,'foreign')).status,'FAILED');
+          sql.exec("CREATE TRIGGER region_live_fault BEFORE INSERT ON dh_local_budget BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
+          assert.equal((await executeDeclaredRegion(root,occ.id)).status,'FAILED');
+          assert.deepEqual(snapshot(),before);assert.deepEqual(log,[]);
+          sql.exec('DROP TRIGGER region_live_fault');
+          check=(_stage,scopeId)=>{
+            assert.equal(scopeId,occ.id);
+            const observed=snapshot(),entry=live(observed)!;
+            assert.equal(entry.state,'open');assert.equal(entry.occurrence_id,occ.id);assert.equal(entry.active_reserved_ms,0);
+            const data=JSON.parse(String(entry.charge_json)) as {pinDigest:string;inputDigest:string;charge:Record<string,number>};
+            assert.equal(data.pinDigest,occ.pinDigest);assert.equal(data.inputDigest,occ.inputDigest);
+            const charges=[data.charge,...ops(observed).map(x=>(JSON.parse(String(x.charge_json)) as {charge:Record<string,number>}).charge)];
+            const total=(k:string)=>charges.reduce((n,c)=>n+(c[k]??0),0);
+            assert.equal(balance(observed).work,balance(before).work!-total('work'));
+            assert.equal(observed.quotas[0]?.remaining_work,localWork-total('work'));
+            assert.equal(observed.quotas[0]?.occurrence_id,occ.id);
+            assert.equal(balance(observed).calls,balance(before).calls!-total('calls'));
+            assert.equal(balance(observed).activeMs,balance(before).activeMs);
+            assert.ok(ops(observed).length>0);assert.ok(ops(observed).every(x=>x.state==='spent'&&x.active_reserved_ms===0));
+          };
+          if(fault)sql.exec("CREATE TRIGGER region_op_fault BEFORE INSERT ON dh_reservation WHEN NEW.admission_id LIKE 'region-op:%' BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
+          const value=await executeDeclaredRegion(root,occ.id);
+          const after=snapshot();
+          assert.equal(live(after)?.state,'settled');
+          if(fault||localWork<200000){assert.equal(value.status,'FAILED');assert.deepEqual(log,[]);assert.equal(ops(after).length,0);}
+          else {assert.deepEqual(value,ok(output));assert.deepEqual(log,['refresh','plan','admit','complete']);assert.equal(ops(after).length,5);}
+          if(fault)sql.exec('DROP TRIGGER region_op_fault');
+          assert.equal((await executeDeclaredRegion(root,occ.id)).status,'FAILED');assert.deepEqual(snapshot(),after);
+          assert.equal(after.occurrence?.status,'pending');assert.equal(after.run?.outcome_json,null);
+          return {status:'FAILED',reason:{code:'FIXTURE_STOP',message:'No durable result publication'}};
+          } catch(e){callbackError=e;throw e;}
+        },def.completion);
+        if(callbackError) throw callbackError;
+        assert.equal(result.status,'FAILED');
+        if(result.status==='FAILED') assert.equal(result.reason.code,'FIXTURE_STOP');
+        const after=snapshot();assert.equal(live(after)?.state,'settled');assert.equal(after.rows.find(r=>r.admission_id==='root:1')?.state,'settled');
+        assert.equal(after.run?.outcome_json,null);assert.equal(after.occurrence?.status,'pending');
+      }finally{sql.close();}
+    }finally{store?.close();}
+  }
+  try{
+    await exercise('catalog-region-live',quantity,12n,84n,2000000,false);
+    await exercise('maintenance-region-live',deadline,new Date('2027-01-01T00:00:00Z'),new Date('2027-01-08T00:00:00Z'),2000000,false);
+    await exercise('limited-region-live',quantity,12n,84n,150000,false);
+    await exercise('fault-region-live',quantity,12n,84n,2000000,true);
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});

@@ -220,9 +220,9 @@ export function borrowWorkflowScope<T>(root: NativeWorkflowContext, maxDescendan
 
 /** 区域沿用借用生命周期，可信区域策略加入祖先策略链。 */
 export function borrowRegionScope<T>(root: NativeWorkflowContext, depth: number, local: number,
-  options: WorkflowNodeOptions, action: WorkflowHandler<T>, prepaid = false): Promise<Result<T>> {
+  options: WorkflowNodeOptions, action: WorkflowHandler<T>, prepaid = false,occurrenceId?:string): Promise<Result<T>> {
   if (!scopeLifetime(root).managed) return Promise.resolve(managedFailure('WORKFLOW_CONTROL_REQUIRED'));
-  return scopeBorrowers.get(root)?.(depth, action, local, undefined, options, prepaid)
+  return scopeBorrowers.get(root)?.(depth, action, local, undefined, options, prepaid,occurrenceId)
     ?? Promise.resolve(managedFailure('WORKFLOW_SCOPE_CLOSED'));
 }
 
@@ -250,9 +250,7 @@ export async function regionOperation<T>(root: NativeWorkflowContext, units: num
   if (!lifetime.admissible() || !runtime || !scope || !scope.policy || scope.bound
     || !Number.isSafeInteger(units) || units < 1 || !Number.isSafeInteger(calls) || calls < 1
     || !Number.isSafeInteger(skipRecords) || skipRecords < 0 || skipRecords > 128 || (skipRecords > 0 && !emits)) return managedFailure('WORKFLOW_REGION_ADMISSION');
-  const ticket = runtime.ledger.reserve(scope.owner, { calls, steps: calls,
-    work: units + (8 + extraChecks) * runtime.frameChainCost(scope) + (Number(emits) + skipRecords) * EVENT_SCAN_WORK,
-    events: Number(emits) + skipRecords }, scope.local);
+  const ticket = runtime.reserveRegionOperation(scope,{units,calls,extraChecks,events:Number(emits)+skipRecords});
   if (!ticket.ok) return managedFailure(ticket.code);
   const finish = lifetime.begin('orchestration');
   try {
@@ -713,16 +711,22 @@ export class NativeWorkflowContext {
 
 type DeclaredActorRunner=(root:NativeWorkflowContext,occurrenceId:string)=>Promise<Result<unknown>>;
 const declaredActorRunners=new WeakMap<NativeWorkflowContext,DeclaredActorRunner>();
+const declaredRegionRunners=new WeakMap<NativeWorkflowContext,DeclaredActorRunner>();
 /** 只由已绑定的持久根上下文执行真实登记阶段；普通原生上下文没有该入口。 */
 export function executeDeclaredActorStage(root:NativeWorkflowContext,occurrenceId:string):Promise<Result<unknown>> {
   if(!scopeLifetimes.get(root)?.admissible()) return Promise.resolve(managedFailure('WORKFLOW_SCOPE_CLOSED'));
   return declaredActorRunners.get(root)?.(root,occurrenceId)??Promise.resolve(managedFailure('WORKFLOW_DURABLE_ADMISSION'));
 }
-let issueAdmissionBoundSession:(limits:WorkflowLimits,runtime:ManagedRuntime,actor?:DeclaredActorRunner)=>StandardWorkflowSession;
+/** 持久 Region 入口仅对真实已绑定根开放。 */
+export function executeDeclaredRegion(root:NativeWorkflowContext,occurrenceId:string):Promise<Result<unknown>> {
+  if(!scopeLifetimes.get(root)?.admissible()) return Promise.resolve(managedFailure('WORKFLOW_SCOPE_CLOSED'));
+  return declaredRegionRunners.get(root)?.(root,occurrenceId)??Promise.resolve(managedFailure('WORKFLOW_DURABLE_ADMISSION'));
+}
+let issueAdmissionBoundSession:(limits:WorkflowLimits,runtime:ManagedRuntime,actor?:DeclaredActorRunner,region?:DeclaredActorRunner)=>StandardWorkflowSession;
 
 /** 内部持久准入使用原有 Session 和实际作用域关闭；不增加 SDK 根入口。 */
-export function createAdmissionBoundSession(limits:WorkflowLimits,runtime:ManagedRuntime,actor?:DeclaredActorRunner):StandardWorkflowSession {
-  return issueAdmissionBoundSession(limits,runtime,actor);
+export function createAdmissionBoundSession(limits:WorkflowLimits,runtime:ManagedRuntime,actor?:DeclaredActorRunner,region?:DeclaredActorRunner):StandardWorkflowSession {
+  return issueAdmissionBoundSession(limits,runtime,actor,region);
 }
 
 /** 每个业务根 Workflow 显式创建独立会话，内部不包含 KDP/Package Loader。
@@ -734,6 +738,7 @@ export class StandardWorkflowSession {
   private started = false;
   private admissionOnly = false;
   private declaredActor:DeclaredActorRunner|undefined;
+  private declaredRegion:DeclaredActorRunner|undefined;
 
   private readonly limits: WorkflowLimits;
   private readonly control: WorkflowControlOptions | undefined;
@@ -752,12 +757,13 @@ export class StandardWorkflowSession {
   }
 
   static {
-    issueAdmissionBoundSession=(limits,runtime,actor)=>{
+    issueAdmissionBoundSession=(limits,runtime,actor,region)=>{
       const session=new StandardWorkflowSession(limits,runtime.control);
       session.budget=new RootBudget(session.limits,session.control,runtime.ledger);
       session.managed=runtime;
       session.admissionOnly=true;
       session.declaredActor=actor;
+      session.declaredRegion=region;
       return session;
     };
   }
@@ -810,6 +816,7 @@ export class StandardWorkflowSession {
       ], 0);
       scopeLifetimes.set(root, lifetime);
       if(this.declaredActor) declaredActorRunners.set(root,this.declaredActor);
+      if(this.declaredRegion) declaredRegionRunners.set(root,this.declaredRegion);
       let result: Result<T>;
       let requirements: ReturnType<ManagedRuntime['requirements']>;
       try {
