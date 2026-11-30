@@ -70,7 +70,7 @@ function decodeRootCheckpointData<I,M extends object,S,O,C extends string>(
       if (!ref||typeof ref!=='object'||!('id' in ref)||!('revision' in ref)||typeof ref.id!=='string'||
           !/^[0-9a-f]{64}$/.test(ref.id)||seen.has(ref.id)||(ref.revision!==0&&(!projectionOnly||ref.revision!==1))) return rejected('CODEC_INVALID');
       const digest='projectionDigest' in ref?ref.projectionDigest:undefined;
-      if(digest!==undefined&&(ref.revision!==0||typeof digest!=='string'||! /^[0-9a-f]{64}$/.test(digest))) return rejected('CODEC_INVALID');
+      if(digest!==undefined&&(typeof digest!=='string'||! /^[0-9a-f]{64}$/.test(digest))) return rejected('CODEC_INVALID');
       seen.add(ref.id);children.push(Object.freeze({id:ref.id,revision:ref.revision,...(digest===undefined?{}:{projectionDigest:digest})}));
     }
     if (revision===0&&children.length) return rejected('CODEC_INVALID');
@@ -131,7 +131,7 @@ interface OccurrenceDataBase {
   readonly instanceKey:string;readonly input:unknown;readonly stage?:string;readonly manifest?:DurableRebindManifest;readonly depth:number;readonly encodedBytes:number;readonly inputDigest:string;readonly pinDigest:string;
 }
 export interface PendingOccurrence extends OccurrenceDataBase {readonly status:'pending';readonly regionProjection?:string}
-export interface AcceptedOccurrenceProjection extends OccurrenceDataBase {readonly status:'accepted';readonly output:unknown}
+export interface AcceptedOccurrenceProjection extends OccurrenceDataBase {readonly status:'accepted';readonly output:unknown;readonly regionProjection?:string}
 export type OccurrenceData=PendingOccurrence|AcceptedOccurrenceProjection;
 interface AcceptedOutputPayload {
   readonly rootId:string;readonly occurrenceId:string;readonly pinDigest:string;readonly inputDigest:string;readonly outputJson:string;
@@ -192,9 +192,9 @@ function validateOccurrenceData(tx:SQLiteTransaction,root:string,definitionKey:s
         resultPayload={rootId:root,occurrenceId:ref.id,pinDigest:row.pin_digest,inputDigest:row.input_digest,outputJson:payload.result.outputJson};
       }
       const projection=payload.regionProjection;
-      if(projection!==undefined&&(status!=='pending'||payload.kind!=='region'||typeof projection!=='string'||durableDigest(projection)!==ref.projectionDigest)||
+      if(projection!==undefined&&(payload.kind!=='region'||typeof projection!=='string'||durableDigest(projection)!==ref.projectionDigest)||
          projection===undefined&&ref.projectionDigest!==undefined) return rejected('STORE_CORRUPT');
-      const canonical=canonicalDurableJson(resultPayload?{...base,result:resultPayload}:projection===undefined?base:{...base,regionProjection:projection},p,p.maxRecordBytes);
+      const canonical=canonicalDurableJson(resultPayload?{...base,...(projection===undefined?{}:{regionProjection:projection}),result:resultPayload}:projection===undefined?base:{...base,regionProjection:projection},p,p.maxRecordBytes);
       if (canonical.kind!=='accepted'||canonical.value!==text||row.declaration_key!==JSON.stringify([payload.kind,payload.key])||
           occurrenceId(root,row.parent_occurrence,payload.kind,payload.key,row.instance_key)!==ref.id||
           durableDigest(payload.inputJson)!==row.input_digest) return rejected('STORE_CORRUPT');
@@ -216,7 +216,7 @@ function validateOccurrenceData(tx:SQLiteTransaction,root:string,definitionKey:s
       if (resultPayload) {
         const output=decodeDurableValue(declaration.value.output,resultPayload.outputJson,p,p.maxRecordBytes);
         if (output.kind!=='accepted') return output;
-        item=Object.freeze({...common,status:'accepted',output:output.value});
+        item=Object.freeze({...common,status:'accepted',output:output.value,...(typeof projection==='string'?{regionProjection:projection}:{})});
       } else {
         const pending:PendingOccurrence=Object.freeze({...common,status:'pending',...(typeof projection==='string'?{regionProjection:projection}:{})});
         if(typeof projection==='string') {
@@ -256,11 +256,11 @@ export function validateCheckpointProjection(tx:SQLiteTransaction,root:string,de
 
 /** 编码候选输出，不执行 SQL、不改变义务、不签发 accepted proof。 */
 export function encodeOccurrenceOutputProjection(root:string,manifest:DurableRebindManifest,nodes:readonly OccurrenceData[],
-  id:string,output:unknown,p:DurableStoreLimits):DurableReply<Uint8Array> {
+  id:string,output:unknown,p:DurableStoreLimits,allowRegion=false):DurableReply<Uint8Array> {
   try {
     if (nodes.length+1>p.maxOccurrencesPerRun) return rejected('BOUND_EXCEEDED');
     const node=nodes.find(n=>n.id===id);
-    if (!node||node.status!=='pending'||node.regionProjection!==undefined) return rejected('REVISION_CONFLICT');
+    if (!node||node.status!=='pending'||!allowRegion&&node.regionProjection!==undefined) return rejected('REVISION_CONFLICT');
     const parent=node.parentId===root?{manifest}:nodes.find(n=>n.id===node.parentId);
     if (!parent?.manifest) return rejected('PIN_MISMATCH');
     const declaration=lookupOccurrenceDeclaration(parent.manifest,node.kind,node.declarationKey,p);
@@ -279,7 +279,7 @@ export function encodeOccurrenceOutputProjection(root:string,manifest:DurableReb
     if (value.kind!=='accepted') return value;
     if (decodeDurableValue(declaration.value.output,value.value,p,p.maxRecordBytes).kind!=='accepted') return rejected('CODEC_INVALID');
     const result:AcceptedOutputPayload={rootId:root,occurrenceId:id,pinDigest:pin.value,inputDigest:node.inputDigest,outputJson:value.value};
-    const encoded=canonicalDurableJson({...pendingPayload(node.kind,node.declarationKey,input.value,node.stage),result},p,p.maxRecordBytes);
+    const encoded=canonicalDurableJson({...pendingPayload(node.kind,node.declarationKey,input.value,node.stage),...(node.regionProjection===undefined?{}:{regionProjection:node.regionProjection}),result},p,p.maxRecordBytes);
     if (encoded.kind!=='accepted') return encoded;
     const blob=Buffer.from(encoded.value);
     if (nodes.reduce((sum,n)=>sum+n.encodedBytes,0)-node.encodedBytes+blob.byteLength>p.maxCheckpointBytes) return rejected('BOUND_EXCEEDED');

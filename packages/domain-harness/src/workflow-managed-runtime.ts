@@ -202,6 +202,7 @@ export class ManagedRuntime {
   #declaredOccurrence:string|undefined;
   #regionSpec:RegionOperationChargeSpec|undefined;
   readonly #durableRegions=new WeakSet<ManagedScope>();
+  readonly #durableActors=new WeakSet<ManagedScope>();
   readonly #durableChildren=new WeakSet<ManagedScope>();
   #nodeSpec:FixedNodeChargeSpec|undefined;
   #durableScope:ManagedScope|undefined;
@@ -505,7 +506,7 @@ export class ManagedRuntime {
       ...(actorProjections === undefined ? {} : { actor: { remaining: P } }),
       ...(region ? { policy: { knowledge: Object.freeze({ ...region.knowledge }), current: region.current }, ...(declaredChild?{}:{feedbackCount: 0}) } : {}) };
     if(this.#durableRoot&&!parent&&parentId===undefined) this.#durableScope=scope;
-    if(this.#durableRoot&&occurrenceId!==undefined&&region) {if(declaredChild)this.#durableChildren.add(scope);else this.#durableRegions.add(scope);}
+    if(this.#durableRoot&&occurrenceId!==undefined){if(declaredChild)this.#durableChildren.add(scope);else if(region)this.#durableRegions.add(scope);else this.#durableActors.add(scope);}
     return {scope};
   }
 
@@ -653,8 +654,10 @@ export class ManagedRuntime {
       try {if(!this.#finishDurableRoot(result,()=>frame!==undefined&&this.check(frame,resolution))) result=managedFailure('WORKFLOW_DURABLE_ADMISSION');}
       catch {result=managedFailure('WORKFLOW_DURABLE_ADMISSION');}
     }
-    if(this.#durableChildren.has(scope)&&result.status==='COMPLETE'){
-      try{if(!this.#finishDurableChild?.(scope.id,result,()=>chain!==undefined&&this.checkFrames(scope,chain,resolution,scope.finalCurrent)))result=managedFailure('WORKFLOW_DURABLE_ADMISSION');}
+    // 上方已执行完整原生最终证明；当前持久 Region 仅支持无节点、无 Slot 的只读布局。
+    // 同步提交再次检查作用域事实帧，不重复消耗 Region 最终证明。
+    if((this.#durableChildren.has(scope)||this.#durableActors.has(scope)||this.#durableRegions.has(scope))&&result.status==='COMPLETE'){
+      try{if(!this.#finishDurableChild?.(scope.id,result,()=>chain!==undefined&&this.checkFrames(scope,chain,resolution)))result=managedFailure('WORKFLOW_DURABLE_ADMISSION');}
       catch{result=managedFailure('WORKFLOW_DURABLE_ADMISSION');}
     }
     const reason = scope.diagnostic ? 'WORKFLOW_OBSERVER_FAILED'

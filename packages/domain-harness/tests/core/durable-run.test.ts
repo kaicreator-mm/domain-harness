@@ -1984,3 +1984,43 @@ test('T03b/c: root continuation schedules a typed child and reuses accepted outp
     await exercise('public-child-repair',deadline,new Date('2027-01-01T00:00:00Z'),new Date('2027-01-02T00:00:00Z'),new Date('2027-01-08T00:00:00Z'));
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('T03b/c: actual root continuation composes Actor and Region and reuses their results after reopen',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-public-actor-region-'));
+  async function exercise<T>(id:string,codec:DurableValueCodec<T>,input:T,next:T,output:T):Promise<void>{
+    const path=join(dir,id+'.sqlite'),empty=DurableRebindManifest.declare(()=>{}),leaf=definition(id+'-leaf',codec,empty,v=>v);
+    let known:KnownStoreIdentity|undefined,actorCalls=0,regionCalls=0,rootSteps=0,error:unknown;
+    const ok=<V>(value:V)=>({status:'COMPLETE' as const,value});
+    const actor:PersistentActor<T,T>={key:'actor',pin:leaf.pin,input:codec,output:codec,stages:['prepare'],validateStage:(stage)=>stage==='prepare'?{kind:'accepted',value:undefined}:{kind:'rejected',code:'INVALID_DEFINITION'},runStage:async(stage,value)=>{actorCalls++;assert.equal(stage,'prepare');assert.deepEqual(value,input);return ok(output);}};
+    const d:WorkflowRegionDefinition<T,T>={id:id+'-region',goal:'actual typed plan',constraints:[],limits:{maxWork:2000000,maxDescendantDepth:1,maxCandidateBytes:1024,maxJsonDepth:8,maxJsonItems:100,maxNodes:2,maxBindings:2,maxEdits:1,maxProjectionBytes:1024},capabilities:[],knowledge:{maxItems:1,equal:Object.is,current:()=>({epoch:0,context:{scope:id,revisions:new Map()}})},current:()=>true,requiredKnowledge:[],optionalKnowledge:[],contextSlots:{},layout:[],replay:'pure-read-only',
+      refresh:value=>{assert.deepEqual(value,input);return ok({changed:[],dependencies:[],observations:[],slotEvidence:{}});},plan:v=>ok({source:'native',proposal:{runId:v.runId,regionId:v.regionId,planRevision:v.planRevision??0,factRevision:v.factRevision,action:'finish',edits:[]}}),admit:()=>ok(undefined),canSkip:()=>ok(undefined),canRebind:()=>ok(undefined),complete:()=>{regionCalls++;return ok(output);}};
+    const region:PersistentRegion<T,T>={key:'region',pin:leaf.pin,input:codec,output:codec,definition:d};
+    const manifest=DurableRebindManifest.declare(r=>{r.actor(actor);r.region(region);}),base=definition(id+'-root',codec,manifest,v=>v);
+    const root0:typeof base={...base,limits:{...base.limits,maxCalls:40,maxSteps:60},control:()=>{const c=base.control();return {...c,limits:{...c.limits,maxWork:4000000,maxActiveMs:3000}};},continuations:{finish:async(ctx,v)=>{
+      try{rootSteps++;assert.deepEqual(await ctx.actor(actor,'prepare-one','prepare',input),ok(output));assert.deepEqual(await ctx.region(region,'plan-one',input),ok(output));
+        if(rootSteps===1){assert.deepEqual(v,input);return {kind:'checkpoint',next:'finish',state:next};}
+        assert.deepEqual(v,next);return {kind:'complete',outcome:ok(output)};
+      }catch(e){error=e;throw e;}
+    }}};
+    const root={...root0,pin:{...root0.pin,codecManifestDigest:take(definitionManifestDigest(root0,defaultDurableStoreLimits()))}};
+    const options:StoreOptions={path,namespace:'app',storeId:id,declarations:manifest,policy:policy(()=>known,()=>1000)};
+    let store:DurableClientStore|undefined;
+    try{
+      store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+      let b=take(store.bind(root));const created=take(store.createRun(b,'request',input));
+      const first=await store.resumeBound(b,created.id,created.revision);if(error)throw error;
+      const suspended=take(first);assert.equal(suspended.phase,'RUNNING');assert.equal(actorCalls,1);assert.equal(regionCalls,1);
+      const sql=new DatabaseSync(path);
+      try{
+        const accepted=()=>sql.prepare("SELECT * FROM dh_occurrences WHERE root_id=? AND occurrence_id<>? ORDER BY occurrence_id").all(created.id,created.id);
+        const reservations=()=>sql.prepare("SELECT * FROM dh_reservation WHERE root_id=? AND (admission_id LIKE 'actor:%' OR admission_id LIKE 'region-%') ORDER BY admission_id").all(created.id);
+        const before=accepted(),charges=reservations();assert.equal(before.length,2);assert.ok(before.every(r=>r.status==='accepted'));assert.ok(charges.length>=3);
+        take(store.close());store=take(DurableClientStore.open(options,'open-known'));b=take(store.bind(root));
+        const second=await store.resumeBound(b,created.id,suspended.revision);if(error)throw error;
+        assert.equal(take(second).phase,'SUCCEEDED');assert.equal(rootSteps,2);assert.equal(actorCalls,1);assert.equal(regionCalls,1);
+        assert.deepEqual(accepted(),before);assert.deepEqual(reservations(),charges);assert.deepEqual(take(store.readBoundResult(b,created.id)).outcome,ok(output));
+      }finally{sql.close();}
+    }finally{store?.close();}
+  }
+  try{await exercise('public-actor-region-catalog',quantity,12n,24n,36n);await exercise('public-actor-region-maintenance',deadline,new Date('2027-01-01T00:00:00Z'),new Date('2027-01-02T00:00:00Z'),new Date('2027-01-08T00:00:00Z'));}finally{rmSync(dir,{recursive:true,force:true});}
+});

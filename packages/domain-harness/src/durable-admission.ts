@@ -77,7 +77,7 @@ function validSeal(seal:unknown):seal is SafeCheckpointSeal {
   return Object.keys(v).length===3&&typeof v.digest==='string'&&/^[0-9a-f]{64}$/.test(v.digest)&&
     isInteger(v.revision)&&v.revision>0&&isInteger(v.occurrenceRevision)&&v.occurrenceRevision>0&&v.occurrenceRevision<=v.revision;
 }
-interface RegionBudget {readonly id:string;readonly maxWork:number;readonly charge:ResourceCharge;readonly frameCost:number;readonly live:boolean;readonly pinDigest:string;readonly inputDigest:string;readonly projection:string}
+interface RegionBudget {readonly id:string;readonly maxWork:number;readonly charge:ResourceCharge;readonly frameCost:number;readonly live:boolean;readonly pinDigest:string;readonly inputDigest:string;readonly projection:string;readonly resultDigest?:string}
 type ChildDefinition=BoundDefinition<unknown,Record<string,unknown>,unknown,unknown,string>;
 export interface ChildBudget {
   readonly id:string;readonly pinDigest:string;readonly inputDigest:string;readonly maxWork:number;readonly frameCost:number;
@@ -139,7 +139,7 @@ function childIdentity(child:ChildBudget) {
   return {id:child.id,pinDigest:child.pinDigest,inputDigest:child.inputDigest,checkpointDigest:child.checkpointDigest,requestDigest:child.row.input_digest,
     maxWork:child.maxWork,frameCost:child.frameCost,charge:child.charge};
 }
-interface ActorBudget {readonly id:string;readonly pinDigest:string;readonly inputDigest:string;readonly stage:string;readonly charge:ResourceCharge}
+interface ActorBudget {readonly id:string;readonly pinDigest:string;readonly inputDigest:string;readonly stage:string;readonly charge:ResourceCharge;readonly resultDigest?:string}
 interface LocalDebit {readonly id:string;readonly prior:number|undefined;readonly remaining:number}
 interface RootLedger {
   readonly clockSource:string;readonly charge:ResourceCharge;readonly chargeJson:string;
@@ -169,9 +169,17 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
     const charge=native.rootCharge as ResourceCharge;
     const chargeJson=canonicalDurableJson(charge,p,p.maxRecordBytes);
     if(chargeJson.kind!=='accepted') return chargeJson;
+    const acceptedDigest=(node:OccurrenceData):string|undefined=>{
+      if(node.status!=='accepted')return undefined;
+      const d=lookupOccurrenceDeclaration(manifest,node.kind,node.declarationKey,p);
+      if(d.kind!=='accepted')throw Error('DH_DURABLE_RESULT');
+      const encoded=encodeDurableValue(d.value.output,node.output,p,p.maxRecordBytes);
+      if(encoded.kind!=='accepted')throw Error('DH_DURABLE_RESULT');
+      return durableDigest(encoded.value);
+    };
     const regions=new Map<string,RegionBudget>();
     for(const node of closure) {
-      if(node.status!=='pending'||node.kind!=='region'||node.parentId!==row.run_id||node.regionProjection===undefined) continue;
+      if(node.kind!=='region'||node.parentId!==row.run_id||node.regionProjection===undefined) continue;
       const declaration=lookupOccurrenceDeclaration(manifest,'region',node.declarationKey,p);
       if(declaration.kind!=='accepted') return declaration;
       const d=declaration.value.regionDefinition;
@@ -179,12 +187,12 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
       const frameCost=frameScanWork(Number(native.knowledgeMaxItems))+frameScanWork(d.knowledge.maxItems);
       regions.set(node.id,{id:node.id,maxWork:d.limits.maxWork,charge:managedRegionEntryCharge(frameScanWork(Number(native.knowledgeMaxItems)),d.knowledge.maxItems),frameCost,
         live:d.replay==='pure-read-only'&&d.layout.length===0&&d.capabilities.length===0&&Object.keys(d.contextSlots).length===0&&d.requiredKnowledge.length===0&&d.optionalKnowledge.length===0&&d.clarify===undefined,
-        pinDigest:node.pinDigest,inputDigest:node.inputDigest,projection:durableDigest(node.regionProjection)});
+        pinDigest:node.pinDigest,inputDigest:node.inputDigest,projection:durableDigest(node.regionProjection),...(node.status==='accepted'?{resultDigest:acceptedDigest(node)!}:{})});
     }
     const actors=new Map<string,ActorBudget>();
-    for(const n of closure) if(n.status==='pending'&&n.kind==='actor'&&n.parentId===row.run_id&&n.stage!==undefined){
+    for(const n of closure) if(n.kind==='actor'&&n.parentId===row.run_id&&n.stage!==undefined){
       actors.set(n.id,{id:n.id,pinDigest:n.pinDigest,inputDigest:n.inputDigest,stage:n.stage,
-        charge:managedActorEntryCharge(frameScanWork(Number(native.knowledgeMaxItems)),1)});
+        charge:managedActorEntryCharge(frameScanWork(Number(native.knowledgeMaxItems)),1),...(n.status==='accepted'?{resultDigest:acceptedDigest(n)!}:{})});
     }
     const children=new Map<string,ChildBudget>();
     for(const node of closure) if(node.kind==='child'&&node.parentId===row.run_id){
@@ -192,7 +200,7 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
       if(child) children.set(node.id,child);
       else if(node.status==='accepted') return rejected('STORE_CORRUPT');
     }
-    if(closure.some(n=>n.status==='accepted'&&(n.kind!=='child'||!children.has(n.id))))return rejected('STORE_CORRUPT');
+    if(closure.some(n=>n.status==='accepted'&&!(children.has(n.id)||actors.has(n.id)||regions.has(n.id))))return rejected('STORE_CORRUPT');
     const cap=Math.min(p.maxOperationsPerRun,p.maxStageSubjects);
     const count=tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_reservation WHERE root_id=? LIMIT ?)',[row.run_id,cap+1])!.n;
     if(count>cap) return rejected('BOUND_EXCEEDED');
@@ -227,7 +235,8 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
         const region=regions.get(item.occurrence_id);
         if(!region?.live||!match||Number(match[2])!==item.epoch||!isInteger(order)||order>row.revision||item.active_reserved_ms!==0) return rejected('STORE_CORRUPT');
         if(match[1]==='region-live'){
-          const exact=canonicalDurableJson(regionIdentity(region),p,p.maxRecordBytes);
+          if(region.resultDigest&&item.state!=='settled')return rejected('STORE_CORRUPT');
+          const exact=canonicalDurableJson({...regionIdentity(region),...(region.resultDigest?{resultDigest:region.resultDigest}:{})},p,p.maxRecordBytes);
           if(exact.kind!=='accepted'||exact.value!==item.charge_json||!['open','settled','spent'].includes(item.state)) return rejected('STORE_CORRUPT');
           records.push({item,order,liveRegion:region});
         }else{
@@ -242,6 +251,7 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
         const actor=actors.get(item.occurrence_id);
         if(!actor||!match||Number(match[1])!==item.epoch||!isInteger(order)||order>row.revision||
            item.active_reserved_ms!==0||!['open','settled','spent'].includes(item.state)) return rejected('STORE_CORRUPT');
+        if(actor.resultDigest&&item.state!=='settled')return rejected('STORE_CORRUPT');
         const exact=canonicalDurableJson(actor,p,p.maxRecordBytes);
         if(exact.kind!=='accepted'||exact.value!==item.charge_json) return rejected('STORE_CORRUPT');
         records.push({item,order,actor});
@@ -378,7 +388,7 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
       else priorOpen=true;
       history.push({...item,charge:actualCharge,...(checkpoint?{checkpoint}:{}),...(result?{result}:{})});
     }
-    if([...children.values()].some(c=>c.resultDigest&&!childAdmissions.has(c.id)))return rejected('STORE_CORRUPT');
+    if([...children.values()].some(c=>c.resultDigest&&!childAdmissions.has(c.id))||[...actors.values()].some(c=>c.resultDigest&&!actorAdmissions.has(c.id))||[...regions.values()].some(c=>c.resultDigest&&!regionAdmissions.has(c.id)))return rejected('STORE_CORRUPT');
     const localCount=tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_local_budget WHERE root_id=? LIMIT ?)',[row.run_id,locals.size+1])?.n;
     if(localCount!==locals.size) return rejected('STORE_CORRUPT');
     for(const [id,remaining] of locals){
@@ -524,8 +534,10 @@ export function prepareNodeSettlement(row:RunRow,native:Readonly<Record<string,u
   const budget=budgetJson(row,native,ledger.clockSource,{...ledger.remaining,activeScopes:scopes},p);
   if(budget.kind!=='accepted') return budget;
   const child=childResultDigest?ledger.children.get(open.occurrence_id):undefined;
-  if(childResultDigest&&(!id.startsWith('child-entry:')||!child||child.row.phase!=='RUNNING'))return rejected('CONTROL_STOPPED');
-  const encoded=child?canonicalDurableJson({...childIdentity(child),resultDigest:childResultDigest},p,p.maxRecordBytes):accepted(open.charge_json);
+  const actor=childResultDigest&&id.startsWith('actor:')?ledger.actors.get(open.occurrence_id):undefined;
+  const region=childResultDigest&&id.startsWith('region-live:')?ledger.regions.get(open.occurrence_id):undefined;
+  if(childResultDigest&&!(id.startsWith('child-entry:')&&child?.row.phase==='RUNNING'||actor||region))return rejected('CONTROL_STOPPED');
+  const encoded=child&&id.startsWith('child-entry:')?canonicalDurableJson({...childIdentity(child),resultDigest:childResultDigest},p,p.maxRecordBytes):actor?canonicalDurableJson({...actor,resultDigest:childResultDigest},p,p.maxRecordBytes):region?canonicalDurableJson({...regionIdentity(region),resultDigest:childResultDigest},p,p.maxRecordBytes):accepted(open.charge_json);
   if(encoded.kind!=='accepted')return encoded;
   return accepted({budget:budget.value,open,chargeJson:encoded.value,bytes:Buffer.byteLength(budget.value)-Buffer.byteLength(row.budget_json)+Buffer.byteLength(encoded.value)-Buffer.byteLength(open.charge_json)+Buffer.byteLength('settled')-Buffer.byteLength('open')});
 }
@@ -642,6 +654,8 @@ export function matchesSafeHistory(ledger:RootLedger,epoch:number):boolean {
       const seal=seals.get(item.epoch),order=Number(item.admission_id.split(':')[2]);
       const child=ledger.children.get(item.occurrence_id);
       const safe=item.admission_id.startsWith('call:')&&item.state==='spent'||
+        !!ledger.actors.get(item.occurrence_id)?.resultDigest&&item.admission_id.startsWith('actor:')&&item.state==='settled'||
+        !!ledger.regions.get(item.occurrence_id)?.resultDigest&&(item.admission_id.startsWith('region-live:')&&item.state==='settled'||item.admission_id.startsWith('region-op:')&&item.state==='spent')||
         !!child?.resultDigest&&(item.admission_id.startsWith('child-entry:')&&item.state==='settled'||item.admission_id.startsWith('child-call:')&&item.state==='spent');
       if(!safe||!seal||order>=seal.revision) return false;
     }
