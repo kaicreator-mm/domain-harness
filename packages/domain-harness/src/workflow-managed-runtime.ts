@@ -105,9 +105,57 @@ export function snapshotControl(control: WorkflowControlOptions): WorkflowContro
   ...(control.evidence === undefined ? {} : { evidence: Object.freeze({ ...control.evidence }) }) });
 }
 
+/** Native 与持久定义共用此校验，不能建立无法由现有 ManagedRuntime 接纳的根。 */
+export function validManagedControl(control: WorkflowControlOptions): boolean {
+  const l = control.limits;
+  return valid(l.maxNoProgress) && valid(control.knowledge.maxItems, 4096)
+    && typeof control.current === 'function' && typeof control.knowledge.current === 'function'
+    && typeof control.knowledge.equal === 'function'
+    && (control.knowledge.rank === undefined || typeof control.knowledge.rank === 'function')
+    && (control.observe === undefined || typeof control.observe === 'function')
+    && (control.evidence === undefined || (typeof control.evidence.emit === 'function'
+      && typeof control.evidence.required === 'boolean'));
+}
+
+/** 持久创建与 native 入口使用相同完成声明验证，不执行任何业务回调。 */
+export function validManagedCompletion<T>(policy:WorkflowCompletionPolicy<T>|undefined,maxItems:number):policy is WorkflowCompletionPolicy<T> {
+    return policy !== undefined && policy !== null && boundedText(policy.goal) && array(policy.requiredKnowledge)
+      && policy.requiredKnowledge.length <= maxItems && valid(policy.terminalReads)
+      && (policy.requiredKnowledge.length === 0 || typeof policy.observe === 'function')
+      && (policy.observe === undefined || typeof policy.observe === 'function')
+      && typeof policy.validate === 'function' && !types.isAsyncFunction(policy.validate);
+}
+export function snapshotCompletionRequirements(policy:{readonly requiredKnowledge:readonly EvidenceRequirement<string>[]}):readonly EvidenceRequirement<string>[]|undefined {
+    const reqs = policy.requiredKnowledge;
+    if (!dense(reqs)) return undefined;
+    const keys = new Set<string>();
+    const result: EvidenceRequirement<string>[] = [];
+    for (const req of reqs) {
+      if (!boundedText(req.key) || keys.has(req.key) || !array(req.accepts)
+        || req.accepts.length < 1 || req.accepts.length > 4 || !dense(req.accepts)
+        || new Set(req.accepts).size !== req.accepts.length
+        || req.accepts.some(x => !['authority', 'user', 'derived', 'default'].includes(x))) return undefined;
+      keys.add(req.key);
+      result.push(Object.freeze({ key: req.key, accepts: Object.freeze([...req.accepts]) }));
+    }
+    return Object.freeze(result);
+}
+
+/** 原生根作用域的确定性预付计划；持久准入和原生 reserveScope 共用，不发放票据。 */
+export function managedRootCharge(maxItems:number,maxEvents:number,terminalReads:number,hasObserver:boolean):ResourceCharge {
+  if (!valid(maxItems,4096)||!valid(maxEvents,65536)||!valid(terminalReads)) throw RangeError('Invalid root charge');
+  const finalCalls=1+Number(hasObserver)+terminalReads;
+  return Object.freeze({calls:finalCalls,steps:1+finalCalls,
+    work:4+3*EVENT_SCAN_WORK+finalCalls+knowledgeScanWork(maxItems)+(8+terminalReads)*frameScanWork(maxItems)+Math.floor(maxEvents/4),
+    events:3,activeScopes:1,terminalReads});
+}
+
+/** 原生根标识由 SDK 分配；持久模式在创建事务前分配，重开时不得重新生成。 */
+export function allocateNativeRootId():string {return randomUUID();}
+
 /** 根账本、时钟和输出归属同一个 Session；内部机制不从 SDK 根导出。 */
 export class ManagedRuntime {
-  readonly runId = randomUUID();
+  readonly runId = allocateNativeRootId();
   readonly clock: WorkflowClock;
   readonly #final: WorkflowObservation[] = [];
   #seq = 0;
@@ -170,13 +218,7 @@ export class ManagedRuntime {
 
   constructor(readonly control: WorkflowControlOptions, readonly ledger: WorkflowResourceLedger) {
     const l = control.limits;
-    if (!valid(l.maxNoProgress) || !valid(control.knowledge.maxItems, 4096)
-      || typeof control.current !== 'function' || typeof control.knowledge.current !== 'function'
-      || typeof control.knowledge.equal !== 'function'
-      || (control.knowledge.rank !== undefined && typeof control.knowledge.rank !== 'function')
-      || (control.observe !== undefined && typeof control.observe !== 'function')
-      || (control.evidence !== undefined && (typeof control.evidence.emit !== 'function'
-        || typeof control.evidence.required !== 'boolean'))) throw new RangeError('Invalid managed workflow options');
+    if (!validManagedControl(control)) throw new RangeError('Invalid managed workflow options');
     this.clock = new WorkflowClock(l.maxActiveMs, l.maxWallMs, l.maxSettlementMs, control.signal);
   }
 
@@ -364,7 +406,9 @@ export class ManagedRuntime {
     const owner = {};
     const reads = completion?.terminalReads ?? 0;
     const finalCalls = completion === undefined ? 0 : 1 + Number(completion.observe !== undefined) + reads;
-    const charge: ResourceCharge = { calls: finalCalls + actorCalls, steps: 1 + finalCalls + actorCalls,
+    const charge: ResourceCharge = !parent && parentId===undefined && completion!==undefined && actorProjections===undefined && !region
+      ? managedRootCharge(this.control.knowledge.maxItems,this.control.limits.maxEvents,reads,completion.observe!==undefined)
+      : { calls: finalCalls + actorCalls, steps: 1 + finalCalls + actorCalls,
       work: 4 + 3 * EVENT_SCAN_WORK + finalCalls + (completion === undefined
         ? 4 * (this.frameChainCost(parent) + (region ? frameScanWork(region.knowledge.maxItems) : 0)) : knowledgeScanWork(this.control.knowledge.maxItems) + (8 + reads) * this.frameCost + this.progressScanCost)
         + actorCalls + P * (1 + EVENT_SCAN_WORK + this.frameChainCost(parent)),
@@ -514,28 +558,12 @@ export class ManagedRuntime {
   }
 
   public validCompletion<T>(policy: WorkflowCompletionPolicy<T> | undefined): policy is WorkflowCompletionPolicy<T> {
-    return policy !== undefined && policy !== null && boundedText(policy.goal) && array(policy.requiredKnowledge)
-      && policy.requiredKnowledge.length <= this.control.knowledge.maxItems && valid(policy.terminalReads)
-      && (policy.requiredKnowledge.length === 0 || typeof policy.observe === 'function')
-      && (policy.observe === undefined || typeof policy.observe === 'function')
-      && typeof policy.validate === 'function' && !types.isAsyncFunction(policy.validate);
+    return validManagedCompletion(policy,this.control.knowledge.maxItems);
   }
 
   /** 根入口预留后验证完整声明；在任何业务回调前拒绝重复、非法 origin。 */
   public requirements(policy: { readonly requiredKnowledge: readonly EvidenceRequirement<string>[] }): readonly EvidenceRequirement<string>[] | undefined {
-    const reqs = policy.requiredKnowledge;
-    if (!dense(reqs)) return undefined;
-    const keys = new Set<string>();
-    const result: EvidenceRequirement<string>[] = [];
-    for (const req of reqs) {
-      if (!boundedText(req.key) || keys.has(req.key) || !array(req.accepts)
-        || req.accepts.length < 1 || req.accepts.length > 4 || !dense(req.accepts)
-        || new Set(req.accepts).size !== req.accepts.length
-        || req.accepts.some(x => !['authority', 'user', 'derived', 'default'].includes(x))) return undefined;
-      keys.add(req.key);
-      result.push(Object.freeze({ key: req.key, accepts: Object.freeze([...req.accepts]) }));
-    }
-    return Object.freeze(result);
+    return snapshotCompletionRequirements(policy);
   }
 
   public async complete<T>(scope: ManagedScope, value: Outcome<T>, policy: WorkflowCompletionPolicy<T>,

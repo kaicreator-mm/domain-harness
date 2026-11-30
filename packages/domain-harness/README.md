@@ -26,3 +26,9 @@ SDK-only 应用只安装本 SDK。需要直接 import xstate 构建原生 actor 
 - 动态：`createWorkflowSlot`、`bindWorkflowFunction`、`bindWorkflowRegion`、`runWorkflowRegion` 使用显式可信能力和类型化输入输出；模型不是前置要求。
 - 可选模型：`ModelElement` 仅在同根有限调用内产生提案；领域负责安全投影、真正 Tool 执行、专业校验和授权。不是 Agent Runtime 或持久恢复。
 - 先读 [Workflow 指南](skills/domain-harness-spec/references/capabilities/workflow.md) 和 [受控区域示例](skills/domain-harness-spec/references/examples/managed-region.mts)，完整根及成员目录见 [API](skills/domain-harness-spec/references/capabilities.md)。实际候选和最终裁定分离；不要把模型输出、传输 ACK 或 UNKNOWN 当成业务成功。
+
+### v0.11.6 T01 客户端持久基础（实施分支）
+
+已接入的基础入口为 `ClientWorkflowStoreElement`、`DurableWorkflowElement`、`DurableRebindManifest` 和 `defaultDurableStoreLimits`。可信应用显式选择 create-new 或 open-known、提供受信 Host 连续性/授权策略和生成期精确 Pin，不要求配置文件启动。应用级限额可以覆盖 SDK 默认值；Workflow 和 Run 不能扩大上层额度。配置修订需可信独占维护授权，旧 Run 的初始策略不得改写。
+
+T01 的 start 仅创建并返回 CREATED，inspect/list 只返回当前授权的持久状态；创建、接纳、恢复与业务完成不是同一件事。持久执行、Memory 操作、等待、结果交付和恢复仍在后续工作包实施，不得根据类型或设计文档假定已经可用。普通 StandardWorkflowSession 行为不变。当前实施分支并非完整 0.11.6 产品验收或发布。

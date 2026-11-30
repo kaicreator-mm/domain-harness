@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { ManagedRuntime, isManagedOutcome, managedFailure, snapshotControl, snapshotOutcome } from './workflow-managed-runtime.js';
+import { ManagedRuntime, allocateNativeRootId, isManagedOutcome, managedFailure, snapshotControl, snapshotOutcome } from './workflow-managed-runtime.js';
 import { admitNode, executeNode, safeDetail } from './workflow-managed-node.js';
 import type { BoundNodePreparation } from './workflow-managed-node.js';
 import type { ScopeFrames, ManagedScope } from './workflow-managed-runtime.js';
@@ -119,7 +119,7 @@ class ScopeLifetime {
   private readonly abort = () => { this.controller.abort(this.upstream?.reason); };
   constructor(private readonly parent?: ScopeLifetime, readonly managed?: ManagedRuntime,
     readonly scope?: ManagedScope) {
-    this.runId = managed?.runId ?? parent?.runId ?? randomUUID();
+    this.runId = managed?.runId ?? parent?.runId ?? allocateNativeRootId();
     this.upstream = parent?.signal ?? managed?.signal;
     this.signal = this.controller.signal;
     if (this.upstream?.aborted) this.abort();

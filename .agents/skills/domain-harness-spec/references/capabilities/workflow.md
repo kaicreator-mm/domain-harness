@@ -42,3 +42,30 @@ Function/Region 每个已接纳尝试均保存独立义务证据，即使没有�
 
 区域接受等价 skip 时，`session.dispositions()` 提供逐逻辑 occurrence 的 definitive skip（attempt 缺省、entered=false、post/effect/acceptance 不适用），candidateSeq 与区域 edit 候选相关；无实际调用或输出，不可当作已执行的 Function。必须由合法等价证据和显式重绑维持后继义务。
 入门：[受控类型化区域的实际示例](../examples/managed-region.mts)。完整受控设计见 [LIFE-20..22](../../../../../docs/specs/domain-harness/lifecycle-workflow.md)；普通无模型和模型路径使用同一根，业务负责真实目标、输入覆盖、授权及结果校验。
+
+## v0.11.6 T01 客户端持久基础（实施阶段）
+
+API: ClientWorkflowStoreElement DurableWorkflowElement DurableRebindManifest defaultDurableStoreLimits StoreOptions DurableWorkflowDefinition DefinitionPin DurableValueCodec RunView RunPage
+
+- `ClientWorkflowStoreElement.open` 显式创建新客户端存储或重开已知存储；不得在重开失败时静默重建。Host 负责真实当前授权和连续性，SQLite 不是外部业务权威。
+- `DurableRebindManifest.declare` 只接纳可信同步声明；生成期固定定义 Pin、注册声明和 Codec 清单，禁止由模型自行构造运行权限。
+- `ClientWorkflowStoreElement#bind` 绑定受信定义；`DurableWorkflowElement#start` 在基础阶段仅建立原子根 Run 与初始状态，返回 CREATED。重复同身份请求返回原 Run；不同输入、定义或有效策略冲突拒绝。
+- `ClientWorkflowStoreElement#inspect` 和 `ClientWorkflowStoreElement#list` 受当前授权限制；游标为本连接的不透明令牌，不是任务访问权。配置变更、重开或新分页可能使旧游标失效。
+- `ClientWorkflowStoreElement#configureLimits` 必须由受信 Host 明确独占维护并比较当前修订。默认值不是部署硬上限，已有 Run 的初始策略不重写。
+- 当前公开入口不执行持久 continuation，不支持恢复、等待或结果确认。相关类型合同不意味着后续运行能力已交付。普通 StandardWorkflowSession 保持原先的原生执行语义。
+
+### T01 直接编写 Package 时的定义 Pin（生成期，不是 Runtime 权限）
+
+生成器或直接编写 Package 的作者负责对实际 Package 工件及语义版本做固定身份绑定。以下为当前 v1 规范化数据合同；不调用 SDK 私有路径，也不要求 domain-forge 才能编写定义。它不负责证明任意函数的业务正确性，不把 LLM 生成的摘要当成可信授权。
+
+1. Canonical JSON：对象按 JS 字符串键的 UTF-16 字典序递归排序，数组保留顺序，字符串/有限数字/布尔/null 使用 JSON.stringify 标量表示。拒绝非 JSON 值、负零、访问器、代理、稀疏数组、循环、危险键（__proto__、prototype、constructor）。哈希均为小写 SHA256 hex，输入 UTF-8；下述域前缀之后是一个 U+0000 字符，不是反斜线文本。
+2. Manifest 摘要：域前缀 `dh-rebind-manifest-v1`，值为数组，每项 `{kind,key,descriptor}`，按 JSON.stringify([kind,key]) 的 UTF-16 字典序排序。无声明时值为 []。每个 codec 数据描述为 {id,version}。wait: key=id，descriptor={id,pin,codec}；memory: key=id，descriptor={id,pin,fields}；fields 为按 field key 排序的 {key,codec,scopes,maxEntries,retentionMs} 数组，scopes 排序。
+3. child/actor/region 的公共 descriptor={key,pin,input,output}，input/output 为 codec 描述。child 加 childManifest=子定义 codecManifestDigest，先计算子定义；actor 加已排序 stages；region 加 regionId、goal、replay、knowledgeMaxItems（knowledge.maxItems）、hasClarify（clarify 是否存在）、constraints、limits、layout、required（requiredKnowledge）、optional（optionalKnowledge）、capabilities（按 id 排序的 {id,kind}）、slots（按字段名排序的 {name,id}）。slot: descriptor={key,slotId,codec}；operation: key=JSON.stringify([providerId,adapterId])，descriptor={providerId,adapterId,adapterPin,input,descriptor,output,replay}，其中三个 codec 值均为 codec 描述。普通结构或摘要不能替代原生 Slot/Capability 的实际签发身份。
+4. 定义 codecManifestDigest：域前缀 `dh-definition-codec-manifest-v1`，数据对象包含 definitionId、version、packageId、packageDigest、schemaVersion、codecId、codecVersion（不包含 codecManifestDigest 本身）、manifest（步骤 2 摘要）、input/state/output（三个 codec 描述）、memory（同上 fields 规则）、continuations（排序后的 continuation 名）、limits（原生 maxCalls/maxSteps/maxDepth）、durableLimits（显式声明的覆盖项或 {}）、completion={goal,required:requiredKnowledge,terminalReads,hasObserver:observe 是否存在}。仅绑定声明，不把部署期解析后的资源配置写入定义摘要。可信 Package 工件摘要必须由作者的真实工件来源确定；测试用占位摘要不是生产工件证明。
+5. DefinitionPin 全量对象的摘要域前缀为 `dh-definition-pin-v1`。SDK 运行时重算并核验，表名由该摘要派生。受信 Host 需在自身连续性边界管理实际 storeId、namespace、规范路径、generation、manifestDigest、policyRevision、policyDigest；不得用回滚数据库自身的内容证明没有回滚。配置摘要域前缀为 `dh-store-policy-v1`，值是完整有效的数值配置对象。
+
+当前创建/查询基础的正例为两种明确领域定义（库存补货数量、设备巡检日期），实际执行及恢复仍由后续实施完成。生成期合同只产生数据和静态定义，SDK 才负责运行期真实身份、权限与存储核验。
+
+T01 存储限额的当前实施：逻辑载荷以明确列的 UTF-8 字节数/原始 BLOB 长度计量，不等于 SQLite 文件大小或 JS 堆。创建、定义注册、Run 所有权更新在同一短事务内更新计数；元数据中的固定管理计数器不计入载荷本身。物理预留读取实际页几何和主库/WAL/SHM/回滚日志文件族，固定写入前及提交前均检查，空间不充足拒绝增长。应用授权下调资源配置不会清除旧状态；提高额度需要当前可信独占维护。该保守预留不是 OS 硬配额或精确的 SQLite 写放大上限；备份、恢复暂存、完整容量/故障资格及时间界限验证在后续实施完成。
+
+原生根准入：持久创建和普通 ManagedRuntime 使用同一根预付计划（完成读取、调用、步骤、work、事件、活动占位），不足时在初始化之前拒绝。T01 初始持久账本绑定原生分配的 rootId、精确 native 资源描述和预付计划；取得内部所有权时重验完整初始账本、当前定义与时钟，拒绝替换或增加原额度。T01 不发放持久执行票据、不消耗实际持久余额，也不重建可运行 Session；T03 接入同一原生根的实际账本与恢复后才能执行。

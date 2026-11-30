@@ -82,6 +82,15 @@
 
 [适用场景、限制与示例](capabilities/workflow.md)
 
+### AccessRequest
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：由应用授权策略检查的作用域和操作。
+- 类型声明：`interface AccessRequest { readonly action: 'create' \| 'read' \| 'memory-read' \| 'memory-write' \| 'advance' \| 'dispatch' \| 'control' \| 'restore' \| 'settle' \| 'configure-limits'; readonly scope: MemoryScope; readonly runId?: string; }`
+- `AccessRequest#action` · contract property readonly：`"create" \| "read" \| "memory-read" \| "memory-write" \| "advance" \| "dispatch" \| "control" \| "restore" \| "settle" \| "configure-limits"`
+- `AccessRequest#runId` · contract property readonly optional：`string`
+- `AccessRequest#scope` · contract property readonly：`MemoryScope`
+
 ### bindWorkflowFunction
 
 - 分类：`function`；声明：`dist/workflow-capabilities.d.ts`
@@ -94,11 +103,183 @@
 - 职责：绑定可生成子区域的可信工厂；实际子流程使用同一个受控节点 envelope。
 - 调用签名：`<I, O>(binding: RegionBinding<I, O>): WorkflowCapability`
 
+### ClientWorkflowStoreElement
+
+- 分类：`standard-element`；声明：`dist/durable-workflow.d.ts`
+- 职责：本地客户端 Memory/Workflow 状态的受信存储入口，不是外部业务数据库。
+- 获取方式：仅 factory / 不可直接 new
+- `ClientWorkflowStoreElement#bind` · instance method：`<I, M extends object, S, O, C extends string>(definition: DurableWorkflowDefinition<I, M, S, O, C>) => DurableReply<DurableWorkflowElement<I, M, S, O, C>>`；调用：`<I, M extends object, S, O, C extends string>(definition: DurableWorkflowDefinition<I, M, S, O, C>): DurableReply<DurableWorkflowElement<I, M, S, O, C>>`
+- `ClientWorkflowStoreElement#close` · instance method：`() => DurableReply<void>`；调用：`(): DurableReply<void>`
+- `ClientWorkflowStoreElement#configureLimits` · instance method：`(expectedRevision: number, limits: Readonly<Partial<DurableStoreLimits>>) => DurableReply<EffectiveStorePolicy>`；调用：`(expectedRevision: number, limits: Readonly<Partial<DurableStoreLimits>>): DurableReply<EffectiveStorePolicy>`
+- `ClientWorkflowStoreElement#inspect` · instance method：`(runId: string) => DurableReply<RunView>`；调用：`(runId: string): DurableReply<RunView>`
+- `ClientWorkflowStoreElement#inspectLimits` · instance method：`() => DurableReply<EffectiveStorePolicy>`；调用：`(): DurableReply<EffectiveStorePolicy>`
+- `ClientWorkflowStoreElement#list` · instance method：`(limit: number, cursor?: string) => DurableReply<RunPage>`；调用：`(limit: number, cursor?: string): DurableReply<RunPage>`
+- `ClientWorkflowStoreElement.open` · static method：`(options: StoreOptions, mode: "create-new" \| "open-known") => DurableReply<ClientWorkflowStoreElement>`；调用：`(options: StoreOptions, mode: "create-new" \| "open-known"): DurableReply<ClientWorkflowStoreElement>`
+
 ### createWorkflowSlot
 
 - 分类：`function`；声明：`dist/workflow-slots.d.ts`
 - 职责：创建不可伪造身份的类型能力；守卫必须是可信同步判断。
 - 调用签名：`<T>(id: string, accepts: (value: unknown) => value is T): WorkflowSlot<T>`
+
+### defaultDurableStoreLimits
+
+- 分类：`function`；声明：`dist/durable-contract.d.ts`
+- 职责：默认值是可覆盖的初始策略，不是部署硬上限。
+- 调用签名：`(): Readonly<DurableStoreLimits>`
+
+### DefinitionPin
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：定义、包及 Codec 清单的精确持久身份。
+- 类型声明：`interface DefinitionPin { readonly definitionId: string; readonly version: string; readonly packageId: string; readonly packageDigest: string; readonly schemaVersion: number; readonly codecId: string; readonly codecVersion: number; readonly codecManifestDigest: string; }`
+- `DefinitionPin#codecId` · contract property readonly：`string`
+- `DefinitionPin#codecManifestDigest` · contract property readonly：`string`
+- `DefinitionPin#codecVersion` · contract property readonly：`number`
+- `DefinitionPin#definitionId` · contract property readonly：`string`
+- `DefinitionPin#packageDigest` · contract property readonly：`string`
+- `DefinitionPin#packageId` · contract property readonly：`string`
+- `DefinitionPin#schemaVersion` · contract property readonly：`number`
+- `DefinitionPin#version` · contract property readonly：`string`
+
+### DurableDeclarationRegistry
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：受信定义的有限声明注册器。
+- 类型声明：`interface DurableDeclarationRegistry { child<I, CM extends object, S, O, C extends string>(slot: PersistentChild<I, O>, definition: DurableWorkflowDefinition<I, CM, S, O, C>): void; actor<I, O>(actor: PersistentActor<I, O>): void; region<I, O>(region: PersistentRegion<I, O>): void; slot<T>(slot: PersistentSlot<T>): void; wait<P>(source: WaitSource<P>): void; memory<M extends object>(domain: MemoryDomain<M>): void; operation<I, D, O>(adapter: OperationAdapter<I, D, O>): void; }`
+- `DurableDeclarationRegistry#actor` · contract method：`<I, O>(actor: PersistentActor<I, O>) => void`；调用：`<I, O>(actor: PersistentActor<I, O>): void`
+- `DurableDeclarationRegistry#child` · contract method：`<I, CM extends object, S, O, C extends string>(slot: PersistentChild<I, O>, definition: DurableWorkflowDefinition<I, CM, S, O, C>) => void`；调用：`<I, CM extends object, S, O, C extends string>(slot: PersistentChild<I, O>, definition: DurableWorkflowDefinition<I, CM, S, O, C>): void`
+- `DurableDeclarationRegistry#memory` · contract method：`<M extends object>(domain: MemoryDomain<M>) => void`；调用：`<M extends object>(domain: MemoryDomain<M>): void`
+- `DurableDeclarationRegistry#operation` · contract method：`<I, D, O>(adapter: OperationAdapter<I, D, O>) => void`；调用：`<I, D, O>(adapter: OperationAdapter<I, D, O>): void`
+- `DurableDeclarationRegistry#region` · contract method：`<I, O>(region: PersistentRegion<I, O>) => void`；调用：`<I, O>(region: PersistentRegion<I, O>): void`
+- `DurableDeclarationRegistry#slot` · contract method：`<T>(slot: PersistentSlot<T>) => void`；调用：`<T>(slot: PersistentSlot<T>): void`
+- `DurableDeclarationRegistry#wait` · contract method：`<P>(source: WaitSource<P>) => void`；调用：`<P>(source: WaitSource<P>): void`
+
+### DurableErrorCode
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：持久操作的脱敏错误码。
+- 类型声明：`type DurableErrorCode = 'INVALID_DEFINITION' \| 'PIN_MISMATCH' \| 'CODEC_INVALID' \| 'BOUND_EXCEEDED' \| 'SCOPE_DENIED' \| 'REVISION_CONFLICT' \| 'OWNER_UNPROVEN' \| 'OWNER_BUSY' \| 'STALE_EPOCH' \| 'CONTROL_STOPPED' \| 'WAIT_MISMATCH' \| 'WAIT_EXPIRED' \| 'CONFLICT_ACTIVE' \| 'STORE_UNADMITTED' \| 'STORE_CORRUPT' \| 'STORE_IO' \| 'STORE_BUSY' \| 'COMMIT_UNKNOWN' \| 'RESTORE_UNPROVEN' \| 'PROVIDER_UNKNOWN' \| 'MODEL_UNKNOWN' \| 'ARTIFACT_STALE' \| 'CLOCK_UNPROVEN' \| 'DEADLINE_EXPIRED' \| 'BUDGET_EXHAUSTED'`
+
+### DurableRebindManifest
+
+- 分类：`execution-support`；声明：`dist/durable-codec.d.ts`
+- 职责：只由同步受信声明工厂产生清单；注册器在声明回调退出后立即失效。
+- 获取方式：仅 factory / 不可直接 new
+- `DurableRebindManifest.declare` · static method：`(build: (registry: DurableDeclarationRegistry) => void) => DurableRebindManifest`；调用：`(build: (registry: DurableDeclarationRegistry) => void): DurableRebindManifest`
+
+### DurableReply
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：持久操作的接纳、拒绝或不确定结果。
+- 类型声明：`type DurableReply<T> = Readonly<{ kind: 'accepted'; value: T; }> \| Readonly<{ kind: 'rejected' \| 'unknown'; code: DurableErrorCode; }>`
+- `DurableReply#kind` · contract property：`"unknown" \| "accepted" \| "rejected"`
+
+### DurableStoreLimits
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：可配置的客户端存储及运行资源边界。
+- 类型声明：`interface DurableStoreLimits { readonly maxRecordBytes: number; readonly maxCheckpointBytes: number; readonly maxLocalMemoryBytes: number; readonly maxReturnItems: number; readonly maxExaminedItems: number; readonly maxRuns: number; readonly maxMemoryRecords: number; readonly maxOccurrencesPerRun: number; readonly maxWaitsPerRun: number; readonly maxOperationsPerRun: number; readonly maxDependencyVertices: number; readonly maxDependencyEdges: number; readonly maxDepth: number; readonly maxJsonItems: number; readonly maxKeyBytes: number; readonly maxPayloadBytes: number; readonly maxPhysicalBytes: number; readonly busyTimeoutMs: number; readonly activeSliceMs: number; readonly maxSafeRetries: number; readonly localOperationMs: number; readonly pageOperationMs: number; readonly maintenanceMs: number; readonly observationMs: number; readonly maxObservationsPerOperation: number; readonly maxStageSubjects: number; readonly maxManagedFiles: number; readonly maxRetainedBackups: number; readonly maxReconcileSubjectsPerCall: number; }`
+- `DurableStoreLimits#activeSliceMs` · contract property readonly：`number`
+- `DurableStoreLimits#busyTimeoutMs` · contract property readonly：`number`
+- `DurableStoreLimits#localOperationMs` · contract property readonly：`number`
+- `DurableStoreLimits#maintenanceMs` · contract property readonly：`number`
+- `DurableStoreLimits#maxCheckpointBytes` · contract property readonly：`number`
+- `DurableStoreLimits#maxDependencyEdges` · contract property readonly：`number`
+- `DurableStoreLimits#maxDependencyVertices` · contract property readonly：`number`
+- `DurableStoreLimits#maxDepth` · contract property readonly：`number`
+- `DurableStoreLimits#maxExaminedItems` · contract property readonly：`number`
+- `DurableStoreLimits#maxJsonItems` · contract property readonly：`number`
+- `DurableStoreLimits#maxKeyBytes` · contract property readonly：`number`
+- `DurableStoreLimits#maxLocalMemoryBytes` · contract property readonly：`number`
+- `DurableStoreLimits#maxManagedFiles` · contract property readonly：`number`
+- `DurableStoreLimits#maxMemoryRecords` · contract property readonly：`number`
+- `DurableStoreLimits#maxObservationsPerOperation` · contract property readonly：`number`
+- `DurableStoreLimits#maxOccurrencesPerRun` · contract property readonly：`number`
+- `DurableStoreLimits#maxOperationsPerRun` · contract property readonly：`number`
+- `DurableStoreLimits#maxPayloadBytes` · contract property readonly：`number`
+- `DurableStoreLimits#maxPhysicalBytes` · contract property readonly：`number`
+- `DurableStoreLimits#maxReconcileSubjectsPerCall` · contract property readonly：`number`
+- `DurableStoreLimits#maxRecordBytes` · contract property readonly：`number`
+- `DurableStoreLimits#maxRetainedBackups` · contract property readonly：`number`
+- `DurableStoreLimits#maxReturnItems` · contract property readonly：`number`
+- `DurableStoreLimits#maxRuns` · contract property readonly：`number`
+- `DurableStoreLimits#maxSafeRetries` · contract property readonly：`number`
+- `DurableStoreLimits#maxStageSubjects` · contract property readonly：`number`
+- `DurableStoreLimits#maxWaitsPerRun` · contract property readonly：`number`
+- `DurableStoreLimits#observationMs` · contract property readonly：`number`
+- `DurableStoreLimits#pageOperationMs` · contract property readonly：`number`
+
+### DurableValueCodec
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：可信业务值的类型化编码与解码。
+- 类型声明：`interface DurableValueCodec<T> { readonly id: string; readonly version: number; encode(value: T): StandardJsonValue; decode(encoded: StandardJsonValue): DurableReply<T>; }`
+- `DurableValueCodec#decode` · contract method：`(encoded: StandardJsonValue) => DurableReply<T>`；调用：`(encoded: StandardJsonValue): DurableReply<T>`
+- `DurableValueCodec#encode` · contract method：`(value: T) => StandardJsonValue`；调用：`(value: T): StandardJsonValue`
+- `DurableValueCodec#id` · contract property readonly：`string`
+- `DurableValueCodec#version` · contract property readonly：`number`
+
+### DurableWorkflowDefinition
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：可信持久 Workflow 的类型化定义与声明合同。
+- 类型声明：`interface DurableWorkflowDefinition<I, M extends object, S, O, C extends string> { readonly pin: DefinitionPin; readonly input: DurableValueCodec<I>; readonly state: DurableValueCodec<S>; readonly output: DurableValueCodec<O>; readonly memory: MemoryFields<M>; readonly manifest: DurableRebindManifest; readonly limits: WorkflowLimits; readonly durableLimits?: Readonly<Partial<DurableStoreLimits>>; readonly control: () => WorkflowControlOptions; readonly completion: WorkflowCompletionPolicy<O>; readonly initialize: (input: I) => Readonly<{ next: C; state: S; }>; readonly continuations: Readonly<Record<C, StepHandler<M, S, O, C>>>; }`
+- `DurableWorkflowDefinition#completion` · contract property readonly：`WorkflowCompletionPolicy<O>`
+- `DurableWorkflowDefinition#continuations` · contract property readonly：`Readonly<Record<C, StepHandler<M, S, O, C>>>`
+- `DurableWorkflowDefinition#control` · contract callback readonly：`() => WorkflowControlOptions`；调用：`(): WorkflowControlOptions`
+- `DurableWorkflowDefinition#durableLimits` · contract property readonly optional：`Readonly<Partial<DurableStoreLimits>>`
+- `DurableWorkflowDefinition#initialize` · contract callback readonly：`(input: I) => Readonly<{ next: C; state: S; }>`；调用：`(input: I): Readonly<{ next: C; state: S; }>`
+- `DurableWorkflowDefinition#input` · contract property readonly：`DurableValueCodec<I>`
+- `DurableWorkflowDefinition#limits` · contract property readonly：`WorkflowLimits`
+- `DurableWorkflowDefinition#manifest` · contract property readonly：`DurableRebindManifest`
+- `DurableWorkflowDefinition#memory` · contract property readonly：`MemoryFields<M>`
+- `DurableWorkflowDefinition#output` · contract property readonly：`DurableValueCodec<O>`
+- `DurableWorkflowDefinition#pin` · contract property readonly：`DefinitionPin`
+- `DurableWorkflowDefinition#state` · contract property readonly：`DurableValueCodec<S>`
+
+### DurableWorkflowElement
+
+- 分类：`standard-element`；声明：`dist/durable-workflow.d.ts`
+- 职责：受信定义绑定的持久 Workflow 入口。基础阶段只接纳并创建 Run，不提前执行 continuation。
+- 获取方式：仅 factory / 不可直接 new
+- `DurableWorkflowElement#start` · instance method：`(requestKey: string, input: I, limits?: Readonly<Partial<DurableStoreLimits>>) => Promise<DurableReply<RunView>>`；调用：`(requestKey: string, input: I, limits?: Readonly<Partial<DurableStoreLimits>>): Promise<DurableReply<RunView>>`
+
+### EffectiveStorePolicy
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：当前客户端配置的版本、摘要及完整限额。
+- 类型声明：`interface EffectiveStorePolicy { readonly revision: number; readonly digest: string; readonly limits: Readonly<DurableStoreLimits>; }`
+- `EffectiveStorePolicy#digest` · contract property readonly：`string`
+- `EffectiveStorePolicy#limits` · contract property readonly：`Readonly<DurableStoreLimits>`
+- `EffectiveStorePolicy#revision` · contract property readonly：`number`
+
+### KnownStoreIdentity
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：外部可信连续性校验所使用的精确存储身份。
+- 类型声明：`interface KnownStoreIdentity { readonly storeId: string; readonly namespace: string; readonly path: string; readonly generation: number; readonly manifestDigest: string; readonly policyRevision: number; readonly policyDigest: string; }`
+- `KnownStoreIdentity#generation` · contract property readonly：`number`
+- `KnownStoreIdentity#manifestDigest` · contract property readonly：`string`
+- `KnownStoreIdentity#namespace` · contract property readonly：`string`
+- `KnownStoreIdentity#path` · contract property readonly：`string`
+- `KnownStoreIdentity#policyDigest` · contract property readonly：`string`
+- `KnownStoreIdentity#policyRevision` · contract property readonly：`number`
+- `KnownStoreIdentity#storeId` · contract property readonly：`string`
+
+### MemoryScope
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：领域授权所使用的明确作用域身份。
+- 类型声明：`interface MemoryScope { readonly kind: MemoryScopeKind; readonly id: string; }`
+- `MemoryScope#id` · contract property readonly：`string`
+- `MemoryScope#kind` · contract property readonly：`MemoryScopeKind`
+
+### MemoryScopeKind
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：持久记忆及任务授权的作用域种类.
+- 类型声明：`type MemoryScopeKind = 'step' \| 'workflow' \| 'task' \| 'session' \| 'user' \| 'app'`
 
 ### ModelElement
 
@@ -206,17 +387,58 @@
 - `NativeWorkflowContext#signal` · instance property：`AbortSignal`
 - `NativeWorkflowContext#work` · instance method：`<T>(units: number, action: () => Result<T> \| Promise<Result<T>>) => Promise<Result<T>>`；调用：`<T>(units: number, action: () => Result<T> \| Promise<Result<T>>): Promise<Result<T>>`
 
+### OwnerIncarnation
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：实际 Host 进程的受信 incarnation 身份。
+- 类型声明：`interface OwnerIncarnation { readonly id: string; readonly hostId: string; readonly processId: number; readonly incarnationNonce: string; }`
+- `OwnerIncarnation#hostId` · contract property readonly：`string`
+- `OwnerIncarnation#id` · contract property readonly：`string`
+- `OwnerIncarnation#incarnationNonce` · contract property readonly：`string`
+- `OwnerIncarnation#processId` · contract property readonly：`number`
+
 ### routeWorkflowOutcome
 
 - 分类：`function`；声明：`dist/native-workflow-composition.d.ts`
 - 职责：显式路由六种 Workflow 结果。
 - 调用签名：`<T, R>(outcome: Result<T>, exits: Readonly<Record<"COMPLETE" \| "REJECT" \| "ASK" \| "WAIT" \| "UNKNOWN" \| "FAILED", (outcome: Result<T>) => R \| Promise<R>>>): Promise<R>`
 
+### RunPage
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：有界的任务状态页及不透明游标。
+- 类型声明：`interface RunPage { readonly records: readonly RunView[]; readonly complete: boolean; readonly nextCursor?: string; }`
+- `RunPage#complete` · contract property readonly：`boolean`
+- `RunPage#nextCursor` · contract property readonly optional：`string`
+- `RunPage#records` · contract property readonly：`readonly RunView[]`
+
+### RunPhase
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：持久逻辑运行的操作阶段，独立于业务 Outcome。
+- 类型声明：`type RunPhase = 'CREATED' \| 'RUNNING' \| 'WAITING' \| 'PAUSED' \| 'RECOVERING' \| 'UNKNOWN' \| 'SUCCEEDED' \| 'FAILED' \| 'REJECTED' \| 'CANCELLED' \| 'TIMED_OUT'`
+
 ### runRecognitionHandling
 
 - 分类：`function`；声明：`dist/native-workflow-composition.d.ts`
 - 职责：两个固定叶子角色的便捷组合：识别 COMPLETE 才进入处理，两个角色共享一根额度。 各角色的输入、输出、领域规则与授权由调用方定义；复杂流程直接组合 Session/Context。 完整成功路径需要 2 次调用、5 个步骤和 1 层深度；不是业务全量预算预检或等待恢复协议。
 - 调用签名：`<Intent, Output>(limits: WorkflowLimits, recognize: () => StandardWorkflowOutcome<Intent> \| Promise<StandardWorkflowOutcome<Intent>>, handle: (intent: Intent) => StandardWorkflowOutcome<Output> \| Promise<StandardWorkflowOutcome<Output>>): Promise<StandardWorkflowOutcome<Output>>`
+
+### RunView
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：当前授权下返回的持久运行状态投影。
+- 类型声明：`interface RunView { readonly id: string; readonly rootId: string; readonly parentId?: string; readonly pin: DefinitionPin; readonly phase: RunPhase; readonly revision: number; readonly controlRevision: number; readonly epoch: number; readonly delivery: 'pending' \| 'acknowledged' \| 'unavailable'; readonly reason?: string; }`
+- `RunView#controlRevision` · contract property readonly：`number`
+- `RunView#delivery` · contract property readonly：`"unavailable" \| "pending" \| "acknowledged"`
+- `RunView#epoch` · contract property readonly：`number`
+- `RunView#id` · contract property readonly：`string`
+- `RunView#parentId` · contract property readonly optional：`string`
+- `RunView#phase` · contract property readonly：`RunPhase`
+- `RunView#pin` · contract property readonly：`DefinitionPin`
+- `RunView#reason` · contract property readonly optional：`string`
+- `RunView#revision` · contract property readonly：`number`
+- `RunView#rootId` · contract property readonly：`string`
 
 ### runWorkflowRegion
 
@@ -239,6 +461,39 @@
 - 构造声明：`(limits: WorkflowLimits, control?: WorkflowControlOptions): StandardWorkflowSession`
 - `StandardWorkflowSession#dispositions` · instance method：`() => readonly WorkflowObservation[]`；调用：`(): readonly WorkflowObservation[]`
 - `StandardWorkflowSession#run` · instance method：`<T>(action: WorkflowHandler<T>, completion?: WorkflowCompletionPolicy<T>) => Promise<Result<T>>`；调用：`<T>(action: WorkflowHandler<T>, completion?: WorkflowCompletionPolicy<T>): Promise<Result<T>>`
+
+### StoreOptions
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：可信 Host 提供的客户端存储启动选项。
+- 类型声明：`interface StoreOptions { readonly path: string; readonly namespace: string; readonly storeId: string; readonly policy: TrustedHostPolicy; readonly limits?: Readonly<Partial<DurableStoreLimits>>; readonly declarations: DurableRebindManifest; }`
+- `StoreOptions#declarations` · contract property readonly：`DurableRebindManifest`
+- `StoreOptions#limits` · contract property readonly optional：`Readonly<Partial<DurableStoreLimits>>`
+- `StoreOptions#namespace` · contract property readonly：`string`
+- `StoreOptions#path` · contract property readonly：`string`
+- `StoreOptions#policy` · contract property readonly：`TrustedHostPolicy`
+- `StoreOptions#storeId` · contract property readonly：`string`
+
+### TrustedHostPolicy
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：应用当前授权、时钟、连续性及所有权的可信边界。
+- 类型声明：`interface TrustedHostPolicy { readonly currentOwner: () => OwnerIncarnation; readonly confirmContinuity: (identity: KnownStoreIdentity) => DurableReply<void>; readonly trustedNow: () => DurableReply<TrustedTime>; readonly verifyCurrentness: (subject: RestoreSubject) => Promise<DurableReply<CurrentnessEvidence>>; readonly authorize: (request: AccessRequest) => DurableReply<void>; readonly confirmExclusiveMaintenance: (identity: KnownStoreIdentity) => DurableReply<void>; readonly confirmFormerStopped: (previous: OwnerIncarnation) => DurableReply<void>; }`
+- `TrustedHostPolicy#authorize` · contract callback readonly：`(request: AccessRequest) => DurableReply<void>`；调用：`(request: AccessRequest): DurableReply<void>`
+- `TrustedHostPolicy#confirmContinuity` · contract callback readonly：`(identity: KnownStoreIdentity) => DurableReply<void>`；调用：`(identity: KnownStoreIdentity): DurableReply<void>`
+- `TrustedHostPolicy#confirmExclusiveMaintenance` · contract callback readonly：`(identity: KnownStoreIdentity) => DurableReply<void>`；调用：`(identity: KnownStoreIdentity): DurableReply<void>`
+- `TrustedHostPolicy#confirmFormerStopped` · contract callback readonly：`(previous: OwnerIncarnation) => DurableReply<void>`；调用：`(previous: OwnerIncarnation): DurableReply<void>`
+- `TrustedHostPolicy#currentOwner` · contract callback readonly：`() => OwnerIncarnation`；调用：`(): OwnerIncarnation`
+- `TrustedHostPolicy#trustedNow` · contract callback readonly：`() => DurableReply<TrustedTime>`；调用：`(): DurableReply<TrustedTime>`
+- `TrustedHostPolicy#verifyCurrentness` · contract callback readonly：`(subject: RestoreSubject) => Promise<DurableReply<CurrentnessEvidence>>`；调用：`(subject: RestoreSubject): Promise<DurableReply<CurrentnessEvidence>>`
+
+### TrustedTime
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：受信时钟读数及其来源。
+- 类型声明：`interface TrustedTime { readonly wallMs: number; readonly sourceId: string; }`
+- `TrustedTime#sourceId` · contract property readonly：`string`
+- `TrustedTime#wallMs` · contract property readonly：`number`
 
 ### WorkflowActorOptions
 

@@ -14,7 +14,7 @@ description: DomainHarness v0.11.x 唯一规范导航；TypeScript 原生 Packag
 | 需要 | 指南 |
 |---|---|
 | 应用启动、真实资源退出、日志 | [Lifecycle](references/capabilities/lifecycle.md) |
-| 任务执行、同根预算、Hook、Outcome | [Workflow](references/capabilities/workflow.md) |
+| 任务执行、同根预算、Hook、Outcome、客户端持久 Run 基础 | [Workflow](references/capabilities/workflow.md) |
 | JSON/YAML 文本解析与序列化 | [Structured data](references/capabilities/structured-data.md) |
 | 有界扫描、向量或图查询 | [Query](references/capabilities/query.md) |
 | SQLite 持久化及事务 | [Database](references/capabilities/database.md) |
