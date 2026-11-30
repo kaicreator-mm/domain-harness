@@ -22,7 +22,7 @@ export interface LocalMemoryEntry {
 /** 撤销后保留最小身份记录；不保留值或原始来源。 */
 export interface MemoryTombstone {
   readonly ref:MemoryRef;
-  readonly status:'revoked';
+  readonly status:'revoked'|'invalidated';
   readonly retentionUntil:number;
 }
 export type LocalMemoryPayload=Readonly<Record<string,LocalMemoryEntry|MemoryTombstone>>;
@@ -83,25 +83,26 @@ export function prepareLocalMemoryEntry<T>(identity:LocalMemoryIdentity,fieldKey
 
 /** 本地和共享直接记录共用候选、确认、来源及 Codec 验证。 */
 export function prepareDirectMemoryEntry<T>(ref:MemoryRef,field:MemoryField<T>,
-  candidate:MemoryCandidate<T>,now:number,p:DurableStoreLimits):DurableReply<LocalMemoryEntry> {
+  candidate:MemoryCandidate<T>,now:number,p:DurableStoreLimits,dependency?:Readonly<{ref:MemoryRef;view:MemoryMetadata}>):DurableReply<LocalMemoryEntry> {
   try {
     const c=record(candidate,['value','origin','sources','provenance'],['validUntil']);
-    if (!c||(c.origin!=='user'&&c.origin!=='authority')||!time(now)) return rejected('SCOPE_DENIED');
+    if (!c||(dependency?c.origin!=='derived':c.origin!=='user'&&c.origin!=='authority')||!time(now)) return rejected('SCOPE_DENIED');
     // 先校验不可信数组的规范数据，拒绝代理、访问器、特殊对象和超限封装。
     const sources=canonicalDurableJson(c.sources,p,p.maxRecordBytes);
-    if (sources.kind!=='accepted'||sources.value!=='[]') return rejected('SCOPE_DENIED');
+    const expectedSources=canonicalDurableJson(dependency?[dependency.ref]:[],p,p.maxRecordBytes);
+    if (sources.kind!=='accepted'||expectedSources.kind!=='accepted'||sources.value!==expectedSources.value) return rejected('SCOPE_DENIED');
     const prov=canonicalDurableJson(c.provenance,p,p.maxRecordBytes);
     if (prov.kind!=='accepted') return prov;
     const parsed:unknown=JSON.parse(prov.value);
     if (!Array.isArray(parsed)||parsed.length!==1) return rejected('SCOPE_DENIED');
     const origin=source(parsed[0],ref.scope,p);
-    if (!origin) return rejected('SCOPE_DENIED');
+    if (!origin||dependency&&(dependency.view.provenance.length!==1||JSON.stringify(origin)!==JSON.stringify(dependency.view.provenance[0]))) return rejected('SCOPE_DENIED');
     if (Object.hasOwn(c,'validUntil')&&!time(c.validUntil)) return rejected('CODEC_INVALID');
     const encoded=encodeDurableValue(field.codec,c.value as T,p,p.maxRecordBytes);
     if (encoded.kind!=='accepted') return encoded;
     const typed=decodeDurableValue(field.codec,encoded.value,p,p.maxRecordBytes);
     if (typed.kind!=='accepted') return typed;
-    const input:MemoryCandidate<T>=Object.freeze({value:typed.value,origin:c.origin,sources:Object.freeze([]),provenance:Object.freeze([origin]),
+    const input:MemoryCandidate<T>=Object.freeze({value:typed.value,origin:c.origin as MemoryCandidate<T>['origin'],sources:Object.freeze(dependency?[dependency.ref]:[]),provenance:Object.freeze([origin]),
       ...(typeof c.validUntil==='number'?{validUntil:c.validUntil}:{})});
     const result=field.confirm(input);
     if (types.isPromise(result)) {void Promise.prototype.then.call(result,undefined,()=>undefined);return rejected('INVALID_DEFINITION');}
@@ -111,7 +112,7 @@ export function prepareDirectMemoryEntry<T>(ref:MemoryRef,field:MemoryField<T>,
     if (!reply||reply.kind!=='accepted') return rejected('SCOPE_DENIED');
     const confirmed=record(reply.value,['value','confirmation']);
     const view=record(confirmed?.confirmation,['status','source'],['confirmedAt']);
-    if (!confirmed||!view||(c.origin==='user'?view.status!=='confirmed':view.status!=='observed'&&view.status!=='confirmed')) return rejected('SCOPE_DENIED');
+    if (!confirmed||!view||(dependency?view.status!=='derived':c.origin==='user'?view.status!=='confirmed':view.status!=='observed'&&view.status!=='confirmed')) return rejected('SCOPE_DENIED');
     const evidence=source(view.source,ref.scope,p);
     if (!evidence||JSON.stringify(evidence)!==JSON.stringify(origin)||
         Object.hasOwn(view,'confirmedAt')&&(!time(view.confirmedAt)||view.confirmedAt>now)) return rejected('SCOPE_DENIED');
@@ -119,10 +120,10 @@ export function prepareDirectMemoryEntry<T>(ref:MemoryRef,field:MemoryField<T>,
     const verified=encodeDurableValue(field.codec,confirmed.value as T,p,p.maxRecordBytes);
     if (verified.kind!=='accepted'||verified.value!==encoded.value) return rejected('CODEC_INVALID');
     const retentionUntil=now+field.retentionMs;
-    const validUntil=Math.min(retentionUntil,origin.validUntil??retentionUntil,typeof c.validUntil==='number'?c.validUntil:retentionUntil);
+    const validUntil=Math.min(retentionUntil,origin.validUntil??retentionUntil,typeof c.validUntil==='number'?c.validUntil:retentionUntil,dependency?memoryExpiry(dependency.view):retentionUntil);
     if (!time(retentionUntil)||validUntil<=now) return rejected('SCOPE_DENIED');
-    const confirmation:ConfirmationView=Object.freeze({status:view.status as 'confirmed'|'observed',source:evidence,
-      ...(typeof view.confirmedAt==='number'?{confirmedAt:view.confirmedAt}:{})});
+    const confirmation:ConfirmationView=Object.freeze({status:view.status as 'confirmed'|'observed'|'derived',source:evidence,
+      ...(dependency?{confirmedAt:now}:typeof view.confirmedAt==='number'?{confirmedAt:view.confirmedAt}:{})});
     return accepted(Object.freeze({ref,valueJson:encoded.value,confirmation,provenance:Object.freeze([origin]),retentionUntil,validUntil}));
   } catch {return rejected('CODEC_INVALID');}
 }
@@ -151,16 +152,16 @@ export function inspectLocalMemoryEntry<T>(identity:LocalMemoryIdentity,fieldKey
 }
 
 /** 统一直接记录 envelope 验证。调用者必须先用实际可信声明构造 ref。 */
-export function inspectDirectMemoryEntry(entry:unknown,expected:MemoryRef,ref:MemoryRef,p:DurableStoreLimits):DurableReply<MemoryMetadata> {
+export function inspectDirectMemoryEntry(entry:unknown,expected:MemoryRef,ref:MemoryRef,p:DurableStoreLimits,allowDerived=false):DurableReply<MemoryMetadata> {
   try {
     const tombstone=record(entry,['ref','status','retentionUntil']);
-    if (tombstone?.status==='revoked') {
+    if (tombstone?.status==='revoked'||tombstone?.status==='invalidated') {
       if (!time(tombstone.retentionUntil)) return rejected('STORE_CORRUPT');
       const a=canonicalDurableJson(expected,p,p.maxRecordBytes);
       const b=canonicalDurableJson(ref,p,p.maxRecordBytes);
       const c=canonicalDurableJson(tombstone.ref,p,p.maxRecordBytes);
       if (a.kind!=='accepted'||b.kind!=='accepted'||c.kind!=='accepted'||a.value!==b.value||b.value!==c.value) return rejected('SCOPE_DENIED');
-      return accepted(Object.freeze({ref,status:'revoked',provenance:Object.freeze([]),confirmations:Object.freeze([]),
+      return accepted(Object.freeze({ref,status:tombstone.status,provenance:Object.freeze([]),confirmations:Object.freeze([]),
         retentionUntil:tombstone.retentionUntil}));
     }
     const v=record(entry,['ref','valueJson','confirmation','provenance','retentionUntil'],['validUntil']);
@@ -172,7 +173,7 @@ export function inspectDirectMemoryEntry(entry:unknown,expected:MemoryRef,ref:Me
     const stored=canonicalDurableJson(v.ref,p,p.maxRecordBytes);
     if (wanted.kind!=='accepted'||stored.kind!=='accepted'||wanted.value!==supplied.value||wanted.value!==stored.value) return rejected('SCOPE_DENIED');
     const confirmation=record(v.confirmation,['status','source'],['confirmedAt']);
-    if (!confirmation||(confirmation.status!=='confirmed'&&confirmation.status!=='observed')) return rejected('STORE_CORRUPT');
+    if (!confirmation||(confirmation.status!=='confirmed'&&confirmation.status!=='observed'&&!(allowDerived&&confirmation.status==='derived'))) return rejected('STORE_CORRUPT');
     const origin=source(confirmation.source,ref.scope,p);
     if (!origin||Object.hasOwn(confirmation,'confirmedAt')&&(!time(confirmation.confirmedAt)||confirmation.confirmedAt>=v.retentionUntil)) return rejected('STORE_CORRUPT');
     if (origin.validUntil!==undefined&&(v.validUntil===undefined||Number(v.validUntil)>origin.validUntil)) return rejected('STORE_CORRUPT');
@@ -190,7 +191,7 @@ export function memoryExpiry(v:MemoryMetadata):number {
   return Math.min(v.retentionUntil,v.validUntil??v.retentionUntil);
 }
 export function currentLocalMemory(v:MemoryMetadata,now:number):boolean {
-  return (v.status==='confirmed'||v.status==='observed')&&time(now)&&memoryExpiry(v)>now&&v.confirmations.every(c=>c.confirmedAt===undefined||c.confirmedAt<=now);
+  return (v.status==='confirmed'||v.status==='observed'||v.status==='derived')&&time(now)&&memoryExpiry(v)>now&&v.confirmations.every(c=>c.confirmedAt===undefined||c.confirmedAt<=now);
 }
 
 /** 读取前核验完整身份、规范 envelope、有效期和 typed codec；没有可信绑定不返回值。 */
@@ -245,4 +246,16 @@ export function sharedMemoryLocator(namespace:string,ref:MemoryRef,p:DurableStor
     fieldKey:ref.fieldKey,codecId:ref.codecId,codecVersion:ref.codecVersion,id:ref.id,location:ref.location};
   const encoded=canonicalDurableJson(tuple,p,p.maxRecordBytes);
   return encoded.kind==='accepted'?accepted(createHash('sha256').update('dh-memory-locator-v1\0').update(encoded.value).digest('hex')):encoded;
+}
+
+/** 仅接受单层同域共享派生的一个确切来源；推断候选仍不得晋升。 */
+export function derivedMemorySource<T>(candidate:MemoryCandidate<T>,p:DurableStoreLimits):DurableReply<MemoryRef|undefined> {
+  const c=record(candidate,['value','origin','sources','provenance'],['validUntil']);
+  if (!c) return rejected('CODEC_INVALID');
+  if (c.origin!=='derived') return accepted(undefined);
+  const sources=canonicalDurableJson(c.sources,p,p.maxRecordBytes);
+  if (sources.kind!=='accepted') return sources;
+  const parsed:unknown=JSON.parse(sources.value);
+  if (!Array.isArray(parsed)||parsed.length!==1||!record(parsed[0],['id','revision','scope','fieldKey','domainId','domainPin','codecId','codecVersion','location'])) return rejected('SCOPE_DENIED');
+  return accepted(parsed[0] as MemoryRef);
 }
