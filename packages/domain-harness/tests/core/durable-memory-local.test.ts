@@ -179,12 +179,43 @@ test('T02a: real two-domain local typed Memory, one authoritative blob, indexed 
       take(store.close());store=take(DurableClientStore.open(options,'open-known'));
       const currentA=take(store.bind(catalog)),currentB=take(store.bind(maintenance));
       assert.equal(take(store.readLocalMemory(currentA,one.id,'plan',c)),19n);
-      now=2000;
-      const expired=take(store.queryLocalMemory(currentA,one.id,'plan',{scope,limit:1,maxExamined:1}));
-      assert.equal(expired.records.length,0);assert.equal(expired.examined,1);assert.ok(expired.nextCursor);
-      assert.equal(store.metadataLocalMemory(currentA,one.id,'plan',c).kind,'rejected');
+      const currentPage=take(store.queryLocalMemory(currentA,one.id,'plan',{scope,limit:1,maxExamined:1}));
+      const correction:MemoryCandidate<bigint>={...candidate('catalog',one.id,27n),
+        provenance:[{sourceId:'catalog-authority',revision:'v2',scope}]};
+      const priorRow=raw.prepare('SELECT checkpoint,local_memory,memory_revision FROM dh_wf_'+a.key+' WHERE run_id=?').get(one.id);
+      const priorMeta=raw.prepare('SELECT logical_payload_bytes,subject_count FROM dh_meta').get();
+      assert.equal(store.correctLocalMemory(currentA,one.id,'plan',c,candidate('catalog',one.id,27n)).kind,'rejected');
+      assert.equal(store.correctLocalMemory(currentA,two.id,'plan',c,correction).kind,'rejected');
+      raw.exec("CREATE TRIGGER correction_fault BEFORE UPDATE ON dh_memory_locator BEGIN SELECT RAISE(ABORT,'fixture'); END");
+      assert.equal(store.correctLocalMemory(currentA,one.id,'plan',c,correction).kind,'rejected');
+      raw.exec('DROP TRIGGER correction_fault');
+      assert.deepEqual(raw.prepare('SELECT checkpoint,local_memory,memory_revision FROM dh_wf_'+a.key+' WHERE run_id=?').get(one.id),priorRow);
+      assert.deepEqual(raw.prepare('SELECT logical_payload_bytes,subject_count FROM dh_meta').get(),priorMeta);
+      const revised=take(store.correctLocalMemory(currentA,one.id,'plan',c,correction));
+      assert.equal(revised.id,c.id);assert.equal(revised.revision,c.revision+1);
+      assert.equal(take(store.readLocalMemory(currentA,one.id,'plan',revised)),27n);
       assert.equal(store.readLocalMemory(currentA,one.id,'plan',c).kind,'rejected');
+      assert.equal(store.correctLocalMemory(currentA,one.id,'plan',c,correction).kind,'rejected');
+      assert.equal(store.queryLocalMemory(currentA,one.id,'plan',{scope,limit:1,maxExamined:1,cursor:currentPage.nextCursor!}).kind,'rejected');
+      const revisedRow=raw.prepare('SELECT checkpoint,local_memory,memory_revision FROM dh_wf_'+a.key+' WHERE run_id=?').get(one.id);
+      assert.deepEqual(revisedRow?.checkpoint,priorRow?.checkpoint);
+      assert.equal(raw.prepare('SELECT subject_count FROM dh_meta').get()?.subject_count,priorMeta?.subject_count);
+      const dateScope={kind:'workflow' as const,id:three.id};
+      const newDate=new Date('2027-02-01T00:00:00Z');
+      const revisedDate=take(store.correctLocalMemory(currentB,three.id,'plan',m,{...candidate('maintenance',three.id,newDate),
+        provenance:[{sourceId:'maintenance-authority',revision:'v2',scope:dateScope}]}));
+      assert.deepEqual(take(store.readLocalMemory(currentB,three.id,'plan',revisedDate)),newDate);
       assert.equal(store.readLocalMemory(currentB,three.id,'plan',m).kind,'rejected');
+      take(store.close());store=take(DurableClientStore.open(options,'open-known'));
+      const finalA=take(store.bind(catalog)),finalB=take(store.bind(maintenance));
+      assert.equal(take(store.readLocalMemory(finalA,one.id,'plan',revised)),27n);
+      assert.deepEqual(take(store.readLocalMemory(finalB,three.id,'plan',revisedDate)),newDate);
+      now=2000;
+      const expired=take(store.queryLocalMemory(finalA,one.id,'plan',{scope,limit:1,maxExamined:1}));
+      assert.equal(expired.records.length,0);assert.equal(expired.examined,1);assert.ok(expired.nextCursor);
+      assert.equal(store.metadataLocalMemory(finalA,one.id,'plan',revised).kind,'rejected');
+      assert.equal(store.readLocalMemory(finalA,one.id,'plan',revised).kind,'rejected');
+      assert.equal(store.readLocalMemory(finalB,three.id,'plan',revisedDate).kind,'rejected');
     } finally {raw.close();}
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
 });

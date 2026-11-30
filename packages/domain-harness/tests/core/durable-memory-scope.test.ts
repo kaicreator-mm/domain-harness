@@ -70,6 +70,19 @@ test('T02b: registered shared domain direct values, scope and same codec/field i
       assert.equal(take(store.readSharedMemory(procurement,'plan',p)),22n);
       assert.deepEqual(take(store.readSharedMemory(repair,'plan',r)),d);
       assert.equal(take(store.readSharedMemory(catalog,'plan',common)),55n);
+      const beforeHandoff=raw.prepare('SELECT logical_payload_bytes,subject_count FROM dh_meta').get();
+      assert.deepEqual(take(store.handoffSharedMemory(catalog,'plan',c,session)),c);
+      assert.deepEqual(take(store.handoffSharedMemory(catalog,'plan',c,app)),c);
+      assert.deepEqual(raw.prepare('SELECT logical_payload_bytes,subject_count FROM dh_meta').get(),beforeHandoff);
+      assert.equal(store.handoffSharedMemory(procurement,'plan',c,session).kind,'rejected');
+      assert.equal(store.handoffSharedMemory(catalog,'plan',{...c,revision:1},session).kind,'rejected');
+      assert.equal(store.handoffSharedMemory(catalog,'plan',c,{kind:'workflow',id:'missing-run'}).kind,'rejected');
+      assert.equal(store.handoffSharedMemory(catalog,'plan',c,{kind:'app',id:'foreign'}).kind,'rejected');
+      allowOther=false;
+      assert.equal(store.handoffSharedMemory(catalog,'plan',c,other).kind,'rejected');
+      assert.equal(store.handoffSharedMemory(catalog,'plan',o,session).kind,'rejected');
+      allowOther=true;
+
       const query={scope:user,limit:1,maxExamined:1};
       const page=take(store.querySharedMemory(catalog,'plan',query));
       assert.equal(page.records[0]?.value,12n);
@@ -148,13 +161,42 @@ test('T02b: registered shared domain direct values, scope and same codec/field i
       store=take(DurableClientStore.open(options,'open-known'));
       assert.equal(take(store.readSharedMemory(catalog,'plan',c)),12n);
       assert.deepEqual(take(store.readSharedMemory(repair,'plan',r)),d);
+      const correction:MemoryCandidate<bigint>={...candidate('catalog',user,17n),
+        provenance:[{sourceId:'catalog-confirmed',revision:'v2',scope:user}]};
+      const staleCorrection=take(store.querySharedMemory(catalog,'plan',query));
+      const original=raw.prepare('SELECT * FROM dh_memory WHERE memory_id=?').get(c.id);
+      const originalMeta=raw.prepare('SELECT logical_payload_bytes,subject_count FROM dh_meta').get();
+      assert.equal(store.correctSharedMemory(catalog,'plan',c,candidate('catalog',user,17n)).kind,'rejected');
+      assert.equal(store.correctSharedMemory(procurement,'plan',c,correction).kind,'rejected');
+      denyAfterConfirm=true;
+      assert.equal(store.correctSharedMemory(catalog,'plan',c,correction).kind,'rejected');
+      denyAfterConfirm=false;permit=true;
+      raw.exec("CREATE TRIGGER correction_fault BEFORE UPDATE ON dh_memory_locator BEGIN SELECT RAISE(ABORT,'fixture'); END");
+      assert.equal(store.correctSharedMemory(catalog,'plan',c,correction).kind,'rejected');
+      raw.exec('DROP TRIGGER correction_fault');
+      assert.deepEqual(raw.prepare('SELECT * FROM dh_memory WHERE memory_id=?').get(c.id),original);
+      assert.deepEqual(raw.prepare('SELECT logical_payload_bytes,subject_count FROM dh_meta').get(),originalMeta);
+      const revised=take(store.correctSharedMemory(catalog,'plan',c,correction));
+      assert.equal(revised.id,c.id);assert.equal(revised.revision,c.revision+1);
+      assert.equal(take(store.readSharedMemory(catalog,'plan',revised)),17n);
+      assert.equal(store.readSharedMemory(catalog,'plan',c).kind,'rejected');
+      assert.equal(store.correctSharedMemory(catalog,'plan',c,correction).kind,'rejected');
+      assert.equal(store.querySharedMemory(catalog,'plan',{...query,cursor:staleCorrection.nextCursor!}).kind,'rejected');
+      assert.equal(raw.prepare('SELECT subject_count FROM dh_meta').get()?.subject_count,originalMeta?.subject_count);
+      const d2=new Date('2027-02-01T00:00:00Z');
+      const revisedDate=take(store.correctSharedMemory(repair,'plan',r,{...candidate('repair',session,d2),
+        provenance:[{sourceId:'repair-confirmed',revision:'v2',scope:session}]}));
+      assert.deepEqual(take(store.readSharedMemory(repair,'plan',revisedDate)),d2);
+      take(store.close());store=take(DurableClientStore.open(options,'open-known'));
+      assert.equal(take(store.readSharedMemory(catalog,'plan',revised)),17n);
+      assert.deepEqual(take(store.readSharedMemory(repair,'plan',revisedDate)),d2);
       now=2000;
       const expired=take(store.querySharedMemory(catalog,'plan',{scope:user,limit:2,maxExamined:2}));
       assert.equal(expired.examined,2);
       assert.deepEqual(expired.records,[]);
-      assert.equal(store.metadataSharedMemory(catalog,'plan',c).kind,'rejected');
-      assert.equal(store.readSharedMemory(catalog,'plan',c).kind,'rejected');
-      assert.equal(store.readSharedMemory(repair,'plan',r).kind,'rejected');
+      assert.equal(store.metadataSharedMemory(catalog,'plan',revised).kind,'rejected');
+      assert.equal(store.readSharedMemory(catalog,'plan',revised).kind,'rejected');
+      assert.equal(store.readSharedMemory(repair,'plan',revisedDate).kind,'rejected');
     } finally {raw.close();}
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
 });
