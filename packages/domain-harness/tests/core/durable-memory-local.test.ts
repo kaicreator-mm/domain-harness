@@ -8,7 +8,7 @@ import { DurableClientStore } from '../../src/durable-store.js';
 import { DurableRebindManifest, definitionManifestDigest } from '../../src/durable-codec.js';
 import { defaultDurableStoreLimits } from '../../src/durable-contract.js';
 import type { DurableReply, DurableValueCodec, DurableWorkflowDefinition, KnownStoreIdentity,
-  MemoryCandidate, MemoryField, StoreOptions, TrustedHostPolicy } from '../../src/durable-contract.js';
+  MemoryCandidate, MemoryField, MemoryDomain, StoreOptions, TrustedHostPolicy } from '../../src/durable-contract.js';
 
 const take=<T>(r:DurableReply<T>):T=>{if(r.kind!=='accepted')throw Error(r.code);return r.value;};
 let quantityDecodes=0;
@@ -216,6 +216,105 @@ test('T02a: real two-domain local typed Memory, one authoritative blob, indexed 
       assert.equal(store.metadataLocalMemory(finalA,one.id,'plan',revised).kind,'rejected');
       assert.equal(store.readLocalMemory(finalA,one.id,'plan',revised).kind,'rejected');
       assert.equal(store.readLocalMemory(finalB,three.id,'plan',revisedDate).kind,'rejected');
+      const beforeRevoke=raw.prepare('SELECT checkpoint,local_memory,memory_revision FROM dh_wf_'+a.key+' WHERE run_id=?').get(one.id);
+      const beforeRevokeMeta=raw.prepare('SELECT logical_payload_bytes,subject_count FROM dh_meta').get();
+      permitted=false;
+      assert.equal(store.revokeLocalMemory(finalA,one.id,'plan',revised).kind,'rejected');
+      permitted=true;
+      raw.exec("CREATE TRIGGER revoke_fault BEFORE UPDATE ON dh_memory_locator BEGIN SELECT RAISE(ABORT,'fixture'); END");
+      assert.equal(store.revokeLocalMemory(finalA,one.id,'plan',revised).kind,'rejected');
+      raw.exec('DROP TRIGGER revoke_fault');
+      assert.deepEqual(raw.prepare('SELECT checkpoint,local_memory,memory_revision FROM dh_wf_'+a.key+' WHERE run_id=?').get(one.id),beforeRevoke);
+      assert.deepEqual(raw.prepare('SELECT logical_payload_bytes,subject_count FROM dh_meta').get(),beforeRevokeMeta);
+      take(store.revokeLocalMemory(finalA,one.id,'plan',revised));
+      const tomb={...revised,revision:revised.revision+1};
+      const view=take(store.metadataLocalMemory(finalA,one.id,'plan',tomb));
+      assert.equal(view.status,'revoked');
+      assert.deepEqual(view.provenance,[]);assert.deepEqual(view.confirmations,[]);
+      assert.equal(store.readLocalMemory(finalA,one.id,'plan',tomb).kind,'rejected');
+      assert.equal(store.metadataLocalMemory(finalA,one.id,'plan',revised).kind,'rejected');
+      assert.equal(store.correctLocalMemory(finalA,one.id,'plan',tomb,correction).kind,'rejected');
+      const revokedPage=take(store.queryLocalMemoryMetadata(finalA,one.id,'plan',{scope,limit:5,maxExamined:5}));
+      assert.deepEqual(revokedPage.records,[view]);
+      const afterRevoke=raw.prepare('SELECT checkpoint,local_memory,memory_revision FROM dh_wf_'+a.key+' WHERE run_id=?').get(one.id);
+      assert.deepEqual(afterRevoke?.checkpoint,beforeRevoke?.checkpoint);
+      const payload=JSON.parse(Buffer.from(afterRevoke?.local_memory as Uint8Array).toString()) as Record<string,unknown>;
+      const revokedKey=raw.prepare('SELECT locator_key FROM dh_memory_locator WHERE local_record_id=?').get(revised.id)?.locator_key;
+      assert.equal(typeof revokedKey,'string');
+      assert.deepEqual(payload[String(revokedKey)],{ref:tomb,status:'revoked',retentionUntil:view.retentionUntil});
+      assert.equal(raw.prepare('SELECT subject_count FROM dh_meta').get()?.subject_count,beforeRevokeMeta?.subject_count);
+      const afterRevokeMeta=raw.prepare('SELECT logical_payload_bytes FROM dh_meta').get();
+      const expectedDelta=(afterRevoke?.local_memory as Uint8Array).byteLength-(beforeRevoke?.local_memory as Uint8Array).byteLength;
+      assert.equal(Number(afterRevokeMeta?.logical_payload_bytes)-Number(beforeRevokeMeta?.logical_payload_bytes),expectedDelta);
+      take(store.removeLocalMemory(finalB,three.id,'plan',revisedDate));
+      const dateTomb={...revisedDate,revision:revisedDate.revision+1};
+      take(store.close());store=take(DurableClientStore.open(options,'open-known'));
+      const lastA=take(store.bind(catalog)),lastB=take(store.bind(maintenance));
+      assert.equal(take(store.metadataLocalMemory(lastA,one.id,'plan',tomb)).status,'revoked');
+      assert.equal(take(store.metadataLocalMemory(lastB,three.id,'plan',dateTomb)).status,'revoked');
+      assert.equal(store.readLocalMemory(lastA,one.id,'plan',tomb).kind,'rejected');
+      take(store.removeLocalMemory(lastA,one.id,'plan',tomb));
+      now=1000;
+      assert.deepEqual(store.readLocalMemory(lastA,one.id,'plan',revised),{kind:'unknown',code:'CLOCK_UNPROVEN'});
+      assert.deepEqual(store.readLocalMemory(lastA,one.id,'plan',tomb),{kind:'unknown',code:'CLOCK_UNPROVEN'});
+
+    } finally {raw.close();}
+  } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('T02b: same shared reference across two actual admitted workflow roots with current permissions',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-workflow-handoff-'));
+  const path=join(dir,'client.sqlite');
+  const user={kind:'user' as const,id:'buyer'};
+  const shared:MemoryDomain<{plan:bigint}>={id:'shared-catalog',pin:'v1',fields:{plan:{
+    codec:quantity,scopes:['user'],maxEntries:2,retentionMs:1000,
+    confirm:c=>c.origin==='user'&&c.provenance[0]?.sourceId==='buyer-confirmed'?
+      {kind:'accepted',value:{value:c.value,confirmation:{status:'confirmed',source:c.provenance[0]}}}:
+      {kind:'rejected',code:'SCOPE_DENIED'},
+  }}};
+  const manifest=DurableRebindManifest.declare(r=>r.memory(shared));
+  const first=definition('request',quantity,manifest,()=>{}),second=definition('reservation',quantity,manifest,()=>{});
+  let known:KnownStoreIdentity|undefined,deniedRun:string|undefined,sourceAllowed=true,now=1000;
+  const policy:TrustedHostPolicy={
+    authorize:r=>r.action==='memory-read'&&((r.scope.kind==='user'&&!sourceAllowed)||
+      (r.scope.kind==='workflow'&&r.runId===deniedRun))?{kind:'rejected',code:'SCOPE_DENIED'}:{kind:'accepted',value:undefined},
+    currentOwner:()=>({id:'handoff-test',hostId:'local',processId:process.pid,incarnationNonce:'one'}),
+    trustedNow:()=>({kind:'accepted',value:{wallMs:now,sourceId:'clock'}}),
+    confirmContinuity:i=>JSON.stringify(i)===JSON.stringify(known)?{kind:'accepted',value:undefined}:{kind:'rejected',code:'RESTORE_UNPROVEN'},
+    confirmExclusiveMaintenance:()=>({kind:'accepted',value:undefined}),confirmFormerStopped:()=>({kind:'rejected',code:'OWNER_UNPROVEN'}),
+    verifyCurrentness:async()=>({kind:'rejected',code:'RESTORE_UNPROVEN'}),
+  };
+  const options:StoreOptions={path,namespace:'app',storeId:'handoff',declarations:manifest,policy};
+  let store:DurableClientStore|undefined;
+  try {
+    store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+    const a=take(store.bind(first)),b=take(store.bind(second));
+    const one=take(store.createRun(a,'request-1',12n)),two=take(store.createRun(b,'reservation-1',12n));
+    const ref=take(store.captureSharedMemory(shared,'plan',user,{value:12n,origin:'user',sources:[],
+      provenance:[{sourceId:'buyer-confirmed',revision:'v1',scope:user}]}));
+    const raw=new DatabaseSync(path);
+    try {
+      const before=raw.prepare('SELECT logical_payload_bytes,subject_count FROM dh_meta').get();
+      const sourceRef=take(store.handoffSharedMemory(shared,'plan',ref,{kind:'workflow',id:one.id}));
+      const targetRef=take(store.handoffSharedMemory(shared,'plan',sourceRef,{kind:'workflow',id:two.id}));
+      assert.deepEqual(targetRef,ref);
+      assert.equal(take(store.readSharedMemory(shared,'plan',targetRef)),12n);
+      assert.deepEqual(raw.prepare('SELECT logical_payload_bytes,subject_count FROM dh_meta').get(),before);
+      assert.equal(raw.prepare('SELECT count(*) n FROM dh_memory').get()?.n,1);
+      deniedRun=two.id;
+      assert.equal(store.handoffSharedMemory(shared,'plan',sourceRef,{kind:'workflow',id:two.id}).kind,'rejected');
+      deniedRun=undefined;sourceAllowed=false;
+      assert.equal(store.handoffSharedMemory(shared,'plan',sourceRef,{kind:'workflow',id:two.id}).kind,'rejected');
+      assert.equal(store.readSharedMemory(shared,'plan',targetRef).kind,'rejected');
+      sourceAllowed=true;
+      const expiryControl=take(store.captureSharedMemory(shared,'plan',user,{value:13n,origin:'user',sources:[],
+        provenance:[{sourceId:'buyer-confirmed',revision:'v2',scope:user}]}));
+      take(store.revokeSharedMemory(shared,'plan',ref));
+      assert.equal(store.handoffSharedMemory(shared,'plan',ref,{kind:'workflow',id:two.id}).kind,'rejected');
+      assert.equal(store.readSharedMemory(shared,'plan',ref).kind,'rejected');
+      assert.equal(take(store.readSharedMemory(shared,'plan',expiryControl)),13n);
+      now=2000;
+      assert.equal(store.handoffSharedMemory(shared,'plan',expiryControl,{kind:'workflow',id:two.id}).kind,'rejected');
     } finally {raw.close();}
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
 });

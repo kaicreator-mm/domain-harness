@@ -19,7 +19,13 @@ export interface LocalMemoryEntry {
   readonly retentionUntil:number;
   readonly validUntil?:number;
 }
-export type LocalMemoryPayload=Readonly<Record<string,LocalMemoryEntry>>;
+/** 撤销后保留最小身份记录；不保留值或原始来源。 */
+export interface MemoryTombstone {
+  readonly ref:MemoryRef;
+  readonly status:'revoked';
+  readonly retentionUntil:number;
+}
+export type LocalMemoryPayload=Readonly<Record<string,LocalMemoryEntry|MemoryTombstone>>;
 
 function record(v:unknown,required:readonly string[],optional:readonly string[]=[]):Readonly<Record<string,unknown>>|undefined {
   if (!v||typeof v!=='object'||types.isProxy(v)) return undefined;
@@ -147,6 +153,16 @@ export function inspectLocalMemoryEntry<T>(identity:LocalMemoryIdentity,fieldKey
 /** 统一直接记录 envelope 验证。调用者必须先用实际可信声明构造 ref。 */
 export function inspectDirectMemoryEntry(entry:unknown,expected:MemoryRef,ref:MemoryRef,p:DurableStoreLimits):DurableReply<MemoryMetadata> {
   try {
+    const tombstone=record(entry,['ref','status','retentionUntil']);
+    if (tombstone?.status==='revoked') {
+      if (!time(tombstone.retentionUntil)) return rejected('STORE_CORRUPT');
+      const a=canonicalDurableJson(expected,p,p.maxRecordBytes);
+      const b=canonicalDurableJson(ref,p,p.maxRecordBytes);
+      const c=canonicalDurableJson(tombstone.ref,p,p.maxRecordBytes);
+      if (a.kind!=='accepted'||b.kind!=='accepted'||c.kind!=='accepted'||a.value!==b.value||b.value!==c.value) return rejected('SCOPE_DENIED');
+      return accepted(Object.freeze({ref,status:'revoked',provenance:Object.freeze([]),confirmations:Object.freeze([]),
+        retentionUntil:tombstone.retentionUntil}));
+    }
     const v=record(entry,['ref','valueJson','confirmation','provenance','retentionUntil'],['validUntil']);
     if (!v||!time(v.retentionUntil)||typeof v.valueJson!=='string'||Buffer.byteLength(v.valueJson)>p.maxRecordBytes) return rejected('STORE_CORRUPT');
     if (Object.hasOwn(v,'validUntil')&&(!time(v.validUntil)||v.validUntil>v.retentionUntil)) return rejected('STORE_CORRUPT');
@@ -174,7 +190,7 @@ export function memoryExpiry(v:MemoryMetadata):number {
   return Math.min(v.retentionUntil,v.validUntil??v.retentionUntil);
 }
 export function currentLocalMemory(v:MemoryMetadata,now:number):boolean {
-  return time(now)&&memoryExpiry(v)>now&&v.confirmations.every(c=>c.confirmedAt===undefined||c.confirmedAt<=now);
+  return (v.status==='confirmed'||v.status==='observed')&&time(now)&&memoryExpiry(v)>now&&v.confirmations.every(c=>c.confirmedAt===undefined||c.confirmedAt<=now);
 }
 
 /** 读取前核验完整身份、规范 envelope、有效期和 typed codec；没有可信绑定不返回值。 */

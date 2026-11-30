@@ -197,6 +197,44 @@ test('T02b: registered shared domain direct values, scope and same codec/field i
       assert.equal(store.metadataSharedMemory(catalog,'plan',revised).kind,'rejected');
       assert.equal(store.readSharedMemory(catalog,'plan',revised).kind,'rejected');
       assert.equal(store.readSharedMemory(repair,'plan',revisedDate).kind,'rejected');
+      const beforeRevoke=raw.prepare('SELECT * FROM dh_memory WHERE memory_id=?').get(revised.id);
+      const beforeRevokeMeta=raw.prepare('SELECT logical_payload_bytes,subject_count FROM dh_meta').get();
+      const beforeRevokeBytes=measure('dh_memory',['memory_id','scope_kind','scope_id','field_key','domain_id','domain_pin','codec_id','codec_version','revision','status','value','source_json','valid_until','retention_until'])+
+        measure('dh_memory_locator',['locator_key','scope_kind','scope_id','field_key','domain_id','domain_pin','codec_id','codec_version','kind','local_run_id','local_run_scope','local_def_key','local_record_id','shared_id','revision','validity_generation','status']);
+      permit=false;
+      assert.equal(store.revokeSharedMemory(catalog,'plan',revised).kind,'rejected');
+      permit=true;
+      raw.exec("CREATE TRIGGER revoke_fault BEFORE UPDATE ON dh_memory_locator BEGIN SELECT RAISE(ABORT,'fixture'); END");
+      assert.equal(store.revokeSharedMemory(catalog,'plan',revised).kind,'rejected');
+      raw.exec('DROP TRIGGER revoke_fault');
+      assert.deepEqual(raw.prepare('SELECT * FROM dh_memory WHERE memory_id=?').get(revised.id),beforeRevoke);
+      assert.deepEqual(raw.prepare('SELECT logical_payload_bytes,subject_count FROM dh_meta').get(),beforeRevokeMeta);
+      take(store.revokeSharedMemory(catalog,'plan',revised));
+      const tomb={...revised,revision:revised.revision+1};
+      const view=take(store.metadataSharedMemory(catalog,'plan',tomb));
+      assert.equal(view.status,'revoked');assert.deepEqual(view.provenance,[]);assert.deepEqual(view.confirmations,[]);
+      assert.equal(store.readSharedMemory(catalog,'plan',tomb).kind,'rejected');
+      assert.equal(store.metadataSharedMemory(catalog,'plan',revised).kind,'rejected');
+      assert.equal(store.correctSharedMemory(catalog,'plan',tomb,correction).kind,'rejected');
+      assert.equal(store.handoffSharedMemory(catalog,'plan',tomb,session).kind,'rejected');
+      assert.deepEqual(take(store.querySharedMemoryMetadata(catalog,'plan',{scope:user,limit:5,maxExamined:5})).records,[view]);
+      const stored=raw.prepare('SELECT value,status,source_json,valid_until FROM dh_memory WHERE memory_id=?').get(revised.id);
+      assert.equal(stored?.value,null);assert.equal(stored?.status,'revoked');assert.equal(stored?.valid_until,null);
+      assert.deepEqual(JSON.parse(String(stored?.source_json)),{ref:tomb,status:'revoked'});
+      const afterBytes=measure('dh_memory',['memory_id','scope_kind','scope_id','field_key','domain_id','domain_pin','codec_id','codec_version','revision','status','value','source_json','valid_until','retention_until'])+
+        measure('dh_memory_locator',['locator_key','scope_kind','scope_id','field_key','domain_id','domain_pin','codec_id','codec_version','kind','local_run_id','local_run_scope','local_def_key','local_record_id','shared_id','revision','validity_generation','status']);
+      assert.equal(Number(raw.prepare('SELECT logical_payload_bytes FROM dh_meta').get()?.logical_payload_bytes)-Number(beforeRevokeMeta?.logical_payload_bytes),afterBytes-beforeRevokeBytes);
+      assert.equal(raw.prepare('SELECT subject_count FROM dh_meta').get()?.subject_count,beforeRevokeMeta?.subject_count);
+      take(store.removeSharedMemory(repair,'plan',revisedDate));
+      const dateTomb={...revisedDate,revision:revisedDate.revision+1};
+      take(store.close());store=take(DurableClientStore.open(options,'open-known'));
+      assert.equal(take(store.metadataSharedMemory(catalog,'plan',tomb)).status,'revoked');
+      assert.equal(take(store.metadataSharedMemory(repair,'plan',dateTomb)).status,'revoked');
+      take(store.removeSharedMemory(catalog,'plan',tomb));
+      now=1000;
+      assert.equal(store.readSharedMemory(catalog,'plan',revised).kind,'rejected');
+      assert.equal(store.readSharedMemory(catalog,'plan',tomb).kind,'rejected');
+
     } finally {raw.close();}
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
 });
