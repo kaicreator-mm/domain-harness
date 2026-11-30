@@ -1179,3 +1179,60 @@ test('T03c: actual dead root reservation is conservatively spent, never restored
     store?.close();rmSync(dir,{recursive:true,force:true});
   }
 });
+
+test('T03c: same live receipt settles monotonic elapsed exactly once, no cumulative refund or reopen proof',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-root-settle-'));
+  const path=join(dir,'client.sqlite'),manifest=DurableRebindManifest.declare(()=>{});
+  let known:KnownStoreIdentity|undefined;
+  const options:StoreOptions={path,namespace:'app',storeId:'settle',declarations:manifest,policy:policy(()=>known,()=>1000)};
+  const a=definition('catalog-settle',quantity,manifest,v=>v),b=definition('repair-settle',deadline,manifest,v=>v);
+  let store:DurableClientStore|undefined;
+  try {
+    store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+    const raw=new DatabaseSync(path);
+    try {
+      const exercise=<T>(d:DurableWorkflowDefinition<T,Record<never,never>,T,T,'finish'>,input:T,overrun:boolean):void=>{
+        const bound=take(store!.bind(d)),created=take(store!.createRun(bound,d.pin.definitionId,input)),id=created.id;
+        const claimed=take(store!.claimRun(bound,id,0));
+        const receipt=take(store!.reserveRootEntry(bound,id,claimed));
+        const snapshot=()=>({run:raw.prepare('SELECT * FROM dh_runs WHERE run_id=?').get(id),reservation:raw.prepare('SELECT * FROM dh_reservation WHERE root_id=?').get(id),meta:raw.prepare('SELECT * FROM dh_meta').get(),local:raw.prepare('SELECT * FROM dh_wf_'+bound.key+' WHERE run_id=?').get(id)});
+        const before=snapshot();
+        assert.equal(store!.settleRootEntry(bound,id,{...receipt}).kind,'rejected');
+        assert.equal(store!.settleRootEntry(bound,'foreign',receipt).kind,'rejected');
+        raw.exec("CREATE TRIGGER settle_fault BEFORE UPDATE ON dh_reservation BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
+        assert.equal(store!.settleRootEntry(bound,id,receipt).kind,'rejected');assert.deepEqual(snapshot(),before);
+        raw.exec('DROP TRIGGER settle_fault');
+        const start=performance.now();
+        if(overrun) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,1050);
+        else Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,20);
+        const elapsed=Math.floor(performance.now()-start);
+        const settled=take(store!.settleRootEntry(bound,id,receipt)),after=snapshot();
+        const old=(JSON.parse(String(before.run?.budget_json)) as {remaining:Record<string,number>}).remaining;
+        const next=(JSON.parse(String(after.run?.budget_json)) as {remaining:Record<string,number>}).remaining;
+        const charge=JSON.parse(String(after.reservation?.charge_json)) as {consumedMs:number;charge:Record<string,number>};
+        assert.equal(after.reservation?.state,'settled');assert.equal(settled.revision,receipt.run.revision+1);
+        assert.ok(charge.consumedMs>=Math.min(1000,elapsed));assert.ok(charge.consumedMs<=1000);
+        assert.deepEqual(next,{...old,activeScopes:old.activeScopes!+1,activeMs:1000-charge.consumedMs});
+        if(overrun) assert.equal(charge.consumedMs,1000);
+        else assert.ok(charge.consumedMs<1000);
+        assert.equal(after.meta?.subject_count,before.meta?.subject_count);
+        assert.equal(after.run?.outcome_json,null);
+        assert.equal(store!.settleRootEntry(bound,id,receipt).kind,'rejected');
+        assert.equal(store!.reserveRootEntry(bound,id,settled).kind,'rejected');
+        assert.deepEqual(snapshot(),after);
+        take(store!.close());store=take(DurableClientStore.open(options,'open-known'));
+        const rebound=take(store.bind(d));
+        assert.equal(store.settleRootEntry(rebound,id,receipt).kind,'rejected');
+        assert.equal(store.reserveRootEntry(rebound,id,settled).kind,'rejected');
+        assert.deepEqual(snapshot(),after);
+        // A second unsettled reservation cannot regain its process-local receipt after reopening.
+        const another=take(store.createRun(rebound,d.pin.definitionId+'-reopen',input));
+        const live=take(store.reserveRootEntry(rebound,another.id,take(store.claimRun(rebound,another.id,0))));
+        take(store.close());store=take(DurableClientStore.open(options,'open-known'));
+        assert.equal(store.settleRootEntry(take(store.bind(d)),another.id,live).kind,'rejected');
+        assert.equal(raw.prepare('SELECT state FROM dh_reservation WHERE root_id=?').get(another.id)?.state,'open');
+      };
+      exercise(a,12n,false);exercise(b,new Date('2027-01-01T00:00:00Z'),true);
+    } finally {raw.close();}
+  } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
+});

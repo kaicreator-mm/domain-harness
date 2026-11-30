@@ -58,7 +58,7 @@ import { logicalBytes } from './durable-storage-budget.js';
 
 interface RootReservation {
   readonly admission_id:string;readonly occurrence_id:string;readonly epoch:number;readonly owner_incarnation:string;
-  readonly charge_json:string;readonly active_reserved_ms:number;readonly state:'open'|'spent';
+  readonly charge_json:string;readonly active_reserved_ms:number;readonly state:'open'|'spent'|'settled';
 }
 interface RootLedger {
   readonly clockSource:string;readonly charge:ResourceCharge;readonly chargeJson:string;
@@ -96,13 +96,22 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
       const item=tx.get<RootReservation>("SELECT admission_id,occurrence_id,epoch,owner_incarnation,charge_json,active_reserved_ms,state FROM dh_reservation WHERE root_id=? AND admission_id=? AND length(CAST(owner_incarnation AS BLOB))<=? AND length(CAST(charge_json AS BLOB))<=? AND model_dispatch_state IS NULL",
         [row.run_id,id,p.maxRecordBytes,p.maxRecordBytes]);
       if(!item) continue;
-      if(item.occurrence_id!==row.run_id||item.epoch!==epoch||item.charge_json!==chargeJson.value||readOwner(item.owner_incarnation,p).kind!=='accepted'||
-         item.state!==(epoch===row.epoch?'open':'spent')||epoch===row.epoch&&item.owner_incarnation!==row.owner_incarnation||
+      if(item.occurrence_id!==row.run_id||item.epoch!==epoch||readOwner(item.owner_incarnation,p).kind!=='accepted'||
+         !['open','spent','settled'].includes(item.state)||(item.state==='open'&&epoch!==row.epoch)||(item.state==='spent'&&epoch===row.epoch)||epoch===row.epoch&&item.owner_incarnation!==row.owner_incarnation||
          item.active_reserved_ms!==Math.min(activeMs,1000)||item.active_reserved_ms<1) return rejected('STORE_CORRUPT');
       const owner={},reserved=ledger.reserve(owner,charge);
       if(!reserved.ok) return rejected('STORE_CORRUPT');
-      activeMs-=item.active_reserved_ms;
-      if(item.state==='spent') reserved.ticket.close(owner);
+      if(item.state==='settled'){
+        const settlement=JSON.parse(item.charge_json) as {charge?:unknown;consumedMs?:unknown};
+        if(!isInteger(settlement.consumedMs)||settlement.consumedMs<1||settlement.consumedMs>activeMs) return rejected('STORE_CORRUPT');
+        const exact=canonicalDurableJson({charge,consumedMs:settlement.consumedMs},p,p.maxRecordBytes);
+        if(exact.kind!=='accepted'||exact.value!==item.charge_json) return rejected('STORE_CORRUPT');
+        activeMs-=settlement.consumedMs;
+      } else {
+        if(item.charge_json!==chargeJson.value) return rejected('STORE_CORRUPT');
+        activeMs-=item.active_reserved_ms;
+      }
+      if(item.state!=='open') reserved.ticket.close(owner);
       history.push(item);
     }
     if(history.length!==count) return rejected('STORE_CORRUPT');
@@ -142,4 +151,23 @@ export function prepareRootRecovery(row:RunRow,native:Readonly<Record<string,unk
   const budget=budgetJson(row,native,ledger.clockSource,{...ledger.remaining,activeScopes:scopes},p);
   if(budget.kind!=='accepted') return budget;
   return accepted({budget:budget.value,open,bytes:Buffer.byteLength(budget.value)-Buffer.byteLength(row.budget_json)+Buffer.byteLength('spent')-Buffer.byteLength('open')});
+}
+
+
+/** 同一存活连接的实际单调时间结算；调用者不能提供退款值或时间戳。 */
+export function prepareRootSettlement(row:RunRow,native:Readonly<Record<string,unknown>>,ledger:RootLedger,elapsed:number,p:DurableStoreLimits):DurableReply<Readonly<{
+  budget:string;open:RootReservation;chargeJson:string;bytes:number
+}>> {
+  const open=ledger.history.find(x=>x.state==='open');
+  if(!open||!isInteger(elapsed)||elapsed<1) return rejected('REVISION_CONFLICT');
+  const available=ledger.remaining.activeMs+open.active_reserved_ms;
+  const consumedMs=Math.min(available,elapsed);
+  const scopes=ledger.remaining.activeScopes+(ledger.charge.activeScopes??0);
+  if(scopes>Number(native.maxActiveScopes)) return rejected('STORE_CORRUPT');
+  const budget=budgetJson(row,native,ledger.clockSource,{...ledger.remaining,activeScopes:scopes,activeMs:available-consumedMs},p);
+  if(budget.kind!=='accepted') return budget;
+  const chargeJson=canonicalDurableJson({charge:ledger.charge,consumedMs},p,p.maxRecordBytes);
+  if(chargeJson.kind!=='accepted') return chargeJson;
+  return accepted({budget:budget.value,open,chargeJson:chargeJson.value,bytes:Buffer.byteLength(budget.value)-Buffer.byteLength(row.budget_json)+
+    Buffer.byteLength(chargeJson.value)-Buffer.byteLength(open.charge_json)+Buffer.byteLength('settled')-Buffer.byteLength('open')});
 }
