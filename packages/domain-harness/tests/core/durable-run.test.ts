@@ -932,9 +932,10 @@ test('T03a: declared slot and region progress data projections preserve typed va
     const anchor:WorkflowNodeProposal={alias:'required',capability:cap.id,input:{value:{kind:'context',slot:'value'}}};
     const template:WorkflowNodeProposal={alias:'optional',capability:cap.id,input:{value:{kind:'result',node:'required',slot:'value'}}};
     const frame:WorkflowKnowledgeFrame={epoch:2,context:{scope:id,revisions:new Map([['authority','v2']]),asOf:1100}};
+    let currentFrame=frame;
     const d:WorkflowRegionDefinition<T,T>={id:id+'-region',goal:'typed data',constraints:[],
       limits:{maxWork:1000,maxDescendantDepth:1,maxCandidateBytes:16384,maxJsonDepth:16,maxJsonItems:2048,maxNodes:8,maxBindings:16,maxEdits:4,maxProjectionBytes:32768},
-      capabilities:[cap],knowledge:{maxItems:4,equal:Object.is,current:()=>frame},current:()=>true,requiredKnowledge:[],optionalKnowledge:[],
+      capabilities:[cap],knowledge:{maxItems:4,equal:Object.is,current:()=>currentFrame},current:()=>true,requiredKnowledge:[],optionalKnowledge:[],
       contextSlots:{value:token},layout:[{kind:'anchor',id:'anchor',node:anchor},{kind:'gap',id:'gap',templates:[template],seed:[]}],
       replay:'pure-read-only',refresh:()=>ok({changed:[],dependencies:[],observations:[],slotEvidence:{}}),
       plan:v=>ok({source:'native',proposal:{runId:v.runId,regionId:v.regionId,planRevision:v.planRevision??0,factRevision:v.factRevision,action:'finish',edits:[]}}),
@@ -1006,6 +1007,53 @@ test('T03a: declared slot and region progress data projections preserve typed va
         assert.deepEqual(raw.prepare('SELECT * FROM dh_occurrences WHERE root_id=? AND occurrence_id=?').get(run.id,occ.id),before);
       } finally {raw.close();}
       assert.deepEqual(take(store.rootCheckpoint(bound,run.id,saved.run)).checkpoint,restored.checkpoint);
+      // Actual internal publication, not the rollback-only accepted-output fixture.
+      const draft={...graph,scopeId:occ.id,planRevision:0,feedbackRevision:0,observationSequence:0,edits:[],
+        nodes:[{id:'node-a',section:0,required:true,state:'pending',attempt:0,node:anchor}],
+        slots:[graph.slots[0]],obligations:['node-a']};
+      const raw2=new DatabaseSync(path);
+      try {
+        const snapshot=()=>({run:raw2.prepare('SELECT * FROM dh_runs WHERE run_id=?').get(run.id),
+          checkpoint:raw2.prepare('SELECT * FROM dh_wf_'+bound.key+' WHERE run_id=?').get(run.id),
+          occurrences:raw2.prepare('SELECT * FROM dh_occurrences WHERE root_id=? ORDER BY occurrence_id').all(run.id),
+          meta:raw2.prepare('SELECT * FROM dh_meta').get()});
+        const before=snapshot();
+        const publish=(projection:unknown)=>store!.rootCheckpoint(bound,run.id,saved.run,{next:'finish',state:input,region:{id:occ.id,projection}});
+        assert.equal(publish(graph).kind,'rejected');
+        assert.equal(publish({...draft,nodes:[...draft.nodes,second]}).kind,'rejected');
+        assert.equal(publish({...draft,obligations:[]}).kind,'rejected');
+        assert.deepEqual(snapshot(),before);
+        raw2.exec("CREATE TRIGGER region_projection_fault BEFORE UPDATE ON dh_occurrences WHEN OLD.occurrence_id <> OLD.root_id BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
+        assert.equal(publish(draft).kind,'rejected');assert.deepEqual(snapshot(),before);
+        raw2.exec('DROP TRIGGER region_projection_fault');
+        const published=take(publish(draft));
+        const data=take(validateRegionProjection(run.id,manifest,occ,draft,frame,p));
+        assert.equal(published.pending[0]?.regionProjection,data);
+        assert.equal(published.checkpoint.children[0]?.projectionDigest,durableDigest(data));
+        assert.equal(published.run.revision,saved.run.revision+1);
+        const after=snapshot();
+        assert.equal(after.meta?.subject_count,before.meta?.subject_count);
+        const bytes=(v:unknown):number=>v===null||v===undefined?0:v instanceof Uint8Array?v.byteLength:Buffer.byteLength(String(v));
+        const measure=(r:Record<string,unknown>|undefined)=>Object.values(r??{}).reduce<number>((sum,v)=>sum+bytes(v),0);
+        const total=(s:ReturnType<typeof snapshot>)=>measure(s.run)+measure(s.checkpoint)+s.occurrences.reduce((sum,v)=>sum+measure(v),0);
+        assert.equal(Number(after.meta?.logical_payload_bytes)-Number(before.meta?.logical_payload_bytes),total(after)-total(before));
+        assert.equal(after.run?.outcome_json,null);
+        assert.equal(after.run?.budget_json,before.run?.budget_json);
+        const occurrence=after.occurrences.find(n=>n.occurrence_id===occ.id)!;
+        assert.equal(occurrence.status,'pending');
+        assert.equal(publish(draft).kind,'rejected');
+        assert.deepEqual(snapshot(),after);
+        take(store.close());store=take(DurableClientStore.open(options,'open-known'));bound=take(store.bind(def));
+        assert.equal(take(store.rootCheckpoint(bound,run.id,published.run)).pending[0]?.regionProjection,data);
+        currentFrame={...frame,context:{...frame.context,revisions:new Map([['authority','v3']])}};
+        assert.equal(store.rootCheckpoint(bound,run.id,published.run).kind,'unknown');assert.deepEqual(snapshot(),after);
+        currentFrame=frame;
+        raw2.prepare('UPDATE dh_occurrences SET payload=? WHERE root_id=? AND occurrence_id=?').run(before.occurrences.find(n=>n.occurrence_id===occ.id)!.payload,run.id,occ.id);
+        assert.equal(store.rootCheckpoint(bound,run.id,published.run).kind,'rejected');
+        raw2.prepare('UPDATE dh_occurrences SET payload=? WHERE root_id=? AND occurrence_id=?').run(occurrence.payload,run.id,occ.id);
+        assert.equal(take(store.rootCheckpoint(bound,run.id,published.run)).pending[0]?.regionProjection,data);
+        assert.deepEqual(snapshot(),after);
+      } finally {raw2.close();}
       assert.equal(invoked,0);
     } finally {store?.close();}
   }

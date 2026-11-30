@@ -10,7 +10,7 @@ import { capabilityData } from './workflow-capabilities.js';
 import { candidate, nodeProposal, proposal } from './workflow-region-proposal.js';
 import type { WorkflowNodeProposal, WorkflowRegionProposal } from './workflow-region-contract.js';
 
-export interface OccurrenceRef {readonly id:string;readonly revision:number}
+export interface OccurrenceRef {readonly id:string;readonly revision:number;readonly projectionDigest?:string}
 interface RootCheckpoint {
   readonly version:1;
   readonly kind:'initial'|'checkpoint';
@@ -69,7 +69,9 @@ function decodeRootCheckpointData<I,M extends object,S,O,C extends string>(
     for (const ref of (parsed.occurrences as unknown[]).slice(1)) {
       if (!ref||typeof ref!=='object'||!('id' in ref)||!('revision' in ref)||typeof ref.id!=='string'||
           !/^[0-9a-f]{64}$/.test(ref.id)||seen.has(ref.id)||(ref.revision!==0&&(!projectionOnly||ref.revision!==1))) return rejected('CODEC_INVALID');
-      seen.add(ref.id);children.push(Object.freeze({id:ref.id,revision:ref.revision}));
+      const digest='projectionDigest' in ref?ref.projectionDigest:undefined;
+      if(digest!==undefined&&(ref.revision!==0||typeof digest!=='string'||! /^[0-9a-f]{64}$/.test(digest))) return rejected('CODEC_INVALID');
+      seen.add(ref.id);children.push(Object.freeze({id:ref.id,revision:ref.revision,...(digest===undefined?{}:{projectionDigest:digest})}));
     }
     if (revision===0&&children.length) return rejected('CODEC_INVALID');
     const expected=canonicalDurableJson(envelope(rootId,bound.key,requestDigest,next,parsed.stateJson,revision,children),p,p.maxCheckpointBytes);
@@ -128,7 +130,7 @@ interface OccurrenceDataBase {
   readonly id:string;readonly parentId:string;readonly kind:OccurrenceDeclarationKind;readonly declarationKey:string;
   readonly instanceKey:string;readonly input:unknown;readonly stage?:string;readonly manifest?:DurableRebindManifest;readonly depth:number;readonly encodedBytes:number;readonly inputDigest:string;readonly pinDigest:string;
 }
-export interface PendingOccurrence extends OccurrenceDataBase {readonly status:'pending'}
+export interface PendingOccurrence extends OccurrenceDataBase {readonly status:'pending';readonly regionProjection?:string}
 export interface AcceptedOccurrenceProjection extends OccurrenceDataBase {readonly status:'accepted';readonly output:unknown}
 export type OccurrenceData=PendingOccurrence|AcceptedOccurrenceProjection;
 interface AcceptedOutputPayload {
@@ -181,7 +183,7 @@ function validateOccurrenceData(tx:SQLiteTransaction,root:string,definitionKey:s
     try {
       const text=Buffer.from(row.payload).toString('utf8');
       if (!Buffer.from(text).equals(Buffer.from(row.payload))) return rejected('CODEC_INVALID');
-      const payload=JSON.parse(text) as (Partial<PendingOccurrencePayload>&{result?:Partial<AcceptedOutputPayload>})|null;
+      const payload=JSON.parse(text) as (Partial<PendingOccurrencePayload>&{result?:Partial<AcceptedOutputPayload>;regionProjection?:unknown})|null;
       if (!payload||!payload.kind||!kinds.has(payload.kind)||!keyBound(payload.key,p)||typeof payload.inputJson!=='string') return rejected('CODEC_INVALID');
       const base=pendingPayload(payload.kind,payload.key,payload.inputJson,payload.stage);
       let resultPayload:AcceptedOutputPayload|undefined;
@@ -189,7 +191,10 @@ function validateOccurrenceData(tx:SQLiteTransaction,root:string,definitionKey:s
         if (!payload.result||typeof payload.result.outputJson!=='string') return rejected('CODEC_INVALID');
         resultPayload={rootId:root,occurrenceId:ref.id,pinDigest:row.pin_digest,inputDigest:row.input_digest,outputJson:payload.result.outputJson};
       }
-      const canonical=canonicalDurableJson(resultPayload?{...base,result:resultPayload}:base,p,p.maxRecordBytes);
+      const projection=payload.regionProjection;
+      if(projection!==undefined&&(status!=='pending'||payload.kind!=='region'||typeof projection!=='string'||durableDigest(projection)!==ref.projectionDigest)||
+         projection===undefined&&ref.projectionDigest!==undefined) return rejected('STORE_CORRUPT');
+      const canonical=canonicalDurableJson(resultPayload?{...base,result:resultPayload}:projection===undefined?base:{...base,regionProjection:projection},p,p.maxRecordBytes);
       if (canonical.kind!=='accepted'||canonical.value!==text||row.declaration_key!==JSON.stringify([payload.kind,payload.key])||
           occurrenceId(root,row.parent_occurrence,payload.kind,payload.key,row.instance_key)!==ref.id||
           durableDigest(payload.inputJson)!==row.input_digest) return rejected('STORE_CORRUPT');
@@ -212,7 +217,15 @@ function validateOccurrenceData(tx:SQLiteTransaction,root:string,definitionKey:s
         const output=decodeDurableValue(declaration.value.output,resultPayload.outputJson,p,p.maxRecordBytes);
         if (output.kind!=='accepted') return output;
         item=Object.freeze({...common,status:'accepted',output:output.value});
-      } else item=Object.freeze({...common,status:'pending'});
+      } else {
+        const pending:PendingOccurrence=Object.freeze({...common,status:'pending',...(typeof projection==='string'?{regionProjection:projection}:{})});
+        if(typeof projection==='string') {
+          const validated=validateInitialRegionData(root,parent.manifest,pending,JSON.parse(projection),p);
+          if(validated.kind!=='accepted') return validated;
+          if(validated.value!==projection) return rejected('STORE_CORRUPT');
+        }
+        item=pending;
+      }
       result.push(item);
       if (item.manifest) parents.set(ref.id,{manifest:item.manifest,depth:item.depth});
     } catch {return rejected('CODEC_INVALID');}
@@ -247,7 +260,7 @@ export function encodeOccurrenceOutputProjection(root:string,manifest:DurableReb
   try {
     if (nodes.length+1>p.maxOccurrencesPerRun) return rejected('BOUND_EXCEEDED');
     const node=nodes.find(n=>n.id===id);
-    if (!node||node.status!=='pending') return rejected('REVISION_CONFLICT');
+    if (!node||node.status!=='pending'||node.regionProjection!==undefined) return rejected('REVISION_CONFLICT');
     const parent=node.parentId===root?{manifest}:nodes.find(n=>n.id===node.parentId);
     if (!parent?.manifest) return rejected('PIN_MISMATCH');
     const declaration=lookupOccurrenceDeclaration(parent.manifest,node.kind,node.declarationKey,p);
@@ -604,5 +617,72 @@ export function validateRegionProjection(root:string,parentManifest:DurableRebin
     const recheck=lookupOccurrenceDeclaration(parentManifest,'region',occurrence.declarationKey,p);
     return exact.kind==='accepted'&&exact.value===encoded.value&&recheck.kind==='accepted'&&recheck.value.original===declaration.value.original?
       exact:rejected('STORE_CORRUPT');
+  } catch {return rejected('CODEC_INVALID');}
+}
+
+
+/** 准入前草案仅允许精确声明的初始布局，不签发编辑、尝试或完成权限。 */
+function validateInitialRegionData(root:string,manifest:DurableRebindManifest,node:PendingOccurrence,input:unknown,p:DurableStoreLimits):DurableReply<string> {
+  try {
+    const actual=lookupOccurrenceDeclaration(manifest,'region',node.declarationKey,p);
+    if(actual.kind!=='accepted') return actual;
+    const d=actual.value.regionDefinition;
+    if(!d||d.current()!==true) return {kind:'unknown',code:'PROVIDER_UNKNOWN'};
+    const observed=d.knowledge.current();
+    if(!observed||observed.context.revisions.size>p.maxDependencyVertices) return rejected('BOUND_EXCEEDED');
+    // Codec 与守卫回调前复制事实快照，避免复用可变 Map 掩盖变化。
+    const frame:WorkflowKnowledgeFrame={epoch:observed.epoch,context:{scope:observed.context.scope,
+      revisions:new Map(observed.context.revisions),...(observed.context.asOf===undefined?{}:{asOf:observed.context.asOf})}};
+    const checked=validateRegionProjection(root,manifest,node,input,frame,p);
+    if(checked.kind!=='accepted') return checked;
+    const v=JSON.parse(checked.value) as RegionProjection;
+    if(v.scopeId!==node.id||v.planRevision!==0||v.feedbackRevision!==0||v.observationSequence!==0||v.edits.length||
+       v.nodes.some(n=>n.state!=='pending'||n.attempt!==0||n.obligation!==undefined)||v.slots.some(s=>s.nodeId!==null)) return rejected('CONTROL_STOPPED');
+    const aliases=new Map<string,string>();
+    let index=0;
+    for(const [section,part] of d.layout.entries()) {
+      const declarations=part.kind==='anchor'?[part.node]:part.seed.map(name=>part.templates.find(t=>t.alias===name));
+      for(const declared of declarations) {
+        const n=v.nodes[index++];
+        if(!declared||!n||n.section!==section||n.required!==(part.kind==='anchor')||aliases.has(declared.alias)) return rejected('STORE_CORRUPT');
+        const bindings=Object.fromEntries(Object.entries(declared.input).map(([key,ref])=>[key,ref.kind==='result'?{...ref,node:aliases.get(ref.node)}:ref]));
+        const expected=canonicalDurableJson({...declared,input:bindings},p,p.maxRecordBytes);
+        const observed=canonicalDurableJson(n.node,p,p.maxRecordBytes);
+        if(expected.kind!=='accepted'||observed.kind!=='accepted'||expected.value!==observed.value) return rejected('PIN_MISMATCH');
+        aliases.set(declared.alias,n.id);
+      }
+    }
+    if(index!==v.nodes.length) return rejected('STORE_CORRUPT');
+    const current=d.knowledge.current();
+    if(d.current()!==true||current.epoch!==frame.epoch||current.context.scope!==frame.context.scope||
+       current.context.asOf!==frame.context.asOf||current.context.revisions.size!==frame.context.revisions.size||
+       current.context.revisions.size>p.maxDependencyVertices) return {kind:'unknown',code:'PROVIDER_UNKNOWN'};
+    for(const [id,revision] of frame.context.revisions) if(current.context.revisions.get(id)!==revision) return {kind:'unknown',code:'PROVIDER_UNKNOWN'};
+    return checked;
+  } catch {return rejected('CODEC_INVALID');}
+}
+
+export function prepareInitialRegionProjection(root:string,manifest:DurableRebindManifest,nodes:readonly PendingOccurrence[],
+  id:string,input:unknown,p:DurableStoreLimits):DurableReply<Readonly<{row:Uint8Array;old:Uint8Array;pending:PendingOccurrence;ref:OccurrenceRef}>> {
+  try {
+    const node=nodes.find(n=>n.id===id);
+    if(!node||node.kind!=='region') return rejected('PIN_MISMATCH');
+    const parent=node.parentId===root?{manifest}:nodes.find(n=>n.id===node.parentId);
+    if(!parent?.manifest) return rejected('PIN_MISMATCH');
+    const actual=lookupOccurrenceDeclaration(parent.manifest,'region',node.declarationKey,p);
+    if(actual.kind!=='accepted') return actual;
+    const value=encodeDurableValue(actual.value.input,node.input,p,p.maxRecordBytes);
+    if(value.kind!=='accepted'||durableDigest(value.value)!==node.inputDigest) return rejected('CODEC_INVALID');
+    const base=pendingPayload('region',node.declarationKey,value.value);
+    const prior=canonicalDurableJson(node.regionProjection===undefined?base:{...base,regionProjection:node.regionProjection},p,p.maxRecordBytes);
+    if(prior.kind!=='accepted') return prior;
+    const projected=validateInitialRegionData(root,parent.manifest,node,input,p);
+    if(projected.kind!=='accepted') return projected;
+    const payload=canonicalDurableJson({...base,regionProjection:projected.value},p,p.maxRecordBytes);
+    if(payload.kind!=='accepted') return payload;
+    const row=Buffer.from(payload.value),old=Buffer.from(prior.value);
+    if(old.byteLength!==node.encodedBytes||nodes.reduce((sum,n)=>sum+n.encodedBytes,0)-old.byteLength+row.byteLength>p.maxCheckpointBytes) return rejected('BOUND_EXCEEDED');
+    return accepted(Object.freeze({row,old,pending:Object.freeze({...node,regionProjection:projected.value,encodedBytes:row.byteLength}),
+      ref:Object.freeze({id,revision:0,projectionDigest:durableDigest(projected.value)})}));
   } catch {return rejected('CODEC_INVALID');}
 }
