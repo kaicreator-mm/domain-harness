@@ -106,28 +106,52 @@ export function prepareLocalMemoryEntry<T>(identity:LocalMemoryIdentity,fieldKey
   return prepareDirectMemoryEntry(ref.value,field,candidate,now,p);
 }
 
+/** 按来源引用顺序合并真实来源证明；菱形图共享祖先只保留一份证明。 */
+export function mergeMemoryProvenance(views:readonly MemoryMetadata[],p:DurableStoreLimits):DurableReply<readonly SourceReference[]> {
+  const result:SourceReference[]=[],seen=new Set<string>();
+  for (const view of views) for (const item of view.provenance) {
+    const encoded=canonicalDurableJson(item,p,p.maxRecordBytes);
+    if (encoded.kind!=='accepted') return encoded;
+    if (seen.has(encoded.value)) continue;
+    if (result.length>=p.maxDependencyVertices) return rejected('BOUND_EXCEEDED');
+    seen.add(encoded.value);result.push(item);
+  }
+  return accepted(Object.freeze(result));
+}
+
 /** 本地和共享直接记录共用候选、确认、来源及 Codec 验证。 */
 export function prepareDirectMemoryEntry<T>(ref:MemoryRef,field:MemoryField<T>,
-  candidate:MemoryCandidate<T>,now:number,p:DurableStoreLimits,dependency?:Readonly<{ref:MemoryRef;view:MemoryMetadata}>):DurableReply<LocalMemoryEntry> {
+  candidate:MemoryCandidate<T>,now:number,p:DurableStoreLimits,dependencies?:readonly Readonly<{ref:MemoryRef;view:MemoryMetadata}>[]):DurableReply<LocalMemoryEntry> {
   try {
     const c=record(candidate,['value','origin','sources','provenance'],['validUntil']);
-    if (!c||(dependency?c.origin!=='derived':c.origin!=='user'&&c.origin!=='authority')||!time(now)) return rejected('SCOPE_DENIED');
+    if (!c||(dependencies?c.origin!=='derived':c.origin!=='user'&&c.origin!=='authority')||!time(now)) return rejected('SCOPE_DENIED');
     // 先校验不可信数组的规范数据，拒绝代理、访问器、特殊对象和超限封装。
     const sources=canonicalDurableJson(c.sources,p,p.maxRecordBytes);
-    const expectedSources=canonicalDurableJson(dependency?[dependency.ref]:[],p,p.maxRecordBytes);
+    const expectedSources=canonicalDurableJson(dependencies?dependencies.map(d=>d.ref):[],p,p.maxRecordBytes);
     if (sources.kind!=='accepted'||expectedSources.kind!=='accepted'||sources.value!==expectedSources.value) return rejected('SCOPE_DENIED');
     const prov=canonicalDurableJson(c.provenance,p,p.maxRecordBytes);
     if (prov.kind!=='accepted') return prov;
     const parsed:unknown=JSON.parse(prov.value);
-    if (!Array.isArray(parsed)||parsed.length!==1) return rejected('SCOPE_DENIED');
-    const origin=source(parsed[0],ref.scope,p);
-    if (!origin||dependency&&(dependency.view.provenance.length!==1||JSON.stringify(origin)!==JSON.stringify(dependency.view.provenance[0]))) return rejected('SCOPE_DENIED');
+    if (!Array.isArray(parsed)||parsed.length<1||parsed.length>p.maxDependencyVertices||!dependencies&&parsed.length!==1) return rejected('SCOPE_DENIED');
+    const provenance:SourceReference[]=[];
+    for (const item of parsed as unknown[]) {
+      const valid=source(item,ref.scope,p);
+      if (!valid) return rejected('SCOPE_DENIED');
+      provenance.push(valid);
+    }
+    const origin=provenance[0]!;
+    if (dependencies) {
+      const inherited=mergeMemoryProvenance(dependencies.map(d=>d.view),p);
+      if (inherited.kind!=='accepted') return inherited;
+      const exact=canonicalDurableJson(inherited.value,p,p.maxRecordBytes);
+      if (exact.kind!=='accepted'||exact.value!==prov.value) return rejected('SCOPE_DENIED');
+    }
     if (Object.hasOwn(c,'validUntil')&&!time(c.validUntil)) return rejected('CODEC_INVALID');
     const encoded=encodeDurableValue(field.codec,c.value as T,p,p.maxRecordBytes);
     if (encoded.kind!=='accepted') return encoded;
     const typed=decodeDurableValue(field.codec,encoded.value,p,p.maxRecordBytes);
     if (typed.kind!=='accepted') return typed;
-    const input:MemoryCandidate<T>=Object.freeze({value:typed.value,origin:c.origin as MemoryCandidate<T>['origin'],sources:Object.freeze(dependency?[dependency.ref]:[]),provenance:Object.freeze([origin]),
+    const input:MemoryCandidate<T>=Object.freeze({value:typed.value,origin:c.origin as MemoryCandidate<T>['origin'],sources:Object.freeze(dependencies?dependencies.map(d=>d.ref):[]),provenance:Object.freeze(provenance),
       ...(typeof c.validUntil==='number'?{validUntil:c.validUntil}:{})});
     const result=field.confirm(input);
     if (types.isPromise(result)) {void Promise.prototype.then.call(result,undefined,()=>undefined);return rejected('INVALID_DEFINITION');}
@@ -137,7 +161,7 @@ export function prepareDirectMemoryEntry<T>(ref:MemoryRef,field:MemoryField<T>,
     if (!reply||reply.kind!=='accepted') return rejected('SCOPE_DENIED');
     const confirmed=record(reply.value,['value','confirmation']);
     const view=record(confirmed?.confirmation,['status','source'],['confirmedAt']);
-    if (!confirmed||!view||(dependency?view.status!=='derived':c.origin==='user'?view.status!=='confirmed':view.status!=='observed'&&view.status!=='confirmed')) return rejected('SCOPE_DENIED');
+    if (!confirmed||!view||(dependencies?view.status!=='derived':c.origin==='user'?view.status!=='confirmed':view.status!=='observed'&&view.status!=='confirmed')) return rejected('SCOPE_DENIED');
     const evidence=source(view.source,ref.scope,p);
     if (!evidence||JSON.stringify(evidence)!==JSON.stringify(origin)||
         Object.hasOwn(view,'confirmedAt')&&(!time(view.confirmedAt)||view.confirmedAt>now)) return rejected('SCOPE_DENIED');
@@ -145,11 +169,13 @@ export function prepareDirectMemoryEntry<T>(ref:MemoryRef,field:MemoryField<T>,
     const verified=encodeDurableValue(field.codec,confirmed.value as T,p,p.maxRecordBytes);
     if (verified.kind!=='accepted'||verified.value!==encoded.value) return rejected('CODEC_INVALID');
     const retentionUntil=now+field.retentionMs;
-    const validUntil=Math.min(retentionUntil,origin.validUntil??retentionUntil,typeof c.validUntil==='number'?c.validUntil:retentionUntil,dependency?memoryExpiry(dependency.view):retentionUntil);
+    let validUntil=Math.min(retentionUntil,typeof c.validUntil==='number'?c.validUntil:retentionUntil);
+    for(const item of provenance) validUntil=Math.min(validUntil,item.validUntil??retentionUntil);
+    for(const item of dependencies??[]) validUntil=Math.min(validUntil,memoryExpiry(item.view));
     if (!time(retentionUntil)||validUntil<=now) return rejected('SCOPE_DENIED');
     const confirmation:ConfirmationView=Object.freeze({status:view.status as 'confirmed'|'observed'|'derived',source:evidence,
       confirmedAt:now});
-    return accepted(Object.freeze({ref,valueJson:encoded.value,retired:Object.freeze([]),origin:c.origin as MemoryCandidate<T>['origin'],confirmation,provenance:Object.freeze([origin]),retentionUntil,validUntil}));
+    return accepted(Object.freeze({ref,valueJson:encoded.value,retired:Object.freeze([]),origin:c.origin as MemoryCandidate<T>['origin'],confirmation,provenance:Object.freeze(provenance),retentionUntil,validUntil}));
   } catch {return rejected('CODEC_INVALID');}
 }
 
@@ -203,9 +229,18 @@ export function inspectDirectMemoryEntry(entry:unknown,expected:MemoryRef,ref:Me
     const origin=source(confirmation.source,ref.scope,p);
     if (!origin||Object.hasOwn(confirmation,'confirmedAt')&&(!time(confirmation.confirmedAt)||confirmation.confirmedAt>=v.retentionUntil)) return rejected('STORE_CORRUPT');
     if (origin.validUntil!==undefined&&(v.validUntil===undefined||Number(v.validUntil)>origin.validUntil)) return rejected('STORE_CORRUPT');
-    const provenance=canonicalDurableJson(v.provenance,p,p.maxRecordBytes);
-    const exact=canonicalDurableJson([origin],p,p.maxRecordBytes);
-    if (provenance.kind!=='accepted'||exact.kind!=='accepted'||provenance.value!==exact.value) return rejected('STORE_CORRUPT');
+    const provenance:SourceReference[]=[];
+    if (!Array.isArray(v.provenance)||v.provenance.length<1||v.provenance.length>p.maxDependencyVertices||
+        confirmation.status!=='derived'&&v.provenance.length!==1) return rejected('STORE_CORRUPT');
+    const seen=new Set<string>();
+    for(const item of v.provenance as unknown[]){
+      const actual=source(item,ref.scope,p);
+      if (!actual||actual.validUntil!==undefined&&(v.validUntil===undefined||Number(v.validUntil)>actual.validUntil)) return rejected('STORE_CORRUPT');
+      const encoded=canonicalDurableJson(actual,p,p.maxRecordBytes);
+      if (encoded.kind!=='accepted'||seen.has(encoded.value)) return rejected('STORE_CORRUPT');
+      seen.add(encoded.value);provenance.push(actual);
+    }
+    if (JSON.stringify(provenance[0])!==JSON.stringify(origin)) return rejected('STORE_CORRUPT');
     const retired=memoryRetiredDigests(v.retired,p);
     if (retired.kind!=='accepted') return retired;
     const current=memoryFactDigest({ref,provenance:[origin]},v.valueJson,p);
@@ -213,7 +248,7 @@ export function inspectDirectMemoryEntry(entry:unknown,expected:MemoryRef,ref:Me
     if (retired.value.includes(current.value)||confirmation.status==='derived'&&retired.value.length!==0) return rejected('STORE_CORRUPT');
     const view:ConfirmationView=Object.freeze({status:confirmation.status,source:origin,
       ...(typeof confirmation.confirmedAt==='number'?{confirmedAt:confirmation.confirmedAt}:{})});
-    return accepted(Object.freeze({ref,status:view.status,provenance:Object.freeze([origin]),confirmations:Object.freeze([view]),
+    return accepted(Object.freeze({ref,status:view.status,provenance:Object.freeze(provenance),confirmations:Object.freeze([view]),
       retentionUntil:v.retentionUntil,...(typeof v.validUntil==='number'?{validUntil:v.validUntil}:{})}));
   } catch {return rejected('CODEC_INVALID');}
 }
@@ -280,16 +315,22 @@ export function sharedMemoryLocator(namespace:string,ref:MemoryRef,p:DurableStor
   return encoded.kind==='accepted'?accepted(createHash('sha256').update('dh-memory-locator-v1\0').update(encoded.value).digest('hex')):encoded;
 }
 
-/** 仅接受同域共享派生的一个直接确切来源；推断候选仍不得晋升。 */
-export function derivedMemorySource<T>(candidate:MemoryCandidate<T>,p:DurableStoreLimits):DurableReply<MemoryRef|undefined> {
+/** 接纳有限唯一来源引用；实际领域、权限与图闭包在存储事务中核验。 */
+export function derivedMemorySources<T>(candidate:MemoryCandidate<T>,p:DurableStoreLimits):DurableReply<readonly MemoryRef[]> {
   const c=record(candidate,['value','origin','sources','provenance'],['validUntil']);
   if (!c) return rejected('CODEC_INVALID');
-  if (c.origin!=='derived') return accepted(undefined);
+  if (c.origin!=='derived') return accepted(Object.freeze([]));
   const sources=canonicalDurableJson(c.sources,p,p.maxRecordBytes);
   if (sources.kind!=='accepted') return sources;
   const parsed:unknown=JSON.parse(sources.value);
-  if (!Array.isArray(parsed)||parsed.length!==1||!record(parsed[0],['id','revision','scope','fieldKey','domainId','domainPin','codecId','codecVersion','location'])) return rejected('SCOPE_DENIED');
-  return accepted(parsed[0] as MemoryRef);
+  if (!Array.isArray(parsed)||parsed.length<1||parsed.length>Math.min(p.maxDependencyEdges,p.maxDependencyVertices-1)) return rejected('BOUND_EXCEEDED');
+  const refs:MemoryRef[]=[],ids=new Set<string>();
+  for (const item of parsed as unknown[]) {
+    const ref=record(item,['id','revision','scope','fieldKey','domainId','domainPin','codecId','codecVersion','location']);
+    if (!ref||!key(ref.id,p)||!time(ref.revision)||ids.has(ref.id)) return rejected('SCOPE_DENIED');
+    ids.add(ref.id);refs.push(item as MemoryRef);
+  }
+  return accepted(Object.freeze(refs));
 }
 
 /** 当前业务值使用必须再次经过受信字段确认；只核验、不续期、不替换已存储值。 */

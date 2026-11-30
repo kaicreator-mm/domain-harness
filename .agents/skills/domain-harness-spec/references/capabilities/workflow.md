@@ -74,4 +74,4 @@ T01 存储限额的当前实施：逻辑载荷以明确列的 UTF-8 字节数/�
 
 API: ClientWorkflowStoreElement WorkflowMemoryElement MemoryDomain MemoryCandidate MemoryRef MemoryRecord MemoryMetadata MemoryQuery MemoryPage
 
-组合阶段注册真实领域声明，再通过 `ClientWorkflowStoreElement#memory` 获取句柄；调用 `WorkflowMemoryElement#capture`、`WorkflowMemoryElement#read`、`WorkflowMemoryElement#query`、`WorkflowMemoryElement#correct`、`WorkflowMemoryElement#metadata`、`WorkflowMemoryElement#queryMetadata`、`WorkflowMemoryElement#revoke`、`WorkflowMemoryElement#remove` 和 `WorkflowMemoryElement#handoff`。共享 app/user/session 使用当前授权与真实字段确认；元数据不包含业务值，交接不转移权限。当前只支持同域同字段同作用域的有界单来源派生链；未接入持久执行上下文、跨域依赖和完整恢复治理。不可把候选接口当成正式版本验收。
+组合阶段注册真实领域声明，再通过 `ClientWorkflowStoreElement#memory` 获取句柄；调用 `WorkflowMemoryElement#capture`、`WorkflowMemoryElement#read`、`WorkflowMemoryElement#query`、`WorkflowMemoryElement#correct`、`WorkflowMemoryElement#metadata`、`WorkflowMemoryElement#queryMetadata`、`WorkflowMemoryElement#revoke`、`WorkflowMemoryElement#remove` 和 `WorkflowMemoryElement#handoff`。共享 app/user/session 使用当前授权与真实字段确认；元数据不包含业务值，交接不转移权限。当前只支持同域同字段同作用域的有界多来源派生图；未接入持久执行上下文、跨域依赖和完整恢复治理。不可把候选接口当成正式版本验收。

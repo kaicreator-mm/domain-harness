@@ -251,13 +251,14 @@ test('T02c: direct source revision invalidates bounded derived shared record and
   const dir=mkdtempSync(join(tmpdir(),'dh-shared-derived-'));
   const path=join(dir,'client.sqlite');
   const scope:MemoryScope={kind:'user',id:'buyer'},other:MemoryScope={kind:'user',id:'other'};
-  let known:KnownStoreIdentity|undefined,now=1000,readAllowed=true,sourceCurrent=true,sourceUnknown=false;
+  let known:KnownStoreIdentity|undefined,now=1000,readAllowed=true,sourceCurrent=true,sourceUnknown=false,secondaryCurrent=true;
   const makeDomain=<T>(id:string,codec:DurableValueCodec<T>):MemoryDomain<{plan:T}>=>({id,pin:'v1',fields:{plan:{
     codec,scopes:['user'],maxEntries:8,retentionMs:1000,confirm:c=>{
       const origin=c.provenance[0];
       if (!origin||origin.sourceId!==id+'-confirmed') return {kind:'rejected',code:'SCOPE_DENIED'};
       if (id==='catalog'&&origin.revision==='v1'&&sourceUnknown) return {kind:'unknown',code:'PROVIDER_UNKNOWN'};
       if (id==='catalog'&&origin.revision==='v1'&&!sourceCurrent) return {kind:'rejected',code:'SCOPE_DENIED'};
+      if (id==='catalog'&&origin.revision==='secondary'&&!secondaryCurrent) return {kind:'rejected',code:'SCOPE_DENIED'};
       return c.origin==='user'||c.origin==='derived'?
         {kind:'accepted',value:{value:c.value,confirmation:{status:c.origin==='user'?'confirmed':'derived',source:origin}}}:
         {kind:'rejected',code:'SCOPE_DENIED'};
@@ -430,6 +431,66 @@ test('T02c: direct source revision invalidates bounded derived shared record and
       take(store.close());store=take(DurableClientStore.open(options,'open-known'));
       assert.equal(store.readSharedMemory(repair,'plan',independentDerived).kind,'rejected');
       assert.deepEqual(take(store.readSharedMemory(repair,'plan',rebuilt)),d2);
+      // 独立的多来源菱形图：两个不同来源、共享祖先、次要来源权限/有效性与原子闭包。
+      const multi:MemoryScope={kind:'user',id:'multi'};
+      const firstCandidate=candidate('catalog',multi,31n);
+      const secondCandidate:MemoryCandidate<bigint>={...candidate('catalog',multi,7n),provenance:[{sourceId:'catalog-confirmed',revision:'secondary',scope:multi,validUntil:1500}]};
+      const first=take(store.captureSharedMemory(catalog,'plan',multi,firstCandidate));
+      const second=take(store.captureSharedMemory(catalog,'plan',multi,secondCandidate));
+      const provenance=[...firstCandidate.provenance,...secondCandidate.provenance];
+      const left=take(store.captureSharedMemory(catalog,'plan',multi,{...firstCandidate,value:62n,origin:'derived',sources:[first]}));
+      const rightCandidate:MemoryCandidate<bigint>={...firstCandidate,value:38n,origin:'derived',sources:[first,second],provenance};
+      assert.equal(store.captureSharedMemory(catalog,'plan',multi,{...rightCandidate,provenance:firstCandidate.provenance}).kind,'rejected');
+      assert.equal(store.captureSharedMemory(catalog,'plan',multi,{...rightCandidate,provenance:[...provenance,...provenance]}).kind,'rejected');
+      assert.equal(store.captureSharedMemory(catalog,'plan',multi,{...rightCandidate,sources:[first,{...second,revision:1}]}).kind,'rejected');
+      const multiBefore=raw.prepare('SELECT * FROM dh_meta').get();
+      const multiRows=raw.prepare('SELECT * FROM dh_memory ORDER BY memory_id').all();
+      const secondLocator=String(raw.prepare('SELECT locator_key FROM dh_memory_locator WHERE shared_id=?').get(second.id)?.locator_key);
+      raw.exec("CREATE TRIGGER second_edge_fault BEFORE INSERT ON dh_memory_dependency WHEN NEW.source_key='"+secondLocator+"' BEGIN SELECT RAISE(ABORT,'fixture'); END");
+      assert.equal(store.captureSharedMemory(catalog,'plan',multi,rightCandidate).kind,'rejected');
+      raw.exec('DROP TRIGGER second_edge_fault');
+      assert.deepEqual(raw.prepare('SELECT * FROM dh_meta').get(),multiBefore);
+      assert.deepEqual(raw.prepare('SELECT * FROM dh_memory ORDER BY memory_id').all(),multiRows);
+      const right=take(store.captureSharedMemory(catalog,'plan',multi,rightCandidate));
+      const joined=take(store.captureSharedMemory(catalog,'plan',multi,{...rightCandidate,value:100n,sources:[left,right]}));
+      assert.equal(take(store.readSharedMemory(catalog,'plan',joined)),100n);
+      const joinedView=take(store.metadataSharedMemory(catalog,'plan',joined));
+      assert.deepEqual(joinedView.provenance,provenance);
+      assert.equal(joinedView.validUntil,1500);
+      const joinRecord=take(store.querySharedMemory(catalog,'plan',{scope:multi,limit:5,maxExamined:5})).records.find(v=>v.ref.id===joined.id);
+      assert.deepEqual(joinRecord?.sources,[left,right]);
+      secondaryCurrent=false;
+      assert.equal(store.readSharedMemory(catalog,'plan',joined).kind,'rejected');
+      assert.equal(store.readSharedMemory(catalog,'plan',right).kind,'rejected');
+      assert.equal(take(store.readSharedMemory(catalog,'plan',left)),62n);
+      secondaryCurrent=true;
+      const rightKey=String(raw.prepare('SELECT locator_key FROM dh_memory_locator WHERE shared_id=?').get(right.id)?.locator_key);
+      const missingEdge=raw.prepare('SELECT * FROM dh_memory_dependency WHERE dependent_key=? AND source_key=?').get(rightKey,secondLocator);
+      assert.ok(missingEdge);
+      raw.prepare('DELETE FROM dh_memory_dependency WHERE dependent_key=? AND source_key=?').run(rightKey,secondLocator);
+      assert.equal(store.readSharedMemory(catalog,'plan',joined).kind,'rejected');
+      raw.prepare('INSERT INTO dh_memory_dependency VALUES(?,?,?,?)').run(missingEdge.dependent_key,missingEdge.source_key,missingEdge.source_revision,missingEdge.source_generation);
+      assert.equal(take(store.readSharedMemory(catalog,'plan',joined)),100n);
+      const extraKey=String(raw.prepare('SELECT locator_key FROM dh_memory_locator WHERE shared_id=?').get(left.id)?.locator_key);
+      raw.prepare('INSERT INTO dh_memory_dependency VALUES(?,?,?,?)').run(rightKey,extraKey,left.revision,missingEdge.source_generation);
+      assert.equal(store.readSharedMemory(catalog,'plan',joined).kind,'rejected');
+      raw.prepare('DELETE FROM dh_memory_dependency WHERE dependent_key=? AND source_key=?').run(rightKey,extraKey);
+      const beforeGraph=raw.prepare('SELECT * FROM dh_memory ORDER BY memory_id').all(),beforeGraphMeta=raw.prepare('SELECT * FROM dh_meta').get();
+      raw.exec("CREATE TRIGGER diamond_fault BEFORE UPDATE ON dh_memory WHEN OLD.status='confirmed' BEGIN SELECT RAISE(ABORT,'fixture'); END");
+      assert.equal(store.revokeSharedMemory(catalog,'plan',first).kind,'rejected');
+      raw.exec('DROP TRIGGER diamond_fault');
+      assert.deepEqual(raw.prepare('SELECT * FROM dh_memory ORDER BY memory_id').all(),beforeGraph);
+      assert.deepEqual(raw.prepare('SELECT * FROM dh_meta').get(),beforeGraphMeta);
+      const graphBytes=measured();
+      take(store.revokeSharedMemory(catalog,'plan',first));
+      for (const ref of [left,right,joined]){
+        assert.equal(store.readSharedMemory(catalog,'plan',ref).kind,'rejected');
+        assert.equal(take(store.metadataSharedMemory(catalog,'plan',{...ref,revision:ref.revision+1})).status,'invalidated');
+        const row=raw.prepare('SELECT status,revision,value FROM dh_memory WHERE memory_id=?').get(ref.id);
+        assert.equal(row?.revision,ref.revision+1);assert.equal(row?.value,null);
+      }
+      assert.equal(take(store.readSharedMemory(catalog,'plan',second)),7n);
+      assert.equal(Number(raw.prepare('SELECT logical_payload_bytes FROM dh_meta').get()?.logical_payload_bytes)-Number(beforeGraphMeta?.logical_payload_bytes),measured()-graphBytes);
       now=2000;
       assert.equal(store.readSharedMemory(catalog,'plan',next2).kind,'rejected');
     } finally {raw.close();}

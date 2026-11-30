@@ -35,4 +35,4 @@ T01 的 start 仅创建并返回 CREATED，inspect/list 只返回当前授权的
 
 ### v0.11.6 T02 共享 Memory 管理（实施候选）
 
-通过受信 `DurableRebindManifest` 注册真实 `MemoryDomain`，使用 `ClientWorkflowStoreElement#memory` 获取 `WorkflowMemoryElement`。共享 app/user/session 作用域支持类型化 capture/read/query/correct、元数据、撤销/移除和引用交接；句柄不授予额外权限。当前派生支持同领域同字段同作用域的有界单来源链。跨域与本地执行上下文接线、完整恢复防复活及真实工作流运行证据仍未完成。不得将共享管理候选当成完整 T02 验收。
+通过受信 `DurableRebindManifest` 注册真实 `MemoryDomain`，使用 `ClientWorkflowStoreElement#memory` 获取 `WorkflowMemoryElement`。共享 app/user/session 作用域支持类型化 capture/read/query/correct、元数据、撤销/移除和引用交接；句柄不授予额外权限。当前派生支持同领域同字段同作用域的有界多来源依赖图。跨域与本地执行上下文接线、完整恢复防复活及真实工作流运行证据仍未完成。不得将共享管理候选当成完整 T02 验收。
