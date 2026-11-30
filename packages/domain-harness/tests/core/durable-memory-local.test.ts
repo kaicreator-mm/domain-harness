@@ -536,7 +536,7 @@ test('T03b: real initial continuation reads live typed local Memory and atomical
         if(mode==='dispatch'){assert.equal(result.kind,'rejected');assert.equal(entered,0);assert.equal(validated,0);assert.deepEqual(after,before);return;}
         assert.equal(entered,1);assert.equal(validated,1);
         assert.equal(saved!.read('plan',ref).kind,'rejected');
-        assert.equal(after.res.filter(r=>String(r.admission_id).startsWith('call:')).length,4);
+        assert.equal(after.res.filter(r=>String(r.admission_id).startsWith('call:')).length,5);
         if(mode==='success'){
           assert.equal(take(result).phase,'SUCCEEDED');
           assert.equal(after.run?.phase,'SUCCEEDED');assert.equal(after.run?.result_revision,after.run?.revision);
@@ -694,5 +694,85 @@ test('T03b: real named continuation suspends atomically and resumes only a seale
     await exercise('checkpoint-maintenance',inspection,new Date('2027-01-01T00:00:00Z'),new Date('2027-01-02T00:00:00Z'),new Date('2027-01-08T00:00:00Z'),'takeover');
     for(const mode of ['fault','tamper','deadline','unchanged','exhausted','unjoined'] as const)
       await exercise('checkpoint-'+mode,quantity,12n,24n,36n,mode);
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('T03b: live typed capture is charged, authorized and durable across a real checkpoint',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-live-memory-write-')),manifest=DurableRebindManifest.declare(()=>{});
+  async function exercise<T>(id:string,codec:DurableValueCodec<T>,input:T,next:T,value:T):Promise<void>{
+    const path=join(dir,id+'.sqlite');
+    let known:KnownStoreIdentity|undefined,permit=true,withdraw=false,confirmations=0,first=0,second=0;
+    let ref:import('../../src/durable-contract.js').MemoryRef|undefined;
+    let saved:import('../../src/durable-workflow.js').WorkflowMemoryElement<{plan:T}>|undefined;
+    let raw:InstanceType<typeof DatabaseSync>|undefined,runId='',key='',error:unknown;
+    const base=definition(id,codec,manifest,()=>{confirmations++;if(withdraw)permit=false;});
+    const memoryState=()=>({local:raw!.prepare('SELECT memory_revision,local_memory FROM dh_wf_'+key+' WHERE run_id=?').get(runId),
+      locators:raw!.prepare('SELECT * FROM dh_memory_locator WHERE local_run_id=?').all(runId),
+      subjects:raw!.prepare('SELECT subject_count FROM dh_meta').get()?.subject_count});
+    const d:DurableWorkflowDefinition<T,{plan:T},T,T,'first'|'next'>={...base,
+      initialize:v=>({next:'first',state:v}),continuations:{
+      first:async(ctx,state)=>{
+        first++;saved=ctx.memory;
+        try{
+          assert.deepEqual(state,input);
+          const before=memoryState();
+          assert.equal(ctx.memory.capture('plan',{kind:'workflow',id:'foreign'},candidate(id,'foreign',value)).kind,'rejected');
+          assert.equal(confirmations,0);assert.deepEqual(memoryState(),before);
+          withdraw=true;
+          assert.notEqual(ctx.memory.capture('plan',{kind:'workflow',id:runId},candidate(id,runId,value)).kind,'accepted');
+          withdraw=false;permit=true;assert.equal(confirmations,1);
+          // 扣账保留，但撤权的采集不留下 payload 或 locator。
+          assert.deepEqual(memoryState().local,before.local);assert.deepEqual(memoryState().locators,before.locators);
+          raw!.exec("CREATE TRIGGER live_capture_fault BEFORE INSERT ON dh_memory_locator BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
+          try{assert.notEqual(ctx.memory.capture('plan',{kind:'workflow',id:runId},candidate(id,runId,value)).kind,'accepted');}
+          finally{raw!.exec('DROP TRIGGER live_capture_fault');}
+          assert.deepEqual(memoryState().local,before.local);assert.deepEqual(memoryState().locators,before.locators);
+          ref=take(ctx.memory.capture('plan',{kind:'workflow',id:runId},candidate(id,runId,value)));
+          assert.equal(confirmations,3);assert.equal(memoryState().local?.memory_revision,1);assert.equal(memoryState().locators.length,1);
+          assert.equal(ref.location.kind,'local');assert.equal(ref.scope.id,runId);
+          assert.deepEqual(take(ctx.memory.read('plan',ref)).value,value);
+          return {kind:'checkpoint',next:'next',state:next};
+        }catch(e){error=e;throw e;}
+      },next:async(ctx,state)=>{
+        second++;
+        try{
+          assert.deepEqual(state,next);assert.equal(ctx.run.epoch,2);
+          assert.deepEqual(take(ctx.memory.read('plan',ref!)).value,value);
+          return {kind:'complete',outcome:{status:'COMPLETE',value}};
+        }catch(e){error=e;throw e;}
+      }}};
+    const def={...d,pin:{...d.pin,codecManifestDigest:take(definitionManifestDigest(d,defaultDurableStoreLimits()))}};
+    const policy:TrustedHostPolicy={
+      authorize:r=>r.action==='memory-write'&&!permit?{kind:'rejected',code:'SCOPE_DENIED'}:{kind:'accepted',value:undefined},
+      currentOwner:()=>({id:'runtime',hostId:'local',processId:process.pid,incarnationNonce:'one'}),
+      trustedNow:()=>({kind:'accepted',value:{wallMs:1000,sourceId:'clock'}}),
+      confirmContinuity:i=>JSON.stringify(i)===JSON.stringify(known)?{kind:'accepted',value:undefined}:{kind:'rejected',code:'RESTORE_UNPROVEN'},
+      confirmExclusiveMaintenance:()=>({kind:'accepted',value:undefined}),confirmFormerStopped:()=>({kind:'rejected',code:'OWNER_UNPROVEN'}),
+      verifyCurrentness:async()=>({kind:'rejected',code:'RESTORE_UNPROVEN'}),
+    };
+    const options:StoreOptions={path,namespace:'app',storeId:id,declarations:manifest,policy};
+    let store:DurableClientStore|undefined;
+    try{
+      store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+      let bound=take(store.bind(def));const created=take(store.createRun(bound,'request',input));runId=created.id;key=bound.key;
+      raw=new DatabaseSync(path);
+      const initial=memoryState();const result=await store.resumeBound(bound,runId,created.revision);if(error)throw error;
+      const suspended=take(result);assert.equal(suspended.phase,'RUNNING');assert.equal(first,1);assert.equal(second,0);
+      assert.equal(memoryState().local?.memory_revision,1);assert.equal(memoryState().locators.length,1);
+      const history=()=>raw!.prepare('SELECT * FROM dh_reservation WHERE root_id=? ORDER BY admission_id').all(runId);
+      const prior=history();assert.equal(prior.filter(r=>String(r.admission_id).startsWith('call:')).length,5);
+      assert.equal(memoryState().subjects,Number(initial.subjects)+prior.length+1);
+      assert.equal(saved!.capture('plan',{kind:'workflow',id:runId},candidate(id,runId,value)).kind,'rejected');
+      const captured=memoryState();take(store.close());store=take(DurableClientStore.open(options,'open-known'));bound=take(store.bind(def));
+      const finished=await store.resumeBound(bound,runId,suspended.revision);if(error)throw error;
+      assert.equal(take(finished).phase,'SUCCEEDED');assert.equal(second,1);assert.equal(first,1);
+      assert.deepEqual(memoryState().local,captured.local);assert.deepEqual(memoryState().locators,captured.locators);
+      assert.deepEqual(history().filter(r=>r.epoch===1),prior);
+      assert.deepEqual(take(store.readInitialResult(bound,runId)).outcome,{status:'COMPLETE',value});
+    }finally{raw?.close();store?.close();}
+  }
+  try{
+    await exercise('live-write-catalog',quantity,12n,24n,36n);
+    await exercise('live-write-maintenance',inspection,new Date('2027-01-01T00:00:00Z'),new Date('2027-01-02T00:00:00Z'),new Date('2027-01-08T00:00:00Z'));
   }finally{rmSync(dir,{recursive:true,force:true});}
 });

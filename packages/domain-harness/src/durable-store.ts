@@ -636,7 +636,7 @@ export class DurableClientStore {
    */
   #localMemory<I,M extends object,S,O,C extends string,K extends keyof M & string,R>(
     bound:BoundDefinition<I,M,S,O,C>,runId:string,key:K,action:'memory-read'|'memory-write',
-    use:(access:LocalMemoryAccess<M[K]>)=>DurableReply<Readonly<{value:R;validUntil:number}>>,page=false,live?:()=>RunView|undefined,
+    use:(access:LocalMemoryAccess<M[K]>)=>DurableReply<Readonly<{value:R;validUntil:number}>>,page=false,live?:()=>RunView|undefined,liveCurrent?:()=>boolean,
   ):DurableReply<R> {
     if (this.#closed||this.#creating) return rejected('STORE_UNADMITTED');
     const policy=this.#effective,p=policy.limits;
@@ -660,10 +660,11 @@ export class DurableClientStore {
         const liveView=live?.();
         if(live){
           const encoded=ownerEncoding(owner.value,p);
-          if(action!=='memory-read'||!liveView||encoded.kind!=='accepted'||!['RUNNING','RECOVERING'].includes(row.phase)||row.stop_intent!=='none'||
+          if(action==='memory-write'&&!liveCurrent||!liveView||encoded.kind!=='accepted'||!['RUNNING','RECOVERING'].includes(row.phase)||row.stop_intent!=='none'||
             row.owner_incarnation!==encoded.value||row.epoch!==liveView.epoch||row.revision!==liveView.revision||row.control_revision!==liveView.controlRevision||
             !tx.get<{n:number}>("SELECT 1 AS n FROM dh_reservation WHERE root_id=? AND admission_id=? AND owner_incarnation=? AND epoch=? AND state='open'",
               [runId,'root:'+row.epoch,encoded.value,row.epoch])) return rejected<R>('CONTROL_STOPPED');
+          if(liveCurrent&&!liveCurrent()) return rejected<R>('CONTROL_STOPPED');
         } else if (row.phase!=='CREATED'||row.owner_incarnation!==null||row.stop_intent!=='none') return rejected<R>('CONTROL_STOPPED');
         const initial=decodePolicy(row.initial_policy_json,row.initial_policy_digest,'run');
         if (initial.kind!=='accepted') return initial;
@@ -710,6 +711,7 @@ export class DurableClientStore {
               finalClock.value.wallMs<clock.value.wallMs) throw Error('DH_DURABLE_MEMORY_CLOCK_CHANGED');
           if (finalClock.value.wallMs>=result.value.validUntil||
               row.deadline_ms!==null&&finalClock.value.wallMs>=row.deadline_ms) throw Error('DH_DURABLE_MEMORY_EXPIRED');
+          if(liveCurrent&&!liveCurrent()) throw Error('DH_DURABLE_MEMORY_AUTH_CHANGED');
           timeGate(started,page?limits.pageOperationMs:limits.localOperationMs);
           return accepted(result.value.value);
         }
@@ -753,7 +755,7 @@ export class DurableClientStore {
 
   /** 内部本地直接/派生确认记录；单一 local blob 与 locator/依赖边同事务写入。 */
   captureLocalMemory<I,M extends object,S,O,C extends string,K extends keyof M & string>(
-    bound:BoundDefinition<I,M,S,O,C>,runId:string,key:K,candidate:MemoryCandidate<M[K]>,
+    bound:BoundDefinition<I,M,S,O,C>,runId:string,key:K,candidate:MemoryCandidate<M[K]>,live?:()=>RunView|undefined,liveCurrent?:()=>boolean,
   ):DurableReply<MemoryRef> {
     return this.#localMemory<I,M,S,O,C,K,MemoryRef>(bound,runId,key,'memory-write',a=>{
       const {tx,meta,row,local,identity,field,payload,limits,now}=a;
@@ -806,13 +808,16 @@ export class DurableClientStore {
       if (changed!==1) throw Error('DH_DURABLE_MEMORY_CAS');
       tx.run('INSERT INTO dh_memory_locator VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',fields);
       for(const edge of edgesToWrite) tx.run('INSERT INTO dh_memory_dependency VALUES(?,?,?,?)',edge);
-      if (tx.run("UPDATE dh_runs SET last_trusted_ms=? WHERE run_id=? AND scope_id=? AND def_key=? AND revision=? AND epoch=? AND phase='CREATED' AND owner_incarnation IS NULL AND stop_intent='none'",
-          [now,runId,row.scope_id,bound.key,row.revision,row.epoch]).changes!==1||
+      const runUpdate=live?tx.run("UPDATE dh_runs SET last_trusted_ms=? WHERE run_id=? AND scope_id=? AND def_key=? AND revision=? AND epoch=? AND control_revision=? AND owner_incarnation=? AND phase=? AND stop_intent='none'",
+          [now,runId,row.scope_id,bound.key,row.revision,row.epoch,row.control_revision,row.owner_incarnation,row.phase]):
+        tx.run("UPDATE dh_runs SET last_trusted_ms=? WHERE run_id=? AND scope_id=? AND def_key=? AND revision=? AND epoch=? AND phase='CREATED' AND owner_incarnation IS NULL AND stop_intent='none'",
+          [now,runId,row.scope_id,bound.key,row.revision,row.epoch]);
+      if (runUpdate.changes!==1||
           tx.run('UPDATE dh_meta SET logical_payload_bytes=?,subject_count=subject_count+1 WHERE singleton=1 AND policy_revision=? AND policy_digest=?',
           [bytes,meta.policy_revision,meta.policy_digest]).changes!==1) throw Error('DH_DURABLE_MEMORY_CAS');
       requireDurableCapacity(this.#db,this.#identity.path,limits,0);
       return accepted({value:ref,validUntil:entry.validUntil??entry.retentionUntil});
-    });
+    },false,live,liveCurrent);
   }
 
   /** 直接本地记录修正使用 CAS；完整反向闭包与源修改同事务，超限时保守隔离。 */
@@ -2195,16 +2200,20 @@ export class DurableClientStore {
   readonly #liveMemoryViews=new WeakSet<()=>RunView|undefined>();
   readonly #rootAdmissionClocks=new WeakMap<object,{runId:string;epoch:number;revision:number;started:number}>();
 
-  /** 当前根 continuation 的真实本地只读 Memory；所有读均由原生票据预付。 */
+  /** 当前根 continuation 的本地 Memory；读和采集均由原生票据预付。 */
   #runtimeMemory<I,M extends object,S,O,C extends string>(bound:BoundDefinition<I,M,S,O,C>,root:NativeWorkflowContext,live:()=>RunView|undefined):WorkflowMemoryAccess<M> {
     this.#liveMemoryViews.add(live);
     const id=root.runId;
-    const gate=<T>(action:()=>DurableReply<T>):DurableReply<T>=>{
+    const gate=<T>(action:(current:()=>boolean)=>DurableReply<T>,mutation=false):DurableReply<T>=>{
       if(!live()) return rejected('CONTROL_STOPPED');
       // 本地查询和依赖遍历使用固定的受信存储上界，不使用调用者声明的工作量。
       const p=bound.limits;
       const work=1+4*(p.maxExaminedItems+p.maxDependencyVertices+p.maxDependencyEdges)+Math.ceil(p.maxLocalMemoryBytes/256);
-      return guardLiveMemory(root,work,action)??rejected('BUDGET_EXHAUSTED');
+      let completed:DurableReply<T>|undefined;
+      const result=guardLiveMemory(root,work,current=>{completed=action(current);return completed;});
+      // 已提交的采集若失去回读当前性，不可报告可重试的拒绝。
+      if(result===undefined&&mutation&&completed?.kind==='accepted') return {kind:'unknown',code:'PROVIDER_UNKNOWN'};
+      return result??rejected('BUDGET_EXHAUSTED');
     };
     const read=<K extends keyof M & string>(key:K,ref:MemoryRef):DurableReply<MemoryRecord<M[K]>>=>gate(()=>
       this.#localMemory<I,M,S,O,C,K,MemoryRecord<M[K]>>(bound,id,key,'memory-read',a=>{
@@ -2227,7 +2236,8 @@ export class DurableClientStore {
         return currentLocalMemory(view.value,a.now)?accepted({value:view.value,validUntil:memoryExpiry(view.value)}):rejected('SCOPE_DENIED');
       },false,live)),
       queryMetadata:(key,request)=>gate(()=>this.queryLocalMemoryMetadata(bound,id,key,request,live)),
-      capture:()=>rejected('CONTROL_STOPPED'),correct:()=>rejected('CONTROL_STOPPED'),
+      capture:(key,scope,candidate)=>scope.kind==='workflow'&&scope.id===id?gate(current=>this.captureLocalMemory(bound,id,key,candidate,live,current),true):rejected('SCOPE_DENIED'),
+      correct:()=>rejected('CONTROL_STOPPED'),
       revoke:()=>rejected('CONTROL_STOPPED'),remove:()=>rejected('CONTROL_STOPPED'),handoff:()=>rejected('CONTROL_STOPPED'),
     };
   }

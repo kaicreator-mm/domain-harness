@@ -723,8 +723,8 @@ export function executeDeclaredRegion(root:NativeWorkflowContext,occurrenceId:st
   if(!scopeLifetimes.get(root)?.admissible()) return Promise.resolve(managedFailure('WORKFLOW_SCOPE_CLOSED'));
   return declaredRegionRunners.get(root)?.(root,occurrenceId)??Promise.resolve(managedFailure('WORKFLOW_DURABLE_ADMISSION'));
 }
-/** 同步本地 Memory 读也通过实际受控作用域扣账和前后置当前性检查。 */
-export function guardLiveMemory<T>(root:NativeWorkflowContext,work:number,action:()=>T):T|undefined {
+/** 同步本地 Memory 通过实际受控作用域扣账；写入事务内也可检查同一原生当前性。 */
+export function guardLiveMemory<T>(root:NativeWorkflowContext,work:number,action:(current:()=>boolean)=>T):T|undefined {
   const life=scopeLifetimes.get(root);
   if(!life?.admissible()||!life.managed||!life.scope) return undefined;
   const reserved=life.managed.reserveCall(life.scope,1,work);
@@ -732,8 +732,11 @@ export function guardLiveMemory<T>(root:NativeWorkflowContext,work:number,action
   const finish=life.begin();
   try{
     if(!life.admissible()) return undefined;
-    const result=action();
-    return life.admissible()&&life.managed.checkFrames(life.scope,reserved.frame)?result:undefined;
+    const {managed,scope}=life;
+    const frame=reserved.frame;
+    const current=()=>life.admissible()&&managed.checkFrames(scope,frame);
+    const result=action(current);
+    return current()?result:undefined;
   }finally{finish();}
 }
 
