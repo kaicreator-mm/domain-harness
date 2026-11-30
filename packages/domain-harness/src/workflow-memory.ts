@@ -248,7 +248,7 @@ export function sharedMemoryLocator(namespace:string,ref:MemoryRef,p:DurableStor
   return encoded.kind==='accepted'?accepted(createHash('sha256').update('dh-memory-locator-v1\0').update(encoded.value).digest('hex')):encoded;
 }
 
-/** 仅接受单层同域共享派生的一个确切来源；推断候选仍不得晋升。 */
+/** 仅接受同域共享派生的一个直接确切来源；推断候选仍不得晋升。 */
 export function derivedMemorySource<T>(candidate:MemoryCandidate<T>,p:DurableStoreLimits):DurableReply<MemoryRef|undefined> {
   const c=record(candidate,['value','origin','sources','provenance'],['validUntil']);
   if (!c) return rejected('CODEC_INVALID');

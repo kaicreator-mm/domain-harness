@@ -294,7 +294,8 @@ test('T02c: direct source revision invalidates bounded derived shared record and
       const y=take(store.captureSharedMemory(repair,'plan',scope,derivedDate));
       assert.equal(take(store.readSharedMemory(catalog,'plan',x)),24n);
       assert.deepEqual(take(store.readSharedMemory(repair,'plan',y)),d2);
-      assert.equal(store.captureSharedMemory(catalog,'plan',scope,{...derived,sources:[x]}).kind,'rejected');
+      const z=take(store.captureSharedMemory(catalog,'plan',scope,{...derived,value:48n,sources:[x]}));
+      assert.equal(take(store.readSharedMemory(catalog,'plan',z)),48n);
       const values=take(store.querySharedMemory(catalog,'plan',{scope,limit:4,maxExamined:4}));
       const derivedRecord=values.records.find(v=>v.ref.id===x.id);
       assert.equal(derivedRecord?.status,'derived');assert.deepEqual(derivedRecord?.sources,[a]);
@@ -324,13 +325,15 @@ test('T02c: direct source revision invalidates bounded derived shared record and
       assert.equal(take(peer.readSharedMemory(catalog,'plan',next)),13n);
       assert.equal(peer.querySharedMemory(catalog,'plan',{...q,cursor}).kind,'rejected');
       assert.equal(peer.readSharedMemory(catalog,'plan',x).kind,'rejected');
+      assert.equal(peer.readSharedMemory(catalog,'plan',z).kind,'rejected');
+      assert.equal(take(peer.metadataSharedMemory(catalog,'plan',{...z,revision:z.revision+1})).status,'invalidated');
       const tomb={...x,revision:x.revision+1};
       assert.equal(take(peer.metadataSharedMemory(catalog,'plan',tomb)).status,'invalidated');
       assert.equal(peer.readSharedMemory(catalog,'plan',tomb).kind,'rejected');
       const invalidated=raw.prepare('SELECT status,value FROM dh_memory WHERE memory_id=?').get(x.id);
       assert.equal(invalidated?.status,'invalidated');assert.equal(invalidated?.value,null);
       assert.equal(take(peer.querySharedMemory(catalog,'plan',{scope,limit:4,maxExamined:4})).records.length,1);
-      assert.equal(take(peer.querySharedMemoryMetadata(catalog,'plan',{scope,limit:4,maxExamined:4})).records.length,2);
+      assert.equal(take(peer.querySharedMemoryMetadata(catalog,'plan',{scope,limit:4,maxExamined:4})).records.length,3);
       assert.deepEqual(take(peer.readSharedMemory(repair,'plan',y)),d2);
       // 跨连接等长修正不改变计量，游标仍必须失效。
       const sameSizeCursor=take(peer.querySharedMemory(catalog,'plan',q)).nextCursor!;
@@ -352,6 +355,36 @@ test('T02c: direct source revision invalidates bounded derived shared record and
       take(store.close());store=take(DurableClientStore.open(options,'open-known'));
       assert.equal(store.readSharedMemory(catalog,'plan',x).kind,'rejected');
       assert.equal(take(store.readSharedMemory(catalog,'plan',next2)),14n);
+      // 降低闭包上限后仍允许撤销来源，旧纪元派生值全部隔离。
+      const fresh=take(store.captureSharedMemory(catalog,'plan',other,candidate('catalog',other,30n)));
+      const child=take(store.captureSharedMemory(catalog,'plan',other,{...candidate('catalog',other,60n),origin:'derived',sources:[fresh]}));
+      const grandchild=take(store.captureSharedMemory(catalog,'plan',other,{...candidate('catalog',other,120n),origin:'derived',sources:[child]}));
+      const independent=take(store.captureSharedMemory(repair,'plan',other,candidate('repair',other,d)));
+      const independentDerived=take(store.captureSharedMemory(repair,'plan',other,{...candidate('repair',other,d2),origin:'derived',sources:[independent]}));
+      take(peer.close());peer=undefined;
+      take(store.configureLimits(0,{maxDependencyEdges:1}));
+      known=store.identity;
+      const prior=raw.prepare('SELECT memory_validity_generation FROM dh_meta').get();
+      take(store.revokeSharedMemory(catalog,'plan',fresh));
+      const changed=raw.prepare('SELECT memory_validity_generation FROM dh_meta').get();
+      assert.ok(Number(changed?.memory_validity_generation)-Number(prior?.memory_validity_generation)>1);
+      assert.equal(store.readSharedMemory(catalog,'plan',child).kind,'rejected');
+      assert.equal(store.readSharedMemory(catalog,'plan',grandchild).kind,'rejected');
+      assert.equal(store.readSharedMemory(repair,'plan',independentDerived).kind,'rejected');
+      assert.deepEqual(take(store.readSharedMemory(repair,'plan',independent)),d);
+      const quarantined=take(store.metadataSharedMemory(repair,'plan',independentDerived));
+      assert.equal(quarantined.status,'invalidated');assert.deepEqual(quarantined.provenance,[]);
+      assert.equal(raw.prepare('SELECT status FROM dh_memory WHERE memory_id=?').get(independentDerived.id)?.status,'derived');
+      assert.equal(store.removeSharedMemory(repair,'plan',independentDerived).kind,'rejected');
+      assert.deepEqual(take(store.querySharedMemory(repair,'plan',{scope:other,limit:4,maxExamined:4})).records.map(v=>v.value),[d]);
+      assert.equal(store.captureSharedMemory(repair,'plan',other,{...candidate('repair',other,d2),origin:'derived',sources:[independent]}).kind,'rejected');
+      take(store.configureLimits(1,{maxDependencyEdges:4000}));known=store.identity;
+      const rebuilt=take(store.captureSharedMemory(repair,'plan',other,{...candidate('repair',other,d2),origin:'derived',sources:[independent]}));
+      assert.deepEqual(take(store.readSharedMemory(repair,'plan',rebuilt)),d2);
+      assert.equal(store.captureSharedMemory(repair,'plan',other,{...candidate('repair',other,d),origin:'derived',sources:[independentDerived]}).kind,'rejected');
+      take(store.close());store=take(DurableClientStore.open(options,'open-known'));
+      assert.equal(store.readSharedMemory(repair,'plan',independentDerived).kind,'rejected');
+      assert.deepEqual(take(store.readSharedMemory(repair,'plan',rebuilt)),d2);
       now=2000;
       assert.equal(store.readSharedMemory(catalog,'plan',next2).kind,'rejected');
     } finally {raw.close();}
