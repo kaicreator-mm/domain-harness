@@ -15,6 +15,8 @@ const values = [
   'createWorkflowSlot', 'bindWorkflowFunction', 'bindWorkflowRegion', 'runWorkflowRegion', 'ModelElement',
   // R44/R57 frozen v0.11.6 T01 delivered public foundation only.
   'ClientWorkflowStoreElement', 'DurableWorkflowElement', 'WorkflowMemoryElement', 'DurableRebindManifest', 'defaultDurableStoreLimits',
+  // T03 冻结合同的公开外部操作及引用核验入口。
+  'executeDurableOperation', 'validateArtifactReference',
 ].sort();
 const types = [
   'CorePackageMetadata', 'DomainAppContext', 'LifecycleInitContext', 'PackageInitElement',
@@ -39,12 +41,13 @@ const types = [
   'DurableDeclarationRegistry', 'StoreOptions', 'TrustedHostPolicy', 'KnownStoreIdentity',
   'OwnerIncarnation', 'TrustedTime', 'AccessRequest', 'MemoryScope', 'MemoryScopeKind',
   'MemoryRef', 'SourceReference', 'ConfirmationView', 'MemoryMetadata', 'MemoryRecord', 'MemoryCandidate', 'MemoryField', 'MemoryFields', 'MemoryQuery', 'MemoryPage', 'MemoryDomain',
+  'DurableResultView', 'OperationRef', 'OperationObservation', 'OperationReadback', 'OperationAdapter', 'ArtifactReference',
 ];
 
 /** 安装后检查实际字节、公开根运行行为并准备类型探针；调用者仍须完成原有 TYPECHECK。 */
 export function verifyS05InstalledStandard({ packageDir, installed, consumer, actorConsumer, consumerNode, packedPaths, run }) {
-  assert.equal(values.length,37); assert.equal(types.length,123);
-  assert.equal(new Set(values).size,37); assert.equal(new Set(types).size,123);
+  assert.equal(values.length,39); assert.equal(types.length,129);
+  assert.equal(new Set(values).size,39); assert.equal(new Set(types).size,129);
   assert.ok(packedPaths.includes('README.md'));
   assert.ok(packedPaths.includes('dist/standard-cli.js'));
   assert.ok(packedPaths.includes('dist/standard-cli.d.ts'));
