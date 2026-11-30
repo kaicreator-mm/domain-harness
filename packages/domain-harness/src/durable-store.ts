@@ -12,6 +12,7 @@ import { inspectRebindManifest, bindDurableDefinition, canonicalDurableJson, reg
 import type { BoundDefinition } from './durable-codec.js';
 import { currentOwner, currentTrustedTime, prepareRunIdentity, prepareNativeRoot, initializeRun, runView } from './durable-run.js';
 import type { RunRow, RunIdentity } from './durable-run.js';
+import { decodeInitialCheckpoint } from './durable-checkpoint.js';
 import { requireDurableCapacity, DurableCapacityError, logicalBytes } from './durable-storage-budget.js';
 import { localMemoryRef, localMemoryLocator, decodeLocalMemoryPayload, inspectLocalMemoryEntry, currentLocalMemory, memoryExpiry, snapshotLocalMemoryQuery, snapshotSharedMemoryQuery, sharedMemoryRef, sharedMemoryLocator, prepareDirectMemoryEntry, inspectDirectMemoryEntry, derivedMemorySources, mergeMemoryProvenance, revalidateMemoryValue, memoryFactDigest, memoryRetiredDigests, retireMemoryFact } from './workflow-memory.js';
 import type { LocalMemoryIdentity, LocalMemoryPayload, LocalMemoryEntry } from './workflow-memory.js';
@@ -2010,17 +2011,35 @@ export class DurableClientStore {
         if (!natural(local.checkpoint_bytes)||!natural(local.memory_bytes)||local.checkpoint_bytes>effective.maxCheckpointBytes||
             local.memory_bytes>effective.maxLocalMemoryBytes||Buffer.byteLength(encoded.value)>effective.maxRecordBytes||
             !identifier(runId,effective.maxKeyBytes)) return rejected<RunView>('BOUND_EXCEEDED');
+        const checkpoint=tx.get<{continuation:string;checkpoint:Uint8Array}>('SELECT continuation,checkpoint FROM '+durableDefinitionTable(bound.key)+' WHERE run_id=? AND scope_id=? AND def_key=? AND revision=? AND length(CAST(continuation AS BLOB))<=? AND length(checkpoint)<=?',
+          [runId,scope,bound.key,row.revision,effective.maxKeyBytes,effective.maxCheckpointBytes]);
+        if (!checkpoint||row.root_id!==runId||row.parent_id!==null) return rejected<RunView>('STORE_CORRUPT');
+        const validated=decodeInitialCheckpoint(bound,runId,row.input_digest,checkpoint.continuation,checkpoint.checkpoint,effective);
+        if (validated.kind!=='accepted') return validated;
+        // Codec/Host 回调之后仍核验当前所有权、授权与定义身份；初始边界不允许附加子节点。
+        const occurrence=tx.get<{n:number}>('SELECT 1 AS n FROM dh_occurrences WHERE root_id=? LIMIT 1',[runId]);
+        if (occurrence) return rejected<RunView>('STORE_CORRUPT');
+        const finalOwner=currentOwner(this.#options.policy,effective.maxKeyBytes);
+        if (finalOwner.kind!=='accepted'||JSON.stringify(finalOwner.value)!==JSON.stringify(owner.value)) return {kind:'unknown' as const,code:'OWNER_UNPROVEN' as const};
+        if (!allowed(this.#options,'advance',runId)||!bound.current()) return rejected<RunView>('SCOPE_DENIED');
+        const finalTime=currentTrustedTime(this.#options.policy,effective.maxKeyBytes);
+        if (finalTime.kind!=='accepted') return finalTime;
+        if (finalTime.value.sourceId!==time.value.sourceId||finalTime.value.wallMs<time.value.wallMs) return {kind:'unknown' as const,code:'CLOCK_UNPROVEN' as const};
+        const finalClock=validateRunClock(row,finalTime.value,effective);
+        if (finalClock.kind!=='accepted') return finalClock;
+        if (!allowed(this.#options,'advance',runId)||!bound.current()) return rejected<RunView>('SCOPE_DENIED');
+        timeGate(started,timeLimit);
         const revision=row.revision+1,epoch=row.epoch+1;
         if (!natural(revision)||!natural(epoch)) return rejected<RunView>('BOUND_EXCEEDED');
         const bytes=meta.logical_payload_bytes+Buffer.byteLength(encoded.value)-Buffer.byteLength(row.owner_incarnation??'')+
           Buffer.byteLength(phase)-Buffer.byteLength(row.phase)+
           Buffer.byteLength(String(revision))*2-Buffer.byteLength(String(row.revision))*2+
           Buffer.byteLength(String(epoch))-Buffer.byteLength(String(row.epoch))+
-          Buffer.byteLength(String(time.value.wallMs))-Buffer.byteLength(String(row.last_trusted_ms));
+          Buffer.byteLength(String(finalTime.value.wallMs))-Buffer.byteLength(String(row.last_trusted_ms));
         if (!natural(bytes)||bytes>p.maxPayloadBytes||!fileFamilyBytes(this.#identity.path,p)) return rejected<RunView>('BOUND_EXCEEDED');
         requireDurableCapacity(this.#db,this.#identity.path,p,Math.max(0,bytes-meta.logical_payload_bytes));
         const changed=tx.run("UPDATE dh_runs SET owner_incarnation=?,phase=?,revision=?,epoch=?,last_trusted_ms=? WHERE run_id=? AND scope_id=? AND def_key=? AND revision=? AND epoch=? AND control_revision=? AND owner_incarnation IS ? AND stop_intent='none'",
-          [encoded.value,phase,revision,epoch,time.value.wallMs,runId,scope,bound.key,row.revision,row.epoch,row.control_revision,row.owner_incarnation]).changes;
+          [encoded.value,phase,revision,epoch,finalTime.value.wallMs,runId,scope,bound.key,row.revision,row.epoch,row.control_revision,row.owner_incarnation]).changes;
         if (changed!==1) return rejected<RunView>('REVISION_CONFLICT');
         if (tx.run('UPDATE '+durableDefinitionTable(bound.key)+' SET revision=? WHERE run_id=? AND scope_id=? AND def_key=? AND revision=?',
             [revision,runId,scope,bound.key,row.revision]).changes!==1 ||

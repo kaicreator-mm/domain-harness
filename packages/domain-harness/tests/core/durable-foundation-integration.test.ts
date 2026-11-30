@@ -106,7 +106,7 @@ test('T01d: package-root catalog demand and maintenance scheduling create typed 
       for(const [i,row] of rows.entries()){
         const name=String(row.physical_name);assert.match(name,/^dh_wf_[0-9a-f]{64}$/);
         const checkpoint=raw.prepare('SELECT checkpoint FROM '+name).get();
-        assert.equal(Buffer.from(checkpoint?.checkpoint as Uint8Array).toString(),expected[i]);
+        assert.equal((JSON.parse(Buffer.from(checkpoint?.checkpoint as Uint8Array).toString()) as {stateJson:string}).stateJson,expected[i]);
       }
     } finally {raw.close();}
     take(store.close());

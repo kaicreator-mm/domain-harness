@@ -78,7 +78,7 @@ test('T01c: atomic root and typed local state, exact duplicate, policy and input
       assert.equal(budget.rootId,one.rootId);
       assert.equal(budget.remaining.calls,10);assert.equal(budget.remaining.steps,15);
       const local=raw.prepare('SELECT checkpoint FROM dh_wf_'+a.key+' WHERE run_id=?').get(one.id);
-      assert.equal(Buffer.from(local?.checkpoint as Uint8Array).toString(),'"24"');
+      assert.equal((JSON.parse(Buffer.from(local?.checkpoint as Uint8Array).toString()) as {stateJson:string}).stateJson,'"24"');
       assert.equal(raw.prepare('SELECT subject_count FROM dh_meta').get()?.subject_count,2);
       assert.equal(raw.prepare('SELECT count(*) n FROM dh_runs').get()?.n,2);
     } finally {raw.close();}
@@ -150,7 +150,7 @@ test('T01c: two actual OS processes race the same creation request; one atomic r
       assert.equal(raw.prepare('SELECT count(*) AS n FROM dh_runs').get()?.n,1);
       assert.equal(raw.prepare('SELECT subject_count FROM dh_meta').get()?.subject_count,1);
       const local=raw.prepare('SELECT checkpoint FROM dh_wf_'+a.key+' WHERE run_id=?').get(a.id);
-      assert.equal(Buffer.from(local?.checkpoint as Uint8Array).toString(),'"46"');
+      assert.equal((JSON.parse(Buffer.from(local?.checkpoint as Uint8Array).toString()) as {stateJson:string}).stateJson,'"46"');
     } finally {raw.close();}
   } finally {rmSync(dir,{recursive:true,force:true});}
 });
@@ -507,6 +507,50 @@ test('T01b: elapsed local and page operation gates reject before durable mutatio
       slow=false;
       assert.equal(take(store.list(10)).records[0]?.id,one.id);
       assert.equal(take(store.createRun(b,'slow',2n)).phase,'CREATED');
+    } finally {raw.close();}
+  } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('T03a initial boundary: typed current definition, exact root and continuation, corruption denies claim without mutation',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-checkpoint-'));
+  const path=join(dir,'client.sqlite'),manifest=DurableRebindManifest.declare(()=>{});
+  let now=1000,expireDuringDecode=false;
+  const catalog=definition('checkpoint-catalog',{...quantity,decode:v=>{if(expireDuringDecode)now=6000;return quantity.decode(v);}},manifest,v=>v*2n);
+  const maintenance=definition('checkpoint-repair',deadline,manifest,v=>new Date(v.getTime()+1000));
+  let known:KnownStoreIdentity|undefined;
+  const options:StoreOptions={path,namespace:'app',storeId:'checkpoint',declarations:manifest,policy:policy(()=>known,()=>now)};
+  let store:DurableClientStore|undefined;
+  try {
+    store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+    let a=take(store.bind(catalog)),b=take(store.bind(maintenance));
+    const first=take(store.createRun(a,'order',12n)),other=take(store.createRun(a,'other',13n));
+    const repair=take(store.createRun(b,'repair',new Date('2027-01-01T00:00:00Z')));
+    take(store.close());store=take(DurableClientStore.open(options,'open-known'));
+    a=take(store.bind(catalog));b=take(store.bind(maintenance));
+    const raw=new DatabaseSync(path);
+    try {
+      const table='dh_wf_'+a.key,read=(id:string)=>raw.prepare('SELECT checkpoint,continuation FROM '+table+' WHERE run_id=?').get(id)!;
+      const original=read(first.id),foreign=read(other.id);
+      const checkpoint=JSON.parse(Buffer.from(original.checkpoint as Uint8Array).toString()) as Record<string,unknown>;
+      assert.equal(checkpoint.rootId,first.id);assert.equal(checkpoint.definitionKey,a.key);
+      assert.equal(checkpoint.stateJson,'"24"');assert.deepEqual(checkpoint.occurrences,[]);assert.deepEqual(checkpoint.obligations,[]);
+      const write=(value:Uint8Array,next='finish')=>raw.prepare('UPDATE '+table+' SET checkpoint=?,continuation=? WHERE run_id=?').run(value,next,first.id);
+      const state=()=>({run:raw.prepare('SELECT * FROM dh_runs WHERE run_id=?').get(first.id),meta:raw.prepare('SELECT * FROM dh_meta').get()});
+      const mutate=(delta:Record<string,unknown>)=>Buffer.from(JSON.stringify({...checkpoint,...delta},Object.keys({...checkpoint,...delta}).sort()));
+      const corruptions=[foreign.checkpoint as Uint8Array,mutate({definitionKey:b.key}),mutate({continuation:'missing'}),
+        mutate({stateJson:'"not-bigint"'}),mutate({requestDigest:'0'.repeat(64)}),mutate({graphRevision:1}),mutate({obligations:['unproved']}),Buffer.from([0xff])];
+      for(const blob of corruptions){
+        write(blob);const before=state();assert.equal(store.claimRun(a,first.id,0).kind,'rejected');assert.deepEqual(state(),before);
+      }
+      write(original.checkpoint as Uint8Array,'missing');const before=state();
+      assert.equal(store.claimRun(a,first.id,0).kind,'rejected');assert.deepEqual(state(),before);
+      write(original.checkpoint as Uint8Array);
+      const beforeExpiry=state();expireDuringDecode=true;
+      assert.deepEqual(store.claimRun(a,first.id,0),{kind:'rejected',code:'DEADLINE_EXPIRED'});assert.deepEqual(state(),beforeExpiry);
+      expireDuringDecode=false;now=1000;
+      assert.equal(take(store.claimRun(a,first.id,0)).phase,'RUNNING');
+      assert.equal(take(store.claimRun(b,repair.id,0)).phase,'RUNNING');
+      assert.equal(take(store.inspect(other.id)).phase,'CREATED');
     } finally {raw.close();}
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
 });
