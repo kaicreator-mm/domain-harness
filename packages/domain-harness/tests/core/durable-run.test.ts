@@ -2290,7 +2290,7 @@ for(const priorEpoch of [false,true])test(priorEpoch?
         const result=await executeDurableOperation(ctx.root,'reserve',3n,adapter);assert.equal(result.status,'UNKNOWN');
         return {kind:'complete',outcome:{status:'FAILED',reason:{code:'UNAVAILABLE',message:'Authority unavailable'}}};}catch(e){error=e;throw e;}},
       recover:async(ctx,v)=>{try{recovered++;assert.equal(v,3n);
-        // 恢复 continuation 内不开放新的子调度；已接受子结果只能按原身份复用。
+        // 恢复 continuation 内不开放任何子/Actor/Region 调度；闭包中已接受的子结果保持原行与围栏，不重放。
         assert.notEqual((await ctx.child(slot,'line',12n)).status,'COMPLETE');
         const result=await executeDurableOperation(ctx.root,'reserve',v,adapter);assert.equal(result.status,'COMPLETE');if(result.status!=='COMPLETE')throw Error('READBACK');
         return {kind:'complete',outcome:{status:'COMPLETE',value:BigInt(result.value.remaining)}};}catch(e){error=e;throw e;}}
@@ -2325,6 +2325,7 @@ for(const priorEpoch of [false,true])test(priorEpoch?
       assert.deepEqual(authority.inspect(tenant,resource),{version:1,stock:17,effects:1});
       const result=take(store.readBoundResult(b,created.id));
       assert.equal(take(store.acknowledgeBoundResult(b,created.id,result.resultRevision!)).delivery,'acknowledged');
+      assert.equal(sql.prepare('SELECT fence_active FROM dh_operation WHERE run_id=?').get(created.id)!.fence_active,0);
     }finally{sql.close();}
   }finally{store?.close();authority.close();rmSync(dir,{recursive:true,force:true});}
 });
@@ -2494,6 +2495,11 @@ for(const mode of ['native-actor-reentry','native-region-reentry'] as const)test
       assert.equal(resumed.value.phase,'SUCCEEDED');assert.equal(rootSteps,1);assert.equal(executions,1);
       const history=entries(),occurrence=occurrences()[0]!;
       assert.equal(history.length,2);assert.deepEqual({...history[0]},{...entryBefore,state:'spent'});
+      if(!actorMode){
+        // kill 屏障位于 node.run 内：epoch 1 的 region-op 已 spent、被中断的 region-node 在接管后 spent，证明确实是 mid-node 中断后重入。
+        const epoch1=sql.prepare("SELECT admission_id,state FROM dh_reservation WHERE root_id=? AND epoch=1 AND (admission_id LIKE 'region-op:%' OR admission_id LIKE 'region-node:%') ORDER BY admission_id").all(id);
+        assert.ok(epoch1.some(r=>String(r.admission_id).startsWith('region-node:'))&&epoch1.every(r=>r.state==='spent'));
+      }
       assert.equal(history[1]!.epoch,2);assert.equal(history[1]!.state,'settled');assert.equal(history[1]!.occurrence_id,entryBefore.occurrence_id);
       assert.equal(occurrence.status,'accepted');assert.equal(occurrence.revision,1);assert.equal(occurrence.occurrence_id,entryBefore.occurrence_id);
       const payload=JSON.parse(Buffer.from(occurrence.payload as Uint8Array).toString()) as {result:{outputJson:string};regionProjection?:string};

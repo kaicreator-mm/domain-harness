@@ -2537,7 +2537,8 @@ export class DurableClientStore {
         const ledger=readRootAdmissionLedger(tx,row,native.value,limits,bound.definition.manifest,pending.value,policy.revision);
         if(ledger.kind!=='accepted') return ledger;
         const recovery=row.epoch>1?this.#eligibleOperationRecovery(tx,bound,row,checkpoint.value,local.checkpoint,ledger.value,row.epoch-1,limits,pending.value):undefined;
-        // 前任 epoch 中唯一在途且可重入的 occurrence；根自身不得有未封印的本地 Memory，重放 continuation 才不会重复采集。
+        // 前任 epoch 中唯一在途且可重入的 occurrence。根自身必须没有任何本地 Memory：memory_revision 单调递增，
+        // 无法区分"已封印"与"未封印"的采集，重放 continuation 会重复采集，所以这里要求为 0。
         const interrupted=row.epoch>1&&!recovery&&local.memory_revision===0?interruptedOccurrences(ledger.value,row.epoch-1):undefined;
         if(row.epoch===1){
           if(row.phase!=='RUNNING'||ledger.value.history.length) return rejected('CONTROL_STOPPED');
