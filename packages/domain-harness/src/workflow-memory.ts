@@ -199,6 +199,19 @@ export function snapshotLocalMemoryQuery(request:MemoryQuery,runId:string,p:Dura
     ...(typeof q.cursor==='string'?{cursor:q.cursor}:{})}));
 }
 
+/** 共享查询只接收已注册字段允许的直接共享作用域；授权仍由存储层验证。 */
+export function snapshotSharedMemoryQuery(request:MemoryQuery,p:DurableStoreLimits):DurableReply<MemoryQuery> {
+  const q=record(request,['scope','limit','maxExamined'],['cursor']);
+  if (!q) return rejected('INVALID_DEFINITION');
+  const scope=record(q.scope,['kind','id']);
+  if (!scope||!key(scope.id,p)||(scope.kind!=='app'&&scope.kind!=='user'&&scope.kind!=='session')) return rejected('SCOPE_DENIED');
+  if (!time(q.limit)||!time(q.maxExamined)||q.limit<1||q.maxExamined<q.limit||
+      q.limit>p.maxReturnItems||q.maxExamined>p.maxExaminedItems) return rejected('BOUND_EXCEEDED');
+  if (Object.hasOwn(q,'cursor')&&!key(q.cursor,p)) return rejected('SCOPE_DENIED');
+  return accepted(Object.freeze({scope:Object.freeze({kind:scope.kind,id:scope.id}),limit:q.limit,maxExamined:q.maxExamined,
+    ...(typeof q.cursor==='string'?{cursor:q.cursor}:{})}));
+}
+
 /** T02b 直接共享入口只接受应用可授权的 app/user/session；运行/步骤关联等待实际接线。 */
 export function sharedMemoryRef<M extends object,K extends keyof M & string>(namespace:string,domain:MemoryDomain<M>,
   fieldKey:K,scope:MemoryScope,id:string,revision:number,p:DurableStoreLimits):DurableReply<MemoryRef> {
