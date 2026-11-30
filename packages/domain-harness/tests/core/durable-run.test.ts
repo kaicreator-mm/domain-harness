@@ -1062,3 +1062,120 @@ test('T03a: declared slot and region progress data projections preserve typed va
     exercise('maintenance-slot',deadline,(v):v is Date=>v instanceof Date&&!Number.isNaN(v.getTime()),new Date('2027-01-01T00:00:00Z'),new Date('2027-01-08T00:00:00Z'));
   } finally {rmSync(dir,{recursive:true,force:true});}
 });
+
+
+test('T03c: actual root entry reservation atomically deducts native resource dimensions across two domains',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-root-reserve-'));
+  const path=join(dir,'client.sqlite'),manifest=DurableRebindManifest.declare(()=>{});
+  let known:KnownStoreIdentity|undefined,now=1000,allow=true;
+  const host:TrustedHostPolicy={...policy(()=>known,()=>now),authorize:r=>r.action==='advance'&&!allow?
+    {kind:'rejected',code:'SCOPE_DENIED'}:{kind:'accepted',value:undefined}};
+  const options:StoreOptions={path,namespace:'app',storeId:'reserve',declarations:manifest,policy:host};
+  const a=definition('catalog-reserve',quantity,manifest,v=>v),b=definition('repair-reserve',deadline,manifest,v=>v);
+  let store:DurableClientStore|undefined;
+  try {
+    store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+    const raw=new DatabaseSync(path);
+    try {
+      function exercise<T>(d:DurableWorkflowDefinition<T,Record<never,never>,T,T,'finish'>,input:T):void {
+        let bound=take(store!.bind(d));
+        const created=take(store!.createRun(bound,d.pin.definitionId+'-entry',input)),id=created.id,table='dh_wf_'+bound.key;
+        const claimed=take(store!.claimRun(bound,id,0));
+        const snapshot=()=>({run:raw.prepare('SELECT * FROM dh_runs WHERE run_id=?').get(id),
+          local:raw.prepare('SELECT * FROM '+table+' WHERE run_id=?').get(id),
+          reservation:raw.prepare('SELECT * FROM dh_reservation WHERE root_id=?').all(id),
+          meta:raw.prepare('SELECT * FROM dh_meta').get()});
+        const before=snapshot();
+        allow=false;assert.equal(store!.reserveRootEntry(bound,id,claimed).kind,'rejected');allow=true;
+        assert.equal(store!.reserveRootEntry(bound,id,{...claimed,epoch:0}).kind,'rejected');
+        assert.equal(store!.reserveRootEntry(bound,id,{...claimed,controlRevision:1}).kind,'rejected');
+        now=999;assert.deepEqual(store!.reserveRootEntry(bound,id,claimed),{kind:'unknown',code:'CLOCK_UNPROVEN'});now=1000;
+        now=6000;assert.deepEqual(store!.reserveRootEntry(bound,id,claimed),{kind:'rejected',code:'DEADLINE_EXPIRED'});now=1000;
+        assert.deepEqual(snapshot(),before);
+        raw.exec("CREATE TRIGGER reserve_fault BEFORE INSERT ON dh_reservation BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
+        assert.equal(store!.reserveRootEntry(bound,id,claimed).kind,'rejected');assert.deepEqual(snapshot(),before);
+        raw.exec('DROP TRIGGER reserve_fault');
+        const reserved=take(store!.reserveRootEntry(bound,id,claimed));
+        assert.equal(reserved.run.revision,claimed.revision+1);
+        const after=snapshot(),r=after.reservation[0]!;
+        const budget=(s:ReturnType<typeof snapshot>)=>JSON.parse(String(s.run?.budget_json)) as {remaining:Record<string,number>;native:{rootCharge:Record<string,number>}};
+        const old=budget(before),current=budget(after);
+        for(const k of ['calls','steps','work','events','activeScopes','modelCalls','modelRetries']){
+          assert.equal(current.remaining[k],old.remaining[k]!-(old.native.rootCharge[k]??0),k);
+        }
+        assert.equal(current.remaining.activeMs,0);
+        assert.equal(r.state,'open');assert.equal(r.active_reserved_ms,1000);
+        assert.equal(r.admission_id,reserved.admissionId);assert.equal(r.occurrence_id,id);assert.equal(r.epoch,claimed.epoch);
+        assert.equal(after.meta?.subject_count,Number(before.meta?.subject_count)+1);
+        assert.deepEqual(after.local?.checkpoint,before.local?.checkpoint);
+        assert.equal(after.run?.outcome_json,null);
+        const bytes=(v:unknown):number=>v===null||v===undefined?0:v instanceof Uint8Array?v.byteLength:Buffer.byteLength(String(v));
+        const measure=(r:Record<string,unknown>|undefined)=>Object.values(r??{}).reduce<number>((sum,v)=>sum+bytes(v),0);
+        assert.equal(Number(after.meta?.logical_payload_bytes)-Number(before.meta?.logical_payload_bytes),
+          measure(after.run)-measure(before.run)+measure(after.local)-measure(before.local)+measure(r));
+        assert.equal(store!.reserveRootEntry(bound,id,claimed).kind,'rejected');
+        assert.equal(store!.reserveRootEntry(bound,id,reserved.run).kind,'rejected');
+        assert.equal(store!.rootCheckpoint(bound,id,reserved.run,{next:'finish',state:input}).kind,'rejected');
+        assert.deepEqual(snapshot(),after);
+        take(store!.close());store=take(DurableClientStore.open(options,'open-known'));bound=take(store.bind(d));
+        assert.equal(store.reserveRootEntry(bound,id,reserved.run).kind,'rejected');assert.deepEqual(snapshot(),after);
+      }
+      exercise(a,12n);exercise(b,new Date('2027-01-01T00:00:00Z'));
+    } finally {raw.close();}
+  } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('T03c: actual dead root reservation is conservatively spent, never restored from initial budget',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-root-reserve-kill-'));
+  const path=join(dir,'client.sqlite'),manifest=DurableRebindManifest.declare(()=>{});
+  const catalog=definition('owner-catalog',quantity,manifest,v=>v);
+  let known:KnownStoreIdentity|undefined,former:OwnerIncarnation|undefined,stopped=false;
+  const host:TrustedHostPolicy={...policy(()=>known,()=>Date.now()),confirmFormerStopped:o=>stopped&&!!former&&JSON.stringify(o)===JSON.stringify(former)?
+    {kind:'accepted',value:undefined}:{kind:'rejected',code:'OWNER_UNPROVEN'}};
+  const options:StoreOptions={path,namespace:'app',storeId:'owner',declarations:manifest,policy:host,limits:{busyTimeoutMs:1000}};
+  let store:DurableClientStore|undefined,child:ReturnType<typeof fork>|undefined;
+  try {
+    store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+    let b=take(store.bind(catalog));
+    const created=take(store.createRun(b,'order',12n)),id=created.id;
+    const worker=fileURLToPath(new URL('../fixtures/durable-run-owner-worker.mjs',import.meta.url));
+    child=fork(worker,[path,id,JSON.stringify(known),randomUUID(),'reservation'],{execArgv:[],stdio:['ignore','ignore','inherit','ipc']});
+    const actual=child;
+    const exited=once(actual,'exit').then(([code,signal])=>{stopped=signal==='SIGKILL'||code===0;});
+    const ready=await Promise.race([once(actual,'message').then(([message])=>message as {owner:OwnerIncarnation;claimed:RunView}),
+      exited.then(()=>{throw Error('child exited before reservation');})]);
+    former=ready.owner;assert.equal(ready.claimed.revision,2);
+    const raw=new DatabaseSync(path);
+    try {
+      const row=()=>raw.prepare('SELECT * FROM dh_runs WHERE run_id=?').get(id)!;
+      const reservation=()=>raw.prepare('SELECT * FROM dh_reservation WHERE root_id=?').get(id)!;
+      const before=row(),open=reservation();
+      assert.equal(open.state,'open');
+      assert.deepEqual(store.claimRun(b,id,2),{kind:'unknown',code:'OWNER_UNPROVEN'});
+      assert.deepEqual(row(),before);assert.deepEqual(reservation(),open);
+      assert.equal(actual.kill('SIGKILL'),true);await exited;
+      take(store.close());store=take(DurableClientStore.open(options,'open-known'));b=take(store.bind(catalog));
+      raw.exec("CREATE TRIGGER recovery_fault BEFORE UPDATE ON dh_reservation BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
+      assert.equal(store.claimRun(b,id,2).kind,'rejected');assert.deepEqual(row(),before);assert.deepEqual(reservation(),open);
+      raw.exec('DROP TRIGGER recovery_fault');
+      const recovered=take(store.claimRun(b,id,2));
+      assert.equal(recovered.epoch,2);assert.equal(recovered.phase,'RECOVERING');
+      const after=row(),spent=reservation();
+      assert.equal(spent.state,'spent');assert.equal(spent.active_reserved_ms,1000);
+      const prev=(JSON.parse(String(before.budget_json)) as {remaining:Record<string,number>}).remaining;
+      const next=(JSON.parse(String(after.budget_json)) as {remaining:Record<string,number>}).remaining;
+      assert.equal(next.activeMs,0);assert.equal(after.outcome_json,null);
+      assert.deepEqual(next,{...prev,activeScopes:prev.activeScopes!+1});
+      assert.deepEqual(store.reserveRootEntry(b,id,recovered),{kind:'rejected',code:'BUDGET_EXHAUSTED'});
+      assert.equal(store.reserveRootEntry(b,id,ready.claimed).kind,'rejected');
+      assert.deepEqual(row(),after);assert.deepEqual(reservation(),spent);
+      // Raw restored balance cannot be accepted against the exact reservation history.
+      raw.prepare('UPDATE dh_runs SET budget_json=? WHERE run_id=?').run(JSON.stringify({...JSON.parse(String(after.budget_json)) as object,remaining:{...next,activeMs:1000}}),id);
+      assert.equal(store.reserveRootEntry(b,id,recovered).kind,'rejected');
+      raw.prepare('UPDATE dh_runs SET budget_json=? WHERE run_id=?').run(after.budget_json,id);
+    } finally {raw.close();}
+  } finally {
+    if(child&&child.exitCode===null&&child.signalCode===null){const ended=once(child,'exit');child.kill('SIGKILL');await ended;}
+    store?.close();rmSync(dir,{recursive:true,force:true});
+  }
+});
