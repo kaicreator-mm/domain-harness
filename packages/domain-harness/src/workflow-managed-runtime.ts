@@ -646,6 +646,17 @@ export class ManagedRuntime {
     return result;
   }
 
+  /** 真正静默后的安全挂起不调用业务完成验证，也不发布业务 outcome。 */
+  public suspendRoot(scope:ManagedScope,prepare:(current:()=>boolean)=>boolean,frame:Frame):boolean {
+    if(scope!==this.#durableScope||!this.available()||!this.check(frame)||!scope.ticket.event(scope.owner)) return false;
+    const candidate=this.record(scope,'candidate','WORKFLOW_CHECKPOINT',true,this.control.evidence===undefined?'not-required':'pending');
+    if(!this.deliver(scope,candidate)||this.#criticalFailed||!this.check(frame)||!scope.ticket.event(scope.owner)) return false;
+    if(!prepare(()=>this.available()&&this.check(frame))) return false;
+    if(!scope.ticket.close(scope.owner)) return false;
+    this.#final.push(this.record(scope,'closed','WORKFLOW_CHECKPOINT',true,scope.delivery,undefined,candidate.seq));
+    return true;
+  }
+
   public validCompletion<T>(policy: WorkflowCompletionPolicy<T> | undefined): policy is WorkflowCompletionPolicy<T> {
     return validManagedCompletion(policy,this.control.knowledge.maxItems);
   }

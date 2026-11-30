@@ -580,3 +580,119 @@ test('T03b: real initial continuation reads live typed local Memory and atomical
     await exercise('live-mutated',inspection,new Date('2027-01-01T00:00:00Z'),new Date('2027-01-08T00:00:00Z'),'stale-output');
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('T03b: real named continuation suspends atomically and resumes only a sealed checkpoint with remaining budgets',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-safe-continuation-')),manifest=DurableRebindManifest.declare(()=>{});
+  async function exercise<T>(id:string,codec:DurableValueCodec<T>,input:T,next:T,output:T,mode:'same'|'takeover'|'fault'|'tamper'|'deadline'|'unchanged'|'exhausted'|'unjoined'):Promise<void>{
+    const path=join(dir,id+'.sqlite');
+    let known:KnownStoreIdentity|undefined,owner='one',formerStopped=false,now=1000,first=0,second=0,validations=0,error:unknown;
+    const base=definition(id,codec,manifest,()=>{});
+    const limits=mode==='exhausted'?{...base.limits,maxCalls:2}:base.limits;
+    let ref:import('../../src/durable-contract.js').MemoryRef;
+    const d:DurableWorkflowDefinition<T,{plan:T},T,T,'first'|'next'>={...base,limits,
+      completion:{...base.completion,validate:value=>{validations++;assert.deepEqual(value,output);return {status:'COMPLETE',value:undefined};}},
+      initialize:value=>({next:'first',state:value}),
+      continuations:{
+        first:async(ctx,state)=>{
+          first++;
+          try{
+            assert.deepEqual(state,input);assert.equal(ctx.run.epoch,1);
+            if(mode==='unjoined'){
+              void ctx.root.work(1,async()=>{await new Promise(resolve=>setTimeout(resolve,10));return {status:'COMPLETE',value:undefined};});
+            }
+            return {kind:'checkpoint',next:mode==='unchanged'?'first':'next',state:mode==='unchanged'?input:next};
+          }catch(e){error=e;throw e;}
+        },
+        next:async(ctx,state)=>{
+          second++;
+          try{
+            assert.deepEqual(state,next);assert.equal(ctx.run.epoch,2);assert.equal(ctx.root.runId,ctx.run.id);
+            assert.deepEqual(take(ctx.memory.read('plan',ref)).value,output);
+            return {kind:'complete',outcome:{status:'COMPLETE',value:output}};
+          }catch(e){error=e;throw e;}
+        },
+      }};
+    const def={...d,pin:{...d.pin,codecManifestDigest:take(definitionManifestDigest(d,defaultDurableStoreLimits()))}};
+    const policy:TrustedHostPolicy={
+      authorize:()=>({kind:'accepted',value:undefined}),currentOwner:()=>({id:'runtime',hostId:'local',processId:process.pid,incarnationNonce:owner}),
+      trustedNow:()=>({kind:'accepted',value:{wallMs:now,sourceId:'clock'}}),
+      confirmContinuity:i=>JSON.stringify(i)===JSON.stringify(known)?{kind:'accepted',value:undefined}:{kind:'rejected',code:'RESTORE_UNPROVEN'},
+      confirmExclusiveMaintenance:()=>({kind:'accepted',value:undefined}),confirmFormerStopped:()=>formerStopped?{kind:'accepted',value:undefined}:{kind:'rejected',code:'OWNER_UNPROVEN'},
+      verifyCurrentness:async()=>({kind:'rejected',code:'RESTORE_UNPROVEN'}),
+    };
+    const options:StoreOptions={path,namespace:'app',storeId:id,declarations:manifest,policy};
+    let store:DurableClientStore|undefined;
+    try{
+      store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+      let b=take(store.bind(def));const created=take(store.createRun(b,'request',input)),idRun=created.id;
+      ref=take(store.captureLocalMemory(b,idRun,'plan',candidate(id,idRun,output)));
+      const claimed=take(store.claimRun(b,idRun,0)),raw=new DatabaseSync(path);
+      try{
+        const snap=()=>({run:raw.prepare('SELECT * FROM dh_runs WHERE run_id=?').get(idRun),
+          local:raw.prepare('SELECT * FROM dh_wf_'+b.key+' WHERE run_id=?').get(idRun),
+          occ:raw.prepare('SELECT * FROM dh_occurrences WHERE root_id=?').get(idRun),
+          res:raw.prepare('SELECT * FROM dh_reservation WHERE root_id=? ORDER BY admission_id').all(idRun),
+          meta:raw.prepare('SELECT * FROM dh_meta').get()});
+        const balance=(v:ReturnType<typeof snap>)=>(JSON.parse(String(v.run?.budget_json)) as {remaining:Record<string,number>}).remaining;
+        const initial=snap();
+        if(mode==='fault')raw.exec("CREATE TRIGGER checkpoint_fault BEFORE UPDATE OF checkpoint ON dh_wf_"+b.key+" BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
+        const step=await store.executeInitialContinuation(b,idRun,claimed);
+        if(error)throw error;
+        const saved=snap();
+        assert.equal(first,1);assert.equal(second,0);assert.equal(validations,0);
+        assert.equal(saved.run?.outcome_json,null);assert.equal(saved.run?.result_revision,null);assert.equal(saved.occ?.status,'pending');
+        if(mode==='fault'||mode==='unchanged'||mode==='unjoined'){
+          assert.notEqual(step.kind,'accepted');assert.deepEqual(saved.local?.checkpoint,initial.local?.checkpoint);
+          assert.equal(store.claimRun(b,idRun,Number(saved.run?.revision)).kind,'rejected');
+          if(mode==='fault')raw.exec('DROP TRIGGER checkpoint_fault');
+          return;
+        }
+        const suspended=take(step);
+        assert.equal(suspended.phase,'RUNNING');assert.equal(suspended.epoch,1);
+        assert.equal(saved.local?.continuation,'next');assert.equal(saved.occ?.revision,1);
+        const root=saved.res.find(x=>x.admission_id==='root:1')!;
+        const seal=JSON.parse(String(root.charge_json)) as {checkpoint:{revision:number;occurrenceRevision:number;digest:string};consumedMs:number};
+        assert.equal(root.state,'settled');assert.equal(seal.checkpoint.revision,suspended.revision);assert.equal(seal.checkpoint.occurrenceRevision,1);
+        assert.equal(balance(saved).calls,balance(initial).calls!-2);
+        assert.equal(balance(saved).activeMs,balance(initial).activeMs!-seal.consumedMs);
+        assert.equal((await store.executeInitialContinuation(b,idRun,suspended)).kind,'rejected');assert.deepEqual(snap(),saved);
+        take(store.close());store=take(DurableClientStore.open(options,'open-known'));b=take(store.bind(def));
+        if(mode==='tamper'){
+          const blob=JSON.parse(Buffer.from(saved.local?.checkpoint as Uint8Array).toString('utf8')) as {stateJson:string};
+          blob.stateJson=JSON.stringify(codec.encode(input));
+          const tampered=Buffer.from(JSON.stringify(blob));
+          raw.prepare('UPDATE dh_wf_'+b.key+' SET checkpoint=? WHERE run_id=?').run(tampered,idRun);
+          assert.notEqual(store.claimRun(b,idRun,suspended.revision).kind,'accepted');assert.equal(second,0);return;
+        }
+        if(mode==='deadline'){now=6000;assert.equal(store.claimRun(b,idRun,suspended.revision).kind,'rejected');assert.deepEqual(snap(),saved);return;}
+        if(mode==='takeover'){
+          owner='two';
+          assert.deepEqual(store.claimRun(b,idRun,suspended.revision),{kind:'unknown',code:'OWNER_UNPROVEN'});
+          assert.deepEqual(snap(),saved);formerStopped=true;
+        }
+        const recovered=take(store.claimRun(b,idRun,suspended.revision));
+        assert.equal(recovered.phase,'RECOVERING');assert.equal(recovered.epoch,2);
+        const beforeResume=snap();assert.deepEqual(balance(beforeResume),balance(saved));
+        assert.equal(store.claimRun(b,idRun,recovered.revision).kind,'rejected');
+        const result=await store.executeInitialContinuation(b,idRun,recovered);
+        if(error)throw error;
+        const final=snap();
+        if(mode==='exhausted'){assert.notEqual(result.kind,'accepted');assert.equal(second,0);assert.deepEqual(snap(),beforeResume);return;}
+        assert.equal(take(result).phase,'SUCCEEDED');assert.equal(first,1);assert.equal(second,1);assert.equal(validations,1);
+        assert.equal(final.res.find(x=>x.admission_id==='root:2')?.state,'settled');
+        assert.equal(balance(final).calls,balance(saved).calls!-3);
+        assert.equal(final.run?.deadline_ms,initial.run?.deadline_ms);assert.equal(final.occ?.revision,2);
+        assert.deepEqual(take(store.readInitialResult(b,idRun)).outcome,{status:'COMPLETE',value:output});
+        const measure=(row:Record<string,unknown>|undefined)=>Object.values(row??{}).reduce<number>((n,v)=>n+(v===null||v===undefined?0:v instanceof Uint8Array?v.byteLength:Buffer.byteLength(String(v))),0);
+        const total=(v:ReturnType<typeof snap>)=>measure(v.run)+measure(v.local)+measure(v.occ)+v.res.reduce((n,r)=>n+measure(r),0);
+        assert.equal(Number(final.meta?.logical_payload_bytes)-Number(initial.meta?.logical_payload_bytes),total(final)-total(initial));
+      }finally{raw.close();}
+    }finally{store?.close();}
+  }
+  try{
+    await exercise('checkpoint-catalog',quantity,12n,24n,36n,'same');
+    await exercise('checkpoint-maintenance',inspection,new Date('2027-01-01T00:00:00Z'),new Date('2027-01-02T00:00:00Z'),new Date('2027-01-08T00:00:00Z'),'takeover');
+    for(const mode of ['fault','tamper','deadline','unchanged','exhausted','unjoined'] as const)
+      await exercise('checkpoint-'+mode,quantity,12n,24n,36n,mode);
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});

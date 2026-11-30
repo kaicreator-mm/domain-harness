@@ -709,6 +709,7 @@ export class NativeWorkflowContext {
   }
 }
 
+type CheckpointBoundary=Readonly<{requested:()=>boolean;prepare:(current:()=>boolean)=>boolean}>;
 type DeclaredActorRunner=(root:NativeWorkflowContext,occurrenceId:string)=>Promise<Result<unknown>>;
 const declaredActorRunners=new WeakMap<NativeWorkflowContext,DeclaredActorRunner>();
 const declaredRegionRunners=new WeakMap<NativeWorkflowContext,DeclaredActorRunner>();
@@ -736,11 +737,11 @@ export function guardLiveMemory<T>(root:NativeWorkflowContext,work:number,action
   }finally{finish();}
 }
 
-let issueAdmissionBoundSession:(limits:WorkflowLimits,runtime:ManagedRuntime,actor?:DeclaredActorRunner,region?:DeclaredActorRunner,allowComplete?:boolean)=>StandardWorkflowSession;
+let issueAdmissionBoundSession:(limits:WorkflowLimits,runtime:ManagedRuntime,actor?:DeclaredActorRunner,region?:DeclaredActorRunner,allowComplete?:boolean,checkpoint?:CheckpointBoundary)=>StandardWorkflowSession;
 
 /** 内部持久准入使用原有 Session 和实际作用域关闭；不增加 SDK 根入口。 */
-export function createAdmissionBoundSession(limits:WorkflowLimits,runtime:ManagedRuntime,actor?:DeclaredActorRunner,region?:DeclaredActorRunner,allowComplete=false):StandardWorkflowSession {
-  return issueAdmissionBoundSession(limits,runtime,actor,region,allowComplete);
+export function createAdmissionBoundSession(limits:WorkflowLimits,runtime:ManagedRuntime,actor?:DeclaredActorRunner,region?:DeclaredActorRunner,allowComplete=false,checkpoint?:CheckpointBoundary):StandardWorkflowSession {
+  return issueAdmissionBoundSession(limits,runtime,actor,region,allowComplete,checkpoint);
 }
 
 /** 每个业务根 Workflow 显式创建独立会话，内部不包含 KDP/Package Loader。
@@ -753,6 +754,7 @@ export class StandardWorkflowSession {
   private admissionOnly = false;
   private declaredActor:DeclaredActorRunner|undefined;
   private declaredRegion:DeclaredActorRunner|undefined;
+  private checkpoint:CheckpointBoundary|undefined;
 
   private readonly limits: WorkflowLimits;
   private readonly control: WorkflowControlOptions | undefined;
@@ -771,13 +773,14 @@ export class StandardWorkflowSession {
   }
 
   static {
-    issueAdmissionBoundSession=(limits,runtime,actor,region,allowComplete)=>{
+    issueAdmissionBoundSession=(limits,runtime,actor,region,allowComplete,checkpoint)=>{
       const session=new StandardWorkflowSession(limits,runtime.control);
       session.budget=new RootBudget(session.limits,session.control,runtime.ledger);
       session.managed=runtime;
       session.admissionOnly=!allowComplete;
       session.declaredActor=actor;
       session.declaredRegion=region;
+      session.checkpoint=checkpoint;
       return session;
     };
   }
@@ -833,15 +836,21 @@ export class StandardWorkflowSession {
       if(this.declaredRegion) declaredRegionRunners.set(root,this.declaredRegion);
       let result: Result<T>;
       let requirements: ReturnType<ManagedRuntime['requirements']>;
+      let frame:ReturnType<ManagedRuntime['frame']>;
       try {
         requirements = managed.requirements(policy);
-        const frame = managed.frame();
+        frame = managed.frame();
         result = requirements && frame && managed.open(scope) && managed.check(frame)
           ? await action(root) : managedFailure('WORKFLOW_ROOT_ADMISSION');
       } catch { result = failure('WORKFLOW_EXECUTION_FAILED'); }
       result = snapshotOutcome(result);
       const unjoined = await lifetime.close();
       result = afterJoin(result, unjoined);
+      if(this.checkpoint?.requested()&&result.status==='COMPLETE'){
+        if(frame&&!unjoined&&managed.suspendRoot(scope,this.checkpoint.prepare,frame))
+          return {status:'UNKNOWN',reason:{code:'WORKFLOW_CHECKPOINT',message:'No business result published'}};
+        return managedFailure('WORKFLOW_DURABLE_ADMISSION');
+      }
       // 持久准入接线尚未接纳结果发布；根回调的成功候选不能获得完成权限。
       if(this.admissionOnly&&result.status==='COMPLETE') result=managedFailure('WORKFLOW_DURABLE_ADMISSION');
       if (requirements === undefined) return managed.close(scope, result);
