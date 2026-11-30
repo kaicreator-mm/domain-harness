@@ -8,6 +8,7 @@ import type { StandardWorkflowOutcome } from './standard-workflow.js';
 import type { WorkflowSlot } from './workflow-slots.js';
 import type { WorkflowRegionDefinition } from './workflow-region-contract.js';
 import type { DurableRebindManifest } from './durable-codec.js';
+import type { WorkflowMemoryElement } from './durable-workflow.js';
 export type { DurableRebindManifest } from './durable-codec.js';
 
 /** 持久操作的脱敏错误码。
@@ -288,23 +289,67 @@ export type MemoryScopeKind='step'|'workflow'|'task'|'session'|'user'|'app';
  * @dhCapability workflow
  */
 export interface MemoryScope {readonly kind:MemoryScopeKind;readonly id:string}
+/** 记忆的精确领域、编码、作用域、位置及修订引用。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface MemoryRef {readonly id:string;readonly revision:number;readonly scope:MemoryScope;readonly fieldKey:string;readonly domainId:string;readonly domainPin:string;readonly codecId:string;readonly codecVersion:number;readonly location:Readonly<{kind:'local';runId:string;definitionId:string}|{kind:'shared'}>}
+/** 受信来源身份、修订及可选有效期。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface SourceReference {readonly sourceId:string;readonly revision:string;readonly scope:MemoryScope;readonly validUntil?:number}
+/** 领域确认及其来源，不代表永久授权。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface ConfirmationView {readonly status:'confirmed'|'observed'|'derived'|'inferred'|'invalidated'|'revoked';readonly source:SourceReference;readonly confirmedAt?:number}
+/** 经授权的记忆元数据，不包含业务值。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface MemoryMetadata {readonly ref:MemoryRef;readonly status:ConfirmationView['status'];readonly provenance:readonly SourceReference[];readonly confirmations:readonly ConfirmationView[];readonly retentionUntil:number;readonly validUntil?:number}
+/** 带精确引用、来源及状态的类型化业务记忆。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface MemoryRecord<T> {readonly ref:MemoryRef;readonly value:T;readonly status:'confirmed'|'observed'|'derived'|'inferred';
  readonly sources:readonly MemoryRef[];readonly provenance:readonly SourceReference[];readonly validUntil?:number}
+/** 尚待领域确认的类型化记忆候选。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface MemoryCandidate<T> {readonly value:T;readonly origin:'user'|'authority'|'derived'|'inferred';
  readonly sources:readonly MemoryRef[];readonly provenance:readonly SourceReference[];readonly validUntil?:number}
+/** 受信字段的编码、作用域、保留期与确认规则。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface MemoryField<T> {readonly codec:DurableValueCodec<T>;readonly scopes:readonly MemoryScopeKind[];
  readonly maxEntries:number;readonly retentionMs:number;readonly confirm:(candidate:MemoryCandidate<T>)=>DurableReply<Readonly<{value:T;confirmation:ConfirmationView}>>}
+/** 领域记忆字段与值类型映射。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export type MemoryFields<M extends object>={readonly [K in keyof M]:MemoryField<M[K]>};
+/** 有界记忆查询及连接游标。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface MemoryQuery {readonly scope:MemoryScope;readonly limit:number;readonly maxExamined:number;readonly cursor?:string}
+/** 有界查询记录、检查计数及完成状态。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface MemoryPage<T>{readonly records:readonly MemoryRecord<T>[];readonly examined:number;
  readonly complete:boolean;readonly nextCursor?:string}
+/** 在受信应用组合阶段注册的记忆领域。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface MemoryDomain<M extends object>{readonly id:string;readonly pin:string;readonly fields:MemoryFields<M>}
 
-export interface WorkflowMemoryElement<M extends object> {
+export interface WorkflowMemoryAccess<M extends object> {
 
  read<K extends keyof M & string>(key:K,ref:MemoryRef):DurableReply<MemoryRecord<M[K]>>;
  query<K extends keyof M & string>(key:K,request:MemoryQuery):DurableReply<MemoryPage<M[K]>>;

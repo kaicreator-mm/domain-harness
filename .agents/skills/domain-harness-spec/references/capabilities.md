@@ -114,7 +114,17 @@
 - `ClientWorkflowStoreElement#inspect` · instance method：`(runId: string) => DurableReply<RunView>`；调用：`(runId: string): DurableReply<RunView>`
 - `ClientWorkflowStoreElement#inspectLimits` · instance method：`() => DurableReply<EffectiveStorePolicy>`；调用：`(): DurableReply<EffectiveStorePolicy>`
 - `ClientWorkflowStoreElement#list` · instance method：`(limit: number, cursor?: string) => DurableReply<RunPage>`；调用：`(limit: number, cursor?: string): DurableReply<RunPage>`
+- `ClientWorkflowStoreElement#memory` · instance method：`<M extends object>(domain: MemoryDomain<M>) => DurableReply<WorkflowMemoryElement<M>>`；调用：`<M extends object>(domain: MemoryDomain<M>): DurableReply<WorkflowMemoryElement<M>>`
 - `ClientWorkflowStoreElement.open` · static method：`(options: StoreOptions, mode: "create-new" \| "open-known") => DurableReply<ClientWorkflowStoreElement>`；调用：`(options: StoreOptions, mode: "create-new" \| "open-known"): DurableReply<ClientWorkflowStoreElement>`
+
+### ConfirmationView
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：领域确认及其来源，不代表永久授权。
+- 类型声明：`interface ConfirmationView { readonly status: 'confirmed' \| 'observed' \| 'derived' \| 'inferred' \| 'invalidated' \| 'revoked'; readonly source: SourceReference; readonly confirmedAt?: number; }`
+- `ConfirmationView#confirmedAt` · contract property readonly optional：`number`
+- `ConfirmationView#source` · contract property readonly：`SourceReference`
+- `ConfirmationView#status` · contract property readonly：`"derived" \| "observed" \| "confirmed" \| "inferred" \| "invalidated" \| "revoked"`
 
 ### createWorkflowSlot
 
@@ -266,6 +276,102 @@
 - `KnownStoreIdentity#policyDigest` · contract property readonly：`string`
 - `KnownStoreIdentity#policyRevision` · contract property readonly：`number`
 - `KnownStoreIdentity#storeId` · contract property readonly：`string`
+
+### MemoryCandidate
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：尚待领域确认的类型化记忆候选。
+- 类型声明：`interface MemoryCandidate<T> { readonly value: T; readonly origin: 'user' \| 'authority' \| 'derived' \| 'inferred'; readonly sources: readonly MemoryRef[]; readonly provenance: readonly SourceReference[]; readonly validUntil?: number; }`
+- `MemoryCandidate#origin` · contract property readonly：`"user" \| "authority" \| "derived" \| "inferred"`
+- `MemoryCandidate#provenance` · contract property readonly：`readonly SourceReference[]`
+- `MemoryCandidate#sources` · contract property readonly：`readonly MemoryRef[]`
+- `MemoryCandidate#validUntil` · contract property readonly optional：`number`
+- `MemoryCandidate#value` · contract property readonly：`T`
+
+### MemoryDomain
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：在受信应用组合阶段注册的记忆领域。
+- 类型声明：`interface MemoryDomain<M extends object> { readonly id: string; readonly pin: string; readonly fields: MemoryFields<M>; }`
+- `MemoryDomain#fields` · contract property readonly：`MemoryFields<M>`
+- `MemoryDomain#id` · contract property readonly：`string`
+- `MemoryDomain#pin` · contract property readonly：`string`
+
+### MemoryField
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：受信字段的编码、作用域、保留期与确认规则。
+- 类型声明：`interface MemoryField<T> { readonly codec: DurableValueCodec<T>; readonly scopes: readonly MemoryScopeKind[]; readonly maxEntries: number; readonly retentionMs: number; readonly confirm: (candidate: MemoryCandidate<T>) => DurableReply<Readonly<{ value: T; confirmation: ConfirmationView; }>>; }`
+- `MemoryField#codec` · contract property readonly：`DurableValueCodec<T>`
+- `MemoryField#confirm` · contract callback readonly：`(candidate: MemoryCandidate<T>) => DurableReply<Readonly<{ value: T; confirmation: ConfirmationView; }>>`；调用：`(candidate: MemoryCandidate<T>): DurableReply<Readonly<{ value: T; confirmation: ConfirmationView; }>>`
+- `MemoryField#maxEntries` · contract property readonly：`number`
+- `MemoryField#retentionMs` · contract property readonly：`number`
+- `MemoryField#scopes` · contract property readonly：`readonly MemoryScopeKind[]`
+
+### MemoryFields
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：领域记忆字段与值类型映射。
+- 类型声明：`type MemoryFields<M extends object> = { readonly [K in keyof M]: MemoryField<M[K]>; }`
+
+### MemoryMetadata
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：经授权的记忆元数据，不包含业务值。
+- 类型声明：`interface MemoryMetadata { readonly ref: MemoryRef; readonly status: ConfirmationView['status']; readonly provenance: readonly SourceReference[]; readonly confirmations: readonly ConfirmationView[]; readonly retentionUntil: number; readonly validUntil?: number; }`
+- `MemoryMetadata#confirmations` · contract property readonly：`readonly ConfirmationView[]`
+- `MemoryMetadata#provenance` · contract property readonly：`readonly SourceReference[]`
+- `MemoryMetadata#ref` · contract property readonly：`MemoryRef`
+- `MemoryMetadata#retentionUntil` · contract property readonly：`number`
+- `MemoryMetadata#status` · contract property readonly：`"derived" \| "observed" \| "confirmed" \| "inferred" \| "invalidated" \| "revoked"`
+- `MemoryMetadata#validUntil` · contract property readonly optional：`number`
+
+### MemoryPage
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：有界查询记录、检查计数及完成状态。
+- 类型声明：`interface MemoryPage<T> { readonly records: readonly MemoryRecord<T>[]; readonly examined: number; readonly complete: boolean; readonly nextCursor?: string; }`
+- `MemoryPage#complete` · contract property readonly：`boolean`
+- `MemoryPage#examined` · contract property readonly：`number`
+- `MemoryPage#nextCursor` · contract property readonly optional：`string`
+- `MemoryPage#records` · contract property readonly：`readonly MemoryRecord<T>[]`
+
+### MemoryQuery
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：有界记忆查询及连接游标。
+- 类型声明：`interface MemoryQuery { readonly scope: MemoryScope; readonly limit: number; readonly maxExamined: number; readonly cursor?: string; }`
+- `MemoryQuery#cursor` · contract property readonly optional：`string`
+- `MemoryQuery#limit` · contract property readonly：`number`
+- `MemoryQuery#maxExamined` · contract property readonly：`number`
+- `MemoryQuery#scope` · contract property readonly：`MemoryScope`
+
+### MemoryRecord
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：带精确引用、来源及状态的类型化业务记忆。
+- 类型声明：`interface MemoryRecord<T> { readonly ref: MemoryRef; readonly value: T; readonly status: 'confirmed' \| 'observed' \| 'derived' \| 'inferred'; readonly sources: readonly MemoryRef[]; readonly provenance: readonly SourceReference[]; readonly validUntil?: number; }`
+- `MemoryRecord#provenance` · contract property readonly：`readonly SourceReference[]`
+- `MemoryRecord#ref` · contract property readonly：`MemoryRef`
+- `MemoryRecord#sources` · contract property readonly：`readonly MemoryRef[]`
+- `MemoryRecord#status` · contract property readonly：`"derived" \| "observed" \| "confirmed" \| "inferred"`
+- `MemoryRecord#validUntil` · contract property readonly optional：`number`
+- `MemoryRecord#value` · contract property readonly：`T`
+
+### MemoryRef
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：记忆的精确领域、编码、作用域、位置及修订引用。
+- 类型声明：`interface MemoryRef { readonly id: string; readonly revision: number; readonly scope: MemoryScope; readonly fieldKey: string; readonly domainId: string; readonly domainPin: string; readonly codecId: string; readonly codecVersion: number; readonly location: Readonly<{ kind: 'local'; runId: string; definitionId: string; } \| { kind: 'shared'; }>; }`
+- `MemoryRef#codecId` · contract property readonly：`string`
+- `MemoryRef#codecVersion` · contract property readonly：`number`
+- `MemoryRef#domainId` · contract property readonly：`string`
+- `MemoryRef#domainPin` · contract property readonly：`string`
+- `MemoryRef#fieldKey` · contract property readonly：`string`
+- `MemoryRef#id` · contract property readonly：`string`
+- `MemoryRef#location` · contract property readonly：`Readonly<{ kind: "local"; runId: string; definitionId: string; } \| { kind: "shared"; }>`
+- `MemoryRef#revision` · contract property readonly：`number`
+- `MemoryRef#scope` · contract property readonly：`MemoryScope`
 
 ### MemoryScope
 
@@ -445,6 +551,16 @@
 - 分类：`function`；声明：`dist/workflow-region.d.ts`
 - 职责：在已有受控根内执行有界原生区域，复用实际节点、作用域和共享预算。
 - 调用签名：`<I, O>(root: NativeWorkflowContext, definition: WorkflowRegionDefinition<I, O>, input: I, initial?: readonly WorkflowNodeProposal[]): Promise<StandardWorkflowOutcome<O>>`
+
+### SourceReference
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：受信来源身份、修订及可选有效期。
+- 类型声明：`interface SourceReference { readonly sourceId: string; readonly revision: string; readonly scope: MemoryScope; readonly validUntil?: number; }`
+- `SourceReference#revision` · contract property readonly：`string`
+- `SourceReference#scope` · contract property readonly：`MemoryScope`
+- `SourceReference#sourceId` · contract property readonly：`string`
+- `SourceReference#validUntil` · contract property readonly optional：`number`
 
 ### StandardWorkflowOutcome
 
@@ -628,6 +744,21 @@
 - `WorkflowLimits#maxCalls` · contract property readonly：`number`
 - `WorkflowLimits#maxDepth` · contract property readonly：`number`
 - `WorkflowLimits#maxSteps` · contract property readonly：`number`
+
+### WorkflowMemoryElement
+
+- 分类：`standard-element`；声明：`dist/durable-workflow.d.ts`
+- 职责：受信领域的类型化记忆管理入口；句柄不授予额外作用域权限。
+- 获取方式：仅 factory / 不可直接 new
+- `WorkflowMemoryElement#capture` · instance method：`<K extends keyof M & string>(key: K, scope: MemoryScope, candidate: MemoryCandidate<M[K]>) => DurableReply<MemoryRef>`；调用：`<K extends keyof M & string>(key: K, scope: MemoryScope, candidate: MemoryCandidate<M[K]>): DurableReply<MemoryRef>`
+- `WorkflowMemoryElement#correct` · instance method：`<K extends keyof M & string>(key: K, ref: MemoryRef, candidate: MemoryCandidate<M[K]>) => DurableReply<MemoryRef>`；调用：`<K extends keyof M & string>(key: K, ref: MemoryRef, candidate: MemoryCandidate<M[K]>): DurableReply<MemoryRef>`
+- `WorkflowMemoryElement#handoff` · instance method：`(ref: MemoryRef, target: MemoryScope) => DurableReply<MemoryRef>`；调用：`(ref: MemoryRef, target: MemoryScope): DurableReply<MemoryRef>`
+- `WorkflowMemoryElement#metadata` · instance method：`(ref: MemoryRef) => DurableReply<MemoryMetadata>`；调用：`(ref: MemoryRef): DurableReply<MemoryMetadata>`
+- `WorkflowMemoryElement#query` · instance method：`<K extends keyof M & string>(key: K, request: MemoryQuery) => DurableReply<MemoryPage<M[K]>>`；调用：`<K extends keyof M & string>(key: K, request: MemoryQuery): DurableReply<MemoryPage<M[K]>>`
+- `WorkflowMemoryElement#queryMetadata` · instance method：`(key: keyof M & string, request: MemoryQuery) => DurableReply<Readonly<{ records: readonly MemoryMetadata[]; examined: number; complete: boolean; nextCursor?: string; }>>`；调用：`(key: keyof M & string, request: MemoryQuery): DurableReply<Readonly<{ records: readonly MemoryMetadata[]; examined: number; complete: boolean; nextCursor?: string; }>>`
+- `WorkflowMemoryElement#read` · instance method：`<K extends keyof M & string>(key: K, ref: MemoryRef) => DurableReply<MemoryRecord<M[K]>>`；调用：`<K extends keyof M & string>(key: K, ref: MemoryRef): DurableReply<MemoryRecord<M[K]>>`
+- `WorkflowMemoryElement#remove` · instance method：`(ref: MemoryRef) => DurableReply<void>`；调用：`(ref: MemoryRef): DurableReply<void>`
+- `WorkflowMemoryElement#revoke` · instance method：`(ref: MemoryRef) => DurableReply<void>`；调用：`(ref: MemoryRef): DurableReply<void>`
 
 ### WorkflowNode
 

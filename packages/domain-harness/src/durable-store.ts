@@ -363,6 +363,27 @@ export class DurableClientStore {
     } finally {this.#creating=false;}
   }
 
+  /** 管理入口只签发当前实际注册的领域；每次业务操作仍重新核验。 */
+  admitMemoryDomain<M extends object>(domain:MemoryDomain<M>):DurableReply<MemoryDomain<M>> {
+    const policy=this.inspectLimits();
+    if (policy.kind!=='accepted') return policy;
+    return registeredMemoryDomain(this.#options.declarations,domain,policy.value.limits);
+  }
+
+  /** 无字段参数的管理操作先安全解析引用，再由正常存储路径核验完整身份。 */
+  memoryFieldKey<M extends object>(domain:MemoryDomain<M>,ref:MemoryRef):DurableReply<keyof M & string> {
+    const p=this.#effective.limits;
+    const canonical=canonicalDurableJson(ref,p,p.maxRecordBytes);
+    if (canonical.kind!=='accepted') return canonical;
+    const admitted=this.admitMemoryDomain(domain);
+    if (admitted.kind!=='accepted') return admitted;
+    const parsed:unknown=JSON.parse(canonical.value);
+    if (!parsed||typeof parsed!=='object'||Array.isArray(parsed)) return rejected('SCOPE_DENIED');
+    const field=(parsed as Record<string,unknown>).fieldKey;
+    if (!identifier(field,p.maxKeyBytes)||!Object.hasOwn(domain.fields,field)) return rejected('SCOPE_DENIED');
+    return accepted(field as keyof M & string);
+  }
+
   /** 只允许受信应用在明确独占维护期间变更当前策略；旧 Run 快照不得改写。 */
   configureLimits(expectedRevision:number, overrides:Readonly<Partial<DurableStoreLimits>>):DurableReply<EffectiveStorePolicy> {
     if (this.#closed || this.#creating) return rejected('STORE_UNADMITTED');
@@ -1261,6 +1282,16 @@ export class DurableClientStore {
 
   readSharedMemory<M extends object,K extends keyof M & string>(domain:MemoryDomain<M>,key:K,ref:MemoryRef):DurableReply<M[K]> {
     return this.#readShared<M,K,M[K]>(domain,key,ref,(_view,json,field,limits)=>decodeDurableValue(field.codec,json,limits,limits.maxRecordBytes));
+  }
+
+  readSharedMemoryRecord<M extends object,K extends keyof M & string>(domain:MemoryDomain<M>,key:K,ref:MemoryRef):DurableReply<MemoryRecord<M[K]>> {
+    return this.#readShared<M,K,MemoryRecord<M[K]>>(domain,key,ref,(view,json,field,limits,sources)=>{
+      if (view.status!=='confirmed'&&view.status!=='observed'&&view.status!=='derived') return rejected('SCOPE_DENIED');
+      const value=decodeDurableValue(field.codec,json,limits,limits.maxRecordBytes);
+      if (value.kind!=='accepted') return value;
+      return accepted(Object.freeze({ref:view.ref,value:value.value,status:view.status,sources,provenance:view.provenance,
+        ...(view.validUntil===undefined?{}:{validUntil:view.validUntil})}));
+    });
   }
 
   metadataSharedMemory<M extends object,K extends keyof M & string>(domain:MemoryDomain<M>,key:K,ref:MemoryRef):DurableReply<MemoryMetadata> {
