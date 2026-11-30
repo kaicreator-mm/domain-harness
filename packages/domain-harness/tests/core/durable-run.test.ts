@@ -1909,9 +1909,18 @@ test('T03c: actual typed direct child continuation uses native scope and persist
             else{assert.notEqual(childResult.status,'COMPLETE');assert.equal(entered,mode==='call-fault'?0:1);assert.equal(invoked,mode==='call-fault'?0:1);assert.equal(validated,mode==='reject'?1:0);}
             assert.equal(childRows(after).find(r=>String(r.admission_id).startsWith('child-entry:'))?.state,'settled');
             assert.equal(childRows(after).filter(r=>String(r.admission_id).startsWith('child-call:')).length,mode==='call-fault'?0:2);
-            assert.equal(after.child?.outcome_json,null);assert.equal(after.child?.result_revision,null);assert.deepEqual(after.occ,before.occ);
+            if(mode==='success'){
+              assert.equal(after.child?.phase,'SUCCEEDED');assert.equal(after.child?.result_revision,2);
+              const result=JSON.parse(String(after.child?.outcome_json)) as {rootId:string;childId:string;outputJson:string};
+              assert.equal(result.rootId,rootId);assert.equal(result.childId,childId);assert.deepEqual(take(codec.decode(JSON.parse(result.outputJson))),output);
+              const occurrence=after.occ.find(r=>r.occurrence_id===childId);assert.equal(occurrence?.status,'accepted');assert.equal(occurrence?.revision,1);
+              const ref=JSON.parse(Buffer.from(raw.prepare('SELECT checkpoint FROM dh_wf_'+a.key+' WHERE run_id=?').get(rootId)?.checkpoint as Uint8Array).toString('utf8')) as {occurrences:{id:string;revision:number}[];obligations:string[]};
+              assert.deepEqual(ref.occurrences.find(c=>c.id===childId),{id:childId,revision:1});assert.deepEqual(ref.obligations,[]);
+              const entry=childRows(after).find(r=>String(r.admission_id).startsWith('child-entry:'));assert.equal((JSON.parse(String(entry?.charge_json)) as {resultDigest:string}).resultDigest,durableDigest(String(after.child?.outcome_json)));
+            }else{assert.equal(after.child?.outcome_json,null);assert.equal(after.child?.result_revision,null);assert.deepEqual(after.occ,before.occ);}
             assert.notEqual((await executeDeclaredChild(native,childId)).status,'COMPLETE');assert.deepEqual(snapshot(),after);
-            return {status:'FAILED',reason:{code:'FIXTURE_STOP',message:'No durable result publication'}};
+            if(mode==='success')assert.deepEqual(await native.invoke(()=>output),{status:'COMPLETE',value:output});
+            return {status:'FAILED',reason:{code:'FIXTURE_STOP',message:'No durable root result publication'}};
           }catch(e){callbackError=e;throw e;}
         },root.completion);
         if(callbackError)throw callbackError;
