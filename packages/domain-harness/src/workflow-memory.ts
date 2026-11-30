@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { types } from 'node:util';
 import { accepted, rejected } from './durable-contract.js';
-import type { ConfirmationView, DurableReply, DurableStoreLimits, MemoryCandidate, MemoryField, MemoryRef, SourceReference } from './durable-contract.js';
+import type { ConfirmationView, DurableReply, DurableStoreLimits, MemoryCandidate, MemoryField, MemoryRef, MemoryMetadata, MemoryQuery, MemoryScope, MemoryDomain, SourceReference } from './durable-contract.js';
 import { canonicalDurableJson, decodeDurableValue, encodeDurableValue } from './durable-codec.js';
 
 /** 本地 Memory 的身份来自受信 Run/定义绑定，而不是调用者提供的领域字符串。 */
@@ -38,13 +38,13 @@ function record(v:unknown,required:readonly string[],optional:readonly string[]=
 }
 const key=(v:unknown,p:DurableStoreLimits):v is string=>typeof v==='string'&&!!v.trim()&&!v.includes('\0')&&Buffer.byteLength(v)<=p.maxKeyBytes;
 const time=(v:unknown):v is number=>typeof v==='number'&&Number.isSafeInteger(v)&&v>=0;
-function source(v:unknown,identity:LocalMemoryIdentity,p:DurableStoreLimits):SourceReference|undefined {
+function source(v:unknown,expected:MemoryScope,p:DurableStoreLimits):SourceReference|undefined {
   const s=record(v,['sourceId','revision','scope'],['validUntil']);
   if (!s||!key(s.sourceId,p)||!key(s.revision,p)) return undefined;
   const scope=record(s.scope,['kind','id']);
-  if (!scope||scope.kind!=='workflow'||scope.id!==identity.runId) return undefined;
+  if (!scope||scope.kind!==expected.kind||scope.id!==expected.id) return undefined;
   if (Object.hasOwn(s,'validUntil')&&!time(s.validUntil)) return undefined;
-  return Object.freeze({sourceId:s.sourceId,revision:s.revision,scope:Object.freeze({kind:'workflow',id:identity.runId}),
+  return Object.freeze({sourceId:s.sourceId,revision:s.revision,scope:Object.freeze({kind:expected.kind,id:expected.id}),
     ...(typeof s.validUntil==='number'?{validUntil:s.validUntil}:{})});
 }
 
@@ -70,9 +70,15 @@ export function localMemoryLocator(identity:LocalMemoryIdentity,ref:MemoryRef,p:
  */
 export function prepareLocalMemoryEntry<T>(identity:LocalMemoryIdentity,fieldKey:string,field:MemoryField<T>,
   id:string,candidate:MemoryCandidate<T>,now:number,p:DurableStoreLimits):DurableReply<LocalMemoryEntry> {
+  const ref=localMemoryRef(identity,fieldKey,field,id,0,p);
+  if (ref.kind!=='accepted') return ref;
+  return prepareDirectMemoryEntry(ref.value,field,candidate,now,p);
+}
+
+/** 本地和共享直接记录共用候选、确认、来源及 Codec 验证。 */
+export function prepareDirectMemoryEntry<T>(ref:MemoryRef,field:MemoryField<T>,
+  candidate:MemoryCandidate<T>,now:number,p:DurableStoreLimits):DurableReply<LocalMemoryEntry> {
   try {
-    const ref=localMemoryRef(identity,fieldKey,field,id,0,p);
-    if (ref.kind!=='accepted') return ref;
     const c=record(candidate,['value','origin','sources','provenance'],['validUntil']);
     if (!c||(c.origin!=='user'&&c.origin!=='authority')||!time(now)) return rejected('SCOPE_DENIED');
     // 先校验不可信数组的规范数据，拒绝代理、访问器、特殊对象和超限封装。
@@ -82,7 +88,7 @@ export function prepareLocalMemoryEntry<T>(identity:LocalMemoryIdentity,fieldKey
     if (prov.kind!=='accepted') return prov;
     const parsed:unknown=JSON.parse(prov.value);
     if (!Array.isArray(parsed)||parsed.length!==1) return rejected('SCOPE_DENIED');
-    const origin=source(parsed[0],identity,p);
+    const origin=source(parsed[0],ref.scope,p);
     if (!origin) return rejected('SCOPE_DENIED');
     if (Object.hasOwn(c,'validUntil')&&!time(c.validUntil)) return rejected('CODEC_INVALID');
     const encoded=encodeDurableValue(field.codec,c.value as T,p,p.maxRecordBytes);
@@ -100,7 +106,7 @@ export function prepareLocalMemoryEntry<T>(identity:LocalMemoryIdentity,fieldKey
     const confirmed=record(reply.value,['value','confirmation']);
     const view=record(confirmed?.confirmation,['status','source'],['confirmedAt']);
     if (!confirmed||!view||(c.origin==='user'?view.status!=='confirmed':view.status!=='observed'&&view.status!=='confirmed')) return rejected('SCOPE_DENIED');
-    const evidence=source(view.source,identity,p);
+    const evidence=source(view.source,ref.scope,p);
     if (!evidence||JSON.stringify(evidence)!==JSON.stringify(origin)||
         Object.hasOwn(view,'confirmedAt')&&(!time(view.confirmedAt)||view.confirmedAt>now)) return rejected('SCOPE_DENIED');
     // T02a 直接采集不得静默替换候选值。
@@ -111,7 +117,7 @@ export function prepareLocalMemoryEntry<T>(identity:LocalMemoryIdentity,fieldKey
     if (!time(retentionUntil)||validUntil<=now) return rejected('SCOPE_DENIED');
     const confirmation:ConfirmationView=Object.freeze({status:view.status as 'confirmed'|'observed',source:evidence,
       ...(typeof view.confirmedAt==='number'?{confirmedAt:view.confirmedAt}:{})});
-    return accepted(Object.freeze({ref:ref.value,valueJson:encoded.value,confirmation,provenance:Object.freeze([origin]),retentionUntil,validUntil}));
+    return accepted(Object.freeze({ref,valueJson:encoded.value,confirmation,provenance:Object.freeze([origin]),retentionUntil,validUntil}));
   } catch {return rejected('CODEC_INVALID');}
 }
 
@@ -123,34 +129,91 @@ export function decodeLocalMemoryPayload(text:string,p:DurableStoreLimits):Durab
     if (checked.kind!=='accepted') return checked;
     if (checked.value!==text||!value||typeof value!=='object'||Array.isArray(value)) return rejected('STORE_CORRUPT');
     const keys=Object.keys(value);
-    if (keys.length>p.maxMemoryRecords||keys.some(k=>!/^[0-9a-f]{64}$/.test(k))) return rejected('STORE_CORRUPT');
+    if (keys.length>p.maxJsonItems||keys.some(k=>!/^[0-9a-f]{64}$/.test(k))) return rejected('STORE_CORRUPT');
     return accepted(value as LocalMemoryPayload);
   } catch {return rejected('STORE_CORRUPT');}
+}
+
+/** 元数据和业务值使用同一身份与来源校验，元数据路径不调用业务值解码器。 */
+export function inspectLocalMemoryEntry<T>(identity:LocalMemoryIdentity,fieldKey:string,field:MemoryField<T>,
+  entry:unknown,expected:MemoryRef,p:DurableStoreLimits):DurableReply<MemoryMetadata> {
+  const supplied=canonicalDurableJson(expected,p,p.maxRecordBytes);
+  if (supplied.kind!=='accepted') return supplied;
+  const ref=localMemoryRef(identity,fieldKey,field,expected.id,expected.revision,p);
+  if (ref.kind!=='accepted') return ref;
+  return inspectDirectMemoryEntry(entry,expected,ref.value,p);
+}
+
+/** 统一直接记录 envelope 验证。调用者必须先用实际可信声明构造 ref。 */
+export function inspectDirectMemoryEntry(entry:unknown,expected:MemoryRef,ref:MemoryRef,p:DurableStoreLimits):DurableReply<MemoryMetadata> {
+  try {
+    const v=record(entry,['ref','valueJson','confirmation','provenance','retentionUntil'],['validUntil']);
+    if (!v||!time(v.retentionUntil)||typeof v.valueJson!=='string'||Buffer.byteLength(v.valueJson)>p.maxRecordBytes) return rejected('STORE_CORRUPT');
+    if (Object.hasOwn(v,'validUntil')&&(!time(v.validUntil)||v.validUntil>v.retentionUntil)) return rejected('STORE_CORRUPT');
+    const supplied=canonicalDurableJson(expected,p,p.maxRecordBytes);
+    if (supplied.kind!=='accepted') return supplied;
+    const wanted=canonicalDurableJson(ref,p,p.maxRecordBytes);
+    const stored=canonicalDurableJson(v.ref,p,p.maxRecordBytes);
+    if (wanted.kind!=='accepted'||stored.kind!=='accepted'||wanted.value!==supplied.value||wanted.value!==stored.value) return rejected('SCOPE_DENIED');
+    const confirmation=record(v.confirmation,['status','source'],['confirmedAt']);
+    if (!confirmation||(confirmation.status!=='confirmed'&&confirmation.status!=='observed')) return rejected('STORE_CORRUPT');
+    const origin=source(confirmation.source,ref.scope,p);
+    if (!origin||Object.hasOwn(confirmation,'confirmedAt')&&(!time(confirmation.confirmedAt)||confirmation.confirmedAt>=v.retentionUntil)) return rejected('STORE_CORRUPT');
+    if (origin.validUntil!==undefined&&(v.validUntil===undefined||Number(v.validUntil)>origin.validUntil)) return rejected('STORE_CORRUPT');
+    const provenance=canonicalDurableJson(v.provenance,p,p.maxRecordBytes);
+    const exact=canonicalDurableJson([origin],p,p.maxRecordBytes);
+    if (provenance.kind!=='accepted'||exact.kind!=='accepted'||provenance.value!==exact.value) return rejected('STORE_CORRUPT');
+    const view:ConfirmationView=Object.freeze({status:confirmation.status,source:origin,
+      ...(typeof confirmation.confirmedAt==='number'?{confirmedAt:confirmation.confirmedAt}:{})});
+    return accepted(Object.freeze({ref,status:view.status,provenance:Object.freeze([origin]),confirmations:Object.freeze([view]),
+      retentionUntil:v.retentionUntil,...(typeof v.validUntil==='number'?{validUntil:v.validUntil}:{})}));
+  } catch {return rejected('CODEC_INVALID');}
+}
+
+export function memoryExpiry(v:MemoryMetadata):number {
+  return Math.min(v.retentionUntil,v.validUntil??v.retentionUntil);
+}
+export function currentLocalMemory(v:MemoryMetadata,now:number):boolean {
+  return time(now)&&memoryExpiry(v)>now&&v.confirmations.every(c=>c.confirmedAt===undefined||c.confirmedAt<=now);
 }
 
 /** 读取前核验完整身份、规范 envelope、有效期和 typed codec；没有可信绑定不返回值。 */
 export function readLocalMemoryEntry<T>(identity:LocalMemoryIdentity,fieldKey:string,field:MemoryField<T>,
   entry:unknown,expected:MemoryRef,now:number,p:DurableStoreLimits):DurableReply<T> {
-  try {
-    const v=record(entry,['ref','valueJson','confirmation','provenance','retentionUntil'],['validUntil']);
-    if (!v||!time(now)||!time(v.retentionUntil)||v.retentionUntil<=now||typeof v.valueJson!=='string') return rejected('SCOPE_DENIED');
-    if (Object.hasOwn(v,'validUntil')&&(!time(v.validUntil)||v.validUntil<=now)) return rejected('SCOPE_DENIED');
-    const supplied=canonicalDurableJson(expected,p,p.maxRecordBytes);
-    if (supplied.kind!=='accepted') return supplied;
-    const ref=localMemoryRef(identity,fieldKey,field,expected.id,expected.revision,p);
-    if (ref.kind!=='accepted') return ref;
-    const wanted=canonicalDurableJson(ref.value,p,p.maxRecordBytes);
-    const stored=canonicalDurableJson(v.ref,p,p.maxRecordBytes);
-    if (wanted.kind!=='accepted'||stored.kind!=='accepted'||
-        wanted.value!==supplied.value||wanted.value!==stored.value) return rejected('SCOPE_DENIED');
-    const confirmation=record(v.confirmation,['status','source'],['confirmedAt']);
-    if (!confirmation||(confirmation.status!=='confirmed'&&confirmation.status!=='observed')) return rejected('SCOPE_DENIED');
-    const origin=source(confirmation.source,identity,p);
-    if (!origin||origin.validUntil!==undefined&&origin.validUntil<=now||
-        Object.hasOwn(confirmation,'confirmedAt')&&(!time(confirmation.confirmedAt)||confirmation.confirmedAt>now)) return rejected('SCOPE_DENIED');
-    const provenance=canonicalDurableJson(v.provenance,p,p.maxRecordBytes);
-    const exact=canonicalDurableJson([origin],p,p.maxRecordBytes);
-    if (provenance.kind!=='accepted'||exact.kind!=='accepted'||provenance.value!==exact.value) return rejected('SCOPE_DENIED');
-    return decodeDurableValue(field.codec,v.valueJson,p,p.maxRecordBytes);
-  } catch {return rejected('CODEC_INVALID');}
+  const view=inspectLocalMemoryEntry(identity,fieldKey,field,entry,expected,p);
+  if (view.kind!=='accepted') return view;
+  if (!currentLocalMemory(view.value,now)) return rejected('SCOPE_DENIED');
+  return decodeDurableValue(field.codec,(entry as LocalMemoryEntry).valueJson,p,p.maxRecordBytes);
+}
+
+/** 查询仅接受冻结合同的四个字段；游标不授权任何后续读取。 */
+export function snapshotLocalMemoryQuery(request:MemoryQuery,runId:string,p:DurableStoreLimits):DurableReply<MemoryQuery> {
+  const q=record(request,['scope','limit','maxExamined'],['cursor']);
+  if (!q) return rejected('INVALID_DEFINITION');
+  const scope=record(q.scope,['kind','id']);
+  if (!scope||scope.kind!=='workflow'||scope.id!==runId) return rejected('SCOPE_DENIED');
+  if (!time(q.limit)||!time(q.maxExamined)||q.limit<1||q.maxExamined<q.limit||
+      q.limit>p.maxReturnItems||q.maxExamined>p.maxExaminedItems) return rejected('BOUND_EXCEEDED');
+  if (Object.hasOwn(q,'cursor')&&!key(q.cursor,p)) return rejected('SCOPE_DENIED');
+  return accepted(Object.freeze({scope:Object.freeze({kind:'workflow',id:runId}),limit:q.limit,maxExamined:q.maxExamined,
+    ...(typeof q.cursor==='string'?{cursor:q.cursor}:{})}));
+}
+
+/** T02b 直接共享入口只接受应用可授权的 app/user/session；运行/步骤关联等待实际接线。 */
+export function sharedMemoryRef<M extends object,K extends keyof M & string>(namespace:string,domain:MemoryDomain<M>,
+  fieldKey:K,scope:MemoryScope,id:string,revision:number,p:DurableStoreLimits):DurableReply<MemoryRef> {
+  const s=record(scope,['kind','id']);
+  if (!s||!key(s.id,p)||(s.kind!=='app'&&s.kind!=='user'&&s.kind!=='session')||
+      s.kind==='app'&&s.id!==namespace||!Object.hasOwn(domain.fields,fieldKey)) return rejected('SCOPE_DENIED');
+  const field=domain.fields[fieldKey];
+  if (![namespace,domain.id,domain.pin,fieldKey,field.codec.id,id].every(v=>key(v,p))||
+      !time(revision)||!time(field.codec.version)||field.codec.version===0||!field.scopes.includes(s.kind)) return rejected('PIN_MISMATCH');
+  return accepted(Object.freeze({id,revision,scope:Object.freeze({kind:s.kind,id:s.id}),fieldKey,
+    domainId:domain.id,domainPin:domain.pin,codecId:field.codec.id,codecVersion:field.codec.version,location:Object.freeze({kind:'shared' as const})}));
+}
+export function sharedMemoryLocator(namespace:string,ref:MemoryRef,p:DurableStoreLimits):DurableReply<string> {
+  const tuple={namespace,securityScope:namespace,scope:ref.scope,domainId:ref.domainId,domainPin:ref.domainPin,
+    fieldKey:ref.fieldKey,codecId:ref.codecId,codecVersion:ref.codecVersion,id:ref.id,location:ref.location};
+  const encoded=canonicalDurableJson(tuple,p,p.maxRecordBytes);
+  return encoded.kind==='accepted'?accepted(createHash('sha256').update('dh-memory-locator-v1\0').update(encoded.value).digest('hex')):encoded;
 }

@@ -1,0 +1,124 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { DatabaseSync } from '@photostructure/sqlite';
+import { DurableClientStore } from '../../src/durable-store.js';
+import { DurableRebindManifest } from '../../src/durable-codec.js';
+import type { DurableReply, DurableValueCodec, KnownStoreIdentity, MemoryCandidate, MemoryDomain,
+  MemoryScope, StoreOptions, TrustedHostPolicy } from '../../src/durable-contract.js';
+
+const take=<T>(r:DurableReply<T>):T=>{if(r.kind!=='accepted')throw Error(r.code);return r.value;};
+const quantity:DurableValueCodec<bigint>={id:'quantity',version:1,encode:v=>v.toString(),
+  decode:v=>typeof v==='string'&&/^[1-9]\d*$/.test(v)?{kind:'accepted',value:BigInt(v)}:{kind:'rejected',code:'CODEC_INVALID'}};
+const date:DurableValueCodec<Date>={id:'date',version:1,encode:v=>v.toISOString(),
+  decode:v=>typeof v==='string'&&Number.isFinite(Date.parse(v))?{kind:'accepted',value:new Date(v)}:{kind:'rejected',code:'CODEC_INVALID'}};
+function domain<T>(id:string,codec:DurableValueCodec<T>,onConfirm:()=>void=()=>{}):MemoryDomain<{plan:T}> {
+  return {id,pin:'v1',fields:{plan:{codec,scopes:['user','session','app'],maxEntries:2,retentionMs:1000,
+    confirm:c=>{
+      onConfirm();
+      const origin=c.provenance[0];
+      return c.origin==='user'&&origin?.sourceId===id+'-confirmed'?
+        {kind:'accepted',value:{value:c.value,confirmation:{status:'confirmed',source:origin}}}:{kind:'rejected',code:'SCOPE_DENIED'};
+    }}}};
+}
+function candidate<T>(name:string,scope:MemoryScope,value:T):MemoryCandidate<T> {
+  return {value,origin:'user',sources:[],provenance:[{sourceId:name+'-confirmed',revision:'v1',scope}]};
+}
+
+test('T02b: registered shared domain direct values, scope and same codec/field isolation, atomic persistence',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-shared-memory-'));
+  const path=join(dir,'client.sqlite');
+  const user:MemoryScope={kind:'user',id:'alice'},other:MemoryScope={kind:'user',id:'bob'};
+  const session:MemoryScope={kind:'session',id:'session-one'},app:MemoryScope={kind:'app',id:'app'};
+  let known:KnownStoreIdentity|undefined,now=1000,permit=true,allowOther=true,denyAfterConfirm=false;
+  const catalog=domain('catalog',quantity,()=>{if(denyAfterConfirm)permit=false;});
+  const repair=domain('repair',date);
+  const procurement=domain('procurement',quantity);
+  const manifest=DurableRebindManifest.declare(r=>{r.memory(catalog);r.memory(repair);r.memory(procurement);});
+  const policy:TrustedHostPolicy={
+    authorize:r=>r.action==='memory-read'||r.action==='memory-write'?
+      permit&&(allowOther||r.scope.id!==other.id)?{kind:'accepted',value:undefined}:{kind:'rejected',code:'SCOPE_DENIED'}:
+      {kind:'accepted',value:undefined},
+    currentOwner:()=>({id:'shared-test',hostId:'local',processId:process.pid,incarnationNonce:'one'}),
+    trustedNow:()=>({kind:'accepted',value:{wallMs:now,sourceId:'clock'}}),
+    confirmContinuity:i=>JSON.stringify(i)===JSON.stringify(known)?{kind:'accepted',value:undefined}:{kind:'rejected',code:'RESTORE_UNPROVEN'},
+    confirmExclusiveMaintenance:()=>({kind:'accepted',value:undefined}),confirmFormerStopped:()=>({kind:'rejected',code:'OWNER_UNPROVEN'}),
+    verifyCurrentness:async()=>({kind:'rejected',code:'RESTORE_UNPROVEN'}),
+  };
+  const options:StoreOptions={path,namespace:'app',storeId:'shared',declarations:manifest,policy};
+  let store:DurableClientStore|undefined;
+  try {
+    store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+    const raw=new DatabaseSync(path);
+    try {
+      const before=raw.prepare('SELECT logical_payload_bytes,subject_count FROM dh_meta').get();
+      denyAfterConfirm=true;
+      assert.equal(store.captureSharedMemory(catalog,'plan',user,candidate('catalog',user,11n)).kind,'rejected');
+      denyAfterConfirm=false;permit=true;
+      assert.deepEqual(raw.prepare('SELECT logical_payload_bytes,subject_count FROM dh_meta').get(),before);
+      assert.equal(raw.prepare('SELECT count(*) n FROM dh_memory').get()?.n,0);
+      const c=take(store.captureSharedMemory(catalog,'plan',user,candidate('catalog',user,12n)));
+      const d=new Date('2027-01-08T00:00:00Z');
+      const r=take(store.captureSharedMemory(repair,'plan',session,candidate('repair',session,d)));
+      const p=take(store.captureSharedMemory(procurement,'plan',user,candidate('procurement',user,22n)));
+      const o=take(store.captureSharedMemory(catalog,'plan',other,candidate('catalog',other,44n)));
+      const common=take(store.captureSharedMemory(catalog,'plan',app,candidate('catalog',app,55n)));
+      assert.equal(take(store.readSharedMemory(catalog,'plan',c)),12n);
+      assert.equal(take(store.readSharedMemory(procurement,'plan',p)),22n);
+      assert.deepEqual(take(store.readSharedMemory(repair,'plan',r)),d);
+      assert.equal(take(store.readSharedMemory(catalog,'plan',common)),55n);
+      assert.equal(store.readSharedMemory(procurement,'plan',c).kind,'rejected');
+      assert.equal(store.readSharedMemory(catalog,'plan',p).kind,'rejected');
+      assert.equal(store.readSharedMemory({...catalog},'plan',c).kind,'rejected');
+      assert.equal(store.readSharedMemory(catalog,'plan',{...c,domainPin:'v2'}).kind,'rejected');
+      assert.equal(store.readSharedMemory(catalog,'plan',{...c,scope:other}).kind,'rejected');
+      assert.equal(store.readSharedMemory(catalog,'plan',{...c,codecVersion:2}).kind,'rejected');
+      assert.equal(store.readSharedMemory(catalog,'plan',null as never).kind,'rejected');
+      assert.equal(store.captureSharedMemory(catalog,'plan',user,candidate('catalog',other,30n)).kind,'rejected');
+      assert.equal(store.captureSharedMemory(catalog,'plan',{kind:'app',id:'foreign'},candidate('catalog',app,30n)).kind,'rejected');
+      assert.equal(store.captureSharedMemory(catalog,'plan',{kind:'task',id:'unbound'},candidate('catalog',app,30n)).kind,'rejected');
+      allowOther=false;
+      assert.equal(store.readSharedMemory(catalog,'plan',o).kind,'rejected');
+      assert.equal(store.captureSharedMemory(catalog,'plan',other,candidate('catalog',other,33n)).kind,'rejected');
+      allowOther=true;
+      Object.assign(catalog,{pin:'mutated'});
+      assert.equal(store.readSharedMemory(catalog,'plan',c).kind,'rejected');
+      Object.assign(catalog,{pin:'v1'});
+      assert.equal(take(store.readSharedMemory(catalog,'plan',c)),12n);
+      const saved=raw.prepare('SELECT source_json,value FROM dh_memory WHERE memory_id=?').get(c.id);
+      assert.ok(saved);
+      raw.prepare('UPDATE dh_memory SET source_json=? WHERE memory_id=?').run('{}',c.id);
+      assert.equal(store.readSharedMemory(catalog,'plan',c).kind,'rejected');
+      raw.prepare('UPDATE dh_memory SET source_json=?,value=? WHERE memory_id=?').run(saved.source_json,Buffer.from([0xff]),c.id);
+      assert.equal(store.readSharedMemory(catalog,'plan',c).kind,'rejected');
+      raw.prepare('UPDATE dh_memory SET value=? WHERE memory_id=?').run(saved.value,c.id);
+      assert.equal(take(store.readSharedMemory(catalog,'plan',c)),12n);
+      const count=raw.prepare('SELECT count(*) n FROM dh_memory').get();
+      assert.equal(count?.n,5);
+      assert.equal(raw.prepare("SELECT count(*) n FROM dh_memory_locator WHERE kind='shared' AND local_run_id IS NULL").get()?.n,5);
+      const measure=(table:string,cols:string[])=>Number(raw.prepare('SELECT sum('+cols.map(col=>'coalesce(length(CAST('+col+' AS BLOB)),0)').join('+')+') AS n FROM '+table).get()?.n);
+      const measured=measure('dh_memory',['memory_id','scope_kind','scope_id','field_key','domain_id','domain_pin','codec_id','codec_version','revision','status','value','source_json','valid_until','retention_until'])+
+        measure('dh_memory_locator',['locator_key','scope_kind','scope_id','field_key','domain_id','domain_pin','codec_id','codec_version','kind','local_run_id','local_run_scope','local_def_key','local_record_id','shared_id','revision','validity_generation','status']);
+      assert.equal(Number(raw.prepare('SELECT logical_payload_bytes FROM dh_meta').get()?.logical_payload_bytes)-Number(before?.logical_payload_bytes),measured);
+      assert.equal(raw.prepare('SELECT subject_count FROM dh_meta').get()?.subject_count,5);
+      // 真实 locator 失败发生在共享值写入后；两者及计量必须共同回滚。
+      const state=raw.prepare('SELECT logical_payload_bytes,subject_count FROM dh_meta').get();
+      raw.exec("CREATE TRIGGER shared_locator_fault BEFORE INSERT ON dh_memory_locator BEGIN SELECT RAISE(ABORT,'fixture'); END");
+      assert.equal(store.captureSharedMemory(catalog,'plan',user,candidate('catalog',user,14n)).kind,'rejected');
+      assert.deepEqual(raw.prepare('SELECT logical_payload_bytes,subject_count FROM dh_meta').get(),state);
+      assert.deepEqual(raw.prepare('SELECT count(*) n FROM dh_memory').get(),count);
+      raw.exec('DROP TRIGGER shared_locator_fault');
+      take(store.captureSharedMemory(catalog,'plan',user,candidate('catalog',user,14n)));
+      assert.equal(store.captureSharedMemory(catalog,'plan',user,candidate('catalog',user,15n)).kind,'rejected');
+      take(store.close());
+      store=take(DurableClientStore.open(options,'open-known'));
+      assert.equal(take(store.readSharedMemory(catalog,'plan',c)),12n);
+      assert.deepEqual(take(store.readSharedMemory(repair,'plan',r)),d);
+      now=2000;
+      assert.equal(store.readSharedMemory(catalog,'plan',c).kind,'rejected');
+      assert.equal(store.readSharedMemory(repair,'plan',r).kind,'rejected');
+    } finally {raw.close();}
+  } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
+});

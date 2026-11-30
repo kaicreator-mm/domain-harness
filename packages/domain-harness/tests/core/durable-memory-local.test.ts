@@ -11,8 +11,9 @@ import type { DurableReply, DurableValueCodec, DurableWorkflowDefinition, KnownS
   MemoryCandidate, MemoryField, StoreOptions, TrustedHostPolicy } from '../../src/durable-contract.js';
 
 const take=<T>(r:DurableReply<T>):T=>{if(r.kind!=='accepted')throw Error(r.code);return r.value;};
+let quantityDecodes=0;
 const quantity:DurableValueCodec<bigint>={id:'quantity',version:1,encode:v=>v.toString(),
-  decode:v=>typeof v==='string'&&/^[1-9]\d*$/.test(v)?{kind:'accepted',value:BigInt(v)}:{kind:'rejected',code:'CODEC_INVALID'}};
+  decode:v=>{quantityDecodes++;return typeof v==='string'&&/^[1-9]\d*$/.test(v)?{kind:'accepted',value:BigInt(v)}:{kind:'rejected',code:'CODEC_INVALID'};}};
 const inspection:DurableValueCodec<Date>={id:'inspection',version:1,encode:v=>v.toISOString(),
   decode:v=>typeof v==='string'&&Number.isFinite(Date.parse(v))?{kind:'accepted',value:new Date(v)}:{kind:'rejected',code:'CODEC_INVALID'}};
 
@@ -115,16 +116,75 @@ test('T02a: real two-domain local typed Memory, one authoritative blob, indexed 
       assert.deepEqual(raw.prepare('SELECT checkpoint,local_memory,memory_revision FROM dh_wf_'+a.key+' WHERE run_id=?').get(one.id),after);
       assert.deepEqual(raw.prepare('SELECT logical_payload_bytes,subject_count FROM dh_meta').get(),accounted);
       raw.exec('DROP TRIGGER memory_fault');
-      take(store.captureLocalMemory(a,one.id,'plan',candidate('catalog',one.id,20n)));
+      const scope={kind:'workflow' as const,id:one.id};
+      const plan=raw.prepare("EXPLAIN QUERY PLAN SELECT CASE WHEN length(CAST(locator_key AS BLOB))=64 THEN locator_key ELSE NULL END AS locator_key FROM dh_memory_locator WHERE domain_id=? AND domain_pin=? AND scope_kind='workflow' AND scope_id=? AND field_key=? AND codec_id=? AND codec_version=? AND locator_key>? ORDER BY dh_memory_locator.locator_key LIMIT 1").all(
+        c.domainId,c.domainPin,one.id,'plan',c.codecId,c.codecVersion,'');
+      assert.ok(plan.some(row=>String(row.detail).includes('dh_memory_locator_scope')));
+      assert.ok(plan.every(row=>!String(row.detail).includes('TEMP B-TREE')));
+      const firstPage=take(store.queryLocalMemory(a,one.id,'plan',{scope,limit:1,maxExamined:1}));
+      assert.equal(firstPage.records[0]?.value,19n);
+      assert.equal(firstPage.examined,1);assert.ok(firstPage.nextCursor);
+      assert.equal(store.queryLocalMemory(a,two.id,'plan',{scope:{kind:'workflow',id:two.id},limit:1,maxExamined:1,cursor:firstPage.nextCursor!}).kind,'rejected');
+      assert.equal(store.queryLocalMemoryMetadata(a,one.id,'plan',{scope,limit:1,maxExamined:1,cursor:firstPage.nextCursor!}).kind,'rejected');
+      const second=take(store.captureLocalMemory(a,one.id,'plan',candidate('catalog',one.id,20n)));
+      assert.equal(store.queryLocalMemory(a,one.id,'plan',{scope,limit:1,maxExamined:1,cursor:firstPage.nextCursor!}).kind,'rejected');
+      const page=take(store.queryLocalMemory(a,one.id,'plan',{scope,limit:1,maxExamined:1}));
+      assert.equal(page.examined,1);assert.ok(page.nextCursor);
+      const next=take(store.queryLocalMemory(a,one.id,'plan',{scope,limit:1,maxExamined:1,cursor:page.nextCursor!}));
+      assert.equal(next.examined,1);assert.ok(next.nextCursor);
+      assert.deepEqual(new Set([page.records[0]?.value,next.records[0]?.value]),new Set([19n,20n]));
+      assert.equal(store.queryLocalMemory(a,one.id,'plan',{scope,limit:1,maxExamined:1,cursor:page.nextCursor!}).kind,'rejected');
+      const end=take(store.queryLocalMemory(a,one.id,'plan',{scope,limit:1,maxExamined:1,cursor:next.nextCursor!}));
+      assert.equal(end.complete,true);assert.equal(end.examined,0);
+      const beforeDecode=quantityDecodes;
+      const metaView=take(store.metadataLocalMemory(a,one.id,'plan',second));
+      assert.equal(metaView.ref.id,second.id);assert.equal(metaView.status,'observed');
+      assert.equal(Object.hasOwn(metaView,'value'),false);
+      assert.equal(Object.hasOwn(metaView,'valueJson'),false);
+      const metaPage=take(store.queryLocalMemoryMetadata(a,one.id,'plan',{scope,limit:5,maxExamined:5}));
+      assert.equal(metaPage.records.length,2);assert.equal(metaPage.examined,2);assert.equal(metaPage.complete,true);
+      assert.ok(metaPage.records.every(r=>!Object.hasOwn(r,'value')&&!Object.hasOwn(r,'valueJson')));
+      assert.equal(quantityDecodes,beforeDecode);
+      const locator=raw.prepare('SELECT locator_key FROM dh_memory_locator WHERE local_record_id=?').get(second.id)?.locator_key;
+      assert.equal(typeof locator,'string');
+      raw.prepare("UPDATE dh_memory_locator SET locator_key='' WHERE local_record_id=?").run(second.id);
+      assert.deepEqual(store.queryLocalMemory(a,one.id,'plan',{scope,limit:5,maxExamined:5}),{kind:'rejected',code:'STORE_CORRUPT'});
+      raw.prepare("UPDATE dh_memory_locator SET locator_key=? WHERE local_record_id=?").run(locator,second.id);
+      assert.equal(take(store.queryLocalMemory(a,one.id,'plan',{scope,limit:5,maxExamined:5})).records.length,2);
+      const maintenancePage=take(store.queryLocalMemory(b,three.id,'plan',{scope:{kind:'workflow',id:three.id},limit:2,maxExamined:2}));
+      assert.deepEqual(maintenancePage.records[0]?.value,v);
+      assert.equal(store.queryLocalMemory(a,one.id,'plan',{scope,limit:2,maxExamined:1}).kind,'rejected');
+      assert.equal(store.queryLocalMemory(a,one.id,'plan',{scope,limit:101,maxExamined:101}).kind,'rejected');
+      assert.equal(store.queryLocalMemory(a,one.id,'plan',{scope,limit:1,maxExamined:1001}).kind,'rejected');
+      assert.equal(store.queryLocalMemory(a,one.id,'plan',{scope,limit:1,maxExamined:1,fieldKey:'foreign'} as never).kind,'rejected');
+      permitted=false;
+      assert.equal(store.queryLocalMemory(a,one.id,'plan',{scope,limit:1,maxExamined:1}).kind,'rejected');
+      assert.equal(store.metadataLocalMemory(a,one.id,'plan',c).kind,'rejected');
+      permitted=true;
+      const stalePage=take(store.queryLocalMemory(a,one.id,'plan',{scope,limit:1,maxExamined:1}));
       assert.equal(store.captureLocalMemory(a,one.id,'plan',candidate('catalog',one.id,21n)).kind,'rejected');
       take(store.close());
       store=take(DurableClientStore.open(options,'open-known'));
       const aa=take(store.bind(catalog)),bb=take(store.bind(maintenance));
       assert.equal(take(store.readLocalMemory(aa,one.id,'plan',c)),19n);
       assert.deepEqual(take(store.readLocalMemory(bb,three.id,'plan',m)),v);
-      now=2000;
+      assert.equal(store.queryLocalMemory(aa,one.id,'plan',{scope,limit:1,maxExamined:1,cursor:stalePage.nextCursor!}).kind,'rejected');
+      // Lowering the growth quota must not hide an already admitted local record.
+      take(store.configureLimits(0,{maxMemoryRecords:1}));known=store.identity;
       assert.equal(store.readLocalMemory(aa,one.id,'plan',c).kind,'rejected');
-      assert.equal(store.readLocalMemory(bb,three.id,'plan',m).kind,'rejected');
+      const reduced=take(store.bind(catalog));
+      assert.equal(take(store.queryLocalMemory(reduced,one.id,'plan',{scope,limit:5,maxExamined:5})).records.length,2);
+      assert.equal(take(store.readLocalMemory(reduced,one.id,'plan',c)),19n);
+      assert.equal(store.captureLocalMemory(reduced,two.id,'plan',candidate('catalog',two.id,10n)).kind,'rejected');
+      take(store.close());store=take(DurableClientStore.open(options,'open-known'));
+      const currentA=take(store.bind(catalog)),currentB=take(store.bind(maintenance));
+      assert.equal(take(store.readLocalMemory(currentA,one.id,'plan',c)),19n);
+      now=2000;
+      const expired=take(store.queryLocalMemory(currentA,one.id,'plan',{scope,limit:1,maxExamined:1}));
+      assert.equal(expired.records.length,0);assert.equal(expired.examined,1);assert.ok(expired.nextCursor);
+      assert.equal(store.metadataLocalMemory(currentA,one.id,'plan',c).kind,'rejected');
+      assert.equal(store.readLocalMemory(currentA,one.id,'plan',c).kind,'rejected');
+      assert.equal(store.readLocalMemory(currentB,three.id,'plan',m).kind,'rejected');
     } finally {raw.close();}
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
 });

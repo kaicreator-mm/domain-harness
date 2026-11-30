@@ -7,7 +7,7 @@ import type { WorkflowSlot } from './workflow-slots.js';
 import type { WorkflowCapability } from './workflow-region-contract.js';
 import type { StandardJsonValue } from './standard-files.js';
 import { accepted, rejected, snapshotDefinitionPin, definitionPinDigest, resolveDurableLimits } from './durable-contract.js';
-import type { DurableReply, DurableStoreLimits, DurableValueCodec, DefinitionPin, DurableDeclarationRegistry, DurableWorkflowDefinition } from './durable-contract.js';
+import type { DurableReply, DurableStoreLimits, DurableValueCodec, DefinitionPin, DurableDeclarationRegistry, DurableWorkflowDefinition, MemoryDomain } from './durable-contract.js';
 
 type Bounds = Pick<DurableStoreLimits, 'maxDepth' | 'maxJsonItems' | 'maxKeyBytes'>;
 type Work = { readonly kind: 'value'; readonly value: unknown; readonly depth: number } |
@@ -364,6 +364,16 @@ export function inspectRebindManifest(manifest: DurableRebindManifest, limits: D
     const actual=createHash('sha256').update('dh-rebind-manifest-v1\0').update(encoded.value).digest('hex');
     return actual===snapshot.digest?accepted(snapshot.digest):rejected('PIN_MISMATCH');
   } catch {return rejected('INVALID_DEFINITION');}
+}
+
+/** T02 共享 Memory 只能绑定真实注册对象，不能用相同 id/pin 的新对象替代。 */
+export function registeredMemoryDomain<M extends object>(manifest:DurableRebindManifest,domain:MemoryDomain<M>,
+  limits:DurableStoreLimits):DurableReply<MemoryDomain<M>> {
+  const checked=inspectRebindManifest(manifest,limits);
+  if (checked.kind!=='accepted') return checked;
+  const snapshot=issuedManifests.get(manifest);
+  const entry=snapshot?.entries.find(e=>e.kind==='memory'&&e.original===domain);
+  return entry?accepted(domain):rejected('PIN_MISMATCH');
 }
 
 interface DefinitionDescription {
