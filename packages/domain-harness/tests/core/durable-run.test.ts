@@ -1172,9 +1172,14 @@ test('T03c: actual root entry reservation atomically deducts native resource dim
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
 });
 
-for(const mode of ['reservation','native-call','native-node'] as const) test('T03c: actual dead owner retains cumulative spending: '+mode,async()=>{
+for(const mode of ['reservation','native-call','native-node','native-actor'] as const) test('T03c: actual dead owner retains cumulative spending: '+mode,async()=>{
   const dir=mkdtempSync(join(tmpdir(),'dh-root-reserve-kill-'));
-  const path=join(dir,'client.sqlite'),manifest=DurableRebindManifest.declare(()=>{});
+  const path=join(dir,'client.sqlite'),empty=DurableRebindManifest.declare(()=>{});
+  const leaf=definition('owner-actor-stage',quantity,empty,v=>v);
+  const actor:PersistentActor<bigint,bigint>={key:'actor',pin:leaf.pin,input:quantity,output:quantity,stages:['prepare'],
+    validateStage:(stage,input)=>stage==='prepare'&&input===12n?{kind:'accepted',value:undefined}:{kind:'rejected',code:'INVALID_DEFINITION'},
+    runStage:async()=>{throw Error('parent must not execute actor');}};
+  const manifest=mode==='native-actor'?DurableRebindManifest.declare(r=>r.actor(actor)):empty;
   const catalog=definition('owner-catalog',quantity,manifest,v=>v);
   let known:KnownStoreIdentity|undefined,former:OwnerIncarnation|undefined,stopped=false;
   const host:TrustedHostPolicy={...policy(()=>known,()=>Date.now()),confirmFormerStopped:o=>stopped&&!!former&&JSON.stringify(o)===JSON.stringify(former)?
@@ -1191,16 +1196,16 @@ for(const mode of ['reservation','native-call','native-node'] as const) test('T0
     const exited=once(actual,'exit').then(([code,signal])=>{stopped=signal==='SIGKILL'||code===0;});
     const ready=await Promise.race([once(actual,'message').then(([message])=>message as {owner:OwnerIncarnation;claimed:RunView}),
       exited.then(()=>{throw Error('child exited before reservation');})]);
-    former=ready.owner;const revision=mode==='reservation'?2:3;assert.equal(ready.claimed.revision,revision);
+    former=ready.owner;const revision=mode==='reservation'?2:mode==='native-actor'?4:3;assert.equal(ready.claimed.revision,revision);
     const raw=new DatabaseSync(path);
     try {
       const row=()=>raw.prepare('SELECT * FROM dh_runs WHERE run_id=?').get(id)!;
       const reservation=()=>raw.prepare('SELECT * FROM dh_reservation WHERE root_id=? AND admission_id=?').get(id,'root:1')!;
       const calls=()=>raw.prepare("SELECT * FROM dh_reservation WHERE root_id=? AND admission_id LIKE 'call:%'").all(id);
-      const nodes=()=>raw.prepare("SELECT * FROM dh_reservation WHERE root_id=? AND admission_id LIKE 'node:%'").all(id);
+      const nodes=()=>raw.prepare("SELECT * FROM dh_reservation WHERE root_id=? AND (admission_id LIKE 'node:%' OR admission_id LIKE 'actor:%')").all(id);
       const before=row(),open=reservation(),spentCalls=calls(),openNodes=nodes();
-      assert.equal(openNodes.length,mode==='native-node'?1:0);
-      if(mode==='native-node'){assert.equal(openNodes[0]?.state,'open');assert.equal(openNodes[0]?.active_reserved_ms,0);}
+      assert.equal(openNodes.length,mode==='native-node'||mode==='native-actor'?1:0);
+      if(mode==='native-node'||mode==='native-actor'){assert.equal(openNodes[0]?.state,'open');assert.equal(openNodes[0]?.active_reserved_ms,0);}
       assert.equal(spentCalls.length,mode==='native-call'?1:0);
       if(mode==='native-call'){assert.equal(spentCalls[0]?.state,'spent');assert.equal(spentCalls[0]?.active_reserved_ms,0);}
       assert.equal(open.state,'open');
@@ -1218,8 +1223,14 @@ for(const mode of ['reservation','native-call','native-node'] as const) test('T0
       const prev=(JSON.parse(String(before.budget_json)) as {remaining:Record<string,number>}).remaining;
       const next=(JSON.parse(String(after.budget_json)) as {remaining:Record<string,number>}).remaining;
       assert.equal(next.activeMs,0);assert.equal(after.outcome_json,null);
-      assert.deepEqual(next,{...prev,activeScopes:prev.activeScopes!+1+Number(mode==='native-node')});
+      assert.deepEqual(next,{...prev,activeScopes:prev.activeScopes!+1+Number(mode==='native-node'||mode==='native-actor')});
       assert.deepEqual(nodes().map(n=>({...n})),openNodes.map(n=>({...n,state:'spent'})));
+      if(mode==='native-actor'){
+        const n=nodes()[0]!;
+        assert.notEqual(n.occurrence_id,id);
+        assert.equal(raw.prepare('SELECT status FROM dh_occurrences WHERE root_id=? AND occurrence_id=?').get(id,n.occurrence_id)?.status,'pending');
+        assert.equal(store.bindInitialNativeSession(b,id,recovered).kind,'rejected');
+      }
       assert.deepEqual(store.reserveRootEntry(b,id,recovered),{kind:'rejected',code:'BUDGET_EXHAUSTED'});
       assert.equal(store.reserveRootEntry(b,id,ready.claimed).kind,'rejected');
       assert.deepEqual(row(),after);assert.deepEqual(reservation(),spent);assert.deepEqual(calls(),spentCalls);assert.deepEqual(nodes().map(n=>({...n})),openNodes.map(n=>({...n,state:'spent'})));
@@ -1446,4 +1457,88 @@ test('T03c: fixed read-only native node enters only after durable prepay and rel
       await exercise(definition('repair-node',deadline,manifest,v=>v),new Date('2027-01-01T00:00:00Z'),new Date('2027-01-08T00:00:00Z'),true);
     } finally {raw.close();}
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+import { executeDeclaredActorStage } from '../../src/native-workflow-composition.js';
+
+test('T03c: declared actor stage uses exact durable occurrence identity, typed input and original actor lifecycle',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-declared-actor-'));
+  async function exercise<T>(id:string,codec:DurableValueCodec<T>,input:T,output:T,failClose:boolean):Promise<void>{
+    const path=join(dir,id+'.sqlite'),empty=DurableRebindManifest.declare(()=>{});
+    const leaf=definition(id+'-stage',codec,empty,v=>v);
+    let known:KnownStoreIdentity|undefined,stageCurrent=true,entered=0,scopeId='';
+    let checkAdmission:()=>void=()=>{};
+    const actor:PersistentActor<T,T>={key:'actor',pin:leaf.pin,input:codec,output:codec,stages:['prepare','finish'],
+      validateStage:(stage,v)=>stageCurrent&&stage==='prepare'&&Buffer.from(JSON.stringify(codec.encode(v))).equals(Buffer.from(JSON.stringify(codec.encode(input))))?
+        {kind:'accepted',value:undefined}:{kind:'rejected',code:'INVALID_DEFINITION'},
+      runStage:async(stage,v,scope)=>{
+        entered++;assert.equal(stage,'prepare');assert.deepEqual(v,input);assert.equal(scope.scopeId,scopeId);
+        checkAdmission();
+        assert.equal((await scope.work(1,()=>{throw Error('nested work not admitted');})).status,'FAILED');
+        return {status:'COMPLETE',value:output};
+      }};
+    const manifest=DurableRebindManifest.declare(r=>r.actor(actor));
+    const def=definition(id,codec,manifest,v=>v);
+    const options:StoreOptions={path,namespace:'app',storeId:id,declarations:manifest,policy:policy(()=>known,()=>1000)};
+    let store:DurableClientStore|undefined;
+    try{
+      store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+      const bound=take(store.bind(def)),run=take(store.createRun(bound,'request',input));
+      const claimed=take(store.claimRun(bound,run.id,0));
+      const pending=take(store.rootCheckpoint(bound,run.id,claimed,{next:'finish',state:input,
+        pending:{parentId:run.id,kind:'actor',declaration:actor,instanceKey:'stage-1',input,stage:'prepare'}}));
+      const occurrence=pending.pending[0]!;scopeId=occurrence.id;
+      const session=take(store.bindInitialNativeSession(bound,run.id,pending.run));
+      const sql=new DatabaseSync(path);
+      try{
+        const snapshot=()=>({run:sql.prepare('SELECT * FROM dh_runs WHERE run_id=?').get(run.id),
+          local:sql.prepare('SELECT * FROM dh_wf_'+bound.key+' WHERE run_id=?').get(run.id),
+          occurrence:sql.prepare('SELECT * FROM dh_occurrences WHERE root_id=? AND occurrence_id=?').get(run.id,scopeId),
+          reservations:sql.prepare('SELECT * FROM dh_reservation WHERE root_id=? ORDER BY admission_id').all(run.id),meta:sql.prepare('SELECT * FROM dh_meta').get()});
+        const actorRow=()=>snapshot().reservations.find(r=>String(r.admission_id).startsWith('actor:'));
+        const budget=(s:ReturnType<typeof snapshot>)=>(JSON.parse(String(s.run?.budget_json)) as {remaining:Record<string,number>}).remaining;
+        const result=await session.run(async root=>{
+          const before=snapshot();
+          assert.equal((await executeDeclaredActorStage(root,'foreign')).status,'FAILED');
+          stageCurrent=false;
+          assert.equal((await executeDeclaredActorStage(root,scopeId)).status,'FAILED');
+          stageCurrent=true;assert.equal(entered,0);assert.deepEqual(snapshot(),before);
+          sql.exec("CREATE TRIGGER actor_entry_fault BEFORE INSERT ON dh_reservation WHEN NEW.admission_id LIKE 'actor:%' BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
+          assert.equal((await executeDeclaredActorStage(root,scopeId)).status,'FAILED');assert.equal(entered,0);assert.deepEqual(snapshot(),before);
+          sql.exec('DROP TRIGGER actor_entry_fault');
+          checkAdmission=()=>{
+            const r=actorRow()!,data=JSON.parse(String(r.charge_json)) as {id:string;stage:string;pinDigest:string;inputDigest:string;charge:Record<string,number>};
+            assert.equal(r.state,'open');assert.equal(r.occurrence_id,scopeId);assert.equal(r.active_reserved_ms,0);
+            assert.deepEqual([data.id,data.stage,data.pinDigest,data.inputDigest],[scopeId,'prepare',occurrence.pinDigest,occurrence.inputDigest]);
+            const a=budget(before),b=budget(snapshot());
+            for(const key of ['calls','steps','work','events','activeScopes']) assert.equal(b[key],a[key]!-data.charge[key]!);
+            assert.equal(b.activeMs,a.activeMs);
+            assert.equal(snapshot().occurrence?.status,'pending');
+          };
+          if(failClose)sql.exec("CREATE TRIGGER actor_close_fault BEFORE UPDATE ON dh_reservation WHEN OLD.admission_id LIKE 'actor:%' BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
+          const value=await executeDeclaredActorStage(root,scopeId);
+          assert.equal(entered,1);
+          assert.equal(actorRow()?.state,failClose?'open':'settled');
+          if(failClose)assert.equal(value.status,'FAILED');
+          else assert.deepEqual(value,{status:'COMPLETE',value:output});
+          const after=snapshot();
+          assert.equal((await executeDeclaredActorStage(root,scopeId)).status,'FAILED');
+          assert.equal(entered,1);assert.deepEqual(snapshot(),after);
+          assert.equal(after.occurrence?.status,'pending');assert.equal(after.run?.outcome_json,null);
+          return {status:'FAILED',reason:{code:'FIXTURE_STOP',message:'No durable result publication'}};
+        },def.completion);
+        assert.equal(result.status,'FAILED');assert.equal(entered,1);
+        assert.equal(actorRow()?.state,failClose?'open':'settled');
+        assert.equal(snapshot().reservations.find(r=>r.admission_id==='root:1')?.state,failClose?'open':'settled');
+        assert.equal(session.dispositions().some(o=>o.kind==='scope'&&o.scopeId===scopeId&&o.phase==='closed'),!failClose);
+        if(failClose)sql.exec('DROP TRIGGER actor_close_fault');
+        assert.equal(snapshot().run?.outcome_json,null);
+        assert.equal(snapshot().occurrence?.status,'pending');
+      }finally{sql.close();}
+    }finally{store?.close();}
+  }
+  try{
+    await exercise('catalog-actor',quantity,12n,84n,false);
+    await exercise('repair-actor',deadline,new Date('2027-01-01T00:00:00Z'),new Date('2027-01-08T00:00:00Z'),true);
+  }finally{rmSync(dir,{recursive:true,force:true});}
 });

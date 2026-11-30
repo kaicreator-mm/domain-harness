@@ -1,6 +1,7 @@
 // Actual child process owns the persisted Run until the parent observes its exit.
 import { setInterval, clearInterval } from 'node:timers';
 import { DurableClientStore } from '../../dist/durable-store.js';
+import { executeDeclaredActorStage } from '../../dist/native-workflow-composition.js';
 import { DurableRebindManifest, definitionManifestDigest } from '../../dist/durable-codec.js';
 import { defaultDurableStoreLimits } from '../../dist/durable-contract.js';
 const [path,runId,encodedIdentity,nonce,checkpoint]=process.argv.slice(2);
@@ -8,7 +9,7 @@ const known=JSON.parse(encodedIdentity);
 const ok=value=>({kind:'accepted',value});
 const deny=code=>({kind:'rejected',code});
 const take=r=>{if(r.kind!=='accepted')throw Error(r.code);return r.value;};
-const manifest=DurableRebindManifest.declare(()=>{});
+let manifest=DurableRebindManifest.declare(()=>{});
 const codec={id:'quantity',version:1,encode:v=>v.toString(),decode:v=>typeof v==='string'&&/^[1-9]\d*$/.test(v)?ok(BigInt(v)):deny('CODEC_INVALID')};
 const owner={id:'child-owner',hostId:'local',processId:process.pid,incarnationNonce:nonce};
 const policy={
@@ -29,11 +30,35 @@ const definition={
   initialize:v=>({next:'finish',state:v}),
   continuations:{finish:async(_ctx,v)=>({kind:'complete',outcome:{status:'COMPLETE',value:v}})},
 };
+let actor;
+if(checkpoint==='native-actor'){
+  const leaf={...definition,pin:{...definition.pin,definitionId:'owner-actor-stage'},completion:{...definition.completion,goal:'owner-actor-stage'}};
+  leaf.pin.codecManifestDigest=take(definitionManifestDigest(leaf,defaultDurableStoreLimits()));
+  actor={key:'actor',pin:leaf.pin,input:codec,output:codec,stages:['prepare'],
+    validateStage:(stage,input)=>stage==='prepare'&&input===12n?ok(undefined):deny('INVALID_DEFINITION'),
+    runStage:async()=>{
+      process.send({owner,claimed:take(store.inspect(runId))});
+      await new Promise(()=>{setInterval(()=>{},1000);});
+      throw Error('unreachable');
+    }};
+  manifest=DurableRebindManifest.declare(r=>r.actor(actor));
+  definition.manifest=manifest;
+}
 definition.pin.codecManifestDigest=take(definitionManifestDigest(definition,defaultDurableStoreLimits()));
 const store=take(DurableClientStore.open({path,namespace:'app',storeId:'owner',declarations:manifest,policy},'open-known'));
 const bound=take(store.bind(definition));
 const claimed=take(store.claimRun(bound,runId,0));
 const boundary=checkpoint==='checkpoint'?take(store.rootCheckpoint(bound,runId,claimed,{next:'finish',state:84n})):checkpoint==='reservation'?take(store.reserveRootEntry(bound,runId,claimed)):undefined;
+if(checkpoint==='native-actor'){
+  const pending=take(store.rootCheckpoint(bound,runId,claimed,{next:'finish',state:12n,
+    pending:{parentId:runId,kind:'actor',declaration:actor,instanceKey:'kill-stage',input:12n,stage:'prepare'}}));
+  const session=take(store.bindInitialNativeSession(bound,runId,pending.run));
+  await session.run(async root=>{
+    await executeDeclaredActorStage(root,pending.pending[0].id);
+    throw Error('unreachable');
+  },definition.completion);
+  throw Error('native-actor did not reach kill barrier');
+}
 if(checkpoint==='native-node'){
   const session=take(store.bindInitialNativeSession(bound,runId,claimed));
   await session.run(async root=>{

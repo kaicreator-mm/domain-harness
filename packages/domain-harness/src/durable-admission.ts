@@ -55,7 +55,7 @@ import { WorkflowResourceLedger, frameScanWork } from './workflow-resource-contr
 import type { ResourceCharge } from './workflow-resource-control.js';
 import type { SQLiteTransaction } from './standard-sqlite.js';
 import { logicalBytes } from './durable-storage-budget.js';
-import { managedRegionEntryCharge, fixedNodeCharge } from './workflow-managed-runtime.js';
+import { managedRegionEntryCharge, fixedNodeCharge, managedActorEntryCharge } from './workflow-managed-runtime.js';
 import { lookupOccurrenceDeclaration } from './durable-codec.js';
 import type { DurableRebindManifest } from './durable-codec.js';
 import type { FixedNodeChargeSpec } from './workflow-managed-runtime.js';
@@ -67,11 +67,12 @@ interface StoredReservation {
 }
 interface RootReservation extends StoredReservation {readonly charge:ResourceCharge}
 interface RegionBudget {readonly id:string;readonly maxWork:number;readonly charge:ResourceCharge}
+interface ActorBudget {readonly id:string;readonly pinDigest:string;readonly inputDigest:string;readonly stage:string;readonly charge:ResourceCharge}
 interface LocalDebit {readonly id:string;readonly prior:number|undefined;readonly remaining:number}
 interface RootLedger {
   readonly clockSource:string;readonly charge:ResourceCharge;readonly chargeJson:string;
   readonly remaining:Readonly<ReturnType<WorkflowResourceLedger['remaining']>&{activeMs:number}>;
-  readonly history:readonly RootReservation[];readonly regions:ReadonlyMap<string,RegionBudget>;readonly locals:ReadonlyMap<string,number>;
+  readonly history:readonly RootReservation[];readonly regions:ReadonlyMap<string,RegionBudget>;readonly locals:ReadonlyMap<string,number>;readonly actors:ReadonlyMap<string,ActorBudget>;
 }
 const initialLedger=(native:Readonly<Record<string,unknown>>)=>new WorkflowResourceLedger(Number(native.maxCalls),Number(native.maxSteps),{
   maxWork:Number(native.maxWork),maxEvents:Number(native.maxEvents),maxActiveScopes:Number(native.maxActiveScopes),
@@ -100,10 +101,15 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
       if(!d||!isInteger(d.limits.maxWork)||d.limits.maxWork>2**31-1) return rejected('INVALID_DEFINITION');
       regions.set(node.id,{id:node.id,maxWork:d.limits.maxWork,charge:managedRegionEntryCharge(frameScanWork(Number(native.knowledgeMaxItems)),d.knowledge.maxItems)});
     }
+    const actors=new Map<string,ActorBudget>();
+    for(const n of closure) if(n.kind==='actor'&&n.parentId===row.run_id&&n.stage!==undefined){
+      actors.set(n.id,{id:n.id,pinDigest:n.pinDigest,inputDigest:n.inputDigest,stage:n.stage,
+        charge:managedActorEntryCharge(frameScanWork(Number(native.knowledgeMaxItems)),1)});
+    }
     const cap=Math.min(p.maxOperationsPerRun,p.maxStageSubjects);
     const count=tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_reservation WHERE root_id=? LIMIT ?)',[row.run_id,cap+1])!.n;
     if(count>cap) return rejected('BOUND_EXCEEDED');
-    const records:{item:StoredReservation;order:number;region?:RegionBudget;call?:ResourceCharge;node?:ResourceCharge}[]=[];
+    const records:{item:StoredReservation;order:number;region?:RegionBudget;call?:ResourceCharge;node?:ResourceCharge;actor?:ActorBudget}[]=[];
     let cursor='';
     for(let i=0;i<count;i++){
       const item=tx.get<StoredReservation>("SELECT admission_id,occurrence_id,epoch,owner_incarnation,charge_json,active_reserved_ms,state FROM dh_reservation WHERE root_id=? AND admission_id>? AND length(CAST(admission_id AS BLOB))<=? AND length(CAST(occurrence_id AS BLOB))<=? AND length(CAST(owner_incarnation AS BLOB))<=? AND length(CAST(charge_json AS BLOB))<=? AND model_dispatch_state IS NULL ORDER BY admission_id LIMIT 1",
@@ -111,6 +117,15 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
       if(!item||!isInteger(item.epoch)||item.epoch<1||item.epoch>row.epoch) return rejected('STORE_CORRUPT');
       cursor=item.admission_id;
       if(item.admission_id==='root:'+item.epoch&&item.occurrence_id===row.run_id) records.push({item,order:0});
+      else if(item.admission_id.startsWith('actor:')){
+        const match=/^actor:([1-9][0-9]*):([1-9][0-9]*)$/.exec(item.admission_id),order=Number(match?.[2]);
+        const actor=actors.get(item.occurrence_id);
+        if(!actor||!match||Number(match[1])!==item.epoch||!isInteger(order)||order>row.revision||
+           item.active_reserved_ms!==0||!['open','settled','spent'].includes(item.state)) return rejected('STORE_CORRUPT');
+        const exact=canonicalDurableJson(actor,p,p.maxRecordBytes);
+        if(exact.kind!=='accepted'||exact.value!==item.charge_json) return rejected('STORE_CORRUPT');
+        records.push({item,order,actor});
+      }
       else if(item.admission_id.startsWith('node:')){
         const match=/^node:([1-9][0-9]*):([1-9][0-9]*)$/.exec(item.admission_id),order=Number(match?.[2]);
         if(!match||Number(match[1])!==item.epoch||!isInteger(order)||order>row.revision||item.occurrence_id!==row.run_id||
@@ -140,18 +155,24 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
     const history:RootReservation[]=[],locals=new Map<string,number>(),seen=new Set<string>();
     const ledger=initialLedger(native);
     let activeMs=Number(native.maxActiveMs),lastEpoch=0,lastOrder=-1,priorOpen=false,epochOwner='',rootInEpoch=false,regionInEpoch=false,nodeOpen=false,rootState:StoredReservation['state']|undefined;
-    for(const {item,order,region,call,node} of records){
+    const actorAdmissions=new Set<string>();
+    for(const {item,order,region,call,node,actor} of records){
       if(item.epoch!==lastEpoch){lastEpoch=item.epoch;lastOrder=-1;seen.clear();epochOwner=item.owner_incarnation;rootInEpoch=false;regionInEpoch=false;nodeOpen=false;rootState=undefined;}
       if(item.owner_incarnation!==epochOwner) return rejected('STORE_CORRUPT');
-      if(node){
+      if(actor){
+        if(actorAdmissions.has(actor.id)) return rejected('STORE_CORRUPT');
+        actorAdmissions.add(actor.id);
+      }
+      const nestedCharge=node??actor?.charge;
+      if(nestedCharge){
         if(!rootInEpoch||regionInEpoch||nodeOpen||order<=lastOrder||Number(native.maxActiveScopes)<2||
            readOwner(item.owner_incarnation,p).kind!=='accepted'||item.epoch===row.epoch&&item.owner_incarnation!==row.owner_incarnation||
            item.state==='open'&&(item.epoch!==row.epoch||rootState!=='open')||item.state==='spent'&&(item.epoch===row.epoch||rootState!=='spent')) return rejected('STORE_CORRUPT');
-        const owner={},reserved=ledger.reserve(owner,node);
+        const owner={},reserved=ledger.reserve(owner,nestedCharge);
         if(!reserved.ok) return rejected('STORE_CORRUPT');
         if(item.state==='open') nodeOpen=true;
         else reserved.ticket.close(owner);
-        history.push({...item,charge:node});lastOrder=order;continue;
+        history.push({...item,charge:nestedCharge});lastOrder=order;continue;
       }
       if(call){
         if(!rootInEpoch||regionInEpoch||nodeOpen||order<=lastOrder||readOwner(item.owner_incarnation,p).kind!=='accepted'||
@@ -200,7 +221,7 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
     const exact=budgetJson(row,native,persisted.clockSource,remaining,p);
     if(exact.kind!=='accepted') return exact;
     if(exact.value!==row.budget_json) return rejected('PIN_MISMATCH');
-    return accepted({clockSource:persisted.clockSource,charge,chargeJson:chargeJson.value,remaining,history:Object.freeze(history),regions,locals});
+    return accepted({clockSource:persisted.clockSource,charge,chargeJson:chargeJson.value,remaining,history:Object.freeze(history),regions,locals,actors});
   } catch {return rejected('STORE_CORRUPT');}
 }
 
@@ -254,7 +275,7 @@ export function prepareRootSettlement(row:RunRow,native:Readonly<Record<string,u
   budget:string;open:RootReservation;chargeJson:string;bytes:number
 }>> {
   const opens=ledger.history.filter(x=>x.state==='open'),open=opens[0];
-  if(opens.length!==1||!open||open.admission_id.startsWith('node:')||!isInteger(elapsed)||elapsed<1) return rejected('REVISION_CONFLICT');
+  if(opens.length!==1||!open||(open.admission_id.startsWith('node:')||open.admission_id.startsWith('actor:'))||!isInteger(elapsed)||elapsed<1) return rejected('REVISION_CONFLICT');
   const available=ledger.remaining.activeMs+open.active_reserved_ms;
   const consumedMs=Math.min(available,elapsed);
   const scopes=ledger.remaining.activeScopes+(open.charge.activeScopes??0);
@@ -276,7 +297,7 @@ function validRootCall(c:ResourceCharge,native:Readonly<Record<string,unknown>>)
 export function prepareRootCall(row:RunRow,native:Readonly<Record<string,unknown>>,ledger:RootLedger,p:DurableStoreLimits,charge:ResourceCharge):DurableReply<Readonly<{
   budget:string;fields:readonly [string,string,string,number,string,string,number,'spent'];bytes:number;local?:never
 }>> {
-  if(!row.owner_incarnation||!validRootCall(charge,native)||ledger.history.some(x=>x.state==='open'&&x.admission_id.startsWith('node:'))||!ledger.history.some(x=>x.admission_id==='root:'+row.epoch&&x.state==='open'))
+  if(!row.owner_incarnation||!validRootCall(charge,native)||ledger.history.some(x=>x.state==='open'&&(x.admission_id.startsWith('node:')||x.admission_id.startsWith('actor:')))||!ledger.history.some(x=>x.admission_id==='root:'+row.epoch&&x.state==='open'))
     return rejected('CONTROL_STOPPED');
   const r=ledger.remaining;
   const next=new WorkflowResourceLedger(r.calls,r.steps,{maxWork:r.work,maxEvents:r.events,maxActiveScopes:r.activeScopes,
@@ -326,11 +347,35 @@ export function prepareRootNode(row:RunRow,native:Readonly<Record<string,unknown
 export function prepareNodeSettlement(row:RunRow,native:Readonly<Record<string,unknown>>,ledger:RootLedger,id:string,p:DurableStoreLimits):DurableReply<Readonly<{
   budget:string;open:RootReservation;chargeJson:string;bytes:number
 }>> {
-  const open=ledger.history.find(x=>x.admission_id===id&&x.state==='open'&&id.startsWith('node:'));
+  const open=ledger.history.find(x=>x.admission_id===id&&x.state==='open'&&(id.startsWith('node:')||id.startsWith('actor:')));
   if(!open||!ledger.history.some(x=>x.admission_id==='root:'+row.epoch&&x.state==='open')) return rejected('REVISION_CONFLICT');
   const scopes=ledger.remaining.activeScopes+(open.charge.activeScopes??0);
   if(scopes>Number(native.maxActiveScopes)) return rejected('STORE_CORRUPT');
   const budget=budgetJson(row,native,ledger.clockSource,{...ledger.remaining,activeScopes:scopes},p);
   if(budget.kind!=='accepted') return budget;
   return accepted({budget:budget.value,open,chargeJson:open.charge_json,bytes:Buffer.byteLength(budget.value)-Buffer.byteLength(row.budget_json)+Buffer.byteLength('settled')-Buffer.byteLength('open')});
+}
+
+
+/** 登记 Actor 阶段仅可首次调度；未知或已调度阶段不得通过重开自动重放。 */
+export function prepareActorEntry(row:RunRow,native:Readonly<Record<string,unknown>>,ledger:RootLedger,p:DurableStoreLimits,id:string,actual:ResourceCharge):DurableReply<Readonly<{
+  budget:string;fields:readonly [string,string,string,number,string,string,number,'open'];bytes:number;local?:never
+}>> {
+  const actor=ledger.actors.get(id);
+  if(!actor||!row.owner_incarnation||ledger.history.some(x=>x.occurrence_id===id)||
+     ledger.history.filter(x=>x.state==='open').length!==1||!ledger.history.some(x=>x.admission_id==='root:'+row.epoch&&x.state==='open')) return rejected('CONTROL_STOPPED');
+  const keys=['calls','steps','work','events','activeScopes','terminalReads','modelCalls','modelRetries','outputTokens'] as const;
+  if(keys.some(k=>(actual[k]??0)!==(actor.charge[k]??0))) return rejected('PIN_MISMATCH');
+  const r=ledger.remaining;
+  const next=new WorkflowResourceLedger(r.calls,r.steps,{maxWork:r.work,maxEvents:r.events,maxActiveScopes:r.activeScopes,
+    ...(native.model===undefined?{}:{model:{maxCalls:r.modelCalls,maxRetries:r.modelRetries,maxOutputTokens:Number((native.model as {maxOutputTokens:number}).maxOutputTokens)}})});
+  if(!next.reserve({},actor.charge).ok) return rejected('BUDGET_EXHAUSTED');
+  const budget=budgetJson(row,native,ledger.clockSource,{...next.remaining(),activeMs:r.activeMs},p);
+  if(budget.kind!=='accepted') return budget;
+  const encoded=canonicalDurableJson(actor,p,p.maxRecordBytes);
+  if(encoded.kind!=='accepted') return encoded;
+  const admissionId='actor:'+row.epoch+':'+(row.revision+1);
+  if(!isKey(admissionId,p.maxKeyBytes)) return rejected('BOUND_EXCEEDED');
+  const fields=[row.run_id,admissionId,id,row.epoch,row.owner_incarnation,encoded.value,0,'open'] as const;
+  return accepted({budget:budget.value,fields,bytes:logicalBytes(fields)+Buffer.byteLength(budget.value)-Buffer.byteLength(row.budget_json)});
 }

@@ -208,7 +208,7 @@ export function executeBoundNode<I, O>(root: NativeWorkflowContext, definition: 
   return boundNodes.get(root)?.(definition, options, binding) ?? Promise.resolve(managedFailure('WORKFLOW_SCOPE_CLOSED'));
 }
 
-const scopeBorrowers = new WeakMap<NativeWorkflowContext, <T>(depth: number, action: WorkflowHandler<T>, local?: number, actorProjections?: number, region?: WorkflowNodeOptions, prepaid?: boolean) => Promise<Result<T>>>();
+const scopeBorrowers = new WeakMap<NativeWorkflowContext, <T>(depth: number, action: WorkflowHandler<T>, local?: number, actorProjections?: number, region?: WorkflowNodeOptions, prepaid?: boolean, occurrenceId?:string) => Promise<Result<T>>>();
 
 /** 内部 Region/Actor 入口使用同一借用生命周期；不从 SDK 根导出。 */
 export function borrowWorkflowScope<T>(root: NativeWorkflowContext, maxDescendantDepth: number,
@@ -455,7 +455,7 @@ export interface AttachedActorScope {
 }
 
 export function borrowActorScope<T>(root: NativeWorkflowContext, maxProjections: number,
-  action: (scope: NativeWorkflowContext, actor: AttachedActorScope) => Result<T> | Promise<Result<T>>): Promise<Result<T>> {
+  action: (scope: NativeWorkflowContext, actor: AttachedActorScope) => Result<T> | Promise<Result<T>>, occurrenceId?:string): Promise<Result<T>> {
   const borrow = scopeBorrowers.get(root);
   if (!borrow || !Number.isSafeInteger(maxProjections) || maxProjections < 1 || maxProjections > 65536) {
     return Promise.resolve(managedFailure('WORKFLOW_INVALID_LIMIT'));
@@ -493,7 +493,7 @@ export function borrowActorScope<T>(root: NativeWorkflowContext, maxProjections:
       stop: cancel => { lifetime.stopAdmission(cancel); },
     };
     return action(child, attached);
-  }, undefined, maxProjections);
+  }, undefined, maxProjections,undefined,false,occurrenceId);
 }
 
 interface AncestorLimit {
@@ -513,7 +513,7 @@ export class NativeWorkflowContext {
   ) {
     scopeLifetimes.set(this, new ScopeLifetime());
     boundNodes.set(this, (definition, options, binding) => this.runNode(definition, binding.input, options, binding));
-    scopeBorrowers.set(this, (depth, action, local, actorProjections, region, prepaid) => this.borrow(depth, action, local, actorProjections, region, prepaid));
+    scopeBorrowers.set(this, (depth, action, local, actorProjections, region, prepaid,occurrenceId) => this.borrow(depth, action, local, actorProjections, region, prepaid,occurrenceId));
   }
 
   public get signal(): AbortSignal { return scopeLifetime(this).signal; }
@@ -620,7 +620,7 @@ export class NativeWorkflowContext {
     return this.borrow(maxDescendantDepth, action);
   }
 
-  private async borrow<T>(maxDescendantDepth: number, action: WorkflowHandler<T>, maxLocalWork?: number, actorProjections?: number, region?: WorkflowNodeOptions, prepaid = false): Promise<Result<T>> {
+  private async borrow<T>(maxDescendantDepth: number, action: WorkflowHandler<T>, maxLocalWork?: number, actorProjections?: number, region?: WorkflowNodeOptions, prepaid = false,occurrenceId?:string): Promise<Result<T>> {
     const parent = scopeLifetime(this);
     if (!parent.admissible()) return failure('WORKFLOW_SCOPE_CLOSED');
     if (!validLimit(maxDescendantDepth) || (parent.managed && maxDescendantDepth > 2 ** 31 - 1)) return failure('WORKFLOW_INVALID_LIMIT');
@@ -629,7 +629,7 @@ export class NativeWorkflowContext {
     const managed = parent.managed;
     let scope: ManagedScope | undefined;
     if (managed) {
-      const admitted = managed.reserveScope(this.scopeId, undefined, parent.scope, maxLocalWork, actorProjections, region, prepaid);
+      const admitted = managed.reserveScope(this.scopeId, undefined, parent.scope, maxLocalWork, actorProjections, region, prepaid,occurrenceId);
       if ('code' in admitted) return managedFailure(admitted.code);
       scope = admitted.scope;
     } else {
@@ -711,11 +711,18 @@ export class NativeWorkflowContext {
   }
 }
 
-let issueAdmissionBoundSession:(limits:WorkflowLimits,runtime:ManagedRuntime)=>StandardWorkflowSession;
+type DeclaredActorRunner=(root:NativeWorkflowContext,occurrenceId:string)=>Promise<Result<unknown>>;
+const declaredActorRunners=new WeakMap<NativeWorkflowContext,DeclaredActorRunner>();
+/** 只由已绑定的持久根上下文执行真实登记阶段；普通原生上下文没有该入口。 */
+export function executeDeclaredActorStage(root:NativeWorkflowContext,occurrenceId:string):Promise<Result<unknown>> {
+  if(!scopeLifetimes.get(root)?.admissible()) return Promise.resolve(managedFailure('WORKFLOW_SCOPE_CLOSED'));
+  return declaredActorRunners.get(root)?.(root,occurrenceId)??Promise.resolve(managedFailure('WORKFLOW_DURABLE_ADMISSION'));
+}
+let issueAdmissionBoundSession:(limits:WorkflowLimits,runtime:ManagedRuntime,actor?:DeclaredActorRunner)=>StandardWorkflowSession;
 
 /** 内部持久准入使用原有 Session 和实际作用域关闭；不增加 SDK 根入口。 */
-export function createAdmissionBoundSession(limits:WorkflowLimits,runtime:ManagedRuntime):StandardWorkflowSession {
-  return issueAdmissionBoundSession(limits,runtime);
+export function createAdmissionBoundSession(limits:WorkflowLimits,runtime:ManagedRuntime,actor?:DeclaredActorRunner):StandardWorkflowSession {
+  return issueAdmissionBoundSession(limits,runtime,actor);
 }
 
 /** 每个业务根 Workflow 显式创建独立会话，内部不包含 KDP/Package Loader。
@@ -726,6 +733,7 @@ export class StandardWorkflowSession {
   private budget: RootBudget;
   private started = false;
   private admissionOnly = false;
+  private declaredActor:DeclaredActorRunner|undefined;
 
   private readonly limits: WorkflowLimits;
   private readonly control: WorkflowControlOptions | undefined;
@@ -744,11 +752,12 @@ export class StandardWorkflowSession {
   }
 
   static {
-    issueAdmissionBoundSession=(limits,runtime)=>{
+    issueAdmissionBoundSession=(limits,runtime,actor)=>{
       const session=new StandardWorkflowSession(limits,runtime.control);
       session.budget=new RootBudget(session.limits,session.control,runtime.ledger);
       session.managed=runtime;
       session.admissionOnly=true;
+      session.declaredActor=actor;
       return session;
     };
   }
@@ -800,6 +809,7 @@ export class StandardWorkflowSession {
         { depth: 0, descendants: this.limits.maxDepth },
       ], 0);
       scopeLifetimes.set(root, lifetime);
+      if(this.declaredActor) declaredActorRunners.set(root,this.declaredActor);
       let result: Result<T>;
       let requirements: ReturnType<ManagedRuntime['requirements']>;
       try {

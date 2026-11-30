@@ -168,13 +168,21 @@ export function managedRegionEntryCharge(parentFrameCost:number,maxItems:number)
     events:3,activeScopes:1,terminalReads:0});
 }
 
+/** 原生 Actor 入口和持久阶段共用同一预付公式。 */
+export function managedActorEntryCharge(parentFrame:number,projections:number):ResourceCharge {
+  if(!valid(parentFrame)||!valid(projections,65536)||projections<1) throw RangeError('Invalid actor charge');
+  return Object.freeze({calls:1,steps:2,work:4+3*EVENT_SCAN_WORK+4*parentFrame+1+projections*(1+EVENT_SCAN_WORK+parentFrame),
+    events:3+projections,activeScopes:1,terminalReads:0});
+}
+
 /** 原生根标识由 SDK 分配；持久模式在创建事务前分配，重开时不得重新生成。 */
 export function allocateNativeRootId():string {return randomUUID();}
 
 /** 根账本、时钟和输出归属同一个 Session；内部机制不从 SDK 根导出。 */
 export class ManagedRuntime {
   readonly runId:string;
-  #reservationKind:"root"|"call"|"node"|undefined;
+  #reservationKind:"root"|"call"|"node"|"actor"|undefined;
+  #declaredOccurrence:string|undefined;
   #nodeSpec:FixedNodeChargeSpec|undefined;
   #durableScope:ManagedScope|undefined;
   readonly #durableRoot:boolean;
@@ -239,10 +247,10 @@ export class ManagedRuntime {
   #last: Frame | undefined;
 
   constructor(readonly control: WorkflowControlOptions, readonly ledger: WorkflowResourceLedger,
-    durable?:Readonly<{runId:string;reserve:(kind:"root"|"call"|"node",charge:Parameters<AdmissionBoundary>[0],local:Parameters<AdmissionBoundary>[1],spec?:FixedNodeChargeSpec)=>ReturnType<AdmissionBoundary>}>) {
+    durable?:Readonly<{runId:string;reserve:(kind:"root"|"call"|"node"|"actor",charge:Parameters<AdmissionBoundary>[0],local:Parameters<AdmissionBoundary>[1],spec?:FixedNodeChargeSpec,occurrenceId?:string)=>ReturnType<AdmissionBoundary>}>) {
     this.runId=durable?.runId??allocateNativeRootId();
     this.#durableRoot=durable!==undefined;
-    if(durable) installAdmissionBoundary(ledger,(charge,local)=>this.#reservationKind?durable.reserve(this.#reservationKind,charge,local,this.#nodeSpec):undefined);
+    if(durable) installAdmissionBoundary(ledger,(charge,local)=>this.#reservationKind?durable.reserve(this.#reservationKind,charge,local,this.#nodeSpec,this.#declaredOccurrence):undefined);
     const l = control.limits;
     if (!validManagedControl(control)) throw new RangeError('Invalid managed workflow options');
     this.clock = new WorkflowClock(l.maxActiveMs, l.maxWallMs, l.maxSettlementMs, control.signal);
@@ -419,9 +427,10 @@ export class ManagedRuntime {
     return true;
   }
 
-  public reserveScope(parentId?: string, completion?: WorkflowCompletionPolicy<unknown>, parent?: ManagedScope, maxLocalWork?: number, actorProjections?: number, region?: WorkflowNodeOptions, prepaid = false):
+  public reserveScope(parentId?: string, completion?: WorkflowCompletionPolicy<unknown>, parent?: ManagedScope, maxLocalWork?: number, actorProjections?: number, region?: WorkflowNodeOptions, prepaid = false, occurrenceId?:string):
     { scope: ManagedScope } | { code: string } {
     if (!this.available()||this.#reservationKind!==undefined) return { code: 'WORKFLOW_STOPPED' };
+    if(occurrenceId!==undefined&&(!this.#durableRoot||parent!==this.#durableScope||!parent||actorProjections!==1||region||completion||prepaid||maxLocalWork!==undefined)) return {code:"WORKFLOW_DURABLE_ADMISSION"};
     if (actorProjections !== undefined && (!valid(actorProjections, 65536) || actorProjections < 1
       || completion !== undefined || parent === undefined)) return { code: 'WORKFLOW_INVALID_LIMIT' };
     if (region && (completion || !parent || !valid(region.knowledge.maxItems, 4096)
@@ -436,6 +445,7 @@ export class ManagedRuntime {
       ? managedRootCharge(this.control.knowledge.maxItems,this.control.limits.maxEvents,reads,completion.observe!==undefined)
       : region && actorProjections===undefined
       ? managedRegionEntryCharge(this.frameChainCost(parent),region.knowledge.maxItems)
+      : actorProjections!==undefined?managedActorEntryCharge(this.frameChainCost(parent),actorProjections)
       : { calls: finalCalls + actorCalls, steps: 1 + finalCalls + actorCalls,
       work: 4 + 3 * EVENT_SCAN_WORK + finalCalls + (completion === undefined
         ? 4 * (this.frameChainCost(parent) + (region ? frameScanWork(region.knowledge.maxItems) : 0)) : knowledgeScanWork(this.control.knowledge.maxItems) + (8 + reads) * this.frameCost + this.progressScanCost)
@@ -456,14 +466,15 @@ export class ManagedRuntime {
     } else {
       local = maxLocalWork === undefined ? parent?.local : this.ledger.local(maxLocalWork, parent?.local);
       const root=!parent&&parentId===undefined&&completion!==undefined&&actorProjections===undefined&&!region;
-      this.#reservationKind=root?"root":undefined;
+      this.#reservationKind=root?"root":occurrenceId!==undefined?"actor":undefined;
+      this.#declaredOccurrence=occurrenceId;
       let admission:ReturnType<WorkflowResourceLedger['reserve']>;
       try {admission=this.ledger.reserve(owner,charge,local);}
-      finally {this.#reservationKind=undefined;}
+      finally {this.#reservationKind=undefined;this.#declaredOccurrence=undefined;}
       if (!admission.ok) return { code: admission.code };
       ticket = admission.ticket;
     }
-    const scope:ManagedScope={ id: this.#durableRoot&&!parent&&parentId===undefined?this.runId:randomUUID(), ...(parentId === undefined ? {} : { parentId }),
+    const scope:ManagedScope={ id: occurrenceId??(this.#durableRoot&&!parent&&parentId===undefined?this.runId:randomUUID()), ...(parentId === undefined ? {} : { parentId }),
       owner, ticket, delivery: 'not-required', diagnostic: false, ...(parent === undefined ? {} : { parent }), ...(local === undefined ? {} : { local }),
       ...(actorProjections === undefined ? {} : { actor: { remaining: P } }),
       ...(region ? { policy: { knowledge: Object.freeze({ ...region.knowledge }), current: region.current }, feedbackCount: 0 } : {}) };
