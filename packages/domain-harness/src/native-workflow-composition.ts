@@ -722,11 +722,25 @@ export function executeDeclaredRegion(root:NativeWorkflowContext,occurrenceId:st
   if(!scopeLifetimes.get(root)?.admissible()) return Promise.resolve(managedFailure('WORKFLOW_SCOPE_CLOSED'));
   return declaredRegionRunners.get(root)?.(root,occurrenceId)??Promise.resolve(managedFailure('WORKFLOW_DURABLE_ADMISSION'));
 }
-let issueAdmissionBoundSession:(limits:WorkflowLimits,runtime:ManagedRuntime,actor?:DeclaredActorRunner,region?:DeclaredActorRunner)=>StandardWorkflowSession;
+/** 同步本地 Memory 读也通过实际受控作用域扣账和前后置当前性检查。 */
+export function guardLiveMemory<T>(root:NativeWorkflowContext,work:number,action:()=>T):T|undefined {
+  const life=scopeLifetimes.get(root);
+  if(!life?.admissible()||!life.managed||!life.scope) return undefined;
+  const reserved=life.managed.reserveCall(life.scope,1,work);
+  if('code' in reserved||!reserved.frame) return undefined;
+  const finish=life.begin();
+  try{
+    if(!life.admissible()) return undefined;
+    const result=action();
+    return life.admissible()&&life.managed.checkFrames(life.scope,reserved.frame)?result:undefined;
+  }finally{finish();}
+}
+
+let issueAdmissionBoundSession:(limits:WorkflowLimits,runtime:ManagedRuntime,actor?:DeclaredActorRunner,region?:DeclaredActorRunner,allowComplete?:boolean)=>StandardWorkflowSession;
 
 /** 内部持久准入使用原有 Session 和实际作用域关闭；不增加 SDK 根入口。 */
-export function createAdmissionBoundSession(limits:WorkflowLimits,runtime:ManagedRuntime,actor?:DeclaredActorRunner,region?:DeclaredActorRunner):StandardWorkflowSession {
-  return issueAdmissionBoundSession(limits,runtime,actor,region);
+export function createAdmissionBoundSession(limits:WorkflowLimits,runtime:ManagedRuntime,actor?:DeclaredActorRunner,region?:DeclaredActorRunner,allowComplete=false):StandardWorkflowSession {
+  return issueAdmissionBoundSession(limits,runtime,actor,region,allowComplete);
 }
 
 /** 每个业务根 Workflow 显式创建独立会话，内部不包含 KDP/Package Loader。
@@ -757,11 +771,11 @@ export class StandardWorkflowSession {
   }
 
   static {
-    issueAdmissionBoundSession=(limits,runtime,actor,region)=>{
+    issueAdmissionBoundSession=(limits,runtime,actor,region,allowComplete)=>{
       const session=new StandardWorkflowSession(limits,runtime.control);
       session.budget=new RootBudget(session.limits,session.control,runtime.ledger);
       session.managed=runtime;
-      session.admissionOnly=true;
+      session.admissionOnly=!allowComplete;
       session.declaredActor=actor;
       session.declaredRegion=region;
       return session;

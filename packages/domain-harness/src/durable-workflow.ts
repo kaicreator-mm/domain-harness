@@ -35,51 +35,63 @@ export class DurableWorkflowElement<I,M extends object,S,O,C extends string> {
 const memorySeal=Symbol('durable-memory');
 type MemoryFactory=<M extends object>(store:DurableClientStore,domain:MemoryDomain<M>)=>WorkflowMemoryElement<M>;
 let issueMemory:MemoryFactory;
+let issueLiveMemory:<M extends object>(access:WorkflowMemoryAccess<M>)=>WorkflowMemoryElement<M>;
+
+/** 内部作用域 Memory 句柄由真实存储访问器签发，非 SDK 根入口。 */
+export function createLiveWorkflowMemory<M extends object>(access:WorkflowMemoryAccess<M>):WorkflowMemoryElement<M> {
+  return issueLiveMemory(access);
+}
 
 /** 受信领域的类型化记忆管理入口；句柄不授予额外作用域权限。
  * @dhKind standard-element
  * @dhCapability workflow
  */
 export class WorkflowMemoryElement<M extends object> implements WorkflowMemoryAccess<M> {
-  readonly #store:DurableClientStore;
-  readonly #domain:MemoryDomain<M>;
-  private constructor(token:symbol,store:DurableClientStore,domain:MemoryDomain<M>) {
+  readonly #access:WorkflowMemoryAccess<M>;
+  private constructor(token:symbol,access:WorkflowMemoryAccess<M>) {
     if (token!==memorySeal) throw Error('DH_DURABLE_MEMORY_UNADMITTED');
-    this.#store=store;this.#domain=domain;
+    this.#access=Object.freeze(access);
   }
   static {
-    issueMemory=<M extends object>(store:DurableClientStore,domain:MemoryDomain<M>)=>new WorkflowMemoryElement(memorySeal,store,domain);
+    issueLiveMemory=<M extends object>(access:WorkflowMemoryAccess<M>)=>new WorkflowMemoryElement(memorySeal,access);
+    issueMemory=<M extends object>(store:DurableClientStore,domain:MemoryDomain<M>)=>new WorkflowMemoryElement<M>(memorySeal,{
+      read:(key,ref)=>store.readSharedMemoryRecord(domain,key,ref),
+      query:(key,request)=>store.querySharedMemory(domain,key,request),
+      capture:(key,scope,candidate)=>store.captureSharedMemory(domain,key,scope,candidate),
+      correct:(key,ref,candidate)=>store.correctSharedMemory(domain,key,ref,candidate),
+      metadata:ref=>{const key=store.memoryFieldKey(domain,ref);return key.kind==='accepted'?store.metadataSharedMemory(domain,key.value,ref):key;},
+      queryMetadata:(key,request)=>store.querySharedMemoryMetadata(domain,key,request),
+      revoke:ref=>{const key=store.memoryFieldKey(domain,ref);return key.kind==='accepted'?store.revokeSharedMemory(domain,key.value,ref):key;},
+      remove:ref=>{const key=store.memoryFieldKey(domain,ref);return key.kind==='accepted'?store.removeSharedMemory(domain,key.value,ref):key;},
+      handoff:(ref,target)=>{const key=store.memoryFieldKey(domain,ref);return key.kind==='accepted'?store.handoffSharedMemory(domain,key.value,ref,target):key;},
+    });
   }
   read<K extends keyof M & string>(key:K,ref:MemoryRef):DurableReply<MemoryRecord<M[K]>> {
-    return this.#store.readSharedMemoryRecord(this.#domain,key,ref);
+    return this.#access.read(key,ref);
   }
   query<K extends keyof M & string>(key:K,request:MemoryQuery):DurableReply<MemoryPage<M[K]>> {
-    return this.#store.querySharedMemory(this.#domain,key,request);
+    return this.#access.query(key,request);
   }
   capture<K extends keyof M & string>(key:K,scope:MemoryScope,candidate:MemoryCandidate<M[K]>):DurableReply<MemoryRef> {
-    return this.#store.captureSharedMemory(this.#domain,key,scope,candidate);
+    return this.#access.capture(key,scope,candidate);
   }
   correct<K extends keyof M & string>(key:K,ref:MemoryRef,candidate:MemoryCandidate<M[K]>):DurableReply<MemoryRef> {
-    return this.#store.correctSharedMemory(this.#domain,key,ref,candidate);
+    return this.#access.correct(key,ref,candidate);
   }
   metadata(ref:MemoryRef):DurableReply<MemoryMetadata> {
-    const key=this.#store.memoryFieldKey(this.#domain,ref);
-    return key.kind==='accepted'?this.#store.metadataSharedMemory(this.#domain,key.value,ref):key;
+    return this.#access.metadata(ref);
   }
   queryMetadata(key:keyof M & string,request:MemoryQuery):DurableReply<Readonly<{records:readonly MemoryMetadata[];examined:number;complete:boolean;nextCursor?:string}>> {
-    return this.#store.querySharedMemoryMetadata(this.#domain,key,request);
+    return this.#access.queryMetadata(key,request);
   }
   revoke(ref:MemoryRef):DurableReply<void> {
-    const key=this.#store.memoryFieldKey(this.#domain,ref);
-    return key.kind==='accepted'?this.#store.revokeSharedMemory(this.#domain,key.value,ref):key;
+    return this.#access.revoke(ref);
   }
   remove(ref:MemoryRef):DurableReply<void> {
-    const key=this.#store.memoryFieldKey(this.#domain,ref);
-    return key.kind==='accepted'?this.#store.removeSharedMemory(this.#domain,key.value,ref):key;
+    return this.#access.remove(ref);
   }
   handoff(ref:MemoryRef,target:MemoryScope):DurableReply<MemoryRef> {
-    const key=this.#store.memoryFieldKey(this.#domain,ref);
-    return key.kind==='accepted'?this.#store.handoffSharedMemory(this.#domain,key.value,ref,target):key;
+    return this.#access.handoff(ref,target);
   }
 }
 

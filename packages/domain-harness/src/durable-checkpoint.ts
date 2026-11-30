@@ -107,13 +107,13 @@ export function initialRootOccurrence(rootId:string,definitionKey:string,request
 }
 
 /** 根数据边界严格为唯一根 occurrence。未来执行节点的闭包必须独立验证，不能借此获得通过。 */
-export function validateRootOccurrence(tx:SQLiteTransaction,rootId:string,definitionKey:string,requestDigest:string,p:DurableStoreLimits,revision:number,onlyRoot=true):DurableReply<void> {
+export function validateRootOccurrence(tx:SQLiteTransaction,rootId:string,definitionKey:string,requestDigest:string,p:DurableStoreLimits,revision:number,onlyRoot=true,terminal=false):DurableReply<void> {
   const expected=initialRootOccurrence(rootId,definitionKey,requestDigest,p);
   if (expected.kind!=='accepted') return expected;
   const [root,id,parent,declaration,instance,pin,input,status,payload]=expected.value;
   // 在读取 BLOB 前以长度和精确标识过滤；第二条记录即拒绝，不扫描任意大小的闭包。
   const row=tx.get<{n:number}>('SELECT 1 AS n FROM dh_occurrences WHERE root_id=? AND occurrence_id=? AND parent_occurrence IS ? AND declaration_key=? AND instance_key=? AND pin_digest=? AND input_digest=? AND status=? AND length(payload)=? AND payload=? AND revision=?',
-    [root,id,parent,declaration,instance,pin,input,status,payload.byteLength,payload,revision]);
+    [root,id,parent,declaration,instance,pin,input,terminal?'accepted':status,payload.byteLength,payload,revision]);
   if (!row||(onlyRoot&&tx.get<{n:number}>('SELECT 1 AS n FROM dh_occurrences WHERE root_id=? AND occurrence_id<>? LIMIT 1',[root,id]))) return rejected('STORE_CORRUPT');
   return accepted(undefined);
 }

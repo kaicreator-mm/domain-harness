@@ -198,6 +198,7 @@ export class ManagedRuntime {
   #nodeSpec:FixedNodeChargeSpec|undefined;
   #durableScope:ManagedScope|undefined;
   readonly #durableRoot:boolean;
+  readonly #finishDurableRoot:((result:Outcome<unknown>,current:()=>boolean)=>boolean)|undefined;
   readonly clock: WorkflowClock;
   readonly #final: WorkflowObservation[] = [];
   #seq = 0;
@@ -259,9 +260,10 @@ export class ManagedRuntime {
   #last: Frame | undefined;
 
   constructor(readonly control: WorkflowControlOptions, readonly ledger: WorkflowResourceLedger,
-    durable?:Readonly<{runId:string;reserve:(kind:"root"|"call"|"node"|"actor"|"region"|"region-op",charge:Parameters<AdmissionBoundary>[0],local:Parameters<AdmissionBoundary>[1],spec?:FixedNodeChargeSpec,occurrenceId?:string,regionSpec?:RegionOperationChargeSpec)=>ReturnType<AdmissionBoundary>}>) {
+    durable?:Readonly<{runId:string;reserve:(kind:"root"|"call"|"node"|"actor"|"region"|"region-op",charge:Parameters<AdmissionBoundary>[0],local:Parameters<AdmissionBoundary>[1],spec?:FixedNodeChargeSpec,occurrenceId?:string,regionSpec?:RegionOperationChargeSpec)=>ReturnType<AdmissionBoundary>;finishRoot?:(result:Outcome<unknown>,current:()=>boolean)=>boolean}>) {
     this.runId=durable?.runId??allocateNativeRootId();
     this.#durableRoot=durable!==undefined;
+    this.#finishDurableRoot=durable?.finishRoot;
     if(durable) installAdmissionBoundary(ledger,(charge,local)=>this.#reservationKind?durable.reserve(this.#reservationKind,charge,local,this.#nodeSpec,this.#declaredOccurrence,this.#regionSpec):undefined);
     const l = control.limits;
     if (!validManagedControl(control)) throw new RangeError('Invalid managed workflow options');
@@ -632,6 +634,10 @@ export class ManagedRuntime {
     if (!scope.ticket.event(scope.owner)) {
       if(!scope.ticket.close(scope.owner)) return managedFailure('WORKFLOW_DURABLE_ADMISSION');
       return result.status === 'COMPLETE' ? managedFailure('WORKFLOW_EVENT_BUDGET') : result;
+    }
+    if(scope===this.#durableScope&&result.status==='COMPLETE'&&this.#finishDurableRoot){
+      try {if(!this.#finishDurableRoot(result,()=>frame!==undefined&&this.check(frame,resolution))) result=managedFailure('WORKFLOW_DURABLE_ADMISSION');}
+      catch {result=managedFailure('WORKFLOW_DURABLE_ADMISSION');}
     }
     const reason = scope.diagnostic ? 'WORKFLOW_OBSERVER_FAILED'
       : result.status === 'COMPLETE' ? 'WORKFLOW_ACCEPTED' : 'WORKFLOW_NOT_ACCEPTED';
