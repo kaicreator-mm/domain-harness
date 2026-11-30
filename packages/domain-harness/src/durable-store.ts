@@ -2037,7 +2037,7 @@ export class DurableClientStore {
         // Codec/Host 回调之后仍核验当前所有权、授权与定义身份；初始边界只允许与根检查点一致的根 occurrence。
         const occurrence=validatePendingClosure(tx,runId,bound.key,row.input_digest,bound.definition.manifest,validated.value.occurrenceRevision,validated.value.children,effective,bound.definition.limits.maxDepth);
         if (occurrence.kind!=='accepted') return occurrence;
-        const ledger=readRootAdmissionLedger(tx,row,native.value,effective,bound.definition.manifest,occurrence.value);
+        const ledger=readRootAdmissionLedger(tx,row,native.value,effective,bound.definition.manifest,occurrence.value,policy.revision);
         if(ledger.kind!=='accepted') return ledger;
         if(row.owner_incarnation===encoded.value&&(!matchesSafeCheckpoint(ledger.value,row.epoch,row.revision,validated.value.occurrenceRevision,checkpoint.checkpoint)||
           occurrence.value.length||tx.get<{n:number}>('SELECT 1 AS n FROM dh_wait WHERE run_id=? LIMIT 1',[runId])||
@@ -2234,7 +2234,7 @@ export class DurableClientStore {
 
   /** 重建可执行边界和剩余账本，不从输入或初始配置恢复预算。 */
   #nativeCheckpoint<I,M extends object,S,O,C extends string>(bound:BoundDefinition<I,M,S,O,C>,runId:string,expected:RunView):DurableReply<Readonly<{
-    checkpoint:RootCheckpointState<S,C>;pending:readonly PendingOccurrence[];remaining:ReturnType<WorkflowResourceLedger['remaining']>&{activeMs:number};wallMs:number|undefined
+    checkpoint:RootCheckpointState<S,C>;pending:readonly PendingOccurrence[];remaining:ReturnType<WorkflowResourceLedger['remaining']>&{activeMs:number};wallMs:number|undefined;activeSliceMs:number
   }>> {
     if(this.#closed||this.#creating||this.#bindings.get(bound)!==this.#effective||!bound.current()) return rejected('STORE_UNADMITTED');
     const policy=this.#effective,p=policy.limits,scope=this.#options.namespace,started=performance.now();
@@ -2264,7 +2264,7 @@ export class DurableClientStore {
         if(checkpoint.kind!=='accepted') return checkpoint;
         const pending=validatePendingClosure(tx,runId,bound.key,row.input_digest,bound.definition.manifest,checkpoint.value.occurrenceRevision,checkpoint.value.children,limits,bound.definition.limits.maxDepth);
         if(pending.kind!=='accepted') return pending;
-        const ledger=readRootAdmissionLedger(tx,row,native.value,limits,bound.definition.manifest,pending.value);
+        const ledger=readRootAdmissionLedger(tx,row,native.value,limits,bound.definition.manifest,pending.value,policy.revision);
         if(ledger.kind!=='accepted') return ledger;
         if(row.epoch===1){
           if(row.phase!=='RUNNING'||ledger.value.history.length) return rejected('CONTROL_STOPPED');
@@ -2286,7 +2286,7 @@ export class DurableClientStore {
         const finalClock=validateRunClock(row,final.value,limits);
         if(finalClock.kind!=='accepted') return finalClock;
         timeGate(started,limits.localOperationMs);
-        return accepted({checkpoint:checkpoint.value,pending:pending.value,remaining:ledger.value.remaining,wallMs:row.deadline_ms===null?undefined:row.deadline_ms-final.value.wallMs});
+        return accepted({checkpoint:checkpoint.value,pending:pending.value,remaining:ledger.value.remaining,wallMs:row.deadline_ms===null?undefined:row.deadline_ms-final.value.wallMs,activeSliceMs:Math.min(limits.activeSliceMs,1000)});
       });
     }catch(error){return failure(error);}
     finally{this.#creating=false;}
@@ -2399,7 +2399,7 @@ export class DurableClientStore {
         if(checkpoint.value.children.length||checkpoint.value.occurrenceRevision<1) return rejected('STORE_CORRUPT');
         const occurrence=validateRootOccurrence(tx,runId,bound.key,row.input_digest,limits,checkpoint.value.occurrenceRevision,true,true);
         if(occurrence.kind!=='accepted') return occurrence;
-        const ledger=readRootAdmissionLedger(tx,row,native.value,limits,bound.definition.manifest,[]);
+        const ledger=readRootAdmissionLedger(tx,row,native.value,limits,bound.definition.manifest,[],policy.revision);
         if(ledger.kind!=='accepted') return ledger;
         if(!matchesSafeHistory(ledger.value,row.epoch-1)||!ledger.value.history.some(x=>x.admission_id==='root:'+row.epoch&&x.state==='settled'&&!x.checkpoint)||ledger.value.history.some(x=>x.state==='open')) return rejected('STORE_CORRUPT');
         const seal=ledger.value.history.find(x=>x.admission_id==='root:'+row.epoch)?.result;
@@ -2449,14 +2449,13 @@ export class DurableClientStore {
         JSON.stringify(l.model)!==JSON.stringify(n.model)) return rejected('PIN_MISMATCH');
       let revision=Object.freeze({...expected});
       let issued=false,publication:Readonly<{output:string;current:()=>boolean}>|undefined,checkpointPublication:Readonly<{next:C;stateJson:string;current:()=>boolean}>|undefined;
-      if(Number(n.maxActiveMs)>1000) return rejected('BOUND_EXCEEDED');
       const pending=this.#nativeCheckpoint(bound,runId,expected);
       if(pending.kind!=='accepted') return pending;
       const remaining=pending.value.remaining;
       if(remaining.activeMs<1||pending.value.wallMs!==undefined&&pending.value.wallMs<1) return rejected('BUDGET_EXHAUSTED');
       const ledger=new WorkflowResourceLedger(remaining.calls,remaining.steps,{maxWork:remaining.work,maxEvents:remaining.events,maxActiveScopes:remaining.activeScopes,
         ...(l.model?{model:{...l.model,maxCalls:remaining.modelCalls,maxRetries:remaining.modelRetries}}:{})});
-      const liveControl={...control,limits:{...l,maxActiveMs:remaining.activeMs,
+      const liveControl={...control,limits:{...l,maxActiveMs:Math.min(remaining.activeMs,pending.value.activeSliceMs),
         ...(pending.value.wallMs===undefined?{}:{maxWallMs:pending.value.wallMs})}};
       const actors=new Map(pending.value.pending.filter(x=>x.kind==='actor'&&x.parentId===runId).map(x=>[x.id,x]));
       const regions=new Map(pending.value.pending.filter(x=>x.kind==='region'&&x.parentId===runId&&x.regionProjection!==undefined).map(x=>[x.id,x]));
@@ -2646,7 +2645,7 @@ export class DurableClientStore {
         if(tx.get<{n:number}>('SELECT 1 AS n FROM dh_wait WHERE run_id=? LIMIT 1',[runId])||
            tx.get<{n:number}>('SELECT 1 AS n FROM dh_operation WHERE run_id=? LIMIT 1',[runId])||
            tx.get<{n:number}>('SELECT 1 AS n FROM dh_artifact LIMIT 1',[])) return rejected('CONTROL_STOPPED');
-        const ledger=readRootAdmissionLedger(tx,row,native.value,limits,bound.definition.manifest,closure.value);
+        const ledger=readRootAdmissionLedger(tx,row,native.value,limits,bound.definition.manifest,closure.value,policy.revision);
         if(ledger.kind!=='accepted') return ledger;
         if(!settlement&&!nodeSettlement&&(meta.subject_count>=limits.maxStageSubjects||ledger.value.history.length>=limits.maxOperationsPerRun)) return rejected('BOUND_EXCEEDED');
         const reservation=settlement||nodeSettlement?undefined:liveRegion?prepareLiveRegion(row,native.value,ledger.value,limits,liveRegion.id,liveRegion.charge,liveRegion.spec):actor?prepareActorEntry(row,native.value,ledger.value,limits,actor.id,actor.charge):node?prepareRootNode(row,native.value,ledger.value,limits,node.spec,node.charge):call?prepareRootCall(row,native.value,ledger.value,limits,call):prepareRootAdmission(row,native.value,ledger.value,limits,regionId);

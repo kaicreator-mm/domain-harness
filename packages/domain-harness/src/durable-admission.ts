@@ -1,4 +1,4 @@
-import { accepted, rejected } from './durable-contract.js';
+import { accepted, rejected, decodePolicy } from './durable-contract.js';
 import type { DurableReply, DurableStoreLimits, OwnerIncarnation, TrustedTime } from './durable-contract.js';
 import { canonicalDurableJson } from './durable-codec.js';
 import type { RunRow } from './durable-run.js';
@@ -91,9 +91,14 @@ function budgetJson(row:RunRow,native:Readonly<Record<string,unknown>>,clockSour
 
 /** 按实际声明和有限预约历史复算根与局部余额；尚不允许未接线的深层作用域或模型预约。 */
 export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:Readonly<Record<string,unknown>>,p:DurableStoreLimits,
-  manifest:DurableRebindManifest,closure:readonly PendingOccurrence[]):DurableReply<RootLedger> {
+  manifest:DurableRebindManifest,closure:readonly PendingOccurrence[],policyRevision:number):DurableReply<RootLedger> {
   try {
     if(row.root_id!==row.run_id||row.parent_id!==null) return rejected('STORE_CORRUPT');
+    const initial=decodePolicy(row.initial_policy_json,row.initial_policy_digest,'run');
+    if(initial.kind!=='accepted') return initial;
+    // 历史预约可能在更严格的有效策略下签发；不能按新策略重新解释其已扣账时间。
+    const historicalSlice=Math.min(initial.value.activeSliceMs,1000);
+    if(row.initial_policy_revision>policyRevision) return rejected('REVISION_CONFLICT');
     const persisted=JSON.parse(row.budget_json) as {clockSource?:unknown};
     if(!isKey(persisted.clockSource,p.maxKeyBytes)) return rejected('STORE_CORRUPT');
     const charge=native.rootCharge as ResourceCharge;
@@ -236,7 +241,8 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
       if(readOwner(item.owner_incarnation,p).kind!=='accepted'||!['open','spent','settled'].includes(item.state)||
         (item.state==='open'&&item.epoch!==row.epoch)||(item.state==='spent'&&item.epoch===row.epoch)||
         item.epoch===row.epoch&&item.owner_incarnation!==row.owner_incarnation||
-        item.active_reserved_ms!==Math.min(activeMs,1000)||item.active_reserved_ms<1) return rejected('STORE_CORRUPT');
+        !isInteger(item.active_reserved_ms)||item.active_reserved_ms>Math.min(activeMs,historicalSlice)||item.active_reserved_ms<1||
+        row.initial_policy_revision===policyRevision&&item.active_reserved_ms!==Math.min(activeMs,historicalSlice)) return rejected('STORE_CORRUPT');
       const owner={},localBefore=region?(locals.get(region.id)??region.maxWork):undefined;
       const local=localBefore===undefined?undefined:ledger.local(localBefore);
       const reserved=ledger.reserve(owner,actualCharge,local);
@@ -244,8 +250,8 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
       if(region&&localBefore!==undefined) locals.set(region.id,localBefore-(actualCharge.work??0));
       let checkpoint:SafeCheckpointSeal|undefined,result:SafeCheckpointSeal|undefined;
       if(item.state==='settled'){
-        const settlement=JSON.parse(item.charge_json) as {charge?:unknown;consumedMs?:unknown;checkpoint?:unknown;result?:unknown};
-        if(!isInteger(settlement.consumedMs)||settlement.consumedMs<1||settlement.consumedMs>activeMs) return rejected('STORE_CORRUPT');
+        const settlement=JSON.parse(item.charge_json) as {charge?:unknown;activeReservedMs?:unknown;consumedMs?:unknown;checkpoint?:unknown;result?:unknown};
+        if(settlement.activeReservedMs!==item.active_reserved_ms||!isInteger(settlement.consumedMs)||settlement.consumedMs<1||settlement.consumedMs>activeMs) return rejected('STORE_CORRUPT');
         if(settlement.checkpoint!==undefined){
           if(region||!validSeal(settlement.checkpoint)||settlement.checkpoint.revision>row.revision) return rejected('STORE_CORRUPT');
           checkpoint=settlement.checkpoint;
@@ -254,7 +260,7 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
           if(region||checkpoint||!validSeal(settlement.result)||item.epoch!==row.epoch||settlement.result.revision!==row.revision||row.phase!=='SUCCEEDED') return rejected('STORE_CORRUPT');
           result=settlement.result;
         }
-        const exact=canonicalDurableJson({charge:actualCharge,consumedMs:settlement.consumedMs,...(checkpoint?{checkpoint}:{}),...(result?{result}:{})},p,p.maxRecordBytes);
+        const exact=canonicalDurableJson({charge:actualCharge,activeReservedMs:item.active_reserved_ms,consumedMs:settlement.consumedMs,...(checkpoint?{checkpoint}:{}),...(result?{result}:{})},p,p.maxRecordBytes);
         if(exact.kind!=='accepted'||exact.value!==item.charge_json) return rejected('STORE_CORRUPT');
         activeMs-=settlement.consumedMs;
       } else {
@@ -298,7 +304,7 @@ export function prepareRootAdmission(row:RunRow,native:Readonly<Record<string,un
   const prior=region?ledger.locals.get(region.id):undefined,localBefore=region?(prior??region.maxWork):undefined;
   const quota=localBefore===undefined?undefined:next.local(localBefore);
   if(!next.reserve({},actualCharge,quota).ok) return rejected('BUDGET_EXHAUSTED');
-  const slice=Math.min(r.activeMs,1000);
+  const slice=Math.min(r.activeMs,p.activeSliceMs,1000);
   const budget=budgetJson(row,native,ledger.clockSource,{...next.remaining(),activeMs:r.activeMs-slice},p);
   if(budget.kind!=='accepted') return budget;
   const id=region?'region:'+row.epoch+':'+(row.revision+1):'root:'+row.epoch;
@@ -337,7 +343,7 @@ export function prepareRootSettlement(row:RunRow,native:Readonly<Record<string,u
   if(budget.kind!=='accepted') return budget;
   if(checkpoint&&(!validSeal(checkpoint)||open.admission_id!=='root:'+row.epoch||checkpoint.revision!==row.revision+1)) return rejected('REVISION_CONFLICT');
   if(result&&(checkpoint||!validSeal(result)||open.admission_id!=='root:'+row.epoch||result.revision!==row.revision+1)) return rejected('REVISION_CONFLICT');
-  const chargeJson=canonicalDurableJson({charge:open.charge,consumedMs,...(checkpoint?{checkpoint}:{}),...(result?{result}:{})},p,p.maxRecordBytes);
+  const chargeJson=canonicalDurableJson({charge:open.charge,activeReservedMs:open.active_reserved_ms,consumedMs,...(checkpoint?{checkpoint}:{}),...(result?{result}:{})},p,p.maxRecordBytes);
   if(chargeJson.kind!=='accepted') return chargeJson;
   return accepted({budget:budget.value,open,chargeJson:chargeJson.value,bytes:Buffer.byteLength(budget.value)-Buffer.byteLength(row.budget_json)+
     Buffer.byteLength(chargeJson.value)-Buffer.byteLength(open.charge_json)+Buffer.byteLength('settled')-Buffer.byteLength('open')});

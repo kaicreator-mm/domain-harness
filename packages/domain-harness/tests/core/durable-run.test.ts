@@ -1701,3 +1701,71 @@ for(const mode of ['native-safe','native-unsealed'] as const) test('T03b: actual
     store?.close();rmSync(dir,{recursive:true,force:true});
   }
 });
+
+test('T03c: configured active slice bounds actual native epochs without resetting the total',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-active-slice-'));
+  const manifest=DurableRebindManifest.declare(()=>{});
+  async function exercise<T>(id:string,codec:DurableValueCodec<T>,input:T,next:T,slice:number):Promise<void>{
+    const path=join(dir,id+'.sqlite');
+    let known:KnownStoreIdentity|undefined,entered=0;
+    const base=definition(id,codec,manifest,v=>v);
+    const d:typeof base={...base,control:()=>{const c=base.control();return {...c,limits:{...c.limits,maxActiveMs:3000}};},
+      continuations:{finish:async(_ctx,v)=>{entered++;if(entered===1)return {kind:'checkpoint',next:'finish',state:next};
+        assert.deepEqual(v,next);return {kind:'complete',outcome:{status:'COMPLETE',value:v}};}}};
+    const options:StoreOptions={path,namespace:'app',storeId:id,declarations:manifest,policy:policy(()=>known,()=>Date.now()),limits:{activeSliceMs:slice}};
+    let store:DurableClientStore|undefined;
+    try{
+      store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+      let b=take(store.bind(d));const created=take(store.createRun(b,id,input));
+      const sql=new DatabaseSync(path);
+      try{
+        const rows=()=>sql.prepare("SELECT * FROM dh_reservation WHERE root_id=? AND admission_id LIKE 'root:%' ORDER BY epoch").all(created.id);
+        const balance=()=> (JSON.parse(String(sql.prepare('SELECT budget_json FROM dh_runs WHERE run_id=?').get(created.id)?.budget_json)) as {remaining:{activeMs:number}}).remaining.activeMs;
+        const first=take(await store.resumeBound(b,created.id,created.revision));
+        assert.equal(first.phase,'RUNNING');assert.equal(entered,1);
+        const prior=rows()[0]!;assert.equal(prior.active_reserved_ms,Math.min(slice,1000));assert.equal(prior.state,'settled');
+        const left=balance();assert.ok(left>0&&left<3000);
+        take(store.close());store=take(DurableClientStore.open(options,'open-known'));b=take(store.bind(d));
+        const finished=take(await store.resumeBound(b,created.id,first.revision));
+        assert.equal(finished.phase,'SUCCEEDED');assert.equal(entered,2);
+        const all=rows();assert.equal(all.length,2);assert.deepEqual(all[0],prior);
+        assert.equal(all[1]?.active_reserved_ms,Math.min(slice,1000,left));assert.equal(all[1]?.state,'settled');
+        assert.ok(balance()<left);assert.deepEqual(take(store.readInitialResult(b,created.id)).outcome,{status:'COMPLETE',value:next});
+        sql.prepare("UPDATE dh_reservation SET active_reserved_ms=? WHERE root_id=? AND admission_id='root:1'").run(Math.min(slice,1000)+1,created.id);
+        assert.equal(store.readInitialResult(b,created.id).kind,'rejected');
+        sql.prepare("UPDATE dh_reservation SET active_reserved_ms=? WHERE root_id=? AND admission_id='root:1'").run(Math.min(slice,1000)-1,created.id);
+        assert.equal(store.readInitialResult(b,created.id).kind,'rejected');
+      }finally{sql.close();}
+    }finally{store?.close();}
+  }
+  try{
+    await exercise('catalog-slice',quantity,12n,84n,500);
+    await exercise('maintenance-slice',deadline,new Date('2027-01-01T00:00:00Z'),new Date('2027-01-08T00:00:00Z'),1000);
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('T03c: actual native activity beyond the configured slice cannot publish or replay completion',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-slice-expiry-'));
+  const manifest=DurableRebindManifest.declare(()=>{}),path=join(dir,'client.sqlite');
+  let known:KnownStoreIdentity|undefined,entered=0,validated=0;
+  const base=definition('slow-catalog',quantity,manifest,v=>v);
+  const d:typeof base={...base,control:()=>{const c=base.control();return {...c,limits:{...c.limits,maxActiveMs:3000}};},
+    completion:{...base.completion,validate:()=>{validated++;return {status:'COMPLETE',value:undefined};}},
+    continuations:{finish:async(ctx,v)=>{entered++;await new Promise<void>(resolve=>setTimeout(resolve,400));
+      assert.equal(ctx.root.signal.aborted,true);return {kind:'complete',outcome:{status:'COMPLETE',value:v}};}}};
+  const options:StoreOptions={path,namespace:'app',storeId:'slice-expiry',declarations:manifest,policy:policy(()=>known,()=>Date.now()),limits:{activeSliceMs:200}};
+  let store:DurableClientStore|undefined;
+  try{
+    store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+    const b=take(store.bind(d)),created=take(store.createRun(b,'slow',12n));
+    const reply=await store.resumeBound(b,created.id,created.revision);
+    assert.notEqual(reply.kind,'accepted');assert.equal(entered,1);assert.equal(validated,0);
+    const sql=new DatabaseSync(path);
+    try{
+      const row=sql.prepare('SELECT * FROM dh_runs WHERE run_id=?').get(created.id)!;
+      const root=sql.prepare("SELECT * FROM dh_reservation WHERE root_id=? AND admission_id='root:1'").get(created.id)!;
+      assert.equal(root.active_reserved_ms,200);assert.equal(row.outcome_json,null);assert.notEqual(row.phase,'SUCCEEDED');
+      assert.notEqual((await store.resumeBound(b,created.id,Number(row.revision))).kind,'accepted');assert.equal(entered,1);
+    }finally{sql.close();}
+  }finally{store?.close();rmSync(dir,{recursive:true,force:true});}
+});
