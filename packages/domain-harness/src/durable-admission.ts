@@ -96,6 +96,10 @@ export interface ChildBudget {
   readonly id:string;readonly pinDigest:string;readonly inputDigest:string;readonly maxWork:number;readonly frameCost:number;
   readonly charge:ResourceCharge;readonly checkpointDigest:string;readonly bound:ChildDefinition;readonly state:unknown;readonly next:string;
   readonly row:RunRow;readonly native:Readonly<Record<string,unknown>>;readonly resultDigest?:string;
+  /** 前任 owner 已被 Host 证明停止、尚未在新 epoch 重入的待接续子实例。 */
+  readonly interrupted:boolean;
+  /** 待接续子实例自上次封印以来没有 SDK 治理的副作用（本地 Memory、外部操作），可从物化状态重放。 */
+  readonly replaySafe:boolean;
 }
 /** 首次直接子作用域只从真实物化记录重建；不从未落盘的调用输入签发额度。 */
 function readChildBudget(tx:SQLiteTransaction,root:RunRow,native:Readonly<Record<string,unknown>>,p:DurableStoreLimits,
@@ -104,11 +108,14 @@ function readChildBudget(tx:SQLiteTransaction,root:RunRow,native:Readonly<Record
   if(declaration.kind!=='accepted'||!declaration.value.childDefinition) return undefined;
   const def=declaration.value.childDefinition as DurableWorkflowDefinition<unknown,Record<string,unknown>,unknown,unknown,string>;
   const row=tx.get<RunRow>('SELECT run_id,scope_id,root_id,parent_id,def_key,request_key,input_digest,revision,control_revision,epoch,owner_incarnation,phase,stop_intent,deadline_ms,last_trusted_ms,budget_json,initial_policy_revision,initial_policy_digest,initial_policy_json,delivery FROM dh_runs WHERE run_id=? AND length(budget_json)<=? AND length(initial_policy_json)<=?',[node.id,p.maxCheckpointBytes,8192]);
-  if(!row||row.scope_id!==root.scope_id||row.root_id!==root.run_id||row.parent_id!==node.parentId||row.def_key!==node.pinDigest||
+  // 子行 revision 记录真实 child-entry 次数：每次重入加一，接受结果再加一；不按固定数值推断。
+  const entries=tx.get<{n:number}>('SELECT count(*) AS n FROM dh_reservation WHERE root_id=? AND occurrence_id=? AND admission_id LIKE ?',[root.run_id,node.id,'child-entry:%'])?.n;
+  if(!row||entries===undefined||row.scope_id!==root.scope_id||row.root_id!==root.run_id||row.parent_id!==node.parentId||row.def_key!==node.pinDigest||
     row.request_key!=='child:'+node.id||row.control_revision!==0||row.stop_intent!=='none'||row.delivery!=='pending'||
     row.initial_policy_revision!==policyRevision||(parent?.row??root).deadline_ms!==null&&(row.deadline_ms===null||row.deadline_ms>(parent?.row??root).deadline_ms!)||
-    !(node.status==='accepted'?row.phase==='SUCCEEDED'&&row.revision===2&&row.epoch>=1&&row.epoch<=root.epoch&&row.owner_incarnation!==null:
-      row.phase==='CREATED'&&row.revision===0&&row.epoch===0&&row.owner_incarnation===null||row.phase==='RUNNING'&&row.revision===1&&row.epoch===root.epoch&&row.owner_incarnation!==null)) return undefined;
+    !(node.status==='accepted'?row.phase==='SUCCEEDED'&&entries>=1&&row.revision===entries+1&&row.epoch>=1&&row.epoch<=root.epoch&&row.owner_incarnation!==null:
+      entries===0?row.phase==='CREATED'&&row.revision===0&&row.epoch===0&&row.owner_incarnation===null:
+      row.phase==='RUNNING'&&row.revision===entries&&row.epoch>=1&&row.epoch<=root.epoch&&row.owner_incarnation!==null)) return undefined;
   const original=decodePolicy(row.initial_policy_json,row.initial_policy_digest,'run');
   if(original.kind!=='accepted') return undefined;
   const registered=bindDurableDefinition(def,manifest,p);
@@ -122,7 +129,7 @@ function readChildBudget(tx:SQLiteTransaction,root:RunRow,native:Readonly<Record
   // 先接纳可完全由根原生时钟、调用和事件预算约束的直接子定义；更窄独立维度留待祖先链扩展。
   for(const key of ['maxCalls','maxSteps','maxEvents','maxActiveScopes','maxActiveMs','maxSettlementMs','maxNoProgress']) if(Number(n[key])<Number(native[key])) return undefined;
   if(n.maxWallMs!==undefined&&(native.maxWallMs===undefined||Number(n.maxWallMs)<Number(native.maxWallMs))||n.model!==undefined) return undefined;
-  const local=tx.get<{continuation:string;checkpoint:Uint8Array}>('SELECT continuation,checkpoint FROM '+durableDefinitionTable(bound.key)+' WHERE run_id=? AND scope_id=? AND def_key=? AND revision=? AND (revision>=1 OR (memory_revision=0 AND local_memory=?)) AND length(local_memory)<=? AND length(checkpoint)<=? AND length(continuation)<=?',
+  const local=tx.get<{continuation:string;checkpoint:Uint8Array;memory_revision:number}>('SELECT continuation,checkpoint,memory_revision FROM '+durableDefinitionTable(bound.key)+' WHERE run_id=? AND scope_id=? AND def_key=? AND revision=? AND (revision>=1 OR (memory_revision=0 AND local_memory=?)) AND length(local_memory)<=? AND length(checkpoint)<=? AND length(continuation)<=?',
     [node.id,root.scope_id,bound.key,row.revision,Buffer.from('{}'),effective.value.maxLocalMemoryBytes,effective.value.maxCheckpointBytes,effective.value.maxKeyBytes]);
   if(!local) return undefined;
   const decoded=decodeRootCheckpoint(bound,node.id,row.input_digest,local.continuation,local.checkpoint,effective.value,0);
@@ -132,17 +139,21 @@ function readChildBudget(tx:SQLiteTransaction,root:RunRow,native:Readonly<Record
   const budget=canonicalDurableJson({kind:'pending-child',rootId:root.run_id,parentId:node.parentId,occurrenceId:node.id,
     requestDigest:row.input_digest,clockSource:clock.clockSource,checkpointDigest,deadline:row.deadline_ms},effective.value,effective.value.maxCheckpointBytes);
   if(budget.kind!=='accepted'||budget.value!==row.budget_json) return undefined;
+  // 未封印的本地 Memory 或外部操作使待接续子实例不可重放；已接受结果不受此限制。
+  const replaySafe=node.status==='pending'&&local.memory_revision===0&&
+    !tx.get<{n:number}>('SELECT 1 AS n FROM dh_operation WHERE occurrence_id=? LIMIT 1',[node.id]);
   let resultDigest:string|undefined;
   if(node.status==='accepted'){
     const encoded=encodeDurableValue(def.output,node.output,effective.value,effective.value.maxRecordBytes);
     if(encoded.kind!=='accepted')return undefined;
     const outcome=encodeChildResult(root.run_id,node.id,row.def_key,row.input_digest,encoded.value,effective.value);
-    if(outcome.kind!=='accepted'||!tx.get<{n:number}>('SELECT 1 AS n FROM dh_runs WHERE run_id=? AND result_revision=2 AND outcome_json=?',[node.id,outcome.value]))return undefined;
+    if(outcome.kind!=='accepted'||!tx.get<{n:number}>('SELECT 1 AS n FROM dh_runs WHERE run_id=? AND result_revision=? AND outcome_json=?',[node.id,row.revision,outcome.value]))return undefined;
     resultDigest=durableDigest(outcome.value);
   }else if(!tx.get<{n:number}>('SELECT 1 AS n FROM dh_runs WHERE run_id=? AND outcome_json IS NULL AND result_revision IS NULL',[node.id]))return undefined;
   const parentFrame=parent?.frameCost??frameScanWork(Number(native.knowledgeMaxItems)),maxItems=Number(n.knowledgeMaxItems);
   return {id:node.id,pinDigest:node.pinDigest,inputDigest:node.inputDigest,checkpointDigest,maxWork:Number(n.maxWork),frameCost:parentFrame+frameScanWork(maxItems),
-    charge:managedChildEntryCharge(parentFrame,maxItems,Number(native.maxEvents)),bound,state:decoded.value.state,next:decoded.value.next,row,native:n,...(resultDigest?{resultDigest}:{})};
+    charge:managedChildEntryCharge(parentFrame,maxItems,Number(native.maxEvents)),bound,state:decoded.value.state,next:decoded.value.next,row,native:n,
+    interrupted:node.status==='pending'&&row.phase==='RUNNING'&&row.epoch<root.epoch,replaySafe,...(resultDigest?{resultDigest}:{})};
 }
 /** 子结果保留原始根、子身份和类型化输出，不赋予独立根结果权限。 */
 export function encodeChildResult(rootId:string,childId:string,definitionKey:string,requestDigest:string,outputJson:string,p:DurableStoreLimits):DurableReply<string> {
@@ -241,11 +252,15 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
       else if(item.admission_id.startsWith('child-entry:')||item.admission_id.startsWith('child-call:')){
         const match=/^(child-entry|child-call):([1-9][0-9]*):([1-9][0-9]*)$/.exec(item.admission_id),order=Number(match?.[3]);
         const child=children.get(item.occurrence_id);
-        if(!child||!match||Number(match[2])!==item.epoch||!isInteger(order)||order>row.revision||item.active_reserved_ms!==0||
-          !['RUNNING','SUCCEEDED'].includes(child.row.phase)||child.row.epoch!==item.epoch||child.row.owner_incarnation!==item.owner_incarnation) return rejected('STORE_CORRUPT');
+        // 已被证明停止的前任 entry/call 停留在旧 epoch；重入准入另行要求可重放，这里只核对身份一致性。
+        const incumbent=!!child&&child.row.epoch===item.epoch&&child.row.owner_incarnation===item.owner_incarnation;
+        const former=!!child&&item.state==='spent'&&item.epoch<child.row.epoch;
+        if(!child||!incumbent&&!former||!match||Number(match[2])!==item.epoch||!isInteger(order)||order>row.revision||item.active_reserved_ms!==0||
+          !['RUNNING','SUCCEEDED'].includes(child.row.phase)) return rejected('STORE_CORRUPT');
         if(match[1]==='child-entry'){
-          if(child.resultDigest&&item.state!=='settled')return rejected('STORE_CORRUPT');
-          const exact=canonicalDurableJson({...childIdentity(child),...(child.resultDigest?{resultDigest:child.resultDigest}:{})},p,p.maxRecordBytes);
+          // 前任中断入场按入场时的身份（无结果摘要）校验；带结果实例的当前入场必须已结算。
+          if(!former&&child.resultDigest&&item.state!=='settled')return rejected('STORE_CORRUPT');
+          const exact=canonicalDurableJson(former?childIdentity(child):{...childIdentity(child),...(child.resultDigest?{resultDigest:child.resultDigest}:{})},p,p.maxRecordBytes);
           if(exact.kind!=='accepted'||exact.value!==item.charge_json||!['open','settled','spent'].includes(item.state)) return rejected('STORE_CORRUPT');
           records.push({item,order,child});
         }else{
@@ -261,9 +276,20 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
         const region=regions.get(item.occurrence_id);
         if(!region?.live||!match||Number(match[2])!==item.epoch||!isInteger(order)||order>row.revision||item.active_reserved_ms!==0) return rejected('STORE_CORRUPT');
         if(match[1]==='region-live'){
-          if(region.resultDigest&&item.state!=='settled')return rejected('STORE_CORRUPT');
-          const exact=canonicalDurableJson({...regionIdentity(region),...(region.resultDigest?{resultDigest:region.resultDigest}:{})},p,p.maxRecordBytes);
-          if(exact.kind!=='accepted'||exact.value!==item.charge_json||!['open','settled','spent'].includes(item.state)) return rejected('STORE_CORRUPT');
+          // 更早 epoch 的 spent 入场是被证明停止的前任中断：入场时的投影摘要不能从已接受的最终投影恢复，
+          // 只核对稳定身份与 charge；当前带结果入场必须已结算且投影摘要一致。
+          const former=item.state==='spent'&&item.epoch<row.epoch;
+          if(!former&&region.resultDigest&&item.state!=='settled')return rejected('STORE_CORRUPT');
+          const exact=canonicalDurableJson(former?{id:region.id,pinDigest:region.pinDigest,inputDigest:region.inputDigest,charge:region.charge}:{...regionIdentity(region),...(region.resultDigest?{resultDigest:region.resultDigest}:{})},p,p.maxRecordBytes);
+          if(exact.kind!=='accepted'||!['open','settled','spent'].includes(item.state)) return rejected('STORE_CORRUPT');
+          if(former){
+            let stored:Record<string,unknown>;
+            try{stored=JSON.parse(item.charge_json) as Record<string,unknown>;}catch{return rejected('STORE_CORRUPT');}
+            if(typeof stored.projection!=='string'||! /^[0-9a-f]{64}$/.test(stored.projection)) return rejected('STORE_CORRUPT');
+            delete stored.projection;
+            const rest=canonicalDurableJson(stored,p,p.maxRecordBytes);
+            if(rest.kind!=='accepted'||rest.value!==exact.value) return rejected('STORE_CORRUPT');
+          }else if(exact.value!==item.charge_json) return rejected('STORE_CORRUPT');
           records.push({item,order,liveRegion:region});
         }else if(match[1]==='region-node'){
           const data=JSON.parse(item.charge_json) as {spec:FixedNodeChargeSpec};
@@ -282,8 +308,10 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
         const actor=actors.get(item.occurrence_id);
         if(!actor||!match||Number(match[1])!==item.epoch||!isInteger(order)||order>row.revision||
            item.active_reserved_ms!==0||!['open','settled','spent'].includes(item.state)) return rejected('STORE_CORRUPT');
-        if(actor.resultDigest&&item.state!=='settled')return rejected('STORE_CORRUPT');
-        const exact=canonicalDurableJson(actor,p,p.maxRecordBytes);
+        // 更早 epoch 的 spent 阶段入场是被证明停止的前任中断；其 charge 不含结果摘要，也不要求 settled。
+        const former=item.state==='spent'&&item.epoch<row.epoch;
+        if(!former&&actor.resultDigest&&item.state!=='settled')return rejected('STORE_CORRUPT');
+        const exact=canonicalDurableJson(former?{id:actor.id,pinDigest:actor.pinDigest,inputDigest:actor.inputDigest,stage:actor.stage,charge:actor.charge}:actor,p,p.maxRecordBytes);
         if(exact.kind!=='accepted'||exact.value!==item.charge_json) return rejected('STORE_CORRUPT');
         records.push({item,order,actor});
       }
@@ -319,6 +347,8 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
     const actorAdmissions=new Set<string>(),regionAdmissions=new Set<string>();
     let currentRegion:string|undefined;
     const childAdmissions=new Set<string>();
+    // 每个 occurrence 最近一次入场预约；重入只允许在前任入场已被证明停止（spent）且位于更早 epoch 时发生。
+    const childEntries=new Map<string,StoredReservation>(),actorEntries=new Map<string,StoredReservation>(),regionEntries=new Map<string,StoredReservation>();
     for(const {item,order,region,call,node,actor,liveRegion,regionOp,regionNode,child,childCall} of records){
       if(item.epoch!==lastEpoch){lastEpoch=item.epoch;lastOrder=-1;seen.clear();epochOwner=item.owner_incarnation;rootInEpoch=false;regionInEpoch=false;nodeOpen=false;rootState=undefined;currentRegion=undefined;}
       if(item.owner_incarnation!==epochOwner) return rejected('STORE_CORRUPT');
@@ -335,9 +365,12 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
         history.push({...item,charge:childCall});lastOrder=order;continue;
       }
       if(child){
-        const chain=childChain(children,row.run_id,child.id);
-        if(!chain||childAdmissions.has(child.id)||locals.has(child.id)||chain.slice(1).some(c=>!childAdmissions.has(c.id)||!locals.has(c.id))||chain.length>=Number(native.maxActiveScopes))return rejected('STORE_CORRUPT');
-        childAdmissions.add(child.id);
+        const chain=childChain(children,row.run_id,child.id),priorEntry=childEntries.get(child.id);
+        if(!chain||chain.slice(1).some(c=>!childAdmissions.has(c.id)||!locals.has(c.id))||chain.length>=Number(native.maxActiveScopes))return rejected('STORE_CORRUPT');
+        // 同一子实例只在前任入场已被证明停止且位于更早 epoch 时重入（可重放性在准入时已核对）；局部余额沿用，不重新授予初始额度。
+        if(priorEntry?priorEntry.state!=='spent'||priorEntry.epoch>=item.epoch:
+          childAdmissions.has(child.id)||locals.has(child.id))return rejected('STORE_CORRUPT');
+        childAdmissions.add(child.id);childEntries.set(child.id,item);
       }
       if(regionOp||regionNode){
         const debit=regionOp??regionNode!;
@@ -353,13 +386,17 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
       }
       currentRegion=undefined;
       if(liveRegion){
-        if(regionAdmissions.has(liveRegion.id)||locals.has(liveRegion.id)) return rejected('STORE_CORRUPT');
-        regionAdmissions.add(liveRegion.id);
+        const priorEntry=regionEntries.get(liveRegion.id);
+        // 纯函数 Region 可在前任入场已停止后从持久初始投影重入；局部余额沿用。
+        if(priorEntry?priorEntry.state!=='spent'||priorEntry.epoch>=item.epoch:regionAdmissions.has(liveRegion.id)||locals.has(liveRegion.id)) return rejected('STORE_CORRUPT');
+        regionEntries.set(liveRegion.id,item);regionAdmissions.add(liveRegion.id);
         currentRegion=liveRegion.id;
       }
       if(actor){
-        if(actorAdmissions.has(actor.id)) return rejected('STORE_CORRUPT');
-        actorAdmissions.add(actor.id);
+        const priorEntry=actorEntries.get(actor.id);
+        // 登记阶段在前任入场已停止后重入同一 occurrence；活动中的重复调度仍被拒绝。
+        if(priorEntry?priorEntry.state!=='spent'||priorEntry.epoch>=item.epoch:actorAdmissions.has(actor.id)) return rejected('STORE_CORRUPT');
+        actorEntries.set(actor.id,item);actorAdmissions.add(actor.id);
       }
       const nestedCharge=node??actor?.charge??liveRegion?.charge??child?.charge;
       if(nestedCharge){
@@ -368,11 +405,11 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
            item.state==='open'&&(item.epoch!==row.epoch||rootState!=='open')||item.state==='spent'&&(item.epoch===row.epoch||rootState!=='spent')) return rejected('STORE_CORRUPT');
         const chain=child?childChain(children,row.run_id,child.id):undefined;
         let quota:ReturnType<WorkflowResourceLedger['local']>|undefined;
-        if(chain)for(const c of [...chain].reverse())quota=ledger.local(c.id===child?.id?c.maxWork:locals.get(c.id)!,quota);
-        const owner={},reserved=ledger.reserve(owner,nestedCharge,liveRegion?ledger.local(liveRegion.maxWork):quota);
+        if(chain)for(const c of [...chain].reverse())quota=ledger.local(c.id===child?.id?locals.get(c.id)??c.maxWork:locals.get(c.id)!,quota);
+        const owner={},reserved=ledger.reserve(owner,nestedCharge,liveRegion?ledger.local(locals.get(liveRegion.id)??liveRegion.maxWork):quota);
         if(!reserved.ok) return rejected('STORE_CORRUPT');
-        if(liveRegion) locals.set(liveRegion.id,liveRegion.maxWork-(nestedCharge.work??0));
-        if(chain)for(const c of chain)locals.set(c.id,(c.id===child?.id?c.maxWork:locals.get(c.id)!)-(nestedCharge.work??0));
+        if(liveRegion) locals.set(liveRegion.id,(locals.get(liveRegion.id)??liveRegion.maxWork)-(nestedCharge.work??0));
+        if(chain)for(const c of chain)locals.set(c.id,(c.id===child?.id?locals.get(c.id)??c.maxWork:locals.get(c.id)!)-(nestedCharge.work??0));
         if(item.state==='open') nodeOpen=true;
         else reserved.ticket.close(owner);
         history.push({...item,charge:nestedCharge});lastOrder=order;continue;
@@ -590,12 +627,12 @@ export function prepareNodeSettlement(row:RunRow,native:Readonly<Record<string,u
 }
 
 
-/** 登记 Actor 阶段仅可首次调度；未知或已调度阶段不得通过重开自动重放。 */
+/** 登记 Actor 阶段在同一 epoch 只可首次调度；前任 owner 已被证明停止的阶段可按同一 occurrence 重入，活动中的重复调度不得重放。 */
 export function prepareActorEntry(row:RunRow,native:Readonly<Record<string,unknown>>,ledger:RootLedger,p:DurableStoreLimits,id:string,actual:ResourceCharge):DurableReply<Readonly<{
   budget:string;fields:readonly [string,string,string,number,string,string,number,'open'];bytes:number;local?:never
 }>> {
-  const actor=ledger.actors.get(id);
-  if(!actor||!row.owner_incarnation||ledger.history.some(x=>x.occurrence_id===id)||
+  const actor=ledger.actors.get(id),prior=ledger.history.filter(x=>x.occurrence_id===id);
+  if(!actor||!row.owner_incarnation||prior.some(x=>!x.admission_id.startsWith('actor:')||x.state!=='spent'||x.epoch>=row.epoch)||
      ledger.history.filter(x=>x.state==='open').length!==1||!ledger.history.some(x=>x.admission_id==='root:'+row.epoch&&x.state==='open')) return rejected('CONTROL_STOPPED');
   const keys=['calls','steps','work','events','activeScopes','terminalReads','modelCalls','modelRetries','outputTokens'] as const;
   if(keys.some(k=>(actual[k]??0)!==(actor.charge[k]??0))) return rejected('PIN_MISMATCH');
@@ -634,15 +671,18 @@ function regionOperationData(region:RegionBudget,spec:RegionOperationChargeSpec,
   }catch{return rejected('INVALID_DEFINITION');}
 }
 
-/** 已登记的初始空图 Region 使用原生作用域及局部额度，不重放任何已调度 Region。 */
+/** 已登记的纯函数 Region 使用原生作用域及局部额度；前任入场已停止的 Region 从持久初始投影重入，局部余额沿用。 */
 export function prepareLiveRegion(row:RunRow,native:Readonly<Record<string,unknown>>,ledger:RootLedger,p:DurableStoreLimits,id:string,actual:ResourceCharge,spec?:RegionOperationChargeSpec,nodeSpec?:FixedNodeChargeSpec):DurableReply<Readonly<{
   budget:string;fields:readonly [string,string,string,number,string,string,number,'open'|'spent'];bytes:number;local:LocalDebit
 }>> {
   const region=ledger.regions.get(id),opens=ledger.history.filter(x=>x.state==='open');
   if(!region?.live||!row.owner_incarnation||!opens.some(x=>x.admission_id==='root:'+row.epoch)) return rejected('CONTROL_STOPPED');
-  const prior=ledger.locals.get(id);
+  const prior=ledger.locals.get(id),former=ledger.history.filter(x=>x.occurrence_id===id);
+  const reentry=former.length>0&&former.some(x=>x.admission_id.startsWith('region-live:'))&&former.every(x=>x.epoch<row.epoch&&
+    (x.admission_id.startsWith('region-live:')&&x.state==='spent'||x.admission_id.startsWith('region-op:')&&x.state==='spent'||
+     x.admission_id.startsWith('region-node:')&&['settled','spent'].includes(x.state)));
   if(spec||nodeSpec?(opens.length!==2||!opens.some(x=>x.occurrence_id===id&&x.admission_id.startsWith('region-live:'))||prior===undefined):
-    (opens.length!==1||prior!==undefined||ledger.history.some(x=>x.occurrence_id===id))) return rejected('CONTROL_STOPPED');
+    (opens.length!==1||reentry?prior===undefined:prior!==undefined||former.length>0)) return rejected('CONTROL_STOPPED');
   const data=nodeSpec?regionNodeData(region,nodeSpec,native,p):spec?regionOperationData(region,spec,p):undefined;
   if(data&&data.kind!=='accepted') return data;
   const charge=data?.value.charge??region.charge;
@@ -672,7 +712,9 @@ export function prepareLiveChild(row:RunRow,native:Readonly<Record<string,unknow
 }>> {
   const child=ledger.children.get(id),prior=ledger.locals.get(id);
   if(!child||!row.owner_incarnation||!child.row.parent_id||!hasOpenChildChain(ledger,row.run_id,call?id:child.row.parent_id)) return rejected('CONTROL_STOPPED');
-  if(call?(child.row.phase!=='RUNNING'||prior===undefined):(child.row.phase!=='CREATED'||prior!==undefined||ledger.history.some(x=>x.occurrence_id===id)))return rejected('CONTROL_STOPPED');
+  // 前任 owner 已被 Host 证明停止的待接续子实例从同一物化状态重入；其他已调度子实例不得重放。
+  const reentry=!call&&child.interrupted&&child.replaySafe&&child.row.epoch<row.epoch;
+  if(call?(child.row.phase!=='RUNNING'||prior===undefined):reentry?prior===undefined:(child.row.phase!=='CREATED'||prior!==undefined||ledger.history.some(x=>x.occurrence_id===id)))return rejected('CONTROL_STOPPED');
   const chain=childChain(ledger.children,row.run_id,id);if(!chain||chain.slice(1).some(c=>!ledger.locals.has(c.id)))return rejected('STORE_CORRUPT');
   const keys=['calls','steps','work','events','activeScopes','terminalReads','modelCalls','modelRetries','outputTokens'] as const;
   const charge=call?{calls:actual.calls,steps:actual.steps,work:actual.work??0}:child.charge;
@@ -696,28 +738,69 @@ export function prepareLiveChild(row:RunRow,native:Readonly<Record<string,unknow
   return accepted({budget:budget.value,fields,local,bytes:logicalBytes(fields)+Buffer.byteLength(budget.value)-Buffer.byteLength(row.budget_json)+localBytes});
 }
 
-/** 既往 epoch 必须有安全检查点或显式原始操作恢复证明；未声明的中断仍不可跨越。 */
+/** 非根入场已经完整完成：调用已 spent，或 occurrence 已带结果结算。 */
+export function settledAdmission(ledger:RootLedger,item:RootReservation):boolean {
+  return item.admission_id.startsWith('call:')&&item.state==='spent'||
+    !!ledger.actors.get(item.occurrence_id)?.resultDigest&&item.admission_id.startsWith('actor:')&&item.state==='settled'||
+    !!ledger.regions.get(item.occurrence_id)?.resultDigest&&(item.admission_id.startsWith('region-live:')&&item.state==='settled'||item.admission_id.startsWith('region-op:')&&item.state==='spent'||item.admission_id.startsWith('region-node:')&&item.state==='settled')||
+    !!ledger.children.get(item.occurrence_id)?.resultDigest&&(item.admission_id.startsWith('child-entry:')&&item.state==='settled'||item.admission_id.startsWith('child-call:')&&item.state==='spent');
+}
+
+/**
+ * 无封印的已停止 epoch 中，唯一在途且可安全重入的 occurrence。
+ * 规则：最大 order 的预约属于 X；X 的入场已 spent；X 仍为 pending 且可重放（子实例无未封印 Memory/操作；
+ * Actor/纯函数 Region 由构造保证），或已被更晚 epoch 的重入接受；其余 occurrence 的预约都必须已完成。
+ * 嵌套在途后代不满足此规则，仍不可跨越。
+ */
+export function interruptedOccurrences(ledger:RootLedger,epoch:number):readonly string[]|undefined {
+  if(!isInteger(epoch)||epoch<1) return undefined;
+  const items=ledger.history.filter(x=>x.epoch===epoch&&x.admission_id!=='root:'+epoch);
+  if(!items.length) return undefined;
+  const order=(id:string):number=>Number(id.split(':')[2]);
+  const last=Math.max(...items.map(x=>order(x.admission_id)));
+  const tail=items.filter(x=>order(x.admission_id)===last);
+  if(tail.length!==1) return undefined;
+  const id=tail[0]!.occurrence_id;
+  const entry=items.find(x=>x.occurrence_id===id&&(x.admission_id.startsWith('child-entry:')||x.admission_id.startsWith('actor:')||x.admission_id.startsWith('region-live:')));
+  if(!entry||entry.state!=='spent') return undefined;
+  const later=ledger.history.some(x=>x.occurrence_id===id&&x.epoch>epoch);
+  const child=ledger.children.get(id),actor=ledger.actors.get(id),region=ledger.regions.get(id);
+  const replaySafe=child?child.replaySafe&&child.row.phase==='RUNNING'||!!child.resultDigest&&later:
+    actor?!actor.resultDigest||later:region?.live===true&&(!region.resultDigest||later);
+  if(!replaySafe) return undefined;
+  for(const item of items) if(item.occurrence_id!==id&&!settledAdmission(ledger,item)) return undefined;
+  return Object.freeze([id]);
+}
+
+/** 既往 epoch 必须有安全检查点、显式原始操作恢复证明，或唯一可重入的中断 occurrence；其他中断仍不可跨越。 */
 export function matchesSafeHistory(ledger:RootLedger,epoch:number):boolean {
   if(!isInteger(epoch)||epoch<0||epoch>ledger.history.length) return false;
   let count=0,lastRevision=0,lastOccurrence=0;
-  const seals=new Map<number,SafeCheckpointSeal>(),recoveries=new Set<number>();
+  const seals=new Map<number,SafeCheckpointSeal>(),recoveries=new Set<number>(),interrupted=new Set<number>();
   for(const item of ledger.history){
     if(item.epoch>epoch) continue;
     if(item.admission_id==='root:'+item.epoch){
       const seal=item.checkpoint??item.recovery;
       const recovering=!!item.recovery&&!item.checkpoint;
-      if(!seal||item.epoch!==count+1||seal.revision<=lastRevision||
-        (recovering?(!['spent','settled'].includes(item.state)||seal.occurrenceRevision<lastOccurrence):(item.state!=='settled'||seal.occurrenceRevision<=lastOccurrence)))return false;
-      count++;lastRevision=seal.revision;lastOccurrence=seal.occurrenceRevision;seals.set(item.epoch,seal);if(recovering)recoveries.add(item.epoch);
+      if(item.epoch!==count+1) return false;
+      if(seal){
+        if(seal.revision<=lastRevision||
+          (recovering?(!['spent','settled'].includes(item.state)||seal.occurrenceRevision<lastOccurrence):(item.state!=='settled'||seal.occurrenceRevision<=lastOccurrence)))return false;
+        lastRevision=seal.revision;lastOccurrence=seal.occurrenceRevision;seals.set(item.epoch,seal);if(recovering)recoveries.add(item.epoch);
+      }else{
+        // 无封印的 spent epoch 只有在其唯一在途 occurrence 可安全重入时才可跨越。
+        if(item.state!=='spent'||interruptedOccurrences(ledger,item.epoch)===undefined) return false;
+        for(const x of ledger.history) if(x.epoch===item.epoch) lastRevision=Math.max(lastRevision,Number(x.admission_id.split(':')[2]));
+        interrupted.add(item.epoch);
+      }
+      count++;
     }else{
+      if(interrupted.has(item.epoch)) continue;
       const seal=seals.get(item.epoch),order=Number(item.admission_id.split(':')[2]);
-      const child=ledger.children.get(item.occurrence_id);
-      const safe=item.admission_id.startsWith('call:')&&item.state==='spent'||
-        !!ledger.actors.get(item.occurrence_id)?.resultDigest&&item.admission_id.startsWith('actor:')&&item.state==='settled'||
-        !!ledger.regions.get(item.occurrence_id)?.resultDigest&&(item.admission_id.startsWith('region-live:')&&item.state==='settled'||item.admission_id.startsWith('region-op:')&&item.state==='spent'||item.admission_id.startsWith('region-node:')&&item.state==='settled')||
-        !!child?.resultDigest&&(item.admission_id.startsWith('child-entry:')&&item.state==='settled'||item.admission_id.startsWith('child-call:')&&item.state==='spent');
-      const recovered=recoveries.has(item.epoch);
-      if(!safe||!seal||(recovered?!item.admission_id.startsWith('call:'):order>=seal.revision)) return false;
+      // 恢复 epoch 中原始操作自身的读回调用发生在封印之后：已 spent 的 call 不受 order 限制；
+      // 其他入场（含操作之前已带结果的子闭包）与普通 epoch 一样须在封印前已完成。
+      const afterSeal=recoveries.has(item.epoch)?!(item.admission_id.startsWith('call:')&&item.state==='spent')&&order>=seal!.revision:order>=seal!.revision;
+      if(!settledAdmission(ledger,item)||!seal||afterSeal) return false;
     }
   }
   return count===epoch;

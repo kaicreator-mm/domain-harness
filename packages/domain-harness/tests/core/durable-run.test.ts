@@ -2252,3 +2252,263 @@ test('T03: explicit business rejection and failure persist terminal result and e
     }
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+for(const priorEpoch of [false,true])test(priorEpoch?
+  'T03b/d/e: accepted child closure in a sealed prior epoch permits original operation recovery without child replay':
+  'T03b/d/e: accepted child closure in the same epoch permits original operation recovery without child replay',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-child-operation-recovery-')),path=join(dir,'client.sqlite');
+  const authority=new InventoryAuthority(join(dir,'authority.sqlite'));let store:DurableClientStore|undefined,known:KnownStoreIdentity|undefined;
+  const principal='buyer',token='closure-token',tenant='shop',resource='component';
+  let dispatches=0,observations=0,childExecutions=0,childInitializations=0,recovered=0,reservations=0,available=false,error:unknown;
+  const dc:DurableValueCodec<ReserveCommand>={id:'closure-command',version:1,encode:v=>({...v}),decode:v=>{const c=commandOf(v);return c?{kind:'accepted',value:c}:{kind:'rejected',code:'CODEC_INVALID'};}};
+  const oc:DurableValueCodec<Receipt>={id:'closure-receipt',version:1,encode:v=>({...v}),decode:v=>{
+    if(v&&typeof v==='object'&&'id' in v&&'digest' in v&&'version' in v&&'remaining' in v&&typeof v.id==='string'&&typeof v.digest==='string'&&typeof v.version==='number'&&typeof v.remaining==='number')return {kind:'accepted',value:{id:v.id,digest:v.digest,version:v.version,remaining:v.remaining}};
+    return {kind:'rejected',code:'CODEC_INVALID'};
+  }};
+  const command=(ref:OperationRef,v:bigint):ReserveCommand=>({id:ref.operationId,tenant,resource,version:0,quantity:Number(v),grant:null});
+  const adapter:OperationAdapter<bigint,ReserveCommand,Receipt>={providerId:'inventory',adapterId:'closure-reserve',adapterPin:'closure-v1',input:quantity,descriptor:dc,output:oc,replay:'never',resourceNamespace:()=>tenant,resourceKey:()=>resource,
+    makeReadback:(ref,v)=>command(ref,v),
+    dispatch:async(ref,v)=>{dispatches++;const result=authority.submit(token,principal,command(ref,v));assert.equal(result.status,'COMPLETE');return result;},
+    readback:async original=>{observations++;return available?authority.readback(token,principal,original.descriptor):{status:'UNKNOWN',reason:{code:'UNAVAILABLE',message:'Authority temporarily unavailable'}};},
+    classify:(original,result)=>result.status==='COMPLETE'&&result.value.id===original.original.operationId&&result.value.digest===commandDigest(principal,original.descriptor)?{kind:'accepted',value:{kind:'committed',operationId:original.original.operationId,receiptRef:result.value.digest}}:{kind:'unknown',code:'PROVIDER_UNKNOWN'}};
+  const empty=DurableRebindManifest.declare(()=>{});
+  const childBase=definition('closure-child',quantity,empty,v=>{childInitializations++;return v;});
+  // 直接子定义的独立预算维度（limits 与 control.limits）不得窄于根；需在 pin 计算前设定。
+  const childControl=()=>{const c=childBase.control();return {...c,limits:{...c.limits,maxActiveMs:6000,maxWork:6000000}};};
+  const childPre:typeof childBase={...childBase,limits:{...childBase.limits,maxCalls:60,maxSteps:90},control:childControl,continuations:{finish:async(_ctx,v)=>{childExecutions++;return {kind:'complete',outcome:{status:'COMPLETE',value:v*2n}};}}};
+  const child={...childPre,pin:{...childPre.pin,codecManifestDigest:take(definitionManifestDigest(childPre,defaultDurableStoreLimits()))}};
+  const slot={key:'child',pin:child.pin,input:quantity,output:quantity};
+  const manifest=DurableRebindManifest.declare(r=>{r.child(slot,child);r.operation(adapter);});
+  const base=definition('closure-root',quantity,manifest,v=>v);
+  const d:DurableWorkflowDefinition<bigint,Record<never,never>,bigint,bigint,'child'|'reserve'|'recover'>={...base,limits:{...base.limits,maxCalls:60,maxSteps:90},
+    control:()=>{const c=base.control();return {...c,limits:{...c.limits,maxActiveMs:6000,maxWork:6000000}};},
+    initialize:v=>({next:priorEpoch?'child':'reserve',state:v}),
+    operationRecovery:{reserve:{slot:'reserve',resume:'recover'}},
+    continuations:{
+      child:async(ctx,v)=>{const result=await ctx.child(slot,'line',12n);assert.deepEqual(result,{status:'COMPLETE',value:24n});return {kind:'checkpoint',next:'reserve',state:v};},
+      reserve:async(ctx)=>{try{reservations++;if(!priorEpoch)assert.deepEqual(await ctx.child(slot,'line',12n),{status:'COMPLETE',value:24n});
+        const result=await executeDurableOperation(ctx.root,'reserve',3n,adapter);assert.equal(result.status,'UNKNOWN');
+        return {kind:'complete',outcome:{status:'FAILED',reason:{code:'UNAVAILABLE',message:'Authority unavailable'}}};}catch(e){error=e;throw e;}},
+      recover:async(ctx,v)=>{try{recovered++;assert.equal(v,3n);
+        // 恢复 continuation 内不开放新的子调度；已接受子结果只能按原身份复用。
+        assert.notEqual((await ctx.child(slot,'line',12n)).status,'COMPLETE');
+        const result=await executeDurableOperation(ctx.root,'reserve',v,adapter);assert.equal(result.status,'COMPLETE');if(result.status!=='COMPLETE')throw Error('READBACK');
+        return {kind:'complete',outcome:{status:'COMPLETE',value:BigInt(result.value.remaining)}};}catch(e){error=e;throw e;}}
+    }};
+  const root={...d,pin:{...d.pin,codecManifestDigest:take(definitionManifestDigest(d,defaultDurableStoreLimits()))}};
+  const options:StoreOptions={path,namespace:'app',storeId:'closure',declarations:manifest,policy:policy(()=>known,()=>1000)};
+  try{
+    authority.initialize();authority.seed(tenant,resource,20,'PREAUTHORIZED');authority.allow(token,principal,tenant,resource);
+    store=take(DurableClientStore.open(options,'create-new'));known=store.identity;let b=take(store.bind(root));const created=take(store.createRun(b,'request',3n));
+    const beforeResume=priorEpoch?take(await store.resumeBound(b,created.id,created.revision)):created;
+    const first=await store.resumeBound(b,created.id,beforeResume.revision);if(error)throw error;assert.notEqual(first.kind,'accepted');
+    assert.equal(reservations,1);assert.equal(recovered,0);assert.equal(childExecutions,1);assert.equal(childInitializations,1);assert.equal(dispatches,1);assert.equal(observations,1);
+    assert.deepEqual(authority.inspect(tenant,resource),{version:1,stock:17,effects:1});
+    const sql=new DatabaseSync(path);
+    try{
+      const children=()=>sql.prepare('SELECT * FROM dh_runs WHERE parent_id=?').all(created.id);
+      const occurrences=()=>sql.prepare('SELECT * FROM dh_occurrences WHERE root_id=? AND occurrence_id<>?').all(created.id,created.id);
+      const childRows=children(),childOccurrences=occurrences(),run=take(store.inspect(created.id));
+      assert.equal(childRows.length,1);assert.equal(childRows[0]?.phase,'SUCCEEDED');assert.equal(childOccurrences.length,1);assert.equal(childOccurrences[0]?.status,'accepted');
+      assert.equal(take(store.readBoundResult(b,created.id)).outcome,undefined);
+      take(store.close());store=take(DurableClientStore.open(options,'open-known'));b=take(store.bind(root));
+      const prior=await store.resumeBound(b,created.id,run.revision);assert.notEqual(prior.kind,'accepted');assert.equal(recovered,0);
+      available=true;
+      // 原始操作先经独立观察权威结算，恢复 continuation 才被允许接续。
+      const operationId=String(sql.prepare("SELECT operation_id FROM dh_operation WHERE run_id=? AND operation_slot='reserve'").get(created.id)!.operation_id);
+      assert.equal(take(await store.observeOperation(operationId)).kind,'committed');
+      const next=await store.resumeBound(b,created.id,run.revision);if(error)throw next;
+      const finished=take(next);assert.equal(finished.phase,'SUCCEEDED');
+      assert.equal(recovered,1);assert.equal(reservations,1);assert.equal(childExecutions,1);assert.equal(childInitializations,1);assert.equal(dispatches,1);assert.equal(observations,3);
+      assert.deepEqual(children(),childRows);assert.deepEqual(occurrences(),childOccurrences);
+      assert.deepEqual(take(store.readBoundResult(b,created.id)).outcome,{status:'COMPLETE',value:17n});
+      assert.deepEqual(authority.inspect(tenant,resource),{version:1,stock:17,effects:1});
+      const result=take(store.readBoundResult(b,created.id));
+      assert.equal(take(store.acknowledgeBoundResult(b,created.id,result.resultRevision!)).delivery,'acknowledged');
+    }finally{sql.close();}
+  }finally{store?.close();authority.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+/** 真实前任 owner：fork 进程在 kill 屏障处被 SIGKILL，Host 仅在观察到退出后证明前任停止。 */
+function killAtBarrier(mode:string,path:string,id:string,known:KnownStoreIdentity|undefined){
+  const worker=fileURLToPath(new URL('../fixtures/durable-run-owner-worker.mjs',import.meta.url));
+  const child=fork(worker,[path,id,JSON.stringify(known),randomUUID(),mode],{execArgv:[],stdio:['ignore','ignore','inherit','ipc']});
+  const exited=once(child,'exit').then(([code,signal])=>signal==='SIGKILL'||code===0);
+  const ready=Promise.race([once(child,'message').then(([message])=>message as {owner:OwnerIncarnation;claimed:RunView}),exited.then(()=>{throw Error('worker exited before kill barrier');})]);
+  return {child,exited,ready};
+}
+
+test('T03b/e: actual former-owner process death re-enters the pending second child instance and never replays the accepted first',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-child-reentry-kill-')),path=join(dir,'client.sqlite');
+  const empty=DurableRebindManifest.declare(()=>{});
+  const childBase=definition('owner-child',quantity,empty,v=>v),rootBase0=definition('owner-catalog',quantity,empty,v=>v);
+  let rootSteps=0;const childInputs:bigint[]=[];
+  const childPre:typeof childBase={...childBase,limits:{...childBase.limits,maxCalls:40,maxSteps:60},control:()=>{const c=childBase.control();return {...c,limits:{...c.limits,maxActiveMs:5000}};},
+    continuations:{finish:async(_ctx,v)=>{childInputs.push(v);return {kind:'complete',outcome:{status:'COMPLETE',value:v*2n}};}}};
+  const child={...childPre,pin:{...childPre.pin,codecManifestDigest:take(definitionManifestDigest(childPre,defaultDurableStoreLimits()))}};
+  const slot={key:'child',pin:child.pin,input:quantity,output:quantity};
+  const manifest=DurableRebindManifest.declare(r=>r.child(slot,child));
+  const rootPre:typeof rootBase0={...rootBase0,manifest,limits:{...rootBase0.limits,maxCalls:40,maxSteps:60},control:()=>{const c=rootBase0.control();return {...c,limits:{...c.limits,maxActiveMs:5000}};},
+    continuations:{finish:async(ctx)=>{rootSteps++;const a=await ctx.child(slot,'line-a',12n),b=await ctx.child(slot,'line-b',24n);
+      if(a.status!=='COMPLETE'||b.status!=='COMPLETE')throw Error('child '+(a.status!=='COMPLETE'?a.status:b.status));
+      return {kind:'complete',outcome:{status:'COMPLETE',value:a.value+b.value}};}}};
+  const root={...rootPre,pin:{...rootPre.pin,codecManifestDigest:take(definitionManifestDigest(rootPre,defaultDurableStoreLimits()))}};
+  let known:KnownStoreIdentity|undefined,former:OwnerIncarnation|undefined,stopped=false,admit=false;
+  const host:TrustedHostPolicy={...policy(()=>known,()=>Date.now()),confirmFormerStopped:o=>stopped&&admit&&!!former&&JSON.stringify(o)===JSON.stringify(former)?{kind:'accepted',value:undefined}:{kind:'rejected',code:'OWNER_UNPROVEN'}};
+  const options:StoreOptions={path,namespace:'app',storeId:'owner',declarations:manifest,policy:host,limits:{busyTimeoutMs:1000}};
+  let store:DurableClientStore|undefined,worker:ReturnType<typeof killAtBarrier>|undefined;
+  try{
+    store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+    let b=take(store.bind(root));const created=take(store.createRun(b,'order',12n)),id=created.id;
+    worker=killAtBarrier('native-children',path,id,known);
+    const ready=await worker.ready;former=ready.owner;assert.equal(ready.claimed.epoch,1);
+    const sql=new DatabaseSync(path);
+    try{
+      const rootRow=()=>sql.prepare('SELECT * FROM dh_runs WHERE run_id=?').get(id)!;
+      const children=()=>sql.prepare('SELECT * FROM dh_runs WHERE parent_id=? ORDER BY run_id').all(id);
+      const entries=()=>sql.prepare("SELECT * FROM dh_reservation WHERE root_id=? AND admission_id LIKE 'child-entry:%' ORDER BY admission_id").all(id);
+      const occurrences=()=>sql.prepare('SELECT * FROM dh_occurrences WHERE root_id=? AND occurrence_id<>? ORDER BY occurrence_id').all(id,id);
+      const before=children(),entriesBefore=entries(),occBefore=occurrences(),rootBefore=rootRow();
+      assert.equal(before.length,2);
+      const acceptedRow=before.find(r=>r.phase==='SUCCEEDED')!,pendingRow=before.find(r=>r.phase==='RUNNING')!;
+      assert.equal(pendingRow.epoch,1);assert.equal(pendingRow.revision,1);assert.equal(pendingRow.owner_incarnation,rootBefore.owner_incarnation);assert.equal(pendingRow.outcome_json,null);
+      const acceptedId=String(acceptedRow.run_id),pendingId=String(pendingRow.run_id);
+      const pendingEntry=entriesBefore.find(r=>r.occurrence_id===pendingId)!;
+      assert.equal(pendingEntry.state,'open');assert.equal(String(pendingEntry.admission_id).startsWith('child-entry:1:'),true);
+      assert.equal(entriesBefore.find(r=>r.occurrence_id===acceptedId)?.state,'settled');
+      assert.equal(occBefore.find(o=>o.occurrence_id===acceptedId)?.status,'accepted');assert.equal(occBefore.find(o=>o.occurrence_id===pendingId)?.status,'pending');
+      // 活动前任 owner 不得接管：拒绝且零变更。
+      assert.deepEqual(store.claimRun(b,id,ready.claimed.revision),{kind:'unknown',code:'OWNER_UNPROVEN'});
+      assert.deepEqual(children(),before);assert.deepEqual(entries(),entriesBefore);
+      assert.equal(worker.child.kill('SIGKILL'),true);stopped=await worker.exited;assert.equal(stopped,true);
+      take(store.close());store=take(DurableClientStore.open(options,'open-known'));b=take(store.bind(root));
+      // Host 尚未证明前任停止：仍不得接管，原预约保持 open。
+      assert.deepEqual(store.claimRun(b,id,ready.claimed.revision),{kind:'unknown',code:'OWNER_UNPROVEN'});
+      assert.deepEqual(entries(),entriesBefore);
+      admit=true;
+      const recovered=take(store.claimRun(b,id,ready.claimed.revision));
+      assert.equal(recovered.phase,'RECOVERING');assert.equal(recovered.epoch,2);
+      assert.equal(entries().find(r=>r.admission_id===pendingEntry.admission_id)?.state,'spent');
+      // 待接续义务阻止完成：恢复接管不发布任何业务结果，也不改变已接受的子行。
+      assert.equal(take(store.readBoundResult(b,id)).outcome,undefined);
+      assert.deepEqual(children().find(r=>r.run_id===acceptedId),acceptedRow);
+      // 与 worker 相同：一次接管后在同一 Store 实例上执行 continuation（公共 resumeBound 为 claim+continue 的单次入口）。
+      const resumed=await store.executeInitialContinuation(b,id,recovered);
+      if(resumed.kind!=='accepted')throw Error(String(resumed.code));
+      assert.equal(resumed.value.phase,'SUCCEEDED');assert.equal(rootSteps,1);
+      // 已接受实例的 handler 从不重放；本进程只执行待接续的第二个实例，身份不变。
+      assert.deepEqual(childInputs,[24n]);
+      const after=children(),lineB=after.find(r=>r.run_id===pendingId)!,history=entries();
+      assert.deepEqual(after.find(r=>r.run_id===acceptedId),acceptedRow);
+      assert.equal(lineB.phase,'SUCCEEDED');assert.equal(lineB.epoch,2);assert.equal(lineB.revision,3);assert.equal(lineB.owner_incarnation,rootRow()?.owner_incarnation);
+      assert.equal(lineB.root_id,id);assert.equal(lineB.parent_id,id);
+      assert.deepEqual(history.filter(r=>Number(r.epoch)===1).map(r=>({...r})),entriesBefore.map(r=>r.admission_id===pendingEntry.admission_id?{...r,state:'spent'}:{...r}));
+      const reentry=history.filter(r=>r.occurrence_id===pendingId);
+      assert.equal(reentry.length,2);assert.equal(reentry[1]!.epoch,2);assert.equal(reentry[1]!.state,'settled');
+      assert.equal((JSON.parse(String(reentry[1]!.charge_json)) as {resultDigest:string}).resultDigest,durableDigest(String(lineB.outcome_json)));
+      assert.equal(occurrences().find(o=>o.occurrence_id===pendingId)?.status,'accepted');assert.equal(occurrences().length,2);
+      assert.deepEqual(take(store.readBoundResult(b,id)).outcome,{status:'COMPLETE',value:72n});
+      // 祖先预算不重授：恢复后的累计余额在任何维度都不高于杀死前。
+      const remaining=(row:Record<string,unknown>)=>(JSON.parse(String(row.budget_json)) as {remaining:Record<string,number>}).remaining;
+      const beforeBudget=remaining(rootBefore),afterBudget=remaining(rootRow()!);
+      for(const key of ['calls','steps','work','events'])assert.ok(afterBudget[key]!<beforeBudget[key]!,key);
+      assert.ok(afterBudget.activeMs!<beforeBudget.activeMs!);
+      assert.equal((await store.resumeBound(b,id,take(store.inspect(id)).revision)).kind,'rejected');
+    }finally{sql.close();}
+  }finally{
+    if(worker&&worker.child.exitCode===null&&worker.child.signalCode===null){const ended=once(worker.child,'exit');worker.child.kill('SIGKILL');await ended;}
+    store?.close();rmSync(dir,{recursive:true,force:true});
+  }
+});
+
+for(const mode of ['native-actor-reentry','native-region-reentry'] as const)test('T03b/e: actual former-owner process death re-enters the interrupted declared '+(mode==='native-actor-reentry'?'Actor stage':'Region with typed Slot')+' in the same native engine',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-'+mode+'-')),path=join(dir,'client.sqlite');
+  const empty=DurableRebindManifest.declare(()=>{});
+  let known:KnownStoreIdentity|undefined,former:OwnerIncarnation|undefined,stopped=false,admit=false,executions=0,rootSteps=0,plans=0,completions=0;
+  const base0=definition('owner-catalog',quantity,empty,v=>v),actorMode=mode==='native-actor-reentry';
+  let manifest:DurableRebindManifest,rootPre:typeof base0;
+  const limits={...base0.limits,maxCalls:actorMode?40:100,maxSteps:actorMode?60:150};
+  // leaf 的 limits 参与 pin digest：worker 以根的 limits 派生 leaf，这里保持一致。
+  const leafOf=(id:string)=>{const pre=definition(id,quantity,empty,v=>v);const widened={...pre,limits};return {...widened,pin:{...widened.pin,codecManifestDigest:take(definitionManifestDigest(widened,defaultDurableStoreLimits()))}};};
+  const control=()=>{const c=base0.control();return {...c,limits:{...c.limits,maxActiveMs:5000,...(actorMode?{}:{maxWork:15000000,maxEvents:200})}};};
+  if(actorMode){
+    const leaf=leafOf('owner-actor-stage');
+    const actor:PersistentActor<bigint,bigint>={key:'actor',pin:leaf.pin,input:quantity,output:quantity,stages:['prepare'],
+      validateStage:(stage,input)=>stage==='prepare'&&input===12n?{kind:'accepted',value:undefined}:{kind:'rejected',code:'INVALID_DEFINITION'},
+      runStage:async(stage,input)=>{executions++;assert.equal(stage,'prepare');assert.equal(input,12n);return {status:'COMPLETE',value:24n};}};
+    manifest=DurableRebindManifest.declare(r=>r.actor(actor));
+    // 中断阶段按同一 stage/input 重入，不重启初始业务路径。
+    rootPre={...base0,manifest,limits,control,continuations:{finish:async(ctx)=>{rootSteps++;const result=await ctx.actor(actor,'kill-stage','prepare',12n);assert.deepEqual(result,{status:'COMPLETE',value:24n});return {kind:'complete',outcome:result};}}};
+  }else{
+    const token=createWorkflowSlot('owner-region-slot',(v):v is bigint=>typeof v==='bigint');
+    const okv=<V>(value:V)=>({status:'COMPLETE' as const,value});
+    const takeOutcome=<V>(r:import('../../src/standard-workflow.js').StandardWorkflowOutcome<V>):V=>{assert.equal(r.status,'COMPLETE');if(r.status!=='COMPLETE')throw Error('outcome');return r.value;};
+    const cap=bindWorkflowFunction<bigint,bigint>({id:'calculate',description:'typed transform',inputs:{value:token},outputs:{value:token},
+      input:r=>r.read('value',token),output:(v,w)=>w.put('value',token,v),
+      node:{id:'calculate',goal:'typed transform',requiredKnowledge:[],before:()=>okv(undefined),run:v=>{executions++;assert.equal(v,12n);return okv(24n);},after:()=>okv(undefined),project:()=>({effect:'none',detail:null}),replay:'pure-read-only'}});
+    const anchor:WorkflowNodeProposal={alias:'required',capability:cap.id,input:{value:{kind:'context',slot:'value'}}};
+    const d:WorkflowRegionDefinition<bigint,bigint>={id:'owner-region',goal:'typed flow',constraints:[],limits:{maxWork:10000000,maxDescendantDepth:1,maxCandidateBytes:4096,maxJsonDepth:16,maxJsonItems:1024,maxNodes:8,maxBindings:16,maxEdits:4,maxProjectionBytes:32768},
+      capabilities:[cap],knowledge:{maxItems:4,equal:Object.is,current:()=>({epoch:0,context:{scope:'owner-region',revisions:new Map([['authority','v1']])}})},current:()=>true,
+      requiredKnowledge:[{key:'value',accepts:['authority']}],optionalKnowledge:[],contextSlots:{value:token},layout:[{kind:'anchor',id:'anchor',node:anchor}],replay:'pure-read-only',
+      refresh:(_v,_root,_view,writer)=>{takeOutcome(writer.put('value',token,12n));return okv({changed:[],dependencies:[{key:'value',dependsOn:[]}],observations:[{key:'value',origin:'authority',state:'known',value:12n,source:{id:'authority',scope:'owner-region',revision:'v1'}}],slotEvidence:{value:['value']}});},
+      plan:v=>{plans++;return okv({source:'native',proposal:{runId:v.runId,regionId:v.regionId,planRevision:v.planRevision??0,factRevision:v.factRevision,action:v.progress.some(n=>n.state==='pending')?'continue':'finish',edits:[]}});},
+      admit:()=>okv(undefined),canSkip:()=>okv(undefined),canRebind:()=>okv(undefined),
+      complete:v=>{completions++;const n=v.progress.at(-1)!;return v.reader.read(n.instanceId+'/value',token);}};
+    const leaf=leafOf('owner-region-leaf');
+    const region:PersistentRegion<bigint,bigint>={key:'region',pin:leaf.pin,input:quantity,output:quantity,definition:d};
+    manifest=DurableRebindManifest.declare(r=>{r.slot({key:'typed',slot:token,codec:quantity});r.region(region);});
+    rootPre={...base0,manifest,limits,control,continuations:{finish:async(ctx)=>{rootSteps++;const result=await ctx.region(region,'kill-stage',12n);assert.deepEqual(result,{status:'COMPLETE',value:24n});return {kind:'complete',outcome:result};}}};
+  }
+  const root={...rootPre,pin:{...rootPre.pin,codecManifestDigest:take(definitionManifestDigest(rootPre,defaultDurableStoreLimits()))}};
+  const host:TrustedHostPolicy={...policy(()=>known,()=>Date.now()),confirmFormerStopped:o=>stopped&&admit&&!!former&&JSON.stringify(o)===JSON.stringify(former)?{kind:'accepted',value:undefined}:{kind:'rejected',code:'OWNER_UNPROVEN'}};
+  const options:StoreOptions={path,namespace:'app',storeId:'owner',declarations:manifest,policy:host,limits:{busyTimeoutMs:1000}};
+  let store:DurableClientStore|undefined,worker:ReturnType<typeof killAtBarrier>|undefined;
+  try{
+    store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+    let b=take(store.bind(root));const created=take(store.createRun(b,'order',12n)),id=created.id;
+    worker=killAtBarrier(mode,path,id,known);
+    const ready=await worker.ready;former=ready.owner;
+    const sql=new DatabaseSync(path);
+    try{
+      const prefix=actorMode?'actor:':'region-live:';
+      const entries=()=>sql.prepare("SELECT * FROM dh_reservation WHERE root_id=? AND admission_id LIKE ? ORDER BY admission_id").all(id,prefix+'%');
+      const occurrences=()=>sql.prepare('SELECT * FROM dh_occurrences WHERE root_id=? AND occurrence_id<>?').all(id,id);
+      const entryBefore=entries()[0]!,occBefore=occurrences();
+      assert.equal(entries().length,1);assert.equal(entryBefore.state,'open');assert.equal(entryBefore.epoch,1);assert.equal(entryBefore.active_reserved_ms,0);
+      assert.equal(occBefore.length,1);assert.equal(occBefore[0]?.status,'pending');assert.equal(occBefore[0]?.declaration_key,JSON.stringify([actorMode?'actor':'region',actorMode?'actor':'region']));
+      assert.equal(occBefore[0]?.occurrence_id,entryBefore.occurrence_id);
+      assert.deepEqual(store.claimRun(b,id,ready.claimed.revision),{kind:'unknown',code:'OWNER_UNPROVEN'});
+      assert.deepEqual(entries(),[entryBefore]);
+      assert.equal(worker.child.kill('SIGKILL'),true);stopped=await worker.exited;assert.equal(stopped,true);
+      take(store.close());store=take(DurableClientStore.open(options,'open-known'));b=take(store.bind(root));
+      assert.deepEqual(store.claimRun(b,id,ready.claimed.revision),{kind:'unknown',code:'OWNER_UNPROVEN'});
+      assert.deepEqual(entries(),[entryBefore]);
+      admit=true;
+      const recovered=take(store.claimRun(b,id,ready.claimed.revision));
+      assert.equal(recovered.phase,'RECOVERING');assert.equal(recovered.epoch,2);
+      assert.equal(entries()[0]?.state,'spent');assert.equal(take(store.readBoundResult(b,id)).outcome,undefined);
+      assert.deepEqual(occurrences(),occBefore);
+      // 与 worker 相同：一次接管后在同一 Store 实例上执行 continuation（公共 resumeBound 为 claim+continue 的单次入口）。
+      const resumed=await store.executeInitialContinuation(b,id,recovered);
+      if(resumed.kind!=='accepted')throw Error(String(resumed.code));
+      assert.equal(resumed.value.phase,'SUCCEEDED');assert.equal(rootSteps,1);assert.equal(executions,1);
+      const history=entries(),occurrence=occurrences()[0]!;
+      assert.equal(history.length,2);assert.deepEqual({...history[0]},{...entryBefore,state:'spent'});
+      assert.equal(history[1]!.epoch,2);assert.equal(history[1]!.state,'settled');assert.equal(history[1]!.occurrence_id,entryBefore.occurrence_id);
+      assert.equal(occurrence.status,'accepted');assert.equal(occurrence.revision,1);assert.equal(occurrence.occurrence_id,entryBefore.occurrence_id);
+      const payload=JSON.parse(Buffer.from(occurrence.payload as Uint8Array).toString()) as {result:{outputJson:string};regionProjection?:string};
+      assert.deepEqual(take(quantity.decode(JSON.parse(payload.result.outputJson))),24n);
+      if(!actorMode){
+        // 真实节点、图修订、必需前序义务与类型化 Slot 随同一 occurrence 持久化，并在同一原生引擎重入后封存。
+        const graph=JSON.parse(payload.regionProjection!) as {planRevision:number;nodes:{state:string;required:boolean}[];slots:{data:string}[];obligations:string[]};
+        assert.deepEqual(graph.nodes.map(n=>[n.state,n.required]),[['accepted',true]]);assert.equal(graph.planRevision,0);assert.deepEqual(graph.obligations,[]);
+        const values=graph.slots.map(s=>take(quantity.decode(JSON.parse((JSON.parse(s.data) as {valueJson:string}).valueJson))));
+        assert.deepEqual(values,[12n,24n]);assert.ok(plans>=1);assert.equal(completions,1);
+      }
+      assert.deepEqual(take(store.readBoundResult(b,id)).outcome,{status:'COMPLETE',value:24n});
+    }finally{sql.close();}
+  }finally{
+    if(worker&&worker.child.exitCode===null&&worker.child.signalCode===null){const ended=once(worker.child,'exit');worker.child.kill('SIGKILL');await ended;}
+    store?.close();rmSync(dir,{recursive:true,force:true});
+  }
+});

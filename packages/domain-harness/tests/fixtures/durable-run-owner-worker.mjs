@@ -4,11 +4,14 @@ import { DurableClientStore } from '../../dist/durable-store.js';
 import { executeDeclaredActorStage } from '../../dist/native-workflow-composition.js';
 import { DurableRebindManifest, definitionManifestDigest } from '../../dist/durable-codec.js';
 import { defaultDurableStoreLimits } from '../../dist/durable-contract.js';
+import { createWorkflowSlot } from '../../dist/workflow-slots.js';
+import { bindWorkflowFunction } from '../../dist/workflow-capabilities.js';
 const [path,runId,encodedIdentity,nonce,checkpoint]=process.argv.slice(2);
 const known=JSON.parse(encodedIdentity);
 const ok=value=>({kind:'accepted',value});
 const deny=code=>({kind:'rejected',code});
 const take=r=>{if(r.kind!=='accepted')throw Error(r.code);return r.value;};
+const outcome=value=>({status:'COMPLETE',value});
 let manifest=DurableRebindManifest.declare(()=>{});
 const codec={id:'quantity',version:1,encode:v=>v.toString(),decode:v=>typeof v==='string'&&/^[1-9]\d*$/.test(v)?ok(BigInt(v)):deny('CODEC_INVALID')};
 const owner={id:'child-owner',hostId:'local',processId:process.pid,incarnationNonce:nonce};
@@ -20,15 +23,20 @@ const policy={
   verifyCurrentness:async()=>deny('RESTORE_UNPROVEN'),
 };
 const id='owner-catalog';
+const control=()=>({limits:{maxWork:1000000,maxActiveMs:1000,maxWallMs:5000,maxSettlementMs:100,maxNoProgress:5,maxEvents:100,maxActiveScopes:4},
+  knowledge:{maxItems:10,equal:Object.is,current:()=>({epoch:0,context:{scope:id,revisions:new Map()}})},current:()=>true});
+// 恢复场景需要崩溃后仍有剩余活动时间：一次 1000ms 切片被保守扣尽后还能继续。
+const widen=ms=>{const c=control();return {...c,limits:{...c.limits,maxActiveMs:ms}};};
+const forever=async()=>{await new Promise(()=>{setInterval(()=>{},1000);});throw Error('unreachable');};
+const announce=extra=>process.send({owner,claimed:take(store.inspect(runId)),...extra});
 const definition={
   pin:{definitionId:id,version:'1',packageId:'run-fixtures',packageDigest:'a'.repeat(64),schemaVersion:1,codecId:codec.id,codecVersion:1,codecManifestDigest:'0'.repeat(64)},
   input:codec,state:codec,output:codec,memory:{},manifest,
   limits:{maxCalls:10,maxSteps:15,maxDepth:4},
-  control:()=>({limits:{maxWork:1000000,maxActiveMs:1000,maxWallMs:5000,maxSettlementMs:100,maxNoProgress:5,maxEvents:100,maxActiveScopes:4},
-    knowledge:{maxItems:10,equal:Object.is,current:()=>({epoch:0,context:{scope:id,revisions:new Map()}})},current:()=>true}),
-  completion:{goal:id,requiredKnowledge:[],terminalReads:0,validate:()=>({status:'COMPLETE',value:undefined})},
+  control,
+  completion:{goal:id,requiredKnowledge:[],terminalReads:0,validate:()=>outcome(undefined)},
   initialize:v=>({next:'finish',state:v}),
-  continuations:{finish:async(_ctx,v)=>({kind:'complete',outcome:{status:'COMPLETE',value:v}})},
+  continuations:{finish:async(_ctx,v)=>({kind:'complete',outcome:outcome(v)})},
 };
 if(checkpoint==='native-safe'||checkpoint==='native-unsealed'){
   definition.continuations.finish=async(_ctx,v)=>{
@@ -57,6 +65,55 @@ if(checkpoint==='native-actor'){
   manifest=DurableRebindManifest.declare(r=>r.actor(actor));
   definition.manifest=manifest;
 }
+let reentryActor,reentryRegion;
+if(checkpoint==='native-actor-reentry'){
+  definition.limits={...definition.limits,maxCalls:40,maxSteps:60};definition.control=()=>widen(5000);
+  const leaf={...definition,pin:{...definition.pin,definitionId:'owner-actor-stage'},completion:{...definition.completion,goal:'owner-actor-stage'}};
+  leaf.pin.codecManifestDigest=take(definitionManifestDigest(leaf,defaultDurableStoreLimits()));
+  reentryActor={key:'actor',pin:leaf.pin,input:codec,output:codec,stages:['prepare'],
+    validateStage:(stage,input)=>stage==='prepare'&&input===12n?ok(undefined):deny('INVALID_DEFINITION'),
+    runStage:async()=>{announce({actor:true});return forever();}};
+  manifest=DurableRebindManifest.declare(r=>r.actor(reentryActor));
+  definition.manifest=manifest;
+  definition.continuations={finish:async ctx=>{const r=await ctx.actor(reentryActor,'kill-stage','prepare',12n);if(r.status!=='COMPLETE')throw Error('actor '+r.status+' '+r.reason.code);return {kind:'complete',outcome:r};}};
+}
+if(checkpoint==='native-region-reentry'){
+  definition.limits={...definition.limits,maxCalls:100,maxSteps:150};definition.control=()=>{const c=widen(5000);return {...c,limits:{...c.limits,maxWork:15000000,maxEvents:200}};};
+  const token=createWorkflowSlot('owner-region-slot',v=>typeof v==='bigint');
+  const cap=bindWorkflowFunction({id:'calculate',description:'typed transform',inputs:{value:token},outputs:{value:token},
+    input:r=>r.read('value',token),output:(v,w)=>w.put('value',token,v),
+    node:{id:'calculate',goal:'typed transform',requiredKnowledge:[],before:()=>outcome(undefined),run:async()=>{announce({region:true});return forever();},after:()=>outcome(undefined),project:()=>({effect:'none',detail:null}),replay:'pure-read-only'}});
+  const anchor={alias:'required',capability:cap.id,input:{value:{kind:'context',slot:'value'}}};
+  const d={id:'owner-region',goal:'typed flow',constraints:[],limits:{maxWork:10000000,maxDescendantDepth:1,maxCandidateBytes:4096,maxJsonDepth:16,maxJsonItems:1024,maxNodes:8,maxBindings:16,maxEdits:4,maxProjectionBytes:32768},
+    capabilities:[cap],knowledge:{maxItems:4,equal:Object.is,current:()=>({epoch:0,context:{scope:'owner-region',revisions:new Map([['authority','v1']])}})},current:()=>true,
+    requiredKnowledge:[{key:'value',accepts:['authority']}],optionalKnowledge:[],contextSlots:{value:token},layout:[{kind:'anchor',id:'anchor',node:anchor}],replay:'pure-read-only',
+    refresh:(_v,_root,_view,writer)=>{takeOutcome(writer.put('value',token,12n));return outcome({changed:[],dependencies:[{key:'value',dependsOn:[]}],observations:[{key:'value',origin:'authority',state:'known',value:12n,source:{id:'authority',scope:'owner-region',revision:'v1'}}],slotEvidence:{value:['value']}});},
+    plan:v=>outcome({source:'native',proposal:{runId:v.runId,regionId:v.regionId,planRevision:v.planRevision??0,factRevision:v.factRevision,action:v.progress.some(n=>n.state==='pending')?'continue':'finish',edits:[]}}),
+    admit:()=>outcome(undefined),canSkip:()=>outcome(undefined),canRebind:()=>outcome(undefined),
+    complete:v=>{const n=v.progress.at(-1);return v.reader.read(n.instanceId+'/value',token);}};
+  const leaf={...definition,pin:{...definition.pin,definitionId:'owner-region-leaf'},completion:{...definition.completion,goal:'owner-region-leaf'}};
+  leaf.pin.codecManifestDigest=take(definitionManifestDigest(leaf,defaultDurableStoreLimits()));
+  reentryRegion={key:'region',pin:leaf.pin,input:codec,output:codec,definition:d};
+  manifest=DurableRebindManifest.declare(r=>{r.slot({key:'typed',slot:token,codec});r.region(reentryRegion);});
+  definition.manifest=manifest;
+  definition.continuations={finish:async ctx=>{const r=await ctx.region(reentryRegion,'kill-stage',12n);if(r.status!=='COMPLETE')throw Error('region '+r.status+' '+r.reason.code);return {kind:'complete',outcome:r};}};
+}
+if(checkpoint==='native-children'){
+  definition.limits={...definition.limits,maxCalls:40,maxSteps:60};definition.control=()=>widen(5000);
+  const childDef={...definition,pin:{...definition.pin,definitionId:'owner-child'},completion:{...definition.completion,goal:'owner-child'}};
+  childDef.pin.codecManifestDigest=take(definitionManifestDigest(childDef,defaultDurableStoreLimits()));
+  // 浅拷贝共享 continuations 对象：子定义必须赋新对象，否则会改写根的 handler。
+  childDef.continuations={finish:async(_ctx,v)=>{if(v===24n){announce({child:true});return forever();}return {kind:'complete',outcome:outcome(v*2n)};}};
+  const slot={key:'child',pin:childDef.pin,input:codec,output:codec};
+  manifest=DurableRebindManifest.declare(r=>r.child(slot,childDef));
+  definition.manifest=manifest;
+  definition.continuations={finish:async(ctx)=>{
+    const a=await ctx.child(slot,'line-a',12n);if(a.status!=='COMPLETE')throw Error('line-a '+a.status);
+    const b=await ctx.child(slot,'line-b',24n);if(b.status!=='COMPLETE')throw Error('line-b '+b.status);
+    return {kind:'complete',outcome:outcome(a.value+b.value)};
+  }};
+}
+function takeOutcome(r){if(r.status!=='COMPLETE')throw Error('outcome');return r.value;}
 definition.pin.codecManifestDigest=take(definitionManifestDigest(definition,defaultDurableStoreLimits()));
 const store=take(DurableClientStore.open({path,namespace:'app',storeId:'owner',declarations:manifest,policy},'open-known'));
 const bound=take(store.bind(definition));
@@ -79,6 +136,10 @@ if(checkpoint==='native-actor'){
     throw Error('unreachable');
   },definition.completion);
   throw Error('native-actor did not reach kill barrier');
+}
+if(checkpoint==='native-children'||checkpoint==='native-actor-reentry'||checkpoint==='native-region-reentry'){
+  const result=await store.executeInitialContinuation(bound,runId,claimed);
+  throw Error(checkpoint+' unexpectedly returned '+JSON.stringify(result));
 }
 if(checkpoint==='native-node'){
   const session=take(store.bindInitialNativeSession(bound,runId,claimed));
