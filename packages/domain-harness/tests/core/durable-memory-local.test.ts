@@ -334,7 +334,7 @@ test('T02b: same shared reference across two actual admitted workflow roots with
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
 });
 
-test('T02c: actual workflow-local mixed dependency graph, declared shared source, conservative invalidation and cleanup',()=>{
+test('T02c: actual mixed dependency graph, exact cross-location invalidation and conservative fallback',()=>{
   const dir=mkdtempSync(join(tmpdir(),'dh-local-derived-')),path=join(dir,'client.sqlite');
   const scope={kind:'user' as const,id:'customer'};
   let known:KnownStoreIdentity|undefined,now=1000,sharedRead=true,localRead=true,allowCross=true,sourceCurrent=true;
@@ -401,32 +401,74 @@ test('T02c: actual workflow-local mixed dependency graph, declared shared source
       assert.equal(take(store.readLocalMemory(bound,one.id,'plan',left)),8n);sourceCurrent=true;
       sharedRead=false;assert.equal(store.readLocalMemory(bound,one.id,'plan',right).kind,'rejected');
       assert.equal(store.metadataLocalMemory(bound,one.id,'plan',right).kind,'rejected');sharedRead=true;
+      // 第二个真实 Run 也引用共享来源；撤销应合并每个 Run 的实际 blob 写入。
+      const otherLocal=take(store.captureLocalMemory(bound,two.id,'plan',candidate('catalog',two.id,3n)));
+      const otherDerived=take(store.captureLocalMemory(bound,two.id,'plan',{value:9n,origin:'derived',sources:[due],provenance:sourceCandidate.provenance}));
+      const otherIndependent=take(store.captureLocalMemory(bound,two.id,'plan',{...candidate('catalog',two.id,6n),origin:'derived',sources:[otherLocal]}));
       const before=raw.prepare('SELECT * FROM dh_meta').get();
       const localBefore=raw.prepare('SELECT * FROM dh_wf_'+bound.key+' ORDER BY run_id').all();
+      const measure=(table:string,cols:string[])=>Number(raw.prepare('SELECT sum('+cols.map(col=>'coalesce(length(CAST('+col+' AS BLOB)),0)').join('+')+') AS n FROM '+table).get()?.n);
+      const measured=()=>measure('dh_wf_'+bound.key,['local_memory','memory_revision'])+
+        measure('dh_memory',['memory_id','scope_kind','scope_id','field_key','domain_id','domain_pin','codec_id','codec_version','revision','status','value','source_json','valid_until','retention_until'])+
+        measure('dh_memory_locator',['locator_key','scope_kind','scope_id','field_key','domain_id','domain_pin','codec_id','codec_version','kind','local_run_id','local_run_scope','local_def_key','local_record_id','shared_id','revision','validity_generation','status'])+
+        measure('dh_memory_dependency',['dependent_key','source_key','source_revision','source_generation']);
+      const beforeBytes=measured();
       raw.exec("CREATE TRIGGER source_fault BEFORE UPDATE ON dh_memory BEGIN SELECT RAISE(ABORT,'fixture'); END");
       assert.equal(store.revokeSharedMemory(shared,'due',due).kind,'rejected');raw.exec('DROP TRIGGER source_fault');
       assert.deepEqual(raw.prepare('SELECT * FROM dh_meta').get(),before);
       assert.deepEqual(raw.prepare('SELECT * FROM dh_wf_'+bound.key+' ORDER BY run_id').all(),localBefore);
       take(store.revokeSharedMemory(shared,'due',due));
       const after=raw.prepare('SELECT * FROM dh_meta').get();
-      assert.ok(Number(after?.memory_validity_generation)-Number(before?.memory_validity_generation)>1);
-      for(const ref of [left,right,joinRef]){
-        assert.equal(store.readLocalMemory(bound,one.id,'plan',ref).kind,'rejected');
-        const view:MemoryMetadata=take(store.metadataLocalMemory(bound,one.id,'plan',ref));
+      assert.equal(Number(after?.memory_validity_generation)-Number(before?.memory_validity_generation),1);
+      assert.equal(Number(after?.logical_payload_bytes)-Number(before?.logical_payload_bytes),measured()-beforeBytes);
+      for(const [run,ref] of [[one.id,right],[one.id,joinRef],[two.id,otherDerived]] as const){
+        assert.equal(store.readLocalMemory(bound,run,'plan',ref).kind,'rejected');
+        const view:MemoryMetadata=take(store.metadataLocalMemory(bound,run,'plan',{...ref,revision:ref.revision+1}));
         assert.equal(view.status,'invalidated');assert.deepEqual(view.provenance,[]);
+        const locatorRow=raw.prepare('SELECT revision,status FROM dh_memory_locator WHERE local_record_id=?').get(ref.id);
+        assert.equal(locatorRow?.revision,ref.revision+1);assert.equal(locatorRow?.status,'invalidated');
+      }
+      for(const old of localBefore){
+        const changed=raw.prepare('SELECT checkpoint,memory_revision FROM dh_wf_'+bound.key+' WHERE run_id=?').get(old.run_id);
+        assert.deepEqual(changed?.checkpoint,old.checkpoint);
+        assert.equal(changed?.memory_revision,Number(old.memory_revision)+1);
       }
       assert.equal(take(store.readLocalMemory(bound,one.id,'plan',local)),4n);
+      assert.equal(take(store.readLocalMemory(bound,one.id,'plan',left)),8n);
+      assert.equal(take(store.readLocalMemory(bound,two.id,'plan',otherIndependent)),6n);
       const rebuilt=take(store.captureLocalMemory(bound,one.id,'plan',localDerived));
       assert.equal(take(store.readLocalMemory(bound,one.id,'plan',rebuilt)),8n);
-      take(store.removeLocalMemory(bound,one.id,'plan',right));
-      const tomb={...right,revision:right.revision+1};
-      assert.equal(take(store.metadataLocalMemory(bound,one.id,'plan',tomb)).status,'revoked');
+      take(store.removeLocalMemory(bound,one.id,'plan',{...right,revision:right.revision+1}));
+      assert.equal(take(store.metadataLocalMemory(bound,one.id,'plan',{...right,revision:right.revision+1})).status,'invalidated');
       take(store.close());store=take(DurableClientStore.open(options,'open-known'));bound=take(store.bind(def));
       assert.equal(store.readLocalMemory(bound,one.id,'plan',joinRef).kind,'rejected');
       assert.equal(take(store.readLocalMemory(bound,one.id,'plan',rebuilt)),8n);
+      const prior=raw.prepare('SELECT * FROM dh_meta').get(),priorBytes=measured();
       const corrected=take(store.correctLocalMemory(bound,one.id,'plan',local,{...direct,value:5n,provenance:[{...direct.provenance[0]!,revision:'v2'}]}));
       assert.equal(store.readLocalMemory(bound,one.id,'plan',rebuilt).kind,'rejected');
+      assert.equal(take(store.metadataLocalMemory(bound,one.id,'plan',{...rebuilt,revision:rebuilt.revision+1})).status,'invalidated');
       assert.equal(take(store.readLocalMemory(bound,one.id,'plan',corrected)),5n);
+      assert.equal(take(store.readLocalMemory(bound,two.id,'plan',otherIndependent)),6n);
+      const afterCorrection=raw.prepare('SELECT * FROM dh_meta').get();
+      assert.equal(Number(afterCorrection?.logical_payload_bytes)-Number(prior?.logical_payload_bytes),measured()-priorBytes);
+      // 接收定义不在当前连接真实绑定时，仍允许撤销共享来源，但只宣告全局保守隔离。
+      const freshDate=take(store.captureSharedMemory(shared,'due',scope,{...sourceCandidate,value:new Date('2027-01-02T00:00:00Z'),
+        provenance:[{...sourceCandidate.provenance[0]!,revision:'v2'}]}));
+      const mixedAgain=take(store.captureLocalMemory(bound,one.id,'plan',{value:10n,origin:'derived',sources:[freshDate],provenance:[{...sourceCandidate.provenance[0]!,revision:'v2'}]}));
+      take(store.close());store=take(DurableClientStore.open(options,'open-known'));
+      const beforeFallback=raw.prepare('SELECT memory_validity_generation FROM dh_meta').get();
+      take(store.revokeSharedMemory(shared,'due',freshDate));
+      const afterFallback=raw.prepare('SELECT memory_validity_generation FROM dh_meta').get();
+      assert.ok(Number(afterFallback?.memory_validity_generation)-Number(beforeFallback?.memory_validity_generation)>1);
+      bound=take(store.bind(def));
+      assert.equal(store.readLocalMemory(bound,one.id,'plan',mixedAgain).kind,'rejected');
+      assert.equal(take(store.metadataLocalMemory(bound,one.id,'plan',mixedAgain)).status,'invalidated');
+      assert.equal(take(store.metadataLocalMemory(bound,two.id,'plan',otherIndependent)).status,'invalidated');
+      const fresh=take(store.captureLocalMemory(bound,one.id,'plan',{value:15n,origin:'derived',sources:[corrected],
+        provenance:[{...direct.provenance[0]!,revision:'v2'}]}));
+      take(store.removeLocalMemory(bound,one.id,'plan',mixedAgain));
+      assert.equal(take(store.metadataLocalMemory(bound,one.id,'plan',{...mixedAgain,revision:mixedAgain.revision+1})).status,'revoked');
+      assert.equal(take(store.readLocalMemory(bound,one.id,'plan',fresh)),15n);
       now=2000;assert.equal(store.readLocalMemory(bound,one.id,'plan',corrected).kind,'rejected');
     } finally {raw.close();}
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
