@@ -8,7 +8,7 @@ import { SQLiteDatabaseError, SQLiteDatabaseElement } from './standard-sqlite.js
 import type { SQLiteTransaction, SQLiteNonThenable } from './standard-sqlite.js';
 import { accepted, rejected, canonicalPolicy, policyDigest, decodePolicy, resolveDurableLimits, intersectDurableLimits, durableConnectionOptions, durableSQLiteLength, durableSQLiteGeometry, setDurableBusyTimeout, snapshotDefinitionPin, definitionPinDigest } from './durable-contract.js';
 import type { AccessRequest, DurableReply, DurableStoreLimits, EffectiveStorePolicy, KnownStoreIdentity, StoreOptions, DurableWorkflowDefinition, RunView, DefinitionPin, RunPage, MemoryCandidate, MemoryRef, MemoryField, MemoryMetadata, MemoryQuery, MemoryPage, MemoryRecord, MemoryDomain, MemoryScope, TrustedTime, DurableRebindManifest } from './durable-contract.js';
-import { inspectRebindManifest, bindDurableDefinition, canonicalDurableJson, registeredMemoryDomain, decodeDurableValue } from './durable-codec.js';
+import { inspectRebindManifest, bindDurableDefinition, canonicalDurableJson, registeredMemoryDomain, lookupRegisteredMemoryDomain, decodeDurableValue } from './durable-codec.js';
 import type { BoundDefinition } from './durable-codec.js';
 import { currentOwner, currentTrustedTime, prepareRunIdentity, prepareNativeRoot, initializeRun, runView } from './durable-run.js';
 import type { RunRow, RunIdentity } from './durable-run.js';
@@ -76,7 +76,7 @@ interface SharedMemoryEntry {
   readonly sources:readonly MemoryRef[];
   readonly generation:number;
   readonly depth:number;
-  readonly closure?:Readonly<{vertices:readonly string[];edges:number}>;
+  readonly closure?:Readonly<{vertices:readonly string[];refs:readonly MemoryRef[];edges:number}>;
   readonly origin?:MemoryCandidate<unknown>['origin'];
   readonly retired:readonly string[];
   readonly quarantined?:boolean;
@@ -1023,6 +1023,23 @@ export class DurableClientStore {
     }
   }
 
+  /** 跨字段/领域只从受信清单重建完整引用，不替换源编码，也不扩大逻辑作用域。 */
+  #resolveSharedRef(ref:MemoryRef,limits:DurableStoreLimits):DurableReply<Readonly<{ref:MemoryRef;domain:MemoryDomain<Record<string,unknown>>;field:MemoryField<unknown>}>> {
+    const snapshot=canonicalDurableJson(ref,limits,limits.maxRecordBytes);
+    if (snapshot.kind!=='accepted') return snapshot;
+    if (!ref||typeof ref!=='object'||Array.isArray(ref)) return rejected('SCOPE_DENIED');
+    const supplied=JSON.parse(snapshot.value) as MemoryRef;
+    if (!identifier(supplied.domainId,limits.maxKeyBytes)||!identifier(supplied.domainPin,limits.maxKeyBytes)||
+        !identifier(supplied.fieldKey,limits.maxKeyBytes)) return rejected('SCOPE_DENIED');
+    const source=lookupRegisteredMemoryDomain(this.#options.declarations,supplied.domainId,supplied.domainPin,limits);
+    if (source.kind!=='accepted') return source;
+    const expected=sharedMemoryRef(this.#options.namespace,source.value,supplied.fieldKey,supplied.scope,supplied.id,supplied.revision,limits);
+    if (expected.kind!=='accepted') return expected;
+    const exact=canonicalDurableJson(expected.value,limits,limits.maxRecordBytes);
+    if (exact.kind!=='accepted'||exact.value!==snapshot.value) return rejected('SCOPE_DENIED');
+    return accepted({ref:expected.value,domain:source.value,field:source.value.fields[supplied.fieldKey]!});
+  }
+
   /** T02b 直接共享采集。值只存 dh_memory，locator 与计量在同一事务更新。 */
   captureSharedMemory<M extends object,K extends keyof M & string>(
     domain:MemoryDomain<M>,key:K,scope:MemoryScope,candidate:MemoryCandidate<M[K]>,
@@ -1043,21 +1060,19 @@ export class DurableClientStore {
       const started=performance.now();
       for (const dep of deps) {
         timeGate(started,limits.localOperationMs);
-        const expected=sharedMemoryRef(this.#options.namespace,domain,key,ref.scope,dep.id,dep.revision,limits);
-        const supplied=canonicalDurableJson(dep,limits,limits.maxRecordBytes);
-        if (expected.kind!=='accepted'||supplied.kind!=='accepted') return rejected('SCOPE_DENIED');
-        const exact=canonicalDurableJson(expected.value,limits,limits.maxRecordBytes);
-        if (exact.kind!=='accepted'||exact.value!==supplied.value) return rejected('SCOPE_DENIED');
-        const old=this.#sharedEntry(tx,meta,expected.value,limits,{field,now});
+        const expected=this.#resolveSharedRef(dep,limits);
+        if (expected.kind!=='accepted') return expected;
+        if (expected.value.ref.scope.kind!==ref.scope.kind||expected.value.ref.scope.id!==ref.scope.id) return rejected('SCOPE_DENIED');
+        const old=this.#sharedEntry(tx,meta,expected.value.ref,limits,{now});
         if (old.kind!=='accepted') return old;
         if (!currentLocalMemory(old.value.view,now)) return rejected('SCOPE_DENIED');
         if (!old.value.closure||old.value.depth>=limits.maxDepth) return rejected('BOUND_EXCEEDED');
         for (const vertex of old.value.closure.vertices) vertices.add(vertex);
         edges+=old.value.closure.edges;
         if (vertices.size+1>limits.maxDependencyVertices||edges>limits.maxDependencyEdges) return rejected('BOUND_EXCEEDED');
-        const loc=sharedMemoryLocator(this.#options.namespace,expected.value,limits);
+        const loc=sharedMemoryLocator(this.#options.namespace,expected.value.ref,limits);
         if (loc.kind!=='accepted') return loc;
-        proofs.push({ref:expected.value,view:old.value.view,generation:old.value.generation,locator:loc.value});
+        proofs.push({ref:expected.value.ref,view:old.value.view,generation:old.value.generation,locator:loc.value});
       }
       if (proofs.length) {
         const count=tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_memory_dependency LIMIT ?)',[limits.maxDependencyEdges])?.n;
@@ -1135,10 +1150,10 @@ export class DurableClientStore {
         const refs:MemoryRef[]=[],ids=new Set<string>();
         for (const dep of envelope.sources as MemoryRef[]) {
           if (!dep||typeof dep!=='object'||!natural(dep.revision)||!identifier(dep.id,limits.maxKeyBytes)||dep.id===expected.id||ids.has(dep.id)) return rejected('STORE_CORRUPT');
-          const wanted:MemoryRef=Object.freeze({...expected,id:dep.id,revision:dep.revision});
-          const exact=canonicalDurableJson(wanted,limits,limits.maxRecordBytes),actual=canonicalDurableJson(dep,limits,limits.maxRecordBytes);
-          if (exact.kind!=='accepted'||actual.kind!=='accepted'||exact.value!==actual.value) return rejected('SCOPE_DENIED');
-          ids.add(dep.id);refs.push(wanted);
+          const wanted=this.#resolveSharedRef(dep,limits);
+          if (wanted.kind!=='accepted') return wanted;
+          if (wanted.value.ref.scope.kind!==expected.scope.kind||wanted.value.ref.scope.id!==expected.scope.id) return rejected('SCOPE_DENIED');
+          ids.add(dep.id);refs.push(wanted.value.ref);
         }
         sources=Object.freeze(refs);
       }
@@ -1146,8 +1161,10 @@ export class DurableClientStore {
   }
 
   /** 有界后序 DAG 核验：共享祖先复用已验证结果，回边/修订冲突/额外边均拒绝。 */
-  #sharedEntry<T>(tx:SQLiteTransaction,meta:Metadata,expected:MemoryRef,limits:DurableStoreLimits,use?:Readonly<{field:MemoryField<T>;now:number}>):DurableReply<SharedMemoryEntry> {
-    const first=this.#sharedEntryRow(tx,meta,expected,limits);
+  #sharedEntry(tx:SQLiteTransaction,meta:Metadata,expected:MemoryRef,limits:DurableStoreLimits,use?:Readonly<{now:number}>):DurableReply<SharedMemoryEntry> {
+    const registered=this.#resolveSharedRef(expected,limits);
+    if (registered.kind!=='accepted') return registered;
+    const first=this.#sharedEntryRow(tx,meta,registered.value.ref,limits);
     if (first.kind!=='accepted') return first;
     if (use&&!currentLocalMemory(first.value.view,use.now)) use=undefined;
     type Frame={entry:SharedMemoryEntry;index:number;parents:SharedMemoryEntry[];pathDepth:number};
@@ -1171,7 +1188,8 @@ export class DurableClientStore {
         const prior=cached?accepted(cached):this.#sharedEntryRow(tx,meta,wanted,limits);
         if (prior.kind!=='accepted') return prior;
         const old=prior.value;
-        if (old.view.ref.revision!==wanted.revision||old.generation!==edge.source_generation||
+        const actual=canonicalDurableJson(old.view.ref,limits,limits.maxRecordBytes),requested=canonicalDurableJson(wanted,limits,limits.maxRecordBytes);
+        if (actual.kind!=='accepted'||requested.kind!=='accepted'||actual.value!==requested.value||old.generation!==edge.source_generation||
             !['confirmed','observed','derived'].includes(old.view.status)||memoryExpiry(current.view)>memoryExpiry(old.view)||
             current.view.confirmations.some(c=>c.confirmedAt===undefined||old.view.confirmations.some(o=>o.confirmedAt!==undefined&&c.confirmedAt!<o.confirmedAt))) return rejected('SCOPE_DENIED');
         if (cached) frame.parents.push(cached);
@@ -1189,7 +1207,10 @@ export class DurableClientStore {
         if (exact.kind!=='accepted'||stored.kind!=='accepted'||exact.value!==stored.value) return rejected('SCOPE_DENIED');
       }
       if (use&&current.origin) {
-        const check=revalidateMemoryValue(use.field,current.view,current.origin,current.valueJson,current.sources,use.now,limits);
+        const binding=this.#resolveSharedRef(ref,limits);
+        if (binding.kind!=='accepted') return binding;
+        if (!trustedDecision(()=>this.#options.policy.authorize({action:'memory-read',scope:ref.scope}))) return rejected('SCOPE_DENIED');
+        const check=revalidateMemoryValue(binding.value.field,current.view,current.origin,current.valueJson,current.sources,use.now,limits);
         if (check.kind!=='accepted') return check;
       }
       const depth=frame.parents.reduce((max,e)=>Math.max(max,e.depth+1),1);
@@ -1199,7 +1220,7 @@ export class DurableClientStore {
       stack[stack.length-1]?.parents.push(verified);
     }
     const result=done.get(expected.id);
-    return result?accepted({...result,closure:{vertices:Object.freeze([...done.keys()]),edges:examinedEdges}}):rejected('STORE_CORRUPT');
+    return result?accepted({...result,closure:{vertices:Object.freeze([...done.keys()]),refs:Object.freeze([...done.values()].map(e=>e.view.ref)),edges:examinedEdges}}):rejected('STORE_CORRUPT');
   }
 
   /** 交接只传递同一个当前引用，不复制值或转移权限；收件方必须仍具备当前源读取权限。 */
@@ -1218,6 +1239,7 @@ export class DurableClientStore {
         !['workflow','app','user','session'].includes(recipient.kind)||recipient.kind==='app'&&recipient.id!==this.#options.namespace) return rejected('SCOPE_DENIED');
     const runId=recipient.kind==='workflow'?recipient.id:undefined;
     let declaredTarget:(()=>boolean)|undefined;
+    let targetManifest:DurableRebindManifest|undefined;
     const targetAuth=()=> (!declaredTarget||declaredTarget())&&allowed(this.#options,'read',runId)&&trustedDecision(()=>this.#options.policy.authorize(
       {action:'memory-read',scope:recipient,...(runId?{runId}:{})}));
     return this.#sharedDirect<M,K,MemoryRef>(domain,key,supplied.scope,supplied.id,supplied.revision,'memory-read',(tx,meta,expected,_field,p,now)=>{
@@ -1227,12 +1249,22 @@ export class DurableClientStore {
         const targetRun=tx.get<{def_key:string}>("SELECT def_key FROM dh_runs WHERE run_id=? AND scope_id=? AND phase='CREATED' AND owner_incarnation IS NULL AND stop_intent='none'",[runId,this.#options.namespace]);
         if (!targetRun) return rejected('SCOPE_DENIED');
         const binding=this.#memoryTargets.get(targetRun.def_key);
+        targetManifest=binding?.manifest;
         declaredTarget=()=>!!binding&&binding.policy===this.#effective&&binding.current()&&registeredMemoryDomain(binding.manifest,domain,p).kind==='accepted';
         if (!declaredTarget()) return rejected('SCOPE_DENIED');
       }
-      const old=this.#sharedEntry(tx,meta,expected,p,{field:_field,now});
+      const old=this.#sharedEntry(tx,meta,expected,p,{now});
       if (old.kind!=='accepted') return old;
       if (!currentLocalMemory(old.value.view,now)) return rejected('SCOPE_DENIED');
+      if (runId) {
+        const base=declaredTarget,manifest=targetManifest,closure=old.value.closure;
+        if (!base||!manifest||!closure) return rejected('SCOPE_DENIED');
+        declaredTarget=()=>base()&&closure.refs.every(ref=>{
+          const actual=this.#resolveSharedRef(ref,p);
+          return actual.kind==='accepted'&&registeredMemoryDomain(manifest,actual.value.domain,p).kind==='accepted';
+        });
+        if (!declaredTarget()) return rejected('SCOPE_DENIED');
+      }
       return accepted({value:old.value.view.ref,validUntil:memoryExpiry(old.value.view)});
     },false,targetAuth);
   }
@@ -1264,7 +1296,14 @@ export class DurableClientStore {
             !identifier(row.shared_id,limits.maxKeyBytes)||!natural(row.revision)||!natural(row.revision+1)) return rejected('STORE_CORRUPT');
         const already=seen.has(after);
         if (!already&&seen.size>=limits.maxDependencyVertices) return fallback();
-        const dependent:MemoryRef=Object.freeze({...ref,id:row.shared_id,revision:row.revision});
+        const stored=tx.get<{source_json:string}>('SELECT source_json FROM dh_memory WHERE memory_id=? AND revision=? AND length(CAST(source_json AS BLOB))<=?',[row.shared_id,row.revision,limits.maxRecordBytes]);
+        if (!stored) return rejected('STORE_CORRUPT');
+        const envelope:unknown=JSON.parse(stored.source_json);
+        if (!envelope||typeof envelope!=='object'||Array.isArray(envelope)) return rejected('STORE_CORRUPT');
+        const resolved=this.#resolveSharedRef((envelope as {ref:MemoryRef}).ref,limits);
+        if (resolved.kind!=='accepted') return resolved;
+        const dependent=resolved.value.ref;
+        if (dependent.id!==row.shared_id||dependent.revision!==row.revision||dependent.scope.kind!==parent.ref.scope.kind||dependent.scope.id!==parent.ref.scope.id) return rejected('STORE_CORRUPT');
         const key=sharedMemoryLocator(this.#options.namespace,dependent,limits);
         if (key.kind!=='accepted'||key.value!==after) return rejected('SCOPE_DENIED');
         const old=this.#sharedEntry(tx,meta,dependent,limits);
@@ -1421,7 +1460,7 @@ export class DurableClientStore {
     return this.#sharedDirect<M,K,R>(domain,key,supplied.scope,supplied.id,supplied.revision,'memory-read',(tx,meta,expected,field,limits,now)=>{
       const canonical=canonicalDurableJson(expected,limits,limits.maxRecordBytes);
       if (canonical.kind!=='accepted'||canonical.value!==snapshot.value) return rejected('SCOPE_DENIED');
-      const entry=this.#sharedEntry(tx,meta,expected,limits,metadataOnly?undefined:{field,now});
+      const entry=this.#sharedEntry(tx,meta,expected,limits,metadataOnly?undefined:{now});
       if (entry.kind!=='accepted') return entry;
       if (!currentLocalMemory(entry.value.view,now)&&!(metadataOnly&&(entry.value.view.status==='revoked'||entry.value.view.status==='invalidated'))) return rejected('SCOPE_DENIED');
       const item=project(entry.value.view,entry.value.valueJson,field,limits,entry.value.sources);
@@ -1479,7 +1518,7 @@ export class DurableClientStore {
         const expected:MemoryRef=Object.freeze({...ref,id:row.shared_id,revision:row.revision});
         const locator=sharedMemoryLocator(this.#options.namespace,expected,limits);
         if (locator.kind!=='accepted'||locator.value!==after) return rejected('STORE_CORRUPT');
-        const entry=this.#sharedEntry(tx,meta,expected,limits,metadataOnly?undefined:{field,now});
+        const entry=this.#sharedEntry(tx,meta,expected,limits,metadataOnly?undefined:{now});
         if (entry.kind!=='accepted') return entry;
         if (!currentLocalMemory(entry.value.view,now)&&!(metadataOnly&&(entry.value.view.status==='revoked'||entry.value.view.status==='invalidated'))) continue;
         const item=project(entry.value.view,entry.value.valueJson,field,limits,entry.value.sources);

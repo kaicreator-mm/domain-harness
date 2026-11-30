@@ -232,6 +232,8 @@ export function verifyS05InstalledStandard({ packageDir, installed, consumer, ac
   // 同一实际安装包的公开持久能力验证，不借用仓内 SDK 源码。
   cpSync(join(root,'scripts/fixtures/t01-installed-durable-probe.mjs'),join(consumer,'t01-installed-durable-probe.mjs'));
   assert.equal(run('T01_DURABLE_ROOT',consumerNode,['--unhandled-rejections=strict','t01-installed-durable-probe.mjs'],consumer).trim(),'T01_DURABLE_ROOT_PASS');
+  cpSync(join(root,'scripts/fixtures/t02-installed-memory-probe.mjs'),join(consumer,'t02-installed-memory-probe.mjs'));
+  assert.equal(run('T02_MEMORY_ROOT',consumerNode,['--unhandled-rejections=strict','t02-installed-memory-probe.mjs'],consumer).trim(),'T02_MEMORY_ROOT_PASS');
   // Application-owned native actor logic requires an explicit direct XState dependency.
   writeFileSync(join(actorConsumer,'actor-types.mts'),[
     "import assert from 'node:assert/strict';",
@@ -268,5 +270,5 @@ export function verifyS05InstalledStandard({ packageDir, installed, consumer, ac
   ].join('\n'));
   assert.equal(run('S05_ACTOR_MAPPER',consumerNode,['--unhandled-rejections=strict','actor-mapper.mjs'],actorConsumer).trim(),'S05_ACTOR_MAPPER_PASS');
   return { readmeSha256: createHash('sha256').update(readme).digest('hex'),
-    skillFiles, skillExamples:examples.length, foundation:true, strictNativeActor:true, runtimeExports: values.length, typeImports: types.length };
+    skillFiles, skillExamples:examples.length, foundation:true, memoryRoot:true, strictNativeActor:true, runtimeExports: values.length, typeImports: types.length };
 }

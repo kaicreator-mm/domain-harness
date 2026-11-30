@@ -376,6 +376,17 @@ export function registeredMemoryDomain<M extends object>(manifest:DurableRebindM
   return entry?accepted(domain):rejected('PIN_MISMATCH');
 }
 
+/** 依赖解析只从当前真实签发的清单获取源领域；引用字符串本身不签发权限。 */
+export function lookupRegisteredMemoryDomain(manifest:DurableRebindManifest,id:string,pin:string,
+  limits:DurableStoreLimits):DurableReply<MemoryDomain<Record<string,unknown>>> {
+  const checked=inspectRebindManifest(manifest,limits);
+  if (checked.kind!=='accepted') return checked;
+  const entry=issuedManifests.get(manifest)?.entries.find(e=>e.kind==='memory'&&e.key===id);
+  if (!entry) return rejected('PIN_MISMATCH');
+  const domain=entry.original as MemoryDomain<Record<string,unknown>>;
+  return domain.pin===pin?accepted(domain):rejected('PIN_MISMATCH');
+}
+
 interface DefinitionDescription {
   readonly pin: DefinitionPin;
   readonly digest: string;

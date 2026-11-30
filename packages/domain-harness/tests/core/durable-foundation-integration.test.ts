@@ -223,12 +223,16 @@ test('T02d candidate: public shared memory management supplies typed inputs to t
   const dir=mkdtempSync(join(tmpdir(),'dh-public-memory-'));
   const path=join(realpathSync(dir),'client.sqlite');
   const scope:MemoryScope={kind:'user',id:'buyer'},session:MemoryScope={kind:'session',id:'next-task'};
-  let now=1000,permit=true,targetPermit=true,sourceCurrent=true,known:KnownStoreIdentity|undefined;
+  let now=1000,permit=true,targetPermit=true,sourceCurrent=true,maintenanceCurrent=true,crossAllowed=true,known:KnownStoreIdentity|undefined;
   function domain<T>(id:string,codec:DurableValueCodec<T>):MemoryDomain<{plan:T}> {
     return {id,pin:'v1',fields:{plan:{codec,scopes:['app','user','session'],maxEntries:8,retentionMs:1000,
       confirm:c=>{
         const source=c.provenance[0];
         if (!source||source.sourceId!==id+'-source'||id==='catalog'&&source.revision==='v1'&&!sourceCurrent) return {kind:'rejected',code:'SCOPE_DENIED'};
+        if (id==='maintenance'&&!maintenanceCurrent) return {kind:'rejected',code:'SCOPE_DENIED'};
+        if (c.sources.some(r=>r.domainId!==id)&&(!crossAllowed||id!=='catalog'||c.sources.length!==2||
+            c.sources[0]?.domainId!=='catalog'||c.sources[1]?.domainId!=='maintenance'||c.sources[1]?.fieldKey!=='plan'||
+            c.sources[1]?.codecId!==date.id)) return {kind:'rejected',code:'SCOPE_DENIED'};
         if (c.origin!=='user'&&c.origin!=='derived') return {kind:'rejected',code:'SCOPE_DENIED'};
         return {kind:'accepted',value:{value:c.value,confirmation:{status:c.origin==='user'?'confirmed':'derived',source}}};
       }}}};
@@ -298,7 +302,31 @@ test('T02d candidate: public shared memory management supplies typed inputs to t
     assert.equal(a.read('plan',derived).kind,'rejected');
     assert.equal(take(a.metadata({...derived,revision:derived.revision+1})).status,'invalidated');
     assert.equal(take(a.read('plan',revised)).value,15n);
+    const crossCandidate:MemoryCandidate<bigint>={value:45n,origin:'derived',sources:[revised,dateRef],
+      provenance:[...candidate('catalog',15n,'v2').provenance,...candidate('maintenance',inspection).provenance]};
+    crossAllowed=false;assert.equal(a.capture('plan',scope,crossCandidate).kind,'rejected');crossAllowed=true;
+    assert.equal(a.capture('plan',scope,{...crossCandidate,sources:[revised,{...dateRef,domainPin:'forged'}]}).kind,'rejected');
+    assert.equal(a.capture('plan',scope,{...crossCandidate,sources:[revised,{...dateRef,codecId:positiveBigInt.id}]}).kind,'rejected');
+    const cross=take(a.capture('plan',scope,crossCandidate));
+    assert.deepEqual(take(a.read('plan',cross)).sources,[revised,dateRef]);
+    assert.equal(take(a.read('plan',cross)).value,45n);
+    assert.equal(b.read('plan',cross).kind,'rejected');
+    maintenanceCurrent=false;assert.equal(a.read('plan',cross).kind,'rejected');
+    assert.equal(take(a.read('plan',revised)).value,15n);
+    maintenanceCurrent=true;crossAllowed=false;assert.equal(a.read('plan',cross).kind,'rejected');crossAllowed=true;
+    const raw=new DatabaseSync(path);
+    try {
+      const before=raw.prepare('SELECT * FROM dh_memory ORDER BY memory_id').all();
+      const meta=raw.prepare('SELECT * FROM dh_meta').get();
+      raw.exec("CREATE TRIGGER cross_fault BEFORE UPDATE ON dh_memory WHEN OLD.status='confirmed' BEGIN SELECT RAISE(ABORT,'fixture'); END");
+      assert.equal(b.revoke(dateRef).kind,'rejected');raw.exec('DROP TRIGGER cross_fault');
+      assert.deepEqual(raw.prepare('SELECT * FROM dh_memory ORDER BY memory_id').all(),before);
+      assert.deepEqual(raw.prepare('SELECT * FROM dh_meta').get(),meta);
+    } finally {raw.close();}
     take(b.revoke(dateRef));
+    assert.equal(a.read('plan',cross).kind,'rejected');
+    assert.equal(take(a.metadata({...cross,revision:cross.revision+1})).status,'invalidated');
+    assert.equal(take(a.read('plan',revised)).value,15n);
     assert.equal((await schedule()).status,'REJECT');
     const tomb={...dateRef,revision:dateRef.revision+1};
     assert.equal(take(b.metadata(tomb)).status,'revoked');
