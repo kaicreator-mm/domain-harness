@@ -34,6 +34,18 @@ const store=take(DurableClientStore.open({path,namespace:'app',storeId:'owner',d
 const bound=take(store.bind(definition));
 const claimed=take(store.claimRun(bound,runId,0));
 const boundary=checkpoint==='checkpoint'?take(store.rootCheckpoint(bound,runId,claimed,{next:'finish',state:84n})):checkpoint==='reservation'?take(store.reserveRootEntry(bound,runId,claimed)):undefined;
+if(checkpoint==='native-call'){
+  const session=take(store.bindInitialNativeSession(bound,runId,claimed));
+  await session.run(async root=>{
+    await root.work(7,async ()=>{
+      process.send({owner,claimed:take(store.inspect(runId))});
+      await new Promise(()=>{setInterval(()=>{},1000);});
+      throw Error('unreachable');
+    });
+    throw Error('unreachable');
+  },definition.completion);
+  throw Error('native-call did not reach kill barrier');
+}
 process.send({owner,claimed:boundary?.run??claimed});
 const timer=setInterval(()=>{},1000);
 process.on('disconnect',()=>{clearInterval(timer);store.close();});

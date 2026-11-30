@@ -163,7 +163,8 @@ export function allocateNativeRootId():string {return randomUUID();}
 /** 根账本、时钟和输出归属同一个 Session；内部机制不从 SDK 根导出。 */
 export class ManagedRuntime {
   readonly runId:string;
-  #rootReservationActive=false;
+  #reservationKind:"root"|"call"|undefined;
+  #durableScope:ManagedScope|undefined;
   readonly #durableRoot:boolean;
   readonly clock: WorkflowClock;
   readonly #final: WorkflowObservation[] = [];
@@ -226,10 +227,10 @@ export class ManagedRuntime {
   #last: Frame | undefined;
 
   constructor(readonly control: WorkflowControlOptions, readonly ledger: WorkflowResourceLedger,
-    durable?:Readonly<{runId:string;reserve:AdmissionBoundary}>) {
+    durable?:Readonly<{runId:string;reserve:(kind:"root"|"call",...args:Parameters<AdmissionBoundary>)=>ReturnType<AdmissionBoundary>}>) {
     this.runId=durable?.runId??allocateNativeRootId();
     this.#durableRoot=durable!==undefined;
-    if(durable) installAdmissionBoundary(ledger,(charge,local)=>this.#rootReservationActive?durable.reserve(charge,local):undefined);
+    if(durable) installAdmissionBoundary(ledger,(charge,local)=>this.#reservationKind?durable.reserve(this.#reservationKind,charge,local):undefined);
     const l = control.limits;
     if (!validManagedControl(control)) throw new RangeError('Invalid managed workflow options');
     this.clock = new WorkflowClock(l.maxActiveMs, l.maxWallMs, l.maxSettlementMs, control.signal);
@@ -408,7 +409,7 @@ export class ManagedRuntime {
 
   public reserveScope(parentId?: string, completion?: WorkflowCompletionPolicy<unknown>, parent?: ManagedScope, maxLocalWork?: number, actorProjections?: number, region?: WorkflowNodeOptions, prepaid = false):
     { scope: ManagedScope } | { code: string } {
-    if (!this.available()||this.#rootReservationActive) return { code: 'WORKFLOW_STOPPED' };
+    if (!this.available()||this.#reservationKind!==undefined) return { code: 'WORKFLOW_STOPPED' };
     if (actorProjections !== undefined && (!valid(actorProjections, 65536) || actorProjections < 1
       || completion !== undefined || parent === undefined)) return { code: 'WORKFLOW_INVALID_LIMIT' };
     if (region && (completion || !parent || !valid(region.knowledge.maxItems, 4096)
@@ -443,26 +444,32 @@ export class ManagedRuntime {
     } else {
       local = maxLocalWork === undefined ? parent?.local : this.ledger.local(maxLocalWork, parent?.local);
       const root=!parent&&parentId===undefined&&completion!==undefined&&actorProjections===undefined&&!region;
-      this.#rootReservationActive=root;
+      this.#reservationKind=root?"root":undefined;
       let admission:ReturnType<WorkflowResourceLedger['reserve']>;
       try {admission=this.ledger.reserve(owner,charge,local);}
-      finally {this.#rootReservationActive=false;}
+      finally {this.#reservationKind=undefined;}
       if (!admission.ok) return { code: admission.code };
       ticket = admission.ticket;
     }
-    return { scope: { id: this.#durableRoot&&!parent&&parentId===undefined?this.runId:randomUUID(), ...(parentId === undefined ? {} : { parentId }),
+    const scope:ManagedScope={ id: this.#durableRoot&&!parent&&parentId===undefined?this.runId:randomUUID(), ...(parentId === undefined ? {} : { parentId }),
       owner, ticket, delivery: 'not-required', diagnostic: false, ...(parent === undefined ? {} : { parent }), ...(local === undefined ? {} : { local }),
       ...(actorProjections === undefined ? {} : { actor: { remaining: P } }),
-      ...(region ? { policy: { knowledge: Object.freeze({ ...region.knowledge }), current: region.current }, feedbackCount: 0 } : {}) } };
+      ...(region ? { policy: { knowledge: Object.freeze({ ...region.knowledge }), current: region.current }, feedbackCount: 0 } : {}) };
+    if(this.#durableRoot&&!parent&&parentId===undefined) this.#durableScope=scope;
+    return {scope};
   }
 
   public reserveCall(scope: ManagedScope, calls: number, units: number):
     { frame: ScopeFrames } | { code: string } {
     if (!this.available()) return { code: 'WORKFLOW_STOPPED' };
-    const admission = this.ledger.reserve(scope.owner, { calls, steps: calls,
-      work: units + 4 * calls * this.frameChainCost(scope) }, scope.local);
+    if(this.#reservationKind!==undefined) return {code:'WORKFLOW_STOPPED'};
+    this.#reservationKind=this.#durableScope===scope?'call':undefined;
+    let admission:ReturnType<WorkflowResourceLedger['reserve']>;
+    try {admission=this.ledger.reserve(scope.owner,{calls,steps:calls,work:units+4*calls*this.frameChainCost(scope)},scope.local);}
+    finally {this.#reservationKind=undefined;}
     if (!admission.ok) return { code: admission.code };
-    admission.ticket.close(scope.owner);
+    if(!admission.ticket.close(scope.owner)) return {code:'WORKFLOW_DURABLE_ADMISSION'};
+    if(!this.available()) return {code:'WORKFLOW_STOPPED'};
     const frame = this.frames(scope);
     return frame === undefined ? { code: 'WORKFLOW_CURRENTNESS' } : { frame };
   }

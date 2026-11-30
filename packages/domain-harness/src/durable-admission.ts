@@ -102,7 +102,7 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
     const cap=Math.min(p.maxOperationsPerRun,p.maxStageSubjects);
     const count=tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_reservation WHERE root_id=? LIMIT ?)',[row.run_id,cap+1])!.n;
     if(count>cap) return rejected('BOUND_EXCEEDED');
-    const records:{item:StoredReservation;order:number;region?:RegionBudget}[]=[];
+    const records:{item:StoredReservation;order:number;region?:RegionBudget;call?:ResourceCharge}[]=[];
     let cursor='';
     for(let i=0;i<count;i++){
       const item=tx.get<StoredReservation>("SELECT admission_id,occurrence_id,epoch,owner_incarnation,charge_json,active_reserved_ms,state FROM dh_reservation WHERE root_id=? AND admission_id>? AND length(CAST(admission_id AS BLOB))<=? AND length(CAST(occurrence_id AS BLOB))<=? AND length(CAST(owner_incarnation AS BLOB))<=? AND length(CAST(charge_json AS BLOB))<=? AND model_dispatch_state IS NULL ORDER BY admission_id LIMIT 1",
@@ -110,7 +110,16 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
       if(!item||!isInteger(item.epoch)||item.epoch<1||item.epoch>row.epoch) return rejected('STORE_CORRUPT');
       cursor=item.admission_id;
       if(item.admission_id==='root:'+item.epoch&&item.occurrence_id===row.run_id) records.push({item,order:0});
-      else {
+      else if(item.admission_id.startsWith('call:')){
+        const match=/^call:([1-9][0-9]*):([1-9][0-9]*)$/.exec(item.admission_id),order=Number(match?.[2]);
+        if(!match||Number(match[1])!==item.epoch||!isInteger(order)||order>row.revision||item.occurrence_id!==row.run_id||
+          item.state!=='spent'||item.active_reserved_ms!==0) return rejected('STORE_CORRUPT');
+        const call=JSON.parse(item.charge_json) as ResourceCharge;
+        if(!validRootCall(call,native)) return rejected('STORE_CORRUPT');
+        const canonical=canonicalDurableJson(call,p,p.maxRecordBytes);
+        if(canonical.kind!=='accepted'||canonical.value!==item.charge_json) return rejected('STORE_CORRUPT');
+        records.push({item,order,call});
+      } else {
         const match=/^region:([1-9][0-9]*):([1-9][0-9]*)$/.exec(item.admission_id);
         const region=regions.get(item.occurrence_id),order=Number(match?.[2]);
         if(!region||!match||Number(match[1])!==item.epoch||!isInteger(order)||order>row.revision) return rejected('STORE_CORRUPT');
@@ -120,11 +129,21 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
     records.sort((a,b)=>a.item.epoch-b.item.epoch||a.order-b.order);
     const history:RootReservation[]=[],locals=new Map<string,number>(),seen=new Set<string>();
     const ledger=initialLedger(native);
-    let activeMs=Number(native.maxActiveMs),lastEpoch=0,lastOrder=-1,priorOpen=false,epochOwner='';
-    for(const {item,order,region} of records){
-      if(item.epoch!==lastEpoch){lastEpoch=item.epoch;lastOrder=-1;seen.clear();epochOwner=item.owner_incarnation;}
+    let activeMs=Number(native.maxActiveMs),lastEpoch=0,lastOrder=-1,priorOpen=false,epochOwner='',rootInEpoch=false,regionInEpoch=false;
+    for(const {item,order,region,call} of records){
+      if(item.epoch!==lastEpoch){lastEpoch=item.epoch;lastOrder=-1;seen.clear();epochOwner=item.owner_incarnation;rootInEpoch=false;regionInEpoch=false;}
       if(item.owner_incarnation!==epochOwner) return rejected('STORE_CORRUPT');
+      if(call){
+        if(!rootInEpoch||regionInEpoch||order<=lastOrder||readOwner(item.owner_incarnation,p).kind!=='accepted'||
+          item.epoch===row.epoch&&item.owner_incarnation!==row.owner_incarnation) return rejected('STORE_CORRUPT');
+        const owner={},reserved=ledger.reserve(owner,call);
+        if(!reserved.ok) return rejected('STORE_CORRUPT');
+        reserved.ticket.close(owner);
+        history.push({...item,charge:call});lastOrder=order;continue;
+      }
       if(priorOpen||order<=lastOrder||(lastOrder<0&&order!==0)||seen.has(item.occurrence_id)) return rejected('STORE_CORRUPT');
+      if(order===0) rootInEpoch=true;
+      if(region) regionInEpoch=true;
       lastOrder=order;seen.add(item.occurrence_id);
       const actualCharge=region?.charge??charge;
       const encoded=canonicalDurableJson(actualCharge,p,p.maxRecordBytes);
@@ -167,13 +186,13 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
 
 /** 同一个原生扣账算法同时检查根与已声明局部额度；仅签发持久数据收据。 */
 export function prepareRootAdmission(row:RunRow,native:Readonly<Record<string,unknown>>,ledger:RootLedger,p:DurableStoreLimits,regionId?:string):DurableReply<Readonly<{
-  budget:string;fields:readonly [string,string,string,number,string,string,number,'open'];bytes:number;local?:LocalDebit
+  budget:string;fields:readonly [string,string,string,number,string,string,number,'open'|'spent'];bytes:number;local?:LocalDebit
 }>> {
   if(!row.owner_incarnation||row.epoch<1||ledger.history.some(x=>x.state==='open')) return rejected('REVISION_CONFLICT');
   const region=regionId===undefined?undefined:ledger.regions.get(regionId);
   if(regionId!==undefined&&!region) return rejected('PIN_MISMATCH');
   const occurrence=region?.id??row.run_id;
-  if(ledger.history.some(x=>x.epoch===row.epoch&&x.occurrence_id===occurrence)) return rejected('REVISION_CONFLICT');
+  if(ledger.history.some(x=>x.epoch===row.epoch&&x.occurrence_id===occurrence&&!x.admission_id.startsWith('call:'))) return rejected('REVISION_CONFLICT');
   if(region&&!ledger.history.some(x=>x.epoch===row.epoch&&x.occurrence_id===row.run_id&&x.state==='settled')) return rejected('CONTROL_STOPPED');
   const r=ledger.remaining;
   if(r.activeMs<1) return rejected('BUDGET_EXHAUSTED');
@@ -226,4 +245,29 @@ export function prepareRootSettlement(row:RunRow,native:Readonly<Record<string,u
   if(chargeJson.kind!=='accepted') return chargeJson;
   return accepted({budget:budget.value,open,chargeJson:chargeJson.value,bytes:Buffer.byteLength(budget.value)-Buffer.byteLength(row.budget_json)+
     Buffer.byteLength(chargeJson.value)-Buffer.byteLength(open.charge_json)+Buffer.byteLength('settled')-Buffer.byteLength('open')});
+}
+
+
+/** 根内原生调用沿用已预留的活动时间，只追加不可退还的累计资源。 */
+function validRootCall(c:ResourceCharge,native:Readonly<Record<string,unknown>>):boolean {
+  return !!c&&Object.keys(c).length===3&&isInteger(c.calls)&&c.calls>0&&c.steps===c.calls&&
+    isInteger(c.work)&&c.work>=4*c.calls*frameScanWork(Number(native.knowledgeMaxItems));
+}
+export function prepareRootCall(row:RunRow,native:Readonly<Record<string,unknown>>,ledger:RootLedger,p:DurableStoreLimits,charge:ResourceCharge):DurableReply<Readonly<{
+  budget:string;fields:readonly [string,string,string,number,string,string,number,'spent'];bytes:number;local?:never
+}>> {
+  if(!row.owner_incarnation||!validRootCall(charge,native)||!ledger.history.some(x=>x.admission_id==='root:'+row.epoch&&x.state==='open'))
+    return rejected('CONTROL_STOPPED');
+  const r=ledger.remaining;
+  const next=new WorkflowResourceLedger(r.calls,r.steps,{maxWork:r.work,maxEvents:r.events,maxActiveScopes:r.activeScopes,
+    ...(native.model===undefined?{}:{model:{maxCalls:r.modelCalls,maxRetries:r.modelRetries,maxOutputTokens:Number((native.model as {maxOutputTokens:number}).maxOutputTokens)}})});
+  if(!next.reserve({},charge).ok) return rejected('BUDGET_EXHAUSTED');
+  const encoded=canonicalDurableJson(charge,p,p.maxRecordBytes);
+  if(encoded.kind!=='accepted') return encoded;
+  const budget=budgetJson(row,native,ledger.clockSource,{...next.remaining(),activeMs:r.activeMs},p);
+  if(budget.kind!=='accepted') return budget;
+  const id='call:'+row.epoch+':'+(row.revision+1);
+  if(!isKey(id,p.maxKeyBytes)) return rejected('BOUND_EXCEEDED');
+  const fields=[row.run_id,id,row.run_id,row.epoch,row.owner_incarnation,encoded.value,0,'spent'] as const;
+  return accepted({budget:budget.value,fields,bytes:logicalBytes(fields)+Buffer.byteLength(budget.value)-Buffer.byteLength(row.budget_json)});
 }

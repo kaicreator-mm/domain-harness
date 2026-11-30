@@ -1172,7 +1172,7 @@ test('T03c: actual root entry reservation atomically deducts native resource dim
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
 });
 
-test('T03c: actual dead root reservation is conservatively spent, never restored from initial budget',async()=>{
+for(const mode of ['reservation','native-call'] as const) test('T03c: actual dead owner retains cumulative spending: '+mode,async()=>{
   const dir=mkdtempSync(join(tmpdir(),'dh-root-reserve-kill-'));
   const path=join(dir,'client.sqlite'),manifest=DurableRebindManifest.declare(()=>{});
   const catalog=definition('owner-catalog',quantity,manifest,v=>v);
@@ -1186,26 +1186,29 @@ test('T03c: actual dead root reservation is conservatively spent, never restored
     let b=take(store.bind(catalog));
     const created=take(store.createRun(b,'order',12n)),id=created.id;
     const worker=fileURLToPath(new URL('../fixtures/durable-run-owner-worker.mjs',import.meta.url));
-    child=fork(worker,[path,id,JSON.stringify(known),randomUUID(),'reservation'],{execArgv:[],stdio:['ignore','ignore','inherit','ipc']});
+    child=fork(worker,[path,id,JSON.stringify(known),randomUUID(),mode],{execArgv:[],stdio:['ignore','ignore','inherit','ipc']});
     const actual=child;
     const exited=once(actual,'exit').then(([code,signal])=>{stopped=signal==='SIGKILL'||code===0;});
     const ready=await Promise.race([once(actual,'message').then(([message])=>message as {owner:OwnerIncarnation;claimed:RunView}),
       exited.then(()=>{throw Error('child exited before reservation');})]);
-    former=ready.owner;assert.equal(ready.claimed.revision,2);
+    former=ready.owner;const revision=mode==='native-call'?3:2;assert.equal(ready.claimed.revision,revision);
     const raw=new DatabaseSync(path);
     try {
       const row=()=>raw.prepare('SELECT * FROM dh_runs WHERE run_id=?').get(id)!;
-      const reservation=()=>raw.prepare('SELECT * FROM dh_reservation WHERE root_id=?').get(id)!;
-      const before=row(),open=reservation();
+      const reservation=()=>raw.prepare('SELECT * FROM dh_reservation WHERE root_id=? AND admission_id=?').get(id,'root:1')!;
+      const calls=()=>raw.prepare("SELECT * FROM dh_reservation WHERE root_id=? AND admission_id LIKE 'call:%'").all(id);
+      const before=row(),open=reservation(),spentCalls=calls();
+      assert.equal(spentCalls.length,mode==='native-call'?1:0);
+      if(mode==='native-call'){assert.equal(spentCalls[0]?.state,'spent');assert.equal(spentCalls[0]?.active_reserved_ms,0);}
       assert.equal(open.state,'open');
-      assert.deepEqual(store.claimRun(b,id,2),{kind:'unknown',code:'OWNER_UNPROVEN'});
+      assert.deepEqual(store.claimRun(b,id,revision),{kind:'unknown',code:'OWNER_UNPROVEN'});
       assert.deepEqual(row(),before);assert.deepEqual(reservation(),open);
       assert.equal(actual.kill('SIGKILL'),true);await exited;
       take(store.close());store=take(DurableClientStore.open(options,'open-known'));b=take(store.bind(catalog));
       raw.exec("CREATE TRIGGER recovery_fault BEFORE UPDATE ON dh_reservation BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
-      assert.equal(store.claimRun(b,id,2).kind,'rejected');assert.deepEqual(row(),before);assert.deepEqual(reservation(),open);
+      assert.equal(store.claimRun(b,id,revision).kind,'rejected');assert.deepEqual(row(),before);assert.deepEqual(reservation(),open);
       raw.exec('DROP TRIGGER recovery_fault');
-      const recovered=take(store.claimRun(b,id,2));
+      const recovered=take(store.claimRun(b,id,revision));
       assert.equal(recovered.epoch,2);assert.equal(recovered.phase,'RECOVERING');
       const after=row(),spent=reservation();
       assert.equal(spent.state,'spent');assert.equal(spent.active_reserved_ms,1000);
@@ -1215,7 +1218,7 @@ test('T03c: actual dead root reservation is conservatively spent, never restored
       assert.deepEqual(next,{...prev,activeScopes:prev.activeScopes!+1});
       assert.deepEqual(store.reserveRootEntry(b,id,recovered),{kind:'rejected',code:'BUDGET_EXHAUSTED'});
       assert.equal(store.reserveRootEntry(b,id,ready.claimed).kind,'rejected');
-      assert.deepEqual(row(),after);assert.deepEqual(reservation(),spent);
+      assert.deepEqual(row(),after);assert.deepEqual(reservation(),spent);assert.deepEqual(calls(),spentCalls);
       // Raw restored balance cannot be accepted against the exact reservation history.
       raw.prepare('UPDATE dh_runs SET budget_json=? WHERE run_id=?').run(JSON.stringify({...JSON.parse(String(after.budget_json)) as object,remaining:{...next,activeMs:1000}}),id);
       assert.equal(store.reserveRootEntry(b,id,recovered).kind,'rejected');
@@ -1300,7 +1303,7 @@ test('T03c: original native Session root ticket is issued after durable commit a
         const claimed=take(store!.claimRun(bound,id,0));
         const snapshot=()=>({run:raw.prepare('SELECT * FROM dh_runs WHERE run_id=?').get(id),
           local:raw.prepare('SELECT * FROM dh_wf_'+bound.key+' WHERE run_id=?').get(id),
-          reservation:raw.prepare('SELECT * FROM dh_reservation WHERE root_id=?').get(id),meta:raw.prepare('SELECT * FROM dh_meta').get()});
+          reservation:raw.prepare('SELECT * FROM dh_reservation WHERE root_id=? AND admission_id=?').get(id,'root:1'),calls:raw.prepare("SELECT * FROM dh_reservation WHERE root_id=? AND admission_id LIKE 'call:%' ORDER BY admission_id").all(id),meta:raw.prepare('SELECT * FROM dh_meta').get()});
         const before=snapshot(),first=take(store!.bindInitialNativeSession(bound,id,claimed));
         const initialEntries=entered;
         raw.exec("CREATE TRIGGER native_reserve_fault BEFORE INSERT ON dh_reservation BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
@@ -1318,11 +1321,33 @@ test('T03c: original native Session root ticket is issued after durable commit a
           const stored=(JSON.parse(String(observed.run?.budget_json)) as {remaining:Record<string,number>}).remaining;
           const local=root.remaining();
           assert.equal(local.calls,stored.calls);assert.equal(local.steps,stored.steps);
+          const initialLeaves=leafCalls;
+          raw.exec("CREATE TRIGGER native_call_fault BEFORE INSERT ON dh_reservation WHEN NEW.admission_id LIKE 'call:%' BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
           const deniedLeaf=await root.work(1,()=>{leafCalls++;return {status:'COMPLETE',value:input};});
-          assert.equal(deniedLeaf.status,'FAILED');
+          assert.equal(deniedLeaf.status,'FAILED');assert.equal(leafCalls,initialLeaves);assert.deepEqual(snapshot(),observed);
+          raw.exec('DROP TRIGGER native_call_fault');
+          const work=await root.work(1,()=>{
+            leafCalls++;
+            const committed=snapshot();
+            assert.equal(committed.calls.length,1);
+            assert.equal(committed.calls[0]?.state,'spent');
+            assert.equal(committed.calls[0]?.active_reserved_ms,0);
+            assert.equal(committed.reservation?.state,'open');
+            assert.equal(committed.run?.revision,claimed.revision+2);
+            return {status:'COMPLETE',value:input};
+          });
+          assert.equal(work.status,'COMPLETE');
+          const second=await root.work(2,()=>{leafCalls++;return {status:'COMPLETE',value:input};});
+          assert.equal(second.status,'COMPLETE');
+          const afterWork=snapshot();
+          assert.equal(afterWork.calls.length,2);
+          const remaining=(JSON.parse(String(afterWork.run?.budget_json)) as {remaining:Record<string,number>}).remaining;
+          assert.equal(remaining.calls,stored.calls!-2);assert.equal(remaining.steps,stored.steps!-2);
+          assert.equal(remaining.work,stored.work!-3-8*41);
+          assert.equal(remaining.activeMs,stored.activeMs);
           const deniedChild=await root.child(0,()=>{leafCalls++;return {status:'COMPLETE',value:input};});
-          assert.equal(deniedChild.status,'FAILED');assert.equal(leafCalls,0);
-          assert.deepEqual(snapshot(),observed);
+          assert.equal(deniedChild.status,'FAILED');assert.equal(leafCalls,initialLeaves+2);
+          assert.deepEqual(snapshot(),afterWork);
           const staleResult=await stale.run(()=>{entered++;return {status:'COMPLETE',value:input};},d.completion);
           assert.equal(staleResult.status,'FAILED');assert.equal(entered,initialEntries+1);
           if(failSettlement) raw.exec("CREATE TRIGGER native_settlement_fault BEFORE UPDATE ON dh_reservation BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
@@ -1340,10 +1365,10 @@ test('T03c: original native Session root ticket is issued after durable commit a
         } else {
           if(result.status==='FAILED') assert.equal(result.reason.code,'FIXTURE_STOP');
           assert.equal(session.dispositions().some(x=>x.kind==='scope'&&x.phase==='closed'&&x.runId===id&&x.scopeId===id),true);
-          assert.equal(final.run?.revision,claimed.revision+2);
+          assert.equal(final.run?.revision,claimed.revision+4);
         }
         assert.equal((await session.run(()=>{entered++;return {status:'COMPLETE',value:input};},d.completion)).status,'FAILED');
-        assert.equal(entered,initialEntries+1);assert.equal(leafCalls,0);
+        assert.equal(entered,initialEntries+1);assert.equal(final.calls.length,2);
         assert.deepEqual(snapshot(),final);
       }
       await exercise(catalog,12n,false);
