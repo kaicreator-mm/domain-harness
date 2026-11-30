@@ -1172,7 +1172,7 @@ test('T03c: actual root entry reservation atomically deducts native resource dim
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
 });
 
-for(const mode of ['reservation','native-call'] as const) test('T03c: actual dead owner retains cumulative spending: '+mode,async()=>{
+for(const mode of ['reservation','native-call','native-node'] as const) test('T03c: actual dead owner retains cumulative spending: '+mode,async()=>{
   const dir=mkdtempSync(join(tmpdir(),'dh-root-reserve-kill-'));
   const path=join(dir,'client.sqlite'),manifest=DurableRebindManifest.declare(()=>{});
   const catalog=definition('owner-catalog',quantity,manifest,v=>v);
@@ -1191,22 +1191,25 @@ for(const mode of ['reservation','native-call'] as const) test('T03c: actual dea
     const exited=once(actual,'exit').then(([code,signal])=>{stopped=signal==='SIGKILL'||code===0;});
     const ready=await Promise.race([once(actual,'message').then(([message])=>message as {owner:OwnerIncarnation;claimed:RunView}),
       exited.then(()=>{throw Error('child exited before reservation');})]);
-    former=ready.owner;const revision=mode==='native-call'?3:2;assert.equal(ready.claimed.revision,revision);
+    former=ready.owner;const revision=mode==='reservation'?2:3;assert.equal(ready.claimed.revision,revision);
     const raw=new DatabaseSync(path);
     try {
       const row=()=>raw.prepare('SELECT * FROM dh_runs WHERE run_id=?').get(id)!;
       const reservation=()=>raw.prepare('SELECT * FROM dh_reservation WHERE root_id=? AND admission_id=?').get(id,'root:1')!;
       const calls=()=>raw.prepare("SELECT * FROM dh_reservation WHERE root_id=? AND admission_id LIKE 'call:%'").all(id);
-      const before=row(),open=reservation(),spentCalls=calls();
+      const nodes=()=>raw.prepare("SELECT * FROM dh_reservation WHERE root_id=? AND admission_id LIKE 'node:%'").all(id);
+      const before=row(),open=reservation(),spentCalls=calls(),openNodes=nodes();
+      assert.equal(openNodes.length,mode==='native-node'?1:0);
+      if(mode==='native-node'){assert.equal(openNodes[0]?.state,'open');assert.equal(openNodes[0]?.active_reserved_ms,0);}
       assert.equal(spentCalls.length,mode==='native-call'?1:0);
       if(mode==='native-call'){assert.equal(spentCalls[0]?.state,'spent');assert.equal(spentCalls[0]?.active_reserved_ms,0);}
       assert.equal(open.state,'open');
       assert.deepEqual(store.claimRun(b,id,revision),{kind:'unknown',code:'OWNER_UNPROVEN'});
-      assert.deepEqual(row(),before);assert.deepEqual(reservation(),open);
+      assert.deepEqual(row(),before);assert.deepEqual(reservation(),open);assert.deepEqual(nodes(),openNodes);
       assert.equal(actual.kill('SIGKILL'),true);await exited;
       take(store.close());store=take(DurableClientStore.open(options,'open-known'));b=take(store.bind(catalog));
       raw.exec("CREATE TRIGGER recovery_fault BEFORE UPDATE ON dh_reservation BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
-      assert.equal(store.claimRun(b,id,revision).kind,'rejected');assert.deepEqual(row(),before);assert.deepEqual(reservation(),open);
+      assert.equal(store.claimRun(b,id,revision).kind,'rejected');assert.deepEqual(row(),before);assert.deepEqual(reservation(),open);assert.deepEqual(nodes(),openNodes);
       raw.exec('DROP TRIGGER recovery_fault');
       const recovered=take(store.claimRun(b,id,revision));
       assert.equal(recovered.epoch,2);assert.equal(recovered.phase,'RECOVERING');
@@ -1215,10 +1218,11 @@ for(const mode of ['reservation','native-call'] as const) test('T03c: actual dea
       const prev=(JSON.parse(String(before.budget_json)) as {remaining:Record<string,number>}).remaining;
       const next=(JSON.parse(String(after.budget_json)) as {remaining:Record<string,number>}).remaining;
       assert.equal(next.activeMs,0);assert.equal(after.outcome_json,null);
-      assert.deepEqual(next,{...prev,activeScopes:prev.activeScopes!+1});
+      assert.deepEqual(next,{...prev,activeScopes:prev.activeScopes!+1+Number(mode==='native-node')});
+      assert.deepEqual(nodes().map(n=>({...n})),openNodes.map(n=>({...n,state:'spent'})));
       assert.deepEqual(store.reserveRootEntry(b,id,recovered),{kind:'rejected',code:'BUDGET_EXHAUSTED'});
       assert.equal(store.reserveRootEntry(b,id,ready.claimed).kind,'rejected');
-      assert.deepEqual(row(),after);assert.deepEqual(reservation(),spent);assert.deepEqual(calls(),spentCalls);
+      assert.deepEqual(row(),after);assert.deepEqual(reservation(),spent);assert.deepEqual(calls(),spentCalls);assert.deepEqual(nodes().map(n=>({...n})),openNodes.map(n=>({...n,state:'spent'})));
       // Raw restored balance cannot be accepted against the exact reservation history.
       raw.prepare('UPDATE dh_runs SET budget_json=? WHERE run_id=?').run(JSON.stringify({...JSON.parse(String(after.budget_json)) as object,remaining:{...next,activeMs:1000}}),id);
       assert.equal(store.reserveRootEntry(b,id,recovered).kind,'rejected');
@@ -1382,6 +1386,64 @@ test('T03c: original native Session root ticket is issued after durable commit a
       const row=raw.prepare('SELECT phase,outcome_json,result_revision FROM dh_runs WHERE run_id=?').get(run.id);
       assert.equal(row?.phase,'RUNNING');assert.equal(row?.outcome_json,null);assert.equal(row?.result_revision,null);
       assert.equal(raw.prepare('SELECT state FROM dh_reservation WHERE root_id=?').get(run.id)?.state,'settled');
+    } finally {raw.close();}
+  } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('T03c: fixed read-only native node enters only after durable prepay and releases occupancy after actual post/cleanup',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-fixed-node-'));
+  const path=join(dir,'client.sqlite'),manifest=DurableRebindManifest.declare(()=>{});
+  let known:KnownStoreIdentity|undefined;
+  const options:StoreOptions={path,namespace:'app',storeId:'fixed-node',declarations:manifest,policy:policy(()=>known,()=>1000)};
+  let store:DurableClientStore|undefined;
+  try {
+    store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+    const raw=new DatabaseSync(path);
+    try {
+      async function exercise<T>(d:DurableWorkflowDefinition<T,Record<never,never>,T,T,'finish'>,input:T,output:T,failClose:boolean):Promise<void>{
+        const b=take(store!.bind(d)),run=take(store!.createRun(b,d.pin.definitionId,input)),id=run.id;
+        const claimed=take(store!.claimRun(b,id,0)),session=take(store!.bindInitialNativeSession(b,id,claimed));
+        const row=()=>raw.prepare('SELECT * FROM dh_runs WHERE run_id=?').get(id)!;
+        const nodes=()=>raw.prepare("SELECT * FROM dh_reservation WHERE root_id=? AND admission_id LIKE 'node:%'").all(id);
+        const balance=()=> (JSON.parse(String(row().budget_json)) as {remaining:Record<string,number>}).remaining;
+        const good=<V>(value:V)=>({status:'COMPLETE' as const,value});
+        const log:string[]=[];
+        const node={id:'pure-transform',goal:'typed transform',requiredKnowledge:[],replay:'pure-read-only' as const,
+          before:()=>{assert.equal(nodes()[0]?.state,'open');log.push('before');return good(undefined);},
+          run:async(_input:T,ctx:import('../../src/native-workflow-composition.js').NativeWorkflowContext)=>{assert.equal(nodes()[0]?.state,'open');log.push('run');
+            assert.equal((await ctx.work(1,()=>{throw Error('nested work not admitted');})).status,'FAILED');return good(output);},
+          after:()=>{assert.equal(nodes()[0]?.state,'open');log.push('after');return good(undefined);},
+          project:()=>{log.push('project');return {effect:'none' as const,detail:null};}};
+        const opts={knowledge:{maxItems:1,equal:Object.is,current:()=>({epoch:0,context:{scope:d.pin.definitionId,revisions:new Map()}})},current:()=>true};
+        const result=await session.run(async root=>{
+          const prior=balance();
+          const before=row();
+          raw.exec("CREATE TRIGGER fixed_node_fault BEFORE INSERT ON dh_reservation WHEN NEW.admission_id LIKE 'node:%' BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
+          assert.equal((await root.node(node,input,opts)).status,'FAILED');assert.deepEqual(log,[]);assert.deepEqual(row(),before);
+          raw.exec('DROP TRIGGER fixed_node_fault');
+          assert.equal((await root.node({...node,replay:'never'},input,opts)).status,'FAILED');assert.deepEqual(log,[]);
+          if(failClose)raw.exec("CREATE TRIGGER fixed_node_close_fault BEFORE UPDATE ON dh_reservation WHEN OLD.admission_id LIKE 'node:%' BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
+          const value=await root.node(node,input,opts);
+          assert.deepEqual(log,['before','run','after','project']);
+          const n=nodes()[0]!,after=balance();
+          const charge=(JSON.parse(String(n.charge_json)) as {charge:Record<string,number>}).charge;
+          assert.equal(n.active_reserved_ms,0);
+          assert.equal(n.state,failClose?'open':'settled');
+          assert.equal(after.calls,prior.calls!-charge.calls!);assert.equal(after.steps,prior.steps!-charge.steps!);
+          assert.equal(after.work,prior.work!-charge.work!);assert.equal(after.events,prior.events!-charge.events!);
+          assert.equal(after.activeMs,prior.activeMs);
+          assert.equal(after.activeScopes,prior.activeScopes!-(failClose?1:0));
+          if(failClose){assert.equal(value.status,'FAILED');assert.equal((await root.work(1,()=>{throw Error('not admitted');})).status,'FAILED');}
+          else assert.deepEqual(value,good(output));
+          return {status:'FAILED',reason:{code:'FIXTURE_STOP',message:'No durable result publication'}};
+        },d.completion);
+        assert.equal(result.status,'FAILED');assert.equal(row().outcome_json,null);
+        assert.equal(raw.prepare('SELECT state FROM dh_reservation WHERE root_id=? AND admission_id=?').get(id,'root:1')?.state,failClose?'open':'settled');
+        assert.equal(session.dispositions().some(x=>x.kind==='node'&&x.phase==='disposition'&&x.acceptance==='accepted'),!failClose);
+        if(failClose)raw.exec('DROP TRIGGER fixed_node_close_fault');
+      }
+      await exercise(definition('catalog-node',quantity,manifest,v=>v),12n,84n,false);
+      await exercise(definition('repair-node',deadline,manifest,v=>v),new Date('2027-01-01T00:00:00Z'),new Date('2027-01-08T00:00:00Z'),true);
     } finally {raw.close();}
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
 });

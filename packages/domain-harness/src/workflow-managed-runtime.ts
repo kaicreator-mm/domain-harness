@@ -141,6 +141,17 @@ export function snapshotCompletionRequirements(policy:{readonly requiredKnowledg
     return Object.freeze(result);
 }
 
+export interface FixedNodeChargeSpec {
+  readonly nodeId:string;readonly maxItems:number;readonly knowledge:boolean;readonly cleanup:boolean;readonly context:boolean;
+}
+/** 与普通固定节点使用相同公式；不包含动态绑定或额外终止读取。 */
+export function fixedNodeCharge(spec:FixedNodeChargeSpec,parentFrame:number,progress:number):ResourceCharge {
+  const N=4+Number(spec.knowledge)+Number(spec.cleanup)+Number(spec.context);
+  const F=parentFrame+frameScanWork(spec.maxItems);
+  return Object.freeze({calls:N,steps:N,work:N+4+4*EVENT_SCAN_WORK+16*F+knowledgeScanWork(spec.maxItems)+
+    2*progress+(spec.context?4*4096+Math.ceil(65536/256):0),events:4,activeScopes:1,terminalReads:0});
+}
+
 /** 原生根作用域的确定性预付计划；持久准入和原生 reserveScope 共用，不发放票据。 */
 export function managedRootCharge(maxItems:number,maxEvents:number,terminalReads:number,hasObserver:boolean):ResourceCharge {
   if (!valid(maxItems,4096)||!valid(maxEvents,65536)||!valid(terminalReads)) throw RangeError('Invalid root charge');
@@ -163,7 +174,8 @@ export function allocateNativeRootId():string {return randomUUID();}
 /** 根账本、时钟和输出归属同一个 Session；内部机制不从 SDK 根导出。 */
 export class ManagedRuntime {
   readonly runId:string;
-  #reservationKind:"root"|"call"|undefined;
+  #reservationKind:"root"|"call"|"node"|undefined;
+  #nodeSpec:FixedNodeChargeSpec|undefined;
   #durableScope:ManagedScope|undefined;
   readonly #durableRoot:boolean;
   readonly clock: WorkflowClock;
@@ -227,10 +239,10 @@ export class ManagedRuntime {
   #last: Frame | undefined;
 
   constructor(readonly control: WorkflowControlOptions, readonly ledger: WorkflowResourceLedger,
-    durable?:Readonly<{runId:string;reserve:(kind:"root"|"call",...args:Parameters<AdmissionBoundary>)=>ReturnType<AdmissionBoundary>}>) {
+    durable?:Readonly<{runId:string;reserve:(kind:"root"|"call"|"node",charge:Parameters<AdmissionBoundary>[0],local:Parameters<AdmissionBoundary>[1],spec?:FixedNodeChargeSpec)=>ReturnType<AdmissionBoundary>}>) {
     this.runId=durable?.runId??allocateNativeRootId();
     this.#durableRoot=durable!==undefined;
-    if(durable) installAdmissionBoundary(ledger,(charge,local)=>this.#reservationKind?durable.reserve(this.#reservationKind,charge,local):undefined);
+    if(durable) installAdmissionBoundary(ledger,(charge,local)=>this.#reservationKind?durable.reserve(this.#reservationKind,charge,local,this.#nodeSpec):undefined);
     const l = control.limits;
     if (!validManagedControl(control)) throw new RangeError('Invalid managed workflow options');
     this.clock = new WorkflowClock(l.maxActiveMs, l.maxWallMs, l.maxSettlementMs, control.signal);
@@ -457,6 +469,15 @@ export class ManagedRuntime {
       ...(region ? { policy: { knowledge: Object.freeze({ ...region.knowledge }), current: region.current }, feedbackCount: 0 } : {}) };
     if(this.#durableRoot&&!parent&&parentId===undefined) this.#durableScope=scope;
     return {scope};
+  }
+
+  /** 固定纯只读节点使用原生预付票据；动态或嵌套节点暂不接纳。 */
+  public reserveFixedNode(parent:ManagedScope,owner:object,charge:ResourceCharge,spec:FixedNodeChargeSpec|undefined):ReturnType<WorkflowResourceLedger['reserve']> {
+    if(!this.#durableRoot) return this.ledger.reserve(owner,charge,parent.local);
+    if(!this.available()||this.#reservationKind!==undefined||parent!==this.#durableScope||!spec) return {ok:false,code:'WORKFLOW_DURABLE_ADMISSION'};
+    this.#reservationKind='node';this.#nodeSpec=spec;
+    try {return this.ledger.reserve(owner,charge,parent.local);}
+    finally {this.#reservationKind=undefined;this.#nodeSpec=undefined;}
   }
 
   public reserveCall(scope: ManagedScope, calls: number, units: number):

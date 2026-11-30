@@ -34,6 +34,20 @@ const store=take(DurableClientStore.open({path,namespace:'app',storeId:'owner',d
 const bound=take(store.bind(definition));
 const claimed=take(store.claimRun(bound,runId,0));
 const boundary=checkpoint==='checkpoint'?take(store.rootCheckpoint(bound,runId,claimed,{next:'finish',state:84n})):checkpoint==='reservation'?take(store.reserveRootEntry(bound,runId,claimed)):undefined;
+if(checkpoint==='native-node'){
+  const session=take(store.bindInitialNativeSession(bound,runId,claimed));
+  await session.run(async root=>{
+    await root.node({id:'pure-node-kill',goal:'kill boundary',requiredKnowledge:[],replay:'pure-read-only',
+      before:()=>({status:'COMPLETE',value:undefined}),run:async()=>{
+        process.send({owner,claimed:take(store.inspect(runId))});
+        await new Promise(()=>{setInterval(()=>{},1000);});
+        throw Error('unreachable');
+      },after:()=>({status:'COMPLETE',value:undefined}),project:()=>({effect:'none',detail:null})},
+      12n,{knowledge:{maxItems:1,equal:Object.is,current:()=>({epoch:0,context:{scope:id,revisions:new Map()}})},current:()=>true});
+    throw Error('unreachable');
+  },definition.completion);
+  throw Error('native-node did not reach kill barrier');
+}
 if(checkpoint==='native-call'){
   const session=take(store.bindInitialNativeSession(bound,runId,claimed));
   await session.run(async root=>{

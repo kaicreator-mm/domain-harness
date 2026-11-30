@@ -4,6 +4,7 @@ import { allocateNativeRootId, ManagedRuntime, snapshotControl } from './workflo
 import { WorkflowResourceLedger } from './workflow-resource-control.js';
 import { createAdmissionBoundSession } from './native-workflow-composition.js';
 import type { StandardWorkflowSession } from './native-workflow-composition.js';
+import type { FixedNodeChargeSpec } from './workflow-managed-runtime.js';
 import type { ResourceCharge } from './workflow-resource-control.js';
 import { closeSync, lstatSync, openSync, realpathSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
@@ -21,7 +22,7 @@ import type { RootCheckpointState, PendingOccurrenceRequest, PendingOccurrence }
 import { requireDurableCapacity, DurableCapacityError, logicalBytes } from './durable-storage-budget.js';
 import { localMemoryRef, localMemoryLocator, decodeLocalMemoryPayload, inspectLocalMemoryEntry, currentLocalMemory, memoryExpiry, snapshotLocalMemoryQuery, snapshotSharedMemoryQuery, sharedMemoryRef, sharedMemoryLocator, prepareDirectMemoryEntry, inspectDirectMemoryEntry, derivedMemorySources, mergeMemoryProvenance, revalidateMemoryValue, memoryFactDigest, memoryRetiredDigests, retireMemoryFact } from './workflow-memory.js';
 import type { LocalMemoryIdentity, LocalMemoryPayload, LocalMemoryEntry } from './workflow-memory.js';
-import { ownerEncoding, readOwner, validateRunClock, validateInitialNativeLedger, readRootAdmissionLedger, prepareRootAdmission, prepareRootRecovery, prepareRootSettlement, prepareRootCall } from './durable-admission.js';
+import { ownerEncoding, readOwner, validateRunClock, validateInitialNativeLedger, readRootAdmissionLedger, prepareRootAdmission, prepareRootRecovery, prepareRootSettlement, prepareRootCall, prepareRootNode, prepareNodeSettlement } from './durable-admission.js';
 import { DURABLE_SCHEMA_VERSION, installDurableSchema, verifyDurableSchema, installDurableDefinition, durableDefinitionTable, durableDefinitionSql, durableStructuralDefinitionBound } from './durable-schema.js';
 
 type Mode = 'create-new' | 'open-known';
@@ -2041,7 +2042,7 @@ export class DurableClientStore {
         timeGate(started,timeLimit);
         const recovery=prepareRootRecovery(row,native.value,ledger.value,effective);
         if(recovery.kind!=='accepted') return recovery;
-        if(recovery.value.open&&phase!=='RECOVERING') return rejected<RunView>('STORE_CORRUPT');
+        if(recovery.value.open.length&&phase!=='RECOVERING') return rejected<RunView>('STORE_CORRUPT');
         const revision=row.revision+1,epoch=row.epoch+1;
         if (!natural(revision)||!natural(epoch)) return rejected<RunView>('BOUND_EXCEEDED');
         const bytes=meta.logical_payload_bytes+Buffer.byteLength(encoded.value)-Buffer.byteLength(row.owner_incarnation??'')+
@@ -2054,8 +2055,8 @@ export class DurableClientStore {
         const changed=tx.run("UPDATE dh_runs SET owner_incarnation=?,phase=?,revision=?,epoch=?,last_trusted_ms=?,budget_json=? WHERE run_id=? AND scope_id=? AND def_key=? AND revision=? AND epoch=? AND control_revision=? AND owner_incarnation IS ? AND stop_intent='none'",
           [encoded.value,phase,revision,epoch,finalTime.value.wallMs,recovery.value.budget,runId,scope,bound.key,row.revision,row.epoch,row.control_revision,row.owner_incarnation]).changes;
         if (changed!==1) return rejected<RunView>('REVISION_CONFLICT');
-        if(recovery.value.open&&tx.run("UPDATE dh_reservation SET state='spent' WHERE root_id=? AND admission_id=? AND state='open' AND epoch=? AND owner_incarnation=?",
-          [runId,recovery.value.open.admission_id,row.epoch,row.owner_incarnation]).changes!==1) throw Error('DH_DURABLE_RECOVERY_RESERVATION');
+        for(const open of recovery.value.open) if(tx.run("UPDATE dh_reservation SET state='spent' WHERE root_id=? AND admission_id=? AND state='open' AND epoch=? AND owner_incarnation=?",
+          [runId,open.admission_id,row.epoch,row.owner_incarnation]).changes!==1) throw Error('DH_DURABLE_RECOVERY_RESERVATION');
         if (tx.run('UPDATE '+durableDefinitionTable(bound.key)+' SET revision=? WHERE run_id=? AND scope_id=? AND def_key=? AND revision=?',
             [revision,runId,scope,bound.key,row.revision]).changes!==1 ||
             tx.run('UPDATE dh_meta SET logical_payload_bytes=? WHERE singleton=1 AND policy_revision=? AND policy_digest=?',
@@ -2205,7 +2206,18 @@ export class DurableClientStore {
       let revision=Object.freeze({...expected});
       let issued=false;
       if(Number(n.maxActiveMs)>1000) return rejected('BOUND_EXCEEDED');
-      const runtime=new ManagedRuntime(control,ledger,{runId,reserve:(kind,actual,local)=>{
+      const runtime=new ManagedRuntime(control,ledger,{runId,reserve:(kind,actual,local,spec)=>{
+        if(kind==='node'){
+          if(!issued||local!==undefined||!spec) return undefined;
+          const result=this.#rootAdmission(bound,runId,revision,undefined,undefined,undefined,{spec,charge:actual});
+          if(result.kind!=='accepted') return undefined;
+          revision=result.value.run;
+          return {settle:()=>{
+            const settled=this.#rootAdmission(bound,runId,revision,undefined,undefined,undefined,undefined,result.value.admissionId);
+            if(settled.kind!=='accepted') return false;
+            revision=settled.value.run;return true;
+          }};
+        }
         if(kind==='call'){
           if(!issued||local!==undefined||keys.filter(k=>!['calls','steps','work'].includes(k)).some(k=>(actual[k]??0)!==0)) return undefined;
           const result=this.#rootAdmission(bound,runId,revision,undefined,undefined,{calls:actual.calls,steps:actual.steps,work:actual.work??0});
@@ -2259,7 +2271,7 @@ export class DurableClientStore {
 
   #rootAdmission<I,M extends object,S,O,C extends string>(
     bound:BoundDefinition<I,M,S,O,C>,runId:string,expected:Pick<RunView,'revision'|'epoch'|'controlRevision'>,
-    settlement?:Readonly<{runId:string;epoch:number;revision:number;started:number}>,regionId?:string,call?:ResourceCharge,
+    settlement?:Readonly<{runId:string;epoch:number;revision:number;started:number}>,regionId?:string,call?:ResourceCharge,node?:{spec:FixedNodeChargeSpec;charge:ResourceCharge},nodeSettlement?:string,
   ):DurableReply<Readonly<{run:RunView;admissionId:string}>> {
     if(this.#closed||this.#creating) return rejected('STORE_UNADMITTED');
     const policy=this.#effective,p=policy.limits,scope=this.#options.namespace;
@@ -2307,8 +2319,8 @@ export class DurableClientStore {
            tx.get<{n:number}>('SELECT 1 AS n FROM dh_artifact LIMIT 1',[])) return rejected('CONTROL_STOPPED');
         const ledger=readRootAdmissionLedger(tx,row,native.value,limits,bound.definition.manifest,closure.value);
         if(ledger.kind!=='accepted') return ledger;
-        if(!settlement&&(meta.subject_count>=limits.maxStageSubjects||ledger.value.history.length>=limits.maxOperationsPerRun)) return rejected('BOUND_EXCEEDED');
-        const reservation=settlement?undefined:call?prepareRootCall(row,native.value,ledger.value,limits,call):prepareRootAdmission(row,native.value,ledger.value,limits,regionId);
+        if(!settlement&&!nodeSettlement&&(meta.subject_count>=limits.maxStageSubjects||ledger.value.history.length>=limits.maxOperationsPerRun)) return rejected('BOUND_EXCEEDED');
+        const reservation=settlement||nodeSettlement?undefined:node?prepareRootNode(row,native.value,ledger.value,limits,node.spec,node.charge):call?prepareRootCall(row,native.value,ledger.value,limits,call):prepareRootAdmission(row,native.value,ledger.value,limits,regionId);
         if(reservation&&reservation.kind!=='accepted') return reservation;
         const finalOwner=currentOwner(this.#options.policy,limits.maxKeyBytes);
         if(finalOwner.kind!=='accepted'||JSON.stringify(finalOwner.value)!==JSON.stringify(owner.value)) return {kind:'unknown' as const,code:'OWNER_UNPROVEN' as const};
@@ -2318,12 +2330,12 @@ export class DurableClientStore {
         const finalClock=validateRunClock(row,finalTime.value,limits);
         if(finalClock.kind!=='accepted') return finalClock;
         if(!allowed(this.#options,'advance',runId)||!bound.current()) return rejected('SCOPE_DENIED');
-        const settled=settlement?prepareRootSettlement(row,native.value,ledger.value,Math.max(1,Math.ceil(performance.now()-settlement.started)),limits):undefined;
+        const settled=nodeSettlement?prepareNodeSettlement(row,native.value,ledger.value,nodeSettlement,limits):settlement?prepareRootSettlement(row,native.value,ledger.value,Math.max(1,Math.ceil(performance.now()-settlement.started)),limits):undefined;
         if(settled&&settled.kind!=='accepted') return settled;
         if(!reservation&&!settled) return rejected('STORE_CORRUPT');
         const mutation=settled?.value??reservation!.value;
         const localDebit=reservation?.value.local;
-        const subjects=settlement?0:1+Number(localDebit!==undefined&&localDebit.prior===undefined);
+        const subjects=settlement||nodeSettlement?0:1+Number(localDebit!==undefined&&localDebit.prior===undefined);
         if(meta.subject_count+subjects>limits.maxStageSubjects) return rejected('BOUND_EXCEEDED');
         const revision=row.revision+1;
         const bytes=meta.logical_payload_bytes+mutation.bytes+2*(Buffer.byteLength(String(revision))-Buffer.byteLength(String(row.revision)))+
@@ -2348,7 +2360,7 @@ export class DurableClientStore {
         timeGate(started,limits.localOperationMs);
         return accepted(Object.freeze({run:view.value,admissionId:settled?.value.open.admission_id??reservation!.value.fields[1]}));
       });
-      if(result.kind==='accepted'&&!settlement&&!call) this.#rootAdmissionClocks.set(result.value,{runId,epoch:result.value.run.epoch,revision:result.value.run.revision,started});
+      if(result.kind==='accepted'&&!settlement&&!call&&!node&&!nodeSettlement) this.#rootAdmissionClocks.set(result.value,{runId,epoch:result.value.run.epoch,revision:result.value.run.revision,started});
       return result;
     } catch(error) {return failure(error);}
     finally {this.#creating=false;}

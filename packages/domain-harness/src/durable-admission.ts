@@ -55,9 +55,10 @@ import { WorkflowResourceLedger, frameScanWork } from './workflow-resource-contr
 import type { ResourceCharge } from './workflow-resource-control.js';
 import type { SQLiteTransaction } from './standard-sqlite.js';
 import { logicalBytes } from './durable-storage-budget.js';
-import { managedRegionEntryCharge } from './workflow-managed-runtime.js';
+import { managedRegionEntryCharge, fixedNodeCharge } from './workflow-managed-runtime.js';
 import { lookupOccurrenceDeclaration } from './durable-codec.js';
 import type { DurableRebindManifest } from './durable-codec.js';
+import type { FixedNodeChargeSpec } from './workflow-managed-runtime.js';
 import type { PendingOccurrence } from './durable-checkpoint.js';
 
 interface StoredReservation {
@@ -102,7 +103,7 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
     const cap=Math.min(p.maxOperationsPerRun,p.maxStageSubjects);
     const count=tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_reservation WHERE root_id=? LIMIT ?)',[row.run_id,cap+1])!.n;
     if(count>cap) return rejected('BOUND_EXCEEDED');
-    const records:{item:StoredReservation;order:number;region?:RegionBudget;call?:ResourceCharge}[]=[];
+    const records:{item:StoredReservation;order:number;region?:RegionBudget;call?:ResourceCharge;node?:ResourceCharge}[]=[];
     let cursor='';
     for(let i=0;i<count;i++){
       const item=tx.get<StoredReservation>("SELECT admission_id,occurrence_id,epoch,owner_incarnation,charge_json,active_reserved_ms,state FROM dh_reservation WHERE root_id=? AND admission_id>? AND length(CAST(admission_id AS BLOB))<=? AND length(CAST(occurrence_id AS BLOB))<=? AND length(CAST(owner_incarnation AS BLOB))<=? AND length(CAST(charge_json AS BLOB))<=? AND model_dispatch_state IS NULL ORDER BY admission_id LIMIT 1",
@@ -110,6 +111,15 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
       if(!item||!isInteger(item.epoch)||item.epoch<1||item.epoch>row.epoch) return rejected('STORE_CORRUPT');
       cursor=item.admission_id;
       if(item.admission_id==='root:'+item.epoch&&item.occurrence_id===row.run_id) records.push({item,order:0});
+      else if(item.admission_id.startsWith('node:')){
+        const match=/^node:([1-9][0-9]*):([1-9][0-9]*)$/.exec(item.admission_id),order=Number(match?.[2]);
+        if(!match||Number(match[1])!==item.epoch||!isInteger(order)||order>row.revision||item.occurrence_id!==row.run_id||
+           item.active_reserved_ms!==0||!['open','settled','spent'].includes(item.state)) return rejected('STORE_CORRUPT');
+        const data=JSON.parse(item.charge_json) as {spec:FixedNodeChargeSpec;charge:ResourceCharge};
+        const checked=nodeChargeData(data.spec,native,p);
+        if(checked.kind!=='accepted'||checked.value.json!==item.charge_json) return rejected('STORE_CORRUPT');
+        records.push({item,order,node:checked.value.charge});
+      }
       else if(item.admission_id.startsWith('call:')){
         const match=/^call:([1-9][0-9]*):([1-9][0-9]*)$/.exec(item.admission_id),order=Number(match?.[2]);
         if(!match||Number(match[1])!==item.epoch||!isInteger(order)||order>row.revision||item.occurrence_id!==row.run_id||
@@ -129,12 +139,22 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
     records.sort((a,b)=>a.item.epoch-b.item.epoch||a.order-b.order);
     const history:RootReservation[]=[],locals=new Map<string,number>(),seen=new Set<string>();
     const ledger=initialLedger(native);
-    let activeMs=Number(native.maxActiveMs),lastEpoch=0,lastOrder=-1,priorOpen=false,epochOwner='',rootInEpoch=false,regionInEpoch=false;
-    for(const {item,order,region,call} of records){
-      if(item.epoch!==lastEpoch){lastEpoch=item.epoch;lastOrder=-1;seen.clear();epochOwner=item.owner_incarnation;rootInEpoch=false;regionInEpoch=false;}
+    let activeMs=Number(native.maxActiveMs),lastEpoch=0,lastOrder=-1,priorOpen=false,epochOwner='',rootInEpoch=false,regionInEpoch=false,nodeOpen=false,rootState:StoredReservation['state']|undefined;
+    for(const {item,order,region,call,node} of records){
+      if(item.epoch!==lastEpoch){lastEpoch=item.epoch;lastOrder=-1;seen.clear();epochOwner=item.owner_incarnation;rootInEpoch=false;regionInEpoch=false;nodeOpen=false;rootState=undefined;}
       if(item.owner_incarnation!==epochOwner) return rejected('STORE_CORRUPT');
+      if(node){
+        if(!rootInEpoch||regionInEpoch||nodeOpen||order<=lastOrder||Number(native.maxActiveScopes)<2||
+           readOwner(item.owner_incarnation,p).kind!=='accepted'||item.epoch===row.epoch&&item.owner_incarnation!==row.owner_incarnation||
+           item.state==='open'&&(item.epoch!==row.epoch||rootState!=='open')||item.state==='spent'&&(item.epoch===row.epoch||rootState!=='spent')) return rejected('STORE_CORRUPT');
+        const owner={},reserved=ledger.reserve(owner,node);
+        if(!reserved.ok) return rejected('STORE_CORRUPT');
+        if(item.state==='open') nodeOpen=true;
+        else reserved.ticket.close(owner);
+        history.push({...item,charge:node});lastOrder=order;continue;
+      }
       if(call){
-        if(!rootInEpoch||regionInEpoch||order<=lastOrder||readOwner(item.owner_incarnation,p).kind!=='accepted'||
+        if(!rootInEpoch||regionInEpoch||nodeOpen||order<=lastOrder||readOwner(item.owner_incarnation,p).kind!=='accepted'||
           item.epoch===row.epoch&&item.owner_incarnation!==row.owner_incarnation) return rejected('STORE_CORRUPT');
         const owner={},reserved=ledger.reserve(owner,call);
         if(!reserved.ok) return rejected('STORE_CORRUPT');
@@ -142,7 +162,7 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
         history.push({...item,charge:call});lastOrder=order;continue;
       }
       if(priorOpen||order<=lastOrder||(lastOrder<0&&order!==0)||seen.has(item.occurrence_id)) return rejected('STORE_CORRUPT');
-      if(order===0) rootInEpoch=true;
+      if(order===0){rootInEpoch=true;rootState=item.state;}
       if(region) regionInEpoch=true;
       lastOrder=order;seen.add(item.occurrence_id);
       const actualCharge=region?.charge??charge;
@@ -192,7 +212,7 @@ export function prepareRootAdmission(row:RunRow,native:Readonly<Record<string,un
   const region=regionId===undefined?undefined:ledger.regions.get(regionId);
   if(regionId!==undefined&&!region) return rejected('PIN_MISMATCH');
   const occurrence=region?.id??row.run_id;
-  if(ledger.history.some(x=>x.epoch===row.epoch&&x.occurrence_id===occurrence&&!x.admission_id.startsWith('call:'))) return rejected('REVISION_CONFLICT');
+  if(ledger.history.some(x=>x.epoch===row.epoch&&x.occurrence_id===occurrence&&!x.admission_id.startsWith('call:')&&!x.admission_id.startsWith('node:'))) return rejected('REVISION_CONFLICT');
   if(region&&!ledger.history.some(x=>x.epoch===row.epoch&&x.occurrence_id===row.run_id&&x.state==='settled')) return rejected('CONTROL_STOPPED');
   const r=ledger.remaining;
   if(r.activeMs<1) return rejected('BUDGET_EXHAUSTED');
@@ -217,15 +237,15 @@ export function prepareRootAdmission(row:RunRow,native:Readonly<Record<string,un
 
 /** 仅在 Host 证明前任已停止后关闭其占位；累计调用、工作与活动时间不退款。 */
 export function prepareRootRecovery(row:RunRow,native:Readonly<Record<string,unknown>>,ledger:RootLedger,p:DurableStoreLimits):DurableReply<Readonly<{
-  budget:string;open?:RootReservation;bytes:number
+  budget:string;open:readonly RootReservation[];bytes:number
 }>> {
-  const open=ledger.history.find(x=>x.state==='open');
-  if(!open) return accepted({budget:row.budget_json,bytes:0});
-  const scopes=ledger.remaining.activeScopes+(open.charge.activeScopes??0);
+  const open=ledger.history.filter(x=>x.state==='open');
+  if(!open.length) return accepted({budget:row.budget_json,open,bytes:0});
+  const scopes=ledger.remaining.activeScopes+open.reduce((n,x)=>n+(x.charge.activeScopes??0),0);
   if(scopes>Number(native.maxActiveScopes)) return rejected('STORE_CORRUPT');
   const budget=budgetJson(row,native,ledger.clockSource,{...ledger.remaining,activeScopes:scopes},p);
   if(budget.kind!=='accepted') return budget;
-  return accepted({budget:budget.value,open,bytes:Buffer.byteLength(budget.value)-Buffer.byteLength(row.budget_json)+Buffer.byteLength('spent')-Buffer.byteLength('open')});
+  return accepted({budget:budget.value,open,bytes:Buffer.byteLength(budget.value)-Buffer.byteLength(row.budget_json)+open.length*(Buffer.byteLength('spent')-Buffer.byteLength('open'))});
 }
 
 
@@ -233,8 +253,8 @@ export function prepareRootRecovery(row:RunRow,native:Readonly<Record<string,unk
 export function prepareRootSettlement(row:RunRow,native:Readonly<Record<string,unknown>>,ledger:RootLedger,elapsed:number,p:DurableStoreLimits):DurableReply<Readonly<{
   budget:string;open:RootReservation;chargeJson:string;bytes:number
 }>> {
-  const open=ledger.history.find(x=>x.state==='open');
-  if(!open||!isInteger(elapsed)||elapsed<1) return rejected('REVISION_CONFLICT');
+  const opens=ledger.history.filter(x=>x.state==='open'),open=opens[0];
+  if(opens.length!==1||!open||open.admission_id.startsWith('node:')||!isInteger(elapsed)||elapsed<1) return rejected('REVISION_CONFLICT');
   const available=ledger.remaining.activeMs+open.active_reserved_ms;
   const consumedMs=Math.min(available,elapsed);
   const scopes=ledger.remaining.activeScopes+(open.charge.activeScopes??0);
@@ -256,7 +276,7 @@ function validRootCall(c:ResourceCharge,native:Readonly<Record<string,unknown>>)
 export function prepareRootCall(row:RunRow,native:Readonly<Record<string,unknown>>,ledger:RootLedger,p:DurableStoreLimits,charge:ResourceCharge):DurableReply<Readonly<{
   budget:string;fields:readonly [string,string,string,number,string,string,number,'spent'];bytes:number;local?:never
 }>> {
-  if(!row.owner_incarnation||!validRootCall(charge,native)||!ledger.history.some(x=>x.admission_id==='root:'+row.epoch&&x.state==='open'))
+  if(!row.owner_incarnation||!validRootCall(charge,native)||ledger.history.some(x=>x.state==='open'&&x.admission_id.startsWith('node:'))||!ledger.history.some(x=>x.admission_id==='root:'+row.epoch&&x.state==='open'))
     return rejected('CONTROL_STOPPED');
   const r=ledger.remaining;
   const next=new WorkflowResourceLedger(r.calls,r.steps,{maxWork:r.work,maxEvents:r.events,maxActiveScopes:r.activeScopes,
@@ -270,4 +290,47 @@ export function prepareRootCall(row:RunRow,native:Readonly<Record<string,unknown
   if(!isKey(id,p.maxKeyBytes)) return rejected('BOUND_EXCEEDED');
   const fields=[row.run_id,id,row.run_id,row.epoch,row.owner_incarnation,encoded.value,0,'spent'] as const;
   return accepted({budget:budget.value,fields,bytes:logicalBytes(fields)+Buffer.byteLength(budget.value)-Buffer.byteLength(row.budget_json)});
+}
+
+
+/** 固定节点预付公式及来源参数，数据记录不代表节点业务结果。 */
+function nodeChargeData(spec:FixedNodeChargeSpec,native:Readonly<Record<string,unknown>>,p:DurableStoreLimits):DurableReply<{charge:ResourceCharge;json:string}> {
+  if(!spec||!isKey(spec.nodeId,Math.min(128,p.maxKeyBytes))||!isInteger(spec.maxItems)||spec.maxItems>4096||
+    typeof spec.knowledge!=='boolean'||typeof spec.cleanup!=='boolean'||typeof spec.context!=='boolean') return rejected('INVALID_DEFINITION');
+  const safe={nodeId:spec.nodeId,maxItems:spec.maxItems,knowledge:spec.knowledge,cleanup:spec.cleanup,context:spec.context};
+  const charge=fixedNodeCharge(safe,frameScanWork(Number(native.knowledgeMaxItems)),Math.floor(Number(native.maxEvents)/4));
+  const json=canonicalDurableJson({spec:safe,charge},p,p.maxRecordBytes);
+  return json.kind==='accepted'?accepted({charge,json:json.value}):json;
+}
+
+export function prepareRootNode(row:RunRow,native:Readonly<Record<string,unknown>>,ledger:RootLedger,p:DurableStoreLimits,spec:FixedNodeChargeSpec,actual:ResourceCharge):DurableReply<Readonly<{
+  budget:string;fields:readonly [string,string,string,number,string,string,number,'open'];bytes:number;local?:never
+}>> {
+  if(!row.owner_incarnation||ledger.history.filter(x=>x.state==='open').length!==1||
+     !ledger.history.some(x=>x.admission_id==='root:'+row.epoch&&x.state==='open')) return rejected('CONTROL_STOPPED');
+  const data=nodeChargeData(spec,native,p);
+  if(data.kind!=='accepted') return data;
+  const keys=['calls','steps','work','events','activeScopes','terminalReads','modelCalls','modelRetries','outputTokens'] as const;
+  if(keys.some(k=>(actual[k]??0)!==(data.value.charge[k]??0))) return rejected('PIN_MISMATCH');
+  const r=ledger.remaining;
+  const next=new WorkflowResourceLedger(r.calls,r.steps,{maxWork:r.work,maxEvents:r.events,maxActiveScopes:r.activeScopes,
+    ...(native.model===undefined?{}:{model:{maxCalls:r.modelCalls,maxRetries:r.modelRetries,maxOutputTokens:Number((native.model as {maxOutputTokens:number}).maxOutputTokens)}})});
+  if(!next.reserve({},data.value.charge).ok) return rejected('BUDGET_EXHAUSTED');
+  const budget=budgetJson(row,native,ledger.clockSource,{...next.remaining(),activeMs:r.activeMs},p);
+  if(budget.kind!=='accepted') return budget;
+  const id='node:'+row.epoch+':'+(row.revision+1);
+  if(!isKey(id,p.maxKeyBytes)) return rejected('BOUND_EXCEEDED');
+  const fields=[row.run_id,id,row.run_id,row.epoch,row.owner_incarnation,data.value.json,0,'open'] as const;
+  return accepted({budget:budget.value,fields,bytes:logicalBytes(fields)+Buffer.byteLength(budget.value)-Buffer.byteLength(row.budget_json)});
+}
+export function prepareNodeSettlement(row:RunRow,native:Readonly<Record<string,unknown>>,ledger:RootLedger,id:string,p:DurableStoreLimits):DurableReply<Readonly<{
+  budget:string;open:RootReservation;chargeJson:string;bytes:number
+}>> {
+  const open=ledger.history.find(x=>x.admission_id===id&&x.state==='open'&&id.startsWith('node:'));
+  if(!open||!ledger.history.some(x=>x.admission_id==='root:'+row.epoch&&x.state==='open')) return rejected('REVISION_CONFLICT');
+  const scopes=ledger.remaining.activeScopes+(open.charge.activeScopes??0);
+  if(scopes>Number(native.maxActiveScopes)) return rejected('STORE_CORRUPT');
+  const budget=budgetJson(row,native,ledger.clockSource,{...ledger.remaining,activeScopes:scopes},p);
+  if(budget.kind!=='accepted') return budget;
+  return accepted({budget:budget.value,open,chargeJson:open.charge_json,bytes:Buffer.byteLength(budget.value)-Buffer.byteLength(row.budget_json)+Buffer.byteLength('settled')-Buffer.byteLength('open')});
 }
