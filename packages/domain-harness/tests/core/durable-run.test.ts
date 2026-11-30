@@ -1841,3 +1841,91 @@ test('T03b: declared child physical state is typed, atomic and never an independ
     await exercise('child-maintenance',deadline,new Date('2027-01-01T00:00:00Z'),new Date('2027-01-08T00:00:00Z'));
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+import { executeDeclaredChild } from '../../src/native-workflow-composition.js';
+test('T03c: actual typed direct child continuation uses native scope and persistent root plus local debits',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-live-child-'));
+  async function exercise<T>(id:string,codec:DurableValueCodec<T>,input:T,state:T,output:T,mode:'success'|'call-fault'|'reject'|'stale'):Promise<void>{
+    const path=join(dir,id+'.sqlite'),empty=DurableRebindManifest.declare(()=>{});
+    let known:KnownStoreIdentity|undefined,entered=0,invoked=0,validated=0,current=true,childId='',rootId='',error:unknown;
+    let observe:()=>void=()=>{};
+    const base=definition(id+'-child',codec,empty,v=>{assert.deepEqual(v,input);return state;});
+    const child:typeof base={...base,control:()=>({...base.control(),current:()=>current}),
+      completion:{...base.completion,validate:(value,view)=>{
+        validated++;assert.deepEqual(value,output);assert.equal(view.scopeId,childId);assert.equal(view.runId,rootId);
+        if(mode==='reject')return {status:'REJECT',reason:{code:'CHILD_REJECT',message:'Fixture reject'}};
+        return {status:'COMPLETE',value:undefined};
+      }},continuations:{finish:async(ctx,value)=>{
+        try{
+          entered++;assert.equal(ctx.run.phase,'RUNNING');assert.equal(ctx.run.id,childId);assert.equal(ctx.run.parentId,rootId);
+          assert.equal(ctx.root.scopeId,childId);assert.equal(ctx.root.runId,rootId);assert.equal(ctx.root.depth,1);assert.deepEqual(value,state);
+          observe();
+          const result=await ctx.root.invoke(()=>{invoked++;observe();return output;});
+          if(mode==='stale')current=false;
+          return result.status==='COMPLETE'?{kind:'complete',outcome:result}:
+            {kind:'unknown',next:'finish',state:value,reason:result.reason.code};
+        }catch(e){error=e;throw e;}
+      }}};
+    const slot={key:'child',pin:child.pin,input:child.input,output:child.output};
+    const manifest=DurableRebindManifest.declare(r=>r.child(slot,child));
+    const root=definition(id+'-root',codec,manifest,v=>v);
+    const options:StoreOptions={path,namespace:'app',storeId:id,declarations:manifest,policy:policy(()=>known,()=>1000)};
+    let store:DurableClientStore|undefined;
+    try{
+      store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+      const a=take(store.bind(root)),b=take(store.bind(child)),created=take(store.createRun(a,'request',input)),claimed=take(store.claimRun(a,created.id,0));rootId=created.id;
+      const staged=take(store.rootCheckpoint(a,rootId,claimed,{next:'finish',state:input,pending:{parentId:rootId,kind:'child',declaration:slot,instanceKey:'one',input}}));childId=staged.pending[0]!.id;
+      take(store.materializePendingChild(a,rootId,staged.run,b,childId));
+      const session=take(store.bindInitialNativeSession(a,rootId,staged.run)),raw=new DatabaseSync(path);
+      try{
+        const snapshot=()=>({root:raw.prepare('SELECT * FROM dh_runs WHERE run_id=?').get(rootId),child:raw.prepare('SELECT * FROM dh_runs WHERE run_id=?').get(childId),
+          local:raw.prepare('SELECT * FROM dh_wf_'+b.key+' WHERE run_id=?').get(childId),rows:raw.prepare('SELECT * FROM dh_reservation WHERE root_id=? ORDER BY admission_id').all(rootId),
+          quotas:raw.prepare('SELECT * FROM dh_local_budget WHERE root_id=?').all(rootId),occ:raw.prepare('SELECT * FROM dh_occurrences WHERE root_id=? ORDER BY occurrence_id').all(rootId),meta:raw.prepare('SELECT * FROM dh_meta').get()});
+        const balance=(s:ReturnType<typeof snapshot>)=>(JSON.parse(String(s.root?.budget_json)) as {remaining:Record<string,number>}).remaining;
+        const childRows=(s:ReturnType<typeof snapshot>)=>s.rows.filter(r=>r.occurrence_id===childId);
+        let callbackError:unknown;
+        const result=await session.run(async native=>{
+          try{
+            const before=snapshot();
+            assert.equal((await executeDeclaredChild(native,'foreign')).status,'FAILED');
+            raw.exec("CREATE TRIGGER child_entry_fault BEFORE INSERT ON dh_local_budget BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
+            assert.equal((await executeDeclaredChild(native,childId)).status,'FAILED');
+            raw.exec('DROP TRIGGER child_entry_fault');assert.equal(entered,0);assert.deepEqual(snapshot(),before);
+            observe=()=>{
+              const now=snapshot(),entry=childRows(now).find(r=>String(r.admission_id).startsWith('child-entry:'))!;
+              assert.equal(entry.state,'open');assert.equal(now.child?.phase,'RUNNING');assert.equal(now.child?.owner_incarnation,now.root?.owner_incarnation);assert.equal(now.local?.revision,1);
+              const charges=childRows(now).map(r=>{const data=JSON.parse(String(r.charge_json)) as Record<string,unknown>;return (data.charge??data) as Record<string,number>;});
+              const total=(key:string)=>charges.reduce((sum,c)=>sum+(c[key]??0),0);
+              assert.equal(balance(now).work,balance(before).work!-total('work'));assert.equal(now.quotas[0]?.remaining_work,1000000-total('work'));
+              assert.equal(balance(now).calls,balance(before).calls!-total('calls'));assert.equal(balance(now).activeMs,balance(before).activeMs);
+              assert.equal(now.quotas[0]?.occurrence_id,childId);assert.equal(now.quotas[0]?.parent_occurrence,null);
+            };
+            if(mode==='call-fault')raw.exec("CREATE TRIGGER child_call_fault BEFORE INSERT ON dh_reservation WHEN NEW.admission_id LIKE 'child-call:%' BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
+            const childResult=await executeDeclaredChild(native,childId);
+            if(mode==='call-fault')raw.exec('DROP TRIGGER child_call_fault');
+            if(error)throw error;
+            const after=snapshot();
+            if(mode==='success'){assert.deepEqual(childResult,{status:'COMPLETE',value:output});assert.equal(entered,1);assert.equal(invoked,1);assert.equal(validated,1);}
+            else{assert.notEqual(childResult.status,'COMPLETE');assert.equal(entered,mode==='call-fault'?0:1);assert.equal(invoked,mode==='call-fault'?0:1);assert.equal(validated,mode==='reject'?1:0);}
+            assert.equal(childRows(after).find(r=>String(r.admission_id).startsWith('child-entry:'))?.state,'settled');
+            assert.equal(childRows(after).filter(r=>String(r.admission_id).startsWith('child-call:')).length,mode==='call-fault'?0:2);
+            assert.equal(after.child?.outcome_json,null);assert.equal(after.child?.result_revision,null);assert.deepEqual(after.occ,before.occ);
+            assert.notEqual((await executeDeclaredChild(native,childId)).status,'COMPLETE');assert.deepEqual(snapshot(),after);
+            return {status:'FAILED',reason:{code:'FIXTURE_STOP',message:'No durable result publication'}};
+          }catch(e){callbackError=e;throw e;}
+        },root.completion);
+        if(callbackError)throw callbackError;
+        assert.equal(result.status,'FAILED');if(result.status==='FAILED')assert.equal(result.reason.code,'FIXTURE_STOP');
+        const after=snapshot();assert.equal(after.rows.find(r=>r.admission_id==='root:1')?.state,'settled');assert.equal(after.root?.outcome_json,null);
+        assert.equal(store.claimRun(b,childId,1).kind,'rejected');
+        current=true;assert.equal((await store.resumeBound(a,rootId,Number(after.root?.revision))).kind,'rejected');
+        assert.deepEqual(snapshot(),after);
+      }finally{raw.close();}
+    }finally{store?.close();}
+  }
+  try{
+    await exercise('native-child-catalog',quantity,12n,24n,36n,'success');
+    await exercise('native-child-repair',deadline,new Date('2027-01-01T00:00:00Z'),new Date('2027-01-02T00:00:00Z'),new Date('2027-01-08T00:00:00Z'),'success');
+    for(const mode of ['call-fault','reject','stale'] as const)await exercise('native-child-'+mode,quantity,12n,24n,36n,mode);
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});

@@ -208,7 +208,7 @@ export function executeBoundNode<I, O>(root: NativeWorkflowContext, definition: 
   return boundNodes.get(root)?.(definition, options, binding) ?? Promise.resolve(managedFailure('WORKFLOW_SCOPE_CLOSED'));
 }
 
-const scopeBorrowers = new WeakMap<NativeWorkflowContext, <T>(depth: number, action: WorkflowHandler<T>, local?: number, actorProjections?: number, region?: WorkflowNodeOptions, prepaid?: boolean, occurrenceId?:string) => Promise<Result<T>>>();
+const scopeBorrowers = new WeakMap<NativeWorkflowContext, <T>(depth: number, action: WorkflowHandler<T>, local?: number, actorProjections?: number, region?: WorkflowNodeOptions, prepaid?: boolean, occurrenceId?:string,childCompletion?:WorkflowCompletionPolicy<T>) => Promise<Result<T>>>();
 
 /** 内部 Region/Actor 入口使用同一借用生命周期；不从 SDK 根导出。 */
 export function borrowWorkflowScope<T>(root: NativeWorkflowContext, maxDescendantDepth: number,
@@ -223,6 +223,13 @@ export function borrowRegionScope<T>(root: NativeWorkflowContext, depth: number,
   options: WorkflowNodeOptions, action: WorkflowHandler<T>, prepaid = false,occurrenceId?:string): Promise<Result<T>> {
   if (!scopeLifetime(root).managed) return Promise.resolve(managedFailure('WORKFLOW_CONTROL_REQUIRED'));
   return scopeBorrowers.get(root)?.(depth, action, local, undefined, options, prepaid,occurrenceId)
+    ?? Promise.resolve(managedFailure('WORKFLOW_SCOPE_CLOSED'));
+}
+
+/** 登记子定义沿用原生借用与作用域关闭，完成验证也在同一 Session。 */
+export function borrowDeclaredChildScope<T>(root:NativeWorkflowContext,id:string,depth:number,local:number,options:WorkflowNodeOptions,
+  completion:WorkflowCompletionPolicy<T>,action:WorkflowHandler<T>):Promise<Result<T>> {
+  return scopeBorrowers.get(root)?.(depth,action,local,undefined,options,false,id,completion)
     ?? Promise.resolve(managedFailure('WORKFLOW_SCOPE_CLOSED'));
 }
 
@@ -511,7 +518,7 @@ export class NativeWorkflowContext {
   ) {
     scopeLifetimes.set(this, new ScopeLifetime());
     boundNodes.set(this, (definition, options, binding) => this.runNode(definition, binding.input, options, binding));
-    scopeBorrowers.set(this, (depth, action, local, actorProjections, region, prepaid,occurrenceId) => this.borrow(depth, action, local, actorProjections, region, prepaid,occurrenceId));
+    scopeBorrowers.set(this, (depth, action, local, actorProjections, region, prepaid,occurrenceId,childCompletion) => this.borrow(depth, action, local, actorProjections, region, prepaid,occurrenceId,childCompletion));
   }
 
   public get signal(): AbortSignal { return scopeLifetime(this).signal; }
@@ -618,16 +625,17 @@ export class NativeWorkflowContext {
     return this.borrow(maxDescendantDepth, action);
   }
 
-  private async borrow<T>(maxDescendantDepth: number, action: WorkflowHandler<T>, maxLocalWork?: number, actorProjections?: number, region?: WorkflowNodeOptions, prepaid = false,occurrenceId?:string): Promise<Result<T>> {
+  private async borrow<T>(maxDescendantDepth: number, action: WorkflowHandler<T>, maxLocalWork?: number, actorProjections?: number, region?: WorkflowNodeOptions, prepaid = false,occurrenceId?:string,childCompletion?:WorkflowCompletionPolicy<T>): Promise<Result<T>> {
     const parent = scopeLifetime(this);
     if (!parent.admissible()) return failure('WORKFLOW_SCOPE_CLOSED');
     if (!validLimit(maxDescendantDepth) || (parent.managed && maxDescendantDepth > 2 ** 31 - 1)) return failure('WORKFLOW_INVALID_LIMIT');
     const nextDepth = this.depth + 1;
     if (this.ancestors.some(item => nextDepth - item.depth > item.descendants)) return failure('WORKFLOW_DEPTH_LIMIT');
     const managed = parent.managed;
+    if(childCompletion&&(!managed||!region||!occurrenceId||childCompletion.observe!==undefined||childCompletion.terminalReads!==0||childCompletion.requiredKnowledge.length!==0)) return managedFailure('WORKFLOW_DURABLE_ADMISSION');
     let scope: ManagedScope | undefined;
     if (managed) {
-      const admitted = managed.reserveScope(this.scopeId, undefined, parent.scope, maxLocalWork, actorProjections, region, prepaid,occurrenceId);
+      const admitted = managed.reserveScope(this.scopeId, undefined, parent.scope, maxLocalWork, actorProjections, region, prepaid,occurrenceId,childCompletion!==undefined);
       if ('code' in admitted) return managedFailure(admitted.code);
       scope = admitted.scope;
     } else {
@@ -643,7 +651,7 @@ export class NativeWorkflowContext {
     scopeLifetimes.set(child, lifetime);
     let result: Result<T>;
     const frame = managed && scope ? managed.frames(scope) : undefined;
-    if (scope && frame && !region) scope.bound = frame;
+    if (scope && frame && (!region||childCompletion)) scope.bound = frame;
     if (scope?.actor && frame) scope.actor.frame = frame;
     try {
       if (managed && scope && (!frame || !managed.open(scope) || !managed.checkFrames(scope, frame) || !parent.admissible())) {
@@ -657,6 +665,10 @@ export class NativeWorkflowContext {
       result = afterJoin(result, unjoined);
       if (managed && scope) {
         if (result.status === 'COMPLETE' && !parent.admissible()) result = managedFailure('WORKFLOW_SCOPE_CLOSED');
+        if(childCompletion){
+          const final=await managed.complete(scope,result,childCompletion,[],maxDescendantDepth,true);
+          return managed.close(scope,final.result,final.frame,final.resolution,final.chain??frame);
+        }
         return managed.close(scope, result, undefined, region ? scope.resolved : undefined, region ? scope.bound : frame);
       }
       return result;
@@ -713,6 +725,12 @@ type CheckpointBoundary=Readonly<{requested:()=>boolean;prepare:(current:()=>boo
 type DeclaredActorRunner=(root:NativeWorkflowContext,occurrenceId:string)=>Promise<Result<unknown>>;
 const declaredActorRunners=new WeakMap<NativeWorkflowContext,DeclaredActorRunner>();
 const declaredRegionRunners=new WeakMap<NativeWorkflowContext,DeclaredActorRunner>();
+const declaredChildRunners=new WeakMap<NativeWorkflowContext,DeclaredActorRunner>();
+/** 内部真实登记子流程候选；公共恢复仍需完整原子闭包。 */
+export function executeDeclaredChild(root:NativeWorkflowContext,occurrenceId:string):Promise<Result<unknown>> {
+  if(!scopeLifetimes.get(root)?.admissible()) return Promise.resolve(managedFailure('WORKFLOW_SCOPE_CLOSED'));
+  return declaredChildRunners.get(root)?.(root,occurrenceId)??Promise.resolve(managedFailure('WORKFLOW_DURABLE_ADMISSION'));
+}
 /** 只由已绑定的持久根上下文执行真实登记阶段；普通原生上下文没有该入口。 */
 export function executeDeclaredActorStage(root:NativeWorkflowContext,occurrenceId:string):Promise<Result<unknown>> {
   if(!scopeLifetimes.get(root)?.admissible()) return Promise.resolve(managedFailure('WORKFLOW_SCOPE_CLOSED'));
@@ -740,11 +758,11 @@ export function guardLiveMemory<T>(root:NativeWorkflowContext,work:number,action
   }finally{finish();}
 }
 
-let issueAdmissionBoundSession:(limits:WorkflowLimits,runtime:ManagedRuntime,actor?:DeclaredActorRunner,region?:DeclaredActorRunner,allowComplete?:boolean,checkpoint?:CheckpointBoundary)=>StandardWorkflowSession;
+let issueAdmissionBoundSession:(limits:WorkflowLimits,runtime:ManagedRuntime,actor?:DeclaredActorRunner,region?:DeclaredActorRunner,allowComplete?:boolean,checkpoint?:CheckpointBoundary,child?:DeclaredActorRunner)=>StandardWorkflowSession;
 
 /** 内部持久准入使用原有 Session 和实际作用域关闭；不增加 SDK 根入口。 */
-export function createAdmissionBoundSession(limits:WorkflowLimits,runtime:ManagedRuntime,actor?:DeclaredActorRunner,region?:DeclaredActorRunner,allowComplete=false,checkpoint?:CheckpointBoundary):StandardWorkflowSession {
-  return issueAdmissionBoundSession(limits,runtime,actor,region,allowComplete,checkpoint);
+export function createAdmissionBoundSession(limits:WorkflowLimits,runtime:ManagedRuntime,actor?:DeclaredActorRunner,region?:DeclaredActorRunner,allowComplete=false,checkpoint?:CheckpointBoundary,child?:DeclaredActorRunner):StandardWorkflowSession {
+  return issueAdmissionBoundSession(limits,runtime,actor,region,allowComplete,checkpoint,child);
 }
 
 /** 每个业务根 Workflow 显式创建独立会话，内部不包含 KDP/Package Loader。
@@ -757,6 +775,7 @@ export class StandardWorkflowSession {
   private admissionOnly = false;
   private declaredActor:DeclaredActorRunner|undefined;
   private declaredRegion:DeclaredActorRunner|undefined;
+  private declaredChild:DeclaredActorRunner|undefined;
   private checkpoint:CheckpointBoundary|undefined;
 
   private readonly limits: WorkflowLimits;
@@ -776,13 +795,14 @@ export class StandardWorkflowSession {
   }
 
   static {
-    issueAdmissionBoundSession=(limits,runtime,actor,region,allowComplete,checkpoint)=>{
+    issueAdmissionBoundSession=(limits,runtime,actor,region,allowComplete,checkpoint,child)=>{
       const session=new StandardWorkflowSession(limits,runtime.control);
       session.budget=new RootBudget(session.limits,session.control,runtime.ledger);
       session.managed=runtime;
       session.admissionOnly=!allowComplete;
       session.declaredActor=actor;
       session.declaredRegion=region;
+      session.declaredChild=child;
       session.checkpoint=checkpoint;
       return session;
     };
@@ -837,6 +857,7 @@ export class StandardWorkflowSession {
       scopeLifetimes.set(root, lifetime);
       if(this.declaredActor) declaredActorRunners.set(root,this.declaredActor);
       if(this.declaredRegion) declaredRegionRunners.set(root,this.declaredRegion);
+      if(this.declaredChild) declaredChildRunners.set(root,this.declaredChild);
       let result: Result<T>;
       let requirements: ReturnType<ManagedRuntime['requirements']>;
       let frame:ReturnType<ManagedRuntime['frame']>;

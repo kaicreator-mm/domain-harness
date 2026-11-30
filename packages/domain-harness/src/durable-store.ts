@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { allocateNativeRootId, ManagedRuntime, snapshotControl, managedFailure, snapshotOutcome } from './workflow-managed-runtime.js';
 import { WorkflowResourceLedger } from './workflow-resource-control.js';
 import { runDeclaredWorkflowRegion } from './workflow-region.js';
-import { createAdmissionBoundSession, borrowActorScope, guardLiveMemory } from './native-workflow-composition.js';
+import { createAdmissionBoundSession, borrowActorScope, borrowDeclaredChildScope, guardLiveMemory } from './native-workflow-composition.js';
 import { createLiveWorkflowMemory } from './durable-workflow.js';
 import type { NativeWorkflowContext, StandardWorkflowSession } from './native-workflow-composition.js';
 import type { FixedNodeChargeSpec, RegionOperationChargeSpec } from './workflow-managed-runtime.js';
@@ -24,10 +24,12 @@ import type { RootCheckpointState, PendingOccurrenceRequest, PendingOccurrence }
 import { requireDurableCapacity, DurableCapacityError, logicalBytes } from './durable-storage-budget.js';
 import { localMemoryRef, localMemoryLocator, decodeLocalMemoryPayload, inspectLocalMemoryEntry, currentLocalMemory, memoryExpiry, snapshotLocalMemoryQuery, snapshotSharedMemoryQuery, sharedMemoryRef, sharedMemoryLocator, prepareDirectMemoryEntry, inspectDirectMemoryEntry, derivedMemorySources, mergeMemoryProvenance, revalidateMemoryValue, memoryFactDigest, memoryRetiredDigests, retireMemoryFact } from './workflow-memory.js';
 import type { LocalMemoryIdentity, LocalMemoryPayload, LocalMemoryEntry } from './workflow-memory.js';
-import { ownerEncoding, readOwner, validateRunClock, validateInitialNativeLedger, readRootAdmissionLedger, prepareRootAdmission, prepareRootRecovery, prepareRootSettlement, prepareRootCall, prepareRootNode, prepareNodeSettlement, prepareActorEntry, prepareLiveRegion, matchesSafeCheckpoint, matchesSafeHistory } from './durable-admission.js';
+import { ownerEncoding, readOwner, validateRunClock, validateInitialNativeLedger, readRootAdmissionLedger, prepareRootAdmission, prepareRootRecovery, prepareRootSettlement, prepareRootCall, prepareRootNode, prepareNodeSettlement, prepareActorEntry, prepareLiveRegion, prepareLiveChild, matchesSafeCheckpoint, matchesSafeHistory } from './durable-admission.js';
+import type { ChildBudget } from './durable-admission.js';
 import { DURABLE_SCHEMA_VERSION, installDurableSchema, verifyDurableSchema, installDurableDefinition, durableDefinitionTable, durableDefinitionSql, durableStructuralDefinitionBound } from './durable-schema.js';
 
 type Mode = 'create-new' | 'open-known';
+type RootAdmissionReceipt=Readonly<{run:RunView;admissionId:string;child?:Readonly<{budget:ChildBudget;view:RunView}>}>;
 interface Metadata {
   readonly store_id: string;
   readonly namespace: string;
@@ -2596,8 +2598,26 @@ export class DurableClientStore {
         ...(pending.value.wallMs===undefined?{}:{maxWallMs:pending.value.wallMs})}};
       const actors=new Map(pending.value.pending.filter(x=>x.kind==='actor'&&x.parentId===runId).map(x=>[x.id,x]));
       const regions=new Map(pending.value.pending.filter(x=>x.kind==='region'&&x.parentId===runId&&x.regionProjection!==undefined).map(x=>[x.id,x]));
+      const children=new Map(pending.value.pending.filter(x=>x.kind==='child'&&x.parentId===runId).map(x=>[x.id,x]));
+      const childEntries=new Map<string,NonNullable<RootAdmissionReceipt['child']>>();
       const runtime=new ManagedRuntime(liveControl,ledger,{runId,...(terminal?{finishRoot:(result:import('./standard-workflow.js').StandardWorkflowOutcome<unknown>,current:()=>boolean)=>{const output=terminal.finish(result);if(output===undefined||!current())return false;publication=Object.freeze({output,current});return true;}}:{}),reserve:(kind,actual,local,spec,occurrenceId,regionSpec)=>{
         if(terminal&&!allowed(this.#options,'dispatch',runId)) return undefined;
+        if(kind==='child-entry'||kind==='child-call'){
+          if(!issued||!local||!occurrenceId||!children.has(occurrenceId)||terminal||!allowed(this.#options,'dispatch',occurrenceId)) return undefined;
+          const result=this.#rootAdmission(bound,runId,revision,undefined,undefined,undefined,undefined,undefined,undefined,{id:occurrenceId,charge:actual,child:kind==='child-entry'?'entry':'call'});
+          if(result.kind!=='accepted') return undefined;
+          revision=result.value.run;
+          if(kind==='child-entry'){
+            if(!result.value.child)return undefined;
+            childEntries.set(occurrenceId,result.value.child);
+          }
+          return {settle:()=>{
+            if(kind==='child-call')return true;
+            const settled=this.#rootAdmission(bound,runId,revision,undefined,undefined,undefined,undefined,result.value.admissionId);
+            if(settled.kind!=='accepted') return false;
+            revision=settled.value.run;childEntries.delete(occurrenceId);return true;
+          }};
+        }
         if(kind==='region'||kind==='region-op'){
           if(!issued||!local||!occurrenceId||!regions.has(occurrenceId)||kind==='region-op'&&!regionSpec) return undefined;
           const result=this.#rootAdmission(bound,runId,revision,undefined,undefined,undefined,undefined,undefined,undefined,{id:occurrenceId,charge:actual,...(regionSpec?{spec:regionSpec}:{})});
@@ -2704,7 +2724,57 @@ export class DurableClientStore {
         const candidate=terminal.checkpoint();
         if(!candidate||!current())return false;
         checkpointPublication=Object.freeze({...candidate,current});return true;
-      }}:undefined));
+      }}:undefined,terminal?undefined:async(root,id)=>{
+        const occurrence=children.get(id);
+        if(!occurrence||root.scopeId!==runId||root.runId!==runId||!bound.current()||!allowed(this.#options,'dispatch',runId)||!allowed(this.#options,'dispatch',id))return managedFailure('WORKFLOW_DURABLE_ADMISSION');
+        const declared=lookupOccurrenceDeclaration(bound.definition.manifest,'child',occurrence.declarationKey,bound.limits);
+        if(declared.kind!=='accepted'||!declared.value.childDefinition)return managedFailure('WORKFLOW_DURABLE_ADMISSION');
+        const definition=declared.value.childDefinition as DurableWorkflowDefinition<unknown,Record<string,unknown>,unknown,unknown,string>;
+        const childControl=snapshotControl(definition.control()),completion=definition.completion;
+        if(childControl.signal!==undefined||childControl.evidence!==undefined||childControl.observe!==undefined||completion.observe!==undefined||completion.requiredKnowledge.length||completion.terminalReads!==0)return managedFailure('WORKFLOW_DURABLE_ADMISSION');
+        let candidate:string|undefined;
+        const current=()=>{
+          const entry=childEntries.get(id);
+          if(!entry||!bound.current()||!entry.budget.bound.current()||!allowed(this.#options,'dispatch',runId)||!allowed(this.#options,'dispatch',id)||!childControl.current())return false;
+          const time=currentTrustedTime(this.#options.policy,entry.budget.bound.limits.maxKeyBytes);
+          return time.kind==='accepted'&&validateRunClock(entry.budget.row,time.value,entry.budget.bound.limits).kind==='accepted';
+        };
+        const result=await borrowDeclaredChildScope(root,id,0,childControl.limits.maxWork,{knowledge:childControl.knowledge,current},
+          {...completion,validate:(output,view)=>{
+            const entry=childEntries.get(id);
+            if(!entry||candidate===undefined)return managedFailure('WORKFLOW_DURABLE_ADMISSION');
+            const p=entry.budget.bound.limits,codec=definition.output;
+            const before=encodeDurableValue(codec,output,p,p.maxRecordBytes);
+            if(before.kind!=='accepted'||before.value!==candidate)return managedFailure('WORKFLOW_DURABLE_ADMISSION');
+            const checked=snapshotOutcome(completion.validate(output,view));
+            const after=encodeDurableValue(codec,output,p,p.maxRecordBytes);
+            return after.kind==='accepted'&&after.value===candidate?checked:managedFailure('WORKFLOW_DURABLE_ADMISSION');
+          }},async scope=>{
+            const entry=childEntries.get(id);
+            if(!entry||entry.budget.bound.definition!==definition||scope.scopeId!==id||scope.runId!==runId||!current())return managedFailure('WORKFLOW_DURABLE_ADMISSION');
+            const p=entry.budget.bound.limits,profile=entry.budget.native,limits=childControl.limits;
+            if(profile.knowledgeMaxItems!==childControl.knowledge.maxItems||limits.maxWork!==profile.maxWork||
+              limits.maxEvents!==profile.maxEvents||limits.maxActiveMs!==profile.maxActiveMs||limits.maxWallMs!==profile.maxWallMs||limits.maxSettlementMs!==profile.maxSettlementMs||limits.maxActiveScopes!==profile.maxActiveScopes||limits.maxNoProgress!==profile.maxNoProgress||limits.model!==undefined)return managedFailure('WORKFLOW_DURABLE_ADMISSION');
+            // 子级 Memory 和下层动态作用域仍须后续独立准入；不把根 Memory 借给子定义。
+            const blocked=()=>rejected<never>('CONTROL_STOPPED');
+            const memory=createLiveWorkflowMemory<Record<string,unknown>>({read:blocked,query:blocked,metadata:blocked,queryMetadata:blocked,capture:blocked,correct:blocked,revoke:blocked,remove:blocked,handoff:blocked});
+            const context:DurableExecutionContext<Record<string,unknown>>=Object.freeze({root:scope,memory,run:entry.view,
+              child:()=>Promise.resolve(managedFailure<never>('WORKFLOW_DURABLE_ADMISSION')),actor:()=>Promise.resolve(managedFailure<never>('WORKFLOW_DURABLE_ADMISSION')),
+              region:()=>Promise.resolve(managedFailure<never>('WORKFLOW_DURABLE_ADMISSION')),acceptedWait:blocked});
+            return scope.work(1,async()=>{
+              const handler=definition.continuations[entry.budget.next];
+              if(!handler||!current())return managedFailure('WORKFLOW_DURABLE_ADMISSION');
+              const step=await handler(context,entry.budget.state);
+              if(!step||step.kind!=='complete'||step.outcome.status!=='COMPLETE')return managedFailure('WORKFLOW_DURABLE_ADMISSION');
+              const encoded=encodeDurableValue(definition.output,step.outcome.value,p,p.maxRecordBytes);
+              if(encoded.kind!=='accepted')return managedFailure('WORKFLOW_DURABLE_ADMISSION');
+              const value=decodeDurableValue(definition.output,encoded.value,p,p.maxRecordBytes);
+              if(value.kind!=='accepted')return managedFailure('WORKFLOW_DURABLE_ADMISSION');
+              candidate=encoded.value;return {status:'COMPLETE',value:value.value};
+            });
+          });
+        return result;
+      }));
     } catch {return rejected('INVALID_DEFINITION');}
   }
 
@@ -2736,8 +2806,8 @@ export class DurableClientStore {
 
   #rootAdmission<I,M extends object,S,O,C extends string>(
     bound:BoundDefinition<I,M,S,O,C>,runId:string,expected:Pick<RunView,'revision'|'epoch'|'controlRevision'>,
-    settlement?:Readonly<{runId:string;epoch:number;revision:number;started:number}>,regionId?:string,call?:ResourceCharge,node?:{spec:FixedNodeChargeSpec;charge:ResourceCharge},nodeSettlement?:string,actor?:{id:string;charge:ResourceCharge},liveRegion?:{id:string;charge:ResourceCharge;spec?:RegionOperationChargeSpec},publication?:Readonly<{output:string;current:()=>boolean}>,checkpointPublication?:Readonly<{next:C;stateJson:string;current:()=>boolean}>,
-  ):DurableReply<Readonly<{run:RunView;admissionId:string}>> {
+    settlement?:Readonly<{runId:string;epoch:number;revision:number;started:number}>,regionId?:string,call?:ResourceCharge,node?:{spec:FixedNodeChargeSpec;charge:ResourceCharge},nodeSettlement?:string,actor?:{id:string;charge:ResourceCharge},liveRegion?:{id:string;charge:ResourceCharge;spec?:RegionOperationChargeSpec;child?:'entry'|'call'},publication?:Readonly<{output:string;current:()=>boolean}>,checkpointPublication?:Readonly<{next:C;stateJson:string;current:()=>boolean}>,
+  ):DurableReply<RootAdmissionReceipt> {
     if(this.#closed||this.#creating) return rejected('STORE_UNADMITTED');
     const policy=this.#effective,p=policy.limits,scope=this.#options.namespace;
     if(this.#bindings.get(bound)!==policy||!bound.current()) return rejected('PIN_MISMATCH');
@@ -2752,7 +2822,7 @@ export class DurableClientStore {
       if(encoded.kind!=='accepted') return encoded;
       const native=prepareNativeRoot(bound,bound.limits);
       if(native.kind!=='accepted') return native;
-      const result=this.#timedTx<DurableReply<Readonly<{run:RunView;admissionId:string}>>>(started,p.localOperationMs,tx=>{
+      const result=this.#timedTx<DurableReply<RootAdmissionReceipt>>(started,p.localOperationMs,tx=>{
         const meta=metadata(tx);
         if(!this.#current(meta)) return rejected('REVISION_CONFLICT');
         const row=tx.get<RunRow>(runSelect+' WHERE run_id=? AND scope_id=? AND def_key=?'+runBounds,[runId,scope,bound.key,p.maxCheckpointBytes,p.maxRecordBytes]);
@@ -2785,7 +2855,11 @@ export class DurableClientStore {
         const ledger=readRootAdmissionLedger(tx,row,native.value,limits,bound.definition.manifest,closure.value,policy.revision);
         if(ledger.kind!=='accepted') return ledger;
         if(!settlement&&!nodeSettlement&&(meta.subject_count>=limits.maxStageSubjects||ledger.value.history.length>=limits.maxOperationsPerRun)) return rejected('BOUND_EXCEEDED');
-        const reservation=settlement||nodeSettlement?undefined:liveRegion?prepareLiveRegion(row,native.value,ledger.value,limits,liveRegion.id,liveRegion.charge,liveRegion.spec):actor?prepareActorEntry(row,native.value,ledger.value,limits,actor.id,actor.charge):node?prepareRootNode(row,native.value,ledger.value,limits,node.spec,node.charge):call?prepareRootCall(row,native.value,ledger.value,limits,call):prepareRootAdmission(row,native.value,ledger.value,limits,regionId);
+        const activeChild=liveRegion?.child?ledger.value.children.get(liveRegion.id):undefined;
+        const childEntry=liveRegion?.child==='entry'?activeChild:undefined;
+        if(liveRegion?.child&&(!activeChild||!activeChild.bound.current()||!allowed(this.#options,'advance',activeChild.id)||!allowed(this.#options,'dispatch',activeChild.id)))return rejected('SCOPE_DENIED');
+        if(activeChild){const childClock=validateRunClock(activeChild.row,time.value,activeChild.bound.limits);if(childClock.kind!=='accepted')return childClock;}
+        const reservation=settlement||nodeSettlement?undefined:liveRegion?.child?prepareLiveChild(row,native.value,ledger.value,limits,liveRegion.id,liveRegion.charge,liveRegion.child==='call'):liveRegion?prepareLiveRegion(row,native.value,ledger.value,limits,liveRegion.id,liveRegion.charge,liveRegion.spec):actor?prepareActorEntry(row,native.value,ledger.value,limits,actor.id,actor.charge):node?prepareRootNode(row,native.value,ledger.value,limits,node.spec,node.charge):call?prepareRootCall(row,native.value,ledger.value,limits,call):prepareRootAdmission(row,native.value,ledger.value,limits,regionId);
         if(reservation&&reservation.kind!=='accepted') return reservation;
         const finalOwner=currentOwner(this.#options.policy,limits.maxKeyBytes);
         if(finalOwner.kind!=='accepted'||JSON.stringify(finalOwner.value)!==JSON.stringify(owner.value)) return {kind:'unknown' as const,code:'OWNER_UNPROVEN' as const};
@@ -2858,12 +2932,21 @@ export class DurableClientStore {
             {digest:durableDigest(Buffer.from(safeBlob).toString('utf8')),revision,occurrenceRevision:safeOccurrenceRevision});
           if(settled.kind!=='accepted') return settled;
         }
+        if(activeChild){
+          const childClock=validateRunClock(activeChild.row,finalTime.value,activeChild.bound.limits);
+          if(childClock.kind!=='accepted')return childClock;
+          if(!activeChild.bound.current()||!allowed(this.#options,'advance',activeChild.id)||!allowed(this.#options,'dispatch',activeChild.id))return rejected('SCOPE_DENIED');
+        }
+        const childView=childEntry?runView({...childEntry.row,phase:'RUNNING',revision:1,epoch:row.epoch},childEntry.bound.pin):undefined;
+        if(childView&&childView.kind!=='accepted')return childView;
+        const childBytes=childEntry?logicalBytes([encoded.value,'RUNNING',1,1,row.epoch,finalTime.value.wallMs])-
+          logicalBytes([null,'CREATED',0,0,0,childEntry.row.last_trusted_ms]):0;
         const mutation=settled?.value??reservation!.value;
         const safeBytes=safeBlob===undefined?0:logicalBytes([checkpointPublication!.next,safeBlob,safeOccurrenceRevision!])-
           logicalBytes([local.continuation,local.checkpoint,checkpoint.value.occurrenceRevision]);
         const terminalBytes=terminalJson===undefined?0:logicalBytes(['SUCCEEDED',terminalJson,revision,'accepted',terminalOccurrenceRevision!,terminalBlob!])-
           logicalBytes([row.phase,'pending',checkpoint.value.occurrenceRevision,local.checkpoint]);
-        const bytes=meta.logical_payload_bytes+mutation.bytes+terminalBytes+safeBytes+2*(Buffer.byteLength(String(revision))-Buffer.byteLength(String(row.revision)))+
+        const bytes=meta.logical_payload_bytes+mutation.bytes+terminalBytes+safeBytes+childBytes+2*(Buffer.byteLength(String(revision))-Buffer.byteLength(String(row.revision)))+
           Buffer.byteLength(String(finalTime.value.wallMs))-Buffer.byteLength(String(row.last_trusted_ms));
         if(!natural(revision)||!natural(bytes)||bytes>limits.maxPayloadBytes) return rejected('BOUND_EXCEEDED');
         const view=runView({...row,revision,...(terminalJson===undefined?{}:{phase:'SUCCEEDED' as const})},bound.pin);
@@ -2879,6 +2962,9 @@ export class DurableClientStore {
           (localDebit&&(localDebit.prior===undefined?
             tx.run('INSERT INTO dh_local_budget(root_id,occurrence_id,parent_occurrence,remaining_work) VALUES(?,?,NULL,?)',[runId,localDebit.id,localDebit.remaining]).changes!==1:
             tx.run('UPDATE dh_local_budget SET remaining_work=? WHERE root_id=? AND occurrence_id=? AND parent_occurrence IS NULL AND remaining_work=?',[localDebit.remaining,runId,localDebit.id,localDebit.prior]).changes!==1))||
+          (childEntry&&(tx.run("UPDATE dh_runs SET phase='RUNNING',revision=1,epoch=?,owner_incarnation=?,last_trusted_ms=? WHERE run_id=? AND root_id=? AND parent_id=? AND scope_id=? AND def_key=? AND revision=0 AND epoch=0 AND control_revision=0 AND owner_incarnation IS NULL AND phase='CREATED' AND stop_intent='none' AND budget_json=?",
+            [row.epoch,encoded.value,finalTime.value.wallMs,childEntry.id,runId,runId,scope,childEntry.bound.key,childEntry.row.budget_json]).changes!==1||
+            tx.run('UPDATE '+durableDefinitionTable(childEntry.bound.key)+' SET revision=1 WHERE run_id=? AND scope_id=? AND def_key=? AND revision=0 AND memory_revision=0',[childEntry.id,scope,childEntry.bound.key]).changes!==1))||
           (safeBlob!==undefined&&(
             tx.run('UPDATE '+table+' SET continuation=?,checkpoint=? WHERE run_id=? AND revision=? AND checkpoint=?',
               [checkpointPublication!.next,safeBlob,runId,revision,local.checkpoint]).changes!==1||
@@ -2894,7 +2980,7 @@ export class DurableClientStore {
             [bytes,subjects,policy.revision,policy.digest,meta.logical_payload_bytes,meta.subject_count]).changes!==1) throw Error('DH_DURABLE_ROOT_RESERVATION');
         requireDurableCapacity(this.#db,this.#identity.path,limits,0);
         timeGate(started,limits.localOperationMs);
-        return accepted(Object.freeze({run:view.value,admissionId:settled?.value.open.admission_id??reservation!.value.fields[1]}));
+        return accepted(Object.freeze({run:view.value,admissionId:settled?.value.open.admission_id??reservation!.value.fields[1],...(childEntry&&childView?.kind==='accepted'?{child:{budget:childEntry,view:childView.value}}:{})}));
       });
       if(result.kind==='accepted'&&!settlement&&!call&&!node&&!nodeSettlement&&!actor&&!liveRegion) this.#rootAdmissionClocks.set(result.value,{runId,epoch:result.value.run.epoch,revision:result.value.run.revision,started});
       return result;
