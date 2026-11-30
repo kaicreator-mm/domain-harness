@@ -17,7 +17,7 @@ const quantity:DurableValueCodec<bigint>={id:'quantity',version:1,encode:v=>v.to
 const inspection:DurableValueCodec<Date>={id:'inspection',version:1,encode:v=>v.toISOString(),
   decode:v=>typeof v==='string'&&Number.isFinite(Date.parse(v))?{kind:'accepted',value:new Date(v)}:{kind:'rejected',code:'CODEC_INVALID'}};
 
-function definition<T>(id:string,codec:DurableValueCodec<T>,manifest:DurableRebindManifest,onConfirm:()=>void):DurableWorkflowDefinition<T,{plan:T},T,T,'finish'> {
+function definition<T>(id:string,codec:DurableValueCodec<T>,manifest:DurableRebindManifest,onConfirm:()=>void):Omit<DurableWorkflowDefinition<T,{plan:T},T,T,'finish'>,'operationRecovery'> {
   const field:MemoryField<T>={codec,scopes:['workflow'],maxEntries:2,retentionMs:1000,confirm:c=>{
     onConfirm();
     const source=c.provenance[0];

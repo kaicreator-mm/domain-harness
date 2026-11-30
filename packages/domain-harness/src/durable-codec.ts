@@ -490,10 +490,24 @@ function describeDefinition(value: object, limits: DurableStoreLimits): DurableR
     if (native.maxDepth>effective.value.maxDepth) return rejected('BOUND_EXCEEDED');
     if (overrides!==undefined) snapshotOwn(overrides,checks);
     if (!validNative(completion.terminalReads)) return rejected('INVALID_DEFINITION');
+    let operationRecovery:Record<string,{slot:string;resume:string}>|undefined;
+    if(d.operationRecovery!==undefined){
+      if(!d.operationRecovery||typeof d.operationRecovery!=='object')return rejected('INVALID_DEFINITION');
+      const entries=snapshotOwn(d.operationRecovery,checks);
+      operationRecovery=Object.create(null) as Record<string,{slot:string;resume:string}>;
+      for(const [name,entry] of Object.entries(entries)){
+        if(!names.includes(name)||!entry||typeof entry!=='object')return rejected('INVALID_DEFINITION');
+        const item=snapshotOwn(entry,checks);
+        if(Object.keys(item).length!==2||typeof item.slot!=='string'||!item.slot.trim()||item.slot.includes('\0')||Buffer.byteLength(item.slot)>limits.maxKeyBytes||
+          typeof item.resume!=='string'||!names.includes(item.resume)||item.resume===name||Object.hasOwn(entries,item.resume))return rejected('INVALID_DEFINITION');
+        operationRecovery[name]={slot:item.slot,resume:item.resume};
+      }
+      if(!Object.keys(operationRecovery).length)return rejected('INVALID_DEFINITION');
+    }
     const descriptor={
       definitionId:pin.definitionId,version:pin.version,packageId:pin.packageId,packageDigest:pin.packageDigest,
       schemaVersion:pin.schemaVersion,codecId:pin.codecId,codecVersion:pin.codecVersion,
-      manifest:declared.value,input,state,output,memory,continuations:names,
+      manifest:declared.value,input,state,output,memory,continuations:names,...(operationRecovery?{operationRecovery}:{}),
       limits:native,durableLimits:overrides??{},
       completion:{goal:nonempty(completion.goal),required:declarationJson(completion.requiredKnowledge,checks),
         terminalReads:completion.terminalReads,hasObserver:completion.observe!==undefined},

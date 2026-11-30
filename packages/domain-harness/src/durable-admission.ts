@@ -70,7 +70,20 @@ interface StoredReservation {
   readonly charge_json:string;readonly active_reserved_ms:number;readonly state:'open'|'spent'|'settled';
 }
 export interface SafeCheckpointSeal {readonly digest:string;readonly revision:number;readonly occurrenceRevision:number}
-interface RootReservation extends StoredReservation {readonly charge:ResourceCharge;readonly checkpoint?:SafeCheckpointSeal;readonly result?:SafeCheckpointSeal}
+export interface OperationRecoverySeal {
+  readonly operationId:string;readonly descriptorDigest:string;readonly digest:string;readonly continuation:string;
+  readonly resume:string;readonly slot:string;readonly revision:number;readonly occurrenceRevision:number;
+}
+interface RootReservation extends StoredReservation {readonly charge:ResourceCharge;readonly checkpoint?:SafeCheckpointSeal;readonly result?:SafeCheckpointSeal;readonly recovery?:OperationRecoverySeal}
+function validRecoverySeal(value:unknown,row:RunRow,p:DurableStoreLimits,tx:SQLiteTransaction):value is OperationRecoverySeal {
+  if(!value||typeof value!=='object')return false;
+  const x=value as Partial<OperationRecoverySeal>;
+  return Object.keys(x).length===8&&[x.operationId,x.descriptorDigest,x.digest].every(v=>typeof v==='string'&&/^[0-9a-f]{64}$/.test(v))&&
+    [x.continuation,x.resume,x.slot].every(v=>isKey(v,p.maxKeyBytes))&&x.continuation!==x.resume&&isInteger(x.revision)&&x.revision>0&&x.revision<=row.revision&&
+    isInteger(x.occurrenceRevision)&&x.occurrenceRevision<=x.revision&&
+    !!tx.get<{n:number}>('SELECT 1 AS n FROM dh_operation WHERE operation_id=? AND run_id=? AND scope_id=? AND occurrence_id=? AND operation_slot=? AND descriptor_digest=?',
+      [x.operationId!,row.run_id,row.scope_id,row.run_id,x.slot!,x.descriptorDigest!]);
+}
 function validSeal(seal:unknown):seal is SafeCheckpointSeal {
   if(!seal||typeof seal!=='object') return false;
   const v=seal as Partial<SafeCheckpointSeal>;
@@ -389,9 +402,9 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
       const reserved=ledger.reserve(owner,actualCharge,local);
       if(!reserved.ok) return rejected('STORE_CORRUPT');
       if(region&&localBefore!==undefined) locals.set(region.id,localBefore-(actualCharge.work??0));
-      let checkpoint:SafeCheckpointSeal|undefined,result:SafeCheckpointSeal|undefined;
+      let checkpoint:SafeCheckpointSeal|undefined,result:SafeCheckpointSeal|undefined,recovery:OperationRecoverySeal|undefined;
       if(item.state==='settled'){
-        const settlement=JSON.parse(item.charge_json) as {charge?:unknown;activeReservedMs?:unknown;consumedMs?:unknown;checkpoint?:unknown;result?:unknown};
+        const settlement=JSON.parse(item.charge_json) as {charge?:unknown;activeReservedMs?:unknown;consumedMs?:unknown;checkpoint?:unknown;result?:unknown;recovery?:unknown};
         if(settlement.activeReservedMs!==item.active_reserved_ms||!isInteger(settlement.consumedMs)||settlement.consumedMs<1||settlement.consumedMs>activeMs) return rejected('STORE_CORRUPT');
         if(settlement.checkpoint!==undefined){
           if(region||!validSeal(settlement.checkpoint)||settlement.checkpoint.revision>row.revision) return rejected('STORE_CORRUPT');
@@ -401,16 +414,26 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
           if(region||checkpoint||!validSeal(settlement.result)||item.epoch!==row.epoch||settlement.result.revision!==row.revision||row.phase!=='SUCCEEDED') return rejected('STORE_CORRUPT');
           result=settlement.result;
         }
-        const exact=canonicalDurableJson({charge:actualCharge,activeReservedMs:item.active_reserved_ms,consumedMs:settlement.consumedMs,...(checkpoint?{checkpoint}:{}),...(result?{result}:{})},p,p.maxRecordBytes);
+        if(settlement.recovery!==undefined){
+          if(region||checkpoint||result||!validRecoverySeal(settlement.recovery,row,p,tx))return rejected('STORE_CORRUPT');
+          recovery=settlement.recovery;
+        }
+        const exact=canonicalDurableJson({charge:actualCharge,activeReservedMs:item.active_reserved_ms,consumedMs:settlement.consumedMs,...(checkpoint?{checkpoint}:{}),...(result?{result}:{}),...(recovery?{recovery}:{})},p,p.maxRecordBytes);
         if(exact.kind!=='accepted'||exact.value!==item.charge_json) return rejected('STORE_CORRUPT');
         activeMs-=settlement.consumedMs;
       } else {
-        if(item.charge_json!==encoded.value) return rejected('STORE_CORRUPT');
+        if(item.charge_json!==encoded.value){
+          const data=JSON.parse(item.charge_json) as {recovery?:unknown};
+          if(region||!validRecoverySeal(data.recovery,row,p,tx))return rejected('STORE_CORRUPT');
+          recovery=data.recovery;
+          const exact=canonicalDurableJson({charge:actualCharge,recovery},p,p.maxRecordBytes);
+          if(exact.kind!=='accepted'||exact.value!==item.charge_json)return rejected('STORE_CORRUPT');
+        }
         activeMs-=item.active_reserved_ms;
       }
       if(item.state!=='open') reserved.ticket.close(owner);
       else priorOpen=true;
-      history.push({...item,charge:actualCharge,...(checkpoint?{checkpoint}:{}),...(result?{result}:{})});
+      history.push({...item,charge:actualCharge,...(checkpoint?{checkpoint}:{}),...(result?{result}:{}),...(recovery?{recovery}:{})});
     }
     if([...children.values()].some(c=>c.resultDigest&&!childAdmissions.has(c.id))||[...actors.values()].some(c=>c.resultDigest&&!actorAdmissions.has(c.id))||[...regions.values()].some(c=>c.resultDigest&&!regionAdmissions.has(c.id)))return rejected('STORE_CORRUPT');
     const localCount=tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_local_budget WHERE root_id=? LIMIT ?)',[row.run_id,locals.size+1])?.n;
@@ -485,7 +508,7 @@ export function prepareRootSettlement(row:RunRow,native:Readonly<Record<string,u
   if(budget.kind!=='accepted') return budget;
   if(checkpoint&&(!validSeal(checkpoint)||open.admission_id!=='root:'+row.epoch||checkpoint.revision!==row.revision+1)) return rejected('REVISION_CONFLICT');
   if(result&&(checkpoint||!validSeal(result)||open.admission_id!=='root:'+row.epoch||result.revision!==row.revision+1)) return rejected('REVISION_CONFLICT');
-  const chargeJson=canonicalDurableJson({charge:open.charge,activeReservedMs:open.active_reserved_ms,consumedMs,...(checkpoint?{checkpoint}:{}),...(result?{result}:{})},p,p.maxRecordBytes);
+  const chargeJson=canonicalDurableJson({charge:open.charge,activeReservedMs:open.active_reserved_ms,consumedMs,...(checkpoint?{checkpoint}:{}),...(result?{result}:{}),...(!checkpoint&&!result&&open.recovery?{recovery:open.recovery}:{})},p,p.maxRecordBytes);
   if(chargeJson.kind!=='accepted') return chargeJson;
   return accepted({budget:budget.value,open,chargeJson:chargeJson.value,bytes:Buffer.byteLength(budget.value)-Buffer.byteLength(row.budget_json)+
     Buffer.byteLength(chargeJson.value)-Buffer.byteLength(open.charge_json)+Buffer.byteLength('settled')-Buffer.byteLength('open')});
@@ -673,18 +696,19 @@ export function prepareLiveChild(row:RunRow,native:Readonly<Record<string,unknow
   return accepted({budget:budget.value,fields,local,bytes:logicalBytes(fields)+Buffer.byteLength(budget.value)-Buffer.byteLength(row.budget_json)+localBytes});
 }
 
-/** 校验所有既往 epoch 均以单一真实安全根检查点结束，禁止跨过未确认的执行。 */
+/** 既往 epoch 必须有安全检查点或显式原始操作恢复证明；未声明的中断仍不可跨越。 */
 export function matchesSafeHistory(ledger:RootLedger,epoch:number):boolean {
   if(!isInteger(epoch)||epoch<0||epoch>ledger.history.length) return false;
   let count=0,lastRevision=0,lastOccurrence=0;
-  const seals=new Map<number,SafeCheckpointSeal>();
+  const seals=new Map<number,SafeCheckpointSeal>(),recoveries=new Set<number>();
   for(const item of ledger.history){
     if(item.epoch>epoch) continue;
     if(item.admission_id==='root:'+item.epoch){
-      const seal=item.checkpoint;
-      if(item.state!=='settled'||!seal||item.epoch!==count+1||
-        seal.revision<=lastRevision||seal.occurrenceRevision<=lastOccurrence) return false;
-      count++;lastRevision=seal.revision;lastOccurrence=seal.occurrenceRevision;seals.set(item.epoch,seal);
+      const seal=item.checkpoint??item.recovery;
+      const recovering=!!item.recovery&&!item.checkpoint;
+      if(!seal||item.epoch!==count+1||seal.revision<=lastRevision||
+        (recovering?(!['spent','settled'].includes(item.state)||seal.occurrenceRevision<lastOccurrence):(item.state!=='settled'||seal.occurrenceRevision<=lastOccurrence)))return false;
+      count++;lastRevision=seal.revision;lastOccurrence=seal.occurrenceRevision;seals.set(item.epoch,seal);if(recovering)recoveries.add(item.epoch);
     }else{
       const seal=seals.get(item.epoch),order=Number(item.admission_id.split(':')[2]);
       const child=ledger.children.get(item.occurrence_id);
@@ -692,7 +716,8 @@ export function matchesSafeHistory(ledger:RootLedger,epoch:number):boolean {
         !!ledger.actors.get(item.occurrence_id)?.resultDigest&&item.admission_id.startsWith('actor:')&&item.state==='settled'||
         !!ledger.regions.get(item.occurrence_id)?.resultDigest&&(item.admission_id.startsWith('region-live:')&&item.state==='settled'||item.admission_id.startsWith('region-op:')&&item.state==='spent'||item.admission_id.startsWith('region-node:')&&item.state==='settled')||
         !!child?.resultDigest&&(item.admission_id.startsWith('child-entry:')&&item.state==='settled'||item.admission_id.startsWith('child-call:')&&item.state==='spent');
-      if(!safe||!seal||order>=seal.revision) return false;
+      const recovered=recoveries.has(item.epoch);
+      if(!safe||!seal||(recovered?!item.admission_id.startsWith('call:'):order>=seal.revision)) return false;
     }
   }
   return count===epoch;

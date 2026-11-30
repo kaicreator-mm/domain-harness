@@ -424,6 +424,8 @@ export interface DurableWorkflowDefinition<I,M extends object,S,O,C extends stri
  readonly completion:WorkflowCompletionPolicy<O>;
  readonly initialize:(input:I)=>Readonly<{next:C;state:S}>;
  readonly continuations:Readonly<Record<C,StepHandler<M,S,O,C>>>;
+ /** 显式的单操作恢复边界：专用 handler 仅读回该 Slot，验证后才完成或封存下一步。 */
+ readonly operationRecovery?:Readonly<Partial<Record<C,Readonly<{slot:string;resume:C}>>>>;
 }
 export type ControlAction='pause'|'resume'|'cancel';
 /** 由应用授权策略检查的作用域和操作。

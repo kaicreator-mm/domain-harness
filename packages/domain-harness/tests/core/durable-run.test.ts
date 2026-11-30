@@ -2155,3 +2155,63 @@ test('T03d: inventory authority dispatch is preceded by durable intent; original
     }finally{db.close();}
   }finally{store?.close();authority.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+test('T03d/e: declared operation recovery reads original authority and resumes only the recovery continuation',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-operation-recovery-')),path=join(dir,'client.sqlite');
+  const authority=new InventoryAuthority(join(dir,'authority.sqlite'));
+  let store:DurableClientStore|undefined,known:KnownStoreIdentity|undefined;
+  const principal='buyer',token='recovery-test-token',tenant='shop',resource='component';
+  let dispatches=0,observations=0,initial=0,recovered=0,descriptors=0,available=false,error:unknown;
+  const dc:DurableValueCodec<ReserveCommand>={id:'recovery-command',version:1,encode:v=>({...v}),decode:v=>{const c=commandOf(v);return c?{kind:'accepted',value:c}:{kind:'rejected',code:'CODEC_INVALID'};}};
+  const oc:DurableValueCodec<Receipt>={id:'recovery-receipt',version:1,encode:v=>({...v}),decode:v=>{
+    if(v&&typeof v==='object'&&'id' in v&&'digest' in v&&'version' in v&&'remaining' in v&&typeof v.id==='string'&&typeof v.digest==='string'&&typeof v.version==='number'&&typeof v.remaining==='number')return {kind:'accepted',value:{id:v.id,digest:v.digest,version:v.version,remaining:v.remaining}};
+    return {kind:'rejected',code:'CODEC_INVALID'};
+  }};
+  const command=(ref:OperationRef,v:bigint):ReserveCommand=>({id:ref.operationId,tenant,resource,version:0,quantity:Number(v),grant:null});
+  const adapter:OperationAdapter<bigint,ReserveCommand,Receipt>={providerId:'inventory',adapterId:'recovery-reserve',adapterPin:'recovery-v1',input:quantity,descriptor:dc,output:oc,replay:'never',resourceNamespace:()=>tenant,resourceKey:()=>resource,
+    makeReadback:(ref,v)=>{descriptors++;return command(ref,v);},
+    dispatch:async(ref,v)=>{dispatches++;const result=authority.submit(token,principal,command(ref,v));assert.equal(result.status,'COMPLETE');return result;},
+    readback:async original=>{observations++;return available?authority.readback(token,principal,original.descriptor):{status:'UNKNOWN',reason:{code:'UNAVAILABLE',message:'Authority temporarily unavailable'}};},
+    classify:(original,result)=>result.status==='COMPLETE'&&result.value.id===original.original.operationId&&result.value.digest===commandDigest(principal,original.descriptor)?{kind:'accepted',value:{kind:'committed',operationId:original.original.operationId,receiptRef:result.value.digest}}:{kind:'unknown',code:'PROVIDER_UNKNOWN'}};
+  const manifest=DurableRebindManifest.declare(r=>r.operation(adapter)),base=definition('operation-recovery',quantity,manifest,v=>v);
+  const d:DurableWorkflowDefinition<bigint,Record<never,never>,bigint,bigint,'finish'|'recover'>={...base,limits:{...base.limits,maxCalls:40,maxSteps:60},control:()=>{const c=base.control();return {...c,limits:{...c.limits,maxActiveMs:4000,maxWork:4000000}};},
+    operationRecovery:{finish:{slot:'reserve',resume:'recover'}},
+    continuations:{
+      finish:async(ctx,v)=>{initial++;try{const result=await executeDurableOperation(ctx.root,'reserve',v,adapter);assert.equal(result.status,'UNKNOWN');return {kind:'complete',outcome:{status:'FAILED',reason:{code:'UNAVAILABLE',message:'Authority unavailable'}}};}catch(e){error=e;throw e;}},
+      recover:async(ctx,v)=>{recovered++;try{assert.equal(v,3n);const result=await executeDurableOperation(ctx.root,'reserve',v,adapter);assert.equal(result.status,'COMPLETE');if(result.status!=='COMPLETE')throw Error('READBACK');return {kind:'complete',outcome:{status:'COMPLETE',value:BigInt(result.value.remaining)}};}catch(e){error=e;throw e;}}
+    }};
+  const root={...d,pin:{...d.pin,codecManifestDigest:take(definitionManifestDigest(d,defaultDurableStoreLimits()))}};
+  const options:StoreOptions={path,namespace:'app',storeId:'operation-recovery',declarations:manifest,policy:policy(()=>known,()=>1000)};
+  try{
+    authority.initialize();authority.seed(tenant,resource,20,'PREAUTHORIZED');authority.allow(token,principal,tenant,resource);
+    store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+    let b=take(store.bind(root));const created=take(store.createRun(b,'reservation',3n));
+    const first=await store.resumeBound(b,created.id,created.revision);if(error)throw error;assert.notEqual(first.kind,'accepted');
+    assert.equal(initial,1);assert.equal(recovered,0);assert.equal(dispatches,1);assert.equal(descriptors,1);assert.equal(observations,1);
+    assert.deepEqual(authority.inspect(tenant,resource),{version:1,stock:17,effects:1});
+    const sql=new DatabaseSync(path);
+    try{
+      const op=()=>sql.prepare('SELECT * FROM dh_operation WHERE run_id=?').get(created.id)!;
+      const reservations=()=>sql.prepare('SELECT * FROM dh_reservation WHERE root_id=? ORDER BY epoch,admission_id').all(created.id);
+      const before=op(),run=take(store.inspect(created.id));assert.equal(before.state,'uncertain');assert.equal(before.fence_active,1);
+      assert.equal(take(store.readBoundResult(b,created.id)).outcome,undefined);
+      const prior=await store.resumeBound(b,created.id,run.revision);assert.notEqual(prior.kind,'accepted');assert.equal(initial,1);assert.equal(recovered,0);
+      available=true;
+      assert.equal(take(await store.observeOperation(String(before.operation_id))).kind,'committed');
+      assert.deepEqual(take(store.inspect(created.id)),run);
+      const history=reservations();assert.equal(history.find(r=>r.admission_id==='root:1')?.state,'settled');
+      const remaining=()=>JSON.parse(String(sql.prepare('SELECT budget_json FROM dh_runs WHERE run_id=?').get(created.id)?.budget_json)) as {remaining:{calls:number;steps:number;work:number;activeMs:number}};
+      const priorBudget=remaining().remaining;
+      take(store.close());store=take(DurableClientStore.open(options,'open-known'));b=take(store.bind(root));
+      const next=await store.resumeBound(b,created.id,run.revision);if(error)throw error;
+      const finished=take(next);assert.equal(finished.phase,'SUCCEEDED');assert.equal(finished.epoch,2);
+      assert.equal(initial,1);assert.equal(recovered,1);assert.equal(dispatches,1);assert.equal(descriptors,1);assert.equal(observations,3);
+      assert.deepEqual(reservations().filter(r=>r.epoch===1),history);
+      const afterBudget=remaining().remaining;assert.ok(afterBudget.calls<priorBudget.calls&&afterBudget.steps<priorBudget.steps&&afterBudget.work<priorBudget.work&&afterBudget.activeMs<=priorBudget.activeMs);
+      assert.equal(op().operation_id,before.operation_id);assert.equal(op().fence_active,1);
+      const result=take(store.readBoundResult(b,created.id));assert.deepEqual(result.outcome,{status:'COMPLETE',value:17n});assert.ok(result.resultRevision!==undefined);
+      assert.equal(take(store.acknowledgeBoundResult(b,created.id,result.resultRevision)).delivery,'acknowledged');assert.equal(op().fence_active,0);
+      assert.deepEqual(authority.inspect(tenant,resource),{version:1,stock:17,effects:1});
+    }finally{sql.close();}
+  }finally{store?.close();authority.close();rmSync(dir,{recursive:true,force:true});}
+});

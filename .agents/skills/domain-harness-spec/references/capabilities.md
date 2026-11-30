@@ -257,7 +257,7 @@
 
 - 分类：`type`；声明：`dist/durable-contract.d.ts`
 - 职责：可信持久 Workflow 的类型化定义与声明合同。
-- 类型声明：`interface DurableWorkflowDefinition<I, M extends object, S, O, C extends string> { readonly pin: DefinitionPin; readonly input: DurableValueCodec<I>; readonly state: DurableValueCodec<S>; readonly output: DurableValueCodec<O>; readonly memory: MemoryFields<M>; readonly manifest: DurableRebindManifest; readonly limits: WorkflowLimits; readonly durableLimits?: Readonly<Partial<DurableStoreLimits>>; readonly control: () => WorkflowControlOptions; readonly completion: WorkflowCompletionPolicy<O>; readonly initialize: (input: I) => Readonly<{ next: C; state: S; }>; readonly continuations: Readonly<Record<C, StepHandler<M, S, O, C>>>; }`
+- 类型声明：`interface DurableWorkflowDefinition<I, M extends object, S, O, C extends string> { readonly pin: DefinitionPin; readonly input: DurableValueCodec<I>; readonly state: DurableValueCodec<S>; readonly output: DurableValueCodec<O>; readonly memory: MemoryFields<M>; readonly manifest: DurableRebindManifest; readonly limits: WorkflowLimits; readonly durableLimits?: Readonly<Partial<DurableStoreLimits>>; readonly control: () => WorkflowControlOptions; readonly completion: WorkflowCompletionPolicy<O>; readonly initialize: (input: I) => Readonly<{ next: C; state: S; }>; readonly continuations: Readonly<Record<C, StepHandler<M, S, O, C>>>; readonly operationRecovery?: Readonly<Partial<Record<C, Readonly<{ slot: string; resume: C; }>>>>; }`
 - `DurableWorkflowDefinition#completion` · contract property readonly：`WorkflowCompletionPolicy<O>`
 - `DurableWorkflowDefinition#continuations` · contract property readonly：`Readonly<Record<C, StepHandler<M, S, O, C>>>`
 - `DurableWorkflowDefinition#control` · contract callback readonly：`() => WorkflowControlOptions`；调用：`(): WorkflowControlOptions`
@@ -267,6 +267,7 @@
 - `DurableWorkflowDefinition#limits` · contract property readonly：`WorkflowLimits`
 - `DurableWorkflowDefinition#manifest` · contract property readonly：`DurableRebindManifest`
 - `DurableWorkflowDefinition#memory` · contract property readonly：`MemoryFields<M>`
+- `DurableWorkflowDefinition#operationRecovery` · contract property readonly optional：`Readonly<Partial<Record<C, Readonly<{ slot: string; resume: C; }>>>>`
 - `DurableWorkflowDefinition#output` · contract property readonly：`DurableValueCodec<O>`
 - `DurableWorkflowDefinition#pin` · contract property readonly：`DefinitionPin`
 - `DurableWorkflowDefinition#state` · contract property readonly：`DurableValueCodec<S>`

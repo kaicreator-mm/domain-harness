@@ -81,14 +81,16 @@ API: ClientWorkflowStoreElement WorkflowMemoryElement MemoryDomain MemoryCandida
 
 - start 仍仅创建 Run。resume(runId, expectedRevision) 使用实际原生 Session 执行登记根 continuation；安全 checkpoint 原子结算并保存下一状态，继续时重新读取当前 revision、受信 owner 和剩余预算，不重放未确认执行。
 - readResult(runId) 仅读取授权的同定义 Run；没有已验证业务结果时不得合成 outcome。成功终态要求实际原生完成验证、根结算及结果/检查点封存。
-- 当前根/顺序多级 Child、直接 Actor、纯只读 Function 动态 Region 与类型化 Slot 已有主路径封存恢复；活动时间暂限 1000ms。未封存执行恢复、wait 和结果确认尚未完成。不是最终 T03 验收。
+- 当前根/顺序多级 Child、直接 Actor、纯只读 Function 动态 Region 与类型化 Slot 已有主路径封存恢复；活动时间暂限 1000ms。任意未封存执行恢复、wait 尚未完成。不是最终 T03 验收。
 
 API: executeDurableOperation OperationAdapter OperationRef OperationReadback OperationObservation
 
-`executeDurableOperation(root, operationSlot, input, adapter)` 仅在实际持久根 continuation 中借用，Adapter 必须是该定义清单注册的真实对象。调用前持久化原始操作 ID、输入摘要、资源命名空间/冲突键、类型化非秘密 readback descriptor 及围栏；不持有远程事务，业务权威仍在 Provider。dispatch 结果不能证明外部成功；原始 readback 前扣持久观察次数并使用同一根资源额度，分类必须绑定真实原始 ID 和权威回执。已封存 checkpoint 的恢复可读回同一操作，不重复 dispatch；UNKNOWN 不意味着未提交。当前仅接纳根成功/权威读回的主路径，未封存恢复、观察专用 API 及 ACK 已接入；未确定操作保留围栏。不得持久化 bearer token 或可重复使用的批准权限。
+`executeDurableOperation(root, operationSlot, input, adapter)` 仅在实际持久根 continuation 中借用，Adapter 必须是该定义清单注册的真实对象。调用前持久化原始操作 ID、输入摘要、资源命名空间/冲突键、类型化非秘密 readback descriptor 及围栏；不持有远程事务，业务权威仍在 Provider。dispatch 结果不能证明外部成功；原始 readback 前扣持久观察次数并使用同一根资源额度，分类必须绑定真实原始 ID 和权威回执。已封存 checkpoint 的恢复可读回同一操作，不重复 dispatch；UNKNOWN 不意味着未提交。当前仅接纳根成功/权威读回的主路径，观察专用 API 及 ACK 已接入；未确定操作保留围栏。不得持久化 bearer token 或可重复使用的批准权限。
 
 API: validateArtifactReference ArtifactReference
 
 `validateArtifactReference(root, ref, verify)` 仅在实际持久根中借用。引用绑定当前 app owner、run/occurrence、资源类型、版本和可选摘要；verify 由可信领域进行实际外部当前性检查，成功后保存规范化引用。恢复后每次实际使用重新验证，不将旧引用作为权限；不保存文件内容和凭据。当前仅根作用域，不代表完整 T05 Artifact 失效治理或 T06 恢复资格。
 
-`ClientWorkflowStoreElement#observeOperation` 只读回已有原始操作，使用已登记原始描述符与当前授权，独立扣减观察次数；不接纳 Run 或 dispatch。`DurableWorkflowElement#acknowledgeResult` 匹配精确成功结果版本及当前 settle/read 权限，原子确认交付与已验证操作围栏；重复确认不推进业务。当前未封存业务 continuation 恢复及 staged restore 不开放。
+`ClientWorkflowStoreElement#observeOperation` 只读回已有原始操作，使用已登记原始描述符与当前授权，独立扣减观察次数；不接纳 Run 或 dispatch。`DurableWorkflowElement#acknowledgeResult` 匹配精确成功结果版本及当前 settle/read 权限，原子确认交付与已验证操作围栏；重复确认不推进业务。当前 staged restore 不开放。
+
+`DurableWorkflowDefinition` 的 `operationRecovery` 字段 可显式声明单次根外部操作的原始 continuation、Slot 和独立恢复 continuation；定义摘要包含声明。外部 intent 与当前 checkpoint 摘要、原始操作 ID/descriptor 摘要在同一事务封存。先独立 observe 确认外部事实，再由真实所有权、剩余预算、当前授权和原始封存证明接纳专用恢复 handler；仅允许通过同一 Slot、同一输入、已注册 Adapter 原始读回，禁止新 dispatch 或子作用域调度，实际成功读回才允许 checkpoint 或业务完成。未声明的中断仍拒绝，当前仅单操作、无子闭包的根边界，二次未封存恢复及 staged restore 未开放。
