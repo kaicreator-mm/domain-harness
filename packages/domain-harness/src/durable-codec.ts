@@ -387,6 +387,30 @@ export function lookupRegisteredMemoryDomain(manifest:DurableRebindManifest,id:s
   return domain.pin===pin?accepted(domain):rejected('PIN_MISMATCH');
 }
 
+/** 内部恢复只能解析已签发清单中的实际声明，不能用字符串创建声明权限。 */
+export type OccurrenceDeclarationKind='child'|'actor'|'region';
+export interface OccurrenceDeclaration {
+  readonly original:object;
+  readonly pin:DefinitionPin;
+  readonly input:DurableValueCodec<unknown>;
+  readonly output:DurableValueCodec<unknown>;
+  readonly childManifest?:DurableRebindManifest;
+  readonly stages?:readonly string[];
+  readonly validateStage?:(stage:string,input:unknown)=>DurableReply<void>;
+}
+export function lookupOccurrenceDeclaration(manifest:DurableRebindManifest,kind:OccurrenceDeclarationKind,key:string,
+  limits:DurableStoreLimits):DurableReply<OccurrenceDeclaration> {
+  const checked=inspectRebindManifest(manifest,limits);
+  if (checked.kind!=='accepted') return checked;
+  const entry=issuedManifests.get(manifest)?.entries.find(e=>e.kind===kind&&e.key===key);
+  if (!entry) return rejected('PIN_MISMATCH');
+  const d=entry.original as {pin:DefinitionPin;input:DurableValueCodec<unknown>;output:DurableValueCodec<unknown>;
+    stages?:readonly string[];validateStage?:(stage:string,input:unknown)=>DurableReply<void>};
+  const child=entry.childDefinition as {manifest:DurableRebindManifest}|undefined;
+  return accepted(Object.freeze({original:entry.original,pin:d.pin,input:d.input,output:d.output,
+    ...(child?{childManifest:child.manifest}:{}),...(kind==='actor'&&d.stages&&d.validateStage?{stages:d.stages,validateStage:d.validateStage}:{})}));
+}
+
 interface DefinitionDescription {
   readonly pin: DefinitionPin;
   readonly digest: string;

@@ -12,8 +12,8 @@ import { inspectRebindManifest, bindDurableDefinition, canonicalDurableJson, reg
 import type { BoundDefinition } from './durable-codec.js';
 import { currentOwner, currentTrustedTime, prepareRunIdentity, prepareNativeRoot, initializeRun, runView } from './durable-run.js';
 import type { RunRow, RunIdentity } from './durable-run.js';
-import { decodeRootCheckpoint, encodeRootCheckpoint, initialRootOccurrence, validateRootOccurrence } from './durable-checkpoint.js';
-import type { RootCheckpointState } from './durable-checkpoint.js';
+import { decodeRootCheckpoint, encodeRootCheckpoint, initialRootOccurrence, validatePendingClosure, preparePendingOccurrence } from './durable-checkpoint.js';
+import type { RootCheckpointState, PendingOccurrenceRequest, PendingOccurrence } from './durable-checkpoint.js';
 import { requireDurableCapacity, DurableCapacityError, logicalBytes } from './durable-storage-budget.js';
 import { localMemoryRef, localMemoryLocator, decodeLocalMemoryPayload, inspectLocalMemoryEntry, currentLocalMemory, memoryExpiry, snapshotLocalMemoryQuery, snapshotSharedMemoryQuery, sharedMemoryRef, sharedMemoryLocator, prepareDirectMemoryEntry, inspectDirectMemoryEntry, derivedMemorySources, mergeMemoryProvenance, revalidateMemoryValue, memoryFactDigest, memoryRetiredDigests, retireMemoryFact } from './workflow-memory.js';
 import type { LocalMemoryIdentity, LocalMemoryPayload, LocalMemoryEntry } from './workflow-memory.js';
@@ -2022,7 +2022,7 @@ export class DurableClientStore {
         const validated=decodeRootCheckpoint(bound,runId,row.input_digest,checkpoint.continuation,checkpoint.checkpoint,effective,row.revision);
         if (validated.kind!=='accepted') return validated;
         // Codec/Host 回调之后仍核验当前所有权、授权与定义身份；初始边界只允许与根检查点一致的根 occurrence。
-        const occurrence=validateRootOccurrence(tx,runId,bound.key,row.input_digest,effective,validated.value.occurrenceRevision);
+        const occurrence=validatePendingClosure(tx,runId,bound.key,row.input_digest,bound.definition.manifest,validated.value.occurrenceRevision,validated.value.children,effective,bound.definition.limits.maxDepth);
         if (occurrence.kind!=='accepted') return occurrence;
         const finalOwner=currentOwner(this.#options.policy,effective.maxKeyBytes);
         if (finalOwner.kind!=='accepted'||JSON.stringify(finalOwner.value)!==JSON.stringify(owner.value)) return {kind:'unknown' as const,code:'OWNER_UNPROVEN' as const};
@@ -2060,12 +2060,12 @@ export class DurableClientStore {
 
   /**
    * 内部根数据边界。尚未接入执行票据或子节点，禁止用作公共 advance 或业务完成。
-   * 仅在无任何其他 occurrence、预约、等待、外部操作时允许纯数据发布。
+   * 仅在未执行的声明输入闭包、无预约、等待和外部操作时允许纯数据发布。
    */
   rootCheckpoint<I,M extends object,S,O,C extends string>(
     bound:BoundDefinition<I,M,S,O,C>,runId:string,expected:Pick<RunView,'revision'|'epoch'|'controlRevision'>,
-    update?:Readonly<{next:C;state:S}>,
-  ):DurableReply<Readonly<{run:RunView;checkpoint:RootCheckpointState<S,C>}>> {
+    update?:Readonly<{next:C;state:S;pending?:PendingOccurrenceRequest}>,
+  ):DurableReply<Readonly<{run:RunView;checkpoint:RootCheckpointState<S,C>;pending:readonly PendingOccurrence[]}>> {
     if (this.#closed||this.#creating) return rejected('STORE_UNADMITTED');
     const policy=this.#effective,p=policy.limits;
     if (this.#bindings.get(bound)!==policy||!bound.current()) return rejected('PIN_MISMATCH');
@@ -2109,7 +2109,7 @@ export class DurableClientStore {
         if (!local) return rejected('STORE_CORRUPT');
         const prior=decodeRootCheckpoint(bound,runId,row.input_digest,local.continuation,local.checkpoint,limits,row.revision);
         if (prior.kind!=='accepted') return prior;
-        const occurrence=validateRootOccurrence(tx,runId,bound.key,row.input_digest,limits,prior.value.occurrenceRevision);
+        const occurrence=validatePendingClosure(tx,runId,bound.key,row.input_digest,bound.definition.manifest,prior.value.occurrenceRevision,prior.value.children,limits,bound.definition.limits.maxDepth);
         if (occurrence.kind!=='accepted') return occurrence;
         if (tx.get<{n:number}>('SELECT 1 AS n FROM dh_reservation WHERE root_id=? LIMIT 1',[runId])||
             tx.get<{n:number}>('SELECT 1 AS n FROM dh_local_budget WHERE root_id=? LIMIT 1',[runId])||
@@ -2119,7 +2119,13 @@ export class DurableClientStore {
         const revision=row.revision+1,occurrenceRevision=prior.value.occurrenceRevision+1;
         if (!natural(revision)||!natural(occurrenceRevision)) return rejected('BOUND_EXCEEDED');
         const next=update===undefined?prior.value.next:update.next;
-        const blob=update===undefined?accepted(local.checkpoint):encodeRootCheckpoint(bound,runId,row.input_digest,next,update.state,limits,occurrenceRevision);
+        const pending=update?.pending===undefined?accepted(undefined):preparePendingOccurrence(runId,bound.definition.manifest,occurrence.value,update.pending,limits,bound.definition.limits.maxDepth);
+        if (pending.kind!=='accepted') return pending;
+        const inserted=pending.value?.row;
+        const pendingView=pending.value?.row?Object.freeze([...occurrence.value,pending.value.pending]):occurrence.value;
+        if (inserted&&meta.subject_count>=limits.maxStageSubjects) return rejected('BOUND_EXCEEDED');
+        const children=inserted?[...prior.value.children,{id:inserted[1],revision:0}]:prior.value.children;
+        const blob=update===undefined?accepted(local.checkpoint):encodeRootCheckpoint(bound,runId,row.input_digest,next,update.state,limits,occurrenceRevision,children);
         if (blob.kind!=='accepted') return blob;
         const decoded=update===undefined?prior:decodeRootCheckpoint(bound,runId,row.input_digest,next,blob.value,limits,revision);
         if (decoded.kind!=='accepted') return decoded;
@@ -2134,9 +2140,9 @@ export class DurableClientStore {
         timeGate(started,limits.localOperationMs);
         const view=runView(update===undefined?row:{...row,revision},bound.pin);
         if (view.kind!=='accepted') return view;
-        if (update===undefined) return accepted(Object.freeze({run:view.value,checkpoint:decoded.value}));
+        if (update===undefined) return accepted(Object.freeze({run:view.value,checkpoint:decoded.value,pending:occurrence.value}));
         const bytes=meta.logical_payload_bytes+logicalBytes([next,blob.value,revision,revision,occurrenceRevision,finalTime.value.wallMs])-
-          logicalBytes([local.continuation,local.checkpoint,row.revision,row.revision,prior.value.occurrenceRevision,row.last_trusted_ms]);
+          logicalBytes([local.continuation,local.checkpoint,row.revision,row.revision,prior.value.occurrenceRevision,row.last_trusted_ms])+ (inserted?logicalBytes(inserted):0);
         if (!natural(bytes)||bytes>limits.maxPayloadBytes) return rejected('BOUND_EXCEEDED');
         requireDurableCapacity(this.#db,this.#identity.path,limits,Math.max(0,bytes-meta.logical_payload_bytes));
         if (tx.run("UPDATE dh_runs SET revision=?,last_trusted_ms=? WHERE run_id=? AND scope_id=? AND def_key=? AND revision=? AND epoch=? AND control_revision=? AND owner_incarnation=? AND stop_intent='none'",
@@ -2145,11 +2151,12 @@ export class DurableClientStore {
             [revision,next,blob.value,runId,scope,bound.key,row.revision]).changes!==1||
           tx.run("UPDATE dh_occurrences SET revision=? WHERE root_id=? AND occurrence_id=? AND revision=? AND status='pending'",
             [occurrenceRevision,runId,runId,prior.value.occurrenceRevision]).changes!==1||
-          tx.run('UPDATE dh_meta SET logical_payload_bytes=? WHERE singleton=1 AND policy_revision=? AND policy_digest=? AND logical_payload_bytes=?',
-            [bytes,policy.revision,policy.digest,meta.logical_payload_bytes]).changes!==1) throw Error('DH_DURABLE_CHECKPOINT_CONFLICT');
+          (inserted&&tx.run('INSERT INTO dh_occurrences(root_id,occurrence_id,parent_occurrence,declaration_key,instance_key,pin_digest,input_digest,status,payload,revision) VALUES(?,?,?,?,?,?,?,?,?,?)',inserted).changes!==1)||
+          tx.run('UPDATE dh_meta SET logical_payload_bytes=?,subject_count=subject_count+? WHERE singleton=1 AND policy_revision=? AND policy_digest=? AND logical_payload_bytes=? AND subject_count=?',
+            [bytes,inserted?1:0,policy.revision,policy.digest,meta.logical_payload_bytes,meta.subject_count]).changes!==1) throw Error('DH_DURABLE_CHECKPOINT_CONFLICT');
         requireDurableCapacity(this.#db,this.#identity.path,limits,0);
         timeGate(started,limits.localOperationMs);
-        return accepted(Object.freeze({run:view.value,checkpoint:decoded.value}));
+        return accepted(Object.freeze({run:view.value,checkpoint:decoded.value,pending:pendingView}));
       });
     } catch(error) {return failure(error);}
     finally {this.#creating=false;}

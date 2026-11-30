@@ -679,3 +679,118 @@ test('T03a root data-only publication: actual two typed domains, exact CAS, curr
     } finally {raw.close();}
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+import type { PersistentActor, PersistentRegion } from '../../src/durable-contract.js';
+import type { WorkflowRegionDefinition } from '../../src/workflow-region-contract.js';
+test('T03a: actual registered pending child/actor/region closure, typed inputs and atomic publication across two roots',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-pending-closure-'));
+  const path=join(dir,'client.sqlite'),empty=DurableRebindManifest.declare(()=>{});
+  const leaf=definition('catalog-leaf',quantity,empty,v=>v);
+  const leafSlot={key:'leaf',pin:leaf.pin,input:leaf.input,output:leaf.output};
+  const child=definition('catalog-child',quantity,DurableRebindManifest.declare(r=>r.child(leafSlot,leaf)),v=>v);
+  const childSlot={key:'child',pin:child.pin,input:child.input,output:child.output};
+  const repairChild=definition('repair-child',deadline,empty,v=>v);
+  const repairSlot={key:'child',pin:repairChild.pin,input:repairChild.input,output:repairChild.output};
+  let stageCurrent=true,executed=0;
+  const actor:PersistentActor<bigint,bigint>={key:'actor',pin:leaf.pin,input:quantity,output:quantity,stages:['prepare','finish'],
+    validateStage:(stage,input)=>stage==='prepare'&&input===7n&&stageCurrent?{kind:'accepted',value:undefined}:{kind:'rejected',code:'INVALID_DEFINITION'},
+    runStage:async(_s,v)=>{executed++;return {status:'COMPLETE',value:v};}};
+  const regionDefinition:WorkflowRegionDefinition<Date,Date>={id:'repair-region',goal:'schedule',constraints:[],
+    limits:{maxWork:100,maxDescendantDepth:1,maxCandidateBytes:1024,maxJsonDepth:8,maxJsonItems:100,maxNodes:2,maxBindings:2,maxEdits:1,maxProjectionBytes:1024},
+    capabilities:[],knowledge:{maxItems:1,equal:Object.is,current:()=>({epoch:0,context:{scope:'region',revisions:new Map()}})},
+    current:()=>true,requiredKnowledge:[],optionalKnowledge:[],contextSlots:{},layout:[],replay:'pure-read-only',
+    refresh:()=>({status:'COMPLETE',value:{changed:[],dependencies:[],observations:[],slotEvidence:{}}}),
+    plan:v=>({status:'COMPLETE',value:{source:'native',proposal:{runId:v.runId,regionId:v.regionId,planRevision:v.planRevision??0,factRevision:v.factRevision,action:'finish',edits:[]}}}),
+    admit:()=>({status:'COMPLETE',value:undefined}),canSkip:()=>({status:'COMPLETE',value:undefined}),canRebind:()=>({status:'COMPLETE',value:undefined}),
+    complete:()=>{executed++;return {status:'COMPLETE',value:new Date('2027-01-08T00:00:00Z')};}};
+  const region:PersistentRegion<Date,Date>={key:'region',pin:repairChild.pin,input:deadline,output:deadline,definition:regionDefinition};
+  const catalog=definition('pending-catalog',quantity,DurableRebindManifest.declare(r=>{r.child(childSlot,child);r.actor(actor);}),v=>v);
+  const repair=definition('pending-repair',deadline,DurableRebindManifest.declare(r=>{r.child(repairSlot,repairChild);r.region(region);}),v=>v);
+  // Registry keys are globally unique within kind; child and repair use separate actual stores below.
+  const catalogRegistry=DurableRebindManifest.declare(r=>{r.child(childSlot,child);r.child(leafSlot,leaf);r.actor(actor);});
+  const repairRegistry=DurableRebindManifest.declare(r=>{r.child(repairSlot,repairChild);r.region(region);});
+  let store:DurableClientStore|undefined;
+  try {
+    let known:KnownStoreIdentity|undefined;
+    const options:StoreOptions={path,namespace:'app',storeId:'pending',declarations:catalogRegistry,policy:policy(()=>known,()=>1000)};
+    store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+    let a=take(store.bind(catalog));
+    const first=take(store.createRun(a,'order',12n,{maxOccurrencesPerRun:4,maxDepth:4}));
+    const second=take(store.createRun(a,'unrelated',13n));
+    const root=take(store.claimRun(a,first.id,0));
+    const raw=new DatabaseSync(path);
+    try {
+      const table='dh_wf_'+a.key;
+      const snapshot=()=>({runs:raw.prepare('SELECT * FROM dh_runs ORDER BY run_id').all(),local:raw.prepare('SELECT * FROM '+table+' ORDER BY run_id').all(),
+        occurrences:raw.prepare('SELECT * FROM dh_occurrences ORDER BY root_id,occurrence_id').all(),meta:raw.prepare('SELECT * FROM dh_meta').get()});
+      const before=snapshot();
+      const request={parentId:first.id,kind:'child' as const,declaration:childSlot,instanceKey:'line-1',input:12n};
+      assert.equal(store.rootCheckpoint(a,first.id,root,{next:'finish',state:24n,pending:{...request,declaration:{...childSlot}}}).kind,'rejected');
+      assert.equal(store.rootCheckpoint(a,first.id,root,{next:'finish',state:24n,pending:{...request,parentId:second.id}}).kind,'rejected');
+      assert.equal(store.rootCheckpoint(a,first.id,root,{next:'finish',state:24n,pending:{...request,input:-1n}}).kind,'rejected');
+      assert.equal(store.rootCheckpoint(a,first.id,root,{next:'finish',state:24n,pending:{...request,declaration:leafSlot}}).kind,'rejected');
+      assert.deepEqual(snapshot(),before);
+      raw.exec("CREATE TRIGGER pending_insert_fault BEFORE INSERT ON dh_occurrences BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
+      assert.equal(store.rootCheckpoint(a,first.id,root,{next:'finish',state:24n,pending:request}).kind,'rejected');
+      assert.deepEqual(snapshot(),before);
+      raw.exec('DROP TRIGGER pending_insert_fault');
+      const saved=take(store.rootCheckpoint(a,first.id,root,{next:'finish',state:24n,pending:request}));
+      const childId=saved.pending[0]!.id;
+      assert.equal(saved.pending[0]?.input,12n);assert.equal(saved.pending[0]?.parentId,first.id);
+      assert.equal(store.rootCheckpoint(a,first.id,saved.run,{next:'finish',state:24n,pending:{...request,input:13n}}).kind,'rejected');
+      const nested=take(store.rootCheckpoint(a,first.id,saved.run,{next:'finish',state:24n,pending:{parentId:childId,kind:'child',declaration:leafSlot,instanceKey:'leaf-1',input:6n}}));
+      assert.equal(nested.pending[1]?.depth,2);assert.equal(nested.pending[1]?.input,6n);
+      const actorRequest={parentId:first.id,kind:'actor' as const,declaration:actor,instanceKey:'actor-1',input:7n,stage:'prepare'};
+      assert.equal(store.rootCheckpoint(a,first.id,nested.run,{next:'finish',state:24n,pending:{...actorRequest,stage:'missing'}}).kind,'rejected');
+      assert.equal(store.rootCheckpoint(a,first.id,nested.run,{next:'finish',state:24n,pending:{...actorRequest,input:8n}}).kind,'rejected');
+      const firstAll=take(store.rootCheckpoint(a,first.id,nested.run,{next:'finish',state:24n,pending:actorRequest}));
+      const all=take(store.rootCheckpoint(a,first.id,firstAll.run,{next:'finish',state:24n,pending:request}));
+      assert.equal(all.pending.length,3);assert.equal(all.pending[0]?.id,childId);
+      assert.equal(all.pending[2]?.stage,'prepare');assert.equal(all.pending[2]?.input,7n);
+      assert.equal(all.checkpoint.children.length,3);assert.equal(executed,0);
+      assert.equal(store.rootCheckpoint(a,first.id,all.run,{next:'finish',state:25n,pending:{...request,instanceKey:'line-2'}}).kind,'rejected');
+      const stable=snapshot();
+      assert.equal(stable.meta?.subject_count,5);
+      assert.equal(stable.runs.every(r=>r.outcome_json===null&&r.result_revision===null),true);
+      assert.equal(stable.occurrences.every(r=>r.status==='pending'),true);
+      assert.equal(take(store.inspect(second.id)).phase,'CREATED');
+      stageCurrent=false;assert.equal(store.rootCheckpoint(a,first.id,all.run).kind,'rejected');stageCurrent=true;
+      for(const [col,bad] of [['pin_digest','0'.repeat(64)],['input_digest','0'.repeat(64)],['status','accepted'],['revision',1]] as const){
+        const old=raw.prepare('SELECT '+col+' AS value FROM dh_occurrences WHERE root_id=? AND occurrence_id=?').get(first.id,childId)!.value;
+        raw.prepare('UPDATE dh_occurrences SET '+col+'=? WHERE root_id=? AND occurrence_id=?').run(bad,first.id,childId);
+        assert.equal(store.rootCheckpoint(a,first.id,all.run).kind,'rejected');
+        raw.prepare('UPDATE dh_occurrences SET '+col+'=? WHERE root_id=? AND occurrence_id=?').run(old,first.id,childId);
+      }
+      const nestedId=nested.pending[1]!.id;
+      raw.prepare('UPDATE dh_occurrences SET parent_occurrence=? WHERE root_id=? AND occurrence_id=?').run(first.id,first.id,nestedId);
+      assert.equal(store.rootCheckpoint(a,first.id,all.run).kind,'rejected');
+      raw.prepare('UPDATE dh_occurrences SET parent_occurrence=? WHERE root_id=? AND occurrence_id=?').run(childId,first.id,nestedId);
+      const blob=raw.prepare('SELECT checkpoint FROM '+table+' WHERE run_id=?').get(first.id)!.checkpoint as Uint8Array;
+      const parsed=JSON.parse(Buffer.from(blob).toString()) as {obligations:string[]};
+      parsed.obligations=[];
+      raw.prepare('UPDATE '+table+' SET checkpoint=? WHERE run_id=?').run(Buffer.from(JSON.stringify(parsed)),first.id);
+      assert.equal(store.rootCheckpoint(a,first.id,all.run).kind,'rejected');
+      raw.prepare('UPDATE '+table+' SET checkpoint=? WHERE run_id=?').run(blob,first.id);
+      assert.deepEqual(snapshot(),stable);
+      take(store.close());store=take(DurableClientStore.open(options,'open-known'));a=take(store.bind(catalog));
+      const rebound=take(store.rootCheckpoint(a,first.id,all.run));
+      assert.deepEqual(rebound.pending.map(v=>[v.id,v.parentId,v.input]),all.pending.map(v=>[v.id,v.parentId,v.input]));
+      assert.equal(executed,0);
+    } finally {raw.close();}
+    take(store.close());
+    known=undefined;
+    const repairOptions:StoreOptions={...options,path:join(dir,'repair.sqlite'),storeId:'repair',declarations:repairRegistry};
+    store=take(DurableClientStore.open(repairOptions,'create-new'));known=store.identity;
+    let b=take(store.bind(repair));
+    const date=new Date('2027-01-01T00:00:00Z');
+    const created=take(store.createRun(b,'repair',date)),claimed=take(store.claimRun(b,created.id,0));
+    const saved=take(store.rootCheckpoint(b,created.id,claimed,{next:'finish',state:date,pending:{parentId:created.id,kind:'child',declaration:repairSlot,instanceKey:'repair-1',input:date}}));
+    const next=take(store.rootCheckpoint(b,created.id,saved.run,{next:'finish',state:date,pending:{parentId:created.id,kind:'region',declaration:region,instanceKey:'region-1',input:date}}));
+    date.setUTCDate(2);
+    take(store.close());store=take(DurableClientStore.open(repairOptions,'open-known'));b=take(store.bind(repair));
+    const rebound=take(store.rootCheckpoint(b,created.id,next.run));
+    assert.equal((rebound.pending[0]?.input as Date).toISOString(),'2027-01-01T00:00:00.000Z');
+    assert.equal((rebound.pending[1]?.input as Date).toISOString(),'2027-01-01T00:00:00.000Z');
+    assert.equal(rebound.pending[1]?.kind,'region');assert.equal(executed,0);
+  } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
+});
