@@ -14,7 +14,7 @@ import { types } from 'node:util';
 import { SQLiteDatabaseError, SQLiteDatabaseElement } from './standard-sqlite.js';
 import type { SQLiteTransaction, SQLiteNonThenable } from './standard-sqlite.js';
 import { accepted, rejected, canonicalPolicy, policyDigest, decodePolicy, resolveDurableLimits, intersectDurableLimits, durableConnectionOptions, durableSQLiteLength, durableSQLiteGeometry, setDurableBusyTimeout, snapshotDefinitionPin, definitionPinDigest } from './durable-contract.js';
-import type { AccessRequest, DurableReply, DurableStoreLimits, EffectiveStorePolicy, KnownStoreIdentity, StoreOptions, DurableWorkflowDefinition, RunView, DefinitionPin, RunPage, MemoryCandidate, MemoryRef, MemoryField, MemoryMetadata, MemoryQuery, MemoryPage, MemoryRecord, MemoryDomain, MemoryScope, TrustedTime, DurableRebindManifest, PersistentActor, DurableExecutionContext, WorkflowMemoryAccess } from './durable-contract.js';
+import type { AccessRequest, DurableReply, DurableStoreLimits, EffectiveStorePolicy, KnownStoreIdentity, StoreOptions, DurableWorkflowDefinition, RunView, DefinitionPin, RunPage, MemoryCandidate, MemoryRef, MemoryField, MemoryMetadata, MemoryQuery, MemoryPage, MemoryRecord, MemoryDomain, MemoryScope, TrustedTime, DurableRebindManifest, PersistentActor, DurableExecutionContext, WorkflowMemoryAccess, DurableResultView } from './durable-contract.js';
 import { inspectRebindManifest, bindDurableDefinition, canonicalDurableJson, registeredMemoryDomain, lookupRegisteredMemoryDomain, decodeDurableValue, encodeDurableValue, lookupOccurrenceDeclaration, durableDigest } from './durable-codec.js';
 import type { BoundDefinition } from './durable-codec.js';
 import { currentOwner, currentTrustedTime, prepareRunIdentity, prepareNativeRoot, initializeRun, runView } from './durable-run.js';
@@ -2346,6 +2346,26 @@ export class DurableClientStore {
     return publication&&(result.status==='COMPLETE'||suspend!==undefined)?publication:rejected('CONTROL_STOPPED');
   }
 
+  /** 公共 resume 复用同一所有权/执行机制；未封存的恢复边界不自动重放。 */
+  async resumeBound<I,M extends object,S,O,C extends string>(bound:BoundDefinition<I,M,S,O,C>,runId:string,expectedRevision:number):Promise<DurableReply<RunView>> {
+    if(this.#closed||this.#creating||this.#bindings.get(bound)!==this.#effective||!bound.current()) return rejected('STORE_UNADMITTED');
+    if(!identifier(runId,bound.limits.maxKeyBytes)||!natural(expectedRevision)) return rejected('INVALID_DEFINITION');
+    if(!allowed(this.#options,'dispatch',runId)) return rejected('SCOPE_DENIED');
+    const claimed=this.claimRun(bound,runId,expectedRevision);
+    if(claimed.kind!=='accepted') return claimed;
+    return this.executeInitialContinuation(bound,runId,claimed.value);
+  }
+
+  /** 未完成只返回授权状态；终态结果走精确的原子发布证明，不启动执行。 */
+  readBoundResult<I,M extends object,S,O,C extends string>(bound:BoundDefinition<I,M,S,O,C>,runId:string):DurableReply<DurableResultView<O>> {
+    if(this.#closed||this.#creating||this.#bindings.get(bound)!==this.#effective||!bound.current()) return rejected('STORE_UNADMITTED');
+    const run=this.inspect(runId);
+    if(run.kind!=='accepted') return run;
+    const pin=definitionPinDigest(run.value.pin,bound.limits.maxKeyBytes);
+    if(pin.kind!=='accepted'||pin.value!==bound.key||!bound.current()||!allowed(this.#options,'read',runId)) return rejected('PIN_MISMATCH');
+    return run.value.phase==='SUCCEEDED'?this.readInitialResult(bound,runId):accepted(Object.freeze({run:run.value}));
+  }
+
   /** 受信定义的初始根结果读取；不把状态投影或任意 SQL 值当作结果。 */
   readInitialResult<I,M extends object,S,O,C extends string>(bound:BoundDefinition<I,M,S,O,C>,runId:string):DurableReply<Readonly<{
     run:RunView;outcome:Readonly<{status:'COMPLETE';value:O}>;resultRevision:number
@@ -2382,6 +2402,8 @@ export class DurableClientStore {
         const ledger=readRootAdmissionLedger(tx,row,native.value,limits,bound.definition.manifest,[]);
         if(ledger.kind!=='accepted') return ledger;
         if(!matchesSafeHistory(ledger.value,row.epoch-1)||!ledger.value.history.some(x=>x.admission_id==='root:'+row.epoch&&x.state==='settled'&&!x.checkpoint)||ledger.value.history.some(x=>x.state==='open')) return rejected('STORE_CORRUPT');
+        const seal=ledger.value.history.find(x=>x.admission_id==='root:'+row.epoch)?.result;
+        if(!seal||seal.revision!==stored.result_revision||seal.occurrenceRevision!==checkpoint.value.occurrenceRevision||seal.digest!==durableDigest(JSON.stringify([stored.outcome_json,Buffer.from(local.checkpoint).toString('utf8')]))) return rejected('PIN_MISMATCH');
         const outcome=JSON.parse(stored.outcome_json) as {outputJson?:unknown};
         if(typeof outcome.outputJson!=='string') return rejected('CODEC_INVALID');
         const exact=canonicalDurableJson({version:1,rootId:runId,definitionKey:bound.key,requestDigest:row.input_digest,status:'COMPLETE',outputJson:outcome.outputJson},limits,limits.maxRecordBytes);
@@ -2667,6 +2689,12 @@ export class DurableClientStore {
           if(afterClock.kind!=='accepted') return afterClock;
           finalTime=timeAfter;
           if(!bound.current()||!allowed(this.#options,'advance',runId)||!allowed(this.#options,'dispatch',runId)||!allowed(this.#options,'settle',runId)) return rejected('SCOPE_DENIED');
+        }
+        if(terminalJson!==undefined){
+          if(!settlement||terminalOccurrenceRevision===undefined) return rejected('STORE_CORRUPT');
+          settled=prepareRootSettlement(row,native.value,ledger.value,Math.max(1,Math.ceil(performance.now()-settlement.started)),limits,undefined,
+            {digest:durableDigest(JSON.stringify([terminalJson,Buffer.from(terminalBlob!).toString('utf8')])),revision,occurrenceRevision:terminalOccurrenceRevision});
+          if(settled.kind!=='accepted') return settled;
         }
         let safeBlob:Uint8Array|undefined,safeOccurrenceRevision:number|undefined;
         if(checkpointPublication){

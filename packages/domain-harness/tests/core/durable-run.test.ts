@@ -1634,3 +1634,70 @@ test('T03c: declared initial Region executes native stages with exact root and l
     await exercise('fault-region-live',quantity,12n,84n,2000000,true);
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+for(const mode of ['native-safe','native-unsealed'] as const) test('T03b: actual process death at registered continuation '+mode,async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-native-continuation-kill-'));
+  const path=join(dir,'client.sqlite'),manifest=DurableRebindManifest.declare(()=>{});
+  const base=definition('owner-catalog',quantity,manifest,v=>v);
+  let entered=0,validated=0;
+  const catalog={...base,completion:{...base.completion,validate:(v:bigint)=>{
+    validated++;assert.equal(v,168n);return {status:'COMPLETE' as const,value:undefined};}},
+    continuations:{finish:async(_ctx:unknown,v:bigint)=>{
+      entered++;assert.equal(v,84n);return {kind:'complete' as const,outcome:{status:'COMPLETE' as const,value:v*2n}};
+    }}};
+  let known:KnownStoreIdentity|undefined,former:OwnerIncarnation|undefined,stopped=false;
+  const host:TrustedHostPolicy={...policy(()=>known,()=>Date.now()),confirmFormerStopped:o=>stopped&&!!former&&JSON.stringify(o)===JSON.stringify(former)?
+    {kind:'accepted',value:undefined}:{kind:'rejected',code:'OWNER_UNPROVEN'}};
+  const options:StoreOptions={path,namespace:'app',storeId:'owner',declarations:manifest,policy:host,limits:{busyTimeoutMs:1000}};
+  let store:DurableClientStore|undefined,child:ReturnType<typeof fork>|undefined;
+  try{
+    store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+    let bound=take(store.bind(catalog));const created=take(store.createRun(bound,'order',12n)),id=created.id;
+    child=fork(fileURLToPath(new URL('../fixtures/durable-run-owner-worker.mjs',import.meta.url)),
+      [path,id,JSON.stringify(known),randomUUID(),mode],{execArgv:[],stdio:['ignore','ignore','inherit','ipc']});
+    const actual=child;
+    const exited=once(actual,'exit').then(([code,signal])=>{stopped=signal==='SIGKILL';assert.equal(code,null);assert.equal(signal,'SIGKILL');});
+    const ready=await Promise.race([once(actual,'message').then(([message])=>message as {owner:OwnerIncarnation;claimed:RunView}),
+      exited.then(()=>{throw Error('worker exited before continuation barrier');})]);
+    former=ready.owner;
+    const raw=new DatabaseSync(path);
+    try{
+      const snapshot=()=>({run:raw.prepare('SELECT * FROM dh_runs WHERE run_id=?').get(id),
+        local:raw.prepare('SELECT * FROM dh_wf_'+bound.key+' WHERE run_id=?').get(id),
+        occ:raw.prepare('SELECT * FROM dh_occurrences WHERE root_id=?').get(id),
+        res:raw.prepare('SELECT * FROM dh_reservation WHERE root_id=? ORDER BY admission_id').all(id),meta:raw.prepare('SELECT * FROM dh_meta').get()});
+      const before=snapshot();
+      const root=before.res.find(r=>r.admission_id==='root:1')!;
+      assert.equal(root.state,mode==='native-safe'?'settled':'open');
+      assert.equal(before.run?.outcome_json,null);
+      assert.equal(before.occ?.revision,mode==='native-safe'?1:0);
+      assert.equal((JSON.parse(Buffer.from(before.local?.checkpoint as Uint8Array).toString('utf8')) as {stateJson:string}).stateJson,mode==='native-safe'?'"84"':'"12"');
+      assert.deepEqual(await store.resumeBound(bound,id,ready.claimed.revision),{kind:'unknown',code:'OWNER_UNPROVEN'});
+      assert.deepEqual(snapshot(),before);assert.equal(entered,0);
+      assert.equal(actual.kill('SIGKILL'),true);await exited;
+      take(store.close());store=take(DurableClientStore.open(options,'open-known'));bound=take(store.bind(catalog));
+      const result=await store.resumeBound(bound,id,ready.claimed.revision);
+      const final=snapshot();
+      if(mode==='native-unsealed'){
+        assert.notEqual(result.kind,'accepted');assert.equal(entered,0);assert.equal(validated,0);
+        assert.equal(final.run?.phase,'RECOVERING');assert.equal(final.run?.outcome_json,null);
+        assert.equal(final.res.find(r=>r.admission_id==='root:1')?.state,'spent');
+        assert.deepEqual(final.local?.checkpoint,before.local?.checkpoint);
+        assert.equal(final.res.length,before.res.length);
+        assert.equal((JSON.parse(String(final.run?.budget_json)) as {remaining:{activeMs:number}}).remaining.activeMs,0);
+      }else{
+        assert.equal(take(result).phase,'SUCCEEDED');assert.equal(entered,1);assert.equal(validated,1);
+        assert.equal(final.run?.epoch,2);assert.equal(final.run?.deadline_ms,before.run?.deadline_ms);
+        assert.equal(final.res.find(r=>r.admission_id==='root:2')?.state,'settled');
+        assert.deepEqual(final.res.filter(r=>r.epoch===1),before.res);
+        const old=(JSON.parse(String(before.run?.budget_json)) as {remaining:{calls:number;activeMs:number}}).remaining;
+        const newBalance=(JSON.parse(String(final.run?.budget_json)) as {remaining:{calls:number;activeMs:number}}).remaining;
+        assert.equal(newBalance.calls,old.calls-2);assert.ok(newBalance.activeMs<old.activeMs);
+        assert.deepEqual(take(store.readInitialResult(bound,id)).outcome,{status:'COMPLETE',value:168n});
+      }
+    }finally{raw.close();}
+  }finally{
+    if(child&&child.exitCode===null&&child.signalCode===null){const ended=once(child,'exit');child.kill('SIGKILL');await ended;}
+    store?.close();rmSync(dir,{recursive:true,force:true});
+  }
+});

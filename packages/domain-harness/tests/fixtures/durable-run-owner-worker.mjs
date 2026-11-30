@@ -30,6 +30,19 @@ const definition={
   initialize:v=>({next:'finish',state:v}),
   continuations:{finish:async(_ctx,v)=>({kind:'complete',outcome:{status:'COMPLETE',value:v}})},
 };
+if(checkpoint==='native-safe'||checkpoint==='native-unsealed'){
+  definition.continuations.finish=async(_ctx,v)=>{
+    if(v===12n){
+      if(checkpoint==='native-unsealed'){
+        process.send({owner,claimed:take(store.inspect(runId))});
+        await new Promise(()=>{setInterval(()=>{},1000);});
+        throw Error('unreachable');
+      }
+      return {kind:'checkpoint',next:'finish',state:84n};
+    }
+    return {kind:'complete',outcome:{status:'COMPLETE',value:v*2n}};
+  };
+}
 let actor;
 if(checkpoint==='native-actor'){
   const leaf={...definition,pin:{...definition.pin,definitionId:'owner-actor-stage'},completion:{...definition.completion,goal:'owner-actor-stage'}};
@@ -48,6 +61,14 @@ definition.pin.codecManifestDigest=take(definitionManifestDigest(definition,defa
 const store=take(DurableClientStore.open({path,namespace:'app',storeId:'owner',declarations:manifest,policy},'open-known'));
 const bound=take(store.bind(definition));
 const claimed=take(store.claimRun(bound,runId,0));
+if(checkpoint==='native-safe'||checkpoint==='native-unsealed'){
+  const result=take(await store.executeInitialContinuation(bound,runId,claimed));
+  if(checkpoint!=='native-safe') throw Error('native-unsealed unexpectedly returned');
+  process.send({owner,claimed:result});
+  const hold=setInterval(()=>{},1000);
+  process.on('disconnect',()=>{clearInterval(hold);store.close();});
+  await new Promise(()=>{});
+}
 const boundary=checkpoint==='checkpoint'?take(store.rootCheckpoint(bound,runId,claimed,{next:'finish',state:84n})):checkpoint==='reservation'?take(store.reserveRootEntry(bound,runId,claimed)):undefined;
 if(checkpoint==='native-actor'){
   const pending=take(store.rootCheckpoint(bound,runId,claimed,{next:'finish',state:12n,

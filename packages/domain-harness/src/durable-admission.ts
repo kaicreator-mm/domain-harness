@@ -66,7 +66,7 @@ interface StoredReservation {
   readonly charge_json:string;readonly active_reserved_ms:number;readonly state:'open'|'spent'|'settled';
 }
 export interface SafeCheckpointSeal {readonly digest:string;readonly revision:number;readonly occurrenceRevision:number}
-interface RootReservation extends StoredReservation {readonly charge:ResourceCharge;readonly checkpoint?:SafeCheckpointSeal}
+interface RootReservation extends StoredReservation {readonly charge:ResourceCharge;readonly checkpoint?:SafeCheckpointSeal;readonly result?:SafeCheckpointSeal}
 function validSeal(seal:unknown):seal is SafeCheckpointSeal {
   if(!seal||typeof seal!=='object') return false;
   const v=seal as Partial<SafeCheckpointSeal>;
@@ -242,15 +242,19 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
       const reserved=ledger.reserve(owner,actualCharge,local);
       if(!reserved.ok) return rejected('STORE_CORRUPT');
       if(region&&localBefore!==undefined) locals.set(region.id,localBefore-(actualCharge.work??0));
-      let checkpoint:SafeCheckpointSeal|undefined;
+      let checkpoint:SafeCheckpointSeal|undefined,result:SafeCheckpointSeal|undefined;
       if(item.state==='settled'){
-        const settlement=JSON.parse(item.charge_json) as {charge?:unknown;consumedMs?:unknown;checkpoint?:unknown};
+        const settlement=JSON.parse(item.charge_json) as {charge?:unknown;consumedMs?:unknown;checkpoint?:unknown;result?:unknown};
         if(!isInteger(settlement.consumedMs)||settlement.consumedMs<1||settlement.consumedMs>activeMs) return rejected('STORE_CORRUPT');
         if(settlement.checkpoint!==undefined){
           if(region||!validSeal(settlement.checkpoint)||settlement.checkpoint.revision>row.revision) return rejected('STORE_CORRUPT');
           checkpoint=settlement.checkpoint;
         }
-        const exact=canonicalDurableJson({charge:actualCharge,consumedMs:settlement.consumedMs,...(checkpoint?{checkpoint}:{})},p,p.maxRecordBytes);
+        if(settlement.result!==undefined){
+          if(region||checkpoint||!validSeal(settlement.result)||item.epoch!==row.epoch||settlement.result.revision!==row.revision||row.phase!=='SUCCEEDED') return rejected('STORE_CORRUPT');
+          result=settlement.result;
+        }
+        const exact=canonicalDurableJson({charge:actualCharge,consumedMs:settlement.consumedMs,...(checkpoint?{checkpoint}:{}),...(result?{result}:{})},p,p.maxRecordBytes);
         if(exact.kind!=='accepted'||exact.value!==item.charge_json) return rejected('STORE_CORRUPT');
         activeMs-=settlement.consumedMs;
       } else {
@@ -259,7 +263,7 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
       }
       if(item.state!=='open') reserved.ticket.close(owner);
       else priorOpen=true;
-      history.push({...item,charge:actualCharge,...(checkpoint?{checkpoint}:{})});
+      history.push({...item,charge:actualCharge,...(checkpoint?{checkpoint}:{}),...(result?{result}:{})});
     }
     const localCount=tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_local_budget WHERE root_id=? LIMIT ?)',[row.run_id,locals.size+1])?.n;
     if(localCount!==locals.size) return rejected('STORE_CORRUPT');
@@ -320,7 +324,7 @@ export function prepareRootRecovery(row:RunRow,native:Readonly<Record<string,unk
 
 
 /** 同一存活连接的实际单调时间结算；调用者不能提供退款值或时间戳。 */
-export function prepareRootSettlement(row:RunRow,native:Readonly<Record<string,unknown>>,ledger:RootLedger,elapsed:number,p:DurableStoreLimits,checkpoint?:SafeCheckpointSeal):DurableReply<Readonly<{
+export function prepareRootSettlement(row:RunRow,native:Readonly<Record<string,unknown>>,ledger:RootLedger,elapsed:number,p:DurableStoreLimits,checkpoint?:SafeCheckpointSeal,result?:SafeCheckpointSeal):DurableReply<Readonly<{
   budget:string;open:RootReservation;chargeJson:string;bytes:number
 }>> {
   const opens=ledger.history.filter(x=>x.state==='open'),open=opens[0];
@@ -332,7 +336,8 @@ export function prepareRootSettlement(row:RunRow,native:Readonly<Record<string,u
   const budget=budgetJson(row,native,ledger.clockSource,{...ledger.remaining,activeScopes:scopes,activeMs:available-consumedMs},p);
   if(budget.kind!=='accepted') return budget;
   if(checkpoint&&(!validSeal(checkpoint)||open.admission_id!=='root:'+row.epoch||checkpoint.revision!==row.revision+1)) return rejected('REVISION_CONFLICT');
-  const chargeJson=canonicalDurableJson({charge:open.charge,consumedMs,...(checkpoint?{checkpoint}:{})},p,p.maxRecordBytes);
+  if(result&&(checkpoint||!validSeal(result)||open.admission_id!=='root:'+row.epoch||result.revision!==row.revision+1)) return rejected('REVISION_CONFLICT');
+  const chargeJson=canonicalDurableJson({charge:open.charge,consumedMs,...(checkpoint?{checkpoint}:{}),...(result?{result}:{})},p,p.maxRecordBytes);
   if(chargeJson.kind!=='accepted') return chargeJson;
   return accepted({budget:budget.value,open,chargeJson:chargeJson.value,bytes:Buffer.byteLength(budget.value)-Buffer.byteLength(row.budget_json)+
     Buffer.byteLength(chargeJson.value)-Buffer.byteLength(open.charge_json)+Buffer.byteLength('settled')-Buffer.byteLength('open')});

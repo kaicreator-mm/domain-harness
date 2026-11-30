@@ -185,6 +185,15 @@
 - 类型声明：`type DurableReply<T> = Readonly<{ kind: 'accepted'; value: T; }> \| Readonly<{ kind: 'rejected' \| 'unknown'; code: DurableErrorCode; }>`
 - `DurableReply#kind` · contract property：`"unknown" \| "accepted" \| "rejected"`
 
+### DurableResultView
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：当前受信 Run 状态及已验证的持久业务结果；非终态没有业务结果。
+- 类型声明：`interface DurableResultView<O> { readonly run: RunView; readonly outcome?: StandardWorkflowOutcome<O>; readonly resultRevision?: number; }`
+- `DurableResultView#outcome` · contract property readonly optional：`StandardWorkflowOutcome<O>`
+- `DurableResultView#resultRevision` · contract property readonly optional：`number`
+- `DurableResultView#run` · contract property readonly：`RunView`
+
 ### DurableStoreLimits
 
 - 分类：`type`；声明：`dist/durable-contract.d.ts`
@@ -251,8 +260,10 @@
 ### DurableWorkflowElement
 
 - 分类：`standard-element`；声明：`dist/durable-workflow.d.ts`
-- 职责：受信定义绑定的持久 Workflow 入口。基础阶段只接纳并创建 Run，不提前执行 continuation。
+- 职责：受信定义绑定的持久 Workflow 入口。创建、推进、结果读取分别受当前授权及持久证明约束。
 - 获取方式：仅 factory / 不可直接 new
+- `DurableWorkflowElement#readResult` · instance method：`(runId: string) => DurableReply<DurableResultView<O>>`；调用：`(runId: string): DurableReply<DurableResultView<O>>`
+- `DurableWorkflowElement#resume` · instance method：`(runId: string, expectedRevision: number) => Promise<DurableReply<RunView>>`；调用：`(runId: string, expectedRevision: number): Promise<DurableReply<RunView>>`
 - `DurableWorkflowElement#start` · instance method：`(requestKey: string, input: I, limits?: Readonly<Partial<DurableStoreLimits>>) => Promise<DurableReply<RunView>>`；调用：`(requestKey: string, input: I, limits?: Readonly<Partial<DurableStoreLimits>>): Promise<DurableReply<RunView>>`
 
 ### EffectiveStorePolicy

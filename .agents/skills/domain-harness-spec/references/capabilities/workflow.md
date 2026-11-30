@@ -52,7 +52,7 @@ API: ClientWorkflowStoreElement DurableWorkflowElement DurableRebindManifest def
 - `ClientWorkflowStoreElement#bind` 绑定受信定义；`DurableWorkflowElement#start` 在基础阶段仅建立原子根 Run 与初始状态，返回 CREATED。重复同身份请求返回原 Run；不同输入、定义或有效策略冲突拒绝。
 - `ClientWorkflowStoreElement#inspect` 和 `ClientWorkflowStoreElement#list` 受当前授权限制；游标为本连接的不透明令牌，不是任务访问权。配置变更、重开或新分页可能使旧游标失效。
 - `ClientWorkflowStoreElement#configureLimits` 必须由受信 Host 明确独占维护并比较当前修订。默认值不是部署硬上限，已有 Run 的初始策略不重写。
-- 当前公开入口不执行持久 continuation，不支持恢复、等待或结果确认。相关类型合同不意味着后续运行能力已交付。普通 StandardWorkflowSession 保持原先的原生执行语义。
+- T01 公开入口不执行持久 continuation；T03 受限根执行见下节。等待和结果确认尚未交付。相关类型合同不意味着后续运行能力已交付。普通 StandardWorkflowSession 保持原先的原生执行语义。
 
 ### T01 直接编写 Package 时的定义 Pin（生成期，不是 Runtime 权限）
 
@@ -75,3 +75,10 @@ T01 存储限额的当前实施：逻辑载荷以明确列的 UTF-8 字节数/�
 API: ClientWorkflowStoreElement WorkflowMemoryElement MemoryDomain MemoryCandidate MemoryRef MemoryRecord MemoryMetadata MemoryQuery MemoryPage
 
 组合阶段注册真实领域声明，再通过 `ClientWorkflowStoreElement#memory` 获取句柄；调用 `WorkflowMemoryElement#capture`、`WorkflowMemoryElement#read`、`WorkflowMemoryElement#query`、`WorkflowMemoryElement#correct`、`WorkflowMemoryElement#metadata`、`WorkflowMemoryElement#queryMetadata`、`WorkflowMemoryElement#revoke`、`WorkflowMemoryElement#remove` 和 `WorkflowMemoryElement#handoff`。共享 task/app/user/session 使用当前授权与真实字段确认；元数据不包含业务值，交接不转移权限。task 的逻辑 owner 与收件方成员资格由受信 Host 当前授权核验，不将 task ID 当作 Run ID。当前支持同作用域内已注册领域/字段的有界多来源派生图；每个源使用自己的 Codec 和确认规则，目标确认规则必须明确接受来源。内部未执行 Run 本地支持同 Run 同字段及明确注册、授权的共享来源依赖；当前绑定的未执行 Run 支持精确混合反向闭包，无法完整验证或超限则保守隔离。任意跨作用域共享派生、持久执行上下文和完整恢复治理尚未接入。不可把候选接口当成正式版本验收。
+
+
+## T03 受限根执行和安全恢复（0.11.6 实施候选）
+
+- start 仍仅创建 Run。resume(runId, expectedRevision) 使用实际原生 Session 执行登记根 continuation；安全 checkpoint 原子结算并保存下一状态，继续时重新读取当前 revision、受信 owner 和剩余预算，不重放未确认执行。
+- readResult(runId) 仅读取授权的同定义 Run；没有已验证业务结果时不得合成 outcome。成功终态要求实际原生完成验证、根结算及结果/检查点封存。
+- 当前支持无后代根的成功终态和安全 checkpoint，活动时间暂限 1000ms；Child、动态 Region、wait、operation/artifact、结果确认及未封存执行恢复尚未完整实现。不是最终 T03 验收。

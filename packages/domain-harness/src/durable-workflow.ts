@@ -1,6 +1,6 @@
 import { DurableClientStore } from './durable-store.js';
 import { accepted } from './durable-contract.js';
-import type { DurableReply, DurableStoreLimits, DurableWorkflowDefinition, EffectiveStorePolicy, RunPage, RunView, StoreOptions, WorkflowMemoryAccess, MemoryDomain, MemoryCandidate, MemoryScope, MemoryRef, MemoryRecord, MemoryQuery, MemoryPage, MemoryMetadata } from './durable-contract.js';
+import type { DurableReply, DurableStoreLimits, DurableWorkflowDefinition, EffectiveStorePolicy, RunPage, RunView, DurableResultView, StoreOptions, WorkflowMemoryAccess, MemoryDomain, MemoryCandidate, MemoryScope, MemoryRef, MemoryRecord, MemoryQuery, MemoryPage, MemoryMetadata } from './durable-contract.js';
 import type { BoundDefinition } from './durable-codec.js';
 
 type WorkflowFactory=<I,M extends object,S,O,C extends string>(
@@ -10,7 +10,7 @@ let issueWorkflow:WorkflowFactory;
 const workflowSeal=Symbol('durable-workflow');
 const storeSeal=Symbol('durable-client');
 
-/** 受信定义绑定的持久 Workflow 入口。基础阶段只接纳并创建 Run，不提前执行 continuation。
+/** 受信定义绑定的持久 Workflow 入口。创建、推进、结果读取分别受当前授权及持久证明约束。
  * @dhKind standard-element
  * @dhCapability workflow
  */
@@ -30,6 +30,16 @@ export class DurableWorkflowElement<I,M extends object,S,O,C extends string> {
   start(requestKey:string,input:I,limits?:Readonly<Partial<DurableStoreLimits>>):Promise<DurableReply<RunView>> {
     return Promise.resolve().then(()=>this.#store.createRun(this.#bound,requestKey,input,limits));
   }
+  /** 推进当前已接纳根或安全封存的根检查点；不自动重放未知执行。 */
+  resume(runId:string,expectedRevision:number):Promise<DurableReply<RunView>> {
+    return this.#store.resumeBound(this.#bound,runId,expectedRevision);
+  }
+
+  /** 只读取当前授权、经真实完成验证和原子发布的类型化结果。 */
+  readResult(runId:string):DurableReply<DurableResultView<O>> {
+    return this.#store.readBoundResult(this.#bound,runId);
+  }
+
 }
 
 const memorySeal=Symbol('durable-memory');

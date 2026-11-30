@@ -274,6 +274,11 @@ export type TerminalPhase=Extract<RunPhase,'SUCCEEDED'|'FAILED'|'REJECTED'|'CANC
 export interface RunView {readonly id:string;readonly rootId:string;readonly parentId?:string;readonly pin:DefinitionPin;
  readonly phase:RunPhase;readonly revision:number;readonly controlRevision:number;readonly epoch:number;
  readonly delivery:'pending'|'acknowledged'|'unavailable';readonly reason?:string}
+/** 当前受信 Run 状态及已验证的持久业务结果；非终态没有业务结果。
+ * @dhKind type
+ * @dhCapability workflow
+ */
+export interface DurableResultView<O> {readonly run:RunView;readonly outcome?:StandardWorkflowOutcome<O>;readonly resultRevision?:number}
 /** 有界的任务状态页及不透明游标。
  * @dhKind type
  * @dhCapability workflow

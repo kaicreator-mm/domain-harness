@@ -449,3 +449,75 @@ test('T02d candidate: public shared memory management supplies typed inputs to t
     assert.equal(reopenedMaintenance.read('plan',tomb).kind,'rejected');
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+test('T03b: public resume/readResult executes typed two-stage roots and rejects substituted terminal value',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-public-resume-')),path=join(realpathSync(dir),'client.sqlite');
+  const manifest=DurableRebindManifest.declare(()=>{}),manifestDigest=hash('dh-rebind-manifest-v1',[]);
+  let identity:KnownStoreIdentity|undefined,dispatch=true,read=true;
+  const policy:TrustedHostPolicy={
+    authorize:r=>r.action==='dispatch'&&!dispatch||r.action==='read'&&!read?{kind:'rejected',code:'SCOPE_DENIED'}:{kind:'accepted',value:undefined},
+    currentOwner:()=>({id:'public-resume',hostId:'local',processId:process.pid,incarnationNonce:'one'}),
+    trustedNow:()=>({kind:'accepted',value:{wallMs:1000,sourceId:'test-clock'}}),
+    confirmContinuity:i=>identity!==undefined&&Object.keys(identity).every(k=>i[k as keyof KnownStoreIdentity]===identity?.[k as keyof KnownStoreIdentity])?
+      {kind:'accepted',value:undefined}:{kind:'rejected',code:'RESTORE_UNPROVEN'},
+    confirmFormerStopped:()=>({kind:'rejected',code:'OWNER_UNPROVEN'}),confirmExclusiveMaintenance:()=>({kind:'rejected',code:'OWNER_UNPROVEN'}),
+    verifyCurrentness:async()=>({kind:'rejected',code:'RESTORE_UNPROVEN'}),
+  };
+  const options:StoreOptions={path,namespace:'domain-fixtures',storeId:'public-resume',declarations:manifest,policy};
+  let store:ClientWorkflowStoreElement|undefined;
+  try{
+    store=take(ClientWorkflowStoreElement.open(options,'create-new'));
+    const p=take(store.inspectLimits());
+    identity={path,namespace:options.namespace,storeId:options.storeId,generation:0,manifestDigest,policyRevision:p.revision,policyDigest:p.digest};
+    let first=0,second=0,validated=0;
+    function two<T>(id:string,codec:DurableValueCodec<T>,input:T,next:T,output:T):DurableWorkflowDefinition<T,Record<never,never>,T,T,'finish'>{
+      const base=fixture(id,manifest,manifestDigest,codec,codec,v=>v,()=>{});
+      return {...base,completion:{...base.completion,validate:v=>{validated++;assert.deepEqual(v,output);return {status:'COMPLETE',value:undefined};}},
+        continuations:{finish:async(_ctx,v)=>{
+          if(JSON.stringify(codec.encode(v))===JSON.stringify(codec.encode(input))){
+            first++;return {kind:'checkpoint',next:'finish',state:next};
+          }
+          second++;assert.deepEqual(v,next);return {kind:'complete',outcome:{status:'COMPLETE',value:output}};
+        }}};
+    }
+    const catalog=two('catalog-public-resume',positiveBigInt,12n,24n,36n);
+    const maintenance=two('maintenance-public-resume',date,new Date('2027-01-01T00:00:00Z'),new Date('2027-01-02T00:00:00Z'),new Date('2027-01-08T00:00:00Z'));
+    let a=take(store.bind(catalog)),b=take(store.bind(maintenance));
+    const x=take(await a.start('catalog',12n)),y=take(await b.start('maintenance',new Date('2027-01-01T00:00:00Z')));
+    assert.deepEqual(take(a.readResult(x.id)),{run:x});assert.equal(a.readResult(y.id).kind,'rejected');
+    dispatch=false;assert.equal((await a.resume(x.id,x.revision)).kind,'rejected');assert.deepEqual(take(store.inspect(x.id)),x);dispatch=true;
+    const [r1,r2]=await Promise.all([a.resume(x.id,x.revision),b.resume(y.id,y.revision)]);
+    const s1=take(r1),s2=take(r2);
+    assert.equal(first,2);assert.equal(second,0);assert.equal(validated,0);
+    assert.deepEqual(take(a.readResult(x.id)),{run:s1});assert.deepEqual(take(b.readResult(y.id)),{run:s2});
+    assert.equal((await a.resume(x.id,x.revision)).kind,'rejected');
+    take(store.close());store=take(ClientWorkflowStoreElement.open(options,'open-known'));a=take(store.bind(catalog));b=take(store.bind(maintenance));
+    const [f1,f2]=await Promise.all([a.resume(x.id,s1.revision),b.resume(y.id,s2.revision)]);
+    const final1=take(f1),final2=take(f2);assert.equal(final1.phase,'SUCCEEDED');assert.equal(final2.phase,'SUCCEEDED');
+    assert.equal(first,2);assert.equal(second,2);assert.equal(validated,2);
+    assert.deepEqual(take(a.readResult(x.id)),{run:final1,outcome:{status:'COMPLETE',value:36n},resultRevision:final1.revision});
+    assert.deepEqual(take(b.readResult(y.id)),{run:final2,outcome:{status:'COMPLETE',value:new Date('2027-01-08T00:00:00Z')},resultRevision:final2.revision});
+    assert.equal((await a.resume(x.id,final1.revision)).kind,'rejected');
+    read=false;assert.equal(a.readResult(x.id).kind,'rejected');read=true;
+    const raw=new DatabaseSync(path);
+    try{
+      const row=raw.prepare('SELECT outcome_json FROM dh_runs WHERE run_id=?').get(x.id)!;
+      const exact=String(row.outcome_json),data=JSON.parse(exact) as {outputJson:string};
+      // 同身份、合法 Codec、同长度和 canonical key order 仍不得替换实际已接受结果。
+      data.outputJson='"37"';const substitute=JSON.stringify(data);assert.equal(substitute.length,exact.length);
+      raw.prepare('UPDATE dh_runs SET outcome_json=? WHERE run_id=?').run(substitute,x.id);
+      assert.equal(a.readResult(x.id).kind,'rejected');
+      raw.prepare('UPDATE dh_runs SET outcome_json=? WHERE run_id=?').run(exact,x.id);
+      const table=String(raw.prepare('SELECT physical_name FROM dh_definitions WHERE definition_id=?').get(catalog.pin.definitionId)?.physical_name);
+      assert.match(table,/^dh_wf_[0-9a-f]{64}$/);
+      const checkpoint=raw.prepare('SELECT checkpoint FROM '+table+' WHERE run_id=?').get(x.id)?.checkpoint as Uint8Array;
+      const projected=JSON.parse(Buffer.from(checkpoint).toString('utf8')) as {stateJson:string};
+      projected.stateJson='"25"';
+      raw.prepare('UPDATE '+table+' SET checkpoint=? WHERE run_id=?').run(Buffer.from(JSON.stringify(projected)),x.id);
+      assert.equal(a.readResult(x.id).kind,'rejected');
+      raw.prepare('UPDATE '+table+' SET checkpoint=? WHERE run_id=?').run(checkpoint,x.id);
+      assert.deepEqual(take(a.readResult(x.id)).outcome,{status:'COMPLETE',value:36n});
+    }finally{raw.close();}
+    assert.equal(first,2);assert.equal(second,2);assert.equal(validated,2);
+  }finally{store?.close();rmSync(dir,{recursive:true,force:true});}
+});
