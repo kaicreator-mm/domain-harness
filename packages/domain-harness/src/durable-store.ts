@@ -12,7 +12,7 @@ import { inspectRebindManifest, bindDurableDefinition, canonicalDurableJson, reg
 import type { BoundDefinition } from './durable-codec.js';
 import { currentOwner, currentTrustedTime, prepareRunIdentity, prepareNativeRoot, initializeRun, runView } from './durable-run.js';
 import type { RunRow, RunIdentity } from './durable-run.js';
-import { decodeInitialCheckpoint } from './durable-checkpoint.js';
+import { decodeInitialCheckpoint, initialRootOccurrence, validateInitialRootOccurrence } from './durable-checkpoint.js';
 import { requireDurableCapacity, DurableCapacityError, logicalBytes } from './durable-storage-budget.js';
 import { localMemoryRef, localMemoryLocator, decodeLocalMemoryPayload, inspectLocalMemoryEntry, currentLocalMemory, memoryExpiry, snapshotLocalMemoryQuery, snapshotSharedMemoryQuery, sharedMemoryRef, sharedMemoryLocator, prepareDirectMemoryEntry, inspectDirectMemoryEntry, derivedMemorySources, mergeMemoryProvenance, revalidateMemoryValue, memoryFactDigest, memoryRetiredDigests, retireMemoryFact } from './workflow-memory.js';
 import type { LocalMemoryIdentity, LocalMemoryPayload, LocalMemoryEntry } from './workflow-memory.js';
@@ -568,14 +568,18 @@ export class DurableClientStore {
         if (count===undefined || count>=policy.limits.maxRuns || meta.subject_count>=policy.limits.maxStageSubjects ||
             !fileFamilyBytes(this.#identity.path,policy.limits)) return rejected<RunView>('BOUND_EXCEEDED');
         const local=Buffer.from('{}');
+        const occurrence=initialRootOccurrence(runId,bound.key,value.inputDigest,prepared.value.limits);
+        if (occurrence.kind!=='accepted') return occurrence;
         const fields=[runId,scope,runId,bound.key,requestKey,value.inputDigest,clock.value.wallMs,value.deadline,
           value.budgetJson,value.policyRevision,value.policyDigest,value.policyJson] as const;
-        const bytes=meta.logical_payload_bytes+logicalBytes([...fields,runId,scope,bound.key,value.continuation,value.checkpoint,local,'CREATED','pending','none',0,0,0,0,0]);
+        const bytes=meta.logical_payload_bytes+logicalBytes([...fields,runId,scope,bound.key,value.continuation,value.checkpoint,local,'CREATED','pending','none',0,0,0,0,0])+logicalBytes(occurrence.value);
         if (!natural(bytes)||bytes>policy.limits.maxPayloadBytes) return rejected<RunView>('BOUND_EXCEEDED');
         requireDurableCapacity(this.#db,this.#identity.path,policy.limits,bytes-meta.logical_payload_bytes);
         tx.run("INSERT INTO dh_runs(run_id,scope_id,root_id,def_key,request_key,input_digest,last_trusted_ms,deadline_ms,budget_json,initial_policy_revision,initial_policy_digest,initial_policy_json,phase) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,'CREATED')",fields);
         tx.run('INSERT INTO '+durableDefinitionTable(bound.key)+'(run_id,scope_id,def_key,revision,memory_revision,continuation,checkpoint,local_memory) VALUES(?,?,?,0,0,?,?,?)',
           [runId,scope,bound.key,value.continuation,value.checkpoint,local]);
+        if (tx.run('INSERT INTO dh_occurrences(root_id,occurrence_id,parent_occurrence,declaration_key,instance_key,pin_digest,input_digest,status,payload,revision) VALUES(?,?,?,?,?,?,?,?,?,?)',occurrence.value).changes!==1)
+          throw Error('DH_DURABLE_CREATE_OCCURRENCE');
         const changed=tx.run('UPDATE dh_meta SET logical_payload_bytes=?,subject_count=subject_count+1 WHERE singleton=1 AND policy_revision=? AND policy_digest=?',
           [bytes,policy.revision,policy.digest]).changes;
         if (changed!==1) throw Error('DH_DURABLE_CREATE_CONFLICT');
@@ -2016,9 +2020,9 @@ export class DurableClientStore {
         if (!checkpoint||row.root_id!==runId||row.parent_id!==null) return rejected<RunView>('STORE_CORRUPT');
         const validated=decodeInitialCheckpoint(bound,runId,row.input_digest,checkpoint.continuation,checkpoint.checkpoint,effective);
         if (validated.kind!=='accepted') return validated;
-        // Codec/Host 回调之后仍核验当前所有权、授权与定义身份；初始边界不允许附加子节点。
-        const occurrence=tx.get<{n:number}>('SELECT 1 AS n FROM dh_occurrences WHERE root_id=? LIMIT 1',[runId]);
-        if (occurrence) return rejected<RunView>('STORE_CORRUPT');
+        // Codec/Host 回调之后仍核验当前所有权、授权与定义身份；初始边界只允许与根检查点一致的根 occurrence。
+        const occurrence=validateInitialRootOccurrence(tx,runId,bound.key,row.input_digest,effective);
+        if (occurrence.kind!=='accepted') return occurrence;
         const finalOwner=currentOwner(this.#options.policy,effective.maxKeyBytes);
         if (finalOwner.kind!=='accepted'||JSON.stringify(finalOwner.value)!==JSON.stringify(owner.value)) return {kind:'unknown' as const,code:'OWNER_UNPROVEN' as const};
         if (!allowed(this.#options,'advance',runId)||!bound.current()) return rejected<RunView>('SCOPE_DENIED');

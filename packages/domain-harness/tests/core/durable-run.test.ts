@@ -237,6 +237,13 @@ test('T01c: real SQLite local insert fault rolls back already inserted root and 
       assert.equal(raw.prepare('SELECT count(*) n FROM dh_wf_'+bound.key).get()?.n,0);
       assert.deepEqual(raw.prepare('SELECT logical_payload_bytes,subject_count FROM dh_meta').get(),meta);
       raw.exec('DROP TRIGGER local_insert_fault');
+      raw.exec("CREATE TRIGGER occurrence_insert_fault BEFORE INSERT ON dh_occurrences BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
+      assert.equal(store.createRun(bound,'atomic-request',7n).kind,'rejected');
+      assert.equal(raw.prepare('SELECT count(*) n FROM dh_runs').get()?.n,0);
+      assert.equal(raw.prepare('SELECT count(*) n FROM dh_wf_'+bound.key).get()?.n,0);
+      assert.equal(raw.prepare('SELECT count(*) n FROM dh_occurrences').get()?.n,0);
+      assert.deepEqual(raw.prepare('SELECT logical_payload_bytes,subject_count FROM dh_meta').get(),meta);
+      raw.exec('DROP TRIGGER occurrence_insert_fault');
       assert.equal(take(store.createRun(bound,'atomic-request',7n)).phase,'CREATED');
       assert.equal(raw.prepare('SELECT count(*) n FROM dh_runs').get()?.n,1);
     } finally {raw.close();}
@@ -421,7 +428,8 @@ test('T01b: exact logical payload accounting agrees with independent SQLite colu
         const expected=measure('dh_meta',['store_id','namespace','manifest_digest','policy_digest','policy_json'])+
           measure('dh_definitions',['def_key','pin_digest','package_id','package_digest','definition_id','definition_version','schema_version','codec_manifest','physical_name','pin_json'])+
           measure('dh_runs',['run_id','scope_id','root_id','parent_id','def_key','request_key','input_digest','revision','control_revision','epoch','owner_incarnation','phase','stop_intent','deadline_ms','last_trusted_ms','budget_json','initial_policy_revision','initial_policy_digest','initial_policy_json','outcome_json','result_revision','delivery'])+
-          measure('dh_wf_'+bound.key,['run_id','scope_id','def_key','revision','memory_revision','continuation','checkpoint','local_memory']);
+          measure('dh_wf_'+bound.key,['run_id','scope_id','def_key','revision','memory_revision','continuation','checkpoint','local_memory'])+
+          measure('dh_occurrences',['root_id','occurrence_id','parent_occurrence','declaration_key','instance_key','pin_digest','input_digest','status','payload','revision']);
         assert.equal(raw.prepare('SELECT logical_payload_bytes FROM dh_meta').get()?.logical_payload_bytes,expected);
       };
       check();
@@ -533,7 +541,7 @@ test('T03a initial boundary: typed current definition, exact root and continuati
       const original=read(first.id),foreign=read(other.id);
       const checkpoint=JSON.parse(Buffer.from(original.checkpoint as Uint8Array).toString()) as Record<string,unknown>;
       assert.equal(checkpoint.rootId,first.id);assert.equal(checkpoint.definitionKey,a.key);
-      assert.equal(checkpoint.stateJson,'"24"');assert.deepEqual(checkpoint.occurrences,[]);assert.deepEqual(checkpoint.obligations,[]);
+      assert.equal(checkpoint.stateJson,'"24"');assert.deepEqual(checkpoint.occurrences,[{id:first.id,revision:0}]);assert.deepEqual(checkpoint.obligations,[]);
       const write=(value:Uint8Array,next='finish')=>raw.prepare('UPDATE '+table+' SET checkpoint=?,continuation=? WHERE run_id=?').run(value,next,first.id);
       const state=()=>({run:raw.prepare('SELECT * FROM dh_runs WHERE run_id=?').get(first.id),meta:raw.prepare('SELECT * FROM dh_meta').get()});
       const mutate=(delta:Record<string,unknown>)=>Buffer.from(JSON.stringify({...checkpoint,...delta},Object.keys({...checkpoint,...delta}).sort()));
@@ -545,6 +553,22 @@ test('T03a initial boundary: typed current definition, exact root and continuati
       write(original.checkpoint as Uint8Array,'missing');const before=state();
       assert.equal(store.claimRun(a,first.id,0).kind,'rejected');assert.deepEqual(state(),before);
       write(original.checkpoint as Uint8Array);
+      const anchor=raw.prepare('SELECT * FROM dh_occurrences WHERE root_id=?').get(first.id)!;
+      assert.equal(anchor.occurrence_id,first.id);assert.equal(anchor.parent_occurrence,null);
+      assert.equal(anchor.status,'pending');assert.equal(anchor.pin_digest,a.key);
+      assert.equal(anchor.revision,0);assert.equal(anchor.input_digest,state().run?.input_digest);
+      assert.equal(Object.hasOwn(JSON.parse(Buffer.from(anchor.payload as Uint8Array).toString()) as object,'stateJson'),false);
+      for(const [column,wrong] of [['pin_digest',b.key],['input_digest','0'.repeat(64)],['status','accepted'],['revision',1],['payload',Buffer.from('{}')]] as const){
+        raw.prepare('UPDATE dh_occurrences SET '+column+'=? WHERE root_id=?').run(wrong,first.id);
+        const before=state();assert.equal(store.claimRun(a,first.id,0).kind,'rejected');assert.deepEqual(state(),before);
+        raw.prepare('UPDATE dh_occurrences SET '+column+'=? WHERE root_id=?').run(anchor[column],first.id);
+      }
+      raw.prepare('INSERT INTO dh_occurrences VALUES(?,?,?,?,?,?,?,?,?,?)').run(first.id,'extra',first.id,'undeclared','x',a.key,anchor.input_digest,'pending',Buffer.from('{}'),0);
+      const beforeExtra=state();assert.equal(store.claimRun(a,first.id,0).kind,'rejected');assert.deepEqual(state(),beforeExtra);
+      raw.prepare('DELETE FROM dh_occurrences WHERE root_id=? AND occurrence_id=?').run(first.id,'extra');
+      raw.prepare('DELETE FROM dh_occurrences WHERE root_id=?').run(first.id);
+      const beforeMissing=state();assert.equal(store.claimRun(a,first.id,0).kind,'rejected');assert.deepEqual(state(),beforeMissing);
+      raw.prepare('INSERT INTO dh_occurrences VALUES(?,?,?,?,?,?,?,?,?,?)').run(anchor.root_id,anchor.occurrence_id,anchor.parent_occurrence,anchor.declaration_key,anchor.instance_key,anchor.pin_digest,anchor.input_digest,anchor.status,anchor.payload,anchor.revision);
       const beforeExpiry=state();expireDuringDecode=true;
       assert.deepEqual(store.claimRun(a,first.id,0),{kind:'rejected',code:'DEADLINE_EXPIRED'});assert.deepEqual(state(),beforeExpiry);
       expireDuringDecode=false;now=1000;
