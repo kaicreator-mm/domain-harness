@@ -128,6 +128,7 @@
 - `ClientWorkflowStoreElement#inspectLimits` · instance method：`() => DurableReply<EffectiveStorePolicy>`；调用：`(): DurableReply<EffectiveStorePolicy>`
 - `ClientWorkflowStoreElement#list` · instance method：`(limit: number, cursor?: string) => DurableReply<RunPage>`；调用：`(limit: number, cursor?: string): DurableReply<RunPage>`
 - `ClientWorkflowStoreElement#memory` · instance method：`<M extends object>(domain: MemoryDomain<M>) => DurableReply<WorkflowMemoryElement<M>>`；调用：`<M extends object>(domain: MemoryDomain<M>): DurableReply<WorkflowMemoryElement<M>>`
+- `ClientWorkflowStoreElement#observeOperation` · instance method：`(operationId: string) => Promise<DurableReply<OperationObservation>>`；调用：`(operationId: string): Promise<DurableReply<OperationObservation>>`
 - `ClientWorkflowStoreElement.open` · static method：`(options: StoreOptions, mode: "create-new" \| "open-known") => DurableReply<ClientWorkflowStoreElement>`；调用：`(options: StoreOptions, mode: "create-new" \| "open-known"): DurableReply<ClientWorkflowStoreElement>`
 
 ### ConfirmationView
@@ -275,6 +276,7 @@
 - 分类：`standard-element`；声明：`dist/durable-workflow.d.ts`
 - 职责：受信定义绑定的持久 Workflow 入口。创建、推进、结果读取分别受当前授权及持久证明约束。
 - 获取方式：仅 factory / 不可直接 new
+- `DurableWorkflowElement#acknowledgeResult` · instance method：`(runId: string, resultRevision: number) => DurableReply<RunView>`；调用：`(runId: string, resultRevision: number): DurableReply<RunView>`
 - `DurableWorkflowElement#readResult` · instance method：`(runId: string) => DurableReply<DurableResultView<O>>`；调用：`(runId: string): DurableReply<DurableResultView<O>>`
 - `DurableWorkflowElement#resume` · instance method：`(runId: string, expectedRevision: number) => Promise<DurableReply<RunView>>`；调用：`(runId: string, expectedRevision: number): Promise<DurableReply<RunView>>`
 - `DurableWorkflowElement#start` · instance method：`(requestKey: string, input: I, limits?: Readonly<Partial<DurableStoreLimits>>) => Promise<DurableReply<RunView>>`；调用：`(requestKey: string, input: I, limits?: Readonly<Partial<DurableStoreLimits>>): Promise<DurableReply<RunView>>`

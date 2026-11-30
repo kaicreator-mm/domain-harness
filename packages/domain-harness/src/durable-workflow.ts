@@ -1,6 +1,6 @@
 import { DurableClientStore } from './durable-store.js';
 import { accepted } from './durable-contract.js';
-import type { DurableReply, DurableStoreLimits, DurableWorkflowDefinition, EffectiveStorePolicy, RunPage, RunView, DurableResultView, StoreOptions, WorkflowMemoryAccess, MemoryDomain, MemoryCandidate, MemoryScope, MemoryRef, MemoryRecord, MemoryQuery, MemoryPage, MemoryMetadata } from './durable-contract.js';
+import type { DurableReply, DurableStoreLimits, DurableWorkflowDefinition, EffectiveStorePolicy, RunPage, RunView, DurableResultView, StoreOptions, WorkflowMemoryAccess, MemoryDomain, MemoryCandidate, MemoryScope, MemoryRef, MemoryRecord, MemoryQuery, MemoryPage, MemoryMetadata, OperationObservation } from './durable-contract.js';
 import type { BoundDefinition } from './durable-codec.js';
 
 type WorkflowFactory=<I,M extends object,S,O,C extends string>(
@@ -34,6 +34,9 @@ export class DurableWorkflowElement<I,M extends object,S,O,C extends string> {
   resume(runId:string,expectedRevision:number):Promise<DurableReply<RunView>> {
     return this.#store.resumeBound(this.#bound,runId,expectedRevision);
   }
+
+  /** 确认精确已发布结果；重复确认不重新执行。 */
+  acknowledgeResult(runId:string,resultRevision:number):DurableReply<RunView> {return this.#store.acknowledgeBoundResult(this.#bound,runId,resultRevision);}
 
   /** 只读取当前授权、经真实完成验证和原子发布的类型化结果。 */
   readResult(runId:string):DurableReply<DurableResultView<O>> {
@@ -136,6 +139,8 @@ export class ClientWorkflowStoreElement {
     const admitted=this.#store.admitMemoryDomain(domain);
     return admitted.kind==='accepted'?accepted(issueMemory(this.#store,admitted.value)):admitted;
   }
+  /** 仅观察已登记原始外部操作；不接纳执行。 */
+  observeOperation(operationId:string):Promise<DurableReply<OperationObservation>> {return this.#store.observeOperation(operationId);}
   inspect(runId:string):DurableReply<RunView> {return this.#store.inspect(runId);}
   list(limit:number,cursor?:string):DurableReply<RunPage> {return this.#store.list(limit,cursor);}
   close():DurableReply<void> {return this.#store.close();}

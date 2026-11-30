@@ -65,6 +65,18 @@ test('T03d: public media registration and current artifact readback across reope
       take(store.close());store=take(ClientWorkflowStoreElement.open(options,'open-known'));workflow=take(store.bind(definition));const second=await workflow.resume(start.id,suspended.revision);if(error)throw error;assert.equal(take(second).phase,'SUCCEEDED');
       assert.equal(catalog.count(tenant),1);assert.equal(dispatches,1);assert.equal(observations,2);assert.equal(verifications,2);assert.deepEqual(artifacts(),before);assert.equal(ops()[0]?.operation_id,operation[0]?.operation_id);assert.equal(ops()[0]?.fence_active,1);assert.deepEqual(take(workflow.readResult(start.id)).outcome,{status:'COMPLETE',value:asset.derivative});
       assert.equal(await fixity.digest(join(storage,tenant,asset.original,'access'),policy.maxBytes),asset.derivative);
+      const result=take(workflow.readResult(start.id)),rev=result.resultRevision;assert.ok(rev!==undefined);
+      assert.equal(workflow.acknowledgeResult(start.id,rev+1).kind,'rejected');assert.equal(ops()[0]?.fence_active,1);
+      const originalId=String(ops()[0]?.operation_id);
+      assert.equal(take(await store.observeOperation(originalId)).kind,'committed');assert.equal(observations,3);
+      assert.deepEqual(take(workflow.readResult(start.id)),result);
+      const ack=take(workflow.acknowledgeResult(start.id,rev));assert.equal(ack.delivery,'acknowledged');assert.equal(ack.revision,result.run.revision);
+      assert.equal(ops()[0]?.fence_active,0);assert.equal(ops()[0]?.delivery,'acknowledged');
+      assert.deepEqual(take(workflow.acknowledgeResult(start.id,rev)),ack);
+      assert.deepEqual(take(workflow.readResult(start.id)),{...result,run:ack});
+      assert.equal(take(await store.observeOperation(originalId)).kind,'committed');
+      assert.equal(ops()[0]?.fence_active,0);assert.equal(dispatches,1);assert.equal(catalog.count(tenant),1);assert.equal(steps,2);
+
     }finally{db.close();}
   }finally{store?.close();catalog.close();await rm(dir,{recursive:true,force:true});}
 });

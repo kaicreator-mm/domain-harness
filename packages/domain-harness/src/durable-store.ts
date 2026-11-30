@@ -20,8 +20,8 @@ import { types } from 'node:util';
 import { SQLiteDatabaseError, SQLiteDatabaseElement } from './standard-sqlite.js';
 import type { SQLiteTransaction, SQLiteNonThenable } from './standard-sqlite.js';
 import { accepted, rejected, canonicalPolicy, policyDigest, decodePolicy, resolveDurableLimits, intersectDurableLimits, durableConnectionOptions, durableSQLiteLength, durableSQLiteGeometry, setDurableBusyTimeout, snapshotDefinitionPin, definitionPinDigest } from './durable-contract.js';
-import type { AccessRequest, DurableReply, DurableStoreLimits, EffectiveStorePolicy, KnownStoreIdentity, StoreOptions, DurableWorkflowDefinition, RunView, DefinitionPin, RunPage, MemoryCandidate, MemoryRef, MemoryField, MemoryMetadata, MemoryQuery, MemoryPage, MemoryRecord, MemoryDomain, MemoryScope, TrustedTime, DurableRebindManifest, PersistentActor, PersistentChild, PersistentRegion, DurableExecutionContext, WorkflowMemoryAccess, DurableResultView, OperationAdapter, ArtifactReference } from './durable-contract.js';
-import { inspectRebindManifest, bindDurableDefinition, canonicalDurableJson, registeredMemoryDomain, lookupRegisteredMemoryDomain, decodeDurableValue, encodeDurableValue, lookupOccurrenceDeclaration, durableDigest, registeredOperationAdapter } from './durable-codec.js';
+import type { AccessRequest, DurableReply, DurableStoreLimits, EffectiveStorePolicy, KnownStoreIdentity, StoreOptions, DurableWorkflowDefinition, RunView, DefinitionPin, RunPage, MemoryCandidate, MemoryRef, MemoryField, MemoryMetadata, MemoryQuery, MemoryPage, MemoryRecord, MemoryDomain, MemoryScope, TrustedTime, DurableRebindManifest, PersistentActor, PersistentChild, PersistentRegion, DurableExecutionContext, WorkflowMemoryAccess, DurableResultView, OperationAdapter, ArtifactReference, OperationObservation, OperationReadback } from './durable-contract.js';
+import { inspectRebindManifest, bindDurableDefinition, canonicalDurableJson, registeredMemoryDomain, lookupRegisteredMemoryDomain, decodeDurableValue, encodeDurableValue, lookupOccurrenceDeclaration, durableDigest, registeredOperationAdapter, lookupOperationAdapter } from './durable-codec.js';
 import type { BoundDefinition } from './durable-codec.js';
 import { currentOwner, currentTrustedTime, prepareRunIdentity, prepareNativeRoot, initializeRun, runView } from './durable-run.js';
 import type { RunRow, RunIdentity } from './durable-run.js';
@@ -2722,6 +2722,130 @@ export class DurableClientStore {
     const claimed=this.claimRun(bound,runId,expectedRevision);
     if(claimed.kind!=='accepted') return claimed;
     return this.executeInitialContinuation(bound,runId,claimed.value);
+  }
+
+  /** 观察只使用持久原始描述符，不调用 makeReadback、dispatch 或 continuation。 */
+  #originalObservation(row:OperationRow,p:DurableStoreLimits):DurableReply<{adapter:OperationAdapter<unknown,unknown,unknown>;original:OperationReadback<unknown>}> {
+    try{
+      if(row.scope_id!==this.#options.namespace||row.run_id!==row.occurrence_id||
+        ![row.operation_id,row.run_id,row.provider_id,row.adapter_id,row.adapter_pin,row.resource_namespace,row.conflict_key,row.operation_slot].every(v=>identifier(v,p.maxKeyBytes))||
+        row.operation_id!==durableDigest(JSON.stringify(['dh-operation-v1',row.run_id,row.occurrence_id,row.operation_slot]))||
+        !/^[0-9a-f]{64}$/.test(row.input_digest)||!natural(row.observation_count)||!natural(row.observation_revision)||row.observation_count!==row.observation_revision||
+        row.observation_count>p.maxObservationsPerOperation||!['reserved','uncertain','observed','settled'].includes(row.state)||
+        !['pending','acknowledged','unavailable'].includes(row.delivery)||![0,1].includes(row.fence_active)||
+        row.fence_active===0&&(row.state!=='settled'||row.delivery!=='acknowledged'))return rejected('STORE_CORRUPT');
+      const adapter=lookupOperationAdapter(this.#options.declarations,row.provider_id,row.adapter_id,row.adapter_pin,p);
+      if(adapter.kind!=='accepted')return adapter;
+      const json=Buffer.from(row.descriptor).toString('utf8'),codec=canonicalDurableJson([adapter.value.descriptor.id,adapter.value.descriptor.version],p,p.maxRecordBytes);
+      if(codec.kind!=='accepted'||codec.value!==row.descriptor_codec||durableDigest(json)!==row.descriptor_digest)return rejected('PIN_MISMATCH');
+      const descriptor=decodeDurableValue(adapter.value.descriptor,json,p,p.maxRecordBytes);
+      if(descriptor.kind!=='accepted')return descriptor;
+      if(row.state==='settled'&&(!row.receipt_ref||!identifier(row.receipt_ref,p.maxKeyBytes)||!row.observed_output||
+         !['committed','authoritative-no-effect','definitively-never-committed'].includes(row.observation_kind)||
+         decodeDurableValue(adapter.value.output,Buffer.from(row.observed_output).toString('utf8'),p,p.maxRecordBytes).kind!=='accepted'))return rejected('STORE_CORRUPT');
+      return accepted({adapter:adapter.value,original:Object.freeze({original:Object.freeze({operationId:row.operation_id,providerId:row.provider_id,resourceNamespace:row.resource_namespace,inputDigest:row.input_digest,resourceKey:row.conflict_key,operationSlot:row.operation_slot}),descriptor:descriptor.value})});
+    }catch{return rejected('STORE_CORRUPT');}
+  }
+
+  /** 独立有限观察额度；不改变 Run 的控制、owner、执行预算或终态。 */
+  async observeOperation(operationId:string):Promise<DurableReply<OperationObservation>> {
+    if(this.#closed||this.#creating||!identifier(operationId,this.#effective.limits.maxKeyBytes))return rejected('STORE_UNADMITTED');
+    const policy=this.#effective,scope=this.#options.namespace,p=policy.limits;
+    const read=(tx:SQLiteTransaction)=>tx.get<OperationRow>('SELECT * FROM dh_operation WHERE operation_id=? AND scope_id=? AND length(descriptor)<=? AND (observed_output IS NULL OR length(observed_output)<=?)',[operationId,scope,p.maxRecordBytes,p.maxRecordBytes]);
+    const access=(row:OperationRow)=>allowed(this.#options,'read',row.run_id)&&allowed(this.#options,'settle',row.run_id);
+    const limitsFor=(tx:SQLiteTransaction,row:OperationRow):DurableReply<DurableStoreLimits>=>{
+      const run=tx.get<RunRow>(runSelect+' WHERE run_id=? AND scope_id=?'+runBounds,[row.run_id,scope,p.maxCheckpointBytes,p.maxRecordBytes]);
+      if(!run||run.root_id!==row.run_id)return rejected('STORE_CORRUPT');
+      const initial=decodePolicy(run.initial_policy_json,run.initial_policy_digest,'run');
+      return initial.kind==='accepted'?intersectDurableLimits(initial.value,p):initial;
+    };
+    type Reservation={row:OperationRow;limits:DurableStoreLimits;adapter:OperationAdapter<unknown,unknown,unknown>;original:OperationReadback<unknown>;revision:number};
+    let reserved:DurableReply<Reservation>;
+    this.#creating=true;
+    try{
+      reserved=this.#timedTx<DurableReply<Reservation>>(performance.now(),p.localOperationMs,tx=>{
+        const meta=metadata(tx);if(!this.#current(meta))return rejected('REVISION_CONFLICT');
+        const row=read(tx);if(!row||!access(row))return rejected('SCOPE_DENIED');
+        const limits=limitsFor(tx,row);if(limits.kind!=='accepted')return limits;
+        const l=limits.value,original=this.#originalObservation(row,l);
+        if(original.kind!=='accepted')return original;
+        if(row.observation_count>=l.maxObservationsPerOperation)return rejected('BUDGET_EXHAUSTED');
+        const revision=row.observation_revision+1,count=row.observation_count+1;
+        const bytes=meta.logical_payload_bytes+logicalBytes([revision,count])-logicalBytes([row.observation_revision,row.observation_count]);
+        if(!natural(bytes)||bytes>l.maxPayloadBytes||!access(row))return rejected('CONTROL_STOPPED');
+        requireDurableCapacity(this.#db,this.#identity.path,l,Math.max(0,bytes-meta.logical_payload_bytes));
+        if(tx.run('UPDATE dh_operation SET observation_revision=?,observation_count=? WHERE operation_id=? AND observation_revision=? AND observation_count=?',[revision,count,operationId,row.observation_revision,row.observation_count]).changes!==1||
+          tx.run('UPDATE dh_meta SET logical_payload_bytes=? WHERE singleton=1 AND logical_payload_bytes=?',[bytes,meta.logical_payload_bytes]).changes!==1)throw Error('DH_OPERATION_OBSERVATION');
+        return accepted({row,limits:l,...original.value,revision});
+      });
+    }catch(error){return failure(error);}finally{this.#creating=false;}
+    if(reserved.kind!=='accepted')return reserved;
+    const v=reserved.value,controller=new AbortController();
+    if(!access(v.row)||this.#closed||this.#effective!==policy||!registeredOperationAdapter(this.#options.declarations,v.adapter,v.limits))return {kind:'unknown',code:'PROVIDER_UNKNOWN'};
+    const timeout=setTimeout(()=>controller.abort(),v.limits.observationMs);
+    let observation:import('./standard-workflow.js').StandardWorkflowOutcome<unknown>;
+    try{
+      observation=await Promise.race([Promise.resolve().then(()=>v.adapter.readback(v.original,controller.signal)),new Promise<import('./standard-workflow.js').StandardWorkflowOutcome<unknown>>(resolve=>controller.signal.addEventListener('abort',()=>resolve(operationUnknown()),{once:true}))]);
+    }catch{return {kind:'unknown',code:'PROVIDER_UNKNOWN'};}finally{clearTimeout(timeout);}
+    if(this.#closed||this.#creating||this.#effective!==policy||controller.signal.aborted)return {kind:'unknown',code:'PROVIDER_UNKNOWN'};
+    this.#creating=true;
+    try{
+      return this.#timedTx<DurableReply<OperationObservation>>(performance.now(),p.localOperationMs,tx=>{
+        const meta=metadata(tx);if(!this.#current(meta))return rejected('REVISION_CONFLICT');
+        const row=read(tx);if(!row||!access(row)||row.observation_revision!==v.revision||row.observation_count!==v.revision||
+          row.descriptor_digest!==v.row.descriptor_digest||row.input_digest!==v.row.input_digest||row.adapter_pin!==v.row.adapter_pin||row.state!==v.row.state||row.delivery!==v.row.delivery||row.fence_active!==v.row.fence_active)return rejected('REVISION_CONFLICT');
+        const exact=this.#originalObservation(row,v.limits);if(exact.kind!=='accepted'||exact.value.adapter!==v.adapter)return rejected('PIN_MISMATCH');
+        const result=classifyOperation(v.adapter,exact.value.original,observation,v.limits);
+        if(result.kind!=='accepted')return result;
+        const value=result.value,output=Buffer.from(value.output);
+        if(row.observed_output!==null&&(row.observation_kind!==value.kind||row.receipt_ref!==value.receipt||Buffer.from(row.observed_output).toString()!==value.output))return {kind:'unknown',code:'PROVIDER_UNKNOWN'};
+        const bytes=meta.logical_payload_bytes+logicalBytes(['settled',output,value.kind,value.receipt])-logicalBytes([row.state,row.observed_output,row.observation_kind,row.receipt_ref]);
+        if(!natural(bytes)||bytes>v.limits.maxPayloadBytes||!access(row)||!registeredOperationAdapter(this.#options.declarations,v.adapter,v.limits))return rejected('CONTROL_STOPPED');
+        requireDurableCapacity(this.#db,this.#identity.path,v.limits,Math.max(0,bytes-meta.logical_payload_bytes));
+        if(tx.run("UPDATE dh_operation SET state='settled',observed_output=?,observation_kind=?,receipt_ref=? WHERE operation_id=? AND observation_revision=? AND state=? AND delivery=? AND fence_active=?",[output,value.kind,value.receipt,operationId,v.revision,row.state,row.delivery,row.fence_active]).changes!==1||
+          tx.run('UPDATE dh_meta SET logical_payload_bytes=? WHERE singleton=1 AND logical_payload_bytes=?',[bytes,meta.logical_payload_bytes]).changes!==1)throw Error('DH_OPERATION_SETTLEMENT');
+        return accepted({kind:value.kind,operationId,receiptRef:value.receipt});
+      });
+    }catch(error){return failure(error);}finally{this.#creating=false;}
+  }
+
+  /** ACK 绑定已发布的不可变结果版本，不推进业务状态，不重放副作用。 */
+  acknowledgeBoundResult<I,M extends object,S,O,C extends string>(bound:BoundDefinition<I,M,S,O,C>,runId:string,resultRevision:number):DurableReply<RunView> {
+    if(!natural(resultRevision)||!allowed(this.#options,'settle',runId))return rejected('SCOPE_DENIED');
+    const proof=this.readInitialResult(bound,runId);
+    if(proof.kind!=='accepted')return proof;
+    if(proof.value.resultRevision!==resultRevision)return rejected('REVISION_CONFLICT');
+    const policy=this.#effective,p=bound.limits,scope=this.#options.namespace;
+    this.#creating=true;
+    try{
+      return this.#timedTx<DurableReply<RunView>>(performance.now(),p.localOperationMs,tx=>{
+        const meta=metadata(tx);if(!this.#current(meta)||this.#bindings.get(bound)!==policy||!bound.current())return rejected('REVISION_CONFLICT');
+        const row=tx.get<RunRow>(runSelect+' WHERE run_id=? AND scope_id=? AND def_key=? AND result_revision=?'+runBounds,[runId,scope,bound.key,resultRevision,p.maxCheckpointBytes,p.maxRecordBytes]);
+        const gate=()=>bound.current()&&allowed(this.#options,'read',runId)&&allowed(this.#options,'settle',runId);
+        if(!row||row.phase!=='SUCCEEDED'||row.stop_intent!=='none'||row.revision!==proof.value.run.revision||row.control_revision!==proof.value.run.controlRevision||!gate())return rejected('REVISION_CONFLICT');
+        if(row.delivery==='unavailable')return rejected('CONTROL_STOPPED');
+        const initial=decodePolicy(row.initial_policy_json,row.initial_policy_digest,'run');if(initial.kind!=='accepted')return initial;
+        const effective=intersectDurableLimits(initial.value,p);if(effective.kind!=='accepted')return effective;
+        const l=effective.value,count=tx.get<{n:number}>('SELECT count(*) AS n FROM dh_operation WHERE run_id=?',[runId])?.n;
+        if(count===undefined||count>l.maxOperationsPerRun)return rejected('BOUND_EXCEEDED');
+        let bytes=meta.logical_payload_bytes,cursor='';
+        const release:OperationRow[]=[];
+        for(let i=0;i<count;i++){
+          const op=tx.get<OperationRow>('SELECT * FROM dh_operation WHERE run_id=? AND operation_id>? AND length(descriptor)<=? AND length(observed_output)<=? ORDER BY operation_id LIMIT 1',[runId,cursor,l.maxRecordBytes,l.maxRecordBytes]);
+          if(!op||op.state!=='settled'||this.#originalObservation(op,l).kind!=='accepted'||!['committed','authoritative-no-effect'].includes(op.observation_kind))return rejected('CONTROL_STOPPED');
+          if(row.delivery==='acknowledged'?(op.delivery!=='acknowledged'||op.fence_active!==0):(op.delivery!=='pending'||op.fence_active!==1))return rejected('STORE_CORRUPT');
+          cursor=op.operation_id;if(row.delivery==='pending'){release.push(op);bytes+=logicalBytes(['acknowledged',0])-logicalBytes([op.delivery,op.fence_active]);}
+        }
+        if(row.delivery==='acknowledged')return runView(row,bound.pin);
+        bytes+=logicalBytes(['acknowledged'])-logicalBytes([row.delivery]);
+        if(!natural(bytes)||bytes>l.maxPayloadBytes||!gate())return rejected('CONTROL_STOPPED');
+        requireDurableCapacity(this.#db,this.#identity.path,l,Math.max(0,bytes-meta.logical_payload_bytes));
+        for(const op of release)if(tx.run("UPDATE dh_operation SET delivery='acknowledged',fence_active=0 WHERE operation_id=? AND observation_revision=? AND state='settled' AND delivery='pending' AND fence_active=1",[op.operation_id,op.observation_revision]).changes!==1)throw Error('DH_OPERATION_ACK');
+        if(tx.run("UPDATE dh_runs SET delivery='acknowledged' WHERE run_id=? AND result_revision=? AND revision=? AND control_revision=? AND phase='SUCCEEDED' AND delivery='pending'",[runId,resultRevision,row.revision,row.control_revision]).changes!==1||
+          tx.run('UPDATE dh_meta SET logical_payload_bytes=? WHERE singleton=1 AND logical_payload_bytes=?',[bytes,meta.logical_payload_bytes]).changes!==1)throw Error('DH_RESULT_ACK');
+        return runView({...row,delivery:'acknowledged'},bound.pin);
+      });
+    }catch(error){return failure(error);}finally{this.#creating=false;}
   }
 
   /** 未完成只返回授权状态；终态结果走精确的原子发布证明，不启动执行。 */

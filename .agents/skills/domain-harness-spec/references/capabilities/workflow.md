@@ -85,8 +85,10 @@ API: ClientWorkflowStoreElement WorkflowMemoryElement MemoryDomain MemoryCandida
 
 API: executeDurableOperation OperationAdapter OperationRef OperationReadback OperationObservation
 
-`executeDurableOperation(root, operationSlot, input, adapter)` 仅在实际持久根 continuation 中借用，Adapter 必须是该定义清单注册的真实对象。调用前持久化原始操作 ID、输入摘要、资源命名空间/冲突键、类型化非秘密 readback descriptor 及围栏；不持有远程事务，业务权威仍在 Provider。dispatch 结果不能证明外部成功；原始 readback 前扣持久观察次数并使用同一根资源额度，分类必须绑定真实原始 ID 和权威回执。已封存 checkpoint 的恢复可读回同一操作，不重复 dispatch；UNKNOWN 不意味着未提交。当前仅接纳根成功/权威读回的主路径，未封存恢复、观察专用 API 和 ACK/围栏释放尚未交付；围栏保持。不得持久化 bearer token 或可重复使用的批准权限。
+`executeDurableOperation(root, operationSlot, input, adapter)` 仅在实际持久根 continuation 中借用，Adapter 必须是该定义清单注册的真实对象。调用前持久化原始操作 ID、输入摘要、资源命名空间/冲突键、类型化非秘密 readback descriptor 及围栏；不持有远程事务，业务权威仍在 Provider。dispatch 结果不能证明外部成功；原始 readback 前扣持久观察次数并使用同一根资源额度，分类必须绑定真实原始 ID 和权威回执。已封存 checkpoint 的恢复可读回同一操作，不重复 dispatch；UNKNOWN 不意味着未提交。当前仅接纳根成功/权威读回的主路径，未封存恢复、观察专用 API 及 ACK 已接入；未确定操作保留围栏。不得持久化 bearer token 或可重复使用的批准权限。
 
 API: validateArtifactReference ArtifactReference
 
 `validateArtifactReference(root, ref, verify)` 仅在实际持久根中借用。引用绑定当前 app owner、run/occurrence、资源类型、版本和可选摘要；verify 由可信领域进行实际外部当前性检查，成功后保存规范化引用。恢复后每次实际使用重新验证，不将旧引用作为权限；不保存文件内容和凭据。当前仅根作用域，不代表完整 T05 Artifact 失效治理或 T06 恢复资格。
+
+`ClientWorkflowStoreElement#observeOperation` 只读回已有原始操作，使用已登记原始描述符与当前授权，独立扣减观察次数；不接纳 Run 或 dispatch。`DurableWorkflowElement#acknowledgeResult` 匹配精确成功结果版本及当前 settle/read 权限，原子确认交付与已验证操作围栏；重复确认不推进业务。当前未封存业务 continuation 恢复及 staged restore 不开放。

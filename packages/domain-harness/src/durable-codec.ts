@@ -387,6 +387,13 @@ export function lookupRegisteredMemoryDomain(manifest:DurableRebindManifest,id:s
   return domain.pin===pin?accepted(domain):rejected('PIN_MISMATCH');
 }
 
+/** 观察专用入口只从当前受信清单解析原始 Provider/Adapter/pin。 */
+export function lookupOperationAdapter(manifest:DurableRebindManifest,provider:string,id:string,pin:string,p:DurableStoreLimits):DurableReply<import('./durable-contract.js').OperationAdapter<unknown,unknown,unknown>> {
+  const checked=inspectRebindManifest(manifest,p);if(checked.kind!=='accepted')return checked;
+  const entry=issuedManifests.get(manifest)?.entries.find(e=>e.kind==='operation'&&e.key===JSON.stringify([provider,id]));
+  const adapter=entry?.original as import('./durable-contract.js').OperationAdapter<unknown,unknown,unknown>|undefined;
+  return adapter&&adapter.adapterPin===pin?accepted(adapter):rejected('PIN_MISMATCH');
+}
 /** 只解析真实注册的原始 Adapter，而不是同名替代对象。 */
 export function registeredOperationAdapter<I,D,O>(manifest:DurableRebindManifest,adapter:import('./durable-contract.js').OperationAdapter<I,D,O>,p:DurableStoreLimits):boolean {
   const checked=inspectRebindManifest(manifest,p);

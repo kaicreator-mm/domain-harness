@@ -2145,6 +2145,13 @@ test('T03d: inventory authority dispatch is preceded by durable intent; original
       const query=()=>db.prepare('SELECT * FROM dh_operation WHERE run_id=?').get(created.id)!;
       const before=query();assert.equal(before.state,'settled');assert.equal(before.observation_kind,'committed');assert.equal(before.delivery,'pending');assert.equal(before.fence_active,1);assert.equal(before.observation_count,1);
       take(store.close());store=take(DurableClientStore.open(options,'open-known'));b=take(store.bind(root));const next=await store.resumeBound(b,created.id,suspended.revision);if(error)throw error;assert.equal(take(next).phase,'SUCCEEDED');assert.equal(dispatches,1);assert.equal(observations,2);assert.equal(query().operation_id,before.operation_id);assert.equal(query().observation_count,2);assert.equal(query().fence_active,1);assert.deepEqual(authority.inspect(tenant,resource),{version:1,stock:17,effects:1});assert.deepEqual(take(store.readBoundResult(b,created.id)).outcome,{status:'COMPLETE',value:17n});
+      const result=take(store.readBoundResult(b,created.id));assert.ok(result.resultRevision!==undefined);
+      assert.equal(store.acknowledgeBoundResult(b,created.id,result.resultRevision+1).kind,'rejected');assert.equal(query().fence_active,1);
+      const observed=take(await store.observeOperation(String(before.operation_id)));assert.equal(observed.kind,'committed');assert.equal(observations,3);
+      assert.equal(take(store.acknowledgeBoundResult(b,created.id,result.resultRevision)).delivery,'acknowledged');assert.equal(query().fence_active,0);
+      assert.equal(take(store.acknowledgeBoundResult(b,created.id,result.resultRevision)).delivery,'acknowledged');
+      assert.equal(dispatches,1);assert.equal(steps,2);assert.deepEqual(authority.inspect(tenant,resource),{version:1,stock:17,effects:1});
+
     }finally{db.close();}
   }finally{store?.close();authority.close();rmSync(dir,{recursive:true,force:true});}
 });
