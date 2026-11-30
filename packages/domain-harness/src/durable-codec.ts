@@ -387,6 +387,12 @@ export function lookupRegisteredMemoryDomain(manifest:DurableRebindManifest,id:s
   return domain.pin===pin?accepted(domain):rejected('PIN_MISMATCH');
 }
 
+/** 只解析真实注册的原始 Adapter，而不是同名替代对象。 */
+export function registeredOperationAdapter<I,D,O>(manifest:DurableRebindManifest,adapter:import('./durable-contract.js').OperationAdapter<I,D,O>,p:DurableStoreLimits):boolean {
+  const checked=inspectRebindManifest(manifest,p);
+  return checked.kind==='accepted'&&issuedManifests.get(manifest)?.entries.some(e=>e.kind==='operation'&&e.original===adapter)===true;
+}
+
 /** 同名 Slot 不等于真实签发的类型能力；只从实际清单解析 Codec 和 token。 */
 export function lookupPersistentSlot(manifest:DurableRebindManifest,key:string,limits:DurableStoreLimits):DurableReply<PersistentSlot<unknown>> {
   const checked=inspectRebindManifest(manifest,limits);

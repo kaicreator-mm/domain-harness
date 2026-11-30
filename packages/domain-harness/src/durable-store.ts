@@ -1,3 +1,6 @@
+import { artifactIdentity, attachDurableArtifacts } from './durable-artifact.js';
+import { attachDurableOperations, operationIntent, classifyOperation, operationUnknown } from './durable-operation.js';
+import type { OperationIntent } from './durable-operation.js';
 import { lookupSlotByToken } from './durable-codec.js';
 import { capabilityData } from './workflow-capabilities.js';
 import type { NativeRegionProjection } from './workflow-region.js';
@@ -17,8 +20,8 @@ import { types } from 'node:util';
 import { SQLiteDatabaseError, SQLiteDatabaseElement } from './standard-sqlite.js';
 import type { SQLiteTransaction, SQLiteNonThenable } from './standard-sqlite.js';
 import { accepted, rejected, canonicalPolicy, policyDigest, decodePolicy, resolveDurableLimits, intersectDurableLimits, durableConnectionOptions, durableSQLiteLength, durableSQLiteGeometry, setDurableBusyTimeout, snapshotDefinitionPin, definitionPinDigest } from './durable-contract.js';
-import type { AccessRequest, DurableReply, DurableStoreLimits, EffectiveStorePolicy, KnownStoreIdentity, StoreOptions, DurableWorkflowDefinition, RunView, DefinitionPin, RunPage, MemoryCandidate, MemoryRef, MemoryField, MemoryMetadata, MemoryQuery, MemoryPage, MemoryRecord, MemoryDomain, MemoryScope, TrustedTime, DurableRebindManifest, PersistentActor, PersistentChild, PersistentRegion, DurableExecutionContext, WorkflowMemoryAccess, DurableResultView } from './durable-contract.js';
-import { inspectRebindManifest, bindDurableDefinition, canonicalDurableJson, registeredMemoryDomain, lookupRegisteredMemoryDomain, decodeDurableValue, encodeDurableValue, lookupOccurrenceDeclaration, durableDigest } from './durable-codec.js';
+import type { AccessRequest, DurableReply, DurableStoreLimits, EffectiveStorePolicy, KnownStoreIdentity, StoreOptions, DurableWorkflowDefinition, RunView, DefinitionPin, RunPage, MemoryCandidate, MemoryRef, MemoryField, MemoryMetadata, MemoryQuery, MemoryPage, MemoryRecord, MemoryDomain, MemoryScope, TrustedTime, DurableRebindManifest, PersistentActor, PersistentChild, PersistentRegion, DurableExecutionContext, WorkflowMemoryAccess, DurableResultView, OperationAdapter, ArtifactReference } from './durable-contract.js';
+import { inspectRebindManifest, bindDurableDefinition, canonicalDurableJson, registeredMemoryDomain, lookupRegisteredMemoryDomain, decodeDurableValue, encodeDurableValue, lookupOccurrenceDeclaration, durableDigest, registeredOperationAdapter } from './durable-codec.js';
 import type { BoundDefinition } from './durable-codec.js';
 import { currentOwner, currentTrustedTime, prepareRunIdentity, prepareNativeRoot, initializeRun, runView } from './durable-run.js';
 import type { RunRow, RunIdentity } from './durable-run.js';
@@ -32,6 +35,30 @@ import type { ChildBudget } from './durable-admission.js';
 import { DURABLE_SCHEMA_VERSION, installDurableSchema, verifyDurableSchema, installDurableDefinition, durableDefinitionTable, durableDefinitionSql, durableStructuralDefinitionBound } from './durable-schema.js';
 
 type Mode = 'create-new' | 'open-known';
+interface ArtifactRow {readonly artifact_id:string;readonly run_id:string;readonly scope_id:string;readonly occurrence_id:string;readonly resource_kind:string;readonly resource_version:string;readonly digest:string|null;readonly reference:Uint8Array}
+function validArtifactRow(row:ArtifactRow,runId:string,scope:string,p:DurableStoreLimits):boolean {
+  try{
+    const json=Buffer.from(row.reference).toString('utf8'),identity=artifactIdentity(JSON.parse(json) as ArtifactReference,runId,scope,p);
+    if(identity.kind!=='accepted'||identity.value.json!==json)return false;
+    const r=identity.value.ref;
+    return row.artifact_id===r.id&&row.run_id===r.runId&&row.scope_id===r.owner.id&&row.occurrence_id===r.occurrenceId&&row.resource_kind===r.resourceKind&&row.resource_version===r.version&&row.digest===(r.digest??null);
+  }catch{return false;}
+}
+function validArtifactClosure(tx:SQLiteTransaction,runId:string,scope:string,p:DurableStoreLimits):boolean {
+  const count=tx.get<{n:number}>('SELECT count(*) AS n FROM dh_artifact WHERE run_id=?',[runId])?.n;
+  if(count===undefined||count>p.maxOperationsPerRun)return false;
+  if(count===0)return true;
+  // 查询先限长、限量；不因其他 Run 持有引用而阻止当前 Run。
+  let cursor='';
+  for(let i=0;i<count;i++){
+    const row=tx.get<ArtifactRow>('SELECT * FROM dh_artifact WHERE run_id=? AND artifact_id>? AND length(reference)<=? ORDER BY artifact_id LIMIT 1',[runId,cursor,p.maxRecordBytes]);
+    if(!row||!validArtifactRow(row,runId,scope,p))return false;
+    cursor=row.artifact_id;
+  }
+  return true;
+}
+interface OperationRow {readonly operation_id:string;readonly run_id:string;readonly scope_id:string;readonly occurrence_id:string;readonly provider_id:string;readonly resource_namespace:string;readonly conflict_key:string;readonly operation_slot:string;readonly input_digest:string;readonly state:string;readonly fence_active:number;readonly adapter_id:string;readonly adapter_pin:string;readonly descriptor_codec:string;readonly descriptor:Uint8Array;readonly descriptor_digest:string;readonly observation_revision:number;readonly observation_count:number;readonly observed_output:Uint8Array|null;readonly observation_kind:string;readonly receipt_ref:string|null;readonly delivery:string}
+
 type RootAdmissionReceipt=Readonly<{run:RunView;admissionId:string;child?:Readonly<{budget:ChildBudget;view:RunView}>}>;
 interface Metadata {
   readonly store_id: string;
@@ -2072,7 +2099,7 @@ export class DurableClientStore {
         if(ledger.kind!=='accepted') return ledger;
         if(row.owner_incarnation===encoded.value&&(!matchesSafeCheckpoint(ledger.value,row.epoch,row.revision,validated.value.occurrenceRevision,checkpoint.checkpoint)||
           occurrence.value.some(n=>n.status!=='accepted')||tx.get<{n:number}>('SELECT 1 AS n FROM dh_wait WHERE run_id=? LIMIT 1',[runId])||
-          tx.get<{n:number}>('SELECT 1 AS n FROM dh_operation WHERE run_id=? LIMIT 1',[runId]))) return rejected<RunView>('OWNER_BUSY');
+          tx.get<{n:number}>("SELECT 1 AS n FROM dh_operation WHERE run_id=? AND state<>'settled' LIMIT 1",[runId]))) return rejected<RunView>('OWNER_BUSY');
         const finalOwner=currentOwner(this.#options.policy,effective.maxKeyBytes);
         if (finalOwner.kind!=='accepted'||JSON.stringify(finalOwner.value)!==JSON.stringify(owner.value)) return {kind:'unknown' as const,code:'OWNER_UNPROVEN' as const};
         if (!allowed(this.#options,'advance',runId)||!bound.current()) return rejected<RunView>('SCOPE_DENIED');
@@ -2176,8 +2203,8 @@ export class DurableClientStore {
         }else if(ledger.value.history.length||ledger.value.locals.size)return rejected('CONTROL_STOPPED');
         if (
             tx.get<{n:number}>('SELECT 1 AS n FROM dh_wait WHERE run_id=? LIMIT 1',[runId])||
-            tx.get<{n:number}>('SELECT 1 AS n FROM dh_operation WHERE run_id=? LIMIT 1',[runId])||
-            tx.get<{n:number}>('SELECT 1 AS n FROM dh_artifact LIMIT 1',[])) return rejected('CONTROL_STOPPED');
+            tx.get<{n:number}>("SELECT 1 AS n FROM dh_operation WHERE run_id=? AND state<>'settled' LIMIT 1",[runId])||
+            !validArtifactClosure(tx,runId,scope,limits)) return rejected('CONTROL_STOPPED');
         const revision=row.revision+1,occurrenceRevision=prior.value.occurrenceRevision+1;
         if (!natural(revision)||!natural(occurrenceRevision)) return rejected('BOUND_EXCEEDED');
         const next=update===undefined?prior.value.next:update.next;
@@ -2293,7 +2320,7 @@ export class DurableClientStore {
         const native=prepareNativeRoot(bound,rootLimits.value);
         if(native.kind!=='accepted') return native;
         if(
-          tx.get<{n:number}>('SELECT 1 AS n FROM dh_operation WHERE run_id=? LIMIT 1',[runId])||
+          tx.get<{n:number}>("SELECT 1 AS n FROM dh_operation WHERE run_id=? AND state<>'settled' LIMIT 1",[runId])||
           tx.get<{n:number}>('SELECT 1 AS n FROM dh_wait WHERE run_id=? LIMIT 1',[runId])) return rejected('CONTROL_STOPPED');
         const local=tx.get<{continuation:string;checkpoint:Uint8Array}>('SELECT continuation,checkpoint FROM '+durableDefinitionTable(bound.key)+' WHERE run_id=? AND scope_id=? AND def_key=? AND revision=? AND length(checkpoint)<=? AND length(CAST(continuation AS BLOB))<=?',
           [runId,scope,bound.key,root.revision,rootLimits.value.maxCheckpointBytes,rootLimits.value.maxKeyBytes]);
@@ -2468,8 +2495,8 @@ export class DurableClientStore {
         }else if(row.phase!=='RECOVERING'||pending.value.some(n=>n.status!=='accepted')||!matchesSafeCheckpoint(ledger.value,row.epoch-1,row.revision-1,checkpoint.value.occurrenceRevision,local.checkpoint))
           return rejected('CONTROL_STOPPED');
         if(tx.get<{n:number}>('SELECT 1 AS n FROM dh_wait WHERE run_id=? LIMIT 1',[runId])||
-          tx.get<{n:number}>('SELECT 1 AS n FROM dh_operation WHERE run_id=? LIMIT 1',[runId])||
-          tx.get<{n:number}>('SELECT 1 AS n FROM dh_artifact LIMIT 1',[])) return rejected('CONTROL_STOPPED');
+          tx.get<{n:number}>("SELECT 1 AS n FROM dh_operation WHERE run_id=? AND state<>'settled' LIMIT 1",[runId])||
+          !validArtifactClosure(tx,runId,scope,limits)) return rejected('CONTROL_STOPPED');
         const now=currentTrustedTime(this.#options.policy,limits.maxKeyBytes);
         if(now.kind!=='accepted') return now;
         const clock=validateRunClock(row,now.value,limits);
@@ -2487,6 +2514,137 @@ export class DurableClientStore {
       });
     }catch(error){return failure(error);}
     finally{this.#creating=false;}
+  }
+
+  #operationTx<I,M extends object,S,O,C extends string,R>(bound:BoundDefinition<I,M,S,O,C>,root:NativeWorkflowContext,live:()=>RunView|undefined,
+    action:(tx:SQLiteTransaction,meta:Metadata,p:DurableStoreLimits,run:RunRow,current:()=>boolean)=>DurableReply<R>):DurableReply<R> {
+    const result=guardLiveMemory(root,1+Math.ceil(bound.limits.maxRecordBytes/256),current=>{
+      const expected=live(),policy=this.#effective,runId=root.runId,scope=this.#options.namespace,p=bound.limits,started=performance.now();
+      if(!expected||root.scopeId!==runId||this.#closed||this.#creating||this.#bindings.get(bound)!==policy||!bound.current())return rejected<R>('CONTROL_STOPPED');
+      this.#creating=true;
+      try{
+        const owner=currentOwner(this.#options.policy,p.maxKeyBytes);if(owner.kind!=='accepted')return owner;
+        const encoded=ownerEncoding(owner.value,p);if(encoded.kind!=='accepted')return encoded;
+        return this.#timedTx<DurableReply<R>>(started,p.localOperationMs,tx=>{
+          const meta=metadata(tx);if(!this.#current(meta))return rejected('REVISION_CONFLICT');
+          const row=tx.get<RunRow>(runSelect+' WHERE run_id=? AND scope_id=? AND def_key=?'+runBounds,[runId,scope,bound.key,p.maxCheckpointBytes,p.maxRecordBytes]);
+          if(!row||row.root_id!==runId||row.parent_id!==null||row.owner_incarnation!==encoded.value||row.epoch!==expected.epoch||row.revision!==expected.revision||row.control_revision!==expected.controlRevision||row.stop_intent!=='none'||!['RUNNING','RECOVERING'].includes(row.phase))return rejected('CONTROL_STOPPED');
+          const original=decodePolicy(row.initial_policy_json,row.initial_policy_digest,'run');if(original.kind!=='accepted')return original;
+          const limits=intersectDurableLimits(original.value,p);if(limits.kind!=='accepted')return limits;
+          const l=limits.value;
+          const gate=()=>{
+            const now=currentTrustedTime(this.#options.policy,l.maxKeyBytes),actual=currentOwner(this.#options.policy,l.maxKeyBytes);
+            return now.kind==='accepted'&&actual.kind==='accepted'&&JSON.stringify(actual.value)===JSON.stringify(owner.value)&&validateRunClock(row,now.value,l).kind==='accepted'&&bound.current()&&!!live()&&current()&&allowed(this.#options,'dispatch',runId)&&allowed(this.#options,'advance',runId)&&allowed(this.#options,'settle',runId);
+          };
+          if(!gate()||!tx.get<{n:number}>("SELECT 1 AS n FROM dh_reservation WHERE root_id=? AND admission_id=? AND epoch=? AND owner_incarnation=? AND state='open'",[runId,'root:'+row.epoch,row.epoch,encoded.value])||tx.get<{n:number}>("SELECT 1 AS n FROM dh_reservation WHERE root_id=? AND admission_id<>? AND state='open' LIMIT 1",[runId,'root:'+row.epoch]))return rejected('CONTROL_STOPPED');
+          return action(tx,meta,l,row,gate);
+        });
+      }catch(error){return failure<R>(error);}finally{this.#creating=false;}
+    });
+    return result??{kind:'unknown',code:'PROVIDER_UNKNOWN'};
+  }
+
+  async #validateArtifact<I,M extends object,S,O,C extends string,T>(bound:BoundDefinition<I,M,S,O,C>,root:NativeWorkflowContext,live:()=>RunView|undefined,ref:ArtifactReference,verify:(ref:ArtifactReference)=>Promise<DurableReply<T>>):Promise<DurableReply<T>> {
+    const runId=root.runId,scope=this.#options.namespace;
+    const prepared=this.#operationTx<I,M,S,O,C,{ref:ArtifactReference;json:string}>(bound,root,live,(tx,_meta,p,_row,current)=>{
+      const identity=artifactIdentity(ref,runId,scope,p);if(identity.kind!=='accepted')return identity;
+      const prior=tx.get<ArtifactRow>('SELECT * FROM dh_artifact WHERE artifact_id=? AND length(reference)<=?',[identity.value.ref.id,p.maxRecordBytes]);
+      if(prior&&(!validArtifactRow(prior,runId,scope,p)||Buffer.from(prior.reference).toString()!==identity.value.json))return rejected('ARTIFACT_STALE');
+      return current()&&allowed(this.#options,'read',runId)?identity:rejected('CONTROL_STOPPED');
+    });
+    if(prepared.kind!=='accepted')return prepared;
+    const identity=prepared.value;
+    const verified=await root.work(1,async()=>{
+      if(!live()||!allowed(this.#options,'read',runId))return operationUnknown<DurableReply<T>>();
+      try{return {status:'COMPLETE',value:await verify(identity.ref)};}catch{return operationUnknown<DurableReply<T>>();}
+    });
+    if(verified.status!=='COMPLETE')return {kind:'unknown',code:'ARTIFACT_STALE'};
+    const result=verified.value;
+    if(!result||result.kind!=='accepted')return {kind:'unknown',code:'ARTIFACT_STALE'};
+    return this.#operationTx<I,M,S,O,C,T>(bound,root,live,(tx,meta,p,row,current)=>{
+      const checked=artifactIdentity(identity.ref,runId,scope,p);if(checked.kind!=='accepted'||checked.value.json!==identity.json)return rejected('ARTIFACT_STALE');
+      const prior=tx.get<ArtifactRow>('SELECT * FROM dh_artifact WHERE artifact_id=? AND length(reference)<=?',[identity.ref.id,p.maxRecordBytes]);
+      if(!current()||!allowed(this.#options,'read',runId))return rejected('CONTROL_STOPPED');
+      if(prior)return validArtifactRow(prior,runId,scope,p)&&Buffer.from(prior.reference).toString()===identity.json?accepted(result.value):rejected('ARTIFACT_STALE');
+      const count=tx.get<{n:number}>('SELECT count(*) AS n FROM dh_artifact WHERE run_id=?',[runId])?.n;
+      if(count===undefined||count>=p.maxOperationsPerRun||meta.subject_count>=p.maxStageSubjects)return rejected('BOUND_EXCEEDED');
+      const r=identity.ref,fields=[r.id,runId,row.scope_id,runId,r.resourceKind,r.version,r.digest??null,Buffer.from(identity.json)] as const;
+      const bytes=meta.logical_payload_bytes+logicalBytes(fields);if(!natural(bytes)||bytes>p.maxPayloadBytes)return rejected('BOUND_EXCEEDED');
+      requireDurableCapacity(this.#db,this.#identity.path,p,bytes-meta.logical_payload_bytes);
+      if(!current()||!allowed(this.#options,'read',runId))return rejected('CONTROL_STOPPED');
+      if(tx.run('INSERT INTO dh_artifact(artifact_id,run_id,scope_id,occurrence_id,resource_kind,resource_version,digest,reference) VALUES(?,?,?,?,?,?,?,?)',fields).changes!==1||tx.run('UPDATE dh_meta SET logical_payload_bytes=?,subject_count=subject_count+1 WHERE singleton=1 AND logical_payload_bytes=? AND subject_count=?',[bytes,meta.logical_payload_bytes,meta.subject_count]).changes!==1)throw Error('DH_ARTIFACT_REFERENCE');
+      return accepted(result.value);
+    });
+  }
+
+  async #executeOperation<I,M extends object,S,O,C extends string,AI,D,AO>(bound:BoundDefinition<I,M,S,O,C>,root:NativeWorkflowContext,live:()=>RunView|undefined,slot:string,input:AI,adapter:OperationAdapter<AI,D,AO>):Promise<import('./standard-workflow.js').StandardWorkflowOutcome<AO>> {
+    const manifest=bound.definition.manifest,p=bound.limits,runId=root.runId;
+    if(!live()||!registeredOperationAdapter(manifest,adapter,p))return operationUnknown();
+    let intent:OperationIntent<AI,D>|undefined;
+    const prepare=this.#operationTx<I,M,S,O,C,{dispatch:boolean}>(bound,root,live,(tx,meta,l,row,current)=>{
+      const prepared=operationIntent(manifest,runId,runId,slot,input,adapter,l);if(prepared.kind!=='accepted')return prepared;
+      intent=prepared.value;const {ref,descriptorJson,descriptorDigest,descriptorCodec}=intent;
+      const old=tx.get<OperationRow>('SELECT * FROM dh_operation WHERE run_id=? AND occurrence_id=? AND operation_slot=? AND length(descriptor)<=? AND (observed_output IS NULL OR length(observed_output)<=?)',[runId,runId,slot,l.maxRecordBytes,l.maxRecordBytes]);
+      if(old){
+        if(!matches(old,intent)||!current())return rejected('REVISION_CONFLICT');
+        return accepted({dispatch:false});
+      }
+      if(tx.get<{n:number}>('SELECT 1 AS n FROM dh_operation WHERE provider_id=? AND resource_namespace=? AND conflict_key=? AND fence_active=1',[ref.providerId,ref.resourceNamespace,ref.resourceKey]))return rejected('CONTROL_STOPPED');
+      const count=tx.get<{n:number}>('SELECT count(*) AS n FROM dh_operation WHERE run_id=?',[runId])?.n;
+      if(count===undefined||count>=l.maxOperationsPerRun||meta.subject_count>=l.maxStageSubjects)return rejected('BOUND_EXCEEDED');
+      const fields=[ref.operationId,runId,row.scope_id,runId,ref.providerId,ref.resourceNamespace,ref.resourceKey,slot,ref.inputDigest,'uncertain',1,adapter.adapterId,adapter.adapterPin,descriptorCodec,Buffer.from(descriptorJson),descriptorDigest,0,0,null,'unknown',null,'pending'] as const;
+      const bytes=meta.logical_payload_bytes+logicalBytes(fields);if(!natural(bytes)||bytes>l.maxPayloadBytes)return rejected('BOUND_EXCEEDED');
+      requireDurableCapacity(this.#db,this.#identity.path,l,bytes-meta.logical_payload_bytes);
+      if(!current()||!registeredOperationAdapter(manifest,adapter,l))return rejected('CONTROL_STOPPED');
+      if(tx.run('INSERT INTO dh_operation(operation_id,run_id,scope_id,occurrence_id,provider_id,resource_namespace,conflict_key,operation_slot,input_digest,state,fence_active,adapter_id,adapter_pin,descriptor_codec,descriptor,descriptor_digest,observation_revision,observation_count,observed_output,observation_kind,receipt_ref,delivery) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',fields).changes!==1||
+         tx.run('UPDATE dh_meta SET logical_payload_bytes=?,subject_count=subject_count+1 WHERE singleton=1 AND logical_payload_bytes=? AND subject_count=?',[bytes,meta.logical_payload_bytes,meta.subject_count]).changes!==1)throw Error('DH_OPERATION_INTENT');
+      return accepted({dispatch:true});
+    });
+    function matches(old:OperationRow,x:OperationIntent<AI,D>):boolean{
+      const r=x.ref;return old.operation_id===r.operationId&&old.run_id===runId&&old.occurrence_id===runId&&old.provider_id===r.providerId&&old.resource_namespace===r.resourceNamespace&&old.conflict_key===r.resourceKey&&old.operation_slot===r.operationSlot&&old.input_digest===r.inputDigest&&old.adapter_id===adapter.adapterId&&old.adapter_pin===adapter.adapterPin&&old.descriptor_codec===x.descriptorCodec&&old.descriptor_digest===x.descriptorDigest&&Buffer.from(old.descriptor).toString('utf8')===x.descriptorJson;
+    }
+    if(prepare.kind!=='accepted'||!intent)return operationUnknown();
+    const original=intent;
+    if(prepare.value.dispatch){
+      const sent=await root.work(1,async()=>{
+        if(!live()||!allowed(this.#options,'dispatch',runId)||!registeredOperationAdapter(manifest,adapter,p))return operationUnknown<void>();
+        try{await adapter.dispatch(original.ref,original.input,root.signal);}catch{/* 仅原始权威 readback 能确认已发生的效果。 */}
+        return {status:'COMPLETE',value:undefined};
+      });
+      if(sent.status!=='COMPLETE')return operationUnknown();
+    }
+    // 每一次实际观察在 I/O 之前独立持久扣次数，不允许未知状态触发重新提交。
+    const reserved=this.#operationTx<I,M,S,O,C,number>(bound,root,live,(tx,meta,l,_row,current)=>{
+      const old=tx.get<OperationRow>('SELECT * FROM dh_operation WHERE operation_id=? AND length(descriptor)<=? AND (observed_output IS NULL OR length(observed_output)<=?)',[original.ref.operationId,l.maxRecordBytes,l.maxRecordBytes]);
+      if(!old||!matches(old,original)||old.observation_count>=l.maxObservationsPerOperation||!current())return rejected('CONTROL_STOPPED');
+      const next=old.observation_count+1,revision=old.observation_revision+1;
+      const bytes=meta.logical_payload_bytes+logicalBytes([next,revision,'uncertain'])-logicalBytes([old.observation_count,old.observation_revision,old.state]);
+      if(!natural(bytes)||bytes>l.maxPayloadBytes)return rejected('BOUND_EXCEEDED');
+      requireDurableCapacity(this.#db,this.#identity.path,l,Math.max(0,bytes-meta.logical_payload_bytes));
+      if(tx.run("UPDATE dh_operation SET state='uncertain',observation_count=?,observation_revision=? WHERE operation_id=? AND observation_revision=? AND observation_count=? AND fence_active=1",[next,revision,old.operation_id,old.observation_revision,old.observation_count]).changes!==1||tx.run('UPDATE dh_meta SET logical_payload_bytes=? WHERE singleton=1 AND logical_payload_bytes=?',[bytes,meta.logical_payload_bytes]).changes!==1)throw Error('DH_OPERATION_OBSERVATION');
+      return accepted(revision);
+    });
+    if(reserved.kind!=='accepted')return operationUnknown();
+    const observation=await root.work(1,async()=>{
+      if(!live()||!allowed(this.#options,'dispatch',runId)||!registeredOperationAdapter(manifest,adapter,p))return operationUnknown<AO>();
+      const descriptor=decodeDurableValue(adapter.descriptor,original.descriptorJson,p,p.maxRecordBytes);if(descriptor.kind!=='accepted')return operationUnknown<AO>();
+      try{return snapshotOutcome(await adapter.readback({original:original.ref,descriptor:descriptor.value},root.signal));}catch{return operationUnknown<AO>();}
+    });
+    const settled=this.#operationTx<I,M,S,O,C,AO>(bound,root,live,(tx,meta,l,_row,current)=>{
+      const old=tx.get<OperationRow>('SELECT * FROM dh_operation WHERE operation_id=? AND length(descriptor)<=? AND (observed_output IS NULL OR length(observed_output)<=?)',[original.ref.operationId,l.maxRecordBytes,l.maxRecordBytes]);
+      if(!old||!matches(old,original)||old.observation_revision!==reserved.value||!current())return rejected('REVISION_CONFLICT');
+      const descriptor=decodeDurableValue(adapter.descriptor,original.descriptorJson,l,l.maxRecordBytes);if(descriptor.kind!=='accepted')return descriptor;
+      const result=classifyOperation(adapter,{original:original.ref,descriptor:descriptor.value},observation,l);if(result.kind!=='accepted')return result;
+      const v=result.value,output=Buffer.from(v.output);
+      if(old.observed_output!==null&&(old.observation_kind!==v.kind||old.receipt_ref!==v.receipt||!old.observed_output||Buffer.from(old.observed_output).toString()!==v.output))return {kind:'unknown',code:'PROVIDER_UNKNOWN'};
+      const bytes=meta.logical_payload_bytes+logicalBytes(['settled',output,v.kind,v.receipt])-logicalBytes([old.state,old.observed_output,old.observation_kind,old.receipt_ref]);
+      if(!natural(bytes)||bytes>l.maxPayloadBytes)return rejected('BOUND_EXCEEDED');
+      requireDurableCapacity(this.#db,this.#identity.path,l,Math.max(0,bytes-meta.logical_payload_bytes));
+      if(!current()||!registeredOperationAdapter(manifest,adapter,l))return rejected('CONTROL_STOPPED');
+      if(tx.run("UPDATE dh_operation SET state='settled',observed_output=?,observation_kind=?,receipt_ref=? WHERE operation_id=? AND observation_revision=? AND fence_active=1",[output,v.kind,v.receipt,old.operation_id,reserved.value]).changes!==1||tx.run('UPDATE dh_meta SET logical_payload_bytes=? WHERE singleton=1 AND logical_payload_bytes=?',[bytes,meta.logical_payload_bytes]).changes!==1)throw Error('DH_OPERATION_SETTLEMENT');
+      return v.kind==='definitively-never-committed'?{kind:'unknown',code:'PROVIDER_UNKNOWN'}:accepted(v.value);
+    });
+    return settled.kind==='accepted'?{status:'COMPLETE',value:settled.value}:operationUnknown();
   }
 
   /** 单一真实初始 continuation；不开放 wait/child/recovery 或任意业务回调。 */
@@ -2515,6 +2673,8 @@ export class DurableClientStore {
       if(!current||!bound.current()||!allowed(this.#options,'dispatch',runId)) return managedFailure('WORKFLOW_DURABLE_ADMISSION');
       executing=true;
       const live=()=>executing&&!root.signal.aborted?current:undefined;
+      const detach=attachDurableOperations(root,(slot,input,adapter)=>this.#executeOperation(bound,root,live,slot,input,adapter));
+      const detachArtifacts=attachDurableArtifacts(root,(ref,verify)=>this.#validateArtifact(bound,root,live,ref,verify));
       try {
         const memory=createLiveWorkflowMemory(this.#runtimeMemory(bound,root,live));
         return await root.work(1,async()=>{
@@ -2548,7 +2708,7 @@ export class DurableClientStore {
           candidate=encoded.value;
           return {status:'COMPLETE',value:decoded.value};
         });
-      }finally{executing=false;this.#liveMemoryViews.delete(live);}
+      }finally{detachArtifacts();detach();executing=false;this.#liveMemoryViews.delete(live);}
     },bound.definition.completion);
     if(publication&&publication.kind!=='accepted') return publication;
     return publication&&(result.status==='COMPLETE'||suspend!==undefined)?publication:rejected('CONTROL_STOPPED');
@@ -2601,7 +2761,7 @@ export class DurableClientStore {
           [runId,row.revision,row.revision,limits.maxRecordBytes]);
         const local=tx.get<{continuation:string;checkpoint:Uint8Array}>('SELECT continuation,checkpoint FROM '+durableDefinitionTable(bound.key)+' WHERE run_id=? AND scope_id=? AND def_key=? AND revision=? AND length(CAST(continuation AS BLOB))<=? AND length(checkpoint)<=?',
           [runId,scope,bound.key,row.revision,limits.maxKeyBytes,limits.maxCheckpointBytes]);
-        if(!stored||!local) return rejected('STORE_CORRUPT');
+        if(!stored||!local||!validArtifactClosure(tx,runId,scope,limits)||tx.get<{n:number}>("SELECT 1 AS n FROM dh_operation WHERE run_id=? AND state<>'settled' LIMIT 1",[runId])) return rejected('STORE_CORRUPT');
         const checkpoint=decodeRootCheckpointProjection(bound,runId,row.input_digest,local.continuation,local.checkpoint,limits,row.revision);
         if(checkpoint.kind!=='accepted') return checkpoint;
         if(checkpoint.value.children.some(c=>c.revision!==1)||checkpoint.value.occurrenceRevision<1) return rejected('STORE_CORRUPT');
@@ -3016,8 +3176,8 @@ export class DurableClientStore {
         const closure=validateCheckpointProjection(tx,runId,bound.key,row.input_digest,bound.definition.manifest,checkpoint.value.occurrenceRevision,checkpoint.value.children,limits,bound.definition.limits.maxDepth);
         if(closure.kind!=='accepted') return closure;
         if(tx.get<{n:number}>('SELECT 1 AS n FROM dh_wait WHERE run_id=? LIMIT 1',[runId])||
-           tx.get<{n:number}>('SELECT 1 AS n FROM dh_operation WHERE run_id=? LIMIT 1',[runId])||
-           tx.get<{n:number}>('SELECT 1 AS n FROM dh_artifact LIMIT 1',[])) return rejected('CONTROL_STOPPED');
+           (!call&&(!settlement||publication!==undefined||checkpointPublication!==undefined)&&tx.get<{n:number}>("SELECT 1 AS n FROM dh_operation WHERE run_id=? AND state<>'settled' LIMIT 1",[runId]))||
+           !validArtifactClosure(tx,runId,scope,limits)) return rejected('CONTROL_STOPPED');
         const ledger=readRootAdmissionLedger(tx,row,native.value,limits,bound.definition.manifest,closure.value,policy.revision);
         if(ledger.kind!=='accepted') return ledger;
         if(!settlement&&!nodeSettlement&&(meta.subject_count>=limits.maxStageSubjects||ledger.value.history.length>=limits.maxOperationsPerRun)) return rejected('BOUND_EXCEEDED');

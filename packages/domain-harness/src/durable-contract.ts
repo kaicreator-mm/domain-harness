@@ -472,11 +472,33 @@ export interface TrustedHostPolicy {readonly currentOwner:()=>OwnerIncarnation;
 export interface StoreOptions {readonly path:string;readonly namespace:string;readonly storeId:string;readonly policy:TrustedHostPolicy;
  readonly limits?:Readonly<Partial<DurableStoreLimits>>;readonly declarations:DurableRebindManifest}
 
+/** 类型化外部资源引用，不是资源本身或可转授的权限。
+ * @dhKind type
+ * @dhCapability workflow
+ */
+export interface ArtifactReference {readonly id:string;readonly owner:MemoryScope;readonly runId:string;
+ readonly occurrenceId:string;readonly resourceKind:string;readonly version:string;readonly digest?:string}
+/** 跨 incarnation 保持同一逻辑操作身份与资源冲突键。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface OperationRef {readonly operationId:string;readonly providerId:string;readonly resourceNamespace:string;readonly inputDigest:string;readonly resourceKey:string;readonly operationSlot:string}
+/** 仅由真实原始 Provider 权威证明得到的观察分类。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export type OperationObservation =
  | Readonly<{kind:'committed'|'authoritative-no-effect'|'definitively-never-committed';operationId:string;receiptRef:string}>
  | Readonly<{kind:'unknown';operationId:string;code:DurableErrorCode}>;
+/** 受信 Adapter 使用的原始身份与类型化描述符。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface OperationReadback<D> {readonly original:OperationRef;readonly descriptor:D}
+/** 可信注册的外部操作、原始读回和分类合同；不授予外部授权。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface OperationAdapter<I,D,O> {readonly providerId:string;readonly adapterId:string;readonly adapterPin:string;
  readonly resourceNamespace:(input:I)=>string;readonly input:DurableValueCodec<I>;readonly descriptor:DurableValueCodec<D>;readonly output:DurableValueCodec<O>;
  readonly makeReadback:(ref:OperationRef,input:I)=>D;
