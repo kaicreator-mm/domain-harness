@@ -290,7 +290,7 @@ export function snapshotSharedMemoryQuery(request:MemoryQuery,p:DurableStoreLimi
   const q=record(request,['scope','limit','maxExamined'],['cursor']);
   if (!q) return rejected('INVALID_DEFINITION');
   const scope=record(q.scope,['kind','id']);
-  if (!scope||!key(scope.id,p)||(scope.kind!=='app'&&scope.kind!=='user'&&scope.kind!=='session')) return rejected('SCOPE_DENIED');
+  if (!scope||!key(scope.id,p)||(scope.kind!=='app'&&scope.kind!=='user'&&scope.kind!=='session'&&scope.kind!=='task')) return rejected('SCOPE_DENIED');
   if (!time(q.limit)||!time(q.maxExamined)||q.limit<1||q.maxExamined<q.limit||
       q.limit>p.maxReturnItems||q.maxExamined>p.maxExaminedItems) return rejected('BOUND_EXCEEDED');
   if (Object.hasOwn(q,'cursor')&&!key(q.cursor,p)) return rejected('SCOPE_DENIED');
@@ -298,11 +298,11 @@ export function snapshotSharedMemoryQuery(request:MemoryQuery,p:DurableStoreLimi
     ...(typeof q.cursor==='string'?{cursor:q.cursor}:{})}));
 }
 
-/** T02b 直接共享入口只接受应用可授权的 app/user/session；运行/步骤关联等待实际接线。 */
+/** 共享逻辑 owner 包括 task/app/user/session；task 成员资格由当前受信 Host 策略核验，不把 task ID 当作 Run ID。 */
 export function sharedMemoryRef<M extends object,K extends keyof M & string>(namespace:string,domain:MemoryDomain<M>,
   fieldKey:K,scope:MemoryScope,id:string,revision:number,p:DurableStoreLimits):DurableReply<MemoryRef> {
   const s=record(scope,['kind','id']);
-  if (!s||!key(s.id,p)||(s.kind!=='app'&&s.kind!=='user'&&s.kind!=='session')||
+  if (!s||!key(s.id,p)||(s.kind!=='app'&&s.kind!=='user'&&s.kind!=='session'&&s.kind!=='task')||
       s.kind==='app'&&s.id!==namespace||!Object.hasOwn(domain.fields,fieldKey)) return rejected('SCOPE_DENIED');
   const field=domain.fields[fieldKey];
   if (![namespace,domain.id,domain.pin,fieldKey,field.codec.id,id].every(v=>key(v,p))||

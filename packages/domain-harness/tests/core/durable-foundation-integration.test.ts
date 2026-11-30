@@ -224,9 +224,12 @@ test('T02d candidate: public shared memory management supplies typed inputs to t
   const path=join(realpathSync(dir),'client.sqlite');
   const scope:MemoryScope={kind:'user',id:'buyer'},session:MemoryScope={kind:'session',id:'next-task'};
   let now=1000,permit=true,targetPermit=true,sourceCurrent=true,maintenanceCurrent=true,sourceUnknown=false,crossAllowed=true,continuity=true,deniedRun:string|undefined,known:KnownStoreIdentity|undefined;
+  const task:MemoryScope={kind:'task',id:'order-task'},targetTask:MemoryScope={kind:'task',id:'next-task'},foreignTask:MemoryScope={kind:'task',id:'foreign-task'};
+  let taskMember=true,targetTaskMember=true,withdrawOnConfirm=false;
   function domain<T>(id:string,codec:DurableValueCodec<T>):MemoryDomain<{plan:T}> {
-    return {id,pin:'v1',fields:{plan:{codec,scopes:['app','user','session'],maxEntries:8,retentionMs:1000,
+    return {id,pin:'v1',fields:{plan:{codec,scopes:['app','user','session','task'],maxEntries:8,retentionMs:1000,
       confirm:c=>{
+        if(withdrawOnConfirm&&c.provenance[0]?.scope.kind==='task') targetTaskMember=false;
         const source=c.provenance[0];
         if (!source||source.sourceId!==id+'-source'||id==='catalog'&&source.revision==='v1'&&!sourceCurrent) return {kind:'rejected',code:'SCOPE_DENIED'};
         if (sourceUnknown&&id==='maintenance') return {kind:'unknown',code:'PROVIDER_UNKNOWN'};
@@ -242,10 +245,10 @@ test('T02d candidate: public shared memory management supplies typed inputs to t
   const manifest=DurableRebindManifest.declare(r=>{r.memory(catalog);r.memory(maintenance);});
   const descriptor=<T>(d:MemoryDomain<{plan:T}>)=>({kind:'memory',key:d.id,descriptor:{id:d.id,pin:d.pin,
     fields:[{key:'plan',codec:{id:d.fields.plan.codec.id,version:d.fields.plan.codec.version},
-      scopes:['app','session','user'],maxEntries:8,retentionMs:1000}]}});
+      scopes:['app','session','task','user'],maxEntries:8,retentionMs:1000}]}});
   const manifestDigest=hash('dh-rebind-manifest-v1',[descriptor(catalog),descriptor(maintenance)]);
   const policy:TrustedHostPolicy={
-    authorize:r=>!permit||r.scope.id===session.id&&!targetPermit||r.action==='memory-read'&&r.scope.kind==='workflow'&&r.runId===deniedRun?{kind:'rejected',code:'SCOPE_DENIED'}:{kind:'accepted',value:undefined},
+    authorize:r=>!permit||r.scope.kind==='session'&&r.scope.id===session.id&&!targetPermit||r.action==='memory-read'&&r.scope.kind==='workflow'&&r.runId===deniedRun||r.scope.kind==='task'&&!(r.scope.id===task.id&&taskMember||r.scope.id===targetTask.id&&targetTaskMember)?{kind:'rejected',code:'SCOPE_DENIED'}:{kind:'accepted',value:undefined},
     currentOwner:()=>({id:'public-memory',hostId:'local',processId:process.pid,incarnationNonce:'fixture'}),
     trustedNow:()=>({kind:'accepted',value:{wallMs:now,sourceId:'clock'}}),
     confirmContinuity:i=>continuity&&known!==undefined&&Object.keys(known).every(k=>i[k as keyof KnownStoreIdentity]===known?.[k as keyof KnownStoreIdentity])?{kind:'accepted',value:undefined}:{kind:'rejected',code:'RESTORE_UNPROVEN'},
@@ -261,6 +264,57 @@ test('T02d candidate: public shared memory management supplies typed inputs to t
     const p=take(store.inspectLimits());
     known={storeId:options.storeId,namespace:options.namespace,path,generation:0,manifestDigest,policyRevision:p.revision,policyDigest:p.digest};
     const a=take(store.memory(catalog)),b=take(store.memory(maintenance));
+    // task 由受信 Host 成员资格决定，不能把 task 字符串或同名 session 当成 Run/授权。
+    const taskCandidate=<T>(id:string,value:T,revision='task-v1'):MemoryCandidate<T>=>({value,origin:'user',sources:[],
+      provenance:[{sourceId:id+'-source',revision,scope:task}]});
+    const taskDate=new Date('2027-02-01T00:00:00Z');
+    const taskQty=take(a.capture('plan',task,taskCandidate('catalog',9n)));
+    const taskDue=take(b.capture('plan',task,taskCandidate('maintenance',taskDate)));
+    const taskDerived=take(a.capture('plan',task,{value:27n,origin:'derived',sources:[taskQty,taskDue],
+      provenance:[...taskCandidate('catalog',9n).provenance,...taskCandidate('maintenance',taskDate).provenance]}));
+    const rawTask=new DatabaseSync(path);
+    try {
+      const snapshot=()=>({rows:rawTask.prepare('SELECT * FROM dh_memory ORDER BY memory_id').all(),
+        locators:rawTask.prepare('SELECT * FROM dh_memory_locator ORDER BY locator_key').all(),
+        edges:rawTask.prepare('SELECT * FROM dh_memory_dependency ORDER BY dependent_key,source_key').all(),meta:rawTask.prepare('SELECT * FROM dh_meta').get()});
+      const before=snapshot();
+      assert.equal(take(a.read('plan',taskQty)).value,9n);
+      assert.deepEqual(take(b.read('plan',taskDue)).value,taskDate);
+      assert.equal(take(a.read('plan',taskDerived)).value,27n);
+      assert.equal(take(a.query('plan',{scope:task,limit:2,maxExamined:2})).records.length,2);
+      assert.equal(take(b.queryMetadata('plan',{scope:task,limit:1,maxExamined:1})).records[0]?.ref.id,taskDue.id);
+      assert.deepEqual(take(a.handoff(taskDerived,targetTask)),taskDerived);
+      assert.deepEqual(take(b.handoff(taskDue,targetTask)),taskDue);
+      assert.equal(a.handoff(taskQty,foreignTask).kind,'rejected');
+      assert.equal(a.read('plan',{...taskQty,scope:foreignTask}).kind,'rejected');
+      assert.equal(a.read('plan',{...taskQty,scope:{kind:'session',id:task.id}}).kind,'rejected');
+      assert.equal(a.capture('plan',foreignTask,{...taskCandidate('catalog',9n),provenance:[{sourceId:'catalog-source',revision:'task-v1',scope:foreignTask}]}).kind,'rejected');
+      assert.equal(a.query('plan',{scope:foreignTask,limit:1,maxExamined:1}).kind,'rejected');
+      assert.equal(a.queryMetadata('plan',{scope:foreignTask,limit:1,maxExamined:1}).kind,'rejected');
+      targetTaskMember=false;assert.equal(a.handoff(taskDerived,targetTask).kind,'rejected');targetTaskMember=true;
+      withdrawOnConfirm=true;assert.equal(a.handoff(taskDerived,targetTask).kind,'rejected');
+      withdrawOnConfirm=false;targetTaskMember=true;
+      taskMember=false;
+      assert.equal(a.read('plan',taskQty).kind,'rejected');
+      assert.equal(a.metadata(taskQty).kind,'rejected');
+      assert.equal(a.query('plan',{scope:task,limit:1,maxExamined:1}).kind,'rejected');
+      assert.equal(a.queryMetadata('plan',{scope:task,limit:1,maxExamined:1}).kind,'rejected');
+      assert.equal(a.handoff(taskQty,targetTask).kind,'rejected');
+      assert.equal(a.correct('plan',taskQty,taskCandidate('catalog',10n,'task-v2')).kind,'rejected');
+      assert.equal(b.revoke(taskDue).kind,'rejected');
+      assert.deepEqual(snapshot(),before);
+      taskMember=true;
+      const revisedTask=take(a.correct('plan',taskQty,taskCandidate('catalog',10n,'task-v2')));
+      assert.equal(a.read('plan',taskQty).kind,'rejected');
+      assert.equal(a.read('plan',taskDerived).kind,'rejected');
+      assert.equal(take(a.read('plan',revisedTask)).value,10n);
+      assert.equal(take(a.metadata({...taskDerived,revision:taskDerived.revision+1})).status,'invalidated');
+      take(b.revoke(taskDue));
+      assert.equal(b.read('plan',taskDue).kind,'rejected');
+      assert.equal(take(b.metadata({...taskDue,revision:taskDue.revision+1})).status,'revoked');
+      assert.equal(a.capture('plan',task,taskCandidate('catalog',9n)).kind,'rejected');
+    } finally {rawTask.close();}
+
     // 实际接纳的请求/消费 Run；普通原生业务成员消费原引用，不将 CREATED 宣告为完成。
     const catalogOnly=DurableRebindManifest.declare(r=>r.memory(catalog));
     const maintenanceOnly=DurableRebindManifest.declare(r=>r.memory(maintenance));

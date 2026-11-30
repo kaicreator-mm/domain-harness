@@ -1419,7 +1419,8 @@ export class DurableClientStore {
     const supplied=JSON.parse(snapshot.value) as MemoryRef;
     const recipient=JSON.parse(destination.value) as MemoryScope;
     if (Object.keys(recipient).length!==2||!identifier(recipient.id,limits.maxKeyBytes)||
-        !['workflow','app','user','session'].includes(recipient.kind)||recipient.kind==='app'&&recipient.id!==this.#options.namespace) return rejected('SCOPE_DENIED');
+        !['workflow','app','user','session','task'].includes(recipient.kind)||recipient.kind==='app'&&recipient.id!==this.#options.namespace) return rejected('SCOPE_DENIED');
+    // task 为 Host 管理的逻辑成员资格，非 SDK Run 主键；当前授权在事务前、中、后重复核验。
     const runId=recipient.kind==='workflow'?recipient.id:undefined;
     let declaredTarget:(()=>boolean)|undefined;
     let targetManifest:DurableRebindManifest|undefined;

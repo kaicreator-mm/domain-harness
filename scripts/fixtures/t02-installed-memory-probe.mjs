@@ -11,9 +11,9 @@ const ok=value=>({kind:'accepted',value}),deny=code=>({kind:'rejected',code});
 const take=r=>{assert.equal(r.kind,'accepted',r.code);return r.value;};
 const quantity={id:'qty',version:1,encode:v=>v.toString(),decode:v=>typeof v==='string'&&/^[1-9]\d*$/.test(v)?ok(BigInt(v)):deny('CODEC_INVALID')};
 const date={id:'inspection-date',version:1,encode:v=>v.toISOString(),decode:v=>typeof v==='string'&&Number.isFinite(Date.parse(v))?ok(new Date(v)):deny('CODEC_INVALID')};
-const scope={kind:'user',id:'customer'};
-let dateCurrent=true,allowCross=true,permit=true,now=1000,known;
-const field=(codec,confirm)=>({codec,scopes:['user'],maxEntries:8,retentionMs:1000,confirm});
+const scope={kind:'task',id:'customer-order'},target={kind:'task',id:'reservation-task'};
+let dateCurrent=true,allowCross=true,permit=true,targetMember=true,sourceMember=true,now=1000,known;
+const field=(codec,confirm)=>({codec,scopes:['task','user'],maxEntries:8,retentionMs:1000,confirm});
 const direct=(c,name)=>c.origin==='user'&&c.provenance[0]?.sourceId===name?ok({value:c.value,confirmation:{status:'confirmed',source:c.provenance[0]}}):deny('SCOPE_DENIED');
 const catalog={id:'catalog',pin:'v1',fields:{
   quantity:field(quantity,c=>direct(c,'quantity')),
@@ -26,7 +26,7 @@ const describe=d=>({kind:'memory',key:d.id,descriptor:{id:d.id,pin:d.pin,fields:
   const f=d.fields[key];return {key,codec:{id:f.codec.id,version:f.codec.version},scopes:f.scopes,maxEntries:f.maxEntries,retentionMs:f.retentionMs};
 })}});
 const manifestDigest=createHash('sha256').update('dh-rebind-manifest-v1\0').update(canonical([describe(catalog),describe(repair)])).digest('hex');
-const policy={authorize:()=>permit?ok(undefined):deny('SCOPE_DENIED'),currentOwner:()=>({id:'installed-memory',hostId:'local',processId:process.pid,incarnationNonce:'fixture'}),
+const policy={authorize:r=>permit&&(r.scope.kind!=='task'||r.scope.id===scope.id&&sourceMember||r.scope.id===target.id&&targetMember)?ok(undefined):deny('SCOPE_DENIED'),currentOwner:()=>({id:'installed-memory',hostId:'local',processId:process.pid,incarnationNonce:'fixture'}),
   trustedNow:()=>ok({wallMs:now,sourceId:'clock'}),confirmContinuity:i=>known&&canonical(i)===canonical(known)?ok(undefined):deny('RESTORE_UNPROVEN'),
   confirmExclusiveMaintenance:()=>ok(undefined),confirmFormerStopped:()=>deny('OWNER_UNPROVEN'),verifyCurrentness:async()=>deny('RESTORE_UNPROVEN')};
 const dir=realpathSync(mkdtempSync(join(tmpdir(),'dh-installed-memory-'))),path=join(dir,'memory.sqlite');
@@ -46,6 +46,12 @@ try {
   allowCross=false;assert.equal(a.capture('reservation',scope,derived).kind,'rejected');allowCross=true;
   assert.equal(a.capture('reservation',scope,{...derived,sources:[qty,{...dateRef,fieldKey:'quantity'}]}).kind,'rejected');
   const joined=take(a.capture('reservation',scope,derived));
+  assert.deepEqual(take(a.handoff(joined,target)),joined);
+  targetMember=false;assert.equal(a.handoff(joined,target).kind,'rejected');targetMember=true;
+  assert.equal(a.handoff(joined,{kind:'task',id:'foreign'}).kind,'rejected');
+  sourceMember=false;assert.equal(a.read('reservation',joined).kind,'rejected');
+  assert.equal(a.queryMetadata('reservation',{scope,limit:1,maxExamined:1}).kind,'rejected');
+  assert.equal(a.handoff(joined,target).kind,'rejected');sourceMember=true;
   const execute=()=>new StandardWorkflowSession({maxCalls:1,maxSteps:3,maxDepth:0}).run(()=>{
     const r=a.read('reservation',joined);
     return r.kind==='accepted'?{status:'COMPLETE',value:r.value.value}:{status:'REJECT',reason:{code:'MEMORY_DENIED',message:'source unavailable'}};
