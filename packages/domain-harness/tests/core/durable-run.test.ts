@@ -1769,3 +1769,75 @@ test('T03c: actual native activity beyond the configured slice cannot publish or
     }finally{sql.close();}
   }finally{store?.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+test('T03b: declared child physical state is typed, atomic and never an independently executable root',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-child-state-'));
+  async function exercise<T>(id:string,codec:DurableValueCodec<T>,input:T,state:T):Promise<void>{
+    const path=join(dir,id+'.sqlite'),empty=DurableRebindManifest.declare(()=>{});
+    let known:KnownStoreIdentity|undefined,initialized=0,denyChild=false,withdraw=false,now=1000;
+    const child=definition(id+'-child',codec,empty,v=>{assert.deepEqual(v,input);initialized++;if(withdraw)denyChild=true;return state;});
+    const other=definition(id+'-other',codec,empty,v=>v);
+    const slot={key:'child',pin:child.pin,input:child.input,output:child.output};
+    const registry=DurableRebindManifest.declare(r=>r.child(slot,child));
+    const root=definition(id+'-root',codec,registry,v=>v);
+    const host=policy(()=>known,()=>now);
+    const options:StoreOptions={path,namespace:'app',storeId:id,declarations:registry,policy:{...host,
+      authorize:r=>denyChild&&r.action==='create'&&r.runId!==undefined?{kind:'rejected',code:'SCOPE_DENIED'}:host.authorize(r)}};
+    let store:DurableClientStore|undefined;
+    try{
+      store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+      let a=take(store.bind(root)),b=take(store.bind(child));const foreign=take(store.bind(other));
+      const created=take(store.createRun(a,'root',input)),claimed=take(store.claimRun(a,created.id,0));
+      const staged=take(store.rootCheckpoint(a,created.id,claimed,{next:'finish',state:input,pending:{parentId:created.id,kind:'child',declaration:slot,instanceKey:'one',input}}));
+      const idChild=staged.pending[0]!.id;
+      const raw=new DatabaseSync(path);
+      try{
+        const table='dh_wf_'+b.key;
+        const snapshot=()=>({runs:raw.prepare('SELECT * FROM dh_runs ORDER BY run_id').all(),local:raw.prepare('SELECT * FROM '+table).all(),
+          occ:raw.prepare('SELECT * FROM dh_occurrences ORDER BY occurrence_id').all(),res:raw.prepare('SELECT * FROM dh_reservation').all(),meta:raw.prepare('SELECT * FROM dh_meta').get()});
+        const before=snapshot();
+        assert.equal(store.materializePendingChild(a,created.id,claimed,b,idChild).kind,'rejected');
+        assert.equal(store.materializePendingChild(a,created.id,staged.run,foreign,idChild).kind,'rejected');
+        assert.equal(store.materializePendingChild(a,created.id,staged.run,b,'foreign').kind,'rejected');
+        assert.equal(initialized,0);assert.deepEqual(snapshot(),before);
+        withdraw=true;
+        assert.equal(store.materializePendingChild(a,created.id,staged.run,b,idChild).kind,'rejected');
+        denyChild=false;withdraw=false;assert.equal(initialized,1);assert.deepEqual(snapshot(),before);
+        raw.exec('CREATE TRIGGER child_state_fault BEFORE INSERT ON '+table+" BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
+        assert.equal(store.materializePendingChild(a,created.id,staged.run,b,idChild).kind,'rejected');
+        raw.exec('DROP TRIGGER child_state_fault');assert.equal(initialized,2);assert.deepEqual(snapshot(),before);
+        const actual=take(store.materializePendingChild(a,created.id,staged.run,b,idChild));
+        assert.equal(initialized,3);assert.equal(actual.id,idChild);assert.equal(actual.parentId,created.id);assert.equal(actual.rootId,created.id);assert.equal(actual.phase,'CREATED');
+        const after=snapshot(),childRow=after.runs.find(r=>r.run_id===idChild)!;
+        assert.equal(childRow.def_key,b.key);assert.equal(childRow.owner_incarnation,null);assert.equal(childRow.epoch,0);assert.equal(childRow.outcome_json,null);
+        const pending=JSON.parse(String(childRow.budget_json)) as {kind:string;rootId:string;remaining?:unknown};
+        assert.equal(pending.kind,'pending-child');assert.equal(pending.rootId,created.id);assert.equal(pending.remaining,undefined);
+        assert.equal(childRow.deadline_ms,after.runs.find(r=>r.run_id===created.id)?.deadline_ms);
+        assert.equal(after.local.length,1);assert.equal(after.local[0]?.memory_revision,0);
+        const checkpoint=take(decodeRootCheckpoint(b,idChild,String(childRow.input_digest),String(after.local[0]?.continuation),after.local[0]?.checkpoint as Uint8Array,b.limits,0));
+        assert.deepEqual(checkpoint.state,state);assert.equal(checkpoint.occurrenceRevision,0);
+        assert.deepEqual(after.occ,before.occ);assert.deepEqual(after.res,before.res);assert.equal(after.meta?.subject_count,before.meta?.subject_count);
+        const measure=(r:Record<string,unknown>)=>Object.values(r).reduce<number>((n,v)=>n+(v===null||v===undefined?0:v instanceof Uint8Array?v.byteLength:Buffer.byteLength(String(v))),0);
+        assert.equal(Number(after.meta?.logical_payload_bytes)-Number(before.meta?.logical_payload_bytes),measure(childRow)+measure(after.local[0]!));
+        assert.equal(store.claimRun(b,idChild,0).kind,'rejected');
+        assert.equal((await store.resumeBound(b,idChild,0)).kind,'rejected');
+        assert.equal(store.createRun(b,'child:'+idChild,input).kind,'rejected');
+        assert.equal((await store.executeInitialContinuation(a,created.id,staged.run)).kind,'rejected');
+        assert.deepEqual(take(store.materializePendingChild(a,created.id,staged.run,b,idChild)),actual);assert.equal(initialized,3);
+        assert.deepEqual(snapshot(),after);
+        take(store.close());store=take(DurableClientStore.open(options,'open-known'));a=take(store.bind(root));b=take(store.bind(child));
+        assert.deepEqual(take(store.materializePendingChild(a,created.id,staged.run,b,idChild)),actual);assert.equal(initialized,3);
+        const originalBlob=after.local[0]?.checkpoint as Uint8Array;
+        const altered=JSON.parse(Buffer.from(originalBlob).toString('utf8')) as {stateJson:string};altered.stateJson=JSON.stringify(codec.encode(input));
+        raw.prepare('UPDATE '+table+' SET checkpoint=? WHERE run_id=?').run(Buffer.from(JSON.stringify(altered)),idChild);
+        assert.equal(store.materializePendingChild(a,created.id,staged.run,b,idChild).kind,'rejected');
+        raw.prepare('UPDATE '+table+' SET checkpoint=? WHERE run_id=?').run(originalBlob,idChild);
+        now=6000;assert.equal(store.materializePendingChild(a,created.id,staged.run,b,idChild).kind,'rejected');assert.deepEqual(snapshot(),after);
+      }finally{raw.close();}
+    }finally{store?.close();}
+  }
+  try{
+    await exercise('child-catalog',quantity,12n,24n);
+    await exercise('child-maintenance',deadline,new Date('2027-01-01T00:00:00Z'),new Date('2027-01-08T00:00:00Z'));
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});

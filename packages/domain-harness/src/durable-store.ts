@@ -611,6 +611,7 @@ export class DurableClientStore {
       return present?rejected('BOUND_EXCEEDED'):accepted(undefined);
     }
     if (!allowed(this.#options,'read',row.run_id)) return rejected('SCOPE_DENIED');
+    if (row.parent_id!==null||row.root_id!==row.run_id) return rejected('REVISION_CONFLICT');
     if (row.def_key!==bound.key || row.input_digest!==identity.inputDigest ||
         row.initial_policy_revision!==identity.policyRevision || row.initial_policy_digest!==identity.policyDigest ||
         row.initial_policy_json!==identity.policyJson) return rejected('REVISION_CONFLICT');
@@ -656,6 +657,8 @@ export class DurableClientStore {
         const row=tx.get<RunRow>(runSelect+' WHERE run_id=? AND scope_id=? AND def_key=?'+runBounds,
           [runId,this.#options.namespace,bound.key,p.maxCheckpointBytes,p.maxRecordBytes]);
         if (!row) return rejected<R>('SCOPE_DENIED');
+        // 子 Run 的本地状态不能借未执行根的 Memory 接口绕过祖先准入。
+        if(row.parent_id!==null||row.root_id!==runId) return rejected<R>('CONTROL_STOPPED');
         if(live&&!this.#liveMemoryViews.has(live)) return rejected<R>('SCOPE_DENIED');
         const liveView=live?.();
         if(live){
@@ -1996,6 +1999,7 @@ export class DurableClientStore {
         if (!allowed(this.#options,'advance',runId)||!bound.current()) return rejected<RunView>('SCOPE_DENIED');
         const row=tx.get<RunRow>(runSelect+' WHERE run_id=? AND scope_id=? AND def_key=?'+runBounds,[runId,scope,bound.key,p.maxCheckpointBytes,p.maxRecordBytes]);
         if (!row) return rejected<RunView>('SCOPE_DENIED');
+        if(row.parent_id!==null||row.root_id!==runId) return rejected<RunView>('CONTROL_STOPPED');
         const existingView=runView(row,bound.pin);
         if (existingView.kind!=='accepted') return existingView;
         if (row.revision!==expectedRevision) return rejected<RunView>('REVISION_CONFLICT');
@@ -2195,6 +2199,129 @@ export class DurableClientStore {
       });
     } catch(error) {return failure(error);}
     finally {this.#creating=false;}
+  }
+
+  /** 只物化已登记的直接子节点状态，不签发独立根预算或执行权。 */
+  materializePendingChild<I,M extends object,S,O,C extends string,CI,CM extends object,CS,CO,CC extends string>(
+    bound:BoundDefinition<I,M,S,O,C>,runId:string,expected:Pick<RunView,'revision'|'epoch'|'controlRevision'>,
+    child:BoundDefinition<CI,CM,CS,CO,CC>,occurrenceId:string,
+  ):DurableReply<RunView> {
+    if(this.#closed||this.#creating) return rejected('STORE_UNADMITTED');
+    const policy=this.#effective,p=policy.limits,scope=this.#options.namespace,started=performance.now();
+    if(this.#bindings.get(bound)!==policy||this.#bindings.get(child)!==policy||!bound.current()||!child.current()) return rejected('PIN_MISMATCH');
+    if(!identifier(runId,p.maxKeyBytes)||!identifier(occurrenceId,p.maxKeyBytes)||runId===occurrenceId||
+      !expected||!natural(expected.revision)||!natural(expected.epoch)||!natural(expected.controlRevision)) return rejected('INVALID_DEFINITION');
+    const expectedRevision=expected.revision,expectedEpoch=expected.epoch,expectedControl=expected.controlRevision;
+    const authorized=()=>allowed(this.#options,'advance',runId)&&allowed(this.#options,'create',occurrenceId)&&allowed(this.#options,'read',occurrenceId)&&bound.current()&&child.current();
+    this.#creating=true;
+    try{
+      if(!authorized()) return rejected('SCOPE_DENIED');
+      const owner=currentOwner(this.#options.policy,p.maxKeyBytes);
+      if(owner.kind!=='accepted') return owner;
+      const encoded=ownerEncoding(owner.value,p);
+      if(encoded.kind!=='accepted') return encoded;
+      return this.#timedTx<DurableReply<RunView>>(started,p.localOperationMs,tx=>{
+        const meta=metadata(tx);
+        if(!this.#current(meta)||!authorized()) return rejected('REVISION_CONFLICT');
+        const root=tx.get<RunRow>(runSelect+' WHERE run_id=? AND scope_id=? AND def_key=?'+runBounds,[runId,scope,bound.key,p.maxCheckpointBytes,p.maxRecordBytes]);
+        if(!root||root.root_id!==runId||root.parent_id!==null) return rejected('SCOPE_DENIED');
+        if(root.epoch!==expectedEpoch||root.owner_incarnation!==encoded.value) return rejected('STALE_EPOCH');
+        if(root.revision!==expectedRevision||root.control_revision!==expectedControl) return rejected('REVISION_CONFLICT');
+        if(root.phase!=='RUNNING'||root.stop_intent!=='none'||root.epoch!==1||root.initial_policy_revision>policy.revision) return rejected('CONTROL_STOPPED');
+        const original=decodePolicy(root.initial_policy_json,root.initial_policy_digest,'run');
+        if(original.kind!=='accepted') return original;
+        const rootLimits=intersectDurableLimits(original.value,bound.limits);
+        if(rootLimits.kind!=='accepted') return rootLimits;
+        const effective=intersectDurableLimits(rootLimits.value,child.limits);
+        if(effective.kind!=='accepted') return effective;
+        const limits=effective.value;
+        timeGate(started,limits.localOperationMs);
+        const native=prepareNativeRoot(bound,rootLimits.value);
+        if(native.kind!=='accepted') return native;
+        const ledger=validateInitialNativeLedger(root,native.value,rootLimits.value);
+        if(ledger.kind!=='accepted') return ledger;
+        if(tx.get<{n:number}>('SELECT 1 AS n FROM dh_reservation WHERE root_id=? LIMIT 1',[runId])||
+          tx.get<{n:number}>('SELECT 1 AS n FROM dh_local_budget WHERE root_id=? LIMIT 1',[runId])||
+          tx.get<{n:number}>('SELECT 1 AS n FROM dh_operation WHERE run_id=? LIMIT 1',[runId])||
+          tx.get<{n:number}>('SELECT 1 AS n FROM dh_wait WHERE run_id=? LIMIT 1',[runId])) return rejected('CONTROL_STOPPED');
+        const local=tx.get<{continuation:string;checkpoint:Uint8Array}>('SELECT continuation,checkpoint FROM '+durableDefinitionTable(bound.key)+' WHERE run_id=? AND scope_id=? AND def_key=? AND revision=? AND length(checkpoint)<=? AND length(CAST(continuation AS BLOB))<=?',
+          [runId,scope,bound.key,root.revision,rootLimits.value.maxCheckpointBytes,rootLimits.value.maxKeyBytes]);
+        if(!local) return rejected('STORE_CORRUPT');
+        const checkpoint=decodeRootCheckpoint(bound,runId,root.input_digest,local.continuation,local.checkpoint,rootLimits.value,root.revision);
+        if(checkpoint.kind!=='accepted') return checkpoint;
+        const closure=validatePendingClosure(tx,runId,bound.key,root.input_digest,bound.definition.manifest,checkpoint.value.occurrenceRevision,checkpoint.value.children,rootLimits.value,bound.definition.limits.maxDepth);
+        if(closure.kind!=='accepted') return closure;
+        const node=closure.value.find(n=>n.id===occurrenceId&&n.kind==='child'&&n.parentId===runId);
+        if(!node||node.pinDigest!==child.key) return rejected('PIN_MISMATCH');
+        const declaration=lookupOccurrenceDeclaration(bound.definition.manifest,'child',node.declarationKey,limits);
+        if(declaration.kind!=='accepted'||declaration.value.childDefinition!==child.definition) return rejected('PIN_MISMATCH');
+        const time=currentTrustedTime(this.#options.policy,limits.maxKeyBytes);
+        if(time.kind!=='accepted') return time;
+        const clock=validateRunClock(root,time.value,limits);
+        if(clock.kind!=='accepted') return clock;
+        const narrowed={...child,limits,current:()=>bound.current()&&child.current()};
+        const input=encodeDurableValue(child.definition.input,node.input as CI,limits,limits.maxRecordBytes);
+        if(input.kind!=='accepted'||durableDigest(input.value)!==node.inputDigest) return rejected('CODEC_INVALID');
+        const identity=prepareRunIdentity(narrowed,node.input as CI,undefined,policy);
+        if(identity.kind!=='accepted') return identity;
+        const requestKey='child:'+occurrenceId;
+        if(!identifier(requestKey,limits.maxKeyBytes)) return rejected('BOUND_EXCEEDED');
+        const table=durableDefinitionTable(child.key);
+        const pendingBudget=(blob:Uint8Array,deadline:number|null)=>canonicalDurableJson({kind:'pending-child',rootId:runId,parentId:runId,
+          occurrenceId,requestDigest:identity.value.inputDigest,clockSource:time.value.sourceId,checkpointDigest:durableDigest(Buffer.from(blob).toString('utf8')),deadline},limits,limits.maxCheckpointBytes);
+        const prior=tx.get<RunRow>(runSelect+' WHERE run_id=?'+runBounds,[occurrenceId,limits.maxCheckpointBytes,limits.maxRecordBytes]);
+        if(prior){
+          if(prior.scope_id!==scope||prior.root_id!==runId||prior.parent_id!==runId||prior.def_key!==child.key||prior.request_key!==requestKey||
+            prior.input_digest!==identity.value.inputDigest||prior.initial_policy_json!==identity.value.policyJson||prior.initial_policy_digest!==identity.value.policyDigest||
+            prior.initial_policy_revision!==identity.value.policyRevision||prior.phase!=='CREATED'||prior.owner_incarnation!==null||prior.epoch!==0||prior.revision!==0||
+            prior.control_revision!==0||prior.stop_intent!=='none'||prior.delivery!=='pending'||
+            root.deadline_ms!==null&&(prior.deadline_ms===null||prior.deadline_ms>root.deadline_ms)||
+            !tx.get<{n:number}>('SELECT 1 AS n FROM dh_runs WHERE run_id=? AND outcome_json IS NULL AND result_revision IS NULL',[occurrenceId])) return rejected('STORE_CORRUPT');
+          const existing=tx.get<{continuation:string;checkpoint:Uint8Array}>('SELECT continuation,checkpoint FROM '+table+' WHERE run_id=? AND scope_id=? AND def_key=? AND revision=0 AND memory_revision=0 AND local_memory=? AND length(checkpoint)<=? AND length(CAST(continuation AS BLOB))<=?',
+            [occurrenceId,scope,child.key,Buffer.from('{}'),limits.maxCheckpointBytes,limits.maxKeyBytes]);
+          if(!existing) return rejected('STORE_CORRUPT');
+          const decoded=decodeRootCheckpoint(narrowed,occurrenceId,prior.input_digest,existing.continuation,existing.checkpoint,limits,0);
+          const budget=pendingBudget(existing.checkpoint,prior.deadline_ms);
+          if(decoded.kind!=='accepted'||budget.kind!=='accepted'||prior.budget_json!==budget.value||!authorized()) return rejected('STORE_CORRUPT');
+          const finalTime=currentTrustedTime(this.#options.policy,limits.maxKeyBytes),finalOwner=currentOwner(this.#options.policy,limits.maxKeyBytes);
+          if(finalOwner.kind!=='accepted'||JSON.stringify(finalOwner.value)!==JSON.stringify(owner.value)) return {kind:'unknown',code:'OWNER_UNPROVEN'};
+          if(finalTime.kind!=='accepted'||finalTime.value.sourceId!==time.value.sourceId||finalTime.value.wallMs<time.value.wallMs) return {kind:'unknown',code:'CLOCK_UNPROVEN'};
+          const rootClock=validateRunClock(root,finalTime.value,limits);
+          if(rootClock.kind!=='accepted') return rootClock;
+          const valid=validateRunClock(prior,finalTime.value,limits);
+          if(valid.kind!=='accepted') return valid;
+          if(!authorized()) return rejected('SCOPE_DENIED');
+          return runView(prior,child.pin);
+        }
+        if(tx.get<{n:number}>('SELECT 1 AS n FROM dh_runs WHERE run_id=? OR (scope_id=? AND request_key=?)',[occurrenceId,scope,requestKey])) return rejected('REVISION_CONFLICT');
+        const count=tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_runs LIMIT ?)',[limits.maxRuns])?.n;
+        if(count===undefined||count>=limits.maxRuns) return rejected('BOUND_EXCEEDED');
+        const initial=initializeRun(narrowed,identity.value,time.value,occurrenceId);
+        if(initial.kind!=='accepted') return initial;
+        const value=initial.value,deadline=root.deadline_ms===null?value.deadline:value.deadline===null?root.deadline_ms:Math.min(root.deadline_ms,value.deadline);
+        const finalTime=currentTrustedTime(this.#options.policy,limits.maxKeyBytes),finalOwner=currentOwner(this.#options.policy,limits.maxKeyBytes);
+        if(finalOwner.kind!=='accepted'||JSON.stringify(finalOwner.value)!==JSON.stringify(owner.value)) return {kind:'unknown',code:'OWNER_UNPROVEN'};
+        if(finalTime.kind!=='accepted'||finalTime.value.sourceId!==time.value.sourceId||finalTime.value.wallMs<time.value.wallMs) return {kind:'unknown',code:'CLOCK_UNPROVEN'};
+        if(deadline!==null&&finalTime.value.wallMs>=deadline) return rejected('DEADLINE_EXPIRED');
+        if(!authorized()) return rejected('SCOPE_DENIED');
+        const budget=pendingBudget(value.checkpoint,deadline);
+        if(budget.kind!=='accepted') return budget;
+        const empty=Buffer.from('{}');
+        const fields=[occurrenceId,scope,runId,runId,child.key,requestKey,value.inputDigest,finalTime.value.wallMs,deadline,budget.value,value.policyRevision,value.policyDigest,value.policyJson] as const;
+        const bytes=meta.logical_payload_bytes+logicalBytes([...fields,occurrenceId,scope,child.key,value.continuation,value.checkpoint,empty,'CREATED','pending','none',0,0,0,0,0]);
+        if(!natural(bytes)||bytes>limits.maxPayloadBytes) return rejected('BOUND_EXCEEDED');
+        requireDurableCapacity(this.#db,this.#identity.path,limits,bytes-meta.logical_payload_bytes);
+        // occurrence 已计入 subject_count；子 Run 是该同一逻辑 subject 的物理状态。
+        if(tx.run("INSERT INTO dh_runs(run_id,scope_id,root_id,parent_id,def_key,request_key,input_digest,last_trusted_ms,deadline_ms,budget_json,initial_policy_revision,initial_policy_digest,initial_policy_json,phase) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,'CREATED')",fields).changes!==1||
+          tx.run('INSERT INTO '+table+'(run_id,scope_id,def_key,revision,memory_revision,continuation,checkpoint,local_memory) VALUES(?,?,?,0,0,?,?,?)',[occurrenceId,scope,child.key,value.continuation,value.checkpoint,empty]).changes!==1||
+          tx.run('UPDATE dh_meta SET logical_payload_bytes=? WHERE singleton=1 AND policy_revision=? AND policy_digest=? AND logical_payload_bytes=? AND subject_count=?',[bytes,policy.revision,policy.digest,meta.logical_payload_bytes,meta.subject_count]).changes!==1) throw Error('DH_DURABLE_CHILD_STATE');
+        requireDurableCapacity(this.#db,this.#identity.path,limits,0);
+        const row=tx.get<RunRow>(runSelect+' WHERE run_id=? AND scope_id=?',[occurrenceId,scope]);
+        if(!row) throw Error('DH_DURABLE_CHILD_STATE');
+        return runView(row,child.pin);
+      });
+    }catch(error){return failure(error);}
+    finally{this.#creating=false;}
   }
 
   readonly #liveMemoryViews=new WeakSet<()=>RunView|undefined>();

@@ -403,6 +403,7 @@ export interface OccurrenceDeclaration {
   readonly input:DurableValueCodec<unknown>;
   readonly output:DurableValueCodec<unknown>;
   readonly childManifest?:DurableRebindManifest;
+  readonly childDefinition?:object;
   readonly regionDefinition?:WorkflowRegionDefinition<unknown,unknown>;
   readonly stages?:readonly string[];
   readonly validateStage?:(stage:string,input:unknown)=>DurableReply<void>;
@@ -417,7 +418,7 @@ export function lookupOccurrenceDeclaration(manifest:DurableRebindManifest,kind:
     stages?:readonly string[];validateStage?:(stage:string,input:unknown)=>DurableReply<void>;definition?:WorkflowRegionDefinition<unknown,unknown>};
   const child=entry.childDefinition as {manifest:DurableRebindManifest}|undefined;
   return accepted(Object.freeze({original:entry.original,pin:d.pin,input:d.input,output:d.output,
-    ...(child?{childManifest:child.manifest}:{}),...(kind==='region'&&d.definition?{regionDefinition:d.definition}:{}),...(kind==='actor'&&d.stages&&d.validateStage?{stages:d.stages,validateStage:d.validateStage}:{})}));
+    ...(child?{childManifest:child.manifest,childDefinition:child}:{}),...(kind==='region'&&d.definition?{regionDefinition:d.definition}:{}),...(kind==='actor'&&d.stages&&d.validateStage?{stages:d.stages,validateStage:d.validateStage}:{})}));
 }
 
 interface DefinitionDescription {
