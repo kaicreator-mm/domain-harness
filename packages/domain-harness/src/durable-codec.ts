@@ -4,10 +4,10 @@ import { types } from 'node:util';
 import { slotDeclarations } from './workflow-slots.js';
 import { capabilityData } from './workflow-capabilities.js';
 import type { WorkflowSlot } from './workflow-slots.js';
-import type { WorkflowCapability } from './workflow-region-contract.js';
+import type { WorkflowCapability, WorkflowRegionDefinition } from './workflow-region-contract.js';
 import type { StandardJsonValue } from './standard-files.js';
 import { accepted, rejected, snapshotDefinitionPin, definitionPinDigest, resolveDurableLimits } from './durable-contract.js';
-import type { DurableReply, DurableStoreLimits, DurableValueCodec, DefinitionPin, DurableDeclarationRegistry, DurableWorkflowDefinition, MemoryDomain } from './durable-contract.js';
+import type { DurableReply, DurableStoreLimits, DurableValueCodec, DefinitionPin, PersistentSlot, DurableDeclarationRegistry, DurableWorkflowDefinition, MemoryDomain } from './durable-contract.js';
 
 type Bounds = Pick<DurableStoreLimits, 'maxDepth' | 'maxJsonItems' | 'maxKeyBytes'>;
 type Work = { readonly kind: 'value'; readonly value: unknown; readonly depth: number } |
@@ -387,6 +387,14 @@ export function lookupRegisteredMemoryDomain(manifest:DurableRebindManifest,id:s
   return domain.pin===pin?accepted(domain):rejected('PIN_MISMATCH');
 }
 
+/** 同名 Slot 不等于真实签发的类型能力；只从实际清单解析 Codec 和 token。 */
+export function lookupPersistentSlot(manifest:DurableRebindManifest,key:string,limits:DurableStoreLimits):DurableReply<PersistentSlot<unknown>> {
+  const checked=inspectRebindManifest(manifest,limits);
+  if (checked.kind!=='accepted') return checked;
+  const entry=issuedManifests.get(manifest)?.entries.find(e=>e.kind==='slot'&&e.key===key);
+  return entry?accepted(entry.original as PersistentSlot<unknown>):rejected('PIN_MISMATCH');
+}
+
 /** 内部恢复只能解析已签发清单中的实际声明，不能用字符串创建声明权限。 */
 export type OccurrenceDeclarationKind='child'|'actor'|'region';
 export interface OccurrenceDeclaration {
@@ -395,6 +403,7 @@ export interface OccurrenceDeclaration {
   readonly input:DurableValueCodec<unknown>;
   readonly output:DurableValueCodec<unknown>;
   readonly childManifest?:DurableRebindManifest;
+  readonly regionDefinition?:WorkflowRegionDefinition<unknown,unknown>;
   readonly stages?:readonly string[];
   readonly validateStage?:(stage:string,input:unknown)=>DurableReply<void>;
 }
@@ -405,10 +414,10 @@ export function lookupOccurrenceDeclaration(manifest:DurableRebindManifest,kind:
   const entry=issuedManifests.get(manifest)?.entries.find(e=>e.kind===kind&&e.key===key);
   if (!entry) return rejected('PIN_MISMATCH');
   const d=entry.original as {pin:DefinitionPin;input:DurableValueCodec<unknown>;output:DurableValueCodec<unknown>;
-    stages?:readonly string[];validateStage?:(stage:string,input:unknown)=>DurableReply<void>};
+    stages?:readonly string[];validateStage?:(stage:string,input:unknown)=>DurableReply<void>;definition?:WorkflowRegionDefinition<unknown,unknown>};
   const child=entry.childDefinition as {manifest:DurableRebindManifest}|undefined;
   return accepted(Object.freeze({original:entry.original,pin:d.pin,input:d.input,output:d.output,
-    ...(child?{childManifest:child.manifest}:{}),...(kind==='actor'&&d.stages&&d.validateStage?{stages:d.stages,validateStage:d.validateStage}:{})}));
+    ...(child?{childManifest:child.manifest}:{}),...(kind==='region'&&d.definition?{regionDefinition:d.definition}:{}),...(kind==='actor'&&d.stages&&d.validateStage?{stages:d.stages,validateStage:d.validateStage}:{})}));
 }
 
 interface DefinitionDescription {

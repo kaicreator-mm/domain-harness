@@ -907,3 +907,110 @@ test('T03a: actual registered pending child/actor/region closure, typed inputs a
     assert.equal(executed,0);
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+import { createWorkflowSlot, bindWorkflowFunction } from '../../src/index.js';
+import { encodeSlotProjection, decodeSlotProjection, validateRegionProjection } from '../../src/durable-checkpoint.js';
+import type { PersistentSlot } from '../../src/durable-contract.js';
+import type { WorkflowKnowledgeFrame } from '../../src/workflow-managed-contract.js';
+import type { SlotSource } from '../../src/workflow-slots.js';
+import type { WorkflowNodeProposal } from '../../src/workflow-region-contract.js';
+
+test('T03a: declared slot and region progress data projections preserve typed values, anchors and obligations without issuing native proof',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-region-projection-'));
+  let invoked=0;
+  function exercise<T>(id:string,codec:DurableValueCodec<T>,guard:(v:unknown)=>v is T,input:T,output:T):void {
+    const token=createWorkflowSlot(id+'-slot',guard);
+    const sameName=createWorkflowSlot(id+'-slot',guard);
+    const slot:PersistentSlot<T>={key:'typed',slot:token,codec};
+    const foreign:PersistentSlot<T>={key:'foreign',slot:sameName,codec};
+    const leaf=definition(id+'-leaf',codec,DurableRebindManifest.declare(()=>{}),v=>v);
+    const ok=<V>(value:V)=>({status:'COMPLETE' as const,value});
+    const cap=bindWorkflowFunction<T,T>({id:'calculate',description:'typed transform',
+      inputs:{value:token},outputs:{value:token},input:r=>r.read('value',token),output:(v,w)=>w.put('value',token,v),
+      node:{id:'calculate',goal:'typed transform',requiredKnowledge:[],before:()=>ok(undefined),
+        run:()=>{invoked++;return ok(output);},after:()=>ok(undefined),project:()=>({effect:'none',detail:null}),replay:'pure-read-only'}});
+    const anchor:WorkflowNodeProposal={alias:'required',capability:cap.id,input:{value:{kind:'context',slot:'value'}}};
+    const template:WorkflowNodeProposal={alias:'optional',capability:cap.id,input:{value:{kind:'result',node:'required',slot:'value'}}};
+    const frame:WorkflowKnowledgeFrame={epoch:2,context:{scope:id,revisions:new Map([['authority','v2']]),asOf:1100}};
+    const d:WorkflowRegionDefinition<T,T>={id:id+'-region',goal:'typed data',constraints:[],
+      limits:{maxWork:1000,maxDescendantDepth:1,maxCandidateBytes:16384,maxJsonDepth:16,maxJsonItems:2048,maxNodes:8,maxBindings:16,maxEdits:4,maxProjectionBytes:32768},
+      capabilities:[cap],knowledge:{maxItems:4,equal:Object.is,current:()=>frame},current:()=>true,requiredKnowledge:[],optionalKnowledge:[],
+      contextSlots:{value:token},layout:[{kind:'anchor',id:'anchor',node:anchor},{kind:'gap',id:'gap',templates:[template],seed:[]}],
+      replay:'pure-read-only',refresh:()=>ok({changed:[],dependencies:[],observations:[],slotEvidence:{}}),
+      plan:v=>ok({source:'native',proposal:{runId:v.runId,regionId:v.regionId,planRevision:v.planRevision??0,factRevision:v.factRevision,action:'finish',edits:[]}}),
+      admit:()=>ok(undefined),canSkip:()=>ok(undefined),canRebind:()=>ok(undefined),complete:()=>{invoked++;return ok(output);}};
+    const region:PersistentRegion<T,T>={key:'region',pin:leaf.pin,input:codec,output:codec,definition:d};
+    const manifest=DurableRebindManifest.declare(r=>{r.slot(slot);r.slot(foreign);r.region(region);});
+    const def=definition(id,codec,manifest,v=>v),path=join(dir,id+'.sqlite');
+    let known:KnownStoreIdentity|undefined,store:DurableClientStore|undefined;
+    const options:StoreOptions={path,namespace:'app',storeId:id,declarations:manifest,policy:policy(()=>known,()=>1000)};
+    try {
+      store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+      let bound=take(store.bind(def));
+      const run=take(store.createRun(bound,'request',input)),claimed=take(store.claimRun(bound,run.id,0));
+      const saved=take(store.rootCheckpoint(bound,run.id,claimed,{next:'finish',state:input,
+        pending:{parentId:run.id,kind:'region',declaration:region,instanceKey:'region-1',input}}));
+      take(store.close());store=take(DurableClientStore.open(options,'open-known'));bound=take(store.bind(def));
+      const restored=take(store.rootCheckpoint(bound,run.id,saved.run)),occ=restored.pending[0]!;
+      const p=defaultDurableStoreLimits(),sources:SlotSource[]=[{id:'authority',scope:id,revision:'v2',validity:{from:1000,until:1200}}];
+      const identity=(nodeId:string|null)=>({rootId:run.id,occurrenceId:occ.id,name:JSON.stringify([nodeId,'value']),declarationKey:'typed'});
+      const context=take(encodeSlotProjection(manifest,identity(null),slot,input,sources,frame,p));
+      const result=take(encodeSlotProjection(manifest,identity('node-a'),slot,output,sources,frame,p));
+      assert.deepEqual(take(decodeSlotProjection(manifest,identity(null),token,context,frame,p)).value,input);
+      assert.deepEqual(take(decodeSlotProjection(manifest,identity('node-a'),token,result,frame,p)).value,output);
+      assert.equal(encodeSlotProjection(manifest,identity(null),{...slot},input,sources,frame,p).kind,'rejected');
+      assert.equal(encodeSlotProjection(manifest,identity(null),slot,undefined,sources,frame,p).kind,'rejected');
+      assert.equal(decodeSlotProjection(manifest,identity(null),sameName,context,frame,p).kind,'rejected');
+      assert.equal(decodeSlotProjection(manifest,identity('node-a'),token,context,frame,p).kind,'rejected');
+      assert.equal(decodeSlotProjection(manifest,{...identity(null),rootId:'another'},token,context,frame,p).kind,'rejected');
+      assert.equal(decodeSlotProjection(manifest,identity(null),token,context,{...frame,epoch:3},p).kind,'unknown');
+      assert.equal(decodeSlotProjection(manifest,identity(null),token,context,{...frame,context:{...frame.context,revisions:new Map([['authority','v3']])}},p).kind,'unknown');
+      assert.equal(decodeSlotProjection(manifest,identity(null),token,context,{...frame,context:{...frame.context,asOf:1200}},p).kind,'unknown');
+      const obligation={epoch:2,scope:id,evidenceKeys:['inventory'],sources};
+      const first={id:'node-a',section:0,required:true,state:'accepted',attempt:1,node:anchor,obligation};
+      const second={id:'node-b',section:1,required:false,state:'pending',attempt:0,node:{...template,input:{value:{kind:'result',node:'node-a',slot:'value'}}}};
+      const graph={version:1,rootId:run.id,occurrenceId:occ.id,pinDigest:occ.pinDigest,scopeId:'old-region-scope',
+        planRevision:3,factRevision:2,feedbackRevision:1,observationSequence:7,nodes:[first,second],
+        slots:[{nodeId:null,name:'value',declarationKey:'typed',data:context},{nodeId:'node-a',name:'value',declarationKey:'typed',data:result}],
+        edits:[{afterRevision:3,proposal:{runId:run.id,regionId:'old-region-scope',planRevision:2,factRevision:2,action:'continue',
+          edits:[{kind:'reuse',gap:'gap',template:'optional',alias:'optional'}]}}],obligations:[]};
+      const encoded=take(validateRegionProjection(run.id,manifest,occ,graph,frame,p));
+      const changed=(patch:object)=>({...graph,...patch});
+      const wrongs=[
+        changed({rootId:'another'}),changed({pinDigest:'0'.repeat(64)}),changed({factRevision:1}),
+        changed({nodes:[second]}),changed({nodes:[{...first,state:'skipped'},second]}),
+        changed({nodes:[{...first,obligation:undefined},second]}),
+        changed({nodes:[first,{...second,node:{...second.node,input:{value:{kind:'result',node:'node-b',slot:'value'}}}}]}),
+        changed({nodes:[{...first,state:'pending',attempt:0,obligation:undefined},{...second,state:'accepted',attempt:1,obligation}]}),
+        changed({slots:[graph.slots[0]]}),changed({slots:[graph.slots[0],{...graph.slots[1],declarationKey:'foreign'}]}),
+        changed({edits:[{...graph.edits[0],afterRevision:4}]}),
+        changed({edits:[{afterRevision:3,proposal:{...graph.edits[0]!.proposal,edits:[{kind:'reuse',gap:'missing',template:'optional',alias:'optional'}]}}]}),
+        changed({obligations:['node-a']}),
+      ];
+      for(const invalid of wrongs) assert.notEqual(validateRegionProjection(run.id,manifest,occ,invalid,frame,p).kind,'accepted');
+      assert.equal(validateRegionProjection(run.id,manifest,occ,graph,{...frame,context:{...frame.context,asOf:1200}},p).kind,'unknown');
+      const raw=new DatabaseSync(path);
+      try {
+        const before=raw.prepare('SELECT * FROM dh_occurrences WHERE root_id=? AND occurrence_id=?').get(run.id,occ.id)!;
+        // Projection storage witness only: use the existing occurrence payload in a rollback-only fixture.
+        raw.exec('BEGIN IMMEDIATE');
+        try {
+          const pending=JSON.parse(Buffer.from(before.payload as Uint8Array).toString()) as object;
+          const payload=take(canonicalDurableJson({...pending,regionProjection:encoded},p,p.maxRecordBytes));
+          raw.prepare('UPDATE dh_occurrences SET payload=? WHERE root_id=? AND occurrence_id=?').run(Buffer.from(payload),run.id,occ.id);
+          const stored=raw.prepare('SELECT payload FROM dh_occurrences WHERE root_id=? AND occurrence_id=?').get(run.id,occ.id)!;
+          const projection=(JSON.parse(Buffer.from(stored.payload as Uint8Array).toString()) as {regionProjection:string}).regionProjection;
+          assert.equal(take(validateRegionProjection(run.id,manifest,occ,JSON.parse(projection),frame,p)),encoded);
+          assert.equal(raw.prepare('SELECT outcome_json FROM dh_runs WHERE run_id=?').get(run.id)?.outcome_json,null);
+        } finally {raw.exec('ROLLBACK');}
+        assert.deepEqual(raw.prepare('SELECT * FROM dh_occurrences WHERE root_id=? AND occurrence_id=?').get(run.id,occ.id),before);
+      } finally {raw.close();}
+      assert.deepEqual(take(store.rootCheckpoint(bound,run.id,saved.run)).checkpoint,restored.checkpoint);
+      assert.equal(invoked,0);
+    } finally {store?.close();}
+  }
+  try {
+    exercise('catalog-slot',quantity,(v):v is bigint=>typeof v==='bigint'&&v>0n,12n,84n);
+    exercise('maintenance-slot',deadline,(v):v is Date=>v instanceof Date&&!Number.isNaN(v.getTime()),new Date('2027-01-01T00:00:00Z'),new Date('2027-01-08T00:00:00Z'));
+  } finally {rmSync(dir,{recursive:true,force:true});}
+});

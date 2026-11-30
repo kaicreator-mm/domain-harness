@@ -1,9 +1,14 @@
 import { types } from 'node:util';
 import { accepted, rejected, definitionPinDigest } from './durable-contract.js';
-import type { DurableReply, DurableStoreLimits, RunPhase } from './durable-contract.js';
-import { canonicalDurableJson, decodeDurableValue, encodeDurableValue, durableDigest, lookupOccurrenceDeclaration } from './durable-codec.js';
+import type { DurableReply, DurableStoreLimits, RunPhase, PersistentSlot } from './durable-contract.js';
+import { canonicalDurableJson, decodeDurableValue, encodeDurableValue, durableDigest, lookupOccurrenceDeclaration, lookupPersistentSlot } from './durable-codec.js';
 import type { BoundDefinition, DurableRebindManifest, OccurrenceDeclarationKind } from './durable-codec.js';
 import type { SQLiteTransaction } from './standard-sqlite.js';
+import type { WorkflowKnowledgeFrame } from './workflow-managed-contract.js';
+import type { SlotSource, WorkflowSlot } from './workflow-slots.js';
+import { capabilityData } from './workflow-capabilities.js';
+import { candidate, nodeProposal, proposal } from './workflow-region-proposal.js';
+import type { WorkflowNodeProposal, WorkflowRegionProposal } from './workflow-region-contract.js';
 
 export interface OccurrenceRef {readonly id:string;readonly revision:number}
 interface RootCheckpoint {
@@ -373,5 +378,231 @@ export function decodeTerminalResultProjection<I,M extends object,S,O,C extends 
     const check=encodeTerminalResultProjection(bound,identity,outcome,checkpoint,continuation,runRevision,p);
     if (check.kind!=='accepted') return check;
     return check.value===text?accepted(outcome):rejected('CODEC_INVALID');
+  } catch {return rejected('CODEC_INVALID');}
+}
+
+
+interface SlotIdentity {readonly rootId:string;readonly occurrenceId:string;readonly name:string;readonly declarationKey:string}
+interface SlotData {readonly value:unknown;readonly sources:readonly SlotSource[]}
+function slotGuard(slot:WorkflowSlot<unknown>,value:unknown):boolean {
+  try {
+    const result:unknown=slot.accepts(value);
+    if (types.isPromise(result)) {void Promise.prototype.then.call(result,undefined,()=>undefined);return false;}
+    return result===true;
+  } catch {return false;}
+}
+function slotSourceData(sources:readonly SlotSource[],frame:WorkflowKnowledgeFrame,p:DurableStoreLimits):DurableReply<readonly SlotSource[]> {
+  try {
+    if (!Array.isArray(sources)||sources.length>p.maxDependencyVertices||!keyBound(frame.context.scope,p)||
+        !Number.isSafeInteger(frame.epoch)||frame.epoch<0||frame.context.revisions.size>p.maxDependencyVertices) return rejected('BOUND_EXCEEDED');
+    const snapshot=canonicalDurableJson(sources,p,p.maxRecordBytes);
+    if (snapshot.kind!=='accepted') return snapshot;
+    const copy=JSON.parse(snapshot.value) as SlotSource[];
+    const out:SlotSource[]=[],seen=new Set<string>();
+    for(const s of copy) {
+      if (!s||!keyBound(s.id,p)||!keyBound(s.revision,p)||s.scope!==frame.context.scope||seen.has(s.id)) return rejected('CODEC_INVALID');
+      if (frame.context.revisions.get(s.id)!==s.revision) return {kind:'unknown',code:'PROVIDER_UNKNOWN'};
+      if(s.validity!==undefined) {
+        if (!s.validity||!Number.isSafeInteger(s.validity.from)||!Number.isSafeInteger(s.validity.until)||s.validity.from>=s.validity.until) return rejected('CODEC_INVALID');
+        if (frame.context.asOf===undefined||!Number.isSafeInteger(frame.context.asOf)||frame.context.asOf<s.validity.from||frame.context.asOf>=s.validity.until)
+          return {kind:'unknown',code:'PROVIDER_UNKNOWN'};
+      }
+      seen.add(s.id);
+      out.push(Object.freeze({id:s.id,scope:s.scope,revision:s.revision,...(s.validity===undefined?{}:{validity:Object.freeze({from:s.validity.from,until:s.validity.until})})}));
+    }
+    const exact=canonicalDurableJson(out,p,p.maxRecordBytes);
+    return exact.kind==='accepted'&&exact.value===snapshot.value?accepted(Object.freeze(out)):rejected('CODEC_INVALID');
+  } catch {return rejected('CODEC_INVALID');}
+}
+function slotIdentityValid(identity:SlotIdentity,p:DurableStoreLimits):boolean {
+  return [identity.rootId,identity.occurrenceId,identity.name,identity.declarationKey].every(v=>keyBound(v,p));
+}
+
+/** Slot 数据不携带 WeakMap 租约或证据权威；当前 frame 仅用于逐来源数据一致性检查。 */
+export function encodeSlotProjection(manifest:DurableRebindManifest,identity:SlotIdentity,declared:PersistentSlot<unknown>,
+  value:unknown,sources:readonly SlotSource[],frame:WorkflowKnowledgeFrame,p:DurableStoreLimits):DurableReply<string> {
+  try {
+    if (!slotIdentityValid(identity,p)) return rejected('INVALID_DEFINITION');
+    const actual=lookupPersistentSlot(manifest,identity.declarationKey,p);
+    if(actual.kind!=='accepted') return actual;
+    if(actual.value!==declared||!slotGuard(actual.value.slot,value)) return rejected('PIN_MISMATCH');
+    const encoded=encodeDurableValue(actual.value.codec,value,p,p.maxRecordBytes);
+    if(encoded.kind!=='accepted') return encoded;
+    const decoded=decodeDurableValue(actual.value.codec,encoded.value,p,p.maxRecordBytes);
+    if(decoded.kind!=='accepted'||!slotGuard(actual.value.slot,decoded.value)) return rejected('CODEC_INVALID');
+    const provenance=slotSourceData(sources,frame,p);
+    if(provenance.kind!=='accepted') return provenance;
+    const data={version:1,rootId:identity.rootId,occurrenceId:identity.occurrenceId,name:identity.name,declarationKey:identity.declarationKey,
+      slotId:actual.value.slot.id,codecId:actual.value.codec.id,codecVersion:actual.value.codec.version,
+      factRevision:frame.epoch,scope:frame.context.scope,valueJson:encoded.value,sources:provenance.value};
+    const checked=lookupPersistentSlot(manifest,identity.declarationKey,p);
+    if(checked.kind!=='accepted'||checked.value!==actual.value) return rejected('PIN_MISMATCH');
+    return canonicalDurableJson(data,p,p.maxRecordBytes);
+  } catch {return rejected('CODEC_INVALID');}
+}
+export function decodeSlotProjection(manifest:DurableRebindManifest,identity:SlotIdentity,expectedToken:WorkflowSlot<unknown>,
+  text:string,frame:WorkflowKnowledgeFrame,p:DurableStoreLimits):DurableReply<SlotData> {
+  if(typeof text!=='string'||Buffer.byteLength(text)>p.maxRecordBytes) return rejected('BOUND_EXCEEDED');
+  try {
+    const actual=lookupPersistentSlot(manifest,identity.declarationKey,p);
+    if(actual.kind!=='accepted') return actual;
+    if(actual.value.slot!==expectedToken) return rejected('PIN_MISMATCH');
+    const data=JSON.parse(text) as {valueJson?:unknown;sources?:SlotSource[];factRevision?:unknown;scope?:unknown}|null;
+    if(!data||typeof data.valueJson!=='string'||!Array.isArray(data.sources)) return rejected('CODEC_INVALID');
+    if(data.factRevision!==frame.epoch||data.scope!==frame.context.scope) return {kind:'unknown',code:'PROVIDER_UNKNOWN'};
+    const value=decodeDurableValue(actual.value.codec,data.valueJson,p,p.maxRecordBytes);
+    if(value.kind!=='accepted') return value;
+    const sources=slotSourceData(data.sources,frame,p);
+    if(sources.kind!=='accepted') return sources;
+    const exact=encodeSlotProjection(manifest,identity,actual.value,value.value,sources.value,frame,p);
+    if(exact.kind!=='accepted') return exact;
+    if(exact.value!==text) return rejected('CODEC_INVALID');
+    const detached=decodeDurableValue(actual.value.codec,data.valueJson,p,p.maxRecordBytes);
+    if(detached.kind!=='accepted') return detached;
+    return slotGuard(actual.value.slot,detached.value)?accepted(Object.freeze({value:detached.value,sources:sources.value})):rejected('CODEC_INVALID');
+  } catch {return rejected('CODEC_INVALID');}
+}
+
+type RegionNodeState='pending'|'accepted'|'stale'|'skipped'|'removed';
+interface RegionNodeProjection {
+  readonly id:string;readonly section:number;readonly required:boolean;readonly state:RegionNodeState;readonly attempt:number;
+  readonly node:WorkflowNodeProposal;
+  readonly obligation?:Readonly<{epoch:number;scope:string;evidenceKeys:readonly string[];sources:readonly SlotSource[]}>;
+}
+interface RegionSlotProjection {readonly nodeId:string|null;readonly name:string;readonly declarationKey:string;readonly data:string}
+interface RegionEditProjection {readonly afterRevision:number;readonly proposal:WorkflowRegionProposal}
+interface RegionProjection {
+  readonly version:1;readonly rootId:string;readonly occurrenceId:string;readonly pinDigest:string;readonly scopeId:string;
+  readonly planRevision:number;readonly factRevision:number;readonly feedbackRevision:number;readonly observationSequence:number;
+  readonly nodes:readonly RegionNodeProjection[];readonly slots:readonly RegionSlotProjection[];
+  readonly edits:readonly RegionEditProjection[];readonly obligations:readonly string[];
+}
+const nat=(n:unknown):n is number=>typeof n==='number'&&Number.isSafeInteger(n)&&n>=0;
+const regionStates=new Set(['pending','accepted','stale','skipped','removed']);
+const isArray=(value:unknown):boolean=>Array.isArray(value);
+
+/**
+ * 结构化 Region 数据投影：复用实际声明、native 提案解析器和真实 Slot token。
+ * 不回放 edit，不构造 Region/SlotEntry/ObligationProof，也不接纳当前业务结果。
+ * T03b 必须把这些数据与真实已接纳编辑和当前领域证明重绑。
+ */
+export function validateRegionProjection(root:string,parentManifest:DurableRebindManifest,occurrence:PendingOccurrence,
+  input:unknown,frame:WorkflowKnowledgeFrame,p:DurableStoreLimits):DurableReply<string> {
+  try {
+    if(occurrence.kind!=='region'||!keyBound(root,p)||!keyBound(occurrence.id,p)) return rejected('INVALID_DEFINITION');
+    const declaration=lookupOccurrenceDeclaration(parentManifest,'region',occurrence.declarationKey,p);
+    if(declaration.kind!=='accepted') return declaration;
+    const d=declaration.value.regionDefinition;
+    const pin=definitionPinDigest(declaration.value.pin,p.maxKeyBytes);
+    if(!d||pin.kind!=='accepted'||pin.value!==occurrence.pinDigest||
+       occurrenceId(root,occurrence.parentId,'region',occurrence.declarationKey,occurrence.instanceKey)!==occurrence.id) return rejected('PIN_MISMATCH');
+    const occurrenceInput=encodeDurableValue(declaration.value.input,occurrence.input,p,p.maxRecordBytes);
+    if(occurrenceInput.kind!=='accepted'||durableDigest(occurrenceInput.value)!==occurrence.inputDigest) return rejected('CODEC_INVALID');
+    const l=d.limits;
+    if(!nat(l.maxJsonDepth)||l.maxJsonDepth>32||!nat(l.maxJsonItems)||l.maxJsonItems<1||l.maxJsonItems>8192||
+       !nat(l.maxNodes)||l.maxNodes>256||!nat(l.maxBindings)||l.maxBindings>2048||
+       !nat(l.maxEdits)||l.maxEdits>128||!nat(l.maxCandidateBytes)||l.maxCandidateBytes<1||l.maxCandidateBytes>1048576||
+       !nat(l.maxProjectionBytes)||l.maxProjectionBytes<1||l.maxProjectionBytes>1048576) return rejected('BOUND_EXCEEDED');
+    const maxBytes=Math.min(p.maxCheckpointBytes,l.maxProjectionBytes);
+    const encoded=canonicalDurableJson(input,p,maxBytes);
+    if(encoded.kind!=='accepted') return encoded;
+    const v=JSON.parse(encoded.value) as Partial<RegionProjection>|null;
+    if(!v||!keyBound(v.scopeId,p)||!nat(v.planRevision)||!nat(v.factRevision)||!nat(v.feedbackRevision)||!nat(v.observationSequence)||
+       v.nodes===undefined||!isArray(v.nodes)||v.slots===undefined||!isArray(v.slots)||v.edits===undefined||!isArray(v.edits)||v.obligations===undefined||!isArray(v.obligations)) return rejected('CODEC_INVALID');
+    if(v.factRevision!==frame.epoch) return {kind:'unknown',code:'PROVIDER_UNKNOWN'};
+    if(v.nodes.length>Math.min(p.maxOccurrencesPerRun,d.limits.maxNodes)||v.slots.length>d.limits.maxBindings||
+       v.edits.length>Math.min(p.maxOccurrencesPerRun,p.maxJsonItems)||d.layout.length>d.limits.maxNodes) return rejected('BOUND_EXCEEDED');
+    const caps=new Map(d.capabilities.map(c=>[c.id,c]));
+    if(caps.size!==d.capabilities.length||caps.size>d.limits.maxNodes) return rejected('INVALID_DEFINITION');
+    const nodes:RegionNodeProjection[]=[],prior=new Map<string,RegionNodeProjection>(),anchors=new Set<number>(),obligations:string[]=[];
+    let lastSection=-1,bindings=0,visible=Object.keys(d.contextSlots).length;
+    for(const n of v.nodes) {
+      if(!n||!keyBound(n.id,p)||prior.has(n.id)||!nat(n.section)||n.section<lastSection||n.section>=d.layout.length||
+         typeof n.required!=='boolean'||!regionStates.has(n.state)||!nat(n.attempt)||(n.state==='accepted'&&n.attempt===0)) return rejected('STORE_CORRUPT');
+      lastSection=n.section;
+      const part=d.layout[n.section]!,parsed=nodeProposal(candidate(n.node,d.limits),d.limits),cap=caps.get(parsed.capability);
+      const actual=cap&&capabilityData(cap);
+      if(!actual||(parsed.initial!==undefined&&cap?.kind!=='region')) return rejected('PIN_MISMATCH');
+      if(part.kind==='anchor') {
+        if(!n.required||anchors.has(n.section)||n.state==='removed'||n.state==='skipped'||
+           parsed.capability!==part.node.capability||parsed.alias!==part.node.alias) return rejected('STORE_CORRUPT');
+        anchors.add(n.section);
+      } else if(n.required) return rejected('STORE_CORRUPT');
+      let obligation:RegionNodeProjection['obligation'];
+      if(n.state==='accepted') {
+        const o=n.obligation;
+        if(!o||o.epoch!==frame.epoch||o.scope!==frame.context.scope||!isArray(o.evidenceKeys)||
+           o.evidenceKeys.length>p.maxDependencyVertices||new Set(o.evidenceKeys).size!==o.evidenceKeys.length||
+           o.evidenceKeys.some((k:unknown)=>!keyBound(k,p))) return rejected('STORE_CORRUPT');
+        const sources=slotSourceData(o.sources,frame,p);
+        if(sources.kind!=='accepted') return sources;
+        obligation={epoch:o.epoch,scope:o.scope,evidenceKeys:Object.freeze([...o.evidenceKeys]),sources:sources.value};
+      } else if(n.obligation!==undefined) return rejected('STORE_CORRUPT');
+      const row:RegionNodeProjection={id:n.id,section:n.section,required:n.required,state:n.state,attempt:n.attempt,node:parsed,...(obligation?{obligation}:{})};
+      if(n.state!=='removed'&&n.state!=='skipped') {
+        const names=Object.keys(parsed.input);
+        bindings+=names.length;visible+=Object.keys(actual.outputs).length;
+        if(names.length!==Object.keys(actual.inputs).length||bindings>d.limits.maxBindings||visible>d.limits.maxBindings) return rejected('BOUND_EXCEEDED');
+        for(const name of names) {
+          const token=Object.hasOwn(actual.inputs,name)?actual.inputs[name]:undefined,ref=parsed.input[name]!;
+          if(!token) return rejected('PIN_MISMATCH');
+          if(ref.kind==='literal') {if(!slotGuard(token,ref.value)) return rejected('CODEC_INVALID');}
+          else if(ref.kind==='context') {if(!Object.hasOwn(d.contextSlots,ref.slot)||d.contextSlots[ref.slot]!==token) return rejected('PIN_MISMATCH');}
+          else {
+            const source=prior.get(ref.node),sourceCap=source&&caps.get(source.node.capability),sourceData=sourceCap&&capabilityData(sourceCap);
+            if(!source||!sourceData||source.state==='removed'||source.state==='skipped'||!Object.hasOwn(sourceData.outputs,ref.slot)||sourceData.outputs[ref.slot]!==token||
+               (n.state==='accepted'&&source.state!=='accepted')) return rejected('STORE_CORRUPT');
+          }
+        }
+      }
+      if(n.required&&n.state!=='accepted') obligations.push(n.id);
+      if(n.state==='accepted'&&obligations.length) return rejected('STORE_CORRUPT');
+      nodes.push(row);prior.set(n.id,row);
+    }
+    if(d.layout.some((part,i)=>part.kind==='anchor'&&!anchors.has(i))) return rejected('STORE_CORRUPT');
+    const slots:RegionSlotProjection[]=[],slotKeys=new Set<string>();
+    for(const item of v.slots) {
+      if(!item||!keyBound(item.name,p)||!keyBound(item.declarationKey,p)||typeof item.data!=='string') return rejected('CODEC_INVALID');
+      let token:WorkflowSlot<unknown>|undefined;
+      if(item.nodeId===null) token=Object.hasOwn(d.contextSlots,item.name)?d.contextSlots[item.name]:undefined;
+      else {
+        const node=prior.get(item.nodeId),cap=node&&caps.get(node.node.capability),data=cap&&capabilityData(cap);
+        if(node?.state!=='accepted'||!data) return rejected('STORE_CORRUPT');
+        token=Object.hasOwn(data.outputs,item.name)?data.outputs[item.name]:undefined;
+      }
+      const key=JSON.stringify([item.nodeId,item.name]);
+      if(!token||slotKeys.has(key)) return rejected('PIN_MISMATCH');
+      const value=decodeSlotProjection(parentManifest,{rootId:root,occurrenceId:occurrence.id,name:key,declarationKey:item.declarationKey},token,item.data,frame,p);
+      if(value.kind!=='accepted') return value;
+      slotKeys.add(key);slots.push({nodeId:item.nodeId,name:item.name,declarationKey:item.declarationKey,data:item.data});
+    }
+    for(const n of nodes) {
+      if(n.state==='accepted') {
+        const cap=caps.get(n.node.capability)!,data=capabilityData(cap)!;
+        if(Object.keys(data.outputs).some(name=>!slotKeys.has(JSON.stringify([n.id,name])))) return rejected('STORE_CORRUPT');
+      }
+      if(n.state==='pending'||n.state==='stale'||n.state==='accepted') for(const ref of Object.values(n.node.input)) {
+        if(ref.kind==='context'&&!slotKeys.has(JSON.stringify([null,ref.slot]))) return rejected('STORE_CORRUPT');
+      }
+    }
+    const edits:RegionEditProjection[]=[];let lastRevision=0,lastFact=0;
+    for(const e of v.edits) {
+      if(!e||!nat(e.afterRevision)) return rejected('CODEC_INVALID');
+      const parsed=proposal(e.proposal,d.limits);
+      if(parsed.runId!==root||parsed.regionId!==v.scopeId||parsed.planRevision<lastRevision||e.afterRevision!==parsed.planRevision+1||
+         e.afterRevision>v.planRevision||parsed.factRevision<lastFact||parsed.factRevision>v.factRevision||!parsed.edits.length) return rejected('STORE_CORRUPT');
+      for(const edit of parsed.edits) {
+        if((edit.kind==='insert'||edit.kind==='reuse')&&!d.layout.some(part=>part.kind==='gap'&&part.id===edit.gap&&
+            (edit.kind==='insert'?caps.has(edit.node.capability):part.templates.some(t=>t.alias===edit.template)))) return rejected('PIN_MISMATCH');
+      }
+      lastRevision=e.afterRevision;lastFact=parsed.factRevision;edits.push({afterRevision:e.afterRevision,proposal:parsed});
+    }
+    const expected:RegionProjection={version:1,rootId:root,occurrenceId:occurrence.id,pinDigest:occurrence.pinDigest,scopeId:v.scopeId,
+      planRevision:v.planRevision,factRevision:v.factRevision,feedbackRevision:v.feedbackRevision,observationSequence:v.observationSequence,
+      nodes,slots,edits,obligations};
+    const exact=canonicalDurableJson(expected,p,maxBytes);
+    const recheck=lookupOccurrenceDeclaration(parentManifest,'region',occurrence.declarationKey,p);
+    return exact.kind==='accepted'&&exact.value===encoded.value&&recheck.kind==='accepted'&&recheck.value.original===declaration.value.original?
+      exact:rejected('STORE_CORRUPT');
   } catch {return rejected('CODEC_INVALID');}
 }
