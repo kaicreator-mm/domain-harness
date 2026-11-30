@@ -2021,6 +2021,22 @@ export class DurableClientStore {
     } finally {this.#creating=false;}
   }
 
+  /** 前序安全阶段的操作须已权威结算；不因同一 Run 有多个已完成操作而拒绝下一恢复边界。 */
+  #settledOperationHistory(tx:SQLiteTransaction,manifest:DurableRebindManifest,runId:string,p:DurableStoreLimits):boolean {
+    const count=tx.get<{n:number}>('SELECT count(*) AS n FROM dh_operation WHERE run_id=?',[runId])?.n;
+    if(count===undefined||count>p.maxOperationsPerRun)return false;
+    let cursor='';
+    for(let i=0;i<count;i++){
+      const op=tx.get<OperationRow>('SELECT * FROM dh_operation WHERE run_id=? AND operation_id>? AND length(descriptor)<=? AND length(observed_output)<=? ORDER BY operation_id LIMIT 1',[runId,cursor,p.maxRecordBytes,p.maxRecordBytes]);
+      if(!op||op.state!=='settled'||op.delivery!=='pending'||op.fence_active!==1||
+        !['committed','authoritative-no-effect'].includes(op.observation_kind))return false;
+      const original=this.#originalObservation(op,p);
+      if(original.kind!=='accepted'||!registeredOperationAdapter(manifest,original.value.adapter,p))return false;
+      cursor=op.operation_id;
+    }
+    return true;
+  }
+
   #eligibleOperationRecovery<I,M extends object,S,O,C extends string>(tx:SQLiteTransaction,bound:BoundDefinition<I,M,S,O,C>,row:RunRow,checkpoint:RootCheckpointState<S,C>,blob:Uint8Array,ledger:Extract<ReturnType<typeof readRootAdmissionLedger>,{kind:'accepted'}>['value'],epoch:number,p:DurableStoreLimits):OperationRecoverySeal|undefined {
     const root=ledger.history.find(x=>x.admission_id==='root:'+epoch),seal=root?.recovery;
     if(!root||!seal||checkpoint.children.length||checkpoint.next!==seal.continuation||checkpoint.occurrenceRevision!==seal.occurrenceRevision||
@@ -2032,7 +2048,7 @@ export class DurableClientStore {
     const op=tx.get<OperationRow>('SELECT * FROM dh_operation WHERE operation_id=? AND run_id=? AND length(descriptor)<=? AND length(observed_output)<=?',[seal.operationId,row.run_id,p.maxRecordBytes,p.maxRecordBytes]);
     if(!op||op.state!=='settled'||op.delivery!=='pending'||op.fence_active!==1||op.operation_slot!==seal.slot||op.descriptor_digest!==seal.descriptorDigest||
       !['committed','authoritative-no-effect'].includes(op.observation_kind)||
-      tx.get<{n:number}>('SELECT 1 AS n FROM dh_operation WHERE run_id=? AND operation_id<>? LIMIT 1',[row.run_id,seal.operationId]))return undefined;
+      !this.#settledOperationHistory(tx,bound.definition.manifest,row.run_id,p))return undefined;
     const original=this.#originalObservation(op,p);
     if(original.kind!=='accepted'||!registeredOperationAdapter(bound.definition.manifest,original.value.adapter,p))return undefined;
     return seal;
@@ -2636,7 +2652,7 @@ export class DurableClientStore {
         if(cp.kind!=='accepted')return cp;
         const declared=bound.definition.operationRecovery[cp.value.next];
         if(declared){
-          if(declared.slot!==slot||count!==0||cp.value.children.length||tx.get<{n:number}>("SELECT 1 AS n FROM dh_reservation WHERE root_id=? AND epoch=? AND admission_id<>? AND admission_id NOT LIKE 'call:%' LIMIT 1",[runId,row.epoch,'root:'+row.epoch]))return rejected('CONTROL_STOPPED');
+          if(declared.slot!==slot||!this.#settledOperationHistory(tx,manifest,runId,l)||cp.value.children.length||tx.get<{n:number}>("SELECT 1 AS n FROM dh_reservation WHERE root_id=? AND epoch=? AND admission_id<>? AND admission_id NOT LIKE 'call:%' LIMIT 1",[runId,row.epoch,'root:'+row.epoch]))return rejected('CONTROL_STOPPED');
           const reservation=tx.get<{charge_json:string}>("SELECT charge_json FROM dh_reservation WHERE root_id=? AND admission_id=? AND state='open' AND length(charge_json)<=?",[runId,'root:'+row.epoch,l.maxRecordBytes]);
           if(!reservation)return rejected('STORE_CORRUPT');
           const native=prepareNativeRoot(bound,l);if(native.kind!=='accepted')return native;
