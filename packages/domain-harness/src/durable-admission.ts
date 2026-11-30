@@ -86,14 +86,14 @@ export interface ChildBudget {
 }
 /** 首次直接子作用域只从真实物化记录重建；不从未落盘的调用输入签发额度。 */
 function readChildBudget(tx:SQLiteTransaction,root:RunRow,native:Readonly<Record<string,unknown>>,p:DurableStoreLimits,
-  manifest:DurableRebindManifest,node:OccurrenceData,policyRevision:number):ChildBudget|undefined {
-  const declaration=lookupOccurrenceDeclaration(manifest,'child',node.declarationKey,p);
+  manifest:DurableRebindManifest,node:OccurrenceData,policyRevision:number,parent?:ChildBudget):ChildBudget|undefined {
+  const declaration=lookupOccurrenceDeclaration(parent?.bound.definition.manifest??manifest,'child',node.declarationKey,p);
   if(declaration.kind!=='accepted'||!declaration.value.childDefinition) return undefined;
   const def=declaration.value.childDefinition as DurableWorkflowDefinition<unknown,Record<string,unknown>,unknown,unknown,string>;
   const row=tx.get<RunRow>('SELECT run_id,scope_id,root_id,parent_id,def_key,request_key,input_digest,revision,control_revision,epoch,owner_incarnation,phase,stop_intent,deadline_ms,last_trusted_ms,budget_json,initial_policy_revision,initial_policy_digest,initial_policy_json,delivery FROM dh_runs WHERE run_id=? AND length(budget_json)<=? AND length(initial_policy_json)<=?',[node.id,p.maxCheckpointBytes,8192]);
-  if(!row||row.scope_id!==root.scope_id||row.root_id!==root.run_id||row.parent_id!==root.run_id||row.def_key!==node.pinDigest||
+  if(!row||row.scope_id!==root.scope_id||row.root_id!==root.run_id||row.parent_id!==node.parentId||row.def_key!==node.pinDigest||
     row.request_key!=='child:'+node.id||row.control_revision!==0||row.stop_intent!=='none'||row.delivery!=='pending'||
-    row.initial_policy_revision!==policyRevision||root.deadline_ms!==null&&(row.deadline_ms===null||row.deadline_ms>root.deadline_ms)||
+    row.initial_policy_revision!==policyRevision||(parent?.row??root).deadline_ms!==null&&(row.deadline_ms===null||row.deadline_ms>(parent?.row??root).deadline_ms!)||
     !(node.status==='accepted'?row.phase==='SUCCEEDED'&&row.revision===2&&row.epoch>=1&&row.epoch<=root.epoch&&row.owner_incarnation!==null:
       row.phase==='CREATED'&&row.revision===0&&row.epoch===0&&row.owner_incarnation===null||row.phase==='RUNNING'&&row.revision===1&&row.epoch===root.epoch&&row.owner_incarnation!==null)) return undefined;
   const original=decodePolicy(row.initial_policy_json,row.initial_policy_digest,'run');
@@ -116,7 +116,7 @@ function readChildBudget(tx:SQLiteTransaction,root:RunRow,native:Readonly<Record
   if(decoded.kind!=='accepted') return undefined;
   const checkpointDigest=durableDigest(Buffer.from(local.checkpoint).toString('utf8'));
   const clock=JSON.parse(root.budget_json) as {clockSource?:unknown};
-  const budget=canonicalDurableJson({kind:'pending-child',rootId:root.run_id,parentId:root.run_id,occurrenceId:node.id,
+  const budget=canonicalDurableJson({kind:'pending-child',rootId:root.run_id,parentId:node.parentId,occurrenceId:node.id,
     requestDigest:row.input_digest,clockSource:clock.clockSource,checkpointDigest,deadline:row.deadline_ms},effective.value,effective.value.maxCheckpointBytes);
   if(budget.kind!=='accepted'||budget.value!==row.budget_json) return undefined;
   let resultDigest:string|undefined;
@@ -127,7 +127,7 @@ function readChildBudget(tx:SQLiteTransaction,root:RunRow,native:Readonly<Record
     if(outcome.kind!=='accepted'||!tx.get<{n:number}>('SELECT 1 AS n FROM dh_runs WHERE run_id=? AND result_revision=2 AND outcome_json=?',[node.id,outcome.value]))return undefined;
     resultDigest=durableDigest(outcome.value);
   }else if(!tx.get<{n:number}>('SELECT 1 AS n FROM dh_runs WHERE run_id=? AND outcome_json IS NULL AND result_revision IS NULL',[node.id]))return undefined;
-  const parentFrame=frameScanWork(Number(native.knowledgeMaxItems)),maxItems=Number(n.knowledgeMaxItems);
+  const parentFrame=parent?.frameCost??frameScanWork(Number(native.knowledgeMaxItems)),maxItems=Number(n.knowledgeMaxItems);
   return {id:node.id,pinDigest:node.pinDigest,inputDigest:node.inputDigest,checkpointDigest,maxWork:Number(n.maxWork),frameCost:parentFrame+frameScanWork(maxItems),
     charge:managedChildEntryCharge(parentFrame,maxItems,Number(native.maxEvents)),bound,state:decoded.value.state,next:decoded.value.next,row,native:n,...(resultDigest?{resultDigest}:{})};
 }
@@ -140,7 +140,18 @@ function childIdentity(child:ChildBudget) {
     maxWork:child.maxWork,frameCost:child.frameCost,charge:child.charge};
 }
 interface ActorBudget {readonly id:string;readonly pinDigest:string;readonly inputDigest:string;readonly stage:string;readonly charge:ResourceCharge;readonly resultDigest?:string}
-interface LocalDebit {readonly id:string;readonly prior:number|undefined;readonly remaining:number}
+interface LocalDebit {readonly id:string;readonly prior:number|undefined;readonly remaining:number;readonly parent?:string;readonly ancestors?:readonly LocalDebit[]}
+/** 精确父链；已登记子预算不能独立于其根和祖先使用。 */
+function childChain(children:ReadonlyMap<string,ChildBudget>,root:string,id:string):ChildBudget[]|undefined {
+  const chain:ChildBudget[]=[],seen=new Set<string>();
+  while(id!==root){const c=children.get(id);if(!c||seen.has(id)||!c.row.parent_id)return undefined;seen.add(id);chain.push(c);id=c.row.parent_id;}
+  return chain;
+}
+export function hasOpenChildChain(ledger:RootLedger,root:string,parent:string):boolean {
+  const chain=childChain(ledger.children,root,parent);if(!chain)return false;
+  const opens=ledger.history.filter(x=>x.state==='open');
+  return opens.length===chain.length+1&&opens.some(x=>x.occurrence_id===root&&x.admission_id.startsWith('root:'))&&chain.every(c=>c.row.phase==='RUNNING'&&opens.some(x=>x.occurrence_id===c.id&&x.admission_id.startsWith('child-entry:')));
+}
 interface RootLedger {
   readonly clockSource:string;readonly charge:ResourceCharge;readonly chargeJson:string;
   readonly remaining:Readonly<ReturnType<WorkflowResourceLedger['remaining']>&{activeMs:number}>;
@@ -195,8 +206,9 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
         charge:managedActorEntryCharge(frameScanWork(Number(native.knowledgeMaxItems)),1),...(n.status==='accepted'?{resultDigest:acceptedDigest(n)!}:{})});
     }
     const children=new Map<string,ChildBudget>();
-    for(const node of closure) if(node.kind==='child'&&node.parentId===row.run_id){
-      const child=readChildBudget(tx,row,native,p,manifest,node,policyRevision);
+    for(const node of closure) if(node.kind==='child'){
+      const parent=children.get(node.parentId);
+      const child=node.parentId===row.run_id||parent?readChildBudget(tx,row,native,p,manifest,node,policyRevision,parent):undefined;
       if(child) children.set(node.id,child);
       else if(node.status==='accepted') return rejected('STORE_CORRUPT');
     }
@@ -286,25 +298,27 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
     const ledger=initialLedger(native);
     let activeMs=Number(native.maxActiveMs),lastEpoch=0,lastOrder=-1,priorOpen=false,epochOwner='',rootInEpoch=false,regionInEpoch=false,nodeOpen=false,rootState:StoredReservation['state']|undefined;
     const actorAdmissions=new Set<string>(),regionAdmissions=new Set<string>();
-    let currentRegion:string|undefined,currentChild:string|undefined;
+    let currentRegion:string|undefined;
     const childAdmissions=new Set<string>();
     for(const {item,order,region,call,node,actor,liveRegion,regionOp,child,childCall} of records){
-      if(item.epoch!==lastEpoch){lastEpoch=item.epoch;lastOrder=-1;seen.clear();epochOwner=item.owner_incarnation;rootInEpoch=false;regionInEpoch=false;nodeOpen=false;rootState=undefined;currentRegion=undefined;currentChild=undefined;}
+      if(item.epoch!==lastEpoch){lastEpoch=item.epoch;lastOrder=-1;seen.clear();epochOwner=item.owner_incarnation;rootInEpoch=false;regionInEpoch=false;nodeOpen=false;rootState=undefined;currentRegion=undefined;}
       if(item.owner_incarnation!==epochOwner) return rejected('STORE_CORRUPT');
       if(childCall){
-        if(currentChild!==item.occurrence_id||order<=lastOrder||!rootInEpoch||regionInEpoch||
+        const chain=childChain(children,row.run_id,item.occurrence_id);
+        if(!chain||chain.some(c=>!childAdmissions.has(c.id)||!locals.has(c.id))||order<=lastOrder||!rootInEpoch||regionInEpoch||
           readOwner(item.owner_incarnation,p).kind!=='accepted'||item.epoch===row.epoch&&item.owner_incarnation!==row.owner_incarnation) return rejected('STORE_CORRUPT');
-        const localBefore=locals.get(item.occurrence_id);
-        if(localBefore===undefined) return rejected('STORE_CORRUPT');
-        const owner={},reserved=ledger.reserve(owner,childCall,ledger.local(localBefore));
-        if(!reserved.ok) return rejected('STORE_CORRUPT');
-        reserved.ticket.close(owner);locals.set(item.occurrence_id,localBefore-(childCall.work??0));
+        let quota:ReturnType<WorkflowResourceLedger['local']>|undefined;
+        for(const c of [...chain].reverse())quota=ledger.local(locals.get(c.id)!,quota);
+        const owner={},reserved=ledger.reserve(owner,childCall,quota);
+        if(!reserved.ok)return rejected('STORE_CORRUPT');
+        reserved.ticket.close(owner);
+        for(const c of chain)locals.set(c.id,locals.get(c.id)!-(childCall.work??0));
         history.push({...item,charge:childCall});lastOrder=order;continue;
       }
-      currentChild=undefined;
       if(child){
-        if(childAdmissions.has(child.id)||locals.has(child.id)) return rejected('STORE_CORRUPT');
-        childAdmissions.add(child.id);currentChild=child.id;
+        const chain=childChain(children,row.run_id,child.id);
+        if(!chain||childAdmissions.has(child.id)||locals.has(child.id)||chain.slice(1).some(c=>!childAdmissions.has(c.id)||!locals.has(c.id))||chain.length>=Number(native.maxActiveScopes))return rejected('STORE_CORRUPT');
+        childAdmissions.add(child.id);
       }
       if(regionOp){
         if(currentRegion!==item.occurrence_id||order<=lastOrder||!rootInEpoch||regionInEpoch||
@@ -329,13 +343,16 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
       }
       const nestedCharge=node??actor?.charge??liveRegion?.charge??child?.charge;
       if(nestedCharge){
-        if(!rootInEpoch||regionInEpoch||nodeOpen||order<=lastOrder||Number(native.maxActiveScopes)<2||
+        if(!rootInEpoch||regionInEpoch||nodeOpen&&!child||order<=lastOrder||Number(native.maxActiveScopes)<2||
            readOwner(item.owner_incarnation,p).kind!=='accepted'||item.epoch===row.epoch&&item.owner_incarnation!==row.owner_incarnation||
            item.state==='open'&&(item.epoch!==row.epoch||rootState!=='open')||item.state==='spent'&&(item.epoch===row.epoch||rootState!=='spent')) return rejected('STORE_CORRUPT');
-        const owner={},reserved=ledger.reserve(owner,nestedCharge,liveRegion?ledger.local(liveRegion.maxWork):child?ledger.local(child.maxWork):undefined);
+        const chain=child?childChain(children,row.run_id,child.id):undefined;
+        let quota:ReturnType<WorkflowResourceLedger['local']>|undefined;
+        if(chain)for(const c of [...chain].reverse())quota=ledger.local(c.id===child?.id?c.maxWork:locals.get(c.id)!,quota);
+        const owner={},reserved=ledger.reserve(owner,nestedCharge,liveRegion?ledger.local(liveRegion.maxWork):quota);
         if(!reserved.ok) return rejected('STORE_CORRUPT');
         if(liveRegion) locals.set(liveRegion.id,liveRegion.maxWork-(nestedCharge.work??0));
-        if(child) locals.set(child.id,child.maxWork-(nestedCharge.work??0));
+        if(chain)for(const c of chain)locals.set(c.id,(c.id===child?.id?c.maxWork:locals.get(c.id)!)-(nestedCharge.work??0));
         if(item.state==='open') nodeOpen=true;
         else reserved.ticket.close(owner);
         history.push({...item,charge:nestedCharge});lastOrder=order;continue;
@@ -392,7 +409,7 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
     const localCount=tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_local_budget WHERE root_id=? LIMIT ?)',[row.run_id,locals.size+1])?.n;
     if(localCount!==locals.size) return rejected('STORE_CORRUPT');
     for(const [id,remaining] of locals){
-      if(!tx.get<{n:number}>('SELECT 1 AS n FROM dh_local_budget WHERE root_id=? AND occurrence_id=? AND parent_occurrence IS NULL AND remaining_work=?',[row.run_id,id,remaining])) return rejected('STORE_CORRUPT');
+      if(!tx.get<{n:number}>('SELECT 1 AS n FROM dh_local_budget WHERE root_id=? AND occurrence_id=? AND parent_occurrence IS ? AND remaining_work=?',[row.run_id,id,children.get(id)?.row.parent_id===row.run_id?null:children.get(id)?.row.parent_id??null,remaining])) return rejected('STORE_CORRUPT');
     }
     const remaining=Object.freeze({...ledger.remaining(),activeMs});
     const exact=budgetJson(row,native,persisted.clockSource,remaining,p);
@@ -528,7 +545,7 @@ export function prepareNodeSettlement(row:RunRow,native:Readonly<Record<string,u
   budget:string;open:RootReservation;chargeJson:string;bytes:number
 }>> {
   const open=ledger.history.find(x=>x.admission_id===id&&x.state==='open'&&(id.startsWith('node:')||id.startsWith('actor:')||id.startsWith('region-live:')||id.startsWith('child-entry:')));
-  if(!open||!ledger.history.some(x=>x.admission_id==='root:'+row.epoch&&x.state==='open')) return rejected('REVISION_CONFLICT');
+  if(!open||!ledger.history.some(x=>x.admission_id==='root:'+row.epoch&&x.state==='open')||id.startsWith('child-entry:')&&!hasOpenChildChain(ledger,row.run_id,open.occurrence_id)) return rejected('REVISION_CONFLICT');
   const scopes=ledger.remaining.activeScopes+(open.charge.activeScopes??0);
   if(scopes>Number(native.maxActiveScopes)) return rejected('STORE_CORRUPT');
   const budget=budgetJson(row,native,ledger.clockSource,{...ledger.remaining,activeScopes:scopes},p);
@@ -615,17 +632,19 @@ export function prepareLiveRegion(row:RunRow,native:Readonly<Record<string,unkno
 export function prepareLiveChild(row:RunRow,native:Readonly<Record<string,unknown>>,ledger:RootLedger,p:DurableStoreLimits,id:string,actual:ResourceCharge,call:boolean):DurableReply<Readonly<{
   budget:string;fields:readonly [string,string,string,number,string,string,number,'open'|'spent'];bytes:number;local:LocalDebit
 }>> {
-  const child=ledger.children.get(id),opens=ledger.history.filter(x=>x.state==='open'),prior=ledger.locals.get(id);
-  if(!child||!row.owner_incarnation||!opens.some(x=>x.admission_id==='root:'+row.epoch)) return rejected('CONTROL_STOPPED');
-  if(call?(child.row.phase!=='RUNNING'||opens.length!==2||!opens.some(x=>x.occurrence_id===id&&x.admission_id.startsWith('child-entry:'))||prior===undefined):
-    (child.row.phase!=='CREATED'||opens.length!==1||prior!==undefined||ledger.history.some(x=>x.occurrence_id===id))) return rejected('CONTROL_STOPPED');
+  const child=ledger.children.get(id),prior=ledger.locals.get(id);
+  if(!child||!row.owner_incarnation||!child.row.parent_id||!hasOpenChildChain(ledger,row.run_id,call?id:child.row.parent_id)) return rejected('CONTROL_STOPPED');
+  if(call?(child.row.phase!=='RUNNING'||prior===undefined):(child.row.phase!=='CREATED'||prior!==undefined||ledger.history.some(x=>x.occurrence_id===id)))return rejected('CONTROL_STOPPED');
+  const chain=childChain(ledger.children,row.run_id,id);if(!chain||chain.slice(1).some(c=>!ledger.locals.has(c.id)))return rejected('STORE_CORRUPT');
   const keys=['calls','steps','work','events','activeScopes','terminalReads','modelCalls','modelRetries','outputTokens'] as const;
   const charge=call?{calls:actual.calls,steps:actual.steps,work:actual.work??0}:child.charge;
   if(call&&!validScopedCall(charge,child.frameCost)||keys.some(k=>(actual[k]??0)!==(charge[k]??0))) return rejected('PIN_MISMATCH');
   const r=ledger.remaining,next=new WorkflowResourceLedger(r.calls,r.steps,{maxWork:r.work,maxEvents:r.events,maxActiveScopes:r.activeScopes,
     ...(native.model===undefined?{}:{model:{maxCalls:r.modelCalls,maxRetries:r.modelRetries,maxOutputTokens:Number((native.model as {maxOutputTokens:number}).maxOutputTokens)}})});
   const before=prior??child.maxWork;
-  if(!next.reserve({},charge,next.local(before)).ok) return rejected('BUDGET_EXHAUSTED');
+  let quota:ReturnType<WorkflowResourceLedger['local']>|undefined;
+  for(const c of [...chain].reverse())quota=next.local(c.id===id?before:ledger.locals.get(c.id)!,quota);
+  if(!next.reserve({},charge,quota).ok) return rejected('BUDGET_EXHAUSTED');
   const budget=budgetJson(row,native,ledger.clockSource,{...next.remaining(),activeMs:r.activeMs},p);
   if(budget.kind!=='accepted') return budget;
   const encoded=canonicalDurableJson(call?charge:childIdentity(child),p,p.maxRecordBytes);
@@ -633,8 +652,9 @@ export function prepareLiveChild(row:RunRow,native:Readonly<Record<string,unknow
   const admissionId=(call?'child-call:':'child-entry:')+row.epoch+':'+(row.revision+1);
   if(!isKey(admissionId,p.maxKeyBytes)) return rejected('BOUND_EXCEEDED');
   const fields=[row.run_id,admissionId,id,row.epoch,row.owner_incarnation,encoded.value,0,call?'spent':'open'] as const;
-  const local={id,prior,remaining:before-(charge.work??0)};
-  const localBytes=prior===undefined?logicalBytes([row.run_id,id,null,local.remaining]):logicalBytes([local.remaining])-logicalBytes([prior]);
+  const debits=chain.map(c=>{const prior=ledger.locals.get(c.id),parent=c.row.parent_id===row.run_id?undefined:c.row.parent_id??undefined;return {id:c.id,prior,remaining:(prior??c.maxWork)-(charge.work??0),...(parent?{parent}:{})};});
+  const local:LocalDebit={...debits[0]!,ancestors:debits.slice(1)};
+  const localBytes=debits.reduce((sum,d)=>sum+(d.prior===undefined?logicalBytes([row.run_id,d.id,d.parent??null,d.remaining]):logicalBytes([d.remaining])-logicalBytes([d.prior])),0);
   return accepted({budget:budget.value,fields,local,bytes:logicalBytes(fields)+Buffer.byteLength(budget.value)-Buffer.byteLength(row.budget_json)+localBytes});
 }
 

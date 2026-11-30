@@ -2024,3 +2024,48 @@ test('T03b/c: actual root continuation composes Actor and Region and reuses thei
   }
   try{await exercise('public-actor-region-catalog',quantity,12n,24n,36n);await exercise('public-actor-region-maintenance',deadline,new Date('2027-01-01T00:00:00Z'),new Date('2027-01-02T00:00:00Z'),new Date('2027-01-08T00:00:00Z'));}finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('T03b/c: nested child composition charges every ancestor and reuses accepted closure after reopen',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-nested-child-'));
+  async function exercise<T>(id:string,codec:DurableValueCodec<T>,input:T,next:T,output:T):Promise<void>{
+    const path=join(dir,id+'.sqlite'),empty=DurableRebindManifest.declare(()=>{});
+    let known:KnownStoreIdentity|undefined,leafCalls=0,parentCalls=0,rootCalls=0,error:unknown;
+    const configure=(d:ReturnType<typeof definition<T>>):ReturnType<typeof definition<T>>=>{
+      const x={...d,limits:{...d.limits,maxCalls:40,maxSteps:60},control:()=>{const c=d.control();return {...c,limits:{...c.limits,maxWork:4000000,maxActiveMs:3000}};}};
+      return {...x,pin:{...x.pin,codecManifestDigest:take(definitionManifestDigest(x,defaultDurableStoreLimits()))}};
+    };
+    const leaf=configure(definition(id+'-leaf',codec,empty,v=>{assert.deepEqual(v,input);return output;}));
+    const grandchild={...leaf,continuations:{finish:async(ctx:Parameters<typeof leaf.continuations.finish>[0],v:T)=>{leafCalls++;assert.equal(ctx.root.depth,2);assert.deepEqual(v,output);return {kind:'complete' as const,outcome:{status:'COMPLETE' as const,value:v}};}}};
+    const inner={key:'inner',pin:grandchild.pin,input:codec,output:codec};
+    const parentManifest=DurableRebindManifest.declare(r=>r.child(inner,grandchild));
+    const pbase=configure(definition(id+'-parent',codec,parentManifest,v=>v));
+    const parent:typeof pbase={...pbase,continuations:{finish:async(ctx,v)=>{parentCalls++;try{assert.equal(ctx.root.depth,1);assert.deepEqual(await ctx.child(inner,'nested',v),{status:'COMPLETE',value:output});return {kind:'complete',outcome:{status:'COMPLETE',value:output}};}catch(e){error=e;throw e;}}}};
+    const outer={key:'outer',pin:parent.pin,input:codec,output:codec};
+    const manifest=DurableRebindManifest.declare(r=>{r.child(outer,parent);r.child(inner,grandchild);});
+    const rbase=configure(definition(id+'-root',codec,manifest,v=>v));
+    const root:typeof rbase={...rbase,continuations:{finish:async(ctx,v)=>{try{rootCalls++;assert.deepEqual(await ctx.child(outer,'parent',input),{status:'COMPLETE',value:output});if(rootCalls===1){assert.deepEqual(v,input);return {kind:'checkpoint',next:'finish',state:next};}assert.deepEqual(v,next);return {kind:'complete',outcome:{status:'COMPLETE',value:output}};}catch(e){error=e;throw e;}}}};
+    const options:StoreOptions={path,namespace:'app',storeId:id,declarations:manifest,policy:policy(()=>known,()=>1000)};
+    let store:DurableClientStore|undefined;
+    try{
+      store=take(DurableClientStore.open(options,'create-new'));known=store.identity;let b=take(store.bind(root));const run=take(store.createRun(b,'request',input));
+      const first=await store.resumeBound(b,run.id,run.revision);if(error)throw error;const suspended=take(first);assert.equal(suspended.phase,'RUNNING');
+      const sql=new DatabaseSync(path);
+      try{
+        const rows=()=>sql.prepare('SELECT * FROM dh_runs WHERE root_id=? AND parent_id IS NOT NULL ORDER BY run_id').all(run.id);
+        const before=rows(),p=before.find(r=>r.parent_id===run.id)!,g=before.find(r=>r.parent_id===p.run_id)!;
+        assert.equal(before.length,2);assert.equal(p.phase,'SUCCEEDED');assert.equal(g.phase,'SUCCEEDED');
+        const entries=()=>sql.prepare("SELECT * FROM dh_reservation WHERE root_id=? AND admission_id LIKE 'child-%' ORDER BY admission_id").all(run.id);
+        const charges=entries(),work=(r:typeof charges[number])=>{const data=JSON.parse(String(r.charge_json)) as {work?:number;charge?:{work?:number}};return data.charge?.work??data.work??0;};
+        const local=sql.prepare('SELECT * FROM dh_local_budget WHERE root_id=? ORDER BY occurrence_id').all(run.id);
+        const parentLocal=local.find(r=>r.occurrence_id===p.run_id)!,leafLocal=local.find(r=>r.occurrence_id===g.run_id)!;
+        assert.equal(leafLocal.parent_occurrence,p.run_id);assert.equal(parentLocal.parent_occurrence,null);
+        assert.equal(parentLocal.remaining_work,4000000-charges.reduce((sum,r)=>sum+work(r),0));
+        assert.equal(leafLocal.remaining_work,4000000-charges.filter(r=>r.occurrence_id===g.run_id).reduce((sum,r)=>sum+work(r),0));
+        assert.equal(parentCalls,1);assert.equal(leafCalls,1);take(store.close());store=take(DurableClientStore.open(options,'open-known'));b=take(store.bind(root));
+        const result=await store.resumeBound(b,run.id,suspended.revision);if(error)throw error;assert.equal(take(result).phase,'SUCCEEDED');assert.equal(rootCalls,2);assert.equal(parentCalls,1);assert.equal(leafCalls,1);
+        assert.deepEqual(rows(),before);assert.deepEqual(entries(),charges);assert.deepEqual(take(store.readBoundResult(b,run.id)).outcome,{status:'COMPLETE',value:output});
+      }finally{sql.close();}
+    }finally{store?.close();}
+  }
+  try{await exercise('nested-catalog',quantity,12n,24n,36n);await exercise('nested-repair',deadline,new Date('2027-01-01T00:00:00Z'),new Date('2027-01-02T00:00:00Z'),new Date('2027-01-08T00:00:00Z'));}finally{rmSync(dir,{recursive:true,force:true});}
+});

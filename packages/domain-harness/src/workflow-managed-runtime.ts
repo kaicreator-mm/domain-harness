@@ -456,7 +456,7 @@ export class ManagedRuntime {
     { scope: ManagedScope } | { code: string } {
     if (!this.available()||this.#reservationKind!==undefined) return { code: 'WORKFLOW_STOPPED' };
     if(declaredChild&&(!occurrenceId||!region||!this.#durableRoot||maxLocalWork===undefined)) return {code:'WORKFLOW_DURABLE_ADMISSION'};
-    if(occurrenceId!==undefined&&(!this.#durableRoot||parent!==this.#durableScope||!parent||completion||prepaid||(region?actorProjections!==undefined||maxLocalWork===undefined:actorProjections!==1||maxLocalWork!==undefined))) return {code:"WORKFLOW_DURABLE_ADMISSION"};
+    if(occurrenceId!==undefined&&(!this.#durableRoot||(!parent||parent!==this.#durableScope&&!(declaredChild&&this.#durableChildren.has(parent)))||completion||prepaid||(region?actorProjections!==undefined||maxLocalWork===undefined:actorProjections!==1||maxLocalWork!==undefined))) return {code:"WORKFLOW_DURABLE_ADMISSION"};
     if (actorProjections !== undefined && (!valid(actorProjections, 65536) || actorProjections < 1
       || completion !== undefined || parent === undefined)) return { code: 'WORKFLOW_INVALID_LIMIT' };
     if (region && (completion || !parent || !valid(region.knowledge.maxItems, 4096)
