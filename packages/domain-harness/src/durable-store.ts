@@ -1,4 +1,4 @@
-import { attachMemoryContext, projectMemoryFacts } from './workflow-memory-context.js';
+import { attachMemoryContext, projectMemoryRecords } from './workflow-memory-context.js';
 import type { ContextProjection, MemorySelection } from './workflow-memory-context.js';
 import { artifactIdentity, attachDurableArtifacts } from './durable-artifact.js';
 import { attachDurableOperations, operationIntent, classifyOperation, operationUnknown } from './durable-operation.js';
@@ -679,10 +679,20 @@ export class DurableClientStore {
     bound:BoundDefinition<I,M,S,O,C>,runId:string,key:K,action:'memory-read'|'memory-write',
     use:(access:LocalMemoryAccess<M[K]>)=>DurableReply<Readonly<{value:R;validUntil:number}>>,page=false,live?:()=>RunView|undefined,liveCurrent?:()=>boolean,
   ):DurableReply<R> {
+    if(!identifier(key,this.#effective.limits.maxKeyBytes)||!Object.hasOwn(bound.definition.memory,key)||
+      !bound.definition.memory[key].scopes.includes('workflow'))return rejected('SCOPE_DENIED');
+    return this.#memoryTransaction(bound,runId,action,a=>use({...a,field:bound.definition.memory[key]}),page,live,liveCurrent);
+  }
+
+  /** 共享与本地投影共用原有 Run 栅栏、事务及最终授权核验；不要求虚构本地字段。 */
+  #memoryTransaction<I,M extends object,S,O,C extends string,R>(
+    bound:BoundDefinition<I,M,S,O,C>,runId:string,action:'memory-read'|'memory-write',
+    use:(access:Omit<LocalMemoryAccess<unknown>,'field'>)=>DurableReply<Readonly<{value:R;validUntil:number}>>,
+    page=false,live?:()=>RunView|undefined,liveCurrent?:()=>boolean,
+  ):DurableReply<R> {
     if (this.#closed||this.#creating) return rejected('STORE_UNADMITTED');
     const policy=this.#effective,p=policy.limits;
-    if (this.#bindings.get(bound)!==policy||!bound.current()||!identifier(runId,p.maxKeyBytes)||
-        !identifier(key,p.maxKeyBytes)||!Object.hasOwn(bound.definition.memory,key)) return rejected('SCOPE_DENIED');
+    if (this.#bindings.get(bound)!==policy||!bound.current()||!identifier(runId,p.maxKeyBytes)) return rejected('SCOPE_DENIED');
     const auth=()=>allowed(this.#options,'read',runId)&&trustedDecision(()=>this.#options.policy.authorize({action,scope:{kind:'workflow',id:runId},runId}));
     const started=performance.now();
     this.#creating=true;
@@ -746,8 +756,6 @@ export class DurableClientStore {
         const payload=decodeLocalMemoryPayload(encoded,limits);
         if (payload.kind!=='accepted') return payload;
         const identity=Object.freeze({namespace:this.#options.namespace,runId,definitionId:bound.pin.definitionId,definitionKey:bound.key});
-        const field=bound.definition.memory[key];
-        if (!field.scopes.includes('workflow')) return rejected<R>('SCOPE_DENIED');
         const sourceScopes=new Map<string,MemoryScope>();
         let localRead=false;
         const sourceAuth=(ref:MemoryRef)=>{
@@ -760,7 +768,7 @@ export class DurableClientStore {
           if (allowed) sourceScopes.set(JSON.stringify(scope),scope);
           return allowed;
         };
-        const result=use({tx,meta,row,local,identity,field,payload:payload.value,limits,now:clock.value.wallMs,manifest:bound.definition.manifest,sourceAuth});
+        const result=use({tx,meta,row,local,identity,payload:payload.value,limits,now:clock.value.wallMs,manifest:bound.definition.manifest,sourceAuth});
         // 操作结束后的授权拒绝必须回滚所有写入，不能提交部分变更。
         if (result.kind==='accepted'){
           if (live&&!live()||parent&&(!parent()||!allowed(this.#options,'advance',row.root_id)||!allowed(this.#options,'dispatch',row.root_id)||!allowed(this.#options,'dispatch',runId))||!auth()||!bound.current()||localRead&&!trustedDecision(()=>this.#options.policy.authorize({action:'memory-read',scope:{kind:'workflow',id:runId},runId}))||!Array.from(sourceScopes.values()).every(scope=>trustedDecision(()=>this.#options.policy.authorize({action:'memory-read',scope})))) throw Error('DH_DURABLE_MEMORY_AUTH_CHANGED');
@@ -2585,30 +2593,47 @@ export class DurableClientStore {
     if(count>p.maxExaminedItems||!Number.isSafeInteger(maxItems)||maxItems<1||maxItems>p.maxReturnItems||
       !Number.isSafeInteger(maxBytes)||maxBytes<2||maxBytes>p.maxLocalMemoryBytes||chosen.required.length>maxItems)return rejected('BOUND_EXCEEDED');
     const fields=bound.definition.memory;
-    const anchor=(Object.keys(fields) as (keyof M & string)[]).find(key=>fields[key].scopes.includes('workflow'));
-    if(anchor===undefined)return rejected('SCOPE_DENIED');
     const work=1+Math.max(1,count)*(1+4*(p.maxExaminedItems+p.maxDependencyVertices+p.maxDependencyEdges)+Math.ceil(p.maxLocalMemoryBytes/256));
     if(!Number.isSafeInteger(work))return rejected('BOUND_EXCEEDED');
-    const result=guardLiveMemory(root,work,(current,view)=>this.#localMemory(bound,root.scopeId,anchor,'memory-read',a=>{
+    const result=guardLiveMemory(root,work,(current,view)=>this.#memoryTransaction(bound,root.scopeId,'memory-read',a=>{
       let validUntil=Number.MAX_SAFE_INTEGER;
-      const read=<K extends keyof M & string>(key:K,ref:MemoryRef):DurableReply<MemoryRecord<M[K]>>=>{
-        if(ref.location?.kind!=='local'||!Object.hasOwn(fields,key)||!a.sourceAuth(ref))return rejected('SCOPE_DENIED');
-        const access:LocalMemoryAccess<M[K]>={...a,field:fields[key]};
-        const graph=this.#localGraph(access,key,ref,true);
-        if(graph.kind!=='accepted')return graph;
-        const {view:fact,stored}=graph.value;
-        if(!currentLocalMemory(fact,a.now)||!('valueJson' in stored)||
-          (fact.status!=='confirmed'&&fact.status!=='observed'&&fact.status!=='derived'))return rejected('SCOPE_DENIED');
-        const value=decodeDurableValue(access.field.codec,stored.valueJson,a.limits,a.limits.maxRecordBytes);
+      const read=(ref:MemoryRef):DurableReply<Readonly<{record:MemoryRecord<unknown>;encoded:string}>>=>{
+        let fact:MemoryMetadata,storedJson:string,sources:readonly MemoryRef[],field:MemoryField<unknown>;
+        if(ref.location?.kind==='local'){
+          const key=ref.fieldKey as keyof M & string;
+          if(!Object.hasOwn(fields,key)||!a.sourceAuth(ref)||!fields[key].scopes.includes('workflow'))return rejected('SCOPE_DENIED');
+          const access:LocalMemoryAccess<M[typeof key]>={...a,field:fields[key]};
+          const graph=this.#localGraph(access,key,ref,true);
+          if(graph.kind!=='accepted')return graph;
+          if(!('valueJson' in graph.value.stored))return rejected('SCOPE_DENIED');
+          fact=graph.value.view;storedJson=graph.value.stored.valueJson;sources=graph.value.sources;
+          field=access.field as MemoryField<unknown>;
+        }else if(ref.location?.kind==='shared'){
+          const actual=this.#resolveSharedRef(ref,a.limits);
+          if(actual.kind!=='accepted')return actual;
+          if(registeredMemoryDomain(a.manifest,actual.value.domain,a.limits).kind!=='accepted'||!a.sourceAuth(actual.value.ref))return rejected('SCOPE_DENIED');
+          const closure=this.#sharedEntry(a.tx,a.meta,actual.value.ref,a.limits);
+          if(closure.kind!=='accepted')return closure;
+          if(!closure.value.closure)return rejected('STORE_CORRUPT');
+          for(const dep of closure.value.closure.refs){
+            const resolved=this.#resolveSharedRef(dep,a.limits);
+            if(resolved.kind!=='accepted'||registeredMemoryDomain(a.manifest,resolved.value.domain,a.limits).kind!=='accepted'||!a.sourceAuth(dep))return rejected('SCOPE_DENIED');
+          }
+          const graph=this.#sharedEntry(a.tx,a.meta,actual.value.ref,a.limits,{now:a.now});
+          if(graph.kind!=='accepted')return graph;
+          fact=graph.value.view;storedJson=graph.value.valueJson;sources=graph.value.sources;field=actual.value.field;
+        }else return rejected('SCOPE_DENIED');
+        if(!currentLocalMemory(fact,a.now)||(fact.status!=='confirmed'&&fact.status!=='observed'&&fact.status!=='derived'))return rejected('SCOPE_DENIED');
+        const value=decodeDurableValue(field.codec,storedJson,a.limits,a.limits.maxRecordBytes);
         if(value.kind!=='accepted')return value;
         validUntil=Math.min(validUntil,memoryExpiry(fact));
-        return accepted(Object.freeze({ref:fact.ref,value:value.value,status:fact.status,sources:graph.value.sources,provenance:fact.provenance,
-          ...(fact.validUntil===undefined?{}:{validUntil:fact.validUntil})}));
+        return accepted({record:Object.freeze({ref:fact.ref,value:value.value,status:fact.status,sources,provenance:fact.provenance,
+          ...(fact.validUntil===undefined?{}:{validUntil:fact.validUntil})}),encoded:storedJson});
       };
-      const facts=projectMemoryFacts({read},fields,chosen,maxItems,maxBytes,a.limits);
+      const facts=projectMemoryRecords(read,chosen,maxItems,maxBytes,a.limits);
       if(facts.kind!=='accepted')return facts;
       const projection:ContextProjection=Object.freeze({...facts.value,current:view(bound.definition.completion.goal,stage),
-        projectionRevision:a.local.memory_revision});
+        projectionRevision:a.local.memory_revision,sharedRevision:a.meta.memory_validity_generation});
       return accepted({value:projection,validUntil});
     },true,live,current),true);
     return result??rejected('BUDGET_EXHAUSTED');

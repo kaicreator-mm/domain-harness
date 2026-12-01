@@ -3,7 +3,7 @@ import { accepted, rejected } from './durable-contract.js';
 import type { NativeWorkflowContext } from './native-workflow-composition.js';
 import type { WorkflowMemoryElement } from './durable-workflow.js';
 import type { WorkflowContextView } from './workflow-managed-contract.js';
-import type { DurableReply, DurableStoreLimits, MemoryFields, MemoryRef, WorkflowMemoryAccess } from './durable-contract.js';
+import type { DurableReply, DurableStoreLimits, MemoryFields, MemoryRecord, MemoryRef, WorkflowMemoryAccess } from './durable-contract.js';
 
 /** 内部确定性投影核心：领域声明必需引用和有序候选；本函数不签发执行或模型权限。 */
 export interface MemorySelection {
@@ -23,6 +23,21 @@ export function projectMemoryFacts<M extends object>(
   memory: Pick<WorkflowMemoryAccess<M>, 'read'>, fields: MemoryFields<M>,
   selection: MemorySelection, maxItems: number, maxBytes: number, limits: Readonly<DurableStoreLimits>,
 ): DurableReply<MemoryFacts> {
+  return projectMemoryRecords(ref => {
+    if (typeof ref.fieldKey !== 'string' || !Object.hasOwn(fields, ref.fieldKey)) return rejected('SCOPE_DENIED');
+    const key = ref.fieldKey as keyof M & string;
+    const current = memory.read(key, ref);
+    if (current.kind !== 'accepted') return current;
+    const encoded = encodeDurableValue(fields[key].codec, current.value.value, limits, limits.maxRecordBytes);
+    return encoded.kind === 'accepted' ? accepted({ record: current.value, encoded: encoded.value }) : encoded;
+  }, selection, maxItems, maxBytes, limits);
+}
+
+/** 每条引用选择自己的注册 Codec；同名字段不意味着同一领域。 */
+export function projectMemoryRecords(
+  read: (ref: MemoryRef) => DurableReply<Readonly<{ record: MemoryRecord<unknown>; encoded: string }>>,
+  selection: MemorySelection, maxItems: number, maxBytes: number, limits: Readonly<DurableStoreLimits>,
+): DurableReply<MemoryFacts> {
   if (!Number.isSafeInteger(maxItems) || maxItems < 1 || maxItems > limits.maxReturnItems ||
       !Number.isSafeInteger(maxBytes) || maxBytes < 2 || maxBytes > limits.maxLocalMemoryBytes) return rejected('BOUND_EXCEEDED');
   const snapshot = canonicalDurableJson(selection, limits, limits.maxLocalMemoryBytes);
@@ -40,11 +55,10 @@ export function projectMemoryFacts<M extends object>(
     for (const [mandatory, refs] of groups) {
       for (const ref of refs) {
         if (selected.length >= maxItems && !mandatory) { complete = false; break; }
-        if (!ref || typeof ref.fieldKey !== 'string' || !Object.hasOwn(fields, ref.fieldKey)) {
+        if (!ref || typeof ref.fieldKey !== 'string') {
           if (mandatory) return rejected('SCOPE_DENIED');
           complete = false; continue;
         }
-        const key = ref.fieldKey as keyof M & string;
         const identity = canonicalDurableJson(ref, limits, limits.maxRecordBytes);
         if (identity.kind !== 'accepted') {
           if (mandatory) return identity;
@@ -52,24 +66,19 @@ export function projectMemoryFacts<M extends object>(
         }
         if (seen.has(identity.value)) continue;
         seen.add(identity.value);
-        const current = memory.read(key, ref);
+        const current = read(ref);
         if (current.kind !== 'accepted') {
           if (mandatory) return current;
           complete = false; continue;
         }
-        const fact = current.value;
+        const fact = current.value.record;
         const actual = canonicalDurableJson(fact.ref, limits, limits.maxRecordBytes);
         if (actual.kind !== 'accepted' || actual.value !== identity.value || fact.status === 'inferred') {
           if (mandatory) return rejected('SCOPE_DENIED');
           complete = false; continue;
         }
-        const encoded = encodeDurableValue(fields[key].codec, fact.value, limits, limits.maxRecordBytes);
-        if (encoded.kind !== 'accepted') {
-          if (mandatory) return encoded;
-          complete = false; continue;
-        }
         const part = canonicalDurableJson({
-          ref: fact.ref, value: JSON.parse(encoded.value) as unknown, status: fact.status, sources: fact.sources,
+          ref: fact.ref, value: JSON.parse(current.value.encoded) as unknown, status: fact.status, sources: fact.sources,
           provenance: fact.provenance, ...(fact.validUntil === undefined ? {} : { validUntil: fact.validUntil }),
         }, limits, maxBytes);
         if (part.kind !== 'accepted') {
@@ -98,6 +107,7 @@ export function projectMemoryFacts<M extends object>(
 export interface ContextProjection extends MemoryFacts {
   readonly current: WorkflowContextView;
   readonly projectionRevision: number;
+  readonly sharedRevision: number;
 }
 
 type ContextReader = (selection: MemorySelection, maxItems: number, maxBytes: number) => DurableReply<ContextProjection>;

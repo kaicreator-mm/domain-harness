@@ -28,15 +28,15 @@ function field<T>(codec:DurableValueCodec<T>,sourceId:string):MemoryField<T> {
 }
 function harness(declarations:DurableRebindManifest) {
   const dir=mkdtempSync(join(tmpdir(),'dh-context-recall-'));
-  let allow=true;
+  let allow=true,allowShared=true;
   const policy:TrustedHostPolicy={
-    authorize:r=>r.action==='memory-read'&&!allow?denied():accepted(undefined),
+    authorize:r=>r.action==='memory-read'&&(!allow||r.scope.kind==='user'&&!allowShared)?denied():accepted(undefined),
     currentOwner:()=>({id:'context-test',hostId:'local',processId:process.pid,incarnationNonce:'one'}),
     confirmContinuity:()=>denied(),trustedNow:()=>accepted({wallMs:1000,sourceId:'clock'}),
     verifyCurrentness:async()=>denied(),confirmExclusiveMaintenance:()=>accepted(undefined),confirmFormerStopped:()=>denied(),
   };
   const store=take(ClientWorkflowStoreElement.open({path:join(dir,'client.sqlite'),namespace:'context',storeId:'client',declarations,policy},'create-new'));
-  return {dir,store,allowRead:(v:boolean)=>{allow=v;},close:()=>{store.close();rmSync(dir,{recursive:true,force:true});}};
+  return {dir,store,allowRead:(v:boolean)=>{allow=v;},allowShared:(v:boolean)=>{allowShared=v;},close:()=>{store.close();rmSync(dir,{recursive:true,force:true});}};
 }
 function values(text:string): Map<string, unknown> {
   const rows=JSON.parse(text) as readonly {ref:MemoryRef;value:unknown}[];
@@ -123,6 +123,7 @@ test('T05a native: actual continuation binds multi-field local projection, rejec
   let prior:MemoryRef|undefined,afterClose:(()=>DurableReply<unknown>)|undefined;
   try{
     const management=take(h.store.memory(shared));
+    const sharedNote=take(management.capture('note',scope,candidate('跨任务备注','note-source')));
     const d:DurableWorkflowDefinition<bigint,{demand:bigint;service:string;note:string},bigint,bigint,'finish'>={
       pin:{definitionId:'native-maintenance-context',version:'1',packageId:'context-fixtures',packageDigest:'a'.repeat(64),
         schemaVersion:1,codecId:quantity.id,codecVersion:1,codecManifestDigest:'0'.repeat(64)},
@@ -141,13 +142,13 @@ test('T05a native: actual continuation binds multi-field local projection, rejec
         const demand=take(ctx.memory.capture('demand',localScope,localCandidate(v,'demand-source')));
         const service=take(ctx.memory.capture('service',localScope,localCandidate('urgent','service-source')));
         const note=take(ctx.memory.capture('note',localScope,localCandidate('设备检修备注','note-source')));
-        const selection={required:[demand,service],optional:[note]};
+        const selection={required:[demand,service],optional:[note,sharedNote]};
         assert.equal(selectMemoryContext(ctx.root,management,2,8192,selection).kind,'rejected');
         if(prior)assert.equal(selectMemoryContext(ctx.root,ctx.memory,2,8192,{required:[prior,service],optional:[]}).kind,'rejected');
         h.allowRead(false);
         assert.equal(selectMemoryContext(ctx.root,ctx.memory,2,8192,selection).kind,'rejected');
         h.allowRead(true);
-        const projection=take(selectMemoryContext(ctx.root,ctx.memory,3,8192,selection));
+        const projection=take(selectMemoryContext(ctx.root,ctx.memory,4,8192,selection));
         assert.equal(projection.current.runId,ctx.root.runId);
         assert.equal(projection.current.scopeId,ctx.root.scopeId);
         assert.equal(projection.current.stage,'finish');
@@ -156,6 +157,8 @@ test('T05a native: actual continuation binds multi-field local projection, rejec
         assert.equal(projection.projectionRevision,3);
         assert.equal(projection.complete,true);
         assert.deepEqual(projection.required,[demand,service]);
+        assert.deepEqual(projection.memory,[demand,service,note,sharedNote]);
+        assert.equal(values(projection.text).get('note'),'跨任务备注');
         const requiredOnly=take(selectMemoryContext(ctx.root,ctx.memory,2,8192,{required:[demand,service],optional:[]}));
         const compacted=take(compactMemoryContext(ctx.root,ctx.memory,projection,Buffer.byteLength(requiredOnly.text)));
         assert.equal(compacted.text,requiredOnly.text);assert.equal(compacted.complete,false);
@@ -187,4 +190,68 @@ test('T05a native: actual continuation binds multi-field local projection, rejec
       assert.equal(afterClose?.().kind,'rejected');
     }
   }finally{h.close();}
+});
+
+test('T05a/b native: shared-only catalog recall and correction rebuild in the actual continuation',async()=>{
+  const catalogDomain:MemoryDomain<{budget:bigint}>={id:'shared-catalog',pin:'v1',fields:{budget:field(quantity,'buyer-budget')}};
+  const otherDomain:MemoryDomain<{budget:string}>={id:'shared-other',pin:'v1',fields:{budget:field(text,'other-budget')}};
+  const manifest=DurableRebindManifest.declare(r=>{r.memory(catalogDomain);r.memory(otherDomain);});
+  const h=harness(manifest),db=new SQLiteDatabaseElement(join(h.dir,'catalog.sqlite'));
+  try{
+    const memory=take(h.store.memory(catalogDomain)),other=take(h.store.memory(otherDomain));
+    const original=take(memory.capture('budget',scope,candidate(2400n,'buyer-budget')));
+    const unrelated=take(other.capture('budget',scope,candidate('unrelated','other-budget')));
+    const revision='isbn13-2026-11-24',isbn='9780306406157';
+    db.transaction(tx=>{
+      tx.run('CREATE TABLE books (tenant TEXT,revision TEXT,isbn TEXT,resource TEXT,price INTEGER,pages INTEGER,width INTEGER)',[]);
+      tx.run('CREATE TABLE editions (tenant TEXT,revision TEXT,newer TEXT,older TEXT,relation TEXT)',[]);
+      tx.run('INSERT INTO books VALUES (?,?,?,?,?,?,?)',['shop',revision,isbn,'book-a',1200,200,140]);
+      tx.run('INSERT INTO books VALUES (?,?,?,?,?,?,?)',['shop',revision,'9780131103627','book-b',1000,210,145]);
+      tx.run('INSERT INTO editions VALUES (?,?,?,?,?)',['shop',revision,isbn,'9780131103627','supersedes']);
+    });
+    const catalog=new BookCatalogElement(db,'shop');
+    const localManifest=DurableRebindManifest.declare(r=>r.memory(catalogDomain));
+    const d:DurableWorkflowDefinition<bigint,Record<never,never>,bigint,bigint,'finish'>={
+      pin:{definitionId:'native-shared-catalog',version:'1',packageId:'context-fixtures',packageDigest:'a'.repeat(64),
+        schemaVersion:1,codecId:quantity.id,codecVersion:1,codecManifestDigest:'0'.repeat(64)},
+      input:quantity,state:quantity,output:quantity,manifest:localManifest,memory:{},
+      limits:{maxCalls:40,maxSteps:50,maxDepth:4},
+      control:()=>({limits:{maxWork:1000000,maxActiveMs:10000,maxWallMs:15000,maxSettlementMs:100,maxNoProgress:5,maxEvents:100,maxActiveScopes:4},
+        knowledge:{maxItems:10,equal:Object.is,current:()=>({epoch:1,context:{scope:'catalog',revisions:new Map()}})},current:()=>true}),
+      completion:{goal:'current catalog quote',requiredKnowledge:[],terminalReads:0,validate:()=>({status:'COMPLETE',value:undefined})},
+      initialize:v=>({next:'finish',state:v}),
+      continuations:{finish:async(ctx)=>{
+        const select=(ref:MemoryRef)=>selectMemoryContext(ctx.root,ctx.memory,1,8192,{required:[ref],optional:[]});
+        assert.equal(select(unrelated).kind,'rejected');
+        const before=take(select(original));
+        assert.equal(before.projectionRevision,0);
+        assert.equal(values(before.text).get('budget'),'2400');
+        h.allowShared(false);
+        assert.equal(select(original).kind,'rejected');
+        h.allowShared(true);
+        const quote=(p:{text:string})=>ctx.root.invokeOutcome(()=>catalog.plan({isbn,quantity:2,budgetCents:Number(values(p.text).get('budget')),revision},{maxCalls:10,maxSteps:20,maxDepth:3}));
+        const good=await quote(before);
+        assert.equal(good.status,'COMPLETE');
+        if(good.status!=='COMPLETE')throw Error('CATALOG_UNAVAILABLE');
+        assert.equal(good.value.totalCents,2400);
+        const corrected=take(memory.correct('budget',original,candidate(2300n,'buyer-budget','2')));
+        assert.equal(compactMemoryContext(ctx.root,ctx.memory,before,8192).kind,'rejected');
+        assert.equal(select(original).kind,'rejected');
+        const rebuilt=take(select(corrected));
+        assert.ok(rebuilt.sharedRevision>before.sharedRevision);
+        assert.equal((await quote(rebuilt)).status,'REJECT');
+        take(memory.revoke(corrected));
+        assert.equal(compactMemoryContext(ctx.root,ctx.memory,rebuilt,8192).kind,'rejected');
+        assert.equal(select(corrected).kind,'rejected');
+        return {kind:'complete',outcome:{status:'REJECT',reason:{code:'BUDGET_WITHDRAWN',message:'Current budget unavailable'}}};
+      }},
+    };
+    const definition={...d,pin:{...d.pin,codecManifestDigest:take(definitionManifestDigest(d,defaultDurableStoreLimits()))}};
+    const workflow=take(h.store.bind(definition));
+    const started=take(await workflow.start('quote',2n));
+    const ended=take(await workflow.resume(started.id,started.revision));
+    assert.equal(ended.phase,'REJECTED');
+    assert.deepEqual(take(workflow.readResult(started.id)).outcome,{status:'REJECT',reason:{code:'BUDGET_WITHDRAWN',message:'Current budget unavailable'}});
+    assert.equal(catalog.handled,2);
+  }finally{db.close();h.close();}
 });
