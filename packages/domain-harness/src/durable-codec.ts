@@ -4,10 +4,10 @@ import { types } from 'node:util';
 import { slotDeclarations } from './workflow-slots.js';
 import { capabilityData } from './workflow-capabilities.js';
 import type { WorkflowSlot } from './workflow-slots.js';
-import type { WorkflowCapability } from './workflow-region-contract.js';
+import type { WorkflowCapability, WorkflowRegionDefinition } from './workflow-region-contract.js';
 import type { StandardJsonValue } from './standard-files.js';
 import { accepted, rejected, snapshotDefinitionPin, definitionPinDigest, resolveDurableLimits } from './durable-contract.js';
-import type { DurableReply, DurableStoreLimits, DurableValueCodec, DefinitionPin, DurableDeclarationRegistry, DurableWorkflowDefinition, MemoryDomain } from './durable-contract.js';
+import type { DurableReply, DurableStoreLimits, DurableValueCodec, DefinitionPin, PersistentSlot, DurableDeclarationRegistry, DurableWorkflowDefinition, MemoryDomain } from './durable-contract.js';
 
 type Bounds = Pick<DurableStoreLimits, 'maxDepth' | 'maxJsonItems' | 'maxKeyBytes'>;
 type Work = { readonly kind: 'value'; readonly value: unknown; readonly depth: number } |
@@ -387,6 +387,60 @@ export function lookupRegisteredMemoryDomain(manifest:DurableRebindManifest,id:s
   return domain.pin===pin?accepted(domain):rejected('PIN_MISMATCH');
 }
 
+/** 观察专用入口只从当前受信清单解析原始 Provider/Adapter/pin。 */
+export function lookupOperationAdapter(manifest:DurableRebindManifest,provider:string,id:string,pin:string,p:DurableStoreLimits):DurableReply<import('./durable-contract.js').OperationAdapter<unknown,unknown,unknown>> {
+  const checked=inspectRebindManifest(manifest,p);if(checked.kind!=='accepted')return checked;
+  const entry=issuedManifests.get(manifest)?.entries.find(e=>e.kind==='operation'&&e.key===JSON.stringify([provider,id]));
+  const adapter=entry?.original as import('./durable-contract.js').OperationAdapter<unknown,unknown,unknown>|undefined;
+  return adapter&&adapter.adapterPin===pin?accepted(adapter):rejected('PIN_MISMATCH');
+}
+/** 只解析真实注册的原始 Adapter，而不是同名替代对象。 */
+export function registeredOperationAdapter<I,D,O>(manifest:DurableRebindManifest,adapter:import('./durable-contract.js').OperationAdapter<I,D,O>,p:DurableStoreLimits):boolean {
+  const checked=inspectRebindManifest(manifest,p);
+  return checked.kind==='accepted'&&issuedManifests.get(manifest)?.entries.some(e=>e.kind==='operation'&&e.original===adapter)===true;
+}
+
+/** 同名 Slot 不等于真实签发的类型能力；只从实际清单解析 Codec 和 token。 */
+export function lookupPersistentSlot(manifest:DurableRebindManifest,key:string,limits:DurableStoreLimits):DurableReply<PersistentSlot<unknown>> {
+  const checked=inspectRebindManifest(manifest,limits);
+  if (checked.kind!=='accepted') return checked;
+  const entry=issuedManifests.get(manifest)?.entries.find(e=>e.kind==='slot'&&e.key===key);
+  return entry?accepted(entry.original as PersistentSlot<unknown>):rejected('PIN_MISMATCH');
+}
+
+/** 按真实 token 选择唯一持久 Slot 声明，不按显示名称猜测 Codec。 */
+export function lookupSlotByToken(manifest:DurableRebindManifest,slot:object,limits:DurableStoreLimits):DurableReply<PersistentSlot<unknown>> {
+  const checked=inspectRebindManifest(manifest,limits);if(checked.kind!=='accepted')return checked;
+  const entries=issuedManifests.get(manifest)?.entries.filter(e=>e.kind==='slot'&&(e.original as PersistentSlot<unknown>).slot===slot);
+  return entries?.length===1?accepted(entries[0]!.original as PersistentSlot<unknown>):rejected('PIN_MISMATCH');
+}
+
+/** 内部恢复只能解析已签发清单中的实际声明，不能用字符串创建声明权限。 */
+export type OccurrenceDeclarationKind='child'|'actor'|'region';
+export interface OccurrenceDeclaration {
+  readonly original:object;
+  readonly pin:DefinitionPin;
+  readonly input:DurableValueCodec<unknown>;
+  readonly output:DurableValueCodec<unknown>;
+  readonly childManifest?:DurableRebindManifest;
+  readonly childDefinition?:object;
+  readonly regionDefinition?:WorkflowRegionDefinition<unknown,unknown>;
+  readonly stages?:readonly string[];
+  readonly validateStage?:(stage:string,input:unknown)=>DurableReply<void>;
+}
+export function lookupOccurrenceDeclaration(manifest:DurableRebindManifest,kind:OccurrenceDeclarationKind,key:string,
+  limits:DurableStoreLimits):DurableReply<OccurrenceDeclaration> {
+  const checked=inspectRebindManifest(manifest,limits);
+  if (checked.kind!=='accepted') return checked;
+  const entry=issuedManifests.get(manifest)?.entries.find(e=>e.kind===kind&&e.key===key);
+  if (!entry) return rejected('PIN_MISMATCH');
+  const d=entry.original as {pin:DefinitionPin;input:DurableValueCodec<unknown>;output:DurableValueCodec<unknown>;
+    stages?:readonly string[];validateStage?:(stage:string,input:unknown)=>DurableReply<void>;definition?:WorkflowRegionDefinition<unknown,unknown>};
+  const child=entry.childDefinition as {manifest:DurableRebindManifest}|undefined;
+  return accepted(Object.freeze({original:entry.original,pin:d.pin,input:d.input,output:d.output,
+    ...(child?{childManifest:child.manifest,childDefinition:child}:{}),...(kind==='region'&&d.definition?{regionDefinition:d.definition}:{}),...(kind==='actor'&&d.stages&&d.validateStage?{stages:d.stages,validateStage:d.validateStage}:{})}));
+}
+
 interface DefinitionDescription {
   readonly pin: DefinitionPin;
   readonly digest: string;
@@ -436,10 +490,24 @@ function describeDefinition(value: object, limits: DurableStoreLimits): DurableR
     if (native.maxDepth>effective.value.maxDepth) return rejected('BOUND_EXCEEDED');
     if (overrides!==undefined) snapshotOwn(overrides,checks);
     if (!validNative(completion.terminalReads)) return rejected('INVALID_DEFINITION');
+    let operationRecovery:Record<string,{slot:string;resume:string}>|undefined;
+    if(d.operationRecovery!==undefined){
+      if(!d.operationRecovery||typeof d.operationRecovery!=='object')return rejected('INVALID_DEFINITION');
+      const entries=snapshotOwn(d.operationRecovery,checks);
+      operationRecovery=Object.create(null) as Record<string,{slot:string;resume:string}>;
+      for(const [name,entry] of Object.entries(entries)){
+        if(!names.includes(name)||!entry||typeof entry!=='object')return rejected('INVALID_DEFINITION');
+        const item=snapshotOwn(entry,checks);
+        if(Object.keys(item).length!==2||typeof item.slot!=='string'||!item.slot.trim()||item.slot.includes('\0')||Buffer.byteLength(item.slot)>limits.maxKeyBytes||
+          typeof item.resume!=='string'||!names.includes(item.resume)||item.resume===name||Object.hasOwn(entries,item.resume))return rejected('INVALID_DEFINITION');
+        operationRecovery[name]={slot:item.slot,resume:item.resume};
+      }
+      if(!Object.keys(operationRecovery).length)return rejected('INVALID_DEFINITION');
+    }
     const descriptor={
       definitionId:pin.definitionId,version:pin.version,packageId:pin.packageId,packageDigest:pin.packageDigest,
       schemaVersion:pin.schemaVersion,codecId:pin.codecId,codecVersion:pin.codecVersion,
-      manifest:declared.value,input,state,output,memory,continuations:names,
+      manifest:declared.value,input,state,output,memory,continuations:names,...(operationRecovery?{operationRecovery}:{}),
       limits:native,durableLimits:overrides??{},
       completion:{goal:nonempty(completion.goal),required:declarationJson(completion.requiredKnowledge,checks),
         terminalReads:completion.terminalReads,hasObserver:completion.observe!==undefined},

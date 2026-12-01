@@ -6,7 +6,7 @@ import type { NativeWorkflowContext } from './native-workflow-composition.js';
 import type { StandardWorkflowOutcome } from './standard-workflow.js';
 import type { StandardJsonValue } from './standard-files.js';
 import type { WorkflowNode, WorkflowNodeOptions, WorkflowAttempt, WorkflowContextView, WorkflowObservation, WorkflowKnowledgeFrame } from './workflow-managed-contract.js';
-import { boundedText, dense, valid, managedFailure, snapshotOutcome, redact } from './workflow-managed-runtime.js';
+import { boundedText, dense, valid, managedFailure, snapshotOutcome, redact, fixedNodeCharge } from './workflow-managed-runtime.js';
 import type { ManagedRuntime, ManagedScope, LocalFramePolicy, ScopeFrames } from './workflow-managed-runtime.js';
 import { EVENT_SCAN_WORK, frameScanWork, knowledgeScanWork, leaseScanWork } from './workflow-resource-control.js';
 
@@ -114,11 +114,13 @@ export function admitNode<I, O>(runtime: ManagedRuntime, parent: ManagedScope, d
   // 预付入口和活动占位；具体局部额度在工厂返回后按实际声明扣除。
   const childWork = binding?.child ? 4 + 3 * EVENT_SCAN_WORK + 4 * (F + frameScanWork(4096)) : 0;
   const contextWork = node.context === undefined ? 0 : 4 * 4096 + Math.ceil(65536 / 256);
-  const reservation = runtime.ledger.reserve(owner, { calls: N, steps: N + Number(binding?.child === true),
+  const spec=node.replay==='pure-read-only'&&R===0&&!binding?.child&&(!binding||binding.occurrence)?Object.freeze({nodeId:node.id,maxItems:local.knowledge.maxItems,knowledge:node.knowledge!==undefined,cleanup:node.cleanup!==undefined,context:node.context!==undefined,...(binding?{binding:{maxBindings:binding.maxBindings,predecessorWork:binding.predecessorFence?.work??0,proofWork:binding.knownProofWork??0,...binding.occurrence!}}:{})}):undefined;
+  const charge={ calls: N, steps: N + Number(binding?.child === true),
     work: N + 4 + 4 * EVENT_SCAN_WORK + (16 + R) * F + knowledgeScanWork(local.knowledge.maxItems)
       + (binding ? 2 * leaseScanWork(binding.maxBindings) + 15 * (binding.knownProofWork ?? 0) : 0)
       + 2 * runtime.progressScanCost + contextWork + childWork,
-    events: 4 + 3 * Number(binding?.child === true), activeScopes: 1 + Number(binding?.child === true), terminalReads: R }, parent.local);
+    events: 4 + 3 * Number(binding?.child === true), activeScopes: 1 + Number(binding?.child === true), terminalReads: R };
+  const reservation=runtime.reserveFixedNode(parent,owner,spec?fixedNodeCharge(spec,runtime.frameChainCost(parent),runtime.progressScanCost):charge,spec);
   if (!reservation.ok) return { code: reservation.code };
   return { definition: node, options: bound, ...(binding ? { binding } : {}), scope: { id: randomUUID(), parentId: parent.id, parent,
     policy: local, owner, ticket: reservation.ticket, ...(binding?.predecessorFence ? { predecessorFence: binding.predecessorFence } : {}), ...(childWork ? { prepaidChildWork: childWork } : {}), delivery: 'not-required', diagnostic: false, ...(parent.local === undefined ? {} : { local: parent.local }) } };
@@ -300,9 +302,12 @@ export async function executeNode<I, O>(runtime: ManagedRuntime, admission: Node
     if (!emit('candidate', result)) rejectIfComplete('WORKFLOW_EVIDENCE_FAILED');
     if (result.status === 'COMPLETE' && (!current() || runtime.criticalFailed)) result = stale();
     if (scope.ticket.event(scope.owner)) {
-      runtime.noteNode(record('disposition', result.status === 'COMPLETE' ? 'accepted' : result.status === 'UNKNOWN' ? 'stale' : 'rejected', result), scope);
-    } else rejectIfComplete('WORKFLOW_EVENT_BUDGET');
-    scope.ticket.close(scope.owner);
+      if(!scope.ticket.close(scope.owner)) result=managedFailure('WORKFLOW_DURABLE_ADMISSION');
+      else runtime.noteNode(record('disposition', result.status === 'COMPLETE' ? 'accepted' : result.status === 'UNKNOWN' ? 'stale' : 'rejected', result), scope);
+    } else {
+      rejectIfComplete('WORKFLOW_EVENT_BUDGET');
+      if(!scope.ticket.close(scope.owner)) result=managedFailure('WORKFLOW_DURABLE_ADMISSION');
+    }
   }
   return result;
 }

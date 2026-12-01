@@ -3,6 +3,7 @@ import { accepted, rejected, canonicalPolicy, policyDigest, resolveDurableLimits
 import type { DurableReply, DurableStoreLimits, EffectiveStorePolicy, RunView, DefinitionPin, TrustedHostPolicy, OwnerIncarnation, TrustedTime } from './durable-contract.js';
 import { canonicalDurableJson, durableDigest, encodeDurableValue, decodeDurableValue } from './durable-codec.js';
 import type { BoundDefinition } from './durable-codec.js';
+import { encodeInitialCheckpoint } from './durable-checkpoint.js';
 import { validManagedControl, validManagedCompletion, snapshotCompletionRequirements, managedRootCharge } from './workflow-managed-runtime.js';
 import type { WorkflowControlLimits, WorkflowControlOptions } from './workflow-managed-contract.js';
 import { WorkflowResourceLedger } from './workflow-resource-control.js';
@@ -178,9 +179,8 @@ export function initializeRun<I,M extends object,S,O,C extends string>(
     const initial=d.initialize(input.value);
     const v=record(initial);
     if (!v || !id(v.next,p.maxKeyBytes) || !Object.hasOwn(d.continuations,v.next)) return rejected('INVALID_DEFINITION');
-    const checkpoint=encodeDurableValue(d.state,initial.state,p,p.maxCheckpointBytes);
+    const checkpoint=encodeInitialCheckpoint(bound,rootId,identity.inputDigest,v.next as C,initial.state,p);
     if (checkpoint.kind!=='accepted') return checkpoint;
-    if (decodeDurableValue(d.state,checkpoint.value,p,p.maxCheckpointBytes).kind!=='accepted') return rejected('CODEC_INVALID');
     const n=identity.native;
     const model=record(n.model);
     const deadline=n.maxWallMs===undefined?null:time.wallMs+Number(n.maxWallMs);
@@ -193,7 +193,7 @@ export function initializeRun<I,M extends object,S,O,C extends string>(
     if (!bound.current()) return rejected('PIN_MISMATCH');
     return accepted({inputDigest:identity.inputDigest,policyJson:identity.policyJson,policyDigest:identity.policyDigest,
       policyRevision:identity.policyRevision,budgetJson:budget.value,deadline,now:time.wallMs,continuation:v.next,
-      checkpoint:Buffer.from(checkpoint.value)});
+      checkpoint:checkpoint.value});
   } catch {return rejected('INVALID_DEFINITION');}
 }
 

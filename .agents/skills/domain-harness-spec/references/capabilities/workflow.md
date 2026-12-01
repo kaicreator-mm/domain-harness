@@ -52,7 +52,7 @@ API: ClientWorkflowStoreElement DurableWorkflowElement DurableRebindManifest def
 - `ClientWorkflowStoreElement#bind` 绑定受信定义；`DurableWorkflowElement#start` 在基础阶段仅建立原子根 Run 与初始状态，返回 CREATED。重复同身份请求返回原 Run；不同输入、定义或有效策略冲突拒绝。
 - `ClientWorkflowStoreElement#inspect` 和 `ClientWorkflowStoreElement#list` 受当前授权限制；游标为本连接的不透明令牌，不是任务访问权。配置变更、重开或新分页可能使旧游标失效。
 - `ClientWorkflowStoreElement#configureLimits` 必须由受信 Host 明确独占维护并比较当前修订。默认值不是部署硬上限，已有 Run 的初始策略不重写。
-- 当前公开入口不执行持久 continuation，不支持恢复、等待或结果确认。相关类型合同不意味着后续运行能力已交付。普通 StandardWorkflowSession 保持原先的原生执行语义。
+- T01 公开入口不执行持久 continuation；T03 受限根执行见下节。等待和结果确认尚未交付。相关类型合同不意味着后续运行能力已交付。普通 StandardWorkflowSession 保持原先的原生执行语义。
 
 ### T01 直接编写 Package 时的定义 Pin（生成期，不是 Runtime 权限）
 
@@ -75,3 +75,22 @@ T01 存储限额的当前实施：逻辑载荷以明确列的 UTF-8 字节数/�
 API: ClientWorkflowStoreElement WorkflowMemoryElement MemoryDomain MemoryCandidate MemoryRef MemoryRecord MemoryMetadata MemoryQuery MemoryPage
 
 组合阶段注册真实领域声明，再通过 `ClientWorkflowStoreElement#memory` 获取句柄；调用 `WorkflowMemoryElement#capture`、`WorkflowMemoryElement#read`、`WorkflowMemoryElement#query`、`WorkflowMemoryElement#correct`、`WorkflowMemoryElement#metadata`、`WorkflowMemoryElement#queryMetadata`、`WorkflowMemoryElement#revoke`、`WorkflowMemoryElement#remove` 和 `WorkflowMemoryElement#handoff`。共享 task/app/user/session 使用当前授权与真实字段确认；元数据不包含业务值，交接不转移权限。task 的逻辑 owner 与收件方成员资格由受信 Host 当前授权核验，不将 task ID 当作 Run ID。当前支持同作用域内已注册领域/字段的有界多来源派生图；每个源使用自己的 Codec 和确认规则，目标确认规则必须明确接受来源。内部未执行 Run 本地支持同 Run 同字段及明确注册、授权的共享来源依赖；当前绑定的未执行 Run 支持精确混合反向闭包，无法完整验证或超限则保守隔离。任意跨作用域共享派生、持久执行上下文和完整恢复治理尚未接入。不可把候选接口当成正式版本验收。
+
+
+## T03 受限根执行和安全恢复（0.11.6 实施候选）
+
+- start 仍仅创建 Run。resume(runId, expectedRevision) 使用实际原生 Session 执行登记根 continuation；安全 checkpoint 原子结算并保存下一状态，继续时重新读取当前 revision、受信 owner 和剩余预算，不重放未确认执行。
+- readResult(runId) 仅读取授权的同定义 Run；没有已验证业务结果时不得合成 outcome。成功终态要求实际原生完成验证、根结算及结果/检查点封存。
+- 当前根/顺序多级 Child、直接 Actor、纯只读 Function 动态 Region 与类型化 Slot 已有主路径封存恢复；活动时间暂限 1000ms。任意未封存执行恢复、wait 尚未完成。不是最终 T03 验收。
+
+API: executeDurableOperation OperationAdapter OperationRef OperationReadback OperationObservation
+
+`executeDurableOperation(root, operationSlot, input, adapter)` 仅在实际持久根 continuation 中借用，Adapter 必须是该定义清单注册的真实对象。调用前持久化原始操作 ID、输入摘要、资源命名空间/冲突键、类型化非秘密 readback descriptor 及围栏；不持有远程事务，业务权威仍在 Provider。dispatch 结果不能证明外部成功；原始 readback 前扣持久观察次数并使用同一根资源额度，分类必须绑定真实原始 ID 和权威回执。已封存 checkpoint 的恢复可读回同一操作，不重复 dispatch；UNKNOWN 不意味着未提交。当前仅接纳根成功/权威读回的主路径，观察专用 API 及 ACK 已接入；未确定操作保留围栏。不得持久化 bearer token 或可重复使用的批准权限。
+
+API: validateArtifactReference ArtifactReference
+
+`validateArtifactReference(root, ref, verify)` 仅在实际持久根中借用。引用绑定当前 app owner、run/occurrence、资源类型、版本和可选摘要；verify 由可信领域进行实际外部当前性检查，成功后保存规范化引用。恢复后每次实际使用重新验证，不将旧引用作为权限；不保存文件内容和凭据。当前仅根作用域，不代表完整 T05 Artifact 失效治理或 T06 恢复资格。
+
+`ClientWorkflowStoreElement#observeOperation` 只读回已有原始操作，使用已登记原始描述符与当前授权，独立扣减观察次数；不接纳 Run 或 dispatch。`DurableWorkflowElement#acknowledgeResult` 匹配精确已发布业务终态结果版本及当前 settle/read 权限，原子确认交付与已验证操作围栏；重复确认不推进业务。显式 REJECT/FAILED 仅在真实静默、当前授权及外部事实已结清后发布 REJECTED/FAILED；未知操作保留恢复资格及围栏，不伪造终态。当前 staged restore 不开放。
+
+`DurableWorkflowDefinition` 的 `operationRecovery` 字段 可显式声明单次根外部操作的原始 continuation、Slot 和独立恢复 continuation；定义摘要包含声明。外部 intent 与当前 checkpoint 摘要、原始操作 ID/descriptor 摘要在同一事务封存。先独立 observe 确认外部事实，再由真实所有权、剩余预算、当前授权和原始封存证明接纳专用恢复 handler；仅允许通过同一 Slot、同一输入、已注册 Adapter 原始读回，禁止新 dispatch 或子作用域调度，实际成功读回才允许 checkpoint 或业务完成。未声明的中断仍拒绝，当前每个恢复阶段仅单操作、且闭包中的 Child/Actor/Region 均已接受（恢复 continuation 内不开放任何子/Actor/Region 调度；已接受结果保持原行、原预约与围栏，不重放）；已安全封存的前序操作须保持已权威结算、待交付及有效围栏，后续不同 Slot 可独立恢复，不重放前序操作。直接 Child、登记 Actor 阶段与纯函数 Region 在前任 owner 被 Host 证明停止后，若该 epoch 唯一在途 occurrence 可安全重入，则在同一实例身份下以原输入重新进入同一原生引擎，局部与祖先余额沿用不重授。精确条件：根自身没有任何本地 Memory（`memory_revision` 为 0，即便已被检查点封印也不可）；待接续子实例没有未封印本地 Memory 且没有外部操作；没有嵌套在途后代；同一 epoch 内没有已完成的固定 node 预约。声明式布局 Region 从持久初始投影重启纯引擎，不保留中断前已完成的图节点。Actor/Region 仅可由根 continuation 调度。同一恢复阶段再次未封存中断及 staged restore 未开放。

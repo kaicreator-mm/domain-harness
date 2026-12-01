@@ -41,4 +41,9 @@ export type { ModelProfile, ModelToolDescription, ModelToolCall, ModelToolResult
 export { ClientWorkflowStoreElement, DurableWorkflowElement, WorkflowMemoryElement } from './durable-workflow.js';
 export { DurableRebindManifest } from './durable-codec.js';
 export { defaultDurableStoreLimits } from './durable-contract.js';
-export type { DurableErrorCode, DurableReply, DefinitionPin, DurableValueCodec, DurableStoreLimits, EffectiveStorePolicy, RunPhase, RunView, RunPage, DurableWorkflowDefinition, DurableDeclarationRegistry, StoreOptions, TrustedHostPolicy, KnownStoreIdentity, OwnerIncarnation, TrustedTime, AccessRequest, MemoryScope, MemoryScopeKind, MemoryRef, SourceReference, ConfirmationView, MemoryMetadata, MemoryRecord, MemoryCandidate, MemoryField, MemoryFields, MemoryQuery, MemoryPage, MemoryDomain } from './durable-contract.js';
+export type { DurableErrorCode, DurableReply, DefinitionPin, DurableValueCodec, DurableStoreLimits, EffectiveStorePolicy, RunPhase, RunView, DurableResultView, RunPage, DurableWorkflowDefinition, DurableDeclarationRegistry, StoreOptions, TrustedHostPolicy, KnownStoreIdentity, OwnerIncarnation, TrustedTime, AccessRequest, MemoryScope, MemoryScopeKind, MemoryRef, SourceReference, ConfirmationView, MemoryMetadata, MemoryRecord, MemoryCandidate, MemoryField, MemoryFields, MemoryQuery, MemoryPage, MemoryDomain } from './durable-contract.js';
+
+export { executeDurableOperation } from './durable-operation.js';
+export type { OperationRef, OperationObservation, OperationReadback, OperationAdapter } from './durable-contract.js';
+export { validateArtifactReference } from './durable-artifact.js';
+export type { ArtifactReference } from './durable-contract.js';

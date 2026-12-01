@@ -1,6 +1,6 @@
 import { beginModelPlan, endModelPlan, consumeModelJson, isModelJson } from './model-wire.js';
 import { randomUUID } from 'node:crypto';
-import { borrowRegionScope, guardBoundFactory, regionDisposition, regionOperation, verifyRegionProofs, regionReplaySafe, prepareRegionProofs } from './native-workflow-composition.js';
+import { borrowRegionScope, guardBoundFactory, regionDisposition, regionOperation, verifyRegionProofs, regionReplaySafe, prepareRegionProofs, regionObservationSequence } from './native-workflow-composition.js';
 import type { NativeWorkflowContext } from './native-workflow-composition.js';
 import { capabilityData, invokeCapability } from './workflow-capabilities.js';
 import { SlotLeaseScope, slotDeclarations } from './workflow-slots.js';
@@ -64,6 +64,12 @@ function boundedNames(values: readonly string[], max: number): boolean {
   return array(values) && values.length <= max && dense(values) && new Set(values).size === values.length && values.every(opaqueId);
 }
 
+/** 私有真实完成投影；不暴露运行期租约，也不重建执行权限。 */
+export interface NativeRegionProjection {
+  readonly frame:WorkflowKnowledgeFrame;readonly planRevision:number;readonly feedbackRevision:number;readonly observationSequence:number;
+  readonly nodes:readonly Readonly<{id:string;section:number;required:boolean;state:State;attempt:number;node:WorkflowNodeProposal;obligation?:ObligationProof;outputs?:Entries}>[];
+  readonly context:Entries;readonly edits:readonly Readonly<{afterRevision:number;proposal:WorkflowRegionProposal}>[];
+}
 /** 区域只维护有界顺序、当前数据流和真实节点义务；执行、取消和预算归原生 Workflow。 */
 class Region<I, O> {
   readonly id: string;
@@ -78,6 +84,7 @@ class Region<I, O> {
   #context: Entries = new Map();
   #nodes: Pending[] = [];
   #revision = 0;
+  readonly #edits: {afterRevision:number;proposal:WorkflowRegionProposal}[]=[];
   #feedback = 0;
   #initialized = false;
   #noProgress = 0;
@@ -86,7 +93,7 @@ class Region<I, O> {
   #factRevision = 0;
   finalProof?: DetachedRegionProof;
   constructor(readonly root: NativeWorkflowContext, readonly d: WorkflowRegionDefinition<I,O>, readonly input: I,
-    readonly initial?: readonly WorkflowNodeProposal[]) {
+    readonly initial?: readonly WorkflowNodeProposal[],readonly capture?:(projection:NativeRegionProjection)=>boolean) {
     this.id = root.scopeId;
     this.limits = d.limits;
     this.options = { knowledge: d.knowledge, current: d.current };
@@ -388,7 +395,7 @@ class Region<I, O> {
       });
       const next = this.#revision + Number(progress);
       return ok({ value: progress, validate: now=>this.obligationsCurrent(now,nodes),
-        commit:()=>{this.#nodes=nodes;this.#revision=next;}, skipped:Object.freeze(skipped),
+        commit:()=>{this.#nodes=nodes;this.#revision=next;if(progress&&this.capture)this.#edits.push({afterRevision:next,proposal:p});}, skipped:Object.freeze(skipped),
         ...(progress ? { event: this.event('edit', this.#revision, next, 'WORKFLOW_EDIT_ACCEPTED', { edits: p.edits.length, ...(skipped.length?{skipped}: {}) }) } : {}),
         ...(this.#facts === undefined ? {} : { resolution: this.#facts }) });
     }, false, false, 2 * l.maxEdits, this.event('proposal-rejected', this.#revision, this.#revision, 'WORKFLOW_EDIT_REJECTED'),
@@ -560,7 +567,7 @@ class Region<I, O> {
           let checks=6;
           const checkProof=()=>checks-->0&&proofPlan.check();
           const finalized = await regionOperation<{ result: O; proof: DetachedRegionProof }>(this.root,
-            this.viewWork + 6*this.graphWork + knowledgeScanWork(this.d.knowledge.maxItems)+6*proofPlan.work, 1, true, async (frame, left) => {
+            this.viewWork + 6*this.graphWork + knowledgeScanWork(this.d.knowledge.maxItems)+6*proofPlan.work+(this.capture?this.structuralWork+2*this.viewWork+this.graphWork:0), 1, true, async (frame, left) => {
               this.current(frame);
               const entries = [...this.entries().values()];
               const valid = (now: WorkflowKnowledgeFrame) => now.epoch === this.#factRevision && entries.every(e => sourceCurrent(e, now)) && this.obligationsCurrent(now) && checkProof();
@@ -590,6 +597,9 @@ class Region<I, O> {
                 event: this.event('complete', this.#revision, this.#revision, 'WORKFLOW_REGION_COMPLETE') });
             }, true);
           if (finalized.status !== 'COMPLETE') return finalized;
+          if(this.capture){
+            if(!finalized.value.proof.replayable||!this.#frame||!this.capture({frame:this.#frame,planRevision:this.#revision,feedbackRevision:this.#feedback,observationSequence:regionObservationSequence(this.root),nodes:this.#nodes,context:this.#context,edits:this.#edits}))return fail('WORKFLOW_DURABLE_ADMISSION');
+          }
           this.finalProof = finalized.value.proof;
           return ok(finalized.value.result);
         }
@@ -631,8 +641,12 @@ export function runWorkflowRegion<I, O>(root: NativeWorkflowContext, definition:
   input: I, initial?: readonly WorkflowNodeProposal[]): Promise<Outcome<O>> {
   return runRegionWithProof(root, definition, input, initial);
 }
+/** 内部登记 Region 使用实际原生引擎，作用域标识由持久 occurrence 提供。 */
+export function runDeclaredWorkflowRegion<I,O>(root:NativeWorkflowContext,definition:WorkflowRegionDefinition<I,O>,input:I,occurrenceId:string,capture?:(projection:NativeRegionProjection)=>boolean):Promise<Outcome<O>> {
+  return runRegionWithProof(root,definition,input,undefined,undefined,occurrenceId,capture);
+}
 async function runRegionWithProof<I, O>(root: NativeWorkflowContext, definition: WorkflowRegionDefinition<I, O>,
-  input: I, initial?: readonly WorkflowNodeProposal[], receiveProof?: (proof: DetachedRegionProof) => void): Promise<Outcome<O>> {
+  input: I, initial?: readonly WorkflowNodeProposal[], receiveProof?: (proof: DetachedRegionProof) => void,occurrenceId?:string,capture?:(projection:NativeRegionProjection)=>boolean): Promise<Outcome<O>> {
   try {
     if (!definition || !validLimits(definition.limits) || !definition.knowledge || !validLimit(definition.knowledge.maxItems, 4096)
       || !array(definition.requiredKnowledge) || !array(definition.optionalKnowledge)
@@ -644,11 +658,11 @@ async function runRegionWithProof<I, O>(root: NativeWorkflowContext, definition:
     let proof: DetachedRegionProof | undefined;
     const result = await borrowRegionScope(root, d.limits.maxDescendantDepth, d.limits.maxWork,
       { knowledge: d.knowledge, current: d.current }, async child => {
-        const region = new Region(child, d, input, initial);
+        const region = new Region(child, d, input, initial,capture);
         const outcome = await region.run();
         proof = region.finalProof;
         return outcome;
-      }, receiveProof !== undefined);
+      }, receiveProof !== undefined,occurrenceId);
     if (result.status === 'COMPLETE' && receiveProof) {
       if (!proof) return fail('WORKFLOW_CHILD_PROVENANCE');
       receiveProof(proof);

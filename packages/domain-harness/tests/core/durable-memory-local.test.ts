@@ -17,7 +17,7 @@ const quantity:DurableValueCodec<bigint>={id:'quantity',version:1,encode:v=>v.to
 const inspection:DurableValueCodec<Date>={id:'inspection',version:1,encode:v=>v.toISOString(),
   decode:v=>typeof v==='string'&&Number.isFinite(Date.parse(v))?{kind:'accepted',value:new Date(v)}:{kind:'rejected',code:'CODEC_INVALID'}};
 
-function definition<T>(id:string,codec:DurableValueCodec<T>,manifest:DurableRebindManifest,onConfirm:()=>void):DurableWorkflowDefinition<T,{plan:T},T,T,'finish'> {
+function definition<T>(id:string,codec:DurableValueCodec<T>,manifest:DurableRebindManifest,onConfirm:()=>void):Omit<DurableWorkflowDefinition<T,{plan:T},T,T,'finish'>,'operationRecovery'> {
   const field:MemoryField<T>={codec,scopes:['workflow'],maxEntries:2,retentionMs:1000,confirm:c=>{
     onConfirm();
     const source=c.provenance[0];
@@ -472,4 +472,377 @@ test('T02c: actual mixed dependency graph, exact cross-location invalidation and
       now=2000;assert.equal(store.readLocalMemory(bound,one.id,'plan',corrected).kind,'rejected');
     } finally {raw.close();}
   } finally {store?.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('T03b: real initial continuation reads live typed local Memory and atomically publishes native validated completion',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-live-continuation-'));
+  const manifest=DurableRebindManifest.declare(()=>{});
+  async function exercise<T>(id:string,codec:DurableValueCodec<T>,input:T,value:T,mode:'success'|'validator'|'fault'|'dispatch'|'stale-output'):Promise<void>{
+    const path=join(dir,id+'.sqlite');
+    let known:KnownStoreIdentity|undefined,entered=0,validated=0,dispatch=true,readAllowed=true,liveError:unknown;
+    let saved:import('../../src/durable-workflow.js').WorkflowMemoryElement<{plan:T}>|undefined;
+    let ref:import('../../src/durable-contract.js').MemoryRef;
+    const policy:TrustedHostPolicy={
+      authorize:r=>(r.action==='dispatch'&&!dispatch||r.action==='read'&&!readAllowed)?{kind:'rejected',code:'SCOPE_DENIED'}:
+        (r.action==='memory-read'||r.action==='memory-write')&&(r.scope.kind!=='workflow'||r.scope.id!==r.runId)?{kind:'rejected',code:'SCOPE_DENIED'}:{kind:'accepted',value:undefined},
+      currentOwner:()=>({id:'live-test',hostId:'local',processId:process.pid,incarnationNonce:'one'}),
+      trustedNow:()=>({kind:'accepted',value:{wallMs:1000,sourceId:'clock'}}),
+      confirmContinuity:i=>JSON.stringify(i)===JSON.stringify(known)?{kind:'accepted',value:undefined}:{kind:'rejected',code:'RESTORE_UNPROVEN'},
+      confirmExclusiveMaintenance:()=>({kind:'accepted',value:undefined}),confirmFormerStopped:()=>({kind:'rejected',code:'OWNER_UNPROVEN'}),
+      verifyCurrentness:async()=>({kind:'rejected',code:'RESTORE_UNPROVEN'}),
+    };
+    const base=definition(id,codec,manifest,()=>{});
+    const d:typeof base={...base,completion:{...base.completion,validate:(output)=>{
+      validated++;
+      assert.deepEqual(output,value);
+      if(mode==='validator') return {status:'REJECT',reason:{code:'FIXTURE_REJECT',message:'Not accepted'}};
+      if(mode==='stale-output'&&output instanceof Date) output.setUTCDate(output.getUTCDate()+1);
+      return {status:'COMPLETE',value:undefined};
+    }},continuations:{finish:async(ctx,state)=>{
+      entered++;
+      try{
+        assert.deepEqual(state,input);assert.equal(ctx.root.runId,ctx.run.id);assert.equal(ctx.run.phase,'RUNNING');
+        saved=ctx.memory;
+        assert.deepEqual(take(ctx.memory.read('plan',ref)).value,value);
+        const page=take(ctx.memory.query('plan',{scope:{kind:'workflow',id:ctx.run.id},limit:1,maxExamined:2}));
+        assert.equal(page.records.length,1);assert.deepEqual(page.records[0]?.value,value);
+        assert.equal(ctx.memory.capture('plan',{kind:'workflow',id:ctx.run.id},candidate(id,ctx.run.id,value)).kind,'rejected');
+        assert.equal(ctx.memory.read('plan',{...ref,scope:{kind:'workflow',id:'foreign'}}).kind,'rejected');
+        return {kind:'complete',outcome:{status:'COMPLETE',value}};
+      }catch(e){liveError=e;throw e;}
+    }}};
+    const def={...d,pin:{...d.pin,codecManifestDigest:take(definitionManifestDigest(d,defaultDurableStoreLimits()))}};
+    const options:StoreOptions={path,namespace:'app',storeId:id,declarations:manifest,policy};
+    let store:DurableClientStore|undefined;
+    try{
+      store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+      let bound=take(store.bind(def));const run=take(store.createRun(bound,'request',input));
+      ref=take(store.captureLocalMemory(bound,run.id,'plan',candidate(id,run.id,value)));
+      const claimed=take(store.claimRun(bound,run.id,0));
+      const raw=new DatabaseSync(path);
+      try{
+        const snapshot=()=>({run:raw.prepare('SELECT * FROM dh_runs WHERE run_id=?').get(run.id),
+          local:raw.prepare('SELECT * FROM dh_wf_'+bound.key+' WHERE run_id=?').get(run.id),
+          occ:raw.prepare('SELECT * FROM dh_occurrences WHERE root_id=?').get(run.id),
+          res:raw.prepare('SELECT * FROM dh_reservation WHERE root_id=?').all(run.id),meta:raw.prepare('SELECT * FROM dh_meta').get()});
+        const before=snapshot();
+        assert.equal(store.readLocalMemory(bound,run.id,'plan',ref).kind,'rejected');
+        if(mode==='fault') raw.exec("CREATE TRIGGER publish_fault BEFORE UPDATE OF outcome_json ON dh_runs WHEN NEW.outcome_json IS NOT NULL BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
+        if(mode==='dispatch') dispatch=false;
+        const result=await store.executeInitialContinuation(bound,run.id,claimed);
+        if(liveError) throw liveError;
+        const after=snapshot();
+        assert.deepEqual(after.local?.local_memory,before.local?.local_memory);assert.equal(after.local?.memory_revision,before.local?.memory_revision);
+        if(mode==='dispatch'){assert.equal(result.kind,'rejected');assert.equal(entered,0);assert.equal(validated,0);assert.deepEqual(after,before);return;}
+        assert.equal(entered,1);assert.equal(validated,1);
+        assert.equal(saved!.read('plan',ref).kind,'rejected');
+        assert.equal(after.res.filter(r=>String(r.admission_id).startsWith('call:')).length,5);
+        if(mode==='success'){
+          assert.equal(take(result).phase,'SUCCEEDED');
+          assert.equal(after.run?.phase,'SUCCEEDED');assert.equal(after.run?.result_revision,after.run?.revision);
+          const data=JSON.parse(String(after.run?.outcome_json)) as {status:string;outputJson:string;rootId:string;definitionKey:string};
+          assert.equal(data.status,'COMPLETE');assert.equal(data.rootId,run.id);assert.equal(data.definitionKey,bound.key);
+          assert.deepEqual(take(codec.decode(JSON.parse(data.outputJson))),value);
+          assert.equal(after.occ?.status,'accepted');assert.equal(after.occ?.revision,1);
+          assert.equal(after.res.find(x=>x.admission_id==='root:1')?.state,'settled');
+        }else{
+          assert.notEqual(result.kind,'accepted');assert.equal(after.run?.phase,'RUNNING');
+          assert.equal(after.run?.outcome_json,null);assert.equal(after.run?.result_revision,null);
+          assert.equal(after.occ?.status,'pending');assert.deepEqual(after.local?.checkpoint,before.local?.checkpoint);
+          assert.equal(after.res.find(x=>x.admission_id==='root:1')?.state,mode==='fault'?'open':'settled');
+        }
+        const measure=(row:Record<string,unknown>|undefined)=>Object.values(row??{}).reduce<number>((n,v)=>n+(v===null||v===undefined?0:v instanceof Uint8Array?v.byteLength:Buffer.byteLength(String(v))),0);
+        const total=(v:ReturnType<typeof snapshot>)=>measure(v.run)+measure(v.local)+measure(v.occ)+v.res.reduce((n,r)=>n+measure(r),0);
+        assert.equal(Number(after.meta?.logical_payload_bytes)-Number(before.meta?.logical_payload_bytes),total(after)-total(before));
+        assert.equal((await store.executeInitialContinuation(bound,run.id,claimed)).kind,'rejected');assert.deepEqual(snapshot(),after);
+        if(mode==='fault')raw.exec('DROP TRIGGER publish_fault');
+        take(store.close());store=take(DurableClientStore.open(options,'open-known'));bound=take(store.bind(def));
+        assert.equal(take(store.inspect(run.id)).phase,mode==='success'?'SUCCEEDED':'RUNNING');
+        if(mode==='success'){
+          const read=take(store.readInitialResult(bound,run.id));
+          assert.equal(read.run.phase,'SUCCEEDED');assert.deepEqual(read.outcome,{status:'COMPLETE',value});assert.equal(read.resultRevision,after.run?.revision);
+          readAllowed=false;assert.equal(store.readInitialResult(bound,run.id).kind,'rejected');readAllowed=true;
+          raw.prepare('UPDATE dh_runs SET outcome_json=? WHERE run_id=?').run(JSON.stringify({...JSON.parse(String(after.run?.outcome_json)) as object,rootId:'foreign'}),run.id);
+          assert.equal(store.readInitialResult(bound,run.id).kind,'rejected');
+          raw.prepare('UPDATE dh_runs SET outcome_json=? WHERE run_id=?').run(after.run?.outcome_json,run.id);
+        }else assert.equal(store.readInitialResult(bound,run.id).kind,'rejected');
+        assert.equal(saved!.read('plan',ref).kind,'rejected');
+        assert.deepEqual(snapshot(),after);
+      }finally{raw.close();}
+    }finally{store?.close();}
+  }
+  try{
+    await exercise('live-catalog',quantity,12n,19n,'success');
+    await exercise('live-maintenance',inspection,new Date('2027-01-01T00:00:00Z'),new Date('2027-01-08T00:00:00Z'),'success');
+    await exercise('live-validator',quantity,12n,19n,'validator');
+    await exercise('live-fault',quantity,12n,19n,'fault');
+    await exercise('live-dispatch',quantity,12n,19n,'dispatch');
+    await exercise('live-mutated',inspection,new Date('2027-01-01T00:00:00Z'),new Date('2027-01-08T00:00:00Z'),'stale-output');
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('T03b: real named continuation suspends atomically and resumes only a sealed checkpoint with remaining budgets',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-safe-continuation-')),manifest=DurableRebindManifest.declare(()=>{});
+  async function exercise<T>(id:string,codec:DurableValueCodec<T>,input:T,next:T,output:T,mode:'same'|'takeover'|'fault'|'tamper'|'deadline'|'unchanged'|'exhausted'|'unjoined'):Promise<void>{
+    const path=join(dir,id+'.sqlite');
+    let known:KnownStoreIdentity|undefined,owner='one',formerStopped=false,now=1000,first=0,second=0,validations=0,error:unknown;
+    const base=definition(id,codec,manifest,()=>{});
+    const limits=mode==='exhausted'?{...base.limits,maxCalls:2}:base.limits;
+    let ref:import('../../src/durable-contract.js').MemoryRef;
+    const d:DurableWorkflowDefinition<T,{plan:T},T,T,'first'|'next'>={...base,limits,
+      completion:{...base.completion,validate:value=>{validations++;assert.deepEqual(value,output);return {status:'COMPLETE',value:undefined};}},
+      initialize:value=>({next:'first',state:value}),
+      continuations:{
+        first:async(ctx,state)=>{
+          first++;
+          try{
+            assert.deepEqual(state,input);assert.equal(ctx.run.epoch,1);
+            if(mode==='unjoined'){
+              void ctx.root.work(1,async()=>{await new Promise(resolve=>setTimeout(resolve,10));return {status:'COMPLETE',value:undefined};});
+            }
+            return {kind:'checkpoint',next:mode==='unchanged'?'first':'next',state:mode==='unchanged'?input:next};
+          }catch(e){error=e;throw e;}
+        },
+        next:async(ctx,state)=>{
+          second++;
+          try{
+            assert.deepEqual(state,next);assert.equal(ctx.run.epoch,2);assert.equal(ctx.root.runId,ctx.run.id);
+            assert.deepEqual(take(ctx.memory.read('plan',ref)).value,output);
+            return {kind:'complete',outcome:{status:'COMPLETE',value:output}};
+          }catch(e){error=e;throw e;}
+        },
+      }};
+    const def={...d,pin:{...d.pin,codecManifestDigest:take(definitionManifestDigest(d,defaultDurableStoreLimits()))}};
+    const policy:TrustedHostPolicy={
+      authorize:()=>({kind:'accepted',value:undefined}),currentOwner:()=>({id:'runtime',hostId:'local',processId:process.pid,incarnationNonce:owner}),
+      trustedNow:()=>({kind:'accepted',value:{wallMs:now,sourceId:'clock'}}),
+      confirmContinuity:i=>JSON.stringify(i)===JSON.stringify(known)?{kind:'accepted',value:undefined}:{kind:'rejected',code:'RESTORE_UNPROVEN'},
+      confirmExclusiveMaintenance:()=>({kind:'accepted',value:undefined}),confirmFormerStopped:()=>formerStopped?{kind:'accepted',value:undefined}:{kind:'rejected',code:'OWNER_UNPROVEN'},
+      verifyCurrentness:async()=>({kind:'rejected',code:'RESTORE_UNPROVEN'}),
+    };
+    const options:StoreOptions={path,namespace:'app',storeId:id,declarations:manifest,policy};
+    let store:DurableClientStore|undefined;
+    try{
+      store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+      let b=take(store.bind(def));const created=take(store.createRun(b,'request',input)),idRun=created.id;
+      ref=take(store.captureLocalMemory(b,idRun,'plan',candidate(id,idRun,output)));
+      const claimed=take(store.claimRun(b,idRun,0)),raw=new DatabaseSync(path);
+      try{
+        const snap=()=>({run:raw.prepare('SELECT * FROM dh_runs WHERE run_id=?').get(idRun),
+          local:raw.prepare('SELECT * FROM dh_wf_'+b.key+' WHERE run_id=?').get(idRun),
+          occ:raw.prepare('SELECT * FROM dh_occurrences WHERE root_id=?').get(idRun),
+          res:raw.prepare('SELECT * FROM dh_reservation WHERE root_id=? ORDER BY admission_id').all(idRun),
+          meta:raw.prepare('SELECT * FROM dh_meta').get()});
+        const balance=(v:ReturnType<typeof snap>)=>(JSON.parse(String(v.run?.budget_json)) as {remaining:Record<string,number>}).remaining;
+        const initial=snap();
+        if(mode==='fault')raw.exec("CREATE TRIGGER checkpoint_fault BEFORE UPDATE OF checkpoint ON dh_wf_"+b.key+" BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
+        const step=await store.executeInitialContinuation(b,idRun,claimed);
+        if(error)throw error;
+        const saved=snap();
+        assert.equal(first,1);assert.equal(second,0);assert.equal(validations,0);
+        assert.equal(saved.run?.outcome_json,null);assert.equal(saved.run?.result_revision,null);assert.equal(saved.occ?.status,'pending');
+        if(mode==='fault'||mode==='unchanged'||mode==='unjoined'){
+          assert.notEqual(step.kind,'accepted');assert.deepEqual(saved.local?.checkpoint,initial.local?.checkpoint);
+          assert.equal(store.claimRun(b,idRun,Number(saved.run?.revision)).kind,'rejected');
+          if(mode==='fault')raw.exec('DROP TRIGGER checkpoint_fault');
+          return;
+        }
+        const suspended=take(step);
+        assert.equal(suspended.phase,'RUNNING');assert.equal(suspended.epoch,1);
+        assert.equal(saved.local?.continuation,'next');assert.equal(saved.occ?.revision,1);
+        const root=saved.res.find(x=>x.admission_id==='root:1')!;
+        const seal=JSON.parse(String(root.charge_json)) as {checkpoint:{revision:number;occurrenceRevision:number;digest:string};consumedMs:number};
+        assert.equal(root.state,'settled');assert.equal(seal.checkpoint.revision,suspended.revision);assert.equal(seal.checkpoint.occurrenceRevision,1);
+        assert.equal(balance(saved).calls,balance(initial).calls!-2);
+        assert.equal(balance(saved).activeMs,balance(initial).activeMs!-seal.consumedMs);
+        assert.equal((await store.executeInitialContinuation(b,idRun,suspended)).kind,'rejected');assert.deepEqual(snap(),saved);
+        take(store.close());store=take(DurableClientStore.open(options,'open-known'));b=take(store.bind(def));
+        if(mode==='tamper'){
+          const blob=JSON.parse(Buffer.from(saved.local?.checkpoint as Uint8Array).toString('utf8')) as {stateJson:string};
+          blob.stateJson=JSON.stringify(codec.encode(input));
+          const tampered=Buffer.from(JSON.stringify(blob));
+          raw.prepare('UPDATE dh_wf_'+b.key+' SET checkpoint=? WHERE run_id=?').run(tampered,idRun);
+          assert.notEqual(store.claimRun(b,idRun,suspended.revision).kind,'accepted');assert.equal(second,0);return;
+        }
+        if(mode==='deadline'){now=6000;assert.equal(store.claimRun(b,idRun,suspended.revision).kind,'rejected');assert.deepEqual(snap(),saved);return;}
+        if(mode==='takeover'){
+          owner='two';
+          assert.deepEqual(store.claimRun(b,idRun,suspended.revision),{kind:'unknown',code:'OWNER_UNPROVEN'});
+          assert.deepEqual(snap(),saved);formerStopped=true;
+        }
+        const recovered=take(store.claimRun(b,idRun,suspended.revision));
+        assert.equal(recovered.phase,'RECOVERING');assert.equal(recovered.epoch,2);
+        const beforeResume=snap();assert.deepEqual(balance(beforeResume),balance(saved));
+        assert.equal(store.claimRun(b,idRun,recovered.revision).kind,'rejected');
+        const result=await store.executeInitialContinuation(b,idRun,recovered);
+        if(error)throw error;
+        const final=snap();
+        if(mode==='exhausted'){assert.notEqual(result.kind,'accepted');assert.equal(second,0);assert.deepEqual(snap(),beforeResume);return;}
+        assert.equal(take(result).phase,'SUCCEEDED');assert.equal(first,1);assert.equal(second,1);assert.equal(validations,1);
+        assert.equal(final.res.find(x=>x.admission_id==='root:2')?.state,'settled');
+        assert.equal(balance(final).calls,balance(saved).calls!-3);
+        assert.equal(final.run?.deadline_ms,initial.run?.deadline_ms);assert.equal(final.occ?.revision,2);
+        assert.deepEqual(take(store.readInitialResult(b,idRun)).outcome,{status:'COMPLETE',value:output});
+        const measure=(row:Record<string,unknown>|undefined)=>Object.values(row??{}).reduce<number>((n,v)=>n+(v===null||v===undefined?0:v instanceof Uint8Array?v.byteLength:Buffer.byteLength(String(v))),0);
+        const total=(v:ReturnType<typeof snap>)=>measure(v.run)+measure(v.local)+measure(v.occ)+v.res.reduce((n,r)=>n+measure(r),0);
+        assert.equal(Number(final.meta?.logical_payload_bytes)-Number(initial.meta?.logical_payload_bytes),total(final)-total(initial));
+      }finally{raw.close();}
+    }finally{store?.close();}
+  }
+  try{
+    await exercise('checkpoint-catalog',quantity,12n,24n,36n,'same');
+    await exercise('checkpoint-maintenance',inspection,new Date('2027-01-01T00:00:00Z'),new Date('2027-01-02T00:00:00Z'),new Date('2027-01-08T00:00:00Z'),'takeover');
+    for(const mode of ['fault','tamper','deadline','unchanged','exhausted','unjoined'] as const)
+      await exercise('checkpoint-'+mode,quantity,12n,24n,36n,mode);
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('T03b: live typed capture is charged, authorized and durable across a real checkpoint',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-live-memory-write-')),manifest=DurableRebindManifest.declare(()=>{});
+  async function exercise<T>(id:string,codec:DurableValueCodec<T>,input:T,next:T,value:T):Promise<void>{
+    const path=join(dir,id+'.sqlite');
+    let known:KnownStoreIdentity|undefined,permit=true,withdraw=false,confirmations=0,first=0,second=0;
+    let ref:import('../../src/durable-contract.js').MemoryRef|undefined;
+    let saved:import('../../src/durable-workflow.js').WorkflowMemoryElement<{plan:T}>|undefined;
+    let raw:InstanceType<typeof DatabaseSync>|undefined,runId='',key='',error:unknown;
+    const base=definition(id,codec,manifest,()=>{confirmations++;if(withdraw)permit=false;});
+    const memoryState=()=>({local:raw!.prepare('SELECT memory_revision,local_memory FROM dh_wf_'+key+' WHERE run_id=?').get(runId),
+      locators:raw!.prepare('SELECT * FROM dh_memory_locator WHERE local_run_id=?').all(runId),
+      subjects:raw!.prepare('SELECT subject_count FROM dh_meta').get()?.subject_count});
+    const d:DurableWorkflowDefinition<T,{plan:T},T,T,'first'|'next'>={...base,
+      initialize:v=>({next:'first',state:v}),continuations:{
+      first:async(ctx,state)=>{
+        first++;saved=ctx.memory;
+        try{
+          assert.deepEqual(state,input);
+          const before=memoryState();
+          assert.equal(ctx.memory.capture('plan',{kind:'workflow',id:'foreign'},candidate(id,'foreign',value)).kind,'rejected');
+          assert.equal(confirmations,0);assert.deepEqual(memoryState(),before);
+          withdraw=true;
+          assert.notEqual(ctx.memory.capture('plan',{kind:'workflow',id:runId},candidate(id,runId,value)).kind,'accepted');
+          withdraw=false;permit=true;assert.equal(confirmations,1);
+          // 扣账保留，但撤权的采集不留下 payload 或 locator。
+          assert.deepEqual(memoryState().local,before.local);assert.deepEqual(memoryState().locators,before.locators);
+          raw!.exec("CREATE TRIGGER live_capture_fault BEFORE INSERT ON dh_memory_locator BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
+          try{assert.notEqual(ctx.memory.capture('plan',{kind:'workflow',id:runId},candidate(id,runId,value)).kind,'accepted');}
+          finally{raw!.exec('DROP TRIGGER live_capture_fault');}
+          assert.deepEqual(memoryState().local,before.local);assert.deepEqual(memoryState().locators,before.locators);
+          ref=take(ctx.memory.capture('plan',{kind:'workflow',id:runId},candidate(id,runId,value)));
+          assert.equal(confirmations,3);assert.equal(memoryState().local?.memory_revision,1);assert.equal(memoryState().locators.length,1);
+          assert.equal(ref.location.kind,'local');assert.equal(ref.scope.id,runId);
+          assert.deepEqual(take(ctx.memory.read('plan',ref)).value,value);
+          return {kind:'checkpoint',next:'next',state:next};
+        }catch(e){error=e;throw e;}
+      },next:async(ctx,state)=>{
+        second++;
+        try{
+          assert.deepEqual(state,next);assert.equal(ctx.run.epoch,2);
+          assert.deepEqual(take(ctx.memory.read('plan',ref!)).value,value);
+          return {kind:'complete',outcome:{status:'COMPLETE',value}};
+        }catch(e){error=e;throw e;}
+      }}};
+    const def={...d,pin:{...d.pin,codecManifestDigest:take(definitionManifestDigest(d,defaultDurableStoreLimits()))}};
+    const policy:TrustedHostPolicy={
+      authorize:r=>r.action==='memory-write'&&!permit?{kind:'rejected',code:'SCOPE_DENIED'}:{kind:'accepted',value:undefined},
+      currentOwner:()=>({id:'runtime',hostId:'local',processId:process.pid,incarnationNonce:'one'}),
+      trustedNow:()=>({kind:'accepted',value:{wallMs:1000,sourceId:'clock'}}),
+      confirmContinuity:i=>JSON.stringify(i)===JSON.stringify(known)?{kind:'accepted',value:undefined}:{kind:'rejected',code:'RESTORE_UNPROVEN'},
+      confirmExclusiveMaintenance:()=>({kind:'accepted',value:undefined}),confirmFormerStopped:()=>({kind:'rejected',code:'OWNER_UNPROVEN'}),
+      verifyCurrentness:async()=>({kind:'rejected',code:'RESTORE_UNPROVEN'}),
+    };
+    const options:StoreOptions={path,namespace:'app',storeId:id,declarations:manifest,policy};
+    let store:DurableClientStore|undefined;
+    try{
+      store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+      let bound=take(store.bind(def));const created=take(store.createRun(bound,'request',input));runId=created.id;key=bound.key;
+      raw=new DatabaseSync(path);
+      const initial=memoryState();const result=await store.resumeBound(bound,runId,created.revision);if(error)throw error;
+      const suspended=take(result);assert.equal(suspended.phase,'RUNNING');assert.equal(first,1);assert.equal(second,0);
+      assert.equal(memoryState().local?.memory_revision,1);assert.equal(memoryState().locators.length,1);
+      const history=()=>raw!.prepare('SELECT * FROM dh_reservation WHERE root_id=? ORDER BY admission_id').all(runId);
+      const prior=history();assert.equal(prior.filter(r=>String(r.admission_id).startsWith('call:')).length,5);
+      assert.equal(memoryState().subjects,Number(initial.subjects)+prior.length+1);
+      assert.equal(saved!.capture('plan',{kind:'workflow',id:runId},candidate(id,runId,value)).kind,'rejected');
+      const captured=memoryState();take(store.close());store=take(DurableClientStore.open(options,'open-known'));bound=take(store.bind(def));
+      const finished=await store.resumeBound(bound,runId,suspended.revision);if(error)throw error;
+      assert.equal(take(finished).phase,'SUCCEEDED');assert.equal(second,1);assert.equal(first,1);
+      assert.deepEqual(memoryState().local,captured.local);assert.deepEqual(memoryState().locators,captured.locators);
+      assert.deepEqual(history().filter(r=>r.epoch===1),prior);
+      assert.deepEqual(take(store.readInitialResult(bound,runId)).outcome,{status:'COMPLETE',value});
+    }finally{raw?.close();store?.close();}
+  }
+  try{
+    await exercise('live-write-catalog',quantity,12n,24n,36n);
+    await exercise('live-write-maintenance',inspection,new Date('2027-01-01T00:00:00Z'),new Date('2027-01-02T00:00:00Z'),new Date('2027-01-08T00:00:00Z'));
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+import { executeDeclaredChild } from '../../src/native-workflow-composition.js';
+import type { MemoryRef } from '../../src/durable-contract.js';
+import type { WorkflowMemoryElement } from '../../src/durable-workflow.js';
+test('T03b/c: real child workflow captures and reads its own typed local Memory under root and child reservations',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-child-memory-'));
+  async function exercise<T>(id:string,codec:DurableValueCodec<T>,input:T,stored:T):Promise<void>{
+    const path=join(dir,id+'.sqlite'),empty=DurableRebindManifest.declare(()=>{});
+    let known:KnownStoreIdentity|undefined,rootId='',childId='',confirmations=0,error:unknown,ref:MemoryRef|undefined,rootRef:MemoryRef|undefined;
+    let saved:WorkflowMemoryElement<{plan:T}>|undefined;
+    const base=definition(id+'-child',codec,empty,()=>{confirmations++;});
+    const child:typeof base={...base,continuations:{finish:async(ctx,state)=>{
+      try{
+        assert.deepEqual(state,input);assert.equal(ctx.run.id,childId);saved=ctx.memory;
+        assert.equal(ctx.memory.capture('plan',{kind:'workflow',id:rootId},candidate(id+'-child',rootId,stored)).kind,'rejected');
+        assert.equal(ctx.memory.read('plan',rootRef!).kind,'rejected');
+        assert.equal(confirmations,0);
+        ref=take(ctx.memory.capture('plan',{kind:'workflow',id:childId},candidate(id+'-child',childId,stored)));
+        assert.equal(confirmations,1);
+        assert.deepEqual(take(ctx.memory.read('plan',ref)).value,stored);
+        assert.equal(take(ctx.memory.metadata(ref)).status,'observed');
+        assert.equal(confirmations,2);
+        return {kind:'complete',outcome:{status:'COMPLETE',value:stored}};
+      }catch(e){error=e;throw e;}
+    }}};
+    const slot={key:'child',pin:child.pin,input:codec,output:codec},manifest=DurableRebindManifest.declare(r=>r.child(slot,child));
+    const root=definition(id+'-root',codec,manifest,()=>{});
+    const policy:TrustedHostPolicy={authorize:()=>({kind:'accepted',value:undefined}),
+      currentOwner:()=>({id:'test-owner',hostId:'local',processId:process.pid,incarnationNonce:'one'}),trustedNow:()=>({kind:'accepted',value:{wallMs:1000,sourceId:'clock'}}),
+      confirmContinuity:i=>JSON.stringify(i)===JSON.stringify(known)?{kind:'accepted',value:undefined}:{kind:'rejected',code:'RESTORE_UNPROVEN'},
+      confirmExclusiveMaintenance:()=>({kind:'accepted',value:undefined}),confirmFormerStopped:()=>({kind:'rejected',code:'OWNER_UNPROVEN'}),verifyCurrentness:async()=>({kind:'rejected',code:'RESTORE_UNPROVEN'})};
+    let store:DurableClientStore|undefined;
+    try{
+      store=take(DurableClientStore.open({path,namespace:'app',storeId:id,declarations:manifest,policy},'create-new'));known=store.identity;
+      const a=take(store.bind(root)),b=take(store.bind(child)),created=take(store.createRun(a,'request',input));rootId=created.id;
+      rootRef=take(store.captureLocalMemory(a,rootId,'plan',candidate(id+'-root',rootId,input)));
+      const claimed=take(store.claimRun(a,rootId,0));
+      const staged=take(store.rootCheckpoint(a,rootId,claimed,{next:'finish',state:input,pending:{parentId:rootId,kind:'child',declaration:slot,instanceKey:'one',input}}));childId=staged.pending[0]!.id;
+      take(store.materializePendingChild(a,rootId,staged.run,b,childId));
+      assert.equal(store.captureLocalMemory(b,childId,'plan',candidate(id+'-child',childId,stored)).kind,'rejected');
+      const session=take(store.bindInitialNativeSession(a,rootId,staged.run)),raw=new DatabaseSync(path);
+      try{
+        const rootMemory=()=>raw.prepare('SELECT local_memory,memory_revision FROM dh_wf_'+a.key+' WHERE run_id=?').get(rootId);
+        const before=rootMemory();
+        let outcome:unknown;
+        await session.run(async native=>{
+          outcome=await executeDeclaredChild(native,childId);
+          return {status:'FAILED',reason:{code:'FIXTURE_STOP',message:'Candidate scope only'}};
+        },root.completion);
+        if(error)throw error;
+        assert.deepEqual(outcome,{status:'COMPLETE',value:stored});assert.equal(confirmations,2);
+        assert.equal(raw.prepare('SELECT phase FROM dh_runs WHERE run_id=?').get(childId)?.phase,'SUCCEEDED');
+        assert.equal(raw.prepare('SELECT status FROM dh_occurrences WHERE root_id=? AND occurrence_id=?').get(rootId,childId)?.status,'accepted');
+        assert.deepEqual(rootMemory(),before);
+        assert.equal(raw.prepare('SELECT memory_revision FROM dh_wf_'+b.key+' WHERE run_id=?').get(childId)?.memory_revision,1);
+        const loc=raw.prepare('SELECT local_run_id,local_def_key FROM dh_memory_locator WHERE local_run_id=?').all(childId);
+        assert.deepEqual(loc.map(r=>[r.local_run_id,r.local_def_key]),[[childId,b.key]]);
+        const charges=raw.prepare('SELECT charge_json FROM dh_reservation WHERE root_id=? AND occurrence_id=? ORDER BY admission_id').all(rootId,childId);
+        const work=charges.reduce((sum,r)=>{const v=JSON.parse(String(r.charge_json)) as {work?:number;charge?:{work?:number}};return sum+(v.charge?.work??v.work??0);},0);
+        assert.equal(raw.prepare('SELECT remaining_work FROM dh_local_budget WHERE root_id=? AND occurrence_id=?').get(rootId,childId)?.remaining_work,1000000-work);
+        assert.equal(charges.length,6);assert.equal(saved!.read('plan',ref!).kind,'rejected');
+        assert.equal(store.readLocalMemory(b,childId,'plan',ref!).kind,'rejected');
+      }finally{raw.close();}
+    }finally{store?.close();}
+  }
+  try{
+    await exercise('child-memory-catalog',quantity,12n,36n);
+    await exercise('child-memory-repair',inspection,new Date('2027-01-01T00:00:00Z'),new Date('2027-01-08T00:00:00Z'));
+  }finally{rmSync(dir,{recursive:true,force:true});}
 });

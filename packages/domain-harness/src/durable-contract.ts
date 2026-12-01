@@ -274,6 +274,11 @@ export type TerminalPhase=Extract<RunPhase,'SUCCEEDED'|'FAILED'|'REJECTED'|'CANC
 export interface RunView {readonly id:string;readonly rootId:string;readonly parentId?:string;readonly pin:DefinitionPin;
  readonly phase:RunPhase;readonly revision:number;readonly controlRevision:number;readonly epoch:number;
  readonly delivery:'pending'|'acknowledged'|'unavailable';readonly reason?:string}
+/** 当前受信 Run 状态及已验证的持久业务结果；非终态没有业务结果。
+ * @dhKind type
+ * @dhCapability workflow
+ */
+export interface DurableResultView<O> {readonly run:RunView;readonly outcome?:StandardWorkflowOutcome<O>;readonly resultRevision?:number}
 /** 有界的任务状态页及不透明游标。
  * @dhKind type
  * @dhCapability workflow
@@ -419,6 +424,8 @@ export interface DurableWorkflowDefinition<I,M extends object,S,O,C extends stri
  readonly completion:WorkflowCompletionPolicy<O>;
  readonly initialize:(input:I)=>Readonly<{next:C;state:S}>;
  readonly continuations:Readonly<Record<C,StepHandler<M,S,O,C>>>;
+ /** 显式的单操作恢复边界：专用 handler 仅读回该 Slot，验证后才完成或封存下一步。 */
+ readonly operationRecovery?:Readonly<Partial<Record<C,Readonly<{slot:string;resume:C}>>>>;
 }
 export type ControlAction='pause'|'resume'|'cancel';
 /** 由应用授权策略检查的作用域和操作。
@@ -467,11 +474,33 @@ export interface TrustedHostPolicy {readonly currentOwner:()=>OwnerIncarnation;
 export interface StoreOptions {readonly path:string;readonly namespace:string;readonly storeId:string;readonly policy:TrustedHostPolicy;
  readonly limits?:Readonly<Partial<DurableStoreLimits>>;readonly declarations:DurableRebindManifest}
 
+/** 类型化外部资源引用，不是资源本身或可转授的权限。
+ * @dhKind type
+ * @dhCapability workflow
+ */
+export interface ArtifactReference {readonly id:string;readonly owner:MemoryScope;readonly runId:string;
+ readonly occurrenceId:string;readonly resourceKind:string;readonly version:string;readonly digest?:string}
+/** 跨 incarnation 保持同一逻辑操作身份与资源冲突键。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface OperationRef {readonly operationId:string;readonly providerId:string;readonly resourceNamespace:string;readonly inputDigest:string;readonly resourceKey:string;readonly operationSlot:string}
+/** 仅由真实原始 Provider 权威证明得到的观察分类。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export type OperationObservation =
  | Readonly<{kind:'committed'|'authoritative-no-effect'|'definitively-never-committed';operationId:string;receiptRef:string}>
  | Readonly<{kind:'unknown';operationId:string;code:DurableErrorCode}>;
+/** 受信 Adapter 使用的原始身份与类型化描述符。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface OperationReadback<D> {readonly original:OperationRef;readonly descriptor:D}
+/** 可信注册的外部操作、原始读回和分类合同；不授予外部授权。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface OperationAdapter<I,D,O> {readonly providerId:string;readonly adapterId:string;readonly adapterPin:string;
  readonly resourceNamespace:(input:I)=>string;readonly input:DurableValueCodec<I>;readonly descriptor:DurableValueCodec<D>;readonly output:DurableValueCodec<O>;
  readonly makeReadback:(ref:OperationRef,input:I)=>D;

@@ -1,6 +1,6 @@
 import { DurableClientStore } from './durable-store.js';
 import { accepted } from './durable-contract.js';
-import type { DurableReply, DurableStoreLimits, DurableWorkflowDefinition, EffectiveStorePolicy, RunPage, RunView, StoreOptions, WorkflowMemoryAccess, MemoryDomain, MemoryCandidate, MemoryScope, MemoryRef, MemoryRecord, MemoryQuery, MemoryPage, MemoryMetadata } from './durable-contract.js';
+import type { DurableReply, DurableStoreLimits, DurableWorkflowDefinition, EffectiveStorePolicy, RunPage, RunView, DurableResultView, StoreOptions, WorkflowMemoryAccess, MemoryDomain, MemoryCandidate, MemoryScope, MemoryRef, MemoryRecord, MemoryQuery, MemoryPage, MemoryMetadata, OperationObservation } from './durable-contract.js';
 import type { BoundDefinition } from './durable-codec.js';
 
 type WorkflowFactory=<I,M extends object,S,O,C extends string>(
@@ -10,7 +10,7 @@ let issueWorkflow:WorkflowFactory;
 const workflowSeal=Symbol('durable-workflow');
 const storeSeal=Symbol('durable-client');
 
-/** 受信定义绑定的持久 Workflow 入口。基础阶段只接纳并创建 Run，不提前执行 continuation。
+/** 受信定义绑定的持久 Workflow 入口。创建、推进、结果读取分别受当前授权及持久证明约束。
  * @dhKind standard-element
  * @dhCapability workflow
  */
@@ -30,56 +30,81 @@ export class DurableWorkflowElement<I,M extends object,S,O,C extends string> {
   start(requestKey:string,input:I,limits?:Readonly<Partial<DurableStoreLimits>>):Promise<DurableReply<RunView>> {
     return Promise.resolve().then(()=>this.#store.createRun(this.#bound,requestKey,input,limits));
   }
+  /** 推进当前已接纳根或安全封存的根检查点；不自动重放未知执行。 */
+  resume(runId:string,expectedRevision:number):Promise<DurableReply<RunView>> {
+    return this.#store.resumeBound(this.#bound,runId,expectedRevision);
+  }
+
+  /** 确认精确已发布结果；重复确认不重新执行。 */
+  acknowledgeResult(runId:string,resultRevision:number):DurableReply<RunView> {return this.#store.acknowledgeBoundResult(this.#bound,runId,resultRevision);}
+
+  /** 只读取当前授权、经真实完成验证和原子发布的类型化结果。 */
+  readResult(runId:string):DurableReply<DurableResultView<O>> {
+    return this.#store.readBoundResult(this.#bound,runId);
+  }
+
 }
 
 const memorySeal=Symbol('durable-memory');
 type MemoryFactory=<M extends object>(store:DurableClientStore,domain:MemoryDomain<M>)=>WorkflowMemoryElement<M>;
 let issueMemory:MemoryFactory;
+let issueLiveMemory:<M extends object>(access:WorkflowMemoryAccess<M>)=>WorkflowMemoryElement<M>;
+
+/** 内部作用域 Memory 句柄由真实存储访问器签发，非 SDK 根入口。 */
+export function createLiveWorkflowMemory<M extends object>(access:WorkflowMemoryAccess<M>):WorkflowMemoryElement<M> {
+  return issueLiveMemory(access);
+}
 
 /** 受信领域的类型化记忆管理入口；句柄不授予额外作用域权限。
  * @dhKind standard-element
  * @dhCapability workflow
  */
 export class WorkflowMemoryElement<M extends object> implements WorkflowMemoryAccess<M> {
-  readonly #store:DurableClientStore;
-  readonly #domain:MemoryDomain<M>;
-  private constructor(token:symbol,store:DurableClientStore,domain:MemoryDomain<M>) {
+  readonly #access:WorkflowMemoryAccess<M>;
+  private constructor(token:symbol,access:WorkflowMemoryAccess<M>) {
     if (token!==memorySeal) throw Error('DH_DURABLE_MEMORY_UNADMITTED');
-    this.#store=store;this.#domain=domain;
+    this.#access=Object.freeze(access);
   }
   static {
-    issueMemory=<M extends object>(store:DurableClientStore,domain:MemoryDomain<M>)=>new WorkflowMemoryElement(memorySeal,store,domain);
+    issueLiveMemory=<M extends object>(access:WorkflowMemoryAccess<M>)=>new WorkflowMemoryElement(memorySeal,access);
+    issueMemory=<M extends object>(store:DurableClientStore,domain:MemoryDomain<M>)=>new WorkflowMemoryElement<M>(memorySeal,{
+      read:(key,ref)=>store.readSharedMemoryRecord(domain,key,ref),
+      query:(key,request)=>store.querySharedMemory(domain,key,request),
+      capture:(key,scope,candidate)=>store.captureSharedMemory(domain,key,scope,candidate),
+      correct:(key,ref,candidate)=>store.correctSharedMemory(domain,key,ref,candidate),
+      metadata:ref=>{const key=store.memoryFieldKey(domain,ref);return key.kind==='accepted'?store.metadataSharedMemory(domain,key.value,ref):key;},
+      queryMetadata:(key,request)=>store.querySharedMemoryMetadata(domain,key,request),
+      revoke:ref=>{const key=store.memoryFieldKey(domain,ref);return key.kind==='accepted'?store.revokeSharedMemory(domain,key.value,ref):key;},
+      remove:ref=>{const key=store.memoryFieldKey(domain,ref);return key.kind==='accepted'?store.removeSharedMemory(domain,key.value,ref):key;},
+      handoff:(ref,target)=>{const key=store.memoryFieldKey(domain,ref);return key.kind==='accepted'?store.handoffSharedMemory(domain,key.value,ref,target):key;},
+    });
   }
   read<K extends keyof M & string>(key:K,ref:MemoryRef):DurableReply<MemoryRecord<M[K]>> {
-    return this.#store.readSharedMemoryRecord(this.#domain,key,ref);
+    return this.#access.read(key,ref);
   }
   query<K extends keyof M & string>(key:K,request:MemoryQuery):DurableReply<MemoryPage<M[K]>> {
-    return this.#store.querySharedMemory(this.#domain,key,request);
+    return this.#access.query(key,request);
   }
   capture<K extends keyof M & string>(key:K,scope:MemoryScope,candidate:MemoryCandidate<M[K]>):DurableReply<MemoryRef> {
-    return this.#store.captureSharedMemory(this.#domain,key,scope,candidate);
+    return this.#access.capture(key,scope,candidate);
   }
   correct<K extends keyof M & string>(key:K,ref:MemoryRef,candidate:MemoryCandidate<M[K]>):DurableReply<MemoryRef> {
-    return this.#store.correctSharedMemory(this.#domain,key,ref,candidate);
+    return this.#access.correct(key,ref,candidate);
   }
   metadata(ref:MemoryRef):DurableReply<MemoryMetadata> {
-    const key=this.#store.memoryFieldKey(this.#domain,ref);
-    return key.kind==='accepted'?this.#store.metadataSharedMemory(this.#domain,key.value,ref):key;
+    return this.#access.metadata(ref);
   }
   queryMetadata(key:keyof M & string,request:MemoryQuery):DurableReply<Readonly<{records:readonly MemoryMetadata[];examined:number;complete:boolean;nextCursor?:string}>> {
-    return this.#store.querySharedMemoryMetadata(this.#domain,key,request);
+    return this.#access.queryMetadata(key,request);
   }
   revoke(ref:MemoryRef):DurableReply<void> {
-    const key=this.#store.memoryFieldKey(this.#domain,ref);
-    return key.kind==='accepted'?this.#store.revokeSharedMemory(this.#domain,key.value,ref):key;
+    return this.#access.revoke(ref);
   }
   remove(ref:MemoryRef):DurableReply<void> {
-    const key=this.#store.memoryFieldKey(this.#domain,ref);
-    return key.kind==='accepted'?this.#store.removeSharedMemory(this.#domain,key.value,ref):key;
+    return this.#access.remove(ref);
   }
   handoff(ref:MemoryRef,target:MemoryScope):DurableReply<MemoryRef> {
-    const key=this.#store.memoryFieldKey(this.#domain,ref);
-    return key.kind==='accepted'?this.#store.handoffSharedMemory(this.#domain,key.value,ref,target):key;
+    return this.#access.handoff(ref,target);
   }
 }
 
@@ -114,6 +139,8 @@ export class ClientWorkflowStoreElement {
     const admitted=this.#store.admitMemoryDomain(domain);
     return admitted.kind==='accepted'?accepted(issueMemory(this.#store,admitted.value)):admitted;
   }
+  /** 仅观察已登记原始外部操作；不接纳执行。 */
+  observeOperation(operationId:string):Promise<DurableReply<OperationObservation>> {return this.#store.observeOperation(operationId);}
   inspect(runId:string):DurableReply<RunView> {return this.#store.inspect(runId);}
   list(limit:number,cursor?:string):DurableReply<RunPage> {return this.#store.list(limit,cursor);}
   close():DurableReply<void> {return this.#store.close();}
