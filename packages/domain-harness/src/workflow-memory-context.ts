@@ -1,5 +1,8 @@
 import { canonicalDurableJson, encodeDurableValue } from './durable-codec.js';
 import { accepted, rejected } from './durable-contract.js';
+import type { NativeWorkflowContext } from './native-workflow-composition.js';
+import type { WorkflowMemoryElement } from './durable-workflow.js';
+import type { WorkflowContextView } from './workflow-managed-contract.js';
 import type { DurableReply, DurableStoreLimits, MemoryFields, MemoryRef, WorkflowMemoryAccess } from './durable-contract.js';
 
 /** 内部确定性投影核心：领域声明必需引用和有序候选；本函数不签发执行或模型权限。 */
@@ -89,4 +92,47 @@ export function projectMemoryFacts<M extends object>(
   } catch {
     return rejected('INVALID_DEFINITION');
   }
+}
+
+/** 当前原生作用域的观察快照；不作为执行权限或模型证明。 */
+export interface ContextProjection extends MemoryFacts {
+  readonly current: WorkflowContextView;
+  readonly projectionRevision: number;
+}
+
+type ContextReader = (selection: MemorySelection, maxItems: number, maxBytes: number) => DurableReply<ContextProjection>;
+type ContextBinding = Readonly<{ memory: object; read: ContextReader; token: object }>;
+const contextReaders = new WeakMap<NativeWorkflowContext, ContextBinding>();
+const issuedProjections = new WeakMap<ContextProjection, object>();
+
+/** 仅实际持久 continuation 签发；管理 Memory 句柄不能替代本作用域。 */
+export function attachMemoryContext<M extends object>(root: NativeWorkflowContext, memory: WorkflowMemoryElement<M>,
+  read: ContextReader): () => void {
+  if (contextReaders.has(root)) throw Error('DH_CONTEXT_SCOPE');
+  contextReaders.set(root, Object.freeze({ memory, read, token: Object.freeze({}) }));
+  return () => { contextReaders.delete(root); };
+}
+
+/** 显式必需引用及候选顺序来自可信域代码，不自动推断义务。当前内部候选接口，尚未从 SDK 根发布。 */
+export function selectMemoryContext<M extends object>(root: NativeWorkflowContext, memory: WorkflowMemoryElement<M>,
+  maxItems: number, maxBytes: number, selection: MemorySelection): DurableReply<ContextProjection> {
+  const binding = contextReaders.get(root);
+  if (!binding || binding.memory !== memory) return rejected('SCOPE_DENIED');
+  const result = binding.read(selection, maxItems, maxBytes);
+  if (result.kind === 'accepted') issuedProjections.set(result.value, binding.token);
+  return result;
+}
+
+/** 压缩只从同一实际作用域签发的引用重新读取；不会把调用者提供的旧文本当成当前事实。 */
+export function compactMemoryContext<M extends object>(root: NativeWorkflowContext, memory: WorkflowMemoryElement<M>,
+  projection: ContextProjection, maxBytes: number): DurableReply<ContextProjection> {
+  const binding = contextReaders.get(root);
+  if (!binding || binding.memory !== memory || issuedProjections.get(projection) !== binding.token) return rejected('SCOPE_DENIED');
+  const required = new Set(projection.required);
+  const result = binding.read({ required: projection.required, optional: projection.memory.filter(ref => !required.has(ref)) },
+    Math.max(1, projection.memory.length), maxBytes);
+  if (result.kind !== 'accepted') return result;
+  const rebuilt = projection.complete ? result.value : Object.freeze({ ...result.value, complete: false });
+  issuedProjections.set(rebuilt, binding.token);
+  return accepted(rebuilt);
 }

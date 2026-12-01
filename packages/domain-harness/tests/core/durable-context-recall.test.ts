@@ -4,10 +4,10 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ClientWorkflowStoreElement } from '../../src/durable-workflow.js';
-import { DurableRebindManifest } from '../../src/durable-codec.js';
+import { DurableRebindManifest, definitionManifestDigest } from '../../src/durable-codec.js';
 import { defaultDurableStoreLimits } from '../../src/durable-contract.js';
-import type { DurableReply, DurableValueCodec, MemoryDomain, MemoryField, MemoryRef, MemoryScope, TrustedHostPolicy } from '../../src/durable-contract.js';
-import { projectMemoryFacts } from '../../src/workflow-memory-context.js';
+import type { DurableReply, DurableValueCodec, DurableWorkflowDefinition, MemoryDomain, MemoryField, MemoryRef, MemoryScope, TrustedHostPolicy } from '../../src/durable-contract.js';
+import { projectMemoryFacts, selectMemoryContext, compactMemoryContext } from '../../src/workflow-memory-context.js';
 import { SQLiteDatabaseElement } from '@kaicreator/domain-harness';
 import { BookCatalogElement } from '../../../../examples/native-domain-app/combined/book-catalog.js';
 import { assessOffers } from '../../../../examples/qualification/procurement-witness/procurement.js';
@@ -113,5 +113,78 @@ test('T05a core: real maintenance parts quote consumes required demand and servi
     if(quote.status==='COMPLETE')assert.deepEqual(quote.value.assessment.recommended[0],{id:'C',packs:2,units:6,cost:950,days:1});
     take(memory.revoke(service));
     assert.equal(projectMemoryFacts(memory,domain.fields,selection,2,8192,defaultDurableStoreLimits()).kind,'rejected');
+  }finally{h.close();}
+});
+
+test('T05a native: actual continuation binds multi-field local projection, rejects foreign refs and detached handles',async()=>{
+  const shared:MemoryDomain<{note:string}>={id:'shared-note',pin:'v1',fields:{note:field(text,'note-source')}};
+  const manifest=DurableRebindManifest.declare(r=>r.memory(shared));
+  const h=harness(manifest);
+  let prior:MemoryRef|undefined,afterClose:(()=>DurableReply<unknown>)|undefined;
+  try{
+    const management=take(h.store.memory(shared));
+    const d:DurableWorkflowDefinition<bigint,{demand:bigint;service:string;note:string},bigint,bigint,'finish'>={
+      pin:{definitionId:'native-maintenance-context',version:'1',packageId:'context-fixtures',packageDigest:'a'.repeat(64),
+        schemaVersion:1,codecId:quantity.id,codecVersion:1,codecManifestDigest:'0'.repeat(64)},
+      input:quantity,state:quantity,output:quantity,manifest,
+      memory:{demand:{...field(quantity,'demand-source'),scopes:['workflow']},
+        service:{...field(text,'service-source'),scopes:['workflow']},note:{...field(text,'note-source'),scopes:['workflow']}},
+      limits:{maxCalls:30,maxSteps:40,maxDepth:3},
+      control:()=>({limits:{maxWork:1000000,maxActiveMs:10000,maxWallMs:15000,maxSettlementMs:100,maxNoProgress:5,maxEvents:100,maxActiveScopes:4},
+        knowledge:{maxItems:10,equal:Object.is,current:()=>({epoch:7,context:{scope:'maintenance',revisions:new Map()}})},current:()=>true}),
+      completion:{goal:'current maintenance quote',requiredKnowledge:[],terminalReads:0,validate:()=>({status:'COMPLETE',value:undefined})},
+      initialize:v=>({next:'finish',state:v}),
+      continuations:{finish:async(ctx,v)=>{
+        const localScope={kind:'workflow' as const,id:ctx.root.scopeId};
+        const localCandidate=<T>(value:T,sourceId:string)=>({value,origin:'user' as const,sources:[],
+          provenance:[{sourceId,revision:'1',scope:localScope}]});
+        const demand=take(ctx.memory.capture('demand',localScope,localCandidate(v,'demand-source')));
+        const service=take(ctx.memory.capture('service',localScope,localCandidate('urgent','service-source')));
+        const note=take(ctx.memory.capture('note',localScope,localCandidate('设备检修备注','note-source')));
+        const selection={required:[demand,service],optional:[note]};
+        assert.equal(selectMemoryContext(ctx.root,management,2,8192,selection).kind,'rejected');
+        if(prior)assert.equal(selectMemoryContext(ctx.root,ctx.memory,2,8192,{required:[prior,service],optional:[]}).kind,'rejected');
+        h.allowRead(false);
+        assert.equal(selectMemoryContext(ctx.root,ctx.memory,2,8192,selection).kind,'rejected');
+        h.allowRead(true);
+        const projection=take(selectMemoryContext(ctx.root,ctx.memory,3,8192,selection));
+        assert.equal(projection.current.runId,ctx.root.runId);
+        assert.equal(projection.current.scopeId,ctx.root.scopeId);
+        assert.equal(projection.current.stage,'finish');
+        assert.equal(projection.current.goal,'current maintenance quote');
+        assert.equal(projection.current.factRevision,7);
+        assert.equal(projection.projectionRevision,3);
+        assert.equal(projection.complete,true);
+        assert.deepEqual(projection.required,[demand,service]);
+        const requiredOnly=take(selectMemoryContext(ctx.root,ctx.memory,2,8192,{required:[demand,service],optional:[]}));
+        const compacted=take(compactMemoryContext(ctx.root,ctx.memory,projection,Buffer.byteLength(requiredOnly.text)));
+        assert.equal(compacted.text,requiredOnly.text);assert.equal(compacted.complete,false);
+        assert.deepEqual(compacted.required,[demand,service]);
+        assert.equal(compactMemoryContext(ctx.root,ctx.memory,{...projection},8192).kind,'rejected');
+        assert.equal(compactMemoryContext(ctx.root,ctx.memory,projection,2).kind,'rejected');
+        h.allowRead(false);
+        assert.equal(compactMemoryContext(ctx.root,ctx.memory,projection,8192).kind,'rejected');
+        h.allowRead(true);
+        assert.equal(selectMemoryContext(ctx.root,ctx.memory,1,8192,selection).kind,'rejected');
+        prior=demand;
+        afterClose=()=>selectMemoryContext(ctx.root,ctx.memory,2,8192,selection);
+        const facts=values(projection.text);
+        const serviceValue=facts.get('service');
+        if(serviceValue!=='urgent')throw Error('unexpected service');
+        const quote=assessOffers(offers,Number(facts.get('demand')),serviceValue);
+        if(quote.status!=='COMPLETE'||!quote.value.assessment.recommended[0])throw Error('missing quote');
+        return {kind:'complete',outcome:{status:'COMPLETE',value:BigInt(quote.value.assessment.recommended[0].cost)}};
+      }},
+    };
+    const definition={...d,pin:{...d.pin,codecManifestDigest:take(definitionManifestDigest(d,defaultDurableStoreLimits()))}};
+    const workflow=take(h.store.bind(definition));
+    for(const [key,demand,cost] of [['one',6n,950n],['two',9n,1300n]] as const){
+      const started=take(await workflow.start(key,demand));
+      const ended=take(await workflow.resume(started.id,started.revision));
+      assert.equal(ended.phase,'SUCCEEDED');
+      const result=take(workflow.readResult(started.id));
+      assert.deepEqual(result.outcome,{status:'COMPLETE',value:cost});
+      assert.equal(afterClose?.().kind,'rejected');
+    }
   }finally{h.close();}
 });

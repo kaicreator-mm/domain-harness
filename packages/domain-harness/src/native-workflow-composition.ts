@@ -747,10 +747,10 @@ export function executeDeclaredRegion(root:NativeWorkflowContext,occurrenceId:st
   return declaredRegionRunners.get(root)?.(root,occurrenceId)??Promise.resolve(managedFailure('WORKFLOW_DURABLE_ADMISSION'));
 }
 /** 同步本地 Memory 通过实际受控作用域扣账；写入事务内也可检查同一原生当前性。 */
-export function guardLiveMemory<T>(root:NativeWorkflowContext,work:number,action:(current:()=>boolean)=>T):T|undefined {
+export function guardLiveMemory<T>(root:NativeWorkflowContext,work:number,action:(current:()=>boolean,view:(goal:string,stage:string)=>WorkflowContextView)=>T,projectContext=false):T|undefined {
   const life=scopeLifetimes.get(root);
   if(!life?.admissible()||!life.managed||!life.scope) return undefined;
-  const reserved=life.managed.reserveCall(life.scope,1,work);
+  const reserved=life.managed.reserveCall(life.scope,1,work+(projectContext?life.managed.progressScanCost:0));
   if('code' in reserved||!reserved.frame) return undefined;
   const finish=life.begin();
   try{
@@ -758,7 +758,17 @@ export function guardLiveMemory<T>(root:NativeWorkflowContext,work:number,action
     const {managed,scope}=life;
     const frame=reserved.frame;
     const current=()=>life.admissible()&&managed.checkFrames(scope,frame);
-    const result=action(current);
+    const view=(goal:string,stage:string):WorkflowContextView=>{
+      if(!projectContext)throw Error('DH_CONTEXT_UNADMITTED');
+      const remaining=managed.ledger.remaining();
+      return Object.freeze({runId:root.runId,scopeId:root.scopeId,goal,stage,
+        factRevision:frame.locals.at(-1)?.frame.epoch??frame.root.epoch,knowledge:scope.resolved,
+        capabilities:Object.freeze([]),constraints:Object.freeze([]),progress:managed.progress(scope.id),
+        feedbackRevision:scope.feedbackCount??0,
+        remaining:Object.freeze({...remaining,...managed.clock.remaining(),
+          maxDescendantDepth:root.remaining().maxDescendantDepth,localWork:managed.localRemaining(scope)})});
+    };
+    const result=action(current,view);
     return current()?result:undefined;
   }finally{finish();}
 }

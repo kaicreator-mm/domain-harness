@@ -1,3 +1,5 @@
+import { attachMemoryContext, projectMemoryFacts } from './workflow-memory-context.js';
+import type { ContextProjection, MemorySelection } from './workflow-memory-context.js';
 import { artifactIdentity, attachDurableArtifacts } from './durable-artifact.js';
 import { attachDurableOperations, operationIntent, classifyOperation, operationUnknown } from './durable-operation.js';
 import type { OperationIntent } from './durable-operation.js';
@@ -2570,6 +2572,48 @@ export class DurableClientStore {
   readonly #liveMemoryParents=new WeakMap<()=>RunView|undefined,()=>RunView|undefined>();
   readonly #rootAdmissionClocks=new WeakMap<object,{runId:string;epoch:number;revision:number;started:number}>();
 
+  /** 同一当前 continuation 中一次有界事务投影多个本地字段，不组合多个不同修订的读取结果。 */
+  #projectLiveMemory<I,M extends object,S,O,C extends string>(bound:BoundDefinition<I,M,S,O,C>,root:NativeWorkflowContext,
+    live:()=>RunView|undefined,stage:string,selection:MemorySelection,maxItems:number,maxBytes:number):DurableReply<ContextProjection> {
+    if(!live()||!bound.current())return rejected('CONTROL_STOPPED');
+    const p=bound.limits;
+    const snapshot=canonicalDurableJson(selection,p,p.maxLocalMemoryBytes);
+    if(snapshot.kind!=='accepted')return snapshot;
+    const chosen=JSON.parse(snapshot.value) as MemorySelection;
+    if(!chosen||!Array.isArray(chosen.required)||!Array.isArray(chosen.optional))return rejected('INVALID_DEFINITION');
+    const count=chosen.required.length+chosen.optional.length;
+    if(count>p.maxExaminedItems||!Number.isSafeInteger(maxItems)||maxItems<1||maxItems>p.maxReturnItems||
+      !Number.isSafeInteger(maxBytes)||maxBytes<2||maxBytes>p.maxLocalMemoryBytes||chosen.required.length>maxItems)return rejected('BOUND_EXCEEDED');
+    const fields=bound.definition.memory;
+    const anchor=(Object.keys(fields) as (keyof M & string)[]).find(key=>fields[key].scopes.includes('workflow'));
+    if(anchor===undefined)return rejected('SCOPE_DENIED');
+    const work=1+Math.max(1,count)*(1+4*(p.maxExaminedItems+p.maxDependencyVertices+p.maxDependencyEdges)+Math.ceil(p.maxLocalMemoryBytes/256));
+    if(!Number.isSafeInteger(work))return rejected('BOUND_EXCEEDED');
+    const result=guardLiveMemory(root,work,(current,view)=>this.#localMemory(bound,root.scopeId,anchor,'memory-read',a=>{
+      let validUntil=Number.MAX_SAFE_INTEGER;
+      const read=<K extends keyof M & string>(key:K,ref:MemoryRef):DurableReply<MemoryRecord<M[K]>>=>{
+        if(ref.location?.kind!=='local'||!Object.hasOwn(fields,key)||!a.sourceAuth(ref))return rejected('SCOPE_DENIED');
+        const access:LocalMemoryAccess<M[K]>={...a,field:fields[key]};
+        const graph=this.#localGraph(access,key,ref,true);
+        if(graph.kind!=='accepted')return graph;
+        const {view:fact,stored}=graph.value;
+        if(!currentLocalMemory(fact,a.now)||!('valueJson' in stored)||
+          (fact.status!=='confirmed'&&fact.status!=='observed'&&fact.status!=='derived'))return rejected('SCOPE_DENIED');
+        const value=decodeDurableValue(access.field.codec,stored.valueJson,a.limits,a.limits.maxRecordBytes);
+        if(value.kind!=='accepted')return value;
+        validUntil=Math.min(validUntil,memoryExpiry(fact));
+        return accepted(Object.freeze({ref:fact.ref,value:value.value,status:fact.status,sources:graph.value.sources,provenance:fact.provenance,
+          ...(fact.validUntil===undefined?{}:{validUntil:fact.validUntil})}));
+      };
+      const facts=projectMemoryFacts({read},fields,chosen,maxItems,maxBytes,a.limits);
+      if(facts.kind!=='accepted')return facts;
+      const projection:ContextProjection=Object.freeze({...facts.value,current:view(bound.definition.completion.goal,stage),
+        projectionRevision:a.local.memory_revision});
+      return accepted({value:projection,validUntil});
+    },true,live,current),true);
+    return result??rejected('BUDGET_EXHAUSTED');
+  }
+
   /** 当前根 continuation 的本地 Memory；读和采集均由原生票据预付。 */
   #runtimeMemory<I,M extends object,S,O,C extends string>(bound:BoundDefinition<I,M,S,O,C>,root:NativeWorkflowContext,live:()=>RunView|undefined,parent?:()=>RunView|undefined):WorkflowMemoryAccess<M> {
     this.#liveMemoryViews.add(live);
@@ -2892,7 +2936,9 @@ export class DurableClientStore {
       const detachArtifacts=attachDurableArtifacts(root,(ref,verify)=>this.#validateArtifact(bound,root,live,ref,verify));
       try {
         const memory=createLiveWorkflowMemory(this.#runtimeMemory(bound,root,live));
-        return await root.work(1,async()=>{
+        const handler=(recovery?.resume??checkpoint.value.checkpoint.next) as C;
+        const detachContext=attachMemoryContext(root,memory,(selection,items,bytes)=>recovery?rejected('CONTROL_STOPPED'):this.#projectLiveMemory(bound,root,live,handler,selection,items,bytes));
+        try{return await root.work(1,async()=>{
           if(!current||!bound.current()||!allowed(this.#options,'dispatch',runId)) return managedFailure('WORKFLOW_DURABLE_ADMISSION');
           const context:DurableExecutionContext<M>={root,memory,run:current,
             child:async <CI,CO>(slot:PersistentChild<CI,CO>,key:string,input:CI)=>{
@@ -2915,7 +2961,6 @@ export class DurableClientStore {
               return accepted(Object.freeze({eventId:event.event_id,waitId:event.wait_id,sourceId:source.id,value:decoded.value}));
             }};
           Object.freeze(context);
-          const handler=(recovery?.resume??checkpoint.value.checkpoint.next) as C;
           const step=await bound.definition.continuations[handler](context,checkpoint.value.checkpoint.state);
           if(recovery&&!recovered)return managedFailure('WORKFLOW_DURABLE_ADMISSION');
           if(step?.kind==='wait'){
@@ -2947,7 +2992,7 @@ export class DurableClientStore {
           if(decoded.kind!=='accepted') return managedFailure('WORKFLOW_DURABLE_ADMISSION');
           candidate=Object.freeze({status:'COMPLETE',output:encoded.value});
           return {status:'COMPLETE',value:decoded.value};
-        });
+        });}finally{detachContext();}
       }finally{detachArtifacts();detach();executing=false;this.#liveMemoryViews.delete(live);}
     },bound.definition.completion);}finally{this.#activeControl.delete(runId);}
     if(publication&&publication.kind==='accepted'&&['CANCELLED','TIMED_OUT','PAUSED','UNKNOWN'].includes(publication.value.phase))return publication;
@@ -3646,7 +3691,8 @@ export class DurableClientStore {
                 return await schedule(scope,'child',slot,key,input) as import('./standard-workflow.js').StandardWorkflowOutcome<CO>;
               },actor:()=>Promise.resolve(managedFailure<never>('WORKFLOW_DURABLE_ADMISSION')),
               region:()=>Promise.resolve(managedFailure<never>('WORKFLOW_DURABLE_ADMISSION')),acceptedWait:blocked});
-            return scope.work(1,async()=>{
+            const detachContext=attachMemoryContext(scope,memory,(selection,items,bytes)=>this.#projectLiveMemory(childBound,scope,live,entry.budget.next,selection,items,bytes));
+            try{return await scope.work(1,async()=>{
               const handler=definition.continuations[entry.budget.next];
               if(!handler||!current())return managedFailure('WORKFLOW_DURABLE_ADMISSION');
               const step=await handler(context,entry.budget.state);
@@ -3656,7 +3702,7 @@ export class DurableClientStore {
               const value=decodeDurableValue(definition.output,encoded.value,p,p.maxRecordBytes);
               if(value.kind!=='accepted')return managedFailure('WORKFLOW_DURABLE_ADMISSION');
               candidate=encoded.value;return {status:'COMPLETE',value:value.value};
-            });
+            });}finally{detachContext();this.#liveMemoryViews.delete(live);this.#liveMemoryParents.delete(live);}
           });
         return result;
       };
