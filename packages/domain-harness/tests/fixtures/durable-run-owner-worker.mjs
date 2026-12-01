@@ -23,7 +23,7 @@ const policy={
   confirmFormerStopped:()=>checkpoint==='native-wait-resume'?ok(undefined):deny('OWNER_UNPROVEN'),confirmExclusiveMaintenance:()=>deny('OWNER_UNPROVEN'),
   verifyCurrentness:async()=>deny('RESTORE_UNPROVEN'),
 };
-const id='owner-catalog';
+const id=checkpoint==='native-job-wait'?'offline-inventory':'owner-catalog';
 const control=()=>({limits:{maxWork:1000000,maxActiveMs:1000,maxWallMs:5000,maxSettlementMs:100,maxNoProgress:5,maxEvents:100,maxActiveScopes:4},
   knowledge:{maxItems:10,equal:Object.is,current:()=>({epoch:0,context:{scope:id,revisions:new Map()}})},current:()=>true});
 // 恢复场景需要崩溃后仍有剩余活动时间：一次 1000ms 切片被保守扣尽后还能继续。
@@ -223,6 +223,17 @@ if(checkpoint==='native-control'||checkpoint==='native-control-reservation'){
     return {kind:'complete',outcome:outcome(v)};
   };
 }
+// Existing external-job wait witness, independent owner; Host owns actual publication and verification.
+if(checkpoint==='native-job-wait'){
+  definition.limits={...definition.limits,maxCalls:40,maxSteps:60};definition.control=()=>widen(5000);
+  waitSource={id:'inventory-job',pin:'inventory-job-v1',codec,verify:async()=>deny('WAIT_MISMATCH')};
+  manifest=DurableRebindManifest.declare(r=>r.wait(waitSource));definition.manifest=manifest;
+  definition.initialize=v=>({next:'request',state:v});
+  definition.continuations={
+    request:async(_ctx,v)=>({kind:'wait',next:'finish',state:v,businessStatus:'WAIT',wait:{kind:'external-job',sourceId:waitSource.id,correlation:'maintenance-job-1',decisionKey:'done',inputCodecId:codec.id,dueAt:Date.now(),prompt:{job:'maintenance-job-1'}}}),
+    finish:async()=>{throw Error('parent owns verified continuation');}
+  };
+}
 definition.pin.codecManifestDigest=take(definitionManifestDigest(definition,defaultDurableStoreLimits()));
 const store=take(DurableClientStore.open({path,namespace:'app',storeId:'owner',declarations:manifest,policy},'open-known'));
 const bound=take(store.bind(definition));
@@ -257,6 +268,13 @@ if(checkpoint==='native-actor'){
     throw Error('unreachable');
   },definition.completion);
   throw Error('native-actor did not reach kill barrier');
+}
+if(checkpoint==='native-job-wait'){
+  const view=take(await store.executeInitialContinuation(bound,runId,claimed));
+  if(view.phase!=='WAITING')throw Error('native-job-wait unexpectedly returned '+JSON.stringify(view));
+  const release=new Promise(resolve=>{process.once('message',resolve);process.once('disconnect',resolve);});
+  announce({wait:true});await release;store.close();
+  if(process.connected)process.disconnect();
 }
 if(checkpoint==='native-wait'){
   // 等待行、检查点封印与 WAITING 已在同一事务落盘；此时尚未向任何外部发布 prompt。
@@ -312,7 +330,7 @@ if(checkpoint==='native-call'){
   },definition.completion);
   throw Error('native-call did not reach kill barrier');
 }
-if(checkpoint!=='native-control'&&checkpoint!=='native-control-reservation'){
+if(checkpoint!=='native-control'&&checkpoint!=='native-control-reservation'&&checkpoint!=='native-job-wait'){
   process.send({owner,claimed:boundary?.run??claimed});
   const timer=setInterval(()=>{},1000);
   process.on('disconnect',()=>{clearInterval(timer);store.close();});

@@ -14,6 +14,9 @@ import { defaultDurableStoreLimits } from '../../src/durable-contract.js';
 import type { DurableReply, DurableValueCodec, DurableWorkflowDefinition, KnownStoreIdentity, OwnerIncarnation, RunView, StoreOptions, TrustedHostPolicy, WaitEvent, WaitSource, WaitSpec } from '../../src/durable-contract.js';
 import type { StandardJsonValue } from '../../src/standard-files.js';
 import { ClientWorkflowStoreElement } from '../../src/index.js';
+import { SQLiteDatabaseElement } from '@kaicreator/domain-harness';
+import { BookCatalogElement } from '../../../../examples/native-domain-app/combined/book-catalog.js';
+import { durableDefinitionTable } from '../../src/durable-schema.js';
 import { InventoryAuthority, commandDigest } from '../../../../examples/native-domain-app/action/authority.js';
 import type { ReserveCommand, Reply } from '../../../../examples/native-domain-app/action/authority.js';
 import { startLocalInventoryHost } from '../../../../examples/native-domain-app/action/local-host.js';
@@ -78,8 +81,8 @@ function openSql(path:string):Sql{
 }
 
 test('T04a: user approval wait is persisted before publication, consumed by the registered source and re-entered once with the same accepted input',async()=>{
-  const approvers=new Set(['manager-a']);let decideRuns=0,verifications=0;let lastInput:Decision|undefined;
-  const source:WaitSource<Decision>={id:'manager',pin:'manager-v1',codec:decision,verify:async e=>{verifications++;return approver(approvers).verify(e);}};
+  const approvers=new Set(['manager-a']);let decideRuns=0,verifications=0,canRead=true,revoke=false;let lastInput:Decision|undefined;
+  const source:WaitSource<Decision>={id:'manager',pin:'manager-v1',codec:decision,verify:async e=>{verifications++;const result=await approver(approvers).verify(e);if(revoke)canRead=false;return result;}};
   const manifest=DurableRebindManifest.declare(r=>r.wait(source));
   const root=definition<'request'|'decide'>(manifest,'owner-catalog',{
     request:async(_ctx,v)=>({kind:'wait',next:'decide',state:v,businessStatus:'ASK',wait:approvalWait(v)}),
@@ -91,7 +94,7 @@ test('T04a: user approval wait is persisted before publication, consumed by the 
       lastInput=input.value.value;
       return {kind:'complete',outcome:{status:'COMPLETE',value:input.value.value.approved?v*10n:v}};
     }},v=>({next:'request',state:v}));
-  const h=harness(manifest);let store:DurableClientStore|undefined,sql:Sql|undefined;
+  const h=harness(manifest,r=>r.action==='read'&&!canRead?{kind:'rejected',code:'SCOPE_DENIED'}:{kind:'accepted',value:undefined});let store:DurableClientStore|undefined,sql:Sql|undefined;
   try{
     store=take(DurableClientStore.open(h.options,'create-new'));h.known=store.identity;
     const b=take(store.bind(root));const created=take(store.createRun(b,'order',12n)),id=created.id;
@@ -120,10 +123,19 @@ test('T04a: user approval wait is persisted before publication, consumed by the 
     assert.equal(view.publication,'pending');assert.equal(view.phase,'pending');assert.equal(view.expectedRevision,waiting.revision);
     assert.deepEqual(take(store.listDueBound(10)),{records:[],complete:true});
     // 发布确认：精确修订、幂等；错误修订拒绝。
+    const bytes=()=>Number(sql!.get('SELECT logical_payload_bytes FROM dh_meta')!.logical_payload_bytes);
+    const other=take(store.bind(definition<'finish'>(manifest,'other-catalog',{finish:async(_ctx,v)=>({kind:'complete',outcome:{status:'COMPLETE',value:v}})},v=>({next:'finish',state:v}))));
+    const beforeAck=bytes(),oldMarker=String(waitRow().publication);
+    assert.equal(store.pendingWaitBound(other,id,waitId).kind,'rejected');
+    assert.equal(store.acknowledgeWaitPublicationBound(other,id,waitId,view.publicationRevision).kind,'rejected');
+    assert.equal(bytes(),beforeAck);assert.equal(waitRow().publication,oldMarker);
     assert.equal(take(store.acknowledgeWaitPublicationBound(b,id,waitId,view.publicationRevision)),undefined);
+    assert.equal(bytes()-beforeAck,Buffer.byteLength(String(waitRow().publication))-Buffer.byteLength(oldMarker));
+
     assert.equal(take(store.acknowledgeWaitPublicationBound(b,id,waitId,view.publicationRevision)),undefined);
     assert.deepEqual(store.acknowledgeWaitPublicationBound(b,id,waitId,view.publicationRevision+1),{kind:'rejected',code:'REVISION_CONFLICT'});
     assert.equal(take(store.pendingWaitBound(b,id,waitId)).publication,'acknowledged');
+    assert.equal(bytes()-beforeAck,5);
     // 拒绝路径全部在写入前止步：错来源、错关联、错修订、非登记审批人、暂停意图。
     const good=event(waitId,waiting.revision,true,'manager-a');
     assert.deepEqual(await store.resolveWaitBound(b,id,{...good,sourceId:'other'}),{kind:'rejected',code:'WAIT_MISMATCH'});
@@ -133,13 +145,17 @@ test('T04a: user approval wait is persisted before publication, consumed by the 
     assert.equal(sql.get('SELECT count(*) AS n FROM dh_events WHERE run_id=?',id)!.n,0);assert.equal(waitRow().state,'pending');
     assert.equal(sql.get('SELECT revision FROM dh_runs WHERE run_id=?',id)!.revision,waiting.revision);
     // 真实审批人消费：事件身份、输入摘要、已验证载荷与来源证明原子落盘；Run 仍 WAITING。
+    const beforeRead=bytes();revoke=true;
+    assert.equal((await store.resolveWaitBound(b,id,good)).kind,'rejected');
+    canRead=true;revoke=false;assert.equal(bytes(),beforeRead);assert.equal(waitRow().state,'pending');
+    assert.equal(sql.get('SELECT count(*) AS n FROM dh_events WHERE run_id=?',id)!.n,0);
     const resolved=take(await store.resolveWaitBound(b,id,good));
-    // 消费不推进 Run 修订：检查点封印钉在精确修订上，resume 据此接续；变化只在等待行与事件表。
-    assert.equal(resolved.phase,'WAITING');assert.equal(resolved.revision,waiting.revision);
-    assert.equal(sql.get('SELECT revision FROM dh_runs WHERE run_id=?',id)!.revision,waiting.revision);
+    // 消费推进 Run 与局部修订，原检查点封印保留；事件引用新修订。
+    assert.equal(resolved.phase,'WAITING');assert.equal(resolved.revision,waiting.revision+1);
+    assert.equal(sql.get('SELECT revision FROM dh_runs WHERE run_id=?',id)!.revision,resolved.revision);
     assert.equal(waitRow().state,'consumed');
     const ev=sql.get('SELECT * FROM dh_events WHERE run_id=?',id)!;
-    assert.equal(ev.handler_state,'pending');assert.equal(ev.event_id,'evt-manager-a');assert.equal(ev.source_revision,'mgr:manager-a');assert.equal(ev.source_evidence_ref,'ticket-42');
+    assert.equal(ev.input_revision,resolved.revision);assert.equal(ev.handler_state,'pending');assert.equal(ev.event_id,'evt-manager-a');assert.equal(ev.source_revision,'mgr:manager-a');assert.equal(ev.source_evidence_ref,'ticket-42');
     assert.deepEqual(take(decision.decode(JSON.parse(Buffer.from(ev.accepted_payload as Uint8Array).toString('utf8')) as StandardJsonValue)),{approved:true,approver:'manager-a'});
     // 重复精确摘要只做观察：不再验证、不再写入、修订不变；冲突摘要拒绝。
     const verificationsBefore=verifications;
@@ -187,6 +203,16 @@ test('T04a: external job wait exposes a bounded due page, refuses expired waits 
     // 到期页是观察而非许可：limit 1 分两页，游标不透明，记录带期望修订。
     const page1=take(store.listDueBound(1));
     assert.equal(page1.records.length,1);assert.equal(page1.complete,false);assert.ok(page1.nextCursor);
+    const otherStore=take(DurableClientStore.open(h.options,'open-known'));
+    try{assert.equal(otherStore.listDueBound(1,page1.nextCursor).kind,'rejected');}finally{otherStore.close();}
+    const foreign=harness(manifest);let foreignStore:DurableClientStore|undefined;
+    try{
+      foreignStore=take(DurableClientStore.open({...foreign.options,namespace:'tenant-b',storeId:'owner-b'},'create-new'));foreign.known=foreignStore.identity;
+      const fb=take(foreignStore.bind(root)),fr=take(foreignStore.createRun(fb,'job-foreign',24n));
+      assert.equal(take(await foreignStore.resumeBound(fb,fr.id,fr.revision)).phase,'WAITING');
+      assert.deepEqual(foreignStore.listDueBound(1,page1.nextCursor),{kind:'rejected',code:'SCOPE_DENIED'});
+      assert.equal(take(foreignStore.listDueBound(1)).records[0]?.runId,fr.id);
+    }finally{foreignStore?.close();rmSync(foreign.dir,{recursive:true,force:true});}
     const page2=take(store.listDueBound(1,page1.nextCursor));
     assert.equal(page2.records.length,1);assert.equal(page2.complete,true);assert.equal(page2.nextCursor,undefined);
     assert.deepEqual(new Set([page1.records[0]!.runId,page2.records[0]!.runId]),new Set([first.id,second.id]));
@@ -222,6 +248,21 @@ for(const barrier of ['before-publish','after-consumption'] as const)test('T04a:
   const source:WaitSource<Decision>={id:'manager',pin:'manager-v1',codec:decision,verify:approver(new Set(['manager-a'])).verify};
   const manifest=DurableRebindManifest.declare(r=>r.wait(source));
   let decideRuns=0,workerDecide:Decision|undefined,lastInput:Decision|undefined;
+  const h=harness(manifest);
+  const db=new SQLiteDatabaseElement(join(h.dir,'catalog.sqlite'));
+  const revision='isbn13-2026-11-24',isbn='9780306406157',request={isbn,revision,quantity:12,budgetCents:20000};
+  db.transaction(tx=>{
+    tx.run('CREATE TABLE books (tenant TEXT,revision TEXT,isbn TEXT,resource TEXT,price INTEGER,pages INTEGER,width INTEGER)',[]);
+    tx.run('CREATE TABLE editions (tenant TEXT,revision TEXT,newer TEXT,older TEXT,relation TEXT)',[]);
+    tx.run('INSERT INTO books VALUES (?,?,?,?,?,?,?)',['shop',revision,isbn,'book-a',1200,200,140]);
+    tx.run('INSERT INTO books VALUES (?,?,?,?,?,?,?)',['shop',revision,'9780131103627','book-b',1000,210,145]);
+    tx.run('INSERT INTO editions VALUES (?,?,?,?,?)',['shop',revision,isbn,'9780131103627','supersedes']);
+  });
+  const catalog=new BookCatalogElement(db,'shop');
+  const plan=await catalog.plan(request,{maxCalls:30,maxSteps:60,maxDepth:5});
+  assert.equal(plan.status,'COMPLETE');if(plan.status!=='COMPLETE')throw Error('CATALOG_PLAN');
+  assert.equal(plan.value.totalCents,14400);
+
   const root=definition<'request'|'decide'>(manifest,'owner-catalog',{
     request:async(_ctx,v)=>({kind:'wait',next:'decide',state:v,businessStatus:'ASK',wait:approvalWait(v)}),
     decide:async(ctx,v)=>{
@@ -229,9 +270,12 @@ for(const barrier of ['before-publish','after-consumption'] as const)test('T04a:
       const input=ctx.acceptedWait(source);
       if(input.kind!=='accepted'||!input.value)return {kind:'unknown',next:'decide',state:v,reason:'no accepted input'};
       lastInput=input.value.value;
-      return {kind:'complete',outcome:{status:'COMPLETE',value:input.value.value.approved?v*10n:v}};
+      assert.equal(v,BigInt(request.quantity));assert.equal(input.value.value.approved,true);
+      const current=catalog.verifyCurrent(request,plan.value);assert.equal(current.status,'COMPLETE');
+      if(current.status!=='COMPLETE')throw Error('CATALOG_NOT_CURRENT');
+      return {kind:'complete',outcome:{status:'COMPLETE',value:BigInt(current.value.totalCents)}};
     }},v=>({next:'request',state:v}));
-  const h=harness(manifest);let store:DurableClientStore|undefined,sql:Sql|undefined,worker:ReturnType<typeof killAtBarrier>|undefined,resumer:ReturnType<typeof killAtBarrier>|undefined;
+  let store:DurableClientStore|undefined,sql:Sql|undefined,worker:ReturnType<typeof killAtBarrier>|undefined,resumer:ReturnType<typeof killAtBarrier>|undefined;
   const settle=async(w:ReturnType<typeof killAtBarrier>|undefined)=>{if(w&&w.child.exitCode===null&&w.child.signalCode===null){const ended=once(w.child,'exit');w.child.kill('SIGKILL');await ended;}};
   try{
     store=take(DurableClientStore.open(h.options,'create-new'));h.known=store.identity;
@@ -246,13 +290,33 @@ for(const barrier of ['before-publish','after-consumption'] as const)test('T04a:
     // 前任 owner 仍存活：接管返回 UNKNOWN 而非拒绝或接受，且零变更。
     assert.deepEqual(await store.resumeBound(b,id,ready.claimed.revision),{kind:'unknown',code:'OWNER_UNPROVEN'});
     assert.equal(worker.child.kill('SIGKILL'),true);assert.equal(await worker.exited,true);h.exit();
-    take(store.close());store=take(DurableClientStore.open(h.options,'open-known'));const b2=take(store.bind(root));
+    take(store.close());store=take(DurableClientStore.open(h.options,'open-known'));let b2=take(store.bind(root));
     // 重启后 Host 找到同一 prompt 与发布状态。
     const view=take(store.pendingWaitBound(b2,id,waitId));
     assert.equal(view.publication,'pending');assert.equal((view.spec.prompt as {amount:string}).amount,'12');
     assert.equal(take(store.acknowledgeWaitPublicationBound(b2,id,waitId,view.publicationRevision)),undefined);
-    const resolved=take(await store.resolveWaitBound(b2,id,event(waitId,view.expectedRevision,true,'manager-a')));
+    const paused=take(store.control(id,ready.claimed.controlRevision,'pause'));
+    const originalEvent=event(waitId,view.expectedRevision,true,'manager-a');
+    assert.equal((await store.resolveWaitBound(b2,id,{...originalEvent,expectedControlRevision:paused.controlRevision})).kind,'rejected');
+    const resumed=take(store.control(id,paused.controlRevision,'resume'));
+    assert.equal(resumed.phase,'WAITING');
+    const current=take(store.pendingWaitBound(b2,id,waitId));
+    assert.equal(current.publicationRevision,view.publicationRevision);assert.equal(current.publication,'acknowledged');
+    assert.equal(take(store.acknowledgeWaitPublicationBound(b2,id,waitId,view.publicationRevision)),undefined);
+    const resolved=take(await store.resolveWaitBound(b2,id,{...originalEvent,expectedControlRevision:current.expectedControlRevision}));
+    assert.equal(resolved.revision,resumed.revision+1);
+    assert.equal(sql.get('SELECT revision FROM '+durableDefinitionTable(b2.key)+' WHERE run_id=?',id)!.revision,resolved.revision);
+
     assert.equal(resolved.phase,'WAITING');assert.equal(sql.get('SELECT handler_state FROM dh_events WHERE run_id=?',id)!.handler_state,'pending');
+    // 丢失成功响应后重开并提交同一原事件：只观察已持久结果，不能重复消费或再次推进修订。
+    const snapshot=()=>({run:sql!.get('SELECT * FROM dh_runs WHERE run_id=?',id),
+      local:sql!.get('SELECT * FROM '+durableDefinitionTable(b2.key)+' WHERE run_id=?',id),
+      event:sql!.get('SELECT * FROM dh_events WHERE run_id=?',id),wait:waitRow(),meta:sql!.get('SELECT * FROM dh_meta')});
+    const acceptedSnapshot=snapshot();
+    take(store.close());store=take(DurableClientStore.open(h.options,'open-known'));b2=take(store.bind(root));
+    assert.deepEqual(take(await store.resolveWaitBound(b2,id,{...originalEvent,expectedControlRevision:current.expectedControlRevision})),resolved);
+    assert.deepEqual(snapshot(),acceptedSnapshot);
+
     if(barrier==='after-consumption'){
       // 消费后、handler 检查点前死亡：另一个 owner 接管并读取了同一输入，但在封印前被终止。
       h.setFormer(ready.owner);h.admit();
@@ -276,10 +340,10 @@ for(const barrier of ['before-publish','after-consumption'] as const)test('T04a:
     // 同一已接受输入只呈现一次：本进程的 decide 恰好运行一次，输入与（若有）死亡进程读取的完全一致，事件已并入。
     assert.equal(decideRuns,1);assert.deepEqual(lastInput,{approved:true,approver:'manager-a'});
     if(workerDecide)assert.deepEqual(lastInput,workerDecide);
-    assert.deepEqual(take(store.readBoundResult(b2,id)).outcome,{status:'COMPLETE',value:120n});
+    assert.deepEqual(take(store.readBoundResult(b2,id)).outcome,{status:'COMPLETE',value:14400n});
     assert.equal(sql.get('SELECT handler_state FROM dh_events WHERE run_id=?',id)!.handler_state,'incorporated');
     assert.equal(sql.get('SELECT count(*) AS n FROM dh_events WHERE run_id=?',id)!.n,1);
-  }finally{await settle(resumer);await settle(worker);sql?.close();store?.close();rmSync(h.dir,{recursive:true,force:true});}
+  }finally{await settle(resumer);await settle(worker);sql?.close();store?.close();db.close();rmSync(h.dir,{recursive:true,force:true});}
 });
 
 
@@ -324,13 +388,18 @@ test('T04c: actual remote host unavailable, local parts quote completes, origina
     }
   },v=>({next:'request',state:v}));
   const h=harness(manifest),authorityPath=join(h.dir,'authority.sqlite'),authority=new InventoryAuthority(authorityPath);
-  let host:Awaited<ReturnType<typeof startLocalInventoryHost>>|undefined,store:ClientWorkflowStoreElement|undefined,sql:Sql|undefined;
+  let host:Awaited<ReturnType<typeof startLocalInventoryHost>>|undefined,store:ClientWorkflowStoreElement|undefined,sql:Sql|undefined,worker:ReturnType<typeof fork>|undefined,exited:Promise<unknown[]>|undefined;
   try{
     authority.initialize();authority.seed(command.tenant,command.resource,20,'PREAUTHORIZED');authority.allow(token,principal,command.tenant,command.resource);
     const initial=take(DurableClientStore.open(h.options,'create-new'));h.known=initial.identity;take(initial.close());
     store=take(ClientWorkflowStoreElement.open(h.options,'open-known'));
     let remote=take(store.bind(job));const run=take(await remote.start('inventory-job',3n));
-    const waiting=take(await remote.resume(run.id,run.revision));assert.equal(waiting.phase,'WAITING');
+    const entry=fileURLToPath(new URL('../fixtures/durable-run-owner-worker.mjs',import.meta.url));
+    worker=fork(entry,[h.path,run.id,JSON.stringify(h.known),randomUUID(),'native-job-wait'],{execArgv:[],stdio:['ignore','ignore','inherit','ipc']});
+    exited=once(worker,'exit');
+    const ready=await Promise.race([once(worker,'message').then(([r])=>r as Ready),exited.then(()=>{throw Error('job owner exited before wait');})]);
+    const waiting=ready.claimed;assert.equal(waiting.phase,'WAITING');assert.notEqual(ready.owner.processId,process.pid);h.setFormer(ready.owner);
+    assert.deepEqual(await remote.resume(run.id,waiting.revision),{kind:'unknown',code:'OWNER_UNPROVEN'});
     const wait=take(remote.listPendingWaits(run.id,1)).records[0]!;
     assert.equal(wait.spec.correlation,command.id);
     assert.equal(take(store.listDue(10)).records[0]?.waitId,wait.waitId);assert.equal(reads,0);assert.equal(submits,0);
@@ -349,7 +418,7 @@ test('T04c: actual remote host unavailable, local parts quote completes, origina
     assert.deepEqual(sql.get('SELECT * FROM dh_wait WHERE wait_id=?',wait.waitId),before);
     assert.deepEqual(sql.get('SELECT * FROM dh_runs WHERE run_id=?',run.id),stored);
     assert.equal(sql.get('SELECT count(*) AS n FROM dh_events WHERE run_id=?',run.id)?.n,0);
-    assert.equal((await remote.resume(run.id,waiting.revision)).kind,'rejected');assert.equal(jobRuns,0);
+    assert.deepEqual(await remote.resume(run.id,waiting.revision),{kind:'unknown',code:'OWNER_UNPROVEN'});assert.equal(jobRuns,0);
     const parts=take(store.bind(local)),quote=take(await parts.start('maintenance-quote',6n));
     assert.equal(take(await parts.resume(quote.id,quote.revision)).phase,'SUCCEEDED');
     assert.deepEqual(take(parts.readResult(quote.id)).outcome,{status:'COMPLETE',value:950n});
@@ -359,15 +428,26 @@ test('T04c: actual remote host unavailable, local parts quote completes, origina
     assert.deepEqual(await remote.resolveWait(run.id,e),{kind:'unknown',code:'PROVIDER_UNKNOWN'});
     assert.deepEqual(sql.get('SELECT * FROM dh_wait WHERE wait_id=?',wait.waitId),before);
     const readCount=reads;assert.equal(take(store.listDue(10)).records[0]?.waitId,wait.waitId);assert.equal(reads,readCount);assert.equal(submits,1);
+    const paused=take(store.control(run.id,waiting.controlRevision,'pause'));
+    assert.equal((await remote.resolveWait(run.id,{...e,expectedControlRevision:paused.controlRevision})).kind,'rejected');
+    const resumed=take(store.control(run.id,paused.controlRevision,'resume'));
+    const current=take(remote.pendingWait(run.id,wait.waitId));assert.equal(current.publicationRevision,wait.publicationRevision);
+    assert.equal(current.publication,'acknowledged');
+    assert.equal((await remote.resolveWait(run.id,e)).kind,'rejected');
+    const currentEvent={...e,expectedControlRevision:resumed.controlRevision};
     host=await startLocalInventoryHost(authorityPath);base=host.base;
-    const accepted=take(await remote.resolveWait(run.id,e));assert.equal(accepted.phase,'WAITING');
+    const accepted=take(await remote.resolveWait(run.id,currentEvent));assert.equal(accepted.phase,'WAITING');
+    assert.deepEqual(await remote.resume(run.id,accepted.revision),{kind:'unknown',code:'OWNER_UNPROVEN'});
+    worker.send('release');const [code,signal]=await exited;assert.equal(code,0);assert.equal(signal,null);h.exit();
+    assert.deepEqual(await remote.resume(run.id,accepted.revision),{kind:'unknown',code:'OWNER_UNPROVEN'});
+    h.admit();
     const done=take(await remote.resume(run.id,accepted.revision));assert.equal(done.phase,'SUCCEEDED');
     assert.deepEqual(take(remote.readResult(run.id)).outcome,{status:'COMPLETE',value:17n});
-    assert.deepEqual(take(await remote.resolveWait(run.id,e)),done);
+    assert.deepEqual(take(await remote.resolveWait(run.id,currentEvent)),done);
     assert.equal(jobRuns,1);assert.equal(reads,3);assert.equal(submits,1);
     assert.equal(take(store.listDue(10)).records.length,0);
     assert.deepEqual(authority.inspect(command.tenant,command.resource),{version:1,stock:17,effects:1});
-  }finally{await host?.close();sql?.close();store?.close();authority.close();rmSync(h.dir,{recursive:true,force:true});}
+  }finally{if(worker?.connected)worker.disconnect();if(exited)await exited;await host?.close();sql?.close();store?.close();authority.close();rmSync(h.dir,{recursive:true,force:true});}
 });
 
 // 真实独立 owner 与控制方。只在前任正常退出且 Host 给出精确证明后保守结清未关闭预约。

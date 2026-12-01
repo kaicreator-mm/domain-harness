@@ -23,7 +23,7 @@ import { accepted, rejected, canonicalPolicy, policyDigest, decodePolicy, resolv
 import type { AccessRequest, DurableReply, DurableStoreLimits, EffectiveStorePolicy, KnownStoreIdentity, StoreOptions, DurableWorkflowDefinition, RunView, DefinitionPin, RunPage, MemoryCandidate, MemoryRef, MemoryField, MemoryMetadata, MemoryQuery, MemoryPage, MemoryRecord, MemoryDomain, MemoryScope, TrustedTime, DurableRebindManifest, PersistentActor, PersistentChild, PersistentRegion, DurableExecutionContext, WorkflowMemoryAccess, DurableResultView, OperationAdapter, ArtifactReference, OperationObservation, OperationReadback, WaitEvent, WaitSource, WaitSpec, PendingWaitView, DueWaitPage, DueWaitView, AcceptedWaitInput, ControlAction } from './durable-contract.js';
 import type { StandardJsonValue } from './standard-files.js';
 import { inspectRebindManifest, bindDurableDefinition, canonicalDurableJson, registeredMemoryDomain, lookupRegisteredMemoryDomain, decodeDurableValue, encodeDurableValue, lookupOccurrenceDeclaration, durableDigest, registeredOperationAdapter, lookupOperationAdapter, registeredWaitSource, lookupWaitSource } from './durable-codec.js';
-import { waitSelect, waitEventSelect, waitIdentity, canonicalWaitSpec, pendingWaitView, waitEventDigest, waitClosure, acceptedWaitPayload } from './durable-wait.js';
+import { waitSelect, waitEventSelect, waitIdentity, canonicalWaitSpec, pendingWaitView, waitEventDigest, waitClosure, waitCheckpointRevision, acceptedWaitPayload } from './durable-wait.js';
 import type { WaitRow, WaitEventRow } from './durable-wait.js';
 import type { BoundDefinition } from './durable-codec.js';
 import { currentOwner, currentTrustedTime, prepareRunIdentity, prepareNativeRoot, initializeRun, runView } from './durable-run.js';
@@ -305,6 +305,7 @@ export class DurableClientStore {
   #memoryClock:TrustedTime|undefined;
   #sharedCursor:SharedMemoryCursor|undefined;
   #pageCursor:Readonly<{token:string;after:string;policy:EffectiveStorePolicy}>|undefined;
+  #dueCursor:Readonly<{token:string;due:number;id:string;policy:EffectiveStorePolicy}>|undefined;
   readonly #options:StoreOptions;
   readonly #db:SQLiteDatabaseElement;
   #identity:KnownStoreIdentity;
@@ -491,12 +492,12 @@ export class DurableClientStore {
           return accepted(Object.freeze({revision:row.policy_revision+1,digest,limits:next.value}));
         });
         if (result.kind!=='accepted') return result;
-        if (this.#effective!==result.value) {this.#memoryTargets.clear();this.#pageCursor=undefined;this.#memoryCursor=undefined;this.#sharedCursor=undefined;}
+        if (this.#effective!==result.value) {this.#memoryTargets.clear();this.#pageCursor=undefined;this.#dueCursor=undefined;this.#memoryCursor=undefined;this.#sharedCursor=undefined;}
         this.#effective=result.value;
         this.#identity=Object.freeze({...this.#identity,policyRevision:result.value.revision,policyDigest:result.value.digest});
         try {setDurableBusyTimeout(this.#db,result.value.limits.busyTimeoutMs);}
         catch {
-          this.#closed=true;this.#pageCursor=undefined;this.#memoryCursor=undefined;this.#sharedCursor=undefined;
+          this.#closed=true;this.#pageCursor=undefined;this.#dueCursor=undefined;this.#memoryCursor=undefined;this.#sharedCursor=undefined;
           try {this.#db.close();}catch{ /* 不再接纳操作，保留已提交策略。 */ }
           return {kind:'unknown',code:'STORE_IO'};
         }
@@ -1992,8 +1993,8 @@ export class DurableClientStore {
           let cursor='';
           for(let i=0;i<pending;i++){
             const wait=tx.get<WaitRow>(waitSelect+" WHERE run_id=? AND scope_id=? AND state='pending' AND wait_id>? ORDER BY wait_id LIMIT 1",[runId,scope,cursor]);
-            if(!wait||!natural(wait.publication_revision+1)||pendingWaitView(wait,l).kind!=='accepted')return rejected('STORE_CORRUPT');
-            delta+=logicalBytes([revision,wait.publication_revision+1,'pending'])-logicalBytes([wait.expected_control_revision,wait.publication_revision,wait.publication]);cursor=wait.wait_id;
+            if(!wait||pendingWaitView(wait,l).kind!=='accepted')return rejected('STORE_CORRUPT');
+            delta+=logicalBytes([revision])-logicalBytes([wait.expected_control_revision]);cursor=wait.wait_id;
           }
         }
         const bytes=meta.logical_payload_bytes+delta;
@@ -2004,7 +2005,7 @@ export class DurableClientStore {
         if(tx.run("UPDATE dh_runs SET phase=?,stop_intent=?,control_revision=?,last_trusted_ms=?,delivery=? WHERE run_id=? AND scope_id=? AND revision=? AND control_revision=? AND epoch=? AND phase=? AND stop_intent=?",
           [phase,intent,revision,now.value.wallMs,delivery,runId,scope,row.revision,row.control_revision,row.epoch,row.phase,row.stop_intent]).changes!==1)return rejected('REVISION_CONFLICT');
         if(terminal&&tx.run("UPDATE dh_wait SET state='closed' WHERE run_id=? AND scope_id=? AND state='pending'",[runId,scope]).changes!==pending)throw Error('DH_CONTROL_WAIT_CLOSE');
-        if(action==='resume'&&!expired&&tx.run("UPDATE dh_wait SET expected_control_revision=?,publication_revision=publication_revision+1,publication='pending' WHERE run_id=? AND scope_id=? AND state='pending'",[revision,runId,scope]).changes!==pending)throw Error('DH_CONTROL_WAIT_REBIND');
+        if(action==='resume'&&!expired&&tx.run("UPDATE dh_wait SET expected_control_revision=? WHERE run_id=? AND scope_id=? AND state='pending'",[revision,runId,scope]).changes!==pending)throw Error('DH_CONTROL_WAIT_REBIND');
         if(tx.run('UPDATE dh_meta SET logical_payload_bytes=? WHERE singleton=1 AND logical_payload_bytes=? AND policy_revision=? AND policy_digest=?',[bytes,meta.logical_payload_bytes,policy.revision,policy.digest]).changes!==1)throw Error('DH_CONTROL_CAS');
         requireDurableCapacity(this.#db,this.#identity.path,l,0);
         timeGate(started,l.localOperationMs);
@@ -2229,7 +2230,7 @@ export class DurableClientStore {
         const closedOperationRecovery=operationRecovery!==undefined&&!ledger.value.history.some(x=>x.state==='open');
         const waits=waitClosure(tx,runId,scope,effective);
         if(waits.kind!=='accepted') return rejected<RunView>('CONTROL_STOPPED');
-        if(row.owner_incarnation===encoded.value&&(!closedOperationRecovery&&!matchesSafeCheckpoint(ledger.value,row.epoch,row.revision,validated.value.occurrenceRevision,checkpoint.checkpoint)||
+        if(row.owner_incarnation===encoded.value&&(!closedOperationRecovery&&!matchesSafeCheckpoint(ledger.value,row.epoch,waitCheckpointRevision(waits.value.events,row.revision),validated.value.occurrenceRevision,checkpoint.checkpoint)||
           occurrence.value.some(n=>n.status!=='accepted')||
           tx.get<{n:number}>("SELECT 1 AS n FROM dh_operation WHERE run_id=? AND state<>'settled' LIMIT 1",[runId]))) return rejected<RunView>('OWNER_BUSY');
         if(!stopping&&row.epoch>0&&ledger.value.history.some(x=>x.epoch===row.epoch&&x.recovery)&&!operationRecovery)return rejected('CONTROL_STOPPED');
@@ -2646,7 +2647,7 @@ export class DurableClientStore {
           if(row.phase!=='RUNNING'||ledger.value.history.length) return rejected('CONTROL_STOPPED');
         }else if(row.phase!=='RECOVERING'||ledger.value.history.some(x=>x.state==='open'||x.epoch===row.epoch)||
           pending.value.some(n=>n.status!=='accepted'&&!interrupted?.includes(n.id))||
-          !recovery&&(interrupted===undefined?!matchesSafeCheckpoint(ledger.value,row.epoch-1,row.revision-1,checkpoint.value.occurrenceRevision,local.checkpoint):!matchesSafeHistory(ledger.value,row.epoch-1,waits.value.count>0)))
+          !recovery&&(interrupted===undefined?!matchesSafeCheckpoint(ledger.value,row.epoch-1,waitCheckpointRevision(waits.value.events,row.revision-1),checkpoint.value.occurrenceRevision,local.checkpoint):!matchesSafeHistory(ledger.value,row.epoch-1,waits.value.count>0)))
           return rejected('CONTROL_STOPPED');
         if(tx.get<{n:number}>("SELECT 1 AS n FROM dh_operation WHERE run_id=? AND state<>'settled' LIMIT 1",[runId])||
           !validArtifactClosure(tx,runId,scope,limits)) return rejected('CONTROL_STOPPED');
@@ -2972,8 +2973,10 @@ export class DurableClientStore {
     try{
       return this.#timedTx(started,bound.limits.localOperationMs,tx=>{
         if(!this.#current(metadata(tx))||!allowed(this.#options,'read',runId)) return rejected('REVISION_CONFLICT');
+        if(!bound.current()||!tx.get<{n:number}>('SELECT 1 AS n FROM dh_runs WHERE run_id=? AND scope_id=? AND def_key=?',[runId,this.#options.namespace,bound.key]))return rejected('SCOPE_DENIED');
         const row=this.#waitRow(tx,this.#options.namespace,runId,waitId,bound.limits);
-        return row&&row.state!=='closed'?pendingWaitView(row,bound.limits):rejected('SCOPE_DENIED');
+        const view=row&&row.state!=='closed'?pendingWaitView(row,bound.limits):rejected<PendingWaitView>('SCOPE_DENIED');
+        return bound.current()&&allowed(this.#options,'read',runId)?view:rejected('SCOPE_DENIED');
       });
     }catch(error){return failure(error);}
     finally{this.#creating=false;}
@@ -3006,6 +3009,7 @@ export class DurableClientStore {
           complete=next===undefined;examined++;
         }
         if(examined>p.maxExaminedItems) return rejected('BOUND_EXCEEDED');
+        if(!bound.current()||!allowed(this.#options,'read',runId))return rejected('SCOPE_DENIED');
         return accepted(Object.freeze({records:Object.freeze(records),complete,...(complete?{}:{nextCursor:after})}));
       });
     }catch(error){return failure(error);}
@@ -3015,18 +3019,28 @@ export class DurableClientStore {
   /** Host 确认已按精确发布修订对外发布 prompt；重复确认幂等，丢失确认时可重新发布同一 waitId。 */
   acknowledgeWaitPublicationBound<I,M extends object,S,O,C extends string>(bound:BoundDefinition<I,M,S,O,C>,runId:string,waitId:string,expectedRevision:number):DurableReply<void> {
     if(this.#closed||this.#creating||this.#bindings.get(bound)!==this.#effective||!bound.current()) return rejected('STORE_UNADMITTED');
-    if(!identifier(runId,bound.limits.maxKeyBytes)||!natural(expectedRevision)||!allowed(this.#options,'advance',runId)) return rejected('SCOPE_DENIED');
+    if(!identifier(runId,bound.limits.maxKeyBytes)||!natural(expectedRevision)||!allowed(this.#options,'advance',runId)||!allowed(this.#options,'read',runId)) return rejected('SCOPE_DENIED');
     const started=performance.now(),scope=this.#options.namespace;
     this.#creating=true;
     try{
       return this.#timedTx(started,bound.limits.localOperationMs,tx=>{
         const meta=metadata(tx);
         if(!this.#current(meta)||!allowed(this.#options,'advance',runId)) return rejected('REVISION_CONFLICT');
+        if(!bound.current()||!allowed(this.#options,'read',runId)||!tx.get<{n:number}>('SELECT 1 AS n FROM dh_runs WHERE run_id=? AND scope_id=? AND def_key=?',[runId,scope,bound.key]))return rejected('SCOPE_DENIED');
         const row=this.#waitRow(tx,scope,runId,waitId,bound.limits);
         if(!row) return rejected('SCOPE_DENIED');
         if(row.publication_revision!==expectedRevision) return rejected('REVISION_CONFLICT');
+        if(!bound.current()||!allowed(this.#options,'read',runId)||!allowed(this.#options,'advance',runId))return rejected('SCOPE_DENIED');
         if(row.publication==='acknowledged') return accepted(undefined);
-        if(tx.run("UPDATE dh_wait SET publication='acknowledged' WHERE wait_id=? AND run_id=? AND scope_id=? AND publication='pending' AND publication_revision=?",[waitId,runId,scope,expectedRevision]).changes!==1) throw Error('DH_WAIT_PUBLICATION');
+        if(row.state==='closed')return rejected('CONTROL_STOPPED');
+        const delta=Buffer.byteLength('acknowledged')-Buffer.byteLength('pending'),bytes=meta.logical_payload_bytes+delta;
+        if(!natural(bytes)||bytes>bound.limits.maxPayloadBytes)return rejected('BOUND_EXCEEDED');
+        requireDurableCapacity(this.#db,this.#identity.path,bound.limits,delta);
+        timeGate(started,bound.limits.localOperationMs);
+        if(tx.run("UPDATE dh_wait SET publication='acknowledged' WHERE wait_id=? AND run_id=? AND scope_id=? AND publication='pending' AND publication_revision=?",[waitId,runId,scope,expectedRevision]).changes!==1||
+          tx.run('UPDATE dh_meta SET logical_payload_bytes=? WHERE singleton=1 AND logical_payload_bytes=? AND policy_revision=? AND policy_digest=?',[bytes,meta.logical_payload_bytes,meta.policy_revision,meta.policy_digest]).changes!==1) throw Error('DH_WAIT_PUBLICATION');
+        requireDurableCapacity(this.#db,this.#identity.path,bound.limits,0);
+        timeGate(started,bound.limits.localOperationMs);
         return accepted(undefined);
       });
     }catch(error){return failure(error);}
@@ -3046,6 +3060,7 @@ export class DurableClientStore {
     type Duplicate=Readonly<{duplicate:true;run:RunView}>;
     // 两次事务共用的只读复核：任何一项不满足都在写入前拒绝。
     const review=(tx:SQLiteTransaction,l:DurableStoreLimits):DurableReply<Reviewed|Duplicate>=>{
+      if(!bound.current()||!allowed(this.#options,'read',runId)||!allowed(this.#options,'advance',runId))return rejected('SCOPE_DENIED');
       const digest=waitEventDigest(event,l);
       if(digest.kind!=='accepted') return digest;
       const wait=this.#waitRow(tx,scope,runId,event.waitId,l);
@@ -3057,7 +3072,7 @@ export class DurableClientStore {
       const existing=tx.get<WaitEventRow>(waitEventSelect+' WHERE scope_id=? AND source_id=? AND event_id=?',[scope,event.sourceId,event.eventId]);
       if(existing){
         if(existing.wait_id!==wait.wait_id||existing.run_id!==runId||existing.payload_digest!==digest.value) return rejected('WAIT_MISMATCH');
-        return accepted(Object.freeze({duplicate:true,run:view.value}));
+        return bound.current()&&allowed(this.#options,'read',runId)&&allowed(this.#options,'advance',runId)?accepted(Object.freeze({duplicate:true,run:view.value})):rejected('SCOPE_DENIED');
       }
       if(wait.state!=='pending'||row.phase!=='WAITING'||wait.source_id!==event.sourceId||wait.correlation!==event.correlation||wait.decision_key!==event.decisionKey) return rejected('WAIT_MISMATCH');
       if(wait.expected_revision!==event.expectedRevision||wait.expected_control_revision!==event.expectedControlRevision||row.revision!==event.expectedRevision||row.control_revision!==event.expectedControlRevision) return rejected('REVISION_CONFLICT');
@@ -3104,20 +3119,38 @@ export class DurableClientStore {
         if('duplicate' in again.value) return accepted(again.value.run);
         const current=again.value.row;
         if(again.value.wait.wait_id!==wait.wait_id||again.value.digest!==digest||current.revision!==row.revision||current.control_revision!==row.control_revision) return rejected('REVISION_CONFLICT');
-        // 消费是 Host 输入而不是 Run 进度：不推进 Run 修订（检查点封印钉在精确修订上，resume 据此接续）；
-        // 事件的 input_revision 记录它所回应的等待封印修订，CAS 落在等待行与 Run 行的当前状态上。
+        // 消费原子推进全局和局部修订，事件引用新修订。原等待封印及账本不改写。
+        const revision=current.revision+1,table=durableDefinitionTable(bound.key);
+        if(!natural(revision))return rejected('BOUND_EXCEEDED');
+        const local=tx.get<{continuation:string;checkpoint:Uint8Array}>('SELECT continuation,checkpoint FROM '+table+' WHERE run_id=? AND scope_id=? AND def_key=? AND revision=? AND length(checkpoint)<=?',[runId,scope,bound.key,current.revision,p.maxCheckpointBytes]);
+        if(!local)return rejected('STORE_CORRUPT');
+        const checkpoint=decodeRootCheckpointProjection(bound,runId,current.input_digest,local.continuation,local.checkpoint,p,current.revision);
+        if(checkpoint.kind!=='accepted')return checkpoint;
+        const native=prepareNativeRoot(bound,p);
+        if(native.kind!=='accepted')return native;
+        const closure=validateCheckpointProjection(tx,runId,bound.key,current.input_digest,bound.definition.manifest,checkpoint.value.occurrenceRevision,checkpoint.value.children,p,bound.definition.limits.maxDepth);
+        if(closure.kind!=='accepted')return closure;
+        const ledger=readRootAdmissionLedger(tx,current,native.value,p,bound.definition.manifest,closure.value,meta.policy_revision);
+        if(ledger.kind!=='accepted')return ledger;
+        if(!matchesSafeCheckpoint(ledger.value,current.epoch,current.revision,checkpoint.value.occurrenceRevision,local.checkpoint))return rejected('CONTROL_STOPPED');
         const time=currentTrustedTime(this.#options.policy,p.maxKeyBytes);
         if(time.kind!=='accepted') return time;
-        const fields=[scope,event.sourceId,event.eventId,wait.wait_id,runId,digest,payload.value,verified.value.sourceRevision,verified.value.evidenceRef,event.expectedRevision] as const;
-        const bytes=meta.logical_payload_bytes+logicalBytes([...fields,'pending'])+Buffer.byteLength('consumed')-Buffer.byteLength('pending');
+        const clock=validateRunClock(current,time.value,p);
+        if(clock.kind!=='accepted')return clock;
+        if(wait.expires_at!==null&&time.value.wallMs>=wait.expires_at)return rejected('WAIT_EXPIRED');
+        const fields=[scope,event.sourceId,event.eventId,wait.wait_id,runId,digest,payload.value,verified.value.sourceRevision,verified.value.evidenceRef,revision] as const;
+        const bytes=meta.logical_payload_bytes+logicalBytes([...fields,'pending'])+Buffer.byteLength('consumed')-Buffer.byteLength('pending')+2*(Buffer.byteLength(String(revision))-Buffer.byteLength(String(current.revision)));
         if(!natural(bytes)||bytes>p.maxPayloadBytes||meta.subject_count>=p.maxStageSubjects) return rejected('BOUND_EXCEEDED');
         requireDurableCapacity(this.#db,this.#identity.path,p,Math.max(0,bytes-meta.logical_payload_bytes));
+        if(!bound.current()||!allowed(this.#options,'read',runId)||!allowed(this.#options,'advance',runId))return rejected('SCOPE_DENIED');
         if(tx.run("UPDATE dh_wait SET state='consumed' WHERE wait_id=? AND run_id=? AND scope_id=? AND state='pending' AND expected_revision=? AND expected_control_revision=?",[wait.wait_id,runId,scope,event.expectedRevision,event.expectedControlRevision]).changes!==1||
           tx.run("INSERT INTO dh_events(scope_id,source_id,event_id,wait_id,run_id,payload_digest,accepted_payload,source_revision,source_evidence_ref,input_revision,handler_state) VALUES(?,?,?,?,?,?,?,?,?,?,'pending')",[...fields]).changes!==1||
+          tx.run("UPDATE dh_runs SET revision=? WHERE run_id=? AND scope_id=? AND def_key=? AND phase='WAITING' AND stop_intent='none' AND revision=? AND control_revision=?",[revision,runId,scope,bound.key,current.revision,current.control_revision]).changes!==1||
+          tx.run('UPDATE '+table+' SET revision=? WHERE run_id=? AND scope_id=? AND def_key=? AND revision=?',[revision,runId,scope,bound.key,current.revision]).changes!==1||
           tx.run('UPDATE dh_meta SET logical_payload_bytes=?,subject_count=subject_count+1 WHERE singleton=1 AND policy_revision=? AND policy_digest=? AND logical_payload_bytes=? AND subject_count=?',[bytes,meta.policy_revision,meta.policy_digest,meta.logical_payload_bytes,meta.subject_count]).changes!==1) throw Error('DH_WAIT_CONSUME');
         requireDurableCapacity(this.#db,this.#identity.path,p,0);
         timeGate(started,p.localOperationMs);
-        return runView(current,bound.pin);
+        return runView({...current,revision},bound.pin);
       });
     }catch(error){return failure(error);}
     finally{this.#creating=false;}
@@ -3127,16 +3160,17 @@ export class DurableClientStore {
   listDueBound(limit:number,cursor?:string):DurableReply<DueWaitPage> {
     if(this.#closed||this.#creating) return rejected('STORE_UNADMITTED');
     const p=this.#effective.limits,scope=this.#options.namespace;
-    if(!natural(limit)||limit<1||limit>p.maxReturnItems||cursor!==undefined&&(!identifier(cursor,p.maxKeyBytes)||!/^[0-9]+:[0-9a-f]{64}$/.test(cursor))) return rejected('INVALID_DEFINITION');
+    if(!natural(limit)||limit<1||limit>p.maxReturnItems)return rejected('INVALID_DEFINITION');
+    const prior=this.#dueCursor,policy=this.#effective;
+    if(cursor!==undefined&&(!prior||prior.token!==cursor||prior.policy!==policy))return rejected('SCOPE_DENIED');
     const started=performance.now();
     this.#creating=true;
     try{
-      return this.#timedTx(started,p.pageOperationMs,tx=>{
+      const result=this.#timedTx<DurableReply<{page:DueWaitPage;next?:Readonly<{token:string;due:number;id:string;policy:EffectiveStorePolicy}>}>>(started,p.pageOperationMs,tx=>{
         if(!this.#current(metadata(tx))) return rejected('REVISION_CONFLICT');
         const time=currentTrustedTime(this.#options.policy,p.maxKeyBytes);
         if(time.kind!=='accepted') return time;
-        const split=cursor===undefined?-1:cursor.indexOf(':');
-        let afterDue=split<0?-1:Number(cursor!.slice(0,split)),afterId=split<0?'':cursor!.slice(split+1);
+        let afterDue=cursor===undefined?-1:prior!.due,afterId=cursor===undefined?'':prior!.id;
         const records:DueWaitView[]=[];
         let complete=false,hasMore=false,last:{due:number;id:string}|undefined;
         for(let examined=0;examined<p.maxExaminedItems;examined++){
@@ -3150,9 +3184,12 @@ export class DurableClientStore {
           last={due:row.due_at,id:row.wait_id};
         }
         if(!complete&&!hasMore)return rejected('BOUND_EXCEEDED');
-        const nextCursor=complete||!last?undefined:last.due+':'+last.id;
-        return accepted(Object.freeze({records:Object.freeze(records),complete,...(nextCursor?{nextCursor}:{})}));
+        const next=complete||!last?undefined:Object.freeze({token:randomUUID(),...last,policy});
+        return accepted({page:Object.freeze({records:Object.freeze(records),complete,...(next?{nextCursor:next.token}:{})}),...(next?{next}:{})});
       });
+      if(result.kind!=='accepted')return result;
+      this.#dueCursor=result.value.next;
+      return accepted(result.value.page);
     }catch(error){return failure(error);}
     finally{this.#creating=false;}
   }
@@ -4013,7 +4050,7 @@ export class DurableClientStore {
     if(this.#activeControl.size)return rejected('OWNER_BUSY');
     if (this.#creating) return rejected('STORE_UNADMITTED');
     if (this.#closed) return accepted(undefined);
-    try {this.#db.close();this.#closed=true;this.#pageCursor=undefined;this.#memoryCursor=undefined;this.#sharedCursor=undefined;return accepted(undefined);}
+    try {this.#db.close();this.#closed=true;this.#pageCursor=undefined;this.#dueCursor=undefined;this.#memoryCursor=undefined;this.#sharedCursor=undefined;return accepted(undefined);}
     catch (error) {return failure(error);}
   }
 }

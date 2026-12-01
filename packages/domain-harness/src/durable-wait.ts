@@ -113,8 +113,13 @@ export function waitClosure(tx:SQLiteTransaction,runId:string,scope:string,limit
     if(!row||!key(row.wait_id,limits.maxKeyBytes)||!key(row.event_id,limits.maxKeyBytes)||!key(row.source_id,limits.maxKeyBytes)||!key(row.source_revision,limits.maxKeyBytes)||
       !key(row.source_evidence_ref,limits.maxKeyBytes)||!/^[0-9a-f]{64}$/.test(row.payload_digest)||!nat(row.input_revision)||
       !['pending','incorporated'].includes(row.handler_state)||!(row.accepted_payload instanceof Uint8Array)) return rejected('STORE_CORRUPT');
+    const wait=tx.get<WaitRow>(waitSelect+' WHERE wait_id=? AND run_id=? AND scope_id=? AND source_id=?',[row.wait_id,runId,scope,row.source_id]);
+    if(!wait||wait.state!=='consumed'||wait.expected_revision!==wait.publication_revision||row.input_revision!==wait.expected_revision+1)return rejected('STORE_CORRUPT');
+    const identity=waitIdentity(runId,wait.correlation,wait.expected_revision,limits);
+    if(identity.kind!=='accepted'||identity.value!==wait.wait_id)return rejected('STORE_CORRUPT');
     cursor=row.wait_id;events.push(row);
   }
+  if(events.filter(e=>e.handler_state==='pending').length>1)return rejected('STORE_CORRUPT');
   return accepted(Object.freeze({events:Object.freeze(events),count}));
 }
 
@@ -130,4 +135,9 @@ export function acceptedWaitPayload<P>(codec:{encode(value:P):unknown;decode(enc
     if(again.kind!=='accepted'||again.value!==canonical.value) return rejected('CODEC_INVALID');
     return accepted(Buffer.from(canonical.value));
   }catch{return rejected('CODEC_INVALID');}
+}
+
+// 仅已验证的单一待并入输入可以把当前消费修订关联回不可变的原等待封印。
+export function waitCheckpointRevision(events:readonly WaitEventRow[],revision:number):number {
+  return events.some(e=>e.handler_state==='pending'&&e.input_revision===revision)?revision-1:revision;
 }

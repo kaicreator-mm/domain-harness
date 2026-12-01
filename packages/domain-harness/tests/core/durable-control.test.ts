@@ -54,16 +54,17 @@ test('T04b: quiescent approval pause and resume preserve the seal and reject sta
       const old:WaitEvent={waitId:before.waitId,eventId:'approve-1',sourceId:'approval',correlation:'approval',decisionKey:'approve',expectedRevision:before.expectedRevision,expectedControlRevision:before.expectedControlRevision,payload:'3'};
       authorized=false;assert.deepEqual(store.control(created.id,0,'pause'),{kind:'rejected',code:'SCOPE_DENIED'});authorized=true;
       const paused=take(store.control(created.id,0,'pause'));assert.equal(paused.phase,'PAUSED');assert.equal(paused.controlRevision,1);assert.equal(paused.revision,waiting.revision);
-      assert.equal((await flow.resolveWait(created.id,old)).kind,'rejected');assert.equal((await flow.resume(created.id,paused.revision)).kind,'rejected');assert.equal(verifications,0);
+      assert.equal((await flow.resolveWait(created.id,old)).kind,'rejected');assert.equal((await flow.resolveWait(created.id,{...old,expectedControlRevision:paused.controlRevision})).kind,'rejected');assert.equal((await flow.resume(created.id,paused.revision)).kind,'rejected');assert.equal(verifications,0);
       assert.deepEqual(store.control(created.id,0,'resume'),{kind:'rejected',code:'REVISION_CONFLICT'});
       take(store.close());store=take(ClientWorkflowStoreElement.open(options,'open-known'));flow=take(store.bind(root));
       const resumed=take(store.control(created.id,1,'resume'));assert.equal(resumed.phase,'WAITING');assert.equal(resumed.controlRevision,2);
-      const current=take(flow.pendingWait(created.id,before.waitId));assert.equal(current.expectedControlRevision,2);assert.equal(current.publicationRevision,before.publicationRevision+1);assert.equal(current.publication,'pending');
-      assert.equal(flow.acknowledgeWaitPublication(created.id,before.waitId,before.publicationRevision).kind,'rejected');
+      const current=take(flow.pendingWait(created.id,before.waitId));assert.equal(current.expectedControlRevision,2);assert.equal(current.publicationRevision,before.publicationRevision);assert.equal(current.publication,'acknowledged');
+      assert.equal(flow.acknowledgeWaitPublication(created.id,before.waitId,before.publicationRevision).kind,'accepted');
       assert.deepEqual(await flow.resolveWait(created.id,old),{kind:'rejected',code:'REVISION_CONFLICT'});assert.equal(verifications,0);
       assert.deepEqual(reservations(),history);assert.equal(steps,1);
-      take(await flow.resolveWait(created.id,{...old,expectedControlRevision:2}));
-      const done=take(await flow.resume(created.id,resumed.revision));assert.equal(done.phase,'SUCCEEDED');
+      const consumed=take(await flow.resolveWait(created.id,{...old,expectedControlRevision:2}));
+      assert.equal(consumed.revision,resumed.revision+1);
+      const done=take(await flow.resume(created.id,consumed.revision));assert.equal(done.phase,'SUCCEEDED');
       assert.deepEqual(take(flow.readResult(created.id)).outcome,{status:'COMPLETE',value:15n});assert.equal(steps,2);assert.equal(verifications,1);
       assert.equal(store.control(created.id,2,'cancel').kind,'rejected');
       // 同一已登记业务的另外两个实际 Run 验证取消及绝对期限。
@@ -71,7 +72,7 @@ test('T04b: quiescent approval pause and resume preserve the seal and reject sta
       const pending=take(flow.listPendingWaits(c.id,1)).records[0]!;
       assert.equal(take(store.control(c.id,cw.controlRevision,'cancel')).phase,'CANCELLED');
       assert.deepEqual(take(flow.listPendingWaits(c.id,1)).records,[]);
-      assert.equal((await flow.resolveWait(c.id,{...old,waitId:pending.waitId,expectedRevision:cw.revision,eventId:'cancelled'})).kind,'rejected');
+      assert.equal((await flow.resolveWait(c.id,{...old,waitId:pending.waitId,expectedRevision:cw.revision,expectedControlRevision:cw.controlRevision+1,eventId:'cancelled'})).kind,'rejected');
       const t=take(await flow.start('timeout',9n)),tw=take(await flow.resume(t.id,t.revision));
       now+=6000;
       assert.equal(take(store.control(t.id,tw.controlRevision,'pause')).phase,'TIMED_OUT');
