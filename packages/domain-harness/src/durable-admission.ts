@@ -197,7 +197,7 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
     const initial=decodePolicy(row.initial_policy_json,row.initial_policy_digest,'run');
     if(initial.kind!=='accepted') return initial;
     // 历史预约可能在更严格的有效策略下签发；不能按新策略重新解释其已扣账时间。
-    const historicalSlice=Math.min(initial.value.activeSliceMs,1000);
+    const historicalSlice=initial.value.activeSliceMs;
     if(row.initial_policy_revision>policyRevision) return rejected('REVISION_CONFLICT');
     const persisted=JSON.parse(row.budget_json) as {clockSource?:unknown};
     if(!isKey(persisted.clockSource,p.maxKeyBytes)) return rejected('STORE_CORRUPT');
@@ -506,7 +506,7 @@ export function prepareRootAdmission(row:RunRow,native:Readonly<Record<string,un
   const prior=region?ledger.locals.get(region.id):undefined,localBefore=region?(prior??region.maxWork):undefined;
   const quota=localBefore===undefined?undefined:next.local(localBefore);
   if(!next.reserve({},actualCharge,quota).ok) return rejected('BUDGET_EXHAUSTED');
-  const slice=Math.min(r.activeMs,p.activeSliceMs,1000);
+  const slice=Math.min(r.activeMs,p.activeSliceMs);
   const budget=budgetJson(row,native,ledger.clockSource,{...next.remaining(),activeMs:r.activeMs-slice},p);
   if(budget.kind!=='accepted') return budget;
   const id=region?'region:'+row.epoch+':'+(row.revision+1):'root:'+row.epoch;

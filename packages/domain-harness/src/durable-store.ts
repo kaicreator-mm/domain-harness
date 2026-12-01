@@ -2744,7 +2744,7 @@ export class DurableClientStore {
         const finalClock=validateRunClock(row,final.value,limits);
         if(finalClock.kind!=='accepted') return finalClock;
         timeGate(started,limits.localOperationMs);
-        return accepted({checkpoint:checkpoint.value,pending:pending.value.filter((n):n is PendingOccurrence=>n.status==='pending'),resumable:interrupted??Object.freeze([]),accepted:waits.value.events.filter(e=>e.handler_state==='pending'),waitCount:waits.value.count,remaining:ledger.value.remaining,wallMs:row.deadline_ms===null?undefined:row.deadline_ms-final.value.wallMs,activeSliceMs:Math.min(limits.activeSliceMs,1000),...(recovery?{recovery}:{})});
+        return accepted({checkpoint:checkpoint.value,pending:pending.value.filter((n):n is PendingOccurrence=>n.status==='pending'),resumable:interrupted??Object.freeze([]),accepted:waits.value.events.filter(e=>e.handler_state==='pending'),waitCount:waits.value.count,remaining:ledger.value.remaining,wallMs:row.deadline_ms===null?undefined:row.deadline_ms-final.value.wallMs,activeSliceMs:limits.activeSliceMs,...(recovery?{recovery}:{})});
       });
     }catch(error){return failure(error);}
     finally{this.#creating=false;}

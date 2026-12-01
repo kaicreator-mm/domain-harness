@@ -17,6 +17,8 @@ const values = [
   'ClientWorkflowStoreElement', 'DurableWorkflowElement', 'WorkflowMemoryElement', 'DurableRebindManifest', 'defaultDurableStoreLimits',
   // T03 冻结合同的公开外部操作及引用核验入口。
   'executeDurableOperation', 'validateArtifactReference',
+  // R176 T05 公开增量候选，待累计独立再资格。
+  'selectMemoryContext', 'compactMemoryContext', 'validateMemoryArtifact', 'assembleMemoryModelRequest', 'generateMemoryModel',
 ].sort();
 const types = [
   'CorePackageMetadata', 'DomainAppContext', 'LifecycleInitContext', 'PackageInitElement',
@@ -43,12 +45,13 @@ const types = [
   'MemoryRef', 'SourceReference', 'ConfirmationView', 'MemoryMetadata', 'MemoryRecord', 'MemoryCandidate', 'MemoryField', 'MemoryFields', 'MemoryQuery', 'MemoryPage', 'MemoryDomain',
   'DurableResultView', 'OperationRef', 'OperationObservation', 'OperationReadback', 'OperationAdapter', 'ArtifactReference',
   'ControlAction', 'WaitKind', 'WaitVerification', 'WaitSource', 'WaitSpec', 'WaitEvent', 'PendingWaitView', 'AcceptedWaitInput', 'DueWaitView', 'DueWaitPage',
+  'MemorySelection', 'ContextProjection', 'PreparedMemoryModelRequest',
 ];
 
 /** 安装后检查实际字节、公开根运行行为并准备类型探针；调用者仍须完成原有 TYPECHECK。 */
 export function verifyS05InstalledStandard({ packageDir, installed, consumer, actorConsumer, consumerNode, packedPaths, run }) {
-  assert.equal(values.length,39); assert.equal(types.length,139);
-  assert.equal(new Set(values).size,39); assert.equal(new Set(types).size,139);
+  assert.equal(values.length,44); assert.equal(types.length,142);
+  assert.equal(new Set(values).size,44); assert.equal(new Set(types).size,142);
   assert.ok(packedPaths.includes('README.md'));
   assert.ok(packedPaths.includes('dist/standard-cli.js'));
   assert.ok(packedPaths.includes('dist/standard-cli.d.ts'));
@@ -77,6 +80,9 @@ export function verifyS05InstalledStandard({ packageDir, installed, consumer, ac
   for(const name of examples)run('SKILL_EXAMPLE_'+name.replace(/[^a-zA-Z0-9]/gu,'_'),consumerNode,['--unhandled-rejections=strict',join(exampleDir,'out',name.replace(/\.mts$/u,'.mjs'))],consumer);
   writeFileSync(join(consumer, 's05-types.mts'), [
     `import type { ${types.join(', ')} } from '@kaicreator/domain-harness';`,
+    "// @ts-expect-error opaque prepared requests cannot be constructed by a consumer",
+    "const forgedMemoryRequest: PreparedMemoryModelRequest = {}; void forgedMemoryRequest;",
+
     "import { CliElement, runRecognitionHandling, InteractionElement, resolveEvidence, invalidateEvidence, selectNextDecision, prepareCandidates, ClarificationElement, runInteractiveRecognitionHandling } from '@kaicreator/domain-harness';",
     "const result: Promise<StandardWorkflowOutcome<string>> = runRecognitionHandling({maxCalls:2,maxSteps:5,maxDepth:1}, () => ({status:'COMPLETE',value:{n:2}}), intent => ({status:'COMPLETE',value:String(intent.n)}));",
     "const stdout: Promise<string> = new CliElement().run('trusted-tool', ['--version']);",

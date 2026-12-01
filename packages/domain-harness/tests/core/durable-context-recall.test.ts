@@ -3,17 +3,19 @@ import test from 'node:test';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ClientWorkflowStoreElement } from '../../src/durable-workflow.js';
-import { DurableRebindManifest, definitionManifestDigest } from '../../src/durable-codec.js';
-import { defaultDurableStoreLimits } from '../../src/durable-contract.js';
-import type { DurableReply, DurableValueCodec, DurableWorkflowDefinition, MemoryDomain, MemoryField, MemoryRef, MemoryScope, TrustedHostPolicy } from '../../src/durable-contract.js';
-import { projectMemoryFacts, selectMemoryContext, compactMemoryContext, currentMemoryContext, validateMemoryArtifact, assembleMemoryModelRequest, readPreparedMemoryRequest } from '../../src/workflow-memory-context.js';
-import type { ModelRequest, ModelTurn } from '../../src/model-contract.js';
-import { ModelElement, generateMemoryModel } from '../../src/model.js';
+import { ClientWorkflowStoreElement, DurableRebindManifest, defaultDurableStoreLimits, selectMemoryContext, compactMemoryContext, validateMemoryArtifact, assembleMemoryModelRequest, ModelElement, generateMemoryModel } from '../../src/index.js';
+import type { ContextProjection, PreparedMemoryModelRequest, MemorySelection, ModelRequest, ModelTurn } from '../../src/index.js';
+import { definitionManifestDigest } from '../../src/durable-codec.js';
+import type { DurableReply, DurableValueCodec, DurableWorkflowDefinition, MemoryDomain, MemoryField, MemoryRef, MemoryScope, TrustedHostPolicy, StoreOptions } from '../../src/durable-contract.js';
+import { projectMemoryFacts, currentMemoryContext, readPreparedMemoryRequest } from '../../src/workflow-memory-context.js';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { DatabaseSync } from '@photostructure/sqlite';
 import { SQLiteDatabaseElement } from '@kaicreator/domain-harness';
+import { fileURLToPath } from 'node:url';
+import { CliElement } from '@kaicreator/domain-harness';
+import { baseline, downtime, SolverElement, validateTasks, validateSchedule } from '../../../../examples/qualification/workshop/plan.js';
+import type { Task } from '../../../../examples/qualification/workshop/plan.js';
 import { BookCatalogElement } from '../../../../examples/native-domain-app/combined/book-catalog.js';
 import { assessOffers } from '../../../../examples/qualification/procurement-witness/procurement.js';
 import { offers } from '../../../../examples/qualification/procurement-witness/offers.js';
@@ -31,7 +33,7 @@ function field<T>(codec:DurableValueCodec<T>,sourceId:string):MemoryField<T> {
   return {codec,scopes:['user'],maxEntries:4,retentionMs:10000,confirm:c=>c.origin==='user'&&c.provenance[0]?.sourceId===sourceId
     ?accepted({value:c.value,confirmation:{status:'confirmed',source:c.provenance[0]}}):denied()};
 }
-function harness(declarations:DurableRebindManifest) {
+function harness(declarations:DurableRebindManifest,limits?:StoreOptions['limits']) {
   const dir=mkdtempSync(join(tmpdir(),'dh-context-recall-'));
   let allow=true,allowShared=true;
   const policy:TrustedHostPolicy={
@@ -40,7 +42,7 @@ function harness(declarations:DurableRebindManifest) {
     confirmContinuity:()=>denied(),trustedNow:()=>accepted({wallMs:1000,sourceId:'clock'}),
     verifyCurrentness:async()=>denied(),confirmExclusiveMaintenance:()=>accepted(undefined),confirmFormerStopped:()=>denied(),
   };
-  const store=take(ClientWorkflowStoreElement.open({path:join(dir,'client.sqlite'),namespace:'context',storeId:'client',declarations,policy},'create-new'));
+  const store=take(ClientWorkflowStoreElement.open({path:join(dir,'client.sqlite'),namespace:'context',storeId:'client',declarations,policy,...(limits===undefined?{}:{limits})},'create-new'));
   return {dir,store,allowRead:(v:boolean)=>{allow=v;},allowShared:(v:boolean)=>{allowShared=v;},close:()=>{store.close();rmSync(dir,{recursive:true,force:true});}};
 }
 function values(text:string): Map<string, unknown> {
@@ -147,13 +149,13 @@ test('T05a native: actual continuation binds multi-field local projection, rejec
         const demand=take(ctx.memory.capture('demand',localScope,localCandidate(v,'demand-source')));
         const service=take(ctx.memory.capture('service',localScope,localCandidate('urgent','service-source')));
         const note=take(ctx.memory.capture('note',localScope,localCandidate('设备检修备注','note-source')));
-        const selection={required:[demand,service],optional:[note,sharedNote]};
+        const selection:MemorySelection={required:[demand,service],optional:[note,sharedNote]};
         assert.equal(selectMemoryContext(ctx.root,management,2,8192,selection).kind,'rejected');
         if(prior)assert.equal(selectMemoryContext(ctx.root,ctx.memory,2,8192,{required:[prior,service],optional:[]}).kind,'rejected');
         h.allowRead(false);
         assert.equal(selectMemoryContext(ctx.root,ctx.memory,2,8192,selection).kind,'rejected');
         h.allowRead(true);
-        const projection=take(selectMemoryContext(ctx.root,ctx.memory,4,8192,selection));
+        const projection:ContextProjection=take(selectMemoryContext(ctx.root,ctx.memory,4,8192,selection));
         assert.equal(projection.current.runId,ctx.root.runId);
         assert.equal(projection.current.scopeId,ctx.root.scopeId);
         assert.equal(projection.current.stage,'finish');
@@ -201,7 +203,7 @@ test('T05a/b native: shared-only catalog recall and correction rebuild in the ac
   const catalogDomain:MemoryDomain<{budget:bigint}>={id:'shared-catalog',pin:'v1',fields:{budget:field(quantity,'buyer-budget')}};
   const otherDomain:MemoryDomain<{budget:string}>={id:'shared-other',pin:'v1',fields:{budget:field(text,'other-budget')}};
   const manifest=DurableRebindManifest.declare(r=>{r.memory(catalogDomain);r.memory(otherDomain);});
-  const h=harness(manifest),db=new SQLiteDatabaseElement(join(h.dir,'catalog.sqlite'));
+  const h=harness(manifest,{activeSliceMs:5000,localOperationMs:6000}),db=new SQLiteDatabaseElement(join(h.dir,'catalog.sqlite'));
   try{
     const memory=take(h.store.memory(catalogDomain)),other=take(h.store.memory(otherDomain));
     const original=take(memory.capture('budget',scope,candidate(2400n,'buyer-budget')));
@@ -242,7 +244,7 @@ test('T05a/b native: shared-only catalog recall and correction rebuild in the ac
         assert.equal(currentMemoryContext(ctx.root,before),true);
         const request:ModelRequest={system:'Quote only current budget',input:[{role:'user',text:'Quote two books'}],tools:[],
           output:{kind:'text'},maxOutputTokens:32,requestKey:'quote',action:'initial',reason:'quote'};
-        const prepared=take(assembleMemoryModelRequest(ctx.root,ctx.memory,request,before));
+        const prepared:PreparedMemoryModelRequest=take(assembleMemoryModelRequest(ctx.root,ctx.memory,request,before));
         assert.deepEqual(Object.keys(prepared),[]);
         assert.equal(readPreparedMemoryRequest(ctx.root,{...prepared} as typeof prepared),undefined);
         const captured=readPreparedMemoryRequest(ctx.root,prepared);
@@ -378,4 +380,80 @@ test('T05c: prepared root model uses ordinary workflow limits and existing two p
       assert.equal(credentials,2);
     }
   }finally{server.close();await once(server,'close');h.close();}
+});
+
+test('T05d: current workshop downtime memory changes the actual SciPy schedule in the durable root',
+  {skip:process.env.DH_PYTHON===undefined?'DH_PYTHON not configured':false},async()=>{
+  const domain:MemoryDomain<{availability:string}>={id:'workshop-availability',pin:'v1',
+    fields:{availability:field(text,'workshop-machine')}};
+  const manifest=DurableRebindManifest.declare(r=>r.memory(domain));
+  const h=harness(manifest,{activeSliceMs:15000,localOperationMs:16000});
+  try{
+    const tasks:readonly Task[]=[
+      {id:'a-inspect',order:'a',stage:'inspection',machine:'inspection',duration:2,after:[]},
+      {id:'a-repair',order:'a',stage:'repair',machine:'repair',duration:3,after:['a-inspect']},
+      {id:'a-qc',order:'a',stage:'qc',machine:'qc',duration:1,after:['a-repair']},
+      {id:'b-inspect',order:'b',stage:'inspection',machine:'inspection',duration:1,after:[]},
+      {id:'b-repair',order:'b',stage:'repair',machine:'repair',duration:2,after:['b-inspect']},
+      {id:'b-qc',order:'b',stage:'qc',machine:'qc',duration:2,after:['b-repair']},
+    ];
+    const script=fileURLToPath(new URL('../../../../examples/qualification/workshop/solver.py',import.meta.url));
+    const solver=new SolverElement(new CliElement(12000),process.env.DH_PYTHON!,[script]);
+    const memory=take(h.store.memory(domain));
+    const original=take(memory.capture('availability',scope,candidate('normal','workshop-machine')));
+    let selected=original;
+    const d:DurableWorkflowDefinition<bigint,Record<never,never>,bigint,bigint,'finish'>={
+      pin:{definitionId:'workshop-memory-schedule',version:'1',packageId:'context-fixtures',packageDigest:'a'.repeat(64),
+        schemaVersion:1,codecId:quantity.id,codecVersion:1,codecManifestDigest:'0'.repeat(64)},
+      input:quantity,state:quantity,output:quantity,manifest,memory:{},
+      limits:{maxCalls:12,maxSteps:18,maxDepth:3},
+      control:()=>({limits:{maxWork:2000000,maxActiveMs:15000,maxWallMs:18000,maxSettlementMs:100,maxNoProgress:5,maxEvents:100,maxActiveScopes:4},
+        knowledge:{maxItems:10,equal:Object.is,current:()=>({epoch:1,context:{scope:'workshop',revisions:new Map()}})},current:()=>true}),
+      completion:{goal:'verified workshop schedule',requiredKnowledge:[],terminalReads:0,validate:()=>({status:'COMPLETE',value:undefined})},
+      initialize:v=>({next:'finish',state:v}),
+      continuations:{finish:async(ctx,state)=>{
+        const projection=selectMemoryContext(ctx.root,ctx.memory,1,8192,{required:[selected],optional:[]});
+        if(projection.kind!=='accepted')return {kind:'complete',outcome:{status:'REJECT',reason:{code:'AVAILABILITY_UNAVAILABLE',message:'Current machine availability required'}}};
+        const availability=values(projection.value.text).get('availability');
+        if(availability!=='normal'&&availability!=='downtime')throw Error('UNEXPECTED_AVAILABILITY');
+        const p=availability==='normal'?baseline:downtime;
+        const result=await ctx.root.invokeOutcome(async()=>{
+          const facts=validateTasks(tasks,p);
+          if(facts.status!=='COMPLETE')return facts;
+          const solved=await solver.solve(facts.value,p);
+          if(solved.status!=='COMPLETE')return solved;
+          if(!validateSchedule(tasks,p,solved.value.starts,solved.value.makespan))
+            return {status:'UNKNOWN',reason:{code:'STALE_OR_INVALID_SCHEDULE',message:'Schedule unavailable'}} as const;
+          assert.equal(solved.value.solver,'1.17.0');
+          return {status:'COMPLETE',value:BigInt(solved.value.makespan)} as const;
+        });
+        if(result.status==='COMPLETE'&&!currentMemoryContext(ctx.root,projection.value))return {kind:'complete',outcome:{status:'REJECT',reason:{code:'STALE_SCHEDULE',message:'Availability changed'}}};
+        if(result.status==='COMPLETE')return {kind:'complete',outcome:result};
+        if(result.status==='REJECT'||result.status==='FAILED')return {kind:'complete',outcome:{status:result.status,reason:result.reason}};
+        return {kind:'unknown',next:'finish',state,reason:result.reason.code};
+      }},
+    };
+    const definition={...d,pin:{...d.pin,codecManifestDigest:take(definitionManifestDigest(d,defaultDurableStoreLimits()))}};
+    const workflow=take(h.store.bind(definition));
+    const execute=async(key:string)=>{
+      const start=take(await workflow.start(key,1n));
+      const end=take(await workflow.resume(start.id,start.revision));
+      return {end,outcome:take(workflow.readResult(start.id)).outcome};
+    };
+    // Baseline lower bound: two repairs total five units, earliest start >=1,
+    // and final QC >=1; schedule B repair 1..3, A repair 3..6, A QC 6..7 achieves 7.
+    const first=await execute('workshop-normal');
+    assert.equal(first.end.phase,'SUCCEEDED');
+    assert.deepEqual(first.outcome,{status:'COMPLETE',value:7n});
+    selected=take(memory.correct('availability',original,candidate('downtime','workshop-machine','2')));
+    // Three-unit A repair cannot fit before closure [3,6), so earliest finish 9 plus QC 1.
+    const second=await execute('workshop-downtime');
+    assert.equal(second.end.phase,'SUCCEEDED');
+    assert.deepEqual(second.outcome,{status:'COMPLETE',value:10n});
+    assert.equal(solver.calls,2);
+    take(memory.revoke(selected));
+    const third=await execute('workshop-revoked');
+    assert.equal(third.end.phase,'REJECTED');
+    assert.equal(solver.calls,2);
+  }finally{h.close();}
 });

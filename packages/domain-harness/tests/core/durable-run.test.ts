@@ -1723,24 +1723,24 @@ test('T03c: configured active slice bounds actual native epochs without resettin
         const balance=()=> (JSON.parse(String(sql.prepare('SELECT budget_json FROM dh_runs WHERE run_id=?').get(created.id)?.budget_json)) as {remaining:{activeMs:number}}).remaining.activeMs;
         const first=take(await store.resumeBound(b,created.id,created.revision));
         assert.equal(first.phase,'RUNNING');assert.equal(entered,1);
-        const prior=rows()[0]!;assert.equal(prior.active_reserved_ms,Math.min(slice,1000));assert.equal(prior.state,'settled');
+        const prior=rows()[0]!;assert.equal(prior.active_reserved_ms,slice);assert.equal(prior.state,'settled');
         const left=balance();assert.ok(left>0&&left<3000);
         take(store.close());store=take(DurableClientStore.open(options,'open-known'));b=take(store.bind(d));
         const finished=take(await store.resumeBound(b,created.id,first.revision));
         assert.equal(finished.phase,'SUCCEEDED');assert.equal(entered,2);
         const all=rows();assert.equal(all.length,2);assert.deepEqual(all[0],prior);
-        assert.equal(all[1]?.active_reserved_ms,Math.min(slice,1000,left));assert.equal(all[1]?.state,'settled');
+        assert.equal(all[1]?.active_reserved_ms,Math.min(slice,left));assert.equal(all[1]?.state,'settled');
         assert.ok(balance()<left);assert.deepEqual(take(store.readInitialResult(b,created.id)).outcome,{status:'COMPLETE',value:next});
-        sql.prepare("UPDATE dh_reservation SET active_reserved_ms=? WHERE root_id=? AND admission_id='root:1'").run(Math.min(slice,1000)+1,created.id);
+        sql.prepare("UPDATE dh_reservation SET active_reserved_ms=? WHERE root_id=? AND admission_id='root:1'").run(slice+1,created.id);
         assert.equal(store.readInitialResult(b,created.id).kind,'rejected');
-        sql.prepare("UPDATE dh_reservation SET active_reserved_ms=? WHERE root_id=? AND admission_id='root:1'").run(Math.min(slice,1000)-1,created.id);
+        sql.prepare("UPDATE dh_reservation SET active_reserved_ms=? WHERE root_id=? AND admission_id='root:1'").run(slice-1,created.id);
         assert.equal(store.readInitialResult(b,created.id).kind,'rejected');
       }finally{sql.close();}
     }finally{store?.close();}
   }
   try{
     await exercise('catalog-slice',quantity,12n,84n,500);
-    await exercise('maintenance-slice',deadline,new Date('2027-01-01T00:00:00Z'),new Date('2027-01-08T00:00:00Z'),1000);
+    await exercise('maintenance-slice',deadline,new Date('2027-01-01T00:00:00Z'),new Date('2027-01-08T00:00:00Z'),1600);
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
 

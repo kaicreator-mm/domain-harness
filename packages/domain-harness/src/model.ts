@@ -90,7 +90,10 @@ export class ModelElement {
   }
 }
 
-/** 受控记忆模型调用复用现有单轮传输；未封印的结果不会被自动重放。当前内部实现。 */
+/** 受控记忆模型调用复用现有单轮传输；未封印的结果不会被自动重放。
+ * @dhKind function
+ * @dhCapability workflow
+ */
 export function generateMemoryModel(root:NativeWorkflowContext,model:ModelElement,prepared:PreparedMemoryModelRequest):Promise<Outcome<ModelTurn>> {
   return generatePrepared(model,root,prepared);
 }

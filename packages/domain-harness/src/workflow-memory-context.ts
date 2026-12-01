@@ -9,7 +9,10 @@ import type { WorkflowMemoryElement } from './durable-workflow.js';
 import type { WorkflowContextView } from './workflow-managed-contract.js';
 import type { ArtifactReference, DurableReply, DurableStoreLimits, MemoryFields, MemoryRecord, MemoryRef, WorkflowMemoryAccess } from './durable-contract.js';
 
-/** 内部确定性投影核心：领域声明必需引用和有序候选；本函数不签发执行或模型权限。 */
+/** 领域声明必需引用和有序可选候选。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface MemorySelection {
   readonly required: readonly MemoryRef[];
   readonly optional: readonly MemoryRef[];
@@ -107,7 +110,10 @@ export function projectMemoryRecords(
   }
 }
 
-/** 当前原生作用域的观察快照；不作为执行权限或模型证明。 */
+/** 当前原生作用域的观察快照；不作为执行权限或模型证明。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface ContextProjection extends MemoryFacts {
   readonly current: WorkflowContextView;
   readonly projectionRevision: number;
@@ -127,7 +133,10 @@ export function attachMemoryContext<M extends object>(root: NativeWorkflowContex
   return () => { contextReaders.delete(root); };
 }
 
-/** 显式必需引用及候选顺序来自可信域代码，不自动推断义务。当前内部候选接口，尚未从 SDK 根发布。 */
+/** 显式必需引用及候选顺序来自可信域代码，不自动推断义务。
+ * @dhKind function
+ * @dhCapability workflow
+ */
 export function selectMemoryContext<M extends object>(root: NativeWorkflowContext, memory: WorkflowMemoryElement<M>,
   maxItems: number, maxBytes: number, selection: MemorySelection): DurableReply<ContextProjection> {
   const binding = contextReaders.get(root);
@@ -137,7 +146,10 @@ export function selectMemoryContext<M extends object>(root: NativeWorkflowContex
   return result;
 }
 
-/** 压缩只从同一实际作用域签发的引用重新读取；不会把调用者提供的旧文本当成当前事实。 */
+/** 压缩只从同一实际作用域签发的引用重新读取；不会把旧文本当成当前事实。
+ * @dhKind function
+ * @dhCapability workflow
+ */
 export function compactMemoryContext<M extends object>(root: NativeWorkflowContext, memory: WorkflowMemoryElement<M>,
   projection: ContextProjection, maxBytes: number): DurableReply<ContextProjection> {
   const binding = contextReaders.get(root);
@@ -165,7 +177,10 @@ export function currentMemoryContext(root: NativeWorkflowContext, projection: Co
     a.factRevision === b.factRevision && a.planRevision === b.planRevision && a.feedbackRevision === b.feedbackRevision;
 }
 
-/** 记忆相关 Artifact 使用现有真实外部核验，跨越 await 后不交付过期事实。 */
+/** 记忆相关 Artifact 使用现有真实外部核验，跨越 await 后不交付过期事实。
+ * @dhKind function
+ * @dhCapability workflow
+ */
 export async function validateMemoryArtifact<T>(root: NativeWorkflowContext, projection: ContextProjection,
   ref: ArtifactReference, verify: (ref: ArtifactReference) => Promise<DurableReply<T>>): Promise<DurableReply<T>> {
   if (!currentMemoryContext(root, projection)) return rejected('ARTIFACT_STALE');
@@ -179,15 +194,23 @@ export async function validateMemoryArtifact<T>(root: NativeWorkflowContext, pro
 
 let issuePrepared: () => PreparedMemoryModelRequest;
 /** 私有签发的请求身份；不公开提示词或普通 ModelRequest。 */
-export class PreparedMemoryModelRequest {
+class PreparedMemoryModelHandle {
   private constructor() {}
   private declare readonly brand: never;
-  static { issuePrepared = () => Object.freeze(new PreparedMemoryModelRequest()) as PreparedMemoryModelRequest; }
+  static { issuePrepared = () => Object.freeze(new PreparedMemoryModelHandle()) as PreparedMemoryModelRequest; }
 }
+/** 仅组装函数签发的不透明模型请求，不公开原始请求或构造入口。
+ * @dhKind type
+ * @dhCapability workflow
+ */
+export type PreparedMemoryModelRequest = PreparedMemoryModelHandle;
 type PreparedRequest = Readonly<{ token: object; projection: ContextProjection; request: ModelRequest }>;
 const preparedRequests = new WeakMap<PreparedMemoryModelRequest, PreparedRequest>();
 
-/** 只从真实当前投影组装有限请求；保留实际已签发的 assistant turn 身份。 */
+/** 只从真实当前投影组装有限请求；保留实际已签发的 assistant turn 身份。
+ * @dhKind function
+ * @dhCapability workflow
+ */
 export function assembleMemoryModelRequest<M extends object>(root: NativeWorkflowContext, memory: WorkflowMemoryElement<M>,
   request: ModelRequest, projection: ContextProjection): DurableReply<PreparedMemoryModelRequest> {
   const binding = contextReaders.get(root);

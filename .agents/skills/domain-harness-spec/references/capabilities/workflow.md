@@ -81,7 +81,7 @@ API: ClientWorkflowStoreElement WorkflowMemoryElement MemoryDomain MemoryCandida
 
 - start 仍仅创建 Run。resume(runId, expectedRevision) 使用实际原生 Session 执行登记根 continuation；安全 checkpoint 原子结算并保存下一状态，继续时重新读取当前 revision、受信 owner 和剩余预算，不重放未确认执行。
 - readResult(runId) 仅读取授权的同定义 Run；没有已验证业务结果时不得合成 outcome。成功终态要求实际原生完成验证、根结算及结果/检查点封存。
-- 当前根/顺序多级 Child、直接 Actor、纯只读 Function 动态 Region 与类型化 Slot 已有主路径封存恢复；活动时间暂限 1000ms。任意未封存执行恢复、wait 尚未完成。不是最终 T03 验收。
+- 当前根/顺序多级 Child、直接 Actor、纯只读 Function 动态 Region 与类型化 Slot 已有主路径封存恢复；活动时间使用配置 activeSliceMs（默认 1000ms）与剩余总时间的较小值。任意未封存执行恢复、wait 尚未完成。不是最终 T03 验收。
 
 API: executeDurableOperation OperationAdapter OperationRef OperationReadback OperationObservation
 
@@ -100,3 +100,9 @@ API: validateArtifactReference ArtifactReference
 `ClientWorkflowStoreElement#control(runId, expectedControlRevision, action)`（T04b 实施候选）当前接纳静默根的 pause/resume/cancel；控制修订独立 CAS，不修改既有执行检查点修订。暂停期间拒绝等待消费与执行；恢复控制不执行业务，待发布等待沿用 waitId，仅重新绑定控制修订，原发布修订及确认状态保持不变。静默且外部事实已结算时取消，关闭待消费等待；可信绝对期限到期时发布 TIMED_OUT，不伪造业务结果。活动取消先持久登记停止意图，保持活动阶段并通过现有 reason 返回 STOP_CANCEL_REQUESTED（显式期限到期为 STOP_TIMEOUT_REQUESTED）；同连接复用原生 AbortSignal，其他连接依靠持久准入/结算边界拒绝后续工作。真实根与子预约结算后才发布 CANCELLED/TIMED_OUT，拒绝迟到业务成功，未知外部事实保留原始围栏，仍可独立观察。活动暂停先登记 STOP_PAUSE_REQUESTED，阻止新持久准入，不中断已入场工作；实际根检查点封存后进入 PAUSED，已完成的有效业务终态可胜出，无安全封印和有效结果则为 UNKNOWN，不准盲目恢复。恢复沿用原账本及检查点。不承诺任意代码栈恢复或跨进程即时中断。 根取消或超时并真实结清所有预约后，尚未接受结果的子 Run 查询继承根终止阶段和不可交付状态；保留原始子行、修订与预约供审计，已接受子结果不变，不赋予独立子控制或伪造业务结果。 原 owner 不再运行且遗留取消/超时预约时，显式 resume 在同 Host、不同 owner、可信原所有者停止证明、当前授权及精确 revision 下复用原账本保守结算；不重执行业务，不退回历史累计消耗，不抹除未知外部事实与围栏。未取得证明或结算权限时拒绝推进。中断的暂停仍不承诺无安全封印恢复。
 
 离线与重连（T04c）：本地确定性 continuation 可在远程服务不可用时独立执行。Host 通过既有待办页发现外部任务，按原始关联身份发布并确认；查询本身不授权调度。远程来源无法验证时保留 WAITING/UNKNOWN 与原等待身份，不消费未证实事件；重连后由登记来源对原始权威事实重新验证，或通过既有 observeOperation 只读原始操作，不盲目提交。验证成功后显式 resume，已接受事件不重放。SDK 不管理网络连通性、后台重试、多端同步。
+
+## 当前 Memory 与按需模型（T05 候选）
+
+API: selectMemoryContext compactMemoryContext validateMemoryArtifact assembleMemoryModelRequest generateMemoryModel MemorySelection ContextProjection PreparedMemoryModelRequest
+
+只在真实持久 continuation 中选择明确必需和有序可选 MemoryRef。必需事实缺失、撤权、过期或超限拒绝；可选项省略时 complete=false。业务确定性处理不需要模型；必要时组装不透明请求并调用已有 ModelElement。句柄不授予额外权限；模型结果仍须领域验证。compactMemoryContext 重新读取引用而非压缩旧文本；validateMemoryArtifact 委托实际权威核验并检查所选记忆仍当前。使用现有执行限额，不建立发送状态/计费账本。见 SDK README 的调用片段；外部协议与完整实际领域验收仍未完成。
