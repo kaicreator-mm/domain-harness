@@ -8,6 +8,7 @@ when:
         - 'packages/domain-harness/**'
         - 'scripts/**'
         - 'examples/native-domain-app/**'
+        - 'examples/qualification/procurement-witness/**'
         - '.agents/**'
         - 'docs/specs/domain-harness/**'
         - 'docs/engineering/DomainHarness_v0.11.0_v0.11.1_NATIVE_REGRESSION_CROSSWALK.md'
@@ -33,6 +34,7 @@ clone:
         - packages/domain-harness
         - scripts
         - examples/native-domain-app
+        - examples/qualification/procurement-witness
         - .agents
         - docs/specs/domain-harness
         - docs/engineering

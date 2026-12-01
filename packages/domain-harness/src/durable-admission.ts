@@ -752,9 +752,12 @@ export function settledAdmission(ledger:RootLedger,item:RootReservation):boolean
  * Actor/纯函数 Region 由构造保证），或已被更晚 epoch 的重入接受；其余 occurrence 的预约都必须已完成。
  * 嵌套在途后代不满足此规则，仍不可跨越。
  */
-export function interruptedOccurrences(ledger:RootLedger,epoch:number):readonly string[]|undefined {
+export function interruptedOccurrences(ledger:RootLedger,epoch:number,waitContinuation=false):readonly string[]|undefined {
   if(!isInteger(epoch)||epoch<1) return undefined;
   const items=ledger.history.filter(x=>x.epoch===epoch&&x.admission_id!=='root:'+epoch);
+  // 等待续接中断（T04a，R38 P1-03）：Run 已有消费等待，epoch 内只有已 spent 的调用、没有在途 occurrence，
+  // 则 continuation 可从已封印的等待检查点按同一已接受输入重放；重放安全性前提（根无本地 Memory、效果只经操作槽）由调用方核对。
+  if(waitContinuation&&items.every(x=>x.admission_id.startsWith('call:')&&x.state==='spent')) return Object.freeze(['wait']);
   if(!items.length) return undefined;
   const order=(id:string):number=>Number(id.split(':')[2]);
   const last=Math.max(...items.map(x=>order(x.admission_id)));
@@ -773,7 +776,7 @@ export function interruptedOccurrences(ledger:RootLedger,epoch:number):readonly 
 }
 
 /** 既往 epoch 必须有安全检查点、显式原始操作恢复证明，或唯一可重入的中断 occurrence；其他中断仍不可跨越。 */
-export function matchesSafeHistory(ledger:RootLedger,epoch:number):boolean {
+export function matchesSafeHistory(ledger:RootLedger,epoch:number,waitContinuation=false):boolean {
   if(!isInteger(epoch)||epoch<0||epoch>ledger.history.length) return false;
   let count=0,lastRevision=0,lastOccurrence=0;
   const seals=new Map<number,SafeCheckpointSeal>(),recoveries=new Set<number>(),interrupted=new Set<number>();
@@ -789,7 +792,7 @@ export function matchesSafeHistory(ledger:RootLedger,epoch:number):boolean {
         lastRevision=seal.revision;lastOccurrence=seal.occurrenceRevision;seals.set(item.epoch,seal);if(recovering)recoveries.add(item.epoch);
       }else{
         // 无封印的 spent epoch 只有在其唯一在途 occurrence 可安全重入时才可跨越。
-        if(item.state!=='spent'||interruptedOccurrences(ledger,item.epoch)===undefined) return false;
+        if(item.state!=='spent'||interruptedOccurrences(ledger,item.epoch,waitContinuation)===undefined) return false;
         for(const x of ledger.history) if(x.epoch===item.epoch) lastRevision=Math.max(lastRevision,Number(x.admission_id.split(':')[2]));
         interrupted.add(item.epoch);
       }
