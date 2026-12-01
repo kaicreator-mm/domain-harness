@@ -2072,6 +2072,16 @@ export class DurableClientStore {
         stored.schema_version!==exact.schemaVersion||stored.codec_manifest!==exact.codecManifestDigest) return rejected('STORE_CORRUPT');
     const local=tx.get<{revision:number}>('SELECT revision FROM '+table+' WHERE run_id=? AND scope_id=? AND def_key=?',[row.run_id,row.scope_id,row.def_key]);
     if (!local||local.revision!==row.revision) return rejected('STORE_CORRUPT');
+    // 子作用域没有独立控制权。根真实终止后，尚未接受的子结果只投影根的终止事实；
+    // 原始子行及预约保留为审计账本，不伪造子业务结果或新的子修订。
+    if(row.parent_id!==null&&['CREATED','RUNNING','RECOVERING'].includes(row.phase)){
+      const root=tx.get<StatusRow>(statusSelect+' WHERE run_id=? AND scope_id=? AND root_id=run_id AND parent_id IS NULL',[row.root_id,row.scope_id]);
+      if(!root)return rejected('STORE_CORRUPT');
+      if(root.phase==='CANCELLED'||root.phase==='TIMED_OUT'){
+        if(tx.get<{n:number}>("SELECT 1 AS n FROM dh_reservation WHERE root_id=? AND state='open' LIMIT 1",[root.run_id]))return rejected('STORE_CORRUPT');
+        return runView({...row,phase:root.phase,delivery:'unavailable'},exact);
+      }
+    }
     return runView(row,exact);
   }
 

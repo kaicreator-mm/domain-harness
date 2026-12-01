@@ -82,7 +82,7 @@ test('T04b: quiescent approval pause and resume preserve the seal and reject sta
   }finally{store?.close();rmSync(dir,{recursive:true,force:true});}
 });
 
-for(const mode of ['local-cancel','remote-cancel','deadline','pause','pause-unknown'] as const)test('T04b: active '+mode+' waits for actual settlement without late business publication',async()=>{
+for(const mode of ['local-cancel','remote-cancel','deadline','pause','pause-unknown','child-cancel'] as const)test('T04b: active '+mode+' waits for actual settlement without late business publication',async()=>{
   const dir=mkdtempSync(join(tmpdir(),'dh-active-control-')),path=join(dir,'client.sqlite');
   let known:KnownStoreIdentity|undefined,store:ClientWorkflowStoreElement|undefined,other:ClientWorkflowStoreElement|undefined;
   let enter!:()=>void,release!:()=>void,aborted=false,steps=0,lateCalls=0,afterPause=0,now=1000;
@@ -103,8 +103,26 @@ for(const mode of ['local-cancel','remote-cancel','deadline','pause','pause-unkn
       },
       after:async(_ctx,v)=>{afterPause++;return {kind:'complete',outcome:{status:'COMPLETE',value:v}};}
     }};
-  const root={...def,pin:{...def.pin,codecManifestDigest:take(definitionManifestDigest(def,defaultDurableStoreLimits()))}};
-  const options:StoreOptions={path,namespace:'app',storeId:'active-control',declarations:manifest,policy:{
+  const childPre:typeof def={...def,pin:{...def.pin,definitionId:'active-child'},continuations:{
+    ...def.continuations,finish:async(ctx,v)=>{
+      if(v===1n)return {kind:'complete',outcome:{status:'COMPLETE',value:v}};
+      ctx.root.signal.addEventListener('abort',()=>{aborted=true;},{once:true});enter();await gate;
+      await ctx.root.work(1,async()=>{lateCalls++;return {status:'COMPLETE',value:v};});
+      return {kind:'complete',outcome:{status:'COMPLETE',value:v}};
+    }
+  }};
+  const child={...childPre,pin:{...childPre.pin,codecManifestDigest:take(definitionManifestDigest(childPre,defaultDurableStoreLimits()))}};
+  const slot={key:'child',pin:child.pin,input:quantity,output:quantity};
+  const registered=mode==='child-cancel'?DurableRebindManifest.declare(r=>r.child(slot,child)):manifest;
+  const configured:typeof def=mode==='child-cancel'?{...def,manifest:registered,continuations:{
+    ...def.continuations,finish:async(ctx,v)=>{
+      steps++;assert.deepEqual(await ctx.child(slot,'done',1n),{status:'COMPLETE',value:1n});
+      await ctx.child(slot,'active',v);
+      return {kind:'complete',outcome:{status:'COMPLETE',value:v}};
+    }
+  }}:def;
+  const root={...configured,pin:{...configured.pin,codecManifestDigest:take(definitionManifestDigest(configured,defaultDurableStoreLimits()))}};
+  const options:StoreOptions={path,namespace:'app',storeId:'active-control',declarations:registered,policy:{
     authorize:()=>({kind:'accepted',value:undefined}),
     currentOwner:()=>({id:'owner',hostId:'local',processId:process.pid,incarnationNonce:'one'}),
     trustedNow:()=>({kind:'accepted',value:{wallMs:now,sourceId:'clock'}}),
@@ -118,11 +136,31 @@ for(const mode of ['local-cancel','remote-cancel','deadline','pause','pause-unkn
     other=take(ClientWorkflowStoreElement.open(options,'open-known'));
     const flow=take(store.bind(root)),observer=take(other.bind(root)),created=take(await flow.start('active',12n));
     const running=flow.resume(created.id,created.revision);
-    await entered;
+    await Promise.race([entered,running.then(r=>{throw Error('Unexpected early result '+JSON.stringify(r));})]);
     const before=take(other.inspect(created.id));
     const sql=new DatabaseSync(path);
     try{
       const open=()=>sql.prepare("SELECT count(*) AS n FROM dh_reservation WHERE root_id=? AND state='open'").get(created.id)?.n;
+      if(mode==='child-cancel'){
+        const children=()=>sql.prepare('SELECT * FROM dh_runs WHERE parent_id=? ORDER BY run_id').all(created.id);
+        const previous=children().find(r=>r.phase==='SUCCEEDED')!,active=children().find(r=>r.phase==='RUNNING')!;
+        assert.ok(previous&&active);assert.equal(open(),2);
+        const requested=take(store.control(created.id,before.controlRevision,'cancel'));
+        assert.equal(requested.phase,'RUNNING');assert.equal(aborted,true);
+        assert.equal(take(other.inspect(String(active.run_id))).phase,'RUNNING');assert.equal(open(),2);
+        release();const stopped=take(await running);assert.equal(stopped.phase,'CANCELLED');assert.equal(open(),0);
+        assert.deepEqual(children().find(r=>r.run_id===previous.run_id),previous);
+        assert.equal(take(other.inspect(String(previous.run_id))).phase,'SUCCEEDED');
+        const childView=take(other.inspect(String(active.run_id)));assert.equal(childView.phase,'CANCELLED');assert.equal(childView.delivery,'unavailable');
+        assert.equal(children().find(r=>r.run_id===active.run_id)?.outcome_json,null);
+        assert.equal(lateCalls,0);assert.equal(steps,1);
+        assert.equal(take(observer.readResult(created.id)).outcome,undefined);
+        assert.equal((await observer.resume(created.id,stopped.revision)).kind,'rejected');
+        take(other.close());other=take(ClientWorkflowStoreElement.open(options,'open-known'));
+        assert.deepEqual(take(other.inspect(String(active.run_id))),childView);
+        assert.equal(take(other.inspect(String(previous.run_id))).phase,'SUCCEEDED');
+        return;
+      }
       assert.equal(open(),1);
       if(mode==='pause'||mode==='pause-unknown'){
         const requested=take(other.control(created.id,before.controlRevision,'pause'));
