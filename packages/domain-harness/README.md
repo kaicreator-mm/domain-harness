@@ -1,5 +1,7 @@
 # DomainHarness SDK
 
+Embedded foundation for Domain Apps inside host applications, not a standalone execution or governance platform. Use native TypeScript composition by default; persistence and models are optional. The host/backend owns application identity, external business effects, scheduling and model billing. The installed canonical specification and Skill explain CORE-01A and QA-10; default consumers should not need to manage internal reservations or recovery proofs.
+
 Language-native Domain SDK for TypeScript and Node.js. Node >=22.12.0; one public package root, no legacy runtime or loader. This is an internal 0.11.x stage artifact, not a release. Use the exact supplied SDK archive and SHA256; the internal npm version remains 0.11.2 until release coordination, so version text alone cannot identify a stage. Do not infer npm registry availability.
 
 ```sh

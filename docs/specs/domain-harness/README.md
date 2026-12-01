@@ -1,5 +1,7 @@
 # DomainHarness · 唯一规范目录
 
+**最高原则与阅读优先级：先读 [CORE-01A 嵌入式 SDK](./core.md)，再读 [QA-10 减法准入](./engineering-quality.md)，最后读取各版本及技术细则。** 版本技术合同不应凌驾于产品定位；偏离需修订合同、保留必要业务安全并复核受影响证据。
+
 > 当前状态：0.11.5 B1/B2/B3 已限定独立接受并合入版本列车（R66，#1777，`0077fb5a19d81926b9e5051e51b4859270f4ed46`）。T09 安装工件收口、T10 独立陌生消费/维护与 T11 完整资格仍是独立门禁；尚非发布或完整产品 PASS。
 
 > 设计基线：**Language-Native Domain SDK**；Owner 决议 [#1685](https://github.com/kaicreator-mm/domain-harness/issues/1685)。这是唯一多文件规范，人和 Agent 读同一正文。**设计已确认；0.11.2 已按 R65 限定验收并合入版本列车，0.11.3 Product/L1 与修订 L2 已按 R9/R25 冻结；T30/T31A–F 已限定验收合入，R48 #1750 组件封装与取消接线已按 R49 验收；T32–T34 及 #1754 已收口，T35 的 13 项产品 Oracle 已按 R93 限定接受，#3212 受审 HEAD 的 CI 已成功；产品 #1764 与独立见证 #1758 已合入版本列车。** 详见状态索引；新原则 CORE-13/14、QA-09 已按 R8 接受并合入。
@@ -15,14 +17,14 @@ R75（#1761）封装及能力发现设计、R81 实施、R89 整改、R92 Window
 
 | 权威文件 | 责任 |
 |---|---|
-| [core.md](./core.md) | CORE-01..14 语言中立的职责和产品不变量 |
+| [core.md](./core.md) | CORE-01..14（含 CORE-01A 最高原则）语言中立的职责和产品不变量 |
 | [typescript-profile.md](./typescript-profile.md) | TS-01..08 ESM/Module/Class/Function、静态元数据、原生依赖、组合、生命周期 |
 | [element-package.md](./element-package.md) | EL-01..15 Package 插件、Element/Function、Standard/Business 与组合 |
 | [lifecycle-workflow.md](./lifecycle-workflow.md) | LIFE-01..22（20–22 为 0.11.5 受控推理组合）Order、可选 Init/Exit、关闭并发、Actor done/error/stopped、Workflow/Reader 保留验收、语义交互、证据、决策、候选、动态澄清及同根识别处理组合 |
 | [composition-trust.md](./composition-trust.md) | GEN-01..08 生成期正确性、静态组合、npm 交付、模块 Function 与 DIS 领域合同边界 |
 | [architecture.md](./architecture.md) | ARCH-01..09 SDK/KDP/Standard/Business 拓扑、禁止重复系统 |
 | [identity-naming.md](./identity-naming.md) | ID-01..06 身份、代码元数据、命名 |
-| [engineering-quality.md](./engineering-quality.md) | QA-01..09B 开发、测试、日志、配置、审核 |
+| [engineering-quality.md](./engineering-quality.md) | QA-01..10 开发、测试、日志、配置、审核 |
 | [status-and-decisions.md](./status-and-decisions.md) | 历史收据、旧机制替换、源码与 L2 迁移状态 |
 
 DIS 保留跨语言领域语义；本规范只确定 DomainHarness SDK 的语言原生映射。0.11.0–0.11.9 是同一次完全重写，不要求兼容 0.10.x；v0.11.1 的基础缺陷在本版本修复，不推给 v0.11.2。

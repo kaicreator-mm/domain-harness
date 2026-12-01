@@ -1,5 +1,9 @@
 # DomainHarness · 开发与 Agent 入口
 
+**最高原则（所有版本、所有任务）**：DomainHarness 是嵌入宿主 App 的 Domain App 基础 SDK；先读 [CORE-01A](docs/specs/domain-harness/core.md)，每版/每节点先按 [QA-10](docs/specs/domain-harness/engineering-quality.md) 做减法准入。核心常用功能优先，按需能力不强制，宿主/provider 职责不重复建设。下位旧合同偏离时先修订受影响范围，不用更多机制弥补定位偏差；保持真实业务安全和独立验收。
+
+**0.11.6 当前调整**：[R175 减法审查与执行计划](docs/engineering/DOMAIN_HARNESS_V0116_EMBEDDED_SDK_SCOPE_REDUCTION.md)，T01–T04 原接受证据保留，T05 候选、T06/T07 待准入；不是新验收。
+
 **当前内部阶段：** 0.11.5 B1/B2/B3 已限定独立接受并合入版本列车（R66，#1777，`0077fb5a19d81926b9e5051e51b4859270f4ed46`）。T09 安装工件收口、T10 独立陌生消费/维护与 T11 完整资格仍是独立门禁；尚非发布或完整产品 PASS。 受控 Workflow、动态区域、模型协议和真实领域验证见 [状态索引](docs/specs/domain-harness/status-and-decisions.md)；不读取独立评价隐藏材料。
 
 **历史基础（R161）**：v0.11.x 为完全重写，原生 SDK v0.11.1 源码已在受审 PR #1694 合入 `version/v0.11.x@452e2212fb8a25168ee62d4e793897d77416cb92`；R151 整树审查的 2 P1/5 P2 经 R160 `ACCEPT_SCOPED P0/P1/P2=0` 关闭，Woodpecker #3151 属于已审 PR Head `0477edf9070c05ec3c89c46fb1aaa43cf2f850a3`，合并树无额外文件变动。Windows 实机 E2E 和恰好 Node 22.12 消费者运行未单独验证。0.11.x 各内部阶段不单独发行；尚未合并 main/创建正式 Release。无 0.10.x 兼容义务。
