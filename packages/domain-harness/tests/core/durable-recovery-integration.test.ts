@@ -9,7 +9,7 @@ import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from '@photostructure/sqlite';
 import { DurableClientStore } from '../../src/durable-store.js';
-import { prepareLiveRegion } from '../../src/durable-admission.js';
+import { prepareLiveRegion, interruptedOccurrences, matchesSafeHistory } from '../../src/durable-admission.js';
 import { DurableRebindManifest, definitionManifestDigest } from '../../src/durable-codec.js';
 import { defaultDurableStoreLimits } from '../../src/durable-contract.js';
 import type { DurableReply, DurableValueCodec, DurableWorkflowDefinition, KnownStoreIdentity, MemoryField, OwnerIncarnation, RunView, StoreOptions, TrustedHostPolicy } from '../../src/durable-contract.js';
@@ -302,7 +302,8 @@ test('T03e Region re-entry refuses another open occurrence and duplicate current
     budget_json:'{}',initial_policy_revision:0,initial_policy_digest:'policy',initial_policy_json:'{}',delivery:'pending'};
   const native={maxCalls:20,maxSteps:20,maxWork:1000,maxEvents:100,maxActiveScopes:4};
   const entry=(admission_id:string,occurrence_id:string,epoch:number,state:'open'|'spent')=>({admission_id,occurrence_id,epoch,state,
-    owner_incarnation:owner,charge_json:'{}',active_reserved_ms:0,charge});
+    owner_incarnation:owner,charge_json:'{}',active_reserved_ms:0,charge,model_profile_pin:null,model_protocol:null,
+    model_body_digest:null,model_dependency_stamp:null,model_policy_digest:null,model_dispatch_state:null});
   const ledger:Ledger={clockSource:'clock',charge,chargeJson:'{}',remaining:{calls:15,steps:15,work:900,events:90,activeScopes:2,activeMs:1000,modelCalls:0,modelRetries:0},
     history:[entry('root:2',root,2,'open'),entry('region-live:1:3',id,1,'spent')],
     regions:new Map([[id,{id,maxWork:1000,charge,frameCost:1,live:true,pinDigest:'pin',inputDigest:'input',projection:'projection'}]]),
@@ -313,4 +314,23 @@ test('T03e Region re-entry refuses another open occurrence and duplicate current
   assert.deepEqual(prepareLiveRegion(row,native,competing,limits,id,charge),{kind:'rejected',code:'CONTROL_STOPPED'});
   const duplicate={...ledger,history:[...ledger.history,entry('region-live:2:8',id,2,'open')]};
   assert.deepEqual(prepareLiveRegion(row,native,duplicate,limits,id,charge),{kind:'rejected',code:'CONTROL_STOPPED'});
+});
+
+test('T05c recovery: unsealed model dispatch never becomes a wait or ordinary occurrence replay',()=>{
+  type Ledger=Parameters<typeof interruptedOccurrences>[0];
+  const charge={calls:1,steps:1,work:50000,activeScopes:1};
+  const ordinary={admission_id:'root:1',occurrence_id:'root',epoch:1,state:'spent' as const,
+    owner_incarnation:'owner',charge_json:'{}',active_reserved_ms:0,charge,model_profile_pin:null,model_protocol:null,
+    model_body_digest:null,model_dependency_stamp:null,model_policy_digest:null,model_dispatch_state:null};
+  const call={...ordinary,admission_id:'call:1:2'};
+  const ledger:Ledger={clockSource:'clock',charge,chargeJson:'{}',remaining:{calls:15,steps:15,work:900,events:90,activeScopes:2,activeMs:1000,modelCalls:1,modelRetries:0},
+    history:[ordinary,call],regions:new Map(),locals:new Map(),actors:new Map(),children:new Map()};
+  assert.deepEqual(interruptedOccurrences(ledger,1,true),['wait']);
+  for(const state of ['possibly-dispatched','unknown','observed'] as const){
+    const attempt={...call,admission_id:'model:1:3',model_dispatch_state:state,model_protocol:'openai-chat',
+      model_profile_pin:'a'.repeat(64),model_body_digest:'b'.repeat(64),model_dependency_stamp:'c'.repeat(64),model_policy_digest:'d'.repeat(64)};
+    const interrupted={...ledger,history:[ordinary,call,attempt]};
+    assert.equal(interruptedOccurrences(interrupted,1,true),undefined);
+    assert.equal(matchesSafeHistory(interrupted,1,true),false);
+  }
 });
