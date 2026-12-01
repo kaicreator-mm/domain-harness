@@ -536,7 +536,10 @@ test('T03b: real initial continuation reads live typed local Memory and atomical
         if(mode==='dispatch'){assert.equal(result.kind,'rejected');assert.equal(entered,0);assert.equal(validated,0);assert.deepEqual(after,before);return;}
         assert.equal(entered,1);assert.equal(validated,1);
         assert.equal(saved!.read('plan',ref).kind,'rejected');
-        assert.equal(after.res.filter(r=>String(r.admission_id).startsWith('call:')).length,5);
+        const calls=after.res.filter(r=>String(r.admission_id).startsWith('call:'));
+        assert.equal(calls.length,1);
+        const debit=JSON.parse(String(calls[0]?.charge_json)) as {calls:number;steps:number};
+        assert.equal(debit.calls,5);assert.equal(debit.steps,5);
         if(mode==='success'){
           assert.equal(take(result).phase,'SUCCEEDED');
           assert.equal(after.run?.phase,'SUCCEEDED');assert.equal(after.run?.result_revision,after.run?.revision);
@@ -760,7 +763,10 @@ test('T03b: live typed capture is charged, authorized and durable across a real 
       const suspended=take(result);assert.equal(suspended.phase,'RUNNING');assert.equal(first,1);assert.equal(second,0);
       assert.equal(memoryState().local?.memory_revision,1);assert.equal(memoryState().locators.length,1);
       const history=()=>raw!.prepare('SELECT * FROM dh_reservation WHERE root_id=? ORDER BY admission_id').all(runId);
-      const prior=history();assert.equal(prior.filter(r=>String(r.admission_id).startsWith('call:')).length,5);
+      const prior=history(),calls=prior.filter(r=>String(r.admission_id).startsWith('call:'));
+      assert.equal(calls.length,1);
+      const debit=JSON.parse(String(calls[0]?.charge_json)) as {calls:number;steps:number};
+      assert.equal(debit.calls,5);assert.equal(debit.steps,5);
       assert.equal(memoryState().subjects,Number(initial.subjects)+prior.length+1);
       assert.equal(saved!.capture('plan',{kind:'workflow',id:runId},candidate(id,runId,value)).kind,'rejected');
       const captured=memoryState();take(store.close());store=take(DurableClientStore.open(options,'open-known'));bound=take(store.bind(def));

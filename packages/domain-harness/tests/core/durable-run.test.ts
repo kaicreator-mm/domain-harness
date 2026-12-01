@@ -2557,3 +2557,59 @@ for(const mode of ['native-actor-reentry','native-region-reentry'] as const)test
     store?.close();rmSync(dir,{recursive:true,force:true});
   }
 });
+
+test('R177 deterministic root: ordinary Function calls stay in memory until the business checkpoint',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-simple-calls-')),path=join(dir,'client.sqlite');
+  const manifest=DurableRebindManifest.declare(()=>{});
+  let known:KnownStoreIdentity|undefined,mode:'normal'|'flush-fault'='normal',entered=0;
+  const options:StoreOptions={path,namespace:'app',storeId:'simple-calls',declarations:manifest,
+    policy:policy(()=>known,()=>1000),limits:{activeSliceMs:3000,localOperationMs:4000}};
+  const base=definition('simple-calls',quantity,manifest,v=>v);
+  let store:DurableClientStore|undefined,raw:InstanceType<typeof DatabaseSync>|undefined;
+  const counts=(id:string)=>raw!.prepare("SELECT admission_id,charge_json FROM dh_reservation WHERE root_id=? AND admission_id LIKE 'call:%' ORDER BY epoch,admission_id").all(id);
+  const remaining=(id:string)=>(JSON.parse(String(raw!.prepare('SELECT budget_json FROM dh_runs WHERE run_id=?').get(id)?.budget_json)) as {remaining:{calls:number;steps:number;work:number}}).remaining;
+  const d:typeof base={...base,control:()=>{const c=base.control();return {...c,limits:{...c.limits,maxActiveMs:5000,maxWallMs:10000}};},
+    continuations:{finish:async(ctx,v)=>{
+      entered++;
+      const id=ctx.root.runId,prior=counts(id),before=remaining(id),memoryBefore=ctx.root.remaining();
+      for(let i=0;i<3;i++){
+        const value=await ctx.root.invoke(()=>v+BigInt(i));
+        assert.deepEqual(value,{status:'COMPLETE',value:v+BigInt(i)});
+        assert.deepEqual(counts(id),prior);assert.deepEqual(remaining(id),before);
+      }
+      assert.equal(ctx.root.remaining().calls,memoryBefore.calls-3);
+      if(mode==='flush-fault'){
+        raw!.exec("CREATE TRIGGER batch_flush_fault BEFORE INSERT ON dh_reservation WHEN NEW.admission_id LIKE 'call:%' BEGIN SELECT RAISE(ABORT,'fixture fault'); END");
+        return {kind:'complete',outcome:{status:'COMPLETE',value:v}};
+      }
+      return v===1n?{kind:'checkpoint',next:'finish',state:2n}:{kind:'complete',outcome:{status:'COMPLETE',value:v}};
+    }}};
+  try{
+    store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+    raw=new DatabaseSync(path);
+    let bound=take(store.bind(d));
+    const run=take(store.createRun(bound,'two-stages',1n));
+    const first=take(await store.resumeBound(bound,run.id,run.revision));
+    assert.equal(first.phase,'RUNNING');assert.equal(counts(run.id).length,1);
+    const firstCharge=JSON.parse(String(counts(run.id)[0]?.charge_json)) as {calls:number;steps:number;work:number};
+    assert.equal(firstCharge.calls,4);assert.equal(firstCharge.steps,4);
+    const afterFirst=remaining(run.id);assert.ok(afterFirst.calls<10);
+    take(store.close());store=take(DurableClientStore.open(options,'open-known'));bound=take(store.bind(d));
+    const second=take(await store.resumeBound(bound,run.id,first.revision));
+    assert.equal(second.phase,'SUCCEEDED');assert.equal(counts(run.id).length,2);
+    assert.deepEqual(take(store.readInitialResult(bound,run.id)).outcome,{status:'COMPLETE',value:2n});
+    assert.ok(remaining(run.id).calls<afterFirst.calls);assert.equal(entered,2);
+    mode='flush-fault';
+    const bad=take(store.createRun(bound,'flush-fault',3n));
+    const failed=await store.resumeBound(bound,bad.id,bad.revision);
+    raw.exec('DROP TRIGGER batch_flush_fault');
+    assert.notEqual(failed.kind,'accepted');
+    assert.equal(counts(bad.id).length,0);
+    assert.notEqual(store.readInitialResult(bound,bad.id).kind,'accepted');
+    const failedView=take(store.inspectBoundRun(bound,bad.id));
+    assert.notEqual(failedView.phase,'SUCCEEDED');
+    const calls=entered;
+    assert.notEqual((await store.resumeBound(bound,bad.id,failedView.revision)).kind,'accepted');
+    assert.equal(entered,calls);
+  }finally{raw?.close();store?.close();rmSync(dir,{recursive:true,force:true});}
+});

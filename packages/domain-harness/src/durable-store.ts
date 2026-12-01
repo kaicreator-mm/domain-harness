@@ -24,7 +24,7 @@ import type { SQLiteTransaction, SQLiteNonThenable } from './standard-sqlite.js'
 import { accepted, rejected, canonicalPolicy, policyDigest, decodePolicy, resolveDurableLimits, intersectDurableLimits, durableConnectionOptions, durableSQLiteLength, durableSQLiteGeometry, setDurableBusyTimeout, snapshotDefinitionPin, definitionPinDigest } from './durable-contract.js';
 import type { AccessRequest, DurableReply, DurableStoreLimits, EffectiveStorePolicy, KnownStoreIdentity, StoreOptions, DurableWorkflowDefinition, RunView, DefinitionPin, RunPage, MemoryCandidate, MemoryRef, MemoryField, MemoryMetadata, MemoryQuery, MemoryPage, MemoryRecord, MemoryDomain, MemoryScope, TrustedTime, DurableRebindManifest, PersistentActor, PersistentChild, PersistentRegion, DurableExecutionContext, WorkflowMemoryAccess, DurableResultView, OperationAdapter, ArtifactReference, OperationObservation, OperationReadback, WaitEvent, WaitSource, WaitSpec, PendingWaitView, DueWaitPage, DueWaitView, AcceptedWaitInput, ControlAction } from './durable-contract.js';
 import type { StandardJsonValue } from './standard-files.js';
-import { inspectRebindManifest, bindDurableDefinition, canonicalDurableJson, registeredMemoryDomain, lookupRegisteredMemoryDomain, decodeDurableValue, encodeDurableValue, lookupOccurrenceDeclaration, durableDigest, registeredOperationAdapter, lookupOperationAdapter, registeredWaitSource, lookupWaitSource } from './durable-codec.js';
+import { inspectRebindManifest, memoryOnlyManifest, bindDurableDefinition, canonicalDurableJson, registeredMemoryDomain, lookupRegisteredMemoryDomain, decodeDurableValue, encodeDurableValue, lookupOccurrenceDeclaration, durableDigest, registeredOperationAdapter, lookupOperationAdapter, registeredWaitSource, lookupWaitSource } from './durable-codec.js';
 import { waitSelect, waitEventSelect, waitIdentity, canonicalWaitSpec, pendingWaitView, waitEventDigest, waitClosure, waitCheckpointRevision, acceptedWaitPayload } from './durable-wait.js';
 import type { WaitRow, WaitEventRow } from './durable-wait.js';
 import type { BoundDefinition } from './durable-codec.js';
@@ -3519,6 +3519,18 @@ export class DurableClientStore {
       const childCandidates=new Map<string,string>();
       const childPublications=new Map<string,Readonly<{id:string;output:string;current:()=>boolean;regionProjection?:string}>>();
       const regionProjections=new Map<string,string>();
+      // 默认确定性根：普通 Function 使用原生内存计数器，在业务边界累计落盘。
+      // 已登记效果、等待、子作用域及模型路径仍沿用原准入；无封印的简单根不可自动重放。
+      const batchCalls=!!terminal&&n.model===undefined&&memoryOnlyManifest(bound.definition.manifest)&&
+        pending.value.waitCount===0&&!pending.value.recovery&&pending.value.pending.length===0;
+      let pendingCalls:ResourceCharge|undefined;
+      const flushCalls=(closing=false):boolean=>{
+        if(!pendingCalls)return true;
+        const result=this.#rootAdmission(bound,runId,revision,undefined,undefined,pendingCalls,
+          undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,closing?'closing':undefined);
+        if(result.kind!=='accepted')return false;
+        pendingCalls=undefined;revision=result.value.run;terminal?.revision(revision);return true;
+      };
       const runtime=new ManagedRuntime(liveControl,ledger,{runId,finishChild:(id,result,current)=>{
         const entry=childEntries.get(id),candidate=childCandidates.get(id);
         if(!entry){
@@ -3539,6 +3551,7 @@ export class DurableClientStore {
         childPublications.set(id,Object.freeze({id,output:candidate,current}));return true;
       },...(terminal?{finishRoot:(result:import('./standard-workflow.js').StandardWorkflowOutcome<unknown>,current:()=>boolean)=>{const candidate=terminal.finish(result);if(candidate===undefined)return result.status!=='COMPLETE';if(!current())return false;publication=Object.freeze({candidate,current});return true;}}:{}),reserve:(kind,actual,local,spec,occurrenceId,regionSpec)=>{
         if(terminal&&!allowed(this.#options,'dispatch',runId)) return undefined;
+        if(kind!=='call'&&!flushCalls())return undefined;
         if(kind==='child-entry'||kind==='child-call'){
           if(!issued||!local||!occurrenceId||!children.has(occurrenceId)||!allowed(this.#options,'dispatch',occurrenceId)) return undefined;
           const result=this.#rootAdmission(bound,runId,revision,undefined,undefined,undefined,undefined,undefined,undefined,{id:occurrenceId,charge:actual,child:kind==='child-entry'?'entry':'call'});
@@ -3599,6 +3612,16 @@ export class DurableClientStore {
           const model=(actual.modelCalls??0)>0;
           if(!issued||local!==undefined||keys.filter(k=>!(model?['calls','steps','work','events','modelCalls','modelRetries','outputTokens']:['calls','steps','work']).includes(k)).some(k=>(actual[k]??0)!==0)) return undefined;
           const call={calls:actual.calls,steps:actual.steps,work:actual.work??0,...(model?{events:actual.events??0,modelCalls:actual.modelCalls??0,modelRetries:actual.modelRetries??0,outputTokens:actual.outputTokens??0}:{})};
+          if(batchCalls&&!model){
+            const accumulated={calls:(pendingCalls?.calls??0)+call.calls,steps:(pendingCalls?.steps??0)+call.steps,
+              work:(pendingCalls?.work??0)+call.work};
+            // 沿用现有授权、修订、截止时间和累计上限检查，但不写调用行或推进持久修订。
+            const checked=this.#rootAdmission(bound,runId,revision,undefined,undefined,accumulated,
+              undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,'check');
+            if(checked.kind!=='accepted')return undefined;
+            pendingCalls=accumulated;return {settle:()=>true};
+          }
+          if(!flushCalls())return undefined;
           const result=this.#rootAdmission(bound,runId,revision,undefined,undefined,call);
           if(result.kind!=='accepted') return undefined;
           revision=result.value.run;terminal?.revision(revision);
@@ -3614,13 +3637,15 @@ export class DurableClientStore {
         return {settle:()=>{
           const clock=this.#rootAdmissionClocks.get(receipt.value);
           if(!clock) return false;
+          const flushed=flushCalls(true);
+          if(!flushed){publication=undefined;checkpointPublication=undefined;waitPublication=undefined;}
           const result=this.#rootAdmission(bound,runId,revision,clock,undefined,undefined,undefined,undefined,undefined,undefined,publication,checkpointPublication,undefined,waitPublication);
           if(result.kind==='accepted'&&['CANCELLED','TIMED_OUT','PAUSED','UNKNOWN'].includes(result.value.run.phase))terminal?.published(accepted(result.value.run));
           else if(publication!==undefined||checkpointPublication!==undefined)terminal?.published(result.kind!=='accepted'?result:
             publication!==undefined&&!['SUCCEEDED','FAILED','REJECTED'].includes(result.value.run.phase)?rejected('CONTROL_STOPPED'):accepted(result.value.run));
           if(result.kind!=='accepted') return false;
           this.#rootAdmissionClocks.delete(receipt.value);
-          return true;
+          return flushed||['CANCELLED','TIMED_OUT','UNKNOWN'].includes(result.value.run.phase);
         }};
       }});
       const schedule=async(root:NativeWorkflowContext,kind:'child'|'actor'|'region',slot:PersistentChild<unknown,unknown>|PersistentActor<unknown,unknown>|PersistentRegion<unknown,unknown>,key:string,input:unknown,stage?:string):Promise<import('./standard-workflow.js').StandardWorkflowOutcome<unknown>>=>{
@@ -3836,6 +3861,7 @@ export class DurableClientStore {
     bound:BoundDefinition<I,M,S,O,C>,runId:string,expected:Pick<RunView,'revision'|'epoch'|'controlRevision'>,
     settlement?:Readonly<{runId:string;epoch:number;revision:number;started:number}>,regionId?:string,call?:ResourceCharge,node?:{spec:FixedNodeChargeSpec;charge:ResourceCharge},nodeSettlement?:string,actor?:{id:string;charge:ResourceCharge},liveRegion?:{id:string;charge:ResourceCharge;spec?:RegionOperationChargeSpec;nodeSpec?:FixedNodeChargeSpec;child?:'entry'|'call'},publication?:RootTerminalPublication,checkpointPublication?:Readonly<{next:C;stateJson:string;current:()=>boolean}>,childPublication?:Readonly<{id:string;output:string;current:()=>boolean;regionProjection?:string}>,
     waitPublication?:Readonly<{wait:WaitSpec;current:()=>boolean}>,
+    callMode?:'check'|'closing',
   ):DurableReply<RootAdmissionReceipt> {
     if(this.#closed||this.#creating) return rejected('STORE_UNADMITTED');
     const policy=this.#effective,p=policy.limits,scope=this.#options.namespace;
@@ -3857,7 +3883,7 @@ export class DurableClientStore {
         const row=tx.get<RunRow>(runSelect+' WHERE run_id=? AND scope_id=? AND def_key=?'+runBounds,[runId,scope,bound.key,p.maxCheckpointBytes,p.maxRecordBytes]);
         if(!row||!allowed(this.#options,'advance',runId)) return rejected('SCOPE_DENIED');
         if(row.epoch!==expectedEpoch||row.owner_incarnation!==encoded.value) return rejected('STALE_EPOCH');
-        const closing=!!settlement||!!nodeSettlement;
+        const closing=!!settlement||!!nodeSettlement||callMode==='closing';
         const stopped=closing&&(row.stop_intent==='cancel'||row.stop_intent==='timeout');
         const pausing=closing&&row.stop_intent==='pause';
         if(row.revision!==expectedRevision||row.control_revision!==expectedControl&&!((stopped||pausing)&&row.control_revision===expectedControl+1)) return rejected('REVISION_CONFLICT');
@@ -3918,6 +3944,11 @@ export class DurableClientStore {
         const finalClock=validateRunClock(stopping?{...row,deadline_ms:null}:row,finalTime.value,limits);
         if(finalClock.kind!=='accepted') return finalClock;
         if(!allowed(this.#options,'advance',runId)||!bound.current()) return rejected('SCOPE_DENIED');
+        if(callMode==='check'){
+          if(!call||!reservation||!allowed(this.#options,'dispatch',runId))return rejected('SCOPE_DENIED');
+          const view=runView(row,bound.pin);
+          return view.kind==='accepted'?accepted({run:view.value,admissionId:'root:'+row.epoch}):view;
+        }
         let settled=nodeSettlement?prepareNodeSettlement(row,native.value,ledger.value,nodeSettlement,limits):settlement?prepareRootSettlement(row,native.value,ledger.value,Math.max(1,Math.ceil(performance.now()-settlement.started)),limits):undefined;
         if(settled&&settled.kind!=='accepted') return settled;
         if(!reservation&&!settled) return rejected('STORE_CORRUPT');

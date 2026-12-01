@@ -366,6 +366,11 @@ export function inspectRebindManifest(manifest: DurableRebindManifest, limits: D
   } catch {return rejected('INVALID_DEFINITION');}
 }
 
+/** 普通确定性根没有登记外部效果、等待或可重入子实例；只需在业务边界保存普通调用累计量。 */
+export function memoryOnlyManifest(manifest:DurableRebindManifest):boolean {
+  return issuedManifests.get(manifest)?.entries.every(e=>e.kind==='memory')===true;
+}
+
 /** T02 共享 Memory 只能绑定真实注册对象，不能用相同 id/pin 的新对象替代。 */
 export function registeredMemoryDomain<M extends object>(manifest:DurableRebindManifest,domain:MemoryDomain<M>,
   limits:DurableStoreLimits):DurableReply<MemoryDomain<M>> {
