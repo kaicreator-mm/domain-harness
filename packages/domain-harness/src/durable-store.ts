@@ -152,8 +152,8 @@ function advanceMemoryGeneration(generation:number,quarantine:boolean):number {
 }
 type LocalMemoryPage<T>=Readonly<{records:readonly T[];examined:number;complete:boolean;nextCursor?:string}>;
 const seal = Symbol('durable-store');
-type StatusRow = Pick<RunRow,'run_id'|'scope_id'|'root_id'|'parent_id'|'def_key'|'revision'|'control_revision'|'epoch'|'phase'|'delivery'>;
-const statusSelect='SELECT run_id,scope_id,root_id,parent_id,def_key,revision,control_revision,epoch,phase,delivery FROM dh_runs';
+type StatusRow = Pick<RunRow,'run_id'|'scope_id'|'root_id'|'parent_id'|'def_key'|'revision'|'control_revision'|'epoch'|'phase'|'delivery'|'stop_intent'>;
+const statusSelect='SELECT run_id,scope_id,root_id,parent_id,def_key,revision,control_revision,epoch,phase,delivery,stop_intent FROM dh_runs';
 const runBounds = ' AND length(CAST(budget_json AS BLOB))<=? AND length(CAST(initial_policy_json AS BLOB))<=8192 AND (owner_incarnation IS NULL OR length(CAST(owner_incarnation AS BLOB))<=?)';
 const runSelect = 'SELECT run_id,scope_id,root_id,parent_id,def_key,request_key,input_digest,revision,control_revision,epoch,owner_incarnation,phase,stop_intent,deadline_ms,last_trusted_ms,budget_json,initial_policy_revision,initial_policy_digest,initial_policy_json,delivery FROM dh_runs';
 const metaSql = 'SELECT store_id,namespace,manifest_digest,schema_version,generation,policy_revision,policy_digest,policy_json,logical_payload_bytes,subject_count,memory_validity_generation FROM dh_meta WHERE singleton=1 AND length(CAST(policy_json AS BLOB))<=8192 AND length(CAST(store_id AS BLOB))<=8192 AND length(CAST(namespace AS BLOB))<=8192 AND length(manifest_digest)=64 AND length(policy_digest)=64';
@@ -1939,16 +1939,17 @@ export class DurableClientStore {
     finally {this.#creating=false;}
   }
 
-  /**
-   * 静默根的控制 CAS。控制修订单独推进，保留真实执行检查点及预约的原始封印。
-   * 当前尚未接纳活动预约停止；不能把仍有在途工作的请求报告为已暂停或终止。
-   */
+  readonly #activeControl=new Map<string,AbortController>();
+
+  /** 控制 CAS：活动取消先登记停止意图，只有实际结算后才能发布终态。 */
   control(runId:string,expectedControlRevision:number,action:ControlAction):DurableReply<RunView> {
     if(!['pause','resume','cancel'].includes(action))return rejected('INVALID_DEFINITION');
-    return this.#controlQuiescent(runId,expectedControlRevision,action);
+    const result=this.#controlRoot(runId,expectedControlRevision,action);
+    if(result.kind==='accepted'&&(action==='cancel'||result.value.reason==='STOP_TIMEOUT_REQUESTED'))this.#activeControl.get(runId)?.abort('workflow-control');
+    return result;
   }
 
-  #controlQuiescent(runId:string,expectedControlRevision:number,action:ControlAction|'expire'):DurableReply<RunView> {
+  #controlRoot(runId:string,expectedControlRevision:number,action:ControlAction|'expire'):DurableReply<RunView> {
     if(this.#closed||this.#creating)return rejected('STORE_UNADMITTED');
     const policy=this.#effective,p=policy.limits,scope=this.#options.namespace,started=performance.now();
     if(!identifier(runId,p.maxKeyBytes)||!natural(expectedControlRevision))return rejected('INVALID_DEFINITION');
@@ -1972,15 +1973,17 @@ export class DurableClientStore {
         const clock=validateRunClock({...row,deadline_ms:null},now.value,l);if(clock.kind!=='accepted')return clock;
         const expired=row.deadline_ms!==null&&now.value.wallMs>=row.deadline_ms;
         if(action==='expire'&&!expired)return rejected('CONTROL_STOPPED');
-        if(tx.get<{n:number}>("SELECT 1 AS n FROM dh_reservation WHERE root_id=? AND state='open' LIMIT 1",[runId]))return rejected('OWNER_BUSY');
-        if(tx.get<{n:number}>("SELECT 1 AS n FROM dh_operation WHERE run_id=? AND state<>'settled' LIMIT 1",[runId]))return rejected('CONTROL_STOPPED');
+        const active=!!tx.get<{n:number}>("SELECT 1 AS n FROM dh_reservation WHERE root_id=? AND state='open' LIMIT 1",[runId]);
+        if(active&&!expired&&action!=='cancel')return rejected('OWNER_BUSY');
+        if(active&&row.stop_intent!=='none')return rejected('CONTROL_STOPPED');
+        if(!active&&tx.get<{n:number}>("SELECT 1 AS n FROM dh_operation WHERE run_id=? AND state<>'settled' LIMIT 1",[runId]))return rejected('CONTROL_STOPPED');
         if(!expired&&action==='resume'&&(row.phase!=='PAUSED'||row.stop_intent!=='pause'))return rejected('CONTROL_STOPPED');
         if(!expired&&action==='pause'&&(row.phase==='PAUSED'||row.stop_intent!=='none'))return rejected('CONTROL_STOPPED');
         const revision=row.control_revision+1;if(!natural(revision))return rejected('BOUND_EXCEEDED');
         const pending=tx.get<{n:number}>("SELECT count(*) AS n FROM (SELECT 1 FROM dh_wait WHERE run_id=? AND scope_id=? AND state='pending' LIMIT ?)",[runId,scope,l.maxWaitsPerRun+1])?.n;
         if(pending===undefined||pending>l.maxWaitsPerRun)return rejected('BOUND_EXCEEDED');
         const eventPending=!!tx.get<{n:number}>("SELECT 1 AS n FROM dh_events WHERE run_id=? AND handler_state='pending' LIMIT 1",[runId]);
-        const phase:RunView['phase']=expired?'TIMED_OUT':action==='cancel'?'CANCELLED':action==='pause'?'PAUSED':row.owner_incarnation===null?'CREATED':pending||eventPending?'WAITING':'RUNNING';
+        const phase:RunView['phase']=active?row.phase:expired?'TIMED_OUT':action==='cancel'?'CANCELLED':action==='pause'?'PAUSED':row.owner_incarnation===null?'CREATED':pending||eventPending?'WAITING':'RUNNING';
         const intent=expired?'timeout':action==='cancel'?'cancel':action==='pause'?'pause':'none';
         const terminal=phase==='CANCELLED'||phase==='TIMED_OUT',delivery=terminal?'unavailable':row.delivery;
         let delta=logicalBytes([phase,intent,revision,now.value.wallMs,delivery])-logicalBytes([row.phase,row.stop_intent,row.control_revision,row.last_trusted_ms,row.delivery]);
@@ -2005,7 +2008,7 @@ export class DurableClientStore {
         if(tx.run('UPDATE dh_meta SET logical_payload_bytes=? WHERE singleton=1 AND logical_payload_bytes=? AND policy_revision=? AND policy_digest=?',[bytes,meta.logical_payload_bytes,policy.revision,policy.digest]).changes!==1)throw Error('DH_CONTROL_CAS');
         requireDurableCapacity(this.#db,this.#identity.path,l,0);
         timeGate(started,l.localOperationMs);
-        return runView({...row,phase,control_revision:revision,delivery},view.value.pin);
+        return runView({...row,phase,stop_intent:intent,control_revision:revision,delivery},view.value.pin);
       });
     }catch(error){return failure(error);}finally{this.#creating=false;}
   }
@@ -2824,7 +2827,10 @@ export class DurableClientStore {
     let candidate:RootTerminalCandidate|undefined,suspend:Readonly<{next:C;stateJson:string}>|undefined,suspendWait:Readonly<{wait:WaitSpec}>|undefined,publication:DurableReply<RunView>|undefined,current:RunView|undefined;
     let executing=false;
     let scheduleChild:((root:NativeWorkflowContext,kind:'child'|'actor'|'region',slot:PersistentChild<unknown,unknown>|PersistentActor<unknown,unknown>|PersistentRegion<unknown,unknown>,key:string,input:unknown,stage?:string)=>Promise<import('./standard-workflow.js').StandardWorkflowOutcome<unknown>>)|undefined;
+    if(this.#activeControl.has(runId))return rejected('OWNER_BUSY');
+    const stop=new AbortController();
     const native=this.#bindInitialNativeSession(bound,runId,expected,{
+      signal:stop.signal,
       revision:view=>{current=view;},
       schedule:fn=>{scheduleChild=fn;},
       finish:result=>{
@@ -2839,7 +2845,9 @@ export class DurableClientStore {
       published:result=>{publication=result;}
     });
     if(native.kind!=='accepted') return native;
-    const result=await native.value.run(async root=>{
+    this.#activeControl.set(runId,stop);
+    let result:import('./standard-workflow.js').StandardWorkflowOutcome<O>;
+    try{result=await native.value.run(async root=>{
       if(!current||!bound.current()||!allowed(this.#options,'dispatch',runId)) return managedFailure('WORKFLOW_DURABLE_ADMISSION');
       executing=true;
       const live=()=>executing&&!root.signal.aborted?current:undefined;
@@ -2910,7 +2918,8 @@ export class DurableClientStore {
           return {status:'COMPLETE',value:decoded.value};
         });
       }finally{detachArtifacts();detach();executing=false;this.#liveMemoryViews.delete(live);}
-    },bound.definition.completion);
+    },bound.definition.completion);}finally{this.#activeControl.delete(runId);}
+    if(publication&&publication.kind==='accepted'&&['CANCELLED','TIMED_OUT'].includes(publication.value.phase))return publication;
     if(publication&&publication.kind!=='accepted') return publication;
     return publication&&(result.status==='COMPLETE'||result.status==='FAILED'||result.status==='REJECT'||suspend!==undefined)?publication:rejected('CONTROL_STOPPED');
   }
@@ -2922,7 +2931,7 @@ export class DurableClientStore {
     if(!allowed(this.#options,'dispatch',runId)) return rejected('SCOPE_DENIED');
     const claimed=this.claimRun(bound,runId,expectedRevision);
     if(claimed.kind!=='accepted'){
-      if(claimed.code==='DEADLINE_EXPIRED'){const current=this.inspect(runId);if(current.kind==='accepted'&&current.value.revision===expectedRevision){const stopped=this.#controlQuiescent(runId,current.value.controlRevision,'expire');if(stopped.kind==='accepted')return stopped;}}
+      if(claimed.code==='DEADLINE_EXPIRED'){const current=this.inspect(runId);if(current.kind==='accepted'&&current.value.revision===expectedRevision){const stopped=this.#controlRoot(runId,current.value.controlRevision,'expire');if(stopped.kind==='accepted')return stopped;}}
       return claimed;
     }
     return this.executeInitialContinuation(bound,runId,claimed.value);
@@ -3341,7 +3350,7 @@ export class DurableClientStore {
   }
 
   #bindInitialNativeSession<I,M extends object,S,O,C extends string>(bound:BoundDefinition<I,M,S,O,C>,runId:string,expected:RunView,
-    terminal?:{revision:(view:RunView)=>void;schedule:(fn:(root:NativeWorkflowContext,kind:'child'|'actor'|'region',slot:PersistentChild<unknown,unknown>|PersistentActor<unknown,unknown>|PersistentRegion<unknown,unknown>,key:string,input:unknown,stage?:string)=>Promise<import('./standard-workflow.js').StandardWorkflowOutcome<unknown>>)=>void;finish:(result:import('./standard-workflow.js').StandardWorkflowOutcome<unknown>)=>RootTerminalCandidate|undefined;checkpoint:()=>Readonly<{next:C;stateJson:string}>|undefined;wait?:()=>Readonly<{wait:WaitSpec}>|undefined;published:(result:DurableReply<RunView>)=>void},
+    terminal?:{signal?:AbortSignal;revision:(view:RunView)=>void;schedule:(fn:(root:NativeWorkflowContext,kind:'child'|'actor'|'region',slot:PersistentChild<unknown,unknown>|PersistentActor<unknown,unknown>|PersistentRegion<unknown,unknown>,key:string,input:unknown,stage?:string)=>Promise<import('./standard-workflow.js').StandardWorkflowOutcome<unknown>>)=>void;finish:(result:import('./standard-workflow.js').StandardWorkflowOutcome<unknown>)=>RootTerminalCandidate|undefined;checkpoint:()=>Readonly<{next:C;stateJson:string}>|undefined;wait?:()=>Readonly<{wait:WaitSpec}>|undefined;published:(result:DurableReply<RunView>)=>void},
   ):DurableReply<StandardWorkflowSession> {
     if(this.#closed||this.#creating||this.#bindings.get(bound)!==this.#effective||!bound.current()) return rejected('STORE_UNADMITTED');
     if(expected.id!==runId||(!terminal&&(expected.epoch!==1||expected.phase!=='RUNNING'))) return rejected('CONTROL_STOPPED');
@@ -3366,7 +3375,7 @@ export class DurableClientStore {
       if(remaining.activeMs<1||pending.value.wallMs!==undefined&&pending.value.wallMs<1) return rejected('BUDGET_EXHAUSTED');
       const ledger=new WorkflowResourceLedger(remaining.calls,remaining.steps,{maxWork:remaining.work,maxEvents:remaining.events,maxActiveScopes:remaining.activeScopes,
         ...(l.model?{model:{...l.model,maxCalls:remaining.modelCalls,maxRetries:remaining.modelRetries}}:{})});
-      const liveControl={...control,limits:{...l,maxActiveMs:Math.min(remaining.activeMs,pending.value.activeSliceMs),
+      const liveControl={...control,...(terminal?.signal?{signal:control.signal?AbortSignal.any([control.signal,terminal.signal]):terminal.signal}:{}),limits:{...l,maxActiveMs:Math.min(remaining.activeMs,pending.value.activeSliceMs),
         ...(pending.value.wallMs===undefined?{}:{maxWallMs:pending.value.wallMs})}};
       const actors=new Map(pending.value.pending.filter(x=>x.kind==='actor'&&x.parentId===runId).map(x=>[x.id,x]));
       const regions=new Map(pending.value.pending.filter(x=>x.kind==='region'&&x.parentId===runId&&x.regionProjection!==undefined).map(x=>[x.id,x]));
@@ -3469,7 +3478,8 @@ export class DurableClientStore {
           const clock=this.#rootAdmissionClocks.get(receipt.value);
           if(!clock) return false;
           const result=this.#rootAdmission(bound,runId,revision,clock,undefined,undefined,undefined,undefined,undefined,undefined,publication,checkpointPublication,undefined,waitPublication);
-          if(publication!==undefined||checkpointPublication!==undefined)terminal?.published(result.kind!=='accepted'?result:
+          if(result.kind==='accepted'&&['CANCELLED','TIMED_OUT'].includes(result.value.run.phase))terminal?.published(accepted(result.value.run));
+          else if(publication!==undefined||checkpointPublication!==undefined)terminal?.published(result.kind!=='accepted'?result:
             publication!==undefined&&!['SUCCEEDED','FAILED','REJECTED'].includes(result.value.run.phase)?rejected('CONTROL_STOPPED'):accepted(result.value.run));
           if(result.kind!=='accepted') return false;
           this.#rootAdmissionClocks.delete(receipt.value);
@@ -3709,8 +3719,10 @@ export class DurableClientStore {
         const row=tx.get<RunRow>(runSelect+' WHERE run_id=? AND scope_id=? AND def_key=?'+runBounds,[runId,scope,bound.key,p.maxCheckpointBytes,p.maxRecordBytes]);
         if(!row||!allowed(this.#options,'advance',runId)) return rejected('SCOPE_DENIED');
         if(row.epoch!==expectedEpoch||row.owner_incarnation!==encoded.value) return rejected('STALE_EPOCH');
-        if(row.revision!==expectedRevision||row.control_revision!==expectedControl) return rejected('REVISION_CONFLICT');
-        if(!['RUNNING','RECOVERING'].includes(row.phase)||row.stop_intent!=='none') return rejected('CONTROL_STOPPED');
+        const closing=!!settlement||!!nodeSettlement;
+        const stopped=closing&&(row.stop_intent==='cancel'||row.stop_intent==='timeout');
+        if(row.revision!==expectedRevision||row.control_revision!==expectedControl&&!(stopped&&row.control_revision===expectedControl+1)) return rejected('REVISION_CONFLICT');
+        if(!['RUNNING','RECOVERING'].includes(row.phase)||row.stop_intent!=='none'&&!stopped) return rejected('CONTROL_STOPPED');
         const original=decodePolicy(row.initial_policy_json,row.initial_policy_digest,'run');
         if(original.kind!=='accepted') return original;
         const intersection=intersectDurableLimits(original.value,bound.limits);
@@ -3720,7 +3732,13 @@ export class DurableClientStore {
         if(row.initial_policy_revision>policy.revision||bound.definition.limits.maxDepth>limits.maxDepth) return rejected('REVISION_CONFLICT');
         const time=currentTrustedTime(this.#options.policy,limits.maxKeyBytes);
         if(time.kind!=='accepted') return time;
-        const clock=validateRunClock(row,time.value,limits);
+        let deadline=closing&&row.deadline_ms!==null&&time.value.wallMs>=row.deadline_ms;
+        let stopping=stopped||deadline;
+        if(stopping){
+          if(!allowed(this.#options,'settle',runId))return rejected('SCOPE_DENIED');
+          publication=undefined;checkpointPublication=undefined;childPublication=undefined;waitPublication=undefined;
+        }
+        const clock=validateRunClock(stopping?{...row,deadline_ms:null}:row,time.value,limits);
         if(clock.kind!=='accepted') return clock;
         const table=durableDefinitionTable(bound.key);
         const local=tx.get<{continuation:string;checkpoint:Uint8Array}>('SELECT continuation,checkpoint FROM '+table+' WHERE run_id=? AND scope_id=? AND def_key=? AND revision=? AND length(CAST(continuation AS BLOB))<=? AND length(checkpoint)<=? AND length(local_memory)<=?',
@@ -3736,7 +3754,7 @@ export class DurableClientStore {
         // 等待闭包必须一致（每个等待已消费且恰有一个事件）；本次封印同时把这些事件标记为已并入。
         const waits=waitClosure(tx,runId,scope,limits);
         if(waits.kind!=='accepted'||
-           (!call&&(!settlement||publication!==undefined||checkpointPublication!==undefined)&&unresolvedOperation)||
+           (!stopping&&!call&&(!settlement||publication!==undefined||checkpointPublication!==undefined)&&unresolvedOperation)||
            !validArtifactClosure(tx,runId,scope,limits)) return rejected('CONTROL_STOPPED');
         const ledger=readRootAdmissionLedger(tx,row,native.value,limits,bound.definition.manifest,closure.value,policy.revision);
         if(ledger.kind!=='accepted') return ledger;
@@ -3752,7 +3770,12 @@ export class DurableClientStore {
         let finalTime=currentTrustedTime(this.#options.policy,limits.maxKeyBytes);
         if(finalTime.kind!=='accepted') return finalTime;
         if(finalTime.value.sourceId!==time.value.sourceId||finalTime.value.wallMs<time.value.wallMs) return {kind:'unknown' as const,code:'CLOCK_UNPROVEN' as const};
-        const finalClock=validateRunClock(row,finalTime.value,limits);
+        if(closing&&!stopping&&row.deadline_ms!==null&&finalTime.value.wallMs>=row.deadline_ms){
+          deadline=true;stopping=true;
+          if(!allowed(this.#options,'settle',runId))return rejected('SCOPE_DENIED');
+          publication=undefined;checkpointPublication=undefined;childPublication=undefined;waitPublication=undefined;
+        }
+        const finalClock=validateRunClock(stopping?{...row,deadline_ms:null}:row,finalTime.value,limits);
         if(finalClock.kind!=='accepted') return finalClock;
         if(!allowed(this.#options,'advance',runId)||!bound.current()) return rejected('SCOPE_DENIED');
         let settled=nodeSettlement?prepareNodeSettlement(row,native.value,ledger.value,nodeSettlement,limits):settlement?prepareRootSettlement(row,native.value,ledger.value,Math.max(1,Math.ceil(performance.now()-settlement.started)),limits):undefined;
@@ -3872,7 +3895,8 @@ export class DurableClientStore {
           const payload=encodeOccurrenceOutputProjection(runId,bound.definition.manifest,closure.value,id,value.value,limits,true,childPublication.regionProjection);
           if(payload.kind!=='accepted')return payload;
           const occurrenceRevision=checkpoint.value.occurrenceRevision+1;
-          const refs=checkpoint.value.children.map(c=>c.id===id?{...c,revision:1,...(childPublication.regionProjection?{projectionDigest:durableDigest(childPublication.regionProjection)}:{})}:c);
+          const projection=childPublication.regionProjection;
+          const refs=checkpoint.value.children.map(c=>c.id===id?{...c,revision:1,...(projection?{projectionDigest:durableDigest(projection)}:{})}:c);
           const rootBlob=encodeRootCheckpoint(bound,runId,row.input_digest,checkpoint.value.next,checkpoint.value.state,limits,occurrenceRevision,refs);
           if(rootBlob.kind!=='accepted')return rootBlob;
           const old=tx.get<{payload:Uint8Array}>("SELECT payload FROM dh_occurrences WHERE root_id=? AND occurrence_id=? AND status='pending' AND revision=0 AND length(payload)=?",[runId,id,node.encodedBytes]);
@@ -3896,21 +3920,28 @@ export class DurableClientStore {
         const childBytes=childEntry?logicalBytes([encoded.value,'RUNNING',childEntry.row.revision+1,childEntry.row.revision+1,row.epoch,finalTime.value.wallMs])-
           logicalBytes([childReentry?childEntry.row.owner_incarnation:null,childReentry?'RUNNING':'CREATED',childEntry.row.revision,childEntry.row.revision,childReentry?childEntry.row.epoch:0,childEntry.row.last_trusted_ms]):0;
         const mutation=settled?.value??reservation!.value;
+        const stopFinal=stopping&&settlement!==undefined&&settled?.value.open.admission_id==='root:'+row.epoch;
+        const stopIntent=stopping?(stopped?row.stop_intent:deadline?'timeout':'cancel'):row.stop_intent;
+        const nextControl=row.control_revision+Number(stopping&&row.stop_intent!==stopIntent);
+        const nextPhase:RunView['phase']=stopFinal?(stopIntent==='timeout'?'TIMED_OUT':'CANCELLED'):waitRow?'WAITING':row.phase;
+        const delivery=stopFinal?'unavailable':row.delivery;
+        const stopBytes=logicalBytes([nextControl,stopIntent,delivery])-logicalBytes([row.control_revision,row.stop_intent,row.delivery])+
+          (stopFinal?Buffer.byteLength(nextPhase)-Buffer.byteLength(row.phase):0);
         const safeBytes=safeBlob===undefined?0:logicalBytes([checkpointPublication!.next,safeBlob,safeOccurrenceRevision!])-
           logicalBytes([local.continuation,local.checkpoint,checkpoint.value.occurrenceRevision]);
         const terminalBytes=terminalJson===undefined?0:logicalBytes([terminalPhase,terminalJson,revision,'accepted',terminalOccurrenceRevision!,terminalBlob!])-
           logicalBytes([row.phase,'pending',checkpoint.value.occurrenceRevision,local.checkpoint]);
         const waitBytes=(waitRow?logicalBytes(waitRow.fields):0)+incorporate*(Buffer.byteLength('incorporated')-Buffer.byteLength('pending'))+
           (waitRow?Buffer.byteLength('WAITING')-Buffer.byteLength(row.phase):0);
-        const bytes=meta.logical_payload_bytes+mutation.bytes+terminalBytes+safeBytes+childBytes+(childResult?.bytes??0)+waitBytes+2*(Buffer.byteLength(String(revision))-Buffer.byteLength(String(row.revision)))+
+        const bytes=meta.logical_payload_bytes+mutation.bytes+terminalBytes+safeBytes+childBytes+(childResult?.bytes??0)+waitBytes+stopBytes+2*(Buffer.byteLength(String(revision))-Buffer.byteLength(String(row.revision)))+
           Buffer.byteLength(String(finalTime.value.wallMs))-Buffer.byteLength(String(row.last_trusted_ms));
-        if(!natural(revision)||!natural(bytes)||bytes>limits.maxPayloadBytes) return rejected('BOUND_EXCEEDED');
-        const view=runView({...row,revision,...(terminalJson===undefined?waitRow?{phase:'WAITING' as const}:{}:{phase:terminalPhase})},bound.pin);
+        if(!natural(revision)||!natural(nextControl)||!natural(bytes)||bytes>limits.maxPayloadBytes) return rejected('BOUND_EXCEEDED');
+        const view=runView({...row,revision,control_revision:nextControl,stop_intent:stopIntent,delivery,phase:terminalJson===undefined?nextPhase:terminalPhase},bound.pin);
         if(view.kind!=='accepted') return view;
         timeGate(started,limits.localOperationMs);
         requireDurableCapacity(this.#db,this.#identity.path,limits,Math.max(0,bytes-meta.logical_payload_bytes));
-        if(tx.run("UPDATE dh_runs SET revision=?,last_trusted_ms=?,budget_json=?,phase=? WHERE run_id=? AND scope_id=? AND def_key=? AND revision=? AND epoch=? AND control_revision=? AND owner_incarnation=? AND stop_intent='none'",
-          [revision,finalTime.value.wallMs,mutation.budget,waitRow?'WAITING':row.phase,runId,scope,bound.key,row.revision,row.epoch,row.control_revision,encoded.value]).changes!==1||
+        if(tx.run("UPDATE dh_runs SET revision=?,last_trusted_ms=?,budget_json=?,phase=?,control_revision=?,stop_intent=?,delivery=? WHERE run_id=? AND scope_id=? AND def_key=? AND revision=? AND epoch=? AND control_revision=? AND owner_incarnation=? AND stop_intent=?",
+          [revision,finalTime.value.wallMs,mutation.budget,nextPhase,nextControl,stopIntent,delivery,runId,scope,bound.key,row.revision,row.epoch,row.control_revision,encoded.value,row.stop_intent]).changes!==1||
           tx.run('UPDATE '+table+' SET revision=? WHERE run_id=? AND scope_id=? AND def_key=? AND revision=?',[revision,runId,scope,bound.key,row.revision]).changes!==1||
           (settled?tx.run("UPDATE dh_reservation SET state='settled',charge_json=? WHERE root_id=? AND admission_id=? AND epoch=? AND owner_incarnation=? AND state='open' AND charge_json=?",
             [settled.value.chargeJson,runId,settled.value.open.admission_id,row.epoch,encoded.value,settled.value.open.charge_json]).changes!==1:
@@ -3958,6 +3989,7 @@ export class DurableClientStore {
   }
 
   close():DurableReply<void> {
+    if(this.#activeControl.size)return rejected('OWNER_BUSY');
     if (this.#creating) return rejected('STORE_UNADMITTED');
     if (this.#closed) return accepted(undefined);
     try {this.#db.close();this.#closed=true;this.#pageCursor=undefined;this.#memoryCursor=undefined;this.#sharedCursor=undefined;return accepted(undefined);}

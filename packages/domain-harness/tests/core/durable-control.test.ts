@@ -81,3 +81,63 @@ test('T04b: quiescent approval pause and resume preserve the seal and reject sta
     }finally{sql.close();}
   }finally{store?.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+for(const mode of ['local-cancel','remote-cancel','deadline'] as const)test('T04b: active '+mode+' waits for actual settlement without late business publication',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-active-control-')),path=join(dir,'client.sqlite');
+  let known:KnownStoreIdentity|undefined,store:ClientWorkflowStoreElement|undefined,other:ClientWorkflowStoreElement|undefined;
+  let enter!:()=>void,release!:()=>void,aborted=false,steps=0,lateCalls=0,now=1000;
+  const entered=new Promise<void>(r=>{enter=r;}),gate=new Promise<void>(r=>{release=r;});
+  const manifest=DurableRebindManifest.declare(()=>{});
+  const def:DurableWorkflowDefinition<bigint,Record<never,never>,bigint,bigint,'finish'>={
+    pin:{definitionId:'active-control',version:'1',packageId:'control-fixtures',packageDigest:'b'.repeat(64),schemaVersion:1,codecId:'quantity',codecVersion:1,codecManifestDigest:'0'.repeat(64)},
+    input:quantity,state:quantity,output:quantity,memory:{},manifest,limits:{maxCalls:20,maxSteps:30,maxDepth:4},
+    control:()=>({limits:{maxWork:1000000,maxActiveMs:1000,maxWallMs:5000,maxSettlementMs:100,maxNoProgress:5,maxEvents:100,maxActiveScopes:4},
+      knowledge:{maxItems:10,equal:Object.is,current:()=>({epoch:0,context:{scope:'active-control',revisions:new Map()}})},current:()=>true}),
+    completion:{goal:'active-control',requiredKnowledge:[],terminalReads:0,validate:()=>({status:'COMPLETE',value:undefined})},
+    initialize:v=>({next:'finish',state:v}),continuations:{
+      finish:async(ctx,v)=>{steps++;ctx.root.signal.addEventListener('abort',()=>{aborted=true;},{once:true});enter();await gate;
+        await ctx.root.work(1,async()=>{lateCalls++;return {status:'COMPLETE',value:v};});
+        return {kind:'complete',outcome:{status:'COMPLETE',value:v}};
+      }
+    }};
+  const root={...def,pin:{...def.pin,codecManifestDigest:take(definitionManifestDigest(def,defaultDurableStoreLimits()))}};
+  const options:StoreOptions={path,namespace:'app',storeId:'active-control',declarations:manifest,policy:{
+    authorize:()=>({kind:'accepted',value:undefined}),
+    currentOwner:()=>({id:'owner',hostId:'local',processId:process.pid,incarnationNonce:'one'}),
+    trustedNow:()=>({kind:'accepted',value:{wallMs:now,sourceId:'clock'}}),
+    confirmContinuity:i=>JSON.stringify(i)===JSON.stringify(known)?{kind:'accepted',value:undefined}:{kind:'rejected',code:'RESTORE_UNPROVEN'},
+    verifyCurrentness:async()=>({kind:'rejected',code:'RESTORE_UNPROVEN'}),
+    confirmExclusiveMaintenance:()=>({kind:'accepted',value:undefined}),confirmFormerStopped:()=>({kind:'rejected',code:'OWNER_UNPROVEN'})
+  }};
+  try{
+    const initial=take(DurableClientStore.open(options,'create-new'));known=initial.identity;take(initial.close());
+    store=take(ClientWorkflowStoreElement.open(options,'open-known'));
+    other=take(ClientWorkflowStoreElement.open(options,'open-known'));
+    const flow=take(store.bind(root)),observer=take(other.bind(root)),created=take(await flow.start('active',12n));
+    const running=flow.resume(created.id,created.revision);
+    await entered;
+    const before=take(other.inspect(created.id));
+    const sql=new DatabaseSync(path);
+    try{
+      const open=()=>sql.prepare("SELECT count(*) AS n FROM dh_reservation WHERE root_id=? AND state='open'").get(created.id)?.n;
+      assert.equal(open(),1);
+      if(mode==='deadline'){
+        // 可信时钟跨过实际绝对期限，原生回调结束时结算超时而非发布成功。
+        now+=6000;
+        assert.equal(take(other.inspect(created.id)).phase,'RUNNING');assert.equal(open(),1);
+      }else{
+        const requested=take((mode==='local-cancel'?store:other).control(created.id,before.controlRevision,'cancel'));
+        assert.equal(requested.phase,'RUNNING');assert.equal(requested.reason,'STOP_CANCEL_REQUESTED');assert.equal(aborted,mode==='local-cancel');
+        assert.deepEqual(take(other.inspect(created.id)),requested);assert.equal(open(),1);
+        assert.equal(take(observer.readResult(created.id)).outcome,undefined);
+        assert.equal((await observer.resume(created.id,requested.revision)).kind,'rejected');
+        assert.equal(other.control(created.id,before.controlRevision,'cancel').kind,'rejected');
+      }
+      assert.equal(store.close().kind,'rejected');
+      release();const done=take(await running);assert.equal(done.phase,mode==='deadline'?'TIMED_OUT':'CANCELLED');assert.equal(done.delivery,'unavailable');
+      assert.equal(open(),0);assert.equal(steps,1);assert.equal(lateCalls,0);
+      assert.deepEqual(take(other.inspect(created.id)),done);assert.equal(take(observer.readResult(created.id)).outcome,undefined);
+      assert.equal(other.control(created.id,done.controlRevision,'resume').kind,'rejected');
+    }finally{sql.close();}
+  }finally{release();other?.close();store?.close();rmSync(dir,{recursive:true,force:true});}
+});
