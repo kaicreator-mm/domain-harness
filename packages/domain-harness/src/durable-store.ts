@@ -2962,7 +2962,7 @@ export class DurableClientStore {
       try {
         const memory=createLiveWorkflowMemory(this.#runtimeMemory(bound,root,live));
         const handler=(recovery?.resume??checkpoint.value.checkpoint.next) as C;
-        const detachContext=attachMemoryContext(root,memory,(selection,items,bytes)=>recovery?rejected('CONTROL_STOPPED'):this.#projectLiveMemory(bound,root,live,handler,selection,items,bytes));
+        const detachContext=attachMemoryContext(root,memory,(selection,items,bytes)=>recovery?rejected('CONTROL_STOPPED'):this.#projectLiveMemory(bound,root,live,handler,selection,items,bytes),bound.limits.maxRecordBytes);
         try{return await root.work(1,async()=>{
           if(!current||!bound.current()||!allowed(this.#options,'dispatch',runId)) return managedFailure('WORKFLOW_DURABLE_ADMISSION');
           const context:DurableExecutionContext<M>={root,memory,run:current,
@@ -3716,7 +3716,7 @@ export class DurableClientStore {
                 return await schedule(scope,'child',slot,key,input) as import('./standard-workflow.js').StandardWorkflowOutcome<CO>;
               },actor:()=>Promise.resolve(managedFailure<never>('WORKFLOW_DURABLE_ADMISSION')),
               region:()=>Promise.resolve(managedFailure<never>('WORKFLOW_DURABLE_ADMISSION')),acceptedWait:blocked});
-            const detachContext=attachMemoryContext(scope,memory,(selection,items,bytes)=>this.#projectLiveMemory(childBound,scope,live,entry.budget.next,selection,items,bytes));
+            const detachContext=attachMemoryContext(scope,memory,(selection,items,bytes)=>this.#projectLiveMemory(childBound,scope,live,entry.budget.next,selection,items,bytes),childBound.limits.maxRecordBytes);
             try{return await scope.work(1,async()=>{
               const handler=definition.continuations[entry.budget.next];
               if(!handler||!current())return managedFailure('WORKFLOW_DURABLE_ADMISSION');

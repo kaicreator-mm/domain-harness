@@ -7,7 +7,10 @@ import { ClientWorkflowStoreElement } from '../../src/durable-workflow.js';
 import { DurableRebindManifest, definitionManifestDigest } from '../../src/durable-codec.js';
 import { defaultDurableStoreLimits } from '../../src/durable-contract.js';
 import type { DurableReply, DurableValueCodec, DurableWorkflowDefinition, MemoryDomain, MemoryField, MemoryRef, MemoryScope, TrustedHostPolicy } from '../../src/durable-contract.js';
-import { projectMemoryFacts, selectMemoryContext, compactMemoryContext } from '../../src/workflow-memory-context.js';
+import { projectMemoryFacts, selectMemoryContext, compactMemoryContext, currentMemoryContext, validateMemoryArtifact, assembleMemoryModelRequest, readPreparedMemoryRequest } from '../../src/workflow-memory-context.js';
+import type { ModelRequest, ModelTurn } from '../../src/model-contract.js';
+import { ModelElement } from '../../src/model.js';
+import { DatabaseSync } from '@photostructure/sqlite';
 import { SQLiteDatabaseElement } from '@kaicreator/domain-harness';
 import { BookCatalogElement } from '../../../../examples/native-domain-app/combined/book-catalog.js';
 import { assessOffers } from '../../../../examples/qualification/procurement-witness/procurement.js';
@@ -215,7 +218,7 @@ test('T05a/b native: shared-only catalog recall and correction rebuild in the ac
       pin:{definitionId:'native-shared-catalog',version:'1',packageId:'context-fixtures',packageDigest:'a'.repeat(64),
         schemaVersion:1,codecId:quantity.id,codecVersion:1,codecManifestDigest:'0'.repeat(64)},
       input:quantity,state:quantity,output:quantity,manifest:localManifest,memory:{},
-      limits:{maxCalls:40,maxSteps:50,maxDepth:4},
+      limits:{maxCalls:90,maxSteps:120,maxDepth:4},
       control:()=>({limits:{maxWork:1000000,maxActiveMs:10000,maxWallMs:15000,maxSettlementMs:100,maxNoProgress:5,maxEvents:100,maxActiveScopes:4},
         knowledge:{maxItems:10,equal:Object.is,current:()=>({epoch:1,context:{scope:'catalog',revisions:new Map()}})},current:()=>true}),
       completion:{goal:'current catalog quote',requiredKnowledge:[],terminalReads:0,validate:()=>({status:'COMPLETE',value:undefined})},
@@ -234,7 +237,45 @@ test('T05a/b native: shared-only catalog recall and correction rebuild in the ac
         assert.equal(good.status,'COMPLETE');
         if(good.status!=='COMPLETE')throw Error('CATALOG_UNAVAILABLE');
         assert.equal(good.value.totalCents,2400);
-        const corrected=take(memory.correct('budget',original,candidate(2300n,'buyer-budget','2')));
+        assert.equal(currentMemoryContext(ctx.root,before),true);
+        const request:ModelRequest={system:'Quote only current budget',input:[{role:'user',text:'Quote two books'}],tools:[],
+          output:{kind:'text'},maxOutputTokens:32,requestKey:'quote',action:'initial',reason:'quote'};
+        const prepared=take(assembleMemoryModelRequest(ctx.root,ctx.memory,request,before));
+        assert.deepEqual(Object.keys(prepared),[]);
+        assert.equal(readPreparedMemoryRequest(ctx.root,{...prepared} as typeof prepared),undefined);
+        const captured=readPreparedMemoryRequest(ctx.root,prepared);
+        assert.ok(captured?.request.system.includes(before.text));
+        assert.equal(captured?.request.input[0]?.role,'user');
+        assert.notEqual(captured?.request.input,request.input);
+        assert.ok(Object.isFrozen(captured?.request.input));
+        assert.equal(assembleMemoryModelRequest(ctx.root,ctx.memory,{...request,input:[{role:'assistant',turn:{} as ModelTurn}]},before).kind,'rejected');
+        assert.equal(assembleMemoryModelRequest(ctx.root,ctx.memory,{...request,system:'x'.repeat(100000)},before).kind,'rejected');
+        let credentials=0;
+        const model=new ModelElement({id:'context-model',model:'test',protocol:'openai-chat',endpoint:'http://127.0.0.1:1/chat/completions',
+          credential:()=>{credentials++;return 'test';},tokenField:'max_tokens',features:{tools:false,jsonSchema:false,toolsWithJsonSchema:false},
+          limits:{requestBytes:8192,responseBytes:8192,maxOutputTokens:32,timeoutMs:1000}});
+        assert.notEqual((await model.generate(ctx.root,request)).status,'COMPLETE');assert.equal(credentials,0);
+        const artifact={id:'catalog-quote-v1',owner:{kind:'app' as const,id:'context'},runId:ctx.root.runId,occurrenceId:ctx.root.runId,
+          resourceKind:'catalog',version:'v1'};
+        let verified=0;
+        const actualQuote=()=>{const checked=catalog.verifyCurrent({isbn,quantity:2,budgetCents:2400,revision},good.value);
+          return checked.status==='COMPLETE'?accepted(BigInt(checked.value.totalCents)):denied<bigint>();};
+        assert.equal(take(await validateMemoryArtifact(ctx.root,before,artifact,async()=>{verified++;return actualQuote();})),2400n);
+        let corrected:MemoryRef|undefined;
+        const stale=await validateMemoryArtifact(ctx.root,before,{...artifact,id:'catalog-quote-stale'},async()=>{
+          verified++;corrected=take(memory.correct('budget',original,candidate(2300n,'buyer-budget','2')));return actualQuote();
+        });
+        assert.notEqual(stale.kind,'accepted');
+        assert.equal(verified,2);
+        assert.ok(corrected);
+        assert.equal(currentMemoryContext(ctx.root,before),false);
+        assert.equal(readPreparedMemoryRequest(ctx.root,prepared),undefined);
+        assert.equal(assembleMemoryModelRequest(ctx.root,ctx.memory,request,before).kind,'rejected');
+        assert.equal((await validateMemoryArtifact(ctx.root,before,artifact,async()=>{verified++;return accepted(2400n);})).kind,'rejected');
+        assert.equal(verified,2);
+        const sql=new DatabaseSync(join(h.dir,'client.sqlite'));
+        try{assert.equal(sql.prepare('SELECT count(*) n FROM dh_artifact WHERE artifact_id=?').get('catalog-quote-stale')?.n,0);}
+        finally{sql.close();}
         assert.equal(compactMemoryContext(ctx.root,ctx.memory,before,8192).kind,'rejected');
         assert.equal(select(original).kind,'rejected');
         const rebuilt=take(select(corrected));
