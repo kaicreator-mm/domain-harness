@@ -13,6 +13,12 @@ import { DurableRebindManifest, definitionManifestDigest } from '../../src/durab
 import { defaultDurableStoreLimits } from '../../src/durable-contract.js';
 import type { DurableReply, DurableValueCodec, DurableWorkflowDefinition, KnownStoreIdentity, OwnerIncarnation, RunView, StoreOptions, TrustedHostPolicy, WaitEvent, WaitSource, WaitSpec } from '../../src/durable-contract.js';
 import type { StandardJsonValue } from '../../src/standard-files.js';
+import { ClientWorkflowStoreElement } from '../../src/index.js';
+import { InventoryAuthority, commandDigest } from '../../../../examples/native-domain-app/action/authority.js';
+import type { ReserveCommand, Reply } from '../../../../examples/native-domain-app/action/authority.js';
+import { startLocalInventoryHost } from '../../../../examples/native-domain-app/action/local-host.js';
+import { assessOffers } from '../../../../examples/qualification/procurement-witness/procurement.js';
+import { offers } from '../../../../examples/qualification/procurement-witness/offers.js';
 
 // T04a：持久等待主路径（R38 P1-03）。持久化先于发布；来源在事务外验证；消费与事件原子落盘；
 // 显式 resume 以同一已接受输入重入；下一次封印把事件标记为已并入。两个真实进程死亡场景覆盖
@@ -268,4 +274,92 @@ for(const barrier of ['before-publish','after-consumption'] as const)test('T04a:
     assert.equal(sql.get('SELECT handler_state FROM dh_events WHERE run_id=?',id)!.handler_state,'incorporated');
     assert.equal(sql.get('SELECT count(*) AS n FROM dh_events WHERE run_id=?',id)!.n,1);
   }finally{await settle(resumer);await settle(worker);sql?.close();store?.close();rmSync(h.dir,{recursive:true,force:true});}
+});
+
+
+// T04c：复用真实库存 HTTP Host 与本地备件评估，验证连接不可用期间的独立业务与原始结果重连。
+test('T04c: actual remote host unavailable, local parts quote completes, original job readback resumes once',async()=>{
+  const principal='buyer',token='a'.repeat(64);
+  const command:ReserveCommand={id:'maintenance-job-1',tenant:'shop',resource:'component',version:0,quantity:3,grant:null};
+  let base='',reads=0,submits=0,localRuns=0,jobRuns=0;
+  const request=async(route:'submit'|'readback'):Promise<Reply|undefined>=>{
+    if(route==='submit')submits++;else reads++;
+    try{
+      const response=await fetch(base+'/'+route,{method:'POST',headers:{authorization:'Bearer '+token,'x-principal':principal,'content-type':'application/json'},
+        body:JSON.stringify(command),redirect:'error',signal:AbortSignal.timeout(2000)});
+      return response.ok?await response.json() as Reply:undefined;
+    }catch{return undefined;}
+  };
+  const source:WaitSource<bigint>={id:'inventory-job',pin:'inventory-job-v1',codec:quantity,verify:async e=>{
+    if(e.correlation!==command.id||e.decisionKey!=='done')return {kind:'rejected',code:'WAIT_MISMATCH'};
+    const reply=await request('readback');
+    if(!reply||reply.status!=='COMPLETE'||reply.value.id!==command.id||reply.value.digest!==commandDigest(principal,command)||reply.value.version!==command.version+1||
+      !Number.isSafeInteger(reply.value.remaining)||reply.value.remaining<1)return {kind:'unknown',code:'PROVIDER_UNKNOWN'};
+    const v=BigInt(reply.value.remaining);
+    return e.payload===v.toString()?{kind:'accepted',value:{value:v,sourceRevision:String(reply.value.version),evidenceRef:reply.value.digest}}:{kind:'rejected',code:'WAIT_MISMATCH'};
+  }};
+  const manifest=DurableRebindManifest.declare(r=>r.wait(source));
+  const local=definition<'quote'>(manifest,'offline-parts',{
+    quote:async(_ctx,v)=>{
+      localRuns++;const result=assessOffers(offers,Number(v),'urgent');
+      if(result.status!=='COMPLETE'||result.value.assessment.unknown.length)throw Error('LOCAL_PARTS_UNKNOWN');
+      const chosen=result.value.assessment.recommended[0];
+      assert.deepEqual(chosen,{id:'C',packs:2,units:6,cost:950,days:1});
+      return {kind:'complete',outcome:{status:'COMPLETE',value:BigInt(chosen.cost)}};
+    }
+  },v=>({next:'quote',state:v}));
+  const job=definition<'request'|'finish'>(manifest,'offline-inventory',{
+    request:async(_ctx,v)=>({kind:'wait',next:'finish',state:v,businessStatus:'WAIT',wait:{kind:'external-job',sourceId:source.id,
+      correlation:command.id,decisionKey:'done',inputCodecId:quantity.id,dueAt:Date.now(),prompt:{job:command.id}}}),
+    finish:async(ctx,v)=>{
+      jobRuns++;const input=take(ctx.acceptedWait(source));assert.ok(input);
+      assert.equal(input.value,17n);assert.equal(v,3n);
+      return {kind:'complete',outcome:{status:'COMPLETE',value:input.value}};
+    }
+  },v=>({next:'request',state:v}));
+  const h=harness(manifest),authorityPath=join(h.dir,'authority.sqlite'),authority=new InventoryAuthority(authorityPath);
+  let host:Awaited<ReturnType<typeof startLocalInventoryHost>>|undefined,store:ClientWorkflowStoreElement|undefined,sql:Sql|undefined;
+  try{
+    authority.initialize();authority.seed(command.tenant,command.resource,20,'PREAUTHORIZED');authority.allow(token,principal,command.tenant,command.resource);
+    const initial=take(DurableClientStore.open(h.options,'create-new'));h.known=initial.identity;take(initial.close());
+    store=take(ClientWorkflowStoreElement.open(h.options,'open-known'));
+    let remote=take(store.bind(job));const run=take(await remote.start('inventory-job',3n));
+    const waiting=take(await remote.resume(run.id,run.revision));assert.equal(waiting.phase,'WAITING');
+    const wait=take(remote.listPendingWaits(run.id,1)).records[0]!;
+    assert.equal(wait.spec.correlation,command.id);
+    assert.equal(take(store.listDue(10)).records[0]?.waitId,wait.waitId);assert.equal(reads,0);assert.equal(submits,0);
+    host=await startLocalInventoryHost(authorityPath);base=host.base;
+    // Host 显式发布一次已落盘的原始任务；到期页本身没有任何调度权限。
+    assert.equal((await request('submit'))?.status,'COMPLETE');
+    take(remote.acknowledgeWaitPublication(run.id,wait.waitId,wait.publicationRevision));
+    assert.deepEqual(authority.inspect(command.tenant,command.resource),{version:1,stock:17,effects:1});
+    await host.close();host=undefined;
+    const e:WaitEvent={waitId:wait.waitId,eventId:'original-job-receipt',expectedRevision:wait.expectedRevision,expectedControlRevision:wait.expectedControlRevision,
+      sourceId:source.id,correlation:command.id,decisionKey:'done',payload:'17'};
+    sql=openSql(h.path);
+    const before=sql.get('SELECT * FROM dh_wait WHERE wait_id=?',wait.waitId);
+    const stored=sql.get('SELECT * FROM dh_runs WHERE run_id=?',run.id);
+    assert.deepEqual(await remote.resolveWait(run.id,e),{kind:'unknown',code:'PROVIDER_UNKNOWN'});
+    assert.deepEqual(sql.get('SELECT * FROM dh_wait WHERE wait_id=?',wait.waitId),before);
+    assert.deepEqual(sql.get('SELECT * FROM dh_runs WHERE run_id=?',run.id),stored);
+    assert.equal(sql.get('SELECT count(*) AS n FROM dh_events WHERE run_id=?',run.id)?.n,0);
+    assert.equal((await remote.resume(run.id,waiting.revision)).kind,'rejected');assert.equal(jobRuns,0);
+    const parts=take(store.bind(local)),quote=take(await parts.start('maintenance-quote',6n));
+    assert.equal(take(await parts.resume(quote.id,quote.revision)).phase,'SUCCEEDED');
+    assert.deepEqual(take(parts.readResult(quote.id)).outcome,{status:'COMPLETE',value:950n});
+    assert.equal(localRuns,1);assert.equal(reads,1);assert.equal(submits,1);
+    take(store.close());store=take(ClientWorkflowStoreElement.open(h.options,'open-known'));remote=take(store.bind(job));
+    const original=take(remote.pendingWait(run.id,wait.waitId));assert.equal(original.waitId,wait.waitId);
+    assert.deepEqual(await remote.resolveWait(run.id,e),{kind:'unknown',code:'PROVIDER_UNKNOWN'});
+    assert.deepEqual(sql.get('SELECT * FROM dh_wait WHERE wait_id=?',wait.waitId),before);
+    const readCount=reads;assert.equal(take(store.listDue(10)).records[0]?.waitId,wait.waitId);assert.equal(reads,readCount);assert.equal(submits,1);
+    host=await startLocalInventoryHost(authorityPath);base=host.base;
+    const accepted=take(await remote.resolveWait(run.id,e));assert.equal(accepted.phase,'WAITING');
+    const done=take(await remote.resume(run.id,accepted.revision));assert.equal(done.phase,'SUCCEEDED');
+    assert.deepEqual(take(remote.readResult(run.id)).outcome,{status:'COMPLETE',value:17n});
+    assert.deepEqual(take(await remote.resolveWait(run.id,e)),done);
+    assert.equal(jobRuns,1);assert.equal(reads,3);assert.equal(submits,1);
+    assert.equal(take(store.listDue(10)).records.length,0);
+    assert.deepEqual(authority.inspect(command.tenant,command.resource),{version:1,stock:17,effects:1});
+  }finally{await host?.close();sql?.close();store?.close();authority.close();rmSync(h.dir,{recursive:true,force:true});}
 });
