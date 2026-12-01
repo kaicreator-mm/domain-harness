@@ -302,8 +302,7 @@ test('T03e Region re-entry refuses another open occurrence and duplicate current
     budget_json:'{}',initial_policy_revision:0,initial_policy_digest:'policy',initial_policy_json:'{}',delivery:'pending'};
   const native={maxCalls:20,maxSteps:20,maxWork:1000,maxEvents:100,maxActiveScopes:4};
   const entry=(admission_id:string,occurrence_id:string,epoch:number,state:'open'|'spent')=>({admission_id,occurrence_id,epoch,state,
-    owner_incarnation:owner,charge_json:'{}',active_reserved_ms:0,charge,model_profile_pin:null,model_protocol:null,
-    model_body_digest:null,model_dependency_stamp:null,model_policy_digest:null,model_dispatch_state:null});
+    owner_incarnation:owner,charge_json:'{}',active_reserved_ms:0,charge});
   const ledger:Ledger={clockSource:'clock',charge,chargeJson:'{}',remaining:{calls:15,steps:15,work:900,events:90,activeScopes:2,activeMs:1000,modelCalls:0,modelRetries:0},
     history:[entry('root:2',root,2,'open'),entry('region-live:1:3',id,1,'spent')],
     regions:new Map([[id,{id,maxWork:1000,charge,frameCost:1,live:true,pinDigest:'pin',inputDigest:'input',projection:'projection'}]]),
@@ -316,21 +315,19 @@ test('T03e Region re-entry refuses another open occurrence and duplicate current
   assert.deepEqual(prepareLiveRegion(row,native,duplicate,limits,id,charge),{kind:'rejected',code:'CONTROL_STOPPED'});
 });
 
-test('T05c recovery: unsealed model dispatch never becomes a wait or ordinary occurrence replay',()=>{
+test('T05c recovery: ordinary model debit requires a sealed business checkpoint before replay',()=>{
   type Ledger=Parameters<typeof interruptedOccurrences>[0];
   const charge={calls:1,steps:1,work:50000,activeScopes:1};
-  const ordinary={admission_id:'root:1',occurrence_id:'root',epoch:1,state:'spent' as const,
-    owner_incarnation:'owner',charge_json:'{}',active_reserved_ms:0,charge,model_profile_pin:null,model_protocol:null,
-    model_body_digest:null,model_dependency_stamp:null,model_policy_digest:null,model_dispatch_state:null};
-  const call={...ordinary,admission_id:'call:1:2'};
+  const root={admission_id:'root:1',occurrence_id:'root',epoch:1,state:'spent' as const,
+    owner_incarnation:'owner',charge_json:'{}',active_reserved_ms:0,charge};
+  const call={...root,admission_id:'call:1:2'};
   const ledger:Ledger={clockSource:'clock',charge,chargeJson:'{}',remaining:{calls:15,steps:15,work:900,events:90,activeScopes:2,activeMs:1000,modelCalls:1,modelRetries:0},
-    history:[ordinary,call],regions:new Map(),locals:new Map(),actors:new Map(),children:new Map()};
+    history:[root,call],regions:new Map(),locals:new Map(),actors:new Map(),children:new Map()};
   assert.deepEqual(interruptedOccurrences(ledger,1,true),['wait']);
-  for(const state of ['possibly-dispatched','unknown','observed'] as const){
-    const attempt={...call,admission_id:'model:1:3',model_dispatch_state:state,model_protocol:'openai-chat',
-      model_profile_pin:'a'.repeat(64),model_body_digest:'b'.repeat(64),model_dependency_stamp:'c'.repeat(64),model_policy_digest:'d'.repeat(64)};
-    const interrupted={...ledger,history:[ordinary,call,attempt]};
-    assert.equal(interruptedOccurrences(interrupted,1,true),undefined);
-    assert.equal(matchesSafeHistory(interrupted,1,true),false);
-  }
+  const model={...call,admission_id:'call:1:3',charge:{calls:1,steps:1,work:50000,events:2,modelCalls:1,modelRetries:0,outputTokens:16}};
+  const unsealed={...ledger,history:[root,call,model]};
+  assert.equal(interruptedOccurrences(unsealed,1,true),undefined);
+  assert.equal(matchesSafeHistory(unsealed,1,true),false);
+  const sealed={...unsealed,history:[{...root,state:'settled' as const,checkpoint:{digest:'a'.repeat(64),revision:4,occurrenceRevision:1}},call,model]};
+  assert.equal(matchesSafeHistory(sealed,1,true),true);
 });

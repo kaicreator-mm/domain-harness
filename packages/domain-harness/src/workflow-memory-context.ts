@@ -212,7 +212,7 @@ export function assembleMemoryModelRequest<M extends object>(root: NativeWorkflo
   } catch { return rejected('INVALID_DEFINITION'); }
 }
 
-/** 内部传输接线使用；真正调用前仍需持久模型尝试接纳，不能直接交给普通 generate。 */
+/** 内部传输接线使用；真正调用仍需原生作用域和已有执行预算接纳，不能直接交给普通 generate。 */
 export function readPreparedMemoryRequest(root: NativeWorkflowContext, handle: PreparedMemoryModelRequest): PreparedRequest | undefined {
   const binding = contextReaders.get(root), prepared = preparedRequests.get(handle);
   return binding && prepared && prepared.token === binding.token && currentMemoryContext(root, prepared.projection) ? prepared : undefined;

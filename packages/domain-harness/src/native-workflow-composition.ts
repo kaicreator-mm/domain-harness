@@ -326,7 +326,7 @@ export async function managedModelCall<T, P>(root: NativeWorkflowContext, profil
   prepare: (stamp:string, output:number) => Result<P>,
   action: (id: string, attempt: number, check: () => boolean, signal: AbortSignal, stamp: string, prepared:P) => Promise<{
     outcome: Result<T>; usage: import('./workflow-managed-contract.js').ModelUsage; retryable: boolean;
-  }>): Promise<Result<T>> {
+  }>, memoryBound=false): Promise<Result<T>> {
   const life = scopeLifetime(root), runtime = life.managed, scope = life.scope;
   if (!life.admissible() || !runtime || !scope) return managedFailure('WORKFLOW_MODEL_CONTROL_REQUIRED');
   const { requestKey: key, action: kind, maxOutputTokens: output, reason } = request;
@@ -340,9 +340,9 @@ export async function managedModelCall<T, P>(root: NativeWorkflowContext, profil
   if (retry ? !previous || previous.state !== 'failed' || !previous.retryable
     || (kind === 'retry' ? previous.profile !== profile : previous.profile === profile) : previous !== undefined)
     return managedFailure('MODEL_ATTEMPT_INVALID');
-  const charge = runtime.ledger.reserve(scope.owner, { calls: 1, steps: 1, modelCalls: 1, modelRetries: Number(retry),
+  const charge = runtime.reserveModel(scope, { calls: 1, steps: 1, modelCalls: 1, modelRetries: Number(retry),
     outputTokens: output, events: 2, work: 3 + Math.ceil((profile.limits.requestBytes + profile.limits.responseBytes) / 256)
-      + 4 * 8192 + 2 * EVENT_SCAN_WORK + 8 * runtime.frameChainCost(scope) }, scope.local);
+      + 4 * 8192 + 2 * EVENT_SCAN_WORK + 8 * runtime.frameChainCost(scope) }, memoryBound);
   if (!charge.ok) return managedFailure(charge.code);
   const entry: ModelAttempt = { id: previous?.id ?? randomUUID(), attempt: (previous?.attempt ?? 0) + 1, profile, state: 'pending', retryable: false };
   history.set(key, entry);

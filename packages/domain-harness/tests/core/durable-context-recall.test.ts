@@ -9,7 +9,9 @@ import { defaultDurableStoreLimits } from '../../src/durable-contract.js';
 import type { DurableReply, DurableValueCodec, DurableWorkflowDefinition, MemoryDomain, MemoryField, MemoryRef, MemoryScope, TrustedHostPolicy } from '../../src/durable-contract.js';
 import { projectMemoryFacts, selectMemoryContext, compactMemoryContext, currentMemoryContext, validateMemoryArtifact, assembleMemoryModelRequest, readPreparedMemoryRequest } from '../../src/workflow-memory-context.js';
 import type { ModelRequest, ModelTurn } from '../../src/model-contract.js';
-import { ModelElement } from '../../src/model.js';
+import { ModelElement, generateMemoryModel } from '../../src/model.js';
+import { createServer } from 'node:http';
+import { once } from 'node:events';
 import { DatabaseSync } from '@photostructure/sqlite';
 import { SQLiteDatabaseElement } from '@kaicreator/domain-harness';
 import { BookCatalogElement } from '../../../../examples/native-domain-app/combined/book-catalog.js';
@@ -295,4 +297,85 @@ test('T05a/b native: shared-only catalog recall and correction rebuild in the ac
     assert.deepEqual(take(workflow.readResult(started.id)).outcome,{status:'REJECT',reason:{code:'BUDGET_WITHDRAWN',message:'Current budget unavailable'}});
     assert.equal(catalog.handled,2);
   }finally{db.close();h.close();}
+});
+
+test('T05c: prepared root model uses ordinary workflow limits and existing two protocol transports',async()=>{
+  const domain:MemoryDomain<{budget:bigint}>={id:'model-catalog',pin:'v1',fields:{budget:field(quantity,'buyer-budget')}};
+  const manifest=DurableRebindManifest.declare(r=>r.memory(domain));
+  const h=harness(manifest);
+  const observed:{path:string;body:unknown}[]=[];
+  const server=createServer((req,res)=>{
+    let body='';
+    req.setEncoding('utf8');req.on('data',(part:string)=>{body+=part;});
+    req.on('end',()=>{
+      observed.push({path:req.url??'',body:JSON.parse(body) as unknown});
+      res.setHeader('content-type','application/json');
+      res.end(JSON.stringify(req.url==='/messages'?{content:[{type:'text',text:'2400'}],stop_reason:'end_turn'}:
+        {choices:[{message:{role:'assistant',content:'2400'},finish_reason:'stop'}]}));
+    });
+  });
+  server.listen(0,'127.0.0.1');await once(server,'listening');
+  try{
+    const address=server.address();if(!address||typeof address==='string')throw Error('FIXTURE_ADDRESS');
+    const ref=take(take(h.store.memory(domain)).capture('budget',scope,candidate(2400n,'buyer-budget')));
+    for(const protocol of ['openai-chat','anthropic-messages'] as const){
+      let credentials=0,withdraw=false;
+      const model=new ModelElement({id:protocol,model:'loopback-fixture',protocol,
+        endpoint:'http://127.0.0.1:'+address.port+(protocol==='openai-chat'?'/chat/completions':'/messages'),
+        credential:async()=>{credentials++;if(withdraw)h.allowShared(false);return 'fixture';},
+        ...(protocol==='openai-chat'?{tokenField:'max_tokens' as const}:{anthropicVersion:'2023-06-01'}),
+        features:{tools:false,jsonSchema:false,toolsWithJsonSchema:false},limits:{requestBytes:8192,responseBytes:8192,maxOutputTokens:32,timeoutMs:1000}});
+      const d:DurableWorkflowDefinition<bigint,Record<never,never>,bigint,bigint,'finish'>={
+        pin:{definitionId:'native-model-'+protocol,version:'1',packageId:'context-fixtures',packageDigest:'a'.repeat(64),
+          schemaVersion:1,codecId:quantity.id,codecVersion:1,codecManifestDigest:'0'.repeat(64)},
+        input:quantity,state:quantity,output:quantity,manifest,memory:{},
+        limits:{maxCalls:50,maxSteps:70,maxDepth:3},
+        control:()=>({limits:{maxWork:2000000,maxActiveMs:10000,maxWallMs:15000,maxSettlementMs:100,maxNoProgress:5,maxEvents:100,maxActiveScopes:4,
+          model:{maxCalls:1,maxRetries:0,maxOutputTokens:32}},
+          knowledge:{maxItems:10,equal:Object.is,current:()=>({epoch:1,context:{scope:'model-catalog',revisions:new Map()}})},current:()=>true}),
+        completion:{goal:'catalog quote',requiredKnowledge:[],terminalReads:0,validate:()=>({status:'COMPLETE',value:undefined})},
+        initialize:v=>({next:'finish',state:v}),
+        continuations:{finish:async(ctx)=>{
+          const p=take(selectMemoryContext(ctx.root,ctx.memory,1,8192,{required:[ref],optional:[]}));
+          const request:ModelRequest={system:'Return current budget',input:[{role:'user',text:'Quote two books'}],tools:[],
+            output:{kind:'text'},maxOutputTokens:16,requestKey:'quote',action:'initial',reason:'quote'};
+          const startCredentials=credentials;
+          assert.equal((await model.generate(ctx.root,request)).status,'FAILED');
+          assert.equal(credentials,startCredentials);
+          const prepared=take(assembleMemoryModelRequest(ctx.root,ctx.memory,request,p));
+          const turn=await generateMemoryModel(ctx.root,model,prepared);
+          if(withdraw){
+            assert.notEqual(turn.status,'COMPLETE');
+            h.allowShared(true);
+            return {kind:'complete',outcome:{status:'REJECT',reason:{code:'STALE',message:'Budget unavailable'}}};
+          }
+          assert.equal(turn.status,'COMPLETE');
+          assert.equal(turn.value.text,'2400');
+          const second=take(assembleMemoryModelRequest(ctx.root,ctx.memory,{...request,requestKey:'second'},p));
+          assert.notEqual((await generateMemoryModel(ctx.root,model,second)).status,'COMPLETE');
+          assert.equal(credentials,startCredentials+1);
+          return {kind:'complete',outcome:{status:'COMPLETE',value:BigInt(turn.value.text)}};
+        }},
+      };
+      const def={...d,pin:{...d.pin,codecManifestDigest:take(definitionManifestDigest(d,defaultDurableStoreLimits()))}};
+      const workflow=take(h.store.bind(def));
+      const n=observed.length;
+      for(const stale of [false,true]){
+        withdraw=stale;
+        const run=take(await workflow.start(protocol+(stale?'-withdraw':'-quote'),2n));
+        const end=take(await workflow.resume(run.id,run.revision));
+        assert.equal(end.phase,stale?'REJECTED':'SUCCEEDED');
+        const sql=new DatabaseSync(join(h.dir,'client.sqlite'));
+        try{
+          const rows=sql.prepare('SELECT admission_id,charge_json,model_dispatch_state FROM dh_reservation WHERE root_id=?').all(run.id);
+          const attempts=rows.filter(r=>(JSON.parse(String(r.charge_json)) as {modelCalls?:number}).modelCalls===1);
+          assert.equal(attempts.length,1);assert.match(String(attempts[0]?.admission_id),/^call:/);
+          assert.ok(rows.every(r=>r.model_dispatch_state===null));
+        }finally{sql.close();}
+      }
+      assert.equal(observed.length,n+1);
+      assert.ok(JSON.stringify(observed[n]?.body).includes('2400'));
+      assert.equal(credentials,2);
+    }
+  }finally{server.close();await once(server,'close');h.close();}
 });

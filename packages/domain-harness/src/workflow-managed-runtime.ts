@@ -534,6 +534,15 @@ export class ManagedRuntime {
     finally{this.#reservationKind=undefined;this.#declaredOccurrence=undefined;this.#regionSpec=undefined;}
   }
 
+  /** 只为受控记忆请求复用持久根的普通调用记录；临时 Workflow 保留原模型预算。 */
+  public reserveModel(scope:ManagedScope,charge:ResourceCharge,memoryBound:boolean):ReturnType<WorkflowResourceLedger['reserve']> {
+    if(!this.#durableRoot)return this.ledger.reserve(scope.owner,charge,scope.local);
+    if(!memoryBound||scope!==this.#durableScope||!this.available()||this.#reservationKind!==undefined)return {ok:false,code:'WORKFLOW_DURABLE_ADMISSION'};
+    this.#reservationKind='call';
+    try{return this.ledger.reserve(scope.owner,charge,scope.local);}
+    finally{this.#reservationKind=undefined;}
+  }
+
   public reserveCall(scope: ManagedScope, calls: number, units: number):
     { frame: ScopeFrames } | { code: string } {
     if (!this.available()) return { code: 'WORKFLOW_STOPPED' };

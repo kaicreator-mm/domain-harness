@@ -35,8 +35,8 @@ import type { RootCheckpointState, PendingOccurrenceRequest, PendingOccurrence, 
 import { requireDurableCapacity, DurableCapacityError, logicalBytes } from './durable-storage-budget.js';
 import { localMemoryRef, localMemoryLocator, decodeLocalMemoryPayload, inspectLocalMemoryEntry, currentLocalMemory, memoryExpiry, snapshotLocalMemoryQuery, snapshotSharedMemoryQuery, sharedMemoryRef, sharedMemoryLocator, prepareDirectMemoryEntry, inspectDirectMemoryEntry, derivedMemorySources, mergeMemoryProvenance, revalidateMemoryValue, memoryFactDigest, memoryRetiredDigests, retireMemoryFact } from './workflow-memory.js';
 import type { LocalMemoryIdentity, LocalMemoryPayload, LocalMemoryEntry } from './workflow-memory.js';
-import { ownerEncoding, readOwner, validateRunClock, readRootAdmissionLedger, prepareRootAdmission, prepareRootRecovery, prepareRootSettlement, prepareRootCall, prepareRootModelAttempt, prepareRootNode, prepareNodeSettlement, prepareActorEntry, prepareLiveRegion, prepareLiveChild, hasOpenChildChain, encodeChildResult, matchesSafeCheckpoint, matchesSafeHistory, interruptedOccurrences, settledAdmission } from './durable-admission.js';
-import type { ChildBudget, OperationRecoverySeal, ModelAttemptSeal } from './durable-admission.js';
+import { ownerEncoding, readOwner, validateRunClock, readRootAdmissionLedger, prepareRootAdmission, prepareRootRecovery, prepareRootSettlement, prepareRootCall, prepareRootNode, prepareNodeSettlement, prepareActorEntry, prepareLiveRegion, prepareLiveChild, hasOpenChildChain, encodeChildResult, matchesSafeCheckpoint, matchesSafeHistory, interruptedOccurrences, settledAdmission } from './durable-admission.js';
+import type { ChildBudget, OperationRecoverySeal } from './durable-admission.js';
 import { DURABLE_SCHEMA_VERSION, installDurableSchema, verifyDurableSchema, installDurableDefinition, durableDefinitionTable, durableDefinitionSql, durableStructuralDefinitionBound } from './durable-schema.js';
 
 type Mode = 'create-new' | 'open-known';
@@ -3596,8 +3596,10 @@ export class DurableClientStore {
           }};
         }
         if(kind==='call'){
-          if(!issued||local!==undefined||keys.filter(k=>!['calls','steps','work'].includes(k)).some(k=>(actual[k]??0)!==0)) return undefined;
-          const result=this.#rootAdmission(bound,runId,revision,undefined,undefined,{calls:actual.calls,steps:actual.steps,work:actual.work??0});
+          const model=(actual.modelCalls??0)>0;
+          if(!issued||local!==undefined||keys.filter(k=>!(model?['calls','steps','work','events','modelCalls','modelRetries','outputTokens']:['calls','steps','work']).includes(k)).some(k=>(actual[k]??0)!==0)) return undefined;
+          const call={calls:actual.calls,steps:actual.steps,work:actual.work??0,...(model?{events:actual.events??0,modelCalls:actual.modelCalls??0,modelRetries:actual.modelRetries??0,outputTokens:actual.outputTokens??0}:{})};
+          const result=this.#rootAdmission(bound,runId,revision,undefined,undefined,call);
           if(result.kind!=='accepted') return undefined;
           revision=result.value.run;terminal?.revision(revision);
           if(terminal&&!allowed(this.#options,'dispatch',runId)) return undefined;
@@ -3818,18 +3820,6 @@ export class DurableClientStore {
     return this.#rootAdmission(bound,runId,expected,undefined,occurrenceId);
   }
 
-  /** 内部账本接线：仅记录可能发送及扣费，不签发传输权限；实际发送门禁须另行绑定真实模型和依赖。 */
-  reserveRootModelAttempt<I,M extends object,S,O,C extends string>(
-    bound:BoundDefinition<I,M,S,O,C>,runId:string,expected:Pick<RunView,'revision'|'epoch'|'controlRevision'>,
-    charge:ResourceCharge,seal:ModelAttemptSeal,
-  ):DurableReply<Readonly<{run:RunView;admissionId:string}>> {
-    const snapshot=canonicalDurableJson({charge,seal},bound.limits,bound.limits.maxRecordBytes);
-    if(snapshot.kind!=='accepted')return snapshot;
-    const modelAttempt=JSON.parse(snapshot.value) as Readonly<{charge:ResourceCharge;seal:ModelAttemptSeal}>;
-    return this.#rootAdmission(bound,runId,expected,undefined,undefined,undefined,undefined,undefined,undefined,undefined,
-      undefined,undefined,undefined,undefined,modelAttempt);
-  }
-
   /** 只结算本连接真实签发的根预约；重开不能恢复单调时间证明。 */
   settleRootEntry<I,M extends object,S,O,C extends string>(
     bound:BoundDefinition<I,M,S,O,C>,runId:string,receipt:Readonly<{run:RunView;admissionId:string}>,
@@ -3846,7 +3836,6 @@ export class DurableClientStore {
     bound:BoundDefinition<I,M,S,O,C>,runId:string,expected:Pick<RunView,'revision'|'epoch'|'controlRevision'>,
     settlement?:Readonly<{runId:string;epoch:number;revision:number;started:number}>,regionId?:string,call?:ResourceCharge,node?:{spec:FixedNodeChargeSpec;charge:ResourceCharge},nodeSettlement?:string,actor?:{id:string;charge:ResourceCharge},liveRegion?:{id:string;charge:ResourceCharge;spec?:RegionOperationChargeSpec;nodeSpec?:FixedNodeChargeSpec;child?:'entry'|'call'},publication?:RootTerminalPublication,checkpointPublication?:Readonly<{next:C;stateJson:string;current:()=>boolean}>,childPublication?:Readonly<{id:string;output:string;current:()=>boolean;regionProjection?:string}>,
     waitPublication?:Readonly<{wait:WaitSpec;current:()=>boolean}>,
-    modelAttempt?:Readonly<{charge:ResourceCharge;seal:ModelAttemptSeal}>,
   ):DurableReply<RootAdmissionReceipt> {
     if(this.#closed||this.#creating) return rejected('STORE_UNADMITTED');
     const policy=this.#effective,p=policy.limits,scope=this.#options.namespace;
@@ -3909,19 +3898,12 @@ export class DurableClientStore {
            !validArtifactClosure(tx,runId,scope,limits)) return rejected('CONTROL_STOPPED');
         const ledger=readRootAdmissionLedger(tx,row,native.value,limits,bound.definition.manifest,closure.value,policy.revision);
         if(ledger.kind!=='accepted') return ledger;
-        if(modelAttempt&&(!allowed(this.#options,'dispatch',runId)||modelAttempt.seal.policyDigest!==policy.digest))return rejected('SCOPE_DENIED');
-        // 未观察的模型发送不能成为成功结果或安全检查点；允许现有根资源结算。
-        if(settlement&&ledger.value.history.some(x=>x.model_dispatch_state!==null&&x.model_dispatch_state!=='observed')){
-          publication=undefined;checkpointPublication=undefined;waitPublication=undefined;
-        }
         if(!settlement&&!nodeSettlement&&(meta.subject_count>=limits.maxStageSubjects||ledger.value.history.length>=limits.maxOperationsPerRun)) return rejected('BOUND_EXCEEDED');
         const activeChild=liveRegion?.child?ledger.value.children.get(liveRegion.id):undefined;
         const childEntry=liveRegion?.child==='entry'?activeChild:undefined;
         if(liveRegion?.child&&(!activeChild||!activeChild.bound.current()||!allowed(this.#options,'advance',activeChild.id)||!allowed(this.#options,'dispatch',activeChild.id)))return rejected('SCOPE_DENIED');
         if(activeChild){const childClock=validateRunClock(activeChild.row,time.value,activeChild.bound.limits);if(childClock.kind!=='accepted')return childClock;}
-        const modelReservation=modelAttempt?prepareRootModelAttempt(row,native.value,ledger.value,limits,modelAttempt.charge,modelAttempt.seal):undefined;
-        if(modelReservation&&modelReservation.kind!=='accepted')return modelReservation;
-        const reservation=settlement||nodeSettlement?undefined:liveRegion?.child?prepareLiveChild(row,native.value,ledger.value,limits,liveRegion.id,liveRegion.charge,liveRegion.child==='call'):liveRegion?prepareLiveRegion(row,native.value,ledger.value,limits,liveRegion.id,liveRegion.charge,liveRegion.spec,liveRegion.nodeSpec):actor?prepareActorEntry(row,native.value,ledger.value,limits,actor.id,actor.charge):node?prepareRootNode(row,native.value,ledger.value,limits,node.spec,node.charge):modelReservation?modelReservation:call?prepareRootCall(row,native.value,ledger.value,limits,call):prepareRootAdmission(row,native.value,ledger.value,limits,regionId);
+        const reservation=settlement||nodeSettlement?undefined:liveRegion?.child?prepareLiveChild(row,native.value,ledger.value,limits,liveRegion.id,liveRegion.charge,liveRegion.child==='call'):liveRegion?prepareLiveRegion(row,native.value,ledger.value,limits,liveRegion.id,liveRegion.charge,liveRegion.spec,liveRegion.nodeSpec):actor?prepareActorEntry(row,native.value,ledger.value,limits,actor.id,actor.charge):node?prepareRootNode(row,native.value,ledger.value,limits,node.spec,node.charge):call?prepareRootCall(row,native.value,ledger.value,limits,call):prepareRootAdmission(row,native.value,ledger.value,limits,regionId);
         if(reservation&&reservation.kind!=='accepted') return reservation;
         const finalOwner=currentOwner(this.#options.policy,limits.maxKeyBytes);
         if(finalOwner.kind!=='accepted'||JSON.stringify(finalOwner.value)!==JSON.stringify(owner.value)) return {kind:'unknown' as const,code:'OWNER_UNPROVEN' as const};
@@ -3986,7 +3968,7 @@ export class DurableClientStore {
         let safeBlob:Uint8Array|undefined,safeOccurrenceRevision:number|undefined;
         if(checkpointPublication){
           if(publication||!settlement||!settled||settled.value.open.admission_id!=='root:'+row.epoch||!matchesSafeHistory(ledger.value,row.epoch-1,waits.value.count>0)||
-            closure.value.some(n=>n.status!=='accepted')||ledger.value.history.some(x=>!x.admission_id.startsWith('root:')&&!x.admission_id.startsWith('call:')&&!x.admission_id.startsWith('child-entry:')&&!x.admission_id.startsWith('child-call:')&&!x.admission_id.startsWith('actor:')&&!x.admission_id.startsWith('region-live:')&&!x.admission_id.startsWith('region-op:')&&!x.admission_id.startsWith('region-node:')&&!(x.admission_id.startsWith('model:')&&x.model_dispatch_state==='observed'))||
+            closure.value.some(n=>n.status!=='accepted')||ledger.value.history.some(x=>!x.admission_id.startsWith('root:')&&!x.admission_id.startsWith('call:')&&!x.admission_id.startsWith('child-entry:')&&!x.admission_id.startsWith('child-call:')&&!x.admission_id.startsWith('actor:')&&!x.admission_id.startsWith('region-live:')&&!x.admission_id.startsWith('region-op:')&&!x.admission_id.startsWith('region-node:'))||
             !allowed(this.#options,'settle',runId)||!allowed(this.#options,'dispatch',runId)) return rejected('CONTROL_STOPPED');
           const state=decodeDurableValue(bound.definition.state,checkpointPublication.stateJson,limits,limits.maxCheckpointBytes);
           const old=encodeDurableValue(bound.definition.state,checkpoint.value.state,limits,limits.maxCheckpointBytes);
@@ -4100,15 +4082,12 @@ export class DurableClientStore {
         if(view.kind!=='accepted') return view;
         timeGate(started,limits.localOperationMs);
         requireDurableCapacity(this.#db,this.#identity.path,limits,Math.max(0,bytes-meta.logical_payload_bytes));
-        if(modelAttempt&&(!bound.current()||!allowed(this.#options,'dispatch',runId)))return rejected('SCOPE_DENIED');
         if(tx.run("UPDATE dh_runs SET revision=?,last_trusted_ms=?,budget_json=?,phase=?,control_revision=?,stop_intent=?,delivery=? WHERE run_id=? AND scope_id=? AND def_key=? AND revision=? AND epoch=? AND control_revision=? AND owner_incarnation=? AND stop_intent=?",
           [revision,finalTime.value.wallMs,mutation.budget,nextPhase,nextControl,stopIntent,delivery,runId,scope,bound.key,row.revision,row.epoch,row.control_revision,encoded.value,row.stop_intent]).changes!==1||
           tx.run('UPDATE '+table+' SET revision=? WHERE run_id=? AND scope_id=? AND def_key=? AND revision=?',[revision,runId,scope,bound.key,row.revision]).changes!==1||
           (settled?tx.run("UPDATE dh_reservation SET state='settled',charge_json=? WHERE root_id=? AND admission_id=? AND epoch=? AND owner_incarnation=? AND state='open' AND charge_json=?",
             [settled.value.chargeJson,runId,settled.value.open.admission_id,row.epoch,encoded.value,settled.value.open.charge_json]).changes!==1:
-            (modelReservation?tx.run('INSERT INTO dh_reservation(root_id,admission_id,occurrence_id,epoch,owner_incarnation,charge_json,active_reserved_ms,state,model_profile_pin,model_protocol,model_body_digest,model_dependency_stamp,model_policy_digest,model_dispatch_state) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
-              [...modelReservation.value.fields,...modelReservation.value.modelFields]).changes!==1:
-              tx.run('INSERT INTO dh_reservation(root_id,admission_id,occurrence_id,epoch,owner_incarnation,charge_json,active_reserved_ms,state) VALUES(?,?,?,?,?,?,?,?)',reservation!.value.fields).changes!==1))||
+            tx.run('INSERT INTO dh_reservation(root_id,admission_id,occurrence_id,epoch,owner_incarnation,charge_json,active_reserved_ms,state) VALUES(?,?,?,?,?,?,?,?)',reservation!.value.fields).changes!==1)||
           debits.some(d=>d.prior===undefined?
             tx.run('INSERT INTO dh_local_budget(root_id,occurrence_id,parent_occurrence,remaining_work) VALUES(?,?,?,?)',[runId,d.id,d.parent??null,d.remaining]).changes!==1:
             tx.run('UPDATE dh_local_budget SET remaining_work=? WHERE root_id=? AND occurrence_id=? AND parent_occurrence IS ? AND remaining_work=?',[d.remaining,runId,d.id,d.parent??null,d.prior]).changes!==1)||
@@ -4145,7 +4124,7 @@ export class DurableClientStore {
         timeGate(started,limits.localOperationMs);
         return accepted(Object.freeze({run:view.value,admissionId:settled?.value.open.admission_id??reservation!.value.fields[1],...(childEntry&&childView?.kind==='accepted'?{child:{budget:childEntry,view:childView.value}}:{})}));
       });
-      if(result.kind==='accepted'&&!settlement&&!call&&!node&&!nodeSettlement&&!actor&&!liveRegion&&!modelAttempt) this.#rootAdmissionClocks.set(result.value,{runId,epoch:result.value.run.epoch,revision:result.value.run.revision,started});
+      if(result.kind==='accepted'&&!settlement&&!call&&!node&&!nodeSettlement&&!actor&&!liveRegion) this.#rootAdmissionClocks.set(result.value,{runId,epoch:result.value.run.epoch,revision:result.value.run.revision,started});
       return result;
     } catch(error) {return failure(error);}
     finally {this.#creating=false;}
