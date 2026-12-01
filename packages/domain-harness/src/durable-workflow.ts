@@ -1,6 +1,6 @@
 import { DurableClientStore } from './durable-store.js';
 import { accepted } from './durable-contract.js';
-import type { DurableReply, DurableStoreLimits, DurableWorkflowDefinition, EffectiveStorePolicy, RunPage, RunView, DurableResultView, StoreOptions, WorkflowMemoryAccess, MemoryDomain, MemoryCandidate, MemoryScope, MemoryRef, MemoryRecord, MemoryQuery, MemoryPage, MemoryMetadata, OperationObservation } from './durable-contract.js';
+import type { DurableReply, DurableStoreLimits, DurableWorkflowDefinition, EffectiveStorePolicy, RunPage, RunView, DurableResultView, StoreOptions, WorkflowMemoryAccess, MemoryDomain, MemoryCandidate, MemoryScope, MemoryRef, MemoryRecord, MemoryQuery, MemoryPage, MemoryMetadata, OperationObservation, PendingWaitView, WaitEvent, DueWaitPage } from './durable-contract.js';
 import type { BoundDefinition } from './durable-codec.js';
 
 type WorkflowFactory=<I,M extends object,S,O,C extends string>(
@@ -42,6 +42,19 @@ export class DurableWorkflowElement<I,M extends object,S,O,C extends string> {
   readResult(runId:string):DurableReply<DurableResultView<O>> {
     return this.#store.readBoundResult(this.#bound,runId);
   }
+
+  /** 当前授权下的单个等待视图；不触发执行。 */
+  pendingWait(runId:string,waitId:string):DurableReply<PendingWaitView> {return this.#store.pendingWaitBound(this.#bound,runId,waitId);}
+  /** 有界键集分页：pending 或已消费未并入的等待，供 Host 发现 prompt 与发布状态。 */
+  listPendingWaits(runId:string,limit:number,cursor?:string):DurableReply<Readonly<{records:readonly PendingWaitView[];complete:boolean;nextCursor?:string}>> {
+    return this.#store.listPendingWaitsBound(this.#bound,runId,limit,cursor);
+  }
+  /** 确认已按精确发布修订对外发布；重复确认幂等。 */
+  acknowledgeWaitPublication(runId:string,waitId:string,expectedRevision:number):DurableReply<void> {
+    return this.#store.acknowledgeWaitPublicationBound(this.#bound,runId,waitId,expectedRevision);
+  }
+  /** 显式消费等待：登记来源在事务外验证发送者，事务内复核后原子写入事件；之后由 resume 继续。 */
+  resolveWait(runId:string,event:WaitEvent):Promise<DurableReply<RunView>> {return this.#store.resolveWaitBound(this.#bound,runId,event);}
 
 }
 
@@ -143,5 +156,7 @@ export class ClientWorkflowStoreElement {
   observeOperation(operationId:string):Promise<DurableReply<OperationObservation>> {return this.#store.observeOperation(operationId);}
   inspect(runId:string):DurableReply<RunView> {return this.#store.inspect(runId);}
   list(limit:number,cursor?:string):DurableReply<RunPage> {return this.#store.list(limit,cursor);}
+  /** 到期页只是观察而非回调或推进许可。 */
+  listDue(limit:number,cursor?:string):DurableReply<DueWaitPage> {return this.#store.listDueBound(limit,cursor);}
   close():DurableReply<void> {return this.#store.close();}
 }

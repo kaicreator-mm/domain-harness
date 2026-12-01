@@ -47,3 +47,5 @@ export { executeDurableOperation } from './durable-operation.js';
 export type { OperationRef, OperationObservation, OperationReadback, OperationAdapter } from './durable-contract.js';
 export { validateArtifactReference } from './durable-artifact.js';
 export type { ArtifactReference } from './durable-contract.js';
+/** T04 持久等待、到期观察与已接受输入的公共类型；到期页只是观察，不是回调或推进许可。 */
+export type { WaitKind, WaitVerification, WaitSource, WaitSpec, WaitEvent, PendingWaitView, AcceptedWaitInput, DueWaitView, DueWaitPage } from './durable-contract.js';

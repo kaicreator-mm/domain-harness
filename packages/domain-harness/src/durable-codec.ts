@@ -7,7 +7,7 @@ import type { WorkflowSlot } from './workflow-slots.js';
 import type { WorkflowCapability, WorkflowRegionDefinition } from './workflow-region-contract.js';
 import type { StandardJsonValue } from './standard-files.js';
 import { accepted, rejected, snapshotDefinitionPin, definitionPinDigest, resolveDurableLimits } from './durable-contract.js';
-import type { DurableReply, DurableStoreLimits, DurableValueCodec, DefinitionPin, PersistentSlot, DurableDeclarationRegistry, DurableWorkflowDefinition, MemoryDomain } from './durable-contract.js';
+import type { DurableReply, DurableStoreLimits, DurableValueCodec, DefinitionPin, PersistentSlot, DurableDeclarationRegistry, DurableWorkflowDefinition, MemoryDomain, WaitSource } from './durable-contract.js';
 
 type Bounds = Pick<DurableStoreLimits, 'maxDepth' | 'maxJsonItems' | 'maxKeyBytes'>;
 type Work = { readonly kind: 'value'; readonly value: unknown; readonly depth: number } |
@@ -398,6 +398,20 @@ export function lookupOperationAdapter(manifest:DurableRebindManifest,provider:s
 export function registeredOperationAdapter<I,D,O>(manifest:DurableRebindManifest,adapter:import('./durable-contract.js').OperationAdapter<I,D,O>,p:DurableStoreLimits):boolean {
   const checked=inspectRebindManifest(manifest,p);
   return checked.kind==='accepted'&&issuedManifests.get(manifest)?.entries.some(e=>e.kind==='operation'&&e.original===adapter)===true;
+}
+
+/** 等待源只能绑定真实注册对象；同 id/pin 的新对象不能替代验证权限。 */
+export function registeredWaitSource<P>(manifest:DurableRebindManifest,source:WaitSource<P>,limits:DurableStoreLimits):boolean {
+  const checked=inspectRebindManifest(manifest,limits);
+  return checked.kind==='accepted'&&issuedManifests.get(manifest)?.entries.some(e=>e.kind==='wait'&&e.original===source)===true;
+}
+
+/** 持久等待行只携带来源 id；解析验证权限必须回到当前真实签发的清单。 */
+export function lookupWaitSource(manifest:DurableRebindManifest,id:string,limits:DurableStoreLimits):DurableReply<WaitSource<unknown>> {
+  const checked=inspectRebindManifest(manifest,limits);
+  if (checked.kind!=='accepted') return checked;
+  const entry=issuedManifests.get(manifest)?.entries.find(e=>e.kind==='wait'&&e.key===id);
+  return entry?accepted(entry.original as WaitSource<unknown>):rejected('PIN_MISMATCH');
 }
 
 /** 同名 Slot 不等于真实签发的类型能力；只从实际清单解析 Codec 和 token。 */

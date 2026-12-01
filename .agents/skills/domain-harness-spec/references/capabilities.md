@@ -82,6 +82,16 @@
 
 [适用场景、限制与示例](capabilities/workflow.md)
 
+### AcceptedWaitInput
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：已接受等待输入：由持久已接受事件重水化的类型化值，不是授权或可重放的凭据。
+- 类型声明：`interface AcceptedWaitInput<P> { readonly eventId: string; readonly waitId: string; readonly sourceId: string; readonly value: P; }`
+- `AcceptedWaitInput#eventId` · contract property readonly：`string`
+- `AcceptedWaitInput#sourceId` · contract property readonly：`string`
+- `AcceptedWaitInput#value` · contract property readonly：`P`
+- `AcceptedWaitInput#waitId` · contract property readonly：`string`
+
 ### AccessRequest
 
 - 分类：`type`；声明：`dist/durable-contract.d.ts`
@@ -127,6 +137,7 @@
 - `ClientWorkflowStoreElement#inspect` · instance method：`(runId: string) => DurableReply<RunView>`；调用：`(runId: string): DurableReply<RunView>`
 - `ClientWorkflowStoreElement#inspectLimits` · instance method：`() => DurableReply<EffectiveStorePolicy>`；调用：`(): DurableReply<EffectiveStorePolicy>`
 - `ClientWorkflowStoreElement#list` · instance method：`(limit: number, cursor?: string) => DurableReply<RunPage>`；调用：`(limit: number, cursor?: string): DurableReply<RunPage>`
+- `ClientWorkflowStoreElement#listDue` · instance method：`(limit: number, cursor?: string) => DurableReply<DueWaitPage>`；调用：`(limit: number, cursor?: string): DurableReply<DueWaitPage>`
 - `ClientWorkflowStoreElement#memory` · instance method：`<M extends object>(domain: MemoryDomain<M>) => DurableReply<WorkflowMemoryElement<M>>`；调用：`<M extends object>(domain: MemoryDomain<M>): DurableReply<WorkflowMemoryElement<M>>`
 - `ClientWorkflowStoreElement#observeOperation` · instance method：`(operationId: string) => Promise<DurableReply<OperationObservation>>`；调用：`(operationId: string): Promise<DurableReply<OperationObservation>>`
 - `ClientWorkflowStoreElement.open` · static method：`(options: StoreOptions, mode: "create-new" \| "open-known") => DurableReply<ClientWorkflowStoreElement>`；调用：`(options: StoreOptions, mode: "create-new" \| "open-known"): DurableReply<ClientWorkflowStoreElement>`
@@ -165,6 +176,26 @@
 - `DefinitionPin#packageId` · contract property readonly：`string`
 - `DefinitionPin#schemaVersion` · contract property readonly：`number`
 - `DefinitionPin#version` · contract property readonly：`string`
+
+### DueWaitPage
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：有界的到期等待页及不透明游标。
+- 类型声明：`interface DueWaitPage { readonly records: readonly DueWaitView[]; readonly complete: boolean; readonly nextCursor?: string; }`
+- `DueWaitPage#complete` · contract property readonly：`boolean`
+- `DueWaitPage#nextCursor` · contract property readonly optional：`string`
+- `DueWaitPage#records` · contract property readonly：`readonly DueWaitView[]`
+
+### DueWaitView
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：到期等待的受信投影；到期页只是观察，不是回调或推进许可。
+- 类型声明：`interface DueWaitView { readonly runId: string; readonly waitId: string; readonly dueAt: number; readonly expectedRevision: number; readonly expectedControlRevision: number; }`
+- `DueWaitView#dueAt` · contract property readonly：`number`
+- `DueWaitView#expectedControlRevision` · contract property readonly：`number`
+- `DueWaitView#expectedRevision` · contract property readonly：`number`
+- `DueWaitView#runId` · contract property readonly：`string`
+- `DueWaitView#waitId` · contract property readonly：`string`
 
 ### DurableDeclarationRegistry
 
@@ -278,7 +309,11 @@
 - 职责：受信定义绑定的持久 Workflow 入口。创建、推进、结果读取分别受当前授权及持久证明约束。
 - 获取方式：仅 factory / 不可直接 new
 - `DurableWorkflowElement#acknowledgeResult` · instance method：`(runId: string, resultRevision: number) => DurableReply<RunView>`；调用：`(runId: string, resultRevision: number): DurableReply<RunView>`
+- `DurableWorkflowElement#acknowledgeWaitPublication` · instance method：`(runId: string, waitId: string, expectedRevision: number) => DurableReply<void>`；调用：`(runId: string, waitId: string, expectedRevision: number): DurableReply<void>`
+- `DurableWorkflowElement#listPendingWaits` · instance method：`(runId: string, limit: number, cursor?: string) => DurableReply<Readonly<{ records: readonly PendingWaitView[]; complete: boolean; nextCursor?: string; }>>`；调用：`(runId: string, limit: number, cursor?: string): DurableReply<Readonly<{ records: readonly PendingWaitView[]; complete: boolean; nextCursor?: string; }>>`
+- `DurableWorkflowElement#pendingWait` · instance method：`(runId: string, waitId: string) => DurableReply<PendingWaitView>`；调用：`(runId: string, waitId: string): DurableReply<PendingWaitView>`
 - `DurableWorkflowElement#readResult` · instance method：`(runId: string) => DurableReply<DurableResultView<O>>`；调用：`(runId: string): DurableReply<DurableResultView<O>>`
+- `DurableWorkflowElement#resolveWait` · instance method：`(runId: string, event: WaitEvent) => Promise<DurableReply<RunView>>`；调用：`(runId: string, event: WaitEvent): Promise<DurableReply<RunView>>`
 - `DurableWorkflowElement#resume` · instance method：`(runId: string, expectedRevision: number) => Promise<DurableReply<RunView>>`；调用：`(runId: string, expectedRevision: number): Promise<DurableReply<RunView>>`
 - `DurableWorkflowElement#start` · instance method：`(requestKey: string, input: I, limits?: Readonly<Partial<DurableStoreLimits>>) => Promise<DurableReply<RunView>>`；调用：`(requestKey: string, input: I, limits?: Readonly<Partial<DurableStoreLimits>>): Promise<DurableReply<RunView>>`
 
@@ -583,6 +618,20 @@
 - `OwnerIncarnation#incarnationNonce` · contract property readonly：`string`
 - `OwnerIncarnation#processId` · contract property readonly：`number`
 
+### PendingWaitView
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：当前授权下的等待视图；发布状态与期望修订用于精确确认和重入。
+- 类型声明：`interface PendingWaitView { readonly runId: string; readonly waitId: string; readonly spec: WaitSpec; readonly expectedRevision: number; readonly publicationRevision: number; readonly expectedControlRevision: number; readonly phase: 'pending' \| 'consumed'; readonly publication: 'pending' \| 'acknowledged'; }`
+- `PendingWaitView#expectedControlRevision` · contract property readonly：`number`
+- `PendingWaitView#expectedRevision` · contract property readonly：`number`
+- `PendingWaitView#phase` · contract property readonly：`"pending" \| "consumed"`
+- `PendingWaitView#publication` · contract property readonly：`"pending" \| "acknowledged"`
+- `PendingWaitView#publicationRevision` · contract property readonly：`number`
+- `PendingWaitView#runId` · contract property readonly：`string`
+- `PendingWaitView#spec` · contract property readonly：`WaitSpec`
+- `PendingWaitView#waitId` · contract property readonly：`string`
+
 ### routeWorkflowOutcome
 
 - 分类：`function`；声明：`dist/native-workflow-composition.d.ts`
@@ -696,6 +745,59 @@
 - 分类：`function`；声明：`dist/durable-artifact.d.ts`
 - 职责：已接纳持久根中的类型化引用核验，每次使用必须通过真实外部当前性验证。
 - 调用签名：`<T>(root: NativeWorkflowContext, ref: ArtifactReference, verify: (ref: ArtifactReference) => Promise<DurableReply<T>>): Promise<DurableReply<T>>`
+
+### WaitEvent
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：等待事件：Host 提交的输入投影；只有经登记来源验证后才成为已接受输入。
+- 类型声明：`interface WaitEvent { readonly waitId: string; readonly eventId: string; readonly expectedRevision: number; readonly correlation: string; readonly sourceId: string; readonly decisionKey: string; readonly expectedControlRevision: number; readonly payload: StandardJsonValue; }`
+- `WaitEvent#correlation` · contract property readonly：`string`
+- `WaitEvent#decisionKey` · contract property readonly：`string`
+- `WaitEvent#eventId` · contract property readonly：`string`
+- `WaitEvent#expectedControlRevision` · contract property readonly：`number`
+- `WaitEvent#expectedRevision` · contract property readonly：`number`
+- `WaitEvent#payload` · contract property readonly：`StandardJsonValue`
+- `WaitEvent#sourceId` · contract property readonly：`string`
+- `WaitEvent#waitId` · contract property readonly：`string`
+
+### WaitKind
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：等待的业务种类。
+- 类型声明：`type WaitKind = 'user' \| 'approval' \| 'child' \| 'external-job' \| 'time' \| 'dependency' \| 'readback'`
+
+### WaitSource
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：登记的等待来源：原生身份、pin、类型化 codec 与事务外的真实验证；不是字符串授权。
+- 类型声明：`interface WaitSource<P> { readonly id: string; readonly pin: string; readonly codec: DurableValueCodec<P>; readonly verify: (event: WaitEvent) => Promise<DurableReply<WaitVerification<P>>>; }`
+- `WaitSource#codec` · contract property readonly：`DurableValueCodec<P>`
+- `WaitSource#id` · contract property readonly：`string`
+- `WaitSource#pin` · contract property readonly：`string`
+- `WaitSource#verify` · contract callback readonly：`(event: WaitEvent) => Promise<DurableReply<WaitVerification<P>>>`；调用：`(event: WaitEvent): Promise<DurableReply<WaitVerification<P>>>`
+
+### WaitSpec
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：等待规格：来源、关联、决策键、可选时效与无秘密的 Host 提示投影。
+- 类型声明：`interface WaitSpec { readonly kind: WaitKind; readonly sourceId: string; readonly correlation: string; readonly decisionKey: string; readonly expiresAt?: number; readonly dueAt?: number; readonly inputCodecId: string; readonly prompt: StandardJsonValue; }`
+- `WaitSpec#correlation` · contract property readonly：`string`
+- `WaitSpec#decisionKey` · contract property readonly：`string`
+- `WaitSpec#dueAt` · contract property readonly optional：`number`
+- `WaitSpec#expiresAt` · contract property readonly optional：`number`
+- `WaitSpec#inputCodecId` · contract property readonly：`string`
+- `WaitSpec#kind` · contract property readonly：`WaitKind`
+- `WaitSpec#prompt` · contract property readonly：`StandardJsonValue`
+- `WaitSpec#sourceId` · contract property readonly：`string`
+
+### WaitVerification
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：来源验证结果：类型化投影、来源修订与非授权的证据引用；不含可重用的审批令牌或凭据。
+- 类型声明：`interface WaitVerification<P> { readonly value: P; readonly sourceRevision: string; readonly evidenceRef: string; }`
+- `WaitVerification#evidenceRef` · contract property readonly：`string`
+- `WaitVerification#sourceRevision` · contract property readonly：`string`
+- `WaitVerification#value` · contract property readonly：`P`
 
 ### WorkflowActorOptions
 

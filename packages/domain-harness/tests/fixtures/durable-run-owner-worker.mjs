@@ -19,7 +19,8 @@ const policy={
   authorize:()=>ok(undefined),currentOwner:()=>owner,
   confirmContinuity:i=>JSON.stringify(i)===JSON.stringify(known)?ok(undefined):deny('RESTORE_UNPROVEN'),
   trustedNow:()=>ok({wallMs:Date.now(),sourceId:'clock'}),
-  confirmFormerStopped:()=>deny('OWNER_UNPROVEN'),confirmExclusiveMaintenance:()=>deny('OWNER_UNPROVEN'),
+  // native-wait-resume：该进程只在父测试确认前任 owner 已退出后才被启动，因此可证明前任停止。
+  confirmFormerStopped:()=>checkpoint==='native-wait-resume'?ok(undefined):deny('OWNER_UNPROVEN'),confirmExclusiveMaintenance:()=>deny('OWNER_UNPROVEN'),
   verifyCurrentness:async()=>deny('RESTORE_UNPROVEN'),
 };
 const id='owner-catalog';
@@ -194,10 +195,30 @@ if(checkpoint==='native-node-first'){
     if(node.status!=='COMPLETE')throw Error('node '+node.status);
     return flow(ctx);}};
 }
+// ---- T04a 等待场景：request 返回 wait（先持久化再发布），decide 消费已接受输入。----
+const decisionCodec={id:'decision',version:1,encode:v=>({...v}),decode:v=>v&&typeof v==='object'&&'approved' in v&&'approver' in v&&typeof v.approved==='boolean'&&typeof v.approver==='string'?ok({approved:v.approved,approver:v.approver}):deny('CODEC_INVALID')};
+let waitSource;
+if(checkpoint==='native-wait'||checkpoint==='native-wait-resume'){
+  definition.limits={...definition.limits,maxCalls:40,maxSteps:60};definition.control=()=>widen(5000);
+  waitSource={id:'manager',pin:'manager-v1',codec:decisionCodec,verify:async()=>deny('WAIT_MISMATCH')};
+  manifest=DurableRebindManifest.declare(r=>r.wait(waitSource));
+  definition.manifest=manifest;
+  definition.initialize=v=>({next:'request',state:v});
+  definition.continuations={
+    request:async(_ctx,v)=>({kind:'wait',next:'decide',state:v,businessStatus:'ASK',wait:{kind:'approval',sourceId:'manager',correlation:'raise-approval',decisionKey:'approve',inputCodecId:'decision',prompt:{ask:'approve raise',amount:v.toString()}}}),
+    decide:async ctx=>{
+      // 在 handler 检查点前停驻：父进程随后 SIGKILL，模拟"消费后、并入前"进程死亡。
+      const input=ctx.acceptedWait(waitSource);
+      if(input.kind!=='accepted'||!input.value||input.value.value.approver!=='manager-a')throw Error('acceptedWait '+JSON.stringify(input));
+      announce({inHandler:true,input:input.value.value});
+      return forever();
+    }};
+}
 definition.pin.codecManifestDigest=take(definitionManifestDigest(definition,defaultDurableStoreLimits()));
 const store=take(DurableClientStore.open({path,namespace:'app',storeId:'owner',declarations:manifest,policy},'open-known'));
 const bound=take(store.bind(definition));
-const claimed=take(store.claimRun(bound,runId,0));
+// native-wait-resume 接管的是已封印等待的既有 Run，由其分支按给定修订接管；其余模式从新建 Run（修订 0）开始。
+const claimed=checkpoint==='native-wait-resume'?undefined:take(store.claimRun(bound,runId,0));
 if(checkpoint==='native-safe'||checkpoint==='native-unsealed'){
   const result=take(await store.executeInitialContinuation(bound,runId,claimed));
   if(checkpoint!=='native-safe') throw Error('native-unsealed unexpectedly returned');
@@ -216,6 +237,19 @@ if(checkpoint==='native-actor'){
     throw Error('unreachable');
   },definition.completion);
   throw Error('native-actor did not reach kill barrier');
+}
+if(checkpoint==='native-wait'){
+  // 等待行、检查点封印与 WAITING 已在同一事务落盘；此时尚未向任何外部发布 prompt。
+  const view=take(await store.executeInitialContinuation(bound,runId,claimed));
+  if(view.phase!=='WAITING')throw Error('native-wait unexpectedly returned '+JSON.stringify(view));
+  announce({wait:true});
+  await forever();
+  throw Error('unreachable');
+}
+if(checkpoint==='native-wait-resume'){
+  const again=take(store.claimRun(bound,runId,Number(variant)));
+  const result=await store.executeInitialContinuation(bound,runId,again);
+  throw Error(checkpoint+' unexpectedly returned '+JSON.stringify(result));
 }
 if(checkpoint==='native-child-mem'||checkpoint==='native-nested'||checkpoint==='native-node-first'){
   const result=await store.executeInitialContinuation(bound,runId,claimed);

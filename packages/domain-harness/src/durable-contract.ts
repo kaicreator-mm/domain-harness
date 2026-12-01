@@ -367,14 +367,48 @@ export interface WorkflowMemoryAccess<M extends object> {
  handoff(ref:MemoryRef,target:MemoryScope):DurableReply<MemoryRef>;
 }
 
+/** 等待的业务种类。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export type WaitKind='user'|'approval'|'child'|'external-job'|'time'|'dependency'|'readback';
+/** 来源验证结果：类型化投影、来源修订与非授权的证据引用；不含可重用的审批令牌或凭据。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface WaitVerification<P> {readonly value:P;readonly sourceRevision:string;readonly evidenceRef:string}
+/** 登记的等待来源：原生身份、pin、类型化 codec 与事务外的真实验证；不是字符串授权。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface WaitSource<P> {readonly id:string;readonly pin:string;readonly codec:DurableValueCodec<P>;
  readonly verify:(event:WaitEvent)=>Promise<DurableReply<WaitVerification<P>>>}
+/** 当前授权下的等待视图；发布状态与期望修订用于精确确认和重入。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface PendingWaitView {readonly runId:string;readonly waitId:string;readonly spec:WaitSpec;
  readonly expectedRevision:number;readonly publicationRevision:number;readonly expectedControlRevision:number;readonly phase:'pending'|'consumed';readonly publication:'pending'|'acknowledged'}
+/** 到期等待的受信投影；到期页只是观察，不是回调或推进许可。
+ * @dhKind type
+ * @dhCapability workflow
+ */
+export interface DueWaitView {readonly runId:string;readonly waitId:string;readonly dueAt:number;readonly expectedRevision:number;readonly expectedControlRevision:number}
+/** 有界的到期等待页及不透明游标。
+ * @dhKind type
+ * @dhCapability workflow
+ */
+export interface DueWaitPage {readonly records:readonly DueWaitView[];readonly complete:boolean;readonly nextCursor?:string}
+/** 等待规格：来源、关联、决策键、可选时效与无秘密的 Host 提示投影。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface WaitSpec {readonly kind:WaitKind;readonly sourceId:string;readonly correlation:string;readonly decisionKey:string;
  readonly expiresAt?:number;readonly dueAt?:number;readonly inputCodecId:string;readonly prompt:StandardJsonValue}
+/** 等待事件：Host 提交的输入投影；只有经登记来源验证后才成为已接受输入。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface WaitEvent {readonly waitId:string;readonly eventId:string;readonly expectedRevision:number;
  readonly correlation:string;readonly sourceId:string;readonly decisionKey:string;readonly expectedControlRevision:number;readonly payload:StandardJsonValue}
 type FinalBusiness<O>=Extract<StandardWorkflowOutcome<O>,{readonly status:'COMPLETE'}>|
@@ -384,6 +418,10 @@ export type DurableStep<S,O,C extends string> =
  | Readonly<{kind:'checkpoint';next:C;state:S}>
  | Readonly<{kind:'wait';next:C;state:S;businessStatus:'ASK'|'WAIT';wait:WaitSpec}>
  | Readonly<{kind:'unknown';next:C;state:S;reason:string}>;
+/** 已接受等待输入：由持久已接受事件重水化的类型化值，不是授权或可重放的凭据。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export interface AcceptedWaitInput<P> {readonly eventId:string;readonly waitId:string;readonly sourceId:string;readonly value:P}
 export interface PersistentChild<I,O> {readonly key:string;readonly pin:DefinitionPin;readonly input:DurableValueCodec<I>;readonly output:DurableValueCodec<O>}
 export interface PersistentSlot<T> {readonly key:string;readonly slot:WorkflowSlot<T>;readonly codec:DurableValueCodec<T>}
