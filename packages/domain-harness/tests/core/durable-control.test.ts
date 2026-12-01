@@ -82,13 +82,13 @@ test('T04b: quiescent approval pause and resume preserve the seal and reject sta
   }finally{store?.close();rmSync(dir,{recursive:true,force:true});}
 });
 
-for(const mode of ['local-cancel','remote-cancel','deadline'] as const)test('T04b: active '+mode+' waits for actual settlement without late business publication',async()=>{
+for(const mode of ['local-cancel','remote-cancel','deadline','pause','pause-unknown'] as const)test('T04b: active '+mode+' waits for actual settlement without late business publication',async()=>{
   const dir=mkdtempSync(join(tmpdir(),'dh-active-control-')),path=join(dir,'client.sqlite');
   let known:KnownStoreIdentity|undefined,store:ClientWorkflowStoreElement|undefined,other:ClientWorkflowStoreElement|undefined;
-  let enter!:()=>void,release!:()=>void,aborted=false,steps=0,lateCalls=0,now=1000;
+  let enter!:()=>void,release!:()=>void,aborted=false,steps=0,lateCalls=0,afterPause=0,now=1000;
   const entered=new Promise<void>(r=>{enter=r;}),gate=new Promise<void>(r=>{release=r;});
   const manifest=DurableRebindManifest.declare(()=>{});
-  const def:DurableWorkflowDefinition<bigint,Record<never,never>,bigint,bigint,'finish'>={
+  const def:DurableWorkflowDefinition<bigint,Record<never,never>,bigint,bigint,'finish'|'after'>={
     pin:{definitionId:'active-control',version:'1',packageId:'control-fixtures',packageDigest:'b'.repeat(64),schemaVersion:1,codecId:'quantity',codecVersion:1,codecManifestDigest:'0'.repeat(64)},
     input:quantity,state:quantity,output:quantity,memory:{},manifest,limits:{maxCalls:20,maxSteps:30,maxDepth:4},
     control:()=>({limits:{maxWork:1000000,maxActiveMs:1000,maxWallMs:5000,maxSettlementMs:100,maxNoProgress:5,maxEvents:100,maxActiveScopes:4},
@@ -97,8 +97,11 @@ for(const mode of ['local-cancel','remote-cancel','deadline'] as const)test('T04
     initialize:v=>({next:'finish',state:v}),continuations:{
       finish:async(ctx,v)=>{steps++;ctx.root.signal.addEventListener('abort',()=>{aborted=true;},{once:true});enter();await gate;
         await ctx.root.work(1,async()=>{lateCalls++;return {status:'COMPLETE',value:v};});
+        if(mode==='pause')return {kind:'checkpoint',next:'after',state:v+1n};
+        if(mode==='pause-unknown')throw Error('No verified checkpoint');
         return {kind:'complete',outcome:{status:'COMPLETE',value:v}};
-      }
+      },
+      after:async(_ctx,v)=>{afterPause++;return {kind:'complete',outcome:{status:'COMPLETE',value:v}};}
     }};
   const root={...def,pin:{...def.pin,codecManifestDigest:take(definitionManifestDigest(def,defaultDurableStoreLimits()))}};
   const options:StoreOptions={path,namespace:'app',storeId:'active-control',declarations:manifest,policy:{
@@ -121,6 +124,31 @@ for(const mode of ['local-cancel','remote-cancel','deadline'] as const)test('T04
     try{
       const open=()=>sql.prepare("SELECT count(*) AS n FROM dh_reservation WHERE root_id=? AND state='open'").get(created.id)?.n;
       assert.equal(open(),1);
+      if(mode==='pause'||mode==='pause-unknown'){
+        const requested=take(other.control(created.id,before.controlRevision,'pause'));
+        assert.equal(requested.phase,'RUNNING');assert.equal(requested.reason,'STOP_PAUSE_REQUESTED');assert.equal(aborted,false);
+        assert.equal(open(),1);assert.equal((await observer.resume(created.id,requested.revision)).kind,'rejected');
+        release();const paused=take(await running);assert.equal(paused.phase,mode==='pause'?'PAUSED':'UNKNOWN');assert.equal(open(),0);
+        if(mode==='pause-unknown'){
+          assert.equal(other.control(created.id,paused.controlRevision,'resume').kind,'rejected');
+          assert.equal((await flow.resume(created.id,paused.revision)).kind,'rejected');
+          assert.equal(take(observer.readResult(created.id)).outcome,undefined);
+          assert.equal(steps,1);assert.equal(lateCalls,0);assert.equal(afterPause,0);
+          return;
+        }
+        assert.equal(lateCalls,0);assert.equal(steps,1);assert.equal(afterPause,0);
+        const previous=sql.prepare('SELECT * FROM dh_reservation WHERE root_id=? ORDER BY admission_id').all(created.id);
+        const budget=()=>JSON.parse(String(sql.prepare('SELECT budget_json FROM dh_runs WHERE run_id=?').get(created.id)?.budget_json)).remaining;
+        const balance=budget();
+        const ready=take(other.control(created.id,paused.controlRevision,'resume'));assert.equal(ready.phase,'RUNNING');
+        assert.deepEqual(budget(),balance);assert.equal(ready.revision,paused.revision);
+        const done=take(await flow.resume(created.id,ready.revision));assert.equal(done.phase,'SUCCEEDED');assert.equal(done.epoch,2);
+        assert.deepEqual(take(observer.readResult(created.id)).outcome,{status:'COMPLETE',value:13n});
+        assert.equal(steps,1);assert.equal(afterPause,1);
+        assert.deepEqual(sql.prepare('SELECT * FROM dh_reservation WHERE root_id=? AND epoch=1 ORDER BY admission_id').all(created.id),previous);
+        assert.ok(budget().calls<balance.calls);
+        return;
+      }
       if(mode==='deadline'){
         // 可信时钟跨过实际绝对期限，原生回调结束时结算超时而非发布成功。
         now+=6000;

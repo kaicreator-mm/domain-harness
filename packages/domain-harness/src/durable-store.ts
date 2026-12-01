@@ -1974,7 +1974,7 @@ export class DurableClientStore {
         const expired=row.deadline_ms!==null&&now.value.wallMs>=row.deadline_ms;
         if(action==='expire'&&!expired)return rejected('CONTROL_STOPPED');
         const active=!!tx.get<{n:number}>("SELECT 1 AS n FROM dh_reservation WHERE root_id=? AND state='open' LIMIT 1",[runId]);
-        if(active&&!expired&&action!=='cancel')return rejected('OWNER_BUSY');
+        if(active&&!expired&&action==='resume')return rejected('OWNER_BUSY');
         if(active&&row.stop_intent!=='none')return rejected('CONTROL_STOPPED');
         if(!active&&tx.get<{n:number}>("SELECT 1 AS n FROM dh_operation WHERE run_id=? AND state<>'settled' LIMIT 1",[runId]))return rejected('CONTROL_STOPPED');
         if(!expired&&action==='resume'&&(row.phase!=='PAUSED'||row.stop_intent!=='pause'))return rejected('CONTROL_STOPPED');
@@ -2919,7 +2919,7 @@ export class DurableClientStore {
         });
       }finally{detachArtifacts();detach();executing=false;this.#liveMemoryViews.delete(live);}
     },bound.definition.completion);}finally{this.#activeControl.delete(runId);}
-    if(publication&&publication.kind==='accepted'&&['CANCELLED','TIMED_OUT'].includes(publication.value.phase))return publication;
+    if(publication&&publication.kind==='accepted'&&['CANCELLED','TIMED_OUT','PAUSED','UNKNOWN'].includes(publication.value.phase))return publication;
     if(publication&&publication.kind!=='accepted') return publication;
     return publication&&(result.status==='COMPLETE'||result.status==='FAILED'||result.status==='REJECT'||suspend!==undefined)?publication:rejected('CONTROL_STOPPED');
   }
@@ -3478,7 +3478,7 @@ export class DurableClientStore {
           const clock=this.#rootAdmissionClocks.get(receipt.value);
           if(!clock) return false;
           const result=this.#rootAdmission(bound,runId,revision,clock,undefined,undefined,undefined,undefined,undefined,undefined,publication,checkpointPublication,undefined,waitPublication);
-          if(result.kind==='accepted'&&['CANCELLED','TIMED_OUT'].includes(result.value.run.phase))terminal?.published(accepted(result.value.run));
+          if(result.kind==='accepted'&&['CANCELLED','TIMED_OUT','PAUSED','UNKNOWN'].includes(result.value.run.phase))terminal?.published(accepted(result.value.run));
           else if(publication!==undefined||checkpointPublication!==undefined)terminal?.published(result.kind!=='accepted'?result:
             publication!==undefined&&!['SUCCEEDED','FAILED','REJECTED'].includes(result.value.run.phase)?rejected('CONTROL_STOPPED'):accepted(result.value.run));
           if(result.kind!=='accepted') return false;
@@ -3721,8 +3721,9 @@ export class DurableClientStore {
         if(row.epoch!==expectedEpoch||row.owner_incarnation!==encoded.value) return rejected('STALE_EPOCH');
         const closing=!!settlement||!!nodeSettlement;
         const stopped=closing&&(row.stop_intent==='cancel'||row.stop_intent==='timeout');
-        if(row.revision!==expectedRevision||row.control_revision!==expectedControl&&!(stopped&&row.control_revision===expectedControl+1)) return rejected('REVISION_CONFLICT');
-        if(!['RUNNING','RECOVERING'].includes(row.phase)||row.stop_intent!=='none'&&!stopped) return rejected('CONTROL_STOPPED');
+        const pausing=closing&&row.stop_intent==='pause';
+        if(row.revision!==expectedRevision||row.control_revision!==expectedControl&&!((stopped||pausing)&&row.control_revision===expectedControl+1)) return rejected('REVISION_CONFLICT');
+        if(!['RUNNING','RECOVERING'].includes(row.phase)||row.stop_intent!=='none'&&!stopped&&!pausing) return rejected('CONTROL_STOPPED');
         const original=decodePolicy(row.initial_policy_json,row.initial_policy_digest,'run');
         if(original.kind!=='accepted') return original;
         const intersection=intersectDurableLimits(original.value,bound.limits);
@@ -3751,6 +3752,7 @@ export class DurableClientStore {
         const unresolvedOperation=tx.get<{n:number}>("SELECT 1 AS n FROM dh_operation WHERE run_id=? AND state<>'settled' LIMIT 1",[runId]);
         // 业务失败不能结清未知的外部事实；根预约仍可正常结算并保留恢复证明。
         if(settlement&&publication?.candidate.status!=='COMPLETE'&&unresolvedOperation)publication=undefined;
+        if(pausing&&settlement&&(unresolvedOperation||closure.value.some(n=>n.status!=='accepted'))){publication=undefined;checkpointPublication=undefined;waitPublication=undefined;}
         // 等待闭包必须一致（每个等待已消费且恰有一个事件）；本次封印同时把这些事件标记为已并入。
         const waits=waitClosure(tx,runId,scope,limits);
         if(waits.kind!=='accepted'||
@@ -3921,18 +3923,20 @@ export class DurableClientStore {
           logicalBytes([childReentry?childEntry.row.owner_incarnation:null,childReentry?'RUNNING':'CREATED',childEntry.row.revision,childEntry.row.revision,childReentry?childEntry.row.epoch:0,childEntry.row.last_trusted_ms]):0;
         const mutation=settled?.value??reservation!.value;
         const stopFinal=stopping&&settlement!==undefined&&settled?.value.open.admission_id==='root:'+row.epoch;
-        const stopIntent=stopping?(stopped?row.stop_intent:deadline?'timeout':'cancel'):row.stop_intent;
+        const pauseFinal=pausing&&!stopping&&settlement!==undefined&&settled?.value.open.admission_id==='root:'+row.epoch;
+        // 只承认真实封存边界；业务已完成则允许终态胜出，没有封印也没有结果则保留 UNKNOWN。
+        const stopIntent=stopping?(stopped?row.stop_intent:deadline?'timeout':'cancel'):pauseFinal&&terminalJson!==undefined?'none':row.stop_intent;
         const nextControl=row.control_revision+Number(stopping&&row.stop_intent!==stopIntent);
-        const nextPhase:RunView['phase']=stopFinal?(stopIntent==='timeout'?'TIMED_OUT':'CANCELLED'):waitRow?'WAITING':row.phase;
+        const nextPhase:RunView['phase']=stopFinal?(stopIntent==='timeout'?'TIMED_OUT':'CANCELLED'):pauseFinal&&terminalJson===undefined?(safeBlob===undefined?'UNKNOWN':'PAUSED'):waitRow?'WAITING':row.phase;
         const delivery=stopFinal?'unavailable':row.delivery;
         const stopBytes=logicalBytes([nextControl,stopIntent,delivery])-logicalBytes([row.control_revision,row.stop_intent,row.delivery])+
-          (stopFinal?Buffer.byteLength(nextPhase)-Buffer.byteLength(row.phase):0);
+          ((stopFinal||pauseFinal&&terminalJson===undefined)&&!waitRow?Buffer.byteLength(nextPhase)-Buffer.byteLength(row.phase):0);
         const safeBytes=safeBlob===undefined?0:logicalBytes([checkpointPublication!.next,safeBlob,safeOccurrenceRevision!])-
           logicalBytes([local.continuation,local.checkpoint,checkpoint.value.occurrenceRevision]);
         const terminalBytes=terminalJson===undefined?0:logicalBytes([terminalPhase,terminalJson,revision,'accepted',terminalOccurrenceRevision!,terminalBlob!])-
           logicalBytes([row.phase,'pending',checkpoint.value.occurrenceRevision,local.checkpoint]);
         const waitBytes=(waitRow?logicalBytes(waitRow.fields):0)+incorporate*(Buffer.byteLength('incorporated')-Buffer.byteLength('pending'))+
-          (waitRow?Buffer.byteLength('WAITING')-Buffer.byteLength(row.phase):0);
+          (waitRow?Buffer.byteLength(nextPhase)-Buffer.byteLength(row.phase):0);
         const bytes=meta.logical_payload_bytes+mutation.bytes+terminalBytes+safeBytes+childBytes+(childResult?.bytes??0)+waitBytes+stopBytes+2*(Buffer.byteLength(String(revision))-Buffer.byteLength(String(row.revision)))+
           Buffer.byteLength(String(finalTime.value.wallMs))-Buffer.byteLength(String(row.last_trusted_ms));
         if(!natural(revision)||!natural(nextControl)||!natural(bytes)||bytes>limits.maxPayloadBytes) return rejected('BOUND_EXCEEDED');

@@ -2115,11 +2115,12 @@ import type { OperationAdapter, OperationRef } from '../../src/durable-contract.
 import { InventoryAuthority, commandOf, commandDigest } from '../../../../examples/native-domain-app/action/authority.js';
 import type { Receipt, ReserveCommand } from '../../../../examples/native-domain-app/action/authority.js';
 
-test('T03d: inventory authority dispatch is preceded by durable intent; original readback settles without repeat effect',async()=>{
+for(const cancel of [false,true])test(cancel?'T04b: cancelled inventory workflow preserves late authoritative commit without business revival':'T03d: inventory authority dispatch is preceded by durable intent; original readback settles without repeat effect',async()=>{
   const dir=mkdtempSync(join(tmpdir(),'dh-operation-inventory-')),path=join(dir,'client.sqlite');
   const authority=new InventoryAuthority(join(dir,'authority.sqlite'));let store:DurableClientStore|undefined,known:KnownStoreIdentity|undefined;
   const principal='buyer',token='test-authority-token',tenant='shop',resource='component';
   let dispatches=0,observations=0,steps=0,error:unknown;
+  let committed!:()=>void,release!:()=>void;const atCommit=new Promise<void>(r=>{committed=r;}),gate=new Promise<void>(r=>{release=r;});
   const descriptor:DurableValueCodec<ReserveCommand>={id:'inventory-command',version:1,encode:v=>({...v}),decode:v=>{const c=commandOf(v);return c?{kind:'accepted',value:c}:{kind:'rejected',code:'CODEC_INVALID'};}};
   const receipt:DurableValueCodec<Receipt>={id:'inventory-receipt',version:1,encode:v=>({...v}),decode:v=>{
     if(v&&typeof v==='object'&&'id' in v&&'digest' in v&&'version' in v&&'remaining' in v&&typeof v.id==='string'&&typeof v.digest==='string'&&typeof v.version==='number'&&typeof v.remaining==='number')return {kind:'accepted',value:{id:v.id,digest:v.digest,version:v.version,remaining:v.remaining}};
@@ -2128,18 +2129,42 @@ test('T03d: inventory authority dispatch is preceded by durable intent; original
   const command=(ref:OperationRef,v:bigint):ReserveCommand=>({id:ref.operationId,tenant,resource,version:0,quantity:Number(v),grant:null});
   const adapter:OperationAdapter<bigint,ReserveCommand,Receipt>={providerId:'inventory',adapterId:'reserve',adapterPin:'inventory-v1',input:quantity,descriptor,output:receipt,replay:'never',resourceNamespace:()=>tenant,resourceKey:()=>resource,makeReadback:command,
     dispatch:async(ref,input)=>{dispatches++;const db=new DatabaseSync(path);try{const row=db.prepare('SELECT state,fence_active,operation_id FROM dh_operation WHERE operation_id=?').get(ref.operationId);assert.equal(row?.state,'uncertain');assert.equal(row?.fence_active,1);}finally{db.close();}
-      const committed=authority.submit(token,principal,command(ref,input));assert.equal(committed.status,'COMPLETE');
+      const result=authority.submit(token,principal,command(ref,input));assert.equal(result.status,'COMPLETE');
+      if(cancel){committed();await gate;}
       // 实际提交成功但传输结果不确定，SDK 必须从原始权威读回。
       return {status:'UNKNOWN',reason:{code:'LOST_REPLY',message:'Transport unavailable'}};
     },readback:async original=>{observations++;const db=new DatabaseSync(path);try{assert.equal(db.prepare('SELECT observation_count FROM dh_operation WHERE operation_id=?').get(original.original.operationId)?.observation_count,observations);}finally{db.close();}return authority.readback(token,principal,original.descriptor);},
     classify:(original,reply)=>reply.status==='COMPLETE'&&reply.value.id===original.original.operationId&&reply.value.digest===commandDigest(principal,original.descriptor)&&reply.value.version===original.descriptor.version+1?{kind:'accepted',value:{kind:'committed',operationId:original.original.operationId,receiptRef:reply.value.digest}}:{kind:'unknown',code:'PROVIDER_UNKNOWN'}};
   const manifest=DurableRebindManifest.declare(r=>r.operation(adapter)),base=definition('inventory-operation',quantity,manifest,v=>v);
-  const d:typeof base={...base,limits:{...base.limits,maxCalls:40,maxSteps:60},control:()=>{const c=base.control();return {...c,limits:{...c.limits,maxActiveMs:3000,maxWork:4000000}};},continuations:{finish:async(ctx,v)=>{try{steps++;assert.equal(v,steps===1?3n:17n);const result=await executeDurableOperation(ctx.root,'reservation',3n,adapter);assert.equal(result.status,'COMPLETE');if(result.status!=='COMPLETE')throw Error('operation');assert.equal(result.value.remaining,17);return steps===1?{kind:'checkpoint',next:'finish',state:BigInt(result.value.remaining)}:{kind:'complete',outcome:{status:'COMPLETE',value:BigInt(result.value.remaining)}};}catch(e){error=e;throw e;}}}};
+  const d:typeof base={...base,limits:{...base.limits,maxCalls:40,maxSteps:60},control:()=>{const c=base.control();return {...c,limits:{...c.limits,maxActiveMs:3000,maxWork:4000000}};},continuations:{finish:async(ctx,v)=>{try{steps++;assert.equal(v,steps===1?3n:17n);const result=await executeDurableOperation(ctx.root,'reservation',3n,adapter);if(cancel){assert.equal(result.status,'UNKNOWN');return {kind:'complete',outcome:{status:'FAILED',reason:{code:'STOPPED',message:'Operation no longer admitted'}}};}assert.equal(result.status,'COMPLETE');if(result.status!=='COMPLETE')throw Error('operation');assert.equal(result.value.remaining,17);return steps===1?{kind:'checkpoint',next:'finish',state:BigInt(result.value.remaining)}:{kind:'complete',outcome:{status:'COMPLETE',value:BigInt(result.value.remaining)}};}catch(e){error=e;throw e;}}}};
   const root={...d,pin:{...d.pin,codecManifestDigest:take(definitionManifestDigest(d,defaultDurableStoreLimits()))}};
   const options:StoreOptions={path,namespace:'app',storeId:'inventory-operation',declarations:manifest,policy:policy(()=>known,()=>1000)};
   try{
     authority.initialize();authority.seed(tenant,resource,20,'PREAUTHORIZED');authority.allow(token,principal,tenant,resource);
     store=take(DurableClientStore.open(options,'create-new'));known=store.identity;let b=take(store.bind(root));const created=take(store.createRun(b,'reservation',3n));
+    if(cancel){
+      const executing=store.resumeBound(b,created.id,created.revision);await atCommit;
+      const sql=new DatabaseSync(path);
+      try{
+        const op=()=>sql.prepare('SELECT * FROM dh_operation WHERE run_id=?').get(created.id)!;
+        const original=op(),view=take(store.inspect(created.id));
+        assert.equal(original.state,'uncertain');assert.equal(original.fence_active,1);
+        const requested=take(store.control(created.id,view.controlRevision,'cancel'));
+        assert.equal(requested.reason,'STOP_CANCEL_REQUESTED');release();
+        const done=take(await executing);if(error)throw error;assert.equal(done.phase,'CANCELLED');
+        assert.equal(op().state,'uncertain');assert.equal(op().fence_active,1);assert.equal(observations,0);
+        take(store.close());store=take(DurableClientStore.open(options,'open-known'));b=take(store.bind(root));
+        const observed=take(await store.observeOperation(String(original.operation_id)));
+        assert.equal(observed.kind,'committed');assert.equal(op().state,'settled');assert.equal(op().fence_active,1);
+        assert.equal(op().operation_id,original.operation_id);assert.deepEqual(op().descriptor,original.descriptor);
+        assert.deepEqual(take(store.inspect(created.id)),done);
+        assert.equal(take(store.readBoundResult(b,created.id)).outcome,undefined);
+        assert.equal((await store.resumeBound(b,created.id,done.revision)).kind,'rejected');
+        assert.equal(dispatches,1);assert.equal(steps,1);assert.equal(observations,1);
+        assert.deepEqual(authority.inspect(tenant,resource),{version:1,stock:17,effects:1});
+      }finally{sql.close();}
+      return;
+    }
     const first=await store.resumeBound(b,created.id,created.revision);if(error)throw error;const suspended=take(first);assert.equal(suspended.phase,'RUNNING');assert.deepEqual(authority.inspect(tenant,resource),{version:1,stock:17,effects:1});assert.equal(dispatches,1);assert.equal(observations,1);
     const db=new DatabaseSync(path);try{
       const query=()=>db.prepare('SELECT * FROM dh_operation WHERE run_id=?').get(created.id)!;
@@ -2153,7 +2178,7 @@ test('T03d: inventory authority dispatch is preceded by durable intent; original
       assert.equal(dispatches,1);assert.equal(steps,2);assert.deepEqual(authority.inspect(tenant,resource),{version:1,stock:17,effects:1});
 
     }finally{db.close();}
-  }finally{store?.close();authority.close();rmSync(dir,{recursive:true,force:true});}
+  }finally{release();store?.close();authority.close();rmSync(dir,{recursive:true,force:true});}
 });
 
 for(const priorOperation of [false,true])test(priorOperation?'T03d/e: sequential settled operations preserve recovery of the next original operation':'T03d/e: declared operation recovery reads original authority and resumes only the recovery continuation',async()=>{

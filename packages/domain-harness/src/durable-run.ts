@@ -201,5 +201,5 @@ export function runView(row:Pick<RunRow,'run_id'|'root_id'|'parent_id'|'revision
   if (!phases.has(row.phase)||!integer(row.revision)||!integer(row.control_revision)||!integer(row.epoch)||
       !['pending','acknowledged','unavailable'].includes(row.delivery) || !row.run_id || !row.root_id) return rejected('STORE_CORRUPT');
   return accepted(Object.freeze({id:row.run_id,rootId:row.root_id,...(row.parent_id===null?{}:{parentId:row.parent_id}),
-    pin,phase:row.phase,revision:row.revision,controlRevision:row.control_revision,epoch:row.epoch,delivery:row.delivery,...(['RUNNING','RECOVERING'].includes(row.phase)&&row.stop_intent==='cancel'?{reason:'STOP_CANCEL_REQUESTED'}:['RUNNING','RECOVERING'].includes(row.phase)&&row.stop_intent==='timeout'?{reason:'STOP_TIMEOUT_REQUESTED'}:{})}));
+    pin,phase:row.phase,revision:row.revision,controlRevision:row.control_revision,epoch:row.epoch,delivery:row.delivery,...(['RUNNING','RECOVERING'].includes(row.phase)&&row.stop_intent==='cancel'?{reason:'STOP_CANCEL_REQUESTED'}:['RUNNING','RECOVERING'].includes(row.phase)&&row.stop_intent==='timeout'?{reason:'STOP_TIMEOUT_REQUESTED'}:['RUNNING','RECOVERING'].includes(row.phase)&&row.stop_intent==='pause'?{reason:'STOP_PAUSE_REQUESTED'}:{})}));
 }
