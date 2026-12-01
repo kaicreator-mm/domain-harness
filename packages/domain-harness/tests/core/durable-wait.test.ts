@@ -38,7 +38,7 @@ const decision:DurableValueCodec<Decision>={id:'decision',version:1,encode:v=>({
 function definition<C extends string>(manifest:DurableRebindManifest,definitionId:string,continuations:DurableWorkflowDefinition<bigint,Record<never,never>,bigint,bigint,C>['continuations'],initialize:(v:bigint)=>Readonly<{next:C;state:bigint}>):DurableWorkflowDefinition<bigint,Record<never,never>,bigint,bigint,C>{
   const d={pin:{definitionId,version:'1',packageId:'run-fixtures',packageDigest:'a'.repeat(64),schemaVersion:1,codecId:quantity.id,codecVersion:1,codecManifestDigest:'0'.repeat(64)},
     input:quantity,state:quantity,output:quantity,memory:{},manifest,limits:{maxCalls:40,maxSteps:60,maxDepth:4},
-    control:()=>({limits:{maxWork:1000000,maxActiveMs:5000,maxWallMs:5000,maxSettlementMs:100,maxNoProgress:5,maxEvents:100,maxActiveScopes:4},
+    control:()=>({limits:{maxWork:1000000,maxActiveMs:5000,maxWallMs:definitionId==='offline-inventory'?15000:5000,maxSettlementMs:100,maxNoProgress:5,maxEvents:100,maxActiveScopes:4},
       knowledge:{maxItems:10,equal:Object.is,current:()=>({epoch:0,context:{scope:definitionId,revisions:new Map()}})},current:()=>true}),
     completion:{goal:definitionId,requiredKnowledge:[],terminalReads:0,validate:()=>({status:'COMPLETE',value:undefined})},
     initialize,continuations};

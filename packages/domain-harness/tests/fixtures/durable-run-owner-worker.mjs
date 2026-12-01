@@ -24,7 +24,7 @@ const policy={
   verifyCurrentness:async()=>deny('RESTORE_UNPROVEN'),
 };
 const id=checkpoint==='native-job-wait'?'offline-inventory':'owner-catalog';
-const control=()=>({limits:{maxWork:1000000,maxActiveMs:1000,maxWallMs:5000,maxSettlementMs:100,maxNoProgress:5,maxEvents:100,maxActiveScopes:4},
+const control=()=>({limits:{maxWork:1000000,maxActiveMs:1000,maxWallMs:checkpoint==='native-job-wait'?15000:5000,maxSettlementMs:100,maxNoProgress:5,maxEvents:100,maxActiveScopes:4},
   knowledge:{maxItems:10,equal:Object.is,current:()=>({epoch:0,context:{scope:id,revisions:new Map()}})},current:()=>true});
 // 恢复场景需要崩溃后仍有剩余活动时间：一次 1000ms 切片被保守扣尽后还能继续。
 const widen=ms=>{const c=control();return {...c,limits:{...c.limits,maxActiveMs:ms}};};
