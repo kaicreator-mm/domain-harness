@@ -214,12 +214,32 @@ if(checkpoint==='native-wait'||checkpoint==='native-wait-resume'){
       return forever();
     }};
 }
+// T04d: 真实竞争进程的正常协作结算；IPC 仅用于有限测试屏障。
+if(checkpoint==='native-control'||checkpoint==='native-control-reservation'){
+  definition.limits={...definition.limits,maxCalls:40,maxSteps:60};definition.control=()=>widen(5000);
+  definition.continuations.finish=async(_ctx,v)=>{
+    const release=new Promise(resolve=>{process.once('message',resolve);process.once('disconnect',resolve);});
+    announce({control:true});await release;
+    return {kind:'complete',outcome:outcome(v)};
+  };
+}
 definition.pin.codecManifestDigest=take(definitionManifestDigest(definition,defaultDurableStoreLimits()));
 const store=take(DurableClientStore.open({path,namespace:'app',storeId:'owner',declarations:manifest,policy},'open-known'));
 const bound=take(store.bind(definition));
 // native-wait-resume 接管的是已封印等待的既有 Run，由其分支按给定修订接管；其余模式从新建 Run（修订 0）开始。
 const claimed=checkpoint==='native-wait-resume'?undefined:take(store.claimRun(bound,runId,0));
-if(checkpoint==='native-safe'||checkpoint==='native-unsealed'){
+if(checkpoint==='native-control'){
+  const result=take(await store.executeInitialContinuation(bound,runId,claimed));
+  if(process.connected){process.send({owner,claimed:result,done:true});process.disconnect();}
+  store.close();
+}
+if(checkpoint==='native-control-reservation'){
+  const receipt=take(store.reserveRootEntry(bound,runId,claimed));
+  process.send({owner,claimed:receipt.run,control:true});
+  await new Promise(resolve=>process.once('disconnect',resolve));store.close();
+}
+if(checkpoint==='native-control'||checkpoint==='native-control-reservation')process.exitCode=0;
+else if(checkpoint==='native-safe'||checkpoint==='native-unsealed'){
   const result=take(await store.executeInitialContinuation(bound,runId,claimed));
   if(checkpoint!=='native-safe') throw Error('native-unsealed unexpectedly returned');
   process.send({owner,claimed:result});
@@ -292,6 +312,8 @@ if(checkpoint==='native-call'){
   },definition.completion);
   throw Error('native-call did not reach kill barrier');
 }
-process.send({owner,claimed:boundary?.run??claimed});
-const timer=setInterval(()=>{},1000);
-process.on('disconnect',()=>{clearInterval(timer);store.close();});
+if(checkpoint!=='native-control'&&checkpoint!=='native-control-reservation'){
+  process.send({owner,claimed:boundary?.run??claimed});
+  const timer=setInterval(()=>{},1000);
+  process.on('disconnect',()=>{clearInterval(timer);store.close();});
+}

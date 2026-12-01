@@ -50,10 +50,10 @@ const approver=(allowed:ReadonlySet<string>,decisionKey='approve'):WaitSource<De
 }});
 const event=(waitId:string,revision:number,approved:boolean,who:string,correlation='raise-approval',decisionKey='approve'):WaitEvent=>({waitId,eventId:'evt-'+who,expectedRevision:revision,correlation,sourceId:'manager',decisionKey,expectedControlRevision:0,
   payload:{approved,approver:who}});
-function harness(manifest:DurableRebindManifest){
+function harness(manifest:DurableRebindManifest,authorize:TrustedHostPolicy['authorize']=()=>({kind:'accepted',value:undefined})){
   const dir=mkdtempSync(join(tmpdir(),'dh-wait-')),path=join(dir,'client.sqlite');
   let known:KnownStoreIdentity|undefined,former:OwnerIncarnation|undefined,stopped=false,admit=false;
-  const host:TrustedHostPolicy={authorize:()=>({kind:'accepted',value:undefined}),
+  const host:TrustedHostPolicy={authorize,
     currentOwner:()=>({id:'test-owner',hostId:'local',processId:process.pid,incarnationNonce:'one'}),
     confirmContinuity:i=>JSON.stringify(i)===JSON.stringify(known)?{kind:'accepted',value:undefined}:{kind:'rejected',code:'RESTORE_UNPROVEN'},
     trustedNow:()=>({kind:'accepted',value:{wallMs:Date.now(),sourceId:'clock'}}),
@@ -362,4 +362,59 @@ test('T04c: actual remote host unavailable, local parts quote completes, origina
     assert.equal(take(store.listDue(10)).records.length,0);
     assert.deepEqual(authority.inspect(command.tenant,command.resource),{version:1,stock:17,effects:1});
   }finally{await host?.close();sql?.close();store?.close();authority.close();rmSync(h.dir,{recursive:true,force:true});}
+});
+
+// 真实独立 owner 与控制方。只在前任正常退出且 Host 给出精确证明后保守结清未关闭预约。
+for(const mode of ['live','former-reservation'] as const)test('T04d: competing process '+mode+' control and settlement',async()=>{
+  let canSettle=true;
+  const manifest=DurableRebindManifest.declare(()=>{}),h=harness(manifest,r=>r.action==='settle'&&!canSettle?{kind:'rejected',code:'SCOPE_DENIED'}:{kind:'accepted',value:undefined});
+  let replays=0;
+  const root=definition<'finish'>(manifest,'owner-catalog',{finish:async(_ctx,v)=>{replays++;return {kind:'complete',outcome:{status:'COMPLETE',value:v}};}},v=>({next:'finish',state:v}));
+  let store:ClientWorkflowStoreElement|undefined,sql:Sql|undefined,worker:ReturnType<typeof fork>|undefined,exited:Promise<unknown[]>|undefined;
+  try{
+    const initial=take(DurableClientStore.open(h.options,'create-new'));h.known=initial.identity;take(initial.close());
+    store=take(ClientWorkflowStoreElement.open(h.options,'open-known'));
+    const flow=take(store.bind(root)),created=take(await flow.start('control-owner',12n));
+    const entry=fileURLToPath(new URL('../fixtures/durable-run-owner-worker.mjs',import.meta.url));
+    worker=fork(entry,[h.path,created.id,JSON.stringify(h.known),randomUUID(),mode==='live'?'native-control':'native-control-reservation'],{execArgv:[],stdio:['ignore','ignore','inherit','ipc']});
+    exited=once(worker,'exit');
+    const ready=await Promise.race([once(worker,'message').then(([r])=>r as Ready&{control:boolean}),exited.then(()=>{throw Error('owner exited before control barrier');})]);
+    assert.equal(ready.control,true);assert.notEqual(ready.owner.processId,process.pid);h.setFormer(ready.owner);
+    sql=openSql(h.path);const open=()=>sql!.get("SELECT count(*) AS n FROM dh_reservation WHERE root_id=? AND state='open'",created.id)?.n;
+    assert.equal(open(),1);
+    assert.deepEqual(await flow.resume(created.id,ready.claimed.revision),{kind:'unknown',code:'OWNER_UNPROVEN'});
+    const stopping=take(store.control(created.id,ready.claimed.controlRevision,'cancel'));assert.equal(stopping.reason,'STOP_CANCEL_REQUESTED');
+    const prior=sql.get('SELECT * FROM dh_runs WHERE run_id=?',created.id);
+    assert.equal(open(),1);assert.equal(stopping.phase,'RUNNING');
+    assert.deepEqual(await flow.resume(created.id,stopping.revision),{kind:'unknown',code:'OWNER_UNPROVEN'});
+    assert.deepEqual(sql.get('SELECT * FROM dh_runs WHERE run_id=?',created.id),prior);assert.equal(open(),1);
+    if(mode==='live'){
+      const done=once(worker,'message');worker.send('release');
+      const [r]=await Promise.race([done,exited.then(()=>{throw Error('owner exited before result');})]);
+      const result=r as Ready&{done:boolean};assert.equal(result.done,true);assert.equal(result.claimed.phase,'CANCELLED');
+      const [code,signal]=await exited;assert.equal(code,0);assert.equal(signal,null);
+      assert.deepEqual(take(store.inspect(created.id)),result.claimed);assert.equal(open(),0);
+    }else{
+      // 正常结束只留下既有入场预约，不模拟强制进程死亡，也不声称外部效果已经结清。
+      worker.disconnect();const [code,signal]=await exited;assert.equal(code,0);assert.equal(signal,null);h.exit();
+      assert.deepEqual(await flow.resume(created.id,stopping.revision),{kind:'unknown',code:'OWNER_UNPROVEN'});
+      assert.deepEqual(sql.get('SELECT * FROM dh_runs WHERE run_id=?',created.id),prior);assert.equal(open(),1);
+      const before=JSON.parse(String(prior?.budget_json)).remaining;
+      h.admit();canSettle=false;
+      assert.deepEqual(await flow.resume(created.id,stopping.revision),{kind:'rejected',code:'SCOPE_DENIED'});
+      assert.deepEqual(sql.get('SELECT * FROM dh_runs WHERE run_id=?',created.id),prior);assert.equal(open(),1);
+      canSettle=true;
+      const settled=take(await flow.resume(created.id,stopping.revision));assert.equal(settled.phase,'CANCELLED');assert.equal(settled.epoch,2);assert.equal(open(),0);
+      assert.equal(sql.get("SELECT state FROM dh_reservation WHERE root_id=? AND admission_id='root:1'",created.id)?.state,'spent');
+      const after=JSON.parse(String(sql.get('SELECT budget_json FROM dh_runs WHERE run_id=?',created.id)?.budget_json)).remaining;
+      assert.equal(after.activeMs,before.activeMs);assert.equal(after.calls,before.calls);assert.equal(after.steps,before.steps);assert.equal(after.work,before.work);
+    }
+    assert.equal(replays,0);const terminal=take(store.inspect(created.id));
+    assert.equal(terminal.phase,'CANCELLED');assert.equal(take(flow.readResult(created.id)).outcome,undefined);
+    assert.equal((await flow.resume(created.id,terminal.revision)).kind,'rejected');
+  }finally{
+    if(worker?.connected)worker.disconnect();
+    if(exited)await exited;
+    sql?.close();store?.close();rmSync(h.dir,{recursive:true,force:true});
+  }
 });

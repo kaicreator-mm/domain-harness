@@ -2144,10 +2144,10 @@ export class DurableClientStore {
 
   /**
    * 仅建立持久推进所有权。此内部入口不执行 continuation、不发放外部操作票据。
-   * 崩溃接管只进入 RECOVERING；T03 完整恢复和原始操作对账以前不能继续执行。
+   * 普通崩溃接管只进入 RECOVERING；公共 resume 可对已证明停止的不同前任保守结算既有取消/超时意图，不执行 continuation。
    */
   claimRun<I,M extends object,S,O,C extends string>(
-    bound:BoundDefinition<I,M,S,O,C>,runId:string,expectedRevision:number,
+    bound:BoundDefinition<I,M,S,O,C>,runId:string,expectedRevision:number,reconcileStop=false,
   ):DurableReply<RunView> {
     if (this.#closed || this.#creating) return rejected('STORE_UNADMITTED');
     const policy=this.#effective,p=policy.limits;
@@ -2176,7 +2176,11 @@ export class DurableClientStore {
         if (existingView.kind!=='accepted') return existingView;
         if (row.revision!==expectedRevision) return rejected<RunView>('REVISION_CONFLICT');
         // WAITING 只在等待已消费后可被接管继续；未消费等待由下方闭包检查拒绝。
-        if (row.stop_intent!=='none'||!['CREATED','RUNNING','RECOVERING','WAITING'].includes(row.phase)) return rejected<RunView>('CONTROL_STOPPED');
+        const stopping=reconcileStop&&(row.stop_intent==='cancel'||row.stop_intent==='timeout')&&
+          row.owner_incarnation!==null&&row.owner_incarnation!==encoded.value&&['RUNNING','RECOVERING'].includes(row.phase);
+        const canSettleStop=()=>allowed(this.#options,'control',runId)&&allowed(this.#options,'read',runId)&&allowed(this.#options,'settle',runId);
+        if(stopping&&!canSettleStop())return rejected('SCOPE_DENIED');
+        if (row.stop_intent!=='none'&&!stopping||!['CREATED','RUNNING','RECOVERING','WAITING'].includes(row.phase)) return rejected<RunView>('CONTROL_STOPPED');
         if (row.initial_policy_revision>policy.revision) return rejected<RunView>('REVISION_CONFLICT');
         const original=decodePolicy(row.initial_policy_json,row.initial_policy_digest,'run');
         if (original.kind!=='accepted') return original;
@@ -2188,7 +2192,7 @@ export class DurableClientStore {
         if (bound.definition.limits.maxDepth>effective.maxDepth) return rejected<RunView>('BOUND_EXCEEDED');
         const time=currentTrustedTime(this.#options.policy,effective.maxKeyBytes);
         if (time.kind!=='accepted') return time;
-        const clock=validateRunClock(row,time.value,effective);
+        const clock=validateRunClock(stopping?{...row,deadline_ms:null}:row,time.value,effective);
         if (clock.kind!=='accepted') return clock;
         let phase:'RUNNING'|'RECOVERING';
         if (row.owner_incarnation===null) {
@@ -2221,38 +2225,43 @@ export class DurableClientStore {
         if (occurrence.kind!=='accepted') return occurrence;
         const ledger=readRootAdmissionLedger(tx,row,native.value,effective,bound.definition.manifest,occurrence.value,policy.revision);
         if(ledger.kind!=='accepted') return ledger;
-        const operationRecovery=row.epoch>0?this.#eligibleOperationRecovery(tx,bound,row,validated.value,checkpoint.checkpoint,ledger.value,row.epoch,effective,occurrence.value):undefined;
+        const operationRecovery=!stopping&&row.epoch>0?this.#eligibleOperationRecovery(tx,bound,row,validated.value,checkpoint.checkpoint,ledger.value,row.epoch,effective,occurrence.value):undefined;
         const closedOperationRecovery=operationRecovery!==undefined&&!ledger.value.history.some(x=>x.state==='open');
         const waits=waitClosure(tx,runId,scope,effective);
         if(waits.kind!=='accepted') return rejected<RunView>('CONTROL_STOPPED');
         if(row.owner_incarnation===encoded.value&&(!closedOperationRecovery&&!matchesSafeCheckpoint(ledger.value,row.epoch,row.revision,validated.value.occurrenceRevision,checkpoint.checkpoint)||
           occurrence.value.some(n=>n.status!=='accepted')||
           tx.get<{n:number}>("SELECT 1 AS n FROM dh_operation WHERE run_id=? AND state<>'settled' LIMIT 1",[runId]))) return rejected<RunView>('OWNER_BUSY');
-        if(row.epoch>0&&ledger.value.history.some(x=>x.epoch===row.epoch&&x.recovery)&&!operationRecovery)return rejected('CONTROL_STOPPED');
+        if(!stopping&&row.epoch>0&&ledger.value.history.some(x=>x.epoch===row.epoch&&x.recovery)&&!operationRecovery)return rejected('CONTROL_STOPPED');
         const finalOwner=currentOwner(this.#options.policy,effective.maxKeyBytes);
         if (finalOwner.kind!=='accepted'||JSON.stringify(finalOwner.value)!==JSON.stringify(owner.value)) return {kind:'unknown' as const,code:'OWNER_UNPROVEN' as const};
         if (!allowed(this.#options,'advance',runId)||!bound.current()) return rejected<RunView>('SCOPE_DENIED');
         const finalTime=currentTrustedTime(this.#options.policy,effective.maxKeyBytes);
         if (finalTime.kind!=='accepted') return finalTime;
         if (finalTime.value.sourceId!==time.value.sourceId||finalTime.value.wallMs<time.value.wallMs) return {kind:'unknown' as const,code:'CLOCK_UNPROVEN' as const};
-        const finalClock=validateRunClock(row,finalTime.value,effective);
+        const finalClock=validateRunClock(stopping?{...row,deadline_ms:null}:row,finalTime.value,effective);
         if (finalClock.kind!=='accepted') return finalClock;
         if (!allowed(this.#options,'advance',runId)||!bound.current()) return rejected<RunView>('SCOPE_DENIED');
         timeGate(started,timeLimit);
         const recovery=prepareRootRecovery(row,native.value,ledger.value,effective);
         if(recovery.kind!=='accepted') return recovery;
         if(recovery.value.open.length&&phase!=='RECOVERING') return rejected<RunView>('STORE_CORRUPT');
+        // 前任确证停止后保守耗尽其未结预约；不签发新执行票据，不改变原始外部事实与围栏。
+        if(stopping&&(!recovery.value.open.length||!tx.get<{n:number}>("SELECT 1 AS n FROM dh_runs WHERE run_id=? AND outcome_json IS NULL AND result_revision IS NULL",[runId])))return rejected('CONTROL_STOPPED');
+        if(stopping&&!canSettleStop())return rejected('SCOPE_DENIED');
+        const nextPhase:RunView['phase']=stopping?(row.stop_intent==='timeout'?'TIMED_OUT':'CANCELLED'):phase;
+        const delivery=stopping?'unavailable':row.delivery;
         const revision=row.revision+1,epoch=row.epoch+1;
         if (!natural(revision)||!natural(epoch)) return rejected<RunView>('BOUND_EXCEEDED');
         const bytes=meta.logical_payload_bytes+Buffer.byteLength(encoded.value)-Buffer.byteLength(row.owner_incarnation??'')+
-          Buffer.byteLength(phase)-Buffer.byteLength(row.phase)+
+          Buffer.byteLength(nextPhase)-Buffer.byteLength(row.phase)+Buffer.byteLength(delivery)-Buffer.byteLength(row.delivery)+
           Buffer.byteLength(String(revision))*2-Buffer.byteLength(String(row.revision))*2+
           Buffer.byteLength(String(epoch))-Buffer.byteLength(String(row.epoch))+
           Buffer.byteLength(String(finalTime.value.wallMs))-Buffer.byteLength(String(row.last_trusted_ms))+recovery.value.bytes;
         if (!natural(bytes)||bytes>p.maxPayloadBytes||!fileFamilyBytes(this.#identity.path,p)) return rejected<RunView>('BOUND_EXCEEDED');
         requireDurableCapacity(this.#db,this.#identity.path,p,Math.max(0,bytes-meta.logical_payload_bytes));
-        const changed=tx.run("UPDATE dh_runs SET owner_incarnation=?,phase=?,revision=?,epoch=?,last_trusted_ms=?,budget_json=? WHERE run_id=? AND scope_id=? AND def_key=? AND revision=? AND epoch=? AND control_revision=? AND owner_incarnation IS ? AND stop_intent='none'",
-          [encoded.value,phase,revision,epoch,finalTime.value.wallMs,recovery.value.budget,runId,scope,bound.key,row.revision,row.epoch,row.control_revision,row.owner_incarnation]).changes;
+        const changed=tx.run("UPDATE dh_runs SET owner_incarnation=?,phase=?,revision=?,epoch=?,last_trusted_ms=?,budget_json=?,delivery=? WHERE run_id=? AND scope_id=? AND def_key=? AND revision=? AND epoch=? AND control_revision=? AND owner_incarnation IS ? AND stop_intent=?",
+          [encoded.value,nextPhase,revision,epoch,finalTime.value.wallMs,recovery.value.budget,delivery,runId,scope,bound.key,row.revision,row.epoch,row.control_revision,row.owner_incarnation,row.stop_intent]).changes;
         if (changed!==1) return rejected<RunView>('REVISION_CONFLICT');
         for(const open of recovery.value.open) if(tx.run("UPDATE dh_reservation SET state='spent' WHERE root_id=? AND admission_id=? AND state='open' AND epoch=? AND owner_incarnation=?",
           [runId,open.admission_id,row.epoch,row.owner_incarnation]).changes!==1) throw Error('DH_DURABLE_RECOVERY_RESERVATION');
@@ -2262,7 +2271,7 @@ export class DurableClientStore {
             [bytes,policy.revision,policy.digest]).changes!==1) throw Error('DH_DURABLE_CLAIM_CONFLICT');
         requireDurableCapacity(this.#db,this.#identity.path,p,0);
         timeGate(started,timeLimit);
-        return runView({...row,phase,revision,epoch},bound.pin);
+        return runView({...row,phase:nextPhase,revision,epoch,delivery},bound.pin);
       });
     } catch (error) {return failure(error);}
     finally {this.#creating=false;}
@@ -2939,11 +2948,12 @@ export class DurableClientStore {
     if(this.#closed||this.#creating||this.#bindings.get(bound)!==this.#effective||!bound.current()) return rejected('STORE_UNADMITTED');
     if(!identifier(runId,bound.limits.maxKeyBytes)||!natural(expectedRevision)) return rejected('INVALID_DEFINITION');
     if(!allowed(this.#options,'dispatch',runId)) return rejected('SCOPE_DENIED');
-    const claimed=this.claimRun(bound,runId,expectedRevision);
+    const claimed=this.claimRun(bound,runId,expectedRevision,true);
     if(claimed.kind!=='accepted'){
       if(claimed.code==='DEADLINE_EXPIRED'){const current=this.inspect(runId);if(current.kind==='accepted'&&current.value.revision===expectedRevision){const stopped=this.#controlRoot(runId,current.value.controlRevision,'expire');if(stopped.kind==='accepted')return stopped;}}
       return claimed;
     }
+    if(['CANCELLED','TIMED_OUT'].includes(claimed.value.phase))return claimed;
     return this.executeInitialContinuation(bound,runId,claimed.value);
   }
 
