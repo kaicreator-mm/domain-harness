@@ -106,3 +106,8 @@ API: validateArtifactReference ArtifactReference
 API: selectMemoryContext compactMemoryContext validateMemoryArtifact assembleMemoryModelRequest generateMemoryModel MemorySelection ContextProjection PreparedMemoryModelRequest
 
 只在真实持久 continuation 中选择明确必需和有序可选 MemoryRef。必需事实缺失、撤权、过期或超限拒绝；可选项省略时 complete=false。业务确定性处理不需要模型；必要时组装不透明请求并调用已有 ModelElement。句柄不授予额外权限；模型结果仍须领域验证。compactMemoryContext 重新读取引用而非压缩旧文本；validateMemoryArtifact 委托实际权威核验并检查所选记忆仍当前。使用现有执行限额，不建立发送状态/计费账本。见 SDK README 的调用片段；外部协议与完整实际领域验收仍未完成。
+
+
+## 宿主正常存储接入（R178 候选）
+
+生成期 `DurableRebindManifest.definitionDigest` 复用现有摘要，宿主在首次创建后通过 `ClientWorkflowStoreElement#inspectIdentity` 获取实际当前身份并自行可信保存；不以当前文件读回冒充连续性证明。实际公开 SDK 示例见 [durable-context.mts](../examples/durable-context.mts)。无需私有模块导入、另一个执行器或新配置层。

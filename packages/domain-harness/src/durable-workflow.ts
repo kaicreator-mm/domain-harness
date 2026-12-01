@@ -1,6 +1,6 @@
 import { DurableClientStore } from './durable-store.js';
 import { accepted } from './durable-contract.js';
-import type { DurableReply, DurableStoreLimits, DurableWorkflowDefinition, EffectiveStorePolicy, RunPage, RunView, DurableResultView, StoreOptions, WorkflowMemoryAccess, MemoryDomain, MemoryCandidate, MemoryScope, MemoryRef, MemoryRecord, MemoryQuery, MemoryPage, MemoryMetadata, OperationObservation, PendingWaitView, WaitEvent, DueWaitPage, ControlAction } from './durable-contract.js';
+import type { DurableReply, DurableStoreLimits, DurableWorkflowDefinition, EffectiveStorePolicy, KnownStoreIdentity, RunPage, RunView, DurableResultView, StoreOptions, WorkflowMemoryAccess, MemoryDomain, MemoryCandidate, MemoryScope, MemoryRef, MemoryRecord, MemoryQuery, MemoryPage, MemoryMetadata, OperationObservation, PendingWaitView, WaitEvent, DueWaitPage, ControlAction } from './durable-contract.js';
 import type { BoundDefinition } from './durable-codec.js';
 
 type WorkflowFactory=<I,M extends object,S,O,C extends string>(
@@ -135,6 +135,12 @@ export class ClientWorkflowStoreElement {
   static open(options:StoreOptions,mode:'create-new'|'open-known'):DurableReply<ClientWorkflowStoreElement> {
     const opened=DurableClientStore.open(options,mode);
     return opened.kind==='accepted'?accepted(new ClientWorkflowStoreElement(storeSeal,opened.value)):opened;
+  }
+
+  /** 宿主保存首次建立的实际存储身份，用于之后的 open-known；不会自行证明连续性。 */
+  inspectIdentity():DurableReply<KnownStoreIdentity> {
+    const current=this.#store.inspectLimits();
+    return current.kind==='accepted'?accepted(this.#store.identity):current;
   }
 
   inspectLimits():DurableReply<EffectiveStorePolicy> {return this.#store.inspectLimits();}

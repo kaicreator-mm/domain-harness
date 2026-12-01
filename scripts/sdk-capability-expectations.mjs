@@ -1,9 +1,9 @@
 // Reviewed independent public contract: R75 accepted target API inventory. Update only with approved API delta.
 export const expectedClasses = {
- ClientWorkflowStoreElement:['standard-element','factory','.open','inspectLimits','configureLimits','bind','memory','observeOperation','inspect','list','listDue','control','close'],
+ ClientWorkflowStoreElement:['standard-element','factory','.open','inspectIdentity','inspectLimits','configureLimits','bind','memory','observeOperation','inspect','list','listDue','control','close'],
  WorkflowMemoryElement:['standard-element','factory','read','query','capture','correct','metadata','queryMetadata','revoke','remove','handoff'],
  DurableWorkflowElement:['standard-element','factory','acknowledgeResult','readResult','resume','start','pendingWait','listPendingWaits','acknowledgeWaitPublication','resolveWait'],
- DurableRebindManifest:['execution-support','factory','.declare'],
+ DurableRebindManifest:['execution-support','factory','.declare','.definitionDigest'],
  ModelElement:['standard-element','public','generate'],
  KernelLifecycle:['kdp-element','public','start','execute','run','[Symbol.asyncDispose]'],
  WorkflowElement:['abstract-contract','abstract','run'],

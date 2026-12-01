@@ -142,6 +142,7 @@
 - `ClientWorkflowStoreElement#configureLimits` · instance method：`(expectedRevision: number, limits: Readonly<Partial<DurableStoreLimits>>) => DurableReply<EffectiveStorePolicy>`；调用：`(expectedRevision: number, limits: Readonly<Partial<DurableStoreLimits>>): DurableReply<EffectiveStorePolicy>`
 - `ClientWorkflowStoreElement#control` · instance method：`(runId: string, expectedControlRevision: number, action: ControlAction) => DurableReply<RunView>`；调用：`(runId: string, expectedControlRevision: number, action: ControlAction): DurableReply<RunView>`
 - `ClientWorkflowStoreElement#inspect` · instance method：`(runId: string) => DurableReply<RunView>`；调用：`(runId: string): DurableReply<RunView>`
+- `ClientWorkflowStoreElement#inspectIdentity` · instance method：`() => DurableReply<KnownStoreIdentity>`；调用：`(): DurableReply<KnownStoreIdentity>`
 - `ClientWorkflowStoreElement#inspectLimits` · instance method：`() => DurableReply<EffectiveStorePolicy>`；调用：`(): DurableReply<EffectiveStorePolicy>`
 - `ClientWorkflowStoreElement#list` · instance method：`(limit: number, cursor?: string) => DurableReply<RunPage>`；调用：`(limit: number, cursor?: string): DurableReply<RunPage>`
 - `ClientWorkflowStoreElement#listDue` · instance method：`(limit: number, cursor?: string) => DurableReply<DueWaitPage>`；调用：`(limit: number, cursor?: string): DurableReply<DueWaitPage>`
@@ -254,6 +255,7 @@
 - 职责：只由同步受信声明工厂产生清单；注册器在声明回调退出后立即失效。
 - 获取方式：仅 factory / 不可直接 new
 - `DurableRebindManifest.declare` · static method：`(build: (registry: DurableDeclarationRegistry) => void) => DurableRebindManifest`；调用：`(build: (registry: DurableDeclarationRegistry) => void): DurableRebindManifest`
+- `DurableRebindManifest.definitionDigest` · static method：`<I, M extends object, S, O, C extends string>(definition: DurableWorkflowDefinition<I, M, S, O, C>, limits?: DurableStoreLimits) => DurableReply<string>`；调用：`<I, M extends object, S, O, C extends string>(definition: DurableWorkflowDefinition<I, M, S, O, C>, limits?: DurableStoreLimits): DurableReply<string>`
 
 ### DurableReply
 

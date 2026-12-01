@@ -6,7 +6,7 @@ import { capabilityData } from './workflow-capabilities.js';
 import type { WorkflowSlot } from './workflow-slots.js';
 import type { WorkflowCapability, WorkflowRegionDefinition } from './workflow-region-contract.js';
 import type { StandardJsonValue } from './standard-files.js';
-import { accepted, rejected, snapshotDefinitionPin, definitionPinDigest, resolveDurableLimits } from './durable-contract.js';
+import { accepted, rejected, snapshotDefinitionPin, definitionPinDigest, resolveDurableLimits, defaultDurableStoreLimits } from './durable-contract.js';
 import type { DurableReply, DurableStoreLimits, DurableValueCodec, DefinitionPin, PersistentSlot, DurableDeclarationRegistry, DurableWorkflowDefinition, MemoryDomain, WaitSource } from './durable-contract.js';
 
 type Bounds = Pick<DurableStoreLimits, 'maxDepth' | 'maxJsonItems' | 'maxKeyBytes'>;
@@ -306,6 +306,12 @@ export class DurableRebindManifest {
   private constructor(token: symbol) {
     if (token!==issueManifest) invalidManifest();
   }
+  /** 生成期计算定义摘要；只描述当前声明，不签发运行权限。 */
+  static definitionDigest<I,M extends object,S,O,C extends string>(definition:DurableWorkflowDefinition<I,M,S,O,C>,
+    limits:DurableStoreLimits=defaultDurableStoreLimits()):DurableReply<string> {
+    return definitionManifestDigest(definition,limits);
+  }
+
   static declare(build: (registry: DurableDeclarationRegistry) => void): DurableRebindManifest {
     syncCallback(build);
     const entries: ManifestEntry[]=[];

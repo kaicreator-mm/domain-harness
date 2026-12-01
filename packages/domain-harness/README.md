@@ -74,3 +74,10 @@ if (projection.kind === 'accepted') {
 ### 普通确定性持久 Workflow（R177 候选）
 
 无登记子实例、等待、外部操作或模型预算的根 continuation，普通调用仍受同一个 Workflow 计数器和当前授权约束；只在业务边界集中保存累计消耗，不再每次写入独立调用行。检查点前未完成累计保存，不发布结果或可继续的检查点；不自动重放无封印的中断阶段。复杂持久路径仍沿用已有机制，不引入新的运行时或公共配置。此为候选内部优化，待累计独立验收。
+
+
+### 宿主首次创建与正常重开（R178 候选）
+
+- 生成期用 `DurableRebindManifest.definitionDigest(definition)` 计算现有定义摘要，生成的 Domain App 可以固化摘要；不需要引用 SDK 私有模块，不授予执行权限。
+- 宿主通过 `ClientWorkflowStoreElement.open(options, 'create-new')` 创建存储后，用 `inspectIdentity()` 读取当前已授权存储身份，将其保存在宿主自己的可信状态中。正常重开使用 `open-known` 和既有 `confirmContinuity`，SDK 不替宿主自证连续性。关闭或权限撤销后身份读取拒绝。
+- 完整公开 SDK 示例：[durable-context.mts](skills/domain-harness-spec/references/examples/durable-context.mts)，涵盖共享 Memory、报价检查点、正常重开、修订预算后的业务拒绝。示例是单买家、单宿主正常流程，不是通用安全策略或接管平台。
