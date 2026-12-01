@@ -2145,8 +2145,10 @@ export class DurableClientStore {
           const projected={...ledger.value,history:ledger.value.history.map(x=>x.state==='open'?{...x,state:'spent' as const}:x)};
           const interrupted=local.memory_revision===0?interruptedOccurrences(projected,row.epoch):undefined;
           if(!interrupted||!matchesSafeHistory(projected,row.epoch)||occurrence.value.some(n=>n.status==='pending'&&!interrupted.includes(n.id)))return rejected('CONTROL_STOPPED');
+          // 三类重入均须读原身份、调度、推进并结算实际 occurrence；根也须可结算。
+          if(!allowed(this.#options,'settle',runId))return rejected('SCOPE_DENIED');
           for(const n of occurrence.value)if(n.status==='pending'&&(!allowed(this.#options,'read',n.id)||
-            n.kind==='child'&&(!allowed(this.#options,'advance',n.id)||!allowed(this.#options,'dispatch',n.id))))return rejected('SCOPE_DENIED');
+            !allowed(this.#options,'advance',n.id)||!allowed(this.#options,'dispatch',n.id)||!allowed(this.#options,'settle',n.id)))return rejected('SCOPE_DENIED');
         }
         const finalOwner=currentOwner(this.#options.policy,effective.maxKeyBytes);
         if (finalOwner.kind!=='accepted'||JSON.stringify(finalOwner.value)!==JSON.stringify(owner.value)) return {kind:'unknown' as const,code:'OWNER_UNPROVEN' as const};
