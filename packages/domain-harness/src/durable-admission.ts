@@ -682,7 +682,7 @@ export function prepareLiveRegion(row:RunRow,native:Readonly<Record<string,unkno
     (x.admission_id.startsWith('region-live:')&&x.state==='spent'||x.admission_id.startsWith('region-op:')&&x.state==='spent'||
      x.admission_id.startsWith('region-node:')&&['settled','spent'].includes(x.state)));
   if(spec||nodeSpec?(opens.length!==2||!opens.some(x=>x.occurrence_id===id&&x.admission_id.startsWith('region-live:'))||prior===undefined):
-    (opens.length!==1||reentry?prior===undefined:prior!==undefined||former.length>0)) return rejected('CONTROL_STOPPED');
+    (opens.length!==1||(reentry?prior===undefined:prior!==undefined||former.length>0))) return rejected('CONTROL_STOPPED');
   const data=nodeSpec?regionNodeData(region,nodeSpec,native,p):spec?regionOperationData(region,spec,p):undefined;
   if(data&&data.kind!=='accepted') return data;
   const charge=data?.value.charge??region.charge;

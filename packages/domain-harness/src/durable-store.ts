@@ -2060,7 +2060,7 @@ export class DurableClientStore {
    * 崩溃接管只进入 RECOVERING；T03 完整恢复和原始操作对账以前不能继续执行。
    */
   claimRun<I,M extends object,S,O,C extends string>(
-    bound:BoundDefinition<I,M,S,O,C>,runId:string,expectedRevision:number,
+    bound:BoundDefinition<I,M,S,O,C>,runId:string,expectedRevision:number,requireContinuation=false,
   ):DurableReply<RunView> {
     if (this.#closed || this.#creating) return rejected('STORE_UNADMITTED');
     const policy=this.#effective,p=policy.limits;
@@ -2117,7 +2117,7 @@ export class DurableClientStore {
         const current=currentOwner(this.#options.policy,effective.maxKeyBytes);
         if (current.kind!=='accepted'||JSON.stringify(current.value)!==JSON.stringify(owner.value)) return {kind:'unknown' as const,code:'OWNER_UNPROVEN' as const};
         if (!allowed(this.#options,'advance',runId)||!bound.current()) return rejected<RunView>('SCOPE_DENIED');
-        const local=tx.get<{revision:number;checkpoint_bytes:number;memory_bytes:number}>('SELECT revision,length(checkpoint) AS checkpoint_bytes,length(local_memory) AS memory_bytes FROM '+durableDefinitionTable(bound.key)+' WHERE run_id=? AND scope_id=? AND def_key=?',[runId,scope,bound.key]);
+        const local=tx.get<{revision:number;checkpoint_bytes:number;memory_bytes:number;memory_revision:number}>('SELECT revision,length(checkpoint) AS checkpoint_bytes,length(local_memory) AS memory_bytes,memory_revision FROM '+durableDefinitionTable(bound.key)+' WHERE run_id=? AND scope_id=? AND def_key=?',[runId,scope,bound.key]);
         if (!local||local.revision!==row.revision) return rejected<RunView>('STORE_CORRUPT');
         if (!natural(local.checkpoint_bytes)||!natural(local.memory_bytes)||local.checkpoint_bytes>effective.maxCheckpointBytes||
             local.memory_bytes>effective.maxLocalMemoryBytes||Buffer.byteLength(encoded.value)>effective.maxRecordBytes||
@@ -2139,6 +2139,17 @@ export class DurableClientStore {
           occurrence.value.some(n=>n.status!=='accepted')||tx.get<{n:number}>('SELECT 1 AS n FROM dh_wait WHERE run_id=? LIMIT 1',[runId])||
           tx.get<{n:number}>("SELECT 1 AS n FROM dh_operation WHERE run_id=? AND state<>'settled' LIMIT 1",[runId]))) return rejected<RunView>('OWNER_BUSY');
         if(row.epoch>0&&ledger.value.history.some(x=>x.epoch===row.epoch&&x.recovery)&&!operationRecovery)return rejected('CONTROL_STOPPED');
+        // 公共 resume 在接管事务内先核对既有待接续义务；明显不可执行时不制造空 epoch。
+        // 低层 claim 仍可单独取得 RECOVERING 状态供 Host 后续对账，不发放执行许可。
+        if(requireContinuation&&row.epoch>0&&occurrence.value.some(n=>n.status==='pending')){
+          const projected={...ledger.value,history:ledger.value.history.map(x=>x.state==='open'?{...x,state:'spent' as const}:x)};
+          const interrupted=local.memory_revision===0?interruptedOccurrences(projected,row.epoch):undefined;
+          if(!interrupted||!matchesSafeHistory(projected,row.epoch)||occurrence.value.some(n=>n.status==='pending'&&!interrupted.includes(n.id)))return rejected('CONTROL_STOPPED');
+          // 三类重入均须读原身份、调度、推进并结算实际 occurrence；根也须可结算。
+          if(!allowed(this.#options,'settle',runId))return rejected('SCOPE_DENIED');
+          for(const n of occurrence.value)if(n.status==='pending'&&(!allowed(this.#options,'read',n.id)||
+            !allowed(this.#options,'advance',n.id)||!allowed(this.#options,'dispatch',n.id)||!allowed(this.#options,'settle',n.id)))return rejected('SCOPE_DENIED');
+        }
         const finalOwner=currentOwner(this.#options.policy,effective.maxKeyBytes);
         if (finalOwner.kind!=='accepted'||JSON.stringify(finalOwner.value)!==JSON.stringify(owner.value)) return {kind:'unknown' as const,code:'OWNER_UNPROVEN' as const};
         if (!allowed(this.#options,'advance',runId)||!bound.current()) return rejected<RunView>('SCOPE_DENIED');
@@ -2824,7 +2835,7 @@ export class DurableClientStore {
     if(this.#closed||this.#creating||this.#bindings.get(bound)!==this.#effective||!bound.current()) return rejected('STORE_UNADMITTED');
     if(!identifier(runId,bound.limits.maxKeyBytes)||!natural(expectedRevision)) return rejected('INVALID_DEFINITION');
     if(!allowed(this.#options,'dispatch',runId)) return rejected('SCOPE_DENIED');
-    const claimed=this.claimRun(bound,runId,expectedRevision);
+    const claimed=this.claimRun(bound,runId,expectedRevision,true);
     if(claimed.kind!=='accepted') return claimed;
     return this.executeInitialContinuation(bound,runId,claimed.value);
   }

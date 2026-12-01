@@ -2461,7 +2461,10 @@ for(const mode of ['native-actor-reentry','native-region-reentry'] as const)test
     rootPre={...base0,manifest,limits,control,continuations:{finish:async(ctx)=>{rootSteps++;const result=await ctx.region(region,'kill-stage',12n);assert.deepEqual(result,{status:'COMPLETE',value:24n});return {kind:'complete',outcome:result};}}};
   }
   const root={...rootPre,pin:{...rootPre.pin,codecManifestDigest:take(definitionManifestDigest(rootPre,defaultDurableStoreLimits()))}};
-  const host:TrustedHostPolicy={...policy(()=>known,()=>Date.now()),confirmFormerStopped:o=>stopped&&admit&&!!former&&JSON.stringify(o)===JSON.stringify(former)?{kind:'accepted',value:undefined}:{kind:'rejected',code:'OWNER_UNPROVEN'}};
+  let denial:Readonly<{id:string;action:'read'|'advance'|'dispatch'|'settle'}>|undefined;
+  const host:TrustedHostPolicy={...policy(()=>known,()=>Date.now()),
+    authorize:r=>denial&&r.runId===denial.id&&r.action===denial.action?{kind:'rejected',code:'SCOPE_DENIED'}:{kind:'accepted',value:undefined},
+    confirmFormerStopped:o=>stopped&&admit&&!!former&&JSON.stringify(o)===JSON.stringify(former)?{kind:'accepted',value:undefined}:{kind:'rejected',code:'OWNER_UNPROVEN'}};
   const options:StoreOptions={path,namespace:'app',storeId:'owner',declarations:manifest,policy:host,limits:{busyTimeoutMs:1000}};
   let store:DurableClientStore|undefined,worker:ReturnType<typeof killAtBarrier>|undefined;
   try{
@@ -2485,14 +2488,25 @@ for(const mode of ['native-actor-reentry','native-region-reentry'] as const)test
       assert.deepEqual(store.claimRun(b,id,ready.claimed.revision),{kind:'unknown',code:'OWNER_UNPROVEN'});
       assert.deepEqual(entries(),[entryBefore]);
       admit=true;
-      const recovered=take(store.claimRun(b,id,ready.claimed.revision));
-      assert.equal(recovered.phase,'RECOVERING');assert.equal(recovered.epoch,2);
-      assert.equal(entries()[0]?.state,'spent');assert.equal(take(store.readBoundResult(b,id)).outcome,undefined);
-      assert.deepEqual(occurrences(),occBefore);
-      // 与 worker 相同：一次接管后在同一 Store 实例上执行 continuation（公共 resumeBound 为 claim+continue 的单次入口）。
-      const resumed=await store.executeInitialContinuation(b,id,recovered);
+      const snapshot=()=>({runs:sql.prepare('SELECT * FROM dh_runs WHERE root_id=? ORDER BY run_id').all(id),
+        reservations:sql.prepare('SELECT * FROM dh_reservation WHERE root_id=? ORDER BY admission_id').all(id),
+        occurrences:sql.prepare('SELECT * FROM dh_occurrences WHERE root_id=? ORDER BY occurrence_id').all(id),
+        local:sql.prepare('SELECT * FROM dh_wf_'+b.key+' WHERE run_id=?').get(id),
+        balances:sql.prepare('SELECT * FROM dh_local_budget WHERE root_id=? ORDER BY occurrence_id').all(id),
+        meta:sql.prepare('SELECT * FROM dh_meta').get()});
+      const beforeResume=snapshot(),pendingId=String(entryBefore.occurrence_id);
+      // 每种已知权限拒绝均不能推进原始 epoch；权限恢复后沿用同一原始 revision。
+      for(const action of ['read','advance','dispatch','settle'] as const){
+        denial={id:pendingId,action};
+        assert.deepEqual(await store.resumeBound(b,id,ready.claimed.revision),{kind:'rejected',code:'SCOPE_DENIED'},action);
+        assert.deepEqual(snapshot(),beforeResume,action);assert.equal(executions,0);assert.equal(rootSteps,0);
+      }
+      denial={id,action:'settle'};
+      assert.deepEqual(await store.resumeBound(b,id,ready.claimed.revision),{kind:'rejected',code:'SCOPE_DENIED'});
+      assert.deepEqual(snapshot(),beforeResume);denial=undefined;
+      const resumed=await store.resumeBound(b,id,ready.claimed.revision);
       if(resumed.kind!=='accepted')throw Error(String(resumed.code));
-      assert.equal(resumed.value.phase,'SUCCEEDED');assert.equal(rootSteps,1);assert.equal(executions,1);
+      assert.equal(resumed.value.phase,'SUCCEEDED');assert.equal(resumed.value.epoch,2);assert.equal(rootSteps,1);assert.equal(executions,1);
       const history=entries(),occurrence=occurrences()[0]!;
       assert.equal(history.length,2);assert.deepEqual({...history[0]},{...entryBefore,state:'spent'});
       if(!actorMode){

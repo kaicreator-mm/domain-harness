@@ -9,6 +9,7 @@ import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from '@photostructure/sqlite';
 import { DurableClientStore } from '../../src/durable-store.js';
+import { prepareLiveRegion } from '../../src/durable-admission.js';
 import { DurableRebindManifest, definitionManifestDigest } from '../../src/durable-codec.js';
 import { defaultDurableStoreLimits } from '../../src/durable-contract.js';
 import type { DurableReply, DurableValueCodec, DurableWorkflowDefinition, KnownStoreIdentity, MemoryField, OwnerIncarnation, RunView, StoreOptions, TrustedHostPolicy } from '../../src/durable-contract.js';
@@ -110,6 +111,7 @@ test('T03e negative: a pending child that captured unsealed local Memory before 
     assert.equal(worker.child.kill('SIGKILL'),true);h.exit();assert.equal(await worker.exited,true);
     take(store.close());store=take(DurableClientStore.open(h.options,'open-known'));const b2=take(store.bind(root));
     h.admit();
+    const beforeResume=snapshot(sql,id);assert.deepEqual(await store.resumeBound(b2,id,ready.claimed.revision),{kind:'rejected',code:'CONTROL_STOPPED'});assert.deepEqual(snapshot(sql,id),beforeResume);
     const recovered=take(store.claimRun(b2,id,ready.claimed.revision));
     assert.equal(recovered.phase,'RECOVERING');assert.equal(recovered.epoch,2);
     const afterClaim=snapshot(sql,id);
@@ -145,6 +147,7 @@ test('T03e negative: an in-flight nested descendant blocks crossing the interrup
     assert.equal(worker.child.kill('SIGKILL'),true);h.exit();assert.equal(await worker.exited,true);
     take(store.close());store=take(DurableClientStore.open(h.options,'open-known'));const b2=take(store.bind(root));
     h.admit();
+    const beforeResume=snapshot(sql,id);assert.deepEqual(await store.resumeBound(b2,id,ready.claimed.revision),{kind:'rejected',code:'CONTROL_STOPPED'});assert.deepEqual(snapshot(sql,id),beforeResume);
     const recovered=take(store.claimRun(b2,id,ready.claimed.revision));
     assert.equal(recovered.phase,'RECOVERING');assert.equal(recovered.epoch,2);
     const afterClaim=snapshot(sql,id);
@@ -183,6 +186,7 @@ for(const variant of ['nocapture','capture'] as const)test('T03e: root local Mem
     assert.equal(worker.child.kill('SIGKILL'),true);h.exit();assert.equal(await worker.exited,true);
     take(store.close());store=take(DurableClientStore.open(h.options,'open-known'));const b2=take(store.bind(root));
     h.admit();
+    if(variant==='capture'){const beforeResume=snapshot(sql,id);assert.deepEqual(await store.resumeBound(b2,id,ready.claimed.revision),{kind:'rejected',code:'CONTROL_STOPPED'});assert.deepEqual(snapshot(sql,id),beforeResume);}
     const recovered=take(store.claimRun(b2,id,ready.claimed.revision));
     assert.equal(recovered.phase,'RECOVERING');assert.equal(recovered.epoch,3);
     const afterClaim=snapshot(sql,id);
@@ -200,7 +204,7 @@ for(const variant of ['nocapture','capture'] as const)test('T03e: root local Mem
   }finally{await cleanup(worker,sql,store,h.dir);}
 });
 
-for(const probe of ['input-mismatch','permission-withdrawn'] as const)test('T03e negative: re-entry refuses '+(probe==='input-mismatch'?'a different input for the same instance key':'a withdrawn dispatch permission')+' (zero mutation)',async()=>{
+for(const probe of ['input-mismatch','permission-withdrawn','permission-restored'] as const)test(probe==='permission-restored'?'T03e: public resume can recover after a refused permission check without an empty epoch':'T03e negative: re-entry refuses '+(probe==='input-mismatch'?'a different input for the same instance key':'a withdrawn dispatch permission')+' (no new instance, epoch-1 rows untouched)',async()=>{
   const runs:bigint[]=[];let secondStatus:string|undefined,secondCode:string|undefined,rootRuns=0;
   const child:Plain<'finish'>={...plain(empty,'owner-child'),continuations:{finish:async(_ctx,v)=>{runs.push(v);return {kind:'complete',outcome:{status:'COMPLETE',value:v*2n}};}}};
   const slot=childSlot(child);
@@ -220,10 +224,24 @@ for(const probe of ['input-mismatch','permission-withdrawn'] as const)test('T03e
     const ready=await worker.ready;h.setFormer(ready.owner);
     sql=openSql(h.path);
     const before=snapshot(sql,id),pendingId=String(before.runs.find(r=>r.parent_id===id&&r.phase==='RUNNING')!.run_id);
-    if(probe==='permission-withdrawn')h.denyId=pendingId;
+    if(probe!=='input-mismatch')h.denyId=pendingId;
     assert.equal(worker.child.kill('SIGKILL'),true);h.exit();assert.equal(await worker.exited,true);
     take(store.close());store=take(DurableClientStore.open(h.options,'open-known'));const b2=take(store.bind(root));
     h.admit();
+    if(probe!=='input-mismatch'){
+      const beforeResume=snapshot(sql,id);
+      assert.deepEqual(await store.resumeBound(b2,id,ready.claimed.revision),{kind:'rejected',code:'SCOPE_DENIED'});
+      assert.deepEqual(snapshot(sql,id),beforeResume);
+      if(probe==='permission-restored'){
+        h.denyId=undefined;
+        const finished=take(await store.resumeBound(b2,id,ready.claimed.revision));
+        assert.equal(finished.phase,'SUCCEEDED');assert.equal(finished.epoch,2);
+        assert.deepEqual(runs,[24n]);assert.equal(rootRuns,1);
+        assert.deepEqual(take(store.readBoundResult(b2,id)).outcome,{status:'COMPLETE',value:72n});
+        assert.deepEqual(snapshot(sql,id).runs.find(r=>r.run_id!==pendingId&&r.parent_id===id),before.runs.find(r=>r.run_id!==pendingId&&r.parent_id===id));
+        return;
+      }
+    }
     const recovered=take(store.claimRun(b2,id,ready.claimed.revision));
     const afterClaim=snapshot(sql,id);
     const resumed=await store.executeInitialContinuation(b2,id,recovered);
@@ -264,6 +282,7 @@ test('T03e declared bound: a completed pure fixed root node in the interrupted e
     assert.equal(worker.child.kill('SIGKILL'),true);h.exit();assert.equal(await worker.exited,true);
     take(store.close());store=take(DurableClientStore.open(h.options,'open-known'));const b2=take(store.bind(root));
     h.admit();
+    const beforeResume=snapshot(sql,id);assert.deepEqual(await store.resumeBound(b2,id,ready.claimed.revision),{kind:'rejected',code:'CONTROL_STOPPED'});assert.deepEqual(snapshot(sql,id),beforeResume);
     const recovered=take(store.claimRun(b2,id,ready.claimed.revision));
     assert.equal(recovered.phase,'RECOVERING');assert.equal(recovered.epoch,2);
     const afterClaim=snapshot(sql,id);
@@ -271,4 +290,27 @@ test('T03e declared bound: a completed pure fixed root node in the interrupted e
     assert.deepEqual(await store.executeInitialContinuation(b2,id,recovered),{kind:'rejected',code:'CONTROL_STOPPED'});
     assert.deepEqual(runs,[]);assert.deepEqual(snapshot(sql,id),afterClaim);
   }finally{await cleanup(worker,sql,store,h.dir);}
+});
+
+// 准入函数使用实际资源账本形状；单独钉住条件分支，再由原有 Region 实机重入测试验证正常路径。
+test('T03e Region re-entry refuses another open occurrence and duplicate current entry',()=>{
+  type Ledger=Parameters<typeof prepareLiveRegion>[2];
+  type Row=Parameters<typeof prepareLiveRegion>[0];
+  const charge={calls:1,steps:1,work:1,activeScopes:1},owner='owner',root='root',id='region';
+  const row:Row={run_id:root,root_id:root,scope_id:'app',parent_id:null,def_key:'def',request_key:'request',input_digest:'input',
+    revision:8,control_revision:0,epoch:2,owner_incarnation:owner,phase:'RECOVERING',stop_intent:'none',deadline_ms:null,last_trusted_ms:1000,
+    budget_json:'{}',initial_policy_revision:0,initial_policy_digest:'policy',initial_policy_json:'{}',delivery:'pending'};
+  const native={maxCalls:20,maxSteps:20,maxWork:1000,maxEvents:100,maxActiveScopes:4};
+  const entry=(admission_id:string,occurrence_id:string,epoch:number,state:'open'|'spent')=>({admission_id,occurrence_id,epoch,state,
+    owner_incarnation:owner,charge_json:'{}',active_reserved_ms:0,charge});
+  const ledger:Ledger={clockSource:'clock',charge,chargeJson:'{}',remaining:{calls:15,steps:15,work:900,events:90,activeScopes:2,activeMs:1000,modelCalls:0,modelRetries:0},
+    history:[entry('root:2',root,2,'open'),entry('region-live:1:3',id,1,'spent')],
+    regions:new Map([[id,{id,maxWork:1000,charge,frameCost:1,live:true,pinDigest:'pin',inputDigest:'input',projection:'projection'}]]),
+    locals:new Map([[id,900]]),actors:new Map(),children:new Map()};
+  const limits=defaultDurableStoreLimits();
+  assert.equal(prepareLiveRegion(row,native,ledger,limits,id,charge).kind,'accepted');
+  const competing={...ledger,history:[...ledger.history,entry('child-entry:2:8','child',2,'open')]};
+  assert.deepEqual(prepareLiveRegion(row,native,competing,limits,id,charge),{kind:'rejected',code:'CONTROL_STOPPED'});
+  const duplicate={...ledger,history:[...ledger.history,entry('region-live:2:8',id,2,'open')]};
+  assert.deepEqual(prepareLiveRegion(row,native,duplicate,limits,id,charge),{kind:'rejected',code:'CONTROL_STOPPED'});
 });
