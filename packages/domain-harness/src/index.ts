@@ -48,4 +48,4 @@ export type { OperationRef, OperationObservation, OperationReadback, OperationAd
 export { validateArtifactReference } from './durable-artifact.js';
 export type { ArtifactReference } from './durable-contract.js';
 /** T04 持久等待、到期观察与已接受输入的公共类型；到期页只是观察，不是回调或推进许可。 */
-export type { WaitKind, WaitVerification, WaitSource, WaitSpec, WaitEvent, PendingWaitView, AcceptedWaitInput, DueWaitView, DueWaitPage } from './durable-contract.js';
+export type { ControlAction, WaitKind, WaitVerification, WaitSource, WaitSpec, WaitEvent, PendingWaitView, AcceptedWaitInput, DueWaitView, DueWaitPage } from './durable-contract.js';

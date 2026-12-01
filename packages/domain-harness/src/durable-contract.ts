@@ -465,6 +465,10 @@ export interface DurableWorkflowDefinition<I,M extends object,S,O,C extends stri
  /** 显式的单操作恢复边界：专用 handler 仅读回该 Slot，验证后才完成或封存下一步。 */
  readonly operationRecovery?:Readonly<Partial<Record<C,Readonly<{slot:string;resume:C}>>>>;
 }
+/** 持久控制请求；恢复控制仅解除暂停，不自动执行 continuation。
+ * @dhKind type
+ * @dhCapability workflow
+ */
 export type ControlAction='pause'|'resume'|'cancel';
 /** 由应用授权策略检查的作用域和操作。
  * @dhKind type

@@ -20,7 +20,7 @@ import { types } from 'node:util';
 import { SQLiteDatabaseError, SQLiteDatabaseElement } from './standard-sqlite.js';
 import type { SQLiteTransaction, SQLiteNonThenable } from './standard-sqlite.js';
 import { accepted, rejected, canonicalPolicy, policyDigest, decodePolicy, resolveDurableLimits, intersectDurableLimits, durableConnectionOptions, durableSQLiteLength, durableSQLiteGeometry, setDurableBusyTimeout, snapshotDefinitionPin, definitionPinDigest } from './durable-contract.js';
-import type { AccessRequest, DurableReply, DurableStoreLimits, EffectiveStorePolicy, KnownStoreIdentity, StoreOptions, DurableWorkflowDefinition, RunView, DefinitionPin, RunPage, MemoryCandidate, MemoryRef, MemoryField, MemoryMetadata, MemoryQuery, MemoryPage, MemoryRecord, MemoryDomain, MemoryScope, TrustedTime, DurableRebindManifest, PersistentActor, PersistentChild, PersistentRegion, DurableExecutionContext, WorkflowMemoryAccess, DurableResultView, OperationAdapter, ArtifactReference, OperationObservation, OperationReadback, WaitEvent, WaitSource, WaitSpec, PendingWaitView, DueWaitPage, DueWaitView, AcceptedWaitInput } from './durable-contract.js';
+import type { AccessRequest, DurableReply, DurableStoreLimits, EffectiveStorePolicy, KnownStoreIdentity, StoreOptions, DurableWorkflowDefinition, RunView, DefinitionPin, RunPage, MemoryCandidate, MemoryRef, MemoryField, MemoryMetadata, MemoryQuery, MemoryPage, MemoryRecord, MemoryDomain, MemoryScope, TrustedTime, DurableRebindManifest, PersistentActor, PersistentChild, PersistentRegion, DurableExecutionContext, WorkflowMemoryAccess, DurableResultView, OperationAdapter, ArtifactReference, OperationObservation, OperationReadback, WaitEvent, WaitSource, WaitSpec, PendingWaitView, DueWaitPage, DueWaitView, AcceptedWaitInput, ControlAction } from './durable-contract.js';
 import type { StandardJsonValue } from './standard-files.js';
 import { inspectRebindManifest, bindDurableDefinition, canonicalDurableJson, registeredMemoryDomain, lookupRegisteredMemoryDomain, decodeDurableValue, encodeDurableValue, lookupOccurrenceDeclaration, durableDigest, registeredOperationAdapter, lookupOperationAdapter, registeredWaitSource, lookupWaitSource } from './durable-codec.js';
 import { waitSelect, waitEventSelect, waitIdentity, canonicalWaitSpec, pendingWaitView, waitEventDigest, waitClosure, acceptedWaitPayload } from './durable-wait.js';
@@ -1939,6 +1939,77 @@ export class DurableClientStore {
     finally {this.#creating=false;}
   }
 
+  /**
+   * 静默根的控制 CAS。控制修订单独推进，保留真实执行检查点及预约的原始封印。
+   * 当前尚未接纳活动预约停止；不能把仍有在途工作的请求报告为已暂停或终止。
+   */
+  control(runId:string,expectedControlRevision:number,action:ControlAction):DurableReply<RunView> {
+    if(!['pause','resume','cancel'].includes(action))return rejected('INVALID_DEFINITION');
+    return this.#controlQuiescent(runId,expectedControlRevision,action);
+  }
+
+  #controlQuiescent(runId:string,expectedControlRevision:number,action:ControlAction|'expire'):DurableReply<RunView> {
+    if(this.#closed||this.#creating)return rejected('STORE_UNADMITTED');
+    const policy=this.#effective,p=policy.limits,scope=this.#options.namespace,started=performance.now();
+    if(!identifier(runId,p.maxKeyBytes)||!natural(expectedControlRevision))return rejected('INVALID_DEFINITION');
+    this.#creating=true;
+    try{
+      if(!allowed(this.#options,'control',runId)||!allowed(this.#options,'read',runId))return rejected('SCOPE_DENIED');
+      return this.#timedTx(started,p.localOperationMs,tx=>{
+        const meta=metadata(tx);
+        if(!this.#current(meta))return rejected('REVISION_CONFLICT');
+        const row=tx.get<RunRow>(runSelect+' WHERE run_id=? AND scope_id=?'+runBounds,[runId,scope,p.maxCheckpointBytes,p.maxRecordBytes]);
+        if(!row||row.parent_id!==null||row.root_id!==runId||!allowed(this.#options,'control',runId)||!allowed(this.#options,'read',runId))return rejected('SCOPE_DENIED');
+        const view=this.#status(tx,row);if(view.kind!=='accepted')return view;
+        if(row.control_revision!==expectedControlRevision)return rejected('REVISION_CONFLICT');
+        if(['SUCCEEDED','REJECTED','FAILED','CANCELLED','TIMED_OUT'].includes(row.phase))return rejected('CONTROL_STOPPED');
+        const original=decodePolicy(row.initial_policy_json,row.initial_policy_digest,'run');if(original.kind!=='accepted')return original;
+        const effective=intersectDurableLimits(original.value,p);if(effective.kind!=='accepted')return effective;
+        const l=effective.value;
+        if(row.initial_policy_revision>policy.revision)return rejected('REVISION_CONFLICT');
+        const now=currentTrustedTime(this.#options.policy,l.maxKeyBytes);if(now.kind!=='accepted')return now;
+        // 即使已超时，也必须先核验原始时钟源，不使用回拨或异源时钟终止业务。
+        const clock=validateRunClock({...row,deadline_ms:null},now.value,l);if(clock.kind!=='accepted')return clock;
+        const expired=row.deadline_ms!==null&&now.value.wallMs>=row.deadline_ms;
+        if(action==='expire'&&!expired)return rejected('CONTROL_STOPPED');
+        if(tx.get<{n:number}>("SELECT 1 AS n FROM dh_reservation WHERE root_id=? AND state='open' LIMIT 1",[runId]))return rejected('OWNER_BUSY');
+        if(tx.get<{n:number}>("SELECT 1 AS n FROM dh_operation WHERE run_id=? AND state<>'settled' LIMIT 1",[runId]))return rejected('CONTROL_STOPPED');
+        if(!expired&&action==='resume'&&(row.phase!=='PAUSED'||row.stop_intent!=='pause'))return rejected('CONTROL_STOPPED');
+        if(!expired&&action==='pause'&&(row.phase==='PAUSED'||row.stop_intent!=='none'))return rejected('CONTROL_STOPPED');
+        const revision=row.control_revision+1;if(!natural(revision))return rejected('BOUND_EXCEEDED');
+        const pending=tx.get<{n:number}>("SELECT count(*) AS n FROM (SELECT 1 FROM dh_wait WHERE run_id=? AND scope_id=? AND state='pending' LIMIT ?)",[runId,scope,l.maxWaitsPerRun+1])?.n;
+        if(pending===undefined||pending>l.maxWaitsPerRun)return rejected('BOUND_EXCEEDED');
+        const eventPending=!!tx.get<{n:number}>("SELECT 1 AS n FROM dh_events WHERE run_id=? AND handler_state='pending' LIMIT 1",[runId]);
+        const phase:RunView['phase']=expired?'TIMED_OUT':action==='cancel'?'CANCELLED':action==='pause'?'PAUSED':row.owner_incarnation===null?'CREATED':pending||eventPending?'WAITING':'RUNNING';
+        const intent=expired?'timeout':action==='cancel'?'cancel':action==='pause'?'pause':'none';
+        const terminal=phase==='CANCELLED'||phase==='TIMED_OUT',delivery=terminal?'unavailable':row.delivery;
+        let delta=logicalBytes([phase,intent,revision,now.value.wallMs,delivery])-logicalBytes([row.phase,row.stop_intent,row.control_revision,row.last_trusted_ms,row.delivery]);
+        if(terminal)delta+=pending*(Buffer.byteLength('closed')-Buffer.byteLength('pending'));
+        if(action==='resume'&&!expired){
+          let cursor='';
+          for(let i=0;i<pending;i++){
+            const wait=tx.get<WaitRow>(waitSelect+" WHERE run_id=? AND scope_id=? AND state='pending' AND wait_id>? ORDER BY wait_id LIMIT 1",[runId,scope,cursor]);
+            if(!wait||!natural(wait.publication_revision+1)||pendingWaitView(wait,l).kind!=='accepted')return rejected('STORE_CORRUPT');
+            delta+=logicalBytes([revision,wait.publication_revision+1,'pending'])-logicalBytes([wait.expected_control_revision,wait.publication_revision,wait.publication]);cursor=wait.wait_id;
+          }
+        }
+        const bytes=meta.logical_payload_bytes+delta;
+        if(!natural(bytes)||bytes>l.maxPayloadBytes)return rejected('BOUND_EXCEEDED');
+        requireDurableCapacity(this.#db,this.#identity.path,l,Math.max(0,delta));
+        if(!allowed(this.#options,'control',runId)||!allowed(this.#options,'read',runId))return rejected('SCOPE_DENIED');
+        timeGate(started,l.localOperationMs);
+        if(tx.run("UPDATE dh_runs SET phase=?,stop_intent=?,control_revision=?,last_trusted_ms=?,delivery=? WHERE run_id=? AND scope_id=? AND revision=? AND control_revision=? AND epoch=? AND phase=? AND stop_intent=?",
+          [phase,intent,revision,now.value.wallMs,delivery,runId,scope,row.revision,row.control_revision,row.epoch,row.phase,row.stop_intent]).changes!==1)return rejected('REVISION_CONFLICT');
+        if(terminal&&tx.run("UPDATE dh_wait SET state='closed' WHERE run_id=? AND scope_id=? AND state='pending'",[runId,scope]).changes!==pending)throw Error('DH_CONTROL_WAIT_CLOSE');
+        if(action==='resume'&&!expired&&tx.run("UPDATE dh_wait SET expected_control_revision=?,publication_revision=publication_revision+1,publication='pending' WHERE run_id=? AND scope_id=? AND state='pending'",[revision,runId,scope]).changes!==pending)throw Error('DH_CONTROL_WAIT_REBIND');
+        if(tx.run('UPDATE dh_meta SET logical_payload_bytes=? WHERE singleton=1 AND logical_payload_bytes=? AND policy_revision=? AND policy_digest=?',[bytes,meta.logical_payload_bytes,policy.revision,policy.digest]).changes!==1)throw Error('DH_CONTROL_CAS');
+        requireDurableCapacity(this.#db,this.#identity.path,l,0);
+        timeGate(started,l.localOperationMs);
+        return runView({...row,phase,control_revision:revision,delivery},view.value.pin);
+      });
+    }catch(error){return failure(error);}finally{this.#creating=false;}
+  }
+
   /** 单页游标为本连接签发的不透明令牌；不携带任务 ID，不授权后续读取。 */
   list(limit:number,cursor?:string):DurableReply<RunPage> {
     if (this.#closed || this.#creating) return rejected('STORE_UNADMITTED');
@@ -2850,7 +2921,10 @@ export class DurableClientStore {
     if(!identifier(runId,bound.limits.maxKeyBytes)||!natural(expectedRevision)) return rejected('INVALID_DEFINITION');
     if(!allowed(this.#options,'dispatch',runId)) return rejected('SCOPE_DENIED');
     const claimed=this.claimRun(bound,runId,expectedRevision);
-    if(claimed.kind!=='accepted') return claimed;
+    if(claimed.kind!=='accepted'){
+      if(claimed.code==='DEADLINE_EXPIRED'){const current=this.inspect(runId);if(current.kind==='accepted'&&current.value.revision===expectedRevision){const stopped=this.#controlQuiescent(runId,current.value.controlRevision,'expire');if(stopped.kind==='accepted')return stopped;}}
+      return claimed;
+    }
     return this.executeInitialContinuation(bound,runId,claimed.value);
   }
 
@@ -2870,7 +2944,7 @@ export class DurableClientStore {
       return this.#timedTx(started,bound.limits.localOperationMs,tx=>{
         if(!this.#current(metadata(tx))||!allowed(this.#options,'read',runId)) return rejected('REVISION_CONFLICT');
         const row=this.#waitRow(tx,this.#options.namespace,runId,waitId,bound.limits);
-        return row?pendingWaitView(row,bound.limits):rejected('SCOPE_DENIED');
+        return row&&row.state!=='closed'?pendingWaitView(row,bound.limits):rejected('SCOPE_DENIED');
       });
     }catch(error){return failure(error);}
     finally{this.#creating=false;}
@@ -2883,7 +2957,7 @@ export class DurableClientStore {
     if(!identifier(runId,p.maxKeyBytes)||!natural(limit)||limit<1||limit>p.maxReturnItems||cursor!==undefined&&!identifier(cursor,p.maxKeyBytes)||!allowed(this.#options,'read',runId)) return rejected('SCOPE_DENIED');
     const started=performance.now(),scope=this.#options.namespace;
     // 已并入的消费等待不再呈现；游标是最后一个可见等待的 id。
-    const visible=" AND (state<>'consumed' OR EXISTS(SELECT 1 FROM dh_events e WHERE e.wait_id=dh_wait.wait_id AND e.handler_state='pending'))";
+    const visible=" AND (state='pending' OR (state='consumed' AND EXISTS(SELECT 1 FROM dh_events e WHERE e.wait_id=dh_wait.wait_id AND e.handler_state='pending')))";
     this.#creating=true;
     try{
       return this.#timedTx(started,p.localOperationMs,tx=>{
@@ -2964,6 +3038,7 @@ export class DurableClientStore {
       if(source.value.pin!==wait.source_pin||source.value.codec.id!==wait.codec_id||source.value.codec.version!==wait.codec_version) return rejected('PIN_MISMATCH');
       const time=currentTrustedTime(this.#options.policy,l.maxKeyBytes);
       if(time.kind!=='accepted') return time;
+      const clock=validateRunClock(row,time.value,l);if(clock.kind!=='accepted')return clock;
       if(wait.expires_at!==null&&time.value.wallMs>=wait.expires_at) return rejected('WAIT_EXPIRED');
       return accepted(Object.freeze({source:source.value,wait,digest:digest.value,row}));
     };

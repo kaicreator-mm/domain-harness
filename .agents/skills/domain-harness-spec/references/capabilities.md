@@ -134,6 +134,7 @@
 - `ClientWorkflowStoreElement#bind` · instance method：`<I, M extends object, S, O, C extends string>(definition: DurableWorkflowDefinition<I, M, S, O, C>) => DurableReply<DurableWorkflowElement<I, M, S, O, C>>`；调用：`<I, M extends object, S, O, C extends string>(definition: DurableWorkflowDefinition<I, M, S, O, C>): DurableReply<DurableWorkflowElement<I, M, S, O, C>>`
 - `ClientWorkflowStoreElement#close` · instance method：`() => DurableReply<void>`；调用：`(): DurableReply<void>`
 - `ClientWorkflowStoreElement#configureLimits` · instance method：`(expectedRevision: number, limits: Readonly<Partial<DurableStoreLimits>>) => DurableReply<EffectiveStorePolicy>`；调用：`(expectedRevision: number, limits: Readonly<Partial<DurableStoreLimits>>): DurableReply<EffectiveStorePolicy>`
+- `ClientWorkflowStoreElement#control` · instance method：`(runId: string, expectedControlRevision: number, action: ControlAction) => DurableReply<RunView>`；调用：`(runId: string, expectedControlRevision: number, action: ControlAction): DurableReply<RunView>`
 - `ClientWorkflowStoreElement#inspect` · instance method：`(runId: string) => DurableReply<RunView>`；调用：`(runId: string): DurableReply<RunView>`
 - `ClientWorkflowStoreElement#inspectLimits` · instance method：`() => DurableReply<EffectiveStorePolicy>`；调用：`(): DurableReply<EffectiveStorePolicy>`
 - `ClientWorkflowStoreElement#list` · instance method：`(limit: number, cursor?: string) => DurableReply<RunPage>`；调用：`(limit: number, cursor?: string): DurableReply<RunPage>`
@@ -150,6 +151,12 @@
 - `ConfirmationView#confirmedAt` · contract property readonly optional：`number`
 - `ConfirmationView#source` · contract property readonly：`SourceReference`
 - `ConfirmationView#status` · contract property readonly：`"derived" \| "observed" \| "confirmed" \| "inferred" \| "invalidated" \| "revoked"`
+
+### ControlAction
+
+- 分类：`type`；声明：`dist/durable-contract.d.ts`
+- 职责：持久控制请求；恢复控制仅解除暂停，不自动执行 continuation。
+- 类型声明：`type ControlAction = 'pause' \| 'resume' \| 'cancel'`
 
 ### createWorkflowSlot
 

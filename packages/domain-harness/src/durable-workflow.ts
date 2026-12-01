@@ -1,6 +1,6 @@
 import { DurableClientStore } from './durable-store.js';
 import { accepted } from './durable-contract.js';
-import type { DurableReply, DurableStoreLimits, DurableWorkflowDefinition, EffectiveStorePolicy, RunPage, RunView, DurableResultView, StoreOptions, WorkflowMemoryAccess, MemoryDomain, MemoryCandidate, MemoryScope, MemoryRef, MemoryRecord, MemoryQuery, MemoryPage, MemoryMetadata, OperationObservation, PendingWaitView, WaitEvent, DueWaitPage } from './durable-contract.js';
+import type { DurableReply, DurableStoreLimits, DurableWorkflowDefinition, EffectiveStorePolicy, RunPage, RunView, DurableResultView, StoreOptions, WorkflowMemoryAccess, MemoryDomain, MemoryCandidate, MemoryScope, MemoryRef, MemoryRecord, MemoryQuery, MemoryPage, MemoryMetadata, OperationObservation, PendingWaitView, WaitEvent, DueWaitPage, ControlAction } from './durable-contract.js';
 import type { BoundDefinition } from './durable-codec.js';
 
 type WorkflowFactory=<I,M extends object,S,O,C extends string>(
@@ -154,6 +154,8 @@ export class ClientWorkflowStoreElement {
   }
   /** 仅观察已登记原始外部操作；不接纳执行。 */
   observeOperation(operationId:string):Promise<DurableReply<OperationObservation>> {return this.#store.observeOperation(operationId);}
+  /** 对持久根执行授权控制 CAS；恢复控制不调用业务。 */
+  control(runId:string,expectedControlRevision:number,action:ControlAction):DurableReply<RunView> {return this.#store.control(runId,expectedControlRevision,action);}
   inspect(runId:string):DurableReply<RunView> {return this.#store.inspect(runId);}
   list(limit:number,cursor?:string):DurableReply<RunPage> {return this.#store.list(limit,cursor);}
   /** 到期页只是观察而非回调或推进许可。 */

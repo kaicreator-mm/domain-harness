@@ -200,7 +200,7 @@ for(const variant of ['nocapture','capture'] as const)test('T03e: root local Mem
   }finally{await cleanup(worker,sql,store,h.dir);}
 });
 
-for(const probe of ['input-mismatch','permission-withdrawn'] as const)test('T03e negative: re-entry refuses '+(probe==='input-mismatch'?'a different input for the same instance key':'a withdrawn dispatch permission')+' (zero mutation)',async()=>{
+for(const probe of ['input-mismatch','permission-withdrawn'] as const)test('T03e negative: re-entry refuses '+(probe==='input-mismatch'?'a different input for the same instance key':'a withdrawn dispatch permission')+' (no new instance, epoch-1 rows untouched)',async()=>{
   const runs:bigint[]=[];let secondStatus:string|undefined,secondCode:string|undefined,rootRuns=0;
   const child:Plain<'finish'>={...plain(empty,'owner-child'),continuations:{finish:async(_ctx,v)=>{runs.push(v);return {kind:'complete',outcome:{status:'COMPLETE',value:v*2n}};}}};
   const slot=childSlot(child);

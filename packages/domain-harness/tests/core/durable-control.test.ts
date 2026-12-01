@@ -1,0 +1,83 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { DatabaseSync } from '@photostructure/sqlite';
+import { ClientWorkflowStoreElement, DurableRebindManifest, defaultDurableStoreLimits } from '../../src/index.js';
+import { DurableClientStore } from '../../src/durable-store.js';
+import { definitionManifestDigest } from '../../src/durable-codec.js';
+import type { DurableReply, DurableValueCodec, DurableWorkflowDefinition, KnownStoreIdentity, StoreOptions, WaitSource, WaitEvent } from '../../src/index.js';
+
+function take<T>(r:DurableReply<T>):T {if(r.kind!=='accepted')throw Error(r.code);return r.value;}
+const quantity:DurableValueCodec<bigint>={id:'quantity',version:1,encode:v=>v.toString(),
+  decode:v=>typeof v==='string'&&/^[1-9]\d*$/.test(v)?{kind:'accepted',value:BigInt(v)}:{kind:'rejected',code:'CODEC_INVALID'}};
+
+test('T04b: quiescent approval pause and resume preserve the seal and reject stale input',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-control-')),path=join(dir,'client.sqlite');
+  let known:KnownStoreIdentity|undefined,store:ClientWorkflowStoreElement|undefined,now=1000,authorized=true,steps=0,verifications=0;
+  const source:WaitSource<bigint>={id:'approval',pin:'approval-v1',codec:quantity,verify:async event=>{
+    verifications++;const value=quantity.decode(event.payload);
+    return value.kind==='accepted'?{kind:'accepted',value:{value:value.value,sourceRevision:'approval-1',evidenceRef:'ticket-1'}}:value;
+  }};
+  const manifest=DurableRebindManifest.declare(r=>r.wait(source));
+  const def:DurableWorkflowDefinition<bigint,Record<never,never>,bigint,bigint,'request'|'finish'>={
+    pin:{definitionId:'approval-control',version:'1',packageId:'control-fixtures',packageDigest:'a'.repeat(64),schemaVersion:1,codecId:'quantity',codecVersion:1,codecManifestDigest:'0'.repeat(64)},
+    input:quantity,state:quantity,output:quantity,memory:{},manifest,limits:{maxCalls:20,maxSteps:30,maxDepth:4},
+    control:()=>({limits:{maxWork:1000000,maxActiveMs:1000,maxWallMs:5000,maxSettlementMs:100,maxNoProgress:5,maxEvents:100,maxActiveScopes:4},
+      knowledge:{maxItems:10,equal:Object.is,current:()=>({epoch:0,context:{scope:'approval-control',revisions:new Map()}})},current:()=>true}),
+    completion:{goal:'approval-control',requiredKnowledge:[],terminalReads:0,validate:()=>({status:'COMPLETE',value:undefined})},
+    initialize:v=>({next:'request',state:v}),continuations:{
+      request:async(_ctx,v)=>{steps++;return {kind:'wait',next:'finish',state:v,businessStatus:'ASK',wait:{kind:'approval',sourceId:'approval',correlation:'approval',decisionKey:'approve',inputCodecId:'quantity',prompt:{amount:v.toString()},dueAt:now}};},
+      finish:async(ctx,v)=>{steps++;const input=take(ctx.acceptedWait(source));assert.ok(input);return {kind:'complete',outcome:{status:'COMPLETE',value:v+input.value}};}
+    }};
+  const root={...def,pin:{...def.pin,codecManifestDigest:take(definitionManifestDigest(def,defaultDurableStoreLimits()))}};
+  const options:StoreOptions={path,namespace:'app',storeId:'control',declarations:manifest,policy:{
+    authorize:r=>r.action==='control'&&!authorized?{kind:'rejected',code:'SCOPE_DENIED'}:{kind:'accepted',value:undefined},
+    currentOwner:()=>({id:'owner',hostId:'local',processId:process.pid,incarnationNonce:'one'}),
+    trustedNow:()=>({kind:'accepted',value:{wallMs:now,sourceId:'clock'}}),
+    confirmContinuity:i=>JSON.stringify(i)===JSON.stringify(known)?{kind:'accepted',value:undefined}:{kind:'rejected',code:'RESTORE_UNPROVEN'},
+    verifyCurrentness:async()=>({kind:'rejected',code:'RESTORE_UNPROVEN'}),
+    confirmExclusiveMaintenance:()=>({kind:'accepted',value:undefined}),confirmFormerStopped:()=>({kind:'rejected',code:'OWNER_UNPROVEN'})
+  }};
+  try{
+    const initial=take(DurableClientStore.open(options,'create-new'));known=initial.identity;take(initial.close());
+    store=take(ClientWorkflowStoreElement.open(options,'open-known'));
+    let flow=take(store.bind(root));const created=take(await flow.start('approval',12n));
+    const waiting=take(await flow.resume(created.id,created.revision));assert.equal(waiting.phase,'WAITING');
+    const before=take(flow.listPendingWaits(created.id,1)).records[0]!;
+    take(flow.acknowledgeWaitPublication(created.id,before.waitId,before.publicationRevision));
+    const sql=new DatabaseSync(path);
+    try{
+      const reservations=()=>sql.prepare('SELECT * FROM dh_reservation WHERE root_id=? ORDER BY admission_id').all(created.id);
+      const history=reservations();
+      const old:WaitEvent={waitId:before.waitId,eventId:'approve-1',sourceId:'approval',correlation:'approval',decisionKey:'approve',expectedRevision:before.expectedRevision,expectedControlRevision:before.expectedControlRevision,payload:'3'};
+      authorized=false;assert.deepEqual(store.control(created.id,0,'pause'),{kind:'rejected',code:'SCOPE_DENIED'});authorized=true;
+      const paused=take(store.control(created.id,0,'pause'));assert.equal(paused.phase,'PAUSED');assert.equal(paused.controlRevision,1);assert.equal(paused.revision,waiting.revision);
+      assert.equal((await flow.resolveWait(created.id,old)).kind,'rejected');assert.equal((await flow.resume(created.id,paused.revision)).kind,'rejected');assert.equal(verifications,0);
+      assert.deepEqual(store.control(created.id,0,'resume'),{kind:'rejected',code:'REVISION_CONFLICT'});
+      take(store.close());store=take(ClientWorkflowStoreElement.open(options,'open-known'));flow=take(store.bind(root));
+      const resumed=take(store.control(created.id,1,'resume'));assert.equal(resumed.phase,'WAITING');assert.equal(resumed.controlRevision,2);
+      const current=take(flow.pendingWait(created.id,before.waitId));assert.equal(current.expectedControlRevision,2);assert.equal(current.publicationRevision,before.publicationRevision+1);assert.equal(current.publication,'pending');
+      assert.equal(flow.acknowledgeWaitPublication(created.id,before.waitId,before.publicationRevision).kind,'rejected');
+      assert.deepEqual(await flow.resolveWait(created.id,old),{kind:'rejected',code:'REVISION_CONFLICT'});assert.equal(verifications,0);
+      assert.deepEqual(reservations(),history);assert.equal(steps,1);
+      take(await flow.resolveWait(created.id,{...old,expectedControlRevision:2}));
+      const done=take(await flow.resume(created.id,resumed.revision));assert.equal(done.phase,'SUCCEEDED');
+      assert.deepEqual(take(flow.readResult(created.id)).outcome,{status:'COMPLETE',value:15n});assert.equal(steps,2);assert.equal(verifications,1);
+      assert.equal(store.control(created.id,2,'cancel').kind,'rejected');
+      // 同一已登记业务的另外两个实际 Run 验证取消及绝对期限。
+      const c=take(await flow.start('cancel',9n)),cw=take(await flow.resume(c.id,c.revision));
+      const pending=take(flow.listPendingWaits(c.id,1)).records[0]!;
+      assert.equal(take(store.control(c.id,cw.controlRevision,'cancel')).phase,'CANCELLED');
+      assert.deepEqual(take(flow.listPendingWaits(c.id,1)).records,[]);
+      assert.equal((await flow.resolveWait(c.id,{...old,waitId:pending.waitId,expectedRevision:cw.revision,eventId:'cancelled'})).kind,'rejected');
+      const t=take(await flow.start('timeout',9n)),tw=take(await flow.resume(t.id,t.revision));
+      now+=6000;
+      assert.equal(take(store.control(t.id,tw.controlRevision,'pause')).phase,'TIMED_OUT');
+      assert.equal((await flow.resume(t.id,tw.revision)).kind,'rejected');
+      assert.deepEqual(take(flow.listPendingWaits(t.id,1)).records,[]);
+      assert.equal(steps,4);assert.equal(verifications,1);
+    }finally{sql.close();}
+  }finally{store?.close();rmSync(dir,{recursive:true,force:true});}
+});
