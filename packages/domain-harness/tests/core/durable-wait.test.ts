@@ -174,7 +174,8 @@ test('T04a: external job wait exposes a bounded due page, refuses expired waits 
     request:async(_ctx,v)=>({kind:'wait',next:'decide',state:v,businessStatus:'WAIT',wait:waitOf(v,Date.now(),v===12n?Date.now()+60:undefined)}),
     decide:async(ctx,v)=>{const input=ctx.acceptedWait(source);if(input.kind!=='accepted'||!input.value)return {kind:'unknown',next:'decide',state:v,reason:'no input'};decided=input.value.value;return {kind:'complete',outcome:{status:'COMPLETE',value:v*2n}};}},
     v=>({next:'request',state:v}));
-  const h=harness(manifest);let store:DurableClientStore|undefined,sql:Sql|undefined;
+  let denied:string|undefined;
+  const h=harness(manifest,r=>denied!==undefined&&r.action==='read'&&r.runId===denied?{kind:'rejected',code:'SCOPE_DENIED'}:{kind:'accepted',value:undefined});let store:DurableClientStore|undefined,sql:Sql|undefined;
   try{
     store=take(DurableClientStore.open(h.options,'create-new'));h.known=store.identity;
     const b=take(store.bind(root));
@@ -190,6 +191,11 @@ test('T04a: external job wait exposes a bounded due page, refuses expired waits 
     assert.equal(page2.records.length,1);assert.equal(page2.complete,true);assert.equal(page2.nextCursor,undefined);
     assert.deepEqual(new Set([page1.records[0]!.runId,page2.records[0]!.runId]),new Set([first.id,second.id]));
     assert.equal(page1.records[0]!.expectedControlRevision,0);
+    const both=take(store.listDueBound(10));assert.deepEqual(both.records,[...page1.records,...page2.records]);
+    assert.equal(both.complete,true);assert.equal(both.nextCursor,undefined);
+    denied=page1.records[0]!.runId;
+    const filtered=take(store.listDueBound(1));assert.deepEqual(filtered.records,page2.records);assert.equal(filtered.complete,true);
+    denied=undefined;
     assert.deepEqual(store.listDueBound(0),{kind:'rejected',code:'INVALID_DEFINITION'});
     // 过期等待拒绝消费，零变更。
     const good=event(waitIdA,waitingA.revision,true,'manager-a','job-12','done');

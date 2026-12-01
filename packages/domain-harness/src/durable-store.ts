@@ -3136,23 +3136,20 @@ export class DurableClientStore {
         const time=currentTrustedTime(this.#options.policy,p.maxKeyBytes);
         if(time.kind!=='accepted') return time;
         const split=cursor===undefined?-1:cursor.indexOf(':');
-        const afterDue=split<0?-1:Number(cursor!.slice(0,split)),afterId=split<0?'':cursor!.slice(split+1);
+        let afterDue=split<0?-1:Number(cursor!.slice(0,split)),afterId=split<0?'':cursor!.slice(split+1);
         const records:DueWaitView[]=[];
-        let examined=0,complete=false,last:{due:number;id:string}|undefined;
-        for(let i=0;i<limit;i++){
+        let complete=false,hasMore=false,last:{due:number;id:string}|undefined;
+        for(let examined=0;examined<p.maxExaminedItems;examined++){
           const row=tx.get<{wait_id:string;run_id:string;due_at:number;expected_revision:number;expected_control_revision:number}>(waitSelect+" WHERE scope_id=? AND state='pending' AND due_at IS NOT NULL AND due_at<=? AND (due_at>? OR (due_at=? AND wait_id>?)) ORDER BY due_at,wait_id LIMIT 1",[scope,time.value.wallMs,afterDue,afterDue,afterId]);
-          examined++;
           if(!row){complete=true;break;}
+          // 每次扫描均前进，包括不可见行；对外游标只使用已授权的可见记录。
+          afterDue=row.due_at;afterId=row.wait_id;
           if(!allowed(this.#options,'read',row.run_id)) continue;
+          if(records.length===limit){hasMore=true;break;}
           records.push(Object.freeze({runId:row.run_id,waitId:row.wait_id,dueAt:row.due_at,expectedRevision:row.expected_revision,expectedControlRevision:row.expected_control_revision}));
           last={due:row.due_at,id:row.wait_id};
         }
-        if(!complete&&records.length===limit&&last){
-          // 多取一行判断是否还有后续页；游标仍是最后一条可见记录的 (dueAt, waitId)。
-          const next=tx.get<{wait_id:string}>(waitSelect+" WHERE scope_id=? AND state='pending' AND due_at IS NOT NULL AND due_at<=? AND (due_at>? OR (due_at=? AND wait_id>?)) ORDER BY due_at,wait_id LIMIT 1",[scope,time.value.wallMs,last.due,last.due,last.id]);
-          complete=next===undefined;examined++;
-        }
-        if(examined>p.maxExaminedItems) return rejected('BOUND_EXCEEDED');
+        if(!complete&&!hasMore)return rejected('BOUND_EXCEEDED');
         const nextCursor=complete||!last?undefined:last.due+':'+last.id;
         return accepted(Object.freeze({records:Object.freeze(records),complete,...(nextCursor?{nextCursor}:{})}));
       });
