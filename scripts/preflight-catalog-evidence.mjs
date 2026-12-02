@@ -5,9 +5,25 @@ export function preflightCatalogEvidence(bundle) {
   const blockers = [];
   const verifiedFacts = [];
   const unresolved = [];
-  if (!isRecord(bundle) || bundle.schemaVersion !== '0.1') {
-    return { status: 'INCOMPLETE', analysisAllowed: false, blockers: ['unsupported_or_missing_schema'], verifiedFacts, unresolved };
+  if (!isRecord(bundle) || bundle.schemaVersion !== '0.1' || bundle.domainAppRef !== 'examples/native-domain-app/combined') {
+    return { status: 'INCOMPLETE', analysisAllowed: false, blockers: ['unsupported_or_missing_schema_or_consumer'], verifiedFacts, unresolved };
   }
+  if (typeof bundle.packagePin !== 'string' || !/^git:[a-f0-9]{40}$/.test(bundle.packagePin)) {
+    blockers.push('exact_package_pin_missing_or_invalid');
+  } else verifiedFacts.push('consumer_package_exact_revision_pinned');
+  const assets = Array.isArray(bundle.assets) ? bundle.assets : [];
+  const workflowAsset = assets.find(item => item.assetKind === 'Workflow' && item.assetRef === 'workflow:catalog-reasoning');
+  if (!workflowAsset || workflowAsset.revision !== bundle.packagePin) blockers.push('workflow_asset_not_bound_to_package_pin');
+  const promptAssets = assets.filter(item => item.assetKind === 'Prompt');
+  if (promptAssets.some(item => item.revision !== bundle.packagePin || !sha256.test(item.digest ?? ''))) blockers.push('prompt_asset_pin_or_digest_invalid');
+  const schemaAssets = assets.filter(item => item.assetKind === 'ToolSchema' || item.assetKind === 'OutputSchema');
+  if (schemaAssets.length === 0 || schemaAssets.some(item => !sha256.test(item.digest ?? ''))) blockers.push('tool_or_output_schema_digest_missing');
+  const functionAssets = assets.filter(item => item.assetKind === 'Function');
+  if (functionAssets.some(item => item.revision !== bundle.packagePin)) blockers.push('function_asset_not_bound_to_package_pin');
+  const ruleAssets = assets.filter(item => item.assetKind === 'Rule');
+  if (ruleAssets.some(item => typeof item.revision !== 'string' || item.revision.length === 0)) blockers.push('rule_asset_revision_missing');
+  const unpinnedProfiles = assets.filter(item => item.assetKind === 'ModelProfile' && !item.revision && !item.digest);
+  if (unpinnedProfiles.length > 0) unresolved.push('effective_model_profile_configuration_revision_or_digest_not_exposed');
   if (bundle.execution?.snapshotStatus !== 'complete') blockers.push('execution_snapshot_not_complete');
   else verifiedFacts.push('execution_snapshot_complete');
 
