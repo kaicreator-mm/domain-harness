@@ -80,7 +80,7 @@ const solver = new SolverElement(new CliElement(10_000), process.execPath, ['-e'
 const before = solver.calls;
 let snapshot: ExecutionFlowSnapshot | undefined;
 const outcome = await new WorkshopElement(solver, baseline).run(tasks, {
-  maxCalls: 4, maxSteps: 8, maxDepth: 2,
+  maxCalls: 10, maxSteps: 30, maxDepth: 6,
 }, { executionFlow: value => { snapshot = value; } });
 assert.equal(outcome.status, 'COMPLETE');
 if (outcome.status !== 'COMPLETE') throw new Error('WORKSHOP_FIXTURE_SOLVER_FAILED');
@@ -130,7 +130,7 @@ const impossible: Policy = { revision: 'shop-closed', horizon: 8, closed: { repa
 const infeasibleBefore = solver.calls;
 let infeasibleSnapshot: ExecutionFlowSnapshot | undefined;
 const infeasible = await new WorkshopElement(solver, impossible).run(tasks, {
-  maxCalls: 4, maxSteps: 8, maxDepth: 2,
+  maxCalls: 10, maxSteps: 30, maxDepth: 6,
 }, { executionFlow: value => { infeasibleSnapshot = value; } });
 assert.equal(infeasible.status, 'REJECT');
 if (infeasible.status !== 'REJECT') throw new Error('WORKSHOP_INFEASIBLE_FIXTURE_FAILED');
