@@ -2,6 +2,8 @@
 
 Embedded foundation for Domain Apps inside host applications, not a standalone execution or governance platform. Use native TypeScript composition by default; persistence and models are optional. The host/backend owns application identity, external business effects, scheduling and model billing. The installed canonical specification and Skill explain CORE-01A and QA-10; default consumers should not need to manage internal reservations or recovery proofs.
 
+核心 SDK 提供通用能力与调用契约，不要求 Python、SciPy 或商业 LLM 凭据。CliElement 仅执行调用者显式选择的可信命令；ModelElement 使用调用者提供的端点与凭据，支持两种通用 wire 协议；车间 SolverElement/SciPy 属于应用示例。只有实际可复用的专业实现才进入可选独立扩展包，扩展单向消费核心公开入口，不是核心的必要依赖。详见 CORE-01A/QA-10。
+
 Language-native Domain SDK for TypeScript and Node.js. Node >=22.12.0; one public package root, no legacy runtime or loader. This is an internal 0.11.x stage artifact, not a release. Use the exact supplied SDK archive and SHA256; the internal npm version remains 0.11.2 until release coordination, so version text alone cannot identify a stage. Do not infer npm registry availability.
 
 ```sh
@@ -68,7 +70,7 @@ if (projection.kind === 'accepted') {
 }
 ```
 
-必需引用不可被静默省略；可选项受限时 complete=false。compactMemoryContext 从当前引用重新读取并保留必需项；validateMemoryArtifact 使用现有实际外部验证，拒绝失效投影。请求句柄不透明且绑定当前根，仅用于受控调用；普通持久模型调用不接受未绑定请求。模型计费由宿主网关负责；仅复用已有 Workflow 上限。未封印阶段不自动重放。此候选尚待实际外部协议、真实业务和累计独立验收。
+必需引用不可被静默省略；可选项受限时 complete=false。compactMemoryContext 从当前引用重新读取并保留必需项；validateMemoryArtifact 使用现有实际外部验证，拒绝失效投影。请求句柄不透明且绑定当前根，仅用于受控调用；普通持久模型调用不接受未绑定请求。模型计费由宿主网关负责；仅复用已有 Workflow 上限。未封印阶段不自动重放。T05 已在 R182/R185 限定接受实际本地双协议传输与真实业务，并按 R186 集成。特定远端模型服务的实际验证按应用交付范围另行记录；不因本地协议通过宣称远端服务通过。
 
 
 ### 普通确定性持久 Workflow（R177 候选）

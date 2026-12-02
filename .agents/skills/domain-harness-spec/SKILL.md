@@ -9,7 +9,7 @@ description: DomainHarness v0.11.x 唯一规范导航；TypeScript 原生 Packag
 
 ## 先确认产品边界
 
-所有版本的生成、设计及修改先读 [CORE-01A](../../../docs/specs/domain-harness/core.md) 与 [QA-10](../../../docs/specs/domain-harness/engineering-quality.md)。按常用核心、按需启用、宿主职责判断必要性；不为低频情形建设新 Runtime、账本或平台，不将任务合同凌驾于 SDK 定位。
+所有版本的生成、设计及修改先读 [CORE-01A](../../../docs/specs/domain-harness/core.md) 与 [QA-10](../../../docs/specs/domain-harness/engineering-quality.md)。按常用核心、按需启用、宿主职责判断必要性；不为低频情形建设新 Runtime、账本或平台，不将任务合同凌驾于 SDK 定位。优先核心通用 Element/Function；专业算法库、具体服务及运行环境由 Domain App 显式选择，确有跨域复用价值且不适合核心的实现放入可选独立扩展包（扩展单向依赖核心公开入口）。不要因示例使用 SciPy/Python 或商业 LLM 就要求普通应用安装它们，也不要新建无实际用途的扩展。核心与扩展分别按实际声明的交付范围验收。
 
 ## 先发现能力
 
