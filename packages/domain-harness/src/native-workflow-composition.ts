@@ -577,7 +577,7 @@ export class NativeWorkflowContext {
 
   /** 显式记录领域不调用模型的决定；不创建 Provider，也不授予权限。 */
   /** 记录应用明确选择的规则、版本及适用依据，不推断业务成功。 */
-  public recordDecision(input: Readonly<{rule: string; version: string; applicability: string; selected: string; reason: string; domain?: string; package?: string; strategy?: string}>): Result<number | undefined> {
+  public recordDecision(input: Readonly<{rule: string; version: string; applicability: string; selected: string; reason: string; domain?: string; package?: string; strategy?: string; verification?: 'authority-readback' | 'app-assertion' | 'model-assessment' | 'unknown'; feedback?: string}>): Result<number | undefined> {
     const life=scopeLifetime(this);
     if(!life.admissible()||!life.managed||!life.scope)return managedFailure('WORKFLOW_CONTROL_REQUIRED');
     return life.managed.captureDecision(life.scope,input);
