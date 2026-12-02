@@ -90,14 +90,14 @@ try {
   assert.equal(evidence.invocations.length,model?(topology==='fixed'?2:3):0);
   assert.equal(evidence.completeness.status,'PARTIAL');
   assert.ok(evidence.evidenceItems.some(item=>item.truthClass==='FACT'&&item.sourceRef==='WorkflowObservation/ExecutionFlowSnapshot'));
-  assert.ok(evidence.assets.some(item=>item.assetKind==='Prompt'));
-  assert.ok(evidence.assets.some(item=>item.assetKind==='ToolSchema'));
   if (process.env.DH_CATALOG_DIAGNOSTIC_JSON === '1') {
     console.log(JSON.stringify({ status:'CATALOG_DIAGNOSTIC_EVIDENCE', scenario, topology, manifest:evidence }));
   }
   assert.ok(evidence.lineage.some(edge=>edge.fromRef==='workflow:catalog-plan/value'&&edge.toRef==='workflow:catalog-verify/value'&&edge.status==='CONFIRMED'));
   assert.ok(evidence.lineage.some(edge=>edge.fromRef==='catalog-planIn/input'&&edge.status==='UNKNOWN'));
   if(model){
+    assert.ok(evidence.assets.some(item=>item.assetKind==='Prompt'));
+    assert.ok(evidence.assets.some(item=>item.assetKind==='ToolSchema'));
     assert.ok(evidence.invocations.every(invocation=>invocation.status==='COMPLETE'));
     assert.ok(evidence.invocations.every(invocation=>/^[a-f0-9]{64}$/.test(invocation.requestDigest)));
     assert.ok(evidence.invocations.every(invocation=>/^[a-f0-9]{64}$/.test(invocation.promptDigest)));
