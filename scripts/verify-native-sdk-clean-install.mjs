@@ -192,6 +192,10 @@ try {
     "const life = new KernelLifecycle([]);",
     "const file = new JsonReader().read('{\"x\":1}');",
     "const flow = new StandardWorkflowSession({maxCalls:1,maxSteps:2,maxDepth:0});",
+    "import type { ExecutionFlowSnapshot, ExecutionFlowRecord } from '@kaicreator/domain-harness';",
+    "const executionFlowSnapshot: ExecutionFlowSnapshot = flow.executionFlow();",
+    "const records: readonly ExecutionFlowRecord[] = executionFlowSnapshot.records;",
+    "void records;",
     "import type { DomainAppContext, LifecycleInitContext, PackageInitElement, StaticCorePackage } from '@kaicreator/domain-harness';",
     "type Owned = DomainAppContext & { readonly onInitResult: (n: number) => void };",
     "class OwnedInit implements PackageInitElement<Owned> { start(ctx: LifecycleInitContext<Owned>) { ctx.onInitResult(42); } }",
@@ -246,6 +250,24 @@ try {
   run('TYPECHECK',process.execPath,[
     join(root,'node_modules/typescript/bin/tsc'),'-p',join(consumer,'tsconfig.json'),
   ],consumer);
+
+  // 0.11.7: public installed snapshot states, independent optional record capacity.
+  const executionFlowProbe=[
+    "import assert from 'node:assert/strict';",
+    "import { StandardWorkflowSession } from '@kaicreator/domain-harness';",
+    "for(const maxRecords of [undefined,1,20]) {",
+    " const control={limits:{maxWork:1000000,maxEvents:20,maxActiveScopes:2,maxActiveMs:10000,maxSettlementMs:1000,maxNoProgress:2},knowledge:{maxItems:0,equal:Object.is,current:()=>({epoch:1,context:{scope:'probe',revisions:new Map()}})},current:()=>true,...(maxRecords===undefined?{}:{executionFlow:{maxRecords}})};",
+    " const s=new StandardWorkflowSession({maxCalls:10,maxSteps:20,maxDepth:1},control);",
+    " assert.equal(s.executionFlow().status,maxRecords===undefined?'disabled':'incomplete');",
+    " const r=await s.run(async root=>{ assert.equal(s.executionFlow().status,maxRecords===undefined?'disabled':'incomplete'); root.recordDecision({rule:'probe-rule',version:'1',applicability:'known',selected:'native',reason:'native-sufficient'}); return {status:'COMPLETE',value:7}; },{goal:'actual result',requiredKnowledge:[],terminalReads:0,validate:v=>{assert.equal(v,7);return {status:'COMPLETE',value:undefined};}});",
+    " assert.deepEqual(r,{status:'COMPLETE',value:7}); const snapshot=s.executionFlow();",
+    " assert.equal(snapshot.status,maxRecords===undefined?'disabled':maxRecords===1?'incomplete':'complete');",
+    " if(maxRecords===undefined)assert.equal(snapshot.records.length,0);",
+    " if(maxRecords===20)assert.ok(snapshot.records.some(x=>x.kind==='decision'&&x.phase==='selected'));",
+    "}",
+    "console.log('EXECUTION_FLOW_INSTALLED_STATES_PASS');",
+  ].join('\n');
+  assert.equal(run('EXECUTION_FLOW_STATES',consumerNode,['--input-type=module','--eval',executionFlowProbe],consumer).trim(),'EXECUTION_FLOW_INSTALLED_STATES_PASS');
 
   const deny=[
     "try { await import('@kaicreator/domain-harness/runtime');",
@@ -472,7 +494,7 @@ try {
     api:'public-root',runtime:true,typescript:true,dependencyTree:true,deniedPrivateSubpath:true,
     rootReaderBudget:true,deniedReaderBeforeEffects:true,deniedHookBeforeEffects:true,
     sqliteRuntime:true,sqliteCasTwoConnections:true,sqliteSanitizedOpenError:true,
-    noTransactionControlHook:true,vectorGraphRuntime:true,expressionRuntime:true,intentWorkflows:true,authorizedAction:true,combinedProduct:true,referenceCatalogReasoning:true,referenceCatalogCli:true,referenceMaintenance}));
+    noTransactionControlHook:true,vectorGraphRuntime:true,expressionRuntime:true,intentWorkflows:true,authorizedAction:true,combinedProduct:true,referenceCatalogReasoning:true,referenceCatalogCli:true,executionFlowStates:true,executionFlowConsumer:true,referenceMaintenance}));
 } finally {
   if (process.env.DH_NATIVE_KEEP_EVIDENCE !== '1') rmSync(work,{recursive:true,force:true});
   else console.error('NATIVE_CONSUMER_EVIDENCE_DIR='+work);

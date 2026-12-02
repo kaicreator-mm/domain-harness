@@ -13,6 +13,8 @@ export interface CatalogReasoningOptions {
   readonly recognition?: InteractionElement;
   readonly reconsider?: InteractionElement;
   readonly model?: ModelElement;
+  /** Optional actual preview request; exact native command or bounded model interpretation. */
+  readonly previewIntent?: string;
   readonly limits?: WorkflowLimits;
   readonly modelCalls?: number;
   readonly topology?: CatalogTopology;
@@ -96,30 +98,40 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
     epoch++;
     const basis={rule:'catalog-policy',version:demand.revision,applicability:'confirmed-request',domain:'catalog',strategy:'catalog-'+topology,workflowRef:'catalog-reasoning'};
     root.recordDecision({...basis,phase:'feedback',selected:'quantity-confirmed',reason:'user-response',feedback:'quantity-updated'});
-    if (options.executionFlow && !options.model) root.recordModelDecision('native-catalog-calculation-sufficient','not-needed');
-    if (options.model) {
+    const intent=options.previewIntent?.trim();
+    if(intent!==undefined&&(intent.length===0||intent.length>256))return deny('CATALOG_PREVIEW_INTENT_INVALID');
+    const nativePreview=intent===undefined?!options.model:intent.toLowerCase()==='preview';
+    const previewReason=nativePreview?'native-preview-command-sufficient':intent===undefined?'explicit-model-preview':'deterministic-preview-intent-unresolved';
+    const previewSelection=root.recordDecision({...basis,rule:'catalog-preview-intent',version:'1',applicability:'confirmed-read-only-request',
+      selected:nativePreview?'native-preview':options.model?'model-preview':'clarification-required',reason:previewReason,factsRef:'request@'+epoch});
+    const previewDecisionRef=previewSelection.status==='COMPLETE'&&previewSelection.value!==undefined?{decisionRef:String(previewSelection.value)}:{};
+    if(options.executionFlow&&nativePreview)root.recordModelDecision(previewReason,'not-needed');
+    if(!nativePreview&&!options.model)return {status:'ASK',reason:{code:'CATALOG_PREVIEW_INTENT_UNRESOLVED',message:'Please confirm the preview request'}};
+    if (!nativePreview && options.model) {
       // Only the read-only catalog calculation is projected as a model tool.
       // A model turn never receives the authority object, token or reservation capability.
       const tools = [{ name: 'catalog_preview', description: 'Calculate the current read-only order quote for the confirmed request',
         inputSchema: { type: 'object', properties: { isbn: { type: 'string' }, revision: { type: 'string' },
           quantity: { type: 'integer' }, budgetCents: { type: 'integer' } },
           required: ['isbn','revision','quantity','budgetCents'], additionalProperties: false } } ] as const;
-      const history = [{ role: 'user' as const, text: 'Preview the confirmed order using catalog_preview with exactly these arguments: '+JSON.stringify(demand)+
+      const instruction=intent===undefined?'Preview the confirmed order using catalog_preview with exactly these arguments: ':
+        'Resolve the read-only preview intent. User request: '+JSON.stringify(intent)+'. If it means a price preview, use catalog_preview with exactly these arguments: ';
+      const history = [{ role: 'user' as const, text: instruction+JSON.stringify(demand)+
         '. After receiving its actual result, return only a JSON object with keys isbn, quantity, totalCents, resource, copied from that result.' }];
-      const base: ModelRequest = { system: 'Read-only planning. Call catalog_preview once. Never invent a price or request an inventory effect.',
-        input: history, tools, output: { kind: 'text' }, maxOutputTokens: 1024, requestKey: 'catalog-preview', action: 'initial', reason: 'current confirmed catalog preview' };
+      const base: ModelRequest = { system: 'Read-only planning. For a price-preview request call catalog_preview once; otherwise do not call tools. Never invent a price or request an inventory effect.',
+        input: history, tools, output: { kind: 'text' }, maxOutputTokens: 1024, requestKey: 'catalog-preview', action: 'initial', reason: previewReason };
       const chosen = await options.model.generate(root,base);
       if (chosen.status !== 'COMPLETE') return chosen;
       const call = chosen.value.calls[0];
       if (chosen.value.calls.length !== 1 || !call || call.name !== 'catalog_preview' || !isRequest(call.input) ||
         canonical(call.input) !== canonical(demand)) return deny('CATALOG_TOOL_DENIED');
       const requestRef=chosen.value.requestId;
-      root.recordDecision({...basis,phase:'tool-proposed',selected:'catalog_preview',reason:'validated-model-proposal',requestRef,occurrenceRef:call.id});
+      root.recordDecision({...basis,phase:'tool-proposed',selected:'catalog_preview',reason:'validated-model-proposal',...previewDecisionRef,requestRef,occurrenceRef:call.id});
       const actual = await catalog.planIn(root,call.input);
-      root.recordDecision({...basis,phase:'tool-actual',selected:'catalog_preview',reason:actual.status==='COMPLETE'?'actual-catalog-call-returned':actual.reason.code,requestRef,occurrenceRef:call.id,outcomeStatus:actual.status});
+      root.recordDecision({...basis,phase:'tool-actual',selected:'catalog_preview',reason:actual.status==='COMPLETE'?'actual-catalog-call-returned':actual.reason.code,...previewDecisionRef,requestRef,occurrenceRef:call.id,outcomeStatus:actual.status});
       if (actual.status !== 'COMPLETE') return actual;
       if (catalog.verifyCurrent(demand,actual.value).status !== 'COMPLETE') return deny('CATALOG_TOOL_STALE');
-      root.recordDecision({...basis,phase:'verification',selected:'catalog_preview',reason:'current-authority-readback',requestRef,occurrenceRef:call.id,verification:'authority-readback',outcomeStatus:'COMPLETE'});
+      root.recordDecision({...basis,phase:'verification',selected:'catalog_preview',reason:'current-authority-readback',...previewDecisionRef,requestRef,occurrenceRef:call.id,verification:'authority-readback',outcomeStatus:'COMPLETE'});
       const summary = { isbn: actual.value.isbn, quantity: actual.value.quantity, totalCents: actual.value.totalCents, resource: actual.value.resource };
       const reply = await options.model.generate(root,{ ...base, requestKey:'catalog-preview-result', action:'continue', output:{ kind:'json',strict:false },
         input:[...history,{role:'assistant',turn:chosen.value},{role:'tool-results',results:[{callId:call.id,value:summary,error:false}]}] });

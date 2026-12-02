@@ -29,7 +29,8 @@ const wire = fixture ? createServer((req,res) => {void (async()=>{
   if(last.role==='tool'){
     const reply=JSON.parse(last.content);
     message={role:'assistant',content:JSON.stringify(reply.value)};
-  }else if(String(last.content).startsWith('Preview the confirmed order')){
+  }else if(String(last.content).startsWith('Preview the confirmed order')||String(last.content).startsWith('Resolve the read-only preview intent.')){
+    if(String(last.content).startsWith('Resolve the read-only preview intent.'))assert.equal(JSON.parse(segment(String(last.content),'User request: ','. If it means')),'What would the changed order cost?');
     const request=JSON.parse(segment(String(last.content),'exactly these arguments: ','. After receiving'));
     message={role:'assistant',content:null,tool_calls:[{id:'catalog-fixture-call',type:'function',function:{name:'catalog_preview',arguments:JSON.stringify(request)}}]};
     finish='tool_calls';
@@ -70,7 +71,7 @@ try {
     if (scenario === 'revoked') env.revoke('book-a');
     setImmediate(() => actual.submit({intentId:p.intentId,revision:p.revision,decisionKey:p.decisionKey,action:'submit',values:{approve:scenario==='decline'?'no':'yes'}}));
   }});
-  const outcome = await runCatalogReasoning(catalog,input,{ interaction, topology, ...(model ? { model } : {}), current:()=>true, observe:event=>{ events.push(event); },dispositions:values=>{final=values;},executionFlow:values=>{flow=values;},
+  const outcome = await runCatalogReasoning(catalog,input,{ interaction, topology, previewIntent:model?'What would the changed order cost?':'preview', ...(model ? { model } : {}), current:()=>true, observe:event=>{ events.push(event); },dispositions:values=>{final=values;},executionFlow:values=>{flow=values;},
     reserve: (root,plan,request,options) => catalogReservation(catalog,reservationClient,{tenant:'shop-a',principal:'alice',inspect:r=>owner.inspect('shop-a',r),
       approve:g=>owner.approve(g),readback},confirmation,options)(root,plan,request) });
   if (scenario === "approve" && outcome.status !== "COMPLETE") console.error(JSON.stringify({status:outcome.status,code:outcome.reason.code,approvals,trace:events.map(e=>({kind:e.kind,action:"action" in e?e.action:null})),effects:owner.inspect("shop-a","book-a").effects}));
@@ -88,10 +89,17 @@ try {
   assert.equal(verifiedMetadata.verification,'authority-readback');
   assert.ok(verifiedMetadata.occurrenceRef);assert.equal(verifiedMetadata.resultRef,verifiedMetadata.occurrenceRef+'/value');
   assert.ok(captured.records.some(r=>r.kind==='node'&&r.phase==='disposition'&&(r.metadata as {instanceId?:string;acceptance?:string}).instanceId===verifiedMetadata.occurrenceRef&&(r.metadata as {acceptance?:string}).acceptance==='accepted'));
+  const preview=captured.records.find(r=>r.kind==='decision'&&r.phase==='selected'&&(r.metadata as {rule?:string}).rule==='catalog-preview-intent');
+  assert.ok(preview);
+  const previewMetadata=preview.metadata as {reason?:string;selected?:string};
+  assert.equal(previewMetadata.selected,model?'model-preview':'native-preview');
+  assert.equal(previewMetadata.reason,model?'deterministic-preview-intent-unresolved':'native-preview-command-sufficient');
   if(model){
-    const proposed=captured.records.find(r=>r.kind==='decision'&&r.phase==='tool-proposed')?.metadata as {requestRef?:string;occurrenceRef?:string};
-    const actual=captured.records.find(r=>r.kind==='decision'&&r.phase==='tool-actual')?.metadata as {requestRef?:string;occurrenceRef?:string;outcomeStatus?:string};
-    assert.ok(proposed.requestRef&&proposed.occurrenceRef);assert.equal(proposed.requestRef,actual.requestRef);assert.equal(proposed.occurrenceRef,actual.occurrenceRef);assert.equal(actual.outcomeStatus,'COMPLETE');
+    const selected=captured.records.find(r=>r.kind==='model'&&r.phase==='selected'&&(r.metadata as {reason?:string}).reason===previewMetadata.reason);
+    assert.ok(selected);assert.ok(selected.seq>preview.seq);
+    const proposed=captured.records.find(r=>r.kind==='decision'&&r.phase==='tool-proposed')?.metadata as {requestRef?:string;occurrenceRef?:string;decisionRef?:string};
+    const actual=captured.records.find(r=>r.kind==='decision'&&r.phase==='tool-actual')?.metadata as {requestRef?:string;occurrenceRef?:string;outcomeStatus?:string;decisionRef?:string};
+    assert.ok(proposed.requestRef&&proposed.occurrenceRef);assert.equal(proposed.requestRef,actual.requestRef);assert.equal(proposed.occurrenceRef,actual.occurrenceRef);assert.equal(actual.outcomeStatus,'COMPLETE');assert.equal(proposed.decisionRef,String(preview.seq));assert.equal(actual.decisionRef,String(preview.seq));assert.equal((selected.metadata as {requestId?:string}).requestId,proposed.requestRef);
   }else assert.ok(captured.records.some(r=>r.kind==='model'&&r.phase==='not-needed'));
   if(topology!=='fixed'){
     const candidate=captured.records.find(r=>r.kind==='region'&&r.phase==='candidate');
@@ -111,7 +119,7 @@ try {
     assert.ok(data.structure.order.every(id=>graph.has(id)));
   }
   assert.equal(graph.get(verifiedMetadata.occurrenceRef)?.definitionId,'catalog-verify');
-  console.log(JSON.stringify({status:'PASS_EXECUTION_FLOW_CONSUMER',protocol,fixture,records:captured.records.length,outcome:outcome.status}));
+  console.log(JSON.stringify({status:'PASS_EXECUTION_FLOW_CONSUMER',protocol,fixture,records:captured.records.length,outcome:outcome.status,previewReason:previewMetadata.reason}));
   if (scenario !== 'approve') {
     assert.equal(outcome.status,scenario==='decline'?'REJECT':'UNKNOWN');
     assert.deepEqual(owner.inspect('shop-a','book-a'),{stock:5,version:0,effects:0});
