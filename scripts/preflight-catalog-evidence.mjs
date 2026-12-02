@@ -70,6 +70,7 @@ export function preflightCatalogEvidence(bundle) {
   if (unknownEdges.length > 0) unresolved.push('some_parent_child_data_lineage_is_unknown');
   if (invocations.some(item => item.context?.semanticCompleteness === 'UNKNOWN')) unresolved.push('context_semantic_completeness_unknown');
   if (effect === 'UNKNOWN') unresolved.push('host_effect_finality_unconfirmed');
+  if (reservation === 'UNCONFIRMED') unresolved.push('authority_readback_status_or_ref_not_exposed');
   if (bundle.completeness?.status !== 'PARTIAL' || !Array.isArray(bundle.completeness?.limitations) ||
       bundle.completeness.limitations.length === 0) blockers.push('limitations_not_explicit');
 
