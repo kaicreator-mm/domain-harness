@@ -68,7 +68,13 @@ export class WorkshopElement{
       ...(options.observe?{observe:options.observe}:{}),
       ...(options.executionFlow?{executionFlow:{maxRecords:200}}:{}),
     });
-    return session.run(root=>this.runIn(root,tasks)).then(outcome=>{
+    return session.run(root=>this.runIn(root,tasks),{
+      goal:'validated workshop schedule',
+      requiredKnowledge:[],
+      terminalReads:0,
+      validate:outcome=>outcome.status==='COMPLETE'&&validateSchedule(tasks,this.p,outcome.value.starts,outcome.value.makespan)
+        ?ok(undefined):stop('UNKNOWN','WORKSHOP_FINAL_VALIDATION'),
+    }).then(outcome=>{
       if(options.executionFlow)options.executionFlow(session.executionFlow());
       return outcome;
     });
