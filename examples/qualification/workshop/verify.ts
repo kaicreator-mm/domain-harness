@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { CliElement } from '@kaicreator/domain-harness';
-import type { ExecutionFlowSnapshot, WorkflowObservation } from '@kaicreator/domain-harness';
+import type { ExecutionFlowSnapshot } from '@kaicreator/domain-harness';
 import { buildWorkshopDiagnosticManifest } from './diagnostic-manifest.js';
 import { baseline, downtime, WorkshopElement, SolverElement, validateSchedule, type Task, type Policy } from './plan.js';
 import { verifyInteraction } from "./verify-interaction.js";
@@ -27,8 +27,8 @@ function oracle(ts:readonly Task[],p:Policy):number|null{
   visit(0,0);return Number.isFinite(best)?best:null;
 }
 const cli=new CliElement(12000);const script=fileURLToPath(new URL('../../solver.py',import.meta.url));const solver=new SolverElement(cli,process.env.DH_PYTHON??'python3',[script]);const limits={maxCalls:4,maxSteps:8,maxDepth:2};const immutable=JSON.stringify(tasks);
-const firstEvents:WorkflowObservation[]=[];let firstFlow:ExecutionFlowSnapshot|undefined;const solverBeforeFirst=solver.calls;
-const first=await new WorkshopElement(solver,baseline).run(tasks,limits,{observe:event=>{firstEvents.push(event);},executionFlow:snapshot=>{firstFlow=snapshot;}});
+let firstFlow:ExecutionFlowSnapshot|undefined;const solverBeforeFirst=solver.calls;
+const first=await new WorkshopElement(solver,baseline).run(tasks,limits,{executionFlow:snapshot=>{firstFlow=snapshot;}});
 assert.equal(first.status,'COMPLETE');if(first.status!=='COMPLETE')throw Error('BASELINE');assert.equal(first.value.makespan,oracle(tasks,baseline));assert.ok(first.value.impact.includes('a-qc'));assert.ok(validateSchedule(tasks,baseline,first.value.starts,first.value.makespan));assert.ok(firstFlow);
 const workshopEvidence=buildWorkshopDiagnosticManifest({
   ...(process.env.CI_COMMIT_SHA?{packagePin:'git:'+process.env.CI_COMMIT_SHA}:{}),
