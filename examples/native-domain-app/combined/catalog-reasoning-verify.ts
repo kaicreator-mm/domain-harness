@@ -85,6 +85,11 @@ try {
   assert.equal(evidence.domainAppRef,'examples/native-domain-app/combined');
   assert.equal(evidence.packagePin,process.env.CI_COMMIT_SHA ? 'git:'+process.env.CI_COMMIT_SHA : undefined);
   assert.equal(evidence.businessOutcome.workflowStatus,outcome.status);
+  assert.equal(evidence.businessOutcome.reservationOutcome,
+    scenario==='approve'?'COMMITTED':scenario==='decline'?'DECLINED':scenario==='stale'?'STALE':'UNCONFIRMED');
+  if(scenario!=='approve') assert.equal(evidence.businessOutcome.receiptRef,undefined);
+  if(scenario==='decline'||scenario==='stale') assert.equal(evidence.businessOutcome.effectOutcome,'NONE');
+  if(scenario==='revoked') assert.notEqual(evidence.businessOutcome.effectOutcome,'COMMITTED');
   assert.equal(evidence.businessOutcome.planValidation,'PASSED');
   assert.equal(evidence.execution.snapshotStatus,'complete');
   assert.equal(evidence.invocations.length,model?(topology==='fixed'?2:3):0);
