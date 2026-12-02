@@ -116,7 +116,7 @@ export class CatalogDiagnosticRecorder {
       item.responseKind = turn.calls.length > 0 ? 'tool_calls' : turn.json === undefined ? 'text' : 'json';
       item.responseDigest = digest({ text: turn.text, json: turn.json, calls: turn.calls });
       item.toolNames = turn.calls.map(call => call.name);
-      item.usage = turn.usage;
+      if (turn.usage !== undefined) item.usage = turn.usage;
     }
     if (this.#active?.invocationRef === invocationRef) this.#active = undefined;
   }
@@ -144,12 +144,34 @@ export class CatalogDiagnosticRecorder {
 
   snapshot(): readonly CatalogInvocationEvidence[] {
     return Object.freeze(this.#items.map(item => Object.freeze({
-      ...item,
-      context: Object.freeze({ ...item.context,
+      invocationRef: item.invocationRef,
+      requestKey: item.requestKey,
+      action: item.action,
+      reason: item.reason,
+      requestDigest: item.requestDigest,
+      promptDigest: item.promptDigest,
+      toolSchemaDigest: item.toolSchemaDigest,
+      outputSchemaDigest: item.outputSchemaDigest,
+      context: Object.freeze({
+        kind: item.context.kind,
         selectedRefs: Object.freeze([...item.context.selectedRefs]),
         requiredRefs: Object.freeze([...item.context.requiredRefs]),
+        omissionCoverage: item.context.omissionCoverage,
+        semanticCompleteness: item.context.semanticCompleteness,
+        ...(item.context.factRevision === undefined ? {} : { factRevision: item.context.factRevision }),
+        ...(item.context.planRevision === undefined ? {} : { planRevision: item.context.planRevision }),
       }),
-      toolNames: item.toolNames ? Object.freeze([...item.toolNames]) : undefined,
+      ...(item.requestId === undefined ? {} : { requestId: item.requestId }),
+      ...(item.attempt === undefined ? {} : { attempt: item.attempt }),
+      ...(item.profileId === undefined ? {} : { profileId: item.profileId }),
+      ...(item.observedModel === undefined ? {} : { observedModel: item.observedModel }),
+      ...(item.protocol === undefined ? {} : { protocol: item.protocol }),
+      ...(item.responseKind === undefined ? {} : { responseKind: item.responseKind }),
+      ...(item.responseDigest === undefined ? {} : { responseDigest: item.responseDigest }),
+      ...(item.toolNames === undefined ? {} : { toolNames: Object.freeze([...item.toolNames]) }),
+      ...(item.usage === undefined ? {} : { usage: item.usage }),
+      status: item.status,
+      ...(item.resultCode === undefined ? {} : { resultCode: item.resultCode }),
       observationRefs: Object.freeze([...item.observationRefs]),
     })));
   }
@@ -260,10 +282,10 @@ export function buildCatalogDiagnosticManifest(input: Readonly<{
     if (item.phase !== 'tool-proposed' && item.phase !== 'tool-actual') return [];
     const meta = metadataRecord(item.metadata);
     return [{
-      requestRef: typeof meta.requestRef === 'string' ? meta.requestRef : undefined,
+      ...(typeof meta.requestRef === 'string' ? { requestRef: meta.requestRef } : {}),
       toolRef: typeof meta.selected === 'string' ? meta.selected : 'unknown-tool',
       phase: item.phase,
-      outcomeStatus: typeof meta.outcomeStatus === 'string' ? meta.outcomeStatus : undefined,
+      ...(typeof meta.outcomeStatus === 'string' ? { outcomeStatus: meta.outcomeStatus } : {}),
       decisionRef: decisionRef(item),
     }];
   });
