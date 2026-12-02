@@ -575,7 +575,6 @@ export class NativeWorkflowContext {
     } catch { return managedFailure('WORKFLOW_NODE_INVALID'); }
   }
 
-  /** 显式记录领域不调用模型的决定；不创建 Provider，也不授予权限。 */
   /** 记录应用明确选择的规则、版本及适用依据，不推断业务成功。 */
   public recordDecision(input: Readonly<{rule: string; version: string; applicability: string; selected: string; reason: string; domain?: string; package?: string; strategy?: string; verification?: 'authority-readback' | 'app-assertion' | 'model-assessment' | 'unknown'; feedback?: string; domainVersion?: string; packageVersion?: string; strategyVersion?: string; workflowRef?: string; factsRef?: string; resultRef?: string; guardRef?: string; validityRef?: string}>): Result<number | undefined> {
     const life=scopeLifetime(this);
@@ -583,6 +582,7 @@ export class NativeWorkflowContext {
     return life.managed.captureDecision(life.scope,input);
   }
 
+  /** 显式记录领域不调用模型的决定；不创建 Provider，也不授予权限。 */
   public recordModelDecision(reason: string, action: 'not-needed' | 'unavailable'): Result<void> {
     const lifetime = scopeLifetime(this);
     return lifetime.admissible() && lifetime.managed && lifetime.scope

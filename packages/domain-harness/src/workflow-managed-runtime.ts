@@ -345,7 +345,7 @@ export class ManagedRuntime {
       if(verification!==undefined&&!(['authority-readback','app-assertion','model-assessment','unknown'].includes(verification))){this.#flowDropped=true;return ok(undefined);}
       const seq=this.sequence();
       const metadata={rule,version,applicability,selected,reason,...(domain===undefined?{}:{domain}),...(packageId===undefined?{}:{package:packageId}),...(strategy===undefined?{}:{strategy}),...(verification===undefined?{}:{verification}),...(feedback===undefined?{}:{feedback}),...Object.fromEntries(Object.entries({domainVersion,packageVersion,strategyVersion,workflowRef,factsRef,resultRef,guardRef,validityRef}).filter(([,v])=>v!==undefined))};
-      (this.#flow??=[]).push(Object.freeze({runId:this.runId,scopeId:scope.id,...(scope.parentId===undefined?{}:{parentScopeId:scope.parentId}),seq,factRevision:this.#last?.epoch??0,kind:'decision',phase:'selected',metadata:this.freezeFlow(metadata)}));
+      (this.#flow??=[]).push(Object.freeze({runId:this.runId,scopeId:scope.id,...(scope.parentId===undefined?{}:{parentScopeId:scope.parentId}),seq,factRevision:scope.bound?.locals.at(-1)?.frame.epoch??scope.policy?.last?.epoch??scope.bound?.root.epoch??this.#last?.epoch??0,kind:'decision',phase:'selected',metadata:this.freezeFlow(metadata)}));
       return ok(seq);
     }catch{this.#flowDropped=true;return ok(undefined);}
   }
