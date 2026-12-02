@@ -8,7 +8,7 @@ export type AcceptedTurn = { readonly profile: ModelProfile; readonly runId:stri
 export const turns=new WeakMap<ModelTurn,AcceptedTurn>();
 // 私有计划租约：只有当前计划回调中实际接纳的模型 JSON 能进入此批编辑。
 const planning=new WeakMap<NativeWorkflowContext,object>();
-const proposals=new WeakMap<object, {readonly runId:string;readonly scopeId:string;readonly plan:object|undefined;consumed:boolean}>();
+const proposals=new WeakMap<object, {readonly runId:string;readonly scopeId:string;readonly plan:object|undefined;requestId:string;attempt:number;consumed:boolean}>();
 export function beginModelPlan(root:NativeWorkflowContext):object {
   if(planning.has(root))return invalid('MODEL_PLAN_REENTRY');
   const plan=Object.freeze({});planning.set(root,plan);return plan;
@@ -18,7 +18,7 @@ export function endModelPlan(root:NativeWorkflowContext,plan:object):void {
 }
 export function modelPlan(root:NativeWorkflowContext):object|undefined {return planning.get(root);}
 export function registerModelJson(turn:ModelTurn,runId:string,scopeId:string,plan:object|undefined):void {
-  if(typeof turn.json==='object'&&turn.json!==null)proposals.set(turn.json,{runId,scopeId,plan,consumed:false});
+  if(typeof turn.json==='object'&&turn.json!==null)proposals.set(turn.json,{runId,scopeId,plan,requestId:turn.requestId,attempt:turn.attempt,consumed:false});
 }
 export function isModelJson(value:unknown):boolean {
   return typeof value==='object'&&value!==null&&proposals.has(value);
@@ -28,6 +28,11 @@ export function consumeModelJson(value:unknown,runId:string,scopeId:string,plan:
   const proof=proposals.get(value);
   if(!proof||proof.consumed||proof.runId!==runId||proof.scopeId!==scopeId||proof.plan!==plan)return false;
   proof.consumed=true;return true;
+}
+export function consumedModelOrigin(value:unknown): Readonly<{requestId:string;attempt:number}>|undefined {
+  if(typeof value!=='object'||value===null)return undefined;
+  const proof=proposals.get(value);
+  return proof?.consumed?Object.freeze({requestId:proof.requestId,attempt:proof.attempt}):undefined;
 }
 const isArray=(v:unknown):boolean=>Array.isArray(v);
 const text=(v:unknown,max=1024)=>{const s=str(v,max);if(!s.trim())return invalid('MODEL_INVALID_REQUEST');return s;};

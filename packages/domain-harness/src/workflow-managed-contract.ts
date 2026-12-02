@@ -26,6 +26,7 @@ export interface WorkflowControlOptions {
   readonly limits: WorkflowControlLimits; readonly signal?: AbortSignal;
   readonly knowledge: WorkflowKnowledgePolicy;
   readonly current: () => boolean;
+  readonly executionFlow?: Readonly<{ maxRecords: number }>;
   readonly observe?: (record: WorkflowObservation) => void;
   readonly evidence?: Readonly<{ required: boolean; emit: (record: WorkflowObservation) => Outcome<void> }>;
 }
@@ -134,6 +135,24 @@ export type WorkflowObservation = Readonly<{
     reason: string; usage: ModelUsage; detail: StandardJsonValue }>
   | Readonly<{ kind: 'evidence'; delivery: 'failed'; required: boolean; reason: string }>
 );
+
+/** 执行流结构记录，不包含原始业务值。
+ * @dhKind type
+ * @dhCapability workflow
+ */
+export type ExecutionFlowRecord = Readonly<{
+  runId: string; scopeId: string; seq: number; factRevision: number;
+  parentScopeId?: string; planRevision?: number;
+  kind: string; phase: string; metadata: StandardJsonValue;
+}>;
+/** 可选记录的完整性，不代表业务成功。
+ * @dhKind type
+ * @dhCapability workflow
+ */
+export interface ExecutionFlowSnapshot {
+  readonly status: 'disabled' | 'incomplete' | 'complete';
+  readonly records: readonly ExecutionFlowRecord[];
+}
 
 /** 受控节点绑定的局部知识和当前性策略。
  * @dhKind type

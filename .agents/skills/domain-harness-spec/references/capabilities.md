@@ -366,6 +366,29 @@
 - 职责：仅实际已接纳持久根作用域可调度原始外部操作；必须先持久化意图并权威读回。
 - 调用签名：`<I, D, O>(root: NativeWorkflowContext, operationSlot: string, input: I, adapter: OperationAdapter<I, D, O>): Promise<StandardWorkflowOutcome<O>>`
 
+### ExecutionFlowRecord
+
+- 分类：`type`；声明：`dist/workflow-managed-contract.d.ts`
+- 职责：执行流结构记录，不包含原始业务值。
+- 类型声明：`type ExecutionFlowRecord = Readonly<{ runId: string; scopeId: string; seq: number; factRevision: number; parentScopeId?: string; planRevision?: number; kind: string; phase: string; metadata: StandardJsonValue; }>`
+- `ExecutionFlowRecord#factRevision` · contract property：`number`
+- `ExecutionFlowRecord#kind` · contract property：`string`
+- `ExecutionFlowRecord#metadata` · contract property：`StandardJsonValue`
+- `ExecutionFlowRecord#parentScopeId` · contract property optional：`string`
+- `ExecutionFlowRecord#phase` · contract property：`string`
+- `ExecutionFlowRecord#planRevision` · contract property optional：`number`
+- `ExecutionFlowRecord#runId` · contract property：`string`
+- `ExecutionFlowRecord#scopeId` · contract property：`string`
+- `ExecutionFlowRecord#seq` · contract property：`number`
+
+### ExecutionFlowSnapshot
+
+- 分类：`type`；声明：`dist/workflow-managed-contract.d.ts`
+- 职责：可选记录的完整性，不代表业务成功。
+- 类型声明：`interface ExecutionFlowSnapshot { readonly status: 'disabled' \| 'incomplete' \| 'complete'; readonly records: readonly ExecutionFlowRecord[]; }`
+- `ExecutionFlowSnapshot#records` · contract property readonly：`readonly Readonly<{ runId: string; scopeId: string; seq: number; factRevision: number; parentScopeId?: string; planRevision?: number; kind: string; phase: string; metadata: StandardJsonValue; }>[]`
+- `ExecutionFlowSnapshot#status` · contract property readonly：`"complete" \| "incomplete" \| "disabled"`
+
 ### generateMemoryModel
 
 - 分类：`function`；声明：`dist/model.d.ts`
@@ -602,6 +625,7 @@
 - `NativeWorkflowContext#invokeOutcome` · instance method：`<T>(action: () => Result<T> \| Promise<Result<T>>) => Promise<Result<T>>`；调用：`<T>(action: () => Result<T> \| Promise<Result<T>>): Promise<Result<T>>`
 - `NativeWorkflowContext#leaf` · instance method：`<T>(options: { readonly start?: () => void \| Promise<void>; readonly run: () => Result<T> \| Promise<Result<T>>; readonly end?: () => void \| Promise<void>; }) => Promise<Result<T>>`；调用：`<T>(options: { readonly start?: () => void \| Promise<void>; readonly run: () => Result<T> \| Promise<Result<T>>; readonly end?: () => void \| Promise<void>; }): Promise<Result<T>>`
 - `NativeWorkflowContext#node` · instance method：`<I, O>(definition: WorkflowNode<I, O>, input: I, options: WorkflowNodeOptions) => Promise<Result<O>>`；调用：`<I, O>(definition: WorkflowNode<I, O>, input: I, options: WorkflowNodeOptions): Promise<Result<O>>`
+- `NativeWorkflowContext#recordDecision` · instance method：`(input: Readonly<{ rule: string; version: string; applicability: string; selected: string; reason: string; domain?: string; package?: string; strategy?: string; }>) => Result<number \| undefined>`；调用：`(input: Readonly<{ rule: string; version: string; applicability: string; selected: string; reason: string; domain?: string; package?: string; strategy?: string; }>): Result<number \| undefined>`
 - `NativeWorkflowContext#recordModelDecision` · instance method：`(reason: string, action: "not-needed" \| "unavailable") => Result<void>`；调用：`(reason: string, action: "not-needed" \| "unavailable"): Result<void>`
 - `NativeWorkflowContext#remaining` · instance method：`() => Readonly<{ calls: number; steps: number; maxDescendantDepth: number; }>`；调用：`(): Readonly<{ calls: number; steps: number; maxDescendantDepth: number; }>`
 - `NativeWorkflowContext#runId` · instance property：`string`
@@ -765,6 +789,7 @@
 - 获取方式：public constructor / new
 - 构造声明：`(limits: WorkflowLimits, control?: WorkflowControlOptions): StandardWorkflowSession`
 - `StandardWorkflowSession#dispositions` · instance method：`() => readonly WorkflowObservation[]`；调用：`(): readonly WorkflowObservation[]`
+- `StandardWorkflowSession#executionFlow` · instance method：`() => ExecutionFlowSnapshot`；调用：`(): ExecutionFlowSnapshot`
 - `StandardWorkflowSession#run` · instance method：`<T>(action: WorkflowHandler<T>, completion?: WorkflowCompletionPolicy<T>) => Promise<Result<T>>`；调用：`<T>(action: WorkflowHandler<T>, completion?: WorkflowCompletionPolicy<T>): Promise<Result<T>>`
 
 ### StoreOptions
@@ -935,9 +960,10 @@
 
 - 分类：`type`；声明：`dist/workflow-managed-contract.d.ts`
 - 职责：根任务的可信事实策略、取消与同步观察。
-- 类型声明：`interface WorkflowControlOptions { readonly limits: WorkflowControlLimits; readonly signal?: AbortSignal; readonly knowledge: WorkflowKnowledgePolicy; readonly current: () => boolean; readonly observe?: (record: WorkflowObservation) => void; readonly evidence?: Readonly<{ required: boolean; emit: (record: WorkflowObservation) => Outcome<void>; }>; }`
+- 类型声明：`interface WorkflowControlOptions { readonly limits: WorkflowControlLimits; readonly signal?: AbortSignal; readonly knowledge: WorkflowKnowledgePolicy; readonly current: () => boolean; readonly executionFlow?: Readonly<{ maxRecords: number; }>; readonly observe?: (record: WorkflowObservation) => void; readonly evidence?: Readonly<{ required: boolean; emit: (record: WorkflowObservation) => Outcome<void>; }>; }`
 - `WorkflowControlOptions#current` · contract callback readonly：`() => boolean`；调用：`(): boolean`
 - `WorkflowControlOptions#evidence` · contract property readonly optional：`Readonly<{ required: boolean; emit: (record: WorkflowObservation) => Outcome<void>; }>`
+- `WorkflowControlOptions#executionFlow` · contract property readonly optional：`Readonly<{ maxRecords: number; }>`
 - `WorkflowControlOptions#knowledge` · contract property readonly：`WorkflowKnowledgePolicy`
 - `WorkflowControlOptions#limits` · contract property readonly：`WorkflowControlLimits`
 - `WorkflowControlOptions#observe` · contract callback readonly optional：`(record: WorkflowObservation) => void`；调用：`(record: WorkflowObservation): void`

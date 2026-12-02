@@ -1,6 +1,6 @@
-import { beginModelPlan, endModelPlan, consumeModelJson, isModelJson } from './model-wire.js';
+import { beginModelPlan, endModelPlan, consumeModelJson, consumedModelOrigin, isModelJson } from './model-wire.js';
 import { randomUUID } from 'node:crypto';
-import { borrowRegionScope, guardBoundFactory, regionDisposition, regionOperation, verifyRegionProofs, regionReplaySafe, prepareRegionProofs, regionObservationSequence } from './native-workflow-composition.js';
+import { hasFlowDecision, captureRegionStructure, borrowRegionScope, guardBoundFactory, regionDisposition, regionOperation, verifyRegionProofs, regionReplaySafe, prepareRegionProofs, regionObservationSequence } from './native-workflow-composition.js';
 import type { NativeWorkflowContext } from './native-workflow-composition.js';
 import { capabilityData, invokeCapability } from './workflow-capabilities.js';
 import { SlotLeaseScope, slotDeclarations } from './workflow-slots.js';
@@ -91,6 +91,7 @@ class Region<I, O> {
   #replays = 0;
   #maxNoProgress = 0;
   #factRevision = 0;
+  #planOrigin: J = null;
   finalProof?: DetachedRegionProof;
   constructor(readonly root: NativeWorkflowContext, readonly d: WorkflowRegionDefinition<I,O>, readonly input: I,
     readonly initial?: readonly WorkflowNodeProposal[],readonly capture?:(projection:NativeRegionProjection)=>boolean) {
@@ -110,6 +111,18 @@ class Region<I, O> {
     return 1 + Math.ceil(l.maxProjectionBytes / 256) + 4 * (l.maxJsonItems + l.maxBindings) + leaseScanWork(l.maxBindings);
   }
   private get graphWork() { return 1 + 4 * (this.d.knowledge.maxItems + 16384); }
+  #flowTopology = new Map<string,string>();
+  private captureStructure(phase: 'initial' | 'committed', candidateSeq?: number): void {
+    captureRegionStructure(this.root,this.id,phase,this.#revision,this.#factRevision,()=>{
+      const nodes=this.#nodes.map(n=>({instanceId:n.id,definitionId:n.capability.id,section:n.section,required:n.required,state:n.state,
+        input:Object.fromEntries(Object.entries(n.node.input).map(([key,ref])=>[key,ref.kind==='literal'?{kind:'literal'}:{...ref}]))}));
+      const next=new Map(nodes.map(n=>[n.instanceId,JSON.stringify(n)]));
+      const upsert=nodes.filter(n=>phase==='initial'||this.#flowTopology.get(n.instanceId)!==next.get(n.instanceId));
+      const removed=[...this.#flowTopology.keys()].filter(id=>!next.has(id));
+      this.#flowTopology=next;
+      return {candidateSeq:candidateSeq??null,origin:candidateSeq===undefined?null:this.#planOrigin,upsert,removed,order:nodes.map(n=>n.instanceId)};
+    });
+  }
   private event(action: 'edit' | 'feedback' | 'revalidate' | 'complete' | 'proposal-rejected', before: number, after: number, reason: string, detail: J = null) {
     return { regionId: this.id, action, beforeRevision: before, afterRevision: after, reason, detail };
   }
@@ -332,8 +345,10 @@ class Region<I, O> {
     });
     if (result.status !== 'COMPLETE') return result;
     const r = result.value;
+    const initial = !this.#initialized;
     this.#context = r.entries; this.#facts = r.facts; this.#nodes = r.nodes; this.#replays = r.replays;
     this.#revision = r.next; this.#factRevision = r.frame.epoch; this.#initialized = true;
+    if(initial || r.progress) this.captureStructure(initial?'initial':'committed');
     return ok(r.progress);
   }
 
@@ -395,7 +410,7 @@ class Region<I, O> {
       });
       const next = this.#revision + Number(progress);
       return ok({ value: progress, validate: now=>this.obligationsCurrent(now,nodes),
-        commit:()=>{this.#nodes=nodes;this.#revision=next;if(progress&&this.capture)this.#edits.push({afterRevision:next,proposal:p});}, skipped:Object.freeze(skipped),
+        commit:(candidateSeq)=>{this.#nodes=nodes;this.#revision=next;if(progress)this.captureStructure('committed',candidateSeq);if(progress&&this.capture)this.#edits.push({afterRevision:next,proposal:p});}, skipped:Object.freeze(skipped),
         ...(progress ? { event: this.event('edit', this.#revision, next, 'WORKFLOW_EDIT_ACCEPTED', { edits: p.edits.length, ...(skipped.length?{skipped}: {}) }) } : {}),
         ...(this.#facts === undefined ? {} : { resolution: this.#facts }) });
     }, false, false, 2 * l.maxEdits, this.event('proposal-rejected', this.#revision, this.#revision, 'WORKFLOW_EDIT_REJECTED'),
@@ -526,11 +541,17 @@ class Region<I, O> {
       try { planned = await this.withView(frame, left, 'plan', view => this.d.plan(view, this.root)); }
       finally { endModelPlan(this.root,plan); }
       if (planned.status !== 'COMPLETE') return planned;
+      this.#planOrigin=null;
       const raw=planned.value.proposal;
       const parsed=proposal(raw,this.limits);
       if(planned.value.source==='model'){
         if(!consumeModelJson(raw,this.root.runId,this.root.scopeId,plan)||!this.modelAccess(parsed,planned.value.access,frame))return fail('WORKFLOW_MODEL_ACCESS_DENIED');
+        const origin=consumedModelOrigin(raw);
+        if(!origin)return fail('WORKFLOW_MODEL_ACCESS_DENIED');
+        this.#planOrigin={source:'model',...origin};
       }else if(planned.value.source!=='native'||isModelJson(raw))return fail('WORKFLOW_MODEL_ACCESS_DENIED');
+      else this.#planOrigin={source:'native'};
+      if(planned.value.decisionSeq!==undefined && hasFlowDecision(this.root,planned.value.decisionSeq,frame.epoch)) this.#planOrigin={...(this.#planOrigin as Record<string,J>),decisionSeq:planned.value.decisionSeq};
       return ok({ value: parsed, validate: now=>this.obligationsCurrent(now), ...(this.#facts === undefined ? {} : { resolution: this.#facts }) });
     }, false, false, 0, this.event('proposal-rejected', this.#revision, this.#revision, 'WORKFLOW_PROPOSAL_REJECTED'));
     return result;
