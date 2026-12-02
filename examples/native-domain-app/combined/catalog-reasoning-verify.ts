@@ -93,6 +93,8 @@ try {
   assert.equal(evidence.businessOutcome.planValidation,'PASSED');
   assert.equal(evidence.execution.snapshotStatus,'complete');
   assert.equal(evidence.invocations.length,model?(topology==='fixed'?2:3):0);
+  assert.equal(evidence.contextManifests.length,evidence.invocations.length);
+  assert.ok(evidence.contextManifests.every(item=>item.semanticCompleteness==='UNKNOWN'&&item.omissionCoverage==='NOT_CAPTURED'));
   assert.equal(evidence.completeness.status,'PARTIAL');
   assert.ok(evidence.evidenceItems.some(item=>item.truthClass==='FACT'&&item.sourceRef==='WorkflowObservation/ExecutionFlowSnapshot'));
   if (process.env.DH_CATALOG_DIAGNOSTIC_JSON === '1') {
