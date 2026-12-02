@@ -188,6 +188,8 @@ export interface CatalogDiagnosticManifest {
     workflowStatus: string;
     reasonCode?: string;
     planValidation: 'PASSED' | 'FAILED' | 'UNKNOWN';
+    reservationOutcome: 'COMMITTED' | 'DECLINED' | 'STALE' | 'REJECTED' | 'UNCONFIRMED' | 'NOT_REQUESTED';
+    reservationReasonCode?: string;
     effectOutcome: 'COMMITTED' | 'NONE' | 'UNKNOWN' | 'NOT_APPLICABLE';
     receiptRef?: string;
   }>;
@@ -257,6 +259,18 @@ export function buildCatalogDiagnosticManifest(input: Readonly<{
   const verifyMetadata = verifyDecision ? metadataRecord(verifyDecision.metadata) : {};
   const planValidation = !verifyDecision ? 'UNKNOWN' as const :
     verifyMetadata.outcomeStatus === 'COMPLETE' ? 'PASSED' as const : 'FAILED' as const;
+  const reservationDecision = decisions.find(item => {
+    const meta = metadataRecord(item.metadata);
+    return item.phase === 'verification' && meta.selected === 'catalog-reservation';
+  });
+  const reservationMetadata = reservationDecision ? metadataRecord(reservationDecision.metadata) : {};
+  const reservationReasonCode = typeof reservationMetadata.reason === 'string' ? reservationMetadata.reason : undefined;
+  const reservationStatus = typeof reservationMetadata.outcomeStatus === 'string' ? reservationMetadata.outcomeStatus : undefined;
+  const reservationOutcome = !reservationDecision ? 'NOT_REQUESTED' as const :
+    reservationStatus === 'COMPLETE' ? 'COMMITTED' as const :
+    reservationReasonCode === 'USER_DECLINED' ? 'DECLINED' as const :
+    reservationReasonCode === 'STALE_APPROVAL' ? 'STALE' as const :
+    reservationStatus === 'REJECT' ? 'REJECTED' as const : 'UNCONFIRMED' as const;
   const effects = input.observations.filter((item): item is Extract<WorkflowObservation, { kind: 'node' }> => item.kind === 'node')
     .map(item => item.effect);
   const effectOutcome = input.receiptRef ? 'COMMITTED' as const :
@@ -397,6 +411,17 @@ export function buildCatalogDiagnosticManifest(input: Readonly<{
       }),
     });
   }
+  if (reservationDecision) evidenceItems.push({
+    evidenceRef: decisionRef(reservationDecision),
+    truthClass: 'FACT',
+    sourceRef: 'catalog-reservation',
+    digest: digest({
+      selected: reservationMetadata.selected,
+      outcomeStatus: reservationStatus,
+      reasonCode: reservationReasonCode,
+      verification: reservationMetadata.verification,
+    }),
+  });
   if (input.receiptRef) evidenceItems.push({
     evidenceRef: 'receipt:' + input.receiptRef,
     truthClass: 'DOMAIN_VALIDATION',
@@ -419,6 +444,8 @@ export function buildCatalogDiagnosticManifest(input: Readonly<{
       workflowStatus: input.workflowOutcome.status,
       ...(input.workflowOutcome.reasonCode ? { reasonCode: input.workflowOutcome.reasonCode } : {}),
       planValidation,
+      reservationOutcome,
+      ...(reservationReasonCode ? { reservationReasonCode } : {}),
       effectOutcome,
       ...(input.receiptRef ? { receiptRef: input.receiptRef } : {}),
     }),
