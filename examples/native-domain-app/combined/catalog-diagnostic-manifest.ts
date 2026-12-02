@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import type { ModelRequest, ModelTurn, WorkflowObservation } from '@kaicreator/domain-harness';
+import type { ExecutionFlowSnapshot, ModelRequest, ModelTurn, WorkflowObservation } from '@kaicreator/domain-harness';
 
 export interface CatalogInvocationContext {
   readonly kind: 'explicit-model-request' | 'tool-result-continuation' | 'workflow-region-projection';
@@ -153,4 +153,194 @@ export class CatalogDiagnosticRecorder {
       observationRefs: Object.freeze([...item.observationRefs]),
     })));
   }
+}
+
+
+export interface CatalogDiagnosticManifest {
+  readonly schemaVersion: '0.1';
+  readonly domainAppRef: 'examples/native-domain-app/combined';
+  readonly packagePin?: string;
+  readonly businessOutcome: Readonly<{
+    workflowStatus: string;
+    reasonCode?: string;
+    planValidation: 'PASSED' | 'FAILED' | 'UNKNOWN';
+    effectOutcome: 'COMMITTED' | 'NONE' | 'UNKNOWN' | 'NOT_APPLICABLE';
+    receiptRef?: string;
+  }>;
+  readonly execution: Readonly<{
+    snapshotStatus: ExecutionFlowSnapshot['status'];
+    recordCount: number;
+    runRefs: readonly string[];
+    scopeRefs: readonly string[];
+    decisionRefs: readonly string[];
+    observationRefs: readonly string[];
+  }>;
+  readonly assets: readonly Readonly<{
+    assetRef: string;
+    assetKind: 'Workflow' | 'Rule' | 'ModelProfile' | 'Function';
+    revision?: string;
+    relation: 'used' | 'selected';
+  }>[];
+  readonly invocations: readonly CatalogInvocationEvidence[];
+  readonly toolExecutions: readonly Readonly<{
+    requestRef?: string;
+    toolRef: string;
+    phase: 'tool-proposed' | 'tool-actual';
+    outcomeStatus?: string;
+    decisionRef: string;
+  }>[];
+  readonly lineage: readonly Readonly<{
+    fromRef: string;
+    toRef: string;
+    relation: 'scope_parent' | 'passed_as_input';
+    status: 'CONFIRMED' | 'UNKNOWN';
+    evidenceRef?: string;
+  }>[];
+  readonly evidenceItems: readonly Readonly<{
+    evidenceRef: string;
+    truthClass: 'FACT' | 'MODEL_CLAIM' | 'DOMAIN_VALIDATION';
+    sourceRef: string;
+    digest?: string;
+  }>[];
+  readonly completeness: Readonly<{
+    status: 'PARTIAL' | 'UNKNOWN';
+    limitations: readonly string[];
+  }>;
+}
+
+const metadataRecord = (value: unknown): Record<string, unknown> =>
+  isRecord(value) ? value : {};
+
+const distinct = (values: readonly string[]): readonly string[] =>
+  Object.freeze([...new Set(values)]);
+
+export function buildCatalogDiagnosticManifest(input: Readonly<{
+  packagePin?: string;
+  workflowOutcome: Readonly<{ status: string; reasonCode?: string }>;
+  snapshot: ExecutionFlowSnapshot;
+  observations: readonly WorkflowObservation[];
+  invocations: readonly CatalogInvocationEvidence[];
+  selectedRuleRevision?: string;
+  receiptRef?: string;
+}>): CatalogDiagnosticManifest {
+  const records = input.snapshot.records;
+  const decisions = records.filter(item => item.kind === 'decision');
+  const verifyDecision = decisions.find(item => {
+    const meta = metadataRecord(item.metadata);
+    return item.phase === 'verification' && meta.selected === 'catalog-verify';
+  });
+  const verifyMetadata = verifyDecision ? metadataRecord(verifyDecision.metadata) : {};
+  const planValidation = verifyMetadata.outcomeStatus === 'COMPLETE' ? 'PASSED' as const : 'UNKNOWN' as const;
+  const effects = input.observations.filter((item): item is Extract<WorkflowObservation, { kind: 'node' }> => item.kind === 'node')
+    .map(item => item.effect);
+  const effectOutcome = effects.includes('committed') ? 'COMMITTED' as const :
+    effects.includes('unknown') ? 'UNKNOWN' as const :
+    effects.includes('none') ? 'NONE' as const : 'NOT_APPLICABLE' as const;
+  const decisionRef = (item: typeof decisions[number]): string =>
+    item.runId + '/' + item.scopeId + '/' + String(item.seq);
+  const decisionRefs = decisions.map(decisionRef);
+  const observationRefs = records.map(item => item.runId + '/' + item.scopeId + '/' + String(item.seq));
+  const runRefs = distinct(records.map(item => item.runId));
+  const scopeRefs = distinct(records.map(item => item.scopeId));
+  const assets: CatalogDiagnosticManifest['assets'][number][] = [
+    { assetRef: 'workflow:catalog-reasoning', assetKind: 'Workflow', relation: 'used' },
+  ];
+  if (input.selectedRuleRevision) assets.push({
+    assetRef: 'rule:catalog-isbn',
+    assetKind: 'Rule',
+    revision: input.selectedRuleRevision,
+    relation: 'selected',
+  });
+  for (const profileId of distinct(input.invocations.map(item => item.profileId).filter((item): item is string => Boolean(item)))) {
+    assets.push({ assetRef: 'model-profile:' + profileId, assetKind: 'ModelProfile', relation: 'used' });
+  }
+  for (const toolName of distinct(input.invocations.flatMap(item => item.toolNames ?? []))) {
+    assets.push({ assetRef: 'function:' + toolName, assetKind: 'Function', relation: 'used' });
+  }
+  const toolExecutions = decisions.flatMap(item => {
+    if (item.phase !== 'tool-proposed' && item.phase !== 'tool-actual') return [];
+    const meta = metadataRecord(item.metadata);
+    return [{
+      requestRef: typeof meta.requestRef === 'string' ? meta.requestRef : undefined,
+      toolRef: typeof meta.selected === 'string' ? meta.selected : 'unknown-tool',
+      phase: item.phase,
+      outcomeStatus: typeof meta.outcomeStatus === 'string' ? meta.outcomeStatus : undefined,
+      decisionRef: decisionRef(item),
+    }];
+  });
+  const lineage: CatalogDiagnosticManifest['lineage'][number][] = [];
+  for (const item of records) {
+    if (item.parentScopeId) lineage.push({
+      fromRef: 'scope:' + item.parentScopeId,
+      toRef: 'scope:' + item.scopeId,
+      relation: 'scope_parent',
+      status: 'CONFIRMED',
+      evidenceRef: item.runId + '/' + item.scopeId + '/' + String(item.seq),
+    });
+  }
+  if (verifyDecision) lineage.push({
+    fromRef: 'workflow:catalog-plan/value',
+    toRef: 'workflow:catalog-verify/value',
+    relation: 'passed_as_input',
+    status: 'CONFIRMED',
+    evidenceRef: decisionRef(verifyDecision),
+  });
+  lineage.push({
+    fromRef: 'catalog-planIn/input',
+    toRef: 'catalog-recognize-and-handle-child/input',
+    relation: 'passed_as_input',
+    status: 'UNKNOWN',
+  });
+  const evidenceItems: CatalogDiagnosticManifest['evidenceItems'][number][] = [];
+  for (const invocation of input.invocations) {
+    if (invocation.responseDigest) evidenceItems.push({
+      evidenceRef: invocation.invocationRef + '/response',
+      truthClass: 'MODEL_CLAIM',
+      sourceRef: invocation.invocationRef,
+      digest: invocation.responseDigest,
+    });
+  }
+  if (verifyDecision) evidenceItems.push({
+    evidenceRef: decisionRef(verifyDecision),
+    truthClass: 'DOMAIN_VALIDATION',
+    sourceRef: 'catalog.verifyCurrent',
+  });
+  if (input.receiptRef) evidenceItems.push({
+    evidenceRef: 'receipt:' + input.receiptRef,
+    truthClass: 'DOMAIN_VALIDATION',
+    sourceRef: 'catalog-reservation-readback',
+  });
+  const limitations = [
+    'prepared provider wire digest is not exposed by the current SDK observation contract',
+    'Context omission reasons are not captured by this Consumer sidecar; semantic completeness remains UNKNOWN',
+    'generic Child input/output data lineage is not emitted as a persistent source reference',
+  ];
+  if (!input.packagePin) limitations.push('Domain App immutable package pin was not supplied by the caller');
+  if (input.snapshot.status !== 'complete') limitations.push('ExecutionFlow snapshot is ' + input.snapshot.status);
+  return Object.freeze({
+    schemaVersion: '0.1',
+    domainAppRef: 'examples/native-domain-app/combined',
+    ...(input.packagePin ? { packagePin: input.packagePin } : {}),
+    businessOutcome: Object.freeze({
+      workflowStatus: input.workflowOutcome.status,
+      ...(input.workflowOutcome.reasonCode ? { reasonCode: input.workflowOutcome.reasonCode } : {}),
+      planValidation,
+      effectOutcome,
+      ...(input.receiptRef ? { receiptRef: input.receiptRef } : {}),
+    }),
+    execution: Object.freeze({
+      snapshotStatus: input.snapshot.status,
+      recordCount: records.length,
+      runRefs,
+      scopeRefs,
+      decisionRefs: distinct(decisionRefs),
+      observationRefs: distinct(observationRefs),
+    }),
+    assets: Object.freeze(assets.map(item => Object.freeze(item))),
+    invocations: Object.freeze([...input.invocations]),
+    toolExecutions: Object.freeze(toolExecutions.map(item => Object.freeze(item))),
+    lineage: Object.freeze(lineage.map(item => Object.freeze(item))),
+    evidenceItems: Object.freeze(evidenceItems.map(item => Object.freeze(item))),
+    completeness: Object.freeze({ status: 'PARTIAL', limitations: Object.freeze(limitations) }),
+  });
 }
