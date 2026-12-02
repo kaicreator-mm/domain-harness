@@ -433,6 +433,7 @@ export function buildCatalogDiagnosticManifest(input: Readonly<{
     'generic Child input/output data lineage is not emitted as a persistent source reference',
     'SHA-256 digests are integrity/comparison aids, not anonymization; exclude secrets and low-entropy sensitive values or use keyed digests',
     'this App-side recorder assumes sequential ModelElement invocations; concurrent calls require explicit correlation IDs',
+    'authority readback status/ref is not separately exposed for unconfirmed reservations; effect finality remains UNKNOWN',
   ];
   if (!input.packagePin) limitations.push('Domain App immutable package pin was not supplied by the caller');
   if (input.snapshot.status !== 'complete') limitations.push('ExecutionFlow snapshot is ' + input.snapshot.status);
