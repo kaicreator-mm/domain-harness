@@ -16,7 +16,7 @@ for (const [protocol, scenario, topology] of cases) {
     'examples/native-domain-app/combined/catalog-reasoning-verify.ts',
     protocol, scenario, topology,
   ], {
-    env: { ...process.env, DH_CATALOG_FIXTURE_MODEL: '1' },
+    env: { ...process.env, DH_CATALOG_FIXTURE_MODEL: '1', DH_CATALOG_DIAGNOSTIC_JSON: scenario === 'stale' || scenario === 'revoked' ? '1' : '0' },
     stdio: 'inherit',
   });
   if (result.error) throw result.error;
