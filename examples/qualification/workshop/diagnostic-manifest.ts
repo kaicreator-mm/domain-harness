@@ -150,7 +150,7 @@ export function preflightWorkshopEvidence(bundle: WorkshopDiagnosticManifest): W
   }
 
   const domainValidation = bundle.evidenceItems.find(item => item.truthClass === 'DOMAIN_VALIDATION' &&
-    item.sourceRef.startsWith('verify-diagnostic.ts:') && item.digest && sha256.test(item.digest));
+    /^(verify|verify-diagnostic)\.ts:oracle/.test(item.sourceRef) && item.digest && sha256.test(item.digest));
   if (!domainValidation) blockers.push('independent_domain_validation_evidence_missing');
   else verifiedFacts.push('independent_domain_validation_evidence_present');
 
@@ -177,6 +177,7 @@ export function buildWorkshopDiagnosticManifest(input: Readonly<{
   solverCalls: number;
   solverRef: string;
   solverResultClass: 'FORMAL_RESULT' | 'EMPIRICAL_RESULT';
+  domainValidationSourceRef: string;
   oracleMakespan: number | null;
 }>): WorkshopDiagnosticManifest {
   const records = input.snapshot.records;
@@ -248,13 +249,13 @@ export function buildWorkshopDiagnosticManifest(input: Readonly<{
   if (plan) evidenceItems.push({
     evidenceRef: 'independent-ts-oracle',
     truthClass: 'DOMAIN_VALIDATION',
-    sourceRef: 'verify-diagnostic.ts:oracle+validateSchedule',
+    sourceRef: input.domainValidationSourceRef,
     digest: digest({ oracleMakespan: input.oracleMakespan, solverMakespan: plan.makespan, scheduleValid }),
   });
   else if (solverOutcome === 'INFEASIBLE') evidenceItems.push({
     evidenceRef: 'independent-ts-oracle',
     truthClass: 'DOMAIN_VALIDATION',
-    sourceRef: 'verify-diagnostic.ts:oracle',
+    sourceRef: input.domainValidationSourceRef,
     digest: digest({ oracleMakespan: input.oracleMakespan, solverOutcome, agreement: input.oracleMakespan === null }),
   });
   return Object.freeze({
