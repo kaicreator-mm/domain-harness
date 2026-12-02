@@ -99,6 +99,7 @@ const evidence = buildWorkshopDiagnosticManifest({
   solverCalls: solver.calls - before,
   solverRef: 'fixture-enumeration-v1',
   solverResultClass: 'EMPIRICAL_RESULT',
+  domainValidationSourceRef: 'verify-diagnostic.ts:oracle+validateSchedule',
   oracleMakespan: expected,
 });
 assert.equal(evidence.businessOutcome.planValidation, 'PASSED');
@@ -157,6 +158,7 @@ const infeasibleEvidence = buildWorkshopDiagnosticManifest({
   solverCalls: solver.calls - infeasibleBefore,
   solverRef: 'fixture-enumeration-v1',
   solverResultClass: 'EMPIRICAL_RESULT',
+  domainValidationSourceRef: 'verify-diagnostic.ts:oracle',
   oracleMakespan: null,
 });
 assert.equal(infeasibleEvidence.businessOutcome.workflowStatus, 'REJECT');
