@@ -150,7 +150,7 @@ export function preflightWorkshopEvidence(bundle: WorkshopDiagnosticManifest): W
   }
 
   const domainValidation = bundle.evidenceItems.find(item => item.truthClass === 'DOMAIN_VALIDATION' &&
-    item.sourceRef.startsWith('workshop.verify.ts:') && item.digest && sha256.test(item.digest));
+    item.sourceRef.startsWith('verify-diagnostic.ts:') && item.digest && sha256.test(item.digest));
   if (!domainValidation) blockers.push('independent_domain_validation_evidence_missing');
   else verifiedFacts.push('independent_domain_validation_evidence_present');
 
