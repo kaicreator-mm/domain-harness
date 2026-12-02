@@ -283,7 +283,7 @@ export function buildWorkshopDiagnosticManifest(input: Readonly<{
       status: 'PARTIAL',
       limitations: Object.freeze([
         'No ModelInvocation or LLM ContextManifest is applicable to this deterministic Consumer',
-        'Raw solver stdout/stderr is not persisted; only exact input and result digests are retained',
+        'Raw solver stdout/stderr is not persisted; canonical input and normalized-result digests are retained',
         'The manifest captures scope ancestry and solver input digest, not every internal Child slot value',
       ]),
     }),
