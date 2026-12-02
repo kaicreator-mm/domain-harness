@@ -289,6 +289,14 @@ export class ManagedRuntime {
   public get frameCost() { return frameScanWork(this.control.knowledge.maxItems); }
   public available(): boolean { return !this.#callback && !this.#criticalFailed && this.clock.check(); }
   #flow: ExecutionFlowRecord[] | undefined;
+  #flowStarted = new Map<string,number>();
+  private freezeFlow<T>(value:T):T {
+    if(value!==null&&typeof value==='object'){
+      for(const child of Object.values(value))this.freezeFlow(child);
+      Object.freeze(value);
+    }
+    return value;
+  }
   #flowSeen = new Set<number>();
   #flowDropped = false;
   #flowTerminal = false;
@@ -312,8 +320,16 @@ export class ManagedRuntime {
       case 'actor': phase='actual'; metadata={definitionId:record.definitionId}; break;
       case 'evidence': phase='failed'; metadata={required:record.required}; break;
     }
+    if(record.kind==='scope'||record.kind==='node'){
+      const key=record.kind==='scope'?`scope:${scopeId}`:`node:${scopeId}:${record.occurrence.instanceId}:${record.occurrence.attempt}`;
+      if(record.phase==='open'||record.phase==='enter')this.#flowStarted.set(key,performance.now());
+      if(record.phase==='closed'||record.phase==='disposition'){
+        const start=this.#flowStarted.get(key);
+        if(start!==undefined){metadata={...(metadata as Record<string,ExecutionFlowRecord['metadata']>),elapsedMs:Math.max(0,performance.now()-start)};this.#flowStarted.delete(key);}
+      }
+    }
     this.#flowSeen.add(seq);
-    (this.#flow??=[]).push(Object.freeze({...base,kind:record.kind,phase,metadata:Object.freeze(metadata)}));
+    (this.#flow??=[]).push(Object.freeze({...base,kind:record.kind,phase,metadata:this.freezeFlow(metadata)}));
     if(record.kind==='scope'&&record.phase==='closed'&&record.parentScopeId===undefined&&record.outcome!==undefined)this.#flowTerminal=true;
   }
   public hasFlowDecision(scope: ManagedScope, seq: number, factRevision: number): boolean {
@@ -329,7 +345,7 @@ export class ManagedRuntime {
       if(verification!==undefined&&!(['authority-readback','app-assertion','model-assessment','unknown'].includes(verification))){this.#flowDropped=true;return ok(undefined);}
       const seq=this.sequence();
       const metadata={rule,version,applicability,selected,reason,...(domain===undefined?{}:{domain}),...(packageId===undefined?{}:{package:packageId}),...(strategy===undefined?{}:{strategy}),...(verification===undefined?{}:{verification}),...(feedback===undefined?{}:{feedback}),...Object.fromEntries(Object.entries({domainVersion,packageVersion,strategyVersion,workflowRef,factsRef,resultRef,guardRef,validityRef}).filter(([,v])=>v!==undefined))};
-      (this.#flow??=[]).push(Object.freeze({runId:this.runId,scopeId:scope.id,...(scope.parentId===undefined?{}:{parentScopeId:scope.parentId}),seq,factRevision:this.#last?.epoch??0,kind:'decision',phase:'selected',metadata:Object.freeze(metadata)}));
+      (this.#flow??=[]).push(Object.freeze({runId:this.runId,scopeId:scope.id,...(scope.parentId===undefined?{}:{parentScopeId:scope.parentId}),seq,factRevision:this.#last?.epoch??0,kind:'decision',phase:'selected',metadata:this.freezeFlow(metadata)}));
       return ok(seq);
     }catch{this.#flowDropped=true;return ok(undefined);}
   }
@@ -339,7 +355,7 @@ export class ManagedRuntime {
     if ((this.#flow?.length ?? 0) >= limit) { this.#flowDropped = true; return; }
     try {
       const metadata = {regionId, structure: project()};
-      (this.#flow??=[]).push(Object.freeze({runId:this.runId,scopeId:scope.id,...(scope.parentId===undefined?{}:{parentScopeId:scope.parentId}),seq:this.sequence(),factRevision,planRevision:revision,kind:'region',phase,metadata:Object.freeze(metadata)}));
+      (this.#flow??=[]).push(Object.freeze({runId:this.runId,scopeId:scope.id,...(scope.parentId===undefined?{}:{parentScopeId:scope.parentId}),seq:this.sequence(),factRevision,planRevision:revision,kind:'region',phase,metadata:this.freezeFlow(metadata)}));
     } catch { this.#flowDropped = true; }
   }
   public dispositions(): readonly WorkflowObservation[] { return Object.freeze([...this.#final]); }
