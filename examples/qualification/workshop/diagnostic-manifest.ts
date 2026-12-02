@@ -57,7 +57,7 @@ export interface WorkshopDiagnosticManifest {
   }>[];
   readonly evidenceItems: readonly Readonly<{
     evidenceRef: string;
-    truthClass: 'FACT' | 'FORMAL_RESULT' | 'DOMAIN_VALIDATION';
+    truthClass: 'FACT' | 'FORMAL_RESULT' | 'EMPIRICAL_RESULT' | 'DOMAIN_VALIDATION';
     sourceRef: string;
     digest?: string;
   }>[];
@@ -75,6 +75,7 @@ export function buildWorkshopDiagnosticManifest(input: Readonly<{
   snapshot: ExecutionFlowSnapshot;
   solverCalls: number;
   solverRef: string;
+  solverResultClass: 'FORMAL_RESULT' | 'EMPIRICAL_RESULT';
   oracleMakespan: number | null;
 }>): WorkshopDiagnosticManifest {
   const records = input.snapshot.records;
@@ -133,7 +134,7 @@ export function buildWorkshopDiagnosticManifest(input: Readonly<{
   }];
   if (resultDigest) evidenceItems.push({
     evidenceRef: solverInvocationRef,
-    truthClass: 'FORMAL_RESULT',
+    truthClass: input.solverResultClass,
     sourceRef: input.solverRef,
     digest: resultDigest,
   });
