@@ -1,0 +1,20 @@
+✔ T05a core: required current typed catalog budget survives bounded optional selection (264.550755ms)
+✔ T05a core: real maintenance parts quote consumes required demand and service; revoked requirement refuses projection (63.070163ms)
+✔ T05a native: actual continuation binds multi-field local projection, rejects foreign refs and detached handles (601.567824ms)
+✔ T05a/b native: shared-only catalog recall and correction rebuild in the actual continuation (558.840734ms)
+✔ T05c: prepared root model uses ordinary workflow limits and existing two protocol transports (986.746202ms)
+✔ T04b: active deadline waits for actual settlement without late business publication (230.68077ms)
+✔ T04b: active child-cancel waits for actual settlement without late business publication (451.208515ms)
+✔ T05c recovery: ordinary model debit requires a sealed business checkpoint before replay (4.364565ms)
+✔ T03c: configured active slice bounds actual native epochs without resetting the total (474.644081ms)
+✔ T03c: actual native activity beyond the configured slice cannot publish or replay completion (506.052303ms)
+✔ R177 deterministic root: ordinary Function calls stay in memory until the business checkpoint (254.580893ms)
+✔ 原生 SDK Root 只导出明确批准的 Standard/KDP API (3.09259ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10455.99785

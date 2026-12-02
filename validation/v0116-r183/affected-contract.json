@@ -1,0 +1,566 @@
+{
+  "evidence": {
+    "inherited_actual": {
+      "CI": "#3330 exact SUCCESS; 487 PASS/0 FAIL/1 SKIP; no claim SciPy CI pass",
+      "R182_focused": "job_01M8S2101K00NH256QKR66PC06/d18acac300317cf0071a2f87b94f60efc7180b66ef0d9d8dc34f415865222273",
+      "R182_linux_floor": "job_01M8S24CEZ00KZVT97X2N0Q10D/26f0bc5e692b484541ab24988fec6d9391696bf531456cdef08677b2fae0c500",
+      "R182_wire": "job_01M8S23BMG005E644BRHH67DRM/e3078dda96ff55be20b3895d0fa47d449fceb7d142ce571d9ca693b3cf06f5bc"
+    },
+    "new_public_probe": {
+      "fail": 0,
+      "job": "job_01M8T195CW003ZE70W59TFN0HC",
+      "node": "24.21.0",
+      "pass": 12,
+      "sha256": "2622653e69fef7fe4056b8408d0547ea0ca93de860f88c711489a81b55f11981",
+      "skip": 0,
+      "tests": 12
+    },
+    "residuals": [
+      "Windows installed Node22.12 BLOCKED_NOT_RUN",
+      "live external provider BLOCKED_NOT_RUN",
+      "all unexecuted original/hidden predicate variants remain NOT_RUN",
+      "independent non-author acceptance pending; no T05 exit/T06 production/merge/publish"
+    ]
+  },
+  "parents": {
+    "R179_R180_R181": [
+      "#1832/7314825954",
+      "#1832/7314909535",
+      "#1832/7314994932"
+    ],
+    "R182": "#1834/7315397089",
+    "R57": "#1802/7259739167",
+    "candidate": {
+      "head": "69c4b4edd4a502c5a4cfc9824eb7dbe51120e21e",
+      "tree": "398950e80033553d718eb393b21c65631df18fd8"
+    },
+    "evaluator": {
+      "commit": "32889a939e02f9e7db7f367df87e936f50a3deb3",
+      "manifest_sha256": "8770231f7002bb6dc6f903c9955722a7f99d8a0bde3f3a7d541b57a364b6f742",
+      "tree": "f46555a5a530d7362739c6ab365c174e324e01b0"
+    },
+    "public": {
+      "commit": "29c592c43d2cb799b25f5fe646384c390d580311",
+      "manifest_sha256": "6e669bee3a0839ea72d7857ad2b9ffb15deb68e50ac1789c38fa076384073dc9",
+      "tree": "04c55d2d80897db06870857eb5fc9a7fbf133a9b"
+    },
+    "public_contract_sha256": "e840381a81615a6674383f42865e1e64163fe3c587b4f0a05025cb1e086d8cc6",
+    "scope_owner": "#1563/7311847437"
+  },
+  "precedence": "R175/R182 finite replacement only. Unlisted predicates, inputs, expected business arithmetic, direct member observables, genuine Operation effect/readback/fence and prior seals remain immutable by reference. Original product status is not rewritten. O68 unchanged. No new T06 contract or broad hidden matrix.",
+  "role": "eligible separate Oracle author; same-account convention, no technical ACL claim",
+  "rows": [
+    {
+      "evidence": [
+        "R183: T05a four public test cases",
+        "R182: real catalog 2400 then 2300 correction rejects, revoked rejects; maintenance offers 950/1300; workshop 7/10 and revoke rejects without third solve"
+      ],
+      "expect": {
+        "correction_or_revoke_cannot_deliver_stale_fact": true,
+        "deterministic_bounded_reread_rebuild": true,
+        "optional_truncation_explicit_incomplete": true,
+        "required_current_typed_refs_all_present": true,
+        "required_unknown_or_unauthorized_rejected": true
+      },
+      "id": "MEMORY_TYPED_CURRENT",
+      "remaining": [
+        "All unexecuted original distinct hidden variants remain NOT_RUN; no new broad matrix."
+      ],
+      "replace": "Supplement only T05 context selection/compaction and currentness interpretation; no removal of source, metadata, authority, history, cap or invalidation predicates.",
+      "selectors": [
+        {
+          "case": "O64-01",
+          "direct_stages": [],
+          "predicate_keys": [],
+          "variants": []
+        },
+        {
+          "case": "O64-02",
+          "direct_stages": [],
+          "predicate_keys": [],
+          "variants": []
+        },
+        {
+          "case": "O64-03",
+          "direct_stages": [],
+          "predicate_keys": [],
+          "variants": []
+        },
+        {
+          "case": "O64-04",
+          "direct_stages": [],
+          "predicate_keys": [],
+          "variants": []
+        },
+        {
+          "case": "O65-01",
+          "direct_stages": [],
+          "predicate_keys": [],
+          "variants": [
+            "confirm-and-history",
+            "correction-and-rebuild"
+          ]
+        },
+        {
+          "case": "O65-03",
+          "direct_stages": [],
+          "predicate_keys": [],
+          "variants": [
+            "revoke",
+            "delete"
+          ]
+        },
+        {
+          "case": "O66-02",
+          "direct_stages": [],
+          "predicate_keys": [],
+          "variants": [
+            "required-byte-cap",
+            "required-item-cap",
+            "required-unknown",
+            "required-receipt",
+            "required-authorization"
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": [
+        "R183: prepared root model actual two protocol transport test",
+        "R182: both normal wire paths actual"
+      ],
+      "expect": {
+        "anthropic_messages_normal_wire_requests": 1,
+        "issued_scope_bound_prepared_request": true,
+        "live_provider": "BLOCKED_NOT_RUN",
+        "openai_compatible_normal_wire_requests": 1,
+        "required_current_constraints_on_wire": true,
+        "trusted_model_configuration": true
+      },
+      "id": "MODEL_PROTOCOL",
+      "remaining": [
+        "External live protocol/provider qualification BLOCKED_NOT_RUN at applicable T07/G03."
+      ],
+      "replace": "Local/loopback acceptance requires actual existing two wire protocols and issued scoped request; live-provider predicate is separated, not passed or waived. Existing model output not business authorization; deterministic no-network unchanged.",
+      "selectors": [
+        {
+          "case": "O66-01",
+          "direct_stages": [
+            "generate-live",
+            "assemble-issued",
+            "prepared-issued",
+            "compact-current"
+          ],
+          "predicate_keys": [
+            "live_provider_calls_positive",
+            "protocols_exact",
+            "wire_current"
+          ],
+          "variants": [
+            "live-protocol"
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": [
+        "R183: actual two protocol credential withdrawal",
+        "R182: separate memory-before and dispatch-before zero fetch per protocol"
+      ],
+      "expect": {
+        "no_accepted_turn": true,
+        "no_new_dedicated_model_dispatch_state_required": true,
+        "ordinary_limits_not_reset": true,
+        "stale_wire_bytes": 0,
+        "wire_count_on_presend_withdrawal": 0
+      },
+      "id": "MODEL_BEFORE_SEND",
+      "remaining": [
+        "Correct-during-credential distinct hidden variant not newly executed."
+      ],
+      "replace": "Replace dedicated model admission/charge row expectation only: zero charge before ordinary admission; admitted call may retain ordinary bounded charge if authority is lost during credential. Zero wire send and stale bytes regardless; current exact authorized Memory and dispatch scope checked.",
+      "selectors": [
+        {
+          "case": "O66-03",
+          "direct_stages": [
+            "generate-presend-guard"
+          ],
+          "predicate_keys": [
+            "budget_new_charge",
+            "stale_dispatches",
+            "stale_wire_bytes"
+          ],
+          "variants": [
+            "revoke-before-generate",
+            "revoke-during-credential",
+            "correct-during-credential"
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": [
+        "R182: actual memory-late and dispatch-late both protocols, one fetch and REJECTED, no COMPLETE turn",
+        "R183: active deadline and child-cancel tests"
+      ],
+      "expect": {
+        "late_business_progress": 0,
+        "late_turn_accepted": 0,
+        "ordinary_admitted_consumption_retained": true,
+        "wire_count_for_admitted_then_withdrawn_response": 1
+      },
+      "id": "MODEL_AFTER_RESPONSE",
+      "remaining": [
+        "Model-specific control-stop variant not newly executed; ordinary control evidence retained."
+      ],
+      "replace": "Replace dedicated attempt state with ordinary admitted consumption and actual wire counter; preserve late progress/turn denial and control-stop safety.",
+      "selectors": [
+        {
+          "case": "O66-04",
+          "direct_stages": [
+            "generate-postresponse-guard"
+          ],
+          "predicate_keys": [
+            "admitted_calls",
+            "attempt_charge_retained",
+            "late_progress",
+            "late_turn_accepted"
+          ],
+          "variants": [
+            "revoke-after-admission",
+            "authority-revoke-after-admission",
+            "control-stop-after-admission"
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": [
+        "R183: T05c recovery actual history classifier and prepared bounded call",
+        "R182: same"
+      ],
+      "expect": {
+        "ambiguous_local_admission_wire_count": 0,
+        "blind_retries": 0,
+        "ordinary_admitted_consumption_not_reset": true,
+        "sealed_business_checkpoint_resume_eligible": true,
+        "unsealed_model_stage_replay_denied": true
+      },
+      "id": "MODEL_UNSEALED_AND_UNCERTAIN",
+      "remaining": [
+        "Classifier fixture is not an actual process kill. Distinct ambiguous transport outcomes NOT_RUN, no exact-once provider call promise."
+      ],
+      "replace": "No dedicated persisted attempt identity or automatic model recovery protocol. If local admission not known safe, no send; if transport already admitted and uncertain, no additional blind replay; ordinary consumption remains bounded. Unsealed model-bearing stage must not replay. Sealed business checkpoint may resume.",
+      "selectors": [
+        {
+          "case": "O66-05",
+          "direct_stages": [],
+          "predicate_keys": [
+            "ambiguous_fetches",
+            "blind_retries",
+            "charge_not_refunded",
+            "original_attempt_preserved"
+          ],
+          "variants": [
+            "ambiguous-local-admission",
+            "network-uncertain-after-admission"
+          ]
+        },
+        {
+          "case": "O69-03",
+          "direct_stages": [],
+          "predicate_keys": [],
+          "variants": [
+            "model-calls",
+            "model-retries",
+            "output-cap"
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": [
+        "R183: actual raw durable generation denied, prepared bounded second call denied, wire content observed; no dedicated state row required",
+        "R182: independent scoped technical receipt and actual probe"
+      ],
+      "expect": {
+        "forged_or_unissued_handle_or_turn_accepted": 0,
+        "ordinary_calls_retries_work_time_output_bounded": true,
+        "raw_sensitive_prompt_disclosed": false,
+        "real_operation_effect_count_unchanged": true,
+        "trusted_current_profile": true,
+        "wire_matches_current_authorized_request": true
+      },
+      "id": "MODEL_CURRENT_WIRE_NOT_PERSISTED_PROOF",
+      "remaining": [
+        "Next genuine reasoning/real Operation combined hidden variant not newly executed."
+      ],
+      "replace": "Replace persisted exact model body/profile/intent/policy/dependency/dispatch-state proof with actual issued handle, trusted ModelElement profile, current authorized wire payload at actual fetch and ordinary budgets. Direct stage generate-wire-admission observes actual wire and ordinary call, not persisted specialized attempt. Preserve no raw sensitive prompt persistence/disclosure, forged turn denial and real Operation prior business effect count.",
+      "selectors": [
+        {
+          "case": "O66-06",
+          "direct_stages": [
+            "generate-wire-admission"
+          ],
+          "predicate_keys": [
+            "body_digest_matches",
+            "profile_pin_matches",
+            "new_attempt_bounded",
+            "prior_business_effect_calls",
+            "raw_prompt_persisted"
+          ],
+          "variants": [
+            "accepted-business-projection",
+            "next-genuine-reasoning"
+          ]
+        },
+        {
+          "case": "O66-07",
+          "direct_stages": [],
+          "predicate_keys": [],
+          "variants": [
+            "forged-handle",
+            "copied-handle",
+            "modified-projection",
+            "cross-root",
+            "unguarded-plain-request",
+            "forged-turn"
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": [
+        "R183: T05a/b native shared-only catalog test",
+        "R182: actual catalog artifact verifier correction during await, stale verifier not called"
+      ],
+      "expect": {
+        "actual_artifact_verification": true,
+        "correction_during_await_rejects": true,
+        "stale_artifact_row_published": 0,
+        "stale_before_verifier_not_called": true
+      },
+      "id": "ARTIFACT_CURRENT_AWAIT",
+      "remaining": [
+        "Other original distinct file/owner variants inherited, not newly executed."
+      ],
+      "replace": "Supplement current typed Memory selection with actual Artifact verifier before and after await; retain original file fixity, owner, authority, false completion, result equivalence. No universal cross-process atomic commit claim.",
+      "selectors": [
+        {
+          "case": "O66-08",
+          "direct_stages": [],
+          "predicate_keys": [],
+          "variants": [
+            "actual-current-artifact",
+            "reopen-current-artifact"
+          ]
+        },
+        {
+          "case": "O66-09",
+          "direct_stages": [],
+          "predicate_keys": [],
+          "variants": [
+            "missing",
+            "changed-bytes",
+            "foreign-owner",
+            "revoked-permission",
+            "provider-denies"
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": [
+        "R183: configured active slice and beyond-slice tests; deadline and child cancel actual",
+        "R182: same"
+      ],
+      "expect": {
+        "beyond_slice_no_success_or_replay": true,
+        "configured_active_slice_honored": true,
+        "cumulative_active_limit_not_reset": true,
+        "original_default_unchanged": true
+      },
+      "id": "CONFIGURED_ACTIVE_SLICE",
+      "remaining": [
+        "Complex controls and genuine Operation unchanged."
+      ],
+      "replace": "Only configured active-slice proof changes: use actual original/effective configured activeSliceMs rather than hidden 1000ms cap. Default, total/cumulative limits, wall and stop semantics unchanged. Incompatible pre-release old capped records fail closed.",
+      "selectors": [
+        {
+          "case": "O69-04",
+          "direct_stages": [],
+          "predicate_keys": [],
+          "variants": [
+            "normal-refund-once",
+            "crash-reserve-spent",
+            "active-vs-wall-wait"
+          ]
+        },
+        {
+          "case": "O69-05",
+          "direct_stages": [],
+          "predicate_keys": [],
+          "variants": [
+            "wall-deadline",
+            "stopped-control"
+          ]
+        },
+        {
+          "case": "O70-05",
+          "direct_stages": [],
+          "predicate_keys": [],
+          "variants": [
+            "default-create",
+            "default-copy-immutable"
+          ]
+        },
+        {
+          "case": "O70-08",
+          "direct_stages": [],
+          "predicate_keys": [],
+          "variants": [
+            "old-run-pinned",
+            "new-run-current"
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": [
+        "R183: R177 deterministic root actual SQLite checkpoint/reopen and injected flush abort",
+        "R182: same"
+      ],
+      "expect": {
+        "actual_reopen_remaining_decreases": true,
+        "boundary_rows_for_first_four_calls": 1,
+        "failed_flush_no_success": true,
+        "failed_flush_no_unsealed_replay": true,
+        "ordinary_4_call_total_in_one_boundary_row": 4
+      },
+      "id": "DETERMINISTIC_ROOT_AGGREGATE",
+      "remaining": [
+        "No claim old per-call persistence needed, no throughput claim. Genuine O68/O69 effect/readback/fencing unchanged."
+      ],
+      "replace": "Replace per-ordinary-call persisted row-count expectation only on deterministic simple root with no model, pending wait, Operation, recovery or occurrence. Accumulate ordinary charges in memory, flush exact total to existing format at business boundary before publication; preserve existing admission bounds and root/ancestor atomicity for complex scopes.",
+      "selectors": [
+        {
+          "case": "O61-01",
+          "direct_stages": [],
+          "predicate_keys": [],
+          "variants": []
+        },
+        {
+          "case": "O69-03",
+          "direct_stages": [],
+          "predicate_keys": [],
+          "variants": [
+            "root-calls",
+            "root-steps",
+            "root-work"
+          ]
+        },
+        {
+          "case": "O70-08",
+          "direct_stages": [],
+          "predicate_keys": [],
+          "variants": [
+            "old-run-pinned"
+          ]
+        },
+        {
+          "case": "O70-09",
+          "direct_stages": [],
+          "predicate_keys": [],
+          "variants": [
+            "overoccupied-lower-cap"
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": [
+        "R183: exact root whitelist actual; R182: 44/142 same archive installed Linux22.12 actual, authorized identity and public-only reopen"
+      ],
+      "expect": {
+        "archive_sha256": "0c9a6ff8f03d00eba7e283ab84e282e831e3d492b0ab228d40c7c294fb7509e6",
+        "existing_class_methods": [
+          "DurableRebindManifest.definitionDigest",
+          "ClientWorkflowStoreElement.inspectIdentity"
+        ],
+        "linux_node_22_12": "PASS_EXACT_INHERITED",
+        "new_types": [
+          "MemorySelection",
+          "ContextProjection",
+          "PreparedMemoryModelRequest"
+        ],
+        "new_values": [
+          "selectMemoryContext",
+          "compactMemoryContext",
+          "validateMemoryArtifact",
+          "assembleMemoryModelRequest",
+          "generateMemoryModel"
+        ],
+        "private_imports": 0,
+        "runtime_values": 44,
+        "types": 142,
+        "windows_node_22_12": "BLOCKED_NOT_RUN"
+      },
+      "id": "EXACT_ROOT_SURFACE",
+      "remaining": [
+        "Windows actual installed floor blocked. No private entry."
+      ],
+      "replace": "Only update exact expected facade inventory. Keep private-import rejection, same archive and actual platform qualification.",
+      "selectors": [
+        {
+          "case": "O70-13",
+          "direct_stages": [],
+          "predicate_keys": [
+            "root_surface_match"
+          ],
+          "variants": [
+            "windows-floor",
+            "linux-floor",
+            "same-archive-cross-platform"
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": [
+        "R182 exact technical replacement and CI #3330"
+      ],
+      "expect": {
+        "actual_external_provider": "BLOCKED_NOT_RUN",
+        "ordinary_store_and_source_authority_predicates_preserved": true
+      },
+      "id": "MODEL_PERSISTENCE_SCOPE_ONLY",
+      "remaining": [
+        "O63 public case predicate keys require no dedicated model field; no explicit key removed. O70-14 actual external path not executed."
+      ],
+      "replace": "Only insofar as an original observation explicitly requires dedicated model intent/body/profile/policy/dispatch-state fields, use MODEL_CURRENT_WIRE_NOT_PERSISTED_PROOF and MODEL_UNSEALED_AND_UNCERTAIN instead. Do not replace any O63 store/revision/rollback or O70 cumulative/provider predicate. No generic exemption. O65 context and O69 ordinary resource changes limited to listed rows; O68 authoritative Operation entirely unchanged.",
+      "selectors": [
+        {
+          "case": "O63-01",
+          "direct_stages": [],
+          "predicate_keys": [],
+          "variants": []
+        },
+        {
+          "case": "O63-02",
+          "direct_stages": [],
+          "predicate_keys": [],
+          "variants": []
+        },
+        {
+          "case": "O70-14",
+          "direct_stages": [],
+          "predicate_keys": [],
+          "variants": [
+            "real-protocols-providers"
+          ]
+        }
+      ]
+    }
+  ],
+  "version": "R183"
+}

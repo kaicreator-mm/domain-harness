@@ -1,0 +1,50 @@
+{
+  "files": [
+    {
+      "bytes": 173,
+      "git_blob": "4cc4c2d5601b224945a810c43d0b74ca59aa23d0",
+      "path": "README.md",
+      "sha256": "47931c1ac7218a9e2c9d97765c30cc350e2c2ba833e81ef895934bdf3a0ff5f9"
+    },
+    {
+      "bytes": 20134,
+      "git_blob": "a5ebc1c79301e5d6ee6ab0457d29c9e4eadb9784",
+      "path": "affected-contract.json",
+      "sha256": "6625591a57d2341d0e0045132f4b4caa402ca35ff821f71d20ac1250bfc45e53"
+    },
+    {
+      "bytes": 1428,
+      "git_blob": "18e4611f55a3b4a3ea2143beb685346197902c04",
+      "path": "r183-probes.log",
+      "sha256": "2622653e69fef7fe4056b8408d0547ea0ca93de860f88c711489a81b55f11981"
+    }
+  ],
+  "parents": {
+    "R179_R180_R181": [
+      "#1832/7314825954",
+      "#1832/7314909535",
+      "#1832/7314994932"
+    ],
+    "R182": "#1834/7315397089",
+    "R57": "#1802/7259739167",
+    "candidate": {
+      "head": "69c4b4edd4a502c5a4cfc9824eb7dbe51120e21e",
+      "tree": "398950e80033553d718eb393b21c65631df18fd8"
+    },
+    "evaluator": {
+      "commit": "32889a939e02f9e7db7f367df87e936f50a3deb3",
+      "manifest_sha256": "8770231f7002bb6dc6f903c9955722a7f99d8a0bde3f3a7d541b57a364b6f742",
+      "tree": "f46555a5a530d7362739c6ab365c174e324e01b0"
+    },
+    "public": {
+      "commit": "29c592c43d2cb799b25f5fe646384c390d580311",
+      "manifest_sha256": "6e669bee3a0839ea72d7857ad2b9ffb15deb68e50ac1789c38fa076384073dc9",
+      "tree": "04c55d2d80897db06870857eb5fc9a7fbf133a9b"
+    },
+    "public_contract_sha256": "e840381a81615a6674383f42865e1e64163fe3c587b4f0a05025cb1e086d8cc6",
+    "scope_owner": "#1563/7311847437"
+  },
+  "role": "public",
+  "status": "SEALED_PENDING_INDEPENDENT_ACCEPTANCE",
+  "version": "R183"
+}
