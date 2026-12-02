@@ -62,6 +62,7 @@ export function preflightCatalogEvidence(bundle) {
     if (reservation === 'COMMITTED' && (!outcome.receiptRef || effect !== 'COMMITTED')) blockers.push('commit_without_matching_receipt_and_effect');
     if (['DECLINED', 'STALE'].includes(reservation) && (outcome.receiptRef || effect !== 'NONE')) blockers.push('pre_effect_terminal_state_inconsistent');
     if (reservation === 'UNCONFIRMED' && (outcome.receiptRef || effect === 'COMMITTED')) blockers.push('unconfirmed_state_claims_commit');
+    if (reservation !== 'NOT_REQUESTED' && typeof outcome.reservationReasonCode !== 'string') blockers.push('reservation_reason_code_missing');
     if (reservation !== 'NOT_REQUESTED') verifiedFacts.push('reservation_outcome_classified_without_promoting_unknown_to_success');
   }
 
@@ -78,6 +79,19 @@ export function preflightCatalogEvidence(bundle) {
     verifiedFacts,
     unresolved,
     blockers,
+    outcomeSummary: {
+      workflowStatus: outcome.workflowStatus,
+      reasonCode: outcome.reasonCode,
+      planValidation: outcome.planValidation,
+      reservationOutcome: outcome.reservationOutcome,
+      reservationReasonCode: outcome.reservationReasonCode,
+      effectOutcome: outcome.effectOutcome,
+      receiptPresent: Boolean(outcome.receiptRef),
+      modelInvocationCount: invocations.length,
+      toolProposalCount: proposed.length,
+      toolExecutionCount: actual.length,
+      unknownLineageCount: unknownEdges.length,
+    },
     analysisScope: 'This Consumer fixture only; no production-model quality or generic SDK capability claim.',
   };
 }
