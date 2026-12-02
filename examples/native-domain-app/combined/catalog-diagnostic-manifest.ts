@@ -65,6 +65,8 @@ function digest(value: unknown): string {
 /**
  * App-owned sidecar recorder. It stores references, digests and result metadata only;
  * it never persists the original prompt, context, tool arguments or model response.
+ * This example recorder assumes sequential invocations. SHA-256 digests are not anonymization;
+ * production callers must exclude secrets/low-entropy sensitive values or use keyed digests.
  */
 export class CatalogDiagnosticRecorder {
   readonly #items: MutableInvocation[] = [];
@@ -344,6 +346,8 @@ export function buildCatalogDiagnosticManifest(input: Readonly<{
     'prepared provider wire digest is not exposed by the current SDK observation contract',
     'Context omission reasons are not captured by this Consumer sidecar; semantic completeness remains UNKNOWN',
     'generic Child input/output data lineage is not emitted as a persistent source reference',
+    'SHA-256 digests are integrity/comparison aids, not anonymization; exclude secrets and low-entropy sensitive values or use keyed digests',
+    'this App-side recorder assumes sequential ModelElement invocations; concurrent calls require explicit correlation IDs',
   ];
   if (!input.packagePin) limitations.push('Domain App immutable package pin was not supplied by the caller');
   if (input.snapshot.status !== 'complete') limitations.push('ExecutionFlow snapshot is ' + input.snapshot.status);
