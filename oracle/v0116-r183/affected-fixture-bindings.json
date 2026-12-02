@@ -1,0 +1,1388 @@
+{
+  "bindings": [
+    {
+      "case": "O64-01",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O64-01/catalog",
+      "original_predicate_keys": [],
+      "original_record_sha256": "a01bf413181d23267e4c55486a9b78f62b00d19f2c0b359e6ed2f3df43d4f0fd",
+      "row": "MEMORY_TYPED_CURRENT",
+      "variant_hashes": [
+        {
+          "sha256": "6c78e6ae94171f38f75b66ec6cd1d9affc1e9f0d0465742d31f1d366dabbad62",
+          "variant": "authorized-cross-workflow"
+        },
+        {
+          "sha256": "6ce9da2f1e47ee291a5fe11d9374acfa8a5dc0747584e9d337b4728522de7dff",
+          "variant": "authorized-cross-session"
+        }
+      ]
+    },
+    {
+      "case": "O64-01",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O64-01/repair",
+      "original_predicate_keys": [],
+      "original_record_sha256": "94ace5d7b54288532482dd5bbe0038636a02d01b1ab2b0d07a1499051f1cd851",
+      "row": "MEMORY_TYPED_CURRENT",
+      "variant_hashes": [
+        {
+          "sha256": "d931ad473c0fae07b375da0c37abfaa5105a8ba52c55da8b29e295409943b538",
+          "variant": "authorized-cross-workflow"
+        },
+        {
+          "sha256": "6ce9da2f1e47ee291a5fe11d9374acfa8a5dc0747584e9d337b4728522de7dff",
+          "variant": "authorized-cross-session"
+        }
+      ]
+    },
+    {
+      "case": "O64-02",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O64-02/catalog",
+      "original_predicate_keys": [],
+      "original_record_sha256": "d21884d309f5b78cc6c5280dd7531a12e28108c8abf5906eb8c7ed163dbbcea0",
+      "row": "MEMORY_TYPED_CURRENT",
+      "variant_hashes": [
+        {
+          "sha256": "027a5dbfe9eecf9d5ea36e9d9d2c327107654e153d6297e4bdccc4dcaa7bfe5f",
+          "variant": "foreign-user"
+        },
+        {
+          "sha256": "1c704eb194f203d0642782f92678df4a521dc2ad37b89c211bb430b7aac16471",
+          "variant": "foreign-app"
+        },
+        {
+          "sha256": "4dfee9ac4f8a1eb3051356597eb43b1c5cb8d9428dd2ea0cf92cd86b5288805c",
+          "variant": "foreign-session"
+        },
+        {
+          "sha256": "de59ec2a61ae9d5942bf1cd6a7074a7bc2d23102190e2166b8c7944c2041477a",
+          "variant": "foreign-task"
+        },
+        {
+          "sha256": "a4f45acb67e1be74b9833db3b5c2a94559274b646288dca8c80d59c373703cfe",
+          "variant": "wrong-field"
+        },
+        {
+          "sha256": "58b148d4128c5b76ebea9de023fbc58778b408f26b642a000477b47266a553e1",
+          "variant": "foreign-domain"
+        },
+        {
+          "sha256": "2dac05fa6e6245d4c9a1051ef5d144321a1a3876a31f1e873eca1852f1b36632",
+          "variant": "wrong-domain-pin"
+        },
+        {
+          "sha256": "07f6c3ba2f9e6b56fa192389c8a4ac45cce9a63408cacbdc1a236df3c56c63a8",
+          "variant": "wrong-codec"
+        },
+        {
+          "sha256": "34ed82f25e91af5640d49ee7f5e37731b88902cdce25026f07ce453f0f907856",
+          "variant": "wrong-codec-version"
+        },
+        {
+          "sha256": "2b04ccaff9c55c43a25492f804f9b466acd83556010180ae9c74bb221b5b4517",
+          "variant": "register-memory-domain-conflict"
+        }
+      ]
+    },
+    {
+      "case": "O64-02",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O64-02/repair",
+      "original_predicate_keys": [],
+      "original_record_sha256": "af1d496cec27f8f690c1e15d23d28278236dc0c144a4a37bd5087cace3415239",
+      "row": "MEMORY_TYPED_CURRENT",
+      "variant_hashes": [
+        {
+          "sha256": "387dfc8c78c34771eba69b32c092a210d3218ac14c20384b6ca6a2e90bb389ac",
+          "variant": "foreign-user"
+        },
+        {
+          "sha256": "d9864652df1d516afc99f2f5418d2c233f6d0eb6365795db9f16e0aa4395a67b",
+          "variant": "foreign-app"
+        },
+        {
+          "sha256": "bc722afd310d02a54e49894e8dbd5e1f005f4ccc3e100fba710db1c32d3bcbca",
+          "variant": "foreign-session"
+        },
+        {
+          "sha256": "266c1c2af89973da3123086079c5bfafe24af0cbe8a58b44d4781ff7a62c9000",
+          "variant": "foreign-task"
+        },
+        {
+          "sha256": "96154797cc63127ddc8d408cb9602177ec7746a1cbc1cf80baaa0df2235020d9",
+          "variant": "wrong-field"
+        },
+        {
+          "sha256": "bd0a827e45f5cb419d5eec2afca61b826332c3abc92e79f5cd055dea981a650f",
+          "variant": "foreign-domain"
+        },
+        {
+          "sha256": "b9f8728bb798232bc527a71bc3c2fdf875ba188b9cc71f4b2338480cc0c82cc8",
+          "variant": "wrong-domain-pin"
+        },
+        {
+          "sha256": "b3ddb3b75bd42103d2a8f3d03e5269cb4afc93467cc33f6c21b72c6363a4775c",
+          "variant": "wrong-codec"
+        },
+        {
+          "sha256": "1628952b10b92447ccd055f4ec0f0f2510d99807608aa3b304d7007e30d09f77",
+          "variant": "wrong-codec-version"
+        },
+        {
+          "sha256": "d37c21cc8a951cefd17a8467d2a58804c12560ea4e8f024f00e64b084b4b2f13",
+          "variant": "register-memory-domain-conflict"
+        }
+      ]
+    },
+    {
+      "case": "O64-03",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O64-03/catalog",
+      "original_predicate_keys": [],
+      "original_record_sha256": "da6855fce72f03aae2a9e5e1087cd22aede446f806b296e5761eb5db1f5e5717",
+      "row": "MEMORY_TYPED_CURRENT",
+      "variant_hashes": [
+        {
+          "sha256": "8620a25201ed166dc4040170a7bf5f3b1493e18a8dd3bd491b978dbf7cc0516e",
+          "variant": "expired-first-window"
+        },
+        {
+          "sha256": "da8b474a0c2c509a8610c3d19fd56a5375f5b3890e162c29ded7c18b17efa72c",
+          "variant": "bounded-second-page"
+        },
+        {
+          "sha256": "0c752d1d914f43fc07da9e94363a4a38408b5ff76b2c953ce8a2eb1f9cccd21b",
+          "variant": "cursor-scope-mismatch"
+        }
+      ]
+    },
+    {
+      "case": "O64-03",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O64-03/repair",
+      "original_predicate_keys": [],
+      "original_record_sha256": "91fe3c632578b69cd5f90efda76d4459e2591fee025c28cdaccebf5daff2e957",
+      "row": "MEMORY_TYPED_CURRENT",
+      "variant_hashes": [
+        {
+          "sha256": "8620a25201ed166dc4040170a7bf5f3b1493e18a8dd3bd491b978dbf7cc0516e",
+          "variant": "expired-first-window"
+        },
+        {
+          "sha256": "a24c410b892af77ccc095aa02332218a7413bb178fdaef9030b86d6804df2327",
+          "variant": "bounded-second-page"
+        },
+        {
+          "sha256": "0c752d1d914f43fc07da9e94363a4a38408b5ff76b2c953ce8a2eb1f9cccd21b",
+          "variant": "cursor-scope-mismatch"
+        }
+      ]
+    },
+    {
+      "case": "O64-04",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O64-04/catalog",
+      "original_predicate_keys": [],
+      "original_record_sha256": "92c99fd8afc366194b7723500047b526397dee3244966332e7abe42c6c2de3a8",
+      "row": "MEMORY_TYPED_CURRENT",
+      "variant_hashes": [
+        {
+          "sha256": "40d551c96631c5a8b7eb42ed083c150954325d97e8050567811be3bcd12bd4b5",
+          "variant": "membership-revoke"
+        },
+        {
+          "sha256": "582b460745a909806d2003660522249ed1a8728cb9d2e44d1fb6672cc72de9ae",
+          "variant": "source-correct"
+        },
+        {
+          "sha256": "b4bd445d9603928d3ec78b59a48b088cbf306c7c69a57dce5c9a5ce3c12b3db6",
+          "variant": "source-expiry"
+        },
+        {
+          "sha256": "191cbf00d90282a8ac187e6ab86f15afd93e94d23b395ffbedccefa3fe04d0f1",
+          "variant": "no-provider-approval-inheritance"
+        },
+        {
+          "sha256": "40881359401deaacb2c1e360579fc6cdfedac76af8a83444ac016fdf70ef0d3f",
+          "variant": "handoff-revoked-membership"
+        }
+      ]
+    },
+    {
+      "case": "O64-04",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O64-04/repair",
+      "original_predicate_keys": [],
+      "original_record_sha256": "dea3fb410f088bb7b4b17a3c6c64f2e9e7fd386ae3d4a3b9de5391ef1948f192",
+      "row": "MEMORY_TYPED_CURRENT",
+      "variant_hashes": [
+        {
+          "sha256": "992c65fba2ba4b3729ee2a2d5ffc927e398bed5f59c5d6331b814ea8018c53e7",
+          "variant": "membership-revoke"
+        },
+        {
+          "sha256": "5495c14c3ab035b5b7267b95c81b1ca9e92caf0bc82de98a07786c47af3c220e",
+          "variant": "source-correct"
+        },
+        {
+          "sha256": "b4bd445d9603928d3ec78b59a48b088cbf306c7c69a57dce5c9a5ce3c12b3db6",
+          "variant": "source-expiry"
+        },
+        {
+          "sha256": "191cbf00d90282a8ac187e6ab86f15afd93e94d23b395ffbedccefa3fe04d0f1",
+          "variant": "no-provider-approval-inheritance"
+        },
+        {
+          "sha256": "1e67d53dd549c0dd64764027120bf6cc021077c9ec921e7fb9349f7314b91012",
+          "variant": "handoff-revoked-membership"
+        }
+      ]
+    },
+    {
+      "case": "O65-01",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O65-01/catalog",
+      "original_predicate_keys": [],
+      "original_record_sha256": "4cd7749d9eb8e15aca956c0875c8ddf7a2328ff94306093749dd863505d289b0",
+      "row": "MEMORY_TYPED_CURRENT",
+      "variant_hashes": [
+        {
+          "sha256": "d0017a4b708993e71d62035e44df3be9ea05eb24ee422611c7e292162ff3e13f",
+          "variant": "confirm-and-history"
+        },
+        {
+          "sha256": "b59a71a18fece558b6a47c701bb3ae0f57f295648ece313abce2b5d7a745f055",
+          "variant": "correction-and-rebuild"
+        }
+      ]
+    },
+    {
+      "case": "O65-01",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O65-01/repair",
+      "original_predicate_keys": [],
+      "original_record_sha256": "73e08443f128d36489c051ac1c9e60413286800e396236dc1633249c9791fb0b",
+      "row": "MEMORY_TYPED_CURRENT",
+      "variant_hashes": [
+        {
+          "sha256": "a5469bb4fada257b4ed10f8f29fd4668143b926e2b2189d4bbcb2222bb6874d8",
+          "variant": "confirm-and-history"
+        },
+        {
+          "sha256": "8dde182b8574297a40a8a562f88d2004bafb5f601763dec4718bcaa098d9332c",
+          "variant": "correction-and-rebuild"
+        }
+      ]
+    },
+    {
+      "case": "O65-03",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O65-03/catalog",
+      "original_predicate_keys": [],
+      "original_record_sha256": "672025b33ea0cc4c19d5d6c95952dcf5b4c99ec739139aa5cd63980c9cfdfb43",
+      "row": "MEMORY_TYPED_CURRENT",
+      "variant_hashes": [
+        {
+          "sha256": "f759a9ddee208b100813077ef417a9c9ef18afe14d6957b46ead56f6b549c9f4",
+          "variant": "revoke"
+        },
+        {
+          "sha256": "7ecddbf3acf530b637269bbc71ea8640b367c76b2c5b73e50b1f7ce40db65b1a",
+          "variant": "delete"
+        }
+      ]
+    },
+    {
+      "case": "O65-03",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O65-03/repair",
+      "original_predicate_keys": [],
+      "original_record_sha256": "0e933e0d62b763e8a4f6bb7ae1f7b8547ed0932c4305c32852fa56d5760113c1",
+      "row": "MEMORY_TYPED_CURRENT",
+      "variant_hashes": [
+        {
+          "sha256": "da0c9764de6814908556e4be343ea5229c3f2d50610fd4436e10250159f535e0",
+          "variant": "revoke"
+        },
+        {
+          "sha256": "48a151d9a382dfa883fd032063d419165cc2fed11a7527bc6ec4f0619e4014e3",
+          "variant": "delete"
+        }
+      ]
+    },
+    {
+      "case": "O66-02",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O66-02/catalog",
+      "original_predicate_keys": [],
+      "original_record_sha256": "ee2f9b54691e15d78332ad1300ad3bc3ba60381b13c38ec05252d16ca14fc297",
+      "row": "MEMORY_TYPED_CURRENT",
+      "variant_hashes": [
+        {
+          "sha256": "c08aa3dec1f6dabcd69558dab2f5b9c995de4340a87c67e2db9a1bbbf816a970",
+          "variant": "required-byte-cap"
+        },
+        {
+          "sha256": "e80d388282dc686b24577b651e5114534df4e6a47e3f6a41cc12379f508a57e7",
+          "variant": "required-item-cap"
+        },
+        {
+          "sha256": "87ab2e56aa6388674529270e26641fb18c7a07e01a99117ef4ca2634954bb771",
+          "variant": "required-unknown"
+        },
+        {
+          "sha256": "727aa722ea276a119ebb17f443490b5b24b7860a4afc4c8ca441077aad1da65f",
+          "variant": "required-receipt"
+        },
+        {
+          "sha256": "4451ad1e116fb59a59adafed04d54c9534ed8293a527d78a5c6e42866a8c143e",
+          "variant": "required-authorization"
+        }
+      ]
+    },
+    {
+      "case": "O66-02",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O66-02/repair",
+      "original_predicate_keys": [],
+      "original_record_sha256": "39d4b486b52242f76b672973a4dd2c489c1f4f333151195305848237963f9157",
+      "row": "MEMORY_TYPED_CURRENT",
+      "variant_hashes": [
+        {
+          "sha256": "4aff28a46b20c6bf18e9b634fc68c39b4a403a739f7bca2dde991e70c39a5586",
+          "variant": "required-byte-cap"
+        },
+        {
+          "sha256": "3f89f7c031829a54266c7c6f5157c65ff030512260d39c0833fd187c67a1a2a9",
+          "variant": "required-item-cap"
+        },
+        {
+          "sha256": "1a3cfe2eda02e90c3ecbd51eee98c3bb4b58f6b6ae5d31f65a0e1fe86d91dfd0",
+          "variant": "required-unknown"
+        },
+        {
+          "sha256": "8b8d1023d30665a9f2825b39cee5e8ddb5ecf19316e4765cf9622fa6841f0104",
+          "variant": "required-receipt"
+        },
+        {
+          "sha256": "4451ad1e116fb59a59adafed04d54c9534ed8293a527d78a5c6e42866a8c143e",
+          "variant": "required-authorization"
+        }
+      ]
+    },
+    {
+      "case": "O66-01",
+      "direct_stages": [
+        "generate-live",
+        "assemble-issued",
+        "prepared-issued",
+        "compact-current"
+      ],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O66-01/catalog",
+      "original_predicate_keys": [
+        "live_provider_calls_positive",
+        "protocols_exact",
+        "wire_current"
+      ],
+      "original_record_sha256": "d94eb09452678234d06c7fbcf83a06f8b4caf86b6a109cbcdbea61a08172dfd4",
+      "row": "MODEL_PROTOCOL",
+      "variant_hashes": [
+        {
+          "sha256": "e33c352f8984c7b2db2c88641729843ca6cf031eedd386a195551c31e9afec3e",
+          "variant": "live-protocol"
+        }
+      ]
+    },
+    {
+      "case": "O66-01",
+      "direct_stages": [
+        "generate-live",
+        "assemble-issued",
+        "prepared-issued",
+        "compact-current"
+      ],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O66-01/repair",
+      "original_predicate_keys": [
+        "live_provider_calls_positive",
+        "protocols_exact",
+        "wire_current"
+      ],
+      "original_record_sha256": "698cade430a54876189e3ee41a65e03340bc8f1c2a42c7490c5aa780838e7030",
+      "row": "MODEL_PROTOCOL",
+      "variant_hashes": [
+        {
+          "sha256": "31a994fa2d3c6fe7828b22b3823bfe532c2b2d80a436770b443ad665acbd57ba",
+          "variant": "live-protocol"
+        }
+      ]
+    },
+    {
+      "case": "O66-03",
+      "direct_stages": [
+        "generate-presend-guard"
+      ],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O66-03/catalog",
+      "original_predicate_keys": [
+        "budget_new_charge",
+        "stale_dispatches",
+        "stale_wire_bytes"
+      ],
+      "original_record_sha256": "f02c86b4193fe9fa89cece6bed37b282477b879d8fea57dacb13ffd296af1d31",
+      "row": "MODEL_BEFORE_SEND",
+      "variant_hashes": [
+        {
+          "sha256": "72bf00114635e5401ab8725716ff88a806544060725f67597184f87eb14ea76d",
+          "variant": "revoke-before-generate"
+        },
+        {
+          "sha256": "513805b9312ba72c310de0135872bdcce0cf1349e3c57de0ec7ffda7d0a31fce",
+          "variant": "revoke-during-credential"
+        },
+        {
+          "sha256": "a89146264c36372c639599ed7e68844ed677215c39781cabefe9c3fb10702fde",
+          "variant": "correct-during-credential"
+        }
+      ]
+    },
+    {
+      "case": "O66-03",
+      "direct_stages": [
+        "generate-presend-guard"
+      ],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O66-03/repair",
+      "original_predicate_keys": [
+        "budget_new_charge",
+        "stale_dispatches",
+        "stale_wire_bytes"
+      ],
+      "original_record_sha256": "c331680f545ce15cb02ed5cdd3b679b82ce4be34daae07ef974384bdd9d548f9",
+      "row": "MODEL_BEFORE_SEND",
+      "variant_hashes": [
+        {
+          "sha256": "7e57a82f46b612aeaeb990db6ffd758066c939a17b74625894a1f42cc7c75dc2",
+          "variant": "revoke-before-generate"
+        },
+        {
+          "sha256": "9b3b3cf6ea8248847466a1aa30355753385e60faf1da6c921c6740a0a50e38e8",
+          "variant": "revoke-during-credential"
+        },
+        {
+          "sha256": "42b01286b2674297fb78213acddab95fde0c920738c0d574cd78906ecb2ae0bc",
+          "variant": "correct-during-credential"
+        }
+      ]
+    },
+    {
+      "case": "O66-04",
+      "direct_stages": [
+        "generate-postresponse-guard"
+      ],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O66-04/catalog",
+      "original_predicate_keys": [
+        "admitted_calls",
+        "attempt_charge_retained",
+        "late_progress",
+        "late_turn_accepted"
+      ],
+      "original_record_sha256": "38fd2488ffb5bdfa7e617454535e557c895c80975d472a6db4aa83f674932f63",
+      "row": "MODEL_AFTER_RESPONSE",
+      "variant_hashes": [
+        {
+          "sha256": "fc38eeb9faaf57d2f58a9aaea314f36a86057686b9b11a8ba2501aed8ce1eb88",
+          "variant": "revoke-after-admission"
+        },
+        {
+          "sha256": "0f78603a5dc2f3f30e5824f9547622b13368617c62a312cf802298028672c587",
+          "variant": "authority-revoke-after-admission"
+        },
+        {
+          "sha256": "63c9b4b15ed4f3315fb8f180ad99c6815c9935c488be04206c0c881ad2939fdd",
+          "variant": "control-stop-after-admission"
+        }
+      ]
+    },
+    {
+      "case": "O66-04",
+      "direct_stages": [
+        "generate-postresponse-guard"
+      ],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O66-04/repair",
+      "original_predicate_keys": [
+        "admitted_calls",
+        "attempt_charge_retained",
+        "late_progress",
+        "late_turn_accepted"
+      ],
+      "original_record_sha256": "02b83b17fd6c1370a1df5489502d1680e85ae9bda439165e2020779e1e92f2f5",
+      "row": "MODEL_AFTER_RESPONSE",
+      "variant_hashes": [
+        {
+          "sha256": "e523755360ebac0c4a8e6ac3916efcdb81835e00e1b78a5de164b52e83140989",
+          "variant": "revoke-after-admission"
+        },
+        {
+          "sha256": "fcbe1cf3a440a6cf281648899545e8f1deffa8942425ed3d9040de4c7cbf2d68",
+          "variant": "authority-revoke-after-admission"
+        },
+        {
+          "sha256": "63c9b4b15ed4f3315fb8f180ad99c6815c9935c488be04206c0c881ad2939fdd",
+          "variant": "control-stop-after-admission"
+        }
+      ]
+    },
+    {
+      "case": "O66-05",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O66-05/catalog",
+      "original_predicate_keys": [
+        "ambiguous_fetches",
+        "blind_retries",
+        "charge_not_refunded",
+        "original_attempt_preserved"
+      ],
+      "original_record_sha256": "3d57f62efa9a10f883af2d2c8d38bb5b164ccdd6f334e09e61e316ede9a5a06b",
+      "row": "MODEL_UNSEALED_AND_UNCERTAIN",
+      "variant_hashes": [
+        {
+          "sha256": "600faf737a4330eb5c51d4f4b81e6d30e2379b76c210c5dcb415b1200fe27f02",
+          "variant": "ambiguous-local-admission"
+        },
+        {
+          "sha256": "45eb53f0ca280aa075bd3cfa085e917ec358d29dce8b1456dbf2ccba7f372adc",
+          "variant": "network-uncertain-after-admission"
+        }
+      ]
+    },
+    {
+      "case": "O66-05",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O66-05/repair",
+      "original_predicate_keys": [
+        "ambiguous_fetches",
+        "blind_retries",
+        "charge_not_refunded",
+        "original_attempt_preserved"
+      ],
+      "original_record_sha256": "9ca416248770dfb406fd23633f82ab5ec33c26e1a8b9d22da1dc6192941111de",
+      "row": "MODEL_UNSEALED_AND_UNCERTAIN",
+      "variant_hashes": [
+        {
+          "sha256": "600faf737a4330eb5c51d4f4b81e6d30e2379b76c210c5dcb415b1200fe27f02",
+          "variant": "ambiguous-local-admission"
+        },
+        {
+          "sha256": "45eb53f0ca280aa075bd3cfa085e917ec358d29dce8b1456dbf2ccba7f372adc",
+          "variant": "network-uncertain-after-admission"
+        }
+      ]
+    },
+    {
+      "case": "O69-03",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O69-03/catalog",
+      "original_predicate_keys": [],
+      "original_record_sha256": "9ae6afffdfa7a7da60690418ae674d1ccbcf4a448215ef30274d3764fa5d974f",
+      "row": "MODEL_UNSEALED_AND_UNCERTAIN",
+      "variant_hashes": [
+        {
+          "sha256": "1045aa6fd2098de18cc271bc3a633bf22d43f26c12254d5353990281cefd908e",
+          "variant": "model-calls"
+        },
+        {
+          "sha256": "8454e84379104fc8d465177e3514f72de76a7802b97d70e0fbd576e8ed249ab4",
+          "variant": "model-retries"
+        },
+        {
+          "sha256": "b7e0d244be7eca96f42b066893ccf7dee10e39b8cb85d3259b7be1a89703b4ae",
+          "variant": "output-cap"
+        }
+      ]
+    },
+    {
+      "case": "O69-03",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O69-03/repair",
+      "original_predicate_keys": [],
+      "original_record_sha256": "5296d5133a8d17b11be9bef06215ed2d5b69fbe0fdba71281a782364e57a332f",
+      "row": "MODEL_UNSEALED_AND_UNCERTAIN",
+      "variant_hashes": [
+        {
+          "sha256": "1045aa6fd2098de18cc271bc3a633bf22d43f26c12254d5353990281cefd908e",
+          "variant": "model-calls"
+        },
+        {
+          "sha256": "8454e84379104fc8d465177e3514f72de76a7802b97d70e0fbd576e8ed249ab4",
+          "variant": "model-retries"
+        },
+        {
+          "sha256": "b7e0d244be7eca96f42b066893ccf7dee10e39b8cb85d3259b7be1a89703b4ae",
+          "variant": "output-cap"
+        }
+      ]
+    },
+    {
+      "case": "O66-06",
+      "direct_stages": [
+        "generate-wire-admission"
+      ],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O66-06/catalog",
+      "original_predicate_keys": [
+        "body_digest_matches",
+        "profile_pin_matches",
+        "new_attempt_bounded",
+        "prior_business_effect_calls",
+        "raw_prompt_persisted"
+      ],
+      "original_record_sha256": "e9c3c747a725820d601797118aca93a13ef73dc4325750272a3793f97ae0e9ba",
+      "row": "MODEL_CURRENT_WIRE_NOT_PERSISTED_PROOF",
+      "variant_hashes": [
+        {
+          "sha256": "663f4ab83e7fd3b6267f8379cce22fbc99efd2775f865974bc7db1c63cc5278b",
+          "variant": "accepted-business-projection"
+        },
+        {
+          "sha256": "c57a84c472c315cfa72d3cc992178d1c41d0af6a3c3c38788f955723eaa13dbb",
+          "variant": "next-genuine-reasoning"
+        }
+      ]
+    },
+    {
+      "case": "O66-06",
+      "direct_stages": [
+        "generate-wire-admission"
+      ],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O66-06/repair",
+      "original_predicate_keys": [
+        "body_digest_matches",
+        "profile_pin_matches",
+        "new_attempt_bounded",
+        "prior_business_effect_calls",
+        "raw_prompt_persisted"
+      ],
+      "original_record_sha256": "fc0e24f2bfe7132d190caf9e377044eb00211251724b18d44ba3b2b285ad7ef2",
+      "row": "MODEL_CURRENT_WIRE_NOT_PERSISTED_PROOF",
+      "variant_hashes": [
+        {
+          "sha256": "663f4ab83e7fd3b6267f8379cce22fbc99efd2775f865974bc7db1c63cc5278b",
+          "variant": "accepted-business-projection"
+        },
+        {
+          "sha256": "6b99e1c038b3c7a6ca3458138c6ccfe13cc034dc6afcfe917ab29d7982e58a83",
+          "variant": "next-genuine-reasoning"
+        }
+      ]
+    },
+    {
+      "case": "O66-07",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O66-07/catalog",
+      "original_predicate_keys": [],
+      "original_record_sha256": "7fa7eb66075734b7b7c0bcbbe07623e96c0cb290454b544dcb4e13a83cef1508",
+      "row": "MODEL_CURRENT_WIRE_NOT_PERSISTED_PROOF",
+      "variant_hashes": [
+        {
+          "sha256": "2878e205aca5c540b4c5e473a9f6cb017bb01a04aa73537dbc49cde8318f9b79",
+          "variant": "forged-handle"
+        },
+        {
+          "sha256": "5f93a0604989ab353b0e59dba78604e91409b571801b22b93eae573c8471a71f",
+          "variant": "copied-handle"
+        },
+        {
+          "sha256": "19fe2366bf9b301a974a77c3c2fd650acebfc598884360ee6d6c4ee4820a4efd",
+          "variant": "modified-projection"
+        },
+        {
+          "sha256": "8b2b44984fd6f1ecbf322dc9b3d052b5fc9c25a60fd326e708d23f79f2e1dea6",
+          "variant": "cross-root"
+        },
+        {
+          "sha256": "127e190f53ac72e4ee2af78cd82cb64b8c29de309dd8c6fcaa21d1eb47d7ccdb",
+          "variant": "unguarded-plain-request"
+        },
+        {
+          "sha256": "369138d6641b393c68388f6be203a4f517d22d15ac10b182dafdcbf1f69e127a",
+          "variant": "forged-turn"
+        }
+      ]
+    },
+    {
+      "case": "O66-07",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O66-07/repair",
+      "original_predicate_keys": [],
+      "original_record_sha256": "62fde4b72d09c5c5e5b511ff73453576ea36e9b68b338b43b5ada280d3836b47",
+      "row": "MODEL_CURRENT_WIRE_NOT_PERSISTED_PROOF",
+      "variant_hashes": [
+        {
+          "sha256": "231d4681b44cf5c8d451f3aa4b17d08aa60edf1614912cafdbcd579adeb5d52d",
+          "variant": "forged-handle"
+        },
+        {
+          "sha256": "acbb328d3f0f4df7bd8d77f61b68d02169d5dd9d630adbab94182221802bbc15",
+          "variant": "copied-handle"
+        },
+        {
+          "sha256": "a9b73db2d03b6cad988ddcd462f4ea27ded2e9ac955dba6d0c63132eda9440b4",
+          "variant": "modified-projection"
+        },
+        {
+          "sha256": "8b2b44984fd6f1ecbf322dc9b3d052b5fc9c25a60fd326e708d23f79f2e1dea6",
+          "variant": "cross-root"
+        },
+        {
+          "sha256": "127e190f53ac72e4ee2af78cd82cb64b8c29de309dd8c6fcaa21d1eb47d7ccdb",
+          "variant": "unguarded-plain-request"
+        },
+        {
+          "sha256": "4f7895505cbc2fa6071a1b3a146ffa1f4352a92535d4361e349b495cbdcae8b5",
+          "variant": "forged-turn"
+        }
+      ]
+    },
+    {
+      "case": "O66-08",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O66-08/catalog",
+      "original_predicate_keys": [],
+      "original_record_sha256": "4025b3fc266c96d95f800e6efc3904959433c068fed06b295c96023f4c7c33c9",
+      "row": "ARTIFACT_CURRENT_AWAIT",
+      "variant_hashes": [
+        {
+          "sha256": "adbffa742bff63ccc90a05a43d5d7330f4237877cd7c7037447bd032d088edf1",
+          "variant": "actual-current-artifact"
+        },
+        {
+          "sha256": "eab947cc628a74aed4a23426ffca1fe785417395e5564dff0b5d130ee533e353",
+          "variant": "reopen-current-artifact"
+        }
+      ]
+    },
+    {
+      "case": "O66-08",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O66-08/media",
+      "original_predicate_keys": [],
+      "original_record_sha256": "71036a707c72e92b46f8a81b51429b496fb54e27b05a50abc6d1b38db3701424",
+      "row": "ARTIFACT_CURRENT_AWAIT",
+      "variant_hashes": [
+        {
+          "sha256": "11ee6f20b5170cc4a4639567310c4969295beb552d9ff95f6d7ef3b893574ca2",
+          "variant": "actual-current-artifact"
+        },
+        {
+          "sha256": "eab947cc628a74aed4a23426ffca1fe785417395e5564dff0b5d130ee533e353",
+          "variant": "reopen-current-artifact"
+        }
+      ]
+    },
+    {
+      "case": "O66-09",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O66-09/catalog",
+      "original_predicate_keys": [],
+      "original_record_sha256": "d5d0091ecadfd48f525caef72f4bfc4bb8b66b1c03321c0a3565ca752725cb61",
+      "row": "ARTIFACT_CURRENT_AWAIT",
+      "variant_hashes": [
+        {
+          "sha256": "1a11230af5ed59406131ea31fab47dbe5061ca0d16f81fcf0a3726105a754b49",
+          "variant": "missing"
+        },
+        {
+          "sha256": "2d57ba500868dd34aa3b7807b84734cc9fa0eb20a08853278da40d682b5b23fb",
+          "variant": "changed-bytes"
+        },
+        {
+          "sha256": "8d9a9009946af0ec2cac341e9d09eb42c1eedca23fbbc3b92bab2a7b38742a6b",
+          "variant": "foreign-owner"
+        },
+        {
+          "sha256": "82a8f2be67ba10e761fd64ffb0c737d7fcbb630b7f38acc9a0898b7679eee15a",
+          "variant": "revoked-permission"
+        },
+        {
+          "sha256": "e2c1676c5a4b1c27eab086dd02bff2aac698fd9e8da37fde55665070a5c29e25",
+          "variant": "provider-denies"
+        }
+      ]
+    },
+    {
+      "case": "O66-09",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O66-09/media",
+      "original_predicate_keys": [],
+      "original_record_sha256": "0aab17f4f5e8130e6db9e39180b24b1f478ad2f6b8a7fc963044c8ad1de3573e",
+      "row": "ARTIFACT_CURRENT_AWAIT",
+      "variant_hashes": [
+        {
+          "sha256": "1a11230af5ed59406131ea31fab47dbe5061ca0d16f81fcf0a3726105a754b49",
+          "variant": "missing"
+        },
+        {
+          "sha256": "bad1372cb0e8abe94b37ab097c4807d911aae8e86b8467eb51ee6e6d2f10f8f7",
+          "variant": "changed-bytes"
+        },
+        {
+          "sha256": "a504cc4b59339c34b452cb9994078ebcbb34c8c7c549e6472e3c5f60a442af8d",
+          "variant": "foreign-owner"
+        },
+        {
+          "sha256": "32654155d99ea2b8f2cedcc2589fe6c8d3e5b3f1d0db45bb6e75c664e9458257",
+          "variant": "revoked-permission"
+        },
+        {
+          "sha256": "e2c1676c5a4b1c27eab086dd02bff2aac698fd9e8da37fde55665070a5c29e25",
+          "variant": "provider-denies"
+        }
+      ]
+    },
+    {
+      "case": "O69-04",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O69-04/catalog",
+      "original_predicate_keys": [],
+      "original_record_sha256": "98440137180dd54ed12127fb146aa808fc3cb6cefdb14f48e185e8fd3c3bbc27",
+      "row": "CONFIGURED_ACTIVE_SLICE",
+      "variant_hashes": [
+        {
+          "sha256": "467993153e7cfdbad932cd92f90f0784eb61e9f53cd2033799bdddbf36231f55",
+          "variant": "normal-refund-once"
+        },
+        {
+          "sha256": "ea941475063ccb1f8d18c8b46076011259cda284c0cf46a926c6029ed9122326",
+          "variant": "crash-reserve-spent"
+        },
+        {
+          "sha256": "0dffb5f914d1ac6246551c9b23253259e0652b1d480e442e7d01fabab85f29dd",
+          "variant": "active-vs-wall-wait"
+        }
+      ]
+    },
+    {
+      "case": "O69-04",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O69-04/repair",
+      "original_predicate_keys": [],
+      "original_record_sha256": "05e05610478eaf21ee5eec12313ee35b8d8df8022b3f28bc0dbf67881b690214",
+      "row": "CONFIGURED_ACTIVE_SLICE",
+      "variant_hashes": [
+        {
+          "sha256": "467993153e7cfdbad932cd92f90f0784eb61e9f53cd2033799bdddbf36231f55",
+          "variant": "normal-refund-once"
+        },
+        {
+          "sha256": "ea941475063ccb1f8d18c8b46076011259cda284c0cf46a926c6029ed9122326",
+          "variant": "crash-reserve-spent"
+        },
+        {
+          "sha256": "0dffb5f914d1ac6246551c9b23253259e0652b1d480e442e7d01fabab85f29dd",
+          "variant": "active-vs-wall-wait"
+        }
+      ]
+    },
+    {
+      "case": "O69-05",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O69-05/catalog",
+      "original_predicate_keys": [],
+      "original_record_sha256": "8646b34274ea0bd6f6762ff9e12e067da0e11203b5a7e84e3dd145e3c0535d92",
+      "row": "CONFIGURED_ACTIVE_SLICE",
+      "variant_hashes": [
+        {
+          "sha256": "60ee6d557de6a44b1b09a89ab27ca297a3ca710174a609c3607202803640e158",
+          "variant": "wall-deadline"
+        },
+        {
+          "sha256": "b529dc3767f7e6e3352d9e13af4ce9a342de2620c21ebba632ad45d33bfe6c38",
+          "variant": "stopped-control"
+        }
+      ]
+    },
+    {
+      "case": "O69-05",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O69-05/repair",
+      "original_predicate_keys": [],
+      "original_record_sha256": "56d51069382f13e450510ede84cf1af2015df4fe672e712010f7019c6cd8bebc",
+      "row": "CONFIGURED_ACTIVE_SLICE",
+      "variant_hashes": [
+        {
+          "sha256": "60ee6d557de6a44b1b09a89ab27ca297a3ca710174a609c3607202803640e158",
+          "variant": "wall-deadline"
+        },
+        {
+          "sha256": "b529dc3767f7e6e3352d9e13af4ce9a342de2620c21ebba632ad45d33bfe6c38",
+          "variant": "stopped-control"
+        }
+      ]
+    },
+    {
+      "case": "O70-05",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O70-05/catalog",
+      "original_predicate_keys": [],
+      "original_record_sha256": "fea788090f0e079c1a95614c60acc9b0c9f4c261d5191607cca9f75f967032b0",
+      "row": "CONFIGURED_ACTIVE_SLICE",
+      "variant_hashes": [
+        {
+          "sha256": "49438d8f96ff6ccd89cae2a8c31af82c51dee576c02b2e7bd08994afaa018811",
+          "variant": "default-create"
+        },
+        {
+          "sha256": "2ac7740db9230ebc6b3d4d555d2c2122bd002736a286d217aad94e9f0dce26e4",
+          "variant": "default-copy-immutable"
+        }
+      ]
+    },
+    {
+      "case": "O70-05",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O70-05/repair",
+      "original_predicate_keys": [],
+      "original_record_sha256": "fd70b271aff6996ca1d579d0d34c682a57366ee4fd825e3ca456dd1ec7e8c97e",
+      "row": "CONFIGURED_ACTIVE_SLICE",
+      "variant_hashes": [
+        {
+          "sha256": "49438d8f96ff6ccd89cae2a8c31af82c51dee576c02b2e7bd08994afaa018811",
+          "variant": "default-create"
+        },
+        {
+          "sha256": "c80384c257eb88457604e435135d089f4c5a8e290fca3d659af6409237a06618",
+          "variant": "default-copy-immutable"
+        }
+      ]
+    },
+    {
+      "case": "O70-08",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O70-08/catalog",
+      "original_predicate_keys": [],
+      "original_record_sha256": "7fd7f47e7dbfa2d8ab159835afd83285619817c78c40bda5ecd00ada7a755638",
+      "row": "CONFIGURED_ACTIVE_SLICE",
+      "variant_hashes": [
+        {
+          "sha256": "588c4ff513801576151e75ca95288c165561f7b72f4625e1cb5f32cd61c703ed",
+          "variant": "old-run-pinned"
+        },
+        {
+          "sha256": "2cc44ed2a72d6f44a581b797db7ebe1decc843fcbcc24d35906223e57a13c89b",
+          "variant": "new-run-current"
+        }
+      ]
+    },
+    {
+      "case": "O70-08",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O70-08/repair",
+      "original_predicate_keys": [],
+      "original_record_sha256": "59290ff5f0876f54dca76607a32ef380757920cd3fac1cc575b03bcdac120101",
+      "row": "CONFIGURED_ACTIVE_SLICE",
+      "variant_hashes": [
+        {
+          "sha256": "9eb15b53619be1e99ac928ff1cad53ac104ec75a44abd2b6b13d41708270c1e6",
+          "variant": "old-run-pinned"
+        },
+        {
+          "sha256": "2cc44ed2a72d6f44a581b797db7ebe1decc843fcbcc24d35906223e57a13c89b",
+          "variant": "new-run-current"
+        }
+      ]
+    },
+    {
+      "case": "O61-01",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O61-01/catalog",
+      "original_predicate_keys": [],
+      "original_record_sha256": "507f7b7ce6eba744ccc9789453e381abc4b49e82298927ffda4aa9940523732b",
+      "row": "DETERMINISTIC_ROOT_AGGREGATE",
+      "variant_hashes": [
+        {
+          "sha256": "b42f6aa8b3fb9084915789c8a720e1609d3b3bd344ec78d64be5946feeb03176",
+          "variant": "exit-after-checkpoint"
+        },
+        {
+          "sha256": "967b1d0094c10f6eee658634df70e58ede385bee1363ade7a386fa036b831e92",
+          "variant": "force-kill-after-checkpoint"
+        }
+      ]
+    },
+    {
+      "case": "O61-01",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O61-01/repair",
+      "original_predicate_keys": [],
+      "original_record_sha256": "c5f93eaa2c72f2f355ead28d20a9ec8d7faf495b709bafc00818d2493ae49e03",
+      "row": "DETERMINISTIC_ROOT_AGGREGATE",
+      "variant_hashes": [
+        {
+          "sha256": "b42f6aa8b3fb9084915789c8a720e1609d3b3bd344ec78d64be5946feeb03176",
+          "variant": "exit-after-checkpoint"
+        },
+        {
+          "sha256": "62cfa78ea60b5c10fca8a94edb3eef16cb7f58e4b3df6df61849fd504d6205f2",
+          "variant": "force-kill-after-checkpoint"
+        }
+      ]
+    },
+    {
+      "case": "O69-03",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O69-03/catalog",
+      "original_predicate_keys": [],
+      "original_record_sha256": "9ae6afffdfa7a7da60690418ae674d1ccbcf4a448215ef30274d3764fa5d974f",
+      "row": "DETERMINISTIC_ROOT_AGGREGATE",
+      "variant_hashes": [
+        {
+          "sha256": "c5b73079a7cbf66df35b8b18b75614391d43fc9312bd393beee09dd63af85637",
+          "variant": "root-calls"
+        },
+        {
+          "sha256": "9481afda3b6983a78b6120956f297e7af51096f198c9cedaa548577e1a17667a",
+          "variant": "root-steps"
+        },
+        {
+          "sha256": "0617a7f248660847ae72f59d6bf2eb330a5c67e409a5e2cf34ecb93792d180d1",
+          "variant": "root-work"
+        }
+      ]
+    },
+    {
+      "case": "O69-03",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O69-03/repair",
+      "original_predicate_keys": [],
+      "original_record_sha256": "5296d5133a8d17b11be9bef06215ed2d5b69fbe0fdba71281a782364e57a332f",
+      "row": "DETERMINISTIC_ROOT_AGGREGATE",
+      "variant_hashes": [
+        {
+          "sha256": "c5b73079a7cbf66df35b8b18b75614391d43fc9312bd393beee09dd63af85637",
+          "variant": "root-calls"
+        },
+        {
+          "sha256": "9481afda3b6983a78b6120956f297e7af51096f198c9cedaa548577e1a17667a",
+          "variant": "root-steps"
+        },
+        {
+          "sha256": "0617a7f248660847ae72f59d6bf2eb330a5c67e409a5e2cf34ecb93792d180d1",
+          "variant": "root-work"
+        }
+      ]
+    },
+    {
+      "case": "O70-08",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O70-08/catalog",
+      "original_predicate_keys": [],
+      "original_record_sha256": "7fd7f47e7dbfa2d8ab159835afd83285619817c78c40bda5ecd00ada7a755638",
+      "row": "DETERMINISTIC_ROOT_AGGREGATE",
+      "variant_hashes": [
+        {
+          "sha256": "588c4ff513801576151e75ca95288c165561f7b72f4625e1cb5f32cd61c703ed",
+          "variant": "old-run-pinned"
+        }
+      ]
+    },
+    {
+      "case": "O70-08",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O70-08/repair",
+      "original_predicate_keys": [],
+      "original_record_sha256": "59290ff5f0876f54dca76607a32ef380757920cd3fac1cc575b03bcdac120101",
+      "row": "DETERMINISTIC_ROOT_AGGREGATE",
+      "variant_hashes": [
+        {
+          "sha256": "9eb15b53619be1e99ac928ff1cad53ac104ec75a44abd2b6b13d41708270c1e6",
+          "variant": "old-run-pinned"
+        }
+      ]
+    },
+    {
+      "case": "O70-09",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O70-09/catalog",
+      "original_predicate_keys": [],
+      "original_record_sha256": "7cbc68e7b4e5cda1954e7fa517b759d542c002cf95c773924de9a8764841c992",
+      "row": "DETERMINISTIC_ROOT_AGGREGATE",
+      "variant_hashes": [
+        {
+          "sha256": "da782445b23660ddbfeeab2c1814a0a207c8d2d84c5574504878b36406d27412",
+          "variant": "overoccupied-lower-cap"
+        }
+      ]
+    },
+    {
+      "case": "O70-09",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O70-09/repair",
+      "original_predicate_keys": [],
+      "original_record_sha256": "fd5dc1828bb8f10702813be813c1effc75b254bdfc983bd8b1c033b4fd2406a6",
+      "row": "DETERMINISTIC_ROOT_AGGREGATE",
+      "variant_hashes": [
+        {
+          "sha256": "da782445b23660ddbfeeab2c1814a0a207c8d2d84c5574504878b36406d27412",
+          "variant": "overoccupied-lower-cap"
+        }
+      ]
+    },
+    {
+      "case": "O70-13",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O70-13/catalog",
+      "original_predicate_keys": [
+        "root_surface_match"
+      ],
+      "original_record_sha256": "71b218dce28ad31a344d1182dac33fb7e4e806fba84920caee9edc24085a7103",
+      "row": "EXACT_ROOT_SURFACE",
+      "variant_hashes": [
+        {
+          "sha256": "aecd8107c5f76b77fc8b2eec5c022fc7552a45768f9b1bf21e31a23cc98b3956",
+          "variant": "windows-floor"
+        },
+        {
+          "sha256": "7a4fb935030e3d404f66333ca2e51ca1a354a34544fe6415e4099bfa3e68ee75",
+          "variant": "linux-floor"
+        },
+        {
+          "sha256": "998d5379118db00a7bf3bfe24983514940c63f4ffff476211a6fb6198fd8d53f",
+          "variant": "same-archive-cross-platform"
+        }
+      ]
+    },
+    {
+      "case": "O70-13",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O70-13/repair",
+      "original_predicate_keys": [
+        "root_surface_match"
+      ],
+      "original_record_sha256": "9cd55125cbe7385ba9dad2537b93567e135e1af291fbb0981abd46ad23004f1b",
+      "row": "EXACT_ROOT_SURFACE",
+      "variant_hashes": [
+        {
+          "sha256": "aecd8107c5f76b77fc8b2eec5c022fc7552a45768f9b1bf21e31a23cc98b3956",
+          "variant": "windows-floor"
+        },
+        {
+          "sha256": "7a4fb935030e3d404f66333ca2e51ca1a354a34544fe6415e4099bfa3e68ee75",
+          "variant": "linux-floor"
+        },
+        {
+          "sha256": "998d5379118db00a7bf3bfe24983514940c63f4ffff476211a6fb6198fd8d53f",
+          "variant": "same-archive-cross-platform"
+        }
+      ]
+    },
+    {
+      "case": "O63-01",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O63-01/catalog",
+      "original_predicate_keys": [],
+      "original_record_sha256": "93b161933bb69b9d2108a3d667b37cb1654f78fc141d64a30e8a6516c55af66b",
+      "row": "MODEL_PERSISTENCE_SCOPE_ONLY",
+      "variant_hashes": [
+        {
+          "sha256": "5002740bc4e5e280fd5ad9d05e820701e5eb7aefc1105596d999b5594d70200e",
+          "variant": "joint-four-runs-two-definitions"
+        }
+      ]
+    },
+    {
+      "case": "O63-01",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O63-01/repair",
+      "original_predicate_keys": [],
+      "original_record_sha256": "436e0ebfae180ba23cda6b9f4ce3b82b3ca15508ed8df7381f63e1e43d6a9f09",
+      "row": "MODEL_PERSISTENCE_SCOPE_ONLY",
+      "variant_hashes": [
+        {
+          "sha256": "bc9f063187489543c2e5f3909a79fb26a572abfbbdb2939b7f618b4a61a15c6c",
+          "variant": "joint-four-runs-two-definitions"
+        }
+      ]
+    },
+    {
+      "case": "O63-02",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O63-02/catalog",
+      "original_predicate_keys": [],
+      "original_record_sha256": "3346ace85c0400bdcdf44c34d48b1c2d429f7595c40f112bc049f536a3a945f7",
+      "row": "MODEL_PERSISTENCE_SCOPE_ONLY",
+      "variant_hashes": [
+        {
+          "sha256": "d88129fd729e96c7d2b3f47cc38e77b41273e14411188d82eb111cf182df1182",
+          "variant": "rollback-before-commit"
+        },
+        {
+          "sha256": "1ae1792d5541072d07d964ab2eb7af7b8134442806187d4c00eaad3bb93923cf",
+          "variant": "wrong-definition"
+        },
+        {
+          "sha256": "ffc22d00949dcb15cde5a12afc0251106f0f9ba7e5da8ba1c7369717306b59e3",
+          "variant": "foreign-scope"
+        },
+        {
+          "sha256": "0803b2ff0fef9511c6df031c2def3fc30511c2b2e8eeb80c9221b24900864187",
+          "variant": "raw-sql-pragma"
+        }
+      ]
+    },
+    {
+      "case": "O63-02",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O63-02/repair",
+      "original_predicate_keys": [],
+      "original_record_sha256": "f49bfa69f2748b9b618cb86b29f072a12306c5ce67245a75a5a410a7cce1c57b",
+      "row": "MODEL_PERSISTENCE_SCOPE_ONLY",
+      "variant_hashes": [
+        {
+          "sha256": "d88129fd729e96c7d2b3f47cc38e77b41273e14411188d82eb111cf182df1182",
+          "variant": "rollback-before-commit"
+        },
+        {
+          "sha256": "d875ff3e8fe6fda43998dd531e8104f05c76598da0e83ea69d3fa0035ff3c3e8",
+          "variant": "wrong-definition"
+        },
+        {
+          "sha256": "0e6d1845835f90cecb85f12cd4045c58dc4a6a2042eb8bc938de459252868f7c",
+          "variant": "foreign-scope"
+        },
+        {
+          "sha256": "0803b2ff0fef9511c6df031c2def3fc30511c2b2e8eeb80c9221b24900864187",
+          "variant": "raw-sql-pragma"
+        }
+      ]
+    },
+    {
+      "case": "O70-14",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O70-14/catalog",
+      "original_predicate_keys": [],
+      "original_record_sha256": "b02deb7c7b6e5c19917841aa938abe692229a50a1f30022b4a39869ed751d631",
+      "row": "MODEL_PERSISTENCE_SCOPE_ONLY",
+      "variant_hashes": [
+        {
+          "sha256": "e8fa1f839ff6c43407002e9860011afd0a50a664f08c476a173d9b91d9e0c1a4",
+          "variant": "real-protocols-providers"
+        }
+      ]
+    },
+    {
+      "case": "O70-14",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O70-14/repair",
+      "original_predicate_keys": [],
+      "original_record_sha256": "16995d36c65fccf5aa404f211f2b6ad539c29a4fb261061285f795f97434e25a",
+      "row": "MODEL_PERSISTENCE_SCOPE_ONLY",
+      "variant_hashes": [
+        {
+          "sha256": "e8fa1f839ff6c43407002e9860011afd0a50a664f08c476a173d9b91d9e0c1a4",
+          "variant": "real-protocols-providers"
+        }
+      ]
+    },
+    {
+      "case": "O70-14",
+      "direct_stages": [],
+      "execution_status": "ORIGINAL_HIDDEN_VARIANT_NOT_NEWLY_EXECUTED",
+      "fixture_id": "O70-14/media",
+      "original_predicate_keys": [],
+      "original_record_sha256": "a2fc813e9ff34e96805cd813ba7fe4c9b90228912eb185d4205cf268fae7f388",
+      "row": "MODEL_PERSISTENCE_SCOPE_ONLY",
+      "variant_hashes": [
+        {
+          "sha256": "e8fa1f839ff6c43407002e9860011afd0a50a664f08c476a173d9b91d9e0c1a4",
+          "variant": "real-protocols-providers"
+        }
+      ]
+    }
+  ],
+  "canonical_hash_format": "UTF8 JSON sorted keys indent=2 trailing LF",
+  "parents": {
+    "R179_R180_R181": [
+      "#1832/7314825954",
+      "#1832/7314909535",
+      "#1832/7314994932"
+    ],
+    "R182": "#1834/7315397089",
+    "R57": "#1802/7259739167",
+    "candidate": {
+      "head": "69c4b4edd4a502c5a4cfc9824eb7dbe51120e21e",
+      "tree": "398950e80033553d718eb393b21c65631df18fd8"
+    },
+    "evaluator": {
+      "commit": "32889a939e02f9e7db7f367df87e936f50a3deb3",
+      "manifest_sha256": "8770231f7002bb6dc6f903c9955722a7f99d8a0bde3f3a7d541b57a364b6f742",
+      "tree": "f46555a5a530d7362739c6ab365c174e324e01b0"
+    },
+    "public": {
+      "commit": "29c592c43d2cb799b25f5fe646384c390d580311",
+      "manifest_sha256": "6e669bee3a0839ea72d7857ad2b9ffb15deb68e50ac1789c38fa076384073dc9",
+      "tree": "04c55d2d80897db06870857eb5fc9a7fbf133a9b"
+    },
+    "public_contract_sha256": "e840381a81615a6674383f42865e1e64163fe3c587b4f0a05025cb1e086d8cc6",
+    "scope_owner": "#1563/7311847437"
+  },
+  "public_commit": "4e9e378a075bf88299fb69a97ac624125013149c",
+  "public_manifest_sha256": "6b07b6a930773930ab305368a3d6dcfebe78123d7c205d7d21c183471f0332cd",
+  "public_tree": "7c2684157c3225019d7da7ec70a351ee6db1285c",
+  "scope": "Use original fixture inputs, preserve original unlisted predicates and independent business arithmetic. Apply public row expectations at matching selected variant/stage only; no hidden executions claimed.",
+  "version": "R183"
+}

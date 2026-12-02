@@ -1,0 +1,1 @@
+R183 restricted evaluator overlay by convention. Bind original R57 fixture record and variant hashes; apply exact public successor row to selected predicates/stages only. No hidden values copied. Do not disclose evaluator bindings to implementers. No self-acceptance.
