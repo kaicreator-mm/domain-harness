@@ -209,6 +209,17 @@ export interface CatalogDiagnosticManifest {
     relation: 'used' | 'selected';
   }>[];
   readonly invocations: readonly CatalogInvocationEvidence[];
+  readonly contextManifests: readonly Readonly<{
+    contextManifestRef: string;
+    invocationRef: string;
+    kind: CatalogInvocationContext['kind'];
+    selectedRefs: readonly string[];
+    requiredRefs: readonly string[];
+    omissionCoverage: 'NOT_CAPTURED';
+    semanticCompleteness: 'UNKNOWN';
+    factRevision?: number;
+    planRevision?: number;
+  }>[];
   readonly toolExecutions: readonly Readonly<{
     requestRef?: string;
     toolRef: string;
@@ -460,6 +471,17 @@ export function buildCatalogDiagnosticManifest(input: Readonly<{
     }),
     assets: Object.freeze(assets.map(item => Object.freeze(item))),
     invocations: Object.freeze([...input.invocations]),
+    contextManifests: Object.freeze(input.invocations.map(invocation => Object.freeze({
+      contextManifestRef: 'context:' + invocation.invocationRef,
+      invocationRef: invocation.invocationRef,
+      kind: invocation.context.kind,
+      selectedRefs: Object.freeze([...invocation.context.selectedRefs]),
+      requiredRefs: Object.freeze([...invocation.context.requiredRefs]),
+      omissionCoverage: invocation.context.omissionCoverage,
+      semanticCompleteness: invocation.context.semanticCompleteness,
+      ...(invocation.context.factRevision === undefined ? {} : { factRevision: invocation.context.factRevision }),
+      ...(invocation.context.planRevision === undefined ? {} : { planRevision: invocation.context.planRevision }),
+    }))),
     toolExecutions: Object.freeze(toolExecutions.map(item => Object.freeze(item))),
     lineage: Object.freeze(lineage.map(item => Object.freeze(item))),
     evidenceItems: Object.freeze(evidenceItems.map(item => Object.freeze(item))),
