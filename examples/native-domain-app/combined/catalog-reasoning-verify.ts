@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import { InteractionElement, SQLiteDatabaseElement, ModelElement } from '@kaicreator/domain-harness';
 import type { WorkflowObservation, ExecutionFlowSnapshot } from '@kaicreator/domain-harness';
 import { runCatalogReasoning } from './catalog-reasoning.js';
+import type { CatalogDiagnosticManifest } from './catalog-diagnostic-manifest.js';
 import { catalogReservation } from './catalog-reservation.js';
 import { demoIsbn as isbn, demoOlder as older, demoRevision as revision, demoModel, openCatalogDemo } from './catalog-demo-environment.js';
 
@@ -57,6 +58,7 @@ try {
   const input = { isbn, revision, quantity:2, budgetCents:4000 };
   const events: WorkflowObservation[] = [];
   let flow:ExecutionFlowSnapshot|undefined;
+  let diagnostic:CatalogDiagnosticManifest|undefined;
   let final:readonly WorkflowObservation[]=[];
   let prompts = 0;
   const interaction = new InteractionElement({ onPrompt: (p,actual) => {
@@ -72,10 +74,34 @@ try {
     setImmediate(() => actual.submit({intentId:p.intentId,revision:p.revision,decisionKey:p.decisionKey,action:'submit',values:{approve:scenario==='decline'?'no':'yes'}}));
   }});
   const outcome = await runCatalogReasoning(catalog,input,{ interaction, topology, previewIntent:model?'What would the changed order cost?':'preview', ...(model ? { model } : {}), current:()=>true, observe:event=>{ events.push(event); },dispositions:values=>{final=values;},executionFlow:values=>{flow=values;},
+    packagePin:'version/v0.11.x@95694b7dc1cd74541bfa893df336dc527e6ab2bc', diagnostic:value=>{diagnostic=value;},
     reserve: (root,plan,request,options) => catalogReservation(catalog,reservationClient,{tenant:'shop-a',principal:'alice',inspect:r=>owner.inspect('shop-a',r),
       approve:g=>owner.approve(g),readback},confirmation,options)(root,plan,request) });
   if (scenario === "approve" && outcome.status !== "COMPLETE") console.error(JSON.stringify({status:outcome.status,code:outcome.reason.code,approvals,trace:events.map(e=>({kind:e.kind,action:"action" in e?e.action:null})),effects:owner.inspect("shop-a","book-a").effects}));
   assert.equal(approvals,1);
+  assert.ok(diagnostic);
+  const evidence=diagnostic as CatalogDiagnosticManifest;
+  assert.equal(evidence.schemaVersion,'0.1');
+  assert.equal(evidence.domainAppRef,'examples/native-domain-app/combined');
+  assert.equal(evidence.packagePin,'version/v0.11.x@95694b7dc1cd74541bfa893df336dc527e6ab2bc');
+  assert.equal(evidence.businessOutcome.workflowStatus,outcome.status);
+  assert.equal(evidence.businessOutcome.planValidation,'PASSED');
+  assert.equal(evidence.execution.snapshotStatus,'complete');
+  assert.equal(evidence.invocations.length,model?(topology==='fixed'?2:3):0);
+  assert.equal(evidence.completeness.status,'PARTIAL');
+  assert.ok(evidence.lineage.some(edge=>edge.fromRef==='workflow:catalog-plan/value'&&edge.toRef==='workflow:catalog-verify/value'&&edge.status==='CONFIRMED'));
+  assert.ok(evidence.lineage.some(edge=>edge.fromRef==='catalog-planIn/input'&&edge.status==='UNKNOWN'));
+  if(model){
+    assert.ok(evidence.invocations.every(invocation=>invocation.status==='COMPLETE'));
+    assert.ok(evidence.invocations.every(invocation=>/^[a-f0-9]{64}$/.test(invocation.requestDigest)));
+    assert.ok(evidence.invocations.every(invocation=>/^[a-f0-9]{64}$/.test(invocation.promptDigest)));
+    assert.ok(evidence.invocations.every(invocation=>invocation.requestId&&invocation.observationRefs.length>0));
+    assert.ok(evidence.invocations.some(invocation=>invocation.action==='continue'));
+    assert.ok(evidence.toolExecutions.some(item=>item.phase==='tool-proposed'));
+    assert.ok(evidence.toolExecutions.some(item=>item.phase==='tool-actual'&&item.outcomeStatus==='COMPLETE'));
+    assert.ok(!JSON.stringify(evidence).includes(isbn));
+    assert.ok(!JSON.stringify(evidence).includes('Read-only planning.'));
+  }
   assert.ok(flow);const captured=flow as ExecutionFlowSnapshot;
   assert.equal(captured.status,'complete');
   const terminal=captured.records.find(r=>r.kind==='scope'&&r.phase==='closed'&&r.parentScopeId===undefined);
@@ -134,6 +160,8 @@ try {
   assert.equal(outcome.value.final.quantity,3);
   assert.ok(outcome.value.receipt);
   assert.equal(outcome.value.receipt.remaining,2);
+  assert.equal(evidence.businessOutcome.effectOutcome,'COMMITTED');
+  assert.equal(evidence.businessOutcome.receiptRef,outcome.value.receipt.id);
   assert.equal(outcome.value.receipt.version,1);
   assert.deepEqual(owner.inspect('shop-a','book-a'),{stock:2,version:1,effects:1});
   const receiptDb = new SQLiteDatabaseElement(join(folder,'inventory.sqlite'),{readOnly:true});
