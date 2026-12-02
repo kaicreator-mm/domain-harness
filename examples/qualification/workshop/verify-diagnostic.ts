@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { CliElement } from '@kaicreator/domain-harness';
 import type { ExecutionFlowSnapshot } from '@kaicreator/domain-harness';
 import { buildWorkshopDiagnosticManifest } from './diagnostic-manifest.js';
-import { baseline, SolverElement, WorkshopElement, validateSchedule, type Task } from './plan.js';
+import { baseline, SolverElement, WorkshopElement, validateSchedule, type Task, type Policy } from './plan.js';
 
 const tasks: readonly Task[] = Object.freeze([
   { id: 'a-inspect', order: 'a', stage: 'inspection', machine: 'inspection', duration: 2, after: [] },
@@ -42,7 +42,7 @@ const exactSolver = [
   "console.log(JSON.stringify(Number.isFinite(best) ? { status: 'OPTIMAL', starts: bestStarts, makespan: best, solver: 'fixture-enumeration-v1' } : { status: 'INFEASIBLE', solver: 'fixture-enumeration-v1' }));",
 ].join('\n');
 
-function oracle(input: readonly Task[]): number | null {
+function oracle(input: readonly Task[], policy: Policy): number | null {
   const pending = [...input];
   const ordered: Task[] = [];
   while (pending.length) {
@@ -59,10 +59,10 @@ function oracle(input: readonly Task[]): number | null {
     if (index === ordered.length) { best = makespan; return; }
     const task = ordered[index]!;
     const earliest = Math.max(0, ...task.after.map(id => starts[id]! + byId.get(id)!.duration));
-    for (let start = earliest; start + task.duration <= baseline.horizon; start++) {
+    for (let start = earliest; start + task.duration <= policy.horizon; start++) {
       let valid = true;
       for (let slot = start; slot < start + task.duration; slot++) {
-        if (occupied.has(task.machine + ':' + slot)) { valid = false; break; }
+        if ((policy.closed[task.machine] ?? []).includes(slot) || occupied.has(task.machine + ':' + slot)) { valid = false; break; }
       }
       if (!valid) continue;
       for (let slot = start; slot < start + task.duration; slot++) occupied.add(task.machine + ':' + slot);
@@ -85,7 +85,7 @@ const outcome = await new WorkshopElement(solver, baseline).run(tasks, {
 assert.equal(outcome.status, 'COMPLETE');
 if (outcome.status !== 'COMPLETE') throw new Error('WORKSHOP_FIXTURE_SOLVER_FAILED');
 assert.ok(snapshot);
-const expected = oracle(tasks);
+const expected = oracle(tasks, baseline);
 assert.equal(expected, 7);
 assert.equal(outcome.value.makespan, expected);
 assert.ok(validateSchedule(tasks, baseline, outcome.value.starts, outcome.value.makespan));
@@ -124,4 +124,42 @@ console.log(JSON.stringify({
   contextManifests: evidence.contextManifests.length,
   toolExecutions: evidence.toolExecutions.length,
   completeness: evidence.completeness.status,
+}));
+
+const impossible: Policy = { revision: 'shop-closed', horizon: 8, closed: { repair: [0, 1, 2, 3, 4, 5, 6, 7] } };
+const infeasibleBefore = solver.calls;
+let infeasibleSnapshot: ExecutionFlowSnapshot | undefined;
+const infeasible = await new WorkshopElement(solver, impossible).run(tasks, {
+  maxCalls: 4, maxSteps: 8, maxDepth: 2,
+}, { executionFlow: value => { infeasibleSnapshot = value; } });
+assert.equal(infeasible.status, 'REJECT');
+if (infeasible.status !== 'REJECT') throw new Error('WORKSHOP_INFEASIBLE_FIXTURE_FAILED');
+assert.equal(infeasible.reason.code, 'NO_FEASIBLE_PLAN');
+assert.equal(oracle(tasks, impossible), null);
+assert.ok(infeasibleSnapshot);
+const infeasibleEvidence = buildWorkshopDiagnosticManifest({
+  ...(process.env.CI_COMMIT_SHA ? { packagePin: 'git:' + process.env.CI_COMMIT_SHA } : {}),
+  tasks,
+  policy: impossible,
+  outcome: infeasible,
+  snapshot: infeasibleSnapshot as ExecutionFlowSnapshot,
+  solverCalls: solver.calls - infeasibleBefore,
+  solverRef: 'fixture-enumeration-v1',
+  solverResultClass: 'FORMAL_RESULT',
+  oracleMakespan: null,
+});
+assert.equal(infeasibleEvidence.businessOutcome.workflowStatus, 'REJECT');
+assert.equal(infeasibleEvidence.businessOutcome.planValidation, 'NOT_APPLICABLE');
+assert.equal(infeasibleEvidence.businessOutcome.solverOutcome, 'INFEASIBLE');
+assert.equal(infeasibleEvidence.businessOutcome.effectOutcome, 'NOT_APPLICABLE');
+assert.equal(infeasibleEvidence.toolExecutions[0]?.status, 'INFEASIBLE');
+assert.ok(infeasibleEvidence.toolExecutions[0]?.resultDigest);
+assert.ok(infeasibleEvidence.evidenceItems.some(item => item.truthClass === 'FORMAL_RESULT'));
+assert.ok(infeasibleEvidence.evidenceItems.some(item => item.truthClass === 'DOMAIN_VALIDATION'));
+console.log(JSON.stringify({
+  status: 'PASS_WORKSHOP_INFEASIBLE_EVIDENCE',
+  solverOutcome: infeasibleEvidence.businessOutcome.solverOutcome,
+  oracleMakespan: null,
+  planValidation: infeasibleEvidence.businessOutcome.planValidation,
+  resultDigestPresent: Boolean(infeasibleEvidence.toolExecutions[0]?.resultDigest),
 }));
