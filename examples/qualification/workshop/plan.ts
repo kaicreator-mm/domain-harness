@@ -1,5 +1,5 @@
 import { GraphQueryElement, StandardWorkflowSession } from '@kaicreator/domain-harness';
-import type { StandardWorkflowOutcome, WorkflowLimits, NativeWorkflowContext } from '@kaicreator/domain-harness';
+import type { StandardWorkflowOutcome, WorkflowLimits, NativeWorkflowContext, WorkflowObservation, ExecutionFlowSnapshot } from '@kaicreator/domain-harness';
 import { CliElement } from '@kaicreator/domain-harness';
 export type Task=Readonly<{id:string;order:string;stage:string;machine:string;duration:number;after:readonly string[]}>;
 export type Policy=Readonly<{revision:string;horizon:number;closed:Readonly<Record<string,readonly number[]>>}>;
@@ -51,10 +51,20 @@ export class SolverElement{
 export class WorkshopElement{
   private readonly graph=new GraphQueryElement();
   constructor(private readonly solver:SolverElement,private readonly p:Policy){}
-  run(tasks:readonly Task[],limits:WorkflowLimits):Promise<Outcome<Plan>>{
+  run(tasks:readonly Task[],limits:WorkflowLimits,options:Readonly<{
+    observe?:(event:WorkflowObservation)=>void;
+    executionFlow?:(snapshot:ExecutionFlowSnapshot)=>void;
+  }>={}):Promise<Outcome<Plan>>{
     // The fixed business plan requires its complete budget before starting the solver.
     if(![limits.maxCalls,limits.maxSteps,limits.maxDepth].every(Number.isSafeInteger)||limits.maxCalls<4||limits.maxSteps<8||limits.maxDepth<2)return Promise.resolve(stop('FAILED','WORKSHOP_TOTAL_BUDGET'));
-    return new StandardWorkflowSession(limits).run(root=>this.runIn(root,tasks));
+    const session=new StandardWorkflowSession(limits,{
+      ...(options.observe?{observe:options.observe}:{}),
+      ...(options.executionFlow?{executionFlow:{maxRecords:200}}:{}),
+    });
+    return session.run(root=>this.runIn(root,tasks)).then(outcome=>{
+      if(options.executionFlow)options.executionFlow(session.executionFlow());
+      return outcome;
+    });
   }
   async runIn(root:NativeWorkflowContext,tasks:readonly Task[],signal?:AbortSignal):Promise<Outcome<Plan>>{
     if(signal?.aborted)return stop('REJECT','CANCELLED');
