@@ -81,3 +81,9 @@ if (projection.kind === 'accepted') {
 - 生成期用 `DurableRebindManifest.definitionDigest(definition)` 计算现有定义摘要，生成的 Domain App 可以固化摘要；不需要引用 SDK 私有模块，不授予执行权限。
 - 宿主通过 `ClientWorkflowStoreElement.open(options, 'create-new')` 创建存储后，用 `inspectIdentity()` 读取当前已授权存储身份，将其保存在宿主自己的可信状态中。正常重开使用 `open-known` 和既有 `confirmContinuity`，SDK 不替宿主自证连续性。关闭或权限撤销后身份读取拒绝。
 - 完整公开 SDK 示例：[durable-context.mts](skills/domain-harness-spec/references/examples/durable-context.mts)，涵盖共享 Memory、报价检查点、正常重开、修订预算后的业务拒绝。示例是单买家、单宿主正常流程，不是通用安全策略或接管平台。
+
+### 客户端存储额度与生命周期（T06 候选）
+
+- 字段 `maxEntries` 限制未显式撤销/失效的记录数。移除后可在全局额度内写入新事实；旧引用和被撤销的相同事实仍不能恢复使用。单纯到期而未撤销的记录不自动释放字段槽位。
+- `maxMemoryRecords`、`maxPayloadBytes`、`maxPhysicalBytes`、扫描限额仍约束所有保留记录和墓碑。remove 清除业务值并保留撤销证据，不承诺 SQLite 文件缩小、物理安全擦除或无限循环写入。
+- `maxRuns` 是保留的运行记录总数（默认 1000），包括已确认交付的终态，不是并发数。达到额度返回 BOUND_EXCEEDED，不会自动清空、覆盖或新建库。宿主可使用现有授权 `configureLimits` 调整容量，并保存新的可信存储身份；独立业务分区和存储生命周期由宿主管理，不能把未决外部操作、旧库去重身份或失效事实自动迁移/重置。SDK 不提供自动归档、轮转或终态记录删除。

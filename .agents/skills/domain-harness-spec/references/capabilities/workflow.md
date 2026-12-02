@@ -111,3 +111,7 @@ API: selectMemoryContext compactMemoryContext validateMemoryArtifact assembleMem
 ## 宿主正常存储接入（R178 候选）
 
 生成期 `DurableRebindManifest.definitionDigest` 复用现有摘要，宿主在首次创建后通过 `ClientWorkflowStoreElement#inspectIdentity` 获取实际当前身份并自行可信保存；不以当前文件读回冒充连续性证明。实际公开 SDK 示例见 [durable-context.mts](../examples/durable-context.mts)。无需私有模块导入、另一个执行器或新配置层。
+
+## 客户端容量（T06 候选）
+
+显式 remove/revoke 或失效记录不再占用字段 maxEntries；墓碑仍占全局记录和字节额度。未撤销的到期记录不自动回收。maxRuns 统计全部保留运行而非并发，已确认交付也不删除去重身份；用现有授权 configureLimits 调整，并由宿主负责可信身份与长期存储生命周期。无需新增清理调度器、备份平台或迁移引擎。

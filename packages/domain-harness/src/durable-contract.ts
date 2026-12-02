@@ -65,6 +65,7 @@ export interface DurableStoreLimits {
   readonly maxLocalMemoryBytes: number;
   readonly maxReturnItems: number;
   readonly maxExaminedItems: number;
+  /** 总保留运行数，包含已确认交付的终态运行；不是并发数。 */
   readonly maxRuns: number;
   readonly maxMemoryRecords: number;
   readonly maxOccurrencesPerRun: number;
@@ -331,6 +332,7 @@ export interface MemoryCandidate<T> {readonly value:T;readonly origin:'user'|'au
  * @dhCapability workflow
  */
 export interface MemoryField<T> {readonly codec:DurableValueCodec<T>;readonly scopes:readonly MemoryScopeKind[];
+ /** 未撤销/未失效的记录数上限；全局记录及字节额度仍包含墓碑。 */
  readonly maxEntries:number;readonly retentionMs:number;readonly confirm:(candidate:MemoryCandidate<T>)=>DurableReply<Readonly<{value:T;confirmation:ConfirmationView}>>}
 /** 领域记忆字段与值类型映射。
  * @dhKind type
