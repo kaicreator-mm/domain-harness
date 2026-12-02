@@ -295,7 +295,7 @@ export function buildCatalogDiagnosticManifest(input: Readonly<{
   const runRefs = distinct(records.map(item => item.runId));
   const scopeRefs = distinct(records.map(item => item.scopeId));
   const assets: CatalogDiagnosticManifest['assets'][number][] = [
-    { assetRef: 'workflow:catalog-reasoning', assetKind: 'Workflow', relation: 'used' },
+    { assetRef: 'workflow:catalog-reasoning', assetKind: 'Workflow', ...(input.packagePin ? { revision: input.packagePin } : {}), relation: 'used' },
   ];
   if (input.selectedRuleRevision) assets.push({
     assetRef: 'rule:catalog-isbn',
@@ -340,7 +340,7 @@ export function buildCatalogDiagnosticManifest(input: Readonly<{
   });
   const actualToolNames = new Set(toolExecutions.filter(item => item.phase === 'tool-actual').map(item => item.toolRef));
   for (const toolName of distinct(input.invocations.flatMap(item => item.toolNames ?? []))) {
-    assets.push({ assetRef: 'function:' + toolName, assetKind: 'Function', relation: actualToolNames.has(toolName) ? 'used' : 'selected' });
+    assets.push({ assetRef: 'function:' + toolName, assetKind: 'Function', ...(input.packagePin ? { revision: input.packagePin } : {}), relation: actualToolNames.has(toolName) ? 'used' : 'selected' });
   }
   const lineage: CatalogDiagnosticManifest['lineage'][number][] = [];
   const seenScopeEdges = new Set<string>();
@@ -445,6 +445,8 @@ export function buildCatalogDiagnosticManifest(input: Readonly<{
     'SHA-256 digests are integrity/comparison aids, not anonymization; exclude secrets and low-entropy sensitive values or use keyed digests',
     'this App-side recorder assumes sequential ModelElement invocations; concurrent calls require explicit correlation IDs',
     'authority readback status/ref is not separately exposed for unconfirmed reservations; effect finality remains UNKNOWN',
+    'ModelProfile identity is observed, but its effective configuration revision/digest is not exposed by this Consumer',
+    'no standalone Knowledge or Strategy asset participates in this catalog fixture; do not infer coverage for those asset types',
   ];
   if (!input.packagePin) limitations.push('Domain App immutable package pin was not supplied by the caller');
   if (input.snapshot.status !== 'complete') limitations.push('ExecutionFlow snapshot is ' + input.snapshot.status);
