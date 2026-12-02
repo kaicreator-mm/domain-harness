@@ -221,6 +221,7 @@ export interface CatalogDiagnosticManifest {
     planRevision?: number;
   }>[];
   readonly toolExecutions: readonly Readonly<{
+    executionRef: string;
     requestRef?: string;
     toolRef: string;
     phase: 'tool-proposed' | 'tool-actual';
@@ -330,12 +331,14 @@ export function buildCatalogDiagnosticManifest(input: Readonly<{
   const toolExecutions = decisions.flatMap(item => {
     if (item.phase !== 'tool-proposed' && item.phase !== 'tool-actual') return [];
     const meta = metadataRecord(item.metadata);
+    const ref = decisionRef(item);
     return [{
+      executionRef: ref,
       ...(typeof meta.requestRef === 'string' ? { requestRef: meta.requestRef } : {}),
       toolRef: typeof meta.selected === 'string' ? meta.selected : 'unknown-tool',
       phase: item.phase,
       ...(typeof meta.outcomeStatus === 'string' ? { outcomeStatus: meta.outcomeStatus } : {}),
-      decisionRef: decisionRef(item),
+      decisionRef: ref,
     }];
   });
   const actualToolNames = new Set(toolExecutions.filter(item => item.phase === 'tool-actual').map(item => item.toolRef));
@@ -387,7 +390,7 @@ export function buildCatalogDiagnosticManifest(input: Readonly<{
   });
   for (const toolExecution of toolExecutions) {
     evidenceItems.push({
-      evidenceRef: toolExecution.decisionRef,
+      evidenceRef: toolExecution.executionRef,
       truthClass: toolExecution.phase === 'tool-proposed' ? 'MODEL_CLAIM' : 'FACT',
       sourceRef: toolExecution.phase === 'tool-proposed'
         ? 'model-tool-proposal'
