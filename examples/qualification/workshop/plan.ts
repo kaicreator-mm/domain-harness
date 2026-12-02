@@ -72,7 +72,7 @@ export class WorkshopElement{
       goal:'validated workshop schedule',
       requiredKnowledge:[],
       terminalReads:0,
-      validate:outcome=>outcome.status==='COMPLETE'&&validateSchedule(tasks,this.p,outcome.value.starts,outcome.value.makespan)
+      validate:plan=>validateSchedule(tasks,this.p,plan.starts,plan.makespan)
         ?ok(undefined):stop('UNKNOWN','WORKSHOP_FINAL_VALIDATION'),
     }).then(outcome=>{
       if(options.executionFlow)options.executionFlow(session.executionFlow());
