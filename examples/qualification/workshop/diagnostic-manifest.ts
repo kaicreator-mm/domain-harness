@@ -42,9 +42,11 @@ export interface WorkshopDiagnosticManifest {
   readonly invocations: readonly [];
   readonly contextManifests: readonly [];
   readonly toolExecutions: readonly Readonly<{
+    executionRef: string;
     toolRef: string;
     phase: 'tool-actual';
     status: string;
+    resultClass: 'FORMAL_RESULT' | 'EMPIRICAL_RESULT';
     inputDigest: string;
     resultDigest?: string;
   }>[];
@@ -116,13 +118,13 @@ export function preflightWorkshopEvidence(bundle: WorkshopDiagnosticManifest): W
   if (execution) {
     const edge = bundle.lineage.find(item => item.relation === 'passed_as_input' &&
       item.fromRef === 'workshop-input:' + execution.inputDigest &&
-      item.toRef.startsWith('solver-invocation:') && item.status === 'CONFIRMED' &&
+      item.toRef === execution.executionRef && item.status === 'CONFIRMED' &&
       item.evidenceRef === item.toRef);
     if (!edge) blockers.push('solver_input_lineage_not_confirmed');
     else verifiedFacts.push('solver_input_lineage_confirmed');
 
-    const result = bundle.evidenceItems.find(item => item.sourceRef === execution.toolRef &&
-      item.truthClass === (execution.status === 'OPTIMAL' || execution.status === 'INFEASIBLE' ? 'FORMAL_RESULT' : 'EMPIRICAL_RESULT') &&
+    const result = bundle.evidenceItems.find(item => item.evidenceRef === execution.executionRef &&
+      item.sourceRef === execution.toolRef && item.truthClass === execution.resultClass &&
       item.digest === execution.resultDigest);
     if (!result) blockers.push('solver_result_truth_class_or_digest_not_linked');
     else verifiedFacts.push('solver_result_truth_class_and_digest_linked');
@@ -195,11 +197,13 @@ export function buildWorkshopDiagnosticManifest(input: Readonly<{
   const resultDigest = input.solverCalls === 0 ? undefined : plan
     ? digest({ starts: plan.starts, makespan: plan.makespan, solver: plan.solver })
     : digest({ solverOutcome, inputDigest, solverRef: input.solverRef });
-  const solverInvocationRef = 'solver-invocation:' + input.solverCalls;
+  const solverExecutionRef = 'tool-execution:' + input.solverRef + ':' + input.solverCalls;
   const toolExecutions = input.solverCalls > 0 ? [{
+    executionRef: solverExecutionRef,
     toolRef: input.solverRef,
     phase: 'tool-actual' as const,
     status: solverOutcome,
+    resultClass: input.solverResultClass,
     inputDigest,
     ...(resultDigest ? { resultDigest } : {}),
   }] : [];
@@ -220,10 +224,10 @@ export function buildWorkshopDiagnosticManifest(input: Readonly<{
   }
   if (input.solverCalls > 0) lineage.push({
     fromRef: 'workshop-input:' + inputDigest,
-    toRef: solverInvocationRef,
+    toRef: solverExecutionRef,
     relation: 'passed_as_input',
     status: 'CONFIRMED',
-    evidenceRef: solverInvocationRef,
+    evidenceRef: solverExecutionRef,
   });
   const executionSummary = { snapshotStatus: input.snapshot.status, recordCount: records.length, runRefs, scopeRefs, decisionRefs, observationRefs };
   const evidenceItems: WorkshopDiagnosticManifest['evidenceItems'][number][] = [{
@@ -233,7 +237,7 @@ export function buildWorkshopDiagnosticManifest(input: Readonly<{
     digest: digest(executionSummary),
   }];
   if (resultDigest) evidenceItems.push({
-    evidenceRef: solverInvocationRef,
+    evidenceRef: solverExecutionRef,
     truthClass: input.solverResultClass,
     sourceRef: input.solverRef,
     digest: resultDigest,
@@ -265,7 +269,7 @@ export function buildWorkshopDiagnosticManifest(input: Readonly<{
     assets: Object.freeze([
       Object.freeze({ assetRef: 'workflow:workshop', assetKind: 'Workflow' as const, ...(input.packagePin ? { revision: input.packagePin } : {}), relation: 'used' as const }),
       Object.freeze({ assetRef: 'policy:' + input.policy.revision, assetKind: 'Policy' as const, revision: input.policy.revision, digest: digest(input.policy), relation: 'used' as const }),
-      Object.freeze({ assetRef: 'function:' + input.solverRef, assetKind: 'Function' as const, relation: input.solverCalls > 0 ? 'used' as const : 'selected' as const }),
+      Object.freeze({ assetRef: 'function:' + input.solverRef, assetKind: 'Function' as const, ...(input.packagePin ? { revision: input.packagePin } : {}), relation: input.solverCalls > 0 ? 'used' as const : 'selected' as const }),
     ]),
     invocations: Object.freeze([]),
     contextManifests: Object.freeze([]),
