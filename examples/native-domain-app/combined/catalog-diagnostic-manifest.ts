@@ -286,11 +286,11 @@ export function buildCatalogDiagnosticManifest(input: Readonly<{
       digest: invocation.promptDigest,
       relation: 'used',
     });
-    assets.push({
+    if (invocation.toolNames && invocation.toolNames.length > 0) assets.push({
       assetRef: 'tool-schema:' + invocation.requestKey,
       assetKind: 'ToolSchema',
       digest: invocation.toolSchemaDigest,
-      relation: invocation.toolSchemaDigest === digest([]) ? 'selected' : 'used',
+      relation: 'used',
     });
     assets.push({
       assetRef: 'output-schema:' + invocation.requestKey,
@@ -383,11 +383,20 @@ export function buildCatalogDiagnosticManifest(input: Readonly<{
       digest: invocation.responseDigest,
     });
   }
-  if (verifyDecision) evidenceItems.push({
-    evidenceRef: decisionRef(verifyDecision),
-    truthClass: 'DOMAIN_VALIDATION',
-    sourceRef: 'catalog.verifyCurrent',
-  });
+  if (verifyDecision) {
+    const meta = metadataRecord(verifyDecision.metadata);
+    evidenceItems.push({
+      evidenceRef: decisionRef(verifyDecision),
+      truthClass: 'DOMAIN_VALIDATION',
+      sourceRef: 'catalog.verifyCurrent',
+      digest: digest({
+        selected: meta.selected,
+        outcomeStatus: meta.outcomeStatus,
+        verification: meta.verification,
+        ...(typeof meta.resultRef === 'string' ? { resultRef: meta.resultRef } : {}),
+      }),
+    });
+  }
   if (input.receiptRef) evidenceItems.push({
     evidenceRef: 'receipt:' + input.receiptRef,
     truthClass: 'DOMAIN_VALIDATION',
