@@ -74,7 +74,7 @@ try {
     setImmediate(() => actual.submit({intentId:p.intentId,revision:p.revision,decisionKey:p.decisionKey,action:'submit',values:{approve:scenario==='decline'?'no':'yes'}}));
   }});
   const outcome = await runCatalogReasoning(catalog,input,{ interaction, topology, previewIntent:model?'What would the changed order cost?':'preview', ...(model ? { model } : {}), current:()=>true, observe:event=>{ events.push(event); },dispositions:values=>{final=values;},executionFlow:values=>{flow=values;},
-    packagePin:'version/v0.11.x@95694b7dc1cd74541bfa893df336dc527e6ab2bc', diagnostic:value=>{diagnostic=value;},
+    ...(process.env.CI_COMMIT_SHA ? { packagePin:'git:'+process.env.CI_COMMIT_SHA } : {}), diagnostic:value=>{diagnostic=value;},
     reserve: (root,plan,request,options) => catalogReservation(catalog,reservationClient,{tenant:'shop-a',principal:'alice',inspect:r=>owner.inspect('shop-a',r),
       approve:g=>owner.approve(g),readback},confirmation,options)(root,plan,request) });
   if (scenario === "approve" && outcome.status !== "COMPLETE") console.error(JSON.stringify({status:outcome.status,code:outcome.reason.code,approvals,trace:events.map(e=>({kind:e.kind,action:"action" in e?e.action:null})),effects:owner.inspect("shop-a","book-a").effects}));
@@ -83,7 +83,7 @@ try {
   const evidence=diagnostic as CatalogDiagnosticManifest;
   assert.equal(evidence.schemaVersion,'0.1');
   assert.equal(evidence.domainAppRef,'examples/native-domain-app/combined');
-  assert.equal(evidence.packagePin,'version/v0.11.x@95694b7dc1cd74541bfa893df336dc527e6ab2bc');
+  assert.equal(evidence.packagePin,process.env.CI_COMMIT_SHA ? 'git:'+process.env.CI_COMMIT_SHA : undefined);
   assert.equal(evidence.businessOutcome.workflowStatus,outcome.status);
   assert.equal(evidence.businessOutcome.planValidation,'PASSED');
   assert.equal(evidence.execution.snapshotStatus,'complete');
