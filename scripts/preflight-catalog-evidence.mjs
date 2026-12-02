@@ -23,7 +23,12 @@ export function preflightCatalogEvidence(bundle) {
   const ruleAssets = assets.filter(item => item.assetKind === 'Rule');
   if (ruleAssets.some(item => typeof item.revision !== 'string' || item.revision.length === 0)) blockers.push('rule_asset_revision_missing');
   const unpinnedProfiles = assets.filter(item => item.assetKind === 'ModelProfile' && !item.revision && !item.digest);
-  if (unpinnedProfiles.length > 0) unresolved.push('effective_model_profile_configuration_revision_or_digest_not_exposed');
+  if (unpinnedProfiles.length > 0) {
+    unresolved.push('effective_model_profile_configuration_revision_or_digest_not_exposed');
+    if (!bundle.completeness?.limitations?.some(item => item.includes('ModelProfile identity'))) {
+      blockers.push('model_profile_pin_limitation_not_disclosed');
+    }
+  }
   if (bundle.execution?.snapshotStatus !== 'complete') blockers.push('execution_snapshot_not_complete');
   else verifiedFacts.push('execution_snapshot_complete');
 
@@ -117,6 +122,6 @@ export function preflightCatalogEvidence(bundle) {
       toolExecutionCount: actual.length,
       unknownLineageCount: unknownEdges.length,
     },
-    analysisScope: 'This Consumer fixture only; no production-model quality or generic SDK capability claim.',
+    analysisScope: 'This Consumer fixture only; effective ModelProfile configuration is unpinned, so no model-specific causal claim; no production-model quality or generic SDK capability claim.',
   };
 }
