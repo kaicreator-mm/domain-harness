@@ -319,16 +319,16 @@ export class ManagedRuntime {
   public hasFlowDecision(scope: ManagedScope, seq: number, factRevision: number): boolean {
     return this.#flow?.some(r=>r.kind==='decision'&&r.seq===seq&&r.scopeId===scope.id&&r.factRevision===factRevision)??false;
   }
-  public captureDecision(scope: ManagedScope, input: Readonly<{rule:string;version:string;applicability:string;selected:string;reason:string;domain?:string;package?:string;strategy?:string;verification?:'authority-readback'|'app-assertion'|'model-assessment'|'unknown';feedback?:string}>): Outcome<number | undefined> {
+  public captureDecision(scope: ManagedScope, input: Readonly<{rule:string;version:string;applicability:string;selected:string;reason:string;domain?:string;package?:string;strategy?:string;verification?:'authority-readback'|'app-assertion'|'model-assessment'|'unknown';feedback?:string;domainVersion?:string;packageVersion?:string;strategyVersion?:string;workflowRef?:string;factsRef?:string;resultRef?:string;guardRef?:string;validityRef?:string}>): Outcome<number | undefined> {
     const limit=this.control.executionFlow?.maxRecords;
     if(limit===undefined||this.#flowDropped)return ok(undefined);
     if((this.#flow?.length??0)>=limit){this.#flowDropped=true;return ok(undefined);}
     try {
-      const {rule,version,applicability,selected,reason,domain,package:packageId,strategy,verification,feedback}=input;
-      if(![rule,version,applicability,selected,reason,...[domain,packageId,strategy,feedback].filter(x=>x!==undefined)].every(x=>typeof x==='string'&&x.length>0&&x.length<=1024)){this.#flowDropped=true;return ok(undefined);}
+      const {rule,version,applicability,selected,reason,domain,package:packageId,strategy,verification,feedback,domainVersion,packageVersion,strategyVersion,workflowRef,factsRef,resultRef,guardRef,validityRef}=input;
+      if(![rule,version,applicability,selected,reason,...[domain,packageId,strategy,feedback,domainVersion,packageVersion,strategyVersion,workflowRef,factsRef,resultRef,guardRef,validityRef].filter(x=>x!==undefined)].every(x=>typeof x==='string'&&x.length>0&&x.length<=1024)){this.#flowDropped=true;return ok(undefined);}
       if(verification!==undefined&&!(['authority-readback','app-assertion','model-assessment','unknown'].includes(verification))){this.#flowDropped=true;return ok(undefined);}
       const seq=this.sequence();
-      const metadata={rule,version,applicability,selected,reason,...(domain===undefined?{}:{domain}),...(packageId===undefined?{}:{package:packageId}),...(strategy===undefined?{}:{strategy}),...(verification===undefined?{}:{verification}),...(feedback===undefined?{}:{feedback})};
+      const metadata={rule,version,applicability,selected,reason,...(domain===undefined?{}:{domain}),...(packageId===undefined?{}:{package:packageId}),...(strategy===undefined?{}:{strategy}),...(verification===undefined?{}:{verification}),...(feedback===undefined?{}:{feedback}),...Object.fromEntries(Object.entries({domainVersion,packageVersion,strategyVersion,workflowRef,factsRef,resultRef,guardRef,validityRef}).filter(([,v])=>v!==undefined))};
       (this.#flow??=[]).push(Object.freeze({runId:this.runId,scopeId:scope.id,...(scope.parentId===undefined?{}:{parentScopeId:scope.parentId}),seq,factRevision:this.#last?.epoch??0,kind:'decision',phase:'selected',metadata:Object.freeze(metadata)}));
       return ok(seq);
     }catch{this.#flowDropped=true;return ok(undefined);}
