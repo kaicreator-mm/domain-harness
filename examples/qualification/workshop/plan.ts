@@ -58,6 +58,13 @@ export class WorkshopElement{
     // The fixed business plan requires its complete budget before starting the solver.
     if(![limits.maxCalls,limits.maxSteps,limits.maxDepth].every(Number.isSafeInteger)||limits.maxCalls<4||limits.maxSteps<8||limits.maxDepth<2)return Promise.resolve(stop('FAILED','WORKSHOP_TOTAL_BUDGET'));
     const session=new StandardWorkflowSession(limits,{
+      knowledge:{
+        current:()=>({epoch:0,context:{scope:'workshop',revisions:new Map<string,string>()}}),
+        equal:(_key,left,right)=>Object.is(left,right),
+        maxItems:16,
+      },
+      current:()=>true,
+      limits:{maxWork:50_000_000,maxActiveMs:90_000,maxSettlementMs:2000,maxNoProgress:6,maxEvents:200,maxActiveScopes:16},
       ...(options.observe?{observe:options.observe}:{}),
       ...(options.executionFlow?{executionFlow:{maxRecords:200}}:{}),
     });
