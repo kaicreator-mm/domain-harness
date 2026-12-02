@@ -115,6 +115,7 @@ assert.ok(evidence.evidenceItems.some(item => item.truthClass === 'EMPIRICAL_RES
 assert.ok(evidence.evidenceItems.some(item => item.truthClass === 'DOMAIN_VALIDATION'));
 assert.equal(evidence.completeness.status, 'PARTIAL');
 const preflight = preflightWorkshopEvidence(evidence);
+assert.deepEqual(preflight.blockers, []);
 assert.equal(preflight.status, 'READY_SCOPED');
 assert.equal(preflight.analysisAllowed, true);
 assert.ok(preflight.verifiedFacts.includes('model_and_context_fields_explicitly_not_applicable'));
