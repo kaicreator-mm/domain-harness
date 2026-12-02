@@ -187,7 +187,7 @@ export function buildWorkshopDiagnosticManifest(input: Readonly<{
     item.runId + '/' + item.scopeId + '/' + String(item.seq);
   const decisionRefs = Object.freeze(decisionRecords.map(decisionRef));
   const observationRefs = Object.freeze(records.map(item => item.runId + '/' + item.scopeId + '/' + String(item.seq)));
-  const inputDigest = digest({ tasks: input.tasks, policy: input.policy });
+  const inputDigest = digest({ tasks: input.tasks, horizon: input.policy.horizon, closed: input.policy.closed });
   const plan = input.outcome.status === 'COMPLETE' ? input.outcome.value : undefined;
   const solverOutcome = input.solverCalls === 0 ? 'NOT_RUN' as const :
     plan ? 'OPTIMAL' as const :
@@ -248,13 +248,13 @@ export function buildWorkshopDiagnosticManifest(input: Readonly<{
   if (plan) evidenceItems.push({
     evidenceRef: 'independent-ts-oracle',
     truthClass: 'DOMAIN_VALIDATION',
-    sourceRef: 'workshop.verify.ts:oracle+validateSchedule',
+    sourceRef: 'verify-diagnostic.ts:oracle+validateSchedule',
     digest: digest({ oracleMakespan: input.oracleMakespan, solverMakespan: plan.makespan, scheduleValid }),
   });
   else if (solverOutcome === 'INFEASIBLE') evidenceItems.push({
     evidenceRef: 'independent-ts-oracle',
     truthClass: 'DOMAIN_VALIDATION',
-    sourceRef: 'workshop.verify.ts:oracle',
+    sourceRef: 'verify-diagnostic.ts:oracle',
     digest: digest({ oracleMakespan: input.oracleMakespan, solverOutcome, agreement: input.oracleMakespan === null }),
   });
   return Object.freeze({
