@@ -68,6 +68,13 @@ export function preflightCatalogEvidence(bundle) {
   const proposed = decisions.filter(item => item.phase === 'tool-proposed');
   const actual = decisions.filter(item => item.phase === 'tool-actual');
   if (proposed.length !== actual.length) blockers.push('tool_proposal_actual_cardinality_mismatch');
+  for (const item of decisions) {
+    if (typeof item.executionRef !== 'string' || !item.executionRef ||
+        item.executionRef !== item.decisionRef) blockers.push('tool_execution_identity_missing_or_unbound');
+    if (!bundle.evidenceItems?.some(evidence => evidence.evidenceRef === item.executionRef)) {
+      blockers.push('tool_execution_evidence_ref_missing');
+    }
+  }
   for (const proposal of proposed) {
     if (!actual.some(execution => execution.toolRef === proposal.toolRef &&
       execution.requestRef === proposal.requestRef && execution.outcomeStatus === 'COMPLETE')) {
