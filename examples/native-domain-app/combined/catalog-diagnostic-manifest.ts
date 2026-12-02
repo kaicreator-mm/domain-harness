@@ -201,8 +201,9 @@ export interface CatalogDiagnosticManifest {
   }>;
   readonly assets: readonly Readonly<{
     assetRef: string;
-    assetKind: 'Workflow' | 'Rule' | 'ModelProfile' | 'Function';
+    assetKind: 'Workflow' | 'Rule' | 'Prompt' | 'ToolSchema' | 'OutputSchema' | 'ModelProfile' | 'Function';
     revision?: string;
+    digest?: string;
     relation: 'used' | 'selected';
   }>[];
   readonly invocations: readonly CatalogInvocationEvidence[];
@@ -277,6 +278,27 @@ export function buildCatalogDiagnosticManifest(input: Readonly<{
     revision: input.selectedRuleRevision,
     relation: 'selected',
   });
+  for (const invocation of input.invocations) {
+    assets.push({
+      assetRef: 'prompt:' + invocation.requestKey,
+      assetKind: 'Prompt',
+      ...(input.packagePin ? { revision: input.packagePin } : {}),
+      digest: invocation.promptDigest,
+      relation: 'used',
+    });
+    assets.push({
+      assetRef: 'tool-schema:' + invocation.requestKey,
+      assetKind: 'ToolSchema',
+      digest: invocation.toolSchemaDigest,
+      relation: invocation.toolSchemaDigest === digest([]) ? 'selected' : 'used',
+    });
+    assets.push({
+      assetRef: 'output-schema:' + invocation.requestKey,
+      assetKind: 'OutputSchema',
+      digest: invocation.outputSchemaDigest,
+      relation: 'used',
+    });
+  }
   for (const profileId of distinct(input.invocations.map(item => item.profileId).filter((item): item is string => Boolean(item)))) {
     assets.push({ assetRef: 'model-profile:' + profileId, assetKind: 'ModelProfile', relation: 'used' });
   }
@@ -324,6 +346,35 @@ export function buildCatalogDiagnosticManifest(input: Readonly<{
     status: 'UNKNOWN',
   });
   const evidenceItems: CatalogDiagnosticManifest['evidenceItems'][number][] = [];
+  const executionSummary = {
+    snapshotStatus: input.snapshot.status,
+    recordCount: records.length,
+    runRefs,
+    scopeRefs,
+    decisionRefs: distinct(decisionRefs),
+    observationRefs: distinct(observationRefs),
+  };
+  evidenceItems.push({
+    evidenceRef: 'execution-flow-snapshot',
+    truthClass: 'FACT',
+    sourceRef: 'WorkflowObservation/ExecutionFlowSnapshot',
+    digest: digest(executionSummary),
+  });
+  for (const toolExecution of toolExecutions) {
+    evidenceItems.push({
+      evidenceRef: toolExecution.decisionRef,
+      truthClass: toolExecution.phase === 'tool-proposed' ? 'MODEL_CLAIM' : 'FACT',
+      sourceRef: toolExecution.phase === 'tool-proposed'
+        ? 'model-tool-proposal'
+        : 'catalog-tool-execution',
+      digest: digest({
+        toolRef: toolExecution.toolRef,
+        phase: toolExecution.phase,
+        ...(toolExecution.requestRef ? { requestRef: toolExecution.requestRef } : {}),
+        ...(toolExecution.outcomeStatus ? { outcomeStatus: toolExecution.outcomeStatus } : {}),
+      }),
+    });
+  }
   for (const invocation of input.invocations) {
     if (invocation.responseDigest) evidenceItems.push({
       evidenceRef: invocation.invocationRef + '/response',
