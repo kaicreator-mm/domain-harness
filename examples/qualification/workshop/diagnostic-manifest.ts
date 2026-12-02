@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { ExecutionFlowSnapshot, WorkflowObservation, StandardWorkflowOutcome } from '@kaicreator/domain-harness';
+import { validateSchedule } from './plan.js';
 import type { Plan, Policy, Task } from './plan.js';
 
 const record = (value: unknown): value is Record<string, unknown> =>
@@ -72,7 +73,6 @@ export function buildWorkshopDiagnosticManifest(input: Readonly<{
   policy: Policy;
   outcome: StandardWorkflowOutcome<Plan>;
   snapshot: ExecutionFlowSnapshot;
-  observations: readonly WorkflowObservation[];
   solverCalls: number;
   solverRef: string;
   oracleMakespan: number | null;
@@ -87,8 +87,8 @@ export function buildWorkshopDiagnosticManifest(input: Readonly<{
   const observationRefs = Object.freeze(records.map(item => item.runId + '/' + item.scopeId + '/' + String(item.seq)));
   const inputDigest = digest({ tasks: input.tasks, policy: input.policy });
   const plan = input.outcome.status === 'COMPLETE' ? input.outcome.value : undefined;
-  const scheduleValid = plan ? input.observations.length >= 0 && input.oracleMakespan !== null &&
-    plan.makespan === input.oracleMakespan : false;
+  const scheduleValid = plan ? validateSchedule(input.tasks, input.policy, plan.starts, plan.makespan) &&
+    input.oracleMakespan !== null && plan.makespan === input.oracleMakespan : false;
   const planValidation = plan && scheduleValid ? 'PASSED' as const : plan ? 'FAILED' as const : 'UNKNOWN' as const;
   const solverOutcome = input.solverCalls === 0 ? 'NOT_RUN' as const :
     plan ? 'OPTIMAL' as const :
