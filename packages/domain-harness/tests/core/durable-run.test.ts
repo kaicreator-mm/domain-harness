@@ -2613,3 +2613,31 @@ test('R177 deterministic root: ordinary Function calls stay in memory until the 
     assert.equal(entered,calls);
   }finally{raw?.close();store?.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+test('T06: retained acknowledged runs count toward store capacity; authorized increase preserves request deduplication',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-t06-run-capacity-')),path=join(dir,'client.sqlite');
+  const manifest=DurableRebindManifest.declare(()=>{}),def=definition('catalog',quantity,manifest,v=>v);
+  let known:KnownStoreIdentity|undefined,store:DurableClientStore|undefined;
+  const options:StoreOptions={path,namespace:'app',storeId:'capacity',declarations:manifest,policy:policy(()=>known,()=>1000),limits:{maxRuns:2}};
+  try{
+    store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+    let bound=take(store.bind(def));
+    const ids:string[]=[];
+    for(let i=1;i<=2;i++){
+      const run:import('../../src/durable-contract.js').RunView=take(store.createRun(bound,'quote-'+i,BigInt(i)));
+      assert.equal(take(await store.resumeBound(bound,run.id,run.revision)).phase,'SUCCEEDED');
+      const result=take(store.readInitialResult(bound,run.id));
+      take(store.acknowledgeBoundResult(bound,run.id,result.resultRevision));ids.push(run.id);
+    }
+    assert.deepEqual(store.createRun(bound,'quote-3',3n),{kind:'rejected',code:'BOUND_EXCEEDED'});
+    assert.equal(take(store.createRun(bound,'quote-1',1n)).id,ids[0]);
+    assert.equal(take(store.configureLimits(0,{maxRuns:3})).limits.maxRuns,3);
+    known=store.identity;take(store.close());
+    store=take(DurableClientStore.open({...options,limits:{maxRuns:3}},'open-known'));bound=take(store.bind(def));
+    // Existing request identity includes the original policy; a changed policy cannot recreate it.
+    assert.deepEqual(store.createRun(bound,'quote-1',1n),{kind:'rejected',code:'REVISION_CONFLICT'});
+    assert.equal(take(store.inspectBoundRun(bound,ids[0]!)).phase,'SUCCEEDED');
+    assert.equal(take(store.createRun(bound,'quote-3',3n)).phase,'CREATED');
+    assert.deepEqual(store.createRun(bound,'quote-4',4n),{kind:'rejected',code:'BOUND_EXCEEDED'});
+  }finally{store?.close();rmSync(dir,{recursive:true,force:true});}
+});

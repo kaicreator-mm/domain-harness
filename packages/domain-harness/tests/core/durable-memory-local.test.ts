@@ -852,3 +852,59 @@ test('T03b/c: real child workflow captures and reads its own typed local Memory 
     await exercise('child-memory-repair',inspection,new Date('2027-01-01T00:00:00Z'),new Date('2027-01-08T00:00:00Z'));
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('T06: local and shared field slots are reusable after removal, with retained global quota and stale fact denial',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'dh-t06-memory-capacity-')),path=join(dir,'client.sqlite');
+  const user={kind:'user' as const,id:'buyer'};
+  const shared:MemoryDomain<{plan:bigint}>={id:'capacity-budget',pin:'v1',fields:{plan:{
+    codec:quantity,scopes:['user'],maxEntries:2,retentionMs:1000,confirm:c=>{
+      const source=c.provenance[0];
+      return c.origin==='user'&&source?.sourceId==='buyer-confirmed'?
+        {kind:'accepted',value:{value:c.value,confirmation:{status:'confirmed',source}}}:{kind:'rejected',code:'SCOPE_DENIED'};
+    }
+  }}};
+  const manifest=DurableRebindManifest.declare(r=>r.memory(shared));
+  const def=definition('catalog',quantity,manifest,()=>{});
+  let known:KnownStoreIdentity|undefined,store:DurableClientStore|undefined;
+  const policy:TrustedHostPolicy={
+    authorize:()=>({kind:'accepted',value:undefined}),
+    currentOwner:()=>({id:'capacity-test',hostId:'local',processId:process.pid,incarnationNonce:'one'}),
+    trustedNow:()=>({kind:'accepted',value:{wallMs:1000,sourceId:'clock'}}),
+    confirmContinuity:i=>JSON.stringify(i)===JSON.stringify(known)?{kind:'accepted',value:undefined}:{kind:'rejected',code:'RESTORE_UNPROVEN'},
+    confirmExclusiveMaintenance:()=>({kind:'rejected',code:'OWNER_UNPROVEN'}),confirmFormerStopped:()=>({kind:'rejected',code:'OWNER_UNPROVEN'}),
+    verifyCurrentness:async()=>({kind:'rejected',code:'RESTORE_UNPROVEN'})
+  };
+  const options:StoreOptions={path,namespace:'app',storeId:'capacity',declarations:manifest,policy,limits:{maxMemoryRecords:6}};
+  const sharedFact=(value:bigint):MemoryCandidate<bigint>=>({value,origin:'user',sources:[],provenance:[{sourceId:'buyer-confirmed',revision:value.toString(),scope:user}]});
+  const full={kind:'rejected',code:'BOUND_EXCEEDED'};
+  try{
+    store=take(DurableClientStore.open(options,'create-new'));known=store.identity;
+    let bound=take(store.bind(def));
+    const run=take(store.createRun(bound,'quote',1n));
+    const localFact=(v:bigint)=>candidate('catalog',run.id,v);
+    const a=take(store.captureLocalMemory(bound,run.id,'plan',localFact(10n)));
+    const b=take(store.captureLocalMemory(bound,run.id,'plan',localFact(20n)));
+    const c=take(store.captureSharedMemory(shared,'plan',user,sharedFact(100n)));
+    const d=take(store.captureSharedMemory(shared,'plan',user,sharedFact(200n)));
+    assert.deepEqual(store.captureLocalMemory(bound,run.id,'plan',localFact(30n)),full);
+    assert.deepEqual(store.captureSharedMemory(shared,'plan',user,sharedFact(300n)),full);
+    take(store.removeLocalMemory(bound,run.id,'plan',a));take(store.removeSharedMemory(shared,'plan',c));
+    take(store.close());store=take(DurableClientStore.open(options,'open-known'));bound=take(store.bind(def));
+    assert.deepEqual(store.captureLocalMemory(bound,run.id,'plan',localFact(10n)),{kind:'rejected',code:'REVISION_CONFLICT'});
+    assert.deepEqual(store.captureSharedMemory(shared,'plan',user,sharedFact(100n)),{kind:'rejected',code:'REVISION_CONFLICT'});
+    const e=take(store.captureLocalMemory(bound,run.id,'plan',localFact(30n)));
+    const f=take(store.captureSharedMemory(shared,'plan',user,sharedFact(300n)));
+    assert.equal(take(store.readLocalMemory(bound,run.id,'plan',e)),30n);
+    assert.equal(take(store.readSharedMemory(shared,'plan',f)),300n);
+    assert.equal(store.readLocalMemory(bound,run.id,'plan',a).kind,'rejected');
+    assert.equal(store.readSharedMemory(shared,'plan',c).kind,'rejected');
+    take(store.removeLocalMemory(bound,run.id,'plan',b));take(store.removeSharedMemory(shared,'plan',d));
+    assert.deepEqual(store.captureLocalMemory(bound,run.id,'plan',localFact(40n)),full);
+    assert.deepEqual(store.captureSharedMemory(shared,'plan',user,sharedFact(400n)),full);
+    const raw=new DatabaseSync(path);
+    try{
+      assert.equal(raw.prepare('SELECT count(*) AS n FROM dh_memory_locator').get()?.n,6);
+      assert.equal(raw.prepare("SELECT count(*) AS n FROM dh_memory_locator WHERE status='revoked'").get()?.n,4);
+    }finally{raw.close();}
+  }finally{store?.close();rmSync(dir,{recursive:true,force:true});}
+});

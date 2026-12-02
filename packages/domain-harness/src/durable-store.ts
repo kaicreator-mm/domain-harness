@@ -856,7 +856,7 @@ export class DurableClientStore {
       const locator=localMemoryLocator(identity,ref,limits);
       if (locator.kind!=='accepted') return locator;
       const count=tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_memory_locator LIMIT ?)',[limits.maxMemoryRecords])?.n;
-      const fieldCount=tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_memory_locator WHERE local_run_id=? AND local_def_key=? AND field_key=? LIMIT ?)',
+      const fieldCount=tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_memory_locator WHERE local_run_id=? AND local_def_key=? AND field_key=? AND status=\'current\' LIMIT ?)',
         [runId,bound.key,key,field.maxEntries])?.n;
       if (count===undefined||count>=limits.maxMemoryRecords||fieldCount===undefined||fieldCount>=field.maxEntries||
           meta.subject_count>=limits.maxStageSubjects||Object.hasOwn(payload,locator.value)) return rejected('BOUND_EXCEEDED');
@@ -1365,7 +1365,7 @@ export class DurableClientStore {
       const locator=sharedMemoryLocator(this.#options.namespace,ref,limits);
       if (locator.kind!=='accepted') return locator;
       const count=tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_memory_locator LIMIT ?)',[limits.maxMemoryRecords])?.n;
-      const fieldCount=tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_memory WHERE domain_id=? AND domain_pin=? AND scope_kind=? AND scope_id=? AND field_key=? AND codec_id=? AND codec_version=? LIMIT ?)',
+      const fieldCount=tx.get<{n:number}>('SELECT count(*) AS n FROM (SELECT 1 FROM dh_memory WHERE domain_id=? AND domain_pin=? AND scope_kind=? AND scope_id=? AND field_key=? AND codec_id=? AND codec_version=? AND status NOT IN (\'revoked\',\'invalidated\') LIMIT ?)',
         [ref.domainId,ref.domainPin,ref.scope.kind,ref.scope.id,key,ref.codecId,ref.codecVersion,field.maxEntries])?.n;
       if (count===undefined||count>=limits.maxMemoryRecords||fieldCount===undefined||fieldCount>=field.maxEntries||meta.subject_count>=limits.maxStageSubjects) return rejected('BOUND_EXCEEDED');
       const source=canonicalDurableJson({ref,origin:entry.origin,confirmation:entry.confirmation,provenance:entry.provenance,retired:entry.retired,...(proofs.length?{sources:proofs.map(p=>p.ref)}:{})},limits,limits.maxRecordBytes);
