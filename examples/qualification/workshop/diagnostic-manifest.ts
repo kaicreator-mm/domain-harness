@@ -19,7 +19,7 @@ export interface WorkshopDiagnosticManifest {
   readonly packagePin?: string;
   readonly businessOutcome: Readonly<{
     workflowStatus: string;
-    planValidation: 'PASSED' | 'FAILED' | 'UNKNOWN';
+    planValidation: 'PASSED' | 'FAILED' | 'UNKNOWN' | 'NOT_APPLICABLE';
     solverOutcome: 'OPTIMAL' | 'INFEASIBLE' | 'UNKNOWN' | 'NOT_RUN';
     effectOutcome: 'NOT_APPLICABLE';
     reservationOutcome: 'NOT_REQUESTED';
@@ -88,13 +88,17 @@ export function buildWorkshopDiagnosticManifest(input: Readonly<{
   const observationRefs = Object.freeze(records.map(item => item.runId + '/' + item.scopeId + '/' + String(item.seq)));
   const inputDigest = digest({ tasks: input.tasks, policy: input.policy });
   const plan = input.outcome.status === 'COMPLETE' ? input.outcome.value : undefined;
-  const scheduleValid = plan ? validateSchedule(input.tasks, input.policy, plan.starts, plan.makespan) &&
-    input.oracleMakespan !== null && plan.makespan === input.oracleMakespan : false;
-  const planValidation = plan && scheduleValid ? 'PASSED' as const : plan ? 'FAILED' as const : 'UNKNOWN' as const;
   const solverOutcome = input.solverCalls === 0 ? 'NOT_RUN' as const :
     plan ? 'OPTIMAL' as const :
     input.outcome.status === 'REJECT' && input.outcome.reason.code === 'NO_FEASIBLE_PLAN' ? 'INFEASIBLE' as const : 'UNKNOWN' as const;
-  const resultDigest = plan ? digest({ starts: plan.starts, makespan: plan.makespan, solver: plan.solver }) : undefined;
+  const scheduleValid = plan ? validateSchedule(input.tasks, input.policy, plan.starts, plan.makespan) &&
+    input.oracleMakespan !== null && plan.makespan === input.oracleMakespan : false;
+  const planValidation = plan ? scheduleValid ? 'PASSED' as const : 'FAILED' as const :
+    solverOutcome === 'INFEASIBLE' && input.oracleMakespan === null ? 'NOT_APPLICABLE' as const :
+    solverOutcome === 'INFEASIBLE' ? 'FAILED' as const : 'UNKNOWN' as const;
+  const resultDigest = input.solverCalls === 0 ? undefined : plan
+    ? digest({ starts: plan.starts, makespan: plan.makespan, solver: plan.solver })
+    : digest({ solverOutcome, inputDigest, solverRef: input.solverRef });
   const solverInvocationRef = 'solver-invocation:' + input.solverCalls;
   const toolExecutions = input.solverCalls > 0 ? [{
     toolRef: input.solverRef,
@@ -143,6 +147,12 @@ export function buildWorkshopDiagnosticManifest(input: Readonly<{
     truthClass: 'DOMAIN_VALIDATION',
     sourceRef: 'workshop.verify.ts:oracle+validateSchedule',
     digest: digest({ oracleMakespan: input.oracleMakespan, solverMakespan: plan.makespan, scheduleValid }),
+  });
+  else if (solverOutcome === 'INFEASIBLE') evidenceItems.push({
+    evidenceRef: 'independent-ts-oracle',
+    truthClass: 'DOMAIN_VALIDATION',
+    sourceRef: 'workshop.verify.ts:oracle',
+    digest: digest({ oracleMakespan: input.oracleMakespan, solverOutcome, agreement: input.oracleMakespan === null }),
   });
   return Object.freeze({
     schemaVersion: '0.1',
