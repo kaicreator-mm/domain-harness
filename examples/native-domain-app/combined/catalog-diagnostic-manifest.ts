@@ -230,7 +230,8 @@ export function buildCatalogDiagnosticManifest(input: Readonly<{
     return item.phase === 'verification' && meta.selected === 'catalog-verify';
   });
   const verifyMetadata = verifyDecision ? metadataRecord(verifyDecision.metadata) : {};
-  const planValidation = verifyMetadata.outcomeStatus === 'COMPLETE' ? 'PASSED' as const : 'UNKNOWN' as const;
+  const planValidation = !verifyDecision ? 'UNKNOWN' as const :
+    verifyMetadata.outcomeStatus === 'COMPLETE' ? 'PASSED' as const : 'FAILED' as const;
   const effects = input.observations.filter((item): item is Extract<WorkflowObservation, { kind: 'node' }> => item.kind === 'node')
     .map(item => item.effect);
   const effectOutcome = input.receiptRef ? 'COMMITTED' as const :
@@ -271,8 +272,13 @@ export function buildCatalogDiagnosticManifest(input: Readonly<{
     assets.push({ assetRef: 'function:' + toolName, assetKind: 'Function', relation: actualToolNames.has(toolName) ? 'used' : 'selected' });
   }
   const lineage: CatalogDiagnosticManifest['lineage'][number][] = [];
+  const seenScopeEdges = new Set<string>();
   for (const item of records) {
-    if (item.parentScopeId) lineage.push({
+    if (!item.parentScopeId) continue;
+    const edge = item.parentScopeId + '>' + item.scopeId;
+    if (seenScopeEdges.has(edge)) continue;
+    seenScopeEdges.add(edge);
+    lineage.push({
       fromRef: 'scope:' + item.parentScopeId,
       toRef: 'scope:' + item.scopeId,
       relation: 'scope_parent',
