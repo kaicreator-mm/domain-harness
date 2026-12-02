@@ -233,7 +233,8 @@ export function buildCatalogDiagnosticManifest(input: Readonly<{
   const planValidation = verifyMetadata.outcomeStatus === 'COMPLETE' ? 'PASSED' as const : 'UNKNOWN' as const;
   const effects = input.observations.filter((item): item is Extract<WorkflowObservation, { kind: 'node' }> => item.kind === 'node')
     .map(item => item.effect);
-  const effectOutcome = effects.includes('committed') ? 'COMMITTED' as const :
+  const effectOutcome = input.receiptRef ? 'COMMITTED' as const :
+    effects.includes('committed') ? 'COMMITTED' as const :
     effects.includes('unknown') ? 'UNKNOWN' as const :
     effects.includes('none') ? 'NONE' as const : 'NOT_APPLICABLE' as const;
   const decisionRef = (item: typeof decisions[number]): string =>
@@ -254,9 +255,6 @@ export function buildCatalogDiagnosticManifest(input: Readonly<{
   for (const profileId of distinct(input.invocations.map(item => item.profileId).filter((item): item is string => Boolean(item)))) {
     assets.push({ assetRef: 'model-profile:' + profileId, assetKind: 'ModelProfile', relation: 'used' });
   }
-  for (const toolName of distinct(input.invocations.flatMap(item => item.toolNames ?? []))) {
-    assets.push({ assetRef: 'function:' + toolName, assetKind: 'Function', relation: 'used' });
-  }
   const toolExecutions = decisions.flatMap(item => {
     if (item.phase !== 'tool-proposed' && item.phase !== 'tool-actual') return [];
     const meta = metadataRecord(item.metadata);
@@ -268,6 +266,10 @@ export function buildCatalogDiagnosticManifest(input: Readonly<{
       decisionRef: decisionRef(item),
     }];
   });
+  const actualToolNames = new Set(toolExecutions.filter(item => item.phase === 'tool-actual').map(item => item.toolRef));
+  for (const toolName of distinct(input.invocations.flatMap(item => item.toolNames ?? []))) {
+    assets.push({ assetRef: 'function:' + toolName, assetKind: 'Function', relation: actualToolNames.has(toolName) ? 'used' : 'selected' });
+  }
   const lineage: CatalogDiagnosticManifest['lineage'][number][] = [];
   for (const item of records) {
     if (item.parentScopeId) lineage.push({
