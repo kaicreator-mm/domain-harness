@@ -308,17 +308,26 @@ export class ManagedRuntime {
     const limit = this.control.executionFlow?.maxRecords;
     if (limit === undefined || this.#flowDropped || this.#flowSeen.has(record.seq)) return;
     if ((this.#flow?.length ?? 0) >= limit) { this.#flowDropped = true; return; }
+    try {
     const {runId,scopeId,seq,factRevision,parentScopeId,planRevision}=record;
     const base={runId,scopeId,seq,factRevision,...(parentScopeId===undefined?{}:{parentScopeId}),...(planRevision===undefined?{}:{planRevision})};
-    let phase: string;
+    let phase: ExecutionFlowRecord['phase'];
     let metadata: ExecutionFlowRecord['metadata'];
     switch(record.kind){
-      case 'scope': phase=record.phase; metadata={status:record.outcome?.status??null,delivery:record.delivery,reason:record.reason??null,candidateSeq:record.candidateSeq??null}; break;
-      case 'node': phase=record.phase; metadata={definitionId:record.occurrence.definitionId,instanceId:record.occurrence.instanceId,attempt:record.occurrence.attempt??null,entered:record.entered,acceptance:record.acceptance,effect:record.effect,post:record.post,status:record.outcome?.status??null,reason:record.reason??null,candidateSeq:record.candidateSeq??null,receiptId:record.receiptId??null,sources:record.sources.map(s=>({key:s.key,id:s.id,scope:s.scope,revision:s.revision,status:s.status}))}; break;
+      case 'scope': phase=record.phase; metadata={status:record.outcome?.status??null,outcomeCode:record.outcome&&record.outcome.status!=='COMPLETE'?record.outcome.reason.code:null,delivery:record.delivery,reason:record.reason??null,candidateSeq:record.candidateSeq??null}; break;
+      case 'node': phase=record.phase; metadata={definitionId:record.occurrence.definitionId,instanceId:record.occurrence.instanceId,attempt:record.occurrence.attempt??null,entered:record.entered,acceptance:record.acceptance,effect:record.effect,post:record.post,status:record.outcome?.status??null,outcomeCode:record.outcome&&record.outcome.status!=='COMPLETE'?record.outcome.reason.code:null,reason:record.reason??null,candidateSeq:record.candidateSeq??null,receiptId:record.receiptId??null,sources:record.sources.map(s=>({key:s.key,id:s.id,scope:s.scope,revision:s.revision,status:s.status}))}; break;
       case 'region': phase=record.action==='edit'?'candidate':record.action; metadata={regionId:record.regionId,beforeRevision:record.beforeRevision,afterRevision:record.afterRevision,reason:record.reason,...(origin===undefined?{}:{origin})}; break;
-      case 'model': phase=record.action; metadata='requestId' in record?{requestId:record.requestId,attempt:record.attempt,profileId:record.profileId,model:record.model,usage:{...record.usage},reason:record.reason??null}:{decisionId:record.decisionId,usage:{...record.usage},reason:record.reason??null}; break;
+      case 'model': phase=record.action; metadata='requestId' in record?{requestId:record.requestId,attempt:record.attempt,profileId:record.profileId,model:record.model,protocol:record.protocol,...(record.action==='result'?{result:record.detail}:{}),usage:{...record.usage},reason:record.reason??null}:{decisionId:record.decisionId,usage:{...record.usage},reason:record.reason??null}; break;
       case 'actor': phase='actual'; metadata={definitionId:record.definitionId}; break;
       case 'evidence': phase='failed'; metadata={required:record.required}; break;
+    }
+    if(record.kind==='model'&&'requestId'in record){
+      const key=`model:${scopeId}:${record.requestId}:${record.attempt}`;
+      if(record.action!=='result')this.#flowStarted.set(key,performance.now());
+      else {
+        const start=this.#flowStarted.get(key);
+        if(start!==undefined){metadata={...(metadata as Record<string,ExecutionFlowRecord['metadata']>),elapsedMs:Math.max(0,performance.now()-start)};this.#flowStarted.delete(key);}
+      }
     }
     if(record.kind==='scope'||record.kind==='node'){
       const key=record.kind==='scope'?`scope:${scopeId}`:`node:${scopeId}:${record.occurrence.instanceId}:${record.occurrence.attempt}`;
@@ -329,23 +338,27 @@ export class ManagedRuntime {
       }
     }
     this.#flowSeen.add(seq);
-    (this.#flow??=[]).push(Object.freeze({...base,kind:record.kind,phase,metadata:this.freezeFlow(metadata)}));
+    (this.#flow??=[]).push(Object.freeze({...base,kind:record.kind,phase,metadata:this.freezeFlow(metadata)}) as ExecutionFlowRecord);
     if(record.kind==='scope'&&record.phase==='closed'&&record.parentScopeId===undefined&&record.outcome!==undefined)this.#flowTerminal=true;
+    } catch { this.#flowDropped=true; }
   }
   public hasFlowDecision(scope: ManagedScope, seq: number, factRevision: number): boolean {
-    return this.#flow?.some(r=>r.kind==='decision'&&r.seq===seq&&r.scopeId===scope.id&&r.factRevision===factRevision)??false;
+    return this.#flow?.some(r=>r.kind==='decision'&&r.phase==='selected'&&r.seq===seq&&r.scopeId===scope.id&&r.factRevision===factRevision)??false;
   }
-  public captureDecision(scope: ManagedScope, input: Readonly<{rule:string;version:string;applicability:string;selected:string;reason:string;domain?:string;package?:string;strategy?:string;verification?:'authority-readback'|'app-assertion'|'model-assessment'|'unknown';feedback?:string;domainVersion?:string;packageVersion?:string;strategyVersion?:string;workflowRef?:string;factsRef?:string;resultRef?:string;guardRef?:string;validityRef?:string}>): Outcome<number | undefined> {
+  public captureDecision(scope: ManagedScope, input: Readonly<{rule:string;version:string;applicability:string;selected:string;reason:string;domain?:string;package?:string;strategy?:string;verification?:'authority-readback'|'app-assertion'|'model-assessment'|'unknown';feedback?:string;domainVersion?:string;packageVersion?:string;strategyVersion?:string;workflowRef?:string;factsRef?:string;resultRef?:string;guardRef?:string;validityRef?:string;phase?:'selected'|'tool-proposed'|'tool-actual'|'verification'|'feedback';occurrenceRef?:string;requestRef?:string;decisionRef?:string;outcomeStatus?:string;planRevision?:number;hostCostRef?:string}>): Outcome<number | undefined> {
     const limit=this.control.executionFlow?.maxRecords;
     if(limit===undefined||this.#flowDropped)return ok(undefined);
     if((this.#flow?.length??0)>=limit){this.#flowDropped=true;return ok(undefined);}
     try {
-      const {rule,version,applicability,selected,reason,domain,package:packageId,strategy,verification,feedback,domainVersion,packageVersion,strategyVersion,workflowRef,factsRef,resultRef,guardRef,validityRef}=input;
-      if(![rule,version,applicability,selected,reason,...[domain,packageId,strategy,feedback,domainVersion,packageVersion,strategyVersion,workflowRef,factsRef,resultRef,guardRef,validityRef].filter(x=>x!==undefined)].every(x=>typeof x==='string'&&x.length>0&&x.length<=1024)){this.#flowDropped=true;return ok(undefined);}
+      const {rule,version,applicability,selected,reason,domain,package:packageId,strategy,verification,feedback,domainVersion,packageVersion,strategyVersion,workflowRef,factsRef,resultRef,guardRef,validityRef,phase,occurrenceRef,requestRef,decisionRef,outcomeStatus,planRevision,hostCostRef}=input;
+      if(![rule,version,applicability,selected,reason,...[domain,packageId,strategy,feedback,domainVersion,packageVersion,strategyVersion,workflowRef,factsRef,resultRef,guardRef,validityRef,occurrenceRef,requestRef,decisionRef,outcomeStatus,hostCostRef].filter(x=>x!==undefined)].every(x=>typeof x==='string'&&x.length>0&&x.length<=1024)){this.#flowDropped=true;return ok(undefined);}
       if(verification!==undefined&&!(['authority-readback','app-assertion','model-assessment','unknown'].includes(verification))){this.#flowDropped=true;return ok(undefined);}
+      if(phase!==undefined&&!['selected','tool-proposed','tool-actual','verification','feedback'].includes(phase)){this.#flowDropped=true;return ok(undefined);}
+      const factRevision=scope.bound?.locals.at(-1)?.frame.epoch??scope.policy?.last?.epoch??scope.bound?.root.epoch??this.#last?.epoch;
+      if(factRevision===undefined||(planRevision!==undefined&&(!Number.isSafeInteger(planRevision)||planRevision<0))){this.#flowDropped=true;return ok(undefined);}
       const seq=this.sequence();
-      const metadata={rule,version,applicability,selected,reason,...(domain===undefined?{}:{domain}),...(packageId===undefined?{}:{package:packageId}),...(strategy===undefined?{}:{strategy}),...(verification===undefined?{}:{verification}),...(feedback===undefined?{}:{feedback}),...Object.fromEntries(Object.entries({domainVersion,packageVersion,strategyVersion,workflowRef,factsRef,resultRef,guardRef,validityRef}).filter(([,v])=>v!==undefined))};
-      (this.#flow??=[]).push(Object.freeze({runId:this.runId,scopeId:scope.id,...(scope.parentId===undefined?{}:{parentScopeId:scope.parentId}),seq,factRevision:scope.bound?.locals.at(-1)?.frame.epoch??scope.policy?.last?.epoch??scope.bound?.root.epoch??this.#last?.epoch??0,kind:'decision',phase:'selected',metadata:this.freezeFlow(metadata)}));
+      const metadata={rule,version,applicability,selected,reason,...(domain===undefined?{}:{domain}),...(packageId===undefined?{}:{package:packageId}),...(strategy===undefined?{}:{strategy}),...(verification===undefined?{}:{verification}),...(feedback===undefined?{}:{feedback}),...Object.fromEntries(Object.entries({domainVersion,packageVersion,strategyVersion,workflowRef,factsRef,resultRef,guardRef,validityRef,occurrenceRef,requestRef,decisionRef,outcomeStatus,hostCostRef}).filter(([,v])=>v!==undefined))};
+      (this.#flow??=[]).push(Object.freeze({runId:this.runId,scopeId:scope.id,...(scope.parentId===undefined?{}:{parentScopeId:scope.parentId}),seq,factRevision,...(planRevision===undefined?{}:{planRevision}),kind:'decision',phase:phase??'selected',metadata:this.freezeFlow(metadata)}));
       return ok(seq);
     }catch{this.#flowDropped=true;return ok(undefined);}
   }

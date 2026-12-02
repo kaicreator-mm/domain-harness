@@ -425,7 +425,7 @@ test('skip publication requires full event reservation and accepted current edit
       plan:v=>{if(mode==='valid')spent=maxEvents-v.remaining.events;
         return result(v,'finish',[{kind:'skip',node:idOf(v,'optional')},...(mode==='invalid-batch'?[{kind:'skip' as const,node:'missing'}]:[])]);},
       canSkip:()=>{policyCalls++;return ok(undefined);},complete:()=>ok(7)});
-    const s=new StandardWorkflowSession(rootLimits,{limits:{...baseControl,maxEvents},knowledge:e.policy,current:()=>true,
+    const s=new StandardWorkflowSession(rootLimits,{executionFlow:{maxRecords:mode==='event-short'?1:400},limits:{...baseControl,maxEvents},knowledge:e.policy,current:()=>true,
       observe:r=>{e.trace.push(r);if(mode==='stale'&&r.kind==='region'&&r.action==='edit')e.change(3);},
       evidence:{required:true,emit:r=>mode==='sink-denied'&&r.kind==='region'&&r.action==='edit'?deny():ok(undefined)}});
     const r=await s.run(root=>runWorkflowRegion(root,d,undefined),completion<number>(v=>v===7));
@@ -433,6 +433,7 @@ test('skip publication requires full event reservation and accepted current edit
     assert.equal(policyCalls,mode==='event-short'?0:1,mode);
     assert.deepEqual(count,{});
     assert.equal(s.dispositions().filter(x=>x.kind==='node'&&x.phase==='skip').length,mode==='valid'?1:0,mode);
+    assert.equal(s.executionFlow().records.some(x=>x.kind==='region'&&x.phase==='committed'),mode==='valid',mode);
   }
 });
 

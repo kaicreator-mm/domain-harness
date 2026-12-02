@@ -143,8 +143,16 @@ export type WorkflowObservation = Readonly<{
 export type ExecutionFlowRecord = Readonly<{
   runId: string; scopeId: string; seq: number; factRevision: number;
   parentScopeId?: string; planRevision?: number;
-  kind: string; phase: string; metadata: StandardJsonValue;
-}>;
+  metadata: StandardJsonValue;
+}> & (
+  | Readonly<{kind:'scope';phase:'open'|'stopping'|'candidate'|'closed'}>
+  | Readonly<{kind:'node';phase:'pre-reject'|'enter'|'skip'|'actual'|'candidate'|'disposition'|'invalidate'}>
+  | Readonly<{kind:'region';phase:'initial'|'candidate'|'proposal-rejected'|'committed'|'feedback'|'revalidate'|'complete'}>
+  | Readonly<{kind:'model';phase:'not-needed'|'unavailable'|'selected'|'retry'|'fallback'|'result'}>
+  | Readonly<{kind:'actor';phase:'actual'}>
+  | Readonly<{kind:'evidence';phase:'failed'}>
+  | Readonly<{kind:'decision';phase:'selected'|'tool-proposed'|'tool-actual'|'verification'|'feedback'}>
+);
 /** 可选记录的完整性，不代表业务成功。
  * @dhKind type
  * @dhCapability workflow

@@ -112,7 +112,7 @@ class Region<I, O> {
   }
   private get graphWork() { return 1 + 4 * (this.d.knowledge.maxItems + 16384); }
   #flowTopology = new Map<string,string>();
-  private captureStructure(phase: 'initial' | 'committed', candidateSeq?: number): void {
+  private captureStructure(phase: 'initial' | 'committed', candidateSeq?: number, rebound: readonly {node:string;input:string}[]=[]): void {
     captureRegionStructure(this.root,this.id,phase,this.#revision,this.#factRevision,()=>{
       const nodes=this.#nodes.map(n=>({instanceId:n.id,definitionId:n.capability.id,section:n.section,required:n.required,state:n.state,
         input:Object.fromEntries(Object.entries(n.node.input).map(([key,ref])=>[key,ref.kind==='literal'?{kind:'literal'}:{...ref}]))}));
@@ -120,7 +120,7 @@ class Region<I, O> {
       const upsert=nodes.filter(n=>phase==='initial'||this.#flowTopology.get(n.instanceId)!==next.get(n.instanceId));
       const removed=[...this.#flowTopology.keys()].filter(id=>!next.has(id));
       this.#flowTopology=next;
-      return {candidateSeq:candidateSeq??null,origin:candidateSeq===undefined?null:this.#planOrigin,upsert,removed,order:nodes.map(n=>n.instanceId)};
+      return {candidateSeq:candidateSeq??null,origin:candidateSeq===undefined?null:this.#planOrigin,upsert,removed,rebound:rebound.map(x=>({...x})),order:nodes.map(n=>n.instanceId)};
     });
   }
   private event(action: 'edit' | 'feedback' | 'revalidate' | 'complete' | 'proposal-rejected', before: number, after: number, reason: string, detail: J = null) {
@@ -360,6 +360,7 @@ class Region<I, O> {
       if (p.runId !== this.root.runId || p.regionId !== this.id || p.planRevision !== this.#revision || p.factRevision !== frame.epoch || this.#factRevision !== frame.epoch) return stale();
       const nodes = [...this.#nodes];
       const skipped: {instanceId:string;definitionId:string}[] = [];
+      const rebound: {node:string;input:string}[]=[];
       const aliases = new Map<string, string>();
       const locate = (id: string) => nodes.findIndex(n => n.id === (aliases.get(id) ?? id));
       const nextPending = this.#nodes.find(pending)?.section ?? this.d.layout.length;
@@ -397,6 +398,7 @@ class Region<I, O> {
             const allowed = await this.withView(frame, left, 'rebind', view => this.d.canRebind(n.id, e.input, from, to, view));
             if (allowed.status !== 'COMPLETE' || !check()) return fail('WORKFLOW_EDIT_POLICY');
             nodes[i] = Object.freeze({ ...n, node: Object.freeze({ ...n.node, input: Object.freeze({ ...n.node.input, [e.input]: to }) }) });
+            if(JSON.stringify(from)!==JSON.stringify(to))rebound.push({node:n.id,input:e.input});
           }
         }
         if (nodes.length + this.#replays > l.maxNodes) return fail('WORKFLOW_REGION_LIMIT');
@@ -410,7 +412,7 @@ class Region<I, O> {
       });
       const next = this.#revision + Number(progress);
       return ok({ value: progress, flowOrigin:this.#planOrigin, validate: now=>this.obligationsCurrent(now,nodes),
-        commit:(candidateSeq)=>{this.#nodes=nodes;this.#revision=next;if(progress)this.captureStructure('committed',candidateSeq);if(progress&&this.capture)this.#edits.push({afterRevision:next,proposal:p});}, skipped:Object.freeze(skipped),
+        commit:(candidateSeq)=>{this.#nodes=nodes;this.#revision=next;if(progress)this.captureStructure('committed',candidateSeq,rebound);if(progress&&this.capture)this.#edits.push({afterRevision:next,proposal:p});}, skipped:Object.freeze(skipped),
         ...(progress ? { event: this.event('edit', this.#revision, next, 'WORKFLOW_EDIT_ACCEPTED', { edits: p.edits.length, ...(skipped.length?{skipped}: {}) }) } : {}),
         ...(this.#facts === undefined ? {} : { resolution: this.#facts }) });
     }, false, false, 2 * l.maxEdits, this.event('proposal-rejected', this.#revision, this.#revision, 'WORKFLOW_EDIT_REJECTED'),

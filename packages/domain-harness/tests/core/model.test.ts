@@ -185,9 +185,17 @@ test('actual HTTP model proposal admits only projected capability and slot; real
           return ok({source:'model',proposal:raw,access:{capabilities:mode==='unprojected-capability'?[]:['calculate'],contextSlots:mode==='unprojected-slot'?[]:['quote'],resultSlots:[]}});
         },admit:()=>ok(undefined),canSkip:()=>ok(undefined),canRebind:()=>ok(undefined),
         complete:v=>v.reader.read(v.progress.find(n=>n.state==='accepted')!.instanceId+'/value',slot)};
-      const s=session({...c,limits:{...c.limits,maxWork:20000000,maxEvents:200}});
+      const s=session({...c,executionFlow:{maxRecords:200},limits:{...c.limits,maxWork:20000000,maxEvents:200}});
       const r=await s.run(root=>runWorkflowRegion(root,d,undefined),{...complete<number>(),validate:v=>v===14?ok(undefined):fail('WRONG_RESULT')});
       assert.equal(r.status==='COMPLETE',mode==='valid',mode);assert.equal(runs,mode==='valid'?1:0);assert.equal(calls,mode==='forged'?0:1);
+      const flow=s.executionFlow();assert.equal(flow.status,'complete');
+      const committed=flow.records.filter(x=>x.kind==='region'&&x.phase==='committed');
+      if(mode==='valid'){
+        const candidate=flow.records.find(x=>x.kind==='region'&&x.phase==='candidate');assert.ok(candidate);
+        const origin=obj(obj(candidate.metadata).origin);assert.equal(origin.source,'model');
+        assert.ok(flow.records.some(x=>x.kind==='model'&&x.phase==='result'&&obj(x.metadata).requestId===origin.requestId));
+        assert.ok(committed.some(x=>obj(obj(x.metadata).structure).candidateSeq===candidate.seq));
+      }else assert.equal(committed.length,0);
     }finally{await server.close();}
   }
 });
@@ -238,7 +246,8 @@ test('explicit fallback shares request ID and consumes retry; successful key can
     const events:{id:string;attempt:number;action:string}[]=[];
     const a=new ModelElement(profile(server.base,'openai-chat',{id:'first',credential:()=> 'fail'}));
     const b=new ModelElement(profile(server.base,'openai-chat',{id:'fallback'}));
-    const r=await session(control({observe:r=>{if(r.kind==='model'&&'requestId'in r)events.push({id:r.requestId,attempt:r.attempt,action:r.action});}})).run(async root=>{
+    const s=session(control({executionFlow:{maxRecords:100},observe:r=>{if(r.kind==='model'&&'requestId'in r)events.push({id:r.requestId,attempt:r.attempt,action:r.action});}}));
+    const r=await s.run(async root=>{
       assert.notEqual((await a.generate(root,req())).status,'COMPLETE');
       const second=await b.generate(root,req({action:'fallback'}));assert.equal(second.status,'COMPLETE');
       assert.notEqual((await b.generate(root,req({action:'retry'}))).status,'COMPLETE');
@@ -246,6 +255,8 @@ test('explicit fallback shares request ID and consumes retry; successful key can
     },complete<ModelTurn>());
     assert.equal(r.status,'COMPLETE');assert.equal(server.calls(),2);assert.equal(new Set(events.map(x=>x.id)).size,1);
     assert.deepEqual(events.map(x=>[x.attempt,x.action]),[[1,'selected'],[1,'result'],[2,'fallback'],[2,'result']]);
+    const flow=s.executionFlow();assert.equal(flow.status,'complete');
+    assert.deepEqual(flow.records.filter(x=>x.kind==='model').map(x=>[obj(x.metadata).attempt,x.phase]),[[1,'selected'],[1,'result'],[2,'fallback'],[2,'result']]);
   }finally{await server.close();}
 });
 

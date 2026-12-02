@@ -370,12 +370,12 @@
 
 - 分类：`type`；声明：`dist/workflow-managed-contract.d.ts`
 - 职责：执行流结构记录，不包含原始业务值。
-- 类型声明：`type ExecutionFlowRecord = Readonly<{ runId: string; scopeId: string; seq: number; factRevision: number; parentScopeId?: string; planRevision?: number; kind: string; phase: string; metadata: StandardJsonValue; }>`
+- 类型声明：`type ExecutionFlowRecord = Readonly<{ runId: string; scopeId: string; seq: number; factRevision: number; parentScopeId?: string; planRevision?: number; metadata: StandardJsonValue; }> & (Readonly<{ kind: 'scope'; phase: 'open' \| 'stopping' \| 'candidate' \| 'closed'; }> \| Readonly<{ kind: 'node'; phase: 'pre-reject' \| 'enter' \| 'skip' \| 'actual' \| 'candidate' \| 'disposition' \| 'invalidate'; }> \| Readonly<{ kind: 'region'; phase: 'initial' \| 'candidate' \| 'proposal-rejected' \| 'committed' \| 'feedback' \| 'revalidate' \| 'complete'; }> \| Readonly<{ kind: 'model'; phase: 'not-needed' \| 'unavailable' \| 'selected' \| 'retry' \| 'fallback' \| 'result'; }> \| Readonly<{ kind: 'actor'; phase: 'actual'; }> \| Readonly<{ kind: 'evidence'; phase: 'failed'; }> \| Readonly<{ kind: 'decision'; phase: 'selected' \| 'tool-proposed' \| 'tool-actual' \| 'verification' \| 'feedback'; }>)`
 - `ExecutionFlowRecord#factRevision` · contract property：`number`
-- `ExecutionFlowRecord#kind` · contract property：`string`
+- `ExecutionFlowRecord#kind` · contract property：`"model" \| "scope" \| "node" \| "region" \| "actor" \| "evidence" \| "decision"`
 - `ExecutionFlowRecord#metadata` · contract property：`StandardJsonValue`
 - `ExecutionFlowRecord#parentScopeId` · contract property optional：`string`
-- `ExecutionFlowRecord#phase` · contract property：`string`
+- `ExecutionFlowRecord#phase` · contract property：`"selected" \| "tool-proposed" \| "tool-actual" \| "verification" \| "feedback" \| "not-needed" \| "unavailable" \| "initial" \| "failed" \| "complete" \| "result" \| "open" \| "stopping" \| "candidate" \| "closed" \| "pre-reject" \| "enter" \| "skip" \| "actual" \| "disposition" \| "invalidate" \| "proposal-rejected" \| "committed" \| "revalidate" \| "retry" \| "fallback"`
 - `ExecutionFlowRecord#planRevision` · contract property optional：`number`
 - `ExecutionFlowRecord#runId` · contract property：`string`
 - `ExecutionFlowRecord#scopeId` · contract property：`string`
@@ -386,7 +386,7 @@
 - 分类：`type`；声明：`dist/workflow-managed-contract.d.ts`
 - 职责：可选记录的完整性，不代表业务成功。
 - 类型声明：`interface ExecutionFlowSnapshot { readonly status: 'disabled' \| 'incomplete' \| 'complete'; readonly records: readonly ExecutionFlowRecord[]; }`
-- `ExecutionFlowSnapshot#records` · contract property readonly：`readonly Readonly<{ runId: string; scopeId: string; seq: number; factRevision: number; parentScopeId?: string; planRevision?: number; kind: string; phase: string; metadata: StandardJsonValue; }>[]`
+- `ExecutionFlowSnapshot#records` · contract property readonly：`readonly ExecutionFlowRecord[]`
 - `ExecutionFlowSnapshot#status` · contract property readonly：`"complete" \| "incomplete" \| "disabled"`
 
 ### generateMemoryModel
@@ -555,7 +555,7 @@
 - 分类：`type`；声明：`dist/model-contract.d.ts`
 - 职责：单轮请求；显式续接、重试或 fallback，不自动执行工具。
 - 类型声明：`interface ModelRequest { readonly system: string; readonly input: readonly (Readonly<{ role: 'user'; text: string; }> \| Readonly<{ role: 'assistant'; turn: ModelTurn; }> \| Readonly<{ role: 'tool-results'; results: readonly ModelToolResult[]; }>)[]; readonly tools: readonly ModelToolDescription[]; readonly output: Readonly<{ kind: 'text'; } \| { kind: 'json'; strict: false; } \| { kind: 'json'; strict: true; schema: J; }>; readonly maxOutputTokens: number; readonly requestKey: string; readonly action: 'initial' \| 'retry' \| 'fallback' \| 'continue'; readonly reason: string; }`
-- `ModelRequest#action` · contract property readonly：`"initial" \| "continue" \| "retry" \| "fallback"`
+- `ModelRequest#action` · contract property readonly：`"initial" \| "retry" \| "fallback" \| "continue"`
 - `ModelRequest#input` · contract property readonly：`readonly (Readonly<{ role: "user"; text: string; }> \| Readonly<{ role: "assistant"; turn: ModelTurn; }> \| Readonly<{ role: "tool-results"; results: readonly ModelToolResult[]; }>)[]`
 - `ModelRequest#maxOutputTokens` · contract property readonly：`number`
 - `ModelRequest#output` · contract property readonly：`Readonly<{ kind: "text"; } \| { kind: "json"; strict: false; } \| { kind: "json"; strict: true; schema: J; }>`
@@ -625,7 +625,7 @@
 - `NativeWorkflowContext#invokeOutcome` · instance method：`<T>(action: () => Result<T> \| Promise<Result<T>>) => Promise<Result<T>>`；调用：`<T>(action: () => Result<T> \| Promise<Result<T>>): Promise<Result<T>>`
 - `NativeWorkflowContext#leaf` · instance method：`<T>(options: { readonly start?: () => void \| Promise<void>; readonly run: () => Result<T> \| Promise<Result<T>>; readonly end?: () => void \| Promise<void>; }) => Promise<Result<T>>`；调用：`<T>(options: { readonly start?: () => void \| Promise<void>; readonly run: () => Result<T> \| Promise<Result<T>>; readonly end?: () => void \| Promise<void>; }): Promise<Result<T>>`
 - `NativeWorkflowContext#node` · instance method：`<I, O>(definition: WorkflowNode<I, O>, input: I, options: WorkflowNodeOptions) => Promise<Result<O>>`；调用：`<I, O>(definition: WorkflowNode<I, O>, input: I, options: WorkflowNodeOptions): Promise<Result<O>>`
-- `NativeWorkflowContext#recordDecision` · instance method：`(input: Readonly<{ rule: string; version: string; applicability: string; selected: string; reason: string; domain?: string; package?: string; strategy?: string; verification?: "authority-readback" \| "app-assertion" \| "model-assessment" \| "unknown"; feedback?: string; domainVersion?: string; packageVersion?: string; strategyVersion?: string; workflowRef?: string; factsRef?: string; resultRef?: string; guardRef?: string; validityRef?: string; }>) => Result<number \| undefined>`；调用：`(input: Readonly<{ rule: string; version: string; applicability: string; selected: string; reason: string; domain?: string; package?: string; strategy?: string; verification?: "authority-readback" \| "app-assertion" \| "model-assessment" \| "unknown"; feedback?: string; domainVersion?: string; packageVersion?: string; strategyVersion?: string; workflowRef?: string; factsRef?: string; resultRef?: string; guardRef?: string; validityRef?: string; }>): Result<number \| undefined>`
+- `NativeWorkflowContext#recordDecision` · instance method：`(input: Readonly<{ rule: string; version: string; applicability: string; selected: string; reason: string; domain?: string; package?: string; strategy?: string; verification?: "authority-readback" \| "app-assertion" \| "model-assessment" \| "unknown"; feedback?: string; domainVersion?: string; packageVersion?: string; strategyVersion?: string; workflowRef?: string; factsRef?: string; resultRef?: string; guardRef?: string; validityRef?: string; phase?: "selected" \| "tool-proposed" \| "tool-actual" \| "verification" \| "feedback"; occurrenceRef?: string; requestRef?: string; decisionRef?: string; outcomeStatus?: string; planRevision?: number; hostCostRef?: string; }>) => Result<number \| undefined>`；调用：`(input: Readonly<{ rule: string; version: string; applicability: string; selected: string; reason: string; domain?: string; package?: string; strategy?: string; verification?: "authority-readback" \| "app-assertion" \| "model-assessment" \| "unknown"; feedback?: string; domainVersion?: string; packageVersion?: string; strategyVersion?: string; workflowRef?: string; factsRef?: string; resultRef?: string; guardRef?: string; validityRef?: string; phase?: "selected" \| "tool-proposed" \| "tool-actual" \| "verification" \| "feedback"; occurrenceRef?: string; requestRef?: string; decisionRef?: string; outcomeStatus?: string; planRevision?: number; hostCostRef?: string; }>): Result<number \| undefined>`
 - `NativeWorkflowContext#recordModelDecision` · instance method：`(reason: string, action: "not-needed" \| "unavailable") => Result<void>`；调用：`(reason: string, action: "not-needed" \| "unavailable"): Result<void>`
 - `NativeWorkflowContext#remaining` · instance method：`() => Readonly<{ calls: number; steps: number; maxDescendantDepth: number; }>`；调用：`(): Readonly<{ calls: number; steps: number; maxDescendantDepth: number; }>`
 - `NativeWorkflowContext#runId` · instance property：`string`
@@ -1052,7 +1052,7 @@
 - `WorkflowNode#goal` · contract property readonly：`string`
 - `WorkflowNode#id` · contract property readonly：`string`
 - `WorkflowNode#knowledge` · contract callback readonly optional：`(input: I, scope: NativeWorkflowContext) => Maybe<Outcome<readonly EvidenceObservation<string, unknown>[]>>`；调用：`(input: I, scope: NativeWorkflowContext): Maybe<Outcome<readonly EvidenceObservation<string, unknown>[]>>`
-- `WorkflowNode#project` · contract callback readonly：`(actual: WorkflowAttempt<O>) => Readonly<{ effect: "none" \| "committed" \| "unknown" \| "not-applicable"; receiptId?: string; detail: StandardJsonValue; }>`；调用：`(actual: WorkflowAttempt<O>): Readonly<{ effect: "unknown" \| "not-applicable" \| "none" \| "committed"; receiptId?: string; detail: StandardJsonValue; }>`
+- `WorkflowNode#project` · contract callback readonly：`(actual: WorkflowAttempt<O>) => Readonly<{ effect: "none" \| "committed" \| "unknown" \| "not-applicable"; receiptId?: string; detail: StandardJsonValue; }>`；调用：`(actual: WorkflowAttempt<O>): Readonly<{ effect: "unknown" \| "not-applicable" \| "committed" \| "none"; receiptId?: string; detail: StandardJsonValue; }>`
 - `WorkflowNode#replay` · contract property readonly optional：`"pure-read-only" \| "never"`
 - `WorkflowNode#requiredKnowledge` · contract property readonly：`readonly EvidenceRequirement<string>[]`
 - `WorkflowNode#run` · contract callback readonly：`(input: I, scope: NativeWorkflowContext, context: WorkflowContextView) => Maybe<Outcome<O>>`；调用：`(input: I, scope: NativeWorkflowContext, context: WorkflowContextView): Maybe<Outcome<O>>`

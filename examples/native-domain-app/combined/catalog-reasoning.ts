@@ -1,5 +1,5 @@
 import { bindWorkflowFunction, createWorkflowSlot, runWorkflowRegion, StandardWorkflowSession } from '@kaicreator/domain-harness';
-import type { InteractionElement, ModelElement, NativeWorkflowContext, ModelRequest, StandardWorkflowOutcome, WorkflowLimits, WorkflowNodeOptions, WorkflowObservation, WorkflowRegionDefinition, WorkflowRegionProposal, WorkflowRegionView } from '@kaicreator/domain-harness';
+import type { InteractionElement, ModelElement, NativeWorkflowContext, ModelRequest, StandardWorkflowOutcome, WorkflowLimits, WorkflowNodeOptions, WorkflowObservation, ExecutionFlowSnapshot, WorkflowRegionDefinition, WorkflowRegionProposal, WorkflowRegionView } from '@kaicreator/domain-harness';
 import type { BookCatalogElement, BookRequest, Plan } from './book-catalog.js';
 import type { Receipt } from '../action/authority.js';
 import { finishCatalogReservation } from './catalog-reservation.js';
@@ -20,6 +20,7 @@ export interface CatalogReasoningOptions {
   /** Trusted application effect boundary, never exposed to a model. */
   readonly reserve?: (root: NativeWorkflowContext, verified: Plan, request: Ready, nodeOptions: WorkflowNodeOptions) => Promise<Outcome<Receipt>>;
   readonly observe?: (event: WorkflowObservation) => void;
+  readonly executionFlow?: (snapshot: ExecutionFlowSnapshot) => void;
   readonly dispositions?: (events: readonly WorkflowObservation[]) => void;
 }
 const ok = <T>(value: T): Outcome<T> => ({ status: 'COMPLETE', value });
@@ -72,6 +73,7 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
   if(!Number.isSafeInteger(modelCalls)||modelCalls<0||modelCalls>3)return deny('CATALOG_MODEL_LIMIT_INVALID');
   const session = new StandardWorkflowSession(options.limits??{ maxCalls: 300, maxSteps: 600, maxDepth: 6 }, {
     knowledge, current: options.current,
+    ...(options.executionFlow ? {executionFlow:{maxRecords:400}} : {}),
     limits: { maxWork: 50_000_000, maxEvents: 400, maxActiveScopes: 16, maxNoProgress: 6, maxActiveMs: 90_000, maxSettlementMs: 2000,
       ...(options.model ? { model: { maxCalls: modelCalls, maxRetries: 0, maxOutputTokens: 1024 } } : {}) },
     ...(options.observe ? { observe: options.observe } : {}),
@@ -92,6 +94,9 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
     if (changed.status !== 'COMPLETE') return changed;
     demand = Object.freeze({ ...demand, quantity: changed.value });
     epoch++;
+    const basis={rule:'catalog-policy',version:demand.revision,applicability:'confirmed-request',domain:'catalog',strategy:'catalog-'+topology,workflowRef:'catalog-reasoning'};
+    root.recordDecision({...basis,phase:'feedback',selected:'quantity-confirmed',reason:'user-response',feedback:'quantity-updated'});
+    if (options.executionFlow && !options.model) root.recordModelDecision('native-catalog-calculation-sufficient','not-needed');
     if (options.model) {
       // Only the read-only catalog calculation is projected as a model tool.
       // A model turn never receives the authority object, token or reservation capability.
@@ -108,9 +113,13 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
       const call = chosen.value.calls[0];
       if (chosen.value.calls.length !== 1 || !call || call.name !== 'catalog_preview' || !isRequest(call.input) ||
         canonical(call.input) !== canonical(demand)) return deny('CATALOG_TOOL_DENIED');
+      const requestRef=chosen.value.requestId;
+      root.recordDecision({...basis,phase:'tool-proposed',selected:'catalog_preview',reason:'validated-model-proposal',requestRef,occurrenceRef:call.id});
       const actual = await catalog.planIn(root,call.input);
+      root.recordDecision({...basis,phase:'tool-actual',selected:'catalog_preview',reason:actual.status==='COMPLETE'?'actual-catalog-call-returned':actual.reason.code,requestRef,occurrenceRef:call.id,outcomeStatus:actual.status});
       if (actual.status !== 'COMPLETE') return actual;
       if (catalog.verifyCurrent(demand,actual.value).status !== 'COMPLETE') return deny('CATALOG_TOOL_STALE');
+      root.recordDecision({...basis,phase:'verification',selected:'catalog_preview',reason:'current-authority-readback',requestRef,occurrenceRef:call.id,verification:'authority-readback',outcomeStatus:'COMPLETE'});
       const summary = { isbn: actual.value.isbn, quantity: actual.value.quantity, totalCents: actual.value.totalCents, resource: actual.value.resource };
       const reply = await options.model.generate(root,{ ...base, requestKey:'catalog-preview-result', action:'continue', output:{ kind:'json',strict:false },
         input:[...history,{role:'assistant',turn:chosen.value},{role:'tool-results',results:[{callId:call.id,value:summary,error:false}]}] });
@@ -126,6 +135,7 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
       node:{id:'catalog-policy',goal:'actual selected rule identity',requiredKnowledge:[],replay:'pure-read-only',before:v=>canonical(v)===canonical(policy)?ok(undefined):deny('POLICY_MISMATCH'),
         run:v=>{const r=catalog.lookup(v.isbn,v.revision);return r.complete&&r.items.length===1&&r.items[0]?.prefix===v.prefix?ok(v):deny('POLICY_UNRESOLVED');},
         after:()=>ok(undefined),project:()=>({effect:'none',detail:null})}});
+    let verifiedOccurrence:string|undefined;
     let reconsidered=false;
     let edited = false;
     let replacementAdmitted = false;
@@ -177,7 +187,9 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
         if (read?.state === 'accepted' && !edited) {
           edited = true;
           const proposed = edits(view);
-          if (!options.model) return native(view,'continue',proposed);
+          const decision=scope.recordDecision({...basis,version:policy.revision,selected:options.model?'model-topology':'native-topology',reason:'revised-request',factsRef:'request@'+view.factRevision,guardRef:'catalog-edit-admission',planRevision:view.planRevision??0});
+          const decisionSeq=decision.status==='COMPLETE'?decision.value:undefined;
+          if (!options.model) {const proposal=native(view,'continue',proposed);return proposal.status==='COMPLETE'?ok({...proposal.value,...(decisionSeq===undefined?{}:{decisionSeq})}):proposal;}
           const metadata = { runId: view.runId, regionId: view.regionId, planRevision: view.planRevision ?? 0, factRevision: view.factRevision };
           const pending = active(view,'catalog-plan'), guard = active(view,'catalog-verify');
           const turn = await options.model.generate(scope, { system: 'Return one JSON workflow proposal only. No additional keys or business results.',
@@ -189,7 +201,7 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
             tools: [], output: { kind: 'json', strict: false }, maxOutputTokens: 1024, requestKey: 'catalog-topology', action: 'initial', reason: 'actual revised request topology' });
           if (turn.status !== 'COMPLETE') return turn;
           if (turn.value.calls.length || !record(turn.value.json)) return deny('CATALOG_MODEL_PROPOSAL');
-          return ok({ source: 'model', proposal: turn.value.json as unknown as WorkflowRegionProposal, access: { capabilities: ['catalog-plan','catalog-verify'], contextSlots: [], resultSlots: [{ node: read.instanceId, slot: 'value' }] } });
+          return ok({ source: 'model', ...(decisionSeq===undefined?{}:{decisionSeq}), proposal: turn.value.json as unknown as WorkflowRegionProposal, access: { capabilities: ['catalog-plan','catalog-verify'], contextSlots: [], resultSlots: [{ node: read.instanceId, slot: 'value' }] } });
         }
         return native(view,active(view,'catalog-verify')?.state === 'accepted' ? 'finish' : 'continue');
       },
@@ -215,20 +227,30 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
         node === active(view,'catalog-verify')?.instanceId && inputKey === 'value' ? ok(undefined) : deny('CATALOG_REBIND_DENIED'),
       complete: view => {
         const node = active(view,'catalog-verify');
-        return (topology==='fixed'||replacementAdmitted) && active(view,'catalog-policy')?.state==='accepted' && node?.state === 'accepted' ? view.reader.read(node.instanceId+'/value',planSlot) : deny('CATALOG_VERIFY_REQUIRED');
+        if((topology==='fixed'||replacementAdmitted) && active(view,'catalog-policy')?.state==='accepted' && node?.state === 'accepted'){
+          verifiedOccurrence=node.instanceId;
+          return view.reader.read(node.instanceId+'/value',planSlot);
+        }
+        return deny('CATALOG_VERIFY_REQUIRED');
       },
     };
     const final = await runWorkflowRegion(root,definition,undefined);
     if (final.status !== 'COMPLETE') return final;
+    root.recordDecision({...basis,phase:'verification',selected:'catalog-verify',reason:'actual-verified-region-result',verification:'authority-readback',outcomeStatus:'COMPLETE',...(verifiedOccurrence===undefined?{}:{occurrenceRef:verifiedOccurrence,resultRef:verifiedOccurrence+'/value'})});
     if (!options.reserve) return ok({ initial: initial.value, final: final.value });
     reservationRoot=root;
     const receipt = await options.reserve(root,final.value,demand,{knowledge,current: options.current});
+    root.recordDecision({...basis,phase:'verification',selected:'catalog-reservation',
+      reason:receipt.status==='COMPLETE'?'actual-authority-receipt':receipt.reason.code,
+      verification:receipt.status==='COMPLETE'?'authority-readback':'unknown',outcomeStatus:receipt.status,
+      ...(receipt.status==='COMPLETE'?{resultRef:receipt.value.id}:{})});
     return receipt.status !== 'COMPLETE' ? receipt : ok({ initial: initial.value, final: final.value, receipt: receipt.value });
   }, { goal: 'current verified revised catalog plan', requiredKnowledge: [], terminalReads: 0,
     validate: v => catalog.verifyCurrent(demand,v.final).status === 'COMPLETE' ? ok(undefined) : deny('CATALOG_FINAL_INVALID') });
   if(reservationRoot)finishCatalogReservation(reservationRoot,outcome.status!=='COMPLETE'?outcome:
     outcome.value.receipt?ok(outcome.value.receipt):undefined);
   options.dispositions?.(session.dispositions());
+  options.executionFlow?.(session.executionFlow());
   return outcome;
 }
 
