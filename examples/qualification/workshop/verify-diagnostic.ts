@@ -91,6 +91,7 @@ assert.equal(outcome.value.makespan, expected);
 assert.ok(validateSchedule(tasks, baseline, outcome.value.starts, outcome.value.makespan));
 
 const evidence = buildWorkshopDiagnosticManifest({
+  ...(process.env.CI_COMMIT_SHA ? { packagePin: 'git:' + process.env.CI_COMMIT_SHA } : {}),
   tasks,
   policy: baseline,
   outcome,
