@@ -33,7 +33,7 @@ assert.equal(first.status,'COMPLETE');if(first.status!=='COMPLETE')throw Error('
 const workshopEvidence=buildWorkshopDiagnosticManifest({
   ...(process.env.CI_COMMIT_SHA?{packagePin:'git:'+process.env.CI_COMMIT_SHA}:{}),
   tasks,policy:baseline,outcome:first,snapshot:firstFlow as ExecutionFlowSnapshot,
-  solverCalls:solver.calls-solverBeforeFirst,solverRef:'scipy.optimize.milp',oracleMakespan:oracle(tasks,baseline),
+  solverCalls:solver.calls-solverBeforeFirst,solverRef:'scipy.optimize.milp',solverResultClass:'FORMAL_RESULT',oracleMakespan:oracle(tasks,baseline),
 });
 assert.equal(workshopEvidence.schemaVersion,'0.1');assert.equal(workshopEvidence.domainAppRef,'examples/qualification/workshop');
 assert.equal(workshopEvidence.businessOutcome.workflowStatus,'COMPLETE');assert.equal(workshopEvidence.businessOutcome.planValidation,'PASSED');
