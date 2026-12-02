@@ -3,7 +3,7 @@ import { ManagedRuntime, allocateNativeRootId, isManagedOutcome, managedFailure,
 import { admitNode, executeNode, safeDetail } from './workflow-managed-node.js';
 import type { BoundNodePreparation } from './workflow-managed-node.js';
 import type { ScopeFrames, ManagedScope } from './workflow-managed-runtime.js';
-import type { WorkflowCompletionPolicy, WorkflowControlOptions, WorkflowObservation, WorkflowNode, WorkflowNodeOptions, WorkflowKnowledgeFrame, WorkflowContextView } from './workflow-managed-contract.js';
+import type { WorkflowCompletionPolicy, WorkflowControlOptions, WorkflowObservation, ExecutionFlowSnapshot, WorkflowNode, WorkflowNodeOptions, WorkflowKnowledgeFrame, WorkflowContextView } from './workflow-managed-contract.js';
 import type { StandardJsonValue } from './standard-files.js';
 import type { StandardWorkflowOutcome } from './standard-workflow.js';
 import type { EvidenceResolution } from './standard-evidence.js';
@@ -240,15 +240,25 @@ interface RegionOperation<T> {
   readonly value: T;
   readonly resolution?: EvidenceResolution<string, unknown>;
   readonly event?: RegionEvent;
+  readonly flowOrigin?: StandardJsonValue;
   readonly skipped?: readonly SkippedOccurrence[];
   // 仅 SDK 内部区域编辑提交；不得调用域回调。
-  readonly commit?: () => void;
+  readonly commit?: (candidateSeq?: number) => void;
   readonly validate?: (frame: WorkflowKnowledgeFrame) => boolean;
 }
 
 /** 区域阶段统一在原账本、真实 frame、生命周期和证据接口中执行。
  * 不暴露账本；可变事实只允许在明确的可信反馈边界开始新阶段。
  */
+export function hasFlowDecision(root: NativeWorkflowContext, seq: number, factRevision: number): boolean {
+  const life=scopeLifetime(root);
+  return !!(life.managed&&life.scope&&life.managed.hasFlowDecision(life.scope,seq,factRevision));
+}
+export function captureRegionStructure(root: NativeWorkflowContext, regionId: string, phase: 'initial' | 'committed', revision: number, factRevision: number, project: () => import('./workflow-managed-contract.js').ExecutionFlowRecord['metadata']): void {
+  const life=scopeLifetime(root);
+  if(life.managed&&life.scope) life.managed.captureRegionStructure(life.scope,regionId,phase,revision,factRevision,project);
+}
+
 export async function regionOperation<T>(root: NativeWorkflowContext, units: number, calls: number,
   emits: boolean, action: (frame: WorkflowKnowledgeFrame, remaining: WorkflowContextView['remaining'],
     maxNoProgress: number, check: () => boolean) => Result<RegionOperation<T>> | Promise<Result<RegionOperation<T>>>,
@@ -291,7 +301,7 @@ export async function regionOperation<T>(root: NativeWorkflowContext, units: num
       const record: WorkflowObservation = Object.freeze({ ...output.event, kind: 'region', runId: root.runId, scopeId: root.scopeId,
         parentScopeId: scope.parentId!, seq: runtime.sequence(), factRevision: current.locals.at(-1)?.frame.epoch ?? current.root.epoch,
         planRevision: output.event.afterRevision, stage: output.event.action });
-      if (!runtime.deliver(scope, record) || !lifetime.admissible() || !runtime.checkFrames(scope, current, output.resolution, output.validate)) return managedFailure('WORKFLOW_CURRENTNESS');
+      if (!runtime.deliver(scope, record, output.flowOrigin) || !lifetime.admissible() || !runtime.checkFrames(scope, current, output.resolution, output.validate)) return managedFailure('WORKFLOW_CURRENTNESS');
       editSeq = record.seq;
     }
     // 编辑候选已交付且当前性通过：只为真实已跳过的逻辑节点分配本地裁定，
@@ -306,7 +316,7 @@ export async function regionOperation<T>(root: NativeWorkflowContext, units: num
         candidateSeq:editSeq, delivery:scope.delivery, post:'not-applicable', effect:'not-applicable',
         reason:'WORKFLOW_REGION_OPTIONAL_SKIPPED', sources:Object.freeze([]), detail:null }));
     }
-    output.commit?.();
+    output.commit?.(editSeq);
     for (const record of skipped) runtime.noteSkip(record);
     if (final) {
       scope.bound = current;
@@ -566,6 +576,13 @@ export class NativeWorkflowContext {
     } catch { return managedFailure('WORKFLOW_NODE_INVALID'); }
   }
 
+  /** 记录应用明确选择的规则、版本及适用依据，不推断业务成功。 */
+  public recordDecision(input: Readonly<{rule: string; version: string; applicability: string; selected: string; reason: string; domain?: string; package?: string; strategy?: string; verification?: 'authority-readback' | 'app-assertion' | 'model-assessment' | 'unknown'; feedback?: string; domainVersion?: string; packageVersion?: string; strategyVersion?: string; workflowRef?: string; factsRef?: string; resultRef?: string; guardRef?: string; validityRef?: string; phase?: 'selected' | 'tool-proposed' | 'tool-actual' | 'verification' | 'feedback'; occurrenceRef?: string; requestRef?: string; decisionRef?: string; outcomeStatus?: string; planRevision?: number; hostCostRef?: string}>): Result<number | undefined> {
+    const life=scopeLifetime(this);
+    if(!life.admissible()||!life.managed||!life.scope)return managedFailure('WORKFLOW_CONTROL_REQUIRED');
+    return life.managed.captureDecision(life.scope,input);
+  }
+
   /** 显式记录领域不调用模型的决定；不创建 Provider，也不授予权限。 */
   public recordModelDecision(reason: string, action: 'not-needed' | 'unavailable'): Result<void> {
     const lifetime = scopeLifetime(this);
@@ -822,6 +839,8 @@ export class StandardWorkflowSession {
       return session;
     };
   }
+
+  public executionFlow(): ExecutionFlowSnapshot { return this.managed?.executionFlow() ?? Object.freeze({status:this.control?.executionFlow===undefined?'disabled':'incomplete',records:Object.freeze([])}); }
 
   public dispositions(): readonly WorkflowObservation[] { return this.managed?.dispositions() ?? Object.freeze([]); }
 

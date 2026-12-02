@@ -115,3 +115,11 @@ API: selectMemoryContext compactMemoryContext validateMemoryArtifact assembleMem
 ## 客户端容量（T06 候选）
 
 显式 remove/revoke 或失效记录不再占用字段 maxEntries；墓碑仍占全局记录和字节额度。未撤销的到期记录不自动回收。maxRuns 统计全部保留运行而非并发，已确认交付也不删除去重身份；用现有授权 configureLimits 调整，并由宿主负责可信身份与长期存储生命周期。无需新增清理调度器、备份平台或迁移引擎。
+
+
+## 可选执行流证据（0.11.7）
+
+- 已有应用不需要迁移。需要采集时在受控 Session 的 control 增加 `executionFlow: { maxRecords: ... }`（正整数，不超过既有 maxEvents），执行后读取 `session.executionFlow()`。disabled/incomplete/complete 仅表示采集状态，不等于业务成功。容量耗尽停止可选采集，不改变强制证据或业务结果。
+- 自动记录受管 scope/node、模型尝试、候选及已提交动态结构、反馈及其事实版本；初始结构加实际提交 delta 可重建结构，literal 只保留类型标记，不复制值。
+- 在实际决策、工具提议/实际执行、反馈及验证边界，可选调用 `root.recordDecision(...)`，填写经应用批准的稳定版本、事实、结果、适用性、请求/发生引用及原因，验证依据明确区分 authority-readback/app-assertion/model-assessment/unknown。实际工具记录在真实调用返回之后；不是模型自行声称成功。缺失引用不得假设已验证、可复用或有权限。应用提供的引用属于应用声明；SDK 不自动读业务数据或验证所有声明。
+- 区域计划结果可选带 decisionSeq，关联同一作用域和事实版本的已采集决策；候选与实际提交不同，实际提交只在原有提交边界记录。SDK 不默认持久化、上传、计费或进化，不要求收集完整 prompt/上下文/工具 payload。

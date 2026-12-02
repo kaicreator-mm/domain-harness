@@ -109,8 +109,8 @@ export interface WorkflowRegionDefinition<I, O> {
       slotEvidence: Readonly<Record<string, readonly string[]>>;
     }>>>;
   readonly plan: (view: WorkflowRegionView, root: NativeWorkflowContext) => Maybe<Outcome<
-    Readonly<{ source: 'native'; proposal: WorkflowRegionProposal }> |
-    Readonly<{ source: 'model'; proposal: WorkflowRegionProposal; access: Readonly<{
+    Readonly<{ source: 'native'; decisionSeq?: number; proposal: WorkflowRegionProposal }> |
+    Readonly<{ source: 'model'; decisionSeq?: number; proposal: WorkflowRegionProposal; access: Readonly<{
       capabilities: readonly string[]; contextSlots: readonly string[];
       resultSlots: readonly Readonly<{ node: string; slot: string }>[];
     }> }>>>;

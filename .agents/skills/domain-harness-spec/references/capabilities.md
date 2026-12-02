@@ -366,6 +366,29 @@
 - 职责：仅实际已接纳持久根作用域可调度原始外部操作；必须先持久化意图并权威读回。
 - 调用签名：`<I, D, O>(root: NativeWorkflowContext, operationSlot: string, input: I, adapter: OperationAdapter<I, D, O>): Promise<StandardWorkflowOutcome<O>>`
 
+### ExecutionFlowRecord
+
+- 分类：`type`；声明：`dist/workflow-managed-contract.d.ts`
+- 职责：执行流结构记录，不包含原始业务值。
+- 类型声明：`type ExecutionFlowRecord = Readonly<{ runId: string; scopeId: string; seq: number; factRevision: number; parentScopeId?: string; planRevision?: number; metadata: StandardJsonValue; }> & (Readonly<{ kind: 'scope'; phase: 'open' \| 'stopping' \| 'candidate' \| 'closed'; }> \| Readonly<{ kind: 'node'; phase: 'pre-reject' \| 'enter' \| 'skip' \| 'actual' \| 'candidate' \| 'disposition' \| 'invalidate'; }> \| Readonly<{ kind: 'region'; phase: 'initial' \| 'candidate' \| 'proposal-rejected' \| 'committed' \| 'feedback' \| 'revalidate' \| 'complete'; }> \| Readonly<{ kind: 'model'; phase: 'not-needed' \| 'unavailable' \| 'selected' \| 'retry' \| 'fallback' \| 'result'; }> \| Readonly<{ kind: 'actor'; phase: 'actual'; }> \| Readonly<{ kind: 'evidence'; phase: 'failed'; }> \| Readonly<{ kind: 'decision'; phase: 'selected' \| 'tool-proposed' \| 'tool-actual' \| 'verification' \| 'feedback'; }>)`
+- `ExecutionFlowRecord#factRevision` · contract property：`number`
+- `ExecutionFlowRecord#kind` · contract property：`"model" \| "scope" \| "node" \| "region" \| "actor" \| "evidence" \| "decision"`
+- `ExecutionFlowRecord#metadata` · contract property：`StandardJsonValue`
+- `ExecutionFlowRecord#parentScopeId` · contract property optional：`string`
+- `ExecutionFlowRecord#phase` · contract property：`"selected" \| "tool-proposed" \| "tool-actual" \| "verification" \| "feedback" \| "not-needed" \| "unavailable" \| "initial" \| "failed" \| "complete" \| "result" \| "open" \| "stopping" \| "candidate" \| "closed" \| "pre-reject" \| "enter" \| "skip" \| "actual" \| "disposition" \| "invalidate" \| "proposal-rejected" \| "committed" \| "revalidate" \| "retry" \| "fallback"`
+- `ExecutionFlowRecord#planRevision` · contract property optional：`number`
+- `ExecutionFlowRecord#runId` · contract property：`string`
+- `ExecutionFlowRecord#scopeId` · contract property：`string`
+- `ExecutionFlowRecord#seq` · contract property：`number`
+
+### ExecutionFlowSnapshot
+
+- 分类：`type`；声明：`dist/workflow-managed-contract.d.ts`
+- 职责：可选记录的完整性，不代表业务成功。
+- 类型声明：`interface ExecutionFlowSnapshot { readonly status: 'disabled' \| 'incomplete' \| 'complete'; readonly records: readonly ExecutionFlowRecord[]; }`
+- `ExecutionFlowSnapshot#records` · contract property readonly：`readonly ExecutionFlowRecord[]`
+- `ExecutionFlowSnapshot#status` · contract property readonly：`"complete" \| "incomplete" \| "disabled"`
+
 ### generateMemoryModel
 
 - 分类：`function`；声明：`dist/model.d.ts`
@@ -532,7 +555,7 @@
 - 分类：`type`；声明：`dist/model-contract.d.ts`
 - 职责：单轮请求；显式续接、重试或 fallback，不自动执行工具。
 - 类型声明：`interface ModelRequest { readonly system: string; readonly input: readonly (Readonly<{ role: 'user'; text: string; }> \| Readonly<{ role: 'assistant'; turn: ModelTurn; }> \| Readonly<{ role: 'tool-results'; results: readonly ModelToolResult[]; }>)[]; readonly tools: readonly ModelToolDescription[]; readonly output: Readonly<{ kind: 'text'; } \| { kind: 'json'; strict: false; } \| { kind: 'json'; strict: true; schema: J; }>; readonly maxOutputTokens: number; readonly requestKey: string; readonly action: 'initial' \| 'retry' \| 'fallback' \| 'continue'; readonly reason: string; }`
-- `ModelRequest#action` · contract property readonly：`"initial" \| "continue" \| "retry" \| "fallback"`
+- `ModelRequest#action` · contract property readonly：`"initial" \| "retry" \| "fallback" \| "continue"`
 - `ModelRequest#input` · contract property readonly：`readonly (Readonly<{ role: "user"; text: string; }> \| Readonly<{ role: "assistant"; turn: ModelTurn; }> \| Readonly<{ role: "tool-results"; results: readonly ModelToolResult[]; }>)[]`
 - `ModelRequest#maxOutputTokens` · contract property readonly：`number`
 - `ModelRequest#output` · contract property readonly：`Readonly<{ kind: "text"; } \| { kind: "json"; strict: false; } \| { kind: "json"; strict: true; schema: J; }>`
@@ -602,6 +625,7 @@
 - `NativeWorkflowContext#invokeOutcome` · instance method：`<T>(action: () => Result<T> \| Promise<Result<T>>) => Promise<Result<T>>`；调用：`<T>(action: () => Result<T> \| Promise<Result<T>>): Promise<Result<T>>`
 - `NativeWorkflowContext#leaf` · instance method：`<T>(options: { readonly start?: () => void \| Promise<void>; readonly run: () => Result<T> \| Promise<Result<T>>; readonly end?: () => void \| Promise<void>; }) => Promise<Result<T>>`；调用：`<T>(options: { readonly start?: () => void \| Promise<void>; readonly run: () => Result<T> \| Promise<Result<T>>; readonly end?: () => void \| Promise<void>; }): Promise<Result<T>>`
 - `NativeWorkflowContext#node` · instance method：`<I, O>(definition: WorkflowNode<I, O>, input: I, options: WorkflowNodeOptions) => Promise<Result<O>>`；调用：`<I, O>(definition: WorkflowNode<I, O>, input: I, options: WorkflowNodeOptions): Promise<Result<O>>`
+- `NativeWorkflowContext#recordDecision` · instance method：`(input: Readonly<{ rule: string; version: string; applicability: string; selected: string; reason: string; domain?: string; package?: string; strategy?: string; verification?: "authority-readback" \| "app-assertion" \| "model-assessment" \| "unknown"; feedback?: string; domainVersion?: string; packageVersion?: string; strategyVersion?: string; workflowRef?: string; factsRef?: string; resultRef?: string; guardRef?: string; validityRef?: string; phase?: "selected" \| "tool-proposed" \| "tool-actual" \| "verification" \| "feedback"; occurrenceRef?: string; requestRef?: string; decisionRef?: string; outcomeStatus?: string; planRevision?: number; hostCostRef?: string; }>) => Result<number \| undefined>`；调用：`(input: Readonly<{ rule: string; version: string; applicability: string; selected: string; reason: string; domain?: string; package?: string; strategy?: string; verification?: "authority-readback" \| "app-assertion" \| "model-assessment" \| "unknown"; feedback?: string; domainVersion?: string; packageVersion?: string; strategyVersion?: string; workflowRef?: string; factsRef?: string; resultRef?: string; guardRef?: string; validityRef?: string; phase?: "selected" \| "tool-proposed" \| "tool-actual" \| "verification" \| "feedback"; occurrenceRef?: string; requestRef?: string; decisionRef?: string; outcomeStatus?: string; planRevision?: number; hostCostRef?: string; }>): Result<number \| undefined>`
 - `NativeWorkflowContext#recordModelDecision` · instance method：`(reason: string, action: "not-needed" \| "unavailable") => Result<void>`；调用：`(reason: string, action: "not-needed" \| "unavailable"): Result<void>`
 - `NativeWorkflowContext#remaining` · instance method：`() => Readonly<{ calls: number; steps: number; maxDescendantDepth: number; }>`；调用：`(): Readonly<{ calls: number; steps: number; maxDescendantDepth: number; }>`
 - `NativeWorkflowContext#runId` · instance property：`string`
@@ -765,6 +789,7 @@
 - 获取方式：public constructor / new
 - 构造声明：`(limits: WorkflowLimits, control?: WorkflowControlOptions): StandardWorkflowSession`
 - `StandardWorkflowSession#dispositions` · instance method：`() => readonly WorkflowObservation[]`；调用：`(): readonly WorkflowObservation[]`
+- `StandardWorkflowSession#executionFlow` · instance method：`() => ExecutionFlowSnapshot`；调用：`(): ExecutionFlowSnapshot`
 - `StandardWorkflowSession#run` · instance method：`<T>(action: WorkflowHandler<T>, completion?: WorkflowCompletionPolicy<T>) => Promise<Result<T>>`；调用：`<T>(action: WorkflowHandler<T>, completion?: WorkflowCompletionPolicy<T>): Promise<Result<T>>`
 
 ### StoreOptions
@@ -935,9 +960,10 @@
 
 - 分类：`type`；声明：`dist/workflow-managed-contract.d.ts`
 - 职责：根任务的可信事实策略、取消与同步观察。
-- 类型声明：`interface WorkflowControlOptions { readonly limits: WorkflowControlLimits; readonly signal?: AbortSignal; readonly knowledge: WorkflowKnowledgePolicy; readonly current: () => boolean; readonly observe?: (record: WorkflowObservation) => void; readonly evidence?: Readonly<{ required: boolean; emit: (record: WorkflowObservation) => Outcome<void>; }>; }`
+- 类型声明：`interface WorkflowControlOptions { readonly limits: WorkflowControlLimits; readonly signal?: AbortSignal; readonly knowledge: WorkflowKnowledgePolicy; readonly current: () => boolean; readonly executionFlow?: Readonly<{ maxRecords: number; }>; readonly observe?: (record: WorkflowObservation) => void; readonly evidence?: Readonly<{ required: boolean; emit: (record: WorkflowObservation) => Outcome<void>; }>; }`
 - `WorkflowControlOptions#current` · contract callback readonly：`() => boolean`；调用：`(): boolean`
 - `WorkflowControlOptions#evidence` · contract property readonly optional：`Readonly<{ required: boolean; emit: (record: WorkflowObservation) => Outcome<void>; }>`
+- `WorkflowControlOptions#executionFlow` · contract property readonly optional：`Readonly<{ maxRecords: number; }>`
 - `WorkflowControlOptions#knowledge` · contract property readonly：`WorkflowKnowledgePolicy`
 - `WorkflowControlOptions#limits` · contract property readonly：`WorkflowControlLimits`
 - `WorkflowControlOptions#observe` · contract callback readonly optional：`(record: WorkflowObservation) => void`；调用：`(record: WorkflowObservation): void`
@@ -1026,7 +1052,7 @@
 - `WorkflowNode#goal` · contract property readonly：`string`
 - `WorkflowNode#id` · contract property readonly：`string`
 - `WorkflowNode#knowledge` · contract callback readonly optional：`(input: I, scope: NativeWorkflowContext) => Maybe<Outcome<readonly EvidenceObservation<string, unknown>[]>>`；调用：`(input: I, scope: NativeWorkflowContext): Maybe<Outcome<readonly EvidenceObservation<string, unknown>[]>>`
-- `WorkflowNode#project` · contract callback readonly：`(actual: WorkflowAttempt<O>) => Readonly<{ effect: "none" \| "committed" \| "unknown" \| "not-applicable"; receiptId?: string; detail: StandardJsonValue; }>`；调用：`(actual: WorkflowAttempt<O>): Readonly<{ effect: "unknown" \| "not-applicable" \| "none" \| "committed"; receiptId?: string; detail: StandardJsonValue; }>`
+- `WorkflowNode#project` · contract callback readonly：`(actual: WorkflowAttempt<O>) => Readonly<{ effect: "none" \| "committed" \| "unknown" \| "not-applicable"; receiptId?: string; detail: StandardJsonValue; }>`；调用：`(actual: WorkflowAttempt<O>): Readonly<{ effect: "unknown" \| "not-applicable" \| "committed" \| "none"; receiptId?: string; detail: StandardJsonValue; }>`
 - `WorkflowNode#replay` · contract property readonly optional：`"pure-read-only" \| "never"`
 - `WorkflowNode#requiredKnowledge` · contract property readonly：`readonly EvidenceRequirement<string>[]`
 - `WorkflowNode#run` · contract callback readonly：`(input: I, scope: NativeWorkflowContext, context: WorkflowContextView) => Maybe<Outcome<O>>`；调用：`(input: I, scope: NativeWorkflowContext, context: WorkflowContextView): Maybe<Outcome<O>>`
@@ -1081,7 +1107,7 @@
 
 - 分类：`type`；声明：`dist/workflow-region-contract.d.ts`
 - 职责：区域声明合同；接纳、递归执行和事实失效由受控 Workflow 实施。
-- 类型声明：`interface WorkflowRegionDefinition<I, O> { readonly id: string; readonly goal: string; readonly constraints: readonly string[]; readonly limits: WorkflowRegionLimits; readonly capabilities: readonly WorkflowCapability[]; readonly knowledge: WorkflowKnowledgePolicy; readonly current: () => boolean; readonly requiredKnowledge: readonly EvidenceRequirement<string>[]; readonly optionalKnowledge: readonly EvidenceRequirement<string>[]; readonly contextSlots: Readonly<Record<string, WorkflowSlot<unknown>>>; readonly layout: readonly (Readonly<{ kind: 'anchor'; id: string; node: WorkflowNodeProposal; }> \| Readonly<{ kind: 'gap'; id: string; templates: readonly WorkflowNodeProposal[]; seed: readonly string[]; }>)[]; readonly refresh: (input: I, root: NativeWorkflowContext, previous: WorkflowRegionView \| undefined, writer: WorkflowSlotWriter) => Maybe<Outcome<Readonly<{ changed: readonly string[]; dependencies: readonly EvidenceDependency<string>[]; observations: readonly EvidenceObservation<string, unknown>[]; slotEvidence: Readonly<Record<string, readonly string[]>>; }>>>; readonly plan: (view: WorkflowRegionView, root: NativeWorkflowContext) => Maybe<Outcome<Readonly<{ source: 'native'; proposal: WorkflowRegionProposal; }> \| Readonly<{ source: 'model'; proposal: WorkflowRegionProposal; access: Readonly<{ capabilities: readonly string[]; contextSlots: readonly string[]; resultSlots: readonly Readonly<{ node: string; slot: string; }>[]; }>; }>>>; readonly admit: (current: WorkflowRegionView, proposed: WorkflowRegionProposal) => Maybe<Outcome<void>>; readonly canSkip: (nodeId: string, view: WorkflowRegionView) => Maybe<Outcome<void>>; readonly canRebind: (nodeId: string, input: string, from: WorkflowSlotBinding, to: WorkflowSlotBinding, view: WorkflowRegionView) => Maybe<Outcome<void>>; readonly replay: 'never' \| 'pure-read-only'; readonly clarify?: (view: WorkflowRegionView, root: NativeWorkflowContext) => Maybe<Outcome<void>>; readonly complete: (view: WorkflowRegionView, root: NativeWorkflowContext) => Maybe<Outcome<O>>; }`
+- 类型声明：`interface WorkflowRegionDefinition<I, O> { readonly id: string; readonly goal: string; readonly constraints: readonly string[]; readonly limits: WorkflowRegionLimits; readonly capabilities: readonly WorkflowCapability[]; readonly knowledge: WorkflowKnowledgePolicy; readonly current: () => boolean; readonly requiredKnowledge: readonly EvidenceRequirement<string>[]; readonly optionalKnowledge: readonly EvidenceRequirement<string>[]; readonly contextSlots: Readonly<Record<string, WorkflowSlot<unknown>>>; readonly layout: readonly (Readonly<{ kind: 'anchor'; id: string; node: WorkflowNodeProposal; }> \| Readonly<{ kind: 'gap'; id: string; templates: readonly WorkflowNodeProposal[]; seed: readonly string[]; }>)[]; readonly refresh: (input: I, root: NativeWorkflowContext, previous: WorkflowRegionView \| undefined, writer: WorkflowSlotWriter) => Maybe<Outcome<Readonly<{ changed: readonly string[]; dependencies: readonly EvidenceDependency<string>[]; observations: readonly EvidenceObservation<string, unknown>[]; slotEvidence: Readonly<Record<string, readonly string[]>>; }>>>; readonly plan: (view: WorkflowRegionView, root: NativeWorkflowContext) => Maybe<Outcome<Readonly<{ source: 'native'; decisionSeq?: number; proposal: WorkflowRegionProposal; }> \| Readonly<{ source: 'model'; decisionSeq?: number; proposal: WorkflowRegionProposal; access: Readonly<{ capabilities: readonly string[]; contextSlots: readonly string[]; resultSlots: readonly Readonly<{ node: string; slot: string; }>[]; }>; }>>>; readonly admit: (current: WorkflowRegionView, proposed: WorkflowRegionProposal) => Maybe<Outcome<void>>; readonly canSkip: (nodeId: string, view: WorkflowRegionView) => Maybe<Outcome<void>>; readonly canRebind: (nodeId: string, input: string, from: WorkflowSlotBinding, to: WorkflowSlotBinding, view: WorkflowRegionView) => Maybe<Outcome<void>>; readonly replay: 'never' \| 'pure-read-only'; readonly clarify?: (view: WorkflowRegionView, root: NativeWorkflowContext) => Maybe<Outcome<void>>; readonly complete: (view: WorkflowRegionView, root: NativeWorkflowContext) => Maybe<Outcome<O>>; }`
 - `WorkflowRegionDefinition#admit` · contract callback readonly：`(current: WorkflowRegionView, proposed: WorkflowRegionProposal) => Maybe<Outcome<void>>`；调用：`(current: WorkflowRegionView, proposed: WorkflowRegionProposal): Maybe<StandardWorkflowOutcome<void>>`
 - `WorkflowRegionDefinition#canRebind` · contract callback readonly：`(nodeId: string, input: string, from: WorkflowSlotBinding, to: WorkflowSlotBinding, view: WorkflowRegionView) => Maybe<Outcome<void>>`；调用：`(nodeId: string, input: string, from: WorkflowSlotBinding, to: WorkflowSlotBinding, view: WorkflowRegionView): Maybe<StandardWorkflowOutcome<void>>`
 - `WorkflowRegionDefinition#canSkip` · contract callback readonly：`(nodeId: string, view: WorkflowRegionView) => Maybe<Outcome<void>>`；调用：`(nodeId: string, view: WorkflowRegionView): Maybe<StandardWorkflowOutcome<void>>`
@@ -1097,7 +1123,7 @@
 - `WorkflowRegionDefinition#layout` · contract property readonly：`readonly (Readonly<{ kind: "anchor"; id: string; node: WorkflowNodeProposal; }> \| Readonly<{ kind: "gap"; id: string; templates: readonly WorkflowNodeProposal[]; seed: readonly string[]; }>)[]`
 - `WorkflowRegionDefinition#limits` · contract property readonly：`WorkflowRegionLimits`
 - `WorkflowRegionDefinition#optionalKnowledge` · contract property readonly：`readonly EvidenceRequirement<string>[]`
-- `WorkflowRegionDefinition#plan` · contract callback readonly：`(view: WorkflowRegionView, root: NativeWorkflowContext) => Maybe<Outcome<Readonly<{ source: "native"; proposal: WorkflowRegionProposal; }> \| Readonly<{ source: "model"; proposal: WorkflowRegionProposal; access: Readonly<{ capabilities: readonly string[]; contextSlots: readonly string[]; resultSlots: readonly Readonly<{ node: string; slot: string; }>[]; }>; }>>>`；调用：`(view: WorkflowRegionView, root: NativeWorkflowContext): Maybe<StandardWorkflowOutcome<Readonly<{ source: "native"; proposal: WorkflowRegionProposal; }> \| Readonly<{ source: "model"; proposal: WorkflowRegionProposal; access: Readonly<{ capabilities: readonly string[]; contextSlots: readonly string[]; resultSlots: readonly Readonly<{ node: string; slot: string; }>[]; }>; }>>>`
+- `WorkflowRegionDefinition#plan` · contract callback readonly：`(view: WorkflowRegionView, root: NativeWorkflowContext) => Maybe<Outcome<Readonly<{ source: "native"; decisionSeq?: number; proposal: WorkflowRegionProposal; }> \| Readonly<{ source: "model"; decisionSeq?: number; proposal: WorkflowRegionProposal; access: Readonly<{ capabilities: readonly string[]; contextSlots: readonly string[]; resultSlots: readonly Readonly<{ node: string; slot: string; }>[]; }>; }>>>`；调用：`(view: WorkflowRegionView, root: NativeWorkflowContext): Maybe<StandardWorkflowOutcome<Readonly<{ source: "native"; decisionSeq?: number; proposal: WorkflowRegionProposal; }> \| Readonly<{ source: "model"; decisionSeq?: number; proposal: WorkflowRegionProposal; access: Readonly<{ capabilities: readonly string[]; contextSlots: readonly string[]; resultSlots: readonly Readonly<{ node: string; slot: string; }>[]; }>; }>>>`
 - `WorkflowRegionDefinition#refresh` · contract callback readonly：`(input: I, root: NativeWorkflowContext, previous: WorkflowRegionView \| undefined, writer: WorkflowSlotWriter) => Maybe<Outcome<Readonly<{ changed: readonly string[]; dependencies: readonly EvidenceDependency<string>[]; observations: readonly EvidenceObservation<string, unknown>[]; slotEvidence: Readonly<Record<string, readonly string[]>>; }>>>`；调用：`(input: I, root: NativeWorkflowContext, previous: WorkflowRegionView \| undefined, writer: WorkflowSlotWriter): Maybe<StandardWorkflowOutcome<Readonly<{ changed: readonly string[]; dependencies: readonly EvidenceDependency<string>[]; observations: readonly EvidenceObservation<string, unknown>[]; slotEvidence: Readonly<Record<string, readonly string[]>>; }>>>`
 - `WorkflowRegionDefinition#replay` · contract property readonly：`"pure-read-only" \| "never"`
 - `WorkflowRegionDefinition#requiredKnowledge` · contract property readonly：`readonly EvidenceRequirement<string>[]`
@@ -1533,7 +1559,7 @@
 - 分类：`type`；声明：`dist/standard-candidates.d.ts`
 - 职责：领域对候选合法性的判断。
 - 类型声明：`type CandidateAssessment = Readonly<{ status: 'eligible'; }> \| Readonly<{ status: 'excluded' \| 'unknown' \| 'failed'; reason: string; }>`
-- `CandidateAssessment#status` · contract property：`"failed" \| "unknown" \| "eligible" \| "excluded"`
+- `CandidateAssessment#status` · contract property：`"unknown" \| "failed" \| "eligible" \| "excluded"`
 
 ### CandidateEntry
 
@@ -1551,7 +1577,7 @@
 - 职责：有限候选组织、完整性及显示内容。
 - 类型声明：`type CandidatePreparation<T> = Readonly<{ status: 'failed'; complete: false; reason: FailureCode; }> \| Readonly<{ status: 'available' \| 'empty' \| 'unknown'; complete: boolean; visited: number; scope: string; revision: string; entries: readonly CandidateEntry<T>[]; options: readonly InteractionCandidate[]; comparison: Comparison; issues: readonly Readonly<{ id: string; status: 'excluded' \| 'unknown'; reason: string; }>[]; incompleteReasons: readonly IncompleteReason[]; }>`
 - `CandidatePreparation#complete` · contract property：`boolean`
-- `CandidatePreparation#status` · contract property：`"failed" \| "unknown" \| "available" \| "empty"`
+- `CandidatePreparation#status` · contract property：`"unknown" \| "failed" \| "available" \| "empty"`
 
 ### CandidateProjection
 
@@ -1664,7 +1690,7 @@
 - `EvidenceObservation#key` · contract property：`K`
 - `EvidenceObservation#origin` · contract property：`EvidenceOrigin`
 - `EvidenceObservation#source` · contract property：`Readonly<{ id: string; scope: string; revision: string; validity?: Readonly<{ from: number; until: number; }>; }>`
-- `EvidenceObservation#state` · contract property：`"known" \| "unknown" \| "not-applicable"`
+- `EvidenceObservation#state` · contract property：`"unknown" \| "known" \| "not-applicable"`
 
 ### EvidenceOrigin
 

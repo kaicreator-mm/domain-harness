@@ -6,7 +6,7 @@ import type { EvidenceObservation, EvidenceRequirement, EvidenceResolution } fro
 import type { StandardWorkflowOutcome } from './standard-workflow.js';
 import type {
   WorkflowControlOptions, WorkflowCompletionPolicy, WorkflowContextView,
-  WorkflowKnowledgeFrame, WorkflowObservation, WorkflowTerminalContext, WorkflowKnowledgePolicy, WorkflowNodeOptions,
+  WorkflowKnowledgeFrame, WorkflowObservation, ExecutionFlowRecord, ExecutionFlowSnapshot, WorkflowTerminalContext, WorkflowKnowledgePolicy, WorkflowNodeOptions,
 } from './workflow-managed-contract.js';
 import {
   EVENT_SCAN_WORK, frameScanWork, knowledgeScanWork, leaseScanWork, WorkflowClock, installAdmissionBoundary,
@@ -102,6 +102,7 @@ export function snapshotControl(control: WorkflowControlOptions): WorkflowContro
   return Object.freeze({ ...control, limits: Object.freeze({ ...limits,
     ...(limits.model === undefined ? {} : { model: Object.freeze({ ...limits.model }) }),
   }), knowledge: Object.freeze({ ...control.knowledge }),
+  ...(control.executionFlow === undefined ? {} : { executionFlow: Object.freeze({ ...control.executionFlow }) }),
   ...(control.evidence === undefined ? {} : { evidence: Object.freeze({ ...control.evidence }) }) });
 }
 
@@ -112,6 +113,7 @@ export function validManagedControl(control: WorkflowControlOptions): boolean {
     && typeof control.current === 'function' && typeof control.knowledge.current === 'function'
     && typeof control.knowledge.equal === 'function'
     && (control.knowledge.rank === undefined || typeof control.knowledge.rank === 'function')
+    && (control.executionFlow === undefined || (valid(control.executionFlow.maxRecords, l.maxEvents) && control.executionFlow.maxRecords > 0))
     && (control.observe === undefined || typeof control.observe === 'function')
     && (control.evidence === undefined || (typeof control.evidence.emit === 'function'
       && typeof control.evidence.required === 'boolean'));
@@ -240,7 +242,7 @@ export class ManagedRuntime {
     if (!progress) { progress = new Map(); this.#progress.set(parent, progress); }
     progress.set(instanceId, Object.freeze({ instanceId, definitionId, state }));
     if (record.phase === 'disposition') {
-      this.#final.push(record); this.#nodeFinal.set(instanceId, record);
+      this.captureFlow(record); this.#final.push(record); this.#nodeFinal.set(instanceId, record);
       // 子区域的所有实际后代（含域直接调用的受控节点）都参与保守重执行资格。
       if (record.entered && (record.effect !== 'none' || record.acceptance !== 'accepted')) {
         for (let s = scope; s !== undefined; s = s.parent) if (s.feedbackCount !== undefined) s.unsafeReplay = true;
@@ -249,7 +251,7 @@ export class ManagedRuntime {
   }
   /** 区域逻辑跳过不是执行尝试；仅记录已提交的本地裁定，不污染实际节点索引。 */
   public noteSkip(record: Extract<WorkflowObservation, { kind: 'node' }>): void {
-    this.#final.push(record);
+    this.captureFlow(record); this.#final.push(record);
   }
   public nodeDisposition(instanceId: string) { return this.#nodeFinal.get(instanceId); }
   public localRemaining(scope: ManagedScope): number {
@@ -286,6 +288,89 @@ export class ManagedRuntime {
   public get signal() { return this.clock.signal; }
   public get frameCost() { return frameScanWork(this.control.knowledge.maxItems); }
   public available(): boolean { return !this.#callback && !this.#criticalFailed && this.clock.check(); }
+  #flow: ExecutionFlowRecord[] | undefined;
+  #flowStarted = new Map<string,number>();
+  private freezeFlow<T>(value:T):T {
+    if(value!==null&&typeof value==='object'){
+      for(const child of Object.values(value))this.freezeFlow(child);
+      Object.freeze(value);
+    }
+    return value;
+  }
+  #flowSeen = new Set<number>();
+  #flowDropped = false;
+  #flowTerminal = false;
+  public executionFlow(): ExecutionFlowSnapshot {
+    return Object.freeze({ status: this.control.executionFlow === undefined ? 'disabled' : this.#flowTerminal && !this.#flowDropped ? 'complete' : 'incomplete',
+      records: Object.freeze([...(this.#flow ?? [])].sort((a,b)=>a.seq-b.seq)) });
+  }
+  public captureFlow(record: WorkflowObservation, origin?: ExecutionFlowRecord['metadata']): void {
+    const limit = this.control.executionFlow?.maxRecords;
+    if (limit === undefined || this.#flowDropped || this.#flowSeen.has(record.seq)) return;
+    if ((this.#flow?.length ?? 0) >= limit) { this.#flowDropped = true; return; }
+    try {
+    const {runId,scopeId,seq,factRevision,parentScopeId,planRevision}=record;
+    const base={runId,scopeId,seq,factRevision,...(parentScopeId===undefined?{}:{parentScopeId}),...(planRevision===undefined?{}:{planRevision})};
+    let phase: ExecutionFlowRecord['phase'];
+    let metadata: ExecutionFlowRecord['metadata'];
+    switch(record.kind){
+      case 'scope': phase=record.phase; metadata={status:record.outcome?.status??null,outcomeCode:record.outcome&&record.outcome.status!=='COMPLETE'?record.outcome.reason.code:null,delivery:record.delivery,reason:record.reason??null,candidateSeq:record.candidateSeq??null}; break;
+      case 'node': phase=record.phase; metadata={definitionId:record.occurrence.definitionId,instanceId:record.occurrence.instanceId,attempt:record.occurrence.attempt??null,entered:record.entered,acceptance:record.acceptance,effect:record.effect,post:record.post,status:record.outcome?.status??null,outcomeCode:record.outcome&&record.outcome.status!=='COMPLETE'?record.outcome.reason.code:null,reason:record.reason??null,candidateSeq:record.candidateSeq??null,receiptId:record.receiptId??null,sources:record.sources.map(s=>({key:s.key,id:s.id,scope:s.scope,revision:s.revision,status:s.status}))}; break;
+      case 'region': phase=record.action==='edit'?'candidate':record.action; metadata={regionId:record.regionId,beforeRevision:record.beforeRevision,afterRevision:record.afterRevision,reason:record.reason,...(origin===undefined?{}:{origin})}; break;
+      case 'model': phase=record.action; metadata='requestId' in record?{requestId:record.requestId,attempt:record.attempt,profileId:record.profileId,model:record.model,protocol:record.protocol,...(record.action==='result'?{result:record.detail}:{}),usage:{...record.usage},reason:record.reason??null}:{decisionId:record.decisionId,usage:{...record.usage},reason:record.reason??null}; break;
+      case 'actor': phase='actual'; metadata={definitionId:record.definitionId}; break;
+      case 'evidence': phase='failed'; metadata={required:record.required}; break;
+    }
+    if(record.kind==='model'&&'requestId'in record){
+      const key=`model:${scopeId}:${record.requestId}:${record.attempt}`;
+      if(record.action!=='result')this.#flowStarted.set(key,performance.now());
+      else {
+        const start=this.#flowStarted.get(key);
+        if(start!==undefined){metadata={...(metadata as Record<string,ExecutionFlowRecord['metadata']>),elapsedMs:Math.max(0,performance.now()-start)};this.#flowStarted.delete(key);}
+      }
+    }
+    if(record.kind==='scope'||record.kind==='node'){
+      const key=record.kind==='scope'?`scope:${scopeId}`:`node:${scopeId}:${record.occurrence.instanceId}:${record.occurrence.attempt}`;
+      if(record.phase==='open'||record.phase==='enter')this.#flowStarted.set(key,performance.now());
+      if(record.phase==='closed'||record.phase==='disposition'){
+        const start=this.#flowStarted.get(key);
+        if(start!==undefined){metadata={...(metadata as Record<string,ExecutionFlowRecord['metadata']>),elapsedMs:Math.max(0,performance.now()-start)};this.#flowStarted.delete(key);}
+      }
+    }
+    this.#flowSeen.add(seq);
+    (this.#flow??=[]).push(Object.freeze({...base,kind:record.kind,phase,metadata:this.freezeFlow(metadata)}) as ExecutionFlowRecord);
+    if(record.kind==='scope'&&record.phase==='closed'&&record.parentScopeId===undefined&&record.outcome!==undefined)this.#flowTerminal=true;
+    } catch { this.#flowDropped=true; }
+  }
+  public hasFlowDecision(scope: ManagedScope, seq: number, factRevision: number): boolean {
+    return this.#flow?.some(r=>r.kind==='decision'&&r.phase==='selected'&&r.seq===seq&&r.scopeId===scope.id&&r.factRevision===factRevision)??false;
+  }
+  public captureDecision(scope: ManagedScope, input: Readonly<{rule:string;version:string;applicability:string;selected:string;reason:string;domain?:string;package?:string;strategy?:string;verification?:'authority-readback'|'app-assertion'|'model-assessment'|'unknown';feedback?:string;domainVersion?:string;packageVersion?:string;strategyVersion?:string;workflowRef?:string;factsRef?:string;resultRef?:string;guardRef?:string;validityRef?:string;phase?:'selected'|'tool-proposed'|'tool-actual'|'verification'|'feedback';occurrenceRef?:string;requestRef?:string;decisionRef?:string;outcomeStatus?:string;planRevision?:number;hostCostRef?:string}>): Outcome<number | undefined> {
+    const limit=this.control.executionFlow?.maxRecords;
+    if(limit===undefined||this.#flowDropped)return ok(undefined);
+    if((this.#flow?.length??0)>=limit){this.#flowDropped=true;return ok(undefined);}
+    try {
+      const {rule,version,applicability,selected,reason,domain,package:packageId,strategy,verification,feedback,domainVersion,packageVersion,strategyVersion,workflowRef,factsRef,resultRef,guardRef,validityRef,phase,occurrenceRef,requestRef,decisionRef,outcomeStatus,planRevision,hostCostRef}=input;
+      if(![rule,version,applicability,selected,reason,...[domain,packageId,strategy,feedback,domainVersion,packageVersion,strategyVersion,workflowRef,factsRef,resultRef,guardRef,validityRef,occurrenceRef,requestRef,decisionRef,outcomeStatus,hostCostRef].filter(x=>x!==undefined)].every(x=>typeof x==='string'&&x.length>0&&x.length<=1024)){this.#flowDropped=true;return ok(undefined);}
+      if(verification!==undefined&&!(['authority-readback','app-assertion','model-assessment','unknown'].includes(verification))){this.#flowDropped=true;return ok(undefined);}
+      if(phase!==undefined&&!['selected','tool-proposed','tool-actual','verification','feedback'].includes(phase)){this.#flowDropped=true;return ok(undefined);}
+      const factRevision=scope.bound?.locals.at(-1)?.frame.epoch??scope.policy?.last?.epoch??scope.bound?.root.epoch??this.#last?.epoch;
+      if(factRevision===undefined||(planRevision!==undefined&&(!Number.isSafeInteger(planRevision)||planRevision<0))){this.#flowDropped=true;return ok(undefined);}
+      const seq=this.sequence();
+      const metadata={rule,version,applicability,selected,reason,...(domain===undefined?{}:{domain}),...(packageId===undefined?{}:{package:packageId}),...(strategy===undefined?{}:{strategy}),...(verification===undefined?{}:{verification}),...(feedback===undefined?{}:{feedback}),...Object.fromEntries(Object.entries({domainVersion,packageVersion,strategyVersion,workflowRef,factsRef,resultRef,guardRef,validityRef,occurrenceRef,requestRef,decisionRef,outcomeStatus,hostCostRef}).filter(([,v])=>v!==undefined))};
+      (this.#flow??=[]).push(Object.freeze({runId:this.runId,scopeId:scope.id,...(scope.parentId===undefined?{}:{parentScopeId:scope.parentId}),seq,factRevision,...(planRevision===undefined?{}:{planRevision}),kind:'decision',phase:phase??'selected',metadata:this.freezeFlow(metadata)}));
+      return ok(seq);
+    }catch{this.#flowDropped=true;return ok(undefined);}
+  }
+  public captureRegionStructure(scope: ManagedScope, regionId: string, phase: 'initial' | 'committed', revision: number, factRevision: number, project: () => ExecutionFlowRecord['metadata']): void {
+    const limit = this.control.executionFlow?.maxRecords;
+    if (limit === undefined || this.#flowDropped) return;
+    if ((this.#flow?.length ?? 0) >= limit) { this.#flowDropped = true; return; }
+    try {
+      const metadata = {regionId, structure: project()};
+      (this.#flow??=[]).push(Object.freeze({runId:this.runId,scopeId:scope.id,...(scope.parentId===undefined?{}:{parentScopeId:scope.parentId}),seq:this.sequence(),factRevision,planRevision:revision,kind:'region',phase,metadata:this.freezeFlow(metadata)}));
+    } catch { this.#flowDropped = true; }
+  }
   public dispositions(): readonly WorkflowObservation[] { return Object.freeze([...this.#final]); }
 
   public guarded<T>(callback: () => T): T;
@@ -612,13 +697,14 @@ export class ManagedRuntime {
       ...(candidateSeq === undefined ? {} : { candidateSeq }) });
   }
 
-  public deliver(scope: ManagedScope, record: WorkflowObservation): boolean {
+  public deliver(scope: ManagedScope, record: WorkflowObservation, origin?: ExecutionFlowRecord['metadata']): boolean {
     // 此处仅序列化经过限定的观察元数据，不读取原生业务值。
     if (Buffer.byteLength(JSON.stringify(record)) > 65536) {
       scope.diagnostic = true;
       if (this.control.evidence?.required) { scope.delivery = 'failed'; this.#criticalFailed = true; }
       return false;
     }
+    this.captureFlow(record, origin);
     const { observe, evidence } = this.control;
     let requiredOk = true;
     try {
@@ -676,7 +762,8 @@ export class ManagedRuntime {
     const reason = scope.diagnostic ? 'WORKFLOW_OBSERVER_FAILED'
       : result.status === 'COMPLETE' ? 'WORKFLOW_ACCEPTED' : 'WORKFLOW_NOT_ACCEPTED';
     if(!scope.ticket.close(scope.owner)) return managedFailure('WORKFLOW_DURABLE_ADMISSION');
-    this.#final.push(this.record(scope, 'closed', reason, true, scope.delivery, result, seq));
+    const closed = this.record(scope, 'closed', reason, true, scope.delivery, result, seq);
+    this.captureFlow(closed); this.#final.push(closed);
     return result;
   }
 

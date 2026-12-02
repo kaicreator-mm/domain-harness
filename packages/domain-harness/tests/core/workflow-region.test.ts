@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { bindWorkflowFunction, bindWorkflowRegion, createWorkflowSlot, InteractionElement, runWorkflowRegion, StandardWorkflowSession } from '../../src/index.js';
-import type { StandardWorkflowOutcome as Outcome, WorkflowCapability, WorkflowRegionDefinition, WorkflowRegionView, WorkflowRegionProposal, WorkflowSlotBinding, WorkflowObservation } from '../../src/index.js';
+import type { StandardWorkflowOutcome as Outcome, WorkflowCapability, WorkflowRegionDefinition, WorkflowRegionView, WorkflowRegionProposal, WorkflowSlotBinding, WorkflowObservation, StandardJsonValue } from '../../src/index.js';
 
 const ok = <T>(value:T):Outcome<T>=>({status:'COMPLETE',value});
 const deny = <T>():Outcome<T>=>({status:'REJECT',reason:{code:'DOMAIN_DENIED',message:'domain denied'}});
@@ -32,7 +32,7 @@ const environment = () => {
   ];
   const requirements=[{key:'vehicle',accepts:['authority'] as const},{key:'quote',accepts:['authority'] as const}];
   const trace:WorkflowObservation[]=[];
-  const session=()=>new StandardWorkflowSession(rootLimits,{limits:baseControl,knowledge:policy,current:()=>true,observe:r=>{trace.push(r);}});
+  const session=(maxRecords?:number)=>new StandardWorkflowSession(rootLimits,{...(maxRecords===undefined?{}:{executionFlow:{maxRecords}}),limits:baseControl,knowledge:policy,current:()=>true,observe:r=>{trace.push(r);}});
   const region=<O>(patch:Partial<WorkflowRegionDefinition<void,O>>):WorkflowRegionDefinition<void,O>=>({
     id:'region',goal:'actual goal',limits,capabilities:[],constraints:[],knowledge:policy,current:()=>true,
     requiredKnowledge:requirements,optionalKnowledge:[],contextSlots:{vehicle:integer,quote:integer},layout:[],replay:'pure-read-only',
@@ -42,10 +42,10 @@ const environment = () => {
   });
   return {policy,session,trace,region,change:(v:number)=>{epoch++;quoteRev=String(epoch);quote=v;}};
 };
-function capability(name:string,action:(n:number)=>number, counter:Record<string,number>,effect:'none'|'committed'='none'):WorkflowCapability {
+function capability(name:string,action:(n:number)=>number, counter:Record<string,number>,effect:'none'|'committed'='none',detail:StandardJsonValue=null):WorkflowCapability {
   return bindWorkflowFunction<number,number>({id:name,description:name,inputs:{value:integer},outputs:{value:integer},input:r=>r.read('value',integer),
     node:{id:name,goal:name,requiredKnowledge:[],replay:'pure-read-only',before:()=>ok(undefined),run:v=>{counter[name]=(counter[name]??0)+1;return ok(action(v));},
-      after:()=>ok(undefined),project:()=>({effect,detail:null,...(effect==='committed'?{receiptId:'receipt-1'}:{})})},output:(v,w)=>w.put('value',integer,v)});
+      after:()=>ok(undefined),project:()=>({effect,detail,...(effect==='committed'?{receiptId:'receipt-1'}:{})})},output:(v,w)=>w.put('value',integer,v)});
 }
 
 test('actual anchor-gap edits insert/rebind with typed native result and preserve anchors',async()=>{
@@ -425,7 +425,7 @@ test('skip publication requires full event reservation and accepted current edit
       plan:v=>{if(mode==='valid')spent=maxEvents-v.remaining.events;
         return result(v,'finish',[{kind:'skip',node:idOf(v,'optional')},...(mode==='invalid-batch'?[{kind:'skip' as const,node:'missing'}]:[])]);},
       canSkip:()=>{policyCalls++;return ok(undefined);},complete:()=>ok(7)});
-    const s=new StandardWorkflowSession(rootLimits,{limits:{...baseControl,maxEvents},knowledge:e.policy,current:()=>true,
+    const s=new StandardWorkflowSession(rootLimits,{executionFlow:{maxRecords:mode==='event-short'?1:400},limits:{...baseControl,maxEvents},knowledge:e.policy,current:()=>true,
       observe:r=>{e.trace.push(r);if(mode==='stale'&&r.kind==='region'&&r.action==='edit')e.change(3);},
       evidence:{required:true,emit:r=>mode==='sink-denied'&&r.kind==='region'&&r.action==='edit'?deny():ok(undefined)}});
     const r=await s.run(root=>runWorkflowRegion(root,d,undefined),completion<number>(v=>v===7));
@@ -433,5 +433,36 @@ test('skip publication requires full event reservation and accepted current edit
     assert.equal(policyCalls,mode==='event-short'?0:1,mode);
     assert.deepEqual(count,{});
     assert.equal(s.dispositions().filter(x=>x.kind==='node'&&x.phase==='skip').length,mode==='valid'?1:0,mode);
+    assert.equal(s.executionFlow().records.some(x=>x.kind==='region'&&x.phase==='committed'),mode==='valid',mode);
+  }
+});
+
+
+test('optional execution flow preserves legacy outcome and actual committed topology within capacity',async()=>{
+  for(const maxRecords of [undefined,1,400]){
+    const e=environment(),count:Record<string,number>={},a=capability('read',x=>x+1,count,'none',{unapprovedIdentifier:'private-detail-sentinel'}),b=capability('final',x=>x+1,count);
+    const d=e.region<number>({capabilities:[a,b],layout:[{kind:'anchor',id:'read',node:{alias:'a',capability:'read',input:{value:literal(123456789)}}},{kind:'gap',id:'flex',templates:[],seed:[]}],
+      plan:view=>accepted(view,'final')?result(view,'finish'):accepted(view,'read')?result(view,'continue',[{kind:'insert',gap:'flex',node:{alias:'b',capability:'final',input:{value:ref(idOf(view,'read'))}}}]):result(view,'continue'),
+      complete:view=>view.reader.read(idOf(view,'final')+'/value',integer)});
+    const s=e.session(maxRecords);
+    assert.equal(s.executionFlow().status,maxRecords===undefined?'disabled':'incomplete');
+    const r=await s.run(root=>{
+      assert.equal(s.executionFlow().status,maxRecords===undefined?'disabled':'incomplete');
+      return runWorkflowRegion(root,d,undefined);
+    },completion<number>(v=>v===123456791));
+    assert.deepEqual(r,ok(123456791));assert.deepEqual(count,{read:1,final:1});
+    assert.ok(e.trace.some(x=>x.kind==='region'&&x.action==='edit'));
+    assert.ok(e.trace.some(x=>x.kind==='node'&&JSON.stringify(x.detail).includes('private-detail-sentinel')));
+    const flow=s.executionFlow();
+    assert.equal(flow.status,maxRecords===undefined?'disabled':maxRecords===1?'incomplete':'complete');
+    assert.ok(!JSON.stringify(flow).includes('123456789'));
+    assert.ok(!JSON.stringify(flow).includes('private-detail-sentinel'));
+    if(maxRecords===undefined)assert.equal(flow.records.length,0);
+    if(maxRecords===400){
+      assert.ok(flow.records.some(x=>x.kind==='region'&&x.phase==='initial'));
+      assert.ok(flow.records.some(x=>x.kind==='region'&&x.phase==='committed'));
+      assert.ok(flow.records.some(x=>x.kind==='node'&&x.phase==='disposition'));
+      assert.ok(Object.isFrozen(flow.records));assert.ok(flow.records.every(x=>Object.isFrozen(x)&&Object.isFrozen(x.metadata)));
+    }
   }
 });
