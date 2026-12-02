@@ -98,8 +98,10 @@ export function preflightWorkshopEvidence(bundle: WorkshopDiagnosticManifest): W
   const workflow = bundle.assets.find(item => item.assetKind === 'Workflow' && item.assetRef === 'workflow:workshop');
   const policy = bundle.assets.find(item => item.assetKind === 'Policy');
   const solver = bundle.assets.find(item => item.assetKind === 'Function');
-  if (!workflow?.revision || !policy?.revision || !policy.digest || !sha256.test(policy.digest) ||
-      !solver || solver.assetRef !== 'function:' + bundle.toolExecutions[0]?.toolRef) {
+  if (!workflow?.revision || workflow.revision !== bundle.packagePin ||
+      !policy?.revision || !policy.digest || !sha256.test(policy.digest) ||
+      !solver?.revision || solver.revision !== bundle.packagePin ||
+      solver.assetRef !== 'function:' + bundle.toolExecutions[0]?.toolRef) {
     blockers.push('workflow_policy_or_solver_asset_pin_incomplete');
   } else verifiedFacts.push('workflow_policy_and_solver_assets_identified');
 
@@ -110,8 +112,9 @@ export function preflightWorkshopEvidence(bundle: WorkshopDiagnosticManifest): W
 
   if (bundle.toolExecutions.length !== 1) blockers.push('solver_actual_execution_missing_or_ambiguous');
   const execution = bundle.toolExecutions[0];
-  if (!execution || execution.phase !== 'tool-actual' || !sha256.test(execution.inputDigest) ||
-      !execution.resultDigest || !sha256.test(execution.resultDigest)) {
+  if (!execution || !execution.executionRef || execution.phase !== 'tool-actual' ||
+      !['FORMAL_RESULT', 'EMPIRICAL_RESULT'].includes(execution.resultClass) ||
+      !sha256.test(execution.inputDigest) || !execution.resultDigest || !sha256.test(execution.resultDigest)) {
     blockers.push('solver_execution_digest_or_result_missing');
   } else verifiedFacts.push('solver_actual_execution_input_and_result_digested');
 
