@@ -39,8 +39,8 @@ export interface WorkshopDiagnosticManifest {
     digest?: string;
     relation: 'used' | 'selected';
   }>[];
-  readonly invocations: readonly [];
-  readonly contextManifests: readonly [];
+  readonly invocations: readonly never[];
+  readonly contextManifests: readonly never[];
   readonly toolExecutions: readonly Readonly<{
     executionRef: string;
     toolRef: string;
