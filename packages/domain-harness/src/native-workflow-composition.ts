@@ -240,6 +240,7 @@ interface RegionOperation<T> {
   readonly value: T;
   readonly resolution?: EvidenceResolution<string, unknown>;
   readonly event?: RegionEvent;
+  readonly flowOrigin?: StandardJsonValue;
   readonly skipped?: readonly SkippedOccurrence[];
   // 仅 SDK 内部区域编辑提交；不得调用域回调。
   readonly commit?: (candidateSeq?: number) => void;
@@ -300,7 +301,7 @@ export async function regionOperation<T>(root: NativeWorkflowContext, units: num
       const record: WorkflowObservation = Object.freeze({ ...output.event, kind: 'region', runId: root.runId, scopeId: root.scopeId,
         parentScopeId: scope.parentId!, seq: runtime.sequence(), factRevision: current.locals.at(-1)?.frame.epoch ?? current.root.epoch,
         planRevision: output.event.afterRevision, stage: output.event.action });
-      if (!runtime.deliver(scope, record) || !lifetime.admissible() || !runtime.checkFrames(scope, current, output.resolution, output.validate)) return managedFailure('WORKFLOW_CURRENTNESS');
+      if (!runtime.deliver(scope, record, output.flowOrigin) || !lifetime.admissible() || !runtime.checkFrames(scope, current, output.resolution, output.validate)) return managedFailure('WORKFLOW_CURRENTNESS');
       editSeq = record.seq;
     }
     // 编辑候选已交付且当前性通过：只为真实已跳过的逻辑节点分配本地裁定，

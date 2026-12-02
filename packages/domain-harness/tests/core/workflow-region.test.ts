@@ -32,7 +32,7 @@ const environment = () => {
   ];
   const requirements=[{key:'vehicle',accepts:['authority'] as const},{key:'quote',accepts:['authority'] as const}];
   const trace:WorkflowObservation[]=[];
-  const session=()=>new StandardWorkflowSession(rootLimits,{limits:baseControl,knowledge:policy,current:()=>true,observe:r=>{trace.push(r);}});
+  const session=(maxRecords?:number)=>new StandardWorkflowSession(rootLimits,{...(maxRecords===undefined?{}:{executionFlow:{maxRecords}}),limits:baseControl,knowledge:policy,current:()=>true,observe:r=>{trace.push(r);}});
   const region=<O>(patch:Partial<WorkflowRegionDefinition<void,O>>):WorkflowRegionDefinition<void,O>=>({
     id:'region',goal:'actual goal',limits,capabilities:[],constraints:[],knowledge:policy,current:()=>true,
     requiredKnowledge:requirements,optionalKnowledge:[],contextSlots:{vehicle:integer,quote:integer},layout:[],replay:'pure-read-only',
@@ -433,5 +433,20 @@ test('skip publication requires full event reservation and accepted current edit
     assert.equal(policyCalls,mode==='event-short'?0:1,mode);
     assert.deepEqual(count,{});
     assert.equal(s.dispositions().filter(x=>x.kind==='node'&&x.phase==='skip').length,mode==='valid'?1:0,mode);
+  }
+});
+
+
+test('optional execution flow preserves legacy outcome and actual topology within capacity',async()=>{
+  for(const maxRecords of [undefined,1,400]){
+    const e=environment(),count:Record<string,number>={},a=capability('read',x=>x+1,count);
+    const d=e.region<number>({capabilities:[a],layout:[{kind:'anchor',id:'read',node:{alias:'a',capability:'read',input:{value:literal(123456789)}}}],
+      plan:view=>result(view,accepted(view,'read')?'finish':'continue'),complete:view=>view.reader.read(idOf(view,'read')+'/value',integer)});
+    const s=e.session(maxRecords),r=await s.run(root=>runWorkflowRegion(root,d,undefined),completion<number>(v=>v===123456790));
+    assert.deepEqual(r,ok(123456790));assert.equal(count.read,1);
+    const flow=s.executionFlow();
+    assert.equal(flow.status,maxRecords===undefined?'disabled':maxRecords===1?'incomplete':'complete');
+    assert.ok(!JSON.stringify(flow).includes('123456789'));
+    if(maxRecords===400){assert.ok(flow.records.some(x=>x.kind==='region'&&x.phase==='initial'));assert.ok(flow.records.some(x=>x.kind==='node'&&x.phase==='disposition'));}
   }
 });

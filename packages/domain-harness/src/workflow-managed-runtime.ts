@@ -304,7 +304,7 @@ export class ManagedRuntime {
     return Object.freeze({ status: this.control.executionFlow === undefined ? 'disabled' : this.#flowTerminal && !this.#flowDropped ? 'complete' : 'incomplete',
       records: Object.freeze([...(this.#flow ?? [])].sort((a,b)=>a.seq-b.seq)) });
   }
-  public captureFlow(record: WorkflowObservation): void {
+  public captureFlow(record: WorkflowObservation, origin?: ExecutionFlowRecord['metadata']): void {
     const limit = this.control.executionFlow?.maxRecords;
     if (limit === undefined || this.#flowDropped || this.#flowSeen.has(record.seq)) return;
     if ((this.#flow?.length ?? 0) >= limit) { this.#flowDropped = true; return; }
@@ -315,7 +315,7 @@ export class ManagedRuntime {
     switch(record.kind){
       case 'scope': phase=record.phase; metadata={status:record.outcome?.status??null,delivery:record.delivery,reason:record.reason??null,candidateSeq:record.candidateSeq??null}; break;
       case 'node': phase=record.phase; metadata={definitionId:record.occurrence.definitionId,instanceId:record.occurrence.instanceId,attempt:record.occurrence.attempt??null,entered:record.entered,acceptance:record.acceptance,effect:record.effect,post:record.post,status:record.outcome?.status??null,reason:record.reason??null,candidateSeq:record.candidateSeq??null,receiptId:record.receiptId??null,sources:record.sources.map(s=>({key:s.key,id:s.id,scope:s.scope,revision:s.revision,status:s.status}))}; break;
-      case 'region': phase=record.action==='edit'?'candidate':record.action; metadata={regionId:record.regionId,beforeRevision:record.beforeRevision,afterRevision:record.afterRevision,reason:record.reason}; break;
+      case 'region': phase=record.action==='edit'?'candidate':record.action; metadata={regionId:record.regionId,beforeRevision:record.beforeRevision,afterRevision:record.afterRevision,reason:record.reason,...(origin===undefined?{}:{origin})}; break;
       case 'model': phase=record.action; metadata='requestId' in record?{requestId:record.requestId,attempt:record.attempt,profileId:record.profileId,model:record.model,usage:{...record.usage},reason:record.reason??null}:{decisionId:record.decisionId,usage:{...record.usage},reason:record.reason??null}; break;
       case 'actor': phase='actual'; metadata={definitionId:record.definitionId}; break;
       case 'evidence': phase='failed'; metadata={required:record.required}; break;
@@ -684,14 +684,14 @@ export class ManagedRuntime {
       ...(candidateSeq === undefined ? {} : { candidateSeq }) });
   }
 
-  public deliver(scope: ManagedScope, record: WorkflowObservation): boolean {
+  public deliver(scope: ManagedScope, record: WorkflowObservation, origin?: ExecutionFlowRecord['metadata']): boolean {
     // 此处仅序列化经过限定的观察元数据，不读取原生业务值。
     if (Buffer.byteLength(JSON.stringify(record)) > 65536) {
       scope.diagnostic = true;
       if (this.control.evidence?.required) { scope.delivery = 'failed'; this.#criticalFailed = true; }
       return false;
     }
-    this.captureFlow(record);
+    this.captureFlow(record, origin);
     const { observe, evidence } = this.control;
     let requiredOk = true;
     try {

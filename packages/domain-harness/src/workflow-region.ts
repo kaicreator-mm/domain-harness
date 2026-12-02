@@ -409,7 +409,7 @@ class Region<I, O> {
         return old?.id !== n.id || old.state !== n.state || JSON.stringify(old.node.input) !== JSON.stringify(n.node.input);
       });
       const next = this.#revision + Number(progress);
-      return ok({ value: progress, validate: now=>this.obligationsCurrent(now,nodes),
+      return ok({ value: progress, flowOrigin:this.#planOrigin, validate: now=>this.obligationsCurrent(now,nodes),
         commit:(candidateSeq)=>{this.#nodes=nodes;this.#revision=next;if(progress)this.captureStructure('committed',candidateSeq);if(progress&&this.capture)this.#edits.push({afterRevision:next,proposal:p});}, skipped:Object.freeze(skipped),
         ...(progress ? { event: this.event('edit', this.#revision, next, 'WORKFLOW_EDIT_ACCEPTED', { edits: p.edits.length, ...(skipped.length?{skipped}: {}) }) } : {}),
         ...(this.#facts === undefined ? {} : { resolution: this.#facts }) });
