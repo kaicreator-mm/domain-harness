@@ -98,7 +98,7 @@ const evidence = buildWorkshopDiagnosticManifest({
   snapshot: snapshot as ExecutionFlowSnapshot,
   solverCalls: solver.calls - before,
   solverRef: 'fixture-enumeration-v1',
-  solverResultClass: 'FORMAL_RESULT',
+  solverResultClass: 'EMPIRICAL_RESULT',
   oracleMakespan: expected,
 });
 assert.equal(evidence.businessOutcome.planValidation, 'PASSED');
@@ -109,8 +109,9 @@ assert.equal(evidence.invocations.length, 0);
 assert.equal(evidence.contextManifests.length, 0);
 assert.equal(evidence.toolExecutions.length, 1);
 assert.equal(evidence.toolExecutions[0]?.status, 'OPTIMAL');
-assert.ok(evidence.lineage.some(edge => edge.relation === 'passed_as_input' && edge.status === 'CONFIRMED'));
-assert.ok(evidence.evidenceItems.some(item => item.truthClass === 'FORMAL_RESULT'));
+assert.equal(evidence.toolExecutions[0]?.resultClass, 'EMPIRICAL_RESULT');
+assert.ok(evidence.lineage.some(edge => edge.relation === 'passed_as_input' && edge.status === 'CONFIRMED' && edge.toRef === evidence.toolExecutions[0]?.executionRef));
+assert.ok(evidence.evidenceItems.some(item => item.truthClass === 'EMPIRICAL_RESULT'));
 assert.ok(evidence.evidenceItems.some(item => item.truthClass === 'DOMAIN_VALIDATION'));
 assert.equal(evidence.completeness.status, 'PARTIAL');
 const preflight = preflightWorkshopEvidence(evidence);
@@ -154,7 +155,7 @@ const infeasibleEvidence = buildWorkshopDiagnosticManifest({
   snapshot: infeasibleSnapshot as ExecutionFlowSnapshot,
   solverCalls: solver.calls - infeasibleBefore,
   solverRef: 'fixture-enumeration-v1',
-  solverResultClass: 'FORMAL_RESULT',
+  solverResultClass: 'EMPIRICAL_RESULT',
   oracleMakespan: null,
 });
 assert.equal(infeasibleEvidence.businessOutcome.workflowStatus, 'REJECT');
@@ -163,7 +164,7 @@ assert.equal(infeasibleEvidence.businessOutcome.solverOutcome, 'INFEASIBLE');
 assert.equal(infeasibleEvidence.businessOutcome.effectOutcome, 'NOT_APPLICABLE');
 assert.equal(infeasibleEvidence.toolExecutions[0]?.status, 'INFEASIBLE');
 assert.ok(infeasibleEvidence.toolExecutions[0]?.resultDigest);
-assert.ok(infeasibleEvidence.evidenceItems.some(item => item.truthClass === 'FORMAL_RESULT'));
+assert.ok(infeasibleEvidence.evidenceItems.some(item => item.truthClass === 'EMPIRICAL_RESULT'));
 assert.ok(infeasibleEvidence.evidenceItems.some(item => item.truthClass === 'DOMAIN_VALIDATION'));
 const infeasiblePreflight = preflightWorkshopEvidence(infeasibleEvidence);
 assert.equal(infeasiblePreflight.status, 'READY_SCOPED');
