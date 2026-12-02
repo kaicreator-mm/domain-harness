@@ -67,6 +67,102 @@ export interface WorkshopDiagnosticManifest {
   }>;
 }
 
+export interface WorkshopEvidencePreflight {
+  readonly status: 'READY_SCOPED' | 'INCOMPLETE';
+  readonly analysisAllowed: boolean;
+  readonly verifiedFacts: readonly string[];
+  readonly unresolved: readonly string[];
+  readonly blockers: readonly string[];
+  readonly analysisScope: string;
+}
+
+export function preflightWorkshopEvidence(bundle: WorkshopDiagnosticManifest): WorkshopEvidencePreflight {
+  const blockers: string[] = [];
+  const verifiedFacts: string[] = [];
+  const unresolved: string[] = [];
+  const sha256 = /^[a-f0-9]{64}$/;
+  if (bundle.schemaVersion !== '0.1' || bundle.domainAppRef !== 'examples/qualification/workshop') {
+    blockers.push('unsupported_schema_or_consumer');
+  }
+  if (!bundle.packagePin || !/^git:[a-f0-9]{40}$/.test(bundle.packagePin)) blockers.push('exact_package_pin_missing');
+  else verifiedFacts.push('consumer_package_exact_revision_pinned');
+
+  if (bundle.execution.snapshotStatus !== 'complete' || bundle.execution.recordCount < 1 ||
+      bundle.execution.runRefs.length < 1 || bundle.execution.scopeRefs.length < 1 ||
+      bundle.execution.observationRefs.length < 1) {
+    blockers.push('execution_snapshot_incomplete_or_unlinked');
+  } else verifiedFacts.push('execution_snapshot_complete_and_linked');
+
+  const workflow = bundle.assets.find(item => item.assetKind === 'Workflow' && item.assetRef === 'workflow:workshop');
+  const policy = bundle.assets.find(item => item.assetKind === 'Policy');
+  const solver = bundle.assets.find(item => item.assetKind === 'Function');
+  if (!workflow?.revision || !policy?.revision || !policy.digest || !sha256.test(policy.digest) ||
+      !solver || solver.assetRef !== 'function:' + bundle.toolExecutions[0]?.toolRef) {
+    blockers.push('workflow_policy_or_solver_asset_pin_incomplete');
+  } else verifiedFacts.push('workflow_policy_and_solver_assets_identified');
+
+  if (bundle.invocations.length !== 0 || bundle.contextManifests.length !== 0 ||
+      !bundle.completeness.limitations.some(item => item.includes('No ModelInvocation or LLM ContextManifest is applicable'))) {
+    blockers.push('non_applicable_model_context_not_explicit');
+  } else verifiedFacts.push('model_and_context_fields_explicitly_not_applicable');
+
+  if (bundle.toolExecutions.length !== 1) blockers.push('solver_actual_execution_missing_or_ambiguous');
+  const execution = bundle.toolExecutions[0];
+  if (!execution || execution.phase !== 'tool-actual' || !sha256.test(execution.inputDigest) ||
+      !execution.resultDigest || !sha256.test(execution.resultDigest)) {
+    blockers.push('solver_execution_digest_or_result_missing');
+  } else verifiedFacts.push('solver_actual_execution_input_and_result_digested');
+
+  if (execution) {
+    const edge = bundle.lineage.find(item => item.relation === 'passed_as_input' &&
+      item.fromRef === 'workshop-input:' + execution.inputDigest &&
+      item.toRef.startsWith('solver-invocation:') && item.status === 'CONFIRMED' &&
+      item.evidenceRef === item.toRef);
+    if (!edge) blockers.push('solver_input_lineage_not_confirmed');
+    else verifiedFacts.push('solver_input_lineage_confirmed');
+
+    const result = bundle.evidenceItems.find(item => item.sourceRef === execution.toolRef &&
+      item.truthClass === (execution.status === 'OPTIMAL' || execution.status === 'INFEASIBLE' ? 'FORMAL_RESULT' : 'EMPIRICAL_RESULT') &&
+      item.digest === execution.resultDigest);
+    if (!result) blockers.push('solver_result_truth_class_or_digest_not_linked');
+    else verifiedFacts.push('solver_result_truth_class_and_digest_linked');
+  }
+
+  const outcome = bundle.businessOutcome;
+  if (outcome.effectOutcome !== 'NOT_APPLICABLE' || outcome.reservationOutcome !== 'NOT_REQUESTED') {
+    blockers.push('deterministic_consumer_claims_non_applicable_effect');
+  }
+  if (outcome.solverOutcome === 'OPTIMAL') {
+    if (outcome.workflowStatus !== 'COMPLETE' || outcome.planValidation !== 'PASSED' || execution?.status !== 'OPTIMAL') {
+      blockers.push('optimal_solver_outcome_not_independently_validated');
+    } else verifiedFacts.push('optimal_plan_passed_independent_domain_validation');
+  } else if (outcome.solverOutcome === 'INFEASIBLE') {
+    if (outcome.workflowStatus !== 'REJECT' || outcome.planValidation !== 'NOT_APPLICABLE' || execution?.status !== 'INFEASIBLE') {
+      blockers.push('infeasible_solver_outcome_misclassified');
+    } else verifiedFacts.push('infeasible_result_preserved_without_fabricating_a_plan');
+  } else {
+    blockers.push('solver_outcome_not_terminal');
+  }
+
+  const domainValidation = bundle.evidenceItems.find(item => item.truthClass === 'DOMAIN_VALIDATION' &&
+    item.sourceRef.startsWith('workshop.verify.ts:') && item.digest && sha256.test(item.digest));
+  if (!domainValidation) blockers.push('independent_domain_validation_evidence_missing');
+  else verifiedFacts.push('independent_domain_validation_evidence_present');
+
+  if (bundle.completeness.status !== 'PARTIAL' || bundle.completeness.limitations.length === 0) {
+    blockers.push('evidence_limitations_not_explicit');
+  } else unresolved.push('internal_child_slot_values_and_raw_solver_stream_are_not_persisted');
+
+  return Object.freeze({
+    status: blockers.length === 0 ? 'READY_SCOPED' : 'INCOMPLETE',
+    analysisAllowed: blockers.length === 0,
+    verifiedFacts: Object.freeze(verifiedFacts),
+    unresolved: Object.freeze(unresolved),
+    blockers: Object.freeze(blockers),
+    analysisScope: 'This deterministic Workshop fixture only; no production solver or generic SDK capability claim.',
+  });
+}
+
 export function buildWorkshopDiagnosticManifest(input: Readonly<{
   packagePin?: string;
   tasks: readonly Task[];
