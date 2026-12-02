@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import type { ExecutionFlowSnapshot, WorkflowObservation, StandardWorkflowOutcome } from '@kaicreator/domain-harness';
+import type { ExecutionFlowSnapshot, StandardWorkflowOutcome } from '@kaicreator/domain-harness';
 import { validateSchedule } from './plan.js';
 import type { Plan, Policy, Task } from './plan.js';
 
