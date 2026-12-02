@@ -3,6 +3,8 @@ import type { InteractionElement, ModelElement, NativeWorkflowContext, ModelRequ
 import type { BookCatalogElement, BookRequest, Plan } from './book-catalog.js';
 import type { Receipt } from '../action/authority.js';
 import { finishCatalogReservation } from './catalog-reservation.js';
+import { buildCatalogDiagnosticManifest, CatalogDiagnosticRecorder } from './catalog-diagnostic-manifest.js';
+import type { CatalogDiagnosticManifest, CatalogInvocationContext } from './catalog-diagnostic-manifest.js';
 
 type Ready = Required<BookRequest>;
 export type CatalogTopology = 'fixed' | 'replace' | 'skip';
@@ -24,6 +26,9 @@ export interface CatalogReasoningOptions {
   readonly observe?: (event: WorkflowObservation) => void;
   readonly executionFlow?: (snapshot: ExecutionFlowSnapshot) => void;
   readonly dispositions?: (events: readonly WorkflowObservation[]) => void;
+  /** Optional App-owned evidence sidecar; never persists original prompt or business payload. */
+  readonly diagnostic?: (manifest: CatalogDiagnosticManifest) => void;
+  readonly packagePin?: string;
 }
 const ok = <T>(value: T): Outcome<T> => ({ status: 'COMPLETE', value });
 const deny = (code: string): Outcome<never> => ({ status: 'REJECT', reason: { code, message: 'Catalog workflow rejected' } });
@@ -73,12 +78,33 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
   if(!['fixed','replace','skip'].includes(topology))return deny('CATALOG_TOPOLOGY_INVALID');
   const modelCalls=options.modelCalls??(topology==='fixed'?2:3);
   if(!Number.isSafeInteger(modelCalls)||modelCalls<0||modelCalls>3)return deny('CATALOG_MODEL_LIMIT_INVALID');
+  const diagnostic = options.diagnostic ? new CatalogDiagnosticRecorder() : undefined;
+  const observations: WorkflowObservation[] = [];
+  const observe = (event: WorkflowObservation): void => {
+    observations.push(event);
+    diagnostic?.observe(event);
+    options.observe?.(event);
+  };
+  const invokeModel = async (scope: NativeWorkflowContext, request: ModelRequest, context: CatalogInvocationContext): Promise<Outcome<import('@kaicreator/domain-harness').ModelTurn>> => {
+    if (!options.model) return deny('MODEL_UNAVAILABLE');
+    if (!diagnostic) return options.model.generate(scope, request);
+    const invocationRef = diagnostic.begin(request, context);
+    try {
+      const result = await options.model.generate(scope, request);
+      diagnostic.finish(invocationRef, result);
+      return result;
+    } catch (error) {
+      diagnostic.fail(invocationRef, error instanceof Error ? error.name : 'MODEL_THROW');
+      throw error;
+    }
+  };
+  let selectedRuleRevision: string | undefined;
   const session = new StandardWorkflowSession(options.limits??{ maxCalls: 300, maxSteps: 600, maxDepth: 6 }, {
     knowledge, current: options.current,
-    ...(options.executionFlow ? {executionFlow:{maxRecords:400}} : {}),
+    ...(options.executionFlow || options.diagnostic ? {executionFlow:{maxRecords:400}} : {}),
     limits: { maxWork: 50_000_000, maxEvents: 400, maxActiveScopes: 16, maxNoProgress: 6, maxActiveMs: 90_000, maxSettlementMs: 2000,
       ...(options.model ? { model: { maxCalls: modelCalls, maxRetries: 0, maxOutputTokens: 1024 } } : {}) },
-    ...(options.observe ? { observe: options.observe } : {}),
+    ...(options.observe || options.diagnostic ? { observe } : {}),
   });
   let reservationRoot:NativeWorkflowContext|undefined;
   const outcome=await session.run<CatalogReasoningResult>(async root => {
@@ -120,7 +146,7 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
         '. After receiving its actual result, return only a JSON object with keys isbn, quantity, totalCents, resource, copied from that result.' }];
       const base: ModelRequest = { system: 'Read-only planning. For a price-preview request call catalog_preview once; otherwise do not call tools. Never invent a price or request an inventory effect.',
         input: history, tools, output: { kind: 'text' }, maxOutputTokens: 1024, requestKey: 'catalog-preview', action: 'initial', reason: previewReason };
-      const chosen = await options.model.generate(root,base);
+      const chosen = await invokeModel(root,base,{ kind:'explicit-model-request', selectedRefs:['catalog-request@'+epoch], requiredRefs:['catalog-request@'+epoch], factRevision:epoch });
       if (chosen.status !== 'COMPLETE') return chosen;
       const call = chosen.value.calls[0];
       if (chosen.value.calls.length !== 1 || !call || call.name !== 'catalog_preview' || !isRequest(call.input) ||
@@ -133,8 +159,11 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
       if (catalog.verifyCurrent(demand,actual.value).status !== 'COMPLETE') return deny('CATALOG_TOOL_STALE');
       root.recordDecision({...basis,phase:'verification',selected:'catalog_preview',reason:'current-authority-readback',...previewDecisionRef,requestRef,occurrenceRef:call.id,verification:'authority-readback',outcomeStatus:'COMPLETE'});
       const summary = { isbn: actual.value.isbn, quantity: actual.value.quantity, totalCents: actual.value.totalCents, resource: actual.value.resource };
-      const reply = await options.model.generate(root,{ ...base, requestKey:'catalog-preview-result', action:'continue', output:{ kind:'json',strict:false },
-        input:[...history,{role:'assistant',turn:chosen.value},{role:'tool-results',results:[{callId:call.id,value:summary,error:false}]}] });
+      const continuationRequest: ModelRequest = { ...base, requestKey:'catalog-preview-result', action:'continue', output:{ kind:'json',strict:false },
+        input:[...history,{role:'assistant',turn:chosen.value},{role:'tool-results',results:[{callId:call.id,value:summary,error:false}]}] };
+      const reply = await invokeModel(root,continuationRequest,{ kind:'tool-result-continuation',
+        selectedRefs:['catalog-request@'+epoch,'model-turn:'+chosen.value.requestId,'catalog-preview-result:'+String(call.id)],
+        requiredRefs:['model-turn:'+chosen.value.requestId,'catalog-preview-result:'+String(call.id)], factRevision:epoch });
       if (reply.status !== 'COMPLETE') return reply;
       if (reply.value.calls.length || canonical(reply.value.json) !== canonical(summary)) return deny('CATALOG_TOOL_RESULT_INVALID');
     }
@@ -142,6 +171,7 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
     const rule=selectedPolicy.items[0];
     if(!selectedPolicy.complete||selectedPolicy.items.length!==1||!rule)return deny('CATALOG_POLICY_UNRESOLVED');
     const policy=Object.freeze({isbn:demand.isbn,revision:rule.source.revision,prefix:rule.prefix});
+    selectedRuleRevision=rule.source.revision;
     const audit=bindWorkflowFunction<PolicyIdentity,PolicyIdentity>({id:'catalog-policy',description:'Audit the selected immutable catalog policy',
       inputs:{value:policySlot},outputs:{value:policySlot},input:r=>r.read('value',policySlot),output:(v,w)=>w.put('value',policySlot,v),
       node:{id:'catalog-policy',goal:'actual selected rule identity',requiredKnowledge:[],replay:'pure-read-only',before:v=>canonical(v)===canonical(policy)?ok(undefined):deny('POLICY_MISMATCH'),
@@ -204,13 +234,19 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
           if (!options.model) {const proposal=native(view,'continue',proposed);return proposal.status==='COMPLETE'?ok({...proposal.value,...(decisionSeq===undefined?{}:{decisionSeq})}):proposal;}
           const metadata = { runId: view.runId, regionId: view.regionId, planRevision: view.planRevision ?? 0, factRevision: view.factRevision };
           const pending = active(view,'catalog-plan'), guard = active(view,'catalog-verify');
-          const turn = await options.model.generate(scope, { system: 'Return one JSON workflow proposal only. No additional keys or business results.',
+          const topologyRequest: ModelRequest = { system: 'Return one JSON workflow proposal only. No additional keys or business results.',
             input: [{ role: 'user', text: 'Return the proposal itself, not a wrapper or JSON schema. Exactly six top-level keys: runId, regionId, planRevision, factRevision, action, edits. Copy metadata exactly: '+JSON.stringify(metadata)+
               '. Current confirmed catalog request: '+JSON.stringify(demand)+'. Accepted source occurrence ID: '+read.instanceId+
               '. Mandatory verification occurrence ID: '+guard?.instanceId+'. Obsolete pending solver occurrence ID: '+pending?.instanceId+
               '. Use action "continue". Use this edit structure and replace every descriptive placeholder with its actual ID: '+
               '[{"kind":"insert","gap":"planning","node":{"alias":"current-plan","capability":"catalog-plan","input":{"value":{"kind":"result","node":"<accepted source occurrence ID>","slot":"value"}}}},{"kind":"rebind","node":"<mandatory verification occurrence ID>","input":"value","to":{"kind":"result","node":"current-plan","slot":"value"}},{"kind":"'+(topology==='skip'?'skip':'remove')+'","node":"<obsolete pending solver occurrence ID>"}]. No extra keys. Return only JSON.' }],
-            tools: [], output: { kind: 'json', strict: false }, maxOutputTokens: 1024, requestKey: 'catalog-topology', action: 'initial', reason: 'actual revised request topology' });
+            tools: [], output: { kind: 'json', strict: false }, maxOutputTokens: 1024, requestKey: 'catalog-topology', action: 'initial', reason: 'actual revised request topology' };
+          const turn = await invokeModel(scope,topologyRequest,{ kind:'workflow-region-projection',
+            selectedRefs:['catalog-request@'+epoch,'workflow:'+metadata.runId+'/'+metadata.regionId,
+              'workflow-source:'+read.instanceId,'workflow-verify:'+String(guard?.instanceId),'workflow-pending:'+String(pending?.instanceId)],
+            requiredRefs:['catalog-request@'+epoch,'workflow:'+metadata.runId+'/'+metadata.regionId,
+              'workflow-source:'+read.instanceId,'workflow-verify:'+String(guard?.instanceId)],
+            factRevision:metadata.factRevision,planRevision:metadata.planRevision });
           if (turn.status !== 'COMPLETE') return turn;
           if (turn.value.calls.length || !record(turn.value.json)) return deny('CATALOG_MODEL_PROPOSAL');
           return ok({ source: 'model', ...(decisionSeq===undefined?{}:{decisionSeq}), proposal: turn.value.json as unknown as WorkflowRegionProposal, access: { capabilities: ['catalog-plan','catalog-verify'], contextSlots: [], resultSlots: [{ node: read.instanceId, slot: 'value' }] } });
@@ -262,7 +298,21 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
   if(reservationRoot)finishCatalogReservation(reservationRoot,outcome.status!=='COMPLETE'?outcome:
     outcome.value.receipt?ok(outcome.value.receipt):undefined);
   options.dispositions?.(session.dispositions());
-  options.executionFlow?.(session.executionFlow());
+  const snapshot = session.executionFlow();
+  options.executionFlow?.(snapshot);
+  if (diagnostic && options.diagnostic) {
+    const receiptRef = outcome.status === 'COMPLETE' && outcome.value.receipt ? outcome.value.receipt.id : undefined;
+    const reasonCode = outcome.status === 'COMPLETE' ? undefined : outcome.reason.code;
+    options.diagnostic(buildCatalogDiagnosticManifest({
+      ...(options.packagePin ? { packagePin: options.packagePin } : {}),
+      workflowOutcome: { status: outcome.status, ...(reasonCode ? { reasonCode } : {}) },
+      snapshot,
+      observations,
+      invocations: diagnostic.snapshot(),
+      ...(selectedRuleRevision ? { selectedRuleRevision } : {}),
+      ...(receiptRef ? { receiptRef } : {}),
+    }));
+  }
   return outcome;
 }
 
