@@ -9,7 +9,7 @@ import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from '@photostructure/sqlite';
 import { DurableClientStore } from '../../src/durable-store.js';
-import { prepareLiveRegion } from '../../src/durable-admission.js';
+import { prepareLiveRegion, interruptedOccurrences, matchesSafeHistory } from '../../src/durable-admission.js';
 import { DurableRebindManifest, definitionManifestDigest } from '../../src/durable-codec.js';
 import { defaultDurableStoreLimits } from '../../src/durable-contract.js';
 import type { DurableReply, DurableValueCodec, DurableWorkflowDefinition, KnownStoreIdentity, MemoryField, OwnerIncarnation, RunView, StoreOptions, TrustedHostPolicy } from '../../src/durable-contract.js';
@@ -313,4 +313,21 @@ test('T03e Region re-entry refuses another open occurrence and duplicate current
   assert.deepEqual(prepareLiveRegion(row,native,competing,limits,id,charge),{kind:'rejected',code:'CONTROL_STOPPED'});
   const duplicate={...ledger,history:[...ledger.history,entry('region-live:2:8',id,2,'open')]};
   assert.deepEqual(prepareLiveRegion(row,native,duplicate,limits,id,charge),{kind:'rejected',code:'CONTROL_STOPPED'});
+});
+
+test('T05c recovery: ordinary model debit requires a sealed business checkpoint before replay',()=>{
+  type Ledger=Parameters<typeof interruptedOccurrences>[0];
+  const charge={calls:1,steps:1,work:50000,activeScopes:1};
+  const root={admission_id:'root:1',occurrence_id:'root',epoch:1,state:'spent' as const,
+    owner_incarnation:'owner',charge_json:'{}',active_reserved_ms:0,charge};
+  const call={...root,admission_id:'call:1:2'};
+  const ledger:Ledger={clockSource:'clock',charge,chargeJson:'{}',remaining:{calls:15,steps:15,work:900,events:90,activeScopes:2,activeMs:1000,modelCalls:1,modelRetries:0},
+    history:[root,call],regions:new Map(),locals:new Map(),actors:new Map(),children:new Map()};
+  assert.deepEqual(interruptedOccurrences(ledger,1,true),['wait']);
+  const model={...call,admission_id:'call:1:3',charge:{calls:1,steps:1,work:50000,events:2,modelCalls:1,modelRetries:0,outputTokens:16}};
+  const unsealed={...ledger,history:[root,call,model]};
+  assert.equal(interruptedOccurrences(unsealed,1,true),undefined);
+  assert.equal(matchesSafeHistory(unsealed,1,true),false);
+  const sealed={...unsealed,history:[{...root,state:'settled' as const,checkpoint:{digest:'a'.repeat(64),revision:4,occurrenceRevision:1}},call,model]};
+  assert.equal(matchesSafeHistory(sealed,1,true),true);
 });

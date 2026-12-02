@@ -37,6 +37,12 @@ const expected = [
   'runWorkflowRegion',
   'executeDurableOperation',
   'validateArtifactReference',
+  // 0.11.6 T05: R176 公开候选增量，待累计独立再资格。
+  'selectMemoryContext',
+  'compactMemoryContext',
+  'validateMemoryArtifact',
+  'assembleMemoryModelRequest',
+  'generateMemoryModel',
   'ModelElement',
   // 0.11.6 T01: 已实现并通过实际测试的持久基础入口。
   'ClientWorkflowStoreElement',

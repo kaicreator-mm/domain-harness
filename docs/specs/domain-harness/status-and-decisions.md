@@ -1,5 +1,9 @@
 # DomainHarness · 设计现状与迁移清单
 
+## 0.11.6 · R175 产品定位与减法审查（当前）
+
+Owner 2026-12-01 明确所有版本以嵌入式 Domain App 基础 SDK 定位为最高原则；[CORE-01A](./core.md) / [QA-10](./engineering-quality.md) 是当前权威产品与工程约束。[R175 审查](https://github.com/kaicreator-mm/domain-harness/blob/2e75b387f896d38c2d2b3a0f20f95f1f7dadac69/docs/engineering/DOMAIN_HARNESS_V0116_EMBEDDED_SDK_SCOPE_REDUCTION.md) 记录 T01–T07 保留/简化/移出范围、有限实施和再资格。T01–T04 已接受原树；T05 R174 候选未接受，T06/T07 未准入；文档不宣布源码减法重构、CI 或独立验收完成。以下 0.11.5 及更早状态均为历史快照。
+
 ## 0.11.5 · R68 B3 源码合入（当前）
 - 冻结 [L1](https://github.com/kaicreator-mm/domain-harness/blob/d289b3fc4b86456f319e6e16a37483b66644b12e/docs/product/DomainHarness_v0.11.5_R10_PRODUCT_L1.md)、[L2](https://github.com/kaicreator-mm/domain-harness/blob/0f71d8a34ce057ffc87967eb58f8eebec0a9e498/docs/architecture/DomainHarness_v0.11.5_R16_WORKFLOW_REASONING_L2_CONTRACT.md) 与 R40 scope correction 保持；B1/B2/B3 已限定接受。[R66](https://github.com/kaicreator-mm/domain-harness/issues/1776#issuecomment-7214521543) 独立 87 核心 + 40 领域 + 6 skip probes，P0/P1/P2=0，合入 `0077fb5a19d81926b9e5051e51b4859270f4ed46`，树 `97a2f4a2af59dd521c462674fff965dac2355356`。
 - 32 个根运行时值、93 个公开类型（仅根），受控 Workflow、类型化区域、同根 Interaction/XState、Model 两协议、有限真实观察。D-A 采购、D-B 排程、D-C 实际 Host/SQLite；真实 DeepSeek 受控 writer 见证，不承诺所有模型提案合法、商业计费或持久恢复。

@@ -197,7 +197,7 @@ export function readRootAdmissionLedger(tx:SQLiteTransaction,row:RunRow,native:R
     const initial=decodePolicy(row.initial_policy_json,row.initial_policy_digest,'run');
     if(initial.kind!=='accepted') return initial;
     // 历史预约可能在更严格的有效策略下签发；不能按新策略重新解释其已扣账时间。
-    const historicalSlice=Math.min(initial.value.activeSliceMs,1000);
+    const historicalSlice=initial.value.activeSliceMs;
     if(row.initial_policy_revision>policyRevision) return rejected('REVISION_CONFLICT');
     const persisted=JSON.parse(row.budget_json) as {clockSource?:unknown};
     if(!isKey(persisted.clockSource,p.maxKeyBytes)) return rejected('STORE_CORRUPT');
@@ -506,7 +506,7 @@ export function prepareRootAdmission(row:RunRow,native:Readonly<Record<string,un
   const prior=region?ledger.locals.get(region.id):undefined,localBefore=region?(prior??region.maxWork):undefined;
   const quota=localBefore===undefined?undefined:next.local(localBefore);
   if(!next.reserve({},actualCharge,quota).ok) return rejected('BUDGET_EXHAUSTED');
-  const slice=Math.min(r.activeMs,p.activeSliceMs,1000);
+  const slice=Math.min(r.activeMs,p.activeSliceMs);
   const budget=budgetJson(row,native,ledger.clockSource,{...next.remaining(),activeMs:r.activeMs-slice},p);
   if(budget.kind!=='accepted') return budget;
   const id=region?'region:'+row.epoch+':'+(row.revision+1):'root:'+row.epoch;
@@ -557,7 +557,15 @@ function validScopedCall(c:ResourceCharge,frameCost:number):boolean {
   return !!c&&Object.keys(c).length===3&&isInteger(c.calls)&&c.calls>0&&c.steps===c.calls&&
     isInteger(c.work)&&c.work>=4*c.calls*frameCost;
 }
-function validRootCall(c:ResourceCharge,native:Readonly<Record<string,unknown>>):boolean {return validScopedCall(c,frameScanWork(Number(native.knowledgeMaxItems)));}
+/** 模型只是原生根的一次有界调用；沿用同一个累计资源记录，不建立发送状态账本。 */
+function validRootCall(c:ResourceCharge,native:Readonly<Record<string,unknown>>):boolean {
+  const frameCost=frameScanWork(Number(native.knowledgeMaxItems));
+  if(validScopedCall(c,frameCost))return true;
+  const m=native.model as {maxOutputTokens?:number}|undefined;
+  return !!m&&!!c&&Object.keys(c).length===7&&c.calls===1&&c.steps===1&&c.modelCalls===1&&
+    (c.modelRetries===0||c.modelRetries===1)&&isInteger(c.outputTokens)&&c.outputTokens>0&&c.outputTokens<=Number(m.maxOutputTokens)&&
+    c.events===2&&isInteger(c.work)&&c.work>=3+4*8192+8*frameCost;
+}
 export function prepareRootCall(row:RunRow,native:Readonly<Record<string,unknown>>,ledger:RootLedger,p:DurableStoreLimits,charge:ResourceCharge):DurableReply<Readonly<{
   budget:string;fields:readonly [string,string,string,number,string,string,number,'spent'];bytes:number;local?:never
 }>> {
@@ -757,6 +765,7 @@ export function interruptedOccurrences(ledger:RootLedger,epoch:number,waitContin
   const items=ledger.history.filter(x=>x.epoch===epoch&&x.admission_id!=='root:'+epoch);
   // 等待续接中断（T04a，R38 P1-03）：Run 已有消费等待，epoch 内只有已 spent 的调用、没有在途 occurrence，
   // 则 continuation 可从已封印的等待检查点按同一已接受输入重放；重放安全性前提（根无本地 Memory、效果只经操作槽）由调用方核对。
+  if(items.some(x=>(x.charge.modelCalls??0)>0))return undefined;
   if(waitContinuation&&items.every(x=>x.admission_id.startsWith('call:')&&x.state==='spent')) return Object.freeze(['wait']);
   if(!items.length) return undefined;
   const order=(id:string):number=>Number(id.split(':')[2]);

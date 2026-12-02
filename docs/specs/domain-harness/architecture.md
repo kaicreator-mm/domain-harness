@@ -2,6 +2,8 @@
 
 > [权威目录](./README.md) · 新设计 **CONFIRMED**；旧 microkernel/PackageSystem/Boot/Workflow 所有权 **SOURCE_REPLACED / MERGED**（PR #1694，R160 限定验收）；完整旧功能场景回归由 #1696 跟踪。
 
+**架构取舍首先遵循 [CORE-01A](./core.md)：SDK 是嵌入式领域应用基础库，不是宿主控制平面。** 默认原生组合；持久化、模型与宿主集成按实际需要启用，不强制第二执行器、认证、计费或调度平台。
+
 ## ARCH-01 · 总体架构
 
 ```text

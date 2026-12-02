@@ -1,5 +1,7 @@
 # DomainHarness 0.11.x · Language-Native Domain SDK
 
+**最高产品定位**：嵌入宿主 App 的 Domain App 基础 SDK，让实际领域应用更容易构建与维护。常用领域能力优先，持久化与 LLM 按需，宿主/后端拥有认证、业务事务、调度及计费。所有版本遵循 [CORE-01A](docs/specs/domain-harness/core.md) 与 [QA-10](docs/specs/domain-harness/engineering-quality.md)。
+
 > 当前阶段：0.11.5 B1/B2/B3 已限定独立接受并合入版本列车（R66，#1777，`0077fb5a19d81926b9e5051e51b4859270f4ed46`）。T09 安装工件收口、T10 独立陌生消费/维护与 T11 完整资格仍是独立门禁；尚非发布或完整产品 PASS。
 
 DomainHarness 0.11.x 采用 TypeScript/Node 原生语言机制重新实现，**没有旧 Boot/PackageSystem/Lock/Pin/FunctionRef/Target 执行系统，不保留 0.10.x 兼容入口**。Package 是普通静态 ESM 插件模块集合，Element 是可复用的 Class；普通 Function 直接通过 import/export 调用。Metadata 是框架读取的代码，Skill/TSDoc 是 Agent 辅助文档。

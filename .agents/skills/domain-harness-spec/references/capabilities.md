@@ -114,6 +114,12 @@
 - `ArtifactReference#runId` · contract property readonly：`string`
 - `ArtifactReference#version` · contract property readonly：`string`
 
+### assembleMemoryModelRequest
+
+- 分类：`function`；声明：`dist/workflow-memory-context.d.ts`
+- 职责：只从真实当前投影组装有限请求；保留实际已签发的 assistant turn 身份。
+- 调用签名：`<M extends object>(root: NativeWorkflowContext, memory: WorkflowMemoryElement<M>, request: ModelRequest, projection: ContextProjection): DurableReply<PreparedMemoryModelHandle>`
+
 ### bindWorkflowFunction
 
 - 分类：`function`；声明：`dist/workflow-capabilities.d.ts`
@@ -136,12 +142,19 @@
 - `ClientWorkflowStoreElement#configureLimits` · instance method：`(expectedRevision: number, limits: Readonly<Partial<DurableStoreLimits>>) => DurableReply<EffectiveStorePolicy>`；调用：`(expectedRevision: number, limits: Readonly<Partial<DurableStoreLimits>>): DurableReply<EffectiveStorePolicy>`
 - `ClientWorkflowStoreElement#control` · instance method：`(runId: string, expectedControlRevision: number, action: ControlAction) => DurableReply<RunView>`；调用：`(runId: string, expectedControlRevision: number, action: ControlAction): DurableReply<RunView>`
 - `ClientWorkflowStoreElement#inspect` · instance method：`(runId: string) => DurableReply<RunView>`；调用：`(runId: string): DurableReply<RunView>`
+- `ClientWorkflowStoreElement#inspectIdentity` · instance method：`() => DurableReply<KnownStoreIdentity>`；调用：`(): DurableReply<KnownStoreIdentity>`
 - `ClientWorkflowStoreElement#inspectLimits` · instance method：`() => DurableReply<EffectiveStorePolicy>`；调用：`(): DurableReply<EffectiveStorePolicy>`
 - `ClientWorkflowStoreElement#list` · instance method：`(limit: number, cursor?: string) => DurableReply<RunPage>`；调用：`(limit: number, cursor?: string): DurableReply<RunPage>`
 - `ClientWorkflowStoreElement#listDue` · instance method：`(limit: number, cursor?: string) => DurableReply<DueWaitPage>`；调用：`(limit: number, cursor?: string): DurableReply<DueWaitPage>`
 - `ClientWorkflowStoreElement#memory` · instance method：`<M extends object>(domain: MemoryDomain<M>) => DurableReply<WorkflowMemoryElement<M>>`；调用：`<M extends object>(domain: MemoryDomain<M>): DurableReply<WorkflowMemoryElement<M>>`
 - `ClientWorkflowStoreElement#observeOperation` · instance method：`(operationId: string) => Promise<DurableReply<OperationObservation>>`；调用：`(operationId: string): Promise<DurableReply<OperationObservation>>`
 - `ClientWorkflowStoreElement.open` · static method：`(options: StoreOptions, mode: "create-new" \| "open-known") => DurableReply<ClientWorkflowStoreElement>`；调用：`(options: StoreOptions, mode: "create-new" \| "open-known"): DurableReply<ClientWorkflowStoreElement>`
+
+### compactMemoryContext
+
+- 分类：`function`；声明：`dist/workflow-memory-context.d.ts`
+- 职责：压缩只从同一实际作用域签发的引用重新读取；不会把旧文本当成当前事实。
+- 调用签名：`<M extends object>(root: NativeWorkflowContext, memory: WorkflowMemoryElement<M>, projection: ContextProjection, maxBytes: number): DurableReply<ContextProjection>`
 
 ### ConfirmationView
 
@@ -151,6 +164,19 @@
 - `ConfirmationView#confirmedAt` · contract property readonly optional：`number`
 - `ConfirmationView#source` · contract property readonly：`SourceReference`
 - `ConfirmationView#status` · contract property readonly：`"derived" \| "observed" \| "confirmed" \| "inferred" \| "invalidated" \| "revoked"`
+
+### ContextProjection
+
+- 分类：`type`；声明：`dist/workflow-memory-context.d.ts`
+- 职责：当前原生作用域的观察快照；不作为执行权限或模型证明。
+- 类型声明：`interface ContextProjection extends MemoryFacts { readonly current: WorkflowContextView; readonly projectionRevision: number; readonly sharedRevision: number; }`
+- `ContextProjection#complete` · contract property readonly：`boolean`
+- `ContextProjection#current` · contract property readonly：`WorkflowContextView`
+- `ContextProjection#memory` · contract property readonly：`readonly MemoryRef[]`
+- `ContextProjection#projectionRevision` · contract property readonly：`number`
+- `ContextProjection#required` · contract property readonly：`readonly MemoryRef[]`
+- `ContextProjection#sharedRevision` · contract property readonly：`number`
+- `ContextProjection#text` · contract property readonly：`string`
 
 ### ControlAction
 
@@ -229,6 +255,7 @@
 - 职责：只由同步受信声明工厂产生清单；注册器在声明回调退出后立即失效。
 - 获取方式：仅 factory / 不可直接 new
 - `DurableRebindManifest.declare` · static method：`(build: (registry: DurableDeclarationRegistry) => void) => DurableRebindManifest`；调用：`(build: (registry: DurableDeclarationRegistry) => void): DurableRebindManifest`
+- `DurableRebindManifest.definitionDigest` · static method：`<I, M extends object, S, O, C extends string>(definition: DurableWorkflowDefinition<I, M, S, O, C>, limits?: DurableStoreLimits) => DurableReply<string>`；调用：`<I, M extends object, S, O, C extends string>(definition: DurableWorkflowDefinition<I, M, S, O, C>, limits?: DurableStoreLimits): DurableReply<string>`
 
 ### DurableReply
 
@@ -338,6 +365,12 @@
 - 分类：`function`；声明：`dist/durable-operation.d.ts`
 - 职责：仅实际已接纳持久根作用域可调度原始外部操作；必须先持久化意图并权威读回。
 - 调用签名：`<I, D, O>(root: NativeWorkflowContext, operationSlot: string, input: I, adapter: OperationAdapter<I, D, O>): Promise<StandardWorkflowOutcome<O>>`
+
+### generateMemoryModel
+
+- 分类：`function`；声明：`dist/model.d.ts`
+- 职责：受控记忆模型调用复用现有单轮传输；未封印的结果不会被自动重放。
+- 调用签名：`(root: NativeWorkflowContext, model: ModelElement, prepared: PreparedMemoryModelHandle): Promise<StandardWorkflowOutcome<ModelTurn>>`
 
 ### KnownStoreIdentity
 
@@ -461,6 +494,14 @@
 - 分类：`type`；声明：`dist/durable-contract.d.ts`
 - 职责：持久记忆及任务授权的作用域种类.
 - 类型声明：`type MemoryScopeKind = 'step' \| 'workflow' \| 'task' \| 'session' \| 'user' \| 'app'`
+
+### MemorySelection
+
+- 分类：`type`；声明：`dist/workflow-memory-context.d.ts`
+- 职责：领域声明必需引用和有序可选候选。
+- 类型声明：`interface MemorySelection { readonly required: readonly MemoryRef[]; readonly optional: readonly MemoryRef[]; }`
+- `MemorySelection#optional` · contract property readonly：`readonly MemoryRef[]`
+- `MemorySelection#required` · contract property readonly：`readonly MemoryRef[]`
 
 ### ModelElement
 
@@ -639,6 +680,12 @@
 - `PendingWaitView#spec` · contract property readonly：`WaitSpec`
 - `PendingWaitView#waitId` · contract property readonly：`string`
 
+### PreparedMemoryModelRequest
+
+- 分类：`type`；声明：`dist/workflow-memory-context.d.ts`
+- 职责：仅组装函数签发的不透明模型请求，不公开原始请求或构造入口。
+- 类型声明：`type PreparedMemoryModelRequest = PreparedMemoryModelHandle`
+
 ### routeWorkflowOutcome
 
 - 分类：`function`；声明：`dist/native-workflow-composition.d.ts`
@@ -687,6 +734,12 @@
 - 分类：`function`；声明：`dist/workflow-region.d.ts`
 - 职责：在已有受控根内执行有界原生区域，复用实际节点、作用域和共享预算。
 - 调用签名：`<I, O>(root: NativeWorkflowContext, definition: WorkflowRegionDefinition<I, O>, input: I, initial?: readonly WorkflowNodeProposal[]): Promise<StandardWorkflowOutcome<O>>`
+
+### selectMemoryContext
+
+- 分类：`function`；声明：`dist/workflow-memory-context.d.ts`
+- 职责：显式必需引用及候选顺序来自可信域代码，不自动推断义务。
+- 调用签名：`<M extends object>(root: NativeWorkflowContext, memory: WorkflowMemoryElement<M>, maxItems: number, maxBytes: number, selection: MemorySelection): DurableReply<ContextProjection>`
 
 ### SourceReference
 
@@ -752,6 +805,12 @@
 - 分类：`function`；声明：`dist/durable-artifact.d.ts`
 - 职责：已接纳持久根中的类型化引用核验，每次使用必须通过真实外部当前性验证。
 - 调用签名：`<T>(root: NativeWorkflowContext, ref: ArtifactReference, verify: (ref: ArtifactReference) => Promise<DurableReply<T>>): Promise<DurableReply<T>>`
+
+### validateMemoryArtifact
+
+- 分类：`function`；声明：`dist/workflow-memory-context.d.ts`
+- 职责：记忆相关 Artifact 使用现有真实外部核验，跨越 await 后不交付过期事实。
+- 调用签名：`<T>(root: NativeWorkflowContext, projection: ContextProjection, ref: ArtifactReference, verify: (ref: ArtifactReference) => Promise<DurableReply<T>>): Promise<DurableReply<T>>`
 
 ### WaitEvent
 

@@ -326,7 +326,7 @@ export async function managedModelCall<T, P>(root: NativeWorkflowContext, profil
   prepare: (stamp:string, output:number) => Result<P>,
   action: (id: string, attempt: number, check: () => boolean, signal: AbortSignal, stamp: string, prepared:P) => Promise<{
     outcome: Result<T>; usage: import('./workflow-managed-contract.js').ModelUsage; retryable: boolean;
-  }>): Promise<Result<T>> {
+  }>, memoryBound=false): Promise<Result<T>> {
   const life = scopeLifetime(root), runtime = life.managed, scope = life.scope;
   if (!life.admissible() || !runtime || !scope) return managedFailure('WORKFLOW_MODEL_CONTROL_REQUIRED');
   const { requestKey: key, action: kind, maxOutputTokens: output, reason } = request;
@@ -340,9 +340,9 @@ export async function managedModelCall<T, P>(root: NativeWorkflowContext, profil
   if (retry ? !previous || previous.state !== 'failed' || !previous.retryable
     || (kind === 'retry' ? previous.profile !== profile : previous.profile === profile) : previous !== undefined)
     return managedFailure('MODEL_ATTEMPT_INVALID');
-  const charge = runtime.ledger.reserve(scope.owner, { calls: 1, steps: 1, modelCalls: 1, modelRetries: Number(retry),
+  const charge = runtime.reserveModel(scope, { calls: 1, steps: 1, modelCalls: 1, modelRetries: Number(retry),
     outputTokens: output, events: 2, work: 3 + Math.ceil((profile.limits.requestBytes + profile.limits.responseBytes) / 256)
-      + 4 * 8192 + 2 * EVENT_SCAN_WORK + 8 * runtime.frameChainCost(scope) }, scope.local);
+      + 4 * 8192 + 2 * EVENT_SCAN_WORK + 8 * runtime.frameChainCost(scope) }, memoryBound);
   if (!charge.ok) return managedFailure(charge.code);
   const entry: ModelAttempt = { id: previous?.id ?? randomUUID(), attempt: (previous?.attempt ?? 0) + 1, profile, state: 'pending', retryable: false };
   history.set(key, entry);
@@ -747,10 +747,10 @@ export function executeDeclaredRegion(root:NativeWorkflowContext,occurrenceId:st
   return declaredRegionRunners.get(root)?.(root,occurrenceId)??Promise.resolve(managedFailure('WORKFLOW_DURABLE_ADMISSION'));
 }
 /** 同步本地 Memory 通过实际受控作用域扣账；写入事务内也可检查同一原生当前性。 */
-export function guardLiveMemory<T>(root:NativeWorkflowContext,work:number,action:(current:()=>boolean)=>T):T|undefined {
+export function guardLiveMemory<T>(root:NativeWorkflowContext,work:number,action:(current:()=>boolean,view:(goal:string,stage:string)=>WorkflowContextView)=>T,projectContext=false):T|undefined {
   const life=scopeLifetimes.get(root);
   if(!life?.admissible()||!life.managed||!life.scope) return undefined;
-  const reserved=life.managed.reserveCall(life.scope,1,work);
+  const reserved=life.managed.reserveCall(life.scope,1,work+(projectContext?life.managed.progressScanCost:0));
   if('code' in reserved||!reserved.frame) return undefined;
   const finish=life.begin();
   try{
@@ -758,7 +758,17 @@ export function guardLiveMemory<T>(root:NativeWorkflowContext,work:number,action
     const {managed,scope}=life;
     const frame=reserved.frame;
     const current=()=>life.admissible()&&managed.checkFrames(scope,frame);
-    const result=action(current);
+    const view=(goal:string,stage:string):WorkflowContextView=>{
+      if(!projectContext)throw Error('DH_CONTEXT_UNADMITTED');
+      const remaining=managed.ledger.remaining();
+      return Object.freeze({runId:root.runId,scopeId:root.scopeId,goal,stage,
+        factRevision:frame.locals.at(-1)?.frame.epoch??frame.root.epoch,knowledge:scope.resolved,
+        capabilities:Object.freeze([]),constraints:Object.freeze([]),progress:managed.progress(scope.id),
+        feedbackRevision:scope.feedbackCount??0,
+        remaining:Object.freeze({...remaining,...managed.clock.remaining(),
+          maxDescendantDepth:root.remaining().maxDescendantDepth,localWork:managed.localRemaining(scope)})});
+    };
+    const result=action(current,view);
     return current()?result:undefined;
   }finally{finish();}
 }

@@ -7,6 +7,10 @@ description: DomainHarness v0.11.x 唯一规范导航；TypeScript 原生 Packag
 
 **本 Skill 指导 Agent 阅读规范、生成、验证和审查，并导航已验证工程经验；不是第二份规范。** 唯一原文：[规范目录](../../../docs/specs/domain-harness/README.md)。代码 Metadata 供框架执行，Skill 与 TSDoc/JSDoc 供 Agent 读；Agent 也可以分析代码元数据。
 
+## 先确认产品边界
+
+所有版本的生成、设计及修改先读 [CORE-01A](../../../docs/specs/domain-harness/core.md) 与 [QA-10](../../../docs/specs/domain-harness/engineering-quality.md)。按常用核心、按需启用、宿主职责判断必要性；不为低频情形建设新 Runtime、账本或平台，不将任务合同凌驾于 SDK 定位。
+
 ## 先发现能力
 
 从 [完整能力及成员目录](references/capabilities.md) 找到实际根导出、构造方式、签名及对应指南；不以类名后缀猜测。按需求阅读：

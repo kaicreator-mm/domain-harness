@@ -6,7 +6,7 @@ import { capabilityData } from './workflow-capabilities.js';
 import type { WorkflowSlot } from './workflow-slots.js';
 import type { WorkflowCapability, WorkflowRegionDefinition } from './workflow-region-contract.js';
 import type { StandardJsonValue } from './standard-files.js';
-import { accepted, rejected, snapshotDefinitionPin, definitionPinDigest, resolveDurableLimits } from './durable-contract.js';
+import { accepted, rejected, snapshotDefinitionPin, definitionPinDigest, resolveDurableLimits, defaultDurableStoreLimits } from './durable-contract.js';
 import type { DurableReply, DurableStoreLimits, DurableValueCodec, DefinitionPin, PersistentSlot, DurableDeclarationRegistry, DurableWorkflowDefinition, MemoryDomain, WaitSource } from './durable-contract.js';
 
 type Bounds = Pick<DurableStoreLimits, 'maxDepth' | 'maxJsonItems' | 'maxKeyBytes'>;
@@ -306,6 +306,12 @@ export class DurableRebindManifest {
   private constructor(token: symbol) {
     if (token!==issueManifest) invalidManifest();
   }
+  /** 生成期计算定义摘要；只描述当前声明，不签发运行权限。 */
+  static definitionDigest<I,M extends object,S,O,C extends string>(definition:DurableWorkflowDefinition<I,M,S,O,C>,
+    limits:DurableStoreLimits=defaultDurableStoreLimits()):DurableReply<string> {
+    return definitionManifestDigest(definition,limits);
+  }
+
   static declare(build: (registry: DurableDeclarationRegistry) => void): DurableRebindManifest {
     syncCallback(build);
     const entries: ManifestEntry[]=[];
@@ -364,6 +370,11 @@ export function inspectRebindManifest(manifest: DurableRebindManifest, limits: D
     const actual=createHash('sha256').update('dh-rebind-manifest-v1\0').update(encoded.value).digest('hex');
     return actual===snapshot.digest?accepted(snapshot.digest):rejected('PIN_MISMATCH');
   } catch {return rejected('INVALID_DEFINITION');}
+}
+
+/** 普通确定性根没有登记外部效果、等待或可重入子实例；只需在业务边界保存普通调用累计量。 */
+export function memoryOnlyManifest(manifest:DurableRebindManifest):boolean {
+  return issuedManifests.get(manifest)?.entries.every(e=>e.kind==='memory')===true;
 }
 
 /** T02 共享 Memory 只能绑定真实注册对象，不能用相同 id/pin 的新对象替代。 */
