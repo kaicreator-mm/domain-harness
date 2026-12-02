@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { CliElement } from '@kaicreator/domain-harness';
 import type { ExecutionFlowSnapshot } from '@kaicreator/domain-harness';
-import { buildWorkshopDiagnosticManifest } from './diagnostic-manifest.js';
+import { buildWorkshopDiagnosticManifest, preflightWorkshopEvidence } from './diagnostic-manifest.js';
 import { baseline, SolverElement, WorkshopElement, validateSchedule, type Task, type Policy } from './plan.js';
 
 const tasks: readonly Task[] = Object.freeze([
@@ -113,6 +113,15 @@ assert.ok(evidence.lineage.some(edge => edge.relation === 'passed_as_input' && e
 assert.ok(evidence.evidenceItems.some(item => item.truthClass === 'FORMAL_RESULT'));
 assert.ok(evidence.evidenceItems.some(item => item.truthClass === 'DOMAIN_VALIDATION'));
 assert.equal(evidence.completeness.status, 'PARTIAL');
+const preflight = preflightWorkshopEvidence(evidence);
+assert.equal(preflight.status, 'READY_SCOPED');
+assert.equal(preflight.analysisAllowed, true);
+assert.ok(preflight.verifiedFacts.includes('model_and_context_fields_explicitly_not_applicable'));
+assert.ok(preflight.verifiedFacts.includes('solver_input_lineage_confirmed'));
+assert.ok(preflight.verifiedFacts.includes('optimal_plan_passed_independent_domain_validation'));
+const missingPin = preflightWorkshopEvidence({ ...evidence, packagePin: '' });
+assert.equal(missingPin.status, 'INCOMPLETE');
+assert.ok(missingPin.blockers.includes('exact_package_pin_missing'));
 console.log(JSON.stringify({
   status: 'PASS_WORKSHOP_EVIDENCE_BUNDLE',
   snapshot: evidence.execution.snapshotStatus,
@@ -156,6 +165,10 @@ assert.equal(infeasibleEvidence.toolExecutions[0]?.status, 'INFEASIBLE');
 assert.ok(infeasibleEvidence.toolExecutions[0]?.resultDigest);
 assert.ok(infeasibleEvidence.evidenceItems.some(item => item.truthClass === 'FORMAL_RESULT'));
 assert.ok(infeasibleEvidence.evidenceItems.some(item => item.truthClass === 'DOMAIN_VALIDATION'));
+const infeasiblePreflight = preflightWorkshopEvidence(infeasibleEvidence);
+assert.equal(infeasiblePreflight.status, 'READY_SCOPED');
+assert.equal(infeasiblePreflight.analysisAllowed, true);
+assert.ok(infeasiblePreflight.verifiedFacts.includes('infeasible_result_preserved_without_fabricating_a_plan'));
 console.log(JSON.stringify({
   status: 'PASS_WORKSHOP_INFEASIBLE_EVIDENCE',
   solverOutcome: infeasibleEvidence.businessOutcome.solverOutcome,
