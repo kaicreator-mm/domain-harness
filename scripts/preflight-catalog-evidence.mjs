@@ -33,6 +33,14 @@ export function preflightCatalogEvidence(bundle) {
       blockers.push('context_unknown_state_was_not_preserved');
     }
   }
+  const contexts = Array.isArray(bundle.contextManifests) ? bundle.contextManifests : [];
+  if (contexts.length !== invocations.length) blockers.push('context_manifest_invocation_cardinality_mismatch');
+  for (const invocation of invocations) {
+    const context = contexts.find(item => item.invocationRef === invocation.invocationRef);
+    if (!context || context.semanticCompleteness !== 'UNKNOWN' || context.omissionCoverage !== 'NOT_CAPTURED') {
+      blockers.push('context_manifest_missing_or_unknown_state_not_preserved');
+    }
+  }
   if (invocations.length > 0 && blockers.length === 0) verifiedFacts.push('model_invocations_have_unique_ids_and_verified_digests');
 
   const decisions = Array.isArray(bundle.toolExecutions) ? bundle.toolExecutions : [];
