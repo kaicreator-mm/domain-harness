@@ -14,8 +14,8 @@ import { openCatalogDemo, demoIsbn, demoRevision } from './catalog-demo-environm
 import { catalogReceiptReader, catalogReservation } from './catalog-reservation.js';
 import { runCatalogReasoning } from './catalog-reasoning.js';
 import type { CatalogDiagnosticManifest } from './catalog-diagnostic-manifest.js';
-import { digest, stable, previewDomain, previewKey, findPreview, verifiedPreview, savePreview, saveFeedback, readFeedback } from './catalog-experience.js';
-import type { CatalogFeedback, PreviewObservation, PreviewQualification, VerifiedPreview } from './catalog-experience.js';
+import { digest, stable, previewDomain, previewKey, findPreview, verifiedPreview, savePreview, saveFeedback, readFeedback, taskFeedback } from './catalog-experience.js';
+import type { CatalogFeedback, PreviewLookup, PreviewObservation, PreviewQualification, VerifiedPreview } from './catalog-experience.js';
 
 const take=<T>(r:DurableReply<T>):T=>{if(r.kind!=='accepted')throw Error(r.code);return r.value;};
 const allowed=():DurableReply<void>=>({kind:'accepted',value:undefined});
@@ -65,7 +65,7 @@ async function child(mode:Mode,c:Config):Promise<Result>{
   const db=new SQLiteDatabaseElement(join(c.folder,'catalog.sqlite'));
   const authority=new InventoryAuthority(join(c.folder,'inventory.sqlite'));
   const pin=pins();
-  const memoryPin=digest({domain:'catalog-preview-experience',package:pin.packagePin,fields:['preview-v1','feedback-v1']});
+  const memoryPin=digest({domain:'catalog-preview-experience',package:pin.packagePin,fields:['preview-v1','feedback-v2']});
   let confirmed:VerifiedPreview|undefined;
   let currentFeedback:CatalogFeedback|undefined;
   // Historical verification is revalidated by SDK on each read. The independent
@@ -124,7 +124,7 @@ async function child(mode:Mode,c:Config):Promise<Result>{
       return {owner:id,known,mode,outcome:'COMPLETE',check:'AUTHORIZED_PERSISTED_FEEDBACK_4_AND_REJECTIONS'};
     }
     const catalog=new BookCatalogElement(db,'shop-a');
-    let lookup:string|undefined,preKey:string|undefined,observation:PreviewObservation|undefined;
+    let lookup:PreviewLookup['kind']|'NOT_REACHED'='NOT_REACHED',reusedValidationRef:string|undefined,preKey:string|undefined,observation:PreviewObservation|undefined;
     let manifest:CatalogDiagnosticManifest|undefined;
     const events:WorkflowObservation[]=[];
     let approvals=0,readbacks=0;
@@ -141,7 +141,7 @@ async function child(mode:Mode,c:Config):Promise<Result>{
       packagePin:pin.packagePin,observe:e=>events.push(e),diagnostic:m=>{manifest=m;},
       previewExperience:{lookup:(request,demand,topology)=>{
         preKey=previewKey(q,request,demand,topology);
-        const f=findPreview(memory,q,request,demand,topology,Date.now());lookup=f.kind;return f;
+        const f=findPreview(memory,q,request,demand,topology,Date.now());lookup=f.kind;reusedValidationRef=f.kind==='HIT'?f.sourceRef:undefined;return f;
       },observed:o=>{assert.equal(mode,'learn');assert.equal(observation,undefined);observation=o;}},
       ...(reservationClient?{reserve:(root,plan,request,options)=>catalogReservation(catalog,reservationClient!,{tenant:'shop-a',principal:scope.id,inspect:r=>authority.inspect('shop-a',r),approve:g=>authority.approve(g),readback:async(cmd,signal)=>{readbacks++;return readback(cmd,signal);}},confirmation,options)(root,plan,request)}:{})
     });
@@ -209,7 +209,11 @@ async function child(mode:Mode,c:Config):Promise<Result>{
       }
     }
     assert.equal(m.execution.runRefs.length,1);
-    currentFeedback={runRef:m.execution.runRefs[0]!,outcome:outcome.status,effect:m.businessOutcome.effectOutcome,evidenceDigest:digest(m),candidateStatus:confirmed?'VERIFIED':mode==='reuse'?'NONE':'REJECTED',...(observation?{requestDigest:digest(observation.request)}:{}),...(confirmed?{validationRef:confirmed.validationRef}:{})};
+    currentFeedback=taskFeedback(m,lookup,confirmed&&observation?{request:observation.request,requestId:observation.requestId,validation:confirmed}:undefined,reusedValidationRef);
+    assert.equal(currentFeedback.candidateStatus,mode==='learn'?'VERIFIED':'NONE');
+    assert.equal(currentFeedback.lookupStatus,lookup);
+    if(mode==='reuse')assert.ok(currentFeedback.reusedValidationRef);
+    if(mode==='stale'||mode==='denied')assert.ok(currentFeedback.reasonCode);
     take(saveFeedback(memory,q,currentFeedback,Date.now()+300000));
     return {owner:id,known,mode,outcome:outcome.status,...(lookup?{lookup}:{}),runRefs:m.execution.runRefs,effects:inventory.effects,modelCalls,readbacks,approvals,feedback:currentFeedback,rejectedCandidate,...(confirmed?{proof:confirmed,request:observation?.request}:{}),manifest:m};
   }finally{
