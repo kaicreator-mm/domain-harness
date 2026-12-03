@@ -81,10 +81,11 @@ export const feedbackCodec:DurableValueCodec<CatalogFeedback>={id:'catalog-task-
 
 /** Project only actual candidate evidence, not the outcome of the Memory lookup or task. */
 export function taskFeedback(manifest:CatalogDiagnosticManifest,lookup:PreviewLookup['kind']|'NOT_REACHED',
-  candidate?:Readonly<{request:ModelRequest;requestId:string;validation:VerifiedPreview|{rejected:true}}>,reusedValidationRef?:string):CatalogFeedback{
+  candidate?:Readonly<{request:ModelRequest;requestId:string;validation:VerifiedPreview|{rejected:true;responseId:string;toolOccurrence:string}}>,reusedValidationRef?:string):CatalogFeedback{
   if(manifest.execution.runRefs.length!==1)throw Error('FEEDBACK_RUN_UNPROVEN');
   const requestDigest=candidate?digest(candidate.request):undefined;
   if(candidate&&(lookup!=='MISS'||!manifest.invocations.some(i=>i.requestId===candidate.requestId&&i.requestDigest===requestDigest&&i.status==='COMPLETE')))throw Error('FEEDBACK_CANDIDATE_UNPROVEN');
+  if(candidate&&(!manifest.invocations.some(i=>i.requestId===candidate.validation.responseId&&i.status==='COMPLETE'&&i.responseDigest)&&!manifest.toolExecutions.some(t=>t.phase==='tool-proposed'&&t.requestRef===candidate.requestId&&t.occurrenceRef===candidate.validation.toolOccurrence)))throw Error('FEEDBACK_CANDIDATE_SOURCE_MISSING');
   const proof=candidate&&'validationRef' in candidate.validation?candidate.validation:undefined;
   if(proof&&(proof.requestId!==candidate?.requestId||manifest.businessOutcome.planValidation!=='PASSED'||!manifest.invocations.some(i=>i.requestId===proof.responseId&&i.status==='COMPLETE')||!manifest.toolExecutions.some(t=>t.phase==='tool-actual'&&t.requestRef===proof.requestId&&t.occurrenceRef===proof.toolOccurrence&&t.outcomeStatus==='COMPLETE')))throw Error('FEEDBACK_VERIFICATION_UNPROVEN');
   const result:CatalogFeedback={runRef:manifest.execution.runRefs[0]!,outcome:manifest.businessOutcome.workflowStatus,effect:manifest.businessOutcome.effectOutcome,evidenceDigest:digest(manifest),lookupStatus:lookup,
