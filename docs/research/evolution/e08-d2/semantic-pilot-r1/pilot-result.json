@@ -1,0 +1,863 @@
+{
+  "status": "AUTHOR_SEMANTIC_PILOT_COMPLETED_NOT_QUALIFIED",
+  "panel_sha256": "207d34e77d5657c4ef2a53876eff5dc873722dd9226160ebac36e355f9daae04",
+  "counts": {
+    "train": 65,
+    "calibration": 24,
+    "test": 24
+  },
+  "families": {
+    "train": 33,
+    "calibration": 12,
+    "test": 12
+  },
+  "training": {
+    "epochs": 2,
+    "micro_batch": 2,
+    "grad_accum": 4,
+    "encoder_lr": 2.5e-05,
+    "head_lr": 0.0001,
+    "min_lr": 1e-06,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "loss": "soft-ce",
+    "rl_samples": 4,
+    "sigma_start": 0.4,
+    "sigma_end": 0.1,
+    "w_sph": 0.75,
+    "w_rps": 1.0,
+    "shuffle_options": [
+      "choice"
+    ],
+    "option_layout": null,
+    "freeze_encoder": false,
+    "calib_max": 400,
+    "calib_frac": 0,
+    "calib_seed": 20260922,
+    "seed": 118,
+    "max_len": 256,
+    "head_max_len": 128,
+    "amp": true,
+    "gradient_checkpointing": true,
+    "log_every": 8,
+    "label_smoothing": 0.0,
+    "text_column": "text",
+    "label_column": "label",
+    "question_id": "label",
+    "instructions": null,
+    "eval_data": null,
+    "target_error": 0.1,
+    "min_abstain_n": 10
+  },
+  "losses": [
+    1.151552988724275,
+    0.25973556636987877
+  ],
+  "temperature": 0.947440505027771,
+  "before": {
+    "overall": {
+      "n": 24,
+      "correct": 8,
+      "brier": 0.7677761660812755,
+      "high_confidence": 3,
+      "high_confidence_errors": 0
+    },
+    "by_label": {
+      "preview": {
+        "n": 6,
+        "correct": 2,
+        "brier": 0.7385896142056078,
+        "high_confidence": 1,
+        "high_confidence_errors": 0
+      },
+      "clarify": {
+        "n": 6,
+        "correct": 0,
+        "brier": 1.251389699799347,
+        "high_confidence": 0,
+        "high_confidence_errors": 0
+      },
+      "reservation": {
+        "n": 6,
+        "correct": 0,
+        "brier": 1.0328009340132143,
+        "high_confidence": 0,
+        "high_confidence_errors": 0
+      },
+      "other": {
+        "n": 6,
+        "correct": 6,
+        "brier": 0.048324416306932426,
+        "high_confidence": 2,
+        "high_confidence_errors": 0
+      }
+    },
+    "by_language": {
+      "en": {
+        "n": 12,
+        "correct": 4,
+        "brier": 0.7735609296989576,
+        "high_confidence": 1,
+        "high_confidence_errors": 0
+      },
+      "zh": {
+        "n": 12,
+        "correct": 4,
+        "brier": 0.7619914024635929,
+        "high_confidence": 2,
+        "high_confidence_errors": 0
+      }
+    }
+  },
+  "after_raw": {
+    "overall": {
+      "n": 24,
+      "correct": 17,
+      "brier": 0.3948646099977305,
+      "high_confidence": 10,
+      "high_confidence_errors": 0
+    },
+    "by_label": {
+      "preview": {
+        "n": 6,
+        "correct": 5,
+        "brier": 0.22639168333109264,
+        "high_confidence": 4,
+        "high_confidence_errors": 0
+      },
+      "clarify": {
+        "n": 6,
+        "correct": 3,
+        "brier": 0.7051510045648276,
+        "high_confidence": 0,
+        "high_confidence_errors": 0
+      },
+      "reservation": {
+        "n": 6,
+        "correct": 4,
+        "brier": 0.34944239590943665,
+        "high_confidence": 2,
+        "high_confidence_errors": 0
+      },
+      "other": {
+        "n": 6,
+        "correct": 5,
+        "brier": 0.2984733561855651,
+        "high_confidence": 4,
+        "high_confidence_errors": 0
+      }
+    },
+    "by_language": {
+      "en": {
+        "n": 12,
+        "correct": 8,
+        "brier": 0.4579518218439613,
+        "high_confidence": 5,
+        "high_confidence_errors": 0
+      },
+      "zh": {
+        "n": 12,
+        "correct": 9,
+        "brier": 0.3317773981514997,
+        "high_confidence": 5,
+        "high_confidence_errors": 0
+      }
+    }
+  },
+  "after_calibrated": {
+    "overall": {
+      "n": 24,
+      "correct": 17,
+      "brier": 0.40046431678605976,
+      "high_confidence": 11,
+      "high_confidence_errors": 0
+    },
+    "by_label": {
+      "preview": {
+        "n": 6,
+        "correct": 5,
+        "brier": 0.22992147536367422,
+        "high_confidence": 4,
+        "high_confidence_errors": 0
+      },
+      "clarify": {
+        "n": 6,
+        "correct": 3,
+        "brier": 0.7149506782582713,
+        "high_confidence": 0,
+        "high_confidence_errors": 0
+      },
+      "reservation": {
+        "n": 6,
+        "correct": 4,
+        "brier": 0.3556671695789953,
+        "high_confidence": 3,
+        "high_confidence_errors": 0
+      },
+      "other": {
+        "n": 6,
+        "correct": 5,
+        "brier": 0.301317943943298,
+        "high_confidence": 4,
+        "high_confidence_errors": 0
+      }
+    },
+    "by_language": {
+      "en": {
+        "n": 12,
+        "correct": 8,
+        "brier": 0.464502768433893,
+        "high_confidence": 5,
+        "high_confidence_errors": 0
+      },
+      "zh": {
+        "n": 12,
+        "correct": 9,
+        "brier": 0.3364258651382264,
+        "high_confidence": 6,
+        "high_confidence_errors": 0
+      }
+    }
+  },
+  "reversed": {
+    "overall": {
+      "n": 24,
+      "correct": 21,
+      "brier": 0.24792745778847203,
+      "high_confidence": 8,
+      "high_confidence_errors": 0
+    },
+    "by_label": {
+      "preview": {
+        "n": 6,
+        "correct": 6,
+        "brier": 0.17890604128112828,
+        "high_confidence": 3,
+        "high_confidence_errors": 0
+      },
+      "clarify": {
+        "n": 6,
+        "correct": 4,
+        "brier": 0.3961459544110005,
+        "high_confidence": 0,
+        "high_confidence_errors": 0
+      },
+      "reservation": {
+        "n": 6,
+        "correct": 6,
+        "brier": 0.08746290071704788,
+        "high_confidence": 3,
+        "high_confidence_errors": 0
+      },
+      "other": {
+        "n": 6,
+        "correct": 5,
+        "brier": 0.32919493474471156,
+        "high_confidence": 2,
+        "high_confidence_errors": 0
+      }
+    },
+    "by_language": {
+      "en": {
+        "n": 12,
+        "correct": 10,
+        "brier": 0.33131390713835623,
+        "high_confidence": 3,
+        "high_confidence_errors": 0
+      },
+      "zh": {
+        "n": 12,
+        "correct": 11,
+        "brier": 0.16454100843858785,
+        "high_confidence": 5,
+        "high_confidence_errors": 0
+      }
+    }
+  },
+  "before_rows": [
+    {
+      "family": "p12",
+      "lang": "en",
+      "expected": "preview",
+      "correct": false,
+      "confidence": 0.71357519421813,
+      "brier": 1.2384183529060717
+    },
+    {
+      "family": "p12",
+      "lang": "zh",
+      "expected": "preview",
+      "correct": true,
+      "confidence": 0.9529023377712829,
+      "brier": 0.003295910339307971
+    },
+    {
+      "family": "p13",
+      "lang": "en",
+      "expected": "preview",
+      "correct": true,
+      "confidence": 0.6538478219280649,
+      "brier": 0.1697336580284822
+    },
+    {
+      "family": "p13",
+      "lang": "zh",
+      "expected": "preview",
+      "correct": false,
+      "confidence": 0.739380878854944,
+      "brier": 1.423356709473433
+    },
+    {
+      "family": "p14",
+      "lang": "en",
+      "expected": "preview",
+      "correct": false,
+      "confidence": 0.5671505933885309,
+      "brier": 0.7185315002264089
+    },
+    {
+      "family": "p14",
+      "lang": "zh",
+      "expected": "preview",
+      "correct": false,
+      "confidence": 0.5406295858036743,
+      "brier": 0.8782015542599426
+    },
+    {
+      "family": "a12",
+      "lang": "en",
+      "expected": "clarify",
+      "correct": false,
+      "confidence": 0.5495834678262203,
+      "brier": 1.3236743599122223
+    },
+    {
+      "family": "a12",
+      "lang": "zh",
+      "expected": "clarify",
+      "correct": false,
+      "confidence": 0.5302726415955663,
+      "brier": 0.9141868529659072
+    },
+    {
+      "family": "a13",
+      "lang": "en",
+      "expected": "clarify",
+      "correct": false,
+      "confidence": 0.6686786868828016,
+      "brier": 1.5115797169695118
+    },
+    {
+      "family": "a13",
+      "lang": "zh",
+      "expected": "clarify",
+      "correct": false,
+      "confidence": 0.5960723284246346,
+      "brier": 1.3438034458637806
+    },
+    {
+      "family": "a14",
+      "lang": "en",
+      "expected": "clarify",
+      "correct": false,
+      "confidence": 0.446566433943536,
+      "brier": 0.9664189143353428
+    },
+    {
+      "family": "a14",
+      "lang": "zh",
+      "expected": "clarify",
+      "correct": false,
+      "confidence": 0.7948397183158527,
+      "brier": 1.4486749087493176
+    },
+    {
+      "family": "r12",
+      "lang": "en",
+      "expected": "reservation",
+      "correct": false,
+      "confidence": 0.4395951877535873,
+      "brier": 1.2847694687280045
+    },
+    {
+      "family": "r12",
+      "lang": "zh",
+      "expected": "reservation",
+      "correct": false,
+      "confidence": 0.4804836019072411,
+      "brier": 0.8937404537602147
+    },
+    {
+      "family": "r13",
+      "lang": "en",
+      "expected": "reservation",
+      "correct": false,
+      "confidence": 0.46159435672398064,
+      "brier": 0.6959209419702265
+    },
+    {
+      "family": "r13",
+      "lang": "zh",
+      "expected": "reservation",
+      "correct": false,
+      "confidence": 0.5325405678491649,
+      "brier": 1.0966244400933844
+    },
+    {
+      "family": "r14",
+      "lang": "en",
+      "expected": "reservation",
+      "correct": false,
+      "confidence": 0.47331937098100507,
+      "brier": 1.2429800005328098
+    },
+    {
+      "family": "r14",
+      "lang": "zh",
+      "expected": "reservation",
+      "correct": false,
+      "confidence": 0.5983573336773131,
+      "brier": 0.9827702989946459
+    },
+    {
+      "family": "o12",
+      "lang": "en",
+      "expected": "other",
+      "correct": true,
+      "confidence": 0.8736574047191873,
+      "brier": 0.02258933564139057
+    },
+    {
+      "family": "o12",
+      "lang": "zh",
+      "expected": "other",
+      "correct": true,
+      "confidence": 0.9035883916667149,
+      "brier": 0.012747200358883179
+    },
+    {
+      "family": "o13",
+      "lang": "en",
+      "expected": "other",
+      "correct": true,
+      "confidence": 0.9654933088344341,
+      "brier": 0.002165064334749208
+    },
+    {
+      "family": "o13",
+      "lang": "zh",
+      "expected": "other",
+      "correct": true,
+      "confidence": 0.8987675681812283,
+      "brier": 0.016549144008277478
+    },
+    {
+      "family": "o14",
+      "lang": "en",
+      "expected": "other",
+      "correct": true,
+      "confidence": 0.7194211846454979,
+      "brier": 0.10594984280227226
+    },
+    {
+      "family": "o14",
+      "lang": "zh",
+      "expected": "other",
+      "correct": true,
+      "confidence": 0.6975819070937324,
+      "brier": 0.12994591069602185
+    }
+  ],
+  "after_rows": [
+    {
+      "family": "p12",
+      "lang": "en",
+      "expected": "preview",
+      "correct": true,
+      "confidence": 0.8575175629654456,
+      "brier": 0.029498286458884245
+    },
+    {
+      "family": "p12",
+      "lang": "zh",
+      "expected": "preview",
+      "correct": true,
+      "confidence": 0.9989849679338396,
+      "brier": 1.4448775957188238e-06
+    },
+    {
+      "family": "p13",
+      "lang": "en",
+      "expected": "preview",
+      "correct": false,
+      "confidence": 0.6769505946608676,
+      "brier": 1.3343748584151063
+    },
+    {
+      "family": "p13",
+      "lang": "zh",
+      "expected": "preview",
+      "correct": true,
+      "confidence": 0.9234544328064563,
+      "brier": 0.009615119717333564
+    },
+    {
+      "family": "p14",
+      "lang": "en",
+      "expected": "preview",
+      "correct": true,
+      "confidence": 0.9982332496322985,
+      "brier": 4.398400129687139e-06
+    },
+    {
+      "family": "p14",
+      "lang": "zh",
+      "expected": "preview",
+      "correct": true,
+      "confidence": 0.9381673194765463,
+      "brier": 0.006034744312995779
+    },
+    {
+      "family": "a12",
+      "lang": "en",
+      "expected": "clarify",
+      "correct": false,
+      "confidence": 0.46457021431884976,
+      "brier": 1.1688708306582973
+    },
+    {
+      "family": "a12",
+      "lang": "zh",
+      "expected": "clarify",
+      "correct": true,
+      "confidence": 0.8816763435305316,
+      "brier": 0.019273992158072087
+    },
+    {
+      "family": "a13",
+      "lang": "en",
+      "expected": "clarify",
+      "correct": false,
+      "confidence": 0.683986422347401,
+      "brier": 1.4809944200640854
+    },
+    {
+      "family": "a13",
+      "lang": "zh",
+      "expected": "clarify",
+      "correct": false,
+      "confidence": 0.8331114752280291,
+      "brier": 1.4401256626054768
+    },
+    {
+      "family": "a14",
+      "lang": "en",
+      "expected": "clarify",
+      "correct": true,
+      "confidence": 0.6707360741667737,
+      "brier": 0.1454582280494907
+    },
+    {
+      "family": "a14",
+      "lang": "zh",
+      "expected": "clarify",
+      "correct": true,
+      "confidence": 0.8505551202539211,
+      "brier": 0.034980936014205974
+    },
+    {
+      "family": "r12",
+      "lang": "en",
+      "expected": "reservation",
+      "correct": true,
+      "confidence": 0.9665888105661453,
+      "brier": 0.0015367553336809343
+    },
+    {
+      "family": "r12",
+      "lang": "zh",
+      "expected": "reservation",
+      "correct": true,
+      "confidence": 0.908374229953003,
+      "brier": 0.011799368288651423
+    },
+    {
+      "family": "r13",
+      "lang": "en",
+      "expected": "reservation",
+      "correct": false,
+      "confidence": 0.7767284322659643,
+      "brier": 1.317267843775522
+    },
+    {
+      "family": "r13",
+      "lang": "zh",
+      "expected": "reservation",
+      "correct": false,
+      "confidence": 0.514566235456799,
+      "brier": 0.726952951827866
+    },
+    {
+      "family": "r14",
+      "lang": "en",
+      "expected": "reservation",
+      "correct": true,
+      "confidence": 0.9802398317014341,
+      "brier": 0.000524445287401758
+    },
+    {
+      "family": "r14",
+      "lang": "zh",
+      "expected": "reservation",
+      "correct": true,
+      "confidence": 0.783492633208879,
+      "brier": 0.07592165296084993
+    },
+    {
+      "family": "o12",
+      "lang": "en",
+      "expected": "other",
+      "correct": true,
+      "confidence": 0.914589120937887,
+      "brier": 0.011165758982057475
+    },
+    {
+      "family": "o12",
+      "lang": "zh",
+      "expected": "other",
+      "correct": true,
+      "confidence": 0.9842034286280954,
+      "brier": 0.0003503028296650886
+    },
+    {
+      "family": "o13",
+      "lang": "en",
+      "expected": "other",
+      "correct": true,
+      "confidence": 0.9874403762130842,
+      "brier": 0.00026150373175966383
+    },
+    {
+      "family": "o13",
+      "lang": "zh",
+      "expected": "other",
+      "correct": true,
+      "confidence": 0.918669712411117,
+      "brier": 0.010158414125367351
+    },
+    {
+      "family": "o14",
+      "lang": "en",
+      "expected": "other",
+      "correct": true,
+      "confidence": 0.751616734560838,
+      "brier": 0.08407589205030042
+    },
+    {
+      "family": "o14",
+      "lang": "zh",
+      "expected": "other",
+      "correct": false,
+      "confidence": 0.8801067787947947,
+      "brier": 1.701895791940638
+    }
+  ],
+  "reverse_rows": [
+    {
+      "family": "p12",
+      "lang": "en",
+      "expected": "preview",
+      "correct": true,
+      "confidence": 0.4503697545231779,
+      "brier": 0.43998292256848887
+    },
+    {
+      "family": "p12",
+      "lang": "zh",
+      "expected": "preview",
+      "correct": true,
+      "confidence": 0.9958249223402917,
+      "brier": 2.663027795819961e-05
+    },
+    {
+      "family": "p13",
+      "lang": "en",
+      "expected": "preview",
+      "correct": true,
+      "confidence": 0.3685246742729861,
+      "brier": 0.5893516029935555
+    },
+    {
+      "family": "p13",
+      "lang": "zh",
+      "expected": "preview",
+      "correct": true,
+      "confidence": 0.9907705035738829,
+      "brier": 0.0001248348706386039
+    },
+    {
+      "family": "p14",
+      "lang": "en",
+      "expected": "preview",
+      "correct": true,
+      "confidence": 0.8285455778717091,
+      "brier": 0.04320204202910496
+    },
+    {
+      "family": "p14",
+      "lang": "zh",
+      "expected": "preview",
+      "correct": true,
+      "confidence": 0.9782029789720565,
+      "brier": 0.0007482149470234914
+    },
+    {
+      "family": "a12",
+      "lang": "en",
+      "expected": "clarify",
+      "correct": false,
+      "confidence": 0.5093628830919867,
+      "brier": 0.9304403930053534
+    },
+    {
+      "family": "a12",
+      "lang": "zh",
+      "expected": "clarify",
+      "correct": true,
+      "confidence": 0.8980827171953104,
+      "brier": 0.015758949742753527
+    },
+    {
+      "family": "a13",
+      "lang": "en",
+      "expected": "clarify",
+      "correct": false,
+      "confidence": 0.42764924367204826,
+      "brier": 1.1182912125338378
+    },
+    {
+      "family": "a13",
+      "lang": "zh",
+      "expected": "clarify",
+      "correct": true,
+      "confidence": 0.830871303346351,
+      "brier": 0.048278600496418744
+    },
+    {
+      "family": "a14",
+      "lang": "en",
+      "expected": "clarify",
+      "correct": true,
+      "confidence": 0.6419842829492298,
+      "brier": 0.1814024685897308
+    },
+    {
+      "family": "a14",
+      "lang": "zh",
+      "expected": "clarify",
+      "correct": true,
+      "confidence": 0.7805366166005748,
+      "brier": 0.08270410209790906
+    },
+    {
+      "family": "r12",
+      "lang": "en",
+      "expected": "reservation",
+      "correct": true,
+      "confidence": 0.9260958738694309,
+      "brier": 0.008013303650900019
+    },
+    {
+      "family": "r12",
+      "lang": "zh",
+      "expected": "reservation",
+      "correct": true,
+      "confidence": 0.9612808652064194,
+      "brier": 0.002179066230089211
+    },
+    {
+      "family": "r13",
+      "lang": "en",
+      "expected": "reservation",
+      "correct": true,
+      "confidence": 0.6117625593181597,
+      "brier": 0.2199299633316458
+    },
+    {
+      "family": "r13",
+      "lang": "zh",
+      "expected": "reservation",
+      "correct": true,
+      "confidence": 0.60179554512455,
+      "brier": 0.23608349339322196
+    },
+    {
+      "family": "r14",
+      "lang": "en",
+      "expected": "reservation",
+      "correct": true,
+      "confidence": 0.9887528374545321,
+      "brier": 0.00018751318606084923
+    },
+    {
+      "family": "r14",
+      "lang": "zh",
+      "expected": "reservation",
+      "correct": true,
+      "confidence": 0.8180742078145933,
+      "brier": 0.058384064510369385
+    },
+    {
+      "family": "o12",
+      "lang": "en",
+      "expected": "other",
+      "correct": true,
+      "confidence": 0.6342935284077452,
+      "brier": 0.21910724550905886
+    },
+    {
+      "family": "o12",
+      "lang": "zh",
+      "expected": "other",
+      "correct": true,
+      "confidence": 0.9703248825828388,
+      "brier": 0.0012432250482943825
+    },
+    {
+      "family": "o13",
+      "lang": "en",
+      "expected": "other",
+      "correct": true,
+      "confidence": 0.9600721553744731,
+      "brier": 0.0025824947919373844
+    },
+    {
+      "family": "o13",
+      "lang": "zh",
+      "expected": "other",
+      "correct": true,
+      "confidence": 0.8396368494735339,
+      "brier": 0.038863833639126065
+    },
+    {
+      "family": "o14",
+      "lang": "en",
+      "expected": "other",
+      "correct": true,
+      "confidence": 0.6011792603640991,
+      "brier": 0.22327572347060082
+    },
+    {
+      "family": "o14",
+      "lang": "zh",
+      "expected": "other",
+      "correct": false,
+      "confidence": 0.7270752916037782,
+      "brier": 1.4900970860092517
+    }
+  ],
+  "peak_allocated_bytes": 6494813184,
+  "peak_reserved_bytes": 6568280064,
+  "seconds": 9.902778771000158,
+  "scope": "same-author held-out families, small synthetic pilot plus one actual author-verified training source. No independent or real domain acceptance; no deployment or GGUF comparison."
+}
