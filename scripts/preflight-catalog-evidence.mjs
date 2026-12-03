@@ -53,6 +53,27 @@ export function preflightCatalogEvidence(bundle) {
     if (item.context?.semanticCompleteness !== 'UNKNOWN' || item.context?.omissionCoverage !== 'NOT_CAPTURED') {
       blockers.push('context_unknown_state_was_not_preserved');
     }
+    const prompt = assets.find(asset => asset.assetKind === 'Prompt' && asset.assetRef === 'prompt:' + item.requestKey);
+    if (!prompt || prompt.revision !== bundle.packagePin || prompt.digest !== item.promptDigest) {
+      blockers.push('prompt_asset_not_bound_to_invocation');
+    }
+    const outputSchema = assets.find(asset => asset.assetKind === 'OutputSchema' && asset.assetRef === 'output-schema:' + item.requestKey);
+    if (!outputSchema || outputSchema.digest !== item.outputSchemaDigest) {
+      blockers.push('output_schema_asset_not_bound_to_invocation');
+    }
+    if (Array.isArray(item.toolNames) && item.toolNames.length > 0) {
+      const toolSchema = assets.find(asset => asset.assetKind === 'ToolSchema' && asset.assetRef === 'tool-schema:' + item.requestKey);
+      if (!toolSchema || toolSchema.digest !== item.toolSchemaDigest) {
+        blockers.push('tool_schema_asset_not_bound_to_invocation');
+      }
+      for (const toolName of item.toolNames) {
+        const fn = assets.find(asset => asset.assetKind === 'Function' && asset.assetRef === 'function:' + toolName);
+        if (!fn || fn.revision !== bundle.packagePin) blockers.push('function_asset_not_bound_to_model_tool');
+      }
+    }
+    if (item.profileId && !assets.some(asset => asset.assetKind === 'ModelProfile' && asset.assetRef === 'model-profile:' + item.profileId)) {
+      blockers.push('model_profile_asset_identity_missing');
+    }
   }
   const contexts = Array.isArray(bundle.contextManifests) ? bundle.contextManifests : [];
   if (contexts.length !== invocations.length) blockers.push('context_manifest_invocation_cardinality_mismatch');
