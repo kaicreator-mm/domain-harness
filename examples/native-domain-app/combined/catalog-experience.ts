@@ -61,16 +61,32 @@ export function previewKey(q:PreviewQualification,request:ModelRequest,demand:Re
   if(facts===undefined||![q.packagePin,q.domainPin,q.workflowPin,q.policyPin,q.configuredProfileDigest,q.appScope,q.memoryPin,q.scope.id].every(nonempty))return undefined;
   return digest({domain:q.domainPin,package:q.packagePin,workflow:q.workflowPin,policy:q.policyPin,strategy:topology,profile:q.configuredProfileDigest,scope:q.scope,app:q.appScope,memory:q.memoryPin,field:'preview',codec:[previewCodec.id,previewCodec.version],request,demand,facts});
 }
-export function previewDomain(pin:string,confirmed:(v:VerifiedPreview)=>boolean):MemoryDomain<{preview:VerifiedPreview}>{
+export interface CatalogFeedback {
+  readonly runRef:string;
+  readonly outcome:string;
+  readonly effect:string;
+  readonly evidenceDigest:string;
+  readonly candidateStatus:'VERIFIED'|'REJECTED'|'NONE';
+  readonly requestDigest?:string;
+  readonly validationRef?:string;
+}
+const validFeedback=(v:unknown):v is CatalogFeedback=>object(v)&&nonempty(v.runRef)&&nonempty(v.outcome)&&nonempty(v.effect)&&hex(v.evidenceDigest)&&['VERIFIED','REJECTED','NONE'].includes(String(v.candidateStatus))&&(v.requestDigest===undefined||hex(v.requestDigest))&&(v.validationRef===undefined||nonempty(v.validationRef));
+const feedbackCodec:DurableValueCodec<CatalogFeedback>={id:'catalog-task-feedback',version:1,encode:v=>({...v}),decode:v=>validFeedback(v)?{kind:'accepted',value:v}:{kind:'rejected',code:'CODEC_INVALID'}};
+export interface ExperienceFields {preview:VerifiedPreview;feedback:CatalogFeedback}
+export function previewDomain(pin:string,confirmed:(v:VerifiedPreview)=>boolean,observedFeedback:(v:CatalogFeedback)=>boolean):MemoryDomain<ExperienceFields>{
   return {id:'catalog-preview-experience',pin,fields:{preview:{codec:previewCodec,scopes:['user'],maxEntries:16,retentionMs:600000,
     confirm:c=>{
       const source=c.provenance[0];
       return c.origin==='authority'&&c.provenance.length===1&&source?.sourceId===c.value.validationRef&&source.revision===pin&&confirmed(c.value)?
         {kind:'accepted',value:{value:c.value,confirmation:{status:'observed',source}}}:{kind:'rejected',code:'SCOPE_DENIED'};
+    }},feedback:{codec:feedbackCodec,scopes:['user'],maxEntries:16,retentionMs:600000,confirm:c=>{
+      const source=c.provenance[0];
+      return c.origin==='authority'&&c.provenance.length===1&&source?.sourceId===c.value.runRef&&source.revision===pin&&observedFeedback(c.value)?
+        {kind:'accepted',value:{value:c.value,confirmation:{status:'observed',source}}}:{kind:'rejected',code:'SCOPE_DENIED'};
     }}}};
 }
 /** Bounded exact reuse, never a grant. An incomplete or denied query cannot fall through to a model. */
-export function findPreview(memory:WorkflowMemoryElement<{preview:VerifiedPreview}>,q:PreviewQualification,request:ModelRequest,demand:Ready,topology:CatalogTopology,now:number):PreviewLookup{
+export function findPreview(memory:WorkflowMemoryElement<ExperienceFields>,q:PreviewQualification,request:ModelRequest,demand:Ready,topology:CatalogTopology,now:number):PreviewLookup{
   const key=previewKey(q,request,demand,topology);
   if(!key)return {kind:'UNKNOWN'};
   const page=memory.query('preview',{scope:q.scope,limit:16,maxExamined:32});
@@ -89,6 +105,18 @@ export function verifiedPreview(q:PreviewQualification,o:PreviewObservation,vali
   if(!key||!nonempty(validationRef)||!verify(o)||!summary(o.summary)||!o.requestId||!o.responseId||!o.toolOccurrence||o.reply.requestId!==o.responseId||stable(o.reply.json)!==stable(o.summary)||o.reply.calls.length!==0)return undefined;
   return {key,summary:o.summary,requestId:o.requestId,responseId:o.responseId,toolOccurrence:o.toolOccurrence,evidenceDigest:digest({request:o.request,response:o.reply,toolOccurrence:o.toolOccurrence,summary:o.summary}),validationRef};
 }
-export function savePreview(memory:WorkflowMemoryElement<{preview:VerifiedPreview}>,q:PreviewQualification,value:VerifiedPreview,validUntil:number):DurableReply<MemoryRef>{
+export function savePreview(memory:WorkflowMemoryElement<ExperienceFields>,q:PreviewQualification,value:VerifiedPreview,validUntil:number):DurableReply<MemoryRef>{
   return memory.capture('preview',q.scope,{value,origin:'authority',sources:[],provenance:[{sourceId:value.validationRef,revision:q.memoryPin,scope:q.scope,validUntil}],validUntil});
+}
+export function saveFeedback(memory:WorkflowMemoryElement<ExperienceFields>,q:PreviewQualification,value:CatalogFeedback,validUntil:number):DurableReply<MemoryRef>{
+  return memory.capture('feedback',q.scope,{value,origin:'authority',sources:[],provenance:[{sourceId:value.runRef,revision:q.memoryPin,scope:q.scope,validUntil}],validUntil});
+}
+export function readFeedback(memory:WorkflowMemoryElement<ExperienceFields>,scope:MemoryScope,runRef:string):DurableReply<CatalogFeedback>{
+  const page=memory.query('feedback',{scope,limit:16,maxExamined:32});
+  if(page.kind!=='accepted')return page;
+  if(!page.value.complete||page.value.nextCursor)return {kind:'unknown',code:'RESTORE_UNPROVEN'};
+  const rows=page.value.records.filter(r=>r.value.runRef===runRef);
+  const row=rows[0];
+  if(rows.length!==1||!row||row.status!=='observed'||row.provenance.length!==1||row.provenance[0]?.sourceId!==runRef||stable(row.provenance[0]?.scope)!==stable(scope))return {kind:'unknown',code:'RESTORE_UNPROVEN'};
+  return {kind:'accepted',value:row.value};
 }
