@@ -13,7 +13,15 @@
 ```sh
 python3 -m venv /tmp/dh-workshop-venv
 /tmp/dh-workshop-venv/bin/pip install -r examples/qualification/workshop/requirements.txt
-DH_PYTHON=/tmp/dh-workshop-venv/bin/python npm run test:workshop
+CI_COMMIT_SHA="$(git rev-parse HEAD)" DH_PYTHON=/tmp/dh-workshop-venv/bin/python npm run test:workshop
 ```
 
-Windows 可将 `DH_PYTHON` 指向虚拟环境的 `Scripts/python.exe`。主 CI 使用相同 requirements 文件，在临时 venv 中执行该验证；fixture Evidence Bundle 测试仍单独运行。
+本地验证需要显式提供当前 Git HEAD，因为 Evidence Bundle 必须绑定精确源码 revision；Woodpecker 会自动提供 `CI_COMMIT_SHA`。Windows PowerShell 可执行：
+
+```powershell
+$env:CI_COMMIT_SHA = (git rev-parse HEAD).Trim()
+$env:DH_PYTHON = "C:\\path\\to\\dh-workshop-venv\\Scripts\\python.exe"
+npm run test:workshop
+```
+
+主 CI 使用相同 requirements 文件，在临时 venv 中执行该验证；fixture Evidence Bundle 测试仍单独运行。
