@@ -123,7 +123,7 @@ async function child(mode:Mode,c:Config):Promise<Result>{
     const events:WorkflowObservation[]=[];
     let approvals=0,readbacks=0;
     const model=mode==='learn'?new ModelElement({...profileConfig,credential:()=>{const key=process.env.DH_DEEPSEEK_API_KEY;if(!key)throw Error('LIVE_PROVIDER_CREDENTIAL_REQUIRED');return key;}} satisfies ModelProfile):undefined;
-    const interaction=new InteractionElement({onPrompt:(p,actual)=>setImmediate(()=>actual.submit({intentId:p.intentId,revision:p.revision,decisionKey:p.decisionKey,action:'submit',values:{quantity:2}}))});
+    const interaction=new InteractionElement({onPrompt:(p,actual)=>{setImmediate(()=>actual.submit({intentId:p.intentId,revision:p.revision,decisionKey:p.decisionKey,action:'submit',values:{quantity:2}}));}});
     const confirmation=new InteractionElement({onPrompt:(p,actual)=>{
       approvals++;
       assert.deepEqual(authority.inspect('shop-a','book-a'),{stock:5,version:0,effects:0});
