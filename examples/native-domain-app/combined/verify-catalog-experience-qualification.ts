@@ -13,7 +13,7 @@ const allow=():DurableReply<void>=>({kind:'accepted',value:undefined});
 const deny=():DurableReply<void>=>({kind:'rejected',code:'SCOPE_DENIED'});
 const scope:MemoryScope={kind:'user',id:'alice'};
 const demand={isbn:demoIsbn,revision:demoRevision,quantity:2,budgetCents:4000};
-const request:ModelRequest={system:'Read-only price preview',input:[{role:'user',text:'What would two copies cost?'}],output:{kind:'text'},maxOutputTokens:128,requestKey:'qualification-preview',action:'initial'};
+const request:ModelRequest={system:'Read-only price preview',input:[{role:'user',text:'What would two copies cost?'}],output:{kind:'text'},maxOutputTokens:128,requestKey:'qualification-preview',action:'initial',tools:[],reason:'qualification-control'};
 const env=await openCatalogDemo();
 const results:Record<string,string>={};
 try{
