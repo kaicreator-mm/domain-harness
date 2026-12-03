@@ -20,8 +20,14 @@ CI_COMMIT_SHA="$(git rev-parse HEAD)" DH_PYTHON=/tmp/dh-workshop-venv/bin/python
 
 ```powershell
 $env:CI_COMMIT_SHA = (git rev-parse HEAD).Trim()
-$env:DH_PYTHON = "C:\\path\\to\\dh-workshop-venv\\Scripts\\python.exe"
+$env:DH_PYTHON = "C:\path\to\dh-workshop-venv\Scripts\python.exe"
 npm run test:workshop
+```
+
+运行仓库根目录完整测试套件时，同样需要提供精确源码 pin 和 SciPy Python 环境：
+
+```sh
+CI_COMMIT_SHA="$(git rev-parse HEAD)" DH_PYTHON=/tmp/dh-workshop-venv/bin/python npm test
 ```
 
 主 CI 使用相同 requirements 文件，在临时 venv 中执行该验证；fixture Evidence Bundle 测试仍单独运行。
