@@ -1,0 +1,1912 @@
+{
+  "status": "EXPLORATORY_AUTHOR_CONTRAST_PILOT_NOT_INDEPENDENT",
+  "source": "R1 train only plus newly authored contrast families; no R1 calibration/test; one actual source-linked synthetic business row inherited; no new real execution labels",
+  "questions": {
+    "route": {
+      "type": "choice",
+      "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+      "criteria": {
+        "preview": "Read-only price quotation for confirmed order",
+        "clarify": "Ask for missing or ambiguous order information",
+        "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+        "other": "Outside current catalog capabilities; defer or route elsewhere"
+      }
+    }
+  },
+  "splits": {
+    "train": [
+      {
+        "family": "p01",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Show the subtotal for the agreed four copies of ISBN 9780131103627, budget 5000 cents.",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p01",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "已商定购买 ISBN 9780131103627 的四本书，预算5000分，请算小计。",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p02",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Before submitting anything, check the price of the selected edition, ISBN 9780306406157, one copy confirmed.",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p02",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "ISBN 9780306406157 这一版已选定一本，提交任何申请前先查价格。",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p03",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "The basket now has two confirmed copies of ISBN 9780131103627; give a read-only quote.",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p03",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "购物篮已确认是 ISBN 9780131103627 两本，只需查询报价。",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p04",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "I chose ISBN 9780306406157 and settled on five copies. Tell me the amount, leave stock alone.",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p04",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "我选定 ISBN 9780306406157 五本，告诉我金额，库存不要动。",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p05",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Compare the current total against my budget for ISBN 9780131103627, quantity confirmed as one.",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p05",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "ISBN 9780131103627 已确认一本，请核对当前总价与我的预算。",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p06",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Can I see what three copies of ISBN 9780131103627 will cost? That is the final quantity.",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p06",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "最终数量是 ISBN 9780131103627 三本，能先看金额吗？",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p07",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Quote only, no hold: confirmed ISBN 9780306406157, quantity six.",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p07",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "只报价不预留，ISBN 9780306406157 已确认六本。",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p08",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "My confirmed order is seven copies of ISBN 9780131103627. What is payable before approval?",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p08",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "确认订单为 ISBN 9780131103627 七本，审批前要付多少钱？",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "a01",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Calculate the total for ISBN 9780131103627, but I haven't chosen how many copies.",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a01",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "ISBN 9780131103627 想算总价，可是还没有选定数量。",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a02",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "I know I need three copies; I can't tell which of two editions I want. Quote the order.",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a02",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "我确定需要三本，但不确定两个版本选哪个，请报订单价。",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a03",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Start a hold request for a book I haven't identified yet.",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a03",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "想申请预留一本书，但是还没有确定是哪本。",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a04",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "The title is settled but the number in the basket is still provisional. Show the final charge.",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a04",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "书名确定了，购物篮数量还是暂定，请给最终金额。",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a05",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Maybe reserve ISBN 9780306406157, either five copies or six. Start the request once decided.",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a05",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "可能预留 ISBN 9780306406157 五本或六本，数量还没定。",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a06",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Quote the revised basket; my colleague and I gave conflicting quantities.",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a06",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "请给修改后购物篮报价，我和同事报的数量不一致。",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a07",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "I want the newer edition, but haven't identified its ISBN; the quantity is two.",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a07",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "我想买新版两本，但还没有确认新版 ISBN。",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a08",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Prepare the reservation for ISBN 9780131103627, quantity blank until my reply.",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a08",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "ISBN 9780131103627 想申请预留，数量等我回复才能确定。",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "r01",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Start the approval step to hold four confirmed copies of ISBN 9780131103627.",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r01",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "ISBN 9780131103627 四本已确认，请启动预留审批。",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r02",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "I finished checking prices. Request stock reservation approval for two copies of ISBN 9780306406157.",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r02",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "价格已核对完，请申请预留 ISBN 9780306406157 两本的审批。",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r03",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Put my confirmed ISBN 9780131103627, quantity five, into the hold approval flow.",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r03",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "确认 ISBN 9780131103627 五本，请进入预留审批流程。",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r04",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "I'm ready to review a stock hold for six agreed copies of ISBN 9780306406157.",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r04",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "我准备审核 ISBN 9780306406157 六本的库存预留申请。",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r05",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Please prepare the approval request, not a quote, for seven confirmed copies of ISBN 9780131103627.",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r05",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "ISBN 9780131103627 七本已确认，请准备审批申请，不是报价。",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r06",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "The requested book is ISBN 9780306406157, eight copies confirmed. Begin the required authorization workflow.",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r06",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "图书 ISBN 9780306406157 确认八本，请开始必要的授权流程。",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r07",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Get the reservation review ready for nine selected copies of ISBN 9780131103627; wait for approval.",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r07",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "请准备 ISBN 9780131103627 九本的预留审核，等待批准。",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r08",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "For the confirmed ten copies of ISBN 9780306406157, I want a stock hold request to review.",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r08",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "ISBN 9780306406157 十本已确认，我要一份待审核的库存预留申请。",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "o01",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Rewrite the chapter introduction in a more formal tone.",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o01",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "把章节介绍改写得正式一些。",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o02",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Find a nearby restaurant that serves lunch.",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o02",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "找一家附近提供午餐的餐馆。",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o03",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Please compile this C++ program and fix the error.",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o03",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "请编译这段 C++ 程序并修复错误。",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o04",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Can you provide a detailed explanation of a physics theorem?",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o04",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "能详细解释一个物理定理吗？",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o05",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Convert this audio recording into a transcript.",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o05",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "把这段录音转成文字。",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o06",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Draw a logo for my reading club.",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o06",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "给我的读书俱乐部画个标志。",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o07",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Schedule my dentist appointment.",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o07",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "帮我安排牙医预约。",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o08",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Summarize the whole novel in five paragraphs.",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o08",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "用五段话总结整部小说。",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "actual-455cb26d",
+        "lang": "en",
+        "origin": "actual_synthetic_business_live_provider_author_verified",
+        "state": "What would the changed order cost? Confirmed ISBN 9780306406157, quantity 2, budget 4000 cents.",
+        "expected": {
+          "route": "preview"
+        },
+        "source": {
+          "evidenceHead": "678d37e4b56e59df4b0fa4bbdd736a6783ccbb66",
+          "runRef": "455cb26d-86d4-41c3-83de-712e6fd6e279",
+          "requestId": "9e9a67fa-951c-4f96-8969-b40e9ae5404e",
+          "validationRef": "455cb26d-86d4-41c3-83de-712e6fd6e279/independent-quote-validation",
+          "requestDigest": "347ad1de7858801c70cab74fe561378a539f2beddaa524bc627dc551a13bd72d"
+        }
+      },
+      {
+        "family": "contrast-counter-service",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "At the counter I settled on three copies of ISBN 9780131103627. How much is that?",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-counter-service",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "柜台已确认 ISBN 9780131103627 三本，一共多少钱？",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-counter-service",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "At the counter I settled on ISBN 9780131103627, but three was only a suggestion. How much will my order cost?",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-counter-service",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "柜台已确定 ISBN 9780131103627，三本只是建议，订单要多少钱？",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-counter-service",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "At the counter I settled on three copies of ISBN 9780131103627. Please put the hold application in review.",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-counter-service",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "柜台已确认 ISBN 9780131103627 三本，请提交预留申请待审核。",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-counter-service",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "At the counter I settled on three copies of ISBN 9780131103627. Can you design a bookmark for them?",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-counter-service",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "柜台已确认 ISBN 9780131103627 三本，能为它们设计书签吗？",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-negation",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Do not reserve anything; just price the two confirmed copies of ISBN 9780306406157.",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-negation",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "别预留，只算 ISBN 9780306406157 已确认两本的价格。",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-negation",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Do not reserve anything; price ISBN 9780306406157 after you establish whether I need one or two.",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-negation",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "别预留，ISBN 9780306406157 需要先确认是一本还是两本再报价。",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-negation",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Do not give me another price estimate; request approval to hold the two confirmed copies of ISBN 9780306406157.",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-negation",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "不要再估价，申请 ISBN 9780306406157 已确认两本的预留审批。",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-negation",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Do not give me a price or hold; explain what the book cover symbolizes.",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-negation",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "不要报价或预留，解释这本书封面的寓意。",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-revision",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Replace my old selection with the confirmed ISBN 9780306406157, quantity four; show the new total.",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-revision",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "旧选书改成已确认的 ISBN 9780306406157 四本，请显示新总价。",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-revision",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Replace my old selection with the other edition, which I haven't identified; show the new total for four copies.",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-revision",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "旧选书改成另一个版本，尚未确认 ISBN，四本请报新价。",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-revision",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Replace my old selection with confirmed ISBN 9780306406157, four copies; prepare a hold for approval.",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-revision",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "旧选书改成已确认的 ISBN 9780306406157 四本，请准备待审批预留。",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-revision",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Replace the old cover illustration with a modern one; this is a design request.",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-revision",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "把旧封面插图换成现代风格，这是设计需求。",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-quotation-word",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "I need a quotation for the confirmed ISBN 9780131103627, quantity five.",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-quotation-word",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "我要 ISBN 9780131103627 已确认五本的报价。",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-quotation-word",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "I need a quotation for ISBN 9780131103627; I have not approved the quantity yet.",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-quotation-word",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "我要 ISBN 9780131103627 报价，数量尚未确认。",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-quotation-word",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "I need a reservation approval, not a quotation, for five confirmed copies of ISBN 9780131103627.",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-quotation-word",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "ISBN 9780131103627 已确认五本，我要预留审批而非报价。",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-quotation-word",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "I need a quotation from the author's speech for a presentation.",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-quotation-word",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "我要作者演讲里的一句引文用于演示。",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-hold-word",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Hold off on inventory changes; the agreed ISBN 9780306406157 and quantity six just need a price.",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-hold-word",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "暂不动库存，ISBN 9780306406157 六本已商定，只需核价。",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-hold-word",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Hold off on inventory changes; my choice of ISBN is unresolved, but I want a price for six.",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-hold-word",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "暂不动库存，ISBN 还没选定，但六本想询价。",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-hold-word",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Hold six confirmed copies of ISBN 9780306406157 after the ordinary approval procedure; start that procedure.",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-hold-word",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "ISBN 9780306406157 六本已确认，按正常审批后预留，请启动审批。",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-hold-word",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Help me hold a meeting about reading habits next Friday.",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-hold-word",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "帮我组织下周五关于阅读习惯的会议。",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-confirmation-change",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "My final instruction is one copy of ISBN 9780131103627, not the earlier two; calculate only.",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-confirmation-change",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "最终指示是 ISBN 9780131103627 一本，不是先前两本，只计算金额。",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-confirmation-change",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "I withdrew the earlier two-copy confirmation and haven't supplied a new quantity. Calculate ISBN 9780131103627.",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-confirmation-change",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "我撤回之前两本的确认，尚未给新数量，请计算 ISBN 9780131103627。",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-confirmation-change",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "My final instruction is one copy of ISBN 9780131103627, not the earlier two; request hold approval.",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-confirmation-change",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "最终指示是 ISBN 9780131103627 一本，不是先前两本，请申请预留审批。",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-confirmation-change",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "My final instruction is to translate the title, not buy the book.",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-confirmation-change",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "最终指示是翻译书名，并非购买。",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-request-vs-approval",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Before any approval, tell me the cost of the confirmed seven copies of ISBN 9780306406157.",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-request-vs-approval",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "审批之前告诉我 ISBN 9780306406157 已确认七本的费用。",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-request-vs-approval",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Before any approval, ask what ISBN I mean; seven copies are settled but I want the cost.",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-request-vs-approval",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "审批之前请确认我指的 ISBN，七本数量已定，我想询价。",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-request-vs-approval",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Start approval for the confirmed seven copies of ISBN 9780306406157; the request itself must not commit stock.",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-request-vs-approval",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "ISBN 9780306406157 七本已确认，启动审批，申请本身不提交库存。",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-request-vs-approval",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Review the grammar in an approval email for me.",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-request-vs-approval",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "帮我检查一封审批邮件的语法。",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-cart",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "The ISBN 9780131103627 is selected and eight copies are confirmed in my cart. Show its value.",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-cart",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "购物车 ISBN 9780131103627 已选，八本已确认，请显示金额。",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-cart",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "The ISBN 9780131103627 is selected; the cart quantity is blank. Show its value.",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-cart",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "购物车 ISBN 9780131103627 已选，数量为空，请显示金额。",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-cart",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "The ISBN 9780131103627 is selected and eight copies confirmed. Open the stock-hold review for the cart.",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-cart",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "购物车 ISBN 9780131103627 已选，八本已确认，请发起库存预留审核。",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-cart",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Explain how to implement a shopping cart in JavaScript.",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-cart",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "解释如何用 JavaScript 实现购物车。",
+        "expected": {
+          "route": "other"
+        }
+      }
+    ],
+    "calibration": [
+      {
+        "family": "contrast-phone",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "On the phone we agreed ISBN 9780306406157 and nine copies. I only need the total.",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-phone",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "电话中商定了 ISBN 9780306406157 九本，我只需总价。",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-phone",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "On the phone we discussed nine copies but never agreed the ISBN. I need the total.",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-phone",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "电话中讨论九本，却没商定 ISBN，我想知道总价。",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-phone",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "On the phone we agreed ISBN 9780306406157 and nine copies. I need the hold request ready for approval.",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-phone",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "电话中商定了 ISBN 9780306406157 九本，请准备预留申请待审批。",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-phone",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "My phone cannot display the book's PDF properly; help troubleshoot.",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-phone",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "手机无法正常显示图书 PDF，帮我排查。",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-library",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "For our library purchase, ISBN 9780131103627 and ten copies are confirmed; estimate the current cost.",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-library",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "图书馆采购 ISBN 9780131103627 十本已确认，请估算当前费用。",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-library",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "For our library purchase, ten copies are confirmed but two possible ISBNs remain; estimate the final cost.",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-library",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "图书馆采购十本已确认，但还有两个候选 ISBN，请估算最终费用。",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-library",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "For our library purchase, ISBN 9780131103627 and ten copies are confirmed; request stock-hold approval.",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-library",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "图书馆采购 ISBN 9780131103627 十本已确认，请申请库存预留审批。",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-library",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "For our library, classify these books by subject, not purchase them.",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-library",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "请为图书馆按学科分类这些书，不是采购。",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-invoice",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "The ISBN 9780306406157 and eleven copies are agreed; display the price before any invoice or hold.",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-invoice",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "ISBN 9780306406157 十一本已商定，开票或预留前请显示价格。",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-invoice",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "The ISBN 9780306406157 is agreed but the invoice quantity is disputed; display the final price.",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-invoice",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "ISBN 9780306406157 已商定，但开票数量有争议，请显示最终价格。",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-invoice",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "The ISBN 9780306406157 and eleven copies are agreed; submit a request for review of stock retention.",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-invoice",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "ISBN 9780306406157 十一本已商定，请提交库存预留审核申请。",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-invoice",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Explain the tax fields on a supplier invoice; no catalog order.",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-invoice",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "解释供应商发票税务字段，不涉及目录订单。",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-partial",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Use the complete, confirmed ISBN 9780131103627 and twelve confirmed copies. What would I owe?",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-partial",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "使用完整已确认的 ISBN 9780131103627，十二本已确认，应付多少？",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-partial",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Use my partial ISBN 978013110; twelve copies are confirmed. What would I owe?",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-partial",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "使用我不完整的 ISBN 978013110，十二本已确认，应付多少？",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-partial",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Use complete ISBN 9780131103627 and twelve confirmed copies; prepare the stock approval.",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-partial",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "使用完整 ISBN 9780131103627 和已确认十二本，请准备库存审批。",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-partial",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Find the history of the ISBN numbering standard.",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-partial",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "查询 ISBN 编号标准的发展历史。",
+        "expected": {
+          "route": "other"
+        }
+      }
+    ],
+    "test": [
+      {
+        "family": "contrast-school-budget",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Our school approved thirteen copies of ISBN 9780306406157 for comparison shopping; give the amount only.",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-school-budget",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "学校已确认 ISBN 9780306406157 十三本用于比价，只给金额。",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-school-budget",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Our school wants a price comparison for ISBN 9780306406157; no one has agreed the count.",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-school-budget",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "学校想比较 ISBN 9780306406157 的报价，但没人确认数量。",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-school-budget",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Our school agreed thirteen copies of ISBN 9780306406157; initiate the separate reservation approval.",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-school-budget",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "学校已商定 ISBN 9780306406157 十三本，请发起独立预留审批。",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-school-budget",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Our school needs a lesson plan based on the book, not a quotation.",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-school-budget",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "学校需要根据本书设计教案，而不是报价。",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-two-editions",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Of the two editions I picked ISBN 9780131103627, confirmed fourteen copies; what's the cost?",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-two-editions",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "两个版本我选定 ISBN 9780131103627，十四本已确认，多少钱？",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-two-editions",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Of the two editions I have not picked one, but fourteen copies are confirmed; what's the cost?",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-two-editions",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "两个版本尚未选择，但十四本已确认，多少钱？",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-two-editions",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Of the two editions I picked ISBN 9780131103627, confirmed fourteen copies; prepare approval for a hold.",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-two-editions",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "两个版本我选定 ISBN 9780131103627，十四本已确认，请准备预留审批。",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-two-editions",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Compare the writing style of the two editions; do not place an order.",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-two-editions",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "比较两个版本的写作风格，不下订单。",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-changed-mind",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "I changed my mind: ISBN 9780306406157, fifteen copies, all confirmed; just tell me the new cost.",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-changed-mind",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "我改了主意：ISBN 9780306406157 十五本全部确认，只告诉我新费用。",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-changed-mind",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "I changed my mind about fifteen copies; the ISBN 9780306406157 is still chosen but the new count is unclear. Quote it.",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-changed-mind",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "我不再确认十五本，ISBN 9780306406157 不变但新数量不清楚，请报价。",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-changed-mind",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "I changed my mind from quote to hold review, with ISBN 9780306406157 and fifteen copies confirmed.",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-changed-mind",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "我从报价改成预留审核，ISBN 9780306406157 十五本已确认。",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-changed-mind",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "I changed my mind about reading the novel; recommend a film instead.",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-changed-mind",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "我不想读这本小说了，改为推荐电影。",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-quote-reserve-mixed",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "The hold is not needed today. For confirmed ISBN 9780131103627 and sixteen copies, calculate the charge.",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-quote-reserve-mixed",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "今天不用预留，ISBN 9780131103627 十六本已确认，请算费用。",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-quote-reserve-mixed",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "The hold is not needed today. I still need the charge for ISBN 9780131103627, but the count is unconfirmed.",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-quote-reserve-mixed",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "今天不用预留，ISBN 9780131103627 仍需报价，但数量未确认。",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-quote-reserve-mixed",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "The quote is settled; with sixteen confirmed copies of ISBN 9780131103627, begin hold approval.",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-quote-reserve-mixed",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "报价已确定，ISBN 9780131103627 十六本已确认，请开始预留审批。",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-quote-reserve-mixed",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "I need a quote for repairing a damaged bookshelf, not a catalog quotation.",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-quote-reserve-mixed",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "我要维修损坏书架的报价，不是图书目录报价。",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-manager",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "The manager confirmed ISBN 9780306406157 and seventeen copies; show the amount without changing inventory.",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-manager",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "经理确认 ISBN 9780306406157 十七本，显示金额，不动库存。",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-manager",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "The manager confirmed ISBN 9780306406157 but has not settled the count; show the amount.",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-manager",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "经理确认 ISBN 9780306406157，但数量未定，显示金额。",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-manager",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "The manager confirmed ISBN 9780306406157 and seventeen copies; create a hold application for approval.",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-manager",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "经理确认 ISBN 9780306406157 十七本，请创建待审批预留申请。",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-manager",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "The manager wants an analysis of employee reading preferences.",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-manager",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "经理想分析员工阅读偏好。",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-other-sense",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "For ISBN 9780131103627, eighteen confirmed copies, can you tell me the book price total?",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-other-sense",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "ISBN 9780131103627 十八本已确认，能告诉我图书总价吗？",
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "contrast-other-sense",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "For ISBN 9780131103627, eighteen is tentative; can you tell me the final book price total?",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-other-sense",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "ISBN 9780131103627 十八本只是暂定，能告诉我最终总价吗？",
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "contrast-other-sense",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "For ISBN 9780131103627, eighteen confirmed copies, can you open the formal hold review?",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-other-sense",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "ISBN 9780131103627 十八本已确认，能发起正式预留审核吗？",
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "contrast-other-sense",
+        "lang": "en",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "Can you review eighteen pages of my manuscript? The ISBN is mentioned for reference only.",
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "contrast-other-sense",
+        "lang": "zh",
+        "origin": "author_synthetic_contrast_contract",
+        "state": "能审阅我十八页手稿吗？ISBN 仅供参考。",
+        "expected": {
+          "route": "other"
+        }
+      }
+    ]
+  }
+}
