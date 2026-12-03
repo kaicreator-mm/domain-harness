@@ -5,3 +5,15 @@
 - TS 验证工序必备事实、唯一性、依赖、循环；Graph 计算首道工序的下游影响路径；WorkshopElement 通过 StandardWorkflowSession 运行两级子 Workflow，并在根完成时执行最终独立计划校验；根预算 calls10/steps30/depth6（包含受控 Session/完成验证开销）。
 - SolverElement 通过同一个 shared/cli.ts 调实际 Python SciPy MILP（时间索引二元变量 + makespan 整数变量；时间窗、机器互斥、工序先后），仅在求解状态0接受候选最优计划，状态2为求解器判定不可行，其它 UNKNOWN。TS 重新检查每道工序的完整开始时间、所有前序及资源冲突和目标值，不能仅信任 exit0。测试的独立 TS 穷举 oracle 验证两个最优值与不可行。
 - 实际基线 makespan7，停机政策v2 makespan10，原冻结数据不变。预算、深度不足与缺事实、重复、循环、缺前序在 solver 之前结束；伪造最优空计划、命令不存在 UNKNOWN。该测试仅对<=6工序、12离散时段的可信受限模型，不声称任意规模求解或求解器安全沙箱；未验证多人员技能、多目标、实际车间数据、长时间取消、生产执行。
+
+## 实际 Consumer 验证
+
+从仓库根目录创建隔离 Python 环境并安装精确锁定的求解器依赖，然后运行实际 SciPy Consumer：
+
+```sh
+python3 -m venv /tmp/dh-workshop-venv
+/tmp/dh-workshop-venv/bin/pip install -r examples/qualification/workshop/requirements.txt
+DH_PYTHON=/tmp/dh-workshop-venv/bin/python npm run test:workshop
+```
+
+Windows 可将 `DH_PYTHON` 指向虚拟环境的 `Scripts/python.exe`。主 CI 使用相同 requirements 文件，在临时 venv 中执行该验证；fixture Evidence Bundle 测试仍单独运行。
