@@ -100,7 +100,7 @@ export function preflightWorkshopEvidence(bundle: WorkshopDiagnosticManifest): W
   const solver = bundle.assets.find(item => item.assetKind === 'Function');
   if (!workflow?.revision || workflow.revision !== bundle.packagePin ||
       !policy?.revision || !policy.digest || !sha256.test(policy.digest) ||
-      !solver?.revision || solver.revision !== bundle.packagePin ||
+      !solver?.revision || solver.revision !== bundle.packagePin || !solver.digest || !sha256.test(solver.digest) ||
       solver.assetRef !== 'function:' + bundle.toolExecutions[0]?.toolRef) {
     blockers.push('workflow_policy_or_solver_asset_pin_incomplete');
   } else verifiedFacts.push('workflow_policy_and_solver_assets_identified');
@@ -178,6 +178,7 @@ export function buildWorkshopDiagnosticManifest(input: Readonly<{
   solverRef: string;
   solverResultClass: 'FORMAL_RESULT' | 'EMPIRICAL_RESULT';
   domainValidationSourceRef: string;
+  toolEnvironmentDigest?: string;
   oracleMakespan: number | null;
 }>): WorkshopDiagnosticManifest {
   const records = input.snapshot.records;
@@ -188,7 +189,7 @@ export function buildWorkshopDiagnosticManifest(input: Readonly<{
     item.runId + '/' + item.scopeId + '/' + String(item.seq);
   const decisionRefs = Object.freeze(decisionRecords.map(decisionRef));
   const observationRefs = Object.freeze(records.map(item => item.runId + '/' + item.scopeId + '/' + String(item.seq)));
-  const inputDigest = digest({ tasks: input.tasks, horizon: input.policy.horizon, closed: input.policy.closed });
+  const inputDigest = digest({ tasks: input.tasks, policy: input.policy, toolRef: input.solverRef, toolEnvironmentDigest: input.toolEnvironmentDigest ?? null });
   const plan = input.outcome.status === 'COMPLETE' ? input.outcome.value : undefined;
   const solverOutcome = input.solverCalls === 0 ? 'NOT_RUN' as const :
     plan ? 'OPTIMAL' as const :
@@ -201,7 +202,7 @@ export function buildWorkshopDiagnosticManifest(input: Readonly<{
   const resultDigest = input.solverCalls === 0 ? undefined : plan
     ? digest({ starts: plan.starts, makespan: plan.makespan, solver: plan.solver })
     : digest({ solverOutcome, inputDigest, solverRef: input.solverRef });
-  const solverExecutionRef = 'tool-execution:' + input.solverRef + ':' + input.solverCalls;
+  const solverExecutionRef = 'tool-execution:' + runRefs.join('+') + ':' + input.solverRef + ':' + input.solverCalls;
   const toolExecutions = input.solverCalls > 0 ? [{
     executionRef: solverExecutionRef,
     toolRef: input.solverRef,
@@ -273,7 +274,7 @@ export function buildWorkshopDiagnosticManifest(input: Readonly<{
     assets: Object.freeze([
       Object.freeze({ assetRef: 'workflow:workshop', assetKind: 'Workflow' as const, ...(input.packagePin ? { revision: input.packagePin } : {}), relation: 'used' as const }),
       Object.freeze({ assetRef: 'policy:' + input.policy.revision, assetKind: 'Policy' as const, revision: input.policy.revision, digest: digest(input.policy), relation: 'used' as const }),
-      Object.freeze({ assetRef: 'function:' + input.solverRef, assetKind: 'Function' as const, ...(input.packagePin ? { revision: input.packagePin } : {}), relation: input.solverCalls > 0 ? 'used' as const : 'selected' as const }),
+      Object.freeze({ assetRef: 'function:' + input.solverRef, assetKind: 'Function' as const, ...(input.packagePin ? { revision: input.packagePin } : {}), digest: digest({ toolRef: input.solverRef, packagePin: input.packagePin ?? null, toolEnvironmentDigest: input.toolEnvironmentDigest ?? null }), relation: input.solverCalls > 0 ? 'used' as const : 'selected' as const }),
     ]),
     invocations: Object.freeze([]),
     contextManifests: Object.freeze([]),
