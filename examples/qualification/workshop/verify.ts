@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { CliElement } from '@kaicreator/domain-harness';
 import type { ExecutionFlowSnapshot } from '@kaicreator/domain-harness';
@@ -26,14 +28,14 @@ function oracle(ts:readonly Task[],p:Policy):number|null{
   }
   visit(0,0);return Number.isFinite(best)?best:null;
 }
-const cli=new CliElement(12000);const script=fileURLToPath(new URL('../../solver.py',import.meta.url));const solver=new SolverElement(cli,process.env.DH_PYTHON??'python3',[script]);const limits={maxCalls:10,maxSteps:30,maxDepth:6};const immutable=JSON.stringify(tasks);
+const cli=new CliElement(12000);const script=fileURLToPath(new URL('../../solver.py',import.meta.url));const solver=new SolverElement(cli,process.env.DH_PYTHON??'python3',[script]);const solverEnvironmentDigest=createHash('sha256').update(readFileSync(fileURLToPath(new URL('../../requirements.txt',import.meta.url)))).digest('hex');const limits={maxCalls:10,maxSteps:30,maxDepth:6};const immutable=JSON.stringify(tasks);
 let firstFlow:ExecutionFlowSnapshot|undefined;const solverBeforeFirst=solver.calls;
 const first=await new WorkshopElement(solver,baseline).run(tasks,limits,{executionFlow:snapshot=>{firstFlow=snapshot;}});
 assert.equal(first.status,'COMPLETE');if(first.status!=='COMPLETE')throw Error('BASELINE');assert.equal(first.value.makespan,oracle(tasks,baseline));assert.ok(first.value.impact.includes('a-qc'));assert.ok(validateSchedule(tasks,baseline,first.value.starts,first.value.makespan));assert.ok(firstFlow);
 const workshopEvidence=buildWorkshopDiagnosticManifest({
   ...(process.env.CI_COMMIT_SHA?{packagePin:'git:'+process.env.CI_COMMIT_SHA}:{}),
   tasks,policy:baseline,outcome:first,snapshot:firstFlow as ExecutionFlowSnapshot,
-  solverCalls:solver.calls-solverBeforeFirst,solverRef:'scipy.optimize.milp',solverResultClass:'EMPIRICAL_RESULT',domainValidationSourceRef:'verify.ts:oracle+validateSchedule',oracleMakespan:oracle(tasks,baseline),
+  solverCalls:solver.calls-solverBeforeFirst,solverRef:'scipy.optimize.milp',solverResultClass:'EMPIRICAL_RESULT',domainValidationSourceRef:'verify.ts:oracle+validateSchedule',toolEnvironmentDigest:solverEnvironmentDigest,oracleMakespan:oracle(tasks,baseline),
 });
 assert.equal(workshopEvidence.schemaVersion,'0.1');assert.equal(workshopEvidence.domainAppRef,'examples/qualification/workshop');
 assert.equal(workshopEvidence.businessOutcome.workflowStatus,'COMPLETE');assert.equal(workshopEvidence.businessOutcome.planValidation,'PASSED');
@@ -49,7 +51,31 @@ console.log(JSON.stringify({status:'PASS_WORKSHOP_EVIDENCE_BUNDLE',snapshot:work
   solverOutcome:workshopEvidence.businessOutcome.solverOutcome,oracleMakespan:oracle(tasks,baseline),planValidation:workshopEvidence.businessOutcome.planValidation,
   completeness:workshopEvidence.completeness.status,limitations:workshopEvidence.completeness.limitations.length}));
 const second=await new WorkshopElement(solver,downtime).run(tasks,limits);assert.equal(second.status,'COMPLETE');if(second.status!=='COMPLETE')throw Error('DOWNTIME');assert.equal(second.value.makespan,oracle(tasks,downtime));assert.ok(second.value.makespan>first.value.makespan);assert.equal(JSON.stringify(tasks),immutable);
-const impossible={...baseline,horizon:8,closed:{repair:[0,1,2,3,4,5,6,7]}};assert.equal(oracle(tasks,impossible),null);assert.equal((await new WorkshopElement(solver,impossible).run(tasks,limits)).status,'REJECT');
+const impossible={...baseline,horizon:8,closed:{repair:[0,1,2,3,4,5,6,7]}};
+assert.equal(oracle(tasks,impossible),null);
+let infeasibleFlow:ExecutionFlowSnapshot|undefined;
+const solverBeforeInfeasible=solver.calls;
+const infeasible=await new WorkshopElement(solver,impossible).run(tasks,limits,{executionFlow:snapshot=>{infeasibleFlow=snapshot;}});
+assert.equal(infeasible.status,'REJECT');
+if(infeasible.status!=='REJECT')throw Error('INFEASIBLE');
+assert.equal(infeasible.reason.code,'NO_FEASIBLE_PLAN');
+assert.ok(infeasibleFlow);
+const infeasibleEvidence=buildWorkshopDiagnosticManifest({
+  ...(process.env.CI_COMMIT_SHA?{packagePin:'git:'+process.env.CI_COMMIT_SHA}:{}),
+  tasks,policy:impossible,outcome:infeasible,snapshot:infeasibleFlow as ExecutionFlowSnapshot,
+  solverCalls:solver.calls-solverBeforeInfeasible,solverRef:'scipy.optimize.milp',solverResultClass:'EMPIRICAL_RESULT',
+  domainValidationSourceRef:'verify.ts:oracle',toolEnvironmentDigest:solverEnvironmentDigest,oracleMakespan:null,
+});
+assert.equal(infeasibleEvidence.businessOutcome.workflowStatus,'REJECT');
+assert.equal(infeasibleEvidence.businessOutcome.solverOutcome,'INFEASIBLE');
+assert.equal(infeasibleEvidence.businessOutcome.planValidation,'NOT_APPLICABLE');
+assert.equal(infeasibleEvidence.toolExecutions[0]?.status,'INFEASIBLE');
+assert.ok(infeasibleEvidence.toolExecutions[0]?.resultDigest);
+assert.notEqual(infeasibleEvidence.toolExecutions[0]?.executionRef,workshopEvidence.toolExecutions[0]?.executionRef);
+const infeasiblePreflight=preflightWorkshopEvidence(infeasibleEvidence);
+assert.deepEqual(infeasiblePreflight.blockers,[]);
+assert.equal(infeasiblePreflight.status,'READY_SCOPED');
+console.log(JSON.stringify({status:'PASS_SCIPY_INFEASIBLE_EVIDENCE',solverOutcome:infeasibleEvidence.businessOutcome.solverOutcome,oracleMakespan:null,planValidation:infeasibleEvidence.businessOutcome.planValidation,toolExecutionRef:infeasibleEvidence.toolExecutions[0]?.executionRef}));
 const before=solver.calls;const app=new WorkshopElement(solver,baseline);assert.equal((await app.run(tasks,{...limits,maxCalls:2})).status,'FAILED');assert.equal((await app.run(tasks,{...limits,maxDepth:1})).status,'FAILED');assert.equal((await app.run([],limits)).status,'ASK');assert.equal((await app.run([...tasks,tasks[0]!],limits)).status,'REJECT');assert.equal((await app.run(tasks.map((t,i)=>i===0?{...t,after:['a-qc']}:t),limits)).status,'REJECT');assert.equal((await app.run(tasks.map((t,i)=>i===0?{...t,after:['absent']}:t),limits)).status,'UNKNOWN');assert.equal(solver.calls,before);
 for(const l of [{...limits,maxCalls:3},{...limits,maxSteps:7}])assert.deepEqual(await app.run(tasks,l),{status:'FAILED',reason:{code:'WORKSHOP_TOTAL_BUDGET',message:'WORKSHOP_TOTAL_BUDGET'}});
 assert.equal((await app.run(tasks.map(t=>t.id==='a-repair'?{...t,after:[]}:t),limits)).status,'REJECT');
