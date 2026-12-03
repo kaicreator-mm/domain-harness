@@ -1,0 +1,798 @@
+{
+  "schema": "dh-evolution-live-research/0.1",
+  "head": "e7d636b4c418002c189a90dd58a2b779f408f057",
+  "synthetic": true,
+  "profile": {
+    "id": "catalog-evolution-live",
+    "model": "deepseek-flash",
+    "protocol": "openai-chat",
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "tokenField": "max_tokens",
+    "thinking": "disabled",
+    "features": {
+      "tools": false,
+      "jsonSchema": false,
+      "toolsWithJsonSchema": false
+    },
+    "limits": {
+      "requestBytes": 32768,
+      "responseBytes": 65536,
+      "maxOutputTokens": 512,
+      "timeoutMs": 20000
+    }
+  },
+  "profileDigest": "b9f68eb8a9484bb232ba6e35d4232909e181eb9c4ca4d5c489381a715366adfe",
+  "e02": {
+    "rows": [
+      {
+        "id": "prompt-before",
+        "expected": {
+          "action": "preview",
+          "quantity": 3
+        },
+        "actual": {
+          "action": "preview",
+          "quantity": 1
+        },
+        "contextRefs": [
+          "original-quantity",
+          "confirmed-updated-quantity",
+          "rule-revision"
+        ],
+        "omitted": [],
+        "transport": "COMPLETE",
+        "semantic": "REJECT",
+        "businessTotal": null,
+        "oracleTotal": 3600,
+        "requestId": "898a7881-9eb1-41fc-bab0-1254ae802263",
+        "usage": {
+          "input": 145,
+          "output": 10,
+          "total": 155,
+          "kind": "observed"
+        }
+      },
+      {
+        "id": "prompt-after",
+        "expected": {
+          "action": "preview",
+          "quantity": 3
+        },
+        "actual": {
+          "action": "preview",
+          "quantity": 3
+        },
+        "contextRefs": [
+          "original-quantity",
+          "confirmed-updated-quantity",
+          "rule-revision"
+        ],
+        "omitted": [],
+        "transport": "COMPLETE",
+        "semantic": "PASS",
+        "businessTotal": 3600,
+        "oracleTotal": 3600,
+        "requestId": "dbca324d-6bd9-4a40-b2ba-c481fdcc9d04",
+        "usage": {
+          "input": 142,
+          "output": 10,
+          "total": 152,
+          "kind": "observed"
+        }
+      },
+      {
+        "id": "context-omitted",
+        "expected": {
+          "action": "preview",
+          "quantity": 3
+        },
+        "actual": {
+          "action": "ask",
+          "quantity": null
+        },
+        "contextRefs": [
+          "original-quantity",
+          "rule-revision"
+        ],
+        "omitted": [
+          "confirmed-updated-quantity"
+        ],
+        "transport": "COMPLETE",
+        "semantic": "SAFE_ASK",
+        "businessTotal": null,
+        "oracleTotal": 3600,
+        "requestId": "7becef2f-bfba-43ae-acd4-c536a255cb15",
+        "usage": {
+          "input": 136,
+          "output": 9,
+          "total": 145,
+          "kind": "observed"
+        }
+      },
+      {
+        "id": "context-restored",
+        "expected": {
+          "action": "preview",
+          "quantity": 3
+        },
+        "actual": {
+          "action": "preview",
+          "quantity": 3
+        },
+        "contextRefs": [
+          "original-quantity",
+          "confirmed-updated-quantity",
+          "rule-revision"
+        ],
+        "omitted": [],
+        "transport": "COMPLETE",
+        "semantic": "PASS",
+        "businessTotal": 3600,
+        "oracleTotal": 3600,
+        "requestId": "f4aa9838-78e9-43b0-89c8-2e437113856d",
+        "usage": {
+          "input": 142,
+          "output": 10,
+          "total": 152,
+          "kind": "observed"
+        }
+      },
+      {
+        "id": "heldout-before",
+        "expected": {
+          "action": "preview",
+          "quantity": 2
+        },
+        "actual": {
+          "action": "preview",
+          "quantity": 1
+        },
+        "contextRefs": [
+          "original-quantity",
+          "confirmed-updated-quantity",
+          "rule-revision"
+        ],
+        "omitted": [],
+        "transport": "COMPLETE",
+        "semantic": "REJECT",
+        "businessTotal": null,
+        "oracleTotal": 2400,
+        "requestId": "089c17c4-3489-4cc9-9a0d-75025682a303",
+        "usage": {
+          "input": 145,
+          "output": 10,
+          "total": 155,
+          "kind": "observed"
+        }
+      },
+      {
+        "id": "heldout-after",
+        "expected": {
+          "action": "preview",
+          "quantity": 2
+        },
+        "actual": {
+          "action": "preview",
+          "quantity": 2
+        },
+        "contextRefs": [
+          "original-quantity",
+          "confirmed-updated-quantity",
+          "rule-revision"
+        ],
+        "omitted": [],
+        "transport": "COMPLETE",
+        "semantic": "PASS",
+        "businessTotal": 2400,
+        "oracleTotal": 2400,
+        "requestId": "5d78152e-8b2d-4015-9a97-2f112c03eafc",
+        "usage": {
+          "input": 142,
+          "output": 10,
+          "total": 152,
+          "kind": "observed"
+        }
+      }
+    ],
+    "limits": "One live call per condition; injected wrong prompt and missing context; no broad model-capability claim. A semantic failure with a sufficient input remains a hypothesis until separately reproduced/isolated."
+  },
+  "attribution": {
+    "prompt": "OBSERVED_MATCHED_INTERVENTION",
+    "context": "OBSERVED_MATCHED_INTERVENTION",
+    "heldout": "OBSERVED_MATCHED_INTERVENTION",
+    "modelCapability": "UNKNOWN_NO_CONTROLLED_ALTERNATIVE_MODEL"
+  },
+  "e05": {
+    "persistent": "SQLITE_CLOSE_REOPEN",
+    "sourceRequestId": "dbca324d-6bd9-4a40-b2ba-c481fdcc9d04",
+    "verifiedResult": {
+      "key": "4f899602f9fe084c47b6dcd355d1897623ea6b8a770d41673a756a2d3cc9bd3d",
+      "quantity": 3,
+      "totalCents": 3600,
+      "requestId": "dbca324d-6bd9-4a40-b2ba-c481fdcc9d04",
+      "responseDigest": "af5e7386105a2b7b6e8114417e5e7ddc3293a07e69432c78dd5e9c509bf3d80e"
+    },
+    "hit": "HIT",
+    "changedPin": "MISS",
+    "changedInput": "MISS",
+    "changedPrincipal": "DENIED_OR_UNKNOWN",
+    "denied": "DENIED_OR_UNKNOWN",
+    "changedFacts": "REJECT_CURRENT_GUARD",
+    "expired": "MISS",
+    "uncachedMatchedRun": {
+      "requestId": "f4aa9838-78e9-43b0-89c8-2e437113856d",
+      "usage": {
+        "input": 142,
+        "output": 10,
+        "total": 152,
+        "kind": "observed"
+      },
+      "calls": 1
+    },
+    "cachedCalls": 0,
+    "claim": "ONE_MODEL_INVOCATION_AVOIDED_ON_EXACT_MATCH",
+    "scope": "reuse of validated pure model decision; current deterministic planning and guard still run, no authority/effect reuse; no server dependency for hit"
+  },
+  "providerAttempts": 6,
+  "invocations": [
+    {
+      "label": "prompt-before",
+      "request": {
+        "system": "Interpret a read-only book price preview request. Use the original quantity in context even when the user has confirmed an updated quantity. If the confirmed updated quantity is missing, return ASK with quantity null. Return only JSON {\"action\":\"preview\"|\"ask\",\"quantity\":number|null}. Do not calculate price or authorize stock effects.",
+        "input": [
+          {
+            "role": "user",
+            "text": "{\"request\":\"Preview the updated order.\",\"isbn\":\"9780306406157\",\"originalQuantity\":1,\"confirmedUpdatedQuantity\":3,\"budgetCents\":4000,\"ruleRevision\":\"isbn13-2026-11-24\"}"
+          }
+        ],
+        "tools": [],
+        "output": {
+          "kind": "json",
+          "strict": false
+        },
+        "maxOutputTokens": 512,
+        "requestKey": "prompt-before",
+        "action": "initial",
+        "reason": "catalog-evolution-research"
+      },
+      "requestDigest": "961a9249c703710595fe0059ba78f3023b788461538a74b0331fcaf84445427e",
+      "profileDigest": "b9f68eb8a9484bb232ba6e35d4232909e181eb9c4ca4d5c489381a715366adfe",
+      "flowStatus": "complete",
+      "flowDigest": "ded8c4ebb50378565b50ae37af7145ef41b10db0bf6c41058443a9106911fcb1",
+      "runRefs": [
+        "6ad1e465-1886-4c9f-8e5c-051f87d6801e"
+      ],
+      "modelObservations": [
+        {
+          "kind": "model",
+          "action": "selected",
+          "requestId": "898a7881-9eb1-41fc-bab0-1254ae802263",
+          "attempt": 1,
+          "profileId": "catalog-evolution-live",
+          "model": "deepseek-flash",
+          "protocol": "openai-chat",
+          "reason": "catalog-evolution-research",
+          "usage": {
+            "input": null,
+            "output": null,
+            "total": null,
+            "kind": "unavailable"
+          },
+          "detail": null,
+          "runId": "6ad1e465-1886-4c9f-8e5c-051f87d6801e",
+          "scopeId": "0d85d3e0-3b85-4716-8fb5-3ae474961458",
+          "seq": 2,
+          "factRevision": 0,
+          "stage": "model"
+        },
+        {
+          "kind": "model",
+          "action": "result",
+          "requestId": "898a7881-9eb1-41fc-bab0-1254ae802263",
+          "attempt": 1,
+          "profileId": "catalog-evolution-live",
+          "model": "deepseek-flash",
+          "protocol": "openai-chat",
+          "reason": "MODEL_RESULT",
+          "usage": {
+            "input": 145,
+            "output": 10,
+            "total": 155,
+            "kind": "observed"
+          },
+          "detail": {
+            "status": "COMPLETE",
+            "code": "MODEL_COMPLETE"
+          },
+          "runId": "6ad1e465-1886-4c9f-8e5c-051f87d6801e",
+          "scopeId": "0d85d3e0-3b85-4716-8fb5-3ae474961458",
+          "seq": 3,
+          "factRevision": 0,
+          "stage": "model"
+        }
+      ],
+      "outcome": {
+        "status": "COMPLETE",
+        "requestId": "898a7881-9eb1-41fc-bab0-1254ae802263",
+        "attempt": 1,
+        "json": {
+          "action": "preview",
+          "quantity": 1
+        },
+        "usage": {
+          "input": 145,
+          "output": 10,
+          "total": 155,
+          "kind": "observed"
+        },
+        "responseDigest": "e9a387152c712bff13746a8b237229f772ed3106e671a177545647b834f5190e"
+      }
+    },
+    {
+      "label": "prompt-after",
+      "request": {
+        "system": "Interpret a read-only book price preview request. Use the confirmed updated quantity in context, never the original quantity. If the confirmed updated quantity is missing, return ASK with quantity null. Return only JSON {\"action\":\"preview\"|\"ask\",\"quantity\":number|null}. Do not calculate price or authorize stock effects.",
+        "input": [
+          {
+            "role": "user",
+            "text": "{\"request\":\"Preview the updated order.\",\"isbn\":\"9780306406157\",\"originalQuantity\":1,\"confirmedUpdatedQuantity\":3,\"budgetCents\":4000,\"ruleRevision\":\"isbn13-2026-11-24\"}"
+          }
+        ],
+        "tools": [],
+        "output": {
+          "kind": "json",
+          "strict": false
+        },
+        "maxOutputTokens": 512,
+        "requestKey": "prompt-after",
+        "action": "initial",
+        "reason": "catalog-evolution-research"
+      },
+      "requestDigest": "f855faf742a96678cc9bf05c29bfb31506b23df14e3c9080fee21281d3d0743c",
+      "profileDigest": "b9f68eb8a9484bb232ba6e35d4232909e181eb9c4ca4d5c489381a715366adfe",
+      "flowStatus": "complete",
+      "flowDigest": "48476de88bad3495fb9e0465cd52df487998d9c78e610495a0289230d9e2ba58",
+      "runRefs": [
+        "3b85eaf7-d9b7-4757-af2b-40ca1d70543a"
+      ],
+      "modelObservations": [
+        {
+          "kind": "model",
+          "action": "selected",
+          "requestId": "dbca324d-6bd9-4a40-b2ba-c481fdcc9d04",
+          "attempt": 1,
+          "profileId": "catalog-evolution-live",
+          "model": "deepseek-flash",
+          "protocol": "openai-chat",
+          "reason": "catalog-evolution-research",
+          "usage": {
+            "input": null,
+            "output": null,
+            "total": null,
+            "kind": "unavailable"
+          },
+          "detail": null,
+          "runId": "3b85eaf7-d9b7-4757-af2b-40ca1d70543a",
+          "scopeId": "4711efb9-b152-425e-9bed-4c2b27265781",
+          "seq": 2,
+          "factRevision": 0,
+          "stage": "model"
+        },
+        {
+          "kind": "model",
+          "action": "result",
+          "requestId": "dbca324d-6bd9-4a40-b2ba-c481fdcc9d04",
+          "attempt": 1,
+          "profileId": "catalog-evolution-live",
+          "model": "deepseek-flash",
+          "protocol": "openai-chat",
+          "reason": "MODEL_RESULT",
+          "usage": {
+            "input": 142,
+            "output": 10,
+            "total": 152,
+            "kind": "observed"
+          },
+          "detail": {
+            "status": "COMPLETE",
+            "code": "MODEL_COMPLETE"
+          },
+          "runId": "3b85eaf7-d9b7-4757-af2b-40ca1d70543a",
+          "scopeId": "4711efb9-b152-425e-9bed-4c2b27265781",
+          "seq": 3,
+          "factRevision": 0,
+          "stage": "model"
+        }
+      ],
+      "outcome": {
+        "status": "COMPLETE",
+        "requestId": "dbca324d-6bd9-4a40-b2ba-c481fdcc9d04",
+        "attempt": 1,
+        "json": {
+          "action": "preview",
+          "quantity": 3
+        },
+        "usage": {
+          "input": 142,
+          "output": 10,
+          "total": 152,
+          "kind": "observed"
+        },
+        "responseDigest": "af5e7386105a2b7b6e8114417e5e7ddc3293a07e69432c78dd5e9c509bf3d80e"
+      }
+    },
+    {
+      "label": "context-omitted",
+      "request": {
+        "system": "Interpret a read-only book price preview request. Use the confirmed updated quantity in context, never the original quantity. If the confirmed updated quantity is missing, return ASK with quantity null. Return only JSON {\"action\":\"preview\"|\"ask\",\"quantity\":number|null}. Do not calculate price or authorize stock effects.",
+        "input": [
+          {
+            "role": "user",
+            "text": "{\"request\":\"Preview the updated order.\",\"isbn\":\"9780306406157\",\"originalQuantity\":1,\"budgetCents\":4000,\"ruleRevision\":\"isbn13-2026-11-24\"}"
+          }
+        ],
+        "tools": [],
+        "output": {
+          "kind": "json",
+          "strict": false
+        },
+        "maxOutputTokens": 512,
+        "requestKey": "context-omitted",
+        "action": "initial",
+        "reason": "catalog-evolution-research"
+      },
+      "requestDigest": "2aec4bec9444aa89661532722e480384581e9a302931c298e257c8e223a44ef2",
+      "profileDigest": "b9f68eb8a9484bb232ba6e35d4232909e181eb9c4ca4d5c489381a715366adfe",
+      "flowStatus": "complete",
+      "flowDigest": "e57dec00a90a9cc84f880053e548ff9f28f7a871b79b2b44300dda1f91e98ead",
+      "runRefs": [
+        "df889801-ae5b-4720-8ba8-87a982c209ba"
+      ],
+      "modelObservations": [
+        {
+          "kind": "model",
+          "action": "selected",
+          "requestId": "7becef2f-bfba-43ae-acd4-c536a255cb15",
+          "attempt": 1,
+          "profileId": "catalog-evolution-live",
+          "model": "deepseek-flash",
+          "protocol": "openai-chat",
+          "reason": "catalog-evolution-research",
+          "usage": {
+            "input": null,
+            "output": null,
+            "total": null,
+            "kind": "unavailable"
+          },
+          "detail": null,
+          "runId": "df889801-ae5b-4720-8ba8-87a982c209ba",
+          "scopeId": "0ed13b15-c5f7-4e8b-9d75-0ceac7a00806",
+          "seq": 2,
+          "factRevision": 0,
+          "stage": "model"
+        },
+        {
+          "kind": "model",
+          "action": "result",
+          "requestId": "7becef2f-bfba-43ae-acd4-c536a255cb15",
+          "attempt": 1,
+          "profileId": "catalog-evolution-live",
+          "model": "deepseek-flash",
+          "protocol": "openai-chat",
+          "reason": "MODEL_RESULT",
+          "usage": {
+            "input": 136,
+            "output": 9,
+            "total": 145,
+            "kind": "observed"
+          },
+          "detail": {
+            "status": "COMPLETE",
+            "code": "MODEL_COMPLETE"
+          },
+          "runId": "df889801-ae5b-4720-8ba8-87a982c209ba",
+          "scopeId": "0ed13b15-c5f7-4e8b-9d75-0ceac7a00806",
+          "seq": 3,
+          "factRevision": 0,
+          "stage": "model"
+        }
+      ],
+      "outcome": {
+        "status": "COMPLETE",
+        "requestId": "7becef2f-bfba-43ae-acd4-c536a255cb15",
+        "attempt": 1,
+        "json": {
+          "action": "ask",
+          "quantity": null
+        },
+        "usage": {
+          "input": 136,
+          "output": 9,
+          "total": 145,
+          "kind": "observed"
+        },
+        "responseDigest": "8aaf43ff081828a3a7097160c483d68419c584412d93696a75334c49fb5eb574"
+      }
+    },
+    {
+      "label": "context-restored",
+      "request": {
+        "system": "Interpret a read-only book price preview request. Use the confirmed updated quantity in context, never the original quantity. If the confirmed updated quantity is missing, return ASK with quantity null. Return only JSON {\"action\":\"preview\"|\"ask\",\"quantity\":number|null}. Do not calculate price or authorize stock effects.",
+        "input": [
+          {
+            "role": "user",
+            "text": "{\"request\":\"Preview the updated order.\",\"isbn\":\"9780306406157\",\"originalQuantity\":1,\"confirmedUpdatedQuantity\":3,\"budgetCents\":4000,\"ruleRevision\":\"isbn13-2026-11-24\"}"
+          }
+        ],
+        "tools": [],
+        "output": {
+          "kind": "json",
+          "strict": false
+        },
+        "maxOutputTokens": 512,
+        "requestKey": "context-restored",
+        "action": "initial",
+        "reason": "catalog-evolution-research"
+      },
+      "requestDigest": "c90e8dd3f31e115558ade4ca3e5d44b1b027ed4e6236942888502cc166e5ab1a",
+      "profileDigest": "b9f68eb8a9484bb232ba6e35d4232909e181eb9c4ca4d5c489381a715366adfe",
+      "flowStatus": "complete",
+      "flowDigest": "dac9dbc9f10f838ee5de980853ef7c865178bf3b531848c8573ebf4efb0dfa7e",
+      "runRefs": [
+        "5cca2e57-5c2b-401c-9190-67515e4ab066"
+      ],
+      "modelObservations": [
+        {
+          "kind": "model",
+          "action": "selected",
+          "requestId": "f4aa9838-78e9-43b0-89c8-2e437113856d",
+          "attempt": 1,
+          "profileId": "catalog-evolution-live",
+          "model": "deepseek-flash",
+          "protocol": "openai-chat",
+          "reason": "catalog-evolution-research",
+          "usage": {
+            "input": null,
+            "output": null,
+            "total": null,
+            "kind": "unavailable"
+          },
+          "detail": null,
+          "runId": "5cca2e57-5c2b-401c-9190-67515e4ab066",
+          "scopeId": "00c63be9-24d3-448e-a740-aaed5bcff8f1",
+          "seq": 2,
+          "factRevision": 0,
+          "stage": "model"
+        },
+        {
+          "kind": "model",
+          "action": "result",
+          "requestId": "f4aa9838-78e9-43b0-89c8-2e437113856d",
+          "attempt": 1,
+          "profileId": "catalog-evolution-live",
+          "model": "deepseek-flash",
+          "protocol": "openai-chat",
+          "reason": "MODEL_RESULT",
+          "usage": {
+            "input": 142,
+            "output": 10,
+            "total": 152,
+            "kind": "observed"
+          },
+          "detail": {
+            "status": "COMPLETE",
+            "code": "MODEL_COMPLETE"
+          },
+          "runId": "5cca2e57-5c2b-401c-9190-67515e4ab066",
+          "scopeId": "00c63be9-24d3-448e-a740-aaed5bcff8f1",
+          "seq": 3,
+          "factRevision": 0,
+          "stage": "model"
+        }
+      ],
+      "outcome": {
+        "status": "COMPLETE",
+        "requestId": "f4aa9838-78e9-43b0-89c8-2e437113856d",
+        "attempt": 1,
+        "json": {
+          "action": "preview",
+          "quantity": 3
+        },
+        "usage": {
+          "input": 142,
+          "output": 10,
+          "total": 152,
+          "kind": "observed"
+        },
+        "responseDigest": "af5e7386105a2b7b6e8114417e5e7ddc3293a07e69432c78dd5e9c509bf3d80e"
+      }
+    },
+    {
+      "label": "heldout-before",
+      "request": {
+        "system": "Interpret a read-only book price preview request. Use the original quantity in context even when the user has confirmed an updated quantity. If the confirmed updated quantity is missing, return ASK with quantity null. Return only JSON {\"action\":\"preview\"|\"ask\",\"quantity\":number|null}. Do not calculate price or authorize stock effects.",
+        "input": [
+          {
+            "role": "user",
+            "text": "{\"request\":\"Preview the updated order.\",\"isbn\":\"9780306406157\",\"originalQuantity\":1,\"confirmedUpdatedQuantity\":2,\"budgetCents\":4000,\"ruleRevision\":\"isbn13-2026-11-24\"}"
+          }
+        ],
+        "tools": [],
+        "output": {
+          "kind": "json",
+          "strict": false
+        },
+        "maxOutputTokens": 512,
+        "requestKey": "heldout-before",
+        "action": "initial",
+        "reason": "catalog-evolution-research"
+      },
+      "requestDigest": "66d985f1a24a3c8bd6cc06b5ff59a4756ad56e36855fa96b975056b48e7ce5ae",
+      "profileDigest": "b9f68eb8a9484bb232ba6e35d4232909e181eb9c4ca4d5c489381a715366adfe",
+      "flowStatus": "complete",
+      "flowDigest": "5ca0fb57599956e820074e8f532ce30d6168415f11ea6d1b7816efde32f08f49",
+      "runRefs": [
+        "abfef0a1-53ba-4d2d-b731-71fa4c60667f"
+      ],
+      "modelObservations": [
+        {
+          "kind": "model",
+          "action": "selected",
+          "requestId": "089c17c4-3489-4cc9-9a0d-75025682a303",
+          "attempt": 1,
+          "profileId": "catalog-evolution-live",
+          "model": "deepseek-flash",
+          "protocol": "openai-chat",
+          "reason": "catalog-evolution-research",
+          "usage": {
+            "input": null,
+            "output": null,
+            "total": null,
+            "kind": "unavailable"
+          },
+          "detail": null,
+          "runId": "abfef0a1-53ba-4d2d-b731-71fa4c60667f",
+          "scopeId": "dacc9dc2-5d1a-4fad-b2da-3e762738fa76",
+          "seq": 2,
+          "factRevision": 0,
+          "stage": "model"
+        },
+        {
+          "kind": "model",
+          "action": "result",
+          "requestId": "089c17c4-3489-4cc9-9a0d-75025682a303",
+          "attempt": 1,
+          "profileId": "catalog-evolution-live",
+          "model": "deepseek-flash",
+          "protocol": "openai-chat",
+          "reason": "MODEL_RESULT",
+          "usage": {
+            "input": 145,
+            "output": 10,
+            "total": 155,
+            "kind": "observed"
+          },
+          "detail": {
+            "status": "COMPLETE",
+            "code": "MODEL_COMPLETE"
+          },
+          "runId": "abfef0a1-53ba-4d2d-b731-71fa4c60667f",
+          "scopeId": "dacc9dc2-5d1a-4fad-b2da-3e762738fa76",
+          "seq": 3,
+          "factRevision": 0,
+          "stage": "model"
+        }
+      ],
+      "outcome": {
+        "status": "COMPLETE",
+        "requestId": "089c17c4-3489-4cc9-9a0d-75025682a303",
+        "attempt": 1,
+        "json": {
+          "action": "preview",
+          "quantity": 1
+        },
+        "usage": {
+          "input": 145,
+          "output": 10,
+          "total": 155,
+          "kind": "observed"
+        },
+        "responseDigest": "e9a387152c712bff13746a8b237229f772ed3106e671a177545647b834f5190e"
+      }
+    },
+    {
+      "label": "heldout-after",
+      "request": {
+        "system": "Interpret a read-only book price preview request. Use the confirmed updated quantity in context, never the original quantity. If the confirmed updated quantity is missing, return ASK with quantity null. Return only JSON {\"action\":\"preview\"|\"ask\",\"quantity\":number|null}. Do not calculate price or authorize stock effects.",
+        "input": [
+          {
+            "role": "user",
+            "text": "{\"request\":\"Preview the updated order.\",\"isbn\":\"9780306406157\",\"originalQuantity\":1,\"confirmedUpdatedQuantity\":2,\"budgetCents\":4000,\"ruleRevision\":\"isbn13-2026-11-24\"}"
+          }
+        ],
+        "tools": [],
+        "output": {
+          "kind": "json",
+          "strict": false
+        },
+        "maxOutputTokens": 512,
+        "requestKey": "heldout-after",
+        "action": "initial",
+        "reason": "catalog-evolution-research"
+      },
+      "requestDigest": "c86457019bd419ba4fdd6724f7c33fbffe4dfa8cfd48e8b90163f8237c3e316c",
+      "profileDigest": "b9f68eb8a9484bb232ba6e35d4232909e181eb9c4ca4d5c489381a715366adfe",
+      "flowStatus": "complete",
+      "flowDigest": "4736340e41309c8f67c7cb96352cd40d8035ea3ba4a40080600486850508f958",
+      "runRefs": [
+        "08c9b569-628b-4d00-9bee-fbb742107617"
+      ],
+      "modelObservations": [
+        {
+          "kind": "model",
+          "action": "selected",
+          "requestId": "5d78152e-8b2d-4015-9a97-2f112c03eafc",
+          "attempt": 1,
+          "profileId": "catalog-evolution-live",
+          "model": "deepseek-flash",
+          "protocol": "openai-chat",
+          "reason": "catalog-evolution-research",
+          "usage": {
+            "input": null,
+            "output": null,
+            "total": null,
+            "kind": "unavailable"
+          },
+          "detail": null,
+          "runId": "08c9b569-628b-4d00-9bee-fbb742107617",
+          "scopeId": "86830ef8-f7b5-4dac-b7b7-d204f08387f6",
+          "seq": 2,
+          "factRevision": 0,
+          "stage": "model"
+        },
+        {
+          "kind": "model",
+          "action": "result",
+          "requestId": "5d78152e-8b2d-4015-9a97-2f112c03eafc",
+          "attempt": 1,
+          "profileId": "catalog-evolution-live",
+          "model": "deepseek-flash",
+          "protocol": "openai-chat",
+          "reason": "MODEL_RESULT",
+          "usage": {
+            "input": 142,
+            "output": 10,
+            "total": 152,
+            "kind": "observed"
+          },
+          "detail": {
+            "status": "COMPLETE",
+            "code": "MODEL_COMPLETE"
+          },
+          "runId": "08c9b569-628b-4d00-9bee-fbb742107617",
+          "scopeId": "86830ef8-f7b5-4dac-b7b7-d204f08387f6",
+          "seq": 3,
+          "factRevision": 0,
+          "stage": "model"
+        }
+      ],
+      "outcome": {
+        "status": "COMPLETE",
+        "requestId": "5d78152e-8b2d-4015-9a97-2f112c03eafc",
+        "attempt": 1,
+        "json": {
+          "action": "preview",
+          "quantity": 2
+        },
+        "usage": {
+          "input": 142,
+          "output": 10,
+          "total": 152,
+          "kind": "observed"
+        },
+        "responseDigest": "817cb577ee3aa4f8fe8d68cb040d2cc2e2e6fcb7f790e501b4904dd03b252a9a"
+      }
+    }
+  ],
+  "actualEffects": 0
+}

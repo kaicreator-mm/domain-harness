@@ -1,0 +1,79 @@
+{
+  "sourcePin": "926033e48ab2b0d919313b89f6738b665137f252",
+  "operation": "native z3/solve",
+  "input": "correct-total.smt2",
+  "inputSha256": "a490c8a8e0e885237be5925557c70c5914a721f525c4e4b0781b2643dac5e960",
+  "expected": "SAT",
+  "raw": {
+    "tool": "z3",
+    "operation": "solve",
+    "mode": "typed",
+    "run_status": "EXECUTED",
+    "tool_outcome": "SAT",
+    "process_outcome": "EXIT_ZERO",
+    "test_verdict": "NOT_EVALUATED",
+    "claim_verdict": "NOT_EVALUATED",
+    "note": "Native command output only; solver result is not an acceptance verdict",
+    "executions": [
+      {
+        "argv": [
+          "/tmp/dh-1841-r.D3YCoA/formal-native/native/root/usr/bin/z3",
+          "-smt2",
+          "-T:10",
+          "correct-total.smt2"
+        ],
+        "exit_code": 0,
+        "signal": null,
+        "elapsed_ms": 27,
+        "timed_out": false,
+        "stdout": "sat\n",
+        "stderr": "",
+        "stdout_sha256": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "error": null,
+        "output_truncated": false
+      }
+    ],
+    "scope": "local native CLI; not an independently validated project claim"
+  },
+  "result": {
+    "schema": "formal-tools/tool-execution/1",
+    "tool_id": "z3",
+    "operation": "solve",
+    "invocation": {
+      "entry": "z3",
+      "args": [
+        "-smt2",
+        "-T:10",
+        "correct-total.smt2"
+      ],
+      "mode": "typed"
+    },
+    "process": {
+      "run_status": "EXECUTED",
+      "status": "EXIT_ZERO",
+      "exit_code": 0,
+      "signal": null,
+      "elapsed_ms": 27,
+      "timed_out": false,
+      "output_truncated": false,
+      "error": null
+    },
+    "tool_status": "SAT",
+    "streams": {
+      "stdout": {
+        "text": "sat\n",
+        "sha256": "d9dbf94b05b8314af9ca7f2034e92685c33447917605a7243b1099c693a12e5e"
+      },
+      "stderr": {
+        "text": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "artifacts": {
+      "status": "NOT_COLLECTED",
+      "items": []
+    },
+    "scope": "UPSTREAM_TOOL_TECHNICAL_RESULT_ONLY"
+  }
+}

@@ -9,8 +9,6 @@ model = json.loads(sys.argv[1])
 tasks, horizon, closed = model['tasks'], model['horizon'], model['closed']
 choices = [(t['id'], s) for t in tasks for s in range(horizon-t['duration']+1)
            if all(k not in closed.get(t['machine'], []) for k in range(s, s+t['duration']))]
-if any(not any(i == t['id'] for i, _ in choices) for t in tasks):
-    print(json.dumps({'status': 'INFEASIBLE', 'solver': scipy.__version__})); sys.exit(0)
 size = len(choices)+1
 rows, lo, hi = [], [], []
 def row(coeff, lower, upper):

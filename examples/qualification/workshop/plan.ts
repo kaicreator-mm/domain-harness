@@ -1,5 +1,5 @@
 import { GraphQueryElement, StandardWorkflowSession } from '@kaicreator/domain-harness';
-import type { StandardWorkflowOutcome, WorkflowLimits, NativeWorkflowContext } from '@kaicreator/domain-harness';
+import type { StandardWorkflowOutcome, WorkflowLimits, NativeWorkflowContext, WorkflowObservation, ExecutionFlowSnapshot } from '@kaicreator/domain-harness';
 import { CliElement } from '@kaicreator/domain-harness';
 export type Task=Readonly<{id:string;order:string;stage:string;machine:string;duration:number;after:readonly string[]}>;
 export type Policy=Readonly<{revision:string;horizon:number;closed:Readonly<Record<string,readonly number[]>>}>;
@@ -34,13 +34,21 @@ export function validateSchedule(tasks:readonly Task[],p:Policy,starts:Record<st
     for(const q of tasks)if(q.id!==t.id&&q.machine===t.machine&&s<starts[q.id]!+q.duration&&starts[q.id]!<s+t.duration)return false;}
   return Math.max(...tasks.map(t=>starts[t.id]!+t.duration))===makespan;
 }
+export type SolverInvocationCapture = Readonly<{sequence:number;inputJSON:string;resultJSON:string}>;
 export class SolverElement{
   calls=0;
+  #lastExecution:SolverInvocationCapture|undefined;
+  get lastExecution():SolverInvocationCapture|undefined{return this.#lastExecution;}
   constructor(private readonly cli:CliElement,private readonly executable:string,private readonly args:readonly string[]){}
   async solve(tasks:readonly Task[],p:Policy):Promise<Outcome<Omit<Plan,'revision'|'impact'>>>{
     this.calls++;
+    const sequence=this.calls;
+    this.#lastExecution=undefined;
     try{
-      const raw=JSON.parse(await this.cli.run(this.executable,[...this.args,JSON.stringify({tasks,horizon:p.horizon,closed:p.closed})]));
+      const inputJSON=JSON.stringify({tasks,horizon:p.horizon,closed:p.closed});
+      const resultJSON=await this.cli.run(this.executable,[...this.args,inputJSON]);
+      const raw=JSON.parse(resultJSON);
+      this.#lastExecution=Object.freeze({sequence,inputJSON,resultJSON});
       if(raw.status==='INFEASIBLE')return stop('REJECT','NO_FEASIBLE_PLAN');
       if(raw.status!=='OPTIMAL')return stop('UNKNOWN','SOLVER_NOT_OPTIMAL');
       if(typeof raw.starts!=='object'||raw.starts===null||typeof raw.solver!=='string'||!Number.isSafeInteger(raw.makespan))return stop('UNKNOWN','SOLVER_RESPONSE_INVALID');
@@ -51,10 +59,33 @@ export class SolverElement{
 export class WorkshopElement{
   private readonly graph=new GraphQueryElement();
   constructor(private readonly solver:SolverElement,private readonly p:Policy){}
-  run(tasks:readonly Task[],limits:WorkflowLimits):Promise<Outcome<Plan>>{
+  run(tasks:readonly Task[],limits:WorkflowLimits,options:Readonly<{
+    observe?:(event:WorkflowObservation)=>void;
+    executionFlow?:(snapshot:ExecutionFlowSnapshot)=>void;
+  }>={}):Promise<Outcome<Plan>>{
     // The fixed business plan requires its complete budget before starting the solver.
     if(![limits.maxCalls,limits.maxSteps,limits.maxDepth].every(Number.isSafeInteger)||limits.maxCalls<4||limits.maxSteps<8||limits.maxDepth<2)return Promise.resolve(stop('FAILED','WORKSHOP_TOTAL_BUDGET'));
-    return new StandardWorkflowSession(limits).run(root=>this.runIn(root,tasks));
+    const session=new StandardWorkflowSession(limits,{
+      knowledge:{
+        current:()=>({epoch:0,context:{scope:'workshop',revisions:new Map<string,string>()}}),
+        equal:(_key,left,right)=>Object.is(left,right),
+        maxItems:16,
+      },
+      current:()=>true,
+      limits:{maxWork:50_000_000,maxActiveMs:90_000,maxSettlementMs:2000,maxNoProgress:6,maxEvents:200,maxActiveScopes:16},
+      ...(options.observe?{observe:options.observe}:{}),
+      ...(options.executionFlow?{executionFlow:{maxRecords:200}}:{}),
+    });
+    return session.run(root=>this.runIn(root,tasks),{
+      goal:'validated workshop schedule',
+      requiredKnowledge:[],
+      terminalReads:0,
+      validate:plan=>validateSchedule(tasks,this.p,plan.starts,plan.makespan)
+        ?ok(undefined):stop('UNKNOWN','WORKSHOP_FINAL_VALIDATION'),
+    }).then(outcome=>{
+      if(options.executionFlow)options.executionFlow(session.executionFlow());
+      return outcome;
+    });
   }
   async runIn(root:NativeWorkflowContext,tasks:readonly Task[],signal?:AbortSignal):Promise<Outcome<Plan>>{
     if(signal?.aborted)return stop('REJECT','CANCELLED');
