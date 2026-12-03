@@ -216,7 +216,7 @@ export function buildWorkshopDiagnosticManifest(input: Readonly<{
       !record(actualResult)) throw Error('WORKSHOP_ACTUAL_SOLVER_SOURCE_MISMATCH');
   const inputDigest = digest({ actualInput, policy: input.policy, toolRef: input.solverRef, toolEnvironmentDigest: input.toolEnvironmentDigest ?? null });
   const plan = input.outcome.status === 'COMPLETE' ? input.outcome.value : undefined;
-  const solverOutcome = input.solverCalls === 0 ? 'NOT_RUN' as const :
+  const solverOutcome =
     plan ? 'OPTIMAL' as const :
     input.outcome.status === 'REJECT' && input.outcome.reason.code === 'NO_FEASIBLE_PLAN' ? 'INFEASIBLE' as const : 'UNKNOWN' as const;
   const scheduleValid = plan ? validateSchedule(input.tasks, input.policy, plan.starts, plan.makespan) &&
