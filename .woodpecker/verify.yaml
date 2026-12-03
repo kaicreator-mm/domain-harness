@@ -43,11 +43,15 @@ clone:
 steps:
   - name: verify
     image: bash
+    environment:
+      DH_PYTHON: /tmp/dh-workshop-venv/bin/python
     commands:
       - test "$(git rev-parse HEAD)" = "$CI_COMMIT_SHA"
       - printf 'DH_CI_TESTED_HEAD=%s\nDH_CI_TESTED_TREE=%s\n' "$(git rev-parse HEAD)" "$(git rev-parse 'HEAD^{tree}')"
       - node -e 'const [major,minor]=process.versions.node.split(".").map(Number); if (major < 22 || (major === 22 && minor < 13)) process.exit(1)'
       - npm ci --ignore-scripts --no-audit --no-fund # T02 起 SDK 运行时依赖带 install 钩子；L2 §4.1 不批准安装脚本
+      - python3 -m venv /tmp/dh-workshop-venv
+      - /tmp/dh-workshop-venv/bin/pip install --disable-pip-version-check --no-input -r examples/qualification/workshop/requirements.txt
       - npm run build
       - npm run typecheck
       - npm run lint
