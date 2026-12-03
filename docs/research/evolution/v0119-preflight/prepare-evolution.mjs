@@ -83,7 +83,8 @@ const unique=new Map();
 for(const row of live.e02.rows){
  const inv=live.invocations.filter(x=>x.label===row.id&&x.outcome.requestId===row.requestId);
  assert.equal(inv.length,1);const i=inv[0];
- assert.equal(digest(i.request),i.requestDigest);
+ // Historical E02 producer hashes JSON.stringify, unlike .8 canonical feedback.
+ assert.equal(createHash('sha256').update(JSON.stringify(i.request)).digest('hex'),i.requestDigest);
  assert.equal(i.outcome.status,'COMPLETE');assert.ok(eq(i.outcome.json,row.actual));
  const state=JSON.parse(i.request.input[0].text), key=digest(state);
  const expected=state.confirmedUpdatedQuantity===undefined?'ask_for_confirmed_update':'use_confirmed_update';
