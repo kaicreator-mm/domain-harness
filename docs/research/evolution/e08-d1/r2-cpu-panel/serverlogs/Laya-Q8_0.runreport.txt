@@ -1,0 +1,10 @@
+=== combo Laya-Q8_0 start 2026-12-03T23:28:20+08:00 ===
+offline_witness_external_curl_rc=6 (nonzero = external net unreachable, expected)
+GGUF_META_OK version=3 kvCount=45 tensors=165 kvBytes=14864923
+server_pid=125638
+cold_load_ms=1046
+harness_rc=0
+VmPeak:	 1253368 kB
+VmHWM:	  512188 kB
+VmRSS:	  512104 kB
+=== combo Laya-Q8_0 done 2026-12-03T23:28:25+08:00 harness_rc=0 ===

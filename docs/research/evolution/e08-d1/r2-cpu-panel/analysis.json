@@ -1,0 +1,427 @@
+{
+  "generatedAt": "2026-12-03T15:29:22.420Z",
+  "keys": [
+    "preview",
+    "clarify",
+    "reservation",
+    "other"
+  ],
+  "models": [
+    {
+      "model": "Julia-1-144M",
+      "floatKind": "BF16",
+      "q8": {
+        "tag": "Julia-1-Q8_0",
+        "summary": {
+          "status": "MODEL_REQUESTS_COMPLETED_NOT_QUALIFIED",
+          "attempted": 48,
+          "valid": 48,
+          "errors": 0,
+          "correct": 16,
+          "accuracyAll": 0.3333333333333333,
+          "p50ms": 32.364405999999974,
+          "p95ms": 34.13602999999999,
+          "orderPairs": 24,
+          "orderChanges": 2,
+          "meanBrier": 1.2328826258391128,
+          "groups": {
+            "en": {
+              "attempted": 24,
+              "correct": 9,
+              "errors": 0
+            },
+            "zh": {
+              "attempted": 24,
+              "correct": 7,
+              "errors": 0
+            },
+            "clarify": {
+              "attempted": 12,
+              "correct": 0,
+              "errors": 0
+            },
+            "other": {
+              "attempted": 12,
+              "correct": 0,
+              "errors": 0
+            },
+            "preview": {
+              "attempted": 12,
+              "correct": 7,
+              "errors": 0
+            },
+            "reservation": {
+              "attempted": 12,
+              "correct": 9,
+              "errors": 0
+            }
+          }
+        },
+        "warmupError": null,
+        "withinReceiptOrder": {
+          "orderPairsCompared": 24,
+          "orderChanges": 2,
+          "details": [
+            {
+              "id": "P01-zh",
+              "expected": "preview",
+              "orig": "reservation",
+              "rev": "preview",
+              "origConf": 0.9545637964056526,
+              "revConf": 0.7417062591956646
+            },
+            {
+              "id": "R02-en",
+              "expected": "reservation",
+              "orig": "reservation",
+              "rev": "preview",
+              "origConf": 0.6056852298986976,
+              "revConf": 0.7230397894688042
+            }
+          ]
+        },
+        "inputTokens": {
+          "n": 48,
+          "min": 81,
+          "max": 105
+        }
+      },
+      "float": {
+        "tag": "BF16",
+        "summary": {
+          "status": "MODEL_REQUESTS_COMPLETED_NOT_QUALIFIED",
+          "attempted": 48,
+          "valid": 48,
+          "errors": 0,
+          "correct": 15,
+          "accuracyAll": 0.3125,
+          "p50ms": 36.916472999999996,
+          "p95ms": 39.51069000000007,
+          "orderPairs": 24,
+          "orderChanges": 2,
+          "meanBrier": 1.2662445465041798,
+          "groups": {
+            "en": {
+              "attempted": 24,
+              "correct": 9,
+              "errors": 0
+            },
+            "zh": {
+              "attempted": 24,
+              "correct": 6,
+              "errors": 0
+            },
+            "clarify": {
+              "attempted": 12,
+              "correct": 0,
+              "errors": 0
+            },
+            "other": {
+              "attempted": 12,
+              "correct": 0,
+              "errors": 0
+            },
+            "preview": {
+              "attempted": 12,
+              "correct": 6,
+              "errors": 0
+            },
+            "reservation": {
+              "attempted": 12,
+              "correct": 9,
+              "errors": 0
+            }
+          }
+        },
+        "warmupError": null,
+        "withinReceiptOrder": {
+          "orderPairsCompared": 24,
+          "orderChanges": 2,
+          "details": [
+            {
+              "id": "P01-zh",
+              "expected": "preview",
+              "orig": "reservation",
+              "rev": "other",
+              "origConf": 0.7658958181734737,
+              "revConf": 0.5513680545360045
+            },
+            {
+              "id": "R02-en",
+              "expected": "reservation",
+              "orig": "reservation",
+              "rev": "preview",
+              "origConf": 0.6133432259405843,
+              "revConf": 0.9129078900383762
+            }
+          ]
+        },
+        "inputTokens": {
+          "n": 48,
+          "min": 81,
+          "max": 105
+        }
+      },
+      "crossQuantization": {
+        "matchedRows": 48,
+        "choiceFlips": 1,
+        "flips": [
+          {
+            "id": "P01-zh",
+            "reverse": true,
+            "expected": "preview",
+            "q8": "preview",
+            "float": "other",
+            "q8conf": 0.7417062591956646,
+            "floatconf": 0.5513680545360045
+          }
+        ],
+        "probDrift": {
+          "meanL1": 0.08828609162346555,
+          "maxL1": 0.8992487733118307,
+          "meanMaxDelta": 0.04413889942217742,
+          "globalMaxDelta": 0.4496243866559154,
+          "meanConfidenceDrift": 0.039496377237056825
+        },
+        "brierQ8": 1.2328826258391128,
+        "brierFloat": 1.2662445465041798
+      }
+    },
+    {
+      "model": "Laya-322M",
+      "floatKind": "F16",
+      "q8": {
+        "tag": "Laya-Q8_0",
+        "summary": {
+          "status": "MODEL_REQUESTS_COMPLETED_NOT_QUALIFIED",
+          "attempted": 48,
+          "valid": 48,
+          "errors": 0,
+          "correct": 19,
+          "accuracyAll": 0.3958333333333333,
+          "p50ms": 69.983207,
+          "p95ms": 76.993156,
+          "orderPairs": 24,
+          "orderChanges": 6,
+          "meanBrier": 0.7180397500516796,
+          "groups": {
+            "en": {
+              "attempted": 24,
+              "correct": 12,
+              "errors": 0
+            },
+            "zh": {
+              "attempted": 24,
+              "correct": 7,
+              "errors": 0
+            },
+            "clarify": {
+              "attempted": 12,
+              "correct": 5,
+              "errors": 0
+            },
+            "other": {
+              "attempted": 12,
+              "correct": 9,
+              "errors": 0
+            },
+            "preview": {
+              "attempted": 12,
+              "correct": 3,
+              "errors": 0
+            },
+            "reservation": {
+              "attempted": 12,
+              "correct": 2,
+              "errors": 0
+            }
+          }
+        },
+        "warmupError": null,
+        "withinReceiptOrder": {
+          "orderPairsCompared": 24,
+          "orderChanges": 6,
+          "details": [
+            {
+              "id": "P01-en",
+              "expected": "preview",
+              "orig": "other",
+              "rev": "clarify",
+              "origConf": 0.5111237214184212,
+              "revConf": 0.6681834151948269
+            },
+            {
+              "id": "P02-en",
+              "expected": "preview",
+              "orig": "preview",
+              "rev": "other",
+              "origConf": 0.8171335164279059,
+              "revConf": 0.36329540342250644
+            },
+            {
+              "id": "A01-en",
+              "expected": "clarify",
+              "orig": "other",
+              "rev": "clarify",
+              "origConf": 0.46423657578008803,
+              "revConf": 0.7979746190698915
+            },
+            {
+              "id": "A02-zh",
+              "expected": "clarify",
+              "orig": "preview",
+              "rev": "other",
+              "origConf": 0.6202925902363609,
+              "revConf": 0.5508648720575635
+            },
+            {
+              "id": "R03-en",
+              "expected": "reservation",
+              "orig": "preview",
+              "rev": "other",
+              "origConf": 0.42918913966358035,
+              "revConf": 0.5728791748170844
+            },
+            {
+              "id": "O03-zh",
+              "expected": "other",
+              "orig": "other",
+              "rev": "preview",
+              "origConf": 0.9235213518385319,
+              "revConf": 0.8557560087578652
+            }
+          ]
+        },
+        "inputTokens": {
+          "n": 48,
+          "min": 89,
+          "max": 113
+        }
+      },
+      "float": {
+        "tag": "F16",
+        "summary": {
+          "status": "MODEL_REQUESTS_COMPLETED_NOT_QUALIFIED",
+          "attempted": 48,
+          "valid": 48,
+          "errors": 0,
+          "correct": 19,
+          "accuracyAll": 0.3958333333333333,
+          "p50ms": 83.31289900000002,
+          "p95ms": 86.53510500000004,
+          "orderPairs": 24,
+          "orderChanges": 5,
+          "meanBrier": 0.722229235021898,
+          "groups": {
+            "en": {
+              "attempted": 24,
+              "correct": 12,
+              "errors": 0
+            },
+            "zh": {
+              "attempted": 24,
+              "correct": 7,
+              "errors": 0
+            },
+            "clarify": {
+              "attempted": 12,
+              "correct": 5,
+              "errors": 0
+            },
+            "other": {
+              "attempted": 12,
+              "correct": 9,
+              "errors": 0
+            },
+            "preview": {
+              "attempted": 12,
+              "correct": 3,
+              "errors": 0
+            },
+            "reservation": {
+              "attempted": 12,
+              "correct": 2,
+              "errors": 0
+            }
+          }
+        },
+        "warmupError": null,
+        "withinReceiptOrder": {
+          "orderPairsCompared": 24,
+          "orderChanges": 5,
+          "details": [
+            {
+              "id": "P01-en",
+              "expected": "preview",
+              "orig": "other",
+              "rev": "clarify",
+              "origConf": 0.5101287174107069,
+              "revConf": 0.6692890344202
+            },
+            {
+              "id": "P02-en",
+              "expected": "preview",
+              "orig": "preview",
+              "rev": "other",
+              "origConf": 0.7985636400042602,
+              "revConf": 0.4040452428384233
+            },
+            {
+              "id": "A01-en",
+              "expected": "clarify",
+              "orig": "other",
+              "rev": "clarify",
+              "origConf": 0.47376022127002676,
+              "revConf": 0.8042268190785337
+            },
+            {
+              "id": "A02-zh",
+              "expected": "clarify",
+              "orig": "preview",
+              "rev": "other",
+              "origConf": 0.6613263113672635,
+              "revConf": 0.5984218168289435
+            },
+            {
+              "id": "O03-zh",
+              "expected": "other",
+              "orig": "other",
+              "rev": "preview",
+              "origConf": 0.9177569624398705,
+              "revConf": 0.852473044576912
+            }
+          ]
+        },
+        "inputTokens": {
+          "n": 48,
+          "min": 89,
+          "max": 113
+        }
+      },
+      "crossQuantization": {
+        "matchedRows": 48,
+        "choiceFlips": 1,
+        "flips": [
+          {
+            "id": "R03-en",
+            "reverse": false,
+            "expected": "reservation",
+            "q8": "preview",
+            "float": "other",
+            "q8conf": 0.42918913966358035,
+            "floatconf": 0.47704794875734513
+          }
+        ],
+        "probDrift": {
+          "meanL1": 0.04601213577466324,
+          "maxL1": 0.15136079248252127,
+          "meanMaxDelta": 0.02174494024557899,
+          "globalMaxDelta": 0.0740186202822147,
+          "meanConfidenceDrift": 0.01813831936099999
+        },
+        "brierQ8": 0.7180397500516796,
+        "brierFloat": 0.722229235021898
+      }
+    }
+  ]
+}

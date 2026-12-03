@@ -1,0 +1,3 @@
+ba8780b9a4130b438e40a9e4c434c520aaf7d0e9e70b33a4edba8b5a4d861173  llama.cpp/build/bin/llama-server
+38d76fd57c642ac5970084f4f19be5c7323218ba2b4a00adf069c914776951b7  llama.cpp/build/bin/llama-cli
+1fe2ce32dec80c06acb5f278ae0d8d2a9dae2f852c85b5e9cda4ed764745a8fd  llama.cpp/build/bin/libggml-cpu.so.1.1.1

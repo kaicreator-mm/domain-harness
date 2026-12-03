@@ -1,0 +1,10 @@
+=== combo Julia-1-Q8_0 start 2026-12-03T23:28:17+08:00 ===
+offline_witness_external_curl_rc=6 (nonzero = external net unreachable, expected)
+GGUF_META_OK version=3 kvCount=47 tensors=165 kvBytes=14864710
+server_pid=125551
+cold_load_ms=1045
+harness_rc=0
+VmPeak:	 1050656 kB
+VmHWM:	  327872 kB
+VmRSS:	  323460 kB
+=== combo Julia-1-Q8_0 done 2026-12-03T23:28:20+08:00 harness_rc=0 ===

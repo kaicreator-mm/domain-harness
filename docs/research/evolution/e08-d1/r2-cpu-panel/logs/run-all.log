@@ -1,0 +1,38 @@
++ ROOT=/home/cc/e08-d1
++ M=/home/cc/e08-d1/models
++ R=/home/cc/e08-d1/receipts
++ SCRIPTS=/home/cc/e08-d1/scripts
++ mkdir -p /home/cc/e08-d1/receipts /home/cc/e08-d1/serverlogs
++ run_combo /home/cc/e08-d1/models/Julia-1-Q8_0.gguf Julia-1-Q8_0 julia-q8.json
++ local gguf=/home/cc/e08-d1/models/Julia-1-Q8_0.gguf tag=Julia-1-Q8_0 receipt=/home/cc/e08-d1/receipts/julia-q8.json
++ '[' -s /home/cc/e08-d1/receipts/julia-q8.json ']'
++ timeout -k 10 900 sudo -n unshare -n bash -c 'ip link set lo up; exec bash /home/cc/e08-d1/scripts/run-inner.sh '\''/home/cc/e08-d1/models/Julia-1-Q8_0.gguf'\'' '\''Julia-1-Q8_0'\'' '\''/home/cc/e08-d1/receipts/julia-q8.json'\'''
++ echo 'COMBO Julia-1-Q8_0 rc=0'
+COMBO Julia-1-Q8_0 rc=0
++ run_combo /home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf Laya-Q8_0 laya-q8.json
++ local gguf=/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf tag=Laya-Q8_0 receipt=/home/cc/e08-d1/receipts/laya-q8.json
++ '[' -s /home/cc/e08-d1/receipts/laya-q8.json ']'
++ timeout -k 10 900 sudo -n unshare -n bash -c 'ip link set lo up; exec bash /home/cc/e08-d1/scripts/run-inner.sh '\''/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf'\'' '\''Laya-Q8_0'\'' '\''/home/cc/e08-d1/receipts/laya-q8.json'\'''
++ echo 'COMBO Laya-Q8_0 rc=0'
+COMBO Laya-Q8_0 rc=0
++ run_combo /home/cc/e08-d1/models/Julia-1-BF16.gguf Julia-1-BF16 julia-bf16.json
++ local gguf=/home/cc/e08-d1/models/Julia-1-BF16.gguf tag=Julia-1-BF16 receipt=/home/cc/e08-d1/receipts/julia-bf16.json
++ '[' -s /home/cc/e08-d1/receipts/julia-bf16.json ']'
++ timeout -k 10 900 sudo -n unshare -n bash -c 'ip link set lo up; exec bash /home/cc/e08-d1/scripts/run-inner.sh '\''/home/cc/e08-d1/models/Julia-1-BF16.gguf'\'' '\''Julia-1-BF16'\'' '\''/home/cc/e08-d1/receipts/julia-bf16.json'\'''
++ echo 'COMBO Julia-1-BF16 rc=0'
+COMBO Julia-1-BF16 rc=0
++ run_combo /home/cc/e08-d1/models/Laya-Multilingual-F16.gguf Laya-F16 laya-f16.json
++ local gguf=/home/cc/e08-d1/models/Laya-Multilingual-F16.gguf tag=Laya-F16 receipt=/home/cc/e08-d1/receipts/laya-f16.json
++ '[' -s /home/cc/e08-d1/receipts/laya-f16.json ']'
++ timeout -k 10 900 sudo -n unshare -n bash -c 'ip link set lo up; exec bash /home/cc/e08-d1/scripts/run-inner.sh '\''/home/cc/e08-d1/models/Laya-Multilingual-F16.gguf'\'' '\''Laya-F16'\'' '\''/home/cc/e08-d1/receipts/laya-f16.json'\'''
++ echo 'COMBO Laya-F16 rc=0'
+COMBO Laya-F16 rc=0
++ sudo -n chown -R cc:cc /home/cc/e08-d1/receipts /home/cc/e08-d1/serverlogs
++ tee /home/cc/e08-d1/logs/receipt-sha256.txt
++ sha256sum /home/cc/e08-d1/receipts/julia-bf16.json /home/cc/e08-d1/receipts/julia-q8.json /home/cc/e08-d1/receipts/laya-f16.json /home/cc/e08-d1/receipts/laya-q8.json
+156ed754adbf0b3a907b5147122ea38cc5eea29114db5f85a8ff0546bfef0c7b  /home/cc/e08-d1/receipts/julia-bf16.json
+646ddcab733036a5c5e8b0a5baf13232237ea1e2eb3e97958fe0820912d848a5  /home/cc/e08-d1/receipts/julia-q8.json
+8bef7d9b82b094a2f637401273e35996e5cf33578ab08d3373cf8aac3c47f0c2  /home/cc/e08-d1/receipts/laya-f16.json
+ceab045ed91a3b90252e985561bd5c3a9bd1d962c16021624a4f024912fcbd28  /home/cc/e08-d1/receipts/laya-q8.json
++ echo RUN_ALL_DONE
+RUN_ALL_DONE

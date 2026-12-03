@@ -1,0 +1,4 @@
+156ed754adbf0b3a907b5147122ea38cc5eea29114db5f85a8ff0546bfef0c7b  /home/cc/e08-d1/receipts/julia-bf16.json
+646ddcab733036a5c5e8b0a5baf13232237ea1e2eb3e97958fe0820912d848a5  /home/cc/e08-d1/receipts/julia-q8.json
+8bef7d9b82b094a2f637401273e35996e5cf33578ab08d3373cf8aac3c47f0c2  /home/cc/e08-d1/receipts/laya-f16.json
+ceab045ed91a3b90252e985561bd5c3a9bd1d962c16021624a4f024912fcbd28  /home/cc/e08-d1/receipts/laya-q8.json

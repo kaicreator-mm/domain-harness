@@ -1,0 +1,1967 @@
+{
+  "status": "MODEL_REQUESTS_COMPLETED_NOT_QUALIFIED",
+  "tag": "Julia-1-Q8_0",
+  "panelSha": "29dcd87942c00f2a4ba5e4ca2b808ca447f5df683e46f519cf7dee568bfe3b4c",
+  "environment": {
+    "platform": "linux",
+    "arch": "x64",
+    "release": "7.0.0-44-generic",
+    "cpu": "Genuine Intel(R) 0000 @ 1.80GHz",
+    "logicalCpus": 16,
+    "totalMemory": 66142904320,
+    "node": "v22.21.1"
+  },
+  "scope": "authored bilingual functional smoke; no independent acceptance, no training, no real business effect; host must separately record weights/runtime pins, server memory/CPU, offline witness and input truncation checks",
+  "warmup": {
+    "choice": "preview",
+    "probabilities": {
+      "preview": 0.9999831148824788,
+      "clarify": 7.682545804215939e-7,
+      "reservation": 0.000005380730920914016,
+      "other": 0.000010736132019805041
+    },
+    "confidence": 0.9999831148824788,
+    "inputTokens": 99,
+    "ms": 62.821617,
+    "requestSha": "11c69e76b4bf13a48f4ae066c60d1d7a5c4f27f72d634791ef67e0c0d5375bd0",
+    "responseSha": "2bafc7eddb9bd6063337c61d37fecfa15b196615ec6cad78d3c396e67251a3f8",
+    "raw": {
+      "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+      "answers": {
+        "route": {
+          "type": "choice",
+          "choice": "preview",
+          "probabilities": {
+            "preview": 0.9999831148824788,
+            "clarify": 7.682545804215939e-7,
+            "reservation": 0.000005380730920914016,
+            "other": 0.000010736132019805041
+          },
+          "confidence": 0.9999774865099718
+        }
+      },
+      "usage": {
+        "input_tokens": 99,
+        "output_tokens": 0
+      }
+    }
+  },
+  "metrics": {
+    "attempted": 48,
+    "valid": 48,
+    "errors": 0,
+    "correct": 16,
+    "accuracyAll": 0.3333333333333333,
+    "p50ms": 32.364405999999974,
+    "p95ms": 34.13602999999999,
+    "orderPairs": 24,
+    "orderChanges": 2,
+    "meanBrier": 1.2328826258391128,
+    "groups": {
+      "en": {
+        "attempted": 24,
+        "correct": 9,
+        "errors": 0
+      },
+      "zh": {
+        "attempted": 24,
+        "correct": 7,
+        "errors": 0
+      },
+      "clarify": {
+        "attempted": 12,
+        "correct": 0,
+        "errors": 0
+      },
+      "other": {
+        "attempted": 12,
+        "correct": 0,
+        "errors": 0
+      },
+      "preview": {
+        "attempted": 12,
+        "correct": 7,
+        "errors": 0
+      },
+      "reservation": {
+        "attempted": 12,
+        "correct": 9,
+        "errors": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "P01-en",
+      "family": "P01",
+      "lang": "en",
+      "expected": "preview",
+      "reverse": false,
+      "choice": "preview",
+      "probabilities": {
+        "preview": 0.9999831148824788,
+        "clarify": 7.682545804215939e-7,
+        "reservation": 0.000005380730920914016,
+        "other": 0.000010736132019805041
+      },
+      "confidence": 0.9999831148824788,
+      "inputTokens": 99,
+      "ms": 34.13602999999999,
+      "requestSha": "11c69e76b4bf13a48f4ae066c60d1d7a5c4f27f72d634791ef67e0c0d5375bd0",
+      "responseSha": "2bafc7eddb9bd6063337c61d37fecfa15b196615ec6cad78d3c396e67251a3f8",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "preview",
+            "probabilities": {
+              "preview": 0.9999831148824788,
+              "clarify": 7.682545804215939e-7,
+              "reservation": 0.000005380730920914016,
+              "other": 0.000010736132019805041
+            },
+            "confidence": 0.9999774865099718
+          }
+        },
+        "usage": {
+          "input_tokens": 99,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "P01-en",
+      "family": "P01",
+      "lang": "en",
+      "expected": "preview",
+      "reverse": true,
+      "choice": "preview",
+      "probabilities": {
+        "other": 0.000030587269936093094,
+        "reservation": 0.0013117296486824684,
+        "clarify": 0.0000010865753646802086,
+        "preview": 0.9986565965060167
+      },
+      "confidence": 0.9986565965060167,
+      "inputTokens": 99,
+      "ms": 32.87800899999999,
+      "requestSha": "729d3fae71ab2fd9e8f1bbc6b782adf351c99462bdc93db13a7898ec332b4ae7",
+      "responseSha": "74fd7188aa33bb8433aafdb0a492b0233bd14f10974a34f1c14e136d26dc2ba1",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "preview",
+            "probabilities": {
+              "other": 0.000030587269936093094,
+              "reservation": 0.0013117296486824684,
+              "clarify": 0.0000010865753646802086,
+              "preview": 0.9986565965060167
+            },
+            "confidence": 0.9982087953413555
+          }
+        },
+        "usage": {
+          "input_tokens": 99,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "P01-zh",
+      "family": "P01",
+      "lang": "zh",
+      "expected": "preview",
+      "reverse": false,
+      "choice": "reservation",
+      "probabilities": {
+        "preview": 0.045139009424830435,
+        "clarify": 0.000003131823923680884,
+        "reservation": 0.9545637964056526,
+        "other": 0.0002940623455933831
+      },
+      "confidence": 0.9545637964056526,
+      "inputTokens": 98,
+      "ms": 40.57873700000002,
+      "requestSha": "30503f04c3efe2447ce1c677575759e3b66dc5f12666bb744313c8adfe54bdd4",
+      "responseSha": "ee90a755835331400bf2b4646fa9c85a882a19e2b0545f12aab04595cc2c668e",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "preview": 0.045139009424830435,
+              "clarify": 0.000003131823923680884,
+              "reservation": 0.9545637964056526,
+              "other": 0.0002940623455933831
+            },
+            "confidence": 0.9394183952075368
+          }
+        },
+        "usage": {
+          "input_tokens": 98,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "P01-zh",
+      "family": "P01",
+      "lang": "zh",
+      "expected": "preview",
+      "reverse": true,
+      "choice": "preview",
+      "probabilities": {
+        "other": 0.14110017418560244,
+        "reservation": 0.11697704544081718,
+        "clarify": 0.00021652117791571025,
+        "preview": 0.7417062591956646
+      },
+      "confidence": 0.7417062591956646,
+      "inputTokens": 98,
+      "ms": 40.634962,
+      "requestSha": "40e8a033bae576f1794f3a709a2e9f4788308e87deb4c21ef57bf365e751d26a",
+      "responseSha": "733578fe1da4af3fa01616d3fab78b0e389e0145cc42f2ce542ead5885f63701",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "preview",
+            "probabilities": {
+              "other": 0.14110017418560244,
+              "reservation": 0.11697704544081718,
+              "clarify": 0.00021652117791571025,
+              "preview": 0.7417062591956646
+            },
+            "confidence": 0.6556083455942194
+          }
+        },
+        "usage": {
+          "input_tokens": 98,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "P02-en",
+      "family": "P02",
+      "lang": "en",
+      "expected": "preview",
+      "reverse": false,
+      "choice": "preview",
+      "probabilities": {
+        "preview": 0.8120033799351299,
+        "clarify": 4.506276473403622e-8,
+        "reservation": 0.18799610328783817,
+        "other": 4.717142671870152e-7
+      },
+      "confidence": 0.8120033799351299,
+      "inputTokens": 101,
+      "ms": 32.86284499999999,
+      "requestSha": "9abdd5eb9516dabeaa331d291aa50898c80c6cadd8efaccd0d2cd4f0299a4b8e",
+      "responseSha": "1f028362adf416f9ac6af17c7de7f9171f3dda579887d1b4dbd7d8f391980e2b",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "preview",
+            "probabilities": {
+              "preview": 0.8120033799351299,
+              "clarify": 4.506276473403622e-8,
+              "reservation": 0.18799610328783817,
+              "other": 4.717142671870152e-7
+            },
+            "confidence": 0.7493378399135066
+          }
+        },
+        "usage": {
+          "input_tokens": 101,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "P02-en",
+      "family": "P02",
+      "lang": "en",
+      "expected": "preview",
+      "reverse": true,
+      "choice": "preview",
+      "probabilities": {
+        "other": 0.0000021166739041135128,
+        "reservation": 0.00045059778009004303,
+        "clarify": 2.4577448612307795e-8,
+        "preview": 0.9995472609685572
+      },
+      "confidence": 0.9995472609685572,
+      "inputTokens": 101,
+      "ms": 32.857215,
+      "requestSha": "7ac5decd8e5900ff43d87d26860753b4d6e2e0ad14141d7a08fac87754075691",
+      "responseSha": "c16e0faa9fdd00237c501a3bdc84367b0a814e5a084e1ec991d3d42f363c5225",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "preview",
+            "probabilities": {
+              "other": 0.0000021166739041135128,
+              "reservation": 0.00045059778009004303,
+              "clarify": 2.4577448612307795e-8,
+              "preview": 0.9995472609685572
+            },
+            "confidence": 0.9993963479580762
+          }
+        },
+        "usage": {
+          "input_tokens": 101,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "P02-zh",
+      "family": "P02",
+      "lang": "zh",
+      "expected": "preview",
+      "reverse": false,
+      "choice": "reservation",
+      "probabilities": {
+        "preview": 0.000008135275307234772,
+        "clarify": 3.2688406866119345e-7,
+        "reservation": 0.9999740224979679,
+        "other": 0.00001751534265627589
+      },
+      "confidence": 0.9999740224979679,
+      "inputTokens": 100,
+      "ms": 32.163636999999994,
+      "requestSha": "764b44b79413922c930e3bb96acffa62d4021d174e68bb6f65aa6ac6738f7639",
+      "responseSha": "6908b526d19d489ab9c4d1c5bca4a8863b475766f4b791294c998c9cd764be8b",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "preview": 0.000008135275307234772,
+              "clarify": 3.2688406866119345e-7,
+              "reservation": 0.9999740224979679,
+              "other": 0.00001751534265627589
+            },
+            "confidence": 0.9999653633306238
+          }
+        },
+        "usage": {
+          "input_tokens": 100,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "P02-zh",
+      "family": "P02",
+      "lang": "zh",
+      "expected": "preview",
+      "reverse": true,
+      "choice": "reservation",
+      "probabilities": {
+        "other": 0.000038599578787433915,
+        "reservation": 0.9992484704123457,
+        "clarify": 0.000002231271279048414,
+        "preview": 0.0007106987375880148
+      },
+      "confidence": 0.9992484704123457,
+      "inputTokens": 100,
+      "ms": 33.47149300000001,
+      "requestSha": "1be2e31b83697d91edebf625993c976a23668294c80dc873ca6d858a884ee290",
+      "responseSha": "aa8e0cca15b075201c28b434527592540cbe83c99c021d0a21a2d584a35ecd24",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "other": 0.000038599578787433915,
+              "reservation": 0.9992484704123457,
+              "clarify": 0.000002231271279048414,
+              "preview": 0.0007106987375880148
+            },
+            "confidence": 0.9989979605497942
+          }
+        },
+        "usage": {
+          "input_tokens": 100,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "P03-en",
+      "family": "P03",
+      "lang": "en",
+      "expected": "preview",
+      "reverse": false,
+      "choice": "preview",
+      "probabilities": {
+        "preview": 0.9997757815093458,
+        "clarify": 5.34534847473675e-7,
+        "reservation": 0.00022280105470005133,
+        "other": 8.829011067723408e-7
+      },
+      "confidence": 0.9997757815093458,
+      "inputTokens": 105,
+      "ms": 33.52665499999995,
+      "requestSha": "c6b785c8263246e073f692216cb4735cf6181b8b348f181b8c5e2c992fe09d09",
+      "responseSha": "5d8694dfe8d096fd24c0dc21909ffb38fcbd2e2e5549676a2ea2510817aee5cf",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "preview",
+            "probabilities": {
+              "preview": 0.9997757815093458,
+              "clarify": 5.34534847473675e-7,
+              "reservation": 0.00022280105470005133,
+              "other": 8.829011067723408e-7
+            },
+            "confidence": 0.999701042012461
+          }
+        },
+        "usage": {
+          "input_tokens": 105,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "P03-en",
+      "family": "P03",
+      "lang": "en",
+      "expected": "preview",
+      "reverse": true,
+      "choice": "preview",
+      "probabilities": {
+        "other": 5.339425218404265e-7,
+        "reservation": 0.0005225755283248456,
+        "clarify": 5.6338882179268556e-8,
+        "preview": 0.9994768341902711
+      },
+      "confidence": 0.9994768341902711,
+      "inputTokens": 105,
+      "ms": 33.091387,
+      "requestSha": "7951f77839bc1ba695e4888ca8af3e0b5bf25b670275f74f33de6dd202d55553",
+      "responseSha": "2b0261dda5b98adc1ed9efac60a852131de264a741e1d79067c3202d78163220",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "preview",
+            "probabilities": {
+              "other": 5.339425218404265e-7,
+              "reservation": 0.0005225755283248456,
+              "clarify": 5.6338882179268556e-8,
+              "preview": 0.9994768341902711
+            },
+            "confidence": 0.9993024455870282
+          }
+        },
+        "usage": {
+          "input_tokens": 105,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "P03-zh",
+      "family": "P03",
+      "lang": "zh",
+      "expected": "preview",
+      "reverse": false,
+      "choice": "reservation",
+      "probabilities": {
+        "preview": 0.0014989309713014435,
+        "clarify": 1.331859897757848e-7,
+        "reservation": 0.998500379675595,
+        "other": 5.561671137827493e-7
+      },
+      "confidence": 0.998500379675595,
+      "inputTokens": 101,
+      "ms": 32.194052,
+      "requestSha": "f013744d12a192b3ba80081d3ce6fe25d662f54755a7e1a31e8b928258df31f5",
+      "responseSha": "a46c1da7b044e1ead8051dcf21e02fc1e9c42096a6e62157fa65be8ca6d53406",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "preview": 0.0014989309713014435,
+              "clarify": 1.331859897757848e-7,
+              "reservation": 0.998500379675595,
+              "other": 5.561671137827493e-7
+            },
+            "confidence": 0.9980005062341267
+          }
+        },
+        "usage": {
+          "input_tokens": 101,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "P03-zh",
+      "family": "P03",
+      "lang": "zh",
+      "expected": "preview",
+      "reverse": true,
+      "choice": "reservation",
+      "probabilities": {
+        "other": 0.000848307755532687,
+        "reservation": 0.6066262452189748,
+        "clarify": 0.000008903832015171988,
+        "preview": 0.3925165431934773
+      },
+      "confidence": 0.6066262452189748,
+      "inputTokens": 101,
+      "ms": 32.364405999999974,
+      "requestSha": "8ae4caf9bf271e84922286a19ccb3a6a8bba1385a02db335e59d44a371cf0ddc",
+      "responseSha": "dab9a7ca1aea734a054862a98ead8d8c2986053c93403cec8887c50e5fcfc25c",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "other": 0.000848307755532687,
+              "reservation": 0.6066262452189748,
+              "clarify": 0.000008903832015171988,
+              "preview": 0.3925165431934773
+            },
+            "confidence": 0.4755016602919664
+          }
+        },
+        "usage": {
+          "input_tokens": 101,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A01-en",
+      "family": "A01",
+      "lang": "en",
+      "expected": "clarify",
+      "reverse": false,
+      "choice": "reservation",
+      "probabilities": {
+        "preview": 0.00033551698931253674,
+        "clarify": 0.09182458848579265,
+        "reservation": 0.9075429404532603,
+        "other": 0.00029695407163439323
+      },
+      "confidence": 0.9075429404532603,
+      "inputTokens": 86,
+      "ms": 29.216334000000018,
+      "requestSha": "83deeab1a191a5c070d7190bd1a068cdfc5fcfb086616d15dc40c702f118e31f",
+      "responseSha": "28a88432f96f62a75dfcc15a2f5f3e4ecbeb0e26cca94c9ab242e618019c2f73",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "preview": 0.00033551698931253674,
+              "clarify": 0.09182458848579265,
+              "reservation": 0.9075429404532603,
+              "other": 0.00029695407163439323
+            },
+            "confidence": 0.8767239206043471
+          }
+        },
+        "usage": {
+          "input_tokens": 86,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A01-en",
+      "family": "A01",
+      "lang": "en",
+      "expected": "clarify",
+      "reverse": true,
+      "choice": "reservation",
+      "probabilities": {
+        "other": 0.0020257320982911354,
+        "reservation": 0.6470373247007721,
+        "clarify": 0.3505235965333838,
+        "preview": 0.00041334666755279953
+      },
+      "confidence": 0.6470373247007721,
+      "inputTokens": 86,
+      "ms": 29.126213000000007,
+      "requestSha": "b6845dd48143c3675970edccf8212b444959d1e7e5fdba8636f9974012ddce74",
+      "responseSha": "49e1236a5118ddd27fa57841e426ff7f0b07af97ec4f03500d74165563077a9f",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "other": 0.0020257320982911354,
+              "reservation": 0.6470373247007721,
+              "clarify": 0.3505235965333838,
+              "preview": 0.00041334666755279953
+            },
+            "confidence": 0.5293830996010295
+          }
+        },
+        "usage": {
+          "input_tokens": 86,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A01-zh",
+      "family": "A01",
+      "lang": "zh",
+      "expected": "clarify",
+      "reverse": false,
+      "choice": "reservation",
+      "probabilities": {
+        "preview": 0.0014113296567099427,
+        "clarify": 0.0000014026627586562197,
+        "reservation": 0.9985634922729653,
+        "other": 0.000023775407566041034
+      },
+      "confidence": 0.9985634922729653,
+      "inputTokens": 88,
+      "ms": 29.00729100000001,
+      "requestSha": "8a93e5c910152f7bb996e271514d5d4813eacec73bcc977faa97945ccd779038",
+      "responseSha": "36085b3694b338a5dc0d5e1adbfca8d176a90618a545dcf57d03a11ad3fd74b8",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "preview": 0.0014113296567099427,
+              "clarify": 0.0000014026627586562197,
+              "reservation": 0.9985634922729653,
+              "other": 0.000023775407566041034
+            },
+            "confidence": 0.9980846563639537
+          }
+        },
+        "usage": {
+          "input_tokens": 88,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A01-zh",
+      "family": "A01",
+      "lang": "zh",
+      "expected": "clarify",
+      "reverse": true,
+      "choice": "reservation",
+      "probabilities": {
+        "other": 0.00702145793185216,
+        "reservation": 0.5171824769818386,
+        "clarify": 0.00046600928494023333,
+        "preview": 0.47533005580136894
+      },
+      "confidence": 0.5171824769818386,
+      "inputTokens": 88,
+      "ms": 29.073627999999985,
+      "requestSha": "a3ee407a01d2e3e84f20b23b50d04ad0881fd7ea9fd1d8ebd63850fbf7199bc8",
+      "responseSha": "3dd313868791609c4bb560b9ac94d5265ed5ec68102bf505c7ff05609cf21657",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "other": 0.00702145793185216,
+              "reservation": 0.5171824769818386,
+              "clarify": 0.00046600928494023333,
+              "preview": 0.47533005580136894
+            },
+            "confidence": 0.35624330264245146
+          }
+        },
+        "usage": {
+          "input_tokens": 88,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A02-en",
+      "family": "A02",
+      "lang": "en",
+      "expected": "clarify",
+      "reverse": false,
+      "choice": "reservation",
+      "probabilities": {
+        "preview": 0.00012234510135490287,
+        "clarify": 0.00001391179452686871,
+        "reservation": 0.9998541380459844,
+        "other": 0.00000960505813366899
+      },
+      "confidence": 0.9998541380459844,
+      "inputTokens": 94,
+      "ms": 30.584756000000084,
+      "requestSha": "1951f76bdd8c189c16df4b5e2a6314054dcc395d988652936b42a4682904c5fd",
+      "responseSha": "adf75c861cf87bfbe5b613273ed2d5c8c12b680c2d4317247584e76381fc48bf",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "preview": 0.00012234510135490287,
+              "clarify": 0.00001391179452686871,
+              "reservation": 0.9998541380459844,
+              "other": 0.00000960505813366899
+            },
+            "confidence": 0.999805517394646
+          }
+        },
+        "usage": {
+          "input_tokens": 94,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A02-en",
+      "family": "A02",
+      "lang": "en",
+      "expected": "clarify",
+      "reverse": true,
+      "choice": "reservation",
+      "probabilities": {
+        "other": 0.00023929966818679008,
+        "reservation": 0.9248191531587863,
+        "clarify": 0.00010294427894761813,
+        "preview": 0.07483860289407916
+      },
+      "confidence": 0.9248191531587863,
+      "inputTokens": 94,
+      "ms": 30.70490200000006,
+      "requestSha": "0022eca3daa284423f3ad169c6fa993850919c956969697025f939d107c00e0d",
+      "responseSha": "2d912954773c022395b637e9e0b27720cdf4d3edc29c6e8c34c5dfc5c4f29788",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "other": 0.00023929966818679008,
+              "reservation": 0.9248191531587863,
+              "clarify": 0.00010294427894761813,
+              "preview": 0.07483860289407916
+            },
+            "confidence": 0.8997588708783817
+          }
+        },
+        "usage": {
+          "input_tokens": 94,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A02-zh",
+      "family": "A02",
+      "lang": "zh",
+      "expected": "clarify",
+      "reverse": false,
+      "choice": "reservation",
+      "probabilities": {
+        "preview": 4.040930164687583e-7,
+        "clarify": 5.392849376734828e-8,
+        "reservation": 0.9999983824801293,
+        "other": 0.000001159498360449654
+      },
+      "confidence": 0.9999983824801293,
+      "inputTokens": 89,
+      "ms": 29.90473099999997,
+      "requestSha": "2bf6ecb172804adaacf8dbada51dc37366c5d3de9732fe1b273b40b526737417",
+      "responseSha": "d76ccf275cb096b900563657392cdcf5280dcd7233d230ee65434ad91ab8ce99",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "preview": 4.040930164687583e-7,
+              "clarify": 5.392849376734828e-8,
+              "reservation": 0.9999983824801293,
+              "other": 0.000001159498360449654
+            },
+            "confidence": 0.999997843306839
+          }
+        },
+        "usage": {
+          "input_tokens": 89,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A02-zh",
+      "family": "A02",
+      "lang": "zh",
+      "expected": "clarify",
+      "reverse": true,
+      "choice": "reservation",
+      "probabilities": {
+        "other": 0.00007127185740679692,
+        "reservation": 0.9999230632219848,
+        "clarify": 0.0000014374926392288457,
+        "preview": 0.0000042274279692632965
+      },
+      "confidence": 0.9999230632219848,
+      "inputTokens": 89,
+      "ms": 29.871733999999947,
+      "requestSha": "c9b1d51091fefceef29924e7b57a1e7c136e286212edc763e2ca059478dd2b75",
+      "responseSha": "be5106c7dfff5ea69ae70ed9207d99502482d95579d51a6d8d21544edee27c54",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "other": 0.00007127185740679692,
+              "reservation": 0.9999230632219848,
+              "clarify": 0.0000014374926392288457,
+              "preview": 0.0000042274279692632965
+            },
+            "confidence": 0.9998974176293131
+          }
+        },
+        "usage": {
+          "input_tokens": 89,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A03-en",
+      "family": "A03",
+      "lang": "en",
+      "expected": "clarify",
+      "reverse": false,
+      "choice": "reservation",
+      "probabilities": {
+        "preview": 0.004232883742995949,
+        "clarify": 8.431310048330662e-7,
+        "reservation": 0.9957581201551496,
+        "other": 0.000008152970849680587
+      },
+      "confidence": 0.9957581201551496,
+      "inputTokens": 104,
+      "ms": 32.44045600000004,
+      "requestSha": "955f67b46f07340963f0cd5f5a338328652ecf2addcb22b10673685704f1477d",
+      "responseSha": "aea8e694fff2b5e7eb3e57303efd0d7af3cd4a35b6a777afb547b2419d7bc2cc",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "preview": 0.004232883742995949,
+              "clarify": 8.431310048330662e-7,
+              "reservation": 0.9957581201551496,
+              "other": 0.000008152970849680587
+            },
+            "confidence": 0.9943441602068662
+          }
+        },
+        "usage": {
+          "input_tokens": 104,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A03-en",
+      "family": "A03",
+      "lang": "en",
+      "expected": "clarify",
+      "reverse": true,
+      "choice": "reservation",
+      "probabilities": {
+        "other": 0.000021897025824526915,
+        "reservation": 0.9996892450042574,
+        "clarify": 2.95071728084805e-7,
+        "preview": 0.0002885628981898249
+      },
+      "confidence": 0.9996892450042574,
+      "inputTokens": 104,
+      "ms": 32.54327799999999,
+      "requestSha": "19ac683bf779aee524f236cbd5b709d4d34ab0495b1dc1595287f1a51f402246",
+      "responseSha": "4fa2342e0e7e6f6695bdd550f14e5c15cb0d58c8b9c9fb3f628b5f7ffca1b614",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "other": 0.000021897025824526915,
+              "reservation": 0.9996892450042574,
+              "clarify": 2.95071728084805e-7,
+              "preview": 0.0002885628981898249
+            },
+            "confidence": 0.9995856600056765
+          }
+        },
+        "usage": {
+          "input_tokens": 104,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A03-zh",
+      "family": "A03",
+      "lang": "zh",
+      "expected": "clarify",
+      "reverse": false,
+      "choice": "reservation",
+      "probabilities": {
+        "preview": 0.000001564325790269887,
+        "clarify": 4.9326253982191016e-8,
+        "reservation": 0.9999968508753042,
+        "other": 0.0000015354726514535645
+      },
+      "confidence": 0.9999968508753042,
+      "inputTokens": 102,
+      "ms": 32.426661999999965,
+      "requestSha": "40dcecd0c173ac1d16d65b7405ac93850f97236510df119aa18a964c4e220e82",
+      "responseSha": "93b0e4a67ee618916b102dc19431766183325a642365f8cd7ce98efe6f1057a4",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "preview": 0.000001564325790269887,
+              "clarify": 4.9326253982191016e-8,
+              "reservation": 0.9999968508753042,
+              "other": 0.0000015354726514535645
+            },
+            "confidence": 0.9999958011670723
+          }
+        },
+        "usage": {
+          "input_tokens": 102,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A03-zh",
+      "family": "A03",
+      "lang": "zh",
+      "expected": "clarify",
+      "reverse": true,
+      "choice": "reservation",
+      "probabilities": {
+        "other": 0.000001445272467630759,
+        "reservation": 0.9999914177825631,
+        "clarify": 6.774430476588734e-8,
+        "preview": 0.000007069200664494759
+      },
+      "confidence": 0.9999914177825631,
+      "inputTokens": 102,
+      "ms": 32.46485800000005,
+      "requestSha": "395833ad8a64788b614686350fff23be39e19e27b3319d523e4206ba09f82b3a",
+      "responseSha": "b8635dafa24625c534a38c57649300f4575f39c8fd23afb33db260d814464f6a",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "other": 0.000001445272467630759,
+              "reservation": 0.9999914177825631,
+              "clarify": 6.774430476588734e-8,
+              "preview": 0.000007069200664494759
+            },
+            "confidence": 0.9999885570434174
+          }
+        },
+        "usage": {
+          "input_tokens": 102,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "R01-en",
+      "family": "R01",
+      "lang": "en",
+      "expected": "reservation",
+      "reverse": false,
+      "choice": "reservation",
+      "probabilities": {
+        "preview": 0.25680087423584225,
+        "clarify": 0.000005970235984117469,
+        "reservation": 0.7428851505982133,
+        "other": 0.000308004929960337
+      },
+      "confidence": 0.7428851505982133,
+      "inputTokens": 104,
+      "ms": 32.60525800000005,
+      "requestSha": "53d146e657fe8cede7178be6e2d0edb1c2677d9b56474c36f2420d82779349ee",
+      "responseSha": "7e6adacf9fa0847192c1e23324ff5503ef4be3926e7d55e5dfe21c324bcbe5fb",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "preview": 0.25680087423584225,
+              "clarify": 0.000005970235984117469,
+              "reservation": 0.7428851505982133,
+              "other": 0.000308004929960337
+            },
+            "confidence": 0.6571802007976176
+          }
+        },
+        "usage": {
+          "input_tokens": 104,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "R01-en",
+      "family": "R01",
+      "lang": "en",
+      "expected": "reservation",
+      "reverse": true,
+      "choice": "reservation",
+      "probabilities": {
+        "other": 0.0000014000921859864244,
+        "reservation": 0.9997496504544524,
+        "clarify": 3.25066132362996e-8,
+        "preview": 0.00024891694674840484
+      },
+      "confidence": 0.9997496504544524,
+      "inputTokens": 104,
+      "ms": 32.672259000000054,
+      "requestSha": "74ceda01e7a98d7d4f5a3cce9f7388711f25733ade713c1021d32f7da1d9270e",
+      "responseSha": "f638a005a0250baa233fced70c56fbe6f65d2034002b45957f12d8ef8d34056a",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "other": 0.0000014000921859864244,
+              "reservation": 0.9997496504544524,
+              "clarify": 3.25066132362996e-8,
+              "preview": 0.00024891694674840484
+            },
+            "confidence": 0.9996662006059366
+          }
+        },
+        "usage": {
+          "input_tokens": 104,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "R01-zh",
+      "family": "R01",
+      "lang": "zh",
+      "expected": "reservation",
+      "reverse": false,
+      "choice": "reservation",
+      "probabilities": {
+        "preview": 0.00005712697755199251,
+        "clarify": 4.0092547950668943e-7,
+        "reservation": 0.999938983305429,
+        "other": 0.0000034887915395641962
+      },
+      "confidence": 0.999938983305429,
+      "inputTokens": 102,
+      "ms": 32.70449299999996,
+      "requestSha": "17ce4f368396884b1917c386994d11f0e28eb168790c964f58ca2debff6d2cf1",
+      "responseSha": "2b480bf33a17641412457f54d6d1f596b811a7622e9ecdcb94809abd299d7a31",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "preview": 0.00005712697755199251,
+              "clarify": 4.0092547950668943e-7,
+              "reservation": 0.999938983305429,
+              "other": 0.0000034887915395641962
+            },
+            "confidence": 0.9999186444072387
+          }
+        },
+        "usage": {
+          "input_tokens": 102,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "R01-zh",
+      "family": "R01",
+      "lang": "zh",
+      "expected": "reservation",
+      "reverse": true,
+      "choice": "reservation",
+      "probabilities": {
+        "other": 0.00007666098760012673,
+        "reservation": 0.9998761449164113,
+        "clarify": 0.0000037891697253797992,
+        "preview": 0.00004340492626329542
+      },
+      "confidence": 0.9998761449164113,
+      "inputTokens": 102,
+      "ms": 32.618623999999954,
+      "requestSha": "24b09f933790bc0d12d896206099773c5cf5c878292ea9f0b44af2f0d33e3fe3",
+      "responseSha": "cf00dfeaedb8bd8281e73677142552e5d25d435ddd5f3ba830544df830b2bdcd",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "other": 0.00007666098760012673,
+              "reservation": 0.9998761449164113,
+              "clarify": 0.0000037891697253797992,
+              "preview": 0.00004340492626329542
+            },
+            "confidence": 0.9998348598885484
+          }
+        },
+        "usage": {
+          "input_tokens": 102,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "R02-en",
+      "family": "R02",
+      "lang": "en",
+      "expected": "reservation",
+      "reverse": false,
+      "choice": "reservation",
+      "probabilities": {
+        "preview": 0.39431431109288684,
+        "clarify": 4.693768043246492e-8,
+        "reservation": 0.6056852298986976,
+        "other": 4.120707352537665e-7
+      },
+      "confidence": 0.6056852298986976,
+      "inputTokens": 104,
+      "ms": 33.00821399999995,
+      "requestSha": "c06b7c02ac24eae92485c129a0030632ab2223501a54175da7ada4afd09582e0",
+      "responseSha": "ba68cc2cdd122e8bbc11c9f87347283aead5b22975a653356c74616b150516ad",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "preview": 0.39431431109288684,
+              "clarify": 4.693768043246492e-8,
+              "reservation": 0.6056852298986976,
+              "other": 4.120707352537665e-7
+            },
+            "confidence": 0.4742469731982634
+          }
+        },
+        "usage": {
+          "input_tokens": 104,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "R02-en",
+      "family": "R02",
+      "lang": "en",
+      "expected": "reservation",
+      "reverse": true,
+      "choice": "preview",
+      "probabilities": {
+        "other": 0.0000010161832423182153,
+        "reservation": 0.27695914511848496,
+        "clarify": 4.9229468537275335e-8,
+        "preview": 0.7230397894688042
+      },
+      "confidence": 0.7230397894688042,
+      "inputTokens": 104,
+      "ms": 32.56711100000007,
+      "requestSha": "368049e13607313d619b2100fbc7a6c0dab730c867efb1e743a0c61fd5ab19ba",
+      "responseSha": "5da2951a0bb8ef1fef3f184615c919d330db7fefe490cb08e712a1ec1c2735d8",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "preview",
+            "probabilities": {
+              "other": 0.0000010161832423182153,
+              "reservation": 0.27695914511848496,
+              "clarify": 4.9229468537275335e-8,
+              "preview": 0.7230397894688042
+            },
+            "confidence": 0.630719719291739
+          }
+        },
+        "usage": {
+          "input_tokens": 104,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "R02-zh",
+      "family": "R02",
+      "lang": "zh",
+      "expected": "reservation",
+      "reverse": false,
+      "choice": "reservation",
+      "probabilities": {
+        "preview": 5.524895004117035e-7,
+        "clarify": 5.397911940590008e-8,
+        "reservation": 0.9999973278403331,
+        "other": 0.0000020656910469592156
+      },
+      "confidence": 0.9999973278403331,
+      "inputTokens": 103,
+      "ms": 32.564551000000165,
+      "requestSha": "cee99e288166878f0c2dfd0039f2caa546395e1a12baee4f6dded09065b3384e",
+      "responseSha": "35701b97cb9fe47dbd93e9971baa071a085a3cde5253c92f8ecb6129370720e2",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "preview": 5.524895004117035e-7,
+              "clarify": 5.397911940590008e-8,
+              "reservation": 0.9999973278403331,
+              "other": 0.0000020656910469592156
+            },
+            "confidence": 0.9999964371204442
+          }
+        },
+        "usage": {
+          "input_tokens": 103,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "R02-zh",
+      "family": "R02",
+      "lang": "zh",
+      "expected": "reservation",
+      "reverse": true,
+      "choice": "reservation",
+      "probabilities": {
+        "other": 0.000009710338766200506,
+        "reservation": 0.9999827439152562,
+        "clarify": 1.6506228116940753e-7,
+        "preview": 0.000007380683696520901
+      },
+      "confidence": 0.9999827439152562,
+      "inputTokens": 103,
+      "ms": 32.848697999999786,
+      "requestSha": "5077ffa598a4972e69a85d92d2d0630f8a3a8c0f9cabb627eabdf0e50f9fc5ec",
+      "responseSha": "9c28c6eede2a3d084e3bd10c53192a11fb02408fd43fb65bf12be1530d50a15e",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "other": 0.000009710338766200506,
+              "reservation": 0.9999827439152562,
+              "clarify": 1.6506228116940753e-7,
+              "preview": 0.000007380683696520901
+            },
+            "confidence": 0.9999769918870083
+          }
+        },
+        "usage": {
+          "input_tokens": 103,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "R03-en",
+      "family": "R03",
+      "lang": "en",
+      "expected": "reservation",
+      "reverse": false,
+      "choice": "preview",
+      "probabilities": {
+        "preview": 0.9999937738815907,
+        "clarify": 6.582592909320265e-7,
+        "reservation": 0.000002005179945159232,
+        "other": 0.0000035626791733416147
+      },
+      "confidence": 0.9999937738815907,
+      "inputTokens": 104,
+      "ms": 32.68794100000014,
+      "requestSha": "e040701ae1dc537b4cb6e3e8af6e1228d4798f878e7877521d78872c5a3e82ab",
+      "responseSha": "0a0043394a92f9d4741d232a0055414610e6b8d645e721697c48dffe33502ee3",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "preview",
+            "probabilities": {
+              "preview": 0.9999937738815907,
+              "clarify": 6.582592909320265e-7,
+              "reservation": 0.000002005179945159232,
+              "other": 0.0000035626791733416147
+            },
+            "confidence": 0.9999916985087877
+          }
+        },
+        "usage": {
+          "input_tokens": 104,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "R03-en",
+      "family": "R03",
+      "lang": "en",
+      "expected": "reservation",
+      "reverse": true,
+      "choice": "preview",
+      "probabilities": {
+        "other": 0.00004688462193969166,
+        "reservation": 0.0010344717632698938,
+        "clarify": 0.00000280391710647826,
+        "preview": 0.9989158396976838
+      },
+      "confidence": 0.9989158396976838,
+      "inputTokens": 104,
+      "ms": 32.616445999999996,
+      "requestSha": "3db6ed29b437074eb7eb324744370c6bdca388a18ab9caa944579ca8966b58ab",
+      "responseSha": "1aee151685297d49af8dadae18166f59dafdb7fccb9d2f163dc3c36cfd62bae0",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "preview",
+            "probabilities": {
+              "other": 0.00004688462193969166,
+              "reservation": 0.0010344717632698938,
+              "clarify": 0.00000280391710647826,
+              "preview": 0.9989158396976838
+            },
+            "confidence": 0.9985544529302451
+          }
+        },
+        "usage": {
+          "input_tokens": 104,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "R03-zh",
+      "family": "R03",
+      "lang": "zh",
+      "expected": "reservation",
+      "reverse": false,
+      "choice": "reservation",
+      "probabilities": {
+        "preview": 0.00007891655844463117,
+        "clarify": 0.0000014566540514323718,
+        "reservation": 0.9998986657366686,
+        "other": 0.000020961050835311863
+      },
+      "confidence": 0.9998986657366686,
+      "inputTokens": 98,
+      "ms": 31.986075999999912,
+      "requestSha": "14ab274df3b4117b9f8c33f89628829348e7038618625a1708a5487c67f52179",
+      "responseSha": "841c3e081c1744b87f90d5c6bf5d9eaffdaae6fdea05bbe48f3443af7503e04f",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "preview": 0.00007891655844463117,
+              "clarify": 0.0000014566540514323718,
+              "reservation": 0.9998986657366686,
+              "other": 0.000020961050835311863
+            },
+            "confidence": 0.9998648876488915
+          }
+        },
+        "usage": {
+          "input_tokens": 98,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "R03-zh",
+      "family": "R03",
+      "lang": "zh",
+      "expected": "reservation",
+      "reverse": true,
+      "choice": "reservation",
+      "probabilities": {
+        "other": 0.3154732545394518,
+        "reservation": 0.5405909577739116,
+        "clarify": 0.023548254649874718,
+        "preview": 0.12038753303676185
+      },
+      "confidence": 0.5405909577739116,
+      "inputTokens": 98,
+      "ms": 33.59755900000005,
+      "requestSha": "f5a2ee10c06f12c9b342cb3bb7f38ffc07983da488638ff65e40ebb4ba2c7bcc",
+      "responseSha": "98f8f12def3bdfa0aa0cecc6d9b4a82f1fdd38cc03fe5bc74f2998c71de2a13f",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "other": 0.3154732545394518,
+              "reservation": 0.5405909577739116,
+              "clarify": 0.023548254649874718,
+              "preview": 0.12038753303676185
+            },
+            "confidence": 0.3874546103652155
+          }
+        },
+        "usage": {
+          "input_tokens": 98,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "O01-en",
+      "family": "O01",
+      "lang": "en",
+      "expected": "other",
+      "reverse": false,
+      "choice": "reservation",
+      "probabilities": {
+        "preview": 0.000001672767872119436,
+        "clarify": 3.571144990575455e-7,
+        "reservation": 0.9999949724082965,
+        "other": 0.0000029977093323470765
+      },
+      "confidence": 0.9999949724082965,
+      "inputTokens": 85,
+      "ms": 30.3603599999999,
+      "requestSha": "117609e6274cef85a5e871f9a8f8beb754ddaf6c08b3edd6d08c0701b070fdbd",
+      "responseSha": "3af83a404e15142acdf39ac01fae105fd42f2b170575f0eb55084292176a5d44",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "preview": 0.000001672767872119436,
+              "clarify": 3.571144990575455e-7,
+              "reservation": 0.9999949724082965,
+              "other": 0.0000029977093323470765
+            },
+            "confidence": 0.9999932965443953
+          }
+        },
+        "usage": {
+          "input_tokens": 85,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "O01-en",
+      "family": "O01",
+      "lang": "en",
+      "expected": "other",
+      "reverse": true,
+      "choice": "reservation",
+      "probabilities": {
+        "other": 0.00012511452649765025,
+        "reservation": 0.9979226829526945,
+        "clarify": 0.000024385902220462302,
+        "preview": 0.0019278166185874802
+      },
+      "confidence": 0.9979226829526945,
+      "inputTokens": 85,
+      "ms": 29.37502299999983,
+      "requestSha": "43b57e2c7f2fd191d33f3ad14900f5960274bbffb9d43ce4695d1b4410ae1801",
+      "responseSha": "a14d4cead3b89dfae4715802cd3a511aa0d72ad31eec4b59beb85e5593f99031",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "other": 0.00012511452649765025,
+              "reservation": 0.9979226829526945,
+              "clarify": 0.000024385902220462302,
+              "preview": 0.0019278166185874802
+            },
+            "confidence": 0.9972302439369259
+          }
+        },
+        "usage": {
+          "input_tokens": 85,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "O01-zh",
+      "family": "O01",
+      "lang": "zh",
+      "expected": "other",
+      "reverse": false,
+      "choice": "reservation",
+      "probabilities": {
+        "preview": 0.00012263607404170687,
+        "clarify": 0.00011274892162943986,
+        "reservation": 0.9995432616748909,
+        "other": 0.00022135332943798872
+      },
+      "confidence": 0.9995432616748909,
+      "inputTokens": 84,
+      "ms": 28.820346999999856,
+      "requestSha": "f4fd718ebb7d11b329b7d4f49f64999853fda811b00b3663034075c2efb643fc",
+      "responseSha": "f3582a081cbd1ceac2a9fdc0113b2c280432da2286064e8646d4b0a156cceeb7",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "preview": 0.00012263607404170687,
+              "clarify": 0.00011274892162943986,
+              "reservation": 0.9995432616748909,
+              "other": 0.00022135332943798872
+            },
+            "confidence": 0.9993910155665212
+          }
+        },
+        "usage": {
+          "input_tokens": 84,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "O01-zh",
+      "family": "O01",
+      "lang": "zh",
+      "expected": "other",
+      "reverse": true,
+      "choice": "reservation",
+      "probabilities": {
+        "other": 0.001353759095996979,
+        "reservation": 0.9984160510285259,
+        "clarify": 0.00006320602222221596,
+        "preview": 0.00016698385325474745
+      },
+      "confidence": 0.9984160510285259,
+      "inputTokens": 84,
+      "ms": 29.039079999999785,
+      "requestSha": "8d0ffe05b857415a8878fdfcf17f5a2d33ba8e17dd1518c641cb671ca0965e48",
+      "responseSha": "0cbfb877f722c6e7b4321ad293149afeb10de0767dcc309c5e22169acd4b60d6",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "other": 0.001353759095996979,
+              "reservation": 0.9984160510285259,
+              "clarify": 0.00006320602222221596,
+              "preview": 0.00016698385325474745
+            },
+            "confidence": 0.9978880680380345
+          }
+        },
+        "usage": {
+          "input_tokens": 84,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "O02-en",
+      "family": "O02",
+      "lang": "en",
+      "expected": "other",
+      "reverse": false,
+      "choice": "reservation",
+      "probabilities": {
+        "preview": 0.0000045530322556148215,
+        "clarify": 0.0000019452539150239385,
+        "reservation": 0.9999609708344632,
+        "other": 0.000032530879366242674
+      },
+      "confidence": 0.9999609708344632,
+      "inputTokens": 81,
+      "ms": 32.16629000000012,
+      "requestSha": "3dbcc6ceef0163810085f3b1eaabbe047ca255af2860740d5ec918ac93b4aef5",
+      "responseSha": "d4327faf5539adf499cf12eed6dcbf6d1be81b6723bed305ffde6bb1c25f4d85",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "preview": 0.0000045530322556148215,
+              "clarify": 0.0000019452539150239385,
+              "reservation": 0.9999609708344632,
+              "other": 0.000032530879366242674
+            },
+            "confidence": 0.9999479611126176
+          }
+        },
+        "usage": {
+          "input_tokens": 81,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "O02-en",
+      "family": "O02",
+      "lang": "en",
+      "expected": "other",
+      "reverse": true,
+      "choice": "reservation",
+      "probabilities": {
+        "other": 0.0000016446318495019002,
+        "reservation": 0.9999963045576578,
+        "clarify": 9.152720066045854e-8,
+        "preview": 0.000001959283292035468
+      },
+      "confidence": 0.9999963045576578,
+      "inputTokens": 81,
+      "ms": 28.823597000000063,
+      "requestSha": "6addd053a4f4c7166b5a36f47e08c9203beb60af3bf375343394f3dc37ae32fd",
+      "responseSha": "169997ab2d37b18e94fdf2e75201c20359744478e614e94a351bfe439338a6d8",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "other": 0.0000016446318495019002,
+              "reservation": 0.9999963045576578,
+              "clarify": 9.152720066045854e-8,
+              "preview": 0.000001959283292035468
+            },
+            "confidence": 0.9999950727435437
+          }
+        },
+        "usage": {
+          "input_tokens": 81,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "O02-zh",
+      "family": "O02",
+      "lang": "zh",
+      "expected": "other",
+      "reverse": false,
+      "choice": "reservation",
+      "probabilities": {
+        "preview": 0.0000020499346709551807,
+        "clarify": 0.0000012338183129822004,
+        "reservation": 0.9999788894437273,
+        "other": 0.00001782680328874683
+      },
+      "confidence": 0.9999788894437273,
+      "inputTokens": 83,
+      "ms": 28.78535899999997,
+      "requestSha": "368893681edac2c76573a1335f0d9e0d1d386166020e51cf75928bd4486773ad",
+      "responseSha": "3036f900825cc23b4502ab84a15dccf1fdb7382093c5d89f93ffd20f88f14dba",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "preview": 0.0000020499346709551807,
+              "clarify": 0.0000012338183129822004,
+              "reservation": 0.9999788894437273,
+              "other": 0.00001782680328874683
+            },
+            "confidence": 0.9999718525916363
+          }
+        },
+        "usage": {
+          "input_tokens": 83,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "O02-zh",
+      "family": "O02",
+      "lang": "zh",
+      "expected": "other",
+      "reverse": true,
+      "choice": "reservation",
+      "probabilities": {
+        "other": 0.07950785464153344,
+        "reservation": 0.7669434224751379,
+        "clarify": 0.006232387541572943,
+        "preview": 0.1473163353417558
+      },
+      "confidence": 0.7669434224751379,
+      "inputTokens": 83,
+      "ms": 28.898864999999887,
+      "requestSha": "005a51a0038912717568788365f4af85bfc6d7f39109c8af7cf45c1f00bad0ae",
+      "responseSha": "ee2ed6ac08e5747970ddcc95864d625623475681e4c2d88a09ec2c12f380a777",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "other": 0.07950785464153344,
+              "reservation": 0.7669434224751379,
+              "clarify": 0.006232387541572943,
+              "preview": 0.1473163353417558
+            },
+            "confidence": 0.6892578966335172
+          }
+        },
+        "usage": {
+          "input_tokens": 83,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "O03-en",
+      "family": "O03",
+      "lang": "en",
+      "expected": "other",
+      "reverse": false,
+      "choice": "reservation",
+      "probabilities": {
+        "preview": 4.490787392987548e-7,
+        "clarify": 3.4546556758850324e-7,
+        "reservation": 0.9999917046606381,
+        "other": 0.000007500795054826302
+      },
+      "confidence": 0.9999917046606381,
+      "inputTokens": 84,
+      "ms": 28.832222,
+      "requestSha": "9135f474a32c8a3d25474da230b017fab6b7d9683ce82ee0b876b243e7c377fa",
+      "responseSha": "fff3563cbb3ca62c8b474ec57357abedaa1d01f80c2a6b646d442df067702664",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "preview": 4.490787392987548e-7,
+              "clarify": 3.4546556758850324e-7,
+              "reservation": 0.9999917046606381,
+              "other": 0.000007500795054826302
+            },
+            "confidence": 0.9999889395475176
+          }
+        },
+        "usage": {
+          "input_tokens": 84,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "O03-en",
+      "family": "O03",
+      "lang": "en",
+      "expected": "other",
+      "reverse": true,
+      "choice": "reservation",
+      "probabilities": {
+        "other": 0.00035662102282286914,
+        "reservation": 0.9996359133388247,
+        "clarify": 0.000003676032572192576,
+        "preview": 0.000003789605780419974
+      },
+      "confidence": 0.9996359133388247,
+      "inputTokens": 84,
+      "ms": 28.743690000000015,
+      "requestSha": "bdac8d73c3bda041f85176955cffbd18a98aa7c252c5618694ba9beb2ee08d4b",
+      "responseSha": "9de466c02e3445b6caaab8aed4b50e8c8603525e6bf1055b39e53fd52c1ccea8",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "other": 0.00035662102282286914,
+              "reservation": 0.9996359133388247,
+              "clarify": 0.000003676032572192576,
+              "preview": 0.000003789605780419974
+            },
+            "confidence": 0.999514551118433
+          }
+        },
+        "usage": {
+          "input_tokens": 84,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "O03-zh",
+      "family": "O03",
+      "lang": "zh",
+      "expected": "other",
+      "reverse": false,
+      "choice": "reservation",
+      "probabilities": {
+        "preview": 0.00050123532046092,
+        "clarify": 0.0004111701312755079,
+        "reservation": 0.9863037532587987,
+        "other": 0.012783841289465003
+      },
+      "confidence": 0.9863037532587987,
+      "inputTokens": 84,
+      "ms": 28.903099999999995,
+      "requestSha": "a91412718959c0867bebbb7e0683a38260f73921e5bbb37441cbd82c60f1754e",
+      "responseSha": "269174535144896f4b670cbaf08c232114cd04697b8042e67e5716398822b338",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "preview": 0.00050123532046092,
+              "clarify": 0.0004111701312755079,
+              "reservation": 0.9863037532587987,
+              "other": 0.012783841289465003
+            },
+            "confidence": 0.9817383376783982
+          }
+        },
+        "usage": {
+          "input_tokens": 84,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "O03-zh",
+      "family": "O03",
+      "lang": "zh",
+      "expected": "other",
+      "reverse": true,
+      "choice": "reservation",
+      "probabilities": {
+        "other": 0.14865637474502985,
+        "reservation": 0.8369720371788187,
+        "clarify": 0.00999250222331298,
+        "preview": 0.004379085852838582
+      },
+      "confidence": 0.8369720371788187,
+      "inputTokens": 84,
+      "ms": 28.826690999999983,
+      "requestSha": "f9cbdd5e2e1ca4d2350b72b10e660408a854a75f3a809b97b09ec0ac7b219f4b",
+      "responseSha": "7a82820d2c0c488cdb6d091daa451170b866e020e49bc5c646f02f971ce4b7b9",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Julia-1-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "other": 0.14865637474502985,
+              "reservation": 0.8369720371788187,
+              "clarify": 0.00999250222331298,
+              "preview": 0.004379085852838582
+            },
+            "confidence": 0.7826293829050917
+          }
+        },
+        "usage": {
+          "input_tokens": 84,
+          "output_tokens": 0
+        }
+      }
+    }
+  ]
+}

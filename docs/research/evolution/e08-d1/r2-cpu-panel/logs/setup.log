@@ -1,0 +1,71 @@
++ set -euo pipefail
++ ROOT=/home/cc/e08-d1
++ mkdir -p /home/cc/e08-d1/logs /home/cc/e08-d1/bin /home/cc/e08-d1/models /home/cc/e08-d1/receipts /home/cc/e08-d1/serverlogs
++ command -v cmake
++ sudo -n apt-get update -qq
++ sudo -n apt-get install -y -qq cmake
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+Selecting previously unselected package cmake-data.
+(Reading database… (Reading database… 5%(Reading database… 10%(Reading database… 15%(Reading database… 20%(Reading database… 25%(Reading database… 30%(Reading database… 35%(Reading database… 40%(Reading database… 45%(Reading database… 50%(Reading database… 55%(Reading database… 60%(Reading database… 65%(Reading database… 70%(Reading database… 75%(Reading database… 80%(Reading database… 85%(Reading database… 90%(Reading database… 95%(Reading database… 100%(Reading database… 151035 files and directories currently installed.)
+Preparing to unpack …/cmake-data_4.2.3-2ubuntu2_all.deb…
+Unpacking cmake-data (4.2.3-2ubuntu2)…
+Selecting previously unselected package libarchive13t64:amd64.
+Preparing to unpack …/libarchive13t64_3.8.5-1ubuntu2.3_amd64.deb…
+Unpacking libarchive13t64:amd64 (3.8.5-1ubuntu2.3)…
+Selecting previously unselected package libjsoncpp26:amd64.
+Preparing to unpack …/libjsoncpp26_1.9.6-5_amd64.deb…
+Unpacking libjsoncpp26:amd64 (1.9.6-5)…
+Selecting previously unselected package librhash1:amd64.
+Preparing to unpack …/librhash1_1.4.6-1.1_amd64.deb…
+Unpacking librhash1:amd64 (1.4.6-1.1)…
+Selecting previously unselected package cmake.
+Preparing to unpack …/cmake_4.2.3-2ubuntu2_amd64.deb…
+Unpacking cmake (4.2.3-2ubuntu2)…
+Setting up libjsoncpp26:amd64 (1.9.6-5)…
+Setting up cmake-data (4.2.3-2ubuntu2)…
+Setting up librhash1:amd64 (1.4.6-1.1)…
+Setting up libarchive13t64:amd64 (3.8.5-1ubuntu2.3)…
+Setting up cmake (4.2.3-2ubuntu2)…
+Processing triggers for man-db (2.13.1-1build1)…
+Processing triggers for libc-bin (2.43-2ubuntu2.7)…
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+
+Running kernel seems to be up-to-date.
+
+The processor microcode seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
++ cmake --version
++ head -1
+cmake version 4.2.3
++ cd /home/cc/e08-d1
++ '[' '!' -d llama.cpp ']'
++ git clone --depth 1 --branch v1.1.0 https://github.com/ggml-org/llama.cpp
+Cloning into 'llama.cpp'...
+error: RPC failed; curl 92 HTTP/2 stream 5 was not closed cleanly: CANCEL (err 8)
+error: 7526 bytes of body are still expected
+fetch-pack: unexpected disconnect while reading sideband packet
+fatal: early EOF
+fatal: fetch-pack: invalid index-pack output

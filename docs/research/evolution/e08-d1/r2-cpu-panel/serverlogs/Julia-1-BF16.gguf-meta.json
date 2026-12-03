@@ -1,0 +1,127 @@
+{
+  "file": "/home/cc/e08-d1/models/Julia-1-BF16.gguf",
+  "ggufVersion": 3,
+  "tensorCount": 165,
+  "kvCount": 47,
+  "kvSectionBytes": 14864710,
+  "kv": {
+    "general.architecture": "modern-bert",
+    "general.type": "model",
+    "general.name": "Julia-1",
+    "general.size_label": "144M",
+    "general.license": "apache-2.0",
+    "general.tags": {
+      "arrayType": 8,
+      "count": 4,
+      "items": [
+        "decision-model",
+        "text-classification",
+        "multilingual",
+        "routing"
+      ]
+    },
+    "modern-bert.block_count": 24,
+    "modern-bert.context_length": 8192,
+    "modern-bert.embedding_length": 384,
+    "modern-bert.feed_forward_length": {
+      "arrayType": 5,
+      "count": 24,
+      "first": [
+        1152,
+        1152,
+        1152,
+        1152,
+        1152,
+        1152,
+        1152,
+        1152
+      ],
+      "truncated": true
+    },
+    "modern-bert.attention.head_count": 6,
+    "modern-bert.rope.freq_base": 160000,
+    "modern-bert.rope.freq_base_swa": 160000,
+    "modern-bert.attention.layer_norm_rms_epsilon": 0.000009999999747378752,
+    "modern-bert.attention.layer_norm_epsilon": 0.000009999999747378752,
+    "general.file_type": 32,
+    "modern-bert.attention.causal": false,
+    "modern-bert.classifier.pooling_type": 1,
+    "modern-bert.classifier.activation": "gelu",
+    "modern-bert.attention.sliding_window": 128,
+    "modern-bert.attention.sliding_window_pattern": 3,
+    "modern-bert.rope.scaling.type": "none",
+    "modern-bert.vocab_size": 256000,
+    "modern-bert.hidden_activation": "gelu",
+    "modern-bert.decision.type": "laya",
+    "modern-bert.decision.block_count": 2,
+    "modern-bert.decision.max_head_tokens": 256,
+    "general.quantization_version": 2,
+    "tokenizer.ggml.add_bos_token": true,
+    "tokenizer.ggml.add_eos_token": true,
+    "tokenizer.ggml.add_sep_token": false,
+    "tokenizer.ggml.model": "gpt2",
+    "tokenizer.ggml.pre": "mmbert",
+    "tokenizer.ggml.tokens": {
+      "arrayType": 8,
+      "count": 256000,
+      "first": [
+        "<pad>",
+        "<eos>",
+        "<bos>",
+        "<unk>",
+        "<mask>",
+        "<2mass>",
+        "[@BOS@]",
+        "<unused0>"
+      ],
+      "truncated": true
+    },
+    "tokenizer.ggml.token_type": {
+      "arrayType": 5,
+      "count": 256000,
+      "first": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "truncated": true
+    },
+    "tokenizer.ggml.merges": {
+      "arrayType": 8,
+      "count": 580604,
+      "first": [
+        "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n",
+        "▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁ ▁",
+        "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t \t",
+        "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n",
+        "▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁ ▁▁",
+        "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t \t\t",
+        "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n",
+        "▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁ ▁"
+      ],
+      "truncated": true
+    },
+    "tokenizer.ggml.bos_token_id": 2,
+    "tokenizer.ggml.eos_token_id": 1,
+    "tokenizer.ggml.unknown_token_id": 3,
+    "tokenizer.ggml.seperator_token_id": 1,
+    "tokenizer.ggml.padding_token_id": 0,
+    "tokenizer.ggml.mask_token_id": 4,
+    "tokenizer.ggml.clean_spaces": false,
+    "tokenizer.ggml.metaspace.prepend_scheme": "always",
+    "tokenizer.ggml.token_type_count": 3,
+    "tokenizer.chat_template.systemone": "<bos>{{ type }} question: {{ instructions if instructions is string else instructions | tojson }}<eos>{% for o in options %}<mask> {% if o.description %}{{ o.description if o.description is string else o.description | tojson }}{% else %}{{ o.key }}{% endif %}{% endfor %}<eos>{{ state if state is string else state | tojson }}<eos>",
+    "tokenizer.chat_templates": {
+      "arrayType": 8,
+      "count": 1,
+      "items": [
+        "systemone"
+      ]
+    }
+  }
+}

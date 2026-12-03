@@ -1,0 +1,116 @@
+{
+  "file": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+  "ggufVersion": 3,
+  "tensorCount": 165,
+  "kvCount": 45,
+  "kvSectionBytes": 14864923,
+  "kv": {
+    "general.architecture": "modern-bert",
+    "general.type": "model",
+    "general.name": "Laya-Multilingual",
+    "general.size_label": "322M",
+    "modern-bert.block_count": 24,
+    "modern-bert.context_length": 8192,
+    "modern-bert.embedding_length": 768,
+    "modern-bert.feed_forward_length": {
+      "arrayType": 5,
+      "count": 24,
+      "first": [
+        1152,
+        1152,
+        1152,
+        1152,
+        1152,
+        1152,
+        1152,
+        1152
+      ],
+      "truncated": true
+    },
+    "modern-bert.attention.head_count": 12,
+    "modern-bert.rope.freq_base": 160000,
+    "modern-bert.rope.freq_base_swa": 160000,
+    "modern-bert.attention.layer_norm_rms_epsilon": 0.000009999999747378752,
+    "modern-bert.attention.layer_norm_epsilon": 0.000009999999747378752,
+    "modern-bert.attention.causal": false,
+    "modern-bert.classifier.pooling_type": 1,
+    "modern-bert.attention.sliding_window": 128,
+    "modern-bert.attention.sliding_window_pattern": 3,
+    "modern-bert.rope.scaling.type": "none",
+    "modern-bert.vocab_size": 256000,
+    "modern-bert.hidden_activation": "gelu",
+    "modern-bert.decision.type": "laya",
+    "modern-bert.decision.block_count": 2,
+    "modern-bert.decision.max_head_tokens": 256,
+    "modern-bert.decision.temperature.choice": 1,
+    "modern-bert.decision.temperature.score": 1,
+    "modern-bert.decision.temperature.noul": 1,
+    "tokenizer.ggml.add_bos_token": true,
+    "tokenizer.ggml.add_eos_token": true,
+    "tokenizer.ggml.add_sep_token": false,
+    "tokenizer.ggml.model": "gpt2",
+    "tokenizer.ggml.pre": "mmbert",
+    "tokenizer.ggml.tokens": {
+      "arrayType": 8,
+      "count": 256000,
+      "first": [
+        "<pad>",
+        "<eos>",
+        "<bos>",
+        "<unk>",
+        "<mask>",
+        "<2mass>",
+        "[@BOS@]",
+        "<unused0>"
+      ],
+      "truncated": true
+    },
+    "tokenizer.ggml.token_type": {
+      "arrayType": 5,
+      "count": 256000,
+      "first": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "truncated": true
+    },
+    "tokenizer.ggml.merges": {
+      "arrayType": 8,
+      "count": 580604,
+      "first": [
+        "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n",
+        "▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁ ▁",
+        "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t \t",
+        "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n",
+        "▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁ ▁▁",
+        "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t \t\t",
+        "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n",
+        "▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁ ▁"
+      ],
+      "truncated": true
+    },
+    "tokenizer.ggml.bos_token_id": 2,
+    "tokenizer.ggml.eos_token_id": 1,
+    "tokenizer.ggml.unknown_token_id": 3,
+    "tokenizer.ggml.seperator_token_id": 1,
+    "tokenizer.ggml.padding_token_id": 0,
+    "tokenizer.ggml.mask_token_id": 4,
+    "tokenizer.ggml.token_type_count": 3,
+    "tokenizer.chat_template.systemone": "<bos>{{ type }} question: {{ instructions if instructions is string else instructions | tojson }}<eos>{% for o in options %}<mask> {% if type == 'choice' %}{{ o.key }}{% if o.description %}: {{ o.description if o.description is string else o.description | tojson }}{% endif %}{% elif type == 'score' %}level {{ o.key }}: {{ o.description if o.description is string else o.description | tojson }}{% else %}{{ o.key }}: {% if o.description %}{{ o.description if o.description is string else o.description | tojson }}{% elif o.key == 'true' %}yes, the statement holds{% else %}no, the statement does not hold{% endif %}{% endif %}{% endfor %}<eos>{{ state if state is string else state | tojson }}<eos>",
+    "tokenizer.chat_templates": {
+      "arrayType": 8,
+      "count": 1,
+      "items": [
+        "systemone"
+      ]
+    },
+    "general.quantization_version": 2,
+    "general.file_type": 7
+  }
+}

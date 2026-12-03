@@ -1,0 +1,75 @@
++ GGUF=/home/cc/e08-d1/models/Julia-1-Q8_0.gguf
++ TAG=Julia-1-Q8_0
++ RECEIPT=/home/cc/e08-d1/receipts/julia-q8.json
++ ROOT=/home/cc/e08-d1
++ BIN=/home/cc/e08-d1/llama.cpp/build/bin
++ NODE=/home/cc/e08-d1/bin/node/bin/node
++ LOG=/home/cc/e08-d1/serverlogs/Julia-1-Q8_0.log
++ REPORT=/home/cc/e08-d1/serverlogs/Julia-1-Q8_0.runreport.txt
++ tee /home/cc/e08-d1/serverlogs/Julia-1-Q8_0.runreport.txt
+++ date -Is
++ echo '=== combo Julia-1-Q8_0 start 2026-12-03T23:28:17+08:00 ==='
+=== combo Julia-1-Q8_0 start 2026-12-03T23:28:17+08:00 ===
++ EXT_RC=0
++ curl -s --max-time 5 -o /dev/null https://huggingface.co
++ EXT_RC=6
++ echo 'offline_witness_external_curl_rc=6 (nonzero = external net unreachable, expected)'
++ tee -a /home/cc/e08-d1/serverlogs/Julia-1-Q8_0.runreport.txt
+offline_witness_external_curl_rc=6 (nonzero = external net unreachable, expected)
++ /home/cc/e08-d1/bin/node/bin/node /home/cc/e08-d1/harness/dh-e08-d1.mjs --selftest
++ tee /home/cc/e08-d1/serverlogs/Julia-1-Q8_0.selftest.txt
+{"status":"AUTHOR_HARNESS_SELFTEST_PASS_NOT_MODEL_INFERENCE","panelSha":"29dcd87942c00f2a4ba5e4ca2b808ca447f5df683e46f519cf7dee568bfe3b4c","rows":24,"scenarioFamilies":12,"requests":48}
++ /home/cc/e08-d1/bin/node/bin/node /home/cc/e08-d1/scripts/parse-gguf.mjs /home/cc/e08-d1/models/Julia-1-Q8_0.gguf /home/cc/e08-d1/serverlogs/Julia-1-Q8_0.gguf-meta.json
++ tee -a /home/cc/e08-d1/serverlogs/Julia-1-Q8_0.runreport.txt
+GGUF_META_OK version=3 kvCount=47 tensors=165 kvBytes=14864710
+++ date +%s%N
++ START_NS=1796311697653480263
++ SPID=125551
++ echo server_pid=125551
++ COLDLOAD_MS=
++ /home/cc/e08-d1/llama.cpp/build/bin/llama-server -m /home/cc/e08-d1/models/Julia-1-Q8_0.gguf -ngl 0 -c 1024 -b 1024 -ub 1024 --host 127.0.0.1 --port 8080
+++ seq 1 600
++ for i in $(seq 1 600)
+++ curl -s --max-time 2 -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/health
+++ true
++ CODE=000
++ '[' 000 = 200 ']'
++ kill -0 125551
++ sleep 0.5
++ for i in $(seq 1 600)
+++ curl -s --max-time 2 -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/health
++ CODE=503
++ '[' 503 = 200 ']'
++ kill -0 125551
++ sleep 0.5
++ for i in $(seq 1 600)
+++ curl -s --max-time 2 -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/health
++ CODE=200
++ '[' 200 = 200 ']'
+++ date +%s%N
++ NOW_NS=1796311698698653982
++ COLDLOAD_MS=1045
++ break
++ '[' -z 1045 ']'
++ echo cold_load_ms=1045
++ tee -a /home/cc/e08-d1/serverlogs/Julia-1-Q8_0.runreport.txt
+cold_load_ms=1045
++ /home/cc/e08-d1/bin/node/bin/node /home/cc/e08-d1/harness/dh-e08-d1.mjs http://127.0.0.1:8080 Julia-1-Q8_0 /home/cc/e08-d1/receipts/julia-q8.json
++ tee /home/cc/e08-d1/serverlogs/Julia-1-Q8_0.harness.txt
+{"status":"MODEL_REQUESTS_COMPLETED_NOT_QUALIFIED","tag":"Julia-1-Q8_0","panelSha":"29dcd87942c00f2a4ba5e4ca2b808ca447f5df683e46f519cf7dee568bfe3b4c","metrics":{"attempted":48,"valid":48,"errors":0,"correct":16,"accuracyAll":0.3333333333333333,"p50ms":32.364405999999974,"p95ms":34.13602999999999,"orderPairs":24,"orderChanges":2,"meanBrier":1.2328826258391128,"groups":{"en":{"attempted":24,"correct":9,"errors":0},"zh":{"attempted":24,"correct":7,"errors":0},"clarify":{"attempted":12,"correct":0,"errors":0},"other":{"attempted":12,"correct":0,"errors":0},"preview":{"attempted":12,"correct":7,"errors":0},"reservation":{"attempted":12,"correct":9,"errors":0}}}}
++ HARNESS_RC=0
++ echo harness_rc=0
++ tee -a /home/cc/e08-d1/serverlogs/Julia-1-Q8_0.runreport.txt
+harness_rc=0
++ grep -E 'VmHWM|VmPeak|VmRSS' /proc/125551/status
++ tee -a /home/cc/e08-d1/serverlogs/Julia-1-Q8_0.runreport.txt
+VmPeak:	 1050656 kB
+VmHWM:	  327872 kB
+VmRSS:	  323460 kB
++ kill 125551
++ wait 125551
++ tee -a /home/cc/e08-d1/serverlogs/Julia-1-Q8_0.runreport.txt
+++ date -Is
++ echo '=== combo Julia-1-Q8_0 done 2026-12-03T23:28:20+08:00 harness_rc=0 ==='
+=== combo Julia-1-Q8_0 done 2026-12-03T23:28:20+08:00 harness_rc=0 ===
++ exit 0

@@ -1,0 +1,10 @@
+=== combo Laya-F16 start 2026-12-03T23:28:28+08:00 ===
+offline_witness_external_curl_rc=6 (nonzero = external net unreachable, expected)
+GGUF_META_OK version=3 kvCount=45 tensors=165 kvBytes=14864923
+server_pid=125823
+cold_load_ms=1047
+harness_rc=0
+VmPeak:	 1547848 kB
+VmHWM:	  806548 kB
+VmRSS:	  806368 kB
+=== combo Laya-F16 done 2026-12-03T23:28:33+08:00 harness_rc=0 ===

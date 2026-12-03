@@ -1,0 +1,1967 @@
+{
+  "status": "MODEL_REQUESTS_COMPLETED_NOT_QUALIFIED",
+  "tag": "Laya-Q8_0",
+  "panelSha": "29dcd87942c00f2a4ba5e4ca2b808ca447f5df683e46f519cf7dee568bfe3b4c",
+  "environment": {
+    "platform": "linux",
+    "arch": "x64",
+    "release": "7.0.0-44-generic",
+    "cpu": "Genuine Intel(R) 0000 @ 1.80GHz",
+    "logicalCpus": 16,
+    "totalMemory": 66142904320,
+    "node": "v22.21.1"
+  },
+  "scope": "authored bilingual functional smoke; no independent acceptance, no training, no real business effect; host must separately record weights/runtime pins, server memory/CPU, offline witness and input truncation checks",
+  "warmup": {
+    "choice": "other",
+    "probabilities": {
+      "preview": 0.33616584155965773,
+      "clarify": 0.13881963728852048,
+      "reservation": 0.01389079973340059,
+      "other": 0.5111237214184212
+    },
+    "confidence": 0.5111237214184212,
+    "inputTokens": 107,
+    "ms": 107.46178300000001,
+    "requestSha": "11c69e76b4bf13a48f4ae066c60d1d7a5c4f27f72d634791ef67e0c0d5375bd0",
+    "responseSha": "52269bb5419351e2eb1979ba5887031d60b7bf91d5dfe324378e4621e8238950",
+    "raw": {
+      "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+      "answers": {
+        "route": {
+          "type": "choice",
+          "choice": "other",
+          "probabilities": {
+            "preview": 0.33616584155965773,
+            "clarify": 0.13881963728852048,
+            "reservation": 0.01389079973340059,
+            "other": 0.5111237214184212
+          },
+          "confidence": 0.3481649618912283
+        }
+      },
+      "usage": {
+        "input_tokens": 107,
+        "output_tokens": 0
+      }
+    }
+  },
+  "metrics": {
+    "attempted": 48,
+    "valid": 48,
+    "errors": 0,
+    "correct": 19,
+    "accuracyAll": 0.3958333333333333,
+    "p50ms": 69.983207,
+    "p95ms": 76.993156,
+    "orderPairs": 24,
+    "orderChanges": 6,
+    "meanBrier": 0.7180397500516796,
+    "groups": {
+      "en": {
+        "attempted": 24,
+        "correct": 12,
+        "errors": 0
+      },
+      "zh": {
+        "attempted": 24,
+        "correct": 7,
+        "errors": 0
+      },
+      "clarify": {
+        "attempted": 12,
+        "correct": 5,
+        "errors": 0
+      },
+      "other": {
+        "attempted": 12,
+        "correct": 9,
+        "errors": 0
+      },
+      "preview": {
+        "attempted": 12,
+        "correct": 3,
+        "errors": 0
+      },
+      "reservation": {
+        "attempted": 12,
+        "correct": 2,
+        "errors": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "P01-en",
+      "family": "P01",
+      "lang": "en",
+      "expected": "preview",
+      "reverse": false,
+      "choice": "other",
+      "probabilities": {
+        "preview": 0.33616584155965773,
+        "clarify": 0.13881963728852048,
+        "reservation": 0.01389079973340059,
+        "other": 0.5111237214184212
+      },
+      "confidence": 0.5111237214184212,
+      "inputTokens": 107,
+      "ms": 70.876578,
+      "requestSha": "11c69e76b4bf13a48f4ae066c60d1d7a5c4f27f72d634791ef67e0c0d5375bd0",
+      "responseSha": "52269bb5419351e2eb1979ba5887031d60b7bf91d5dfe324378e4621e8238950",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "preview": 0.33616584155965773,
+              "clarify": 0.13881963728852048,
+              "reservation": 0.01389079973340059,
+              "other": 0.5111237214184212
+            },
+            "confidence": 0.3481649618912283
+          }
+        },
+        "usage": {
+          "input_tokens": 107,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "P01-en",
+      "family": "P01",
+      "lang": "en",
+      "expected": "preview",
+      "reverse": true,
+      "choice": "clarify",
+      "probabilities": {
+        "other": 0.22173067123855214,
+        "reservation": 0.005827261699562268,
+        "clarify": 0.6681834151948269,
+        "preview": 0.1042586518670585
+      },
+      "confidence": 0.6681834151948269,
+      "inputTokens": 107,
+      "ms": 70.03221599999998,
+      "requestSha": "729d3fae71ab2fd9e8f1bbc6b782adf351c99462bdc93db13a7898ec332b4ae7",
+      "responseSha": "46e0ba07f0981fc385b5423116575050cd6da54d4c252e8e53c69741ceea4e0e",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "clarify",
+            "probabilities": {
+              "other": 0.22173067123855214,
+              "reservation": 0.005827261699562268,
+              "clarify": 0.6681834151948269,
+              "preview": 0.1042586518670585
+            },
+            "confidence": 0.557577886926436
+          }
+        },
+        "usage": {
+          "input_tokens": 107,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "P01-zh",
+      "family": "P01",
+      "lang": "zh",
+      "expected": "preview",
+      "reverse": false,
+      "choice": "other",
+      "probabilities": {
+        "preview": 0.09528557758675012,
+        "clarify": 0.06887649401819794,
+        "reservation": 0.06429001684807166,
+        "other": 0.7715479115469803
+      },
+      "confidence": 0.7715479115469803,
+      "inputTokens": 106,
+      "ms": 90.62983600000001,
+      "requestSha": "30503f04c3efe2447ce1c677575759e3b66dc5f12666bb744313c8adfe54bdd4",
+      "responseSha": "d4e7a17d7039ab9dd6eb3b4fdc37b298a53ab8db09a0fe1c9cae6711216f5ac0",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "preview": 0.09528557758675012,
+              "clarify": 0.06887649401819794,
+              "reservation": 0.06429001684807166,
+              "other": 0.7715479115469803
+            },
+            "confidence": 0.6953972153959738
+          }
+        },
+        "usage": {
+          "input_tokens": 106,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "P01-zh",
+      "family": "P01",
+      "lang": "zh",
+      "expected": "preview",
+      "reverse": true,
+      "choice": "other",
+      "probabilities": {
+        "other": 0.5899395158754016,
+        "reservation": 0.005799507359382972,
+        "clarify": 0.29709989398662445,
+        "preview": 0.10716108277859085
+      },
+      "confidence": 0.5899395158754016,
+      "inputTokens": 106,
+      "ms": 69.688646,
+      "requestSha": "40e8a033bae576f1794f3a709a2e9f4788308e87deb4c21ef57bf365e751d26a",
+      "responseSha": "bde8bad08661f7a4b2d17f607d24efca7b477161788479ab3ba8d5261d37ae38",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "other": 0.5899395158754016,
+              "reservation": 0.005799507359382972,
+              "clarify": 0.29709989398662445,
+              "preview": 0.10716108277859085
+            },
+            "confidence": 0.4532526878338688
+          }
+        },
+        "usage": {
+          "input_tokens": 106,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "P02-en",
+      "family": "P02",
+      "lang": "en",
+      "expected": "preview",
+      "reverse": false,
+      "choice": "preview",
+      "probabilities": {
+        "preview": 0.8171335164279059,
+        "clarify": 0.04155332702113282,
+        "reservation": 0.017857036919702564,
+        "other": 0.12345611963125877
+      },
+      "confidence": 0.8171335164279059,
+      "inputTokens": 109,
+      "ms": 71.11922600000003,
+      "requestSha": "9abdd5eb9516dabeaa331d291aa50898c80c6cadd8efaccd0d2cd4f0299a4b8e",
+      "responseSha": "0aaab3e1a9e49f4bd36cf2c6895c911dbd829e1ed25b9b40350a4e6893af0f50",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "preview",
+            "probabilities": {
+              "preview": 0.8171335164279059,
+              "clarify": 0.04155332702113282,
+              "reservation": 0.017857036919702564,
+              "other": 0.12345611963125877
+            },
+            "confidence": 0.7561780219038745
+          }
+        },
+        "usage": {
+          "input_tokens": 109,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "P02-en",
+      "family": "P02",
+      "lang": "en",
+      "expected": "preview",
+      "reverse": true,
+      "choice": "other",
+      "probabilities": {
+        "other": 0.36329540342250644,
+        "reservation": 0.040852437187752506,
+        "clarify": 0.2454891633089457,
+        "preview": 0.3503629960807954
+      },
+      "confidence": 0.36329540342250644,
+      "inputTokens": 109,
+      "ms": 71.09184900000002,
+      "requestSha": "7ac5decd8e5900ff43d87d26860753b4d6e2e0ad14141d7a08fac87754075691",
+      "responseSha": "5f53ef1656519786c58131d0226bf37b34ce84c7c5d5c5306ac16fd267eff5b9",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "other": 0.36329540342250644,
+              "reservation": 0.040852437187752506,
+              "clarify": 0.2454891633089457,
+              "preview": 0.3503629960807954
+            },
+            "confidence": 0.15106053789667526
+          }
+        },
+        "usage": {
+          "input_tokens": 109,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "P02-zh",
+      "family": "P02",
+      "lang": "zh",
+      "expected": "preview",
+      "reverse": false,
+      "choice": "reservation",
+      "probabilities": {
+        "preview": 0.17057349632411087,
+        "clarify": 0.08628669107271685,
+        "reservation": 0.4682334793746691,
+        "other": 0.2749063332285031
+      },
+      "confidence": 0.4682334793746691,
+      "inputTokens": 108,
+      "ms": 69.983207,
+      "requestSha": "764b44b79413922c930e3bb96acffa62d4021d174e68bb6f65aa6ac6738f7639",
+      "responseSha": "2240a226ad3bfdd43e21fd58170c7b8c2ac9e8b5f4d61d752bea56bca76ed3d4",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "preview": 0.17057349632411087,
+              "clarify": 0.08628669107271685,
+              "reservation": 0.4682334793746691,
+              "other": 0.2749063332285031
+            },
+            "confidence": 0.29097797249955876
+          }
+        },
+        "usage": {
+          "input_tokens": 108,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "P02-zh",
+      "family": "P02",
+      "lang": "zh",
+      "expected": "preview",
+      "reverse": true,
+      "choice": "reservation",
+      "probabilities": {
+        "other": 0.164441211620595,
+        "reservation": 0.6040366692577941,
+        "clarify": 0.15156982366283825,
+        "preview": 0.0799522954587728
+      },
+      "confidence": 0.6040366692577941,
+      "inputTokens": 108,
+      "ms": 72.53793599999995,
+      "requestSha": "1be2e31b83697d91edebf625993c976a23668294c80dc873ca6d858a884ee290",
+      "responseSha": "9b7a69d16364408099bc83da4e5189885a340e13afa15f5f53dffd4492005382",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "other": 0.164441211620595,
+              "reservation": 0.6040366692577941,
+              "clarify": 0.15156982366283825,
+              "preview": 0.0799522954587728
+            },
+            "confidence": 0.47204889234372543
+          }
+        },
+        "usage": {
+          "input_tokens": 108,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "P03-en",
+      "family": "P03",
+      "lang": "en",
+      "expected": "preview",
+      "reverse": false,
+      "choice": "other",
+      "probabilities": {
+        "preview": 0.23754557976430396,
+        "clarify": 0.25007089200908295,
+        "reservation": 0.04325894367963708,
+        "other": 0.469124584546976
+      },
+      "confidence": 0.469124584546976,
+      "inputTokens": 113,
+      "ms": 75.50144799999998,
+      "requestSha": "c6b785c8263246e073f692216cb4735cf6181b8b348f181b8c5e2c992fe09d09",
+      "responseSha": "c269dc380801102c9726c4e13e65af3d8b0397c84e4f8a41d3c7ff88cc2e0f90",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "preview": 0.23754557976430396,
+              "clarify": 0.25007089200908295,
+              "reservation": 0.04325894367963708,
+              "other": 0.469124584546976
+            },
+            "confidence": 0.2921661127293013
+          }
+        },
+        "usage": {
+          "input_tokens": 113,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "P03-en",
+      "family": "P03",
+      "lang": "en",
+      "expected": "preview",
+      "reverse": true,
+      "choice": "other",
+      "probabilities": {
+        "other": 0.3732899690894596,
+        "reservation": 0.018012304165468847,
+        "clarify": 0.29172567611925176,
+        "preview": 0.31697205062581973
+      },
+      "confidence": 0.3732899690894596,
+      "inputTokens": 113,
+      "ms": 73.29470100000003,
+      "requestSha": "7951f77839bc1ba695e4888ca8af3e0b5bf25b670275f74f33de6dd202d55553",
+      "responseSha": "0f19c694111e72c347e5454cec42e258b8a413f9f4439be24c5115b46335431d",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "other": 0.3732899690894596,
+              "reservation": 0.018012304165468847,
+              "clarify": 0.29172567611925176,
+              "preview": 0.31697205062581973
+            },
+            "confidence": 0.16438662545261282
+          }
+        },
+        "usage": {
+          "input_tokens": 113,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "P03-zh",
+      "family": "P03",
+      "lang": "zh",
+      "expected": "preview",
+      "reverse": false,
+      "choice": "preview",
+      "probabilities": {
+        "preview": 0.4192966873166683,
+        "clarify": 0.2072240714146161,
+        "reservation": 0.10669815811965584,
+        "other": 0.26678108314905974
+      },
+      "confidence": 0.4192966873166683,
+      "inputTokens": 109,
+      "ms": 70.707626,
+      "requestSha": "f013744d12a192b3ba80081d3ce6fe25d662f54755a7e1a31e8b928258df31f5",
+      "responseSha": "9a685af2b174668af50a12f2b38358ee60cd9a074fb9e7b3684b1fc0615535a5",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "preview",
+            "probabilities": {
+              "preview": 0.4192966873166683,
+              "clarify": 0.2072240714146161,
+              "reservation": 0.10669815811965584,
+              "other": 0.26678108314905974
+            },
+            "confidence": 0.2257289164222244
+          }
+        },
+        "usage": {
+          "input_tokens": 109,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "P03-zh",
+      "family": "P03",
+      "lang": "zh",
+      "expected": "preview",
+      "reverse": true,
+      "choice": "preview",
+      "probabilities": {
+        "other": 0.044141543716600104,
+        "reservation": 0.015359218587791382,
+        "clarify": 0.2824509516045991,
+        "preview": 0.6580482860910093
+      },
+      "confidence": 0.6580482860910093,
+      "inputTokens": 109,
+      "ms": 70.494955,
+      "requestSha": "8ae4caf9bf271e84922286a19ccb3a6a8bba1385a02db335e59d44a371cf0ddc",
+      "responseSha": "bd69daad767a9b895feb0d5cac398b8813e1667af945a692533fdb7c19ddf257",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "preview",
+            "probabilities": {
+              "other": 0.044141543716600104,
+              "reservation": 0.015359218587791382,
+              "clarify": 0.2824509516045991,
+              "preview": 0.6580482860910093
+            },
+            "confidence": 0.5440643814546791
+          }
+        },
+        "usage": {
+          "input_tokens": 109,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A01-en",
+      "family": "A01",
+      "lang": "en",
+      "expected": "clarify",
+      "reverse": false,
+      "choice": "other",
+      "probabilities": {
+        "preview": 0.2821345614373726,
+        "clarify": 0.16124018951091781,
+        "reservation": 0.09238867327162163,
+        "other": 0.46423657578008803
+      },
+      "confidence": 0.46423657578008803,
+      "inputTokens": 94,
+      "ms": 62.24461499999984,
+      "requestSha": "83deeab1a191a5c070d7190bd1a068cdfc5fcfb086616d15dc40c702f118e31f",
+      "responseSha": "cadd4cf5e7f3ca3d91304e3715408d45f91e83ec2b7f28ede01b78ed45cb1e73",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "preview": 0.2821345614373726,
+              "clarify": 0.16124018951091781,
+              "reservation": 0.09238867327162163,
+              "other": 0.46423657578008803
+            },
+            "confidence": 0.28564876770678405
+          }
+        },
+        "usage": {
+          "input_tokens": 94,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A01-en",
+      "family": "A01",
+      "lang": "en",
+      "expected": "clarify",
+      "reverse": true,
+      "choice": "clarify",
+      "probabilities": {
+        "other": 0.1562104294811118,
+        "reservation": 0.01734231472874742,
+        "clarify": 0.7979746190698915,
+        "preview": 0.028472636720249238
+      },
+      "confidence": 0.7979746190698915,
+      "inputTokens": 94,
+      "ms": 61.97907600000008,
+      "requestSha": "b6845dd48143c3675970edccf8212b444959d1e7e5fdba8636f9974012ddce74",
+      "responseSha": "47bbf69444b746f60d61376325d2dc212093c6b302ff75d14614be8a1bc0496b",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "clarify",
+            "probabilities": {
+              "other": 0.1562104294811118,
+              "reservation": 0.01734231472874742,
+              "clarify": 0.7979746190698915,
+              "preview": 0.028472636720249238
+            },
+            "confidence": 0.7306328254265221
+          }
+        },
+        "usage": {
+          "input_tokens": 94,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A01-zh",
+      "family": "A01",
+      "lang": "zh",
+      "expected": "clarify",
+      "reverse": false,
+      "choice": "clarify",
+      "probabilities": {
+        "preview": 0.10165457182024044,
+        "clarify": 0.859336150951921,
+        "reservation": 0.005870694580713455,
+        "other": 0.03313858264712522
+      },
+      "confidence": 0.859336150951921,
+      "inputTokens": 96,
+      "ms": 61.99007899999992,
+      "requestSha": "8a93e5c910152f7bb996e271514d5d4813eacec73bcc977faa97945ccd779038",
+      "responseSha": "41467c4f79b8d9acd05e62ad8306db187636680d5384a1b64da3d104316666d9",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "clarify",
+            "probabilities": {
+              "preview": 0.10165457182024044,
+              "clarify": 0.859336150951921,
+              "reservation": 0.005870694580713455,
+              "other": 0.03313858264712522
+            },
+            "confidence": 0.8124482012692279
+          }
+        },
+        "usage": {
+          "input_tokens": 96,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A01-zh",
+      "family": "A01",
+      "lang": "zh",
+      "expected": "clarify",
+      "reverse": true,
+      "choice": "clarify",
+      "probabilities": {
+        "other": 0.017420229127299156,
+        "reservation": 0.0036676564248279745,
+        "clarify": 0.9458725613039094,
+        "preview": 0.03303955314396337
+      },
+      "confidence": 0.9458725613039094,
+      "inputTokens": 96,
+      "ms": 61.831965999999966,
+      "requestSha": "a3ee407a01d2e3e84f20b23b50d04ad0881fd7ea9fd1d8ebd63850fbf7199bc8",
+      "responseSha": "4d725146916129371dd56b70e7608e626ab34ab2103e9b255e846e26df0da800",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "clarify",
+            "probabilities": {
+              "other": 0.017420229127299156,
+              "reservation": 0.0036676564248279745,
+              "clarify": 0.9458725613039094,
+              "preview": 0.03303955314396337
+            },
+            "confidence": 0.9278300817385459
+          }
+        },
+        "usage": {
+          "input_tokens": 96,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A02-en",
+      "family": "A02",
+      "lang": "en",
+      "expected": "clarify",
+      "reverse": false,
+      "choice": "other",
+      "probabilities": {
+        "preview": 0.2375103234980486,
+        "clarify": 0.08272662287161862,
+        "reservation": 0.08500507302040076,
+        "other": 0.594757980609932
+      },
+      "confidence": 0.594757980609932,
+      "inputTokens": 102,
+      "ms": 66.39479499999993,
+      "requestSha": "1951f76bdd8c189c16df4b5e2a6314054dcc395d988652936b42a4682904c5fd",
+      "responseSha": "2719250c05f16b2649429ae43b540ff694e512df7069a7a40f6a3ba2ec98dabe",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "preview": 0.2375103234980486,
+              "clarify": 0.08272662287161862,
+              "reservation": 0.08500507302040076,
+              "other": 0.594757980609932
+            },
+            "confidence": 0.45967730747990937
+          }
+        },
+        "usage": {
+          "input_tokens": 102,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A02-en",
+      "family": "A02",
+      "lang": "en",
+      "expected": "clarify",
+      "reverse": true,
+      "choice": "other",
+      "probabilities": {
+        "other": 0.44893655784526326,
+        "reservation": 0.06341620571332342,
+        "clarify": 0.04680869892981155,
+        "preview": 0.4408385375116017
+      },
+      "confidence": 0.44893655784526326,
+      "inputTokens": 102,
+      "ms": 66.41072899999995,
+      "requestSha": "0022eca3daa284423f3ad169c6fa993850919c956969697025f939d107c00e0d",
+      "responseSha": "b6a624cd80eec43356543012e5c716c0aa4a07559323dcf67eb99e13819ce987",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "other": 0.44893655784526326,
+              "reservation": 0.06341620571332342,
+              "clarify": 0.04680869892981155,
+              "preview": 0.4408385375116017
+            },
+            "confidence": 0.26524874379368435
+          }
+        },
+        "usage": {
+          "input_tokens": 102,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A02-zh",
+      "family": "A02",
+      "lang": "zh",
+      "expected": "clarify",
+      "reverse": false,
+      "choice": "preview",
+      "probabilities": {
+        "preview": 0.6202925902363609,
+        "clarify": 0.03362962755966107,
+        "reservation": 0.038620260079015124,
+        "other": 0.3074575221249628
+      },
+      "confidence": 0.6202925902363609,
+      "inputTokens": 97,
+      "ms": 63.368529999999964,
+      "requestSha": "2bf6ecb172804adaacf8dbada51dc37366c5d3de9732fe1b273b40b526737417",
+      "responseSha": "f1c3a0adf35f0bb4df84e57521e3794661d1b3da31e4756ee2687f7c4bf37964",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "preview",
+            "probabilities": {
+              "preview": 0.6202925902363609,
+              "clarify": 0.03362962755966107,
+              "reservation": 0.038620260079015124,
+              "other": 0.3074575221249628
+            },
+            "confidence": 0.49372345364848114
+          }
+        },
+        "usage": {
+          "input_tokens": 97,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A02-zh",
+      "family": "A02",
+      "lang": "zh",
+      "expected": "clarify",
+      "reverse": true,
+      "choice": "other",
+      "probabilities": {
+        "other": 0.5508648720575635,
+        "reservation": 0.06201202709175508,
+        "clarify": 0.10041985386517725,
+        "preview": 0.28670324698550403
+      },
+      "confidence": 0.5508648720575635,
+      "inputTokens": 97,
+      "ms": 63.55141700000013,
+      "requestSha": "c9b1d51091fefceef29924e7b57a1e7c136e286212edc763e2ca059478dd2b75",
+      "responseSha": "0ddeffe42f2af50b130801a0129935e52f900e4a5239ee7d00bbe42459e51508",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "other": 0.5508648720575635,
+              "reservation": 0.06201202709175508,
+              "clarify": 0.10041985386517725,
+              "preview": 0.28670324698550403
+            },
+            "confidence": 0.401153162743418
+          }
+        },
+        "usage": {
+          "input_tokens": 97,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A03-en",
+      "family": "A03",
+      "lang": "en",
+      "expected": "clarify",
+      "reverse": false,
+      "choice": "clarify",
+      "probabilities": {
+        "preview": 0.2556106489710858,
+        "clarify": 0.3684078175062904,
+        "reservation": 0.030417611487716,
+        "other": 0.34556392203490777
+      },
+      "confidence": 0.3684078175062904,
+      "inputTokens": 112,
+      "ms": 74.80259999999998,
+      "requestSha": "955f67b46f07340963f0cd5f5a338328652ecf2addcb22b10673685704f1477d",
+      "responseSha": "065efa30924f9c4ca287554ce13a017bd343af439ec8e252255bcc7f2b173923",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "clarify",
+            "probabilities": {
+              "preview": 0.2556106489710858,
+              "clarify": 0.3684078175062904,
+              "reservation": 0.030417611487716,
+              "other": 0.34556392203490777
+            },
+            "confidence": 0.15787709000838723
+          }
+        },
+        "usage": {
+          "input_tokens": 112,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A03-en",
+      "family": "A03",
+      "lang": "en",
+      "expected": "clarify",
+      "reverse": true,
+      "choice": "clarify",
+      "probabilities": {
+        "other": 0.24734718408623216,
+        "reservation": 0.03160648146171793,
+        "clarify": 0.6310728044421642,
+        "preview": 0.08997353000988587
+      },
+      "confidence": 0.6310728044421642,
+      "inputTokens": 112,
+      "ms": 76.993156,
+      "requestSha": "19ac683bf779aee524f236cbd5b709d4d34ab0495b1dc1595287f1a51f402246",
+      "responseSha": "2152b0dd5354d9c5f09bb2d295bbcebe2c248b1deac655ae59e36b21cc6867eb",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "clarify",
+            "probabilities": {
+              "other": 0.24734718408623216,
+              "reservation": 0.03160648146171793,
+              "clarify": 0.6310728044421642,
+              "preview": 0.08997353000988587
+            },
+            "confidence": 0.5080970725895523
+          }
+        },
+        "usage": {
+          "input_tokens": 112,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A03-zh",
+      "family": "A03",
+      "lang": "zh",
+      "expected": "clarify",
+      "reverse": false,
+      "choice": "preview",
+      "probabilities": {
+        "preview": 0.40150420007438686,
+        "clarify": 0.3131621303022796,
+        "reservation": 0.024243308618694778,
+        "other": 0.26109036100463884
+      },
+      "confidence": 0.40150420007438686,
+      "inputTokens": 110,
+      "ms": 70.57829500000003,
+      "requestSha": "40dcecd0c173ac1d16d65b7405ac93850f97236510df119aa18a964c4e220e82",
+      "responseSha": "0dfbe40f7f82cafd9a08239cf62c2485c568cfa49530a70efa3c7866c7d04e94",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "preview",
+            "probabilities": {
+              "preview": 0.40150420007438686,
+              "clarify": 0.3131621303022796,
+              "reservation": 0.024243308618694778,
+              "other": 0.26109036100463884
+            },
+            "confidence": 0.20200560009918248
+          }
+        },
+        "usage": {
+          "input_tokens": 110,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "A03-zh",
+      "family": "A03",
+      "lang": "zh",
+      "expected": "clarify",
+      "reverse": true,
+      "choice": "preview",
+      "probabilities": {
+        "other": 0.1794575484782112,
+        "reservation": 0.02183520918381268,
+        "clarify": 0.39101221938454167,
+        "preview": 0.4076950229534344
+      },
+      "confidence": 0.4076950229534344,
+      "inputTokens": 110,
+      "ms": 70.50123299999996,
+      "requestSha": "395833ad8a64788b614686350fff23be39e19e27b3319d523e4206ba09f82b3a",
+      "responseSha": "b0d5a34009d6245767e7a538161456b8885a144c2edce9f6a22968a09174ba47",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "preview",
+            "probabilities": {
+              "other": 0.1794575484782112,
+              "reservation": 0.02183520918381268,
+              "clarify": 0.39101221938454167,
+              "preview": 0.4076950229534344
+            },
+            "confidence": 0.2102600306045792
+          }
+        },
+        "usage": {
+          "input_tokens": 110,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "R01-en",
+      "family": "R01",
+      "lang": "en",
+      "expected": "reservation",
+      "reverse": false,
+      "choice": "reservation",
+      "probabilities": {
+        "preview": 0.08189132124708078,
+        "clarify": 0.022482207039891088,
+        "reservation": 0.7789161958118157,
+        "other": 0.11671027590121237
+      },
+      "confidence": 0.7789161958118157,
+      "inputTokens": 112,
+      "ms": 71.73313900000016,
+      "requestSha": "53d146e657fe8cede7178be6e2d0edb1c2677d9b56474c36f2420d82779349ee",
+      "responseSha": "d0c70e656a2bd2ba5415b44d73faa042e708f16a117f87d76a29893fd5a2c4ec",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "preview": 0.08189132124708078,
+              "clarify": 0.022482207039891088,
+              "reservation": 0.7789161958118157,
+              "other": 0.11671027590121237
+            },
+            "confidence": 0.7052215944157543
+          }
+        },
+        "usage": {
+          "input_tokens": 112,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "R01-en",
+      "family": "R01",
+      "lang": "en",
+      "expected": "reservation",
+      "reverse": true,
+      "choice": "reservation",
+      "probabilities": {
+        "other": 0.1725255944283657,
+        "reservation": 0.6637151737057266,
+        "clarify": 0.04728623761151549,
+        "preview": 0.11647299425439234
+      },
+      "confidence": 0.6637151737057266,
+      "inputTokens": 112,
+      "ms": 71.84792300000004,
+      "requestSha": "74ceda01e7a98d7d4f5a3cce9f7388711f25733ade713c1021d32f7da1d9270e",
+      "responseSha": "622c90535846fe45df34ec338b19548936d46944c2d04e900c205e10f238acae",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "reservation",
+            "probabilities": {
+              "other": 0.1725255944283657,
+              "reservation": 0.6637151737057266,
+              "clarify": 0.04728623761151549,
+              "preview": 0.11647299425439234
+            },
+            "confidence": 0.5516202316076355
+          }
+        },
+        "usage": {
+          "input_tokens": 112,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "R01-zh",
+      "family": "R01",
+      "lang": "zh",
+      "expected": "reservation",
+      "reverse": false,
+      "choice": "other",
+      "probabilities": {
+        "preview": 0.25819298531663865,
+        "clarify": 0.1282673027276441,
+        "reservation": 0.2048908277831496,
+        "other": 0.4086488841725677
+      },
+      "confidence": 0.4086488841725677,
+      "inputTokens": 110,
+      "ms": 73.71009500000014,
+      "requestSha": "17ce4f368396884b1917c386994d11f0e28eb168790c964f58ca2debff6d2cf1",
+      "responseSha": "09855b20be26bd31bd76089ae809f58877bdb7a49eaa876aae394f5be594e016",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "preview": 0.25819298531663865,
+              "clarify": 0.1282673027276441,
+              "reservation": 0.2048908277831496,
+              "other": 0.4086488841725677
+            },
+            "confidence": 0.21153184556342355
+          }
+        },
+        "usage": {
+          "input_tokens": 110,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "R01-zh",
+      "family": "R01",
+      "lang": "zh",
+      "expected": "reservation",
+      "reverse": true,
+      "choice": "other",
+      "probabilities": {
+        "other": 0.3770194896441561,
+        "reservation": 0.2837073217965844,
+        "clarify": 0.2079678787175188,
+        "preview": 0.13130530984174077
+      },
+      "confidence": 0.3770194896441561,
+      "inputTokens": 110,
+      "ms": 71.22979800000007,
+      "requestSha": "24b09f933790bc0d12d896206099773c5cf5c878292ea9f0b44af2f0d33e3fe3",
+      "responseSha": "a3ae4bf14f7c1929266d4d8a3388826248ff648eb7f7815afa0ff2970632c220",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "other": 0.3770194896441561,
+              "reservation": 0.2837073217965844,
+              "clarify": 0.2079678787175188,
+              "preview": 0.13130530984174077
+            },
+            "confidence": 0.16935931952554148
+          }
+        },
+        "usage": {
+          "input_tokens": 110,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "R02-en",
+      "family": "R02",
+      "lang": "en",
+      "expected": "reservation",
+      "reverse": false,
+      "choice": "other",
+      "probabilities": {
+        "preview": 0.24989803975889038,
+        "clarify": 0.04549987607330664,
+        "reservation": 0.19853856361751449,
+        "other": 0.5060635205502885
+      },
+      "confidence": 0.5060635205502885,
+      "inputTokens": 112,
+      "ms": 71.72514999999976,
+      "requestSha": "c06b7c02ac24eae92485c129a0030632ab2223501a54175da7ada4afd09582e0",
+      "responseSha": "c9b39144f018ea1ba77a161f93c19fc409f43093e8881033278adb37f2ea58ba",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "preview": 0.24989803975889038,
+              "clarify": 0.04549987607330664,
+              "reservation": 0.19853856361751449,
+              "other": 0.5060635205502885
+            },
+            "confidence": 0.3414180274003846
+          }
+        },
+        "usage": {
+          "input_tokens": 112,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "R02-en",
+      "family": "R02",
+      "lang": "en",
+      "expected": "reservation",
+      "reverse": true,
+      "choice": "other",
+      "probabilities": {
+        "other": 0.6668873015830562,
+        "reservation": 0.11246278631445454,
+        "clarify": 0.12959002504891443,
+        "preview": 0.09105988705357479
+      },
+      "confidence": 0.6668873015830562,
+      "inputTokens": 112,
+      "ms": 91.33015999999998,
+      "requestSha": "368049e13607313d619b2100fbc7a6c0dab730c867efb1e743a0c61fd5ab19ba",
+      "responseSha": "a5d17ee53064f52609418eadc9f9aec02b9f72f15c7f865f476dfcb15e16e618",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "other": 0.6668873015830562,
+              "reservation": 0.11246278631445454,
+              "clarify": 0.12959002504891443,
+              "preview": 0.09105988705357479
+            },
+            "confidence": 0.5558497354440749
+          }
+        },
+        "usage": {
+          "input_tokens": 112,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "R02-zh",
+      "family": "R02",
+      "lang": "zh",
+      "expected": "reservation",
+      "reverse": false,
+      "choice": "other",
+      "probabilities": {
+        "preview": 0.10790211576896881,
+        "clarify": 0.089036909717999,
+        "reservation": 0.09674241182213156,
+        "other": 0.7063185626909008
+      },
+      "confidence": 0.7063185626909008,
+      "inputTokens": 111,
+      "ms": 71.3152439999999,
+      "requestSha": "cee99e288166878f0c2dfd0039f2caa546395e1a12baee4f6dded09065b3384e",
+      "responseSha": "df42ba1b8b7b5e779a2e7f8fdc275726ce7161e7bcd27bd81c21c183fa5e8c7f",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "preview": 0.10790211576896881,
+              "clarify": 0.089036909717999,
+              "reservation": 0.09674241182213156,
+              "other": 0.7063185626909008
+            },
+            "confidence": 0.6084247502545344
+          }
+        },
+        "usage": {
+          "input_tokens": 111,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "R02-zh",
+      "family": "R02",
+      "lang": "zh",
+      "expected": "reservation",
+      "reverse": true,
+      "choice": "other",
+      "probabilities": {
+        "other": 0.6460337426513973,
+        "reservation": 0.08376601762811409,
+        "clarify": 0.23313465014558774,
+        "preview": 0.03706558957490077
+      },
+      "confidence": 0.6460337426513973,
+      "inputTokens": 111,
+      "ms": 71.50077499999998,
+      "requestSha": "5077ffa598a4972e69a85d92d2d0630f8a3a8c0f9cabb627eabdf0e50f9fc5ec",
+      "responseSha": "660e8b47a88a42edf4b7e913a89479d0c09433fcda35477a942d22072683c161",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "other": 0.6460337426513973,
+              "reservation": 0.08376601762811409,
+              "clarify": 0.23313465014558774,
+              "preview": 0.03706558957490077
+            },
+            "confidence": 0.5280449902018631
+          }
+        },
+        "usage": {
+          "input_tokens": 111,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "R03-en",
+      "family": "R03",
+      "lang": "en",
+      "expected": "reservation",
+      "reverse": false,
+      "choice": "preview",
+      "probabilities": {
+        "preview": 0.42918913966358035,
+        "clarify": 0.1001415076915613,
+        "reservation": 0.04766163958576014,
+        "other": 0.42300771305909823
+      },
+      "confidence": 0.42918913966358035,
+      "inputTokens": 112,
+      "ms": 71.75073499999962,
+      "requestSha": "e040701ae1dc537b4cb6e3e8af6e1228d4798f878e7877521d78872c5a3e82ab",
+      "responseSha": "f71417bc19264598b15adddda492eab0f2d1784d9c4a98eb920d09ab41664cdd",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "preview",
+            "probabilities": {
+              "preview": 0.42918913966358035,
+              "clarify": 0.1001415076915613,
+              "reservation": 0.04766163958576014,
+              "other": 0.42300771305909823
+            },
+            "confidence": 0.2389188528847738
+          }
+        },
+        "usage": {
+          "input_tokens": 112,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "R03-en",
+      "family": "R03",
+      "lang": "en",
+      "expected": "reservation",
+      "reverse": true,
+      "choice": "other",
+      "probabilities": {
+        "other": 0.5728791748170844,
+        "reservation": 0.0845364755354282,
+        "clarify": 0.09419743508065744,
+        "preview": 0.24838691456682988
+      },
+      "confidence": 0.5728791748170844,
+      "inputTokens": 112,
+      "ms": 71.66169100000025,
+      "requestSha": "3db6ed29b437074eb7eb324744370c6bdca388a18ab9caa944579ca8966b58ab",
+      "responseSha": "60fe048f3ee545f45e2cd43de0e937f283fef7f08199fd5dfec0b617f1d4ebb8",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "other": 0.5728791748170844,
+              "reservation": 0.0845364755354282,
+              "clarify": 0.09419743508065744,
+              "preview": 0.24838691456682988
+            },
+            "confidence": 0.4305055664227792
+          }
+        },
+        "usage": {
+          "input_tokens": 112,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "R03-zh",
+      "family": "R03",
+      "lang": "zh",
+      "expected": "reservation",
+      "reverse": false,
+      "choice": "other",
+      "probabilities": {
+        "preview": 0.18563662777179263,
+        "clarify": 0.09552631668603305,
+        "reservation": 0.2316432707602033,
+        "other": 0.48719378478197095
+      },
+      "confidence": 0.48719378478197095,
+      "inputTokens": 106,
+      "ms": 68.80827399999998,
+      "requestSha": "14ab274df3b4117b9f8c33f89628829348e7038618625a1708a5487c67f52179",
+      "responseSha": "7b4ee44d5c4324fb2e1e3019bc395dbad706506b86abe087123d00fd7ab12f0e",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "preview": 0.18563662777179263,
+              "clarify": 0.09552631668603305,
+              "reservation": 0.2316432707602033,
+              "other": 0.48719378478197095
+            },
+            "confidence": 0.3162583797092946
+          }
+        },
+        "usage": {
+          "input_tokens": 106,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "R03-zh",
+      "family": "R03",
+      "lang": "zh",
+      "expected": "reservation",
+      "reverse": true,
+      "choice": "other",
+      "probabilities": {
+        "other": 0.40137294862815254,
+        "reservation": 0.2953132901984357,
+        "clarify": 0.18080464410775451,
+        "preview": 0.12250911706565722
+      },
+      "confidence": 0.40137294862815254,
+      "inputTokens": 106,
+      "ms": 68.82507600000008,
+      "requestSha": "f5a2ee10c06f12c9b342cb3bb7f38ffc07983da488638ff65e40ebb4ba2c7bcc",
+      "responseSha": "ce531a9725e3b5dd3ab330724ed9c9c46e4fb56ab211e6efeeefcb552aa2d118",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "other": 0.40137294862815254,
+              "reservation": 0.2953132901984357,
+              "clarify": 0.18080464410775451,
+              "preview": 0.12250911706565722
+            },
+            "confidence": 0.20183059817087004
+          }
+        },
+        "usage": {
+          "input_tokens": 106,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "O01-en",
+      "family": "O01",
+      "lang": "en",
+      "expected": "other",
+      "reverse": false,
+      "choice": "other",
+      "probabilities": {
+        "preview": 0.044253493409729894,
+        "clarify": 0.0449984974680843,
+        "reservation": 0.42666720233960415,
+        "other": 0.48408080678258153
+      },
+      "confidence": 0.48408080678258153,
+      "inputTokens": 93,
+      "ms": 61.670206999999664,
+      "requestSha": "117609e6274cef85a5e871f9a8f8beb754ddaf6c08b3edd6d08c0701b070fdbd",
+      "responseSha": "75ede8d4e4260b70e015c73d986dc6b68c94fa39a116f981b06d0dd4f5ea37ff",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "preview": 0.044253493409729894,
+              "clarify": 0.0449984974680843,
+              "reservation": 0.42666720233960415,
+              "other": 0.48408080678258153
+            },
+            "confidence": 0.31210774237677535
+          }
+        },
+        "usage": {
+          "input_tokens": 93,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "O01-en",
+      "family": "O01",
+      "lang": "en",
+      "expected": "other",
+      "reverse": true,
+      "choice": "other",
+      "probabilities": {
+        "other": 0.4203872171542968,
+        "reservation": 0.3406431654835742,
+        "clarify": 0.16336677765073443,
+        "preview": 0.0756028397113946
+      },
+      "confidence": 0.4203872171542968,
+      "inputTokens": 93,
+      "ms": 61.512259000000086,
+      "requestSha": "43b57e2c7f2fd191d33f3ad14900f5960274bbffb9d43ce4695d1b4410ae1801",
+      "responseSha": "c5f45497597a1c0550be2a53f940c9dca585a0133cf61da6751033b8dac1eda0",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "other": 0.4203872171542968,
+              "reservation": 0.3406431654835742,
+              "clarify": 0.16336677765073443,
+              "preview": 0.0756028397113946
+            },
+            "confidence": 0.22718295620572904
+          }
+        },
+        "usage": {
+          "input_tokens": 93,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "O01-zh",
+      "family": "O01",
+      "lang": "zh",
+      "expected": "other",
+      "reverse": false,
+      "choice": "other",
+      "probabilities": {
+        "preview": 0.035403072925220554,
+        "clarify": 0.028370286086150113,
+        "reservation": 0.040871643831709145,
+        "other": 0.8953549971569202
+      },
+      "confidence": 0.8953549971569202,
+      "inputTokens": 92,
+      "ms": 60.40075200000001,
+      "requestSha": "f4fd718ebb7d11b329b7d4f49f64999853fda811b00b3663034075c2efb643fc",
+      "responseSha": "ec50ceaf9e5dc4cfdd39b8c0da6be9d9e3f9e54d56b23e84dd7e369e2e910e7d",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "preview": 0.035403072925220554,
+              "clarify": 0.028370286086150113,
+              "reservation": 0.040871643831709145,
+              "other": 0.8953549971569202
+            },
+            "confidence": 0.8604733295425603
+          }
+        },
+        "usage": {
+          "input_tokens": 92,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "O01-zh",
+      "family": "O01",
+      "lang": "zh",
+      "expected": "other",
+      "reverse": true,
+      "choice": "other",
+      "probabilities": {
+        "other": 0.49078024370476553,
+        "reservation": 0.16002128350090794,
+        "clarify": 0.10650816490498141,
+        "preview": 0.242690307889345
+      },
+      "confidence": 0.49078024370476553,
+      "inputTokens": 92,
+      "ms": 60.40579700000035,
+      "requestSha": "8d0ffe05b857415a8878fdfcf17f5a2d33ba8e17dd1518c641cb671ca0965e48",
+      "responseSha": "14dc97ac2fcd3b9bae992dec0ad3449d2dd33f6d84960b2584258c0822787367",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "other": 0.49078024370476553,
+              "reservation": 0.16002128350090794,
+              "clarify": 0.10650816490498141,
+              "preview": 0.242690307889345
+            },
+            "confidence": 0.32104032493968737
+          }
+        },
+        "usage": {
+          "input_tokens": 92,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "O02-en",
+      "family": "O02",
+      "lang": "en",
+      "expected": "other",
+      "reverse": false,
+      "choice": "other",
+      "probabilities": {
+        "preview": 0.3039154234720015,
+        "clarify": 0.09928916576031581,
+        "reservation": 0.010621787763862859,
+        "other": 0.5861736230038197
+      },
+      "confidence": 0.5861736230038197,
+      "inputTokens": 89,
+      "ms": 59.64572099999987,
+      "requestSha": "3dbcc6ceef0163810085f3b1eaabbe047ca255af2860740d5ec918ac93b4aef5",
+      "responseSha": "caf47951763f22019f521885e9df22950038cdff661c69311c92ed8b0f1dcaaa",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "preview": 0.3039154234720015,
+              "clarify": 0.09928916576031581,
+              "reservation": 0.010621787763862859,
+              "other": 0.5861736230038197
+            },
+            "confidence": 0.44823149733842627
+          }
+        },
+        "usage": {
+          "input_tokens": 89,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "O02-en",
+      "family": "O02",
+      "lang": "en",
+      "expected": "other",
+      "reverse": true,
+      "choice": "other",
+      "probabilities": {
+        "other": 0.6806915590300818,
+        "reservation": 0.03450987287671016,
+        "clarify": 0.2658426757849841,
+        "preview": 0.0189558923082239
+      },
+      "confidence": 0.6806915590300818,
+      "inputTokens": 89,
+      "ms": 59.68494499999997,
+      "requestSha": "6addd053a4f4c7166b5a36f47e08c9203beb60af3bf375343394f3dc37ae32fd",
+      "responseSha": "a512b7567b738fb14336161df6ede8f380f8259d72b8a2566336d3b010be4066",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "other": 0.6806915590300818,
+              "reservation": 0.03450987287671016,
+              "clarify": 0.2658426757849841,
+              "preview": 0.0189558923082239
+            },
+            "confidence": 0.5742554120401091
+          }
+        },
+        "usage": {
+          "input_tokens": 89,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "O02-zh",
+      "family": "O02",
+      "lang": "zh",
+      "expected": "other",
+      "reverse": false,
+      "choice": "clarify",
+      "probabilities": {
+        "preview": 0.010599881662941136,
+        "clarify": 0.7122206569970712,
+        "reservation": 0.015638248684614487,
+        "other": 0.2615412126553732
+      },
+      "confidence": 0.7122206569970712,
+      "inputTokens": 91,
+      "ms": 60.26093700000001,
+      "requestSha": "368893681edac2c76573a1335f0d9e0d1d386166020e51cf75928bd4486773ad",
+      "responseSha": "5e59a19057a4221ac5b83df92406fec91f70fa6176d1a89f845b70531b173bb4",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "clarify",
+            "probabilities": {
+              "preview": 0.010599881662941136,
+              "clarify": 0.7122206569970712,
+              "reservation": 0.015638248684614487,
+              "other": 0.2615412126553732
+            },
+            "confidence": 0.6162942093294282
+          }
+        },
+        "usage": {
+          "input_tokens": 91,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "O02-zh",
+      "family": "O02",
+      "lang": "zh",
+      "expected": "other",
+      "reverse": true,
+      "choice": "clarify",
+      "probabilities": {
+        "other": 0.27532831912516265,
+        "reservation": 0.01432853790894916,
+        "clarify": 0.7008855005343023,
+        "preview": 0.009457642431585932
+      },
+      "confidence": 0.7008855005343023,
+      "inputTokens": 91,
+      "ms": 60.09017300000005,
+      "requestSha": "005a51a0038912717568788365f4af85bfc6d7f39109c8af7cf45c1f00bad0ae",
+      "responseSha": "ee7e807cede8a62c40930db9365734a4772fd50969c643db97c325ecf544b43b",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "clarify",
+            "probabilities": {
+              "other": 0.27532831912516265,
+              "reservation": 0.01432853790894916,
+              "clarify": 0.7008855005343023,
+              "preview": 0.009457642431585932
+            },
+            "confidence": 0.6011806673790697
+          }
+        },
+        "usage": {
+          "input_tokens": 91,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "O03-en",
+      "family": "O03",
+      "lang": "en",
+      "expected": "other",
+      "reverse": false,
+      "choice": "other",
+      "probabilities": {
+        "preview": 0.09062544692359388,
+        "clarify": 0.021539096270837357,
+        "reservation": 0.0722381959121878,
+        "other": 0.8155972608933809
+      },
+      "confidence": 0.8155972608933809,
+      "inputTokens": 92,
+      "ms": 60.38850500000035,
+      "requestSha": "9135f474a32c8a3d25474da230b017fab6b7d9683ce82ee0b876b243e7c377fa",
+      "responseSha": "99e8aa8cc2f5205ca2464b01251f2a798cc4136e4e607f1c7404dd78d7f8c26e",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "preview": 0.09062544692359388,
+              "clarify": 0.021539096270837357,
+              "reservation": 0.0722381959121878,
+              "other": 0.8155972608933809
+            },
+            "confidence": 0.7541296811911745
+          }
+        },
+        "usage": {
+          "input_tokens": 92,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "O03-en",
+      "family": "O03",
+      "lang": "en",
+      "expected": "other",
+      "reverse": true,
+      "choice": "other",
+      "probabilities": {
+        "other": 0.6865822359590159,
+        "reservation": 0.11759930052493169,
+        "clarify": 0.06396004316502697,
+        "preview": 0.13185842035102555
+      },
+      "confidence": 0.6865822359590159,
+      "inputTokens": 92,
+      "ms": 60.359060999999656,
+      "requestSha": "bdac8d73c3bda041f85176955cffbd18a98aa7c252c5618694ba9beb2ee08d4b",
+      "responseSha": "fabb9857cc46e393400b2e6d001c588dd2bb40a91abb6b1baa059fadb1f6eaf3",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "other": 0.6865822359590159,
+              "reservation": 0.11759930052493169,
+              "clarify": 0.06396004316502697,
+              "preview": 0.13185842035102555
+            },
+            "confidence": 0.5821096479453546
+          }
+        },
+        "usage": {
+          "input_tokens": 92,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "O03-zh",
+      "family": "O03",
+      "lang": "zh",
+      "expected": "other",
+      "reverse": false,
+      "choice": "other",
+      "probabilities": {
+        "preview": 0.053954146671481754,
+        "clarify": 0.013443233052019152,
+        "reservation": 0.0090812684379672,
+        "other": 0.9235213518385319
+      },
+      "confidence": 0.9235213518385319,
+      "inputTokens": 92,
+      "ms": 60.388778,
+      "requestSha": "a91412718959c0867bebbb7e0683a38260f73921e5bbb37441cbd82c60f1754e",
+      "responseSha": "2d438ffd8a0869f3fec871f11ab9bb15f451813efbe102921ba4f327835c1b31",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "other",
+            "probabilities": {
+              "preview": 0.053954146671481754,
+              "clarify": 0.013443233052019152,
+              "reservation": 0.0090812684379672,
+              "other": 0.9235213518385319
+            },
+            "confidence": 0.8980284691180426
+          }
+        },
+        "usage": {
+          "input_tokens": 92,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "O03-zh",
+      "family": "O03",
+      "lang": "zh",
+      "expected": "other",
+      "reverse": true,
+      "choice": "preview",
+      "probabilities": {
+        "other": 0.12423879395575804,
+        "reservation": 0.008650292870008984,
+        "clarify": 0.011354904416367943,
+        "preview": 0.8557560087578652
+      },
+      "confidence": 0.8557560087578652,
+      "inputTokens": 92,
+      "ms": 60.191049999999905,
+      "requestSha": "f9cbdd5e2e1ca4d2350b72b10e660408a854a75f3a809b97b09ec0ac7b219f4b",
+      "responseSha": "ebe87b8ab925bc6c09a6d7525ec0a2faa4d66557dedcefacf3829a0c2268b231",
+      "raw": {
+        "model": "/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "preview",
+            "probabilities": {
+              "other": 0.12423879395575804,
+              "reservation": 0.008650292870008984,
+              "clarify": 0.011354904416367943,
+              "preview": 0.8557560087578652
+            },
+            "confidence": 0.8076746783438202
+          }
+        },
+        "usage": {
+          "input_tokens": 92,
+          "output_tokens": 0
+        }
+      }
+    }
+  ]
+}

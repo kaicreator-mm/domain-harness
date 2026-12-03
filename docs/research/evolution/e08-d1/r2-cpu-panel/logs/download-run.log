@@ -1,0 +1,54 @@
++ set -euo pipefail
++ ROOT=/home/cc/e08-d1
++ MODELS=/home/cc/e08-d1/models
++ mkdir -p /home/cc/e08-d1/models /home/cc/e08-d1/logs
++ DL=/home/cc/e08-d1/logs/download.log
++ fetch ggml-org/Julia-1-GGUF 28ada03933a77bd332c197dc86fc2cb24e43b8f9 Julia-1-BF16.gguf
++ local repo=ggml-org/Julia-1-GGUF rev=28ada03933a77bd332c197dc86fc2cb24e43b8f9 file=Julia-1-BF16.gguf out=/home/cc/e08-d1/models/Julia-1-BF16.gguf
++ '[' -s /home/cc/e08-d1/models/Julia-1-BF16.gguf ']'
++ echo 'GET ggml-org/Julia-1-GGUF/resolve/28ada03933a77bd332c197dc86fc2cb24e43b8f9/Julia-1-BF16.gguf'
++ tee -a /home/cc/e08-d1/logs/download.log
+GET ggml-org/Julia-1-GGUF/resolve/28ada03933a77bd332c197dc86fc2cb24e43b8f9/Julia-1-BF16.gguf
++ curl -fSL --retry 3 --retry-delay 5 -o /home/cc/e08-d1/models/Julia-1-BF16.gguf.part https://huggingface.co/ggml-org/Julia-1-GGUF/resolve/28ada03933a77bd332c197dc86fc2cb24e43b8f9/Julia-1-BF16.gguf
++ mv /home/cc/e08-d1/models/Julia-1-BF16.gguf.part /home/cc/e08-d1/models/Julia-1-BF16.gguf
++ fetch ggml-org/Julia-1-GGUF 28ada03933a77bd332c197dc86fc2cb24e43b8f9 Julia-1-Q8_0.gguf
++ local repo=ggml-org/Julia-1-GGUF rev=28ada03933a77bd332c197dc86fc2cb24e43b8f9 file=Julia-1-Q8_0.gguf out=/home/cc/e08-d1/models/Julia-1-Q8_0.gguf
++ '[' -s /home/cc/e08-d1/models/Julia-1-Q8_0.gguf ']'
++ echo 'GET ggml-org/Julia-1-GGUF/resolve/28ada03933a77bd332c197dc86fc2cb24e43b8f9/Julia-1-Q8_0.gguf'
++ tee -a /home/cc/e08-d1/logs/download.log
+GET ggml-org/Julia-1-GGUF/resolve/28ada03933a77bd332c197dc86fc2cb24e43b8f9/Julia-1-Q8_0.gguf
++ curl -fSL --retry 3 --retry-delay 5 -o /home/cc/e08-d1/models/Julia-1-Q8_0.gguf.part https://huggingface.co/ggml-org/Julia-1-GGUF/resolve/28ada03933a77bd332c197dc86fc2cb24e43b8f9/Julia-1-Q8_0.gguf
++ mv /home/cc/e08-d1/models/Julia-1-Q8_0.gguf.part /home/cc/e08-d1/models/Julia-1-Q8_0.gguf
++ fetch andreilungeanu/laya-multilingual-GGUF d481f236dfe356b8f9049653c45f9cfd1bc6c96a Laya-Multilingual-F16.gguf
++ local repo=andreilungeanu/laya-multilingual-GGUF rev=d481f236dfe356b8f9049653c45f9cfd1bc6c96a file=Laya-Multilingual-F16.gguf out=/home/cc/e08-d1/models/Laya-Multilingual-F16.gguf
++ '[' -s /home/cc/e08-d1/models/Laya-Multilingual-F16.gguf ']'
++ echo 'GET andreilungeanu/laya-multilingual-GGUF/resolve/d481f236dfe356b8f9049653c45f9cfd1bc6c96a/Laya-Multilingual-F16.gguf'
++ tee -a /home/cc/e08-d1/logs/download.log
+GET andreilungeanu/laya-multilingual-GGUF/resolve/d481f236dfe356b8f9049653c45f9cfd1bc6c96a/Laya-Multilingual-F16.gguf
++ curl -fSL --retry 3 --retry-delay 5 -o /home/cc/e08-d1/models/Laya-Multilingual-F16.gguf.part https://huggingface.co/andreilungeanu/laya-multilingual-GGUF/resolve/d481f236dfe356b8f9049653c45f9cfd1bc6c96a/Laya-Multilingual-F16.gguf
++ mv /home/cc/e08-d1/models/Laya-Multilingual-F16.gguf.part /home/cc/e08-d1/models/Laya-Multilingual-F16.gguf
++ fetch andreilungeanu/laya-multilingual-GGUF d481f236dfe356b8f9049653c45f9cfd1bc6c96a Laya-Multilingual-Q8_0.gguf
++ local repo=andreilungeanu/laya-multilingual-GGUF rev=d481f236dfe356b8f9049653c45f9cfd1bc6c96a file=Laya-Multilingual-Q8_0.gguf out=/home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf
++ '[' -s /home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf ']'
++ echo 'GET andreilungeanu/laya-multilingual-GGUF/resolve/d481f236dfe356b8f9049653c45f9cfd1bc6c96a/Laya-Multilingual-Q8_0.gguf'
++ tee -a /home/cc/e08-d1/logs/download.log
+GET andreilungeanu/laya-multilingual-GGUF/resolve/d481f236dfe356b8f9049653c45f9cfd1bc6c96a/Laya-Multilingual-Q8_0.gguf
++ curl -fSL --retry 3 --retry-delay 5 -o /home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf.part https://huggingface.co/andreilungeanu/laya-multilingual-GGUF/resolve/d481f236dfe356b8f9049653c45f9cfd1bc6c96a/Laya-Multilingual-Q8_0.gguf
++ mv /home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf.part /home/cc/e08-d1/models/Laya-Multilingual-Q8_0.gguf
++ cd /home/cc/e08-d1/models
++ sha256sum Julia-1-BF16.gguf Julia-1-Q8_0.gguf Laya-Multilingual-F16.gguf Laya-Multilingual-Q8_0.gguf
++ tee /home/cc/e08-d1/logs/model-sha256.txt
+5f0be93538a82e1f71fa77f1a5d903d4fc8c364110a2debc8356958654eb6bbc  Julia-1-BF16.gguf
+ff6cbbe856f1810a8b171528ea908d3b43b5742e73f0698689467559078f347d  Julia-1-Q8_0.gguf
+479e95bb908415bce09520fe0c58b97faa7978f731e26cbb682ef039a3b95921  Laya-Multilingual-F16.gguf
+bf1b31125292b8b159efd749271e8a797352d1ba629be1b77d58440942436f5a  Laya-Multilingual-Q8_0.gguf
++ ls -la
+total 1451944
+drwxrwxr-x  2 cc cc      4096 Dec  3 23:09 .
+drwxrwxr-x 10 cc cc      4096 Dec  3 23:03 ..
+-rw-rw-r--  1 cc cc 303319040 Dec  3 23:03 Julia-1-BF16.gguf
+-rw-rw-r--  1 cc cc 168166400 Dec  3 23:04 Julia-1-Q8_0.gguf
+-rw-rw-r--  1 cc cc 658414048 Dec  3 23:07 Laya-Multilingual-F16.gguf
+-rw-rw-r--  1 cc cc 356866496 Dec  3 23:09 Laya-Multilingual-Q8_0.gguf
++ echo MODELS_OK
+MODELS_OK
