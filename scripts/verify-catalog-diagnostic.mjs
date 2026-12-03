@@ -43,6 +43,13 @@ for (const [protocol, scenario, topology] of cases) {
     if (missingPin.analysisAllowed || !missingPin.blockers.includes('exact_package_pin_missing_or_invalid')) {
       throw new Error('CATALOG_MISSING_PACKAGE_PIN_NOT_REJECTED:' + scenario);
     }
+    const missingPrompt = preflightCatalogEvidence({
+      ...record.manifest,
+      assets: record.manifest.assets.filter(item => item.assetKind !== 'Prompt'),
+    });
+    if (missingPrompt.analysisAllowed || !missingPrompt.blockers.includes('prompt_asset_not_bound_to_invocation')) {
+      throw new Error('CATALOG_MISSING_PROMPT_ASSET_NOT_REJECTED:' + scenario);
+    }
     console.log(JSON.stringify({ status: 'PASS_EVIDENCE_PREFLIGHT', scenario, report }));
   }
 }
