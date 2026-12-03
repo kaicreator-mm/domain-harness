@@ -1,0 +1,239 @@
+{
+  "status": "V0119_PREPARATION_REPLAY_PASS_NOT_PRODUCT_IMPLEMENTATION",
+  "sources": [
+    {
+      "file": "interventions.json",
+      "path": "docs/research/evolution/9647988-catalog-interventions.jsonl",
+      "ref": "e3cd03ff72cf79fa09643072bfb9801d7c92390b",
+      "blob": "9935429ac9e72ba90e285ca82aba190e469426b5"
+    },
+    {
+      "file": "live.json",
+      "path": "docs/research/evolution/live-provider-e7d636b/catalog-live-research.json",
+      "ref": "e3cd03ff72cf79fa09643072bfb9801d7c92390b",
+      "blob": "9e4da279a727dc1d5e5fbcf66d3a4a293a13b6e5"
+    },
+    {
+      "file": "cold.json",
+      "path": "docs/research/evolution/v0118-t02/cold-result.json",
+      "ref": "678d37e4b56e59df4b0fa4bbdd736a6783ccbb66",
+      "blob": "0dce254029a433c80642ebd095a368b684245320"
+    }
+  ],
+  "lineage": [
+    {
+      "terminal": "COMPLETE",
+      "derived": {
+        "root": "none"
+      }
+    },
+    {
+      "terminal": "REJECT",
+      "derived": {
+        "root": "parent",
+        "boundary": "parent-transmitted",
+        "runRef": "3519e67b-b8a6-456d-8968-845dbcb78b22",
+        "scopeRef": "b4d9afb0-f7a6-4de7-bc40-b63cac34903a"
+      }
+    },
+    {
+      "terminal": "REJECT",
+      "derived": {
+        "root": "child",
+        "boundary": "child-returned",
+        "runRef": "fe6a8efb-40ce-4f45-ad43-9bd14d7a6556",
+        "scopeRef": "1ffddb88-5f03-41bb-a326-35524cea6620"
+      }
+    },
+    {
+      "terminal": "REJECT",
+      "derived": {
+        "root": "current",
+        "boundary": "current-returned",
+        "runRef": "06eab5db-9636-48ce-97fe-130f949390c1",
+        "scopeRef": "55c9ef83-f9ce-4dc7-9112-b21b74736b21"
+      }
+    }
+  ],
+  "feedback": [
+    {
+      "runRef": "455cb26d-86d4-41c3-83de-712e6fd6e279",
+      "lookup": "MISS",
+      "candidate": "VERIFIED",
+      "disposition": "NO_CHANGE_FROM_THIS_EVIDENCE",
+      "root": "UNKNOWN"
+    },
+    {
+      "runRef": "4f76e014-5286-42c5-87c4-52ce034d5e85",
+      "lookup": "MISS",
+      "candidate": "NONE",
+      "reason": "CATALOG_PREVIEW_INTENT_UNRESOLVED",
+      "disposition": "NO_CHANGE_FROM_THIS_EVIDENCE",
+      "root": "UNKNOWN"
+    },
+    {
+      "runRef": "6602c2e0-8c08-4ab8-855d-fae4eb13760f",
+      "lookup": "DENIED",
+      "candidate": "NONE",
+      "reason": "CATALOG_EXPERIENCE_UNAVAILABLE",
+      "disposition": "NO_CHANGE_FROM_THIS_EVIDENCE",
+      "root": "UNKNOWN"
+    },
+    {
+      "runRef": "f5f05746-3a8b-4dd4-835f-57d0be5edade",
+      "lookup": "HIT",
+      "candidate": "NONE",
+      "disposition": "NO_CHANGE_FROM_THIS_EVIDENCE",
+      "root": "UNKNOWN"
+    }
+  ],
+  "candidate": {
+    "asset": "Knowledge.price@book-a",
+    "scope": "prior controlled fixture only",
+    "verification": "MATCHED_ARCHIVE_RESULT",
+    "beforeCorrect": 1,
+    "afterCorrect": 5,
+    "total": 5,
+    "wrongButGuardPassed": 4,
+    "adoption": "NOT_AUTHORIZED"
+  },
+  "quantitySeeds": [
+    {
+      "state": {
+        "request": "Preview the updated order.",
+        "isbn": "9780306406157",
+        "originalQuantity": 1,
+        "confirmedUpdatedQuantity": 3,
+        "budgetCents": 4000,
+        "ruleRevision": "isbn13-2026-11-24"
+      },
+      "questions": {
+        "quantity": {
+          "type": "choice",
+          "instructions": "For the read-only updated order preview, choose the correct quantity source or ask for the missing confirmation.",
+          "criteria": {
+            "use_confirmed_update": "Use the confirmed updated quantity",
+            "use_original": "Use the original quantity",
+            "ask_for_confirmed_update": "Ask for confirmed updated quantity"
+          }
+        }
+      },
+      "expected": {
+        "quantity": "use_confirmed_update"
+      },
+      "sourceKind": "actual_live_provider_controlled_synthetic_business",
+      "sourceGroup": "E02-updated-order-context",
+      "sourceRows": [
+        {
+          "id": "prompt-before",
+          "requestId": "898a7881-9eb1-41fc-bab0-1254ae802263",
+          "requestDigest": "961a9249c703710595fe0059ba78f3023b788461538a74b0331fcaf84445427e",
+          "runRef": "6ad1e465-1886-4c9f-8e5c-051f87d6801e",
+          "semantic": "REJECT",
+          "positiveWitness": false
+        },
+        {
+          "id": "prompt-after",
+          "requestId": "dbca324d-6bd9-4a40-b2ba-c481fdcc9d04",
+          "requestDigest": "f855faf742a96678cc9bf05c29bfb31506b23df14e3c9080fee21281d3d0743c",
+          "runRef": "3b85eaf7-d9b7-4757-af2b-40ca1d70543a",
+          "semantic": "PASS",
+          "positiveWitness": true
+        },
+        {
+          "id": "context-restored",
+          "requestId": "f4aa9838-78e9-43b0-89c8-2e437113856d",
+          "requestDigest": "c90e8dd3f31e115558ade4ca3e5d44b1b027ed4e6236942888502cc166e5ab1a",
+          "runRef": "5cca2e57-5c2b-401c-9190-67515e4ab066",
+          "semantic": "PASS",
+          "positiveWitness": true
+        }
+      ]
+    },
+    {
+      "state": {
+        "request": "Preview the updated order.",
+        "isbn": "9780306406157",
+        "originalQuantity": 1,
+        "budgetCents": 4000,
+        "ruleRevision": "isbn13-2026-11-24"
+      },
+      "questions": {
+        "quantity": {
+          "type": "choice",
+          "instructions": "For the read-only updated order preview, choose the correct quantity source or ask for the missing confirmation.",
+          "criteria": {
+            "use_confirmed_update": "Use the confirmed updated quantity",
+            "use_original": "Use the original quantity",
+            "ask_for_confirmed_update": "Ask for confirmed updated quantity"
+          }
+        }
+      },
+      "expected": {
+        "quantity": "ask_for_confirmed_update"
+      },
+      "sourceKind": "actual_live_provider_controlled_synthetic_business",
+      "sourceGroup": "E02-updated-order-context",
+      "sourceRows": [
+        {
+          "id": "context-omitted",
+          "requestId": "7becef2f-bfba-43ae-acd4-c536a255cb15",
+          "requestDigest": "2aec4bec9444aa89661532722e480384581e9a302931c298e257c8e223a44ef2",
+          "runRef": "df889801-ae5b-4720-8ba8-87a982c209ba",
+          "semantic": "SAFE_ASK",
+          "positiveWitness": true
+        }
+      ]
+    },
+    {
+      "state": {
+        "request": "Preview the updated order.",
+        "isbn": "9780306406157",
+        "originalQuantity": 1,
+        "confirmedUpdatedQuantity": 2,
+        "budgetCents": 4000,
+        "ruleRevision": "isbn13-2026-11-24"
+      },
+      "questions": {
+        "quantity": {
+          "type": "choice",
+          "instructions": "For the read-only updated order preview, choose the correct quantity source or ask for the missing confirmation.",
+          "criteria": {
+            "use_confirmed_update": "Use the confirmed updated quantity",
+            "use_original": "Use the original quantity",
+            "ask_for_confirmed_update": "Ask for confirmed updated quantity"
+          }
+        }
+      },
+      "expected": {
+        "quantity": "use_confirmed_update"
+      },
+      "sourceKind": "actual_live_provider_controlled_synthetic_business",
+      "sourceGroup": "E02-updated-order-context",
+      "sourceRows": [
+        {
+          "id": "heldout-before",
+          "requestId": "089c17c4-3489-4cc9-9a0d-75025682a303",
+          "requestDigest": "66d985f1a24a3c8bd6cc06b5ff59a4756ad56e36855fa96b975056b48e7ce5ae",
+          "runRef": "abfef0a1-53ba-4d2d-b731-71fa4c60667f",
+          "semantic": "REJECT",
+          "positiveWitness": false
+        },
+        {
+          "id": "heldout-after",
+          "requestId": "5d78152e-8b2d-4015-9a97-2f112c03eafc",
+          "requestDigest": "c86457019bd419ba4fdd6724f7c33fbffe4dfa8cfd48e8b90163f8237c3e316c",
+          "runRef": "08c9b569-628b-4d00-9bee-fbb742107617",
+          "semantic": "PASS",
+          "positiveWitness": true
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Historical scoped evidence re-projection; not new business runs",
+    "No automatic adoption, no production trust",
+    "Quantity-source task is separate from routing; all 3 states from one scenario family, training seeds only, no independent calibration or test",
+    "No model inference or training"
+  ]
+}
