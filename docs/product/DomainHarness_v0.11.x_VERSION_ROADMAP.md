@@ -1,3 +1,13 @@
+<!-- DH_V011X_OWNER_SCOPE_A_20261204 -->
+## 【CURRENT · Owner 正式范围】0.11.9 完成 SDK 重构；Backend 独立
+- [Owner 决定 #1563/7392828569](https://github.com/kaicreator-mm/domain-harness/issues/1563#issuecomment-7392828569)、[独立路线审核 #7392465399](https://github.com/kaicreator-mm/domain-harness/issues/1563#issuecomment-7392465399)、[0.11.8 正式收尾 #1618/7392873918](https://github.com/kaicreator-mm/domain-harness/issues/1618#issuecomment-7392873918)。
+- SDK 是嵌入到 Domain App 中的领域智能工程库，不限定领域或部署环境。Backend 是独立产品，当前只辅助 SDK 的实际消费与验收，不分配 SDK 后续编号、不强制 SDK 依赖 Backend。
+- 0.11.8 原 A1–A6 已接受并合并，train HEAD b3549658983d9b8473a85043856532fd4a7c0233 / TREE 437f948f0ec2e59a2aa4e63b2cdca618e1a5f720 与接受树一致。共同证据及经验能力只按 .9 实际消费者需求补充，不重开 .8。
+- 0.11.9 四工作线：证据与经验最小公共增量；三类智能工具和三种模型角色（实际非 chat Typed Decision）；动态智能成果固化；已有领域资产进化。两类进化共用验证、授权采用、immutable pin/回退与后续真实业务反馈。按实际依赖并行，E08 独立质量线，未合格模型不得采用、不阻塞 SDK 主线。具体 Product/L1/L2 另行澄清。
+- SDK train 仍为 0.11.0–0.11.9，保留原 O70-15、当前版本与历史 Demo、Node22.12 Windows/Linux、packed SDK 与最终组合资格及 main/tag/release 门。Backend 独立产品、外部未合格专业服务和 E08 特定模型不新增 release gate。无 SDK .10/.11 分期。
+- 下文旧 Client/Server 分期、SDK-only 的旧能力表述及历史状态只作追溯；本段与新阶段表优先。具体应用业务、专业工具/模型及 Forge/Simulator 的职责不移入 SDK。坚持原 CORE-01A、QA-10、Standard Element 复用及实际交付原则。
+<!-- /DH_V011X_OWNER_SCOPE_A_20261204 -->
+
 > **当前 R9：** [0.11.3 Product/L1 正式冻结及 P2 验收补充](https://github.com/kaicreator-mm/domain-harness/issues/1613#issuecomment-7145891451)；全局 CORE-13/14、QA-09 已接受合并。[#1724 R20](https://github.com/kaicreator-mm/domain-harness/issues/1724#issuecomment-7155041545) 已完成前置专项，[R14](https://github.com/kaicreator-mm/domain-harness/issues/1613#issuecomment-7156092250) 已冻结原 L2，T30 与 [R22 原 T31 执行层](https://github.com/kaicreator-mm/domain-harness/issues/1733#issuecomment-7157152801) 已验收合入。按 Owner 要求 [R23 增补 SDK 功能分解](./DomainHarness_v0.11.3_R23_L2_STANDARD_CAPABILITY_AMENDMENT.md) 及 [L2/DAG 修订](./DomainHarness_v0.11.3_R10_L2_SEMANTIC_INTERACTION.md) 待独审，原 T31 映射 A、补 B–F，T32–35 依赖待准入；产品 Oracle NOT_RUN。R7 原受审 PRD 内待审措辞以及下方早期状态均为历史快照；不表示 .3 源码已实现或 R65 资格扩大。
 
 ## R65 · 0.11.2 内部阶段完成（2026-11-25）
@@ -130,8 +140,8 @@ NODE_MINIMUM=22.12.0
 | **0.11.5 — Bounded Reasoning** | 已选知识与业务 Workflow 不足时调用可选有界 LLM，受控提案而非自授权 | Provider-neutral LLM/Context、选定模型能力、步数/时间/费用预算；复用 0.11.2 已受信的 Tool/Effect 与业务状态，按实际业务消费 0.11.3 交互 | 已知问题零 LLM；未知问题一次真实有界模型提案/已选 Tool 观察；越权、非法 Tool、预算耗尽不得提交 Effect 或虚报 COMPLETE |
 | **0.11.6 — Durable Execution** | 持久 TaskRun/checkpoint、暂停恢复与可靠控制 | 复用 0.11.2 由真实资源/Effect provider 维护的 attempt/journal/receipt；实现完整 TaskRun checkpoint、pause/resume/cancel/timeout、跨进程恢复与 callback | 重启恢复不重复 Effect；UNKNOWN 未确认保留；不假设最小化 KDP 负责所有 Journal 或重复构建动作执行器 |
 | **0.11.7 — Execution Evidence** | 收集任务执行信息，为两层反馈提供事实 | Task/Workflow/Step/Tool/LLM selected path、Package/Strategy pins、Goal/Outcome/失败原因/耗时/用户反馈，最小授权脱敏记录及 Client/Server 可交换摘要 | 对一次实际任务能确定“做过什么、走了哪条策略、为何调用 LLM、结果是什么”；未经授权数据不上传 |
-| **0.11.8 — Client Experience** | **Client 端轻量学习/经验复用**，独立离线任务亦可受益 | 本地已验证纯语义计算结果精确复用、轻量任务经验、LLM 解题结果留作候选、按当前 Package/域/版本/权限判断适用性；Client 在已授权任务内优化选择 | 同等条件下纯决策无需重复 LLM；不同版本/租户/失效条件拒绝命中，不能重放 Effect；未经验证的 LLM 解法不能自动写成 Rule/Workflow |
-| **0.11.9 — Server Meta Evolution** | **Server 端定时跨任务汇总与流程优化**，可接收授权 Client 摘要 | 可配置周期/手动触发汇总、跨任务失败与 LLM fallback/成本分析、发现共性问题、Workflow/Rule/Interaction 改进候选；与既有 Forge/Validator/批准/未来 BUILD 适配 | 对多次任务生成可复核分析与一个明确流程优化候选；有真实外部验证和授权时由新 Package/BUILD 生效，旧 Client Pin 不变；无权威时只保持候选/NOT_RUN |
+| **0.11.8 — Trusted Execution Evidence & Task Experience（COMPLETED_SCOPED）** | 可信任务经验及证据消费，独立离线任务亦可受益 | 原 A1–A6：已验证纯语义结果、当前适用性及 Guard、跨进程 SQLite、实际反馈；必要公共封装由 .9 真实消费驱动 | T03 #1618/7389393609 接受；#1843 已合并 exact tree 一致，历史 Demo 与同归档平台资格继承 |
+| **0.11.9 — Multi-Intelligence Collaboration & Domain Evolution（SDK Final）** | 三类工具、三种模型、双起点最小实际进化闭环 | 必要 evidence/experience 公共增量、非 chat Typed Decision 受控调用、动态成果固化与已有资产修复共用候选/验证/授权采用/版本/回退/反馈；Backend 仅必要辅助 | 实际两类进化的后续业务结果、真实模型/工具协作、原 E02–E07 必需目标与当前历史 Demo、packed SDK、O70-15 最终资格；E08 模型质量独立非阻塞 |
 
 **R25 冻结后的结构机制与产品价值关系：** 0.11.1 的 Workflow/StateMachine 是 Task Loop 基础；0.11.2 将其语义化并增加完整受权实际行动；0.11.3 负责多轮用户表达/交互；原 0.11.4 功能已确定在 Product/L1 归属 0.11.2（实际实施待 L2 审核），编号保留历史；0.11.5 的有界 LLM 与 0.11.6 的持久 TaskRun 分别使用前述已有能力；0.11.7–0.11.9 用真实反馈改进未来能力。它们是同一 DomainHarness SDK 的按阶段扩展，不是多个并行 Runtime。
 
@@ -175,8 +185,8 @@ NODE_MINIMUM=22.12.0
 | **0.11.5** | [#1615](https://github.com/kaicreator-mm/domain-harness/issues/1615) | Bounded Reasoning | Scope assigned, Product/L2/implementation pending |
 | **0.11.6** | [#1616](https://github.com/kaicreator-mm/domain-harness/issues/1616) | Durable Execution | Scope assigned, Product/L2/implementation pending |
 | **0.11.7** | [#1617](https://github.com/kaicreator-mm/domain-harness/issues/1617) | Execution Evidence | Scope assigned, Product/L2/implementation pending |
-| **0.11.8** | [#1618](https://github.com/kaicreator-mm/domain-harness/issues/1618) | Client Experience | Scope assigned, Product/L2/implementation pending |
-| **0.11.9** | [#1619](https://github.com/kaicreator-mm/domain-harness/issues/1619) | Server Meta Evolution | Scope assigned, Product/L2/implementation pending |
+| **0.11.8** | [#1618](https://github.com/kaicreator-mm/domain-harness/issues/1618) | Trusted Execution Evidence & Task Experience | COMPLETED_SCOPED / MERGED |
+| **0.11.9** | [#1619](https://github.com/kaicreator-mm/domain-harness/issues/1619) | Multi-Intelligence Collaboration & Domain Evolution | Owner scope adopted; detailed requirements/L1/L2 pending |
 
 **执行规则**：各版本 Issue 包含目标/需求/独立可证伪 AC/非目标/历史参考、阶段 L1/L2/Native DAG/实现 PR/审核与实际 CI 的增量状态；阶段推进与正式 Release 是不同的资格。0.11.x 是**彻底重写**，不得用历史源码、旧 ABI、旧业务功能全等或旧版 CI 冒充新版能力已实现。0.11.0 成果仅在其已验收范围内复用。
 
