@@ -1,12 +1,19 @@
+import { createHash } from 'node:crypto';
 const isRecord = value => typeof value === 'object' && value !== null && !Array.isArray(value);
 const sha256 = /^[a-f0-9]{64}$/;
 
-export function preflightCatalogEvidence(bundle) {
+// trustedSource must be obtained from the actual verified Consumer process, never an imported bundle.
+export function preflightCatalogEvidence(bundle, trustedSource) {
   const blockers = [];
   const verifiedFacts = [];
   const unresolved = [];
   if (!isRecord(bundle) || bundle.schemaVersion !== '0.1' || bundle.domainAppRef !== 'examples/native-domain-app/combined') {
     return { status: 'INCOMPLETE', analysisAllowed: false, blockers: ['unsupported_or_missing_schema_or_consumer'], verifiedFacts, unresolved };
+  }
+  if (!isRecord(trustedSource) || !trustedSource.packagePin ||
+      trustedSource.packagePin !== bundle.packagePin ||
+      trustedSource.manifestDigest !== createHash('sha256').update(JSON.stringify(bundle)).digest('hex')) {
+    blockers.push('trusted_consumer_source_missing_or_mismatched');
   }
   if (typeof bundle.packagePin !== 'string' || !/^git:[a-f0-9]{40}$/.test(bundle.packagePin)) {
     blockers.push('exact_package_pin_missing_or_invalid');
@@ -31,6 +38,15 @@ export function preflightCatalogEvidence(bundle) {
   }
   if (bundle.execution?.snapshotStatus !== 'complete') blockers.push('execution_snapshot_not_complete');
   else verifiedFacts.push('execution_snapshot_complete');
+  const observed = Array.isArray(trustedSource?.observationRefs) ? trustedSource.observationRefs : [];
+  const modelObserved = Array.isArray(trustedSource?.modelObservationRefs) ? trustedSource.modelObservationRefs : [];
+  if (!observed.length || !bundle.execution?.runRefs?.length || !bundle.execution?.scopeRefs?.length ||
+      bundle.execution.recordCount !== observed.length ||
+      bundle.execution.observationRefs?.length !== new Set(observed).size ||
+      bundle.execution.observationRefs?.some(ref => !observed.includes(ref)) ||
+      bundle.execution.decisionRefs?.some(ref => !observed.includes(ref))) {
+    blockers.push('execution_refs_not_resolved_to_actual_source');
+  }
 
   const invocations = Array.isArray(bundle.invocations) ? bundle.invocations : [];
   const invocationRefs = new Set();
@@ -47,7 +63,7 @@ export function preflightCatalogEvidence(bundle) {
         !sha256.test(item.toolSchemaDigest ?? '') || !sha256.test(item.outputSchemaDigest ?? '')) {
       blockers.push('invocation_digest_invalid');
     }
-    if (item.status !== 'COMPLETE' || !Array.isArray(item.observationRefs) || item.observationRefs.length === 0) {
+    if (!['COMPLETE','FAILED'].includes(item.status) || !Array.isArray(item.observationRefs) || item.observationRefs.length === 0 || item.observationRefs.some(ref => !modelObserved.includes(ref) && !observed.includes(ref))) {
       blockers.push('invocation_not_correlated_to_observation');
     }
     if (item.context?.semanticCompleteness !== 'UNKNOWN' || item.context?.omissionCoverage !== 'NOT_CAPTURED') {
@@ -83,7 +99,7 @@ export function preflightCatalogEvidence(bundle) {
       blockers.push('context_manifest_missing_or_unknown_state_not_preserved');
     }
   }
-  if (invocations.length > 0 && blockers.length === 0) verifiedFacts.push('model_invocations_have_unique_ids_and_verified_digests');
+  if (invocations.length > 0 && blockers.length === 0) verifiedFacts.push('model_invocation_ids_and_app_recorded_digests_bound_to_source');
 
   const decisions = Array.isArray(bundle.toolExecutions) ? bundle.toolExecutions : [];
   const proposed = decisions.filter(item => item.phase === 'tool-proposed');
@@ -96,9 +112,17 @@ export function preflightCatalogEvidence(bundle) {
       blockers.push('tool_execution_evidence_ref_missing');
     }
   }
+  const sourceTools = Array.isArray(trustedSource?.toolExecutions) ? trustedSource.toolExecutions : [];
+  const key = item => JSON.stringify([item.requestRef,item.occurrenceRef,item.toolRef]);
+  if (sourceTools.length !== decisions.length || new Set(decisions.map(item=>item.decisionRef)).size !== decisions.length ||
+      decisions.some(item => !item.occurrenceRef || !requestIds.has(item.requestRef) || !observed.includes(item.decisionRef) ||
+        sourceTools.filter(source=>source.decisionRef===item.decisionRef && source.phase===item.phase &&
+          key(source)===key(item) && source.outcomeStatus===item.outcomeStatus).length !== 1)) {
+    blockers.push('tool_execution_not_bound_to_actual_occurrence');
+  }
   for (const proposal of proposed) {
-    if (!actual.some(execution => execution.toolRef === proposal.toolRef &&
-      execution.requestRef === proposal.requestRef && execution.outcomeStatus === 'COMPLETE')) {
+    if (proposed.filter(item=>key(item)===key(proposal)).length !== 1 ||
+        actual.filter(execution=>key(execution)===key(proposal)).length !== 1) {
       blockers.push('tool_proposal_not_matched_to_actual_execution');
     }
   }
@@ -118,11 +142,15 @@ export function preflightCatalogEvidence(bundle) {
   } else {
     if (reservation === 'COMMITTED' && (!outcome.receiptRef || effect !== 'COMMITTED')) blockers.push('commit_without_matching_receipt_and_effect');
     if (['DECLINED', 'STALE'].includes(reservation) && (outcome.receiptRef || effect !== 'NONE')) blockers.push('pre_effect_terminal_state_inconsistent');
-    if (reservation === 'UNCONFIRMED' && (outcome.receiptRef || effect === 'COMMITTED')) blockers.push('unconfirmed_state_claims_commit');
+    if (reservation === 'UNCONFIRMED' && (outcome.receiptRef || effect !== 'UNKNOWN')) blockers.push('unconfirmed_state_claims_commit');
     if (reservation !== 'NOT_REQUESTED' && typeof outcome.reservationReasonCode !== 'string') blockers.push('reservation_reason_code_missing');
     if (reservation !== 'NOT_REQUESTED') verifiedFacts.push('reservation_outcome_classified_without_promoting_unknown_to_success');
   }
 
+  if (trustedSource?.workflowStatus !== outcome.workflowStatus ||
+      trustedSource?.effectOutcome !== effect || trustedSource?.receiptRef !== outcome.receiptRef) {
+    blockers.push('business_outcome_or_effect_not_bound_to_source');
+  }
   const unknownEdges = (Array.isArray(bundle.lineage) ? bundle.lineage : []).filter(edge => edge.status === 'UNKNOWN');
   if (unknownEdges.length > 0) unresolved.push('some_parent_child_data_lineage_is_unknown');
   if (invocations.some(item => item.context?.semanticCompleteness === 'UNKNOWN')) unresolved.push('context_semantic_completeness_unknown');
@@ -134,7 +162,7 @@ export function preflightCatalogEvidence(bundle) {
   return {
     status: blockers.length === 0 ? 'READY_SCOPED' : 'INCOMPLETE',
     analysisAllowed: blockers.length === 0,
-    verifiedFacts,
+    verifiedFacts: blockers.length === 0 ? verifiedFacts : [],
     unresolved,
     blockers,
     outcomeSummary: {

@@ -223,6 +223,7 @@ export interface CatalogDiagnosticManifest {
   readonly toolExecutions: readonly Readonly<{
     executionRef: string;
     requestRef?: string;
+    occurrenceRef?: string;
     toolRef: string;
     phase: 'tool-proposed' | 'tool-actual';
     outcomeStatus?: string;
@@ -283,12 +284,10 @@ export function buildCatalogDiagnosticManifest(input: Readonly<{
     reservationReasonCode === 'USER_DECLINED' ? 'DECLINED' as const :
     reservationReasonCode === 'STALE_APPROVAL' ? 'STALE' as const :
     reservationStatus === 'REJECT' ? 'REJECTED' as const : 'UNCONFIRMED' as const;
-  const effects = input.observations.filter((item): item is Extract<WorkflowObservation, { kind: 'node' }> => item.kind === 'node')
-    .map(item => item.effect);
-  const effectOutcome = input.receiptRef ? 'COMMITTED' as const :
-    effects.includes('committed') ? 'COMMITTED' as const :
-    effects.includes('unknown') ? 'UNKNOWN' as const :
-    effects.includes('none') ? 'NONE' as const : 'NOT_APPLICABLE' as const;
+  // Only reservation-specific terminal evidence counts. These two codes are emitted before a command exists.
+  const effectOutcome = reservationOutcome === 'COMMITTED' && input.receiptRef ? 'COMMITTED' as const :
+    reservationOutcome === 'DECLINED' || reservationOutcome === 'STALE' ? 'NONE' as const :
+    reservationOutcome === 'NOT_REQUESTED' ? 'NOT_APPLICABLE' as const : 'UNKNOWN' as const;
   const decisionRef = (item: typeof decisions[number]): string =>
     item.runId + '/' + item.scopeId + '/' + String(item.seq);
   const decisionRefs = decisions.map(decisionRef);
@@ -335,6 +334,7 @@ export function buildCatalogDiagnosticManifest(input: Readonly<{
     return [{
       executionRef: ref,
       ...(typeof meta.requestRef === 'string' ? { requestRef: meta.requestRef } : {}),
+      ...(typeof meta.occurrenceRef === 'string' ? { occurrenceRef: meta.occurrenceRef } : {}),
       toolRef: typeof meta.selected === 'string' ? meta.selected : 'unknown-tool',
       phase: item.phase,
       ...(typeof meta.outcomeStatus === 'string' ? { outcomeStatus: meta.outcomeStatus } : {}),
@@ -399,6 +399,7 @@ export function buildCatalogDiagnosticManifest(input: Readonly<{
         toolRef: toolExecution.toolRef,
         phase: toolExecution.phase,
         ...(toolExecution.requestRef ? { requestRef: toolExecution.requestRef } : {}),
+        ...(toolExecution.occurrenceRef ? { occurrenceRef: toolExecution.occurrenceRef } : {}),
         ...(toolExecution.outcomeStatus ? { outcomeStatus: toolExecution.outcomeStatus } : {}),
       }),
     });

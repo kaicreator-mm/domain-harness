@@ -32,11 +32,12 @@ const cli=new CliElement(12000);const script=fileURLToPath(new URL('../../solver
 let firstFlow:ExecutionFlowSnapshot|undefined;const solverBeforeFirst=solver.calls;
 const first=await new WorkshopElement(solver,baseline).run(tasks,limits,{executionFlow:snapshot=>{firstFlow=snapshot;}});
 assert.equal(first.status,'COMPLETE');if(first.status!=='COMPLETE')throw Error('BASELINE');assert.equal(first.value.makespan,oracle(tasks,baseline));assert.ok(first.value.impact.includes('a-qc'));assert.ok(validateSchedule(tasks,baseline,first.value.starts,first.value.makespan));assert.ok(firstFlow);
-const workshopEvidence=buildWorkshopDiagnosticManifest({
+const source = {
   ...(process.env.CI_COMMIT_SHA?{packagePin:'git:'+process.env.CI_COMMIT_SHA}:{}),
   tasks,policy:baseline,outcome:first,snapshot:firstFlow as ExecutionFlowSnapshot,
-  solverCalls:solver.calls-solverBeforeFirst,solverRef:'scipy.optimize.milp',solverResultClass:'EMPIRICAL_RESULT',domainValidationSourceRef:'verify.ts:oracle+validateSchedule',toolEnvironmentDigest:solverEnvironmentDigest,oracleMakespan:oracle(tasks,baseline),
-});
+  actualInvocation:solver.lastExecution!, solverCalls:solver.calls-solverBeforeFirst,solverRef:'scipy.optimize.milp',solverResultClass:'EMPIRICAL_RESULT' as const,domainValidationSourceRef:'verify.ts:oracle+validateSchedule',toolEnvironmentDigest:solverEnvironmentDigest,oracleMakespan:oracle(tasks,baseline),
+};
+const workshopEvidence = buildWorkshopDiagnosticManifest(source);
 assert.equal(workshopEvidence.schemaVersion,'0.1');assert.equal(workshopEvidence.domainAppRef,'examples/qualification/workshop');
 assert.equal(workshopEvidence.businessOutcome.workflowStatus,'COMPLETE');assert.equal(workshopEvidence.businessOutcome.planValidation,'PASSED');
 assert.equal(workshopEvidence.businessOutcome.solverOutcome,'OPTIMAL');assert.equal(workshopEvidence.businessOutcome.effectOutcome,'NOT_APPLICABLE');
@@ -46,7 +47,7 @@ assert.equal(workshopEvidence.toolExecutions[0]?.status,'OPTIMAL');assert.ok(wor
 assert.equal(workshopEvidence.toolExecutions[0]?.resultClass,'EMPIRICAL_RESULT');assert.ok(workshopEvidence.evidenceItems.some(item=>item.truthClass==='EMPIRICAL_RESULT'));
 assert.ok(workshopEvidence.evidenceItems.some(item=>item.truthClass==='DOMAIN_VALIDATION'));
 assert.equal(workshopEvidence.assets.find(item=>item.assetKind==='Function')?.digest,solverEnvironmentDigest);
-const workshopPreflight=preflightWorkshopEvidence(workshopEvidence);assert.deepEqual(workshopPreflight.blockers,[]);assert.equal(workshopPreflight.status,'READY_SCOPED');assert.equal(workshopPreflight.analysisAllowed,true);
+const workshopPreflight=preflightWorkshopEvidence(workshopEvidence,source);assert.deepEqual(workshopPreflight.blockers,[]);assert.equal(workshopPreflight.status,'READY_SCOPED');assert.equal(workshopPreflight.analysisAllowed,true);
 console.log(JSON.stringify({status:'PASS_WORKSHOP_EVIDENCE_BUNDLE',snapshot:workshopEvidence.execution.snapshotStatus,records:workshopEvidence.execution.recordCount,
   modelInvocations:workshopEvidence.invocations.length,contextManifests:workshopEvidence.contextManifests.length,solverCalls:solver.calls-solverBeforeFirst,
   solverOutcome:workshopEvidence.businessOutcome.solverOutcome,oracleMakespan:oracle(tasks,baseline),planValidation:workshopEvidence.businessOutcome.planValidation,
@@ -61,12 +62,13 @@ assert.equal(infeasible.status,'REJECT');
 if(infeasible.status!=='REJECT')throw Error('INFEASIBLE');
 assert.equal(infeasible.reason.code,'NO_FEASIBLE_PLAN');
 assert.ok(infeasibleFlow);
-const infeasibleEvidence=buildWorkshopDiagnosticManifest({
+const infeasibleSource = {
   ...(process.env.CI_COMMIT_SHA?{packagePin:'git:'+process.env.CI_COMMIT_SHA}:{}),
   tasks,policy:impossible,outcome:infeasible,snapshot:infeasibleFlow as ExecutionFlowSnapshot,
-  solverCalls:solver.calls-solverBeforeInfeasible,solverRef:'scipy.optimize.milp',solverResultClass:'EMPIRICAL_RESULT',
+  actualInvocation:solver.lastExecution!, solverCalls:solver.calls-solverBeforeInfeasible,solverRef:'scipy.optimize.milp',solverResultClass:'EMPIRICAL_RESULT' as const,
   domainValidationSourceRef:'verify.ts:oracle',toolEnvironmentDigest:solverEnvironmentDigest,oracleMakespan:null,
-});
+};
+const infeasibleEvidence = buildWorkshopDiagnosticManifest(infeasibleSource);
 assert.equal(infeasibleEvidence.businessOutcome.workflowStatus,'REJECT');
 assert.equal(infeasibleEvidence.businessOutcome.solverOutcome,'INFEASIBLE');
 assert.equal(infeasibleEvidence.businessOutcome.planValidation,'NOT_APPLICABLE');
@@ -74,7 +76,7 @@ assert.equal(infeasibleEvidence.toolExecutions[0]?.status,'INFEASIBLE');
 assert.ok(infeasibleEvidence.toolExecutions[0]?.resultDigest);
 assert.notEqual(infeasibleEvidence.toolExecutions[0]?.executionRef,workshopEvidence.toolExecutions[0]?.executionRef);
 assert.equal(infeasibleEvidence.assets.find(item=>item.assetKind==='Function')?.digest,solverEnvironmentDigest);
-const infeasiblePreflight=preflightWorkshopEvidence(infeasibleEvidence);
+const infeasiblePreflight=preflightWorkshopEvidence(infeasibleEvidence,infeasibleSource);
 assert.deepEqual(infeasiblePreflight.blockers,[]);
 assert.equal(infeasiblePreflight.status,'READY_SCOPED');
 console.log(JSON.stringify({status:'PASS_SCIPY_INFEASIBLE_EVIDENCE',solverOutcome:infeasibleEvidence.businessOutcome.solverOutcome,oracleMakespan:null,planValidation:infeasibleEvidence.businessOutcome.planValidation,toolExecutionRef:infeasibleEvidence.toolExecutions[0]?.executionRef}));

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { createServer } from 'node:http';
 import { InteractionElement, SQLiteDatabaseElement, ModelElement } from '@kaicreator/domain-harness';
@@ -97,9 +98,6 @@ try {
   assert.ok(evidence.contextManifests.every(item=>item.semanticCompleteness==='UNKNOWN'&&item.omissionCoverage==='NOT_CAPTURED'));
   assert.equal(evidence.completeness.status,'PARTIAL');
   assert.ok(evidence.evidenceItems.some(item=>item.truthClass==='FACT'&&item.sourceRef==='WorkflowObservation/ExecutionFlowSnapshot'));
-  if (process.env.DH_CATALOG_DIAGNOSTIC_JSON === '1') {
-    console.log(JSON.stringify({ status:'CATALOG_DIAGNOSTIC_EVIDENCE', scenario, topology, manifest:evidence }));
-  }
   assert.ok(evidence.lineage.some(edge=>edge.fromRef==='workflow:catalog-plan/value'&&edge.toRef==='workflow:catalog-verify/value'&&edge.status==='CONFIRMED'));
   assert.ok(evidence.lineage.some(edge=>edge.fromRef==='catalog-planIn/input'&&edge.status==='UNKNOWN'));
   if(model){
@@ -197,5 +195,23 @@ try {
   db.transaction(tx=>tx.run('UPDATE books SET price=? WHERE tenant=? AND isbn=?',[1300,'shop-a',isbn]));
   assert.equal(catalog.verifyCurrent({...input,quantity:3},outcome.value.final).status,'REJECT');
   console.log(JSON.stringify({status:'PASS_CATALOG_REASONING_SLICE',protocol:protocol??'native',topology,skipped:skipped.length,prompts,oneRoot:true,initial:outcome.value.initial.totalCents,final:outcome.value.final.totalCents,quantity:outcome.value.final.quantity,actualModelAttempts:attempts.length,stalePriceRejected:true,actualHost:true,actualEffects:1,receiptVerified:true,remaining:2}));
+  }
+  if (process.env.DH_CATALOG_DIAGNOSTIC_JSON === '1') {
+    // This source is emitted only after the trusted local runner checks actual terminal outcome,
+    // tool occurrences and authoritative inventory/receipt readback. It is not an imported bundle.
+    const source = {
+      packagePin: process.env.CI_COMMIT_SHA ? 'git:'+process.env.CI_COMMIT_SHA : undefined,
+      manifestDigest: createHash('sha256').update(JSON.stringify(evidence)).digest('hex'),
+      observationRefs: captured.records.map(r=>r.runId+'/'+r.scopeId+'/'+String(r.seq)),
+      modelObservationRefs: events.filter(r=>r.kind==='model').map(r=>r.runId+'/'+r.scopeId+'/'+String(r.seq)),
+      toolExecutions: captured.records.filter(r=>r.kind==='decision'&&(r.phase==='tool-proposed'||r.phase==='tool-actual')).map(r=>{
+        const m=r.metadata as {requestRef?:string;occurrenceRef?:string;selected?:string;outcomeStatus?:string};
+        return {decisionRef:r.runId+'/'+r.scopeId+'/'+String(r.seq),phase:r.phase,requestRef:m.requestRef,occurrenceRef:m.occurrenceRef,toolRef:m.selected,outcomeStatus:m.outcomeStatus};
+      }),
+      workflowStatus:outcome.status,
+      effectOutcome:scenario==='approve'?'COMMITTED':scenario==='decline'||scenario==='stale'?'NONE':'UNKNOWN',
+      receiptRef:outcome.status==='COMPLETE'?outcome.value.receipt?.id:undefined,
+    };
+    console.log(JSON.stringify({status:'CATALOG_DIAGNOSTIC_EVIDENCE',scenario,topology,manifest:evidence,source}));
   }
 } finally { await env.close(); if(wire)await new Promise<void>(resolve=>{wire.close(()=>resolve());wire.closeAllConnections();}); }

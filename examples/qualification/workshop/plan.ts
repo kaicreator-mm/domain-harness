@@ -34,13 +34,21 @@ export function validateSchedule(tasks:readonly Task[],p:Policy,starts:Record<st
     for(const q of tasks)if(q.id!==t.id&&q.machine===t.machine&&s<starts[q.id]!+q.duration&&starts[q.id]!<s+t.duration)return false;}
   return Math.max(...tasks.map(t=>starts[t.id]!+t.duration))===makespan;
 }
+export type SolverInvocationCapture = Readonly<{sequence:number;inputJSON:string;resultJSON:string}>;
 export class SolverElement{
   calls=0;
+  #lastExecution:SolverInvocationCapture|undefined;
+  get lastExecution():SolverInvocationCapture|undefined{return this.#lastExecution;}
   constructor(private readonly cli:CliElement,private readonly executable:string,private readonly args:readonly string[]){}
   async solve(tasks:readonly Task[],p:Policy):Promise<Outcome<Omit<Plan,'revision'|'impact'>>>{
     this.calls++;
+    const sequence=this.calls;
+    this.#lastExecution=undefined;
     try{
-      const raw=JSON.parse(await this.cli.run(this.executable,[...this.args,JSON.stringify({tasks,horizon:p.horizon,closed:p.closed})]));
+      const inputJSON=JSON.stringify({tasks,horizon:p.horizon,closed:p.closed});
+      const resultJSON=await this.cli.run(this.executable,[...this.args,inputJSON]);
+      const raw=JSON.parse(resultJSON);
+      this.#lastExecution=Object.freeze({sequence,inputJSON,resultJSON});
       if(raw.status==='INFEASIBLE')return stop('REJECT','NO_FEASIBLE_PLAN');
       if(raw.status!=='OPTIMAL')return stop('UNKNOWN','SOLVER_NOT_OPTIMAL');
       if(typeof raw.starts!=='object'||raw.starts===null||typeof raw.solver!=='string'||!Number.isSafeInteger(raw.makespan))return stop('UNKNOWN','SOLVER_RESPONSE_INVALID');

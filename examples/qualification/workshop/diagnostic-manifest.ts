@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import type { ExecutionFlowSnapshot, StandardWorkflowOutcome } from '@kaicreator/domain-harness';
-import { validateSchedule } from './plan.js';
-import type { Plan, Policy, Task } from './plan.js';
+import { validateSchedule, validateTasks } from './plan.js';
+import type { Plan, Policy, Task, SolverInvocationCapture } from './plan.js';
 
 const record = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -78,11 +78,27 @@ export interface WorkshopEvidencePreflight {
   readonly analysisScope: string;
 }
 
-export function preflightWorkshopEvidence(bundle: WorkshopDiagnosticManifest): WorkshopEvidencePreflight {
+export function preflightWorkshopEvidence(bundle: WorkshopDiagnosticManifest, trustedSource?: Parameters<typeof buildWorkshopDiagnosticManifest>[0]): WorkshopEvidencePreflight {
   const blockers: string[] = [];
   const verifiedFacts: string[] = [];
   const unresolved: string[] = [];
   const sha256 = /^[a-f0-9]{64}$/;
+  // A serialized bundle cannot establish its own authenticity. Rebuild from the actual
+  // caller-owned snapshot, captured invocation, policy and independently checked oracle.
+  if (!trustedSource?.packagePin || !trustedSource.actualInvocation ||
+      trustedSource.packagePin !== bundle?.packagePin) blockers.push('trusted_consumer_source_missing_or_mismatched');
+  else {
+    try {
+      if (digest(buildWorkshopDiagnosticManifest(trustedSource)) !== digest(bundle))
+        blockers.push('trusted_consumer_source_missing_or_mismatched');
+    } catch { blockers.push('trusted_consumer_source_unreadable'); }
+  }
+  if (!bundle?.execution || !Array.isArray(bundle.assets) || !Array.isArray(bundle.toolExecutions) ||
+      !Array.isArray(bundle.lineage) || !Array.isArray(bundle.evidenceItems) ||
+      !Array.isArray(bundle.invocations) || !Array.isArray(bundle.contextManifests) ||
+      !bundle.completeness || !bundle.businessOutcome) {
+    return {status:'INCOMPLETE',analysisAllowed:false,verifiedFacts:[],unresolved:[],blockers:[...blockers,'required_evidence_missing'],analysisScope:'Invalid evidence'};
+  }
   if (bundle.schemaVersion !== '0.1' || bundle.domainAppRef !== 'examples/qualification/workshop') {
     blockers.push('unsupported_schema_or_consumer');
   }
@@ -163,7 +179,7 @@ export function preflightWorkshopEvidence(bundle: WorkshopDiagnosticManifest): W
   return Object.freeze({
     status: blockers.length === 0 ? 'READY_SCOPED' : 'INCOMPLETE',
     analysisAllowed: blockers.length === 0,
-    verifiedFacts: Object.freeze(verifiedFacts),
+    verifiedFacts: Object.freeze(blockers.length === 0 ? verifiedFacts : []),
     unresolved: Object.freeze(unresolved),
     blockers: Object.freeze(blockers),
     analysisScope: 'This deterministic Workshop fixture only; no production solver or generic SDK capability claim.',
@@ -177,6 +193,7 @@ export function buildWorkshopDiagnosticManifest(input: Readonly<{
   outcome: StandardWorkflowOutcome<Plan>;
   snapshot: ExecutionFlowSnapshot;
   solverCalls: number;
+  actualInvocation: SolverInvocationCapture;
   solverRef: string;
   solverResultClass: 'FORMAL_RESULT' | 'EMPIRICAL_RESULT';
   domainValidationSourceRef: string;
@@ -191,7 +208,13 @@ export function buildWorkshopDiagnosticManifest(input: Readonly<{
     item.runId + '/' + item.scopeId + '/' + String(item.seq);
   const decisionRefs = Object.freeze(decisionRecords.map(decisionRef));
   const observationRefs = Object.freeze(records.map(item => item.runId + '/' + item.scopeId + '/' + String(item.seq)));
-  const inputDigest = digest({ tasks: input.tasks, policy: input.policy, toolRef: input.solverRef, toolEnvironmentDigest: input.toolEnvironmentDigest ?? null });
+  const actualInput: unknown = JSON.parse(input.actualInvocation.inputJSON);
+  const actualResult: unknown = JSON.parse(input.actualInvocation.resultJSON);
+  const validated = validateTasks(input.tasks,input.policy);
+  if (validated.status !== 'COMPLETE' || input.solverCalls !== 1 ||
+      canonical(actualInput) !== canonical({tasks:validated.value,horizon:input.policy.horizon,closed:input.policy.closed}) ||
+      !record(actualResult)) throw Error('WORKSHOP_ACTUAL_SOLVER_SOURCE_MISMATCH');
+  const inputDigest = digest({ actualInput, policy: input.policy, toolRef: input.solverRef, toolEnvironmentDigest: input.toolEnvironmentDigest ?? null });
   const plan = input.outcome.status === 'COMPLETE' ? input.outcome.value : undefined;
   const solverOutcome = input.solverCalls === 0 ? 'NOT_RUN' as const :
     plan ? 'OPTIMAL' as const :
@@ -201,10 +224,10 @@ export function buildWorkshopDiagnosticManifest(input: Readonly<{
   const planValidation = plan ? scheduleValid ? 'PASSED' as const : 'FAILED' as const :
     solverOutcome === 'INFEASIBLE' && input.oracleMakespan === null ? 'NOT_APPLICABLE' as const :
     solverOutcome === 'INFEASIBLE' ? 'FAILED' as const : 'UNKNOWN' as const;
-  const resultDigest = input.solverCalls === 0 ? undefined : plan
-    ? digest({ starts: plan.starts, makespan: plan.makespan, solver: plan.solver })
-    : digest({ solverOutcome, inputDigest, solverRef: input.solverRef });
-  const solverExecutionRef = 'tool-execution:' + digest({ runRefs, observationRefs, solverRef: input.solverRef, inputDigest, solverCalls: input.solverCalls });
+  if (actualResult.status !== solverOutcome || (plan && canonical({starts:actualResult.starts,makespan:actualResult.makespan,solver:actualResult.solver}) !== canonical({starts:plan.starts,makespan:plan.makespan,solver:plan.solver})))
+    throw Error('WORKSHOP_ACTUAL_SOLVER_RESULT_MISMATCH');
+  const resultDigest = digest(actualResult);
+  const solverExecutionRef = 'tool-execution:' + digest({ runRefs, observationRefs, solverRef: input.solverRef, inputDigest, occurrence:input.actualInvocation.sequence });
   const toolExecutions = input.solverCalls > 0 ? [{
     executionRef: solverExecutionRef,
     toolRef: input.solverRef,
@@ -253,13 +276,13 @@ export function buildWorkshopDiagnosticManifest(input: Readonly<{
     evidenceRef: 'independent-ts-oracle',
     truthClass: 'DOMAIN_VALIDATION',
     sourceRef: input.domainValidationSourceRef,
-    digest: digest({ oracleMakespan: input.oracleMakespan, solverMakespan: plan.makespan, scheduleValid }),
+    digest: digest({ executionRef:solverExecutionRef,inputDigest,resultDigest,oracleMakespan: input.oracleMakespan, solverMakespan: plan.makespan, scheduleValid }),
   });
   else if (solverOutcome === 'INFEASIBLE') evidenceItems.push({
     evidenceRef: 'independent-ts-oracle',
     truthClass: 'DOMAIN_VALIDATION',
     sourceRef: input.domainValidationSourceRef,
-    digest: digest({ oracleMakespan: input.oracleMakespan, solverOutcome, agreement: input.oracleMakespan === null }),
+    digest: digest({ executionRef:solverExecutionRef,inputDigest,resultDigest,oracleMakespan: input.oracleMakespan, solverOutcome, agreement: input.oracleMakespan === null }),
   });
   return Object.freeze({
     schemaVersion: '0.1',

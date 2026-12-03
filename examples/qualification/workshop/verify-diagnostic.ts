@@ -90,18 +90,19 @@ assert.equal(expected, 7);
 assert.equal(outcome.value.makespan, expected);
 assert.ok(validateSchedule(tasks, baseline, outcome.value.starts, outcome.value.makespan));
 
-const evidence = buildWorkshopDiagnosticManifest({
+const source = {
   ...(process.env.CI_COMMIT_SHA ? { packagePin: 'git:' + process.env.CI_COMMIT_SHA } : {}),
   tasks,
   policy: baseline,
   outcome,
   snapshot: snapshot as ExecutionFlowSnapshot,
-  solverCalls: solver.calls - before,
+  actualInvocation:solver.lastExecution!, solverCalls:solver.calls - before,
   solverRef: 'fixture-enumeration-v1',
-  solverResultClass: 'EMPIRICAL_RESULT',
+  solverResultClass: 'EMPIRICAL_RESULT' as const,
   domainValidationSourceRef: 'verify-diagnostic.ts:oracle+validateSchedule',
   oracleMakespan: expected,
-});
+};
+const evidence = buildWorkshopDiagnosticManifest(source);
 assert.equal(evidence.businessOutcome.planValidation, 'PASSED');
 assert.equal(evidence.businessOutcome.solverOutcome, 'OPTIMAL');
 assert.equal(evidence.businessOutcome.effectOutcome, 'NOT_APPLICABLE');
@@ -115,7 +116,7 @@ assert.ok(evidence.lineage.some(edge => edge.relation === 'passed_as_input' && e
 assert.ok(evidence.evidenceItems.some(item => item.truthClass === 'EMPIRICAL_RESULT'));
 assert.ok(evidence.evidenceItems.some(item => item.truthClass === 'DOMAIN_VALIDATION'));
 assert.equal(evidence.completeness.status, 'PARTIAL');
-const preflight = preflightWorkshopEvidence(evidence);
+const preflight = preflightWorkshopEvidence(evidence,source);
 assert.deepEqual(preflight.blockers, []);
 assert.equal(preflight.status, 'READY_SCOPED');
 assert.equal(preflight.analysisAllowed, true);
@@ -127,10 +128,14 @@ const falselyFormal = {
     ? { ...item, truthClass: 'FORMAL_RESULT' as const }
     : item),
 };
-assert.ok(preflightWorkshopEvidence(falselyFormal).blockers.includes('workshop_solver_result_must_be_empirical'));
+assert.ok(preflightWorkshopEvidence(falselyFormal,source).blockers.includes('workshop_solver_result_must_be_empirical'));
 assert.ok(preflight.verifiedFacts.includes('solver_input_lineage_confirmed'));
 assert.ok(preflight.verifiedFacts.includes('optimal_plan_passed_independent_domain_validation'));
-const missingPin = preflightWorkshopEvidence({ ...evidence, packagePin: '' });
+assert.equal(preflightWorkshopEvidence(evidence).analysisAllowed,false);
+assert.equal(preflightWorkshopEvidence({...evidence, packagePin:'git:'+'0'.repeat(40)},source).analysisAllowed,false);
+assert.equal(preflightWorkshopEvidence({...evidence, toolExecutions:evidence.toolExecutions.map(t=>({...t,inputDigest:'0'.repeat(64)}))},source).analysisAllowed,false);
+assert.equal(preflightWorkshopEvidence({...evidence, execution:undefined!},source).analysisAllowed,false);
+const missingPin = preflightWorkshopEvidence({ ...evidence, packagePin: '' },source);
 assert.equal(missingPin.status, 'INCOMPLETE');
 assert.ok(missingPin.blockers.includes('exact_package_pin_missing'));
 console.log(JSON.stringify({
@@ -157,18 +162,19 @@ if (infeasible.status !== 'REJECT') throw new Error('WORKSHOP_INFEASIBLE_FIXTURE
 assert.equal(infeasible.reason.code, 'NO_FEASIBLE_PLAN');
 assert.equal(oracle(tasks, impossible), null);
 assert.ok(infeasibleSnapshot);
-const infeasibleEvidence = buildWorkshopDiagnosticManifest({
+const infeasibleSource = {
   ...(process.env.CI_COMMIT_SHA ? { packagePin: 'git:' + process.env.CI_COMMIT_SHA } : {}),
   tasks,
   policy: impossible,
   outcome: infeasible,
   snapshot: infeasibleSnapshot as ExecutionFlowSnapshot,
-  solverCalls: solver.calls - infeasibleBefore,
+  actualInvocation:solver.lastExecution!, solverCalls:solver.calls - infeasibleBefore,
   solverRef: 'fixture-enumeration-v1',
-  solverResultClass: 'EMPIRICAL_RESULT',
+  solverResultClass: 'EMPIRICAL_RESULT' as const,
   domainValidationSourceRef: 'verify-diagnostic.ts:oracle',
   oracleMakespan: null,
-});
+};
+const infeasibleEvidence = buildWorkshopDiagnosticManifest(infeasibleSource);
 assert.equal(infeasibleEvidence.businessOutcome.workflowStatus, 'REJECT');
 assert.equal(infeasibleEvidence.businessOutcome.planValidation, 'NOT_APPLICABLE');
 assert.equal(infeasibleEvidence.businessOutcome.solverOutcome, 'INFEASIBLE');
@@ -177,7 +183,7 @@ assert.equal(infeasibleEvidence.toolExecutions[0]?.status, 'INFEASIBLE');
 assert.ok(infeasibleEvidence.toolExecutions[0]?.resultDigest);
 assert.ok(infeasibleEvidence.evidenceItems.some(item => item.truthClass === 'EMPIRICAL_RESULT'));
 assert.ok(infeasibleEvidence.evidenceItems.some(item => item.truthClass === 'DOMAIN_VALIDATION'));
-const infeasiblePreflight = preflightWorkshopEvidence(infeasibleEvidence);
+const infeasiblePreflight = preflightWorkshopEvidence(infeasibleEvidence,infeasibleSource);
 assert.equal(infeasiblePreflight.status, 'READY_SCOPED');
 assert.equal(infeasiblePreflight.analysisAllowed, true);
 assert.ok(infeasiblePreflight.verifiedFacts.includes('infeasible_result_preserved_without_fabricating_a_plan'));
