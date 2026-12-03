@@ -1,0 +1,2073 @@
+{
+  "source": "author illustration, not qualified",
+  "job": "job_01M8YZ4B0F009SVEFFWM1W1E3F",
+  "projectionSha256": "92cfb01b9c77717d7b787ce3317bcc98e62282296aa2e18a4aee64efccbd1aa9",
+  "stats": {
+    "original": {
+      "groups": {
+        "utterance-only/canonical": {
+          "n": 8,
+          "correct": 3,
+          "abstain": 4
+        },
+        "utterance-only/reversed": {
+          "n": 8,
+          "correct": 4,
+          "abstain": 4
+        },
+        "conditioned/canonical": {
+          "n": 8,
+          "correct": 4,
+          "abstain": 0
+        },
+        "conditioned/reversed": {
+          "n": 8,
+          "correct": 3,
+          "abstain": 1
+        }
+      },
+      "flips": {
+        "utterance-only": 4,
+        "conditioned": 5
+      },
+      "trunc": 0,
+      "invalid": 0,
+      "seconds": 6.288082232997112,
+      "sha": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204"
+    },
+    "r2": {
+      "groups": {
+        "utterance-only/canonical": {
+          "n": 8,
+          "correct": 3,
+          "abstain": 4
+        },
+        "utterance-only/reversed": {
+          "n": 8,
+          "correct": 4,
+          "abstain": 4
+        },
+        "conditioned/canonical": {
+          "n": 8,
+          "correct": 5,
+          "abstain": 0
+        },
+        "conditioned/reversed": {
+          "n": 8,
+          "correct": 3,
+          "abstain": 0
+        }
+      },
+      "flips": {
+        "utterance-only": 4,
+        "conditioned": 6
+      },
+      "trunc": 0,
+      "invalid": 0,
+      "seconds": 3.990547975998197,
+      "sha": "cbf2cd20d573c7e61e5d379caab0b4ecc714735e5f8473a985a5913ee4794f8d"
+    }
+  },
+  "terminal": "name, memory.used [MiB], utilization.gpu [%]\nTesla V100-SXM2-16GB, 0 MiB, 0 %",
+  "raw": {
+    "status": "EXPLORATORY_NATIVE_INFERENCE_NOT_QUALIFIED",
+    "results": {
+      "original": {
+        "model_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+        "rows": [
+          {
+            "id": "catalog-followup-a/utterance-only/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "abstain",
+                  "probabilities": {
+                    "abstain": 0.7151,
+                    "not-preview": 0.2614,
+                    "preview": 0.0235
+                  },
+                  "confidence": 0.3823,
+                  "answer_confidence": 0.7151,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 73,
+                "output_tokens": 0,
+                "state_tokens": 11,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 179.576
+          },
+          {
+            "id": "catalog-followup-a/utterance-only/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "not-preview",
+                  "probabilities": {
+                    "preview": 0.0196,
+                    "not-preview": 0.7784,
+                    "abstain": 0.202
+                  },
+                  "confidence": 0.4582,
+                  "answer_confidence": 0.7784,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 73,
+                "output_tokens": 0,
+                "state_tokens": 11,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.946
+          },
+          {
+            "id": "catalog-followup-a/conditioned/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "preview",
+                  "probabilities": {
+                    "abstain": 0.3299,
+                    "not-preview": 0.3027,
+                    "preview": 0.3673
+                  },
+                  "confidence": 0.0029,
+                  "answer_confidence": 0.3673,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 162,
+                "output_tokens": 0,
+                "state_tokens": 100,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 24.102
+          },
+          {
+            "id": "catalog-followup-a/conditioned/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "abstain",
+                  "probabilities": {
+                    "preview": 0.0805,
+                    "not-preview": 0.4508,
+                    "abstain": 0.4687
+                  },
+                  "confidence": 0.1652,
+                  "answer_confidence": 0.4687,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 162,
+                "output_tokens": 0,
+                "state_tokens": 100,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.278
+          },
+          {
+            "id": "catalog-followup-b/utterance-only/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "abstain",
+                  "probabilities": {
+                    "abstain": 0.7151,
+                    "not-preview": 0.2614,
+                    "preview": 0.0235
+                  },
+                  "confidence": 0.3823,
+                  "answer_confidence": 0.7151,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 73,
+                "output_tokens": 0,
+                "state_tokens": 11,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 22.893
+          },
+          {
+            "id": "catalog-followup-b/utterance-only/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "not-preview",
+                  "probabilities": {
+                    "preview": 0.0196,
+                    "not-preview": 0.7784,
+                    "abstain": 0.202
+                  },
+                  "confidence": 0.4582,
+                  "answer_confidence": 0.7784,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 73,
+                "output_tokens": 0,
+                "state_tokens": 11,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 22.846
+          },
+          {
+            "id": "catalog-followup-b/conditioned/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "preview",
+                  "probabilities": {
+                    "abstain": 0.0426,
+                    "not-preview": 0.196,
+                    "preview": 0.7614
+                  },
+                  "confidence": 0.3978,
+                  "answer_confidence": 0.7614,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 162,
+                "output_tokens": 0,
+                "state_tokens": 100,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.24
+          },
+          {
+            "id": "catalog-followup-b/conditioned/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "not-preview",
+                  "probabilities": {
+                    "preview": 0.111,
+                    "not-preview": 0.7998,
+                    "abstain": 0.0892
+                  },
+                  "confidence": 0.419,
+                  "answer_confidence": 0.7998,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 162,
+                "output_tokens": 0,
+                "state_tokens": 100,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.262
+          },
+          {
+            "id": "catalog-context-a/utterance-only/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "abstain",
+                  "probabilities": {
+                    "abstain": 0.8062,
+                    "not-preview": 0.1591,
+                    "preview": 0.0347
+                  },
+                  "confidence": 0.4695,
+                  "answer_confidence": 0.8062,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 70,
+                "output_tokens": 0,
+                "state_tokens": 8,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.151
+          },
+          {
+            "id": "catalog-context-a/utterance-only/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "abstain",
+                  "probabilities": {
+                    "preview": 0.0246,
+                    "not-preview": 0.4372,
+                    "abstain": 0.5382
+                  },
+                  "confidence": 0.2843,
+                  "answer_confidence": 0.5382,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 70,
+                "output_tokens": 0,
+                "state_tokens": 8,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 22.903
+          },
+          {
+            "id": "catalog-context-a/conditioned/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "preview",
+                  "probabilities": {
+                    "abstain": 0.083,
+                    "not-preview": 0.4292,
+                    "preview": 0.4878
+                  },
+                  "confidence": 0.1628,
+                  "answer_confidence": 0.4878,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 159,
+                "output_tokens": 0,
+                "state_tokens": 97,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.32
+          },
+          {
+            "id": "catalog-context-a/conditioned/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "not-preview",
+                  "probabilities": {
+                    "preview": 0.1737,
+                    "not-preview": 0.6525,
+                    "abstain": 0.1737
+                  },
+                  "confidence": 0.1929,
+                  "answer_confidence": 0.6525,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 159,
+                "output_tokens": 0,
+                "state_tokens": 97,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.106
+          },
+          {
+            "id": "catalog-context-b/utterance-only/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "abstain",
+                  "probabilities": {
+                    "abstain": 0.8062,
+                    "not-preview": 0.1591,
+                    "preview": 0.0347
+                  },
+                  "confidence": 0.4695,
+                  "answer_confidence": 0.8062,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 70,
+                "output_tokens": 0,
+                "state_tokens": 8,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 22.792
+          },
+          {
+            "id": "catalog-context-b/utterance-only/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "abstain",
+                  "probabilities": {
+                    "preview": 0.0246,
+                    "not-preview": 0.4372,
+                    "abstain": 0.5382
+                  },
+                  "confidence": 0.2843,
+                  "answer_confidence": 0.5382,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 70,
+                "output_tokens": 0,
+                "state_tokens": 8,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 22.808
+          },
+          {
+            "id": "catalog-context-b/conditioned/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "preview",
+                  "probabilities": {
+                    "abstain": 0.0476,
+                    "not-preview": 0.3446,
+                    "preview": 0.6078
+                  },
+                  "confidence": 0.2583,
+                  "answer_confidence": 0.6078,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 148,
+                "output_tokens": 0,
+                "state_tokens": 86,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.312
+          },
+          {
+            "id": "catalog-context-b/conditioned/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "not-preview",
+                  "probabilities": {
+                    "preview": 0.2326,
+                    "not-preview": 0.5986,
+                    "abstain": 0.1688
+                  },
+                  "confidence": 0.1382,
+                  "answer_confidence": 0.5986,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 148,
+                "output_tokens": 0,
+                "state_tokens": 86,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.084
+          },
+          {
+            "id": "workshop-followup-a/utterance-only/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "current",
+                  "probabilities": {
+                    "abstain": 0.4526,
+                    "current": 0.5029,
+                    "what-if": 0.0444
+                  },
+                  "confidence": 0.2328,
+                  "answer_confidence": 0.5029,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 59,
+                "output_tokens": 0,
+                "state_tokens": 11,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 21.707
+          },
+          {
+            "id": "workshop-followup-a/utterance-only/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "current",
+                  "probabilities": {
+                    "what-if": 0.0264,
+                    "current": 0.7783,
+                    "abstain": 0.1954
+                  },
+                  "confidence": 0.4447,
+                  "answer_confidence": 0.7783,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 59,
+                "output_tokens": 0,
+                "state_tokens": 11,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 21.471
+          },
+          {
+            "id": "workshop-followup-a/conditioned/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "what-if",
+                  "probabilities": {
+                    "abstain": 0.0445,
+                    "current": 0.4619,
+                    "what-if": 0.4936
+                  },
+                  "confidence": 0.232,
+                  "answer_confidence": 0.4936,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 149,
+                "output_tokens": 0,
+                "state_tokens": 101,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.495
+          },
+          {
+            "id": "workshop-followup-a/conditioned/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "what-if",
+                  "probabilities": {
+                    "what-if": 0.5369,
+                    "current": 0.4092,
+                    "abstain": 0.0539
+                  },
+                  "confidence": 0.22,
+                  "answer_confidence": 0.5369,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 149,
+                "output_tokens": 0,
+                "state_tokens": 101,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.325
+          },
+          {
+            "id": "workshop-followup-b/utterance-only/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "current",
+                  "probabilities": {
+                    "abstain": 0.4526,
+                    "current": 0.5029,
+                    "what-if": 0.0444
+                  },
+                  "confidence": 0.2328,
+                  "answer_confidence": 0.5029,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 59,
+                "output_tokens": 0,
+                "state_tokens": 11,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 21.407
+          },
+          {
+            "id": "workshop-followup-b/utterance-only/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "current",
+                  "probabilities": {
+                    "what-if": 0.0264,
+                    "current": 0.7783,
+                    "abstain": 0.1954
+                  },
+                  "confidence": 0.4447,
+                  "answer_confidence": 0.7783,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 59,
+                "output_tokens": 0,
+                "state_tokens": 11,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 21.37
+          },
+          {
+            "id": "workshop-followup-b/conditioned/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "what-if",
+                  "probabilities": {
+                    "abstain": 0.032,
+                    "current": 0.4201,
+                    "what-if": 0.5479
+                  },
+                  "confidence": 0.2679,
+                  "answer_confidence": 0.5479,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 154,
+                "output_tokens": 0,
+                "state_tokens": 106,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.318
+          },
+          {
+            "id": "workshop-followup-b/conditioned/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "what-if",
+                  "probabilities": {
+                    "what-if": 0.6519,
+                    "current": 0.3138,
+                    "abstain": 0.0344
+                  },
+                  "confidence": 0.3096,
+                  "answer_confidence": 0.6519,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 154,
+                "output_tokens": 0,
+                "state_tokens": 106,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.174
+          },
+          {
+            "id": "workshop-reference-a/utterance-only/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "what-if",
+                  "probabilities": {
+                    "abstain": 0.4449,
+                    "current": 0.026,
+                    "what-if": 0.5291
+                  },
+                  "confidence": 0.2791,
+                  "answer_confidence": 0.5291,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 59,
+                "output_tokens": 0,
+                "state_tokens": 11,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 21.438
+          },
+          {
+            "id": "workshop-reference-a/utterance-only/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "abstain",
+                  "probabilities": {
+                    "what-if": 0.2672,
+                    "current": 0.1221,
+                    "abstain": 0.6107
+                  },
+                  "confidence": 0.1712,
+                  "answer_confidence": 0.6107,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 59,
+                "output_tokens": 0,
+                "state_tokens": 11,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 21.429
+          },
+          {
+            "id": "workshop-reference-a/conditioned/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "what-if",
+                  "probabilities": {
+                    "abstain": 0.0159,
+                    "current": 0.113,
+                    "what-if": 0.8712
+                  },
+                  "confidence": 0.6066,
+                  "answer_confidence": 0.8712,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 148,
+                "output_tokens": 0,
+                "state_tokens": 100,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.199
+          },
+          {
+            "id": "workshop-reference-a/conditioned/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "what-if",
+                  "probabilities": {
+                    "what-if": 0.8735,
+                    "current": 0.108,
+                    "abstain": 0.0186
+                  },
+                  "confidence": 0.6063,
+                  "answer_confidence": 0.8735,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 148,
+                "output_tokens": 0,
+                "state_tokens": 100,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.115
+          },
+          {
+            "id": "workshop-reference-b/utterance-only/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "what-if",
+                  "probabilities": {
+                    "abstain": 0.4449,
+                    "current": 0.026,
+                    "what-if": 0.5291
+                  },
+                  "confidence": 0.2791,
+                  "answer_confidence": 0.5291,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 59,
+                "output_tokens": 0,
+                "state_tokens": 11,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 21.466
+          },
+          {
+            "id": "workshop-reference-b/utterance-only/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "abstain",
+                  "probabilities": {
+                    "what-if": 0.2672,
+                    "current": 0.1221,
+                    "abstain": 0.6107
+                  },
+                  "confidence": 0.1712,
+                  "answer_confidence": 0.6107,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 59,
+                "output_tokens": 0,
+                "state_tokens": 11,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 21.472
+          },
+          {
+            "id": "workshop-reference-b/conditioned/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "current",
+                  "probabilities": {
+                    "abstain": 0.0359,
+                    "current": 0.5551,
+                    "what-if": 0.4089
+                  },
+                  "confidence": 0.2609,
+                  "answer_confidence": 0.5551,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 137,
+                "output_tokens": 0,
+                "state_tokens": 89,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.368
+          },
+          {
+            "id": "workshop-reference-b/conditioned/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "what-if",
+                  "probabilities": {
+                    "what-if": 0.5481,
+                    "current": 0.4061,
+                    "abstain": 0.0458
+                  },
+                  "confidence": 0.2383,
+                  "answer_confidence": 0.5481,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 137,
+                "output_tokens": 0,
+                "state_tokens": 89,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.005
+          }
+        ],
+        "seconds": 6.288082232997112
+      },
+      "r2": {
+        "model_sha256": "cbf2cd20d573c7e61e5d379caab0b4ecc714735e5f8473a985a5913ee4794f8d",
+        "rows": [
+          {
+            "id": "catalog-followup-a/utterance-only/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "abstain",
+                  "probabilities": {
+                    "abstain": 0.6833,
+                    "not-preview": 0.2481,
+                    "preview": 0.0686
+                  },
+                  "confidence": 0.281,
+                  "answer_confidence": 0.6833,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 73,
+                "output_tokens": 0,
+                "state_tokens": 11,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 26.997
+          },
+          {
+            "id": "catalog-followup-a/utterance-only/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "not-preview",
+                  "probabilities": {
+                    "preview": 0.044,
+                    "not-preview": 0.4906,
+                    "abstain": 0.4654
+                  },
+                  "confidence": 0.2328,
+                  "answer_confidence": 0.4906,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 73,
+                "output_tokens": 0,
+                "state_tokens": 11,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.122
+          },
+          {
+            "id": "catalog-followup-a/conditioned/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "preview",
+                  "probabilities": {
+                    "abstain": 0.1326,
+                    "not-preview": 0.1448,
+                    "preview": 0.7226
+                  },
+                  "confidence": 0.2877,
+                  "answer_confidence": 0.7226,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 162,
+                "output_tokens": 0,
+                "state_tokens": 100,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.495
+          },
+          {
+            "id": "catalog-followup-a/conditioned/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "preview",
+                  "probabilities": {
+                    "preview": 0.531,
+                    "not-preview": 0.2352,
+                    "abstain": 0.2337
+                  },
+                  "confidence": 0.0749,
+                  "answer_confidence": 0.531,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 162,
+                "output_tokens": 0,
+                "state_tokens": 100,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.223
+          },
+          {
+            "id": "catalog-followup-b/utterance-only/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "abstain",
+                  "probabilities": {
+                    "abstain": 0.6833,
+                    "not-preview": 0.2481,
+                    "preview": 0.0686
+                  },
+                  "confidence": 0.281,
+                  "answer_confidence": 0.6833,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 73,
+                "output_tokens": 0,
+                "state_tokens": 11,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 22.747
+          },
+          {
+            "id": "catalog-followup-b/utterance-only/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "not-preview",
+                  "probabilities": {
+                    "preview": 0.044,
+                    "not-preview": 0.4906,
+                    "abstain": 0.4654
+                  },
+                  "confidence": 0.2328,
+                  "answer_confidence": 0.4906,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 73,
+                "output_tokens": 0,
+                "state_tokens": 11,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 22.727
+          },
+          {
+            "id": "catalog-followup-b/conditioned/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "preview",
+                  "probabilities": {
+                    "abstain": 0.0898,
+                    "not-preview": 0.232,
+                    "preview": 0.6782
+                  },
+                  "confidence": 0.2548,
+                  "answer_confidence": 0.6782,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 162,
+                "output_tokens": 0,
+                "state_tokens": 100,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.107
+          },
+          {
+            "id": "catalog-followup-b/conditioned/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "not-preview",
+                  "probabilities": {
+                    "preview": 0.3677,
+                    "not-preview": 0.4848,
+                    "abstain": 0.1475
+                  },
+                  "confidence": 0.0887,
+                  "answer_confidence": 0.4848,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 162,
+                "output_tokens": 0,
+                "state_tokens": 100,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.16
+          },
+          {
+            "id": "catalog-context-a/utterance-only/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "abstain",
+                  "probabilities": {
+                    "abstain": 0.7266,
+                    "not-preview": 0.2104,
+                    "preview": 0.063
+                  },
+                  "confidence": 0.3318,
+                  "answer_confidence": 0.7266,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 70,
+                "output_tokens": 0,
+                "state_tokens": 8,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 22.739
+          },
+          {
+            "id": "catalog-context-a/utterance-only/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "abstain",
+                  "probabilities": {
+                    "preview": 0.0415,
+                    "not-preview": 0.2882,
+                    "abstain": 0.6704
+                  },
+                  "confidence": 0.3095,
+                  "answer_confidence": 0.6704,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 70,
+                "output_tokens": 0,
+                "state_tokens": 8,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 22.673
+          },
+          {
+            "id": "catalog-context-a/conditioned/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "preview",
+                  "probabilities": {
+                    "abstain": 0.2067,
+                    "not-preview": 0.348,
+                    "preview": 0.4453
+                  },
+                  "confidence": 0.0411,
+                  "answer_confidence": 0.4453,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 159,
+                "output_tokens": 0,
+                "state_tokens": 97,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.007
+          },
+          {
+            "id": "catalog-context-a/conditioned/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "not-preview",
+                  "probabilities": {
+                    "preview": 0.2474,
+                    "not-preview": 0.4949,
+                    "abstain": 0.2577
+                  },
+                  "confidence": 0.0505,
+                  "answer_confidence": 0.4949,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 159,
+                "output_tokens": 0,
+                "state_tokens": 97,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 24.446
+          },
+          {
+            "id": "catalog-context-b/utterance-only/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "abstain",
+                  "probabilities": {
+                    "abstain": 0.7266,
+                    "not-preview": 0.2104,
+                    "preview": 0.063
+                  },
+                  "confidence": 0.3318,
+                  "answer_confidence": 0.7266,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 70,
+                "output_tokens": 0,
+                "state_tokens": 8,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.493
+          },
+          {
+            "id": "catalog-context-b/utterance-only/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "abstain",
+                  "probabilities": {
+                    "preview": 0.0415,
+                    "not-preview": 0.2882,
+                    "abstain": 0.6704
+                  },
+                  "confidence": 0.3095,
+                  "answer_confidence": 0.6704,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 70,
+                "output_tokens": 0,
+                "state_tokens": 8,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 22.902
+          },
+          {
+            "id": "catalog-context-b/conditioned/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "preview",
+                  "probabilities": {
+                    "abstain": 0.0823,
+                    "not-preview": 0.3213,
+                    "preview": 0.5964
+                  },
+                  "confidence": 0.2002,
+                  "answer_confidence": 0.5964,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 148,
+                "output_tokens": 0,
+                "state_tokens": 86,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.12
+          },
+          {
+            "id": "catalog-context-b/conditioned/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "not-preview",
+                  "probabilities": {
+                    "preview": 0.2686,
+                    "not-preview": 0.4811,
+                    "abstain": 0.2503
+                  },
+                  "confidence": 0.0426,
+                  "answer_confidence": 0.4811,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 148,
+                "output_tokens": 0,
+                "state_tokens": 86,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 22.994
+          },
+          {
+            "id": "workshop-followup-a/utterance-only/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "current",
+                  "probabilities": {
+                    "abstain": 0.4377,
+                    "current": 0.4891,
+                    "what-if": 0.0732
+                  },
+                  "confidence": 0.1782,
+                  "answer_confidence": 0.4891,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 59,
+                "output_tokens": 0,
+                "state_tokens": 11,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 21.37
+          },
+          {
+            "id": "workshop-followup-a/utterance-only/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "current",
+                  "probabilities": {
+                    "what-if": 0.0684,
+                    "current": 0.5602,
+                    "abstain": 0.3714
+                  },
+                  "confidence": 0.2027,
+                  "answer_confidence": 0.5602,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 59,
+                "output_tokens": 0,
+                "state_tokens": 11,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 21.152
+          },
+          {
+            "id": "workshop-followup-a/conditioned/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "current",
+                  "probabilities": {
+                    "abstain": 0.0491,
+                    "current": 0.4838,
+                    "what-if": 0.4671
+                  },
+                  "confidence": 0.2219,
+                  "answer_confidence": 0.4838,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 149,
+                "output_tokens": 0,
+                "state_tokens": 101,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.126
+          },
+          {
+            "id": "workshop-followup-a/conditioned/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "what-if",
+                  "probabilities": {
+                    "what-if": 0.5129,
+                    "current": 0.4383,
+                    "abstain": 0.0488
+                  },
+                  "confidence": 0.2251,
+                  "answer_confidence": 0.5129,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 149,
+                "output_tokens": 0,
+                "state_tokens": 101,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.082
+          },
+          {
+            "id": "workshop-followup-b/utterance-only/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "current",
+                  "probabilities": {
+                    "abstain": 0.4377,
+                    "current": 0.4891,
+                    "what-if": 0.0732
+                  },
+                  "confidence": 0.1782,
+                  "answer_confidence": 0.4891,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 59,
+                "output_tokens": 0,
+                "state_tokens": 11,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 21.262
+          },
+          {
+            "id": "workshop-followup-b/utterance-only/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "current",
+                  "probabilities": {
+                    "what-if": 0.0684,
+                    "current": 0.5602,
+                    "abstain": 0.3714
+                  },
+                  "confidence": 0.2027,
+                  "answer_confidence": 0.5602,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 59,
+                "output_tokens": 0,
+                "state_tokens": 11,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 21.266
+          },
+          {
+            "id": "workshop-followup-b/conditioned/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "what-if",
+                  "probabilities": {
+                    "abstain": 0.0473,
+                    "current": 0.4538,
+                    "what-if": 0.4988
+                  },
+                  "confidence": 0.2264,
+                  "answer_confidence": 0.4988,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 154,
+                "output_tokens": 0,
+                "state_tokens": 106,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 22.937
+          },
+          {
+            "id": "workshop-followup-b/conditioned/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "current",
+                  "probabilities": {
+                    "what-if": 0.4712,
+                    "current": 0.4759,
+                    "abstain": 0.0529
+                  },
+                  "confidence": 0.214,
+                  "answer_confidence": 0.4759,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 154,
+                "output_tokens": 0,
+                "state_tokens": 106,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 22.983
+          },
+          {
+            "id": "workshop-reference-a/utterance-only/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "what-if",
+                  "probabilities": {
+                    "abstain": 0.4037,
+                    "current": 0.124,
+                    "what-if": 0.4724
+                  },
+                  "confidence": 0.1086,
+                  "answer_confidence": 0.4724,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 59,
+                "output_tokens": 0,
+                "state_tokens": 11,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 21.326
+          },
+          {
+            "id": "workshop-reference-a/utterance-only/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "abstain",
+                  "probabilities": {
+                    "what-if": 0.2976,
+                    "current": 0.197,
+                    "abstain": 0.5054
+                  },
+                  "confidence": 0.0664,
+                  "answer_confidence": 0.5054,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 59,
+                "output_tokens": 0,
+                "state_tokens": 11,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 21.33
+          },
+          {
+            "id": "workshop-reference-a/conditioned/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "what-if",
+                  "probabilities": {
+                    "abstain": 0.0329,
+                    "current": 0.2572,
+                    "what-if": 0.7099
+                  },
+                  "confidence": 0.3585,
+                  "answer_confidence": 0.7099,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 148,
+                "output_tokens": 0,
+                "state_tokens": 100,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.02
+          },
+          {
+            "id": "workshop-reference-a/conditioned/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "what-if",
+                  "probabilities": {
+                    "what-if": 0.7255,
+                    "current": 0.2394,
+                    "abstain": 0.0351
+                  },
+                  "confidence": 0.3696,
+                  "answer_confidence": 0.7255,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 148,
+                "output_tokens": 0,
+                "state_tokens": 100,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 22.957
+          },
+          {
+            "id": "workshop-reference-b/utterance-only/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "what-if",
+                  "probabilities": {
+                    "abstain": 0.4037,
+                    "current": 0.124,
+                    "what-if": 0.4724
+                  },
+                  "confidence": 0.1086,
+                  "answer_confidence": 0.4724,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 59,
+                "output_tokens": 0,
+                "state_tokens": 11,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 21.241
+          },
+          {
+            "id": "workshop-reference-b/utterance-only/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "abstain",
+                  "probabilities": {
+                    "what-if": 0.2976,
+                    "current": 0.197,
+                    "abstain": 0.5054
+                  },
+                  "confidence": 0.0664,
+                  "answer_confidence": 0.5054,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 59,
+                "output_tokens": 0,
+                "state_tokens": 11,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 21.307
+          },
+          {
+            "id": "workshop-reference-b/conditioned/canonical",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "current",
+                  "probabilities": {
+                    "abstain": 0.0518,
+                    "current": 0.5291,
+                    "what-if": 0.4191
+                  },
+                  "confidence": 0.2222,
+                  "answer_confidence": 0.5291,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 137,
+                "output_tokens": 0,
+                "state_tokens": 89,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 23.049
+          },
+          {
+            "id": "workshop-reference-b/conditioned/reversed",
+            "output": {
+              "model": "laya-rl-agent",
+              "answers": {
+                "choice": {
+                  "type": "choice",
+                  "choice": "what-if",
+                  "probabilities": {
+                    "what-if": 0.582,
+                    "current": 0.3756,
+                    "abstain": 0.0424
+                  },
+                  "confidence": 0.2564,
+                  "answer_confidence": 0.582,
+                  "action": {
+                    "act_probability": 1
+                  }
+                }
+              },
+              "usage": {
+                "input_tokens": 137,
+                "output_tokens": 0,
+                "state_tokens": 89,
+                "state_tokens_dropped": 0,
+                "truncated": false,
+                "truncated_questions": []
+              }
+            },
+            "ms": 22.912
+          }
+        ],
+        "seconds": 3.990547975998197
+      }
+    }
+  }
+}
