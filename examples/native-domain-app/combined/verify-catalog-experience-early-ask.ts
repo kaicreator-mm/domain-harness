@@ -16,8 +16,7 @@ try {
     reserve:async()=>{entered++;throw Error('UNEXPECTED_EFFECT_BOUNDARY');},
     diagnostic:m=>manifests.push(m),
   });
-  assert.equal(result.status,'ASK');
-  if(result.status==='COMPLETE')throw Error('UNEXPECTED_COMPLETE');
+  if(result.status!=='ASK')throw Error('EXPECTED_ASK:'+result.status);
   assert.equal(result.reason.code,'BOOK_INPUT_REQUIRED');
   assert.equal(entered,0);
   assert.equal(manifests.length,1);
