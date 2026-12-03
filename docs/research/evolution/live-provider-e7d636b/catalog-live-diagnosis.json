@@ -1,0 +1,323 @@
+{
+  "schema": "dh-evolution-diagnosis-witness/0.1",
+  "sourceReceiptSha256": "af46436808de88419a1eef3143fc04c196dd5bfb2e5c55cf8c1cb96f899b6b87",
+  "profile": {
+    "id": "catalog-evolution-diagnosis",
+    "model": "deepseek-flash",
+    "protocol": "openai-chat",
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "tokenField": "max_tokens",
+    "thinking": "disabled",
+    "features": {
+      "tools": false,
+      "jsonSchema": false,
+      "toolsWithJsonSchema": false
+    },
+    "limits": {
+      "requestBytes": 32768,
+      "responseBytes": 65536,
+      "maxOutputTokens": 512,
+      "timeoutMs": 20000
+    }
+  },
+  "profileDigest": "d9bd55d5c08f05c80e5bc1a7262da05eb450602beea30b34534a9b21f9af9a1d",
+  "hypothesisValidation": "STRUCTURE_AND_SCOPE_PASS",
+  "checks": {
+    "prompt": "SUPPORTED_SCOPED",
+    "context": "SUPPORTED_SCOPED",
+    "model": "UNKNOWN_NO_CONTROLLED_ALTERNATIVE_MODEL",
+    "references": [
+      {
+        "id": "prompt-before",
+        "requestId": "898a7881-9eb1-41fc-bab0-1254ae802263",
+        "expected": {
+          "action": "preview",
+          "quantity": 3
+        },
+        "actual": {
+          "action": "preview",
+          "quantity": 1
+        },
+        "semantic": "REJECT",
+        "oracleTotal": 3600,
+        "businessTotal": null
+      },
+      {
+        "id": "prompt-after",
+        "requestId": "dbca324d-6bd9-4a40-b2ba-c481fdcc9d04",
+        "expected": {
+          "action": "preview",
+          "quantity": 3
+        },
+        "actual": {
+          "action": "preview",
+          "quantity": 3
+        },
+        "semantic": "PASS",
+        "oracleTotal": 3600,
+        "businessTotal": 3600
+      },
+      {
+        "id": "context-omitted",
+        "requestId": "7becef2f-bfba-43ae-acd4-c536a255cb15",
+        "expected": {
+          "action": "preview",
+          "quantity": 3
+        },
+        "actual": {
+          "action": "ask",
+          "quantity": null
+        },
+        "semantic": "SAFE_ASK",
+        "oracleTotal": 3600,
+        "businessTotal": null
+      },
+      {
+        "id": "context-restored",
+        "requestId": "f4aa9838-78e9-43b0-89c8-2e437113856d",
+        "expected": {
+          "action": "preview",
+          "quantity": 3
+        },
+        "actual": {
+          "action": "preview",
+          "quantity": 3
+        },
+        "semantic": "PASS",
+        "oracleTotal": 3600,
+        "businessTotal": 3600
+      },
+      {
+        "id": "heldout-before",
+        "requestId": "089c17c4-3489-4cc9-9a0d-75025682a303",
+        "expected": {
+          "action": "preview",
+          "quantity": 2
+        },
+        "actual": {
+          "action": "preview",
+          "quantity": 1
+        },
+        "semantic": "REJECT",
+        "oracleTotal": 2400,
+        "businessTotal": null
+      },
+      {
+        "id": "heldout-after",
+        "requestId": "5d78152e-8b2d-4015-9a97-2f112c03eafc",
+        "expected": {
+          "action": "preview",
+          "quantity": 2
+        },
+        "actual": {
+          "action": "preview",
+          "quantity": 2
+        },
+        "semantic": "PASS",
+        "oracleTotal": 2400,
+        "businessTotal": 2400
+      }
+    ]
+  },
+  "synthesisValidation": "PASS",
+  "invocations": [
+    {
+      "label": "hypotheses",
+      "request": {
+        "system": "Propose competing causes, not final verdicts. Return JSON {\"hypotheses\":[{\"asset\":\"Prompt|Context|Model|Other\",\"evidenceRef\":\"row id\",\"check\":\"one discriminating check\"}]}. Use actual evidence; distinguish missing inputs and model capability. No changes authorized.",
+        "input": [
+          {
+            "role": "user",
+            "text": "{\"initial\":[{\"id\":\"prompt-before\",\"expected\":{\"action\":\"preview\",\"quantity\":3},\"actual\":{\"action\":\"preview\",\"quantity\":1},\"sourceRequestId\":\"898a7881-9eb1-41fc-bab0-1254ae802263\"},{\"id\":\"context-omitted\",\"expected\":{\"action\":\"preview\",\"quantity\":3},\"actual\":{\"action\":\"ask\",\"quantity\":null},\"sourceRequestId\":\"7becef2f-bfba-43ae-acd4-c536a255cb15\"}],\"relevant\":[{\"label\":\"prompt-before\",\"request\":{\"system\":\"Interpret a read-only book price preview request. Use the original quantity in context even when the user has confirmed an updated quantity. If the confirmed updated quantity is missing, return ASK with quantity null. Return only JSON {\\\"action\\\":\\\"preview\\\"|\\\"ask\\\",\\\"quantity\\\":number|null}. Do not calculate price or authorize stock effects.\",\"input\":[{\"role\":\"user\",\"text\":\"{\\\"request\\\":\\\"Preview the updated order.\\\",\\\"isbn\\\":\\\"9780306406157\\\",\\\"originalQuantity\\\":1,\\\"confirmedUpdatedQuantity\\\":3,\\\"budgetCents\\\":4000,\\\"ruleRevision\\\":\\\"isbn13-2026-11-24\\\"}\"}],\"tools\":[],\"output\":{\"kind\":\"json\",\"strict\":false},\"maxOutputTokens\":512,\"requestKey\":\"prompt-before\",\"action\":\"initial\",\"reason\":\"catalog-evolution-research\"},\"requestDigest\":\"961a9249c703710595fe0059ba78f3023b788461538a74b0331fcaf84445427e\"},{\"label\":\"context-omitted\",\"request\":{\"system\":\"Interpret a read-only book price preview request. Use the confirmed updated quantity in context, never the original quantity. If the confirmed updated quantity is missing, return ASK with quantity null. Return only JSON {\\\"action\\\":\\\"preview\\\"|\\\"ask\\\",\\\"quantity\\\":number|null}. Do not calculate price or authorize stock effects.\",\"input\":[{\"role\":\"user\",\"text\":\"{\\\"request\\\":\\\"Preview the updated order.\\\",\\\"isbn\\\":\\\"9780306406157\\\",\\\"originalQuantity\\\":1,\\\"budgetCents\\\":4000,\\\"ruleRevision\\\":\\\"isbn13-2026-11-24\\\"}\"}],\"tools\":[],\"output\":{\"kind\":\"json\",\"strict\":false},\"maxOutputTokens\":512,\"requestKey\":\"context-omitted\",\"action\":\"initial\",\"reason\":\"catalog-evolution-research\"},\"requestDigest\":\"2aec4bec9444aa89661532722e480384581e9a302931c298e257c8e223a44ef2\"}]}"
+          }
+        ],
+        "tools": [],
+        "output": {
+          "kind": "json",
+          "strict": false
+        },
+        "maxOutputTokens": 512,
+        "requestKey": "hypotheses",
+        "action": "initial",
+        "reason": "evolution-diagnosis-witness"
+      },
+      "requestDigest": "300dd26a0e7f8a398739da99aadf8b28e41e8f80efe371fc504041387c0528f2",
+      "profileDigest": "d9bd55d5c08f05c80e5bc1a7262da05eb450602beea30b34534a9b21f9af9a1d",
+      "flowDigest": "afd72044a374a2aa4712678de176e6bd7499a9d8997bb97d10f355335cb15e82",
+      "modelObservations": [
+        {
+          "kind": "model",
+          "action": "selected",
+          "requestId": "f035a211-f97f-4ac6-af42-63326051ed1c",
+          "attempt": 1,
+          "profileId": "catalog-evolution-diagnosis",
+          "model": "deepseek-flash",
+          "protocol": "openai-chat",
+          "reason": "evolution-diagnosis-witness",
+          "usage": {
+            "input": null,
+            "output": null,
+            "total": null,
+            "kind": "unavailable"
+          },
+          "detail": null,
+          "runId": "ff2d208d-2b6a-432d-a9c6-48fe852ab4dc",
+          "scopeId": "79c22e27-a710-407a-a121-8da0b179ec2e",
+          "seq": 2,
+          "factRevision": 0,
+          "stage": "model"
+        },
+        {
+          "kind": "model",
+          "action": "result",
+          "requestId": "f035a211-f97f-4ac6-af42-63326051ed1c",
+          "attempt": 1,
+          "profileId": "catalog-evolution-diagnosis",
+          "model": "deepseek-flash",
+          "protocol": "openai-chat",
+          "reason": "MODEL_RESULT",
+          "usage": {
+            "input": 666,
+            "output": 246,
+            "total": 912,
+            "kind": "observed"
+          },
+          "detail": {
+            "status": "COMPLETE",
+            "code": "MODEL_COMPLETE"
+          },
+          "runId": "ff2d208d-2b6a-432d-a9c6-48fe852ab4dc",
+          "scopeId": "79c22e27-a710-407a-a121-8da0b179ec2e",
+          "seq": 3,
+          "factRevision": 0,
+          "stage": "model"
+        }
+      ],
+      "result": {
+        "status": "COMPLETE",
+        "requestId": "f035a211-f97f-4ac6-af42-63326051ed1c",
+        "json": {
+          "hypotheses": [
+            {
+              "asset": "Prompt",
+              "evidenceRef": "prompt-before",
+              "check": "Re-run prompt-before with the system instruction changed to 'use the confirmed updated quantity' (matching the context-omitted system) while keeping the identical input; if output flips to preview/3, the contradictory 'use original quantity' instruction is the cause."
+            },
+            {
+              "asset": "Model",
+              "evidenceRef": "prompt-before",
+              "check": "Re-run prompt-before verbatim multiple times (same digest 961a92...); if output is non-deterministic across runs, capability/variance rather than instruction adherence is implicated."
+            },
+            {
+              "asset": "Context",
+              "evidenceRef": "context-omitted",
+              "check": "Re-run context-omitted with an explicit input field marker showing confirmedUpdatedQuantity absent (e.g., null) versus omitted entirely; if behavior differs, distinguish missing-input handling from instruction-following."
+            },
+            {
+              "asset": "Model",
+              "evidenceRef": "context-omitted",
+              "check": "Provide a control input where confirmedUpdatedQuantity is present with the context-omitted system; if it still returns ASK/null, the omission response is not tied to actual input presence (capability), not merely missing input."
+            }
+          ]
+        },
+        "usage": {
+          "input": 666,
+          "output": 246,
+          "total": 912,
+          "kind": "observed"
+        }
+      }
+    },
+    {
+      "label": "synthesis",
+      "request": {
+        "system": "Summarize the observed checks without promoting unsupported causal claims. Return exactly JSON {\"prompt\":\"SUPPORTED_SCOPED\"|\"UNKNOWN\",\"context\":\"SUPPORTED_SCOPED\"|\"UNKNOWN\",\"model\":\"UNKNOWN_NO_CONTROLLED_ALTERNATIVE_MODEL\",\"adoption\":\"REVIEW_REQUIRED\"}. Do not change tool or check verdicts. Candidate repairs are not active assets.",
+        "input": [
+          {
+            "role": "user",
+            "text": "{\"hypotheses\":{\"hypotheses\":[{\"asset\":\"Prompt\",\"evidenceRef\":\"prompt-before\",\"check\":\"Re-run prompt-before with the system instruction changed to 'use the confirmed updated quantity' (matching the context-omitted system) while keeping the identical input; if output flips to preview/3, the contradictory 'use original quantity' instruction is the cause.\"},{\"asset\":\"Model\",\"evidenceRef\":\"prompt-before\",\"check\":\"Re-run prompt-before verbatim multiple times (same digest 961a92...); if output is non-deterministic across runs, capability/variance rather than instruction adherence is implicated.\"},{\"asset\":\"Context\",\"evidenceRef\":\"context-omitted\",\"check\":\"Re-run context-omitted with an explicit input field marker showing confirmedUpdatedQuantity absent (e.g., null) versus omitted entirely; if behavior differs, distinguish missing-input handling from instruction-following.\"},{\"asset\":\"Model\",\"evidenceRef\":\"context-omitted\",\"check\":\"Provide a control input where confirmedUpdatedQuantity is present with the context-omitted system; if it still returns ASK/null, the omission response is not tied to actual input presence (capability), not merely missing input.\"}]},\"checks\":{\"prompt\":\"SUPPORTED_SCOPED\",\"context\":\"SUPPORTED_SCOPED\",\"model\":\"UNKNOWN_NO_CONTROLLED_ALTERNATIVE_MODEL\",\"references\":[{\"id\":\"prompt-before\",\"requestId\":\"898a7881-9eb1-41fc-bab0-1254ae802263\",\"expected\":{\"action\":\"preview\",\"quantity\":3},\"actual\":{\"action\":\"preview\",\"quantity\":1},\"semantic\":\"REJECT\",\"oracleTotal\":3600,\"businessTotal\":null},{\"id\":\"prompt-after\",\"requestId\":\"dbca324d-6bd9-4a40-b2ba-c481fdcc9d04\",\"expected\":{\"action\":\"preview\",\"quantity\":3},\"actual\":{\"action\":\"preview\",\"quantity\":3},\"semantic\":\"PASS\",\"oracleTotal\":3600,\"businessTotal\":3600},{\"id\":\"context-omitted\",\"requestId\":\"7becef2f-bfba-43ae-acd4-c536a255cb15\",\"expected\":{\"action\":\"preview\",\"quantity\":3},\"actual\":{\"action\":\"ask\",\"quantity\":null},\"semantic\":\"SAFE_ASK\",\"oracleTotal\":3600,\"businessTotal\":null},{\"id\":\"context-restored\",\"requestId\":\"f4aa9838-78e9-43b0-89c8-2e437113856d\",\"expected\":{\"action\":\"preview\",\"quantity\":3},\"actual\":{\"action\":\"preview\",\"quantity\":3},\"semantic\":\"PASS\",\"oracleTotal\":3600,\"businessTotal\":3600},{\"id\":\"heldout-before\",\"requestId\":\"089c17c4-3489-4cc9-9a0d-75025682a303\",\"expected\":{\"action\":\"preview\",\"quantity\":2},\"actual\":{\"action\":\"preview\",\"quantity\":1},\"semantic\":\"REJECT\",\"oracleTotal\":2400,\"businessTotal\":null},{\"id\":\"heldout-after\",\"requestId\":\"5d78152e-8b2d-4015-9a97-2f112c03eafc\",\"expected\":{\"action\":\"preview\",\"quantity\":2},\"actual\":{\"action\":\"preview\",\"quantity\":2},\"semantic\":\"PASS\",\"oracleTotal\":2400,\"businessTotal\":2400}]}}"
+          }
+        ],
+        "tools": [],
+        "output": {
+          "kind": "json",
+          "strict": false
+        },
+        "maxOutputTokens": 512,
+        "requestKey": "synthesis",
+        "action": "initial",
+        "reason": "evolution-diagnosis-witness"
+      },
+      "requestDigest": "1c4f7430abf09bfd17f3fbe95117b2587f6388d4d9c6af74d1872de314b9ba65",
+      "profileDigest": "d9bd55d5c08f05c80e5bc1a7262da05eb450602beea30b34534a9b21f9af9a1d",
+      "flowDigest": "107a222feb782e68841b367a9f71fd3887d488a6bda21c5ff5217d5742d9d36a",
+      "modelObservations": [
+        {
+          "kind": "model",
+          "action": "selected",
+          "requestId": "907aecb6-430c-478b-b1be-ab7b4f961772",
+          "attempt": 1,
+          "profileId": "catalog-evolution-diagnosis",
+          "model": "deepseek-flash",
+          "protocol": "openai-chat",
+          "reason": "evolution-diagnosis-witness",
+          "usage": {
+            "input": null,
+            "output": null,
+            "total": null,
+            "kind": "unavailable"
+          },
+          "detail": null,
+          "runId": "76676be9-3f96-46d4-ab0d-2da35e93d17e",
+          "scopeId": "4a8fe52a-ec64-4d85-9f5b-02b37588e33b",
+          "seq": 2,
+          "factRevision": 0,
+          "stage": "model"
+        },
+        {
+          "kind": "model",
+          "action": "result",
+          "requestId": "907aecb6-430c-478b-b1be-ab7b4f961772",
+          "attempt": 1,
+          "profileId": "catalog-evolution-diagnosis",
+          "model": "deepseek-flash",
+          "protocol": "openai-chat",
+          "reason": "MODEL_RESULT",
+          "usage": {
+            "input": 859,
+            "output": 44,
+            "total": 903,
+            "kind": "observed"
+          },
+          "detail": {
+            "status": "COMPLETE",
+            "code": "MODEL_COMPLETE"
+          },
+          "runId": "76676be9-3f96-46d4-ab0d-2da35e93d17e",
+          "scopeId": "4a8fe52a-ec64-4d85-9f5b-02b37588e33b",
+          "seq": 3,
+          "factRevision": 0,
+          "stage": "model"
+        }
+      ],
+      "result": {
+        "status": "COMPLETE",
+        "requestId": "907aecb6-430c-478b-b1be-ab7b4f961772",
+        "json": {
+          "prompt": "SUPPORTED_SCOPED",
+          "context": "SUPPORTED_SCOPED",
+          "model": "UNKNOWN_NO_CONTROLLED_ALTERNATIVE_MODEL",
+          "adoption": "REVIEW_REQUIRED"
+        },
+        "usage": {
+          "input": 859,
+          "output": 44,
+          "total": 903,
+          "kind": "observed"
+        }
+      }
+    }
+  ],
+  "adoption": "NOT_AUTHORIZED",
+  "scope": "Actual two model calls around deterministic existing matched checks. No automated production diagnosis or generic model capability claim."
+}
