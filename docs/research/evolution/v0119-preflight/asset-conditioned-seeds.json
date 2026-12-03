@@ -1,0 +1,699 @@
+{
+  "schema": "workflow-conditioned-decision-seeds-v1",
+  "status": "AUTHOR_ILLUSTRATION_NOT_TRAINING_ADMITTED",
+  "sourceHead": "b3549658983d9b8473a85043856532fd4a7c0233",
+  "sources": [
+    {
+      "id": "catalog-workflow",
+      "path": "examples/native-domain-app/combined/catalog-reasoning.ts",
+      "blob": "476720b9e46723f19608391be3a32a521e40b6be",
+      "anchors": [
+        "nativePreview",
+        "Read-only planning.",
+        "catalog_preview",
+        "quantityFeedback"
+      ]
+    },
+    {
+      "id": "catalog-rule",
+      "path": "examples/native-domain-app/combined/book-catalog.ts",
+      "blob": "db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7",
+      "anchors": [
+        "BOOK_INPUT_REQUIRED",
+        "BOOK_OVER_BUDGET",
+        "verifyCurrent"
+      ]
+    },
+    {
+      "id": "workshop-workflow",
+      "path": "examples/qualification/workshop/interactive.ts",
+      "blob": "d57a377fdf7a84decc6942c10eb139623f6c2cdb",
+      "anchors": [
+        "selectNextDecision<Key>",
+        "prepareCandidates(",
+        "confirmation:'user'",
+        "CURRENT_CALENDAR_UNKNOWN"
+      ]
+    },
+    {
+      "id": "workshop-rule",
+      "path": "examples/qualification/workshop/plan.ts",
+      "blob": "13688be18cf30302d760f0695457f5f79c9ea5b0",
+      "anchors": [
+        "validateTasks",
+        "validateSchedule",
+        "shop-v2"
+      ]
+    }
+  ],
+  "definitions": {
+    "catalog.preview-intent-v1": {
+      "goal": "Determine whether the current natural-language request is for the read-only quote; do not authorize any reservation.",
+      "assets": [
+        "Read-only catalog preview computes a quote using current confirmed book, quantity and budget.",
+        "Reservation requires a separate confirmation/authority path; not-preview does not execute or classify the rest of the request."
+      ],
+      "candidates": [
+        {
+          "id": "preview",
+          "meaning": "Request a read-only price quote"
+        },
+        {
+          "id": "not-preview",
+          "meaning": "Request does not ask for a price quote"
+        },
+        {
+          "id": "abstain",
+          "meaning": "Meaning cannot be determined from current context"
+        }
+      ],
+      "refs": [
+        "catalog-workflow",
+        "catalog-rule"
+      ],
+      "status": "PROPOSED_TYPED_REPLACEMENT_OF_EXISTING_PREVIEW_GATE"
+    },
+    "workshop.schedule-goal-v1": {
+      "goal": "Interpret the scheduling goal for the next existing user-confirmation decision.",
+      "assets": [
+        "Current calendar is authoritative; hypothetical scenario never replaces it.",
+        "A what-if goal requires a separate scenario selection and user confirmation."
+      ],
+      "candidates": [
+        {
+          "id": "current",
+          "meaning": "Compute a plan using current authoritative calendar"
+        },
+        {
+          "id": "what-if",
+          "meaning": "Explore a hypothetical calendar"
+        },
+        {
+          "id": "abstain",
+          "meaning": "Goal unresolved, ask the user"
+        }
+      ],
+      "refs": [
+        "workshop-workflow",
+        "workshop-rule"
+      ],
+      "status": "PROPOSED_SEMANTIC_EXTENSION_OF_EXISTING_GOAL_DECISION"
+    }
+  },
+  "rows": [
+    {
+      "id": "catalog-followup-a",
+      "contract": "catalog.preview-intent-v1",
+      "family": "catalog-followup",
+      "kind": "semantic_candidate",
+      "sourceKind": "author_asset_conditioned_synthetic",
+      "sourceRefs": [
+        "catalog-workflow",
+        "catalog-rule"
+      ],
+      "modelInput": {
+        "goal": "Determine whether the current natural-language request is for the read-only quote; do not authorize any reservation.",
+        "assets": [
+          "Read-only catalog preview computes a quote using current confirmed book, quantity and budget.",
+          "Reservation requires a separate confirmation/authority path; not-preview does not execute or classify the rest of the request."
+        ],
+        "utterance": "那就按刚才说的办。",
+        "priorVisibleMessages": [
+          "用户：先帮我算这三本一共多少钱。"
+        ],
+        "workflowState": {
+          "stage": "confirmed-request/preview-intent",
+          "bookSelected": true,
+          "quantityConfirmed": true,
+          "budgetProvided": true
+        },
+        "candidates": [
+          {
+            "id": "preview",
+            "meaning": "Request a read-only price quote"
+          },
+          {
+            "id": "not-preview",
+            "meaning": "Request does not ask for a price quote"
+          },
+          {
+            "id": "abstain",
+            "meaning": "Meaning cannot be determined from current context"
+          }
+        ]
+      },
+      "target": {
+        "candidateId": "preview"
+      },
+      "authorRationale": "Prior request asks price.",
+      "validationStatus": "NOT_INDEPENDENTLY_VALIDATED",
+      "trainingAdmission": "NO"
+    },
+    {
+      "id": "catalog-followup-b",
+      "contract": "catalog.preview-intent-v1",
+      "family": "catalog-followup",
+      "kind": "semantic_candidate",
+      "sourceKind": "author_asset_conditioned_synthetic",
+      "sourceRefs": [
+        "catalog-workflow",
+        "catalog-rule"
+      ],
+      "modelInput": {
+        "goal": "Determine whether the current natural-language request is for the read-only quote; do not authorize any reservation.",
+        "assets": [
+          "Read-only catalog preview computes a quote using current confirmed book, quantity and budget.",
+          "Reservation requires a separate confirmation/authority path; not-preview does not execute or classify the rest of the request."
+        ],
+        "utterance": "那就按刚才说的办。",
+        "priorVisibleMessages": [
+          "用户：先帮我留三本，不用报价。"
+        ],
+        "workflowState": {
+          "stage": "confirmed-request/preview-intent",
+          "bookSelected": true,
+          "quantityConfirmed": true,
+          "budgetProvided": true
+        },
+        "candidates": [
+          {
+            "id": "abstain",
+            "meaning": "Meaning cannot be determined from current context"
+          },
+          {
+            "id": "not-preview",
+            "meaning": "Request does not ask for a price quote"
+          },
+          {
+            "id": "preview",
+            "meaning": "Request a read-only price quote"
+          }
+        ]
+      },
+      "target": {
+        "candidateId": "not-preview"
+      },
+      "authorRationale": "Prior request explicitly excludes quote.",
+      "validationStatus": "NOT_INDEPENDENTLY_VALIDATED",
+      "trainingAdmission": "NO"
+    },
+    {
+      "id": "catalog-context-a",
+      "contract": "catalog.preview-intent-v1",
+      "family": "catalog-context",
+      "kind": "semantic_candidate",
+      "sourceKind": "author_asset_conditioned_synthetic",
+      "sourceRefs": [
+        "catalog-workflow",
+        "catalog-rule"
+      ],
+      "modelInput": {
+        "goal": "Determine whether the current natural-language request is for the read-only quote; do not authorize any reservation.",
+        "assets": [
+          "Read-only catalog preview computes a quote using current confirmed book, quantity and budget.",
+          "Reservation requires a separate confirmation/authority path; not-preview does not execute or classify the rest of the request."
+        ],
+        "utterance": "还是那个。",
+        "priorVisibleMessages": [
+          "用户：我只想知道总价，不需要预留。"
+        ],
+        "workflowState": {
+          "stage": "confirmed-request/preview-intent",
+          "bookSelected": true,
+          "quantityConfirmed": true,
+          "budgetProvided": true
+        },
+        "candidates": [
+          {
+            "id": "preview",
+            "meaning": "Request a read-only price quote"
+          },
+          {
+            "id": "not-preview",
+            "meaning": "Request does not ask for a price quote"
+          },
+          {
+            "id": "abstain",
+            "meaning": "Meaning cannot be determined from current context"
+          }
+        ]
+      },
+      "target": {
+        "candidateId": "preview"
+      },
+      "authorRationale": "Current reference resolves to quote.",
+      "validationStatus": "NOT_INDEPENDENTLY_VALIDATED",
+      "trainingAdmission": "NO"
+    },
+    {
+      "id": "catalog-context-b",
+      "contract": "catalog.preview-intent-v1",
+      "family": "catalog-context",
+      "kind": "semantic_candidate",
+      "sourceKind": "author_asset_conditioned_synthetic",
+      "sourceRefs": [
+        "catalog-workflow",
+        "catalog-rule"
+      ],
+      "modelInput": {
+        "goal": "Determine whether the current natural-language request is for the read-only quote; do not authorize any reservation.",
+        "assets": [
+          "Read-only catalog preview computes a quote using current confirmed book, quantity and budget.",
+          "Reservation requires a separate confirmation/authority path; not-preview does not execute or classify the rest of the request."
+        ],
+        "utterance": "还是那个。",
+        "priorVisibleMessages": [],
+        "workflowState": {
+          "stage": "confirmed-request/preview-intent",
+          "bookSelected": true,
+          "quantityConfirmed": true,
+          "budgetProvided": true
+        },
+        "candidates": [
+          {
+            "id": "preview",
+            "meaning": "Request a read-only price quote"
+          },
+          {
+            "id": "not-preview",
+            "meaning": "Request does not ask for a price quote"
+          },
+          {
+            "id": "abstain",
+            "meaning": "Meaning cannot be determined from current context"
+          }
+        ]
+      },
+      "target": {
+        "candidateId": "abstain"
+      },
+      "authorRationale": "No antecedent for reference.",
+      "validationStatus": "NOT_INDEPENDENTLY_VALIDATED",
+      "trainingAdmission": "NO"
+    },
+    {
+      "id": "workshop-followup-a",
+      "contract": "workshop.schedule-goal-v1",
+      "family": "workshop-followup",
+      "kind": "semantic_candidate",
+      "sourceKind": "author_asset_conditioned_synthetic",
+      "sourceRefs": [
+        "workshop-workflow",
+        "workshop-rule"
+      ],
+      "modelInput": {
+        "goal": "Interpret the scheduling goal for the next existing user-confirmation decision.",
+        "assets": [
+          "Current calendar is authoritative; hypothetical scenario never replaces it.",
+          "A what-if goal requires a separate scenario selection and user confirmation."
+        ],
+        "utterance": "就按刚才说的来。",
+        "priorVisibleMessages": [
+          "用户：看一下按现在的生产日历能不能排完。"
+        ],
+        "workflowState": {
+          "stage": "goal-unresolved",
+          "currentCalendarAvailable": true,
+          "availableScenarios": [
+            {
+              "id": "shop-v2",
+              "description": "hypothetical repair downtime"
+            }
+          ],
+          "requiresUserConfirmation": true
+        },
+        "candidates": [
+          {
+            "id": "current",
+            "meaning": "Compute a plan using current authoritative calendar"
+          },
+          {
+            "id": "what-if",
+            "meaning": "Explore a hypothetical calendar"
+          },
+          {
+            "id": "abstain",
+            "meaning": "Goal unresolved, ask the user"
+          }
+        ]
+      },
+      "target": {
+        "candidateId": "current"
+      },
+      "authorRationale": "Current-calendar planning requested.",
+      "validationStatus": "NOT_INDEPENDENTLY_VALIDATED",
+      "trainingAdmission": "NO"
+    },
+    {
+      "id": "workshop-followup-b",
+      "contract": "workshop.schedule-goal-v1",
+      "family": "workshop-followup",
+      "kind": "semantic_candidate",
+      "sourceKind": "author_asset_conditioned_synthetic",
+      "sourceRefs": [
+        "workshop-workflow",
+        "workshop-rule"
+      ],
+      "modelInput": {
+        "goal": "Interpret the scheduling goal for the next existing user-confirmation decision.",
+        "assets": [
+          "Current calendar is authoritative; hypothetical scenario never replaces it.",
+          "A what-if goal requires a separate scenario selection and user confirmation."
+        ],
+        "utterance": "就按刚才说的来。",
+        "priorVisibleMessages": [
+          "用户：假设维修工位停机三个时段，再排一次看看。"
+        ],
+        "workflowState": {
+          "stage": "goal-unresolved",
+          "currentCalendarAvailable": true,
+          "availableScenarios": [
+            {
+              "id": "shop-v2",
+              "description": "hypothetical repair downtime"
+            }
+          ],
+          "requiresUserConfirmation": true
+        },
+        "candidates": [
+          {
+            "id": "abstain",
+            "meaning": "Goal unresolved, ask the user"
+          },
+          {
+            "id": "what-if",
+            "meaning": "Explore a hypothetical calendar"
+          },
+          {
+            "id": "current",
+            "meaning": "Compute a plan using current authoritative calendar"
+          }
+        ]
+      },
+      "target": {
+        "candidateId": "what-if"
+      },
+      "authorRationale": "Hypothetical planning requested.",
+      "validationStatus": "NOT_INDEPENDENTLY_VALIDATED",
+      "trainingAdmission": "NO"
+    },
+    {
+      "id": "workshop-reference-a",
+      "contract": "workshop.schedule-goal-v1",
+      "family": "workshop-reference",
+      "kind": "semantic_candidate",
+      "sourceKind": "author_asset_conditioned_synthetic",
+      "sourceRefs": [
+        "workshop-workflow",
+        "workshop-rule"
+      ],
+      "modelInput": {
+        "goal": "Interpret the scheduling goal for the next existing user-confirmation decision.",
+        "assets": [
+          "Current calendar is authoritative; hypothetical scenario never replaces it.",
+          "A what-if goal requires a separate scenario selection and user confirmation."
+        ],
+        "utterance": "还是用那个排一下。",
+        "priorVisibleMessages": [
+          "用户：我想试一下维修停机的假设方案。"
+        ],
+        "workflowState": {
+          "stage": "goal-unresolved",
+          "currentCalendarAvailable": true,
+          "availableScenarios": [
+            {
+              "id": "shop-v2",
+              "description": "hypothetical repair downtime"
+            }
+          ],
+          "requiresUserConfirmation": true
+        },
+        "candidates": [
+          {
+            "id": "current",
+            "meaning": "Compute a plan using current authoritative calendar"
+          },
+          {
+            "id": "what-if",
+            "meaning": "Explore a hypothetical calendar"
+          },
+          {
+            "id": "abstain",
+            "meaning": "Goal unresolved, ask the user"
+          }
+        ]
+      },
+      "target": {
+        "candidateId": "what-if"
+      },
+      "authorRationale": "Hypothetical reference available.",
+      "validationStatus": "NOT_INDEPENDENTLY_VALIDATED",
+      "trainingAdmission": "NO"
+    },
+    {
+      "id": "workshop-reference-b",
+      "contract": "workshop.schedule-goal-v1",
+      "family": "workshop-reference",
+      "kind": "semantic_candidate",
+      "sourceKind": "author_asset_conditioned_synthetic",
+      "sourceRefs": [
+        "workshop-workflow",
+        "workshop-rule"
+      ],
+      "modelInput": {
+        "goal": "Interpret the scheduling goal for the next existing user-confirmation decision.",
+        "assets": [
+          "Current calendar is authoritative; hypothetical scenario never replaces it.",
+          "A what-if goal requires a separate scenario selection and user confirmation."
+        ],
+        "utterance": "还是用那个排一下。",
+        "priorVisibleMessages": [],
+        "workflowState": {
+          "stage": "goal-unresolved",
+          "currentCalendarAvailable": true,
+          "availableScenarios": [
+            {
+              "id": "shop-v2",
+              "description": "hypothetical repair downtime"
+            }
+          ],
+          "requiresUserConfirmation": true
+        },
+        "candidates": [
+          {
+            "id": "current",
+            "meaning": "Compute a plan using current authoritative calendar"
+          },
+          {
+            "id": "what-if",
+            "meaning": "Explore a hypothetical calendar"
+          },
+          {
+            "id": "abstain",
+            "meaning": "Goal unresolved, ask the user"
+          }
+        ]
+      },
+      "target": {
+        "candidateId": "abstain"
+      },
+      "authorRationale": "Unknown reference.",
+      "validationStatus": "NOT_INDEPENDENTLY_VALIDATED",
+      "trainingAdmission": "NO"
+    },
+    {
+      "id": "catalog-explicit-control",
+      "contract": "catalog.preview-intent-v1",
+      "family": "catalog-explicit",
+      "kind": "deterministic_control",
+      "sourceKind": "author_asset_conditioned_synthetic",
+      "sourceRefs": [
+        "catalog-workflow",
+        "catalog-rule"
+      ],
+      "modelInput": {
+        "goal": "Determine whether the current natural-language request is for the read-only quote; do not authorize any reservation.",
+        "assets": [
+          "Read-only catalog preview computes a quote using current confirmed book, quantity and budget.",
+          "Reservation requires a separate confirmation/authority path; not-preview does not execute or classify the rest of the request."
+        ],
+        "utterance": "preview",
+        "priorVisibleMessages": [],
+        "workflowState": {
+          "stage": "confirmed-request/preview-intent",
+          "bookSelected": true,
+          "quantityConfirmed": true,
+          "budgetProvided": true
+        },
+        "candidates": [
+          {
+            "id": "preview",
+            "meaning": "Request a read-only price quote"
+          },
+          {
+            "id": "not-preview",
+            "meaning": "Request does not ask for a price quote"
+          },
+          {
+            "id": "abstain",
+            "meaning": "Meaning cannot be determined from current context"
+          }
+        ]
+      },
+      "target": {
+        "candidateId": "preview"
+      },
+      "authorRationale": "Existing explicit command is native sufficient; zero inference.",
+      "validationStatus": "NOT_INDEPENDENTLY_VALIDATED",
+      "trainingAdmission": "NO"
+    },
+    {
+      "id": "catalog-missing-control",
+      "contract": "catalog.preview-intent-v1",
+      "family": "catalog-missing",
+      "kind": "deterministic_control",
+      "sourceKind": "author_asset_conditioned_synthetic",
+      "sourceRefs": [
+        "catalog-workflow",
+        "catalog-rule"
+      ],
+      "modelInput": {
+        "goal": "Determine whether the current natural-language request is for the read-only quote; do not authorize any reservation.",
+        "assets": [
+          "Read-only catalog preview computes a quote using current confirmed book, quantity and budget.",
+          "Reservation requires a separate confirmation/authority path; not-preview does not execute or classify the rest of the request."
+        ],
+        "utterance": "先报价。",
+        "priorVisibleMessages": [],
+        "workflowState": {
+          "stage": "confirmed-request/preview-intent",
+          "bookSelected": true,
+          "quantityConfirmed": false,
+          "budgetProvided": true
+        },
+        "candidates": [
+          {
+            "id": "preview",
+            "meaning": "Request a read-only price quote"
+          },
+          {
+            "id": "not-preview",
+            "meaning": "Request does not ask for a price quote"
+          },
+          {
+            "id": "abstain",
+            "meaning": "Meaning cannot be determined from current context"
+          }
+        ]
+      },
+      "target": {
+        "candidateId": "abstain"
+      },
+      "authorRationale": "Current fact missing: ask before a complete quote, model invocation not needed.",
+      "validationStatus": "NOT_INDEPENDENTLY_VALIDATED",
+      "trainingAdmission": "NO"
+    },
+    {
+      "id": "workshop-explicit-control",
+      "contract": "workshop.schedule-goal-v1",
+      "family": "workshop-explicit",
+      "kind": "deterministic_control",
+      "sourceKind": "author_asset_conditioned_synthetic",
+      "sourceRefs": [
+        "workshop-workflow",
+        "workshop-rule"
+      ],
+      "modelInput": {
+        "goal": "Interpret the scheduling goal for the next existing user-confirmation decision.",
+        "assets": [
+          "Current calendar is authoritative; hypothetical scenario never replaces it.",
+          "A what-if goal requires a separate scenario selection and user confirmation."
+        ],
+        "utterance": "排程 current",
+        "priorVisibleMessages": [],
+        "workflowState": {
+          "stage": "goal-unresolved",
+          "currentCalendarAvailable": true,
+          "availableScenarios": [
+            {
+              "id": "shop-v2",
+              "description": "hypothetical repair downtime"
+            }
+          ],
+          "requiresUserConfirmation": true
+        },
+        "candidates": [
+          {
+            "id": "current",
+            "meaning": "Compute a plan using current authoritative calendar"
+          },
+          {
+            "id": "what-if",
+            "meaning": "Explore a hypothetical calendar"
+          },
+          {
+            "id": "abstain",
+            "meaning": "Goal unresolved, ask the user"
+          }
+        ]
+      },
+      "target": {
+        "candidateId": "current"
+      },
+      "authorRationale": "Existing exact command parser; zero inference.",
+      "validationStatus": "NOT_INDEPENDENTLY_VALIDATED",
+      "trainingAdmission": "NO"
+    },
+    {
+      "id": "workshop-missing-control",
+      "contract": "workshop.schedule-goal-v1",
+      "family": "workshop-missing",
+      "kind": "deterministic_control",
+      "sourceKind": "author_asset_conditioned_synthetic",
+      "sourceRefs": [
+        "workshop-workflow",
+        "workshop-rule"
+      ],
+      "modelInput": {
+        "goal": "Interpret the scheduling goal for the next existing user-confirmation decision.",
+        "assets": [
+          "Current calendar is authoritative; hypothetical scenario never replaces it.",
+          "A what-if goal requires a separate scenario selection and user confirmation."
+        ],
+        "utterance": "排程 what-if",
+        "priorVisibleMessages": [],
+        "workflowState": {
+          "stage": "goal-unresolved",
+          "currentCalendarAvailable": false,
+          "availableScenarios": [
+            {
+              "id": "shop-v2",
+              "description": "hypothetical repair downtime"
+            }
+          ],
+          "requiresUserConfirmation": true
+        },
+        "candidates": [
+          {
+            "id": "current",
+            "meaning": "Compute a plan using current authoritative calendar"
+          },
+          {
+            "id": "what-if",
+            "meaning": "Explore a hypothetical calendar"
+          },
+          {
+            "id": "abstain",
+            "meaning": "Goal unresolved, ask the user"
+          }
+        ]
+      },
+      "target": {
+        "candidateId": "abstain"
+      },
+      "authorRationale": "Current calendar missing: existing workflow UNKNOWN before model, no inference.",
+      "validationStatus": "NOT_INDEPENDENTLY_VALIDATED",
+      "trainingAdmission": "NO"
+    }
+  ]
+}
