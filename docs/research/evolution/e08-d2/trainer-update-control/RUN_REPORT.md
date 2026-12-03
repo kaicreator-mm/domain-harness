@@ -1,0 +1,10 @@
+# V100 AMP update-accounting correction
+Actual CUDA control job_01M8YFYGBZ00JH91M212Q8B7AD EXIT0. Four planned steps (two deliberately nonfinite gradient injections, two finite gradients). Actual optimizer updates=2, scheduler steps=2, weights/lr unchanged when skipped, finite updates change both. FP16 GradScaler protection preserved. Patched a separate DH vendor copy only, original and patched trainer hashes below. This proves the optimizer/scheduler control, not a full patched Laya training loop or quality improvement. Do not deploy or change shared environment. GPU terminal idle.
+```text
+{"status": "AMP_SCHEDULER_CONTROL_PASS", "device": "Tesla V100-SXM2-16GB", "torch": "2.5.1+cu121", "records": [{"injected_nonfinite": true, "applied": false, "actual": 0, "scale_before": 128.0, "scale_after": 64.0, "lr_before": 0.01, "lr_after": 0.01, "weight_changed": false}, {"injected_nonfinite": false, "applied": true, "actual": 1, "scale_before": 64.0, "scale_after": 64.0, "lr_before": 0.01, "lr_after": 0.0075, "weight_changed": true}, {"injected_nonfinite": true, "applied": false, "actual": 1, "scale_before": 64.0, "scale_after": 32.0, "lr_before": 0.0075, "lr_after": 0.0075, "weight_changed": false}, {"injected_nonfinite": false, "applied": true, "actual": 2, "scale_before": 32.0, "scale_after": 32.0, "lr_before": 0.0075, "lr_after": 0.002500000000000001, "weight_changed": true}], "actual_updates": 2, "planned_updates": 4, "scheduler_steps": 2, "original_trainer_sha256": "c325941f275a90b486d00c3ca28dc4ee1ece795218fdaa7c67818d711ee79645", "fixed_trainer_sha256": "7fd4af5124817f4b7220c706a1386e2512a1e19b2ee374e037cd0ce4959832ac", "scope": "CUDA optimizer/scaler/scheduler control only; patched upstream full-model loop not yet qualified"}
+8fffabb65390c8da0c6b11736d77c6e58a9b7efba0851e88b25cf69dbd8f57f1  check_amp_update.py
+cf2e0f28384824c93a56a6804930bf338cede35bdbfd029186e50c4e92638427  control-result.json
+name, memory.used [MiB], utilization.gpu [%]
+Tesla V100-SXM2-16GB, 0 MiB, 0 %
+
+```
