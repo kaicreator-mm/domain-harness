@@ -1,0 +1,2449 @@
+{
+  "status": "AUTHOR_CONTRAST_PILOT_COMPLETED_NOT_QUALIFIED",
+  "panel_sha256": "377df28a212d45770dead9216db41c782f495655e3581ac24c1cf6f2b295f049",
+  "counts": {
+    "train": 129,
+    "calibration": 32,
+    "test": 48
+  },
+  "families": {
+    "train": 41,
+    "calibration": 4,
+    "test": 6
+  },
+  "training": {
+    "epochs": 2,
+    "micro_batch": 2,
+    "grad_accum": 4,
+    "encoder_lr": 2.5e-05,
+    "head_lr": 0.0001,
+    "min_lr": 1e-06,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "loss": "soft-ce",
+    "rl_samples": 4,
+    "sigma_start": 0.4,
+    "sigma_end": 0.1,
+    "w_sph": 0.75,
+    "w_rps": 1.0,
+    "shuffle_options": [
+      "choice"
+    ],
+    "option_layout": null,
+    "freeze_encoder": false,
+    "calib_max": 400,
+    "calib_frac": 0,
+    "calib_seed": 20260922,
+    "seed": 118,
+    "max_len": 256,
+    "head_max_len": 128,
+    "amp": true,
+    "gradient_checkpointing": true,
+    "log_every": 16,
+    "label_smoothing": 0.0,
+    "text_column": "text",
+    "label_column": "label",
+    "question_id": "label",
+    "instructions": null,
+    "eval_data": null,
+    "target_error": 0.1,
+    "min_abstain_n": 10
+  },
+  "losses": [
+    1.0979446618316264,
+    0.23338484444494287
+  ],
+  "temperature": 1.3889000415802002,
+  "before": {
+    "overall": {
+      "n": 48,
+      "correct": 14,
+      "brier": 0.936385773221107,
+      "high_confidence": 1,
+      "high_confidence_errors": 1
+    },
+    "by_label": {
+      "preview": {
+        "n": 12,
+        "correct": 3,
+        "brier": 0.8940885402454773,
+        "high_confidence": 0,
+        "high_confidence_errors": 0
+      },
+      "clarify": {
+        "n": 12,
+        "correct": 2,
+        "brier": 1.1498702550349955,
+        "high_confidence": 0,
+        "high_confidence_errors": 0
+      },
+      "reservation": {
+        "n": 12,
+        "correct": 0,
+        "brier": 1.4030929335633122,
+        "high_confidence": 1,
+        "high_confidence_errors": 1
+      },
+      "other": {
+        "n": 12,
+        "correct": 9,
+        "brier": 0.2984913640406414,
+        "high_confidence": 0,
+        "high_confidence_errors": 0
+      }
+    },
+    "by_language": {
+      "en": {
+        "n": 24,
+        "correct": 7,
+        "brier": 0.9989812370540534,
+        "high_confidence": 0,
+        "high_confidence_errors": 0
+      },
+      "zh": {
+        "n": 24,
+        "correct": 7,
+        "brier": 0.8737903093881604,
+        "high_confidence": 1,
+        "high_confidence_errors": 1
+      }
+    }
+  },
+  "after_raw": {
+    "overall": {
+      "n": 48,
+      "correct": 39,
+      "brier": 0.3041759417982558,
+      "high_confidence": 32,
+      "high_confidence_errors": 3
+    },
+    "by_label": {
+      "preview": {
+        "n": 12,
+        "correct": 12,
+        "brier": 0.044805685301306346,
+        "high_confidence": 10,
+        "high_confidence_errors": 0
+      },
+      "clarify": {
+        "n": 12,
+        "correct": 9,
+        "brier": 0.5201497791341174,
+        "high_confidence": 9,
+        "high_confidence_errors": 3
+      },
+      "reservation": {
+        "n": 12,
+        "correct": 10,
+        "brier": 0.17647001314246347,
+        "high_confidence": 9,
+        "high_confidence_errors": 0
+      },
+      "other": {
+        "n": 12,
+        "correct": 8,
+        "brier": 0.4752782896151362,
+        "high_confidence": 4,
+        "high_confidence_errors": 0
+      }
+    },
+    "by_language": {
+      "en": {
+        "n": 24,
+        "correct": 19,
+        "brier": 0.38488903766912896,
+        "high_confidence": 15,
+        "high_confidence_errors": 3
+      },
+      "zh": {
+        "n": 24,
+        "correct": 20,
+        "brier": 0.22346284592738277,
+        "high_confidence": 17,
+        "high_confidence_errors": 0
+      }
+    }
+  },
+  "after_calibrated": {
+    "overall": {
+      "n": 48,
+      "correct": 39,
+      "brier": 0.29166197584890335,
+      "high_confidence": 24,
+      "high_confidence_errors": 2
+    },
+    "by_label": {
+      "preview": {
+        "n": 12,
+        "correct": 12,
+        "brier": 0.06312471638113291,
+        "high_confidence": 8,
+        "high_confidence_errors": 0
+      },
+      "clarify": {
+        "n": 12,
+        "correct": 9,
+        "brier": 0.4921583965251543,
+        "high_confidence": 7,
+        "high_confidence_errors": 2
+      },
+      "reservation": {
+        "n": 12,
+        "correct": 10,
+        "brier": 0.16229526872572883,
+        "high_confidence": 8,
+        "high_confidence_errors": 0
+      },
+      "other": {
+        "n": 12,
+        "correct": 8,
+        "brier": 0.4490695217635973,
+        "high_confidence": 1,
+        "high_confidence_errors": 0
+      }
+    },
+    "by_language": {
+      "en": {
+        "n": 24,
+        "correct": 19,
+        "brier": 0.371594927698564,
+        "high_confidence": 11,
+        "high_confidence_errors": 2
+      },
+      "zh": {
+        "n": 24,
+        "correct": 20,
+        "brier": 0.21172902399924265,
+        "high_confidence": 13,
+        "high_confidence_errors": 0
+      }
+    }
+  },
+  "reversed": {
+    "overall": {
+      "n": 48,
+      "correct": 42,
+      "brier": 0.23991565805424508,
+      "high_confidence": 20,
+      "high_confidence_errors": 1
+    },
+    "by_label": {
+      "preview": {
+        "n": 12,
+        "correct": 12,
+        "brier": 0.08170215414063652,
+        "high_confidence": 3,
+        "high_confidence_errors": 0
+      },
+      "clarify": {
+        "n": 12,
+        "correct": 9,
+        "brier": 0.33513612966814416,
+        "high_confidence": 6,
+        "high_confidence_errors": 0
+      },
+      "reservation": {
+        "n": 12,
+        "correct": 12,
+        "brier": 0.07300220631677805,
+        "high_confidence": 8,
+        "high_confidence_errors": 0
+      },
+      "other": {
+        "n": 12,
+        "correct": 9,
+        "brier": 0.46982214209142154,
+        "high_confidence": 3,
+        "high_confidence_errors": 1
+      }
+    },
+    "by_language": {
+      "en": {
+        "n": 24,
+        "correct": 20,
+        "brier": 0.2974381127423098,
+        "high_confidence": 8,
+        "high_confidence_errors": 0
+      },
+      "zh": {
+        "n": 24,
+        "correct": 22,
+        "brier": 0.18239320336618045,
+        "high_confidence": 12,
+        "high_confidence_errors": 1
+      }
+    }
+  },
+  "choice_flips": 3,
+  "reloaded_saved_fp16": true,
+  "before_rows": [
+    {
+      "family": "contrast-school-budget",
+      "lang": "en",
+      "expected": "preview",
+      "choice": "other",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.14133213391780133,
+        "clarify": 0.1343129979429402,
+        "reservation": 0.188779970685284,
+        "other": 0.5355748974539745
+      },
+      "confidence": 0.5355748974539745,
+      "brier": 1.0778288337733488
+    },
+    {
+      "family": "contrast-school-budget",
+      "lang": "zh",
+      "expected": "preview",
+      "choice": "other",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.2721583826999095,
+        "clarify": 0.2385692417856838,
+        "reservation": 0.06798286674802294,
+        "other": 0.42128950876638366
+      },
+      "confidence": 0.42128950876638366,
+      "brier": 0.7687752233681079
+    },
+    {
+      "family": "contrast-school-budget",
+      "lang": "en",
+      "expected": "clarify",
+      "choice": "preview",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.7820812465726683,
+        "clarify": 0.0017746865791486233,
+        "reservation": 0.0016169873691059002,
+        "other": 0.21452707947907726
+      },
+      "confidence": 0.7820812465726683,
+      "brier": 1.65412933507279
+    },
+    {
+      "family": "contrast-school-budget",
+      "lang": "zh",
+      "expected": "clarify",
+      "choice": "other",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.14993240006362124,
+        "clarify": 0.2029252087452351,
+        "reservation": 0.015699327586602755,
+        "other": 0.6314430636045408
+      },
+      "confidence": 0.6314430636045408,
+      "brier": 1.0567747589036245
+    },
+    {
+      "family": "contrast-school-budget",
+      "lang": "en",
+      "expected": "reservation",
+      "choice": "other",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.05372062305451526,
+        "clarify": 0.02016967198582562,
+        "reservation": 0.14781314263768414,
+        "other": 0.7782965623219751
+      },
+      "confidence": 0.7782965623219751,
+      "brier": 1.3352606997926455
+    },
+    {
+      "family": "contrast-school-budget",
+      "lang": "zh",
+      "expected": "reservation",
+      "choice": "other",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.023097758037188536,
+        "clarify": 0.028387273433476103,
+        "reservation": 0.15873428389423966,
+        "other": 0.7897806846350957
+      },
+      "confidence": 0.7897806846350957,
+      "brier": 1.3328208786369498
+    },
+    {
+      "family": "contrast-school-budget",
+      "lang": "en",
+      "expected": "other",
+      "choice": "other",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.056229941299221334,
+        "clarify": 0.057271033524554704,
+        "reservation": 0.11673611762138095,
+        "other": 0.7697629075548431
+      },
+      "confidence": 0.7697629075548431,
+      "brier": 0.07307821747439715
+    },
+    {
+      "family": "contrast-school-budget",
+      "lang": "zh",
+      "expected": "other",
+      "choice": "preview",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.3865873897187702,
+        "clarify": 0.11293594185017074,
+        "reservation": 0.1454921876689741,
+        "other": 0.35498448076208505
+      },
+      "confidence": 0.3865873897187702,
+      "brier": 0.5994173335816186
+    },
+    {
+      "family": "contrast-two-editions",
+      "lang": "en",
+      "expected": "preview",
+      "choice": "other",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.17823996484373522,
+        "clarify": 0.3646926079591254,
+        "reservation": 0.004042529346242044,
+        "other": 0.4530248978508974
+      },
+      "confidence": 0.4530248978508974,
+      "brier": 1.0135381537963852
+    },
+    {
+      "family": "contrast-two-editions",
+      "lang": "zh",
+      "expected": "preview",
+      "choice": "clarify",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.1453394106826091,
+        "clarify": 0.5199003554731711,
+        "reservation": 0.01337674584054945,
+        "other": 0.32138348800367017
+      },
+      "confidence": 0.5199003554731711,
+      "brier": 1.1042073862441675
+    },
+    {
+      "family": "contrast-two-editions",
+      "lang": "en",
+      "expected": "clarify",
+      "choice": "other",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.1804444522616399,
+        "clarify": 0.0897115082443895,
+        "reservation": 0.01452622148373506,
+        "other": 0.7153178180102356
+      },
+      "confidence": 0.7153178180102356,
+      "brier": 1.3730759304482265
+    },
+    {
+      "family": "contrast-two-editions",
+      "lang": "zh",
+      "expected": "clarify",
+      "choice": "clarify",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.12568822727384216,
+        "clarify": 0.46442455842229763,
+        "reservation": 0.07315388179227295,
+        "other": 0.33673333251158727
+      },
+      "confidence": 0.46442455842229763,
+      "brier": 0.42137941174202886
+    },
+    {
+      "family": "contrast-two-editions",
+      "lang": "en",
+      "expected": "reservation",
+      "choice": "other",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.3042955961401663,
+        "clarify": 0.012376863154503266,
+        "reservation": 0.009462924281126205,
+        "other": 0.6738646164242041
+      },
+      "confidence": 0.6738646164242041,
+      "brier": 1.5280062162140822
+    },
+    {
+      "family": "contrast-two-editions",
+      "lang": "zh",
+      "expected": "reservation",
+      "choice": "other",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.08634160696345121,
+        "clarify": 0.037161553246796236,
+        "reservation": 0.06021630192629967,
+        "other": 0.8162805378634529
+      },
+      "confidence": 0.8162805378634529,
+      "brier": 1.5583431697924734
+    },
+    {
+      "family": "contrast-two-editions",
+      "lang": "en",
+      "expected": "other",
+      "choice": "other",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.11091147773321468,
+        "clarify": 0.0712463662258308,
+        "reservation": 0.06796766435313,
+        "other": 0.7498744916878245
+      },
+      "confidence": 0.7498744916878245,
+      "brier": 0.08455977389939448
+    },
+    {
+      "family": "contrast-two-editions",
+      "lang": "zh",
+      "expected": "other",
+      "choice": "other",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.06915294916670925,
+        "clarify": 0.03159716853107929,
+        "reservation": 0.02062896051445369,
+        "other": 0.8786209217877577
+      },
+      "confidence": 0.8786209217877577,
+      "brier": 0.020938946077195413
+    },
+    {
+      "family": "contrast-changed-mind",
+      "lang": "en",
+      "expected": "preview",
+      "choice": "preview",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.5338578383010333,
+        "clarify": 0.2188561016930195,
+        "reservation": 0.010152572182168841,
+        "other": 0.23713348782377833
+      },
+      "confidence": 0.5338578383010333,
+      "brier": 0.3215218739310351
+    },
+    {
+      "family": "contrast-changed-mind",
+      "lang": "zh",
+      "expected": "preview",
+      "choice": "other",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.34056846863074075,
+        "clarify": 0.07725103200832206,
+        "reservation": 0.06995323071587257,
+        "other": 0.5122272686450645
+      },
+      "confidence": 0.5122272686450645,
+      "brier": 0.7080878957415284
+    },
+    {
+      "family": "contrast-changed-mind",
+      "lang": "en",
+      "expected": "clarify",
+      "choice": "other",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.16832063946571732,
+        "clarify": 0.07763191080844131,
+        "reservation": 0.035619064256709264,
+        "other": 0.718428385469132
+      },
+      "confidence": 0.718428385469132,
+      "brier": 1.3965027924153424
+    },
+    {
+      "family": "contrast-changed-mind",
+      "lang": "zh",
+      "expected": "clarify",
+      "choice": "clarify",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.05137503627607212,
+        "clarify": 0.6671928107269147,
+        "reservation": 0.022471644745788354,
+        "other": 0.2589605082512248
+      },
+      "confidence": 0.6671928107269147,
+      "brier": 0.1809655392355325
+    },
+    {
+      "family": "contrast-changed-mind",
+      "lang": "en",
+      "expected": "reservation",
+      "choice": "preview",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.5191220044690857,
+        "clarify": 0.03742215073747998,
+        "reservation": 0.013024452703333031,
+        "other": 0.43043139209010123
+      },
+      "confidence": 0.5191220044690857,
+      "brier": 1.4302799871479979
+    },
+    {
+      "family": "contrast-changed-mind",
+      "lang": "zh",
+      "expected": "reservation",
+      "choice": "preview",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.9056963212149243,
+        "clarify": 0.03126849912566844,
+        "reservation": 0.012623845239100795,
+        "other": 0.05041133442030654
+      },
+      "confidence": 0.9056963212149243,
+      "brier": 1.7987165189282746
+    },
+    {
+      "family": "contrast-changed-mind",
+      "lang": "en",
+      "expected": "other",
+      "choice": "other",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.052453993579674056,
+        "clarify": 0.020183688910163065,
+        "reservation": 0.07836303293992597,
+        "other": 0.8489992845702369
+      },
+      "confidence": 0.8489992845702369,
+      "brier": 0.03210078373232295
+    },
+    {
+      "family": "contrast-changed-mind",
+      "lang": "zh",
+      "expected": "other",
+      "choice": "other",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.023181565792868095,
+        "clarify": 0.0569753852234697,
+        "reservation": 0.10359778116902035,
+        "other": 0.8162452678146418
+      },
+      "confidence": 0.8162452678146418,
+      "brier": 0.04828188137762879
+    },
+    {
+      "family": "contrast-quote-reserve-mixed",
+      "lang": "en",
+      "expected": "preview",
+      "choice": "other",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.11218042733812543,
+        "clarify": 0.08470829567655272,
+        "reservation": 0.06292264076008273,
+        "other": 0.7401886362252391
+      },
+      "confidence": 0.7401886362252391,
+      "brier": 1.3472375648751416
+    },
+    {
+      "family": "contrast-quote-reserve-mixed",
+      "lang": "zh",
+      "expected": "preview",
+      "choice": "preview",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.4038896019467957,
+        "clarify": 0.2046735292708323,
+        "reservation": 0.07393002029767355,
+        "other": 0.3175068484846985
+      },
+      "confidence": 0.4038896019467957,
+      "brier": 0.5035151069872277
+    },
+    {
+      "family": "contrast-quote-reserve-mixed",
+      "lang": "en",
+      "expected": "clarify",
+      "choice": "other",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.021438852959554278,
+        "clarify": 0.04334991438791075,
+        "reservation": 0.04173190723376989,
+        "other": 0.893479325418765
+      },
+      "confidence": 0.893479325418765,
+      "brier": 1.7156858677499782
+    },
+    {
+      "family": "contrast-quote-reserve-mixed",
+      "lang": "zh",
+      "expected": "clarify",
+      "choice": "preview",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.6059785563543897,
+        "clarify": 0.15438883951566948,
+        "reservation": 0.029713101479704955,
+        "other": 0.20991950265023585
+      },
+      "confidence": 0.6059785563543897,
+      "brier": 1.127217311489472
+    },
+    {
+      "family": "contrast-quote-reserve-mixed",
+      "lang": "en",
+      "expected": "reservation",
+      "choice": "preview",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.5951758753167848,
+        "clarify": 0.03831389308950617,
+        "reservation": 0.03167154518527964,
+        "other": 0.33483868640842923
+      },
+      "confidence": 0.5951758753167848,
+      "brier": 1.4054792192823617
+    },
+    {
+      "family": "contrast-quote-reserve-mixed",
+      "lang": "zh",
+      "expected": "reservation",
+      "choice": "other",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.12364921424289889,
+        "clarify": 0.04821746208813456,
+        "reservation": 0.2444482019660461,
+        "other": 0.5836851217029204
+      },
+      "confidence": 0.5836851217029204,
+      "brier": 0.9291608926428008
+    },
+    {
+      "family": "contrast-quote-reserve-mixed",
+      "lang": "en",
+      "expected": "other",
+      "choice": "other",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.06620745460713098,
+        "clarify": 0.05504617867024011,
+        "reservation": 0.34519187035579946,
+        "other": 0.5335544963668294
+      },
+      "confidence": 0.5335544963668294,
+      "brier": 0.34414234405108857
+    },
+    {
+      "family": "contrast-quote-reserve-mixed",
+      "lang": "zh",
+      "expected": "other",
+      "choice": "clarify",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.20668550858406823,
+        "clarify": 0.5003282888514388,
+        "reservation": 0.07217163867768626,
+        "other": 0.22081456388680668
+      },
+      "confidence": 0.5003282888514388,
+      "brier": 0.9053859853639935
+    },
+    {
+      "family": "contrast-manager",
+      "lang": "en",
+      "expected": "preview",
+      "choice": "other",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.14302781581717616,
+        "clarify": 0.07438787807504768,
+        "reservation": 0.09395754874631414,
+        "other": 0.6886267573614621
+      },
+      "confidence": 0.6886267573614621,
+      "brier": 1.2229697127881658
+    },
+    {
+      "family": "contrast-manager",
+      "lang": "zh",
+      "expected": "preview",
+      "choice": "other",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.12117118076942475,
+        "clarify": 0.09400595152974153,
+        "reservation": 0.0796075595548435,
+        "other": 0.7052153081459902
+      },
+      "confidence": 0.7052153081459902,
+      "brier": 1.2848432068149411
+    },
+    {
+      "family": "contrast-manager",
+      "lang": "en",
+      "expected": "clarify",
+      "choice": "preview",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.521269253522688,
+        "clarify": 0.0531302173988674,
+        "reservation": 0.011377594713715711,
+        "other": 0.41422293436472896
+      },
+      "confidence": 0.521269253522688,
+      "brier": 1.3399941088864127
+    },
+    {
+      "family": "contrast-manager",
+      "lang": "zh",
+      "expected": "clarify",
+      "choice": "other",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.2655601736305541,
+        "clarify": 0.12122334973634181,
+        "reservation": 0.038130271154172946,
+        "other": 0.5750862054789312
+      },
+      "confidence": 0.5750862054789312,
+      "brier": 1.174948668177752
+    },
+    {
+      "family": "contrast-manager",
+      "lang": "en",
+      "expected": "reservation",
+      "choice": "other",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.39290919014181747,
+        "clarify": 0.03675019618792469,
+        "reservation": 0.034746619831327916,
+        "other": 0.5355939938389299
+      },
+      "confidence": 0.5355939938389299,
+      "brier": 1.3743032227811327
+    },
+    {
+      "family": "contrast-manager",
+      "lang": "zh",
+      "expected": "reservation",
+      "choice": "other",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.04225364356891898,
+        "clarify": 0.04402484508310433,
+        "reservation": 0.16014771889628468,
+        "other": 0.753573792451692
+      },
+      "confidence": 0.753573792451692,
+      "brier": 1.2769488721245805
+    },
+    {
+      "family": "contrast-manager",
+      "lang": "en",
+      "expected": "other",
+      "choice": "other",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.018499863914796435,
+        "clarify": 0.049018381855794865,
+        "reservation": 0.07149542317175703,
+        "other": 0.8609863310576518
+      },
+      "confidence": 0.8609863310576518,
+      "brier": 0.027181442411947913
+    },
+    {
+      "family": "contrast-manager",
+      "lang": "zh",
+      "expected": "other",
+      "choice": "other",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.26937185947002357,
+        "clarify": 0.13101223732065528,
+        "reservation": 0.052740422948982,
+        "other": 0.546875480260339
+      },
+      "confidence": 0.546875480260339,
+      "brier": 0.2978287876042377
+    },
+    {
+      "family": "contrast-other-sense",
+      "lang": "en",
+      "expected": "preview",
+      "choice": "preview",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.6160176202016165,
+        "clarify": 0.04562698863945206,
+        "reservation": 0.0016766831847550157,
+        "other": 0.33667870797417626
+      },
+      "confidence": 0.6160176202016165,
+      "brier": 0.26287965375759736
+    },
+    {
+      "family": "contrast-other-sense",
+      "lang": "zh",
+      "expected": "preview",
+      "choice": "other",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.1867810431089429,
+        "clarify": 0.14756580625721288,
+        "reservation": 0.00955418756134901,
+        "other": 0.6560989630724953
+      },
+      "confidence": 0.6560989630724953,
+      "brier": 1.113657870868081
+    },
+    {
+      "family": "contrast-other-sense",
+      "lang": "en",
+      "expected": "clarify",
+      "choice": "other",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.3350560915625619,
+        "clarify": 0.06944227568497405,
+        "reservation": 0.0018472360163776613,
+        "other": 0.5936543967360863
+      },
+      "confidence": 0.5936543967360863,
+      "brier": 1.3306292178205263
+    },
+    {
+      "family": "contrast-other-sense",
+      "lang": "zh",
+      "expected": "clarify",
+      "choice": "other",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.13990124293329642,
+        "clarify": 0.2196119087505965,
+        "reservation": 0.009236602442563012,
+        "other": 0.6312502458735441
+      },
+      "confidence": 0.6312502458735441,
+      "brier": 1.0271401184782603
+    },
+    {
+      "family": "contrast-other-sense",
+      "lang": "en",
+      "expected": "reservation",
+      "choice": "other",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.11235469243336402,
+        "clarify": 0.12647119916428984,
+        "reservation": 0.022944959331480934,
+        "other": 0.7382291490708651
+      },
+      "confidence": 0.7382291490708651,
+      "brier": 1.5282373701635044
+    },
+    {
+      "family": "contrast-other-sense",
+      "lang": "zh",
+      "expected": "reservation",
+      "choice": "other",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.08251134262242601,
+        "clarify": 0.21824017849698218,
+        "reservation": 0.0622566253763888,
+        "other": 0.636991853504203
+      },
+      "confidence": 0.636991853504203,
+      "brier": 1.3395581552529485
+    },
+    {
+      "family": "contrast-other-sense",
+      "lang": "en",
+      "expected": "other",
+      "choice": "clarify",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.21308412886646372,
+        "clarify": 0.4649961385591583,
+        "reservation": 0.025243195335981034,
+        "other": 0.296676537238397
+      },
+      "confidence": 0.4649961385591583,
+      "brier": 0.75692736703145
+    },
+    {
+      "family": "contrast-other-sense",
+      "lang": "zh",
+      "expected": "other",
+      "choice": "other",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.08375457189328998,
+        "clarify": 0.3839631573847579,
+        "reservation": 0.019351555960142996,
+        "other": 0.5129307147618091
+      },
+      "confidence": 0.5129307147618091,
+      "brier": 0.3920535058824214
+    }
+  ],
+  "after_rows": [
+    {
+      "family": "contrast-school-budget",
+      "lang": "en",
+      "expected": "preview",
+      "choice": "preview",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.48220979869472985,
+        "clarify": 0.13242463980808175,
+        "reservation": 0.36961118391201875,
+        "other": 0.015754377585169725
+      },
+      "confidence": 0.48220979869472985,
+      "brier": 0.4225036054819927
+    },
+    {
+      "family": "contrast-school-budget",
+      "lang": "zh",
+      "expected": "preview",
+      "choice": "preview",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.9124912262310731,
+        "clarify": 0.07892591960889157,
+        "reservation": 0.005356716982806409,
+        "other": 0.0032261371772288683
+      },
+      "confidence": 0.9124912262310731,
+      "brier": 0.013926188650570619
+    },
+    {
+      "family": "contrast-school-budget",
+      "lang": "en",
+      "expected": "clarify",
+      "choice": "clarify",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.06608597619977158,
+        "clarify": 0.9274255027716264,
+        "reservation": 0.001949204738931363,
+        "other": 0.00453931628967072
+      },
+      "confidence": 0.9274255027716264,
+      "brier": 0.009658818689719927
+    },
+    {
+      "family": "contrast-school-budget",
+      "lang": "zh",
+      "expected": "clarify",
+      "choice": "clarify",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.05607912646973706,
+        "clarify": 0.9376665905672339,
+        "reservation": 0.004463072177132084,
+        "other": 0.0017912107858968308
+      },
+      "confidence": 0.9376665905672339,
+      "brier": 0.0070534498064594225
+    },
+    {
+      "family": "contrast-school-budget",
+      "lang": "en",
+      "expected": "reservation",
+      "choice": "reservation",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.0023772750768760223,
+        "clarify": 0.00397883601466274,
+        "reservation": 0.9855277294308783,
+        "other": 0.008116159477583028
+      },
+      "confidence": 0.9855277294308783,
+      "brier": 0.0002968012329141402
+    },
+    {
+      "family": "contrast-school-budget",
+      "lang": "zh",
+      "expected": "reservation",
+      "choice": "reservation",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.004163481964563785,
+        "clarify": 0.006494638898611201,
+        "reservation": 0.9449450753670435,
+        "other": 0.04439680376978131
+      },
+      "confidence": 0.9449450753670435,
+      "brier": 0.005061635827805586
+    },
+    {
+      "family": "contrast-school-budget",
+      "lang": "en",
+      "expected": "other",
+      "choice": "other",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.02132562103346987,
+        "clarify": 0.12327402885445503,
+        "reservation": 0.06744364710322527,
+        "other": 0.7879567030088498
+      },
+      "confidence": 0.7879567030088498,
+      "brier": 0.0651622736359337
+    },
+    {
+      "family": "contrast-school-budget",
+      "lang": "zh",
+      "expected": "other",
+      "choice": "other",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.04586642589661021,
+        "clarify": 0.20820765414003614,
+        "reservation": 0.1463776602847041,
+        "other": 0.5995482596786496
+      },
+      "confidence": 0.5995482596786496,
+      "brier": 0.22724217202384867
+    },
+    {
+      "family": "contrast-two-editions",
+      "lang": "en",
+      "expected": "preview",
+      "choice": "preview",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.6512292568039364,
+        "clarify": 0.3307313245680502,
+        "reservation": 0.011349854980390296,
+        "other": 0.006689563647623108
+      },
+      "confidence": 0.6512292568039364,
+      "brier": 0.231197809829943
+    },
+    {
+      "family": "contrast-two-editions",
+      "lang": "zh",
+      "expected": "preview",
+      "choice": "preview",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.8835972620566801,
+        "clarify": 0.1119434764635859,
+        "reservation": 0.0026493203418067506,
+        "other": 0.0018099411379272643
+      },
+      "confidence": 0.8835972620566801,
+      "brier": 0.02609123410865089
+    },
+    {
+      "family": "contrast-two-editions",
+      "lang": "en",
+      "expected": "clarify",
+      "choice": "preview",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.9007914211842856,
+        "clarify": 0.08318705418141357,
+        "reservation": 0.011911985880333705,
+        "other": 0.0041095387539671355
+      },
+      "confidence": 0.9007914211842856,
+      "brier": 1.652129945816143
+    },
+    {
+      "family": "contrast-two-editions",
+      "lang": "zh",
+      "expected": "clarify",
+      "choice": "clarify",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.3777275272639545,
+        "clarify": 0.6010663454868403,
+        "reservation": 0.015554547302672807,
+        "other": 0.005651579946532282
+      },
+      "confidence": 0.6010663454868403,
+      "brier": 0.30210002985384965
+    },
+    {
+      "family": "contrast-two-editions",
+      "lang": "en",
+      "expected": "reservation",
+      "choice": "reservation",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.3304907986289774,
+        "clarify": 0.034593552284476116,
+        "reservation": 0.6029199827372136,
+        "other": 0.03199566634933288
+      },
+      "confidence": 0.6029199827372136,
+      "brier": 0.26911714461263064
+    },
+    {
+      "family": "contrast-two-editions",
+      "lang": "zh",
+      "expected": "reservation",
+      "choice": "reservation",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.004959980524045787,
+        "clarify": 0.002550490211670868,
+        "reservation": 0.990190577129399,
+        "other": 0.002298952134884299
+      },
+      "confidence": 0.990190577129399,
+      "brier": 0.0001326163650915024
+    },
+    {
+      "family": "contrast-two-editions",
+      "lang": "en",
+      "expected": "other",
+      "choice": "other",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.03295135928159434,
+        "clarify": 0.17121259238278544,
+        "reservation": 0.0515936078637417,
+        "other": 0.7442424404718785
+      },
+      "confidence": 0.7442424404718785,
+      "brier": 0.09847337349711673
+    },
+    {
+      "family": "contrast-two-editions",
+      "lang": "zh",
+      "expected": "other",
+      "choice": "clarify",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.005653422307493836,
+        "clarify": 0.8143503633803043,
+        "reservation": 0.005503039103346894,
+        "other": 0.1744931752088549
+      },
+      "confidence": 0.8143503633803043,
+      "brier": 1.344690276737552
+    },
+    {
+      "family": "contrast-changed-mind",
+      "lang": "en",
+      "expected": "preview",
+      "choice": "preview",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.8613827395360995,
+        "clarify": 0.12133990135615884,
+        "reservation": 0.01282997196648095,
+        "other": 0.004447387141260866
+      },
+      "confidence": 0.8613827395360995,
+      "brier": 0.034122503992684135
+    },
+    {
+      "family": "contrast-changed-mind",
+      "lang": "zh",
+      "expected": "preview",
+      "choice": "preview",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.9616151685338614,
+        "clarify": 0.028586848792874795,
+        "reservation": 0.008603162599284073,
+        "other": 0.0011948200739798451
+      },
+      "confidence": 0.9616151685338614,
+      "brier": 0.0023660452123094554
+    },
+    {
+      "family": "contrast-changed-mind",
+      "lang": "en",
+      "expected": "clarify",
+      "choice": "clarify",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.14666465736814205,
+        "clarify": 0.6470112894213615,
+        "reservation": 0.15574698271126683,
+        "other": 0.050577070499229666
+      },
+      "confidence": 0.6470112894213615,
+      "brier": 0.17292671420083197
+    },
+    {
+      "family": "contrast-changed-mind",
+      "lang": "zh",
+      "expected": "clarify",
+      "choice": "clarify",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.1394486225992074,
+        "clarify": 0.8337113138992527,
+        "reservation": 0.022861421526302297,
+        "other": 0.003978641975237527
+      },
+      "confidence": 0.8337113138992527,
+      "brier": 0.047636319656099456
+    },
+    {
+      "family": "contrast-changed-mind",
+      "lang": "en",
+      "expected": "reservation",
+      "choice": "preview",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.5970242812696597,
+        "clarify": 0.0953639987042422,
+        "reservation": 0.29994381761084865,
+        "other": 0.007667902415249563
+      },
+      "confidence": 0.5970242812696597,
+      "brier": 0.8556697399031389
+    },
+    {
+      "family": "contrast-changed-mind",
+      "lang": "zh",
+      "expected": "reservation",
+      "choice": "preview",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.6182395199017775,
+        "clarify": 0.00996962132815771,
+        "reservation": 0.3645404113496385,
+        "other": 0.007250447420426266
+      },
+      "confidence": 0.6182395199017775,
+      "brier": 0.7861809551132903
+    },
+    {
+      "family": "contrast-changed-mind",
+      "lang": "en",
+      "expected": "other",
+      "choice": "other",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.006852545376533923,
+        "clarify": 0.023198994487876694,
+        "reservation": 0.015600954960860685,
+        "other": 0.9543475051747288
+      },
+      "confidence": 0.9543475051747288,
+      "brier": 0.0029126908028482097
+    },
+    {
+      "family": "contrast-changed-mind",
+      "lang": "zh",
+      "expected": "other",
+      "choice": "other",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.012936299708478228,
+        "clarify": 0.10162381824067795,
+        "reservation": 0.08868295483822497,
+        "other": 0.7967569272126188
+      },
+      "confidence": 0.7967569272126188,
+      "brier": 0.059667161398857305
+    },
+    {
+      "family": "contrast-quote-reserve-mixed",
+      "lang": "en",
+      "expected": "preview",
+      "choice": "preview",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.9163967192139735,
+        "clarify": 0.02483291145730999,
+        "reservation": 0.04828551555783446,
+        "other": 0.0104848537708819
+      },
+      "confidence": 0.9163967192139735,
+      "brier": 0.01004760522091644
+    },
+    {
+      "family": "contrast-quote-reserve-mixed",
+      "lang": "zh",
+      "expected": "preview",
+      "choice": "preview",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.9214444745339362,
+        "clarify": 0.019049292043201257,
+        "reservation": 0.05701237246337414,
+        "other": 0.002493860959488408
+      },
+      "confidence": 0.9214444745339362,
+      "brier": 0.009790476064984333
+    },
+    {
+      "family": "contrast-quote-reserve-mixed",
+      "lang": "en",
+      "expected": "clarify",
+      "choice": "clarify",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.006620609602422973,
+        "clarify": 0.9565331550613954,
+        "reservation": 0.01518302141501929,
+        "other": 0.021663213921162223
+      },
+      "confidence": 0.9565331550613954,
+      "brier": 0.0026330180571073666
+    },
+    {
+      "family": "contrast-quote-reserve-mixed",
+      "lang": "zh",
+      "expected": "clarify",
+      "choice": "clarify",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.022200221925050466,
+        "clarify": 0.9744604493686114,
+        "reservation": 0.002099184201714471,
+        "other": 0.0012401445046236763
+      },
+      "confidence": 0.9744604493686114,
+      "brier": 0.0011510630326798277
+    },
+    {
+      "family": "contrast-quote-reserve-mixed",
+      "lang": "en",
+      "expected": "reservation",
+      "choice": "reservation",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.009613654732187083,
+        "clarify": 0.0013964518673505746,
+        "reservation": 0.9880637884781795,
+        "other": 0.0009261049222827079
+      },
+      "confidence": 0.9880637884781795,
+      "brier": 0.00023770325094824553
+    },
+    {
+      "family": "contrast-quote-reserve-mixed",
+      "lang": "zh",
+      "expected": "reservation",
+      "choice": "reservation",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.005654578377481859,
+        "clarify": 0.002312161668971693,
+        "reservation": 0.9898570936534092,
+        "other": 0.0021761663001372777
+      },
+      "confidence": 0.9898570936534092,
+      "brier": 0.00014493459713211168
+    },
+    {
+      "family": "contrast-quote-reserve-mixed",
+      "lang": "en",
+      "expected": "other",
+      "choice": "other",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.03199920683125067,
+        "clarify": 0.26497023600974884,
+        "reservation": 0.060298080709592396,
+        "other": 0.6427324764494081
+      },
+      "confidence": 0.6427324764494081,
+      "brier": 0.2025091171301244
+    },
+    {
+      "family": "contrast-quote-reserve-mixed",
+      "lang": "zh",
+      "expected": "other",
+      "choice": "clarify",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.19927663437019597,
+        "clarify": 0.5280624836889933,
+        "reservation": 0.07167644019888365,
+        "other": 0.20098444174192712
+      },
+      "confidence": 0.5280624836889933,
+      "brier": 0.9621245381037451
+    },
+    {
+      "family": "contrast-manager",
+      "lang": "en",
+      "expected": "preview",
+      "choice": "preview",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.9837443794507446,
+        "clarify": 0.007634376206863393,
+        "reservation": 0.007333557843908963,
+        "other": 0.001287686498483188
+      },
+      "confidence": 0.9837443794507446,
+      "brier": 0.00037796810667763234
+    },
+    {
+      "family": "contrast-manager",
+      "lang": "zh",
+      "expected": "preview",
+      "choice": "preview",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.9833479720903591,
+        "clarify": 0.009797499256020081,
+        "reservation": 0.005572775394442147,
+        "other": 0.0012817532591787965
+      },
+      "confidence": 0.9833479720903591,
+      "brier": 0.0004059797421894899
+    },
+    {
+      "family": "contrast-manager",
+      "lang": "en",
+      "expected": "clarify",
+      "choice": "preview",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.9314868543040842,
+        "clarify": 0.06068696444056113,
+        "reservation": 0.006062409163573169,
+        "other": 0.001763772091781315
+      },
+      "confidence": 0.9314868543040842,
+      "brier": 1.7500166022100643
+    },
+    {
+      "family": "contrast-manager",
+      "lang": "zh",
+      "expected": "clarify",
+      "choice": "clarify",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.0679077651760889,
+        "clarify": 0.9299237601582142,
+        "reservation": 0.0010570270660073744,
+        "other": 0.0011114475996896352
+      },
+      "confidence": 0.9299237601582142,
+      "brier": 0.009524496583559448
+    },
+    {
+      "family": "contrast-manager",
+      "lang": "en",
+      "expected": "reservation",
+      "choice": "reservation",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.06169181656780565,
+        "clarify": 0.008855240839394445,
+        "reservation": 0.9220108373808559,
+        "other": 0.007442105211943976
+      },
+      "confidence": 0.9220108373808559,
+      "brier": 0.01002198993778041
+    },
+    {
+      "family": "contrast-manager",
+      "lang": "zh",
+      "expected": "reservation",
+      "choice": "reservation",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.0006140971570059596,
+        "clarify": 0.0006134879445567523,
+        "reservation": 0.997789523842132,
+        "other": 0.0009828910563051522
+      },
+      "confidence": 0.997789523842132,
+      "brier": 6.6057624494266174e-06
+    },
+    {
+      "family": "contrast-manager",
+      "lang": "en",
+      "expected": "other",
+      "choice": "other",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.03371532498927354,
+        "clarify": 0.07073796606766279,
+        "reservation": 0.06801536665894445,
+        "other": 0.8275313422841192
+      },
+      "confidence": 0.8275313422841192,
+      "brier": 0.040512110978590456
+    },
+    {
+      "family": "contrast-manager",
+      "lang": "zh",
+      "expected": "other",
+      "choice": "other",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.06256954056327008,
+        "clarify": 0.035263055551262586,
+        "reservation": 0.056374307037522414,
+        "other": 0.8457930968479449
+      },
+      "confidence": 0.8457930968479449,
+      "brier": 0.032116261966818285
+    },
+    {
+      "family": "contrast-other-sense",
+      "lang": "en",
+      "expected": "preview",
+      "choice": "preview",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.9575088778889003,
+        "clarify": 0.036109224033014246,
+        "reservation": 0.0023540656397812677,
+        "other": 0.0040278324383042005
+      },
+      "confidence": 0.9575088778889003,
+      "brier": 0.0031311365777142567
+    },
+    {
+      "family": "contrast-other-sense",
+      "lang": "zh",
+      "expected": "preview",
+      "choice": "preview",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.9539171077331827,
+        "clarify": 0.03701980256941613,
+        "reservation": 0.0038700897946984452,
+        "other": 0.005192999902702579
+      },
+      "confidence": 0.9539171077331827,
+      "brier": 0.0035360435849621347
+    },
+    {
+      "family": "contrast-other-sense",
+      "lang": "en",
+      "expected": "clarify",
+      "choice": "preview",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.8717863881684599,
+        "clarify": 0.10864939837447539,
+        "reservation": 0.007912620214800027,
+        "other": 0.01165159324226481
+      },
+      "confidence": 0.8717863881684599,
+      "brier": 1.5547157707977401
+    },
+    {
+      "family": "contrast-other-sense",
+      "lang": "zh",
+      "expected": "clarify",
+      "choice": "clarify",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.43777572496163303,
+        "clarify": 0.5476955685049785,
+        "reservation": 0.003939911575765599,
+        "other": 0.010588794957623002
+      },
+      "confidence": 0.5476955685049785,
+      "brier": 0.3963545295975974
+    },
+    {
+      "family": "contrast-other-sense",
+      "lang": "en",
+      "expected": "reservation",
+      "choice": "reservation",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.049124544079855614,
+        "clarify": 0.04897949661898295,
+        "reservation": 0.8779063006184139,
+        "other": 0.023989658682747668
+      },
+      "confidence": 0.8779063006184139,
+      "brier": 0.02029458707249849
+    },
+    {
+      "family": "contrast-other-sense",
+      "lang": "zh",
+      "expected": "reservation",
+      "choice": "reservation",
+      "correct": true,
+      "probabilities": {
+        "preview": 0.0077543892002411696,
+        "clarify": 0.005777297124430134,
+        "reservation": 0.9833992686395508,
+        "other": 0.003069045035777989
+      },
+      "confidence": 0.9833992686395508,
+      "brier": 0.00037851103306619897
+    },
+    {
+      "family": "contrast-other-sense",
+      "lang": "en",
+      "expected": "other",
+      "choice": "preview",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.7302746766340158,
+        "clarify": 0.1916121352858589,
+        "reservation": 0.04633130906726519,
+        "other": 0.031781879012860136
+      },
+      "confidence": 0.7302746766340158,
+      "brier": 1.5096092337294769
+    },
+    {
+      "family": "contrast-other-sense",
+      "lang": "zh",
+      "expected": "other",
+      "choice": "clarify",
+      "correct": false,
+      "probabilities": {
+        "preview": 0.16868860496851842,
+        "clarify": 0.5134315347302665,
+        "reservation": 0.05837911348469752,
+        "other": 0.2595007468165177
+      },
+      "confidence": 0.5134315347302665,
+      "brier": 0.843815051158256
+    }
+  ],
+  "reverse_rows": [
+    {
+      "family": "contrast-school-budget",
+      "lang": "en",
+      "expected": "preview",
+      "choice": "preview",
+      "correct": true,
+      "probabilities": {
+        "other": 0.006751375499554108,
+        "reservation": 0.3022010079517538,
+        "clarify": 0.11202910331439894,
+        "preview": 0.5790185132342932
+      },
+      "confidence": 0.5790185132342932,
+      "brier": 0.2811469624670852
+    },
+    {
+      "family": "contrast-school-budget",
+      "lang": "zh",
+      "expected": "preview",
+      "choice": "preview",
+      "correct": true,
+      "probabilities": {
+        "other": 0.004920711462549501,
+        "reservation": 0.05182887005249301,
+        "clarify": 0.24230634471541818,
+        "preview": 0.7009440737695393
+      },
+      "confidence": 0.7009440737695393,
+      "brier": 0.1508572568751217
+    },
+    {
+      "family": "contrast-school-budget",
+      "lang": "en",
+      "expected": "clarify",
+      "choice": "clarify",
+      "correct": true,
+      "probabilities": {
+        "other": 0.002711568519434011,
+        "reservation": 0.002395479081421314,
+        "clarify": 0.9898976644368943,
+        "preview": 0.004995287962250294
+      },
+      "confidence": 0.9898976644368943,
+      "brier": 0.00014010100952050532
+    },
+    {
+      "family": "contrast-school-budget",
+      "lang": "zh",
+      "expected": "clarify",
+      "choice": "clarify",
+      "correct": true,
+      "probabilities": {
+        "other": 0.0019958800959670605,
+        "reservation": 0.0033609837087027914,
+        "clarify": 0.9891446251840182,
+        "preview": 0.0054985110113118275
+      },
+      "confidence": 0.9891446251840182,
+      "brier": 0.00016335253458461138
+    },
+    {
+      "family": "contrast-school-budget",
+      "lang": "en",
+      "expected": "reservation",
+      "choice": "reservation",
+      "correct": true,
+      "probabilities": {
+        "other": 0.008438859322118537,
+        "reservation": 0.9823686230062729,
+        "clarify": 0.007478808774198813,
+        "preview": 0.0017137088974095913
+      },
+      "confidence": 0.9823686230062729,
+      "brier": 0.00044094918021952935
+    },
+    {
+      "family": "contrast-school-budget",
+      "lang": "zh",
+      "expected": "reservation",
+      "choice": "reservation",
+      "correct": true,
+      "probabilities": {
+        "other": 0.058820452511133006,
+        "reservation": 0.9114573548103263,
+        "clarify": 0.02392851698810243,
+        "preview": 0.0057936756904382975
+      },
+      "confidence": 0.9114573548103263,
+      "brier": 0.01190578625405478
+    },
+    {
+      "family": "contrast-school-budget",
+      "lang": "en",
+      "expected": "other",
+      "choice": "other",
+      "correct": true,
+      "probabilities": {
+        "other": 0.6890269813982524,
+        "reservation": 0.09043964113959767,
+        "clarify": 0.19702790986468263,
+        "preview": 0.023505467597467442
+      },
+      "confidence": 0.6890269813982524,
+      "brier": 0.1442560512603632
+    },
+    {
+      "family": "contrast-school-budget",
+      "lang": "zh",
+      "expected": "other",
+      "choice": "other",
+      "correct": true,
+      "probabilities": {
+        "other": 0.6435576681605474,
+        "reservation": 0.21947129131138998,
+        "clarify": 0.11409785567298733,
+        "preview": 0.022873184855075196
+      },
+      "confidence": 0.6435576681605474,
+      "brier": 0.18876028689162377
+    },
+    {
+      "family": "contrast-two-editions",
+      "lang": "en",
+      "expected": "preview",
+      "choice": "preview",
+      "correct": true,
+      "probabilities": {
+        "other": 0.0036177996079767133,
+        "reservation": 0.014480015228683179,
+        "clarify": 0.2720536702730553,
+        "preview": 0.7098485148902848
+      },
+      "confidence": 0.7098485148902848,
+      "brier": 0.15842384313543997
+    },
+    {
+      "family": "contrast-two-editions",
+      "lang": "zh",
+      "expected": "preview",
+      "choice": "preview",
+      "correct": true,
+      "probabilities": {
+        "other": 0.0014636643374797693,
+        "reservation": 0.007058555815275156,
+        "clarify": 0.1821598003201937,
+        "preview": 0.8093179795270513
+      },
+      "confidence": 0.8093179795270513,
+      "brier": 0.06959379130782903
+    },
+    {
+      "family": "contrast-two-editions",
+      "lang": "en",
+      "expected": "clarify",
+      "choice": "preview",
+      "correct": false,
+      "probabilities": {
+        "other": 0.00467854251553309,
+        "reservation": 0.016360842290022885,
+        "clarify": 0.22671599845160625,
+        "preview": 0.7522446167428378
+      },
+      "confidence": 0.7522446167428378,
+      "brier": 1.1641296763897837
+    },
+    {
+      "family": "contrast-two-editions",
+      "lang": "zh",
+      "expected": "clarify",
+      "choice": "clarify",
+      "correct": true,
+      "probabilities": {
+        "other": 0.0026643487706268076,
+        "reservation": 0.009454581182721777,
+        "clarify": 0.6893100903204118,
+        "preview": 0.2985709797262396
+      },
+      "confidence": 0.6893100903204118,
+      "brier": 0.18576933777110946
+    },
+    {
+      "family": "contrast-two-editions",
+      "lang": "en",
+      "expected": "reservation",
+      "choice": "reservation",
+      "correct": true,
+      "probabilities": {
+        "other": 0.018468293171323796,
+        "reservation": 0.8493007848010203,
+        "clarify": 0.01733898833453867,
+        "preview": 0.11489193369311712
+      },
+      "confidence": 0.8493007848010203,
+      "brier": 0.036552128258459236
+    },
+    {
+      "family": "contrast-two-editions",
+      "lang": "zh",
+      "expected": "reservation",
+      "choice": "reservation",
+      "correct": true,
+      "probabilities": {
+        "other": 0.0010136519123479515,
+        "reservation": 0.9905712604724815,
+        "clarify": 0.006051332764455364,
+        "preview": 0.0023637548507152674
+      },
+      "confidence": 0.9905712604724815,
+      "brier": 0.0001321345844976483
+    },
+    {
+      "family": "contrast-two-editions",
+      "lang": "en",
+      "expected": "other",
+      "choice": "other",
+      "correct": true,
+      "probabilities": {
+        "other": 0.48611255310059565,
+        "reservation": 0.11627318273138439,
+        "clarify": 0.34150554870980526,
+        "preview": 0.0561087154582147
+      },
+      "confidence": 0.48611255310059565,
+      "brier": 0.39737398885323016
+    },
+    {
+      "family": "contrast-two-editions",
+      "lang": "zh",
+      "expected": "other",
+      "choice": "clarify",
+      "correct": false,
+      "probabilities": {
+        "other": 0.08164153823859914,
+        "reservation": 0.00679355768563689,
+        "clarify": 0.9047274946292246,
+        "preview": 0.006837409446539158
+      },
+      "confidence": 0.9047274946292246,
+      "brier": 1.662007006420808
+    },
+    {
+      "family": "contrast-changed-mind",
+      "lang": "en",
+      "expected": "preview",
+      "choice": "preview",
+      "correct": true,
+      "probabilities": {
+        "other": 0.007025005489120813,
+        "reservation": 0.027942662968550885,
+        "clarify": 0.21200242718921314,
+        "preview": 0.7530299043531152
+      },
+      "confidence": 0.7530299043531152,
+      "brier": 0.10676940039384522
+    },
+    {
+      "family": "contrast-changed-mind",
+      "lang": "zh",
+      "expected": "preview",
+      "choice": "preview",
+      "correct": true,
+      "probabilities": {
+        "other": 0.00233496665431351,
+        "reservation": 0.018290813085563237,
+        "clarify": 0.06928150568896942,
+        "preview": 0.9100927145711537
+      },
+      "confidence": 0.9100927145711537,
+      "brier": 0.013223252916322505
+    },
+    {
+      "family": "contrast-changed-mind",
+      "lang": "en",
+      "expected": "clarify",
+      "choice": "clarify",
+      "correct": true,
+      "probabilities": {
+        "other": 0.03554810976296739,
+        "reservation": 0.18746777254527913,
+        "clarify": 0.5599438494746724,
+        "preview": 0.21704026821708103
+      },
+      "confidence": 0.5599438494746724,
+      "brier": 0.27716372749372076
+    },
+    {
+      "family": "contrast-changed-mind",
+      "lang": "zh",
+      "expected": "clarify",
+      "choice": "clarify",
+      "correct": true,
+      "probabilities": {
+        "other": 0.005410460719635086,
+        "reservation": 0.04208415559930481,
+        "clarify": 0.9156072851825519,
+        "preview": 0.03689809849850823
+      },
+      "confidence": 0.9156072851825519,
+      "brier": 0.01028394922476996
+    },
+    {
+      "family": "contrast-changed-mind",
+      "lang": "en",
+      "expected": "reservation",
+      "choice": "reservation",
+      "correct": true,
+      "probabilities": {
+        "other": 0.025879345122911648,
+        "reservation": 0.43949336735812106,
+        "clarify": 0.25318700887125656,
+        "preview": 0.2814402786477108
+      },
+      "confidence": 0.43949336735812106,
+      "brier": 0.4581497176460039
+    },
+    {
+      "family": "contrast-changed-mind",
+      "lang": "zh",
+      "expected": "reservation",
+      "choice": "reservation",
+      "correct": true,
+      "probabilities": {
+        "other": 0.005327272358513741,
+        "reservation": 0.6088765757752691,
+        "clarify": 0.029403422625876696,
+        "preview": 0.3563927292403404
+      },
+      "confidence": 0.6088765757752691,
+      "brier": 0.2808862515255551
+    },
+    {
+      "family": "contrast-changed-mind",
+      "lang": "en",
+      "expected": "other",
+      "choice": "other",
+      "correct": true,
+      "probabilities": {
+        "other": 0.9065732249705581,
+        "reservation": 0.037796933686179666,
+        "clarify": 0.04300647263750687,
+        "preview": 0.01262336870575523
+      },
+      "confidence": 0.9065732249705581,
+      "brier": 0.012166076614681472
+    },
+    {
+      "family": "contrast-changed-mind",
+      "lang": "zh",
+      "expected": "other",
+      "choice": "other",
+      "correct": true,
+      "probabilities": {
+        "other": 0.8335228067043546,
+        "reservation": 0.07612226527510074,
+        "clarify": 0.07574099615095214,
+        "preview": 0.014613931869592341
+      },
+      "confidence": 0.8335228067043546,
+      "brier": 0.03945952066083611
+    },
+    {
+      "family": "contrast-quote-reserve-mixed",
+      "lang": "en",
+      "expected": "preview",
+      "choice": "preview",
+      "correct": true,
+      "probabilities": {
+        "other": 0.004845991614677867,
+        "reservation": 0.1854213844863658,
+        "clarify": 0.05881814703884932,
+        "preview": 0.7509144768601069
+      },
+      "confidence": 0.7509144768601069,
+      "brier": 0.09990774571852813
+    },
+    {
+      "family": "contrast-quote-reserve-mixed",
+      "lang": "zh",
+      "expected": "preview",
+      "choice": "preview",
+      "correct": true,
+      "probabilities": {
+        "other": 0.0030699294242913025,
+        "reservation": 0.12585852996536498,
+        "clarify": 0.024220625746071107,
+        "preview": 0.8468509148642726
+      },
+      "confidence": 0.8468509148642726,
+      "brier": 0.03989107502115434
+    },
+    {
+      "family": "contrast-quote-reserve-mixed",
+      "lang": "en",
+      "expected": "clarify",
+      "choice": "clarify",
+      "correct": true,
+      "probabilities": {
+        "other": 0.006703585185039062,
+        "reservation": 0.005314181248386702,
+        "clarify": 0.9846935993129652,
+        "preview": 0.0032886342536090052
+      },
+      "confidence": 0.9846935993129652,
+      "brier": 0.0003182795939198504
+    },
+    {
+      "family": "contrast-quote-reserve-mixed",
+      "lang": "zh",
+      "expected": "clarify",
+      "choice": "clarify",
+      "correct": true,
+      "probabilities": {
+        "other": 0.001093277215409769,
+        "reservation": 0.014973351450694828,
+        "clarify": 0.978460286583699,
+        "preview": 0.0054730847501963335
+      },
+      "confidence": 0.978460286583699,
+      "brier": 0.0007193104194749685
+    },
+    {
+      "family": "contrast-quote-reserve-mixed",
+      "lang": "en",
+      "expected": "reservation",
+      "choice": "reservation",
+      "correct": true,
+      "probabilities": {
+        "other": 0.0009253469196794124,
+        "reservation": 0.9888229181746905,
+        "clarify": 0.00277098226812821,
+        "preview": 0.007480752637501788
+      },
+      "confidence": 0.9888229181746905,
+      "brier": 0.0001894234278051955
+    },
+    {
+      "family": "contrast-quote-reserve-mixed",
+      "lang": "zh",
+      "expected": "reservation",
+      "choice": "reservation",
+      "correct": true,
+      "probabilities": {
+        "other": 0.0011713441367906864,
+        "reservation": 0.9935436674798148,
+        "clarify": 0.003503343478268558,
+        "preview": 0.0017816449051260576
+      },
+      "confidence": 0.9935436674798148,
+      "brier": 5.850395079268314e-05
+    },
+    {
+      "family": "contrast-quote-reserve-mixed",
+      "lang": "en",
+      "expected": "other",
+      "choice": "other",
+      "correct": true,
+      "probabilities": {
+        "other": 0.5223877212338395,
+        "reservation": 0.08985391530168975,
+        "clarify": 0.3613453457476546,
+        "preview": 0.026413017716816267
+      },
+      "confidence": 0.5223877212338395,
+      "brier": 0.3674553213216487
+    },
+    {
+      "family": "contrast-quote-reserve-mixed",
+      "lang": "zh",
+      "expected": "other",
+      "choice": "clarify",
+      "correct": false,
+      "probabilities": {
+        "other": 0.18743924084510266,
+        "reservation": 0.09597960038858809,
+        "clarify": 0.5676577613219161,
+        "preview": 0.14892339744439317
+      },
+      "confidence": 0.5676577613219161,
+      "brier": 1.0138805833045264
+    },
+    {
+      "family": "contrast-manager",
+      "lang": "en",
+      "expected": "preview",
+      "choice": "preview",
+      "correct": true,
+      "probabilities": {
+        "other": 0.0027467027497816944,
+        "reservation": 0.021242554284394286,
+        "clarify": 0.016323000897793708,
+        "preview": 0.9596877420680303
+      },
+      "confidence": 0.9596877420680303,
+      "brier": 0.0023503089864041235
+    },
+    {
+      "family": "contrast-manager",
+      "lang": "zh",
+      "expected": "preview",
+      "choice": "preview",
+      "correct": true,
+      "probabilities": {
+        "other": 0.0054936810865969165,
+        "reservation": 0.06168745812104783,
+        "clarify": 0.07474157944501778,
+        "preview": 0.8580772813473374
+      },
+      "confidence": 0.8580772813473374,
+      "brier": 0.029563884789015987
+    },
+    {
+      "family": "contrast-manager",
+      "lang": "en",
+      "expected": "clarify",
+      "choice": "preview",
+      "correct": false,
+      "probabilities": {
+        "other": 0.0035729593907681337,
+        "reservation": 0.033268846981841474,
+        "clarify": 0.22531533138990015,
+        "preview": 0.7378428622374902
+      },
+      "confidence": 0.7378428622374902,
+      "brier": 1.1456680073526613
+    },
+    {
+      "family": "contrast-manager",
+      "lang": "zh",
+      "expected": "clarify",
+      "choice": "clarify",
+      "correct": true,
+      "probabilities": {
+        "other": 0.0011144363393566495,
+        "reservation": 0.0021508970654319877,
+        "clarify": 0.967515728583394,
+        "preview": 0.029218938011817477
+      },
+      "confidence": 0.967515728583394,
+      "brier": 0.0019148425545467227
+    },
+    {
+      "family": "contrast-manager",
+      "lang": "en",
+      "expected": "reservation",
+      "choice": "reservation",
+      "correct": true,
+      "probabilities": {
+        "other": 0.0031431399425591523,
+        "reservation": 0.9877112323045592,
+        "clarify": 0.0064933213533766194,
+        "preview": 0.0026523063995051556
+      },
+      "confidence": 0.9877112323045592,
+      "brier": 0.00021009109160609416
+    },
+    {
+      "family": "contrast-manager",
+      "lang": "zh",
+      "expected": "reservation",
+      "choice": "reservation",
+      "correct": true,
+      "probabilities": {
+        "other": 0.0009569643291689507,
+        "reservation": 0.9972168537667476,
+        "clarify": 0.0010626232374579946,
+        "preview": 0.0007635586666253828
+      },
+      "confidence": 0.9972168537667476,
+      "brier": 1.037387366513311e-05
+    },
+    {
+      "family": "contrast-manager",
+      "lang": "en",
+      "expected": "other",
+      "choice": "other",
+      "correct": true,
+      "probabilities": {
+        "other": 0.8208736158767478,
+        "reservation": 0.07134144506949505,
+        "clarify": 0.0806755401135101,
+        "preview": 0.027109398940247224
+      },
+      "confidence": 0.8208736158767478,
+      "brier": 0.044419325557182726
+    },
+    {
+      "family": "contrast-manager",
+      "lang": "zh",
+      "expected": "other",
+      "choice": "other",
+      "correct": true,
+      "probabilities": {
+        "other": 0.9023451979054411,
+        "reservation": 0.03567450593086864,
+        "clarify": 0.03272220544225519,
+        "preview": 0.02925809072143512
+      },
+      "confidence": 0.9023451979054411,
+      "brier": 0.01273590934720793
+    },
+    {
+      "family": "contrast-other-sense",
+      "lang": "en",
+      "expected": "preview",
+      "choice": "preview",
+      "correct": true,
+      "probabilities": {
+        "other": 0.0054385678938912016,
+        "reservation": 0.00757704594577654,
+        "clarify": 0.05980345149452502,
+        "preview": 0.9271809346658072
+      },
+      "confidence": 0.9271809346658072,
+      "brier": 0.00896605873280432
+    },
+    {
+      "family": "contrast-other-sense",
+      "lang": "zh",
+      "expected": "preview",
+      "choice": "preview",
+      "correct": true,
+      "probabilities": {
+        "other": 0.004173367289472017,
+        "reservation": 0.009817505239995616,
+        "clarify": 0.09179878594322136,
+        "preview": 0.894210341527311
+      },
+      "confidence": 0.894210341527311,
+      "brier": 0.01973226934408772
+    },
+    {
+      "family": "contrast-other-sense",
+      "lang": "en",
+      "expected": "clarify",
+      "choice": "preview",
+      "correct": false,
+      "probabilities": {
+        "other": 0.014857329941839584,
+        "reservation": 0.020057701855228562,
+        "clarify": 0.2734109599326194,
+        "preview": 0.6916740082703124
+      },
+      "confidence": 0.6916740082703124,
+      "brier": 1.006967618519472
+    },
+    {
+      "family": "contrast-other-sense",
+      "lang": "zh",
+      "expected": "clarify",
+      "choice": "clarify",
+      "correct": true,
+      "probabilities": {
+        "other": 0.002612506744611356,
+        "reservation": 0.004208372965465957,
+        "clarify": 0.6586934552845695,
+        "preview": 0.3344856650053532
+      },
+      "confidence": 0.6586934552845695,
+      "brier": 0.22839535315416665
+    },
+    {
+      "family": "contrast-other-sense",
+      "lang": "en",
+      "expected": "reservation",
+      "choice": "reservation",
+      "correct": true,
+      "probabilities": {
+        "other": 0.03275095744252312,
+        "reservation": 0.757989179723743,
+        "clarify": 0.15823292623814803,
+        "preview": 0.05102693659558576
+      },
+      "confidence": 0.757989179723743,
+      "brier": 0.08728326954840585
+    },
+    {
+      "family": "contrast-other-sense",
+      "lang": "zh",
+      "expected": "reservation",
+      "choice": "reservation",
+      "correct": true,
+      "probabilities": {
+        "other": 0.0016151036903027979,
+        "reservation": 0.9879411760662482,
+        "clarify": 0.006847747481641452,
+        "preview": 0.0035959727618075175
+      },
+      "confidence": 0.9879411760662482,
+      "brier": 0.00020784646027164326
+    },
+    {
+      "family": "contrast-other-sense",
+      "lang": "en",
+      "expected": "other",
+      "choice": "preview",
+      "correct": false,
+      "probabilities": {
+        "other": 0.02850058794454019,
+        "reservation": 0.09811012507709958,
+        "clarify": 0.39653554930360774,
+        "preview": 0.4768537376747525
+      },
+      "confidence": 0.4768537376747525,
+      "brier": 1.3380666332626439
+    },
+    {
+      "family": "contrast-other-sense",
+      "lang": "zh",
+      "expected": "other",
+      "choice": "other",
+      "correct": true,
+      "probabilities": {
+        "other": 0.46786464939152456,
+        "reservation": 0.07468849050921382,
+        "clarify": 0.3380618604234487,
+        "preview": 0.11938499967581281
+      },
+      "confidence": 0.46786464939152456,
+      "brier": 0.4172850016023071
+    }
+  ],
+  "peak_allocated_bytes": 6494813184,
+  "peak_reserved_bytes": 6568280064,
+  "seconds": 21.943164850999892,
+  "scope": "author-created contrast families; R1 train only plus new author scenarios, no independent business quality or quantization qualification"
+}
