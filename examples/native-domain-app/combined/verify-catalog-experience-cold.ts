@@ -146,8 +146,8 @@ async function child(mode:Mode,c:Config):Promise<Result>{
     const inventory=authority.inspect('shop-a','book-a');
     let rejectedCandidate=false;
     if(mode==='learn'){
+      if(outcome.status!=='COMPLETE')throw Error('LIVE_TASK_'+outcome.status+':'+outcome.reason.code+':lookup='+String(lookup));
       assert.equal(lookup,'MISS');
-      if(outcome.status!=='COMPLETE')throw Error('LIVE_TASK_'+outcome.status+':'+outcome.reason.code);
       assert.ok(observation);
       const o=observation as PreviewObservation;
       assert.equal(modelCalls,2);
