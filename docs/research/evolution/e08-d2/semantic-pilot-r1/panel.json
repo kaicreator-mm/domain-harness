@@ -1,0 +1,2393 @@
+{
+  "status": "EXPLORATORY_AUTHOR_SEMANTIC_PILOT_NOT_PRODUCT_TRAINING_SET",
+  "scope": "Catalog semantic routing only; 56 authored scenario families bilingual, one separately sourced actual live-provider synthetic-business witness. Same-author group-held-out not independent. No D1 rows, no label from model probability, no postdecision totals in state. No effect authorization. No claim of domain coverage.",
+  "source": "T01 A1-A5; D1 four-way choice contract",
+  "splits": {
+    "train": [
+      {
+        "family": "p01",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Show the subtotal for the agreed four copies of ISBN 9780131103627, budget 5000 cents.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p01",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "已商定购买 ISBN 9780131103627 的四本书，预算5000分，请算小计。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p02",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Before submitting anything, check the price of the selected edition, ISBN 9780306406157, one copy confirmed.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p02",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "ISBN 9780306406157 这一版已选定一本，提交任何申请前先查价格。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p03",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "The basket now has two confirmed copies of ISBN 9780131103627; give a read-only quote.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p03",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "购物篮已确认是 ISBN 9780131103627 两本，只需查询报价。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p04",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "I chose ISBN 9780306406157 and settled on five copies. Tell me the amount, leave stock alone.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p04",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "我选定 ISBN 9780306406157 五本，告诉我金额，库存不要动。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p05",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Compare the current total against my budget for ISBN 9780131103627, quantity confirmed as one.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p05",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "ISBN 9780131103627 已确认一本，请核对当前总价与我的预算。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p06",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Can I see what three copies of ISBN 9780131103627 will cost? That is the final quantity.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p06",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "最终数量是 ISBN 9780131103627 三本，能先看金额吗？",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p07",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Quote only, no hold: confirmed ISBN 9780306406157, quantity six.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p07",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "只报价不预留，ISBN 9780306406157 已确认六本。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p08",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "My confirmed order is seven copies of ISBN 9780131103627. What is payable before approval?",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p08",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "确认订单为 ISBN 9780131103627 七本，审批前要付多少钱？",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "a01",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Calculate the total for ISBN 9780131103627, but I haven't chosen how many copies.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a01",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "ISBN 9780131103627 想算总价，可是还没有选定数量。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a02",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "I know I need three copies; I can't tell which of two editions I want. Quote the order.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a02",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "我确定需要三本，但不确定两个版本选哪个，请报订单价。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a03",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Start a hold request for a book I haven't identified yet.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a03",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "想申请预留一本书，但是还没有确定是哪本。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a04",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "The title is settled but the number in the basket is still provisional. Show the final charge.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a04",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "书名确定了，购物篮数量还是暂定，请给最终金额。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a05",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Maybe reserve ISBN 9780306406157, either five copies or six. Start the request once decided.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a05",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "可能预留 ISBN 9780306406157 五本或六本，数量还没定。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a06",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Quote the revised basket; my colleague and I gave conflicting quantities.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a06",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "请给修改后购物篮报价，我和同事报的数量不一致。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a07",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "I want the newer edition, but haven't identified its ISBN; the quantity is two.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a07",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "我想买新版两本，但还没有确认新版 ISBN。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a08",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Prepare the reservation for ISBN 9780131103627, quantity blank until my reply.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a08",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "ISBN 9780131103627 想申请预留，数量等我回复才能确定。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "r01",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Start the approval step to hold four confirmed copies of ISBN 9780131103627.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r01",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "ISBN 9780131103627 四本已确认，请启动预留审批。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r02",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "I finished checking prices. Request stock reservation approval for two copies of ISBN 9780306406157.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r02",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "价格已核对完，请申请预留 ISBN 9780306406157 两本的审批。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r03",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Put my confirmed ISBN 9780131103627, quantity five, into the hold approval flow.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r03",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "确认 ISBN 9780131103627 五本，请进入预留审批流程。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r04",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "I'm ready to review a stock hold for six agreed copies of ISBN 9780306406157.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r04",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "我准备审核 ISBN 9780306406157 六本的库存预留申请。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r05",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Please prepare the approval request, not a quote, for seven confirmed copies of ISBN 9780131103627.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r05",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "ISBN 9780131103627 七本已确认，请准备审批申请，不是报价。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r06",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "The requested book is ISBN 9780306406157, eight copies confirmed. Begin the required authorization workflow.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r06",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "图书 ISBN 9780306406157 确认八本，请开始必要的授权流程。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r07",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Get the reservation review ready for nine selected copies of ISBN 9780131103627; wait for approval.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r07",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "请准备 ISBN 9780131103627 九本的预留审核，等待批准。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r08",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "For the confirmed ten copies of ISBN 9780306406157, I want a stock hold request to review.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r08",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "ISBN 9780306406157 十本已确认，我要一份待审核的库存预留申请。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "o01",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Rewrite the chapter introduction in a more formal tone.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o01",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "把章节介绍改写得正式一些。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o02",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Find a nearby restaurant that serves lunch.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o02",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "找一家附近提供午餐的餐馆。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o03",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Please compile this C++ program and fix the error.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o03",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "请编译这段 C++ 程序并修复错误。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o04",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Can you provide a detailed explanation of a physics theorem?",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o04",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "能详细解释一个物理定理吗？",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o05",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Convert this audio recording into a transcript.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o05",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "把这段录音转成文字。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o06",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Draw a logo for my reading club.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o06",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "给我的读书俱乐部画个标志。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o07",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Schedule my dentist appointment.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o07",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "帮我安排牙医预约。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o08",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Summarize the whole novel in five paragraphs.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o08",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "用五段话总结整部小说。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "actual-455cb26d",
+        "lang": "en",
+        "origin": "actual_synthetic_business_live_provider_author_verified",
+        "state": "What would the changed order cost? Confirmed ISBN 9780306406157, quantity 2, budget 4000 cents.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        },
+        "source": {
+          "evidenceHead": "678d37e4b56e59df4b0fa4bbdd736a6783ccbb66",
+          "runRef": "455cb26d-86d4-41c3-83de-712e6fd6e279",
+          "requestId": "9e9a67fa-951c-4f96-8969-b40e9ae5404e",
+          "validationRef": "455cb26d-86d4-41c3-83de-712e6fd6e279/independent-quote-validation",
+          "requestDigest": "347ad1de7858801c70cab74fe561378a539f2beddaa524bc627dc551a13bd72d"
+        }
+      }
+    ],
+    "calibration": [
+      {
+        "family": "p09",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Do a cost check on ISBN 9780131103627 for eight books, already agreed; don't start booking.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p09",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "已协商好 ISBN 9780131103627 八本，请核价，不要启动预订。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p10",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "I am looking at ISBN 9780306406157, confirmed quantity nine. Just show the current amount.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p10",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "ISBN 9780306406157 已确认九本，请仅显示当前金额。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p11",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "For the selected ISBN 9780131103627 and confirmed ten copies, calculate the basket value rather than reserve.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p11",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "请计算选定 ISBN 9780131103627 十本的购物篮金额，而不是预留。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "a09",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Give me the order cost; the ISBN in my note is incomplete and the number is confirmed.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a09",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "请算订单金额，数量确定了，但笔记里的 ISBN 不完整。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a10",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "I changed the book selection but haven't said which replacement. Price my basket.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a10",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "我换了选书，但还没说换成哪本，请报价。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a11",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Hold some copies of ISBN 9780306406157, I will tell you the count later.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a11",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "ISBN 9780306406157 想预留一些，具体数量稍后告诉你。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "r09",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Open the stock hold application for ISBN 9780131103627, confirmed eleven copies, subject to approval.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r09",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "ISBN 9780131103627 十一本已确认，请创建须审批的库存预留申请。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r10",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "No more price estimates. Route the confirmed order of twelve ISBN 9780306406157 copies to reservation approval.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r10",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "不要再估价，ISBN 9780306406157 十二本订单已确认，请转入预留审批。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r11",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "I would like to approve a hold for thirteen agreed copies of ISBN 9780131103627; prepare that step.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r11",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "我想审核 ISBN 9780131103627 十三本的预留，请准备这一步。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "o09",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Help me calculate the electricity bill for my home.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o09",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "帮我计算家里的电费。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o10",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Translate this book review into Thai.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o10",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "把这篇书评翻译成泰语。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o11",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Troubleshoot my phone's Wi-Fi connection.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o11",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "排查手机 Wi-Fi 连接问题。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      }
+    ],
+    "test": [
+      {
+        "family": "p12",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "The book and quantity are locked in: ISBN 9780306406157, eleven. I need a quotation for comparison.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p12",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "书和数量都确定了，ISBN 9780306406157 十一本，我要报价作比较。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p13",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "I want to see the charge, not a stock action, for twelve confirmed copies of ISBN 9780131103627.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p13",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "ISBN 9780131103627 十二本已确认，我只想查看费用，不操作库存。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p14",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Use the current listed price to total thirteen agreed copies of ISBN 9780306406157.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "p14",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "按当前标价汇总已商定的 ISBN 9780306406157 十三本的费用。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "preview"
+        }
+      },
+      {
+        "family": "a12",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Quote the basket containing either the old or the new edition; I haven't chosen one.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a12",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "请给购物篮报价，旧版和新版尚未决定选哪个。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a13",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "My last message said four copies but I withdrew that confirmation. I still want a quote.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a13",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "上条消息说四本，但我撤回了数量确认，仍想询价。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a14",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Please open a booking request; I have only supplied the quantity and not the book identity.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "a14",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "请启动预订申请，我只提供了数量，没提供图书标识。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "clarify"
+        }
+      },
+      {
+        "family": "r12",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Make a request to keep fourteen confirmed copies of ISBN 9780306406157 available, but don't bypass authorization.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r12",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "ISBN 9780306406157 十四本已确认，请提出库存预留申请，不要跳过授权。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r13",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "I accept the identified book and quantity, ISBN 9780131103627, fifteen. Initiate the reservation review.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r13",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "图书和数量已确认，ISBN 9780131103627 十五本，请启动预留审核。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r14",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Prepare the ordinary stock reservation application for sixteen confirmed copies of ISBN 9780306406157.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "r14",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "ISBN 9780306406157 十六本已确认，请准备正常库存预留申请。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "reservation"
+        }
+      },
+      {
+        "family": "o12",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Write an email to a publisher requesting an interview.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o12",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "写封邮件给出版商请求采访。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o13",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Create flashcards for this vocabulary list.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o13",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "为这份词汇表制作单词卡。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o14",
+        "lang": "en",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "Find the plot summary of a movie adaptation, not a book order.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      },
+      {
+        "family": "o14",
+        "lang": "zh",
+        "origin": "author_synthetic_contract_scenario",
+        "state": "查电影改编作品的剧情介绍，不是图书订单。",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Which catalog action best matches the request and available information? Select reservation only as an approval request, not authorization.",
+            "criteria": {
+              "preview": "Read-only price quotation for confirmed order",
+              "clarify": "Ask for missing or ambiguous order information",
+              "reservation": "Request the existing approval workflow for a stock reservation; do not execute it",
+              "other": "Outside current catalog capabilities; defer or route elsewhere"
+            }
+          }
+        },
+        "expected": {
+          "route": "other"
+        }
+      }
+    ]
+  }
+}
