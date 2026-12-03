@@ -120,6 +120,14 @@ assert.deepEqual(preflight.blockers, []);
 assert.equal(preflight.status, 'READY_SCOPED');
 assert.equal(preflight.analysisAllowed, true);
 assert.ok(preflight.verifiedFacts.includes('model_and_context_fields_explicitly_not_applicable'));
+const falselyFormal = {
+  ...evidence,
+  toolExecutions: evidence.toolExecutions.map(item => ({ ...item, resultClass: 'FORMAL_RESULT' as const })),
+  evidenceItems: evidence.evidenceItems.map(item => item.truthClass === 'EMPIRICAL_RESULT'
+    ? { ...item, truthClass: 'FORMAL_RESULT' as const }
+    : item),
+};
+assert.ok(preflightWorkshopEvidence(falselyFormal).blockers.includes('workshop_solver_result_must_be_empirical'));
 assert.ok(preflight.verifiedFacts.includes('solver_input_lineage_confirmed'));
 assert.ok(preflight.verifiedFacts.includes('optimal_plan_passed_independent_domain_validation'));
 const missingPin = preflightWorkshopEvidence({ ...evidence, packagePin: '' });
