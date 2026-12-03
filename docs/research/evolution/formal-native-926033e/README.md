@@ -1,0 +1,6 @@
+# E04 native typed-operation witness
+Source: kaicreator-mm/formal-tools@926033e48ab2b0d919313b89f6738b665137f252.
+Verified Git blobs: native-catalog.mjs 02f628947be3e5c270d802be150ab220e14fc2b8; native.mjs 8bb35b48a67a7220956e5605520d31c8a5a598ae; tool-result.mjs a2c61c50658fc3d7e578ffbf7ee018f707e15841.
+Executed actual planNative / executeNativePlan / normalizeToolResult, typed z3/solve, on temporary Ubuntu Z3 4.8.12. Binary sha256 c05be002097e2f2106efeeac03e58032e3f5cca10104f95d7a0ddc0bd3f907cb. Package z3 sha256 3b15884d5f77563b2941f5c679ce9c3d252d098340094f46b891bc57603e3793; libz3-4 sha256 67ceb432593fe62afbaf3bd85c73d46c66fa19433a6b58326a3248162f139b19.
+Gateway execution job_01M8XH9HPD001GWGSGP5C18ZD4 EXIT0: wrong-total UNSAT, correct-total SAT, process EXIT_ZERO in both. Arithmetic oracle authored by research author. Raw receipts retained verbatim; claim_verdict remains NOT_EVALUATED.
+This is a bounded local native operation, not a released portable bundle, end-to-end formal workflow or independently qualified business acceptance. Full formal-tools checkout timed out in the preceding attempt; no portable root was configured. Native source blobs obtained directly from pinned GitHub commit. No production SDK dependency or system installation.

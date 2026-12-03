@@ -1,0 +1,7 @@
+(set-logic QF_LIA)
+(declare-const total Int)
+(assert (= total (* 3 1200)))
+(assert (= total 2400))
+(assert (<= total 4000))
+(check-sat)
+(exit)
