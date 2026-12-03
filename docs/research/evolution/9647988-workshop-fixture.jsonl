@@ -1,0 +1,2 @@
+{"status":"PASS_WORKSHOP_EVIDENCE_BUNDLE","snapshot":"complete","records":12,"solverCalls":1,"solverOutcome":"OPTIMAL","oracleMakespan":7,"modelInvocations":0,"contextManifests":0,"toolExecutions":1,"completeness":"PARTIAL"}
+{"status":"PASS_WORKSHOP_INFEASIBLE_EVIDENCE","solverOutcome":"INFEASIBLE","oracleMakespan":null,"planValidation":"NOT_APPLICABLE","resultDigestPresent":true}

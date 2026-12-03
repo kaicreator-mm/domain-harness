@@ -57,6 +57,9 @@ for (const [protocol, scenario, topology] of cases) {
     const changedDigest = JSON.parse(JSON.stringify(record.manifest));
     changedDigest.invocations[0].requestDigest='0'.repeat(64);
     if(preflightCatalogEvidence(changedDigest,record.source).analysisAllowed) throw Error('FORGED_DIGEST_ACCEPTED');
+    const changedRefs = JSON.parse(JSON.stringify(record.manifest));
+    changedRefs.invocations[0].observationRefs=['missing/source/0'];
+    if(preflightCatalogEvidence(changedRefs,record.source).analysisAllowed) throw Error('UNRESOLVED_SOURCE_ACCEPTED');
     const changedTool = JSON.parse(JSON.stringify(record.manifest));
     changedTool.toolExecutions[0].occurrenceRef='unrelated';
     if(preflightCatalogEvidence(changedTool,record.source).analysisAllowed) throw Error('UNRELATED_TOOL_ACCEPTED');

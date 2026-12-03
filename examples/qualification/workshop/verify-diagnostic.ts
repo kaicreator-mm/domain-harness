@@ -78,13 +78,15 @@ function oracle(input: readonly Task[], policy: Policy): number | null {
 
 const solver = new SolverElement(new CliElement(10_000), process.execPath, ['-e', exactSolver]);
 const before = solver.calls;
+const reorderedTasks = [...tasks].reverse();
 let snapshot: ExecutionFlowSnapshot | undefined;
-const outcome = await new WorkshopElement(solver, baseline).run(tasks, {
+const outcome = await new WorkshopElement(solver, baseline).run(reorderedTasks, {
   maxCalls: 10, maxSteps: 30, maxDepth: 6,
 }, { executionFlow: value => { snapshot = value; } });
 assert.equal(outcome.status, 'COMPLETE');
 if (outcome.status !== 'COMPLETE') throw new Error('WORKSHOP_FIXTURE_SOLVER_FAILED');
 assert.ok(snapshot);
+assert.notEqual(JSON.stringify(JSON.parse(solver.lastExecution!.inputJSON).tasks),JSON.stringify(reorderedTasks));
 const expected = oracle(tasks, baseline);
 assert.equal(expected, 7);
 assert.equal(outcome.value.makespan, expected);
@@ -92,7 +94,7 @@ assert.ok(validateSchedule(tasks, baseline, outcome.value.starts, outcome.value.
 
 const source = {
   ...(process.env.CI_COMMIT_SHA ? { packagePin: 'git:' + process.env.CI_COMMIT_SHA } : {}),
-  tasks,
+  tasks: reorderedTasks,
   policy: baseline,
   outcome,
   snapshot: snapshot as ExecutionFlowSnapshot,
@@ -180,6 +182,7 @@ assert.equal(infeasibleEvidence.businessOutcome.planValidation, 'NOT_APPLICABLE'
 assert.equal(infeasibleEvidence.businessOutcome.solverOutcome, 'INFEASIBLE');
 assert.equal(infeasibleEvidence.businessOutcome.effectOutcome, 'NOT_APPLICABLE');
 assert.equal(infeasibleEvidence.toolExecutions[0]?.status, 'INFEASIBLE');
+assert.notEqual(infeasibleEvidence.toolExecutions[0]?.executionRef,evidence.toolExecutions[0]?.executionRef);
 assert.ok(infeasibleEvidence.toolExecutions[0]?.resultDigest);
 assert.ok(infeasibleEvidence.evidenceItems.some(item => item.truthClass === 'EMPIRICAL_RESULT'));
 assert.ok(infeasibleEvidence.evidenceItems.some(item => item.truthClass === 'DOMAIN_VALIDATION'));
