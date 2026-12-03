@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, renameSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ClientWorkflowStoreElement, DurableRebindManifest, InteractionElement, ModelElement, SQLiteDatabaseElement } from '@kaicreator/domain-harness';
@@ -68,7 +68,13 @@ async function child(mode:Mode,c:Config):Promise<Result>{
   const memoryPin=digest({domain:'catalog-preview-experience',package:pin.packagePin,fields:['preview-v1','feedback-v1']});
   let confirmed:VerifiedPreview|undefined;
   let currentFeedback:CatalogFeedback|undefined;
-  const domain=previewDomain(memoryPin,v=>confirmed!==undefined&&stable(confirmed)===stable(v),v=>currentFeedback!==undefined&&stable(currentFeedback)===stable(v));
+  // Historical verification is revalidated by SDK on each read. The independent
+  // App supervisor retains the actual prior execution sources, not values read
+  // from Memory. Only successful, exited, same-host supervised runs are accepted.
+  const sources:Result[]=mode==='learn'?[]:JSON.parse(readFileSync(join(c.folder,'trusted-task-sources.json'),'utf8')) as Result[];
+  const verifiedSource=(v:VerifiedPreview)=>sources.some(row=>row.mode==='learn'&&row.outcome==='COMPLETE'&&row.modelCalls===2&&row.effects===0&&row.proof!==undefined&&stable(row.proof)===stable(v)&&row.feedback?.validationRef===v.validationRef&&row.manifest?.execution.runRefs[0]===row.feedback.runRef&&digest(row.manifest)===row.feedback.evidenceDigest&&row.manifest.businessOutcome.planValidation==='PASSED'&&row.manifest.invocations.some(i=>i.requestId===v.requestId&&i.status==='COMPLETE')&&row.manifest.invocations.some(i=>i.requestId===v.responseId&&i.status==='COMPLETE')&&row.manifest.toolExecutions.some(t=>t.phase==='tool-actual'&&t.requestRef===v.requestId&&t.occurrenceRef===v.toolOccurrence&&t.outcomeStatus==='COMPLETE'));
+  const feedbackSource=(v:CatalogFeedback)=>sources.some(row=>row.feedback!==undefined&&stable(row.feedback)===stable(v)&&row.manifest?.execution.runRefs.includes(v.runRef)&&row.manifest.businessOutcome.workflowStatus===v.outcome&&digest(row.manifest)===v.evidenceDigest);
+  const domain=previewDomain(memoryPin,v=>confirmed!==undefined&&stable(confirmed)===stable(v)||verifiedSource(v),v=>currentFeedback!==undefined&&stable(currentFeedback)===stable(v)||feedbackSource(v));
   const declarations=DurableRebindManifest.declare(r=>r.memory(domain));
   const policy:TrustedHostPolicy={
     currentOwner:()=>id,
@@ -246,6 +252,9 @@ if(process.argv[2]){
     const run=async(mode:Mode)=>{
       const value=await invoke(mode,config);
       rows.push(value);config.known=value.known;config.stopped.push(value.owner);
+      // The trusted parent owns this private actual-source artifact; never populate it from Memory.
+      writeFileSync(join(env.folder,'trusted-task-sources.tmp'),JSON.stringify(rows),{mode:0o600});
+      renameSync(join(env.folder,'trusted-task-sources.tmp'),join(env.folder,'trusted-task-sources.json'));
       return value;
     };
     const learned=await run('learn');
