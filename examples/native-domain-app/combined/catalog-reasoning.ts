@@ -5,6 +5,7 @@ import type { Receipt } from '../action/authority.js';
 import { finishCatalogReservation } from './catalog-reservation.js';
 import { buildCatalogDiagnosticManifest, CatalogDiagnosticRecorder } from './catalog-diagnostic-manifest.js';
 import type { CatalogDiagnosticManifest, CatalogInvocationContext } from './catalog-diagnostic-manifest.js';
+import type { CatalogPreviewExperience, PreviewSummary } from './catalog-experience.js';
 
 type Ready = Required<BookRequest>;
 export type CatalogTopology = 'fixed' | 'replace' | 'skip';
@@ -17,6 +18,8 @@ export interface CatalogReasoningOptions {
   readonly model?: ModelElement;
   /** Optional actual preview request; exact native command or bounded model interpretation. */
   readonly previewIntent?: string;
+  /** App-owned qualified pure semantic experience; never an effect or approval. */
+  readonly previewExperience?: CatalogPreviewExperience;
   readonly limits?: WorkflowLimits;
   readonly modelCalls?: number;
   readonly topology?: CatalogTopology;
@@ -126,26 +129,40 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
     root.recordDecision({...basis,phase:'feedback',selected:'quantity-confirmed',reason:'user-response',feedback:'quantity-updated'});
     const intent=options.previewIntent?.trim();
     if(intent!==undefined&&(intent.length===0||intent.length>256))return deny('CATALOG_PREVIEW_INTENT_INVALID');
-    const nativePreview=intent===undefined?!options.model:intent.toLowerCase()==='preview';
+    const nativePreview=intent===undefined?!options.model&&!options.previewExperience:intent.toLowerCase()==='preview';
     const previewReason=nativePreview?'native-preview-command-sufficient':intent===undefined?'explicit-model-preview':'deterministic-preview-intent-unresolved';
+    // Only the read-only catalog calculation is projected as a model tool.
+    // A model turn never receives the authority object, token or reservation capability.
+    const tools = [{ name: 'catalog_preview', description: 'Calculate the current read-only order quote for the confirmed request',
+      inputSchema: { type: 'object', properties: { isbn: { type: 'string' }, revision: { type: 'string' },
+        quantity: { type: 'integer' }, budgetCents: { type: 'integer' } },
+        required: ['isbn','revision','quantity','budgetCents'], additionalProperties: false } } ] as const;
+    const instruction=intent===undefined?'Preview the confirmed order using catalog_preview with exactly these arguments: ':
+      'Resolve the read-only preview intent. User request: '+JSON.stringify(intent)+'. If it means a price preview, use catalog_preview with exactly these arguments: ';
+    const history = [{ role: 'user' as const, text: instruction+JSON.stringify(demand)+
+      '. After receiving its actual result, return only a JSON object with keys isbn, quantity, totalCents, resource, copied from that result.' }];
+    const base: ModelRequest = { system: 'Read-only planning. For a price-preview request call catalog_preview once; otherwise do not call tools. Never invent a price or request an inventory effect.',
+      input: history, tools, output: { kind: 'text' }, maxOutputTokens: 1024, requestKey: 'catalog-preview', action: 'initial', reason: previewReason };
+    const reused = !nativePreview && options.previewExperience ? options.previewExperience.lookup(base,demand,topology) : undefined;
+    if(reused && (reused.kind==='DENIED'||reused.kind==='UNKNOWN'))
+      return {status:'UNKNOWN',reason:{code:'CATALOG_EXPERIENCE_UNAVAILABLE',message:'Current experience qualification unavailable'}};
+    const hit=reused?.kind==='HIT'?reused:undefined;
     const previewSelection=root.recordDecision({...basis,rule:'catalog-preview-intent',version:'1',applicability:'confirmed-read-only-request',
-      selected:nativePreview?'native-preview':options.model?'model-preview':'clarification-required',reason:previewReason,factsRef:'request@'+epoch});
+      selected:nativePreview?'native-preview':hit?'experience-preview':options.model?'model-preview':'clarification-required',reason:hit?'verified-exact-experience':previewReason,factsRef:'request@'+epoch});
     const previewDecisionRef=previewSelection.status==='COMPLETE'&&previewSelection.value!==undefined?{decisionRef:String(previewSelection.value)}:{};
+    if(hit){
+      // Recompute the current pure quote and run the existing independent authority Guard.
+      const current=await catalog.planIn(root,demand);
+      if(current.status!=='COMPLETE')return current;
+      const summary:PreviewSummary={isbn:current.value.isbn,resource:current.value.resource,quantity:current.value.quantity,totalCents:current.value.totalCents};
+      if(canonical(summary)!==canonical(hit.summary)||catalog.verifyCurrent(demand,current.value).status!=='COMPLETE')
+        return deny('CATALOG_EXPERIENCE_STALE');
+      root.recordModelDecision('verified-exact-experience','not-needed');
+      root.recordDecision({...basis,phase:'verification',selected:'catalog-experience',reason:'current-authority-readback',verification:'authority-readback',outcomeStatus:'COMPLETE',resultRef:hit.sourceRef});
+    }
     if(options.executionFlow&&nativePreview)root.recordModelDecision(previewReason,'not-needed');
-    if(!nativePreview&&!options.model)return {status:'ASK',reason:{code:'CATALOG_PREVIEW_INTENT_UNRESOLVED',message:'Please confirm the preview request'}};
-    if (!nativePreview && options.model) {
-      // Only the read-only catalog calculation is projected as a model tool.
-      // A model turn never receives the authority object, token or reservation capability.
-      const tools = [{ name: 'catalog_preview', description: 'Calculate the current read-only order quote for the confirmed request',
-        inputSchema: { type: 'object', properties: { isbn: { type: 'string' }, revision: { type: 'string' },
-          quantity: { type: 'integer' }, budgetCents: { type: 'integer' } },
-          required: ['isbn','revision','quantity','budgetCents'], additionalProperties: false } } ] as const;
-      const instruction=intent===undefined?'Preview the confirmed order using catalog_preview with exactly these arguments: ':
-        'Resolve the read-only preview intent. User request: '+JSON.stringify(intent)+'. If it means a price preview, use catalog_preview with exactly these arguments: ';
-      const history = [{ role: 'user' as const, text: instruction+JSON.stringify(demand)+
-        '. After receiving its actual result, return only a JSON object with keys isbn, quantity, totalCents, resource, copied from that result.' }];
-      const base: ModelRequest = { system: 'Read-only planning. For a price-preview request call catalog_preview once; otherwise do not call tools. Never invent a price or request an inventory effect.',
-        input: history, tools, output: { kind: 'text' }, maxOutputTokens: 1024, requestKey: 'catalog-preview', action: 'initial', reason: previewReason };
+    if(!nativePreview&&!hit&&!options.model)return {status:'ASK',reason:{code:'CATALOG_PREVIEW_INTENT_UNRESOLVED',message:'Please confirm the preview request'}};
+    if (!nativePreview && !hit && options.model) {
       const chosen = await invokeModel(root,base,{ kind:'explicit-model-request', selectedRefs:['catalog-request@'+epoch], requiredRefs:['catalog-request@'+epoch], factRevision:epoch });
       if (chosen.status !== 'COMPLETE') return chosen;
       const call = chosen.value.calls[0];
@@ -166,6 +183,7 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
         requiredRefs:['model-turn:'+chosen.value.requestId,'catalog-preview-result:'+String(call.id)], factRevision:epoch });
       if (reply.status !== 'COMPLETE') return reply;
       if (reply.value.calls.length || canonical(reply.value.json) !== canonical(summary)) return deny('CATALOG_TOOL_RESULT_INVALID');
+      options.previewExperience?.observed({request:base,demand,topology,summary,requestId:chosen.value.requestId,responseId:reply.value.requestId,toolOccurrence:call.id,reply:reply.value});
     }
     const selectedPolicy=catalog.lookup(demand.isbn,demand.revision);
     const rule=selectedPolicy.items[0];
