@@ -7,7 +7,7 @@ import { ClientWorkflowStoreElement, DurableRebindManifest } from '@kaicreator/d
 import type { DurableReply, KnownStoreIdentity, MemoryScope, ModelRequest, OwnerIncarnation, TrustedHostPolicy } from '@kaicreator/domain-harness';
 import { openCatalogDemo } from './catalog-demo-environment.js';
 import { digest, stable, previewDomain, taskFeedback, feedbackCodec, saveFeedback, readFeedback } from './catalog-experience.js';
-import type { CatalogFeedback, PreviewQualification, VerifiedPreview } from './catalog-experience.js';
+import type { PreviewQualification, VerifiedPreview } from './catalog-experience.js';
 import type { CatalogDiagnosticManifest } from './catalog-diagnostic-manifest.js';
 const take=<T>(r:DurableReply<T>):T=>{if(r.kind!=='accepted')throw Error(r.code);return r.value;};
 const bytes=readFileSync(process.argv[2]!);
@@ -54,7 +54,8 @@ try{
   const declarations=DurableRebindManifest.declare(r=>r.memory(domain));
   const allowed=():DurableReply<void>=>({kind:'accepted',value:undefined});
   let owner:OwnerIncarnation={id:'delta',hostId:'local',processId:process.pid,incarnationNonce:randomUUID()};
-  let known:KnownStoreIdentity|undefined, stopped:OwnerIncarnation|undefined;
+  let known:KnownStoreIdentity|undefined;
+  const stopped:OwnerIncarnation=owner;
   const policy:TrustedHostPolicy={currentOwner:()=>owner,confirmContinuity:v=>known&&stable(v)===stable(known)?allowed():{kind:'rejected',code:'RESTORE_UNPROVEN'},confirmFormerStopped:v=>stopped&&stable(v)===stable(stopped)?allowed():{kind:'rejected',code:'OWNER_UNPROVEN'},confirmExclusiveMaintenance:()=>({kind:'rejected',code:'RESTORE_UNPROVEN'}),trustedNow:()=>({kind:'accepted',value:{wallMs:Date.now(),sourceId:'delta-clock'}}),verifyCurrentness:async()=>({kind:'rejected',code:'RESTORE_UNPROVEN'}),authorize:r=>(r.action==='memory-read'||r.action==='memory-write')&&(r.scope.kind!=='user'||r.scope.id!=='alice')?{kind:'rejected',code:'SCOPE_DENIED'}:allowed()};
   const cfg={path:join(env.folder,'delta.sqlite'),namespace:'feedback-delta',storeId:'feedback-delta',declarations,policy};
   const first=take(ClientWorkflowStoreElement.open(cfg,'create-new'));
@@ -63,7 +64,7 @@ try{
     for(const row of rows)take(saveFeedback(mem,q,row,Date.now()+60000));
     known=take(first.inspectIdentity());
   }finally{take(first.close());}
-  stopped=owner;owner={...owner,incarnationNonce:randomUUID()};
+  owner={...owner,incarnationNonce:randomUUID()};
   const reopened=take(ClientWorkflowStoreElement.open(cfg,'open-known'));
   try{
     const mem=take(reopened.memory(domain));
