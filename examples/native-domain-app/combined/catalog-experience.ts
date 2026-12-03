@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import type { DurableReply, DurableValueCodec, MemoryDomain, MemoryRef, MemoryScope, ModelRequest, ModelTurn, WorkflowMemoryElement } from '@kaicreator/domain-harness';
 import type { BookRequest } from './book-catalog.js';
 import type { CatalogTopology } from './catalog-reasoning.js';
+import type { CatalogDiagnosticManifest } from './catalog-diagnostic-manifest.js';
 
 type Ready=Required<BookRequest>;
 export type PreviewSummary=Readonly<{isbn:string;resource:string;quantity:number;totalCents:number}>;
@@ -66,12 +67,32 @@ export interface CatalogFeedback {
   readonly outcome:string;
   readonly effect:string;
   readonly evidenceDigest:string;
+  readonly lookupStatus:PreviewLookup['kind']|'NOT_REACHED';
+  readonly reasonCode?:string;
   readonly candidateStatus:'VERIFIED'|'REJECTED'|'NONE';
+  readonly reusedValidationRef?:string;
   readonly requestDigest?:string;
   readonly validationRef?:string;
 }
-const validFeedback=(v:unknown):v is CatalogFeedback=>object(v)&&nonempty(v.runRef)&&nonempty(v.outcome)&&nonempty(v.effect)&&hex(v.evidenceDigest)&&['VERIFIED','REJECTED','NONE'].includes(String(v.candidateStatus))&&(v.requestDigest===undefined||hex(v.requestDigest))&&(v.validationRef===undefined||nonempty(v.validationRef));
-const feedbackCodec:DurableValueCodec<CatalogFeedback>={id:'catalog-task-feedback',version:1,encode:v=>({...v}),decode:v=>validFeedback(v)?{kind:'accepted',value:v}:{kind:'rejected',code:'CODEC_INVALID'}};
+const validFeedback=(v:unknown):v is CatalogFeedback=>object(v)&&nonempty(v.runRef)&&nonempty(v.outcome)&&nonempty(v.effect)&&hex(v.evidenceDigest)&&['MISS','DENIED','UNKNOWN','HIT','NOT_REACHED'].includes(String(v.lookupStatus))&&(v.reasonCode===undefined||nonempty(v.reasonCode))&&['VERIFIED','REJECTED','NONE'].includes(String(v.candidateStatus))&&(v.requestDigest===undefined||hex(v.requestDigest))&&(v.validationRef===undefined||nonempty(v.validationRef))&&
+  (v.candidateStatus==='VERIFIED'?nonempty(v.validationRef)&&hex(v.requestDigest)&&v.lookupStatus==='MISS':v.candidateStatus==='REJECTED'?v.validationRef===undefined&&hex(v.requestDigest)&&v.lookupStatus==='MISS':v.validationRef===undefined&&v.requestDigest===undefined)&&
+  (v.lookupStatus==='HIT'?nonempty(v.reusedValidationRef)&&v.candidateStatus==='NONE':v.reusedValidationRef===undefined);
+export const feedbackCodec:DurableValueCodec<CatalogFeedback>={id:'catalog-task-feedback',version:2,encode:v=>({...v}),decode:v=>validFeedback(v)?{kind:'accepted',value:v}:{kind:'rejected',code:'CODEC_INVALID'}};
+
+/** Project only actual candidate evidence, not the outcome of the Memory lookup or task. */
+export function taskFeedback(manifest:CatalogDiagnosticManifest,lookup:PreviewLookup['kind']|'NOT_REACHED',
+  candidate?:Readonly<{request:ModelRequest;requestId:string;validation:VerifiedPreview|{rejected:true}}>,reusedValidationRef?:string):CatalogFeedback{
+  if(manifest.execution.runRefs.length!==1)throw Error('FEEDBACK_RUN_UNPROVEN');
+  const requestDigest=candidate?digest(candidate.request):undefined;
+  if(candidate&&(lookup!=='MISS'||!manifest.invocations.some(i=>i.requestId===candidate.requestId&&i.requestDigest===requestDigest&&i.status==='COMPLETE')))throw Error('FEEDBACK_CANDIDATE_UNPROVEN');
+  const proof=candidate&&'validationRef' in candidate.validation?candidate.validation:undefined;
+  if(proof&&(proof.requestId!==candidate?.requestId||manifest.businessOutcome.planValidation!=='PASSED'||!manifest.invocations.some(i=>i.requestId===proof.responseId&&i.status==='COMPLETE')||!manifest.toolExecutions.some(t=>t.phase==='tool-actual'&&t.requestRef===proof.requestId&&t.occurrenceRef===proof.toolOccurrence&&t.outcomeStatus==='COMPLETE')))throw Error('FEEDBACK_VERIFICATION_UNPROVEN');
+  const result:CatalogFeedback={runRef:manifest.execution.runRefs[0]!,outcome:manifest.businessOutcome.workflowStatus,effect:manifest.businessOutcome.effectOutcome,evidenceDigest:digest(manifest),lookupStatus:lookup,
+    ...(manifest.businessOutcome.reasonCode?{reasonCode:manifest.businessOutcome.reasonCode}:{}),candidateStatus:proof?'VERIFIED':candidate?'REJECTED':'NONE',
+    ...(requestDigest?{requestDigest}:{}),...(proof?{validationRef:proof.validationRef}:{}),...(reusedValidationRef?{reusedValidationRef}:{})};
+  if(!validFeedback(result))throw Error('FEEDBACK_INVALID');
+  return result;
+}
 export interface ExperienceFields {preview:VerifiedPreview;feedback:CatalogFeedback}
 export function previewDomain(pin:string,confirmed:(v:VerifiedPreview)=>boolean,observedFeedback:(v:CatalogFeedback)=>boolean):MemoryDomain<ExperienceFields>{
   return {id:'catalog-preview-experience',pin,fields:{preview:{codec:previewCodec,scopes:['user'],maxEntries:16,retentionMs:600000,
