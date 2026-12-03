@@ -45,6 +45,7 @@ assert.equal(workshopEvidence.contextManifests.length,0);assert.equal(workshopEv
 assert.equal(workshopEvidence.toolExecutions[0]?.status,'OPTIMAL');assert.ok(workshopEvidence.lineage.some(edge=>edge.relation==='passed_as_input'&&edge.status==='CONFIRMED'));
 assert.equal(workshopEvidence.toolExecutions[0]?.resultClass,'EMPIRICAL_RESULT');assert.ok(workshopEvidence.evidenceItems.some(item=>item.truthClass==='EMPIRICAL_RESULT'));
 assert.ok(workshopEvidence.evidenceItems.some(item=>item.truthClass==='DOMAIN_VALIDATION'));
+assert.equal(workshopEvidence.assets.find(item=>item.assetKind==='Function')?.digest,solverEnvironmentDigest);
 const workshopPreflight=preflightWorkshopEvidence(workshopEvidence);assert.deepEqual(workshopPreflight.blockers,[]);assert.equal(workshopPreflight.status,'READY_SCOPED');assert.equal(workshopPreflight.analysisAllowed,true);
 console.log(JSON.stringify({status:'PASS_WORKSHOP_EVIDENCE_BUNDLE',snapshot:workshopEvidence.execution.snapshotStatus,records:workshopEvidence.execution.recordCount,
   modelInvocations:workshopEvidence.invocations.length,contextManifests:workshopEvidence.contextManifests.length,solverCalls:solver.calls-solverBeforeFirst,
@@ -72,6 +73,7 @@ assert.equal(infeasibleEvidence.businessOutcome.planValidation,'NOT_APPLICABLE')
 assert.equal(infeasibleEvidence.toolExecutions[0]?.status,'INFEASIBLE');
 assert.ok(infeasibleEvidence.toolExecutions[0]?.resultDigest);
 assert.notEqual(infeasibleEvidence.toolExecutions[0]?.executionRef,workshopEvidence.toolExecutions[0]?.executionRef);
+assert.equal(infeasibleEvidence.assets.find(item=>item.assetKind==='Function')?.digest,solverEnvironmentDigest);
 const infeasiblePreflight=preflightWorkshopEvidence(infeasibleEvidence);
 assert.deepEqual(infeasiblePreflight.blockers,[]);
 assert.equal(infeasiblePreflight.status,'READY_SCOPED');
