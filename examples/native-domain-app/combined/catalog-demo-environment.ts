@@ -62,6 +62,8 @@ export async function openCatalogDemo() {
     });
     return {folder, database, catalog: new BookCatalogElement(database,'shop-a'), owner: authority, client: reservationClient,
       readback: catalogReceiptReader(host.base,'alice',token),
+      // Trusted demo supervisor only; never project this connection into a model or evidence payload.
+      localConnection:{base:host.base,principal:'alice',token},
       revoke: (resource: string) => authority.revoke(token,'shop-a',resource), close};
   } catch (error) { await close(); throw error; }
 }
