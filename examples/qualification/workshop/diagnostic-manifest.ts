@@ -113,7 +113,7 @@ export function preflightWorkshopEvidence(bundle: WorkshopDiagnosticManifest): W
   if (bundle.toolExecutions.length !== 1) blockers.push('solver_actual_execution_missing_or_ambiguous');
   const execution = bundle.toolExecutions[0];
   if (!execution || !execution.executionRef || execution.phase !== 'tool-actual' ||
-      execution.resultClass !== 'EMPIRICAL_RESULT' ||
+      !['FORMAL_RESULT', 'EMPIRICAL_RESULT'].includes(execution.resultClass) ||
       !sha256.test(execution.inputDigest) || !execution.resultDigest || !sha256.test(execution.resultDigest)) {
     blockers.push('solver_execution_digest_or_result_missing');
   if (execution && execution.resultClass !== 'EMPIRICAL_RESULT') blockers.push('workshop_solver_result_must_be_empirical');
