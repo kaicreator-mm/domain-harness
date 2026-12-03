@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ClientWorkflowStoreElement, DurableRebindManifest, InteractionElement, ModelElement, SQLiteDatabaseElement } from '@kaicreator/domain-harness';
@@ -54,7 +53,7 @@ function pins(){
   const root=dirname(fileURLToPath(import.meta.url));
   const files=['book-catalog.ts','catalog-reasoning.ts','catalog-reservation.ts','catalog-experience.ts','catalog-diagnostic-manifest.ts','catalog-demo-environment.ts','../action/authority.ts','../action/client.ts','../action/managed-reservation.ts','../action/local-host.ts'];
   const app=files.map(f=>[f,digest(readFileSync(join(root,f),'utf8'))]);
-  const sdkRoot=dirname(createRequire(import.meta.url).resolve('@kaicreator/domain-harness'));
+  const sdkRoot=dirname(fileURLToPath(import.meta.resolve('@kaicreator/domain-harness')));
   function walk(dir:string,prefix:string):unknown[]{
     return readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name)).flatMap(e=>e.isDirectory()?walk(join(dir,e.name),prefix+e.name+'/'):[[prefix+e.name,digest(readFileSync(join(dir,e.name)).toString('base64'))]]);
   }
