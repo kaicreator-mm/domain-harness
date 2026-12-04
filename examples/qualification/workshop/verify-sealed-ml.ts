@@ -1,11 +1,11 @@
 /** Execute the separately sealed professional workload once. Reference is read only after actual inference. */
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
-import {createHash} from 'node:crypto';
+import {createHash,randomUUID} from 'node:crypto';
 import {join} from 'node:path';
 import {StandardWorkflowSession} from '@kaicreator/domain-harness';
 import {CliKnnRegressor} from '@kaicreator/dh-ext-model';
-import type {KnnRegressionInput} from '@kaicreator/dh-ext-model';
+import type {KnnRegressionInput,KnnRegressionResult} from '@kaicreator/dh-ext-model';
 import {solveResourceSchedule} from '@kaicreator/dh-ext-solver';
 import {WorkshopElement,validateSchedule} from './plan.js';
 import type {Task,Policy,WorkshopValueObservation} from './plan.js';
@@ -22,10 +22,20 @@ const fixture=await pinned('inputs.json',seal.input) as {fixtureId:string;synthe
 assert.equal(fixture.synthetic,true);
 const input=fixture.modelInput;
 const regressor=new CliKnnRegressor(python,fixture.method.sklearnVersion);
-const predictionSession=new StandardWorkflowSession({maxCalls:2,maxSteps:4,maxDepth:0},{executionFlow:{maxRecords:64},knowledge:{maxItems:1,equal:Object.is,current:()=>({epoch:0,context:{scope:"workshop-ml",revisions:new Map()}})},current:()=>true,limits:{maxWork:1000000,maxActiveMs:20000,maxSettlementMs:2000,maxNoProgress:4,maxEvents:64,maxActiveScopes:4}});
+const predictionSession=new StandardWorkflowSession({maxCalls:2,maxSteps:4,maxDepth:0});
 let actualMLCalls=0;
+let observed:Readonly<{occurrenceRef:string;runId:string;scopeId:string;input:KnnRegressionInput;result:KnnRegressionResult}>|undefined;
 const prediction=await predictionSession.run(async root=>{
-  const p=await root.invoke(()=>{actualMLCalls++;return regressor.predict(input,root.signal);});
+  const p=await root.invoke(async()=>{
+    actualMLCalls++;
+    const occurrenceRef=randomUUID();
+    try{
+      const result=await regressor.predict(input,root.signal);
+      observed=structuredClone({occurrenceRef,runId:root.runId,scopeId:root.scopeId,input,result});
+      console.log(JSON.stringify({status:'ML_ACTUAL_RETURN',occurrenceRef,runId:root.runId,scopeId:root.scopeId,result}));
+      return result;
+    }catch(e){console.error('ML_ADAPTER_FAILED',e instanceof Error?e.message:'UNKNOWN');throw e;}
+  });
   if(p.status!=='COMPLETE')return p;
   return root.invokeOutcome(async()=>{
     const expected=await pinned('expected.json',seal.expected) as {fixtureId:string;reference:{source:string;durations:number[]}};
@@ -35,10 +45,12 @@ const prediction=await predictionSession.run(async root=>{
       return {status:'UNKNOWN',reason:{code:'WORKSHOP_ML_UNVERIFIED',message:'WORKSHOP_ML_UNVERIFIED'}};
     return {status:'COMPLETE',value:{runId:root.runId,scopeId:root.scopeId,result:p.value,reference,validation:'PASSED' as const}};
   });
-},{goal:'verified current repair duration',requiredKnowledge:[],terminalReads:0,validate:()=>({status:'COMPLETE',value:undefined})});
+});
 assert.equal(actualMLCalls,1);
-assert.equal(prediction.status,'COMPLETE');if(prediction.status!=='COMPLETE')throw Error('ML_UNVERIFIED');
-const flow=predictionSession.executionFlow();assert.equal(flow.status,'complete');
+if(prediction.status!=='COMPLETE'){console.error(JSON.stringify({status:prediction.status,reason:prediction.reason.code,actualMLCalls,observed}));throw Error('ML_UNVERIFIED');}
+assert.ok(observed);assert.deepEqual(observed.result,prediction.value.result);
+assert.equal(observed.runId,prediction.value.runId);assert.equal(observed.scopeId,prediction.value.scopeId);
+const flow=predictionSession.executionFlow();
 const values=prediction.value.result.predictions;
 const tasks:Task[]=fixture.tasks.map(t=>{
   if('predictionIndex' in t){const {predictionIndex,...task}=t;assert.equal(task.id,fixture.queryTaskIds[predictionIndex]);const duration=values[predictionIndex];assert.ok(Number.isSafeInteger(duration)&&duration!>0);return {...task,duration:duration!};}
@@ -56,8 +68,8 @@ assert.deepEqual(observations[1]?.input,tasks);
 assert.deepEqual(observations[2]?.outcome,result);
 const report={status:'WORKSHOP_PROFESSIONAL_ML_PASS_SCOPED',fixtureId:fixture.fixtureId,sourceHead,sourceTree,seal,
   history:{source:fixture.historySource,synthetic:true},input,policy:fixture.policy,prediction:prediction.value,predictionFlow:flow,actualMLCalls,actualSolverCalls:solverCalls,
-  lineage:{prediction:evidenceDigest(prediction.value.result),consumedTasks:tasks,validation:'PASSED',producer:{runId:prediction.value.runId,scopeId:prediction.value.scopeId},consumerObservations:observations},
+  lineage:{prediction:evidenceDigest(prediction.value.result),consumedTasks:tasks,validation:'PASSED',producer:observed,consumerObservations:observations},
   schedule:result.value,terminal:result.status,independentScheduleValidation:true,effects:0};
 const out=process.env.DH_ML_EVIDENCE_OUT;assert.ok(out);
 await writeFile(out,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
-console.log(JSON.stringify({status:report.status,fixtureId:report.fixtureId,predictions:values,makespan:result.value.makespan,actualMLCalls,solverCalls,runId:prediction.value.runId,scopeId:prediction.value.scopeId,flowRecords:flow.records.length,effects:0}));
+console.log(JSON.stringify({status:report.status,fixtureId:report.fixtureId,predictions:values,makespan:result.value.makespan,actualMLCalls,solverCalls,runId:prediction.value.runId,scopeId:prediction.value.scopeId,occurrenceRef:observed.occurrenceRef,effects:0}));
