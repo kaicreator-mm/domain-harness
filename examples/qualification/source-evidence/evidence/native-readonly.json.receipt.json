@@ -1,0 +1,7 @@
+{
+  "sourceHead": "ac3e7a27de87d6708d6a1d33db4b9a0841eb35a8",
+  "sourceTree": "de30c3452024a9365ebd801714bea06a922c0463",
+  "sha256": "95700425fcc1dac626adbc5fb00daba7cfff936d95d1c7386ed9a19412c0b44b",
+  "runs": 5,
+  "scope": "actual native readonly demo witness; not independent oracle or complete T05"
+}
