@@ -16,6 +16,7 @@ export type { VectorCandidate, VectorQueryOptions, VectorMatch, VectorQueryResul
 export { BoundedExpressionElement } from './standard-expression.js';
 export type { ExpressionScalar, ExpressionLimits } from './standard-expression.js';
 export { CliElement } from './standard-cli.js';
+export type { CliRunOptions } from './standard-cli.js';
 export { InteractionElement } from './standard-interaction.js';
 export type { InteractionCandidate, InteractionField, InteractionEvent, InteractionPrompt, InteractionPromptSpec, InteractionRecord, InteractionResponse, InteractionSubmitResult, InteractionDecision, InteractionScope } from './standard-interaction.js';
 export { resolveEvidence, invalidateEvidence } from './standard-evidence.js';

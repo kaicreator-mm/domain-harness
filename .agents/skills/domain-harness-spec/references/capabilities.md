@@ -1548,7 +1548,16 @@
 - 职责：可信前台 CLI 的通用执行 Element：无 shell、超时、stdout/stderr 合计字节限制和脱敏错误。 Linux 负责启动的进程组，其他平台仅负责直接子进程；不保证清理逃离进程组的后代。 调用方负责选择可信可执行文件、参数、权限、输入输出验证和业务结果；非沙箱或授权器。
 - 获取方式：public constructor / new
 - 构造声明：`(timeoutMs?: number, maxOutputBytes?: number): CliElement`
-- `CliElement#run` · instance method：`(file: string, args: readonly string[]) => Promise<string>`；调用：`(file: string, args: readonly string[]): Promise<string>`
+- `CliElement#run` · instance method：`(file: string, args: readonly string[], options?: CliRunOptions) => Promise<string>`；调用：`(file: string, args: readonly string[], options?: CliRunOptions): Promise<string>`
+
+### CliRunOptions
+
+- 分类：`type`；声明：`dist/standard-cli.d.ts`
+- 职责：可信调用方可选的前台命令输入及取消；输入按 UTF-8 字节限制。
+- 类型声明：`interface CliRunOptions { readonly stdin?: string; readonly signal?: AbortSignal; readonly maxInputBytes?: number; }`
+- `CliRunOptions#maxInputBytes` · contract property readonly optional：`number`
+- `CliRunOptions#signal` · contract property readonly optional：`AbortSignal`
+- `CliRunOptions#stdin` · contract property readonly optional：`string`
 
 ## semantic-interaction
 

@@ -26,6 +26,7 @@ export const expectedFunctions = ['defaultDurableStoreLimits','routeWorkflowOutc
  'runRecognitionHandling','resolveEvidence','invalidateEvidence','selectNextDecision','prepareCandidates',
  'runInteractiveRecognitionHandling','createWorkflowSlot','bindWorkflowFunction','bindWorkflowRegion','runWorkflowRegion','executeDurableOperation','validateArtifactReference','selectMemoryContext','compactMemoryContext','validateMemoryArtifact','assembleMemoryModelRequest','generateMemoryModel'];
 export const expectedTypes = [
+ 'CliRunOptions',
  'MemorySelection','ContextProjection','PreparedMemoryModelRequest',
  'DurableErrorCode','DurableReply','DefinitionPin','DurableValueCodec','DurableStoreLimits','EffectiveStorePolicy','RunPhase','RunView','DurableResultView','RunPage','DurableWorkflowDefinition','DurableDeclarationRegistry','OperationRef','OperationObservation','OperationReadback','OperationAdapter','ArtifactReference','StoreOptions','TrustedHostPolicy','KnownStoreIdentity','OwnerIncarnation','TrustedTime','AccessRequest','MemoryScope','MemoryScopeKind','MemoryRef','SourceReference','ConfirmationView','MemoryMetadata','MemoryRecord','MemoryCandidate','MemoryField','MemoryFields','MemoryQuery','MemoryPage','MemoryDomain',
  'ControlAction','WaitKind','WaitVerification','WaitSource','WaitSpec','WaitEvent','PendingWaitView','AcceptedWaitInput','DueWaitView','DueWaitPage',
@@ -53,6 +54,6 @@ export const expectedFamilies={
  query:['BoundedQueryElement','BoundedQueryLimits','BoundedQueryTruncationReason','BoundedQueryResult','VectorQueryElement','VectorCandidate','VectorQueryOptions','VectorMatch','VectorQueryResult','GraphQueryElement','TypedGraphEdge','GraphQueryLimits','GraphQueryOptions','GraphPath','GraphQueryResult'],
  database:['SQLiteDatabaseElement','SQLiteDatabaseError','SQLiteScalar','SQLiteNonThenable','SQLiteTransaction','SQLiteDatabaseOptions','SQLiteErrorCode','SQLiteFailureOrigin','SQLiteTerminalFailureDetails'],
  expression:['BoundedExpressionElement','ExpressionScalar','ExpressionLimits'],
- cli:['CliElement'],
+ cli:['CliElement','CliRunOptions'],
  'semantic-interaction':['InteractionElement','runInteractiveRecognitionHandling','resolveEvidence','invalidateEvidence','selectNextDecision','prepareCandidates','ClarificationElement','InteractionCandidate','InteractionField','InteractionEvent','InteractionPrompt','InteractionPromptSpec','InteractionRecord','InteractionResponse','InteractionSubmitResult','InteractionDecision','InteractionScope','EvidenceOrigin','EvidenceObservation','EvidenceRequirement','EvidenceContext','EvidenceResolution','EvidenceDependency','EvidenceInvalidation','DecisionCondition','DecisionDescription','DecisionSelection','CandidateEntry','CandidateSource','CandidateAssessment','CandidateProjection','CandidatePreparation','ClarificationField','ClarificationPreparation','ClarificationResponse'],
 };
