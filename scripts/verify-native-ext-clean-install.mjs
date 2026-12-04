@@ -30,6 +30,9 @@ const names=[sdk,solver,data,model];
 const sourceDirs=['domain-harness','ext-solver','ext-data','ext-model'];
 const dependencies={[sdk]:['@photostructure/sqlite','xstate','yaml'],[solver]:[sdk],[data]:[],[model]:[sdk]};
 const manifest={};
+const supplied=process.env.DH_FINAL_PACK_DIR;
+const pinned=supplied?JSON.parse(readFileSync(join(supplied,'pack-set.json'),'utf8')):undefined;
+if(pinned)assert.deepEqual(pinned.packages.map(v=>v.name),names);
 mkdirSync(packs);
 try{
   const runtime=JSON.parse(run('RUNTIME',node,['--input-type=module','-e','console.log(JSON.stringify({node:process.versions.node,platform:process.platform,arch:process.arch}))'],work));
@@ -38,8 +41,14 @@ try{
   for(const [i,name] of names.entries()){
     const dir=join(root,'packages',sourceDirs[i]);
     assert.ok(existsSync(join(dir,'dist/index.js')));
-    const details=JSON.parse(run('PACK',process.execPath,[npmCli,'pack',dir,'--ignore-scripts','--json','--pack-destination',packs],root))[0];
-    const file=join(packs,details.filename),bytes=readFileSync(file);
+    const pin=pinned?.packages[i];
+    const details=pin?JSON.parse(readFileSync(join(supplied,sourceDirs[i]+'.pack.json'),'utf8'))[0]:
+      JSON.parse(run('PACK',process.execPath,[npmCli,'pack',dir,'--ignore-scripts','--json','--pack-destination',packs],root))[0];
+    const file=join(pin?supplied:packs,details.filename),bytes=readFileSync(file);
+    if(pin){
+      assert.equal(pin.filename,details.filename);assert.equal(pin.version,details.version);assert.equal(pin.integrity,details.integrity);
+      assert.equal(pin.sha256,createHash('sha256').update(bytes).digest('hex'));
+    }
     assert.equal(details.name,name);
     assert.equal(details.integrity,'sha512-'+createHash('sha512').update(bytes).digest('base64'));
     assert.ok(details.files.some(x=>x.path==='dist/index.d.ts'));
