@@ -3,7 +3,8 @@ import {hostname} from 'node:os';
 import {SQLiteDatabaseElement} from '@kaicreator/domain-harness';
 import {runRemoteQuote,validateResponse,isbn} from './protocol.mjs';
 const {DH_REMOTE_URL:url,DH_REMOTE_TOKEN:token,DH_PACK_PIN:pin,DH_REMOTE_HOST:expectedHost}=process.env;
-assert.ok(url&&token&&pin&&expectedHost&&expectedHost!==hostname());
+const localOnly=process.env.DH_LOCAL_PROTOCOL_ONLY==='1';
+assert.ok(url&&token&&pin&&expectedHost&&(localOnly?expectedHost===hostname():expectedHost!==hostname()));
 const db=new SQLiteDatabaseElement(':memory:');
 db.transaction(tx=>{tx.run('CREATE TABLE prices (cents INTEGER)',[]);tx.run('INSERT INTO prices VALUES (?)',[1200]);});
 const readCurrent=()=>db.select('SELECT cents FROM prices',[],2)[0].cents;
@@ -27,7 +28,7 @@ try{
   const unavailable=await runRemoteQuote({...base,url:'http://127.0.0.1:1/quote'});
   assert.equal(unavailable.status,'UNKNOWN');
   assert.equal(requests.length,4);
-  console.log(JSON.stringify({status:'TWO_HOST_REMOTE_WORKFLOW_PASS_SCOPED',localHost:hostname(),remoteHost:expectedHost,node:process.version,packagePin:pin,
+  console.log(JSON.stringify({status:localOnly?'LOCAL_PROTOCOL_TWO_PROCESS_PASS':'TWO_HOST_REMOTE_WORKFLOW_PASS_SCOPED',localHost:hostname(),remoteHost:expectedHost,node:process.version,packagePin:pin,
     actualResult:r,actualRemoteCalls:3,unavailableAttempts:1,foreignCorrelationDenied:true,foreignHostDenied:true,wrongTotalDenied:true,
     authorizationDenied:denied.status,changedFacts:stale.status,unavailable:unavailable.status,requests:requests.map(q=>({correlation:q.correlation,parentRun:q.parentRun,parentScope:q.parentScope})),effects:0}));
 }finally{db.close();}
