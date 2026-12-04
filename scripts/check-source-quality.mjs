@@ -35,13 +35,16 @@ assert.deepEqual(Object.keys(sdk.dependencies).sort(), ['@photostructure/sqlite'
   'SDK 不应继续依赖旧 Contracts/Microkernel 或第二组合系统');
 assert.equal(sdk.engines.node, '>=22.12.0');
 const app=JSON.parse(await readFile(new URL('package.json',root),'utf8'));
-assert.deepEqual(app.workspaces,['packages/domain-harness','packages/ext-solver','packages/ext-data']);
+assert.deepEqual(app.workspaces,['packages/domain-harness','packages/ext-solver','packages/ext-data','packages/ext-model']);
 const ext=JSON.parse(await readFile(new URL('packages/ext-solver/package.json',root),'utf8'));
 assert.deepEqual(Object.keys(ext.exports),['.']);
 assert.deepEqual(Object.keys(ext.dependencies),['@kaicreator/domain-harness']);
 const data=JSON.parse(await readFile(new URL('packages/ext-data/package.json',root),'utf8'));
 assert.deepEqual(Object.keys(data.exports),['.']);
 assert.deepEqual(Object.keys(data.dependencies??{}),[]);
+const model=JSON.parse(await readFile(new URL('packages/ext-model/package.json',root),'utf8'));
+assert.deepEqual(Object.keys(model.exports),['.']);
+assert.deepEqual(Object.keys(model.dependencies),['@kaicreator/domain-harness']);
 assert.ok(app.scripts.test.includes('test:typecheck') && app.scripts.test.includes('test:generation'),
   '测试 Typecheck 与生成期负例必须先运行');
 const tests=await scan('packages/domain-harness/tests');

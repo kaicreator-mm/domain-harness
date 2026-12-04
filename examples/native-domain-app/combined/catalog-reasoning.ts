@@ -1,5 +1,5 @@
 import { bindWorkflowFunction, createWorkflowSlot, runWorkflowRegion, StandardWorkflowSession } from '@kaicreator/domain-harness';
-import type { InteractionElement, ModelElement, NativeWorkflowContext, ModelRequest, StandardWorkflowOutcome, WorkflowLimits, WorkflowNodeOptions, WorkflowObservation, ExecutionFlowSnapshot, WorkflowRegionDefinition, WorkflowRegionProposal, WorkflowRegionView } from '@kaicreator/domain-harness';
+import type { InteractionElement, ModelElement, NativeWorkflowContext, ModelRequest, StandardWorkflowOutcome, WorkflowLimits, WorkflowNodeOptions, WorkflowObservation, ExecutionFlowSnapshot, WorkflowRegionDefinition, WorkflowRegionProposal, WorkflowRegionView, TypedDecisionElement } from '@kaicreator/domain-harness';
 import type { BookCatalogElement, BookRequest, Plan } from './book-catalog.js';
 import type { Receipt } from '../action/authority.js';
 import { finishCatalogReservation } from './catalog-reservation.js';
@@ -25,6 +25,8 @@ export interface CatalogReasoningOptions {
   readonly recognition?: InteractionElement;
   readonly reconsider?: InteractionElement;
   readonly model?: ModelElement;
+  /** Optional non-chat semantic decision; never receives effect authority. */
+  readonly typedDecision?: TypedDecisionElement;
   /** Optional actual preview request; exact native command or bounded model interpretation. */
   readonly previewIntent?: string;
   /** App-owned qualified pure semantic experience; never an effect or approval. */
@@ -141,8 +143,29 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
     root.recordDecision({...basis,phase:'feedback',selected:'quantity-confirmed',reason:'user-response',feedback:'quantity-updated'});
     const intent=options.previewIntent?.trim();
     if(intent!==undefined&&(intent.length===0||intent.length>256))return deny('CATALOG_PREVIEW_INTENT_INVALID');
-    const nativePreview=intent===undefined?!options.model&&!options.previewExperience:intent.toLowerCase()==='preview';
-    const previewReason=nativePreview?'native-preview-command-sufficient':intent===undefined?'explicit-model-preview':'deterministic-preview-intent-unresolved';
+    let typedPreview=false;
+    let nativePreview=intent===undefined?!options.model&&!options.previewExperience&&!options.typedDecision:intent.toLowerCase()==='preview';
+    if(!nativePreview&&options.typedDecision&&!options.model&&!options.previewExperience){
+      const decision=await options.typedDecision.decide(root,{
+        decisionId:'catalog.preview-intent',revision:'1',goal:'Decide whether the current user request asks for a read-only book price quote. No reservation or effects.',
+        factsRef:'request@'+epoch,planRef:'catalog-preview',assetRefs:[demand.revision],
+        context:{utterance:intent??'',request:demand,task:'Read-only catalog price preview. No effect permission.'},
+        candidates:[{id:'preview',definition:'User wants to see the current price or total cost without placing an order.'},
+          {id:'not-preview',definition:'User requests another action, or does not ask for the price preview.'}]
+      },options.current);
+      if(decision.status!=='COMPLETE')return decision;
+      if(decision.value.kind!=='choice'||decision.value.candidateId!=='preview')
+        return {status:'ASK',reason:{code:'CATALOG_PREVIEW_INTENT_UNRESOLVED',message:'Please confirm the preview request'}};
+      // A semantic choice only permits the existing read-only branch. Its actual price
+      // must still pass the independent current-catalog guard.
+      const candidateQuote=await catalog.planIn(root,demand);
+      if(candidateQuote.status!=='COMPLETE')return candidateQuote;
+      if(catalog.verifyCurrent(demand,candidateQuote.value).status!=='COMPLETE')return deny('CATALOG_TYPED_PREVIEW_STALE');
+      root.recordDecision({...basis,phase:'verification',selected:'typed-preview',reason:'actual-current-quote',verification:'authority-readback',outcomeStatus:'COMPLETE'});
+      typedPreview=true;
+      nativePreview=true;
+    }
+    const previewReason=typedPreview?'typed-preview-current-quote-verified':nativePreview?'native-preview-command-sufficient':intent===undefined?'explicit-model-preview':'deterministic-preview-intent-unresolved';
     // Only the read-only catalog calculation is projected as a model tool.
     // A model turn never receives the authority object, token or reservation capability.
     const tools = [{ name: 'catalog_preview', description: 'Calculate the current read-only order quote for the confirmed request',
@@ -160,7 +183,7 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
       return {status:'UNKNOWN',reason:{code:'CATALOG_EXPERIENCE_UNAVAILABLE',message:'Current experience qualification unavailable'}};
     const hit=reused?.kind==='HIT'?reused:undefined;
     const previewSelection=root.recordDecision({...basis,rule:'catalog-preview-intent',version:'1',applicability:'confirmed-read-only-request',
-      selected:nativePreview?'native-preview':hit?'experience-preview':options.model?'model-preview':'clarification-required',reason:hit?'verified-exact-experience':previewReason,factsRef:'request@'+epoch});
+      selected:typedPreview?'typed-preview':nativePreview?'native-preview':hit?'experience-preview':options.model?'model-preview':'clarification-required',reason:hit?'verified-exact-experience':previewReason,factsRef:'request@'+epoch});
     const previewDecisionRef=previewSelection.status==='COMPLETE'&&previewSelection.value!==undefined?{decisionRef:String(previewSelection.value)}:{};
     if(hit){
       // Recompute the current pure quote and run the existing independent authority Guard.
@@ -172,7 +195,7 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
       root.recordModelDecision('verified-exact-experience','not-needed');
       root.recordDecision({...basis,phase:'verification',selected:'catalog-experience',reason:'current-authority-readback',verification:'authority-readback',outcomeStatus:'COMPLETE',resultRef:hit.sourceRef});
     }
-    if(options.executionFlow&&nativePreview)root.recordModelDecision(previewReason,'not-needed');
+    if(options.executionFlow&&nativePreview&&!typedPreview)root.recordModelDecision(previewReason,'not-needed');
     if(!nativePreview&&!hit&&!options.model)return {status:'ASK',reason:{code:'CATALOG_PREVIEW_INTENT_UNRESOLVED',message:'Please confirm the preview request'}};
     if (!nativePreview && !hit && options.model) {
       const chosen = await invokeModel(root,base,{ kind:'explicit-model-request', selectedRefs:['catalog-request@'+epoch], requiredRefs:['catalog-request@'+epoch], factRevision:epoch });

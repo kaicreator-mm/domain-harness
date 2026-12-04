@@ -11,6 +11,8 @@ when:
         - 'examples/qualification/procurement-witness/**'
         - 'examples/qualification/workshop/**'
         - 'examples/qualification/source-evidence/**'
+        - 'examples/qualification/typed-decision/**'
+        - 'examples/qualification/evolution/**'
         - '.agents/**'
         - 'docs/specs/domain-harness/**'
         - 'docs/engineering/DomainHarness_v0.11.0_v0.11.1_NATIVE_REGRESSION_CROSSWALK.md'
@@ -39,6 +41,8 @@ clone:
         - examples/qualification/procurement-witness
         - examples/qualification/workshop
         - examples/qualification/source-evidence
+        - examples/qualification/typed-decision
+        - examples/qualification/evolution
         - .agents
         - docs/specs/domain-harness
         - docs/engineering

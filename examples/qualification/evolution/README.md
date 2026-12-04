@@ -1,0 +1,2 @@
+# T06d Business candidate lifecycle
+Immutable content-addressed JSON assets; independently executed ordinary Workflow validates compatibility, actual domain result, currentness and explicit caller authorization before returning a new selection. Rollback revalidates the baseline under changed inputs. The caller owns active selection and persistence. This scoped Catalog quote witness uses author-defined candidate expressions, not newly generated assets, and does not qualify V4/V5 or complete feedback Memory integration.
