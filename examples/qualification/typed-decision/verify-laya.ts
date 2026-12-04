@@ -3,6 +3,9 @@ import {InteractionElement,TypedDecisionElement} from '@kaicreator/domain-harnes
 import type {ExecutionFlowSnapshot,TypedDecisionAdapter,TypedDecisionProjection,TypedDecisionResult} from '@kaicreator/domain-harness';
 import {CliDecisionAdapter} from '@kaicreator/dh-ext-model';
 import {openCatalogDemo,demoIsbn,demoRevision} from '../../native-domain-app/combined/catalog-demo-environment.js';
+import {decisionFeedback} from '../source-evidence/decision-feedback.js';
+import type {DecisionEvidence} from '../source-evidence/decision-feedback.js';
+import type {CatalogDecisionObservation} from '../../native-domain-app/combined/catalog-reasoning.js';
 import {runCatalogReasoning} from '../../native-domain-app/combined/catalog-reasoning.js';
 
 const path=process.env.DH_LAYA_RUNNER_DIR;
@@ -13,6 +16,8 @@ const checkpoints=[
   {id:'laya-original',path:source+'/model',hash:'9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204'},
   {id:'laya-r2',path:source+'/contrast-pilot-r2/pilot-output',hash:'cbf2cd20d573c7e61e5d379caab0b4ecc714735e5f8473a985a5913ee4794f8d'}
 ];
+const sourceHead=process.env.DH_SOURCE_HEAD;
+if(!sourceHead||!/^([a-f0-9]{40})$/u.test(sourceHead))throw Error('SOURCE_HEAD_REQUIRED');
 const env=await openCatalogDemo();
 const results=[];
 try{
@@ -25,15 +30,18 @@ try{
     const cli=new CliDecisionAdapter({id:m.id,revision:m.hash,executable:'ssh',args:['-p','22022','-o','BatchMode=yes','-o','ConnectTimeout=8','cc@localhost',remote],limits:{requestBytes:8192,responseBytes:65536,timeoutMs:50000}});
     let calls=0;
     const actual:TypedDecisionResult[]=[];
+    const projected:TypedDecisionProjection[]=[];
+    const facts:unknown[]=[];
     const adapter:TypedDecisionAdapter={id:cli.id,revision:cli.revision,limits:cli.limits,
-      async infer(p:TypedDecisionProjection,signal:AbortSignal){calls++;const value=await cli.infer(p,signal);actual.push(value);return value;}};
+      async infer(p:TypedDecisionProjection,signal:AbortSignal){calls++;projected.push(structuredClone(p));facts.push(env.database.select('SELECT isbn,resource,price,pages,width FROM books WHERE tenant=? AND revision=? AND isbn=?',['shop-a',demoRevision,demoIsbn],2));const value=await cli.infer(p,signal);actual.push(value);return value;}};
     const typedDecision=new TypedDecisionElement(adapter);
     for(const mode of ['native','missing','semantic'] as const){
       const before=calls;
       let flow:ExecutionFlowSnapshot|undefined;
+      let observation:CatalogDecisionObservation|undefined;
       const outcome=await runCatalogReasoning(env.catalog,{isbn:demoIsbn,revision:demoRevision,budgetCents:4000,...(mode==='missing'?{}:{quantity:2})},{
         typedDecision,previewIntent:mode==='native'?'preview':'Could you tell me what the total would cost?',topology:'fixed',
-        current:()=>true,executionFlow:v=>{flow=v;},
+        current:()=>true,packagePin:sourceHead,observeDecision:v=>{observation=v;},executionFlow:v=>{flow=v;},
         interaction:new InteractionElement({onPrompt:(p,i)=>{assert.equal(i.submit({intentId:p.intentId,revision:p.revision,decisionKey:p.decisionKey,action:'submit',values:{quantity:3}}).accepted,true);}})
       });
       assert.ok(flow);
@@ -47,7 +55,15 @@ try{
       }
       if(outcome.status==='COMPLETE'){assert.equal(outcome.value.final.totalCents,3600);assert.equal(outcome.value.final.quantity,3);}
       assert.deepEqual(env.owner.inspect('shop-a','book-a'),{stock:5,version:0,effects:0});
-      results.push({model:m.id,weightSha256:m.hash,mode,actualCalls:count,choice:mode==='semantic'?actual.at(-1)??null:null,status:outcome.status,
+      let evidence:DecisionEvidence|undefined;
+      if(mode==='semantic'){
+        assert.ok(observation&&projected.at(-1)&&actual.at(-1)&&facts.at(-1));
+        evidence={sourceHead,modelId:m.id,modelRevision:m.hash,runId:observation.runId,observation,projection:projected.at(-1)!,returned:actual.at(-1)!,facts:facts.at(-1),flow,
+          terminal:{status:outcome.status,...(outcome.status==='COMPLETE'?{}:{reason:outcome.reason.code})}};
+        const feedback=decisionFeedback(evidence);
+        assert.equal(feedback.label,'UNLABELED');
+      }else assert.equal(observation,undefined);
+      results.push({...(evidence?{evidence,feedback:decisionFeedback(evidence)}:{}),model:m.id,weightSha256:m.hash,mode,actualCalls:count,choice:mode==='semantic'?actual.at(-1)??null:null,status:outcome.status,
         ...(outcome.status==='COMPLETE'?{totalCents:outcome.value.final.totalCents}:{reason:outcome.reason.code}),
         runId:flow.records[0]?.runId,decision:flow.records.filter(r=>r.kind==='decision'&&['catalog.preview-intent','catalog-preview-intent'].includes(String(r.metadata&&typeof r.metadata==='object'&&'rule' in r.metadata?r.metadata.rule:'')))});
       console.log(JSON.stringify(results.at(-1)));

@@ -1,5 +1,5 @@
 import { bindWorkflowFunction, createWorkflowSlot, runWorkflowRegion, StandardWorkflowSession } from '@kaicreator/domain-harness';
-import type { InteractionElement, ModelElement, NativeWorkflowContext, ModelRequest, StandardWorkflowOutcome, WorkflowLimits, WorkflowNodeOptions, WorkflowObservation, ExecutionFlowSnapshot, WorkflowRegionDefinition, WorkflowRegionProposal, WorkflowRegionView, TypedDecisionElement } from '@kaicreator/domain-harness';
+import type { InteractionElement, ModelElement, NativeWorkflowContext, ModelRequest, StandardWorkflowOutcome, WorkflowLimits, WorkflowNodeOptions, WorkflowObservation, ExecutionFlowSnapshot, WorkflowRegionDefinition, WorkflowRegionProposal, WorkflowRegionView, TypedDecisionElement, TypedDecisionRequest, TypedDecisionResult } from '@kaicreator/domain-harness';
 import type { BookCatalogElement, BookRequest, Plan } from './book-catalog.js';
 import type { Receipt } from '../action/authority.js';
 import { finishCatalogReservation } from './catalog-reservation.js';
@@ -18,7 +18,15 @@ export interface CatalogValueObservation {
   readonly input:unknown; readonly outcome:Outcome<unknown>;
   readonly fromStage?:'source'|'plan';
 }
+export interface CatalogDecisionObservation {
+  readonly runId:string;readonly scopeId:string;
+  readonly request:TypedDecisionRequest;
+  readonly outcome:Outcome<TypedDecisionResult>;
+  readonly guard?:Outcome<Plan>;
+}
 export interface CatalogReasoningOptions {
+  /** Trusted read-only observation; never forwarded to the model. */
+  readonly observeDecision?: (value:CatalogDecisionObservation)=>void;
   /** Optional trusted Business-side read-only value observation at actual execution boundary. */
   readonly observeValue?: (value:CatalogValueObservation)=>void;
   readonly interaction: InteractionElement;
@@ -146,21 +154,29 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
     let typedPreview=false;
     let nativePreview=intent===undefined?!options.model&&!options.previewExperience&&!options.typedDecision:intent.toLowerCase()==='preview';
     if(!nativePreview&&options.typedDecision&&!options.model&&!options.previewExperience){
-      const decision=await options.typedDecision.decide(root,{
+      const request:TypedDecisionRequest={
         decisionId:'catalog.preview-intent',revision:'1',goal:'Decide whether the current user request asks for a read-only book price quote. No reservation or effects.',
-        factsRef:'request@'+epoch,planRef:'catalog-preview',assetRefs:[demand.revision],
+        factsRef:'request@'+epoch,planRef:'catalog-preview',assetRefs:[demand.revision,...(options.packagePin?[options.packagePin]:[])],
         context:{utterance:intent??'',request:demand,task:'Read-only catalog price preview. No effect permission.'},
         candidates:[{id:'preview',definition:'User wants to see the current price or total cost without placing an order.'},
           {id:'not-preview',definition:'User requests another action, or does not ask for the price preview.'}]
-      },options.current);
-      if(decision.status!=='COMPLETE')return decision;
-      if(decision.value.kind!=='choice'||decision.value.candidateId!=='preview')
+      };
+      const decision=await options.typedDecision.decide(root,request,options.current);
+      const reportDecision=(guard?:Outcome<Plan>)=>options.observeDecision?.(structuredClone({
+        runId:root.runId,scopeId:root.scopeId,request,outcome:decision,...(guard?{guard}:{})
+      }));
+      if(decision.status!=='COMPLETE'){reportDecision();return decision;}
+      if(decision.value.kind!=='choice'||decision.value.candidateId!=='preview'){
+        reportDecision();
         return {status:'ASK',reason:{code:'CATALOG_PREVIEW_INTENT_UNRESOLVED',message:'Please confirm the preview request'}};
+      }
       // A semantic choice only permits the existing read-only branch. Its actual price
       // must still pass the independent current-catalog guard.
       const candidateQuote=await catalog.planIn(root,demand);
-      if(candidateQuote.status!=='COMPLETE')return candidateQuote;
-      if(catalog.verifyCurrent(demand,candidateQuote.value).status!=='COMPLETE')return deny('CATALOG_TYPED_PREVIEW_STALE');
+      if(candidateQuote.status!=='COMPLETE'){reportDecision(candidateQuote);return candidateQuote;}
+      const verifiedQuote=catalog.verifyCurrent(demand,candidateQuote.value);
+      reportDecision(verifiedQuote);
+      if(verifiedQuote.status!=='COMPLETE')return deny('CATALOG_TYPED_PREVIEW_STALE');
       root.recordDecision({...basis,phase:'verification',selected:'typed-preview',reason:'actual-current-quote',verification:'authority-readback',outcomeStatus:'COMPLETE'});
       typedPreview=true;
       nativePreview=true;
