@@ -1,6 +1,6 @@
 {
   "name": "@kaicreator/dh-ext-data",
-  "version": "0.11.2",
+  "version": "0.11.9",
   "description": "Optional reusable content fingerprints and bounded file fixity",
   "type": "module",
   "engines": {"node": ">=22.12.0"},
