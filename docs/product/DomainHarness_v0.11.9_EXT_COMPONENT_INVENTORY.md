@@ -48,3 +48,7 @@ E1 当前源码归属已盘点；T04b/T04d 实际实现、T05 source-bound 投�
 ### T04d 实施增量
 
 实际建立 `packages/ext-data`：仅包根导出稳定内容 SHA256 与有界文件 SHA256，无额外 npm 运行时依赖。源自 Catalog 原排序指纹与媒体文件完整性实现；保持受信普通值的历史摘要格式。Catalog/Workshop 的独立 SDK-only 路径保留；可选的两域 source-evidence Business witness 实际消费 Ext Data 与 Ext Solver。摘要只用于值绑定、文件完整性；不赋予来源信任。后续真实模型、ML 及进一步复用组件继续按实际用途实现。
+
+### T04b 专业模型与 ML 实施增量
+
+Ext Model 包实际提供 CLI 决策模型、HTTPS 向量决策适配及可选 sklearn KNN 回归。Laya R2 与智谱 embedding-3 已在同一 Catalog 决策分支分别取得实际正向结果；模型版本与配置身份按来源分别记录。Workshop 的 KNN 预测经独立合成测量参考验证后由原求解器实际消费。专业 ML 放在 cohesive Ext Model 而非另建空 Ext ML 包；Python/sklearn 由宿主提供，SDK 依赖闭包不变。MiniLM 下载超时，未运行候选不纳入交付树。最终独立验收及 clean pack 待 T07。

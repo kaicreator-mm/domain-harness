@@ -6,3 +6,6 @@ Laya 真实可选 runner 与业务见 examples/qualification/typed-decision；�
 
 ## Professional ML
 `CliKnnRegressor(python, version, timeoutMs?)` consumes bounded finite numeric historical feature/target rows and query rows, calls bundled `python/knn.py` in an explicitly provided sklearn environment, and checks the returned implementation/version/shape. No Python or sklearn is installed by npm. The Business owns feature scale, measurement provenance, prediction validation and adoption. KNN builds an ephemeral index of supplied samples; no decision-model training or weight updates. See Workshop duration witness.
+
+## Non-chat HTTP embeddings
+`HttpEmbeddingDecisionAdapter(profile, observe?)` implements the existing SDK TypedDecisionAdapter with one bounded HTTPS embeddings request and a caller-owned semantic query projection. It accepts finite indexed vectors of the configured dimension, compares actual cosine similarity, and abstains below the fixed similarity/margin policy. No automatic resend, calibrated confidence, business authorization, or supplier-weight identity claim. The optional trusted observation receives projected texts, actual returned vectors, scores, a response digest and reported usage; only authorized business data may be retained. The actual Catalog witness uses an opt-in Zhipu embedding-3 configured profile.

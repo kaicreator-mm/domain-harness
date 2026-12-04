@@ -1,0 +1,7 @@
+{
+  "sourceHead": "07e0cc25247691cf120fe3c8b036316cae714cda",
+  "sourceTree": "fb0f480390c3520fbfffea7dc784745120825e51",
+  "sha256": "923740324c398a25b0469439a95403d6eea6ac8938637b71d083aaa1aa9a8e8e",
+  "sourceJob": "job_01M90XDY2S00ZXJJM7RGPGG2Q3",
+  "scope": "Actual sklearn KNN on synthetic measured history/reference; verified result consumed by actual native scheduler. No trained decision-model weights."
+}

@@ -5,3 +5,5 @@
 - 仅可信命令，无 shell 执行用户输入；取消和远端结算边界见 README.md。
 
 - CliKnnRegressor(python,version,timeoutMs?)：predict(input,signal?) -> bounded numeric predictions; actual sklearn optional external runtime, no SDK or npm dependency. Business validates measurements and consumes predictions only under its own policy.
+
+- HttpEmbeddingDecisionAdapter(profile,observe?)：实际 HTTPS embeddings 非对话推理、固定候选相似度和弃权策略；配置版本不等于供应商权重；不提供业务授权。
