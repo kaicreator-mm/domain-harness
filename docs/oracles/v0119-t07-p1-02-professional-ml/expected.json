@@ -1,0 +1,47 @@
+{
+  "schema": "dh-v0119-t07-p1-02-expected-v1",
+  "fixtureId": "workshop-repair-workload-p1-02-v1",
+  "reference": {
+    "source": "independent-synthetic-heldback-workshop-measurement-p1-02-v1",
+    "synthetic": true,
+    "description": "Independently stipulated synthetic held-back measured repair durations for new orders A and B (not production telemetry and not observed sklearn output). Kept separate from model input.",
+    "durations": [
+      5,
+      3
+    ]
+  },
+  "knn": {
+    "neighborWorkloads": [
+      [
+        13,
+        10,
+        16
+      ],
+      [
+        3,
+        6,
+        1
+      ]
+    ],
+    "predictions": [
+      5,
+      3
+    ]
+  },
+  "schedule": {
+    "status": "COMPLETE",
+    "makespan": 10,
+    "oneFeasibleOptimalStarts": {
+      "a-inspect": 1,
+      "a-repair": 4,
+      "a-qc": 9,
+      "b-inspect": 0,
+      "b-repair": 1,
+      "b-qc": 4
+    },
+    "acceptAnyFeasibleOptimal": true,
+    "lowerBound": "Both repairs occupy one bay for 8 slots total, earliest repair begins at slot 1, final repair must be followed by at least one QC slot: makespan >= 10. The listed schedule attains 10."
+  },
+  "effects": 0,
+  "actualMLCalls": 1
+}

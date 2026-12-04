@@ -1,0 +1,124 @@
+{
+  "schema": "dh-v0119-t07-p1-02-input-v1",
+  "fixtureId": "workshop-repair-workload-p1-02-v1",
+  "synthetic": true,
+  "description": "Two new repair orders share one repair bay; predict repair durations from synthetic historical workload measurements, then schedule inspection, repair and quality control. Workload is the count of normalized repair work units, duration is integer scheduling slots.",
+  "historySource": "independent-synthetic-workshop-history-p1-02-v1",
+  "modelInput": {
+    "features": [
+      [
+        1
+      ],
+      [
+        3
+      ],
+      [
+        6
+      ],
+      [
+        10
+      ],
+      [
+        13
+      ],
+      [
+        16
+      ]
+    ],
+    "targets": [
+      2,
+      3,
+      4,
+      4,
+      5,
+      6
+    ],
+    "query": [
+      [
+        12
+      ],
+      [
+        4
+      ]
+    ],
+    "neighbors": 3
+  },
+  "queryTaskIds": [
+    "a-repair",
+    "b-repair"
+  ],
+  "method": {
+    "metric": "euclidean",
+    "weights": "uniform",
+    "algorithm": "brute",
+    "sklearnVersion": "1.7.2"
+  },
+  "policy": {
+    "revision": "shop-v1",
+    "horizon": 12,
+    "closed": {}
+  },
+  "tasks": [
+    {
+      "id": "a-inspect",
+      "order": "a",
+      "stage": "inspection",
+      "machine": "inspection",
+      "duration": 2,
+      "after": []
+    },
+    {
+      "id": "a-repair",
+      "order": "a",
+      "stage": "repair",
+      "machine": "repair",
+      "predictionIndex": 0,
+      "after": [
+        "a-inspect"
+      ]
+    },
+    {
+      "id": "a-qc",
+      "order": "a",
+      "stage": "qc",
+      "machine": "qc",
+      "duration": 1,
+      "after": [
+        "a-repair"
+      ]
+    },
+    {
+      "id": "b-inspect",
+      "order": "b",
+      "stage": "inspection",
+      "machine": "inspection",
+      "duration": 1,
+      "after": []
+    },
+    {
+      "id": "b-repair",
+      "order": "b",
+      "stage": "repair",
+      "machine": "repair",
+      "predictionIndex": 1,
+      "after": [
+        "b-inspect"
+      ]
+    },
+    {
+      "id": "b-qc",
+      "order": "b",
+      "stage": "qc",
+      "machine": "qc",
+      "duration": 2,
+      "after": [
+        "b-repair"
+      ]
+    }
+  ],
+  "limits": {
+    "maxCalls": 4,
+    "maxSteps": 8,
+    "maxDepth": 2
+  }
+}
