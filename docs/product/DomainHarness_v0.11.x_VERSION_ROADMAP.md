@@ -1,3 +1,11 @@
+<!-- DH_V011X_OWNER_MODEL_STAGE_INSERT -->
+## 【CURRENT · Owner 插入类型决策模型阶段与顺延旧规划】
+- 0.11.9：SDK 架构优化与进化准备，原 SDK train 0.11.0–0.11.9 最终产品资格保持。真实模型/工具调用、替换、跨设备、可信证据和 V4/V5 最小进化验证仍必需；V6 实际训练管理、权重更新、checkpoint 评估及模型消费整体移至 .10，.9 仅保留可供 Evolution 消费的真实源绑定决策证据/反馈准备；不设训练发布门，不弱化 O70-15。
+- [0.11.10 类型决策模型微调与进化](./DomainHarness_v0.11.10_DECISION_MODEL_EVOLUTION_SCOPE.md)：新插入项目阶段。原 R6 [#1563/7050409997](https://github.com/kaicreator-mm/domain-harness/issues/1563#issuecomment-7050409997) 的 **0.11.10 Shadow & Independent Qualification → 0.11.11**；原 **0.11.11 Governed Promotion & Next BUILD Activation → 0.11.12**；原 .12+ 可选 → .13+。原 R5/R6 历史编号保留追溯，旧 .10/.11 内容不删除、不重复实施。Model Evolution 的具体质量验收不代替后续通用资产资格与授权。
+- .10+ 是项目级 Evolution 建设阶段，Business/Extension 为主，不强制 SDK 重构或 Backend 独立发行编号；Forge/Simulator/Backend 仍独立产品。旧 #7392828569 不强制 SDK .10/.11 的产品边界保留，阶段编号以本段更新为准。
+- .9 [采用合同](./DomainHarness_v0.11.9_FINAL_SDK_ADMITTED_CONTRACT.md) 已采纳 #1845/7410442065 实际独立 seal；T03–T05、V1–V5 按真实依赖启动，不重封不变谓词；原 V6 seal/技术 fixture 完整转入 .10，不能宣称训练完成。旧训练必须作为 .9 release gate 的措辞被本段覆盖。
+<!-- /DH_V011X_OWNER_MODEL_STAGE_INSERT -->
+
 <!-- DH_V011X_PROJECT_ARCHITECTURE_SCOPE_RECONCILIATION -->
 ## 【CURRENT · 项目架构与最终 SDK 范围修订】
 项目级架构以 [CORE-01B](../specs/domain-harness/core.md) 和 [ARCH-01/10–12](../specs/domain-harness/architecture.md) 为准（#1563/7409397336）；[Evolution 专项](../architecture/DomainHarness_EVOLUTION_ARCHITECTURE.md) 归 #1846；0.11.9 [最终 SDK 最小范围](./DomainHarness_v0.11.9_FINAL_SDK_SCOPE.md) 归 #1619。三者按此顺序解释。项目长期架构不等于本版所有平台实现。当前 Node/TS SDK 补齐 Element/Function、通用调用通信、模型工具合同与替换、可信证据/经验及真实跨设备和独立 Evolution 实证；模型训练管理实证与特定模型质量分离。实际进化/训练业务在 Business，Backend 独立，不增加 .10/.11 或生产平台 gate。原 .8 合格树、原 R01–R12 业务验收意图、独立历史裁决、O70-15、累计 Demo/packed SDK/Windows/Linux Node22.12 和最终发布门保留。旧 App-first 写集和 W1–W4 排程不再是当前实施授权；新公共接口与受影响验证待一次限定增量准入，#1845 原 Oracle 暂缓并随后仅修订受影响切片。未改 SDK 源码、不宣称新资格、不提前合并发布。下列历史记录按此解释。
