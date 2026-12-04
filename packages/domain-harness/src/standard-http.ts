@@ -75,6 +75,12 @@ export async function requestHttp(limits:HttpLimits,input:HttpRequest,signal:Abo
     return {status:response.status,body};
   }finally{try{await reader.cancel();}finally{reader.releaseLock();}}
 }
+// 仅暴露稳定错误码，底层网络异常及其 cause 可能含宿主凭据或 URL，不向调用者传播。
+function publicHttpError(error:unknown,cancelled:boolean,timedOut:boolean):Error {
+  if(cancelled)return Error('HTTP_CANCELLED');
+  if(timedOut)return Error('HTTP_TIMEOUT');
+  return Error(error instanceof Error&&/^HTTP_[A-Z_]+$/.test(error.message)?error.message:'HTTP_TRANSPORT_FAILED');
+}
 /** 通用有界 HTTP Element；由宿主选择可信端点，不重试、不跟随重定向。
  * @dhKind standard-element
  * @dhCapability http
@@ -93,9 +99,7 @@ export class HttpElement {
     const abort=signal?AbortSignal.any([signal,timer]):timer;
     try{return await requestHttp(this.#limits,input,abort);}
     catch(error){
-      if(signal?.aborted)throw Error('HTTP_CANCELLED');
-      if(timer.aborted)throw Error('HTTP_TIMEOUT');
-      throw Error(error instanceof Error&&/^HTTP_[A-Z_]+$/.test(error.message)?error.message:'HTTP_TRANSPORT_FAILED');
+      throw publicHttpError(error,signal?.aborted===true,timer.aborted);
     }
   }
 }
