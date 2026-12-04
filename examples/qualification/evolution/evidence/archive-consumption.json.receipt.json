@@ -1,0 +1,7 @@
+{
+  "sourceHead": "adf36b84f3e08ae9f2366aaf0b728dd3f63a7091",
+  "sourceTree": "34ec50a2d9d1013986dcc00b70423c3ac42c035e",
+  "sourceArchive": "0fe3df28562486f6cda561892c88e6a7c22e51218aa07f50aafa3477d9dafba6",
+  "sha256": "5d21f624856cdb7b689c93c9799f86f7c9b0e504c5a6ea9ac02386ca22d9efc0",
+  "scope": "actual new-process offline replay, affected verifier source before commit; no provider replay or independent acceptance"
+}
