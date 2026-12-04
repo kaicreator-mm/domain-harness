@@ -23,6 +23,7 @@ description: DomainHarness v0.11.x 唯一规范导航；TypeScript 原生 Packag
 | 有界扫描、向量或图查询 | [Query](references/capabilities/query.md) |
 | SQLite 持久化及事务 | [Database](references/capabilities/database.md) |
 | 受限纯表达式 | [Expression](references/capabilities/expression.md) |
+| 可信 HTTP 请求 | [HTTP](references/capabilities/http.md) |
 | 可信前台工具 | [CLI](references/capabilities/cli.md) |
 | 意图、证据、决策、候选、澄清 | [Semantic interaction](references/capabilities/semantic-interaction.md) |
 

@@ -10,6 +10,7 @@ const expected = [
   'BoundedQueryElement',
   'BoundedExpressionElement',
   'CliElement',
+  'HttpElement',
   'SQLiteDatabaseElement',
   'SQLiteDatabaseError',
   'VectorQueryElement',

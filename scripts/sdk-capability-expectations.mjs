@@ -19,6 +19,7 @@ export const expectedClasses = {
  GraphQueryElement:['standard-element','public','search'],
  BoundedExpressionElement:['standard-element','public','evaluate'],
  CliElement:['standard-element','public','run'],
+ HttpElement:['standard-element','public','request'],
  InteractionElement:['standard-element','public','current','cancel','submit','run','runIn'],
  ClarificationElement:['standard-element','factory','.prepare'],
 };
@@ -26,7 +27,7 @@ export const expectedFunctions = ['defaultDurableStoreLimits','routeWorkflowOutc
  'runRecognitionHandling','resolveEvidence','invalidateEvidence','selectNextDecision','prepareCandidates',
  'runInteractiveRecognitionHandling','createWorkflowSlot','bindWorkflowFunction','bindWorkflowRegion','runWorkflowRegion','executeDurableOperation','validateArtifactReference','selectMemoryContext','compactMemoryContext','validateMemoryArtifact','assembleMemoryModelRequest','generateMemoryModel'];
 export const expectedTypes = [
- 'CliRunOptions',
+ 'CliRunOptions','HttpLimits','HttpRequest','HttpResponse',
  'MemorySelection','ContextProjection','PreparedMemoryModelRequest',
  'DurableErrorCode','DurableReply','DefinitionPin','DurableValueCodec','DurableStoreLimits','EffectiveStorePolicy','RunPhase','RunView','DurableResultView','RunPage','DurableWorkflowDefinition','DurableDeclarationRegistry','OperationRef','OperationObservation','OperationReadback','OperationAdapter','ArtifactReference','StoreOptions','TrustedHostPolicy','KnownStoreIdentity','OwnerIncarnation','TrustedTime','AccessRequest','MemoryScope','MemoryScopeKind','MemoryRef','SourceReference','ConfirmationView','MemoryMetadata','MemoryRecord','MemoryCandidate','MemoryField','MemoryFields','MemoryQuery','MemoryPage','MemoryDomain',
  'ControlAction','WaitKind','WaitVerification','WaitSource','WaitSpec','WaitEvent','PendingWaitView','AcceptedWaitInput','DueWaitView','DueWaitPage',
@@ -55,5 +56,6 @@ export const expectedFamilies={
  database:['SQLiteDatabaseElement','SQLiteDatabaseError','SQLiteScalar','SQLiteNonThenable','SQLiteTransaction','SQLiteDatabaseOptions','SQLiteErrorCode','SQLiteFailureOrigin','SQLiteTerminalFailureDetails'],
  expression:['BoundedExpressionElement','ExpressionScalar','ExpressionLimits'],
  cli:['CliElement','CliRunOptions'],
+ http:['HttpElement','HttpLimits','HttpRequest','HttpResponse'],
  'semantic-interaction':['InteractionElement','runInteractiveRecognitionHandling','resolveEvidence','invalidateEvidence','selectNextDecision','prepareCandidates','ClarificationElement','InteractionCandidate','InteractionField','InteractionEvent','InteractionPrompt','InteractionPromptSpec','InteractionRecord','InteractionResponse','InteractionSubmitResult','InteractionDecision','InteractionScope','EvidenceOrigin','EvidenceObservation','EvidenceRequirement','EvidenceContext','EvidenceResolution','EvidenceDependency','EvidenceInvalidation','DecisionCondition','DecisionDescription','DecisionSelection','CandidateEntry','CandidateSource','CandidateAssessment','CandidateProjection','CandidatePreparation','ClarificationField','ClarificationPreparation','ClarificationResponse'],
 };
