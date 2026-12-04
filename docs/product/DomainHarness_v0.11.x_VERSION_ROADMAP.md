@@ -1,3 +1,8 @@
+<!-- DH_V011X_PROJECT_ARCHITECTURE_SCOPE_RECONCILIATION -->
+## 【CURRENT · 项目架构与最终 SDK 范围修订】
+项目级架构以 [CORE-01B](../specs/domain-harness/core.md) 和 [ARCH-01/10–12](../specs/domain-harness/architecture.md) 为准（#1563/7409397336）；[Evolution 专项](../architecture/DomainHarness_EVOLUTION_ARCHITECTURE.md) 归 #1846；0.11.9 [最终 SDK 最小范围](./DomainHarness_v0.11.9_FINAL_SDK_SCOPE.md) 归 #1619。三者按此顺序解释。项目长期架构不等于本版所有平台实现。当前 Node/TS SDK 补齐 Element/Function、通用调用通信、模型工具合同与替换、可信证据/经验及真实跨设备和独立 Evolution 实证；模型训练管理实证与特定模型质量分离。实际进化/训练业务在 Business，Backend 独立，不增加 .10/.11 或生产平台 gate。原 .8 合格树、原 R01–R12 业务验收意图、独立历史裁决、O70-15、累计 Demo/packed SDK/Windows/Linux Node22.12 和最终发布门保留。旧 App-first 写集和 W1–W4 排程不再是当前实施授权；新公共接口与受影响验证待一次限定增量准入，#1845 原 Oracle 暂缓并随后仅修订受影响切片。未改 SDK 源码、不宣称新资格、不提前合并发布。下列历史记录按此解释。
+<!-- /DH_V011X_PROJECT_ARCHITECTURE_SCOPE_RECONCILIATION -->
+
 <!-- DH_V011X_OWNER_SCOPE_A_20261204 -->
 ## 【CURRENT · Owner 正式范围】0.11.9 完成 SDK 重构；Backend 独立
 - [Owner 决定 #1563/7392828569](https://github.com/kaicreator-mm/domain-harness/issues/1563#issuecomment-7392828569)、[独立路线审核 #7392465399](https://github.com/kaicreator-mm/domain-harness/issues/1563#issuecomment-7392465399)、[0.11.8 正式收尾 #1618/7392873918](https://github.com/kaicreator-mm/domain-harness/issues/1618#issuecomment-7392873918)。
