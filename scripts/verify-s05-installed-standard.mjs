@@ -46,13 +46,13 @@ const types = [
   'DurableResultView', 'OperationRef', 'OperationObservation', 'OperationReadback', 'OperationAdapter', 'ArtifactReference',
   'ControlAction', 'WaitKind', 'WaitVerification', 'WaitSource', 'WaitSpec', 'WaitEvent', 'PendingWaitView', 'AcceptedWaitInput', 'DueWaitView', 'DueWaitPage',
   'MemorySelection', 'ContextProjection', 'PreparedMemoryModelRequest',
-  'CliRunOptions', 'HttpLimits', 'HttpRequest', 'HttpResponse', 'TypedDecisionAdapter', 'TypedDecisionProjection', 'TypedDecisionRequest', 'TypedDecisionResult',
+  'ExecutionFlowRecord', 'ExecutionFlowSnapshot', 'CliRunOptions', 'HttpLimits', 'HttpRequest', 'HttpResponse', 'TypedDecisionAdapter', 'TypedDecisionProjection', 'TypedDecisionRequest', 'TypedDecisionResult',
 ];
 
 /** 安装后检查实际字节、公开根运行行为并准备类型探针；调用者仍须完成原有 TYPECHECK。 */
 export function verifyS05InstalledStandard({ packageDir, installed, consumer, actorConsumer, consumerNode, packedPaths, run }) {
-  assert.equal(values.length,46); assert.equal(types.length,150);
-  assert.equal(new Set(values).size,46); assert.equal(new Set(types).size,150);
+  assert.equal(values.length,46); assert.equal(types.length,152);
+  assert.equal(new Set(values).size,46); assert.equal(new Set(types).size,152);
   assert.ok(packedPaths.includes('README.md'));
   assert.ok(packedPaths.includes('dist/standard-cli.js'));
   assert.ok(packedPaths.includes('dist/standard-cli.d.ts'));
