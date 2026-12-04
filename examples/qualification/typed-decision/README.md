@@ -5,3 +5,6 @@ Actual evidence runs also require DH_SOURCE_HEAD (exact source commit); actual p
 
 ## Second actual non-chat implementation
 verify-embedding.ts uses the same Catalog branch, real embedding-3 via an explicit host credential and HTTPS, two actual semantic calls plus native/missing zero-call controls. The actual response vectors and scores are archived; the raw provider HTTP body is not stored. The observed response hash cannot be reconstructed from the reduced evidence. Configured profile digest is not a supplier weight hash. A preliminary separate connectivity probe used one additional provider request. MiniLM CPU download failed (network timeout); unrun candidate scripts are excluded from the delivered tree, no local NLI quality claim.
+
+## T07c visible predecision context
+Optional host-authorized bounded visible prior turn is included in the actual Business projection and actual embedding query; same utterance, different prior turn, distinct actual abstention vs not-preview, both ASK and zero effects. Existing native/missing zero-call and two positive-model witnesses retained. First stricter test failed on conservative abstention (job_01M9144QFF00FBS83HASB7PJ5G); unchanged contexts/threshold, rerun records both actual vectors. Scoped author contrast, independent equivalence to sealed fixture pending.

@@ -6,3 +6,5 @@ The host binds loopback only; a trusted SSH tunnel may connect hosts. The token 
 Local protocol regression: `node examples/qualification/remote-workflow/verify-local.mjs`. This uses two actual processes but one device, a synthetic source-regression pin, and no remote host. The separate staged archive witness uses its actual SHA256 and is not substituted by this regression.
 
 Actual second-host staged qualification: see evidence/two-host-packed.receipt.json and matching client/remote records. A resumed checksum-verified archive transfer completed and both hosts installed the same SDK at Node22.12.0. The real remote host and parent returned independently identified runs and the same correlation/validation reference. The old single-device receipt remains historical. No final Windows or independent acceptance claim.
+
+T07c P2-01: independent receipt #1854/7419568456 accepts the actual Catalog P3 read-only remote quote as a scoped equivalent business witness of V3, not literal sealed Workshop W-base execution. The actual two-host/protocol/currentness/remote run/independent result checks remain accepted. No additional two-host experiment or W-base claim.

@@ -88,7 +88,7 @@ try{
   for(const folder of ['native-domain-app/combined','native-domain-app/action','qualification/workshop','qualification/source-evidence','qualification/typed-decision','qualification/evolution','native-domain-app/maintenance','qualification/procurement-witness']){
     cpSync(join(root,'examples',folder),join(source,folder),{recursive:true});
   }
-  const entries=['native-domain-app/action/host.ts','native-domain-app/maintenance/verify.ts','qualification/workshop/verify-ml.ts','qualification/source-evidence/verify.ts','qualification/workshop/verify-ext-solver.ts','qualification/workshop/verify-professional-archive.ts','qualification/evolution/verify-evolution-archive.ts'];
+  const entries=['native-domain-app/action/host.ts','native-domain-app/maintenance/verify.ts','qualification/workshop/verify-ml.ts','qualification/source-evidence/verify.ts','qualification/workshop/verify-ext-solver.ts','qualification/workshop/verify-professional-archive.ts','qualification/evolution/verify-evolution-archive.ts','qualification/evolution/verify-remediation-archive.ts'];
   writeFileSync(join(combined,'tsconfig.json'),JSON.stringify({compilerOptions:{target:'ES2022',module:'NodeNext',moduleResolution:'NodeNext',strict:true,exactOptionalPropertyTypes:true,noUncheckedIndexedAccess:true,skipLibCheck:true,
     types:['node'],typeRoots:[join(root,'node_modules/@types')],rootDir:'src',outDir:'dist'},files:entries.map(v=>'src/examples/'+v)},null,2));
   run('TYPECHECK',process.execPath,[join(root,'node_modules/typescript/bin/tsc'),'--pretty','false','-p',join(combined,'tsconfig.json')],combined);
@@ -101,6 +101,7 @@ try{
   assert.match(run('SOLVER',node,[join(target,'qualification/workshop/verify-ext-solver.js')],combined),/WORKSHOP_EXT_PASS/u);
   assert.match(run('PROFESSIONAL',node,[join(target,'qualification/workshop/verify-professional-archive.js')],combined),/PROFESSIONAL_ARCHIVE_CONSUMPTION_PASS_SCOPED/u);
   assert.match(run('EVOLUTION',node,[join(target,'qualification/evolution/verify-evolution-archive.js'),join(target,'qualification/evolution/evidence/live-evolution.json'),'0fe3df28562486f6cda561892c88e6a7c22e51218aa07f50aafa3477d9dafba6'],combined),/EVOLUTION_ARCHIVE_CONSUMPTION_PASS_SCOPED/u);
+  assert.match(run('EVOLUTION',node,[join(target,'qualification/evolution/verify-remediation-archive.js')],combined),/T07_REMEDIATION_ARCHIVE_PASS_SCOPED/u);
   let maintenance='NOT_RUN_PYTHON_NOT_CONFIGURED',professionalML='NOT_RUN_PYTHON_NOT_CONFIGURED';
   if(process.env.DH_PYTHON){
     for(const scenario of ['baseline','revision','unknown','invalid','no-current'])assert.match(run('MAINTENANCE',node,[join(target,'native-domain-app/maintenance/verify.js'),'native',scenario],combined),/PASS_NESTED_MAINTENANCE/u);
