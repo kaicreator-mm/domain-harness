@@ -1,3 +1,5 @@
+> **CURRENT SUPERSESSION — historical scoped admission retained.** The owner-confirmed project architecture ([CORE-01B](../specs/domain-harness/core.md)), [Evolution design](../architecture/DomainHarness_EVOLUTION_ARCHITECTURE.md) and [revised final SDK scope](./DomainHarness_v0.11.9_FINAL_SDK_SCOPE.md) supersede the App-first implementation write set and task ordering below. Original A/B/C/D and final business predicates, source evidence and independent admission #1619/7393939038 remain valid in their exact scope. New public capability/communication/model replacement/remote and actual training-management deltas are not covered by that admission. #1845 is held pending affected-only reconciliation. Do not implement from this historical task ordering or claim the revised scope independently frozen.
+
 # 0.11.9 admitted product contract, binding reconciliation and task DAG
 STATUS=CONTROLLER_FROZEN_SCOPED_PRODUCT_L1_MINIMAL_L2
 OWNER_SCOPE=#1563/7392828569
