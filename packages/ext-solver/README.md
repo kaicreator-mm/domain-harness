@@ -11,3 +11,5 @@ const outcome = solveResourceSchedule({
   horizon: 8, closed: {}
 }, {maxNodes:10000, timeoutMs:100});
 ```
+
+同合同专业实现对照（在 monorepo 根目录）：先构建 SDK 和 Ext，在隔离 Python 环境安装 SciPy，再执行 `DH_PYTHON=/path/to/venv/bin/python npm run test:ext`。同一 Workshop Workflow 以原生搜索及实际 SciPy MILP 分别求解并由业务验证器核验；未设置该变量仅运行原生测试，不声称双实现通过。专业 Python 依赖由宿主按需提供，不进入 SDK/Ext npm 依赖。
