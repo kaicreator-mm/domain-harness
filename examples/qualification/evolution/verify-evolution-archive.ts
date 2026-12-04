@@ -75,6 +75,16 @@ try{
   const current=await evaluatePrice(await prices.read(corrected.activeRef),[demand(6,7500),demand(7,7500)]);
   assert.ok(current.rows.every(r=>quoteCheck(r,known.unitCents)));
   assert.equal(current.rows[0]?.terminal.status,'COMPLETE');assert.equal(current.rows[1]?.terminal.status,'REJECT');
+  // D3: after repair, independently consume the exact original defective version in an isolated no-effect domain.
+  const defectiveAfterRepair=await evaluatePrice(await prices.read(bad),[demand(2,4000),demand(3,4000)]);
+  assert.ok(defectiveAfterRepair.rows.every(r=>r.terminal.status==='COMPLETE'&&r.guard?.status==='COMPLETE'&&!quoteCheck(r,known.unitCents)));
+  assert.deepEqual(defectiveAfterRepair.rows.map(r=>r.terminal.status==='COMPLETE'?r.terminal.value.totalCents:null),[1600,2400]);
+  assert.deepEqual(defectiveAfterRepair.effects,{stock:5,version:0,effects:0});
+  const deniedOld=await prices.adopt(corrected,bad,verifyRepair,()=>true,()=>true);
+  assert.equal(deniedOld.status,'REJECT');
+  assert.equal(corrected.activeRef,repaired);
+  const defectiveIsolation={oldRef:bad,newRef:repaired,repairFeedbackRef:corrected.feedbackRef,oldAsset:defectiveAfterRepair.asset,
+    isolatedRuns:defectiveAfterRepair.rows,reference:known,deniedOld,activeRefUnchanged:corrected.activeRef,effects:defectiveAfterRepair.effects};
   const restored=selected(await prices.rollback(corrected,verifyRepair,()=>true,()=>true));
   assert.equal(restored.activeRef,good);
   assert.deepEqual(current.effects,{stock:5,version:0,effects:0});
@@ -88,7 +98,7 @@ try{
   const record={status:'EVOLUTION_ARCHIVE_CONSUMPTION_PASS_SCOPED',sourceArchive:sha,sourceHead:source.sourceHead,
     modelCalls:0,foreignContractDenied:true,unauthorizedDenied:true,
     generatedAsset:{ref:candidate,asset:await budget.read(candidate)},repairedAsset:{ref:repaired,asset:await prices.read(repaired)},
-    adopted,rollback,corrected,restored,validationSources,future,current,effects:0};
+    adopted,rollback,corrected,restored,validationSources,future,current,defectiveIsolation,effects:0};
   if(process.env.DH_EVOLUTION_REPLAY_OUT)await writeFile(process.env.DH_EVOLUTION_REPLAY_OUT,JSON.stringify(record,null,2)+'\n',{flag:'wx'});
   console.log(JSON.stringify({status:record.status,sourceArchive:sha,modelCalls:0,assetRefs:[candidate,repaired],validationSources:sourceRefs.size,
     futureRemaining:future.value.remainingCents,currentStatuses:current.rows.map(r=>r.terminal.status),effects:0}));

@@ -37,6 +37,8 @@ export interface CatalogReasoningOptions {
   readonly typedDecision?: TypedDecisionElement;
   /** Optional actual preview request; exact native command or bounded model interpretation. */
   readonly previewIntent?: string;
+  /** Host-authorized visible prior turn, not a label, permission or postdecision result. */
+  readonly previewContext?: Readonly<{role:"user"|"assistant";text:string}>;
   /** App-owned qualified pure semantic experience; never an effect or approval. */
   readonly previewExperience?: CatalogPreviewExperience;
   readonly limits?: WorkflowLimits;
@@ -154,10 +156,12 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
     let typedPreview=false;
     let nativePreview=intent===undefined?!options.model&&!options.previewExperience&&!options.typedDecision:intent.toLowerCase()==='preview';
     if(!nativePreview&&options.typedDecision&&!options.model&&!options.previewExperience){
+      const visible=options.previewContext;
+      if(visible!==undefined&&(!['user','assistant'].includes(visible.role)||typeof visible.text!=='string'||!visible.text.trim()||Buffer.byteLength(visible.text)>1024))return deny('CATALOG_PREVIEW_CONTEXT_INVALID');
       const request:TypedDecisionRequest={
-        decisionId:'catalog.preview-intent',revision:'1',goal:'Decide whether the current user request asks for a read-only book price quote. No reservation or effects.',
+        decisionId:'catalog.preview-intent',revision:visible?'2':'1',goal:'Decide whether the current user request asks for a read-only book price quote. No reservation or effects.',
         factsRef:'request@'+epoch,planRef:'catalog-preview',assetRefs:[demand.revision,...(options.packagePin?[options.packagePin]:[])],
-        context:{utterance:intent??'',request:demand,task:'Read-only catalog price preview. No effect permission.'},
+        context:{utterance:intent??'',request:demand,task:'Read-only catalog price preview. No effect permission.',...(visible?{visiblePriorTurn:{role:visible.role,text:visible.text}}:{})},
         candidates:[{id:'preview',definition:'User wants to see the current price or total cost without placing an order.'},
           {id:'not-preview',definition:'User requests another action, or does not ask for the price preview.'}]
       };
