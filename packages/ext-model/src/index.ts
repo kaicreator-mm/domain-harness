@@ -30,3 +30,5 @@ export class CliDecisionAdapter implements TypedDecisionAdapter {
     throw Error('NATIVE_DECISION_RESPONSE');
   }
 }
+export {CliKnnRegressor} from './regression.js';
+export type {KnnRegressionInput,KnnRegressionResult} from './regression.js';
