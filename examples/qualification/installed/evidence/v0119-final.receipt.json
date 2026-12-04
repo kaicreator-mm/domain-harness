@@ -1,0 +1,28 @@
+{
+  "acceptedHead": "6a343b50b4ae06b2b68ed38e46c7204c3501a347",
+  "acceptedReceipt": "#1854/7420942303",
+  "acceptedCi": "3469 SUCCESS",
+  "packSourceHead": "28f0b6afa86bd3ca2a7e0bf997dc68666281490d",
+  "packSourceTree": "b5f20447f44edc368aa9c23009480437ba66c3bb",
+  "archiveRef": "refs/heads/archive/v0.11.9-candidate",
+  "archiveHead": "03c63baa73b145addf37c844fc6b40a4a863e982",
+  "archiveTree": "fd8c040e6e32bf800ecdc62f6a5cb7ac75050ded",
+  "buildJob": "job_01M916BTP200CZM092YC2MF3XS",
+  "archiveJob": "job_01M916FD4R0012NV82X02ESTGG",
+  "archiveReadbackJob": "job_01M916NF1Z0045AYMVJX76FQC2",
+  "linuxJob": "job_01M916EMBQ0009H3BF51SXS1A4",
+  "windowsJob": "job_01M916GE5A00MEE55HWZSN0JG5",
+  "windowsReadbackJob": "job_01M916KV2R00TKZKAZM8132PR4",
+  "windowsStageSha256": "3470652f4a12c396f1b8502bc37e0cfa62545a8ff1009efa2cd5b3cafc0a199e",
+  "evidenceSha256": {
+    "examples/qualification/installed/evidence/v0119-pack-set.json": "77b93954f74b163b9308d91375ce632150bb84a0eef7096767b1e28c90b761c3",
+    "examples/qualification/installed/evidence/v0119-sdk-linux-node22.json": "ee23f4e50649c3f93cb54fa80ecfc225252002105380d9d11abb6c2e47e13989",
+    "examples/qualification/installed/evidence/v0119-ext-linux-node22.json": "7ba1d40469aa05d405cf5c5fb9ba78ba8678161104670e867c571c41a4f1167f",
+    "examples/qualification/installed/evidence/v0119-sdk-windows-node22.json": "920875be8d5dfaa25181a1d336b1356127d0beaa1d9e7198c938224355e3e958",
+    "examples/qualification/installed/evidence/v0119-ext-windows-node22.json": "4c4e6e2d7a966099e1257570792e8050d31d1b4b49ad1939d1ec5dfc3b5b889b",
+    "examples/qualification/installed/evidence/v0119-original-domains-linux.json": "7521a75a75c54215dca34ea6b5d6f5c08d7eb4f6b3b5ae78a7b9319d4cfd941b",
+    "examples/qualification/procurement-witness/evidence/v0119-final-package-lock.json": "e7ef5601418bce27bbaf093e76ea187285648e280789a1a3d6aae0e73d6a4ff7",
+    "examples/qualification/procurement-witness/evidence/v0119-final-run.jsonl": "a75669dd7c2a6be4dbbf64365508b5217a68f577c84d1c55e85daef4a03a30fb"
+  },
+  "scope": "actual version 0.11.9 four npm archives, unchanged runtime/type/Skill bytes; Linux/Windows Node22.12.0 same archive identities, SDK and Ext consumers; Linux real historical maintenance, procurement36 and original two domains. No new ML inference or live model calls; inherited scoped independent acceptance. Windows optional Python NOT_RUN. Final exact CI and separate release authorization remain."
+}

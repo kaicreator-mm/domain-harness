@@ -1,0 +1,46 @@
+{
+  "status": "NATIVE_SDK_ONLY_CONSUMER_PASS",
+  "directDependencies": [
+    "@kaicreator/domain-harness"
+  ],
+  "sha256": "c3dde40b72bed7a631a44af573c3f1e1f9544f241c6bccb292c75bb205a8e1cc",
+  "packageVersion": "0.11.9",
+  "consumerRuntime": {
+    "node": "22.12.0",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "consumerNpmVersion": "11.19.0",
+  "standardS05": {
+    "readmeSha256": "f3db7d22d335cceae9abc6331b3be071da81fc054dfb6ce452b2bc91e7357983",
+    "skillFiles": 35,
+    "skillExamples": 11,
+    "foundation": true,
+    "memoryRoot": true,
+    "strictNativeActor": true,
+    "runtimeExports": 46,
+    "typeImports": 152
+  },
+  "api": "public-root",
+  "runtime": true,
+  "typescript": true,
+  "dependencyTree": true,
+  "deniedPrivateSubpath": true,
+  "rootReaderBudget": true,
+  "deniedReaderBeforeEffects": true,
+  "deniedHookBeforeEffects": true,
+  "sqliteRuntime": true,
+  "sqliteCasTwoConnections": true,
+  "sqliteSanitizedOpenError": true,
+  "noTransactionControlHook": true,
+  "vectorGraphRuntime": true,
+  "expressionRuntime": true,
+  "intentWorkflows": true,
+  "authorizedAction": true,
+  "combinedProduct": true,
+  "referenceCatalogReasoning": true,
+  "referenceCatalogCli": true,
+  "executionFlowStates": true,
+  "executionFlowConsumer": true,
+  "referenceMaintenance": "PASS_SCOPED"
+}

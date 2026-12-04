@@ -1,0 +1,36 @@
+{
+  "status": "NATIVE_EXT_CLEAN_INSTALL_PASS_SCOPED",
+  "runtime": {
+    "node": "22.12.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "packages": {
+    "@kaicreator/domain-harness": {
+      "version": "0.11.9",
+      "sha256": "c3dde40b72bed7a631a44af573c3f1e1f9544f241c6bccb292c75bb205a8e1cc"
+    },
+    "@kaicreator/dh-ext-solver": {
+      "version": "0.11.9",
+      "sha256": "583fb72ea44a5082fa6ca8bd057a2829b24bd91d720bdba01e449d221e3a8539"
+    },
+    "@kaicreator/dh-ext-data": {
+      "version": "0.11.9",
+      "sha256": "b54d90804078ce536a2d3c7789b0ef17a5a4d32f140a8ea3a4ebb52d3aba3c1e"
+    },
+    "@kaicreator/dh-ext-model": {
+      "version": "0.11.9",
+      "sha256": "b24d6db25877a10de3ae2ff2ecba47772a40510a5bfdb8239ddaf1cc448ffeaf"
+    }
+  },
+  "independentData": true,
+  "independentSolver": true,
+  "independentModel": true,
+  "combinedBusiness": true,
+  "installedTypecheck": true,
+  "professionalEvidenceReplay": true,
+  "evolutionEvidenceReplay": true,
+  "maintenance": "NOT_RUN_PYTHON_NOT_CONFIGURED",
+  "professionalML": "NOT_RUN_PYTHON_NOT_CONFIGURED",
+  "liveModelCalls": 0
+}
