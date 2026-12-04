@@ -1,10 +1,24 @@
-<!-- DH_V011X_OWNER_MODEL_STAGE_INSERT -->
-## 【CURRENT · Owner 插入类型决策模型阶段与顺延旧规划】
-- 0.11.9：SDK 架构优化与进化准备，原 SDK train 0.11.0–0.11.9 最终产品资格保持。真实模型/工具调用、替换、跨设备、可信证据和 V4/V5 最小进化验证仍必需；V6 实际训练管理、权重更新、checkpoint 评估及模型消费整体移至 .10，.9 仅保留可供 Evolution 消费的真实源绑定决策证据/反馈准备；不设训练发布门，不弱化 O70-15。
-- [0.11.10 类型决策模型微调与进化](./DomainHarness_v0.11.10_DECISION_MODEL_EVOLUTION_SCOPE.md)：新插入项目阶段。以最近的 [12月3日四阶段范围 #1563/7392322105](https://github.com/kaicreator-mm/domain-harness/issues/1563#issuecomment-7392322105)、[独立审查 #7392465399](https://github.com/kaicreator-mm/domain-harness/issues/1563#issuecomment-7392465399)、[修订方案 #7392562594](https://github.com/kaicreator-mm/domain-harness/issues/1563#issuecomment-7392562594) 为内容来源：原 **0.11.10 动态智能成果固化 → 0.11.11**，原 **0.11.11 已有领域资产进化 → 0.11.12**；.13+ 未分配。11月21日 R6 的独立 Shadow/Promotion 分期是历史方案，不是本次顺延依据。验证、授权、版本交付、回退与反馈为两种进化共用生命周期，不能独立取代两个业务建设目标。原 .9 最小 V4/V5 真实闭环保留，后续 .11/.12 扩展完整业务能力，按实际依赖可并行，不重复验证。原 #7392828569 确认 SDK .9 终点、Backend 独立，未冻结独立 .10/.11 SDK 版本；本轮新编号为项目 Evolution 建设阶段，不改产品归属。
-- .10+ 是项目级 Evolution 建设阶段，Business/Extension 为主，不强制 SDK 重构或 Backend 独立发行编号；Forge/Simulator/Backend 仍独立产品。旧 #7392828569 不强制 SDK .10/.11 的产品边界保留，阶段编号以本段更新为准。
-- .9 [采用合同](./DomainHarness_v0.11.9_FINAL_SDK_ADMITTED_CONTRACT.md) 已采纳 #1845/7410442065 实际独立 seal；T03–T05、V1–V5 按真实依赖启动，不重封不变谓词；原 V6 seal/技术 fixture 完整转入 .10，不能宣称训练完成。旧训练必须作为 .9 release gate 的措辞被本段覆盖。
-<!-- /DH_V011X_OWNER_MODEL_STAGE_INSERT -->
+<!-- DH_V011X_CANONICAL_REMAINING_VERSION_INDEX -->
+# CURRENT · 0.11.x 唯一剩余版本索引（2026-12-04）
+PROJECT_MASTER=#1563
+SOURCE_DECISIONS=#1563/7392322105,#1563/7392562594,#1563/7392828569,#1563/7411701382,#1563/7412120122
+此索引为当前版本编号、内容及主 Issue 的唯一规划入口；项目级架构以 CORE-01B/ARCH 为准，Evolution 长期设计以 #1846 为准，各版本实际实施与资格以对应主 Issue 最新合同/精确裁决为准。以下所有其他路线图、CURRENT 段和历史候选仅用于追溯，不得用于重新推断或覆盖当前版本编号。改变本表必须有明确 Owner 决定，同步 #1563、受影响版本主 Issue、本表及 Evolution 专项；历史裁决保留，不默默改号。
+
+| 版本 | 唯一主 Issue | 正式规划内容 | 当前状态 |
+| --- | --- | --- | --- |
+| 0.11.9 | [#1619](https://github.com/kaicreator-mm/domain-harness/issues/1619) | SDK 架构优化与进化准备；最终 SDK rewrite qualification | IMPLEMENTATION_IN_PROGRESS |
+| 0.11.10 | [#1847](https://github.com/kaicreator-mm/domain-harness/issues/1847) | 类型决策模型微调与进化 | PLANNED_SCOPE_ONLY |
+| 0.11.11 | [#1848](https://github.com/kaicreator-mm/domain-harness/issues/1848) | 动态智能成果固化（原 .10 顺延） | PLANNED_SCOPE_ONLY |
+| 0.11.12 | [#1849](https://github.com/kaicreator-mm/domain-harness/issues/1849) | 已有领域资产进化（原 .11 顺延） | PLANNED_SCOPE_ONLY |
+| 0.11.13+ | — | 未规划 | UNASSIGNED |
+
+- .9 [正式采用合同](./DomainHarness_v0.11.9_FINAL_SDK_ADMITTED_CONTRACT.md)：T01 合同与 #1845 Oracle 已封存，T02 复用，T03–T05 及 T06 V1–V5 按实际依赖实施，V6 仅可信决策证据/经验及反馈准备。实际模型/工具调用及替换、跨设备子 Workflow、V4/V5 两类最小真实进化闭环、V7/O70-15、packed SDK、当前历史 Demo、Windows/Linux Node22.12、exact CI 及最终组合资格均保留。原 V6 实际训练/微调/权重更新/checkpoint 评估与采用完整移交 .10，不是 .9 退出门。
+- .10 [专项](./DomainHarness_v0.11.10_DECISION_MODEL_EVOLUTION_SCOPE.md)：真实决策时领域条件化输入及独立数据、实际微调/训练管理、独立评估、合格模型资产及 Task Workflow 实际消费；量化按实际部署需要。继承 E08 和 #1845/7410442065 原训练技术封存，不假称已有模型合格；实际技术管理和模型质量均独立报告，.10 模型交付需合格。
+- .11：将真实有效动态结果转化为可验证、可复用的领域 Knowledge/Rule/Content/Function/Workflow 等资产；未来实际任务使用新输入验证业务收益，不把缓存、旧事实、预制答案当新能力。扩展 .9 V4，不重复已通过实证。
+- .12：从真实业务结果及 lineage 归因已有 Knowledge/Rule/Context/Prompt/Model/Function/父子当前 Workflow 等问题，LLM 与确定性/形式化工具协作、证据不足 UNKNOWN；有界修复、独立前后对照、未来真实消费/反馈。扩展 .9 V5，不重复历史 E01–E07。
+- .11/.12 共用候选→独立验证→授权→兼容根合同版本交付→真实消费/反馈及回退；不相容则拒绝或显式 Domain App 版本变更。Shadow Qualification 和 Governed Promotion 是共同生命周期，不是单独顺延版本。11月21日 R6 #7050409997 仅历史；正确来源为12月3日两起点产品范围及纠错收据。按实际依赖并行，不强制 .10 特定模型质量阻塞全部 .11/.12，也不强制 .11 全部完成后才修复现有资产。
+- .9 是原 0.11.0–.9 SDK train 最终重构/资格；.10–.12 为项目 Evolution 建设阶段，主要 Business/Extension，不是强制 SDK 再重构或独立 Backend/Forge/Simulator 发布编号。后续各阶段当前只登记范围，不是实施准入或已发布。无需重复历史审核；仅实际变化受影响验证。
+<!-- /DH_V011X_CANONICAL_REMAINING_VERSION_INDEX -->
 
 <!-- DH_V011X_PROJECT_ARCHITECTURE_SCOPE_RECONCILIATION -->
 ## 【CURRENT · 项目架构与最终 SDK 范围修订】
