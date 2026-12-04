@@ -1,18 +1,19 @@
 <!-- DH_V011X_CANONICAL_REMAINING_VERSION_INDEX -->
 # CURRENT · 0.11.x 唯一剩余版本索引（2026-12-04）
 PROJECT_MASTER=#1563
-SOURCE_DECISIONS=#1563/7392322105,#1563/7392562594,#1563/7392828569,#1563/7411701382,#1563/7412120122
+SOURCE_DECISIONS=#1563/7392322105,#1563/7392562594,#1563/7392828569,#1563/7411701382,#1563/7412120122,#1563/7413219245
 此索引为当前版本编号、内容及主 Issue 的唯一规划入口；项目级架构以 CORE-01B/ARCH 为准，Evolution 长期设计以 #1846 为准，各版本实际实施与资格以对应主 Issue 最新合同/精确裁决为准。以下所有其他路线图、CURRENT 段和历史候选仅用于追溯，不得用于重新推断或覆盖当前版本编号。改变本表必须有明确 Owner 决定，同步 #1563、受影响版本主 Issue、本表及 Evolution 专项；历史裁决保留，不默默改号。
 
 | 版本 | 唯一主 Issue | 正式规划内容 | 当前状态 |
 | --- | --- | --- | --- |
-| 0.11.9 | [#1619](https://github.com/kaicreator-mm/domain-harness/issues/1619) | SDK 架构优化与进化准备；最终 SDK rewrite qualification | IMPLEMENTATION_IN_PROGRESS |
+| 0.11.9 | [#1619](https://github.com/kaicreator-mm/domain-harness/issues/1619) | SDK 架构优化、Ext 可复用组件库首期交付与进化准备；最终 SDK rewrite qualification | IMPLEMENTATION_IN_PROGRESS |
 | 0.11.10 | [#1847](https://github.com/kaicreator-mm/domain-harness/issues/1847) | 类型决策模型微调与进化 | PLANNED_SCOPE_ONLY |
 | 0.11.11 | [#1848](https://github.com/kaicreator-mm/domain-harness/issues/1848) | 动态智能成果固化（原 .10 顺延） | PLANNED_SCOPE_ONLY |
 | 0.11.12 | [#1849](https://github.com/kaicreator-mm/domain-harness/issues/1849) | 已有领域资产进化（原 .11 顺延） | PLANNED_SCOPE_ONLY |
 | 0.11.13+ | — | 未规划 | UNASSIGNED |
 
 - .9 [正式采用合同](./DomainHarness_v0.11.9_FINAL_SDK_ADMITTED_CONTRACT.md)：T01 合同与 #1845 Oracle 已封存，T02 复用，T03–T05 及 T06 V1–V5 按实际依赖实施，V6 仅可信决策证据/经验及反馈准备。实际模型/工具调用及替换、跨设备子 Workflow、V4/V5 两类最小真实进化闭环、V7/O70-15、packed SDK、当前历史 Demo、Windows/Linux Node22.12、exact CI 及最终组合资格均保留。原 V6 实际训练/微调/权重更新/checkpoint 评估与采用完整移交 .10，不是 .9 退出门。
+- .9 同步完成 Ext 首期真实可复用组件库：T02 组件归属/依赖/裁剪清单与提取，T04 实际 Model/ML/Solver 及已有高复用轻量组件，T05 统一证据，T06 真实组合替换，T07 核心独立安装与 Ext 独立安装/组合消费、能力索引。长期持续丰富，不以空包或全部分类为退出门；不改变 .10–.12 编号。详见正式采用合同及 [Owner 决定 #1563/7413219245](https://github.com/kaicreator-mm/domain-harness/issues/1563#issuecomment-7413219245)。
 - .10 [专项](./DomainHarness_v0.11.10_DECISION_MODEL_EVOLUTION_SCOPE.md)：真实决策时领域条件化输入及独立数据、实际微调/训练管理、独立评估、合格模型资产及 Task Workflow 实际消费；量化按实际部署需要。继承 E08 和 #1845/7410442065 原训练技术封存，不假称已有模型合格；实际技术管理和模型质量均独立报告，.10 模型交付需合格。
 - .11：将真实有效动态结果转化为可验证、可复用的领域 Knowledge/Rule/Content/Function/Workflow 等资产；未来实际任务使用新输入验证业务收益，不把缓存、旧事实、预制答案当新能力。扩展 .9 V4，不重复已通过实证。
 - .12：从真实业务结果及 lineage 归因已有 Knowledge/Rule/Context/Prompt/Model/Function/父子当前 Workflow 等问题，LLM 与确定性/形式化工具协作、证据不足 UNKNOWN；有界修复、独立前后对照、未来真实消费/反馈。扩展 .9 V5，不重复历史 E01–E07。

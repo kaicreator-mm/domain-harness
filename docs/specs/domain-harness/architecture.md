@@ -19,6 +19,10 @@ Device / OS / Language / Host
 
 层次描述职责及依赖，不是强制三包、三根类、三 ABI 或逐层转发。现行 Node/TypeScript SDK 单一公开产品包含 KDP 与 Standard Library；其他环境可有不同实现，不反向绑定具体业务。Kernel/SDK 本身也可含实现这些职责的 Business 代码（CORE-05/06），不改变 Domain App 领域任务的所有权。纯函数直接使用原生能力。Kernel 复用平台已有基础原语，不另造 OS/语言 Runtime；Windows/Linux Node 共用实现，差异才适配。KDP 唯一生命周期根不是业务 Workflow 根。
 
+### Ext · 可选可复用组件库
+
+Ext 与 SDK/Business 共用原生 Package、Element、Function、Workflow 及执行证据合同，不是强制中间运行层。核心 SDK 稳定精简，Ext 持续丰富通用数据、知识、规则、模型、算法、交互、流程等实际复用能力，Business 负责领域语义及组合。保持同一 monorepo 内独立可选包：Business → SDK/Ext；Ext → SDK 公开入口及必要 Ext（显式无环）；SDK 不依赖 Ext。每包可独立构建/测试/安装，附根接口、用途限制、依赖环境资源、真实示例、Skill/能力索引；供生成期选择和未来构建期裁剪组合。当前不强制物理拆尽 SDK 或建设动态加载器/全平台裁剪器。[Owner 决定 #1563/7413219245](https://github.com/kaicreator-mm/domain-harness/issues/1563#issuecomment-7413219245)。
+
 ## ARCH-02 · Package 插件
 
 Package = ESM 模块集合，由原生 `import/export`、npm `dependencies/exports` 实现静态插件组织。App 显式 import 选定插件/Core 集合，不在运行时发现下载插件，也不构建另一套 Package Loader/Dependency Resolver。

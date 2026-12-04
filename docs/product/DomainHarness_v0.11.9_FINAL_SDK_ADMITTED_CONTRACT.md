@@ -1,3 +1,15 @@
+> **CURRENT · Owner Ext 首期实际交付增量（2026-12-04）。** [Owner 决定 #1563/7413219245](https://github.com/kaicreator-mm/domain-harness/issues/1563#issuecomment-7413219245)；与原独立准入/封存叠加，保留所有未变谓词。下文 T02 零强制源码写仅指原 K1/S1，T04 可选扩展表述不再允许完全省略首期 Ext 交付。原 .10–.12 范围不变。
+
+## Ext 可复用组件库 · 本版实施与退出条件
+
+- **T02/E1**：实际盘点现有 Standard/Function、示例及依赖，分类为核心必需、Ext 可复用、Business 专属。形成组件归属、显式依赖闭包和未来裁剪清单；优先迁移/提取非核心实际高复用实现，不为目录结构重写已合格核心。保留现有单根入口与平台 floor；确需影响核心公开合同的调整仅按实际差异准入和验证。
+- **T04/E2**：实际交付 Model、ML、Solver 首批 Ext 能力，沿用已封存真实同合同模型/工具替换与专业 ML 实证。按实际内聚性组织独立可选 npm workspace/package（候选 ext-model/ext-ml/ext-solver）；从现有实现主动提取高价值轻量数据、知识、规则、Workflow 等组件。不限于专业依赖，丰富度以实际功能和消费衡量，不强制包数量、空壳、无用抽象或全部长期分类。SDK 不引入专业依赖。
+- **T05/E3**：Ext 使用已有 Outcome/Evidence/Memory 合同，实际身份、版本、输入输出、验证、终态及来源可追溯，无第二存储或执行框架。
+- **T06/E4**：真实 Business 组合消费 Ext，同合同替换不重写业务 Workflow；实际业务结果与拒绝/失败由独立参考验证。新增复用组件提供真实消费或代表性可执行用例，不能用 mock/echo/空包冒充。
+- **T07/E5**：核心 clean pack 独立安装且无默认 Ext/专业依赖；实际 Ext 独立安装和组合消费；依赖显式无环、只用公开 SDK API、真实构建/测试、根接口/能力索引/Skill/用途限制/依赖环境资源/例子完整。保留 V1–V7（V6 readiness only）、O70-15、Windows/Linux Node22.12、exact CI 及最终独立验收。未实际完成 E1–E5 不得称本版 Ext 已交付；不默认 npm publish。
+
+采用现有 Git monorepo、原生 ESM 与直接依赖；SDK 做减法，Ext 做加法，Business 做组合，Evolution 做持续优化。Business → SDK/Ext，Ext → SDK 公开入口及必要 Ext（无环），SDK 不依赖 Ext。未来 DomainForge 构建期选择和裁剪组合，不建设运行期 Loader、注册器、强制基类、全平台裁剪器或强制拆尽 SDK。长期能力地图 data/model/ml/solver/knowledge/rule/workflow/interaction/document/media/service/evolution，按实际复用需求持续丰富。T02/T04/T05 可并行，T06/T07 依实际依赖；仅新增包装/组合或确实受影响谓词集中独立验证，不重复历史研究或已封存 Oracle。无新增核心 API 自动授权，未完成实施及验证不得标 PASS。
+
 > **CURRENT · Owner stage split and sealed-slice adoption.** 0.11.9 is architecture optimization/evolution readiness, not model fine-tuning. Actual training-management/weight update/checkpoint evaluation/adoption V6 is transferred in full to [0.11.10 decision model evolution](./DomainHarness_v0.11.10_DECISION_MODEL_EVOLUTION_SCOPE.md). Within .9 V6 becomes readiness only: actual trusted predecision context/candidates/asset revisions/actual inference, validated result and business feedback refs usable by independent Evolution, no new training-specific API or corpus/weight update required. Retain T03–T05 and T06 V1–V5, V7/O70-15 without weakening real positive model/solver replacement, independent remote and two limited evolution witnesses. Adopt actual independent seal #1845/7410442065 (oracle eb1155e98c21f877c85643c54e09758f2841b7a9 / d0be5c4086a97f2631d014482d30bc4e19f0bc22, manifest SHA256 936f925812e757ac8633649934244cfc09ceed1a3b43da41c596a348f84fba0c); unchanged sealed slices ready directly, original V6 technical predicates and fixture transfer intact to .10. No reseal of unchanged predicates; no implementation reading acceptance/heldout labels. CI3439 old durable recovery failure remains integration block. Prior statements requiring actual training for .9 release and pending oracle are superseded, not treated as PASS. T02 reuse confirmed; start T03/T04/T05, V4/V5 subject to actual dependencies. No new core API or overall readmission. Final SDK release requires actual V7; project stages .10+ and Backend remain separate.
 
 # 0.11.9 final SDK · admitted implementation boundary (binding)

@@ -8,6 +8,7 @@
 
 - SDK 拥有：领域通用 Element/Function、Knowledge、Workflow/Task、Context/Memory、语义交互、按需 LLM/Tool、专业计算组合与结果验证；提供真正可直接用的常用 Standard 实现。优先原生 TypeScript 和现成成熟库，只有可观察的跨域复用价值才新增抽象。
 - **核心与扩展边界（Owner 2026-12-02）**：SDK 提供通用领域工程能力，具体领域算法、外部服务和专业运行环境由 Domain App 按需引入。跨领域常用的真实能力、通用调用契约和必要通用依赖留在核心；耦合具体专业算法库、专业运行时或特定服务的可复用实现移入按需安装的独立扩展包，应用专有算法和规则归 Domain App。扩展使用原生 npm/ESM 静态依赖，仅经核心公开契约消费；核心不得反向依赖、隐式加载或启动扩展。无实际复用需求不建空包、注册平台或额外抽象；不因第三方依赖身份本身拆包。默认核心安装、导入及确定性业务不要求专业运行环境或商业服务凭据。
+- **Ext 可复用组件库（Owner 2026-12-04）**：SDK 做减法，Ext 做加法，Business 做组合，Evolution 做持续优化。Ext 不仅隔离专业依赖，也收纳实际跨域可复用的轻量原生 Element/Function/Workflow。优先沉淀已有高价值实现，持续丰富组件与能力索引；Business 按需静态选用，SDK 不反向依赖，Ext 间必要依赖明确且无环。为 DomainForge 后续构建期裁剪/组合提供清晰能力及依赖边界，不新增运行期 Loader、注册器、强制基类或默认安装负担。[Owner 决定 #1563/7413219245](https://github.com/kaicreator-mm/domain-harness/issues/1563#issuecomment-7413219245)。
 - 宿主 App/后端/实际业务 provider 拥有：应用入口与生命周期、用户身份与授权决策、业务数据和外部事务、网络和调度、模型服务与计费、部署和运维。SDK 可提供明确可选的适配能力，不重复建设其基础设施，不强制宿主采用 SDK 专属控制平面。KDP 仅保留已有最小生命周期职责，不接管宿主。
 - 默认路径：静态 import 后直接组合 Class/Function；无需持久化、模型、额外注册中心、配置文件或独立服务即可运行适用的确定性 Workflow。持久化按需启用；保存有业务意义的类型化状态/检查点与 Memory，不默认持久化所有内部调用、观察、证明或费用。
 - 执行限制是可配置的次数/深度/时间/容量等必要控制，不是计费系统。普通 LLM 输出和 Tool 建议不等于外部业务副作用；真正不可逆的业务动作由宿主/provider 权威处理，SDK 可选适配其结果、幂等及恢复，不创建第二权威。不能证明当前结果、权限或外部效果时拒绝或返回 UNKNOWN，不伪造成功。
@@ -29,7 +30,7 @@ Owner 本轮确认项目级架构归属，正式固化设计，不代表源码�
 
 | ID | 原则 |
 |---|---|
-| CORE-01 | DomainHarness 是嵌入 Domain App 的 **SDK**，不是自建组件执行平台、第二 Runtime、必须安装的 Forge 或动态插件商店；核心 SDK 对外一个 `@kaicreator/domain-harness` 根入口；确有必要的可选专业扩展为同一 monorepo 内独立包，不增加核心入口。 |
+| CORE-01 | DomainHarness 是嵌入 Domain App 的 **SDK**，不是自建组件执行平台、第二 Runtime、必须安装的 Forge 或动态插件商店；核心 SDK 对外一个 `@kaicreator/domain-harness` 根入口；具有实际复用价值的可选 Ext（含轻量及专业组件）为同一 monorepo 内独立包，不增加核心入口。 |
 | CORE-02 | **Package = 插件机制**：组织 ESM 模块集合、依赖与公开导出；插件在生成/安装/编译期静态确定，不要求运行期热插拔。 |
 | CORE-03 | **Element = 复用机制**：在 TS Profile 中固定为一个内聚 Class，可继承与组合。普通 helpers 不必成为 Element。 |
 | CORE-04 | **Function = 原生函数/方法**：Package 导出函数、Element 实例/静态方法都合法，无需强制归属 Element、动态 FunctionRef 与 Adapter。 |
