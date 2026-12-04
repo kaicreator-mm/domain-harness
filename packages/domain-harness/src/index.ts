@@ -17,6 +17,8 @@ export { BoundedExpressionElement } from './standard-expression.js';
 export type { ExpressionScalar, ExpressionLimits } from './standard-expression.js';
 export { CliElement } from './standard-cli.js';
 export type { CliRunOptions } from './standard-cli.js';
+export { HttpElement } from './standard-http.js';
+export type { HttpLimits, HttpRequest, HttpResponse } from './standard-http.js';
 export { InteractionElement } from './standard-interaction.js';
 export type { InteractionCandidate, InteractionField, InteractionEvent, InteractionPrompt, InteractionPromptSpec, InteractionRecord, InteractionResponse, InteractionSubmitResult, InteractionDecision, InteractionScope } from './standard-interaction.js';
 export { resolveEvidence, invalidateEvidence } from './standard-evidence.js';

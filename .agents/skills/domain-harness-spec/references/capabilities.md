@@ -1559,6 +1559,46 @@
 - `CliRunOptions#signal` · contract property readonly optional：`AbortSignal`
 - `CliRunOptions#stdin` · contract property readonly optional：`string`
 
+## http
+
+[适用场景、限制与示例](capabilities/http.md)
+
+### HttpElement
+
+- 分类：`standard-element`；声明：`dist/standard-http.d.ts`
+- 职责：通用有界 HTTP Element；由宿主选择可信端点，不重试、不跟随重定向。
+- 获取方式：public constructor / new
+- 构造声明：`(limits: HttpLimits): HttpElement`
+- `HttpElement#request` · instance method：`(input: HttpRequest, signal?: AbortSignal) => Promise<HttpResponse>`；调用：`(input: HttpRequest, signal?: AbortSignal): Promise<HttpResponse>`
+
+### HttpLimits
+
+- 分类：`type`；声明：`dist/standard-http.d.ts`
+- 职责：通用 HTTP 调用的有限字节、时间及可信端点策略。
+- 类型声明：`interface HttpLimits { readonly requestBytes: number; readonly responseBytes: number; readonly timeoutMs: number; readonly allowTrustedHttp?: boolean; }`
+- `HttpLimits#allowTrustedHttp` · contract property readonly optional：`boolean`
+- `HttpLimits#requestBytes` · contract property readonly：`number`
+- `HttpLimits#responseBytes` · contract property readonly：`number`
+- `HttpLimits#timeoutMs` · contract property readonly：`number`
+
+### HttpRequest
+
+- 分类：`type`；声明：`dist/standard-http.d.ts`
+- 职责：由可信宿主指定的 HTTP 请求。
+- 类型声明：`interface HttpRequest { readonly url: string; readonly method: 'GET' \| 'POST'; readonly headers?: Readonly<Record<string, string>>; readonly body?: string; }`
+- `HttpRequest#body` · contract property readonly optional：`string`
+- `HttpRequest#headers` · contract property readonly optional：`Readonly<Record<string, string>>`
+- `HttpRequest#method` · contract property readonly：`"GET" \| "POST"`
+- `HttpRequest#url` · contract property readonly：`string`
+
+### HttpResponse
+
+- 分类：`type`；声明：`dist/standard-http.d.ts`
+- 职责：实际 HTTP 状态与有界 UTF-8 响应；非成功状态不等于传输失败。
+- 类型声明：`interface HttpResponse { readonly status: number; readonly body: string; }`
+- `HttpResponse#body` · contract property readonly：`string`
+- `HttpResponse#status` · contract property readonly：`number`
+
 ## semantic-interaction
 
 [适用场景、限制与示例](capabilities/semantic-interaction.md)
