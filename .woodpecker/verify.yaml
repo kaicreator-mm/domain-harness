@@ -5,7 +5,7 @@ when:
     path:
       include:
         - '.woodpecker/**'
-        - 'packages/domain-harness/**'
+        - 'packages/**'
         - 'scripts/**'
         - 'examples/native-domain-app/**'
         - 'examples/qualification/procurement-witness/**'
@@ -32,7 +32,7 @@ clone:
       lfs: false
       recursive: false
       sparse:
-        - packages/domain-harness
+        - packages
         - scripts
         - examples/native-domain-app
         - examples/qualification/procurement-witness
