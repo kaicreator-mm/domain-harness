@@ -1,0 +1,19 @@
+{
+  "baseSourceHead": "acf22cdba71a524ad4ca41e152c975c9f1cc4cf0",
+  "baseSourceTree": "a04602f598e1592610860bba4e3c067f77085804",
+  "qualificationVerifierHead": "0f1f6bf727f05f1b1dcfe1ed3f3195202d5e995a",
+  "qualificationVerifierTree": "d4790d9453a4c69ed1c503dfe11e98ea126b9657",
+  "extVerifierSha256": "671f4588f8d7a2d16a19664572e15c67fe4d2dfa0556a69bd5c450b332d591cc",
+  "windowsStageSha256": "c9aa00c540692916da357a2b224050cfed4802ab0c65cc560c17fbe098025ee4",
+  "actualJob": "job_01M9102QVC006EG9Q6H0N00ZYD",
+  "rawReadbackSha256": {
+    "ext-result.json": "8ca5080dfb19c94dbf26c5a8524f70cb4022c13b54d8c39a432069d3c5795c6b",
+    "ext-result.log": "8809f934450df4578a1c0465926ed8a128f03973193c2723701a5d07d54a491e",
+    "sdk-result.log": "b8311dbb9ea2bbefccdde74125480f202333dc728768659d5906076a36ec8aee"
+  },
+  "evidenceSha256": {
+    "sdk-only-windows-node22.json": "df7d9d430cb929323dd3a5f52e5814367f5febd5e447208435e9f1bf78b42844",
+    "ext-combined-windows-node22.json": "8ca5080dfb19c94dbf26c5a8524f70cb4022c13b54d8c39a432069d3c5795c6b"
+  },
+  "scope": "actual native Windows x64 Node22.12.0 SDK-only/independent Ext and combined installed consumer, same four Linux archive hashes; optional Python professional paths NOT_RUN on Windows; author qualification, not independent acceptance"
+}
