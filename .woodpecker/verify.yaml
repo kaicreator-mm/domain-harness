@@ -13,6 +13,7 @@ when:
         - 'examples/qualification/source-evidence/**'
         - 'examples/qualification/typed-decision/**'
         - 'examples/qualification/evolution/**'
+        - 'examples/qualification/remote-workflow/**'
         - '.agents/**'
         - 'docs/specs/domain-harness/**'
         - 'docs/engineering/DomainHarness_v0.11.0_v0.11.1_NATIVE_REGRESSION_CROSSWALK.md'
@@ -43,6 +44,7 @@ clone:
         - examples/qualification/source-evidence
         - examples/qualification/typed-decision
         - examples/qualification/evolution
+        - examples/qualification/remote-workflow
         - .agents
         - docs/specs/domain-harness
         - docs/engineering

@@ -7,6 +7,7 @@ import {InteractionElement} from '@kaicreator/domain-harness';
 import type {ExecutionFlowSnapshot} from '@kaicreator/domain-harness';
 import {contentFingerprint,fileFingerprint} from '@kaicreator/dh-ext-data';
 import {solveResourceSchedule} from '@kaicreator/dh-ext-solver';
+import {verifyNativeFeedback} from './native-feedback.js';
 import {SourceEvidence} from './projection.js';
 import {openCatalogDemo,demoIsbn,demoRevision} from '../../native-domain-app/combined/catalog-demo-environment.js';
 import {runCatalogReasoning} from '../../native-domain-app/combined/catalog-reasoning.js';
@@ -68,6 +69,7 @@ assert.equal(rejected.status,'ASK');assert.equal(report.rows.length,1);assert.eq
 evidence.push(report);
 const dir=await mkdtemp(join(tmpdir(),'dh-source-evidence-'));
 try{
+  await verifyNativeFeedback(dir,evidence);
   const path=join(dir,'evidence.json');await writeFile(path,JSON.stringify(evidence));
   const actual=await fileFingerprint(path,65536);
   if(process.env.DH_SOURCE_EVIDENCE_OUT){
