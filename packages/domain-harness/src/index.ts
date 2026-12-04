@@ -56,3 +56,6 @@ export type { ControlAction, WaitKind, WaitVerification, WaitSource, WaitSpec, W
 export { selectMemoryContext, compactMemoryContext, validateMemoryArtifact, assembleMemoryModelRequest } from './workflow-memory-context.js';
 export { generateMemoryModel } from './model.js';
 export type { MemorySelection, ContextProjection, PreparedMemoryModelRequest } from './workflow-memory-context.js';
+
+export { TypedDecisionElement } from './standard-typed-decision.js';
+export type { TypedDecisionAdapter, TypedDecisionProjection, TypedDecisionRequest, TypedDecisionResult } from './standard-typed-decision.js';

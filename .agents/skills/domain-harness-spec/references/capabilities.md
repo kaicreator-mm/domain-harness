@@ -825,6 +825,56 @@
 - `TrustedTime#sourceId` · contract property readonly：`string`
 - `TrustedTime#wallMs` · contract property readonly：`number`
 
+### TypedDecisionAdapter
+
+- 分类：`type`；声明：`dist/standard-typed-decision.d.ts`
+- 职责：可信宿主提供的真实推理适配器，必须在取消后有界结算自身操作。
+- 类型声明：`interface TypedDecisionAdapter { readonly id: string; readonly revision: string; readonly limits: Readonly<{ requestBytes: number; responseBytes: number; timeoutMs: number; }>; readonly scoreSemantics?: string; infer(projection: TypedDecisionProjection, signal: AbortSignal): Promise<TypedDecisionResult>; }`
+- `TypedDecisionAdapter#id` · contract property readonly：`string`
+- `TypedDecisionAdapter#infer` · contract method：`(projection: TypedDecisionProjection, signal: AbortSignal) => Promise<TypedDecisionResult>`；调用：`(projection: TypedDecisionProjection, signal: AbortSignal): Promise<TypedDecisionResult>`
+- `TypedDecisionAdapter#limits` · contract property readonly：`Readonly<{ requestBytes: number; responseBytes: number; timeoutMs: number; }>`
+- `TypedDecisionAdapter#revision` · contract property readonly：`string`
+- `TypedDecisionAdapter#scoreSemantics` · contract property readonly optional：`string`
+
+### TypedDecisionElement
+
+- 分类：`standard-element`；声明：`dist/standard-typed-decision.d.ts`
+- 职责：单次有界非对话推理；使用原根 Workflow 预算与记录，不增加模型 token 账本。
+- 获取方式：public constructor / new
+- 构造声明：`(adapter: TypedDecisionAdapter): TypedDecisionElement`
+- `TypedDecisionElement#decide` · instance method：`(root: NativeWorkflowContext, request: TypedDecisionRequest, current: () => boolean) => Promise<StandardWorkflowOutcome<TypedDecisionResult>>`；调用：`(root: NativeWorkflowContext, request: TypedDecisionRequest, current: () => boolean): Promise<StandardWorkflowOutcome<TypedDecisionResult>>`
+
+### TypedDecisionProjection
+
+- 分类：`type`；声明：`dist/standard-typed-decision.d.ts`
+- 职责：非对话决策适配器收到的语义投影，不包含运行或资产引用。
+- 类型声明：`interface TypedDecisionProjection { readonly decisionId: string; readonly goal: string; readonly context: StandardJsonValue; readonly candidates: readonly Readonly<{ id: string; definition: string; }>[]; }`
+- `TypedDecisionProjection#candidates` · contract property readonly：`readonly Readonly<{ id: string; definition: string; }>[]`
+- `TypedDecisionProjection#context` · contract property readonly：`StandardJsonValue`
+- `TypedDecisionProjection#decisionId` · contract property readonly：`string`
+- `TypedDecisionProjection#goal` · contract property readonly：`string`
+
+### TypedDecisionRequest
+
+- 分类：`type`；声明：`dist/standard-typed-decision.d.ts`
+- 职责：当前决策及业务提供的事实、计划、资产版本引用。
+- 类型声明：`interface TypedDecisionRequest extends TypedDecisionProjection { readonly revision: string; readonly factsRef: string; readonly planRef: string; readonly assetRefs: readonly string[]; }`
+- `TypedDecisionRequest#assetRefs` · contract property readonly：`readonly string[]`
+- `TypedDecisionRequest#candidates` · contract property readonly：`readonly Readonly<{ id: string; definition: string; }>[]`
+- `TypedDecisionRequest#context` · contract property readonly：`StandardJsonValue`
+- `TypedDecisionRequest#decisionId` · contract property readonly：`string`
+- `TypedDecisionRequest#factsRef` · contract property readonly：`string`
+- `TypedDecisionRequest#goal` · contract property readonly：`string`
+- `TypedDecisionRequest#planRef` · contract property readonly：`string`
+- `TypedDecisionRequest#revision` · contract property readonly：`string`
+
+### TypedDecisionResult
+
+- 分类：`type`；声明：`dist/standard-typed-decision.d.ts`
+- 职责：类型化结果只提出候选，不授权执行业务效果。
+- 类型声明：`type TypedDecisionResult = Readonly<{ kind: 'choice'; candidateId: string; score?: number; }> \| Readonly<{ kind: 'abstain'; }>`
+- `TypedDecisionResult#kind` · contract property：`"choice" \| "abstain"`
+
 ### validateArtifactReference
 
 - 分类：`function`；声明：`dist/durable-artifact.d.ts`

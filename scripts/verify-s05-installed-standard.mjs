@@ -10,7 +10,7 @@ const values = [
   'StandardWorkflowSession', 'routeWorkflowOutcome', 'JsonReader', 'YamlReader',
   'readJson', 'readYaml', 'writeJson', 'writeYaml', 'BoundedQueryElement',
   'SQLiteDatabaseElement', 'SQLiteDatabaseError', 'VectorQueryElement', 'GraphQueryElement',
-  'BoundedExpressionElement', 'CliElement', 'runRecognitionHandling', 'InteractionElement', 'resolveEvidence', 'invalidateEvidence', 'selectNextDecision', 'prepareCandidates', 'ClarificationElement', 'runInteractiveRecognitionHandling',
+  'BoundedExpressionElement', 'CliElement', 'HttpElement', 'TypedDecisionElement', 'runRecognitionHandling', 'InteractionElement', 'resolveEvidence', 'invalidateEvidence', 'selectNextDecision', 'prepareCandidates', 'ClarificationElement', 'runInteractiveRecognitionHandling',
   // Frozen v0.11.5 L2 independent delta, not derived from implementation.
   'createWorkflowSlot', 'bindWorkflowFunction', 'bindWorkflowRegion', 'runWorkflowRegion', 'ModelElement',
   // R44/R57 frozen v0.11.6 T01 delivered public foundation only.
@@ -46,12 +46,13 @@ const types = [
   'DurableResultView', 'OperationRef', 'OperationObservation', 'OperationReadback', 'OperationAdapter', 'ArtifactReference',
   'ControlAction', 'WaitKind', 'WaitVerification', 'WaitSource', 'WaitSpec', 'WaitEvent', 'PendingWaitView', 'AcceptedWaitInput', 'DueWaitView', 'DueWaitPage',
   'MemorySelection', 'ContextProjection', 'PreparedMemoryModelRequest',
+  'CliRunOptions', 'HttpLimits', 'HttpRequest', 'HttpResponse', 'TypedDecisionAdapter', 'TypedDecisionProjection', 'TypedDecisionRequest', 'TypedDecisionResult',
 ];
 
 /** 安装后检查实际字节、公开根运行行为并准备类型探针；调用者仍须完成原有 TYPECHECK。 */
 export function verifyS05InstalledStandard({ packageDir, installed, consumer, actorConsumer, consumerNode, packedPaths, run }) {
-  assert.equal(values.length,44); assert.equal(types.length,142);
-  assert.equal(new Set(values).size,44); assert.equal(new Set(types).size,142);
+  assert.equal(values.length,46); assert.equal(types.length,150);
+  assert.equal(new Set(values).size,46); assert.equal(new Set(types).size,150);
   assert.ok(packedPaths.includes('README.md'));
   assert.ok(packedPaths.includes('dist/standard-cli.js'));
   assert.ok(packedPaths.includes('dist/standard-cli.d.ts'));
