@@ -1,3 +1,5 @@
+> **CURRENT Owner scope transfer:** [binding successor](./DomainHarness_v0.11.9_FINAL_SDK_ADMITTED_CONTRACT.md) and [.10 model stage](./DomainHarness_v0.11.10_DECISION_MODEL_EVOLUTION_SCOPE.md) govern. Original V6 actual training management/weight update/checkpoint evaluation and new-model adoption move intact to .10 (sealed #1845/7410442065); .9 readiness only, retain actual trusted decision evidence/source/context/candidates/model identity/validation/feedback usable by independent Evolution. All V1–V5 and V7 unchanged; no new training-specific SDK API, no training or model-quality release gate. T01 binding adopted/Oracle sealed; T02 reuse; applicable T03–T06 begin. Project .10+ numbering updated; independent Backend remains independent. The historical V6/T06 training-required language below is superseded only for .9.
+
 # DomainHarness 0.11.9 · 最小最终 SDK 重构交付范围
 STATUS=CONTROLLER_SCOPE_RECONCILED_PENDING_AFFECTED_DELTA_ADMISSION
 PROJECT_ARCH=#1563/7409397336
