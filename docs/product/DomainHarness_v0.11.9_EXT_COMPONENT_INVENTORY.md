@@ -44,3 +44,7 @@ TASK=#1851 · PARENT=#1619 · PR=#1844
 ## 未完成
 
 E1 当前源码归属已盘点；T04b/T04d 实际实现、T05 source-bound 投影、T06 业务组合、T07 clean installation/目标平台及最终独立验收仍须真实完成。未证明第二宿主或实际模型资格，不将计划候选登记为已交付。
+
+### T04d 实施增量
+
+实际建立 `packages/ext-data`：仅包根导出稳定内容 SHA256 与有界文件 SHA256，无额外 npm 运行时依赖。源自 Catalog 原排序指纹与媒体文件完整性实现；保持受信普通值的历史摘要格式。Catalog/Workshop 的独立 SDK-only 路径保留；可选的两域 source-evidence Business witness 实际消费 Ext Data 与 Ext Solver。摘要只用于值绑定、文件完整性；不赋予来源信任。后续真实模型、ML 及进一步复用组件继续按实际用途实现。

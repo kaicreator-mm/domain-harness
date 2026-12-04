@@ -10,6 +10,7 @@ when:
         - 'examples/native-domain-app/**'
         - 'examples/qualification/procurement-witness/**'
         - 'examples/qualification/workshop/**'
+        - 'examples/qualification/source-evidence/**'
         - '.agents/**'
         - 'docs/specs/domain-harness/**'
         - 'docs/engineering/DomainHarness_v0.11.0_v0.11.1_NATIVE_REGRESSION_CROSSWALK.md'
@@ -37,6 +38,7 @@ clone:
         - examples/native-domain-app
         - examples/qualification/procurement-witness
         - examples/qualification/workshop
+        - examples/qualification/source-evidence
         - .agents
         - docs/specs/domain-harness
         - docs/engineering

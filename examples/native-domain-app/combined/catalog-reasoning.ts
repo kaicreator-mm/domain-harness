@@ -11,7 +11,16 @@ type Ready = Required<BookRequest>;
 export type CatalogTopology = 'fixed' | 'replace' | 'skip';
 type Outcome<T> = StandardWorkflowOutcome<T>;
 export interface CatalogReasoningResult { initial: Plan; final: Plan; receipt?: Receipt }
+export interface CatalogValueObservation {
+  readonly stage:'source'|'plan'|'verify';
+  readonly runId:string; readonly scopeId:string;
+  readonly implementation:string; readonly revision:string;
+  readonly input:unknown; readonly outcome:Outcome<unknown>;
+  readonly fromStage?:'source'|'plan';
+}
 export interface CatalogReasoningOptions {
+  /** Optional trusted Business-side read-only value observation at actual execution boundary. */
+  readonly observeValue?: (value:CatalogValueObservation)=>void;
   readonly interaction: InteractionElement;
   readonly recognition?: InteractionElement;
   readonly reconsider?: InteractionElement;
@@ -100,6 +109,9 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
       diagnostic.fail(invocationRef, error instanceof Error ? error.name : 'MODEL_THROW');
       throw error;
     }
+  };
+  const observeValue=(stage:CatalogValueObservation['stage'],scope:NativeWorkflowContext,input:unknown,outcome:Outcome<unknown>,revision:string,fromStage?:'source'|'plan'):void=>{
+    options.observeValue?.({stage,runId:scope.runId,scopeId:scope.scopeId,implementation:'catalog-'+stage,revision,input,outcome,...(fromStage?{fromStage}:{})});
   };
   let selectedRuleRevision: string | undefined;
   const session = new StandardWorkflowSession(options.limits??{ maxCalls: 300, maxSteps: 600, maxDepth: 6 }, {
@@ -202,18 +214,18 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
     const source = bindWorkflowFunction<Ready, Ready>({ id: 'catalog-source', description: 'Current confirmed catalog request',
       inputs: { value: requestSlot }, outputs: { value: requestSlot }, input: r => r.read('value', requestSlot), output: (v,w) => w.put('value', requestSlot, v),
       node: { id: 'catalog-source', goal: 'confirmed request', requiredKnowledge: [], replay: 'pure-read-only', before: () => ok(undefined),
-        run: v => ok(v), after: () => ok(undefined), project: () => ({ effect: 'none', detail: null }) } });
+        run: (v,scope) => {const outcome=ok(v);observeValue('source',scope,v,outcome,v.revision);return outcome;}, after: () => ok(undefined), project: () => ({ effect: 'none', detail: null }) } });
     const plan = bindWorkflowFunction<Ready, Plan>({ id: 'catalog-plan', description: 'Compute actual catalog plan from the confirmed request',
       inputs: { value: requestSlot }, outputs: { value: planSlot }, input: r => r.read('value', requestSlot), output: (v,w) => w.put('value', planSlot, v),
       model: { schema: { type: 'object', properties: { value: { type: 'object' } }, required: ['value'], additionalProperties: false }, describe: 'value is the typed catalog request from the source result' },
       node: { id: 'catalog-plan', goal: 'query and calculate current catalog plan', requiredKnowledge: [], replay: 'pure-read-only', before: v => v === demand || canonical(v) === canonical(demand) ? ok(undefined) : deny('STALE_REQUEST'),
-        run: (v,scope) => catalog.planIn(scope,v), after: (v,a) => a.kind === 'returned' && a.outcome.status === 'COMPLETE' && catalog.verifyCurrent(v,a.outcome.value).status === 'COMPLETE' ? ok(undefined) : deny('PLAN_POST'),
+        run: async (v,scope) => {const outcome=await catalog.planIn(scope,v);observeValue('plan',scope,v,outcome,v.revision,replacementAdmitted?'source':undefined);return outcome;}, after: (v,a) => a.kind === 'returned' && a.outcome.status === 'COMPLETE' && catalog.verifyCurrent(v,a.outcome.value).status === 'COMPLETE' ? ok(undefined) : deny('PLAN_POST'),
         project: () => ({ effect: 'none', detail: null }) } });
     const verify = bindWorkflowFunction<Plan, Plan>({ id: 'catalog-verify', description: 'Independently reread current catalog facts',
       inputs: { value: planSlot }, outputs: { value: planSlot }, input: r => r.read('value', planSlot), output: (v,w) => w.put('value', planSlot, v),
       model: { schema: { type: 'object', properties: {}, required: [], additionalProperties: false }, describe: 'Mandatory verification anchor, only rebind its input to the current plan' },
       node: { id: 'catalog-verify', goal: 'current independent catalog verification', requiredKnowledge: [], replay: 'pure-read-only',
-        before: () => ok(undefined), run: v => catalog.verifyCurrent(demand,v), after: () => ok(undefined), project: () => ({ effect: 'none', detail: null }) } });
+        before: () => ok(undefined), run: (v,scope) => {const outcome=catalog.verifyCurrent(demand,v);observeValue('verify',scope,v,outcome,demand.revision,'plan');return outcome;}, after: () => ok(undefined), project: () => ({ effect: 'none', detail: null }) } });
     function edits(view: WorkflowRegionView): WorkflowRegionProposal['edits'] {
       const read = active(view,'catalog-source'), pending = active(view,'catalog-plan'), guard = active(view,'catalog-verify');
       if (!read || !pending || !guard || read.state !== 'accepted') throw new Error('CATALOG_TOPOLOGY_STATE');
