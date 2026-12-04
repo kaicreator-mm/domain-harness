@@ -50,7 +50,7 @@ export class SolverElement{
 }
 export class WorkshopElement{
   private readonly graph=new GraphQueryElement();
-  constructor(private readonly solver:SolverElement,private readonly p:Policy){}
+  constructor(private readonly solver:Pick<SolverElement,'solve'>,private readonly p:Policy){}
   run(tasks:readonly Task[],limits:WorkflowLimits):Promise<Outcome<Plan>>{
     // The fixed business plan requires its complete budget before starting the solver.
     if(![limits.maxCalls,limits.maxSteps,limits.maxDepth].every(Number.isSafeInteger)||limits.maxCalls<4||limits.maxSteps<8||limits.maxDepth<2)return Promise.resolve(stop('FAILED','WORKSHOP_TOTAL_BUDGET'));
