@@ -1,0 +1,3 @@
+# DomainHarness 0.11.9 candidate installation archives
+
+The four actual npm archives are bound to the source HEAD/tree in pack-set.json and the accepted implementation receipt #1854/7420942303. All SHA256 values are recorded in that manifest. Compare with the previously accepted stage archives: identical runtime, type, skill, and bundled dependency bytes, only declared version metadata and SDK README changed. This branch preserves candidate artifacts independently of temporary build hosts. It is not a publication, GitHub release, tag, or authorization to merge. The main candidate records the affected qualification and release gate separately.
