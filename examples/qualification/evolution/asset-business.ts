@@ -71,19 +71,22 @@ export async function consumeBudget(env:Env,assets:CandidateAssets<BudgetContent
       try{actual=content.kind==='native'?expected:content.kind==='generated'&&content.formula?
         expr.evaluate(content.formula,JSON.stringify({unitPriceCents:rows[0]!.price,quantity:input.quantity,budgetCents:input.budgetCents})):undefined;}
       catch{return reject('GENERATED_CONTENT_INVALID');}
-      if(!Number.isSafeInteger(actual)||actual!==expected||expected<0)return reject('GENERATED_CONTENT_NOT_VERIFIED');
-      return ok({quote:verified.value,remainingCents:expected,sourceRef:ref});
+      if(typeof actual!=='number'||!Number.isSafeInteger(actual)||actual!==expected||expected<0)return reject('GENERATED_CONTENT_NOT_VERIFIED');
+      return ok({quote:verified.value,remainingCents:actual,sourceRef:ref});
     });
   });
 }
-export async function verifyBudget(env:Env,assets:CandidateAssets<BudgetContent>,asset:Asset<BudgetContent>,inputs:readonly Demand[]){
+export async function verifyBudget(env:Env,assets:CandidateAssets<BudgetContent>,asset:Asset<BudgetContent>,inputs:readonly Demand[],observe?:(source:unknown)=>void){
   const ref=await assets.store(asset),outcomes=[];
   for(const input of inputs){
     const out=await consumeBudget(env,assets,ref,input);
     if(out.status!=='COMPLETE')return out;
     outcomes.push({input,output:out.value});
   }
-  return ok({validationRef:'budget-validation/'+evidenceDigest({ref,outcomes})});
+  const source={ref,outcomes};
+  const validationRef='budget-validation/'+evidenceDigest(source);
+  observe?.({validationRef,source});
+  return ok({validationRef});
 }
 export type PriceContent={readonly isbn:string;readonly unitCents:number;readonly priceSource:string};
 const priceRoot='catalog-price-knowledge/v1';
@@ -103,10 +106,12 @@ export async function evaluatePrice(asset:Asset<PriceContent>,inputs:readonly De
     return {asset,rows,effects};
   }finally{await env.close();}
 }
-export async function verifyPrice(asset:Asset<PriceContent>,inputs:readonly Demand[],authority:Readonly<{unitCents:number;sourceRef:string}>){
+export async function verifyPrice(asset:Asset<PriceContent>,inputs:readonly Demand[],authority:Readonly<{unitCents:number;sourceRef:string}>,observe?:(source:unknown)=>void){
   const evaluated=await evaluatePrice(asset,inputs);
   if(asset.content.priceSource!==authority.sourceRef||evaluated.rows.some(row=>!quoteCheck(row,authority.unitCents)))return reject('PRICE_KNOWLEDGE_NOT_VERIFIED');
-  return ok({validationRef:'price-validation/'+evidenceDigest(evaluated)});
+  const validationRef='price-validation/'+evidenceDigest(evaluated);
+  observe?.({validationRef,source:evaluated});
+  return ok({validationRef});
 }
 export function selected(out:Outcome<Selection>):Selection{
   if(out.status!=='COMPLETE')throw Error('ASSET_SELECTION_'+out.status);
