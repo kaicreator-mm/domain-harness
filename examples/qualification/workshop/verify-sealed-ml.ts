@@ -35,7 +35,7 @@ const prediction=await predictionSession.run(async root=>{
       return {status:'UNKNOWN',reason:{code:'WORKSHOP_ML_UNVERIFIED',message:'WORKSHOP_ML_UNVERIFIED'}};
     return {status:'COMPLETE',value:{runId:root.runId,scopeId:root.scopeId,result:p.value,reference,validation:'PASSED' as const}};
   });
-});
+},{goal:'verified current repair duration',requiredKnowledge:[],terminalReads:0,validate:()=>({status:'COMPLETE',value:undefined})});
 assert.equal(actualMLCalls,1);
 assert.equal(prediction.status,'COMPLETE');if(prediction.status!=='COMPLETE')throw Error('ML_UNVERIFIED');
 const flow=predictionSession.executionFlow();assert.equal(flow.status,'complete');
