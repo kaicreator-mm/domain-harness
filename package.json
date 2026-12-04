@@ -22,8 +22,9 @@
     "demo:catalog": "node --import tsx examples/native-domain-app/combined/catalog-cli.ts",
     "test:reference-maintenance": "node --import tsx examples/native-domain-app/maintenance/verify.ts",
     "test:consumer": "node scripts/verify-native-sdk-clean-install.mjs",
-    "verify": "npm run build && npm run typecheck && npm run lint && npm test && npm run test:demo && npm run test:consumer",
-    "test:regression": "node --test scripts/tests/native-stage-regression.test.mjs"
+    "verify": "npm run build && npm run typecheck && npm run lint && npm test && npm run test:demo && npm run test:consumer && npm run test:ext-consumer",
+    "test:regression": "node --test scripts/tests/native-stage-regression.test.mjs",
+    "test:ext-consumer": "node scripts/verify-native-ext-clean-install.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -14,6 +14,7 @@ when:
         - 'examples/qualification/typed-decision/**'
         - 'examples/qualification/evolution/**'
         - 'examples/qualification/remote-workflow/**'
+        - 'examples/qualification/installed/**'
         - '.agents/**'
         - 'docs/specs/domain-harness/**'
         - 'docs/engineering/DomainHarness_v0.11.0_v0.11.1_NATIVE_REGRESSION_CROSSWALK.md'
@@ -45,6 +46,7 @@ clone:
         - examples/qualification/typed-decision
         - examples/qualification/evolution
         - examples/qualification/remote-workflow
+        - examples/qualification/installed
         - .agents
         - docs/specs/domain-harness
         - docs/engineering
@@ -62,3 +64,4 @@ steps:
       - npm test
       - npm run test:demo
       - DH_NATIVE_NPM_REGISTRY=http://host.docker.internal:14873 npm run test:consumer
+      - DH_NATIVE_NPM_REGISTRY=http://host.docker.internal:14873 npm run test:ext-consumer
