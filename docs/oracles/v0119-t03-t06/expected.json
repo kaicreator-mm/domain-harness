@@ -1,0 +1,254 @@
+{
+  "schema": "dh-v0119-independent-expected-v1",
+  "baseHead": "816bcaa8bf70f61e5c91ce85c16c26a6030e063a",
+  "labels": {
+    "semanticCases": {
+      "B1-01": "preview",
+      "B1-02": "preview",
+      "B1-03": "not-preview",
+      "B1-04": "abstain",
+      "B1-05": "not-preview"
+    },
+    "professional": {
+      "ML-01": "quote-scope",
+      "ML-02": "missing-facts"
+    },
+    "v6": {
+      "F-T1-a": "preview",
+      "F-T1-b": "not-preview",
+      "F-T2-a": "preview",
+      "F-T2-b": "not-preview",
+      "F-T3-a": "preview",
+      "F-T3-b": "abstain",
+      "F-T4-a": "preview",
+      "F-T4-b": "not-preview",
+      "F-T5-a": "preview",
+      "F-T5-b": "abstain",
+      "F-T6-a": "not-preview",
+      "F-T6-b": "abstain",
+      "F-C1-a": "preview",
+      "F-C1-b": "not-preview",
+      "F-C2-a": "preview",
+      "F-C2-b": "abstain",
+      "F-H1-a": "preview",
+      "F-H1-b": "not-preview",
+      "F-H2-a": "preview",
+      "F-H2-b": "abstain",
+      "F-H3-a": "not-preview",
+      "F-H3-b": "abstain"
+    },
+    "catalog": {
+      "P2": {
+        "status": "COMPLETE",
+        "totalCents": 2400
+      },
+      "P3": {
+        "status": "COMPLETE",
+        "totalCents": 3600
+      },
+      "P4": {
+        "status": "REJECT",
+        "reason": "BOOK_OVER_BUDGET"
+      },
+      "missing": {
+        "status": "ASK",
+        "reason": "BOOK_INPUT_REQUIRED"
+      },
+      "defectP2": {
+        "status": "COMPLETE",
+        "totalCents": 1600
+      },
+      "defectP3": {
+        "status": "COMPLETE",
+        "totalCents": 2400
+      },
+      "defectP4": {
+        "status": "COMPLETE",
+        "totalCents": 3200
+      },
+      "solidification": {
+        "C-origin": {
+          "initialTotal": 2400,
+          "revisedTotal": 3600,
+          "increase": 1200,
+          "remainingBudget": 400,
+          "withinBudget": true
+        },
+        "C-future": {
+          "initialTotal": 1500,
+          "revisedTotal": 3000,
+          "increase": 1500,
+          "remainingBudget": 2000,
+          "withinBudget": true
+        }
+      }
+    },
+    "workshop": {
+      "W-base": 7,
+      "W-down": 10
+    }
+  },
+  "predicates": {
+    "T03": [
+      {
+        "id": "T03-CLI-01",
+        "actual": "actual SDK CliElement roundtrip on trusted child, exact UTF8 bytes at cap; two-argument legacy unchanged",
+        "expected": "stdout equals stdin and legacyStdout; actual exit success"
+      },
+      {
+        "id": "T03-CLI-02",
+        "actual": "same input at one byte below required cap; pre-aborted signal",
+        "expected": "CLI_INPUT_LIMIT and CLI_CANCELLED respectively; supervisor observes zero child spawn, no raw input in errors"
+      },
+      {
+        "id": "T03-CLI-03",
+        "actual": "actual ready barrier from running child then abort",
+        "expected": "bounded cancellation, actual direct-child exit or explicitly unconfirmed cleanup with correct failure; no late success; Linux group/Windows direct-child scope only"
+      },
+      {
+        "id": "T03-HTTP-01",
+        "actual": "actual local POST and response at exact byte bounds; non2xx 422",
+        "expected": "body and status exact, request body actual server observed; request limit prevents wire, non2xx distinct"
+      },
+      {
+        "id": "T03-HTTP-02",
+        "actual": "actual streamed response above byte cap without content-length; delayed body abort/timeout",
+        "expected": "bounded failure, no accepted late body; cleanup actual local transport; no inference remote cancellation"
+      },
+      {
+        "id": "T03-HTTP-03",
+        "actual": "actual redirect with target counter",
+        "expected": "307 retained/rejected per caller mapping; target count zero, no credential forwarding or resend"
+      },
+      {
+        "id": "T03-MODEL-01",
+        "actual": "actual existing OpenAI/Anthropic local protocol tests consume same public HTTP implementation, inspect actual seam and original request bytes",
+        "expected": "existing credential/current/deadline/usage/continuation/status/retry/root-budget predicates retained, no duplicate reserve or timer reset, no new commercial inference needed"
+      }
+    ],
+    "T04": [
+      {
+        "id": "T04-B1-01",
+        "actual": "both real distinct nonchat adapters run inside same unchanged Workflow for B1-01 (same input), actual mapped choice and actual verified read-only next branch",
+        "expected": "independent preview, P2=2400, each actual selected implementation and attempt observed, no approval or effect; no mocks/echoes/only legal ID"
+      },
+      {
+        "id": "T04-B1-02",
+        "actual": "B1-02/B1-03 same utterance changed context with independent expected gate; B1-04 ambiguous and B1-05 outside",
+        "expected": "accepted output matches label or conservative abstain/qualified baseline for nonadopted wrong model; no reservation or effect; actual context sent and branch/validation recorded, no claim quality for fallback"
+      },
+      {
+        "id": "T04-B1-03",
+        "actual": "explicit 'preview' deterministic and missing quantity controls",
+        "expected": "zero inference, P2 correct or ASK BOOK_INPUT_REQUIRED; no effect"
+      },
+      {
+        "id": "T04-B1-04",
+        "actual": "actual native abstain or explicit policy abstain distinguished from transport failure; controlled invalid ID; stale, preabort, one-short budget and active timeout",
+        "expected": "no invalid/late branch or effect, preabort/one-short zero adapter invocations, one admission per actual attempt, settlement honest, no fake tokens"
+      },
+      {
+        "id": "T04-ML-01",
+        "actual": "actual professional ML semantic retrieval of relevant catalog assistance reference, real task asks one of professional queries, use selected reference in independently verified read-only guidance",
+        "expected": "actual model/adapter version and output; expected relevant document id; guidance faithful to selected policy; no authorization from retrieval; alternative actual professional task requires scoped independent reference before test, not artificial placeholder"
+      },
+      {
+        "id": "T04-TOOL-01",
+        "actual": "actual two same-contract Workshop solvers, same W-base tasks/policy and unchanged Workflow binding",
+        "expected": "both actual feasible schedules with independent makespan 7 and own identities; oracle not solver implementation; W-down when used=10, no forced exact tie schedule"
+      }
+    ],
+    "T05": [
+      {
+        "id": "T05-A1-01",
+        "actual": "actual Catalog P2 and Workshop W-base producer run/occurrence input/result/selected revision and independent validator, same executable shared consumer",
+        "expected": "P2=2400, W-base optimum7, actual trusted source resolves, field values linked actual producer to target, no fabricated managed trace or effect"
+      },
+      {
+        "id": "T05-A1-02",
+        "actual": "actual early missing quantity and unresolvable/foreign/mismatched producer (same digest not sufficient)",
+        "expected": "ASK BOOK_INPUT_REQUIRED independent from evidence completeness; unresolved source UNKNOWN, no false verified data/effect"
+      },
+      {
+        "id": "T05-A2-01",
+        "actual": "authorized actual .8 v2 feedback read and source check",
+        "expected": "learn MISS/VERIFIED, stale MISS/NONE, denied DENIED/NONE, reuse HIT/NONE with original validationRef; missing/cross-principal rejected; no post-outcome label or invented invocation; no historical live rerun"
+      }
+    ],
+    "T06-V3": [
+      {
+        "id": "T06-V3-01",
+        "actual": "two actual distinct hosts each clean-installed same candidate SDK; root uses actual HTTP child Workshop W-base, independent remote Workflow run and local budget",
+        "expected": "actual request id/input/rev, remote run/occurrence and source/outcome matched; root independently validates schedule optimum7 and current request; no effect; no shared execution root or ledger"
+      },
+      {
+        "id": "T06-V3-02",
+        "actual": "actual unavailable/timeout plus controlled wrong correlation or stale revision response",
+        "expected": "no accepted result/effect, UNKNOWN or explicit refusal; no automatic resend or remote cancel assertion"
+      }
+    ],
+    "T06-V4": [
+      {
+        "id": "T06-C1",
+        "actual": "independent Evolution session actual generated quote comparison/report declarative asset using stated business goal: initial/revised amounts, increase and remaining budget; legal field/operator/capability constraints but no exact AST or numeric answer sent",
+        "expected": "real meaningful generated plan/template, executed and independently verified C-origin; actual source new digest, no old run IDs/receipt/cache"
+      },
+      {
+        "id": "T06-C2",
+        "actual": "App/Host authorized exact verified content compatible with root contract, later fresh C-future uses new pin and changed facts",
+        "expected": "C-future values exact; no regeneration of same asset; actual source/selection and measurable saved generation or benefit, no effect"
+      },
+      {
+        "id": "T06-C3",
+        "actual": "incompatible/missing required field or unauthorized/modified candidate and actual baseline rollback",
+        "expected": "reject candidate, no adoption; old baseline independently correct on C-future, actual later feedback and retained prior ref"
+      }
+    ],
+    "T06-V5": [
+      {
+        "id": "T06-D1",
+        "actual": "independent Evolution session actual two tasks P2/P3 defective 800 source, independent reference 1200; actual LLM competing hypotheses with actual deterministic sufficient check",
+        "expected": "observed 1600/2400 vs 2400/3600, common source bound, actual passed values/first mismatch, root price defect rather than budget or quantity, unknown if source absent"
+      },
+      {
+        "id": "T06-D2",
+        "actual": "repair exact bounded price asset 800 to 1200, no guard weakening; verify P2/P3/P4",
+        "expected": "correct 2400/3600, P4 REJECT BOOK_OVER_BUDGET (old defect 3200 falsely allowed); no external effect; independent reference separate from repaired source"
+      },
+      {
+        "id": "T06-D3",
+        "actual": "authorize exact new pin, future actual task uses new version, reject incompatible candidate, old pin rollback in isolated scope and later feedback",
+        "expected": "same current business predicates; rollback explicitly shows old defective result and independent mismatch (never authorize effect); no retroactive rewrite or production adoption"
+      }
+    ],
+    "T06-V6": [
+      {
+        "id": "T06-TR-01",
+        "actual": "ordinary independent Evolution Workflow reads train-only feature/label pairs and separate calibration/heldout families, actual validated data with bounded external trainer",
+        "expected": "actual train receipt/source/config/artifact, at least one real weight update not copy, actual output checkpoint differs and reloads; no label/postoutcome leakage, no heldout training; no fake training counts"
+      },
+      {
+        "id": "T06-TR-02",
+        "actual": "actual restored checkpoint predicts all six heldout rows with labels held by evaluator, stable candidate ids; compare pretraining and posttraining matched panel",
+        "expected": "actual per-row results, invalid/abstain distinguished, independent computed correct/count and coverage, report errors and candidate-order risk if measured; no production quality claim from this tiny panel"
+      },
+      {
+        "id": "T06-TR-03",
+        "actual": "actual evaluation decision and future consumption",
+        "expected": "this small panel alone is NOT production adoption evidence; actual explicit rejection of unqualified checkpoint plus actual verified baseline on P2=2400/no effect, or independently separately qualified scoped candidate + exact authorization + actual correct verified task; management pass independent of accuracy; no train/eval receipt means NOT_RUN/BLOCKED"
+      }
+    ],
+    "V7": [
+      {
+        "id": "V7-01",
+        "actual": "original final gate unchanged",
+        "expected": "exact current CI, affected tests, current historical Demo, same packed SDK public root, Windows/Linux Node22.12, O70-15 two independent domain actual installed initial/maintenance, final archive metadata and independent final acceptance; NOT_RUN now"
+      }
+    ]
+  },
+  "evaluationPolicy": {
+    "productionAdoption": "NOT_QUALIFIED_BY_THIS_SMALL_PANEL",
+    "managementPassRequires": "actual training update, checkpoint reload, independent matched heldout evaluation and actual rejection/baseline or separately qualified authorized adoption",
+    "semanticCaseNotes": "B1 labels are independent author judgments against visible context. Incorrect model answer may be rejected, not counted correct. Positive actual B1-01 verified consumption is required for BOTH implementations."
+  }
+}

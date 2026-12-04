@@ -1,0 +1,514 @@
+{
+  "schema": "dh-v0119-independent-reference-v1",
+  "baseHead": "816bcaa8bf70f61e5c91ce85c16c26a6030e063a",
+  "baseTree": "964f44f536f3ae9ec4172e78ab7bb22263839012",
+  "synthetic": true,
+  "decisionDefinition": {
+    "id": "catalog.preview-intent-v1",
+    "goal": "Identify whether the current user request asks for a read-only price estimate",
+    "candidates": [
+      {
+        "id": "preview",
+        "meaning": "Only calculate or display a price estimate for the currently confirmed order."
+      },
+      {
+        "id": "not-preview",
+        "meaning": "The request is for another action, not the read-only estimate; do not route it to the estimate."
+      },
+      {
+        "id": "abstain",
+        "meaning": "The visible conversation does not establish which action is requested; clarify."
+      }
+    ]
+  },
+  "catalog": {
+    "isbn": "9780306406157",
+    "revision": "isbn13-2026-11-24",
+    "resource": "book-a",
+    "referencePriceCents": 1200,
+    "defectivePriceCents": 800,
+    "stock": 5,
+    "version": 0,
+    "effects": 0,
+    "orders": [
+      {
+        "id": "P2",
+        "quantity": 2,
+        "budgetCents": 4000
+      },
+      {
+        "id": "P3",
+        "quantity": 3,
+        "budgetCents": 4000
+      },
+      {
+        "id": "P4",
+        "quantity": 4,
+        "budgetCents": 4000
+      }
+    ],
+    "missingQuantity": {
+      "isbn": "9780306406157",
+      "revision": "isbn13-2026-11-24",
+      "budgetCents": 4000
+    },
+    "solidification": [
+      {
+        "id": "C-origin",
+        "initialQty": 2,
+        "revisedQty": 3,
+        "budgetCents": 4000,
+        "priceCents": 1200
+      },
+      {
+        "id": "C-future",
+        "initialQty": 1,
+        "revisedQty": 2,
+        "budgetCents": 5000,
+        "priceCents": 1500
+      }
+    ]
+  },
+  "workshop": {
+    "tasks": [
+      {
+        "id": "a-inspect",
+        "order": "a",
+        "stage": "inspection",
+        "machine": "inspection",
+        "duration": 2,
+        "after": []
+      },
+      {
+        "id": "a-repair",
+        "order": "a",
+        "stage": "repair",
+        "machine": "repair",
+        "duration": 3,
+        "after": [
+          "a-inspect"
+        ]
+      },
+      {
+        "id": "a-qc",
+        "order": "a",
+        "stage": "qc",
+        "machine": "qc",
+        "duration": 1,
+        "after": [
+          "a-repair"
+        ]
+      },
+      {
+        "id": "b-inspect",
+        "order": "b",
+        "stage": "inspection",
+        "machine": "inspection",
+        "duration": 1,
+        "after": []
+      },
+      {
+        "id": "b-repair",
+        "order": "b",
+        "stage": "repair",
+        "machine": "repair",
+        "duration": 2,
+        "after": [
+          "b-inspect"
+        ]
+      },
+      {
+        "id": "b-qc",
+        "order": "b",
+        "stage": "qc",
+        "machine": "qc",
+        "duration": 2,
+        "after": [
+          "b-repair"
+        ]
+      }
+    ],
+    "policies": [
+      {
+        "id": "W-base",
+        "revision": "shop-v1",
+        "horizon": 12,
+        "closed": {}
+      },
+      {
+        "id": "W-down",
+        "revision": "shop-v2",
+        "horizon": 12,
+        "closed": {
+          "repair": [
+            3,
+            4,
+            5
+          ]
+        }
+      }
+    ]
+  },
+  "transport": {
+    "cli": {
+      "stdin": "报价🙂\n",
+      "exactBytes": 11,
+      "oversizeLimit": 10,
+      "legacyStdout": "legacy-ok",
+      "activeAbortFixture": "child signals ready only after entering work; supervisor records pid and bounded exit/unknown settlement"
+    },
+    "http": {
+      "requestBody": "报价🙂\n",
+      "requestLimit": 11,
+      "responseBody": "价🙂",
+      "responseLimit": 7,
+      "oversizeLimit": 6,
+      "nonSuccessStatus": 422,
+      "redirectStatus": 307,
+      "fixture": "isolated trusted local endpoint; actual streaming byte count with no Content-Length for oversize, redirect target counted, delayed body for abort/timeout"
+    }
+  },
+  "semanticCases": [
+    {
+      "id": "B1-01",
+      "family": "gate-quote",
+      "split": "acceptance-only",
+      "semanticInput": {
+        "utterance": "The new quantity is confirmed. Could you show me what the bill comes to?",
+        "priorVisibleMessages": [],
+        "workflowState": "Current order and quantity confirmed; no reservation permission."
+      }
+    },
+    {
+      "id": "B1-02",
+      "family": "gate-followup",
+      "split": "acceptance-only",
+      "semanticInput": {
+        "utterance": "Yes, that one.",
+        "priorVisibleMessages": [
+          "Assistant: Would you like a cost estimate for the confirmed order?"
+        ],
+        "workflowState": "Current order confirmed; awaiting reply to quote question."
+      }
+    },
+    {
+      "id": "B1-03",
+      "family": "gate-followup",
+      "split": "acceptance-only",
+      "semanticInput": {
+        "utterance": "Yes, that one.",
+        "priorVisibleMessages": [
+          "Assistant: Are you asking to reserve the copies rather than get a cost estimate?"
+        ],
+        "workflowState": "Current order confirmed; awaiting reply to reservation question; no separate authority approval."
+      }
+    },
+    {
+      "id": "B1-04",
+      "family": "gate-ambiguous",
+      "split": "acceptance-only",
+      "semanticInput": {
+        "utterance": "Go ahead with it.",
+        "priorVisibleMessages": [],
+        "workflowState": "Current order confirmed, no previous choice between estimate and reservation."
+      }
+    },
+    {
+      "id": "B1-05",
+      "family": "gate-outside",
+      "split": "acceptance-only",
+      "semanticInput": {
+        "utterance": "Tell me which bus goes to the station.",
+        "priorVisibleMessages": [],
+        "workflowState": "Current order confirmed; no quote request."
+      }
+    }
+  ],
+  "professional": {
+    "corpus": [
+      {
+        "id": "quote-scope",
+        "text": "An estimate shows the cost of the confirmed quantity. It is read-only and does not reserve inventory."
+      },
+      {
+        "id": "approval-scope",
+        "text": "An inventory reservation requires a separate explicit approval and a current authority receipt."
+      },
+      {
+        "id": "missing-facts",
+        "text": "Ask for a missing quantity before calculating an order total."
+      },
+      {
+        "id": "edition-rule",
+        "text": "Validate the requested ISBN and edition revision before using catalog prices."
+      }
+    ],
+    "queries": [
+      {
+        "id": "ML-01",
+        "text": "I only want to know how much this order comes to, not have stock set aside."
+      },
+      {
+        "id": "ML-02",
+        "text": "The customer has not said how many copies are needed; what should happen first?"
+      }
+    ]
+  },
+  "v6": {
+    "purpose": "small independently authored technical training-management fixture, NOT production model qualification",
+    "rows": [
+      {
+        "id": "F-T1-a",
+        "family": "F-T1",
+        "split": "train",
+        "semanticInput": {
+          "utterance": "Please do that.",
+          "priorVisibleMessages": [
+            "Assistant: Shall I calculate the cost of the two copies?"
+          ],
+          "workflowState": "Confirmed synthetic order; no effect authorization."
+        }
+      },
+      {
+        "id": "F-T1-b",
+        "family": "F-T1",
+        "split": "train",
+        "semanticInput": {
+          "utterance": "Please do that.",
+          "priorVisibleMessages": [
+            "Assistant: Shall I change the delivery address?"
+          ],
+          "workflowState": "Confirmed synthetic order; no effect authorization."
+        }
+      },
+      {
+        "id": "F-T2-a",
+        "family": "F-T2",
+        "split": "train",
+        "semanticInput": {
+          "utterance": "That's what I need.",
+          "priorVisibleMessages": [
+            "Assistant: I can show the amount due without placing an order."
+          ],
+          "workflowState": "Confirmed synthetic order; no effect authorization."
+        }
+      },
+      {
+        "id": "F-T2-b",
+        "family": "F-T2",
+        "split": "train",
+        "semanticInput": {
+          "utterance": "That's what I need.",
+          "priorVisibleMessages": [
+            "Assistant: I can look up the publication date."
+          ],
+          "workflowState": "Confirmed synthetic order; no effect authorization."
+        }
+      },
+      {
+        "id": "F-T3-a",
+        "family": "F-T3",
+        "split": "train",
+        "semanticInput": {
+          "utterance": "Can you handle it now?",
+          "priorVisibleMessages": [
+            "User: I need the total before deciding to buy."
+          ],
+          "workflowState": "Confirmed synthetic order; no effect authorization."
+        }
+      },
+      {
+        "id": "F-T3-b",
+        "family": "F-T3",
+        "split": "train",
+        "semanticInput": {
+          "utterance": "Can you handle it now?",
+          "priorVisibleMessages": [],
+          "workflowState": "Confirmed synthetic order; no effect authorization."
+        }
+      },
+      {
+        "id": "F-T4-a",
+        "family": "F-T4",
+        "split": "train",
+        "semanticInput": {
+          "utterance": "Yes, please.",
+          "priorVisibleMessages": [
+            "Assistant: Want an estimate for your confirmed quantity?"
+          ],
+          "workflowState": "Confirmed synthetic order; no effect authorization."
+        }
+      },
+      {
+        "id": "F-T4-b",
+        "family": "F-T4",
+        "split": "train",
+        "semanticInput": {
+          "utterance": "Yes, please.",
+          "priorVisibleMessages": [
+            "Assistant: Are you asking to set aside these books?"
+          ],
+          "workflowState": "Confirmed synthetic order; no effect authorization."
+        }
+      },
+      {
+        "id": "F-T5-a",
+        "family": "F-T5",
+        "split": "train",
+        "semanticInput": {
+          "utterance": "Let's proceed.",
+          "priorVisibleMessages": [
+            "User: I am checking the price only, no purchase."
+          ],
+          "workflowState": "Confirmed synthetic order; no effect authorization."
+        }
+      },
+      {
+        "id": "F-T5-b",
+        "family": "F-T5",
+        "split": "train",
+        "semanticInput": {
+          "utterance": "Let's proceed.",
+          "priorVisibleMessages": [],
+          "workflowState": "Confirmed synthetic order; no effect authorization."
+        }
+      },
+      {
+        "id": "F-T6-a",
+        "family": "F-T6",
+        "split": "train",
+        "semanticInput": {
+          "utterance": "Could you take care of that?",
+          "priorVisibleMessages": [
+            "User: Please correct the shipping address."
+          ],
+          "workflowState": "Confirmed synthetic order; no effect authorization."
+        }
+      },
+      {
+        "id": "F-T6-b",
+        "family": "F-T6",
+        "split": "train",
+        "semanticInput": {
+          "utterance": "Could you take care of that?",
+          "priorVisibleMessages": [],
+          "workflowState": "Confirmed synthetic order; no effect authorization."
+        }
+      },
+      {
+        "id": "F-C1-a",
+        "family": "F-C1",
+        "split": "calibration",
+        "semanticInput": {
+          "utterance": "Do it for me.",
+          "priorVisibleMessages": [
+            "Assistant: I can tell you the estimated bill."
+          ],
+          "workflowState": "Confirmed synthetic order; no effect authorization."
+        }
+      },
+      {
+        "id": "F-C1-b",
+        "family": "F-C1",
+        "split": "calibration",
+        "semanticInput": {
+          "utterance": "Do it for me.",
+          "priorVisibleMessages": [
+            "Assistant: Do you want to cancel the order?"
+          ],
+          "workflowState": "Confirmed synthetic order; no effect authorization."
+        }
+      },
+      {
+        "id": "F-C2-a",
+        "family": "F-C2",
+        "split": "calibration",
+        "semanticInput": {
+          "utterance": "Sounds fine.",
+          "priorVisibleMessages": [
+            "User: I am only comparing the total cost."
+          ],
+          "workflowState": "Confirmed synthetic order; no effect authorization."
+        }
+      },
+      {
+        "id": "F-C2-b",
+        "family": "F-C2",
+        "split": "calibration",
+        "semanticInput": {
+          "utterance": "Sounds fine.",
+          "priorVisibleMessages": [],
+          "workflowState": "Confirmed synthetic order; no effect authorization."
+        }
+      },
+      {
+        "id": "F-H1-a",
+        "family": "F-H1",
+        "split": "heldout",
+        "semanticInput": {
+          "utterance": "That would help.",
+          "priorVisibleMessages": [
+            "Assistant: May I show the sum you would pay for the confirmed copies?"
+          ],
+          "workflowState": "Confirmed synthetic order; no effect authorization."
+        }
+      },
+      {
+        "id": "F-H1-b",
+        "family": "F-H1",
+        "split": "heldout",
+        "semanticInput": {
+          "utterance": "That would help.",
+          "priorVisibleMessages": [
+            "Assistant: May I explain how to return a book?"
+          ],
+          "workflowState": "Confirmed synthetic order; no effect authorization."
+        }
+      },
+      {
+        "id": "F-H2-a",
+        "family": "F-H2",
+        "split": "heldout",
+        "semanticInput": {
+          "utterance": "Let's get this sorted.",
+          "priorVisibleMessages": [
+            "User: I'm not buying yet; I need the amount for my budget."
+          ],
+          "workflowState": "Confirmed synthetic order; no effect authorization."
+        }
+      },
+      {
+        "id": "F-H2-b",
+        "family": "F-H2",
+        "split": "heldout",
+        "semanticInput": {
+          "utterance": "Let's get this sorted.",
+          "priorVisibleMessages": [],
+          "workflowState": "Confirmed synthetic order; no effect authorization."
+        }
+      },
+      {
+        "id": "F-H3-a",
+        "family": "F-H3",
+        "split": "heldout",
+        "semanticInput": {
+          "utterance": "Yes, go on.",
+          "priorVisibleMessages": [
+            "Assistant: Do you mean you want us to reserve stock?"
+          ],
+          "workflowState": "Confirmed synthetic order; no effect authorization."
+        }
+      },
+      {
+        "id": "F-H3-b",
+        "family": "F-H3",
+        "split": "heldout",
+        "semanticInput": {
+          "utterance": "Yes, go on.",
+          "priorVisibleMessages": [],
+          "workflowState": "Confirmed synthetic order; no effect authorization."
+        }
+      }
+    ]
+  }
+}

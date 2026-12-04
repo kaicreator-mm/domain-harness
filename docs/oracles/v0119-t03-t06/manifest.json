@@ -1,0 +1,43 @@
+{
+  "baseHead": "816bcaa8bf70f61e5c91ce85c16c26a6030e063a",
+  "baseTree": "964f44f536f3ae9ec4172e78ab7bb22263839012",
+  "files": {
+    "README.md": {
+      "bytes": 2391,
+      "gitBlob": "926113ab6c4e6cf4a0c88cfcca569bc8d866718c",
+      "sha256": "3ee854be3c367023e9602ae557f8c93cd5cdafb8d06be26a63303f465135f633"
+    },
+    "check-reference.py": {
+      "bytes": 3863,
+      "gitBlob": "63c3b832550c7f1e2d1342aaf116b375524a4e26",
+      "sha256": "f5b38a5c10a6292075a766d44a3e91e71827ab316b2fcfad755b01c04847d4ae"
+    },
+    "expected.json": {
+      "bytes": 12934,
+      "gitBlob": "f5d137e45b6cc42225e42f93595a05071c950440",
+      "sha256": "b8bfc3cd7c8f42ab0bae4f783315385542d2c0146477175807fa11dcbb0c87c0"
+    },
+    "inputs.json": {
+      "bytes": 14588,
+      "gitBlob": "dacb5eef6ff52083e130b82b9c980e024bf3916c",
+      "sha256": "22fd6df3182a6096159b70678df4655e8c9ae501d822513d57f0f5d5d3b061ba"
+    }
+  },
+  "priorAdmission": [
+    "#1619/7393939038",
+    "#1619/7409843096"
+  ],
+  "readiness": {
+    "T03": "SEALED_READY",
+    "T04": "SEALED_READY",
+    "T05": "SEALED_READY",
+    "T06_V1_V2": "SEALED_READY_AFTER_T03_T04_T05",
+    "T06_V3": "SEALED_READY_AFTER_HTTP",
+    "T06_V4": "SEALED_READY",
+    "T06_V5": "SEALED_READY",
+    "T06_V6": "SEALED_READY_TECHNICAL_TRAINING",
+    "V7": "INHERITED_NOT_RUN"
+  },
+  "schema": "dh-independent-oracle-seal-v1",
+  "sourceContract": "#1619/7410038041"
+}
