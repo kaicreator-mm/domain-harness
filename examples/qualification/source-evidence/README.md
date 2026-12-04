@@ -17,3 +17,7 @@ pins, feedback/Memory reuse and independent Evolution qualification remain separ
 The legacy SDK-only consumer still has no Ext dependency.
 
 For an explicit immutable evidence file set `DH_SOURCE_EVIDENCE_OUT` to a new path. The file is written exclusively, then read back and hashed. The included read-only demo data are not real customer data; other domains must approve value projection and retention before using the observer.
+
+## Typed model feedback
+
+The actual model archive is source-pinned in typed-decision/evidence/laya-feedback.json and its receipt. The optional Catalog observer binds request/semantic projection, actual returned choice, current authority read, SDK run/occurrence and current domain guard. Decision feedback is always UNLABELED; business acceptance is not a semantic label. The existing SQLite WorkflowMemoryElement and host policy capture the two real model returns and authorize independent ordinary Workflow consumption after close/reopen. The regression checks the immutable archive SHA256, source identity, fabricated record denial, foreign principal, changed model/asset and changed price facts. Same-process closed-owner incarnation, not a cold-process or cross-device qualification. The historical archive remains untouched. No model is invoked in CI.

@@ -74,7 +74,7 @@ export function readDecisionFeedback(memory:WorkflowMemoryElement<DecisionFields
   if(page.kind!=='accepted')return page;
   if(!page.value.complete||page.value.nextCursor)return {kind:'unknown',code:'RESTORE_UNPROVEN'};
   const matching=page.value.records.filter(r=>r.value.runRef===runRef),row=matching[0];
-  if(matching.length!==1||!row||row.status!=='observed'||row.ref.domainPin!==pin||row.ref.codecId!==decisionFeedbackCodec.id||row.ref.codecVersion!==decisionFeedbackCodec.version||
+  if(matching.length!==1||!row||row.status!=='observed'||row.ref.domainId!=='catalog-typed-decision-feedback'||row.ref.fieldKey!=='decision'||row.ref.location.kind!=='shared'||row.ref.domainPin!==pin||row.ref.codecId!==decisionFeedbackCodec.id||row.ref.codecVersion!==decisionFeedbackCodec.version||
     row.validUntil===undefined||row.validUntil<=now||row.provenance.length!==1||row.provenance[0]?.sourceId!==runRef||row.provenance[0]?.revision!==pin||
     !isDeepStrictEqual(row.provenance[0]?.scope,scope)||!isDeepStrictEqual(row.ref.scope,scope)||row.value.sourceHead!==expected.sourceHead||
     row.value.modelRevision!==expected.modelRevision||row.value.factsDigest!==expected.factsDigest)
