@@ -100,3 +100,5 @@ export function solveResourceSchedule(input:ResourceScheduleInput,limits:Resourc
 }
 export {planDependencies} from './dependencies.js';
 export type {DependencyTask,DependencyPlan} from './dependencies.js';
+export {solveAssignment} from './assignment.js';
+export type {AssignmentOption,AssignmentTask,AssignmentLimits,AssignmentResult} from './assignment.js';

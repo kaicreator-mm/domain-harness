@@ -18,3 +18,4 @@ export function chunkText(text:string,maxGraphemes:number,overlap=0,maxBytes=104
     out.push({text:value,start,end});if(last===positions.length-1)break;
   }return out;
 }
+export {textSimilarity} from './matching.js';

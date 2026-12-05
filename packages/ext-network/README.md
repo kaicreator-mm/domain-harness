@@ -8,3 +8,5 @@ Bounded native TCP and UDP transport elements. Optional package, independent of 
 - Example: connect to an explicitly authorized device; send bytes and read until the application frame is complete; always close in finally.
 
 WebSocketElement: native Node client with separate text/binary message handling, bounded application queue and send buffer, explicit close/cancel. Native decoder allocates before message delivery; do not treat it as an untrusted-peer memory sandbox. No reconnect or server helper.
+
+- IpcElement(limits).request(endpoint,payload,signal?): one length-prefixed binary request/response over trusted Unix socket or Windows named pipe, 4-byte big-endian byte count, bounded reply/time and explicit cancellation. No server framework, retry, multiplex or authentication.

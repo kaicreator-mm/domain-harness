@@ -7,3 +7,5 @@
 - 使用及资源限制见 README.md；可运行测试 tests/schedule.test.mjs。
 
 - planDependencies(tasks,maxTasks?,maxEdges?): bounded stable DAG topology/layers, earliest starts and critical path, rejects cycles/foreign edges. Ignores resource contention; combine with solveResourceSchedule when needed.
+
+- solveAssignment(tasks,limits): exact bounded small one-to-one minimum nonnegative integer cost assignment; omitted edges forbidden, no feasible plan REJECT, budget exhausted UNKNOWN. Up to 16 tasks/resources; no general capacity solver.

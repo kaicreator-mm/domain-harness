@@ -176,3 +176,39 @@ export class WebSocketElement{
     try{this.#socket?.close();}catch{/* 原生客户端已经关闭 */}
   }
 }
+
+/** One local IPC request/response, each with a 4-byte big-endian byte count.
+ * Trusted host chooses the Unix socket or Windows named pipe. No authentication,
+ * retries, multiplexing, or implicit business-result verification.
+ */
+export class IpcElement{
+  readonly #limits:NetworkLimits;
+  constructor(l:NetworkLimits){this.#limits=limits(l);}
+  async request(endpoint:string,payload:Uint8Array,signal?:AbortSignal):Promise<Uint8Array>{
+    const local=process.platform==='win32'?endpoint.startsWith('\\\\.\\pipe\\'):endpoint.startsWith('/');
+    if(!local||endpoint.includes('\0')||endpoint.length>1024)throw Error('IPC_ENDPOINT');
+    if(payload.byteLength>this.#limits.maxBytes)throw Error('NETWORK_LIMIT');
+    let socket:Socket|undefined;
+    try{return await operation<Uint8Array>(this.#limits.timeoutMs,signal,done=>{
+      const s=createConnection({path:endpoint});socket=s;
+      const header=Buffer.alloc(4);let headerBytes=0,body:Buffer|undefined,received=0;
+      const request=Buffer.alloc(4+payload.byteLength);request.writeUInt32BE(payload.byteLength);request.set(payload,4);
+      s.on('error',()=>done(Error('IPC_FAILED')));
+      s.once('close',()=>done(Error('IPC_CLOSED')));
+      s.once('connect',()=>s.write(request,e=>{if(e)done(Error('IPC_SEND_FAILED'));}));
+      s.on('data',(chunk:Buffer)=>{
+        let offset=0;
+        if(headerBytes<4){
+          const n=Math.min(4-headerBytes,chunk.length);chunk.copy(header,headerBytes,0,n);headerBytes+=n;offset=n;
+          if(headerBytes<4)return;
+          const size=header.readUInt32BE(0);if(size>this.#limits.maxBytes){done(Error('IPC_RESPONSE_LIMIT'));return;}body=Buffer.alloc(size);
+        }
+        const n=chunk.length-offset;
+        if(!body||n>body.length-received){done(Error('IPC_FRAME'));return;}
+        chunk.copy(body,received,offset);received+=n;
+        if(received===body.length)done(null,new Uint8Array(body));
+      });
+      return ()=>s.destroy();
+    },()=>socket?.destroy());}finally{socket?.destroy();}
+  }
+}

@@ -103,12 +103,14 @@ try{
   cpSync(join(root,'scripts/tests/fixtures/ext-embedding-actual.json'),join(combined,'fixtures/ext-embedding-actual.json'));
   cpSync(join(root,'scripts/tests/ext-professional.test.mjs'),join(combined,'ext-professional.test.mjs'));
   cpSync(join(root,'scripts/tests/ext-composition.test.mjs'),join(combined,'ext-composition.test.mjs'));
-  const expansion=run('EXPANSION',node,['--test',join(combined,'ext-expansion.test.mjs'),join(combined,'ext-professional.test.mjs'),join(combined,'ext-composition.test.mjs')],combined);
+  cpSync(join(root,'scripts/tests/ext-practical.test.mjs'),join(combined,'ext-practical.test.mjs'));
+  const expansion=run('EXPANSION',node,['--test','--test-reporter=tap',join(combined,'ext-expansion.test.mjs'),join(combined,'ext-professional.test.mjs'),join(combined,'ext-composition.test.mjs'),join(combined,'ext-practical.test.mjs')],combined);
+  assert.match(expansion,/actual child process IPC on native local endpoint with framed bytes/u);
   assert.match(expansion,/dependency graph layers, critical path and actual constrained scheduling/u);
   const count=(key)=>Number(expansion.match(new RegExp('^# '+key+' (\\d+)$','m'))?.[1]);
   const expansionCounts={tests:count('tests'),pass:count('pass'),fail:count('fail'),skipped:count('skipped')};
-  assert.equal(expansionCounts.tests,19);assert.equal(expansionCounts.fail,0);assert.equal(expansionCounts.pass+expansionCounts.skipped,19);
-  const expectedSkips=Number(!env.DH_EXT_DOCUMENT_PYTHON)+Number(!env.DH_EXT_FFMPEG||!env.DH_EXT_FFPROBE)+Number(!env.DH_EXT_DOCUMENT_PYTHON||env.DH_EXT_PDF_TEST!=='1');
+  assert.equal(expansionCounts.tests,23);assert.equal(expansionCounts.fail,0);assert.equal(expansionCounts.pass+expansionCounts.skipped,23);
+  const expectedSkips=Number(!env.DH_EXT_DOCUMENT_PYTHON)+2*Number(!env.DH_EXT_FFMPEG||!env.DH_EXT_FFPROBE)+Number(!env.DH_EXT_DOCUMENT_PYTHON||env.DH_EXT_PDF_TEST!=='1');
   assert.equal(expansionCounts.skipped,expectedSkips);
   assert.match(expansion,/actual TCP device byte stream/u);assert.match(expansion,/real loopback websocket client text and binary message exchange/u);
   // 用已安装包解析类型与真实业务模块；编译工具来自开发环境，但执行只使用仓外安装包。

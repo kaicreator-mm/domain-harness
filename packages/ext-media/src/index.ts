@@ -41,22 +41,32 @@ export class MediaElement{
   }
   /** 受限时长 WAV 转换，验证后无覆盖提交。 */
   async audioWav(input:string,output:string,sampleRate:number,channels:1|2,maxSeconds:number,signal?:AbortSignal):Promise<MediaInfo>{
+    return this.audioClipWav(input,output,0,sampleRate,channels,maxSeconds,signal);
+  }
+  /** 按开始时间截取 PCM WAV；允许源文件末尾导致短于请求时长。 */
+  async audioClipWav(input:string,output:string,startSeconds:number,sampleRate:number,channels:1|2,maxSeconds:number,signal?:AbortSignal):Promise<MediaInfo>{
     await this.#input(input);
+    if(!Number.isFinite(startSeconds)||startSeconds<0||startSeconds>86400)throw Error('MEDIA_OFFSET');
     if(!isAbsolute(output)||input===output||!output.toLowerCase().endsWith('.wav')||!positive(sampleRate)||sampleRate<8000||sampleRate>48000||!(channels===1||channels===2)||!Number.isFinite(maxSeconds)||maxSeconds<=0||maxSeconds>600)throw Error('MEDIA_OUTPUT');
     return this.#publish(output,'wav',async temporary=>{
-      await this.#cli.run(this.#tools.ffmpeg,['-nostdin','-v','error','-n','-protocol_whitelist','file','-i',input,'-t',String(maxSeconds),'-vn','-ac',String(channels),'-ar',String(sampleRate),'-c:a','pcm_s16le','-f','wav',temporary],{...(signal?{signal}:{})});
+      await this.#cli.run(this.#tools.ffmpeg,['-nostdin','-v','error','-n','-protocol_whitelist','file','-ss',String(startSeconds),'-i',input,'-t',String(maxSeconds),'-vn','-ac',String(channels),'-ar',String(sampleRate),'-c:a','pcm_s16le','-f','wav',temporary],{...(signal?{signal}:{})});
       const result=await this.probe(temporary,signal);
-      if(result.streams.length!==1||result.streams[0]?.codec!=='pcm_s16le'||result.streams[0]?.sampleRate!==sampleRate||result.streams[0]?.channels!==channels)throw Error('MEDIA_VERIFY');
+      if(result.streams.length!==1||result.streams[0]?.codec!=='pcm_s16le'||result.streams[0]?.sampleRate!==sampleRate||result.streams[0]?.channels!==channels||result.durationSeconds===null||result.durationSeconds<=0||result.durationSeconds>maxSeconds+0.01)throw Error('MEDIA_VERIFY');
       if(signal?.aborted)throw Error('MEDIA_CANCELLED');
       return result;
     });
   }
   /** 生成一张保留纵横比的 PNG 缩略图，显式像素上限，不覆盖。 */
   async thumbnail(input:string,output:string,maxSide:number,signal?:AbortSignal):Promise<MediaInfo>{
+    return this.frameAt(input,output,0,maxSide,signal);
+  }
+  /** 从视频指定时间取一帧，输出有界 PNG；不承诺帧精确时间戳。 */
+  async frameAt(input:string,output:string,seconds:number,maxSide:number,signal?:AbortSignal):Promise<MediaInfo>{
     await this.#input(input);
+    if(!Number.isFinite(seconds)||seconds<0||seconds>86400)throw Error('MEDIA_OFFSET');
     if(!isAbsolute(output)||input===output||!output.toLowerCase().endsWith('.png')||!positive(maxSide)||maxSide>4096)throw Error('MEDIA_OUTPUT');
     return this.#publish(output,'png',async temporary=>{
-      await this.#cli.run(this.#tools.ffmpeg,['-nostdin','-v','error','-n','-protocol_whitelist','file','-i',input,'-frames:v','1','-vf','scale='+maxSide+':'+maxSide+':force_original_aspect_ratio=decrease','-c:v','png','-f','image2',temporary],{...(signal?{signal}:{})});
+      await this.#cli.run(this.#tools.ffmpeg,['-nostdin','-v','error','-n','-protocol_whitelist','file',...(seconds>0?['-ss',String(seconds)]:[]),'-i',input,'-frames:v','1','-vf','scale='+maxSide+':'+maxSide+':force_original_aspect_ratio=decrease','-c:v','png','-f','image2',temporary],{...(signal?{signal}:{})});
       const result=await this.probe(temporary,signal),v=result.streams[0];
       if(!v||v.codec!=='png'||!v.width||!v.height||v.width>maxSide||v.height>maxSide)throw Error('MEDIA_VERIFY');
       if(signal?.aborted)throw Error('MEDIA_CANCELLED');return result;

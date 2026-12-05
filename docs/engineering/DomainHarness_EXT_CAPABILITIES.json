@@ -333,9 +333,21 @@
           ],
           "members": [
             {
+              "name": "audioClipWav",
+              "signatures": [
+                "(input: string, output: string, startSeconds: number, sampleRate: number, channels: 1 | 2, maxSeconds: number, signal?: AbortSignal): Promise<MediaInfo>"
+              ]
+            },
+            {
               "name": "audioWav",
               "signatures": [
                 "(input: string, output: string, sampleRate: number, channels: 1 | 2, maxSeconds: number, signal?: AbortSignal): Promise<MediaInfo>"
+              ]
+            },
+            {
+              "name": "frameAt",
+              "signatures": [
+                "(input: string, output: string, seconds: number, maxSide: number, signal?: AbortSignal): Promise<MediaInfo>"
               ]
             },
             {
@@ -550,6 +562,21 @@
           "kind": "interface"
         },
         {
+          "name": "IpcElement",
+          "kind": "class",
+          "constructors": [
+            "(l: NetworkLimits): IpcElement"
+          ],
+          "members": [
+            {
+              "name": "request",
+              "signatures": [
+                "(endpoint: string, payload: Uint8Array, signal?: AbortSignal): Promise<Uint8Array>"
+              ]
+            }
+          ]
+        },
+        {
           "name": "NetworkLimits",
           "kind": "interface"
         },
@@ -711,6 +738,22 @@
       "skill": "packages/ext-solver/SKILL.md",
       "exports": [
         {
+          "name": "AssignmentLimits",
+          "kind": "interface"
+        },
+        {
+          "name": "AssignmentOption",
+          "kind": "interface"
+        },
+        {
+          "name": "AssignmentResult",
+          "kind": "interface"
+        },
+        {
+          "name": "AssignmentTask",
+          "kind": "interface"
+        },
+        {
           "name": "DependencyPlan",
           "kind": "interface"
         },
@@ -739,6 +782,13 @@
           "kind": "function",
           "signatures": [
             "(tasks: readonly DependencyTask[], maxTasks?: number, maxEdges?: number): DependencyPlan"
+          ]
+        },
+        {
+          "name": "solveAssignment",
+          "kind": "function",
+          "signatures": [
+            "(tasks: readonly AssignmentTask[], limits: AssignmentLimits): StandardWorkflowOutcome<AssignmentResult>"
           ]
         },
         {
@@ -773,6 +823,13 @@
           "kind": "function",
           "signatures": [
             "(text: string, maxBytes?: number): string"
+          ]
+        },
+        {
+          "name": "textSimilarity",
+          "kind": "function",
+          "signatures": [
+            "(left: string, right: string, maxCells?: number): { readonly distance: number; readonly similarity: number; }"
           ]
         }
       ]
