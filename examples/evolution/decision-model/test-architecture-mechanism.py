@@ -10,6 +10,7 @@ def main():
     a.add_argument("--plan",type=pathlib.Path,required=True)
     a.add_argument("--train",type=pathlib.Path,required=True)
     a.add_argument("--output",type=pathlib.Path,required=True)
+    a.add_argument("--only",choices=["ngram-depth1","unigram-control-depth1","native-depth1","native-depth2"])
     args=a.parse_args();torch.set_num_threads(2);torch.set_num_interop_threads(1)
     plan=json.loads(args.plan.read_text());assert sha(args.train)==plan["trainSha256"]
     assert sha(args.base/"model.safetensors")==plan["backend"]["baseWeightsSha256"]
@@ -44,6 +45,7 @@ def main():
     result={"schema":"dh-architecture-mechanism-evidence/v1","scope":"actual six sealed train rows, no update to base, no dev/heldout qualification","baseWeightsSha256":sha(args.base/"model.safetensors"),"trainSha256":sha(args.train),"adapterSha256":sha(pathlib.Path(__file__).with_name("architecture_adapter.py")),"baseline":{"parameters":base_params,"benchmark":base_bench},"experiments":{}}
     for kind,depth in [("ngram",1),("unigram-control",1),("native",1),("native",2)]:
         name=kind+"-depth"+str(depth)
+        if args.only and args.only!=name:continue
         model,tok,_=t.load_checkpoint(str(args.base));attach(model,kind,depth)
         model.eval();bench,out=benchmark(model)
         diffs=[float((x-y).abs().max()) for x,y in zip(base,out)]
@@ -52,6 +54,13 @@ def main():
         record={"parameters":counts(model),"addedParameters":counts(model)-base_params,"initialMaxAbsDifference":diffs,"benchmark":bench,"loopDepth":depth}
         if kind!="native":
             assert float(model.dh_gram.gate.detach())==0
+            if kind=="unigram-control":
+                ids=torch.arange(4096,8192,dtype=torch.long).unsqueeze(0)
+                # Prepend valid non-special tokens so both gram masks are active.
+                ids=torch.cat((torch.tensor([[8192,8193]]),ids),dim=1)
+                buckets=[int(index[0,2:].unique().numel()) for index,mask in model.dh_gram.indices(ids,torch.ones_like(ids))]
+                assert buckets==[4096,4096],buckets
+                record["fullHashBucketPeriod"]=buckets
             assert record["addedParameters"]==2*4096*64+128*model.encoder.config.hidden_size+1
             # Evaluate actual collision/coverage on all train inputs, not validation.
             allitems,skip=t.items_from_rows(tok,rows,maxlen,headlen);assert not skip
@@ -107,8 +116,9 @@ def main():
         record.update(reload="BIT_EXACT",deltaBytes=(args.output/name/"delta.safetensors").stat().st_size,deltaSha256=manifest["deltaSha256"],changedKeys=len(manifest["changedKeys"]))
         result["experiments"][name]=record;print(json.dumps({"experiment":name,**record}),flush=True)
         del reloaded
-    assert result["experiments"]["ngram-depth1"]["addedParameters"]==result["experiments"]["unigram-control-depth1"]["addedParameters"]
-    assert result["experiments"]["native-depth1"]["parameters"]==result["experiments"]["native-depth2"]["parameters"]==base_params
+    if not args.only:
+        assert result["experiments"]["ngram-depth1"]["addedParameters"]==result["experiments"]["unigram-control-depth1"]["addedParameters"]
+        assert result["experiments"]["native-depth1"]["parameters"]==result["experiments"]["native-depth2"]["parameters"]==base_params
     assert sha(args.base/"model.safetensors")==plan["backend"]["baseWeightsSha256"]
     result["status"]="ACTUAL_MECHANISM_PASS_NOT_QUALIFIED";result["quality"]="NOT_QUALIFIED"
     (args.output/"evidence.json").write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")

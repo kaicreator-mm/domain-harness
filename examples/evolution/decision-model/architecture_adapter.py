@@ -9,7 +9,7 @@ from torch.utils.checkpoint import checkpoint
 import laya.train as native
 from safetensors.torch import save_file, load_file
 
-REVISION="dh-laya-architecture/v1"
+REVISION="dh-laya-architecture/v2"
 def sha(path):
     h=hashlib.sha256()
     with pathlib.Path(path).open("rb") as f:
@@ -46,7 +46,9 @@ class TokenGramResidual(nn.Module):
             h2=(v1*1000003+ids*9176+17)%self.buckets
             h3=(v2*1000033+v1*1000003+ids*9176+31)%self.buckets
         else:
-            h2=(ids*9176+17)%self.buckets;h3=(ids*1000033+31)%self.buckets
+            # Both multipliers must be odd for a power-of-two table; the old
+            # even multiplier restricted table 0 to only 512 of 4096 buckets.
+            h2=(ids*9177+17)%self.buckets;h3=(ids*1000033+31)%self.buckets
         return [(h2,m2),(h3,m3)]
     def forward(self,ids,valid):
         h=[t(index)*mask.unsqueeze(-1).to(t.weight.dtype) for t,(index,mask) in zip(self.tables,self.indices(ids,valid))]
