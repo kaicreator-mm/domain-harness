@@ -12,7 +12,7 @@ used=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | tr -d 
 printf 'PRE_GPU_MEMORY_MIB=%s\nPRE_GPU_COMPUTE_PRESENT=%s\n' "$used" "$([[ -n "$apps" ]] && echo yes || echo no)" > "$attempt"
 if [[ -n "$apps" || ! "$used" =~ ^[0-9]+$ || "$used" -ge 128 ]]; then echo GPU_BUSY | tee -a "$attempt" >&2; exit 73; fi
 test ! -e "$R/actual"
-test "$(sha256sum "$R/train-technical-v6.py"|cut -d' ' -f1)" = 4e754c9249186d84878147ce04e29107b13fa262e5a811bb522e446d178dfd47
+test "$(sha256sum "$R/train-technical-v6.py"|cut -d' ' -f1)" = 7bb80408e034924f882497c6ba608e12554b612f9f780ca0d8f886f73d07135f
 export PYTHONPATH="$D/trainer-update-control/vendor-fixed" HF_HOME="$D/hf-cache" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 USE_TF=0 CUDA_VISIBLE_DEVICES=0 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=2
 set +e
 timeout --kill-after=5s 105s "$P" "$R/train-technical-v6.py" --base "$D/model" --train "$R/technical-v6-train.jsonl" --train-sha 62baf30e6a1147477eef142ba45440f2309a96fb3a19d0b73ac5a6fa1033ffef --output "$R/actual" 2>>"$attempt"

@@ -30,8 +30,8 @@ def main():
     assert torch.cuda.is_available() and "V100" in torch.cuda.get_device_name()
     args.output.mkdir(parents=False,exist_ok=False)
     before=tree_identity(args.base)
-    device=torch.device("cuda");model,tok,cfg=load_checkpoint(str(args.base));model.to(device)
-    config=TrainConfig(epochs=1,micro_batch=2,grad_accum=2,max_len=256,head_max_len=128,amp=True,gradient_checkpointing=True,freeze_encoder=False,loss="soft-ce",shuffle_options=("choice",),calib_frac=0,seed=110,log_every=2)
+    device=torch.device("cuda");model,tok,cfg=load_checkpoint(str(args.base));model.to(device=device,dtype=torch.float32)
+    config=TrainConfig(epochs=1,micro_batch=2,grad_accum=2,max_len=256,head_max_len=128,amp=False,gradient_checkpointing=True,freeze_encoder=False,loss="soft-ce",shuffle_options=("choice",),calib_frac=0,seed=110,log_every=2)
     items,skipped=items_from_rows(tok,rows,256,128)
     assert not skipped and len(items)==12,(len(items),skipped)
     start=time.monotonic();torch.cuda.reset_peak_memory_stats()
@@ -56,7 +56,7 @@ def main():
             count+=1
             if not torch.equal(v.to(w.dtype),w):changed.append(k)
     assert changed
-    model,tok,_=load_checkpoint(str(checkpoint));model.to(device)
+    model,tok,_=load_checkpoint(str(checkpoint));model.to(device=device,dtype=torch.float32)
     test,skip=items_from_rows(tok,rows[:1],256,128);assert not skip and len(test)==1
     rec=calibration_records(model,tok,test,device,256,128,batch_size=1)
     assert len(rec)==1 and all(math.isfinite(float(x)) for x in rec[0][1])
