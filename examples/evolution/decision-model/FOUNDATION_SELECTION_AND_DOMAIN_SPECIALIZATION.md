@@ -26,3 +26,6 @@ S7 — Method validation: apply the same selection/adaptation recipe to another 
 
 ## Minimum reusable artifacts
 A domain-model requirement profile, typed-decision foundation conversion profile and actual conversion receipts, candidate inventory + actual source pins, language/tokenizer report, sealed dataset with independent reference/provenance, executable adaptation plan and receipts, metric/calibration/error/compute evidence, model/adapter lineage and deployment-format receipt, concise experience/decision record and recipe applicable to other domains. Use existing compiler/runner and evidence mechanisms where possible; do not introduce an all-purpose framework before real repeated need.
+
+## Proposed structured-input research track
+Domain App often already receives typed intent/facts after dynamic UI and validation. Distinguish language-facing semantic interpretation, native structured decision and mixed-input decision. Do not require LLM foundations or a 300M floor for the latter; evaluate deterministic baseline and small structured models trained from scratch on actual residual tasks. Existing text-intent evidence remains scoped. See STRUCTURED_DOMAIN_DECISION_RESEARCH.md; proposal pending actual task admission and experiments.

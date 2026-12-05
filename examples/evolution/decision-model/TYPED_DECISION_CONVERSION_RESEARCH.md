@@ -23,3 +23,6 @@ T4 reusable artifact: foundation conversion profile (exact model, representation
 
 ## Current state
 R01–R13 actual evidence remains unchanged. Laya native decision structure and mDeBERTa pair-ranking are two observed but unqualified controls. All new conversion routes/candidates above are proposals; no new model loaded, converted, trained or qualified in this planning update. No independent test or release. First actual work S0/S1/T0 plus language data preparation; actual specialist execution V100, aliyun-sg transport only, larger training subject to verified feasibility.
+
+## Structured-input alternative (proposal)
+D0–D4 describe text/semantic backbone conversion. For a Domain App receiving typed intent and facts, also evaluate B0–B4 in STRUCTURED_DOMAIN_DECISION_RESEARCH.md: typed feature encoders, small candidate-set models, native rule/solver baselines, actual residual decision utility. No natural-language requirement and no assumption all inputs are text-free. No reuse of text labels after stripping decisive text; independent task/reference needed. Existing contract/seals unchanged.

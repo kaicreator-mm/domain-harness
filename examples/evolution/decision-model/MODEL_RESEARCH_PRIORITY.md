@@ -13,3 +13,6 @@ Native Burmese support is not a selection constraint. Prefer recent trainable Ba
 
 ## Typed decision conversion priority (owner clarification)
 Treat typed decision convertibility as P0 in foundation selection, not native generative quality or already-supported languages. See `TYPED_DECISION_CONVERSION_RESEARCH.md` (D0–D4, T0–T4) and inventory v3. Choice/abstain first using current SDK contract; evaluate candidate semantics, mask/readout, ranking and shared head, confidence/abstain, type transfer and trainability. Preserve R01–R13, language extension research and all existing seals. Proposed routes only; no new model conversion or qualification.
+
+## Structured Domain App models (owner question, proposed)
+Consider direct structured domain model as distinct from language recognition and mixed-input models. Existing dynamic UI/confirmed inputs can bypass model where facts determine choice. Prefer rule/solver where sufficient; research small typed models for genuine residual decision. See STRUCTURED_DOMAIN_DECISION_RESEARCH.md and proposed M06. No experiment/adoption yet; existing R01–R15.2 preserved.
