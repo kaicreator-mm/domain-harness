@@ -1,0 +1,143 @@
+{
+  "schema": "dh-v01110-r5-role-execution-ownership/v1",
+  "status": "ACTIVE_ROLE_EXECUTION",
+  "parentIssue": 1847,
+  "pr": 1855,
+  "baseHead": "24384ffda30c6f6bd8b4da6aba7b8b5a236df1b4",
+  "baseTree": "f4f1c904c071dbdca1094b505e926161ebc23580",
+  "dagPath": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+  "graph": {
+    "nodes": 49,
+    "edges": 74,
+    "unchanged": true
+  },
+  "groups": {
+    "DM1": {
+      "issue": 1856,
+      "nodes": [
+        "M01-B0",
+        "M02-B",
+        "M03-B0",
+        "M03-B1",
+        "M04-B1",
+        "M03-B2",
+        "M04-B2",
+        "M05-B",
+        "M04-QB",
+        "M06-B",
+        "BR01",
+        "BR02",
+        "BR03D",
+        "BR03I",
+        "BR04A",
+        "BR04B",
+        "BR05"
+      ],
+      "completedAtSplit": [
+        "M01-B0",
+        "M02-B",
+        "M03-B0",
+        "M03-B1",
+        "M04-B1",
+        "M03-B2",
+        "BR01",
+        "BR02"
+      ],
+      "readyAtSplit": [
+        "M04-B2",
+        "BR03D",
+        "BR03I"
+      ]
+    },
+    "DM2": {
+      "issue": 1857,
+      "nodes": [
+        "M01-L2",
+        "M02-L2",
+        "M02-LA",
+        "M03-LP",
+        "M03-L2",
+        "M04-L2",
+        "M03-LA",
+        "M05-L",
+        "M04-QL",
+        "M06-L",
+        "LR01",
+        "LR02",
+        "LR03D",
+        "LR03I",
+        "LR04A",
+        "LR04B",
+        "LR05"
+      ],
+      "completedAtSplit": [
+        "M01-L2",
+        "M02-L2",
+        "M03-LP",
+        "M03-L2",
+        "LR01"
+      ],
+      "readyAtSplit": [
+        "M02-LA",
+        "M04-L2",
+        "LR02"
+      ]
+    },
+    "DM3": {
+      "issue": 1858,
+      "nodes": [
+        "ER01",
+        "ER02",
+        "ER03D",
+        "ER03I",
+        "ER04T",
+        "ER04D",
+        "ER04F",
+        "ER05",
+        "ER06Q",
+        "ER06V"
+      ],
+      "completedAtSplit": [],
+      "readyAtSplit": [
+        "ER01"
+      ]
+    },
+    "SHARED": {
+      "issue": 1847,
+      "nodes": [
+        "M01-R"
+      ],
+      "completedAtSplit": [
+        "M01-R"
+      ],
+      "readyAtSplit": []
+    },
+    "INTEGRATION": {
+      "issue": 1847,
+      "nodes": [
+        "M04-C",
+        "M04-X",
+        "M04-T",
+        "M07"
+      ],
+      "completedAtSplit": [],
+      "readyAtSplit": []
+    }
+  },
+  "policy": {
+    "separateExecution": "Each role executes, researches, records results, prepares data, implements and validates independently. Role issues own detailed progress/receipts. Master owns shared M01-R, M04-C/X/T and M07, only cumulative rollup and cross-role coordination.",
+    "noDuplicateTruth": "Formal R5 DAG remains source for dependencies and gates; role register is ownership projection and split-time snapshot, not another DAG or live status source. Role issue receipts are input to master cumulative frontier; master maintainer integrates exact changes.",
+    "sharedRepository": "One monorepo and integration PR1855 retained. Work on role-local files; if simultaneously modifying, use separate worktree/branch and exact-head lease/atomic commits. No concurrent edits to formal DAG/shared ledger without coordinated integration; no extra PR required by this adjustment.",
+    "conditionalDependencies": "No global phase or role completion prerequisites. Only existing R5 exact scope conditional consumption links. Do not waive original business/language witnesses, independent references, native guard, teacher benefit closure or M07.",
+    "references": "Already issued BR03D independent contract #1847/7445008449 remains valid; independent author writes formal receipt to original location, role issue records exact link. New role-specific reference contracts may live in role issue. No new design review or approval gate.",
+    "resources": "CPU-first DM1; DM2 V100 only under existing resource coordination; DM3 external service call requires actual need, rights, budget and authorization. Resource conflict is not global task dependency.",
+    "methods": "Local role experience in its own receipt/document. Promote cross-role transferable principles to common ledger with master coordination. Distinguish observed evidence from proposals."
+  },
+  "nonChanges": [
+    "R5 accepted DAG bytes unchanged",
+    "No branch/PR split now",
+    "No model/provider qualification/adoption",
+    "No training or external call in this management adjustment",
+    "No release"
+  ]
+}
