@@ -733,14 +733,17 @@
       ],
       "priority": "P0",
       "kind": "experiment",
-      "status": "PENDING_DEPENDENCIES",
+      "status": "IN_PROGRESS_ACTUAL_TRAIN_ONLY_CANDIDATES_MEDIATED_EVALUATION_PENDING",
       "deliverable": "表格/基础预测与排序多方案对比",
       "exitEvidence": "实际训练/开发执行，按同一scope/数据/预算比较native、统计/树/MLP等；指标含业务效用/约束、校准、覆盖、泛化、时间/内存；使用cal选型、dev验证，不读独立test；不同训练量作有界学习曲线，保存正负证据和模型产物。；实际使用教师数据时按teacherBenefitClosure记录独立数据seal、授权、实际训练split/recipe与候选，预声明适用对照，保存实际消费、增益/负结果及独立效用核定；未使用不新增实验。",
       "reuseFrom": [
         "M03-B1",
         "M04-B1"
       ],
-      "resources": "CPU first"
+      "resources": "CPU first",
+      "trainingReceipt": "examples/evolution/decision-model/r5-dm1-br04a-candidates.json",
+      "trainingDriver": "examples/evolution/decision-model/r5-dm1-br04a-train.mjs",
+      "limitations": "9 actual train-only candidates, two train-statistic native comparators, no cal/dev, independent inference or qualification."
     },
     {
       "id": "BR04B",
@@ -1871,8 +1874,21 @@
         "scope": "four additive structured simulator contracts; original witness unchanged"
       },
       "BR03I": "COMPLETE_SCOPED_CPU_MODEL_IMPLEMENTATIONS_AND_TECHNICAL_FIXTURE",
-      "formalTrain": "NOT_RUN",
-      "technicalNodeRuntime": "PASS"
+      "formalTrain": "BR04A_ACTUAL_TRAIN_ONLY",
+      "technicalNodeRuntime": "PASS",
+      "BR04A": {
+        "status": "IN_PROGRESS_ACTUAL_TRAIN_ONLY_CANDIDATES_MEDIATED_EVALUATION_PENDING",
+        "candidates": 9,
+        "scopeKinds": [
+          "device-risk",
+          "inventory-quantity"
+        ],
+        "policyTrainStates": 293,
+        "outcomeRows": 300,
+        "formalTraining": "ACTUAL_TRAIN_ONLY",
+        "calDev": "PENDING_MEDIATED",
+        "independentInference": "NOT_RUN"
+      }
     }
   },
   "r4Inheritance": {
