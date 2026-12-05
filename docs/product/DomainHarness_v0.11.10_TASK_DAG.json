@@ -535,12 +535,16 @@
       ],
       "priority": "P0",
       "kind": "REQUIRED",
-      "status": "PENDING_DEPENDENCIES",
+      "status": "IN_PROGRESS_ORIGINAL_SCOPE_TARGET_PINNED_RELATION_BRIDGE_PENDING",
       "deliverable": "DM1 候选资产及目标运行形态",
       "exitEvidence": "绑定精确 checkpoint/typed schema/encoder/calibration/lineage/limits；实际 CPU/目标平台导出重载/性能，必要 Q8/Q4 另资格；未达 dev 不选作部署候选，明确阻塞；逐 scope 执行 gatePolicy.scopeArtifactDependencies：冻结候选与 runtime representation、projection/schema/adapter、route manifest、contract/reference/threshold pins。必要 mixed scope 须有匹配 M04-C receipt，新增/变化且需跨角色路由证据的 scope 须有匹配 M04-X receipt；不适用需有依据，不得按未知/待定放行。Standalone 不依赖其他角色研究，仅冻结自身已验证范围；仅新增/变化的R5 portfolio scope 必须匹配 BR05 的方案证据与独立新增参考。原不变scope不等待整个portfolio；多候选分别冻结/核定，不能借用另一候选资格。；按scopedReadiness区分原scope硬前驱和新增scope实际等价开发证据；受影响原witness后继须Owner批准及独立封存；实际部署形态于本节点冻结，语言/保持证据在适用时必须存在；任何未知、未匹配、变化范围不得沿用资格。",
       "reuseFrom": "M05; prior asset/reload/quant tooling; R14 export",
       "resources": "V100_CPU",
-      "role": "DM1"
+      "role": "DM1",
+      "preparation": "examples/evolution/decision-model/r5-dm1-m05b-scope-preparation.json",
+      "actualTargetReceipt": "examples/evolution/decision-model/r5-dm1-target-preparation-receipt.json",
+      "referenceSideBridge": "examples/evolution/decision-model/r5-dm1-relation-bridge.mjs",
+      "limitations": "Original unchanged simulator scope target representation pinned from actual Node22 run; release scoped Q only with exact authenticated evidence. New relation ordinary adapter actual technical prepared, independent cal/dev bridge mandatory before Q; other scopes negative learned utility/no learning selection; aggregate not complete. Original actual business witness separate; no production authorization."
     },
     {
       "id": "M05-L",
@@ -816,7 +820,7 @@
       ],
       "priority": "P0",
       "kind": "portfolio",
-      "status": "IN_PROGRESS_PROFILES_AND_ORDINARY_WORKFLOW_IMPLEMENTED_TARGET_FIXTURE_PENDING",
+      "status": "COMPLETE_SCOPED_PORTFOLIO_AND_EXECUTABLE_WORKFLOW_TEMPLATE",
       "deliverable": "结构化方案库、选择规则、可执行自主训练/部署模板",
       "exitEvidence": "聚合 scope-bound 方案profile，保留多个有差异化收益的候选、负结果及边界；专用/共享/组合按证据对比；至少实际多种技术及代表性任务实验，未达门槛不进入合格资产。形成普通Workflow参考实现和可执行模板；新增范围进入M05-B/QB/M06-B适用资格链，原scope可独立走原链。；依据scopedReadiness.stageRules先释放已具备实际匹配证据的scope收据，不宣称聚合节点完成；未适用前驱须注册理由；开发表示不得伪造runtime digest。",
       "reuseFrom": [
@@ -826,7 +830,10 @@
       ],
       "resources": "ChatGPT/CPU",
       "portfolio": "examples/evolution/decision-model/r5-dm1-br05-portfolio.json",
-      "referenceWorkflow": "examples/evolution/decision-model/r5-dm1-portfolio-workflow.mjs"
+      "referenceWorkflow": "examples/evolution/decision-model/r5-dm1-portfolio-workflow.mjs",
+      "technicalReceipt": "examples/evolution/decision-model/r5-dm1-portfolio-workflow-receipt.json",
+      "trainingDeploymentTemplate": "examples/evolution/decision-model/R5_DM1_TRAIN_DEPLOY_TEMPLATE.md",
+      "limitations": "24 measured full-size route options, 4 synthetic contracts, historical original separate; actual SDK fixture and target prep executable; no qualification. Scope development profiles preserve all prior independent receipts and negative dispositions."
     },
     {
       "id": "LR01",
@@ -1808,13 +1815,13 @@
       "BR03I",
       "BR04A",
       "BR04B",
-      "M04-B2"
+      "M04-B2",
+      "BR05"
     ],
     "ready": [
       "M02-LA",
       "M04-L2",
       "M05-B",
-      "BR05",
       "LR02",
       "ER01"
     ],
@@ -1969,8 +1976,18 @@
         "receipt": "examples/evolution/decision-model/r5-m04-b2-paired-consolidation.json"
       },
       "BR05": {
-        "status": "IN_PROGRESS_PROFILES_AND_ORDINARY_WORKFLOW_IMPLEMENTED_TARGET_FIXTURE_PENDING",
-        "portfolio": "examples/evolution/decision-model/r5-dm1-br05-portfolio.json"
+        "status": "COMPLETE_SCOPED_PORTFOLIO_AND_EXECUTABLE_WORKFLOW_TEMPLATE",
+        "portfolio": "examples/evolution/decision-model/r5-dm1-br05-portfolio.json",
+        "actualSDKFixture": 66,
+        "checks": 12
+      },
+      "M05_B": {
+        "status": "IN_PROGRESS_ORIGINAL_SCOPE_TARGET_PINNED_RELATION_BRIDGE_PENDING",
+        "scopePreparation": "examples/evolution/decision-model/r5-dm1-m05b-scope-preparation.json",
+        "scopedQReady": [
+          "workshop.forecast-evidence-policy/v1"
+        ],
+        "relationBridgePending": "r5.dm1.relation-candidate/v1"
       }
     }
   },

@@ -30,7 +30,7 @@ Unified method, separate DM1 structured-only / DM2 Few-B / DM3 optional external
 | M04-C | INTEGRATION | M04-B2, M04-L2 | PENDING_DEPENDENCIES | 按真实混合输入需求的适配与评价或不适用 |
 | M04-X | INTEGRATION | M04-B2, M04-L2 | PENDING_DEPENDENCIES | 多角色分流与 DM3 条件协同的真实 shadow 路径 |
 | M04-T | INTEGRATION | M04-B2, M04-L2, M03-LA | PENDING_DEPENDENCIES | 可执行模型建设方法、模板、跨领域迁移见证 |
-| M05-B | DM1 | M04-B2 | PENDING_DEPENDENCIES | DM1 候选资产及目标运行形态 |
+| M05-B | DM1 | M04-B2 | IN_PROGRESS_ORIGINAL_SCOPE_TARGET_PINNED_RELATION_BRIDGE_PENDING | DM1 候选资产及目标运行形态 |
 | M05-L | DM2 | M04-L2, M03-LA | PENDING_DEPENDENCIES | DM2 候选资产及目标运行形态 |
 | M04-QB | DM1 | M05-B | PENDING_DEPENDENCIES | DM1 精确模型/运行形态独立资格 |
 | M04-QL | DM2 | M05-L | PENDING_DEPENDENCIES | DM2 精确模型/运行形态独立资格 |
@@ -43,7 +43,7 @@ Unified method, separate DM1 structured-only / DM2 Few-B / DM3 optional external
 | BR03I | DM1 | BR02 | COMPLETE_SCOPED_CPU_MODEL_IMPLEMENTATIONS_AND_TECHNICAL_FIXTURE | 基础与结构化候选实现/训练推理适配 |
 | BR04A | DM1 | BR03D, BR03I | COMPLETE_SCOPED_DEVELOPMENT_AND_BOUNDED_CURVE | 表格/基础预测与排序多方案对比 |
 | BR04B | DM1 | BR03D, BR03I | COMPLETE_SCOPED_MEDIATED_DEVELOPMENT_EVIDENCE | 集合/关系/优化/序贯策略及组合对比 |
-| BR05 | DM1 | BR04A, BR04B | IN_PROGRESS_SCOPE_PROFILES_AND_TEMPLATE | 结构化方案库、选择规则、可执行自主训练/部署模板 |
+| BR05 | DM1 | BR04A, BR04B | COMPLETE_SCOPED_PORTFOLIO_AND_EXECUTABLE_WORKFLOW_TEMPLATE | 结构化方案库、选择规则、可执行自主训练/部署模板 |
 | LR01 | DM2 | M01-R | COMPLETE_SCOPED_PINNED_OPTION_MATRIX | 基模/知识/适配/部署技术选项 |
 | LR02 | DM2 | LR01, M01-L2 | IN_PROGRESS_COMPACT_RESIDUAL_CONTRACT | 领域能力及多方案评价合同 |
 | LR03D | DM2 | LR02 | PENDING_DEPENDENCIES | 领域、流程、知识、工具轨迹与新范围独立参考 |
@@ -89,3 +89,5 @@ BR04A bounded curve: train-only 15/30 complete families, 73/75 policy rows and 7
 Independent #1856/7445993526 closes BR04A curve and BR04B (5000 new actual trajectories). Two relation MLP routes positive synthetic expected-loss utility, no pooling benefit; other learned routes no demonstrated gain. Original M04-B2 matched 28/28 exact paired historical dev outcomes and prior 40x26 calibration resource comparison; 15/15 changed result pairs, zero effects, no new SDK replay. Scoped complete for original simulator, not original business witness or qualification. BR05 in progress; M05-B original preparation ready. 19/49 scoped complete.
 
 BR05: four scope profiles, 24 full-size measured options, ordinary StandardWorkflowSession reference implementation and fixture, pending actual target run. No deployment representation or qualification claims.
+
+BR05 scoped completed: 24 measured options, ordinary SDK actual fixture 66 runs / 12 checks, executable training + target preparation template. M05-B actual CPU target preparation for exact original linear-28 (scope pin 9138d8488064a521ea537570294400a4829f087e61a1d0defc1aa1142f89ed2a) and relation MLP (actual technical identity b081e8e4b1865287bbdf6738fcff0a0e5842aee96f3e7e28c543bd1208786105, bridge pending). Workshop changed read 2→5, makespan 6→9, exact reload, native rejection; relation 8 reverse pairs actual SDK. Original scoped Q may proceed under existing exact gates; relation new adapter actual cal/dev bridge first. Aggregate M05-B remains in progress. 20/49 scoped complete; no independent test or adoption.

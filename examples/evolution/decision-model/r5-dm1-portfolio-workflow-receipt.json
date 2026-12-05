@@ -1,0 +1,88 @@
+{
+  "jobId": "job_01M943D18H00AHWZZ65SAV3W4H",
+  "exitCode": 0,
+  "sourceReadback": [
+    "1f1c2ca1a90d292f19551ef58dfd714bf061099a",
+    "3cfa0c6af2ffc2570587fb780cf29b95e5e9d4ba",
+    "1f1c2ca1a90d292f19551ef58dfd714bf061099a",
+    "3cfa0c6af2ffc2570587fb780cf29b95e5e9d4ba"
+  ],
+  "report": {
+    "status": "ACTUAL_SDK_DEVELOPMENT_FIXTURE_PASS",
+    "node": "v22.12.0",
+    "checks": {
+      "device-risk/preferred": true,
+      "inventory-quantity/preferred": true,
+      "inventory-quantity/demand-boost-native-optimizer": true,
+      "relation-candidate/preferred": true,
+      "relation-candidate/cost-mlp-pooled": true,
+      "relation-candidate/train-relation-frequency-native-cost": true,
+      "evidence-choice/preferred": true,
+      "evidence-choice/original-native": true,
+      "scopeMismatchDenied": true,
+      "digestMismatchDenied": true,
+      "productionDenied": true,
+      "reverse": true
+    },
+    "results": [
+      {
+        "kind": "device-risk",
+        "route": "preferred",
+        "count": 8,
+        "read": 0,
+        "ask": 0
+      },
+      {
+        "kind": "inventory-quantity",
+        "route": "preferred",
+        "count": 8,
+        "read": 0,
+        "ask": 5
+      },
+      {
+        "kind": "inventory-quantity",
+        "route": "demand-boost-native-optimizer",
+        "count": 8,
+        "read": 0,
+        "ask": 4
+      },
+      {
+        "kind": "relation-candidate",
+        "route": "preferred",
+        "count": 8,
+        "read": 0,
+        "ask": 5
+      },
+      {
+        "kind": "relation-candidate",
+        "route": "cost-mlp-pooled",
+        "count": 8,
+        "read": 0,
+        "ask": 5
+      },
+      {
+        "kind": "relation-candidate",
+        "route": "train-relation-frequency-native-cost",
+        "count": 8,
+        "read": 0,
+        "ask": 4
+      },
+      {
+        "kind": "evidence-choice",
+        "route": "preferred",
+        "count": 8,
+        "read": 8,
+        "ask": 0
+      },
+      {
+        "kind": "evidence-choice",
+        "route": "original-native",
+        "count": 8,
+        "read": 8,
+        "ask": 0
+      }
+    ],
+    "total": 66,
+    "scope": "non-reference synthetic fixtures; no independent test or qualification"
+  }
+}
