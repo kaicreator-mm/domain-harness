@@ -10,8 +10,9 @@ import {composeSdk} from './compose-sdk.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const sdk='@kaicreator/domain-harness',ext=n=>'@kaicreator/dh-ext-'+n;
 const digest=(bytes,algorithm='sha256')=>createHash(algorithm).update(bytes).digest(algorithm==='sha512'?'base64':'hex');
-export function verifySdkComposition({installed,archives,node=process.execPath,npmCli,env=process.env}){
+export function verifySdkComposition({installed,archives,node=process.execPath,npmCli,env=process.env,artifactDir}){
  const work=mkdtempSync(join(tmpdir(),'dh-compose-witness-'));
+ if(artifactDir)mkdirSync(artifactDir,{recursive:true});
  const pkg=n=>join(installed,'node_modules',n);
  const run=(exe,args,cwd)=>{
   const r=spawnSync(exe,args,{cwd,env:{...env,npm_config_ignore_scripts:'true'},encoding:'utf8',timeout:90000,maxBuffer:8*1024*1024,windowsHide:true});
@@ -70,6 +71,7 @@ console.log('WORKFLOW_COMBINATION_ACTUAL_PASS');
    for(const [n,p] of Object.entries(selected))assert.equal(lock.packages['node_modules/'+n].integrity,p.integrity);
    const actual=JSON.parse(readFileSync(join(dir,'node_modules',sdk,'composition.json'),'utf8'));
    assert.deepEqual(actual,composition);
+   assert.equal(JSON.parse(readFileSync(join(dir,'node_modules',sdk,'package.json'),'utf8')).private,true);
    writeFileSync(join(dir,'consumer.ts'),profile.source);
    writeFileSync(join(dir,'tsconfig.json'),JSON.stringify({compilerOptions:{target:'ES2022',module:'NodeNext',moduleResolution:'NodeNext',strict:true,exactOptionalPropertyTypes:true,noUncheckedIndexedAccess:true,skipLibCheck:false,types:['node'],typeRoots:[join(root,'node_modules/@types')],outDir:'dist'},files:['consumer.ts']}));
    run(process.execPath,[join(root,'node_modules/typescript/bin/tsc'),'--pretty','false','-p','tsconfig.json'],dir);
@@ -78,6 +80,12 @@ console.log('WORKFLOW_COMBINATION_ACTUAL_PASS');
     const witness=join(root,'examples/qualification/workflow-interaction');
     for(const f of ['host.mjs','verify.mjs'])cpSync(join(witness,f),join(dir,f));
     assert.match(run(node,['verify.mjs'],dir),/WORKFLOW_INTERACTION_LOCAL_PASS/u);
+   }
+   if(artifactDir){
+    const target=join(artifactDir,profile.name);mkdirSync(target);
+    cpSync(file,join(target,packed.filename));
+    writeFileSync(join(target,'pack.json'),JSON.stringify([packed],null,2)+'\n');
+    writeFileSync(join(target,'composition.json'),JSON.stringify(composition,null,2)+'\n');
    }
    results.push({name:profile.name,sha256,tarballBytes:bytes.length,composition});
   }

@@ -3,8 +3,8 @@
   "profiles": [
     {
       "name": "light",
-      "sha256": "2b8ed4e9f6d9c7e3bfd220c6fb39f9f83c97a366d085f9a1c3070c5922287472",
-      "tarballBytes": 5205,
+      "sha256": "eebd3ca729b2ed0cdc38774cb41cd84fb45ce87e5e2a5b17d44987f39518cb6a",
+      "tarballBytes": 5214,
       "composition": {
         "schema": "dh-sdk-composition/v1",
         "baseVersion": "0.11.9",
@@ -52,8 +52,8 @@
     },
     {
       "name": "workflow",
-      "sha256": "17fdfd7ebddfe804f21a50d84078d08574160cfe0b959616d477710076afc1cc",
-      "tarballBytes": 555713,
+      "sha256": "9e00939ccdb6c1691a6c6c08d65a89bdd496a5155a5ae683647dc6ca826b0a13",
+      "tarballBytes": 555716,
       "composition": {
         "schema": "dh-sdk-composition/v1",
         "baseVersion": "0.11.9",

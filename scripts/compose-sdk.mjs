@@ -120,7 +120,7 @@ export function composeSdk({sdkDir,extDirs=[],availableExtDirs=[],symbols=[],out
   writeFileSync(join(out,'dist/index.js'),root(runtime,false));
   writeFileSync(join(out,'dist/index.d.ts'),root(decl,true));
   const dependencies=Object.fromEntries([...external].sort().map(n=>[n,pkg.dependencies[n]])),bundled=(pkg.bundleDependencies??[]).filter(n=>external.has(n));
-  const manifest={name:pkg.name,version:pkg.version,description:'Private generated DomainHarness SDK variant; not the full SDK',type:'module',engines:pkg.engines,main:'./dist/index.js',types:'./dist/index.d.ts',exports:pkg.exports,files:['dist','README.md','composition.json'],...(Object.keys(dependencies).length?{dependencies}:{}),...(bundled.length?{bundleDependencies:bundled}:{})};
+  const manifest={name:pkg.name,version:pkg.version,private:true,description:'Private generated DomainHarness SDK variant; not the full SDK',type:'module',engines:pkg.engines,main:'./dist/index.js',types:'./dist/index.d.ts',exports:pkg.exports,files:['dist','README.md','composition.json'],...(Object.keys(dependencies).length?{dependencies}:{}),...(bundled.length?{bundleDependencies:bundled}:{})};
   for(const n of bundled){const from=join(sdk,'node_modules',n);assert.ok(existsSync(join(from,'package.json')),'COMPOSE_BUNDLE_MISSING:'+n);cpSync(from,join(out,'node_modules',n),{recursive:true});}
   writeFileSync(join(out,'package.json'),JSON.stringify(manifest,null,2)+'\n');
   const fullFiles=sourceFiles(dist).sort();
