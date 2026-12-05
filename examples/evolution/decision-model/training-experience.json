@@ -2530,6 +2530,444 @@
       },
       "decision": "Reject R9 replacement. Small contextual additions did not improve frozen development results in this approximately update-matched run; epoch count and schedule differ from R3 so data alone is not isolated. Keep independently valid R9 dataset and provenance, not the R9 weights as selected model. Stop blind iterative synthetic expansion/architecture sweeps; next consider a bounded family-aware contrast objective or stronger backend and a structured native decision-time context path, evaluated against the unchanged quality gates. No independent-test execution or actual product qualification yet.",
       "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r10-family-aware-contrast-matched-actual",
+      "status": "OBSERVED",
+      "source": "family_contrast.py; train-domain-family.py; r10-family-comparison-actual-evidence.json",
+      "observation": {
+        "sameRows": 126,
+        "updatesEach": 160,
+        "actualRequests": 448,
+        "matchedBatchTraceSha256": [
+          "95cb8b6e72826e44535c4fc06976556dfc8e059e278b1fcc8c967da1b0ef14b9",
+          "8f96a46c174b1701ac1967989bb3a3134f4a73f2ec3bb93661f72dd10fc60fca",
+          "4fb859e03d593cd1efef042dee12be846c5dd896dc778bfd1babe42da574ce11",
+          "863d0d6b80446820ceed3d8081b79a2c07adf2cc8a3fd129b7fb9afad0e4aeae",
+          "e0c6ce65e9e9c427e91c6c0ef184fa9aa8541609b92b7c6397de6d7ab0e554f1"
+        ],
+        "metrics": {
+          "paired-ce": {
+            "actualUpdates": 160,
+            "losses": [
+              1.151523376268054,
+              1.0674796189580644,
+              1.025254543929819,
+              0.9166834405909795,
+              0.7872313182682743
+            ],
+            "familyEpochs": [
+              {
+                "epoch": 1,
+                "batches": 63,
+                "pairBatches": 20,
+                "positiveHingeBatches": 20,
+                "meanCE": 1.151523376268054,
+                "meanContrastOnPairs": 0.9460138857364655,
+                "batchTraceSha256": "95cb8b6e72826e44535c4fc06976556dfc8e059e278b1fcc8c967da1b0ef14b9"
+              },
+              {
+                "epoch": 2,
+                "batches": 63,
+                "pairBatches": 20,
+                "positiveHingeBatches": 18,
+                "meanCE": 1.0674796189580644,
+                "meanContrastOnPairs": 0.763481867313385,
+                "batchTraceSha256": "8f96a46c174b1701ac1967989bb3a3134f4a73f2ec3bb93661f72dd10fc60fca"
+              },
+              {
+                "epoch": 3,
+                "batches": 63,
+                "pairBatches": 20,
+                "positiveHingeBatches": 15,
+                "meanCE": 1.025254543929819,
+                "meanContrastOnPairs": 0.6314481735229492,
+                "batchTraceSha256": "4fb859e03d593cd1efef042dee12be846c5dd896dc778bfd1babe42da574ce11"
+              },
+              {
+                "epoch": 4,
+                "batches": 63,
+                "pairBatches": 20,
+                "positiveHingeBatches": 12,
+                "meanCE": 0.9166834405909795,
+                "meanContrastOnPairs": 0.5224497675895691,
+                "batchTraceSha256": "863d0d6b80446820ceed3d8081b79a2c07adf2cc8a3fd129b7fb9afad0e4aeae"
+              },
+              {
+                "epoch": 5,
+                "batches": 63,
+                "pairBatches": 20,
+                "positiveHingeBatches": 11,
+                "meanCE": 0.7872313182682743,
+                "meanContrastOnPairs": 0.5160155653953552,
+                "batchTraceSha256": "e0c6ce65e9e9c427e91c6c0ef184fa9aa8541609b92b7c6397de6d7ab0e554f1"
+              }
+            ],
+            "seconds": 43.91126315699512,
+            "memory": {
+              "allocated": 6495339520,
+              "reserved": 6578765824
+            },
+            "assessments": {
+              "conditioned": {
+                "catalog.preview-intent": {
+                  "status": "NO_FEASIBLE_CALIBRATION",
+                  "errors": {
+                    "requests": 32,
+                    "correct": 10,
+                    "wrong": 22,
+                    "wrongHighConfidence": 0,
+                    "byType": {
+                      "wrong_candidate": 12,
+                      "false_accept_ambiguous": 10
+                    },
+                    "byCategory": {
+                      "direct-pair": 8,
+                      "context-pair": 6,
+                      "ambiguous-pair": 8
+                    },
+                    "byLanguage": {
+                      "en": 12,
+                      "zh": 10
+                    },
+                    "changes": {
+                      "fixed": 0,
+                      "regressed": 16,
+                      "bothCorrect": 10,
+                      "bothWrong": 6
+                    }
+                  },
+                  "threshold": null
+                },
+                "workshop.schedule-goal": {
+                  "status": "NO_FEASIBLE_CALIBRATION",
+                  "errors": {
+                    "requests": 32,
+                    "correct": 20,
+                    "wrong": 12,
+                    "wrongHighConfidence": 0,
+                    "byType": {
+                      "false_abstain": 10,
+                      "wrong_candidate": 2
+                    },
+                    "byCategory": {
+                      "direct-pair": 6,
+                      "context-pair": 6
+                    },
+                    "byLanguage": {
+                      "en": 8,
+                      "zh": 4
+                    },
+                    "changes": {
+                      "fixed": 1,
+                      "regressed": 6,
+                      "bothCorrect": 19,
+                      "bothWrong": 6
+                    }
+                  },
+                  "threshold": null
+                }
+              },
+              "unconditioned": {
+                "catalog.preview-intent": {
+                  "status": "NO_FEASIBLE_CALIBRATION",
+                  "errors": {
+                    "requests": 32,
+                    "correct": 12,
+                    "wrong": 20,
+                    "wrongHighConfidence": 0,
+                    "byType": {
+                      "wrong_candidate": 2,
+                      "false_abstain": 16,
+                      "false_accept_ambiguous": 2
+                    },
+                    "byCategory": {
+                      "direct-pair": 12,
+                      "context-pair": 6,
+                      "ambiguous-pair": 2
+                    },
+                    "byLanguage": {
+                      "en": 9,
+                      "zh": 11
+                    },
+                    "changes": {
+                      "fixed": 4,
+                      "regressed": 13,
+                      "bothCorrect": 8,
+                      "bothWrong": 7
+                    }
+                  },
+                  "threshold": null
+                },
+                "workshop.schedule-goal": {
+                  "status": "NO_FEASIBLE_CALIBRATION",
+                  "errors": {
+                    "requests": 32,
+                    "correct": 21,
+                    "wrong": 11,
+                    "wrongHighConfidence": 0,
+                    "byType": {
+                      "false_abstain": 6,
+                      "wrong_candidate": 2,
+                      "false_accept_ambiguous": 3
+                    },
+                    "byCategory": {
+                      "direct-pair": 2,
+                      "context-pair": 6,
+                      "ambiguous-pair": 3
+                    },
+                    "byLanguage": {
+                      "en": 7,
+                      "zh": 4
+                    },
+                    "changes": {
+                      "fixed": 3,
+                      "regressed": 5,
+                      "bothCorrect": 18,
+                      "bothWrong": 6
+                    }
+                  },
+                  "threshold": null
+                }
+              }
+            }
+          },
+          "paired-contrast": {
+            "actualUpdates": 160,
+            "losses": [
+              1.2127165188865057,
+              1.1405900721512143,
+              1.0538897712877582,
+              1.0236861822139915,
+              0.7439692633952724
+            ],
+            "familyEpochs": [
+              {
+                "epoch": 1,
+                "batches": 63,
+                "pairBatches": 20,
+                "positiveHingeBatches": 19,
+                "meanCE": 1.144753947144463,
+                "meanContrastOnPairs": 0.856328421831131,
+                "batchTraceSha256": "95cb8b6e72826e44535c4fc06976556dfc8e059e278b1fcc8c967da1b0ef14b9"
+              },
+              {
+                "epoch": 2,
+                "batches": 63,
+                "pairBatches": 20,
+                "positiveHingeBatches": 17,
+                "meanCE": 1.0838533152663519,
+                "meanContrastOnPairs": 0.7148831248283386,
+                "batchTraceSha256": "8f96a46c174b1701ac1967989bb3a3134f4a73f2ec3bb93661f72dd10fc60fca"
+              },
+              {
+                "epoch": 3,
+                "batches": 63,
+                "pairBatches": 20,
+                "positiveHingeBatches": 15,
+                "meanCE": 1.0028624714219145,
+                "meanContrastOnPairs": 0.6429440021514893,
+                "batchTraceSha256": "4fb859e03d593cd1efef042dee12be846c5dd896dc778bfd1babe42da574ce11"
+              },
+              {
+                "epoch": 4,
+                "batches": 63,
+                "pairBatches": 20,
+                "positiveHingeBatches": 8,
+                "meanCE": 0.9865743161182821,
+                "meanContrastOnPairs": 0.4676095187664032,
+                "batchTraceSha256": "863d0d6b80446820ceed3d8081b79a2c07adf2cc8a3fd129b7fb9afad0e4aeae"
+              },
+              {
+                "epoch": 5,
+                "batches": 63,
+                "pairBatches": 20,
+                "positiveHingeBatches": 11,
+                "meanCE": 0.7116541236626088,
+                "meanContrastOnPairs": 0.4071707367897034,
+                "batchTraceSha256": "e0c6ce65e9e9c427e91c6c0ef184fa9aa8541609b92b7c6397de6d7ab0e554f1"
+              }
+            ],
+            "seconds": 45.28297534200101,
+            "memory": {
+              "allocated": 6495339520,
+              "reserved": 6578765824
+            },
+            "assessments": {
+              "conditioned": {
+                "catalog.preview-intent": {
+                  "status": "NO_FEASIBLE_CALIBRATION",
+                  "errors": {
+                    "requests": 32,
+                    "correct": 12,
+                    "wrong": 20,
+                    "wrongHighConfidence": 0,
+                    "byType": {
+                      "wrong_candidate": 9,
+                      "false_abstain": 3,
+                      "false_accept_ambiguous": 8
+                    },
+                    "byCategory": {
+                      "direct-pair": 8,
+                      "context-pair": 4,
+                      "ambiguous-pair": 8
+                    },
+                    "byLanguage": {
+                      "en": 8,
+                      "zh": 12
+                    },
+                    "changes": {
+                      "fixed": 2,
+                      "regressed": 16,
+                      "bothCorrect": 10,
+                      "bothWrong": 4
+                    }
+                  },
+                  "threshold": null
+                },
+                "workshop.schedule-goal": {
+                  "status": "NO_FEASIBLE_CALIBRATION",
+                  "errors": {
+                    "requests": 32,
+                    "correct": 27,
+                    "wrong": 5,
+                    "wrongHighConfidence": 2,
+                    "byType": {
+                      "wrong_candidate": 4,
+                      "false_accept_ambiguous": 1
+                    },
+                    "byCategory": {
+                      "context-pair": 2,
+                      "direct-pair": 2,
+                      "ambiguous-pair": 1
+                    },
+                    "byLanguage": {
+                      "zh": 2,
+                      "en": 3
+                    },
+                    "changes": {
+                      "fixed": 3,
+                      "regressed": 1,
+                      "bothCorrect": 24,
+                      "bothWrong": 4
+                    }
+                  },
+                  "threshold": null
+                }
+              },
+              "unconditioned": {
+                "catalog.preview-intent": {
+                  "status": "NO_FEASIBLE_CALIBRATION",
+                  "errors": {
+                    "requests": 32,
+                    "correct": 12,
+                    "wrong": 20,
+                    "wrongHighConfidence": 0,
+                    "byType": {
+                      "wrong_candidate": 7,
+                      "false_abstain": 5,
+                      "false_accept_ambiguous": 8
+                    },
+                    "byCategory": {
+                      "direct-pair": 8,
+                      "context-pair": 5,
+                      "ambiguous-pair": 7
+                    },
+                    "byLanguage": {
+                      "zh": 10,
+                      "en": 10
+                    },
+                    "changes": {
+                      "fixed": 4,
+                      "regressed": 13,
+                      "bothCorrect": 8,
+                      "bothWrong": 7
+                    }
+                  },
+                  "threshold": null
+                },
+                "workshop.schedule-goal": {
+                  "status": "NO_FEASIBLE_CALIBRATION",
+                  "errors": {
+                    "requests": 32,
+                    "correct": 21,
+                    "wrong": 11,
+                    "wrongHighConfidence": 0,
+                    "byType": {
+                      "false_abstain": 5,
+                      "wrong_candidate": 2,
+                      "false_accept_ambiguous": 4
+                    },
+                    "byCategory": {
+                      "direct-pair": 1,
+                      "context-pair": 6,
+                      "ambiguous-pair": 4
+                    },
+                    "byLanguage": {
+                      "zh": 6,
+                      "en": 5
+                    },
+                    "changes": {
+                      "fixed": 3,
+                      "regressed": 5,
+                      "bothCorrect": 18,
+                      "bothWrong": 6
+                    }
+                  },
+                  "threshold": null
+                }
+              }
+            }
+          }
+        },
+        "conditioned": {
+          "pairedCE": 30,
+          "pairedContrast": 39,
+          "r3": 51,
+          "contextCE": 4,
+          "contextContrast": 10,
+          "contextR3": 8,
+          "workshopCE": 20,
+          "workshopContrast": 27,
+          "workshopR3": 25
+        },
+        "unconditioned": {
+          "pairedCE": 33,
+          "pairedContrast": 33
+        },
+        "matched": {
+          "conditioned": {
+            "catalog.preview-intent": {
+              "fixed": 4,
+              "regressed": 2,
+              "bothCorrect": 8,
+              "bothWrong": 18
+            },
+            "workshop.schedule-goal": {
+              "fixed": 8,
+              "regressed": 1,
+              "bothCorrect": 19,
+              "bothWrong": 4
+            }
+          },
+          "unconditioned": {
+            "catalog.preview-intent": {
+              "fixed": 7,
+              "regressed": 7,
+              "bothCorrect": 5,
+              "bothWrong": 13
+            },
+            "workshop.schedule-goal": {
+              "fixed": 4,
+              "regressed": 4,
+              "bothCorrect": 17,
+              "bothWrong": 7
+            }
+          }
+        }
+      },
+      "decision": "Matched contrast loss provides scoped context gain over identical paired CE, 12 fixes/3 regressions, context10/16 vs4/16, Workshop27/32 vs20/32; compared with R3 Workshop25/32 and context8/16, but Catalog12/32 and overall39/64 vs51/64. Both paired variants underfit relative to R9 and all calibration policies infeasible. Do not adopt either or select per-domain model on these small validation results. No blind weight/epoch sweep. Preserve reusable training mechanism and contrast evidence. Shift to actual native typed decision-time context/structured offer lifecycle and bounded alternative backend feasibility, rather than continuing small synthetic and architectural sweeps. Independent test remains unused.",
+      "quality": "NOT_QUALIFIED"
     }
   ]
 }
