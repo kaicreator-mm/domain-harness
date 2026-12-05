@@ -949,8 +949,8 @@
     },
     {
       "id": "product-r4-label-smoothing",
-      "status": "PROPOSED_NOT_RUN",
-      "source": "domain-profile.catalog-workshop.r4-smoothing.json; r3-development-evidence.json",
+      "status": "OBSERVED",
+      "source": "product-r4-actual-receipt.json; r4-development-evidence.json; domain-profile.catalog-workshop.r4-smoothing.json",
       "hypothesis": "R3 has 13 validation errors,9 wrong with confidence >=.9; label smoothing may reduce saturation and improve calibration without changing data or decision projection.",
       "observation": {
         "nativeHardTarget": [
@@ -974,9 +974,221 @@
           "onlyConfigDelta": "label_smoothing=0.1",
           "nativeTargetTest": "PASS",
           "quality": "NOT_QUALIFIED"
+        },
+        "actualTraining": {
+          "updates": 174,
+          "skipped": 0,
+          "changedTensors": 165,
+          "losses": [
+            1.1213453338857282,
+            0.6967732822685911,
+            0.3632026947381204,
+            0.31362884557038023,
+            0.29281588500006156,
+            0.29214335533610564
+          ],
+          "seconds": 47.70198834899929,
+          "memory": {
+            "allocated": 6495211008,
+            "reserved": 6578765824
+          },
+          "workflow": "COMPLETE"
+        },
+        "actualRequests": 224,
+        "metrics": {
+          "conditioned": {
+            "calibration": {
+              "correct": 43,
+              "total": 48,
+              "clearCorrect": 28,
+              "clearTotal": 32,
+              "safeAbstain": 15,
+              "ambiguousTotal": 16,
+              "truncated": 0,
+              "collapsed": 0
+            },
+            "validation": {
+              "correct": 46,
+              "total": 64,
+              "clearCorrect": 28,
+              "clearTotal": 42,
+              "safeAbstain": 18,
+              "ambiguousTotal": 22,
+              "truncated": 0,
+              "collapsed": 0
+            },
+            "calibrationStatus": "CALIBRATION_NOT_READY"
+          },
+          "unconditioned": {
+            "calibration": {
+              "correct": 34,
+              "total": 48,
+              "clearCorrect": 20,
+              "clearTotal": 32,
+              "safeAbstain": 14,
+              "ambiguousTotal": 16,
+              "truncated": 0,
+              "collapsed": 0
+            },
+            "validation": {
+              "correct": 46,
+              "total": 64,
+              "clearCorrect": 26,
+              "clearTotal": 42,
+              "safeAbstain": 20,
+              "ambiguousTotal": 22,
+              "truncated": 0,
+              "collapsed": 0
+            },
+            "calibrationStatus": "CALIBRATION_NOT_READY"
+          }
+        },
+        "errors": {
+          "conditioned": {
+            "catalog.preview-intent": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 25,
+                "wrong": 7,
+                "wrongHighConfidence": 1,
+                "byType": {
+                  "false_accept_ambiguous": 1,
+                  "false_abstain": 6
+                },
+                "byCategory": {
+                  "context-pair": 5,
+                  "direct-pair": 2
+                },
+                "byLanguage": {
+                  "en": 1,
+                  "zh": 6
+                },
+                "changes": {
+                  "fixed": 3,
+                  "regressed": 4,
+                  "bothCorrect": 22,
+                  "bothWrong": 3
+                }
+              },
+              "threshold": null,
+              "failures": null
+            },
+            "workshop.schedule-goal": {
+              "status": "VALIDATION_RATES_NOT_MET",
+              "errors": {
+                "requests": 32,
+                "correct": 21,
+                "wrong": 11,
+                "wrongHighConfidence": 1,
+                "byType": {
+                  "false_abstain": 6,
+                  "wrong_candidate": 2,
+                  "false_accept_ambiguous": 3
+                },
+                "byCategory": {
+                  "direct-pair": 3,
+                  "context-pair": 5,
+                  "ambiguous-pair": 3
+                },
+                "byLanguage": {
+                  "zh": 7,
+                  "en": 4
+                },
+                "changes": {
+                  "fixed": 1,
+                  "regressed": 5,
+                  "bothCorrect": 20,
+                  "bothWrong": 6
+                }
+              },
+              "threshold": {
+                "minConfidence": 0.8,
+                "minMargin": 0.7
+              },
+              "failures": 15
+            }
+          },
+          "unconditioned": {
+            "catalog.preview-intent": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 24,
+                "wrong": 8,
+                "wrongHighConfidence": 0,
+                "byType": {
+                  "false_abstain": 8
+                },
+                "byCategory": {
+                  "context-pair": 6,
+                  "direct-pair": 2
+                },
+                "byLanguage": {
+                  "en": 2,
+                  "zh": 6
+                },
+                "changes": {
+                  "fixed": 5,
+                  "regressed": 2,
+                  "bothCorrect": 19,
+                  "bothWrong": 6
+                }
+              },
+              "threshold": null,
+              "failures": null
+            },
+            "workshop.schedule-goal": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 22,
+                "wrong": 10,
+                "wrongHighConfidence": 6,
+                "byType": {
+                  "false_abstain": 8,
+                  "false_accept_ambiguous": 2
+                },
+                "byCategory": {
+                  "context-pair": 8,
+                  "ambiguous-pair": 2
+                },
+                "byLanguage": {
+                  "en": 6,
+                  "zh": 4
+                },
+                "changes": {
+                  "fixed": 1,
+                  "regressed": 2,
+                  "bothCorrect": 21,
+                  "bothWrong": 8
+                }
+              },
+              "threshold": null,
+              "failures": null
+            }
+          }
+        },
+        "breakpointValidation": {
+          "catalog.preview-intent": {
+            "threshold": {
+              "minConfidence": 0,
+              "minMargin": 0.803000000001
+            },
+            "status": "VALIDATION_RATES_NOT_MET",
+            "rateFailures": 10
+          },
+          "workshop.schedule-goal": {
+            "threshold": {
+              "minConfidence": 0,
+              "minMargin": 0.6986301369873015
+            },
+            "status": "VALIDATION_RATES_NOT_MET",
+            "rateFailures": 15
+          }
         }
       },
-      "decision": "One bounded comparison on same 114 rows,6 epochs,174 updates and original model with label_smoothing=.1; compare per-domain raw accuracy, rejection, high-confidence wrong decisions and calibration; no independent test. GPU busy at end of turn; actual R4 not executed.",
+      "decision": "Label smoothing=.1 substantially reduces conditioned high-confidence wrong decisions (9 to 2) but lowers raw validation (51/64 to46/64), clear correctness (34/42 to28/42), and conditioned utility; false abstains increase to12. Both exact calibration-breakpoint candidates fail validation. Reject R4 replacement; R3 remains best observed conditioned development checkpoint, unqualified. Stop this regularization experiment; do not blindly sweep smoothing or thresholds. Next investigate domain-specific training from independently sealed train-only subsets with explicit lineage and fixed development comparisons, if pursued; no heldout test or adoption.",
       "quality": "NOT_QUALIFIED"
     },
     {
