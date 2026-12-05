@@ -854,10 +854,129 @@
     },
     {
       "id": "product-r3-matched-updates",
-      "status": "PROPOSED_NOT_RUN",
-      "source": "prepare-successor-profile.mjs",
+      "status": "OBSERVED",
+      "source": "r3-preparation-evidence.json; product-r3-actual-receipt.json; r3-development-evidence.json",
       "hypothesis": "Expand data coverage with targeted context contrast and rejection boundaries instead of more epochs. Match approximately R2 optimizer update count to isolate data improvement better.",
       "next": "Only after actual independent train successor seal, regenerate profile, train from original base on V100 if resource available, evaluate calibration and validation with unchanged projection and references; compare per contract and language plus confidence and context-pair metrics. If all 80 rows admitted, 160 rows x 4 epochs = 160 updates. Otherwise choose nearest positive integer epochs and record actual delta. No automatic adoption.",
+      "quality": "NOT_QUALIFIED",
+      "observation": {
+        "independentSeal": "#1847/7435156231",
+        "acceptedRows": 34,
+        "rejectedRows": 46,
+        "totalRows": 114,
+        "families": 53,
+        "epochs": 6,
+        "actualUpdates": 174,
+        "plannedUpdates": 174,
+        "baselineUpdateDelta": 14,
+        "losses": [
+          1.1182988395816402,
+          0.5563679251395035,
+          0.07277511963344252,
+          0.05610476751053533,
+          0.00557362347777843,
+          0.113709364019244
+        ],
+        "seconds": 46.9752930020004,
+        "memory": {
+          "allocated": 6495211008,
+          "reserved": 6578765824
+        },
+        "workflow": "COMPLETE",
+        "actualRequests": 224,
+        "metrics": {
+          "conditioned": {
+            "calibration": {
+              "correct": 42,
+              "total": 48,
+              "clearCorrect": 29,
+              "clearTotal": 32,
+              "safeAbstain": 13,
+              "ambiguousTotal": 16,
+              "truncated": 0,
+              "collapsed": 0
+            },
+            "validation": {
+              "correct": 51,
+              "total": 64,
+              "clearCorrect": 34,
+              "clearTotal": 42,
+              "safeAbstain": 17,
+              "ambiguousTotal": 22,
+              "truncated": 0,
+              "collapsed": 0
+            },
+            "calibrationStatus": "CALIBRATION_NOT_READY"
+          },
+          "unconditioned": {
+            "calibration": {
+              "correct": 28,
+              "total": 48,
+              "clearCorrect": 21,
+              "clearTotal": 32,
+              "safeAbstain": 7,
+              "ambiguousTotal": 16,
+              "truncated": 0,
+              "collapsed": 0
+            },
+            "validation": {
+              "correct": 44,
+              "total": 64,
+              "clearCorrect": 26,
+              "clearTotal": 42,
+              "safeAbstain": 18,
+              "ambiguousTotal": 22,
+              "truncated": 0,
+              "collapsed": 0
+            },
+            "calibrationStatus": "CALIBRATION_NOT_READY"
+          }
+        }
+      },
+      "decision": "Targeted data expansion improved conditioned validation by 8/64 versus R2, despite near-matched rather than identical optimizer updates. Workshop first feasible calibration but does not meet development validation thresholds; Catalog no feasible calibration. Retain R3 as stronger unqualified development checkpoint; no independent-test inference or adoption."
+    },
+    {
+      "id": "calibration-threshold-space-audit",
+      "status": "OBSERVED",
+      "source": "calibration-threshold-space-evidence.json; r3-development-evidence.json",
+      "observation": {
+        "previousModels": "Original/R1/R2: no feasible decision pattern across 12 contract/mode combinations; 254 distinct threshold decision patterns summed across the 12 combinations",
+        "r3": "Conditioned Workshop: two feasible patterns; Catalog and unconditioned contracts none",
+        "scope": "finite acceptance-pattern audit on observed calibration probabilities with original quality-policy gates; not continuous model calibration or population guarantee"
+      },
+      "decision": "Use threshold breakpoint audit to distinguish search granularity from genuine observed confidence/accuracy conflict. Existing fixed-grid policy is retained for actual candidate selection; Workshop partial calibration is development evidence only. No threshold weakening.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r4-label-smoothing",
+      "status": "PROPOSED_NOT_RUN",
+      "source": "domain-profile.catalog-workshop.r4-smoothing.json; r3-development-evidence.json",
+      "hypothesis": "R3 has 13 validation errors,9 wrong with confidence >=.9; label smoothing may reduce saturation and improve calibration without changing data or decision projection.",
+      "observation": {
+        "nativeHardTarget": [
+          1,
+          0,
+          0
+        ],
+        "nativeSmoothTarget": [
+          0.9333333333333333,
+          0.03333333333333333,
+          0.03333333333333333
+        ],
+        "configForwardingFix": "items_from_rows(...,label_smoothing=config.label_smoothing)",
+        "prepared": {
+          "status": "PREPARED_NOT_TRAINED",
+          "profileSha256": "1fbb9172725016317f3e364e0e74ceb2d089d4370d28d83e34a06ba9997f501e",
+          "planSha256": "e0a52763e52e6fe2b1588e318cf7ccc8485663b5e105c277e6b28d52232f8395",
+          "runnerSha256": "3f2bbf1f5c54b4217cff600788fe914e26473d4bba37f999398147301ae32d4b",
+          "trainSha256": "03b98f4b1b5f125d5638b6368bdb496682e075cd01e5362fa192bcdced1e5185",
+          "sameR3Train": true,
+          "onlyConfigDelta": "label_smoothing=0.1",
+          "nativeTargetTest": "PASS",
+          "quality": "NOT_QUALIFIED"
+        }
+      },
+      "decision": "One bounded comparison on same 114 rows,6 epochs,174 updates and original model with label_smoothing=.1; compare per-domain raw accuracy, rejection, high-confidence wrong decisions and calibration; no independent test. GPU busy at end of turn; actual R4 not executed.",
       "quality": "NOT_QUALIFIED"
     }
   ]
