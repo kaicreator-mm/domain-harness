@@ -5,10 +5,10 @@ ACCEPTED_TREE=6e0607741700e2fb9f2d535e09d450bf0f14dbfc
 INDEPENDENT_ACCEPTANCE=#1856/7447244591 (ACCEPT, P0/P1/P2=0)
 OWNER_DIRECTION=CONTINUE_ACCEPTED_R5_1
 PR=#1855
-68 nodes / 116 static edges; 21 scoped completions, DM1 15/36 (14 historical + D1-01). Original 49 nodes, 74 edges, original gates, reference seals, qualification, witnesses and DM2/DM3 preserved. Exact reviewed candidate remains in _R5_1_DM1_REVIEW.md/json at accepted head. No release.
+68 nodes / 116 static edges; 22 scoped completions, DM1 16/36 (14 historical + D1-01/02). Original 49 nodes, 74 edges, original gates, reference seals, qualification, witnesses and DM2/DM3 preserved. Exact reviewed candidate remains in _R5_1_DM1_REVIEW.md/json at accepted head. No release.
 
 ## Current execution
-DM1 first; D1-01 decision-pattern map complete scoped, D1-02 actual CPU technical routes and implementation option register in progress; D1-03 contract draft and D1-04/05 preparatory work only. Existing exact-scope product qualification M05-B remains eligible under original contract, not blocked by D1. All new formal training requires registered applicable scope, exact implementation receipt and independent train/reference seal; research holdout separate from product Q. Preparation branch assets integrated byte-identically, technical fixture is not domain model evidence.
+DM1 first; D1-01 decision-pattern map complete scoped, D1-02 scoped technology register complete; D1-03 four candidate contracts in progress; D1-04/05 preparatory work only (four candidate generators, 1600 scenarios, 17 mechanism checks, unsealed). Existing exact-scope product qualification M05-B remains eligible under original contract, not blocked by D1. All new formal training requires registered applicable scope, exact implementation receipt and independent train/reference seal; research holdout separate from product Q. Preparation branch assets integrated byte-identically, technical fixture is not domain model evidence.
 
 ## Complete active node register
 | Node | Role | Depends (aggregate) | Status | Deliverable |
@@ -63,8 +63,8 @@ DM1 first; D1-01 decision-pattern map complete scoped, D1-02 actual CPU technica
 | ER06Q | DM3 | ER05 | PENDING_DEPENDENCIES | 按实际用途的精确独立能力与权限核定 |
 | ER06V | DM3 | ER06Q | PENDING_DEPENDENCIES | 实际授权消费或条件性未消费处置 |
 | D1-01 | DM1 | BR01, BR02, M01-B0 | COMPLETE_SCOPED_PATTERN_AND_ASSET_MAP | 决策模式与历史资产映射 |
-| D1-02 | DM1 | BR01 | IN_PROGRESS_PINNED_CPU_FIXTURE_AND_TECHNOLOGY_REGISTER | 模型/训练技术选项及实现版本登记 |
-| D1-03 | DM1 | D1-01, D1-02 | PENDING_DEPENDENCIES | 按决策模式×模型×训练配方预注册实验矩阵 |
+| D1-02 | DM1 | BR01 | COMPLETE_SCOPED_TECHNOLOGY_REGISTER | 模型/训练技术选项及实现版本登记 |
+| D1-03 | DM1 | D1-01, D1-02 | IN_PROGRESS_FOUR_CANDIDATE_CONTRACTS | 按决策模式×模型×训练配方预注册实验矩阵 |
 | D1-04 | DM1 | D1-03, BR03I | PENDING_DEPENDENCIES | 共用训练、评估及普通Workflow执行框架 |
 | D1-05 | DM1 | D1-03, BR03D | PENDING_DEPENDENCIES | 按scope补齐模拟器、训练数据及独立参考 |
 | D1-F01 | DM1 | D1-04, D1-05 | PENDING_DEPENDENCIES | Linear/Logistic 独立模型研究与实际训练/执行 |
@@ -84,3 +84,6 @@ DM1 first; D1-01 decision-pattern map complete scoped, D1-02 actual CPU technica
 
 ## Accepted R5.1 contract
 The exact candidate [human contract](DomainHarness_v0.11.10_TASK_DAG_R5_1_DM1_REVIEW.md) and active machine JSON govern execution. R5.1 scope overlay, actual DP/TM coverage, generation transfer and all original gatePolicy mandatory. No broad review or rerun of matching evidence. Scoped research completion is not product Q/adoption. Previous R5 active Markdown remains in Git at e8f7958109100e52d1bbede628f2b62b9d0724f0.
+
+## First R5.1 research execution batch
+D1-02 [technology register](../../examples/evolution/decision-model/r5_1-d1-02-technology-register.json); D1-03 [candidate contracts](../../examples/evolution/decision-model/r5_1-d1-03-candidate-contracts.json); D1-05 [candidate generator technical receipt](../../examples/evolution/decision-model/r5_1-preparation/r5_1-candidate-generator-receipt.json). Actual JS function execution 17/17; Node CLI not yet executed; no formal training or independent reference/test. Initial temporal pair failed decision discrimination and was corrected; independent strata must address low monitor coverage. Original gates unchanged.
