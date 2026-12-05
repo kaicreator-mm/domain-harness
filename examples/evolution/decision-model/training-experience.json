@@ -3325,6 +3325,217 @@
       },
       "decision": "R13 raises original NLI conditioned24/64 to48/64; context remains10/16; abstain-target rises2/22 to14/22. Workshop26/32 slightly exceeds R3 25/32 but fixed validation gates fail. R3 remains strongest overall observed development checkpoint, not qualified. Owner explicitly prioritizes model research over premature delivery. Next study multilingual tokenizer/embedding coverage and heldout-free train diagnostics, scoring architecture, parameter freezing, and context/abstention training in motivated controlled comparisons. No independent-test use or automatic adoption.",
       "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "foundation-r14-metadata-tokenizer-preflight",
+      "status": "OBSERVED",
+      "source": "r14-foundation-metadata.json; r14-tokenizer-report.json; foundation-tokenizer-preflight.py",
+      "observation": {
+        "metadataCandidates": 13,
+        "tokenizerCandidates": 5,
+        "diagnosticStrings": 14,
+        "metadataSha256": "a39b120ac1a680e1fbaa53c42e0262f1c9514bb2253ed5a392b99e6856ce72e8",
+        "tokenizerSha256": "06589214b31171cf6b5dfcf39aff7706123c33456360267a39a564764ed50e3f",
+        "metrics": [
+          {
+            "id": "allenai/olmicro-275m-base",
+            "revision": "04437a6ce781aa9fbd3063f74d372cf7e1999c06",
+            "vocabSize": 100278,
+            "summary": {
+              "en": {
+                "tokens": 36,
+                "graphemes": 177,
+                "bytes": 177,
+                "unknown": 0,
+                "exactRoundTrip": 4
+              },
+              "zh": {
+                "tokens": 47,
+                "graphemes": 50,
+                "bytes": 150,
+                "unknown": 0,
+                "exactRoundTrip": 4
+              },
+              "my": {
+                "tokens": 272,
+                "graphemes": 87,
+                "bytes": 397,
+                "unknown": 0,
+                "exactRoundTrip": 4
+              },
+              "mixed": {
+                "tokens": 71,
+                "graphemes": 67,
+                "bytes": 129,
+                "unknown": 0,
+                "exactRoundTrip": 2
+              }
+            }
+          },
+          {
+            "id": "Qwen/Qwen3.5-0.8B-Base",
+            "revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+            "vocabSize": 248066,
+            "summary": {
+              "en": {
+                "tokens": 36,
+                "graphemes": 177,
+                "bytes": 177,
+                "unknown": 0,
+                "exactRoundTrip": 4
+              },
+              "zh": {
+                "tokens": 32,
+                "graphemes": 50,
+                "bytes": 150,
+                "unknown": 0,
+                "exactRoundTrip": 4
+              },
+              "my": {
+                "tokens": 83,
+                "graphemes": 87,
+                "bytes": 397,
+                "unknown": 0,
+                "exactRoundTrip": 4
+              },
+              "mixed": {
+                "tokens": 49,
+                "graphemes": 67,
+                "bytes": 129,
+                "unknown": 0,
+                "exactRoundTrip": 2
+              }
+            }
+          },
+          {
+            "id": "inclusionAI/Ling-3.0-tiny-base",
+            "revision": "bab7297fa02713af237e378bf21107718b8e0e1a",
+            "vocabSize": 157153,
+            "summary": {
+              "en": {
+                "tokens": 36,
+                "graphemes": 177,
+                "bytes": 177,
+                "unknown": 0,
+                "exactRoundTrip": 4
+              },
+              "zh": {
+                "tokens": 31,
+                "graphemes": 50,
+                "bytes": 150,
+                "unknown": 0,
+                "exactRoundTrip": 4
+              },
+              "my": {
+                "tokens": 272,
+                "graphemes": 87,
+                "bytes": 397,
+                "unknown": 0,
+                "exactRoundTrip": 4
+              },
+              "mixed": {
+                "tokens": 79,
+                "graphemes": 67,
+                "bytes": 129,
+                "unknown": 0,
+                "exactRoundTrip": 2
+              }
+            }
+          },
+          {
+            "id": "google/gemma-4-E2B",
+            "revision": "433813a669639fd7eaa83155828e9000ed357d53",
+            "vocabSize": 262144,
+            "summary": {
+              "en": {
+                "tokens": 36,
+                "graphemes": 177,
+                "bytes": 177,
+                "unknown": 0,
+                "exactRoundTrip": 4
+              },
+              "zh": {
+                "tokens": 37,
+                "graphemes": 50,
+                "bytes": 150,
+                "unknown": 0,
+                "exactRoundTrip": 4
+              },
+              "my": {
+                "tokens": 51,
+                "graphemes": 87,
+                "bytes": 397,
+                "unknown": 0,
+                "exactRoundTrip": 4
+              },
+              "mixed": {
+                "tokens": 40,
+                "graphemes": 67,
+                "bytes": 129,
+                "unknown": 0,
+                "exactRoundTrip": 2
+              }
+            }
+          },
+          {
+            "id": "jhu-clsp/mmBERT-small",
+            "revision": "abc32620dd4f6ab06f5fbe905dc25f310618e09f",
+            "vocabSize": 256000,
+            "summary": {
+              "en": {
+                "tokens": 36,
+                "graphemes": 177,
+                "bytes": 177,
+                "unknown": 0,
+                "exactRoundTrip": 0
+              },
+              "zh": {
+                "tokens": 39,
+                "graphemes": 50,
+                "bytes": 150,
+                "unknown": 0,
+                "exactRoundTrip": 0
+              },
+              "my": {
+                "tokens": 116,
+                "graphemes": 87,
+                "bytes": 397,
+                "unknown": 0,
+                "exactRoundTrip": 0
+              },
+              "mixed": {
+                "tokens": 52,
+                "graphemes": 67,
+                "bytes": 129,
+                "unknown": 0,
+                "exactRoundTrip": 0
+              }
+            }
+          }
+        ],
+        "environment": {
+          "torch": "2.5.1+cu121",
+          "transformers": "5.12.1",
+          "gpu": "V100",
+          "fla": false,
+          "causal_conv1d": false,
+          "peft": false
+        },
+        "nativeConfig": {
+          "olmicro": false,
+          "qwen35": true,
+          "ling": false,
+          "gemma4": true,
+          "mmbert": true
+        },
+        "olmicroSourceScan": {
+          "configurationSha256": "c02d1b5b3c9981464e3e35fe146f297cbf43be3c5406fa7858d645e648bac966",
+          "modelingSha256": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1",
+          "observed": "AutoModel mapping and torch fallback in pinned source; custom model code requires explicit local review; no runtime claim from static scan"
+        }
+      },
+      "decision": "Do cheap metadata/tokenizer gate before any large download. Use raw checkpoint tensor element count, not marketing names or effective active parameters. High Burmese token fragmentation is an adaptation hypothesis, not rejection or language competence evidence. mmBERT raw decode adds leading space; distinguish reversible convention from loss, evaluate actual frontend normalization. New architecture support depends on installed trainer and kernel availability, native config recognition alone does not prove training. Prefer small Olmicro for actual D1 conversion and vocabulary extension witness, Qwen3.5 as efficiency comparator after preflight. Preserve exact source pins and raw evidence. No full-model quality or language adaptation established by this batch.",
+      "quality": "NOT_QUALIFIED"
     }
   ]
 }
