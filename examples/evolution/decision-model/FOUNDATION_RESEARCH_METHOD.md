@@ -132,3 +132,7 @@ A model portfolio is not a competition. Start with recurring structured residual
 
 ### M32 follow-up — scope and architecture identity
 Internal components are not independent trained model families; fixed aggregation is not learned set encoding. Reuse exact route/contract receipts, not architecture names. Keep research test, product Q and optional disposition distinct; atomically update role projection on DAG activation. Builder preparation only, no new model evidence.
+
+
+## M33 — Executable coverage and transfer evidence (R5.1 design correction only)
+Additive scope readiness must map actual registration and predecessor receipts without weakening original authority. Family catalogues are not training-mode coverage: distinguish data origin, objective, update/lifecycle, runtime feedback and actual feedback-derived training. Keep exact negative/optional limits. Reusable generation requires two-domain execution through the same pinned executable core/entry/recipe/config flow, not bespoke demos; capture consumed output, independent research and transfer-driven template update. Reuse valid history, no factorial sweep or product-Q substitution. This is a design correction, not new experimental evidence.
