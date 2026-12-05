@@ -7,3 +7,6 @@ Full V100 FP32 grouped NLI ranking: 160/160 updates, 1890 train candidate pairs,
 
 ## Owner scope expansion
 See `FOUNDATION_SELECTION_AND_DOMAIN_SPECIALIZATION.md` and `model-candidate-matrix.json`. The primary outcome is a reproducible foundation selection and domain specialization method across parameter bands (<10B total), Chinese/English/Burmese, multiple architecture classes and trainability/quality/resource tradeoffs, not selecting one strongest general model. R14–R19 remain mechanism work within S0–S7; no forced delivery closure. All new candidates proposed, not tested/admitted.
+
+## Latest-first foundations and language extension (owner clarification)
+Native Burmese support is not a selection constraint. Prefer recent trainable Base checkpoints and especially open training ecosystems with intermediate-stage access; add language adaptation as an explicit pre/post measurement, then domain specialization. See `LANGUAGE_EXTENSION_RESEARCH.md`, revised foundation plan and candidate inventory v2. Burmese is first onboarding witness, Chinese/English retention controls; later language determined by actual demand. Keep older actual baselines and prior evidence. No new model admitted or trained by this update.
