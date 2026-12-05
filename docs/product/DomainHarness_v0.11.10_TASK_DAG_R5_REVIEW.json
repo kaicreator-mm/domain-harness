@@ -627,7 +627,7 @@
       "kind": "REQUIRED",
       "status": "PENDING_DEPENDENCIES",
       "deliverable": "真实后续业务消费、反馈及版本方法交付验收",
-      "exitEvidence": "实际合格资产在两真实业务见证中的后续任务消费（各角色授权后可独立采集，累计验收时完整）；实际路由/反馈/rollback、跨契约模板与语言建设方法复用、受影响累计回归、exact Woodpecker CI、独立最终验收。角色独立失败/拒绝不能释放采用成功依赖；未完成明确阻塞，Owner 决定范围调整而非伪造完成；不发布；逐实际业务 witness 校验 contract/reference/candidate/representation/projection/route/qualification/adoption/consumed result 全链 crosswalk（原 Catalog/Workshop、十项 shadow/96条测试适用性或经 Owner 明确批准的后继范围）；核实 DM2 独立工具 witness 及实际合格消费；C/X 所需范围与实际采用资产和结果严格匹配，不能以两个不同资产的证据拼接，未覆盖的变化需重新核定。汇总本角色采用后即采集的 future-task、feedback/rollback 实际收据并更新可执行模板和经验/限制/下一次复用步骤，不能只引用采用前 M04-T。；累计提交三角色方案资产与实际差异化实验、适用边界、方法模板及负证据；E条件性未调用须有明确理由且不宣称provider质量；实际必需DM3范围未核定/未授权阻塞该scope与必需交付，Owner决定变化。新增被选用scope必须有精确资格和真实消费，不要求每研究候选合格。",
+      "exitEvidence": "实际合格资产在两真实业务见证中的后续任务消费（各角色授权后可独立采集，累计验收时完整）；实际路由/反馈/rollback、跨契约模板与语言建设方法复用、受影响累计回归、exact Woodpecker CI、独立最终验收。角色独立失败/拒绝不能释放采用成功依赖；未完成明确阻塞，Owner 决定范围调整而非伪造完成；不发布；逐实际业务 witness 校验 contract/reference/candidate/representation/projection/route/qualification/adoption/consumed result 全链 crosswalk（原 Catalog/Workshop、十项 shadow/96条测试适用性或经 Owner 明确批准的后继范围）；核实 DM2 独立工具 witness 及实际合格消费；C/X 所需范围与实际采用资产和结果严格匹配，不能以两个不同资产的证据拼接，未覆盖的变化需重新核定。汇总本角色采用后即采集的 future-task、feedback/rollback 实际收据并更新可执行模板和经验/限制/下一次复用步骤，不能只引用采用前 M04-T。；累计提交三角色方案资产与实际差异化实验、适用边界、方法模板及负证据；E条件性未调用须有明确理由且不宣称provider质量；实际必需DM3范围未核定/未授权阻塞该scope与必需交付，Owner决定变化。新增被选用scope必须有精确资格和真实消费，不要求每研究候选合格。；E 依赖以实际任务处置收据为准，未授权可选范围的 DONE_DISPOSITION_SCOPED 不等同 provider QUALIFIED/ADOPTED；版本必需范围缺精确实际资格/消费不放行。",
       "reuseFrom": "M07a/b/c/t; prior demos/CI and evolution principles",
       "resources": "V100_CPU_GPU_GUARDED",
       "role": "INTEGRATION"
@@ -962,7 +962,7 @@
       "kind": "experiment",
       "status": "PENDING_R5_ADMISSION",
       "deliverable": "教师与数据候选研究/可用数据产物",
-      "exitEvidence": "按用途实测候选生成质量、覆盖、独立核定成本；已授权实际调用或复用精确适用历史证据，否则标记未验证；经独立数据核定的具体训练产物可提前释放给B/L消费，不等ER05/ER06。学生训练收益由后续独立消费receipt回流，不作本节点前置。",
+      "exitEvidence": "按用途实测候选生成质量、覆盖、独立核定成本；已授权实际调用或复用精确适用历史证据，否则标记未验证；经独立数据核定的具体训练产物可提前释放给B/L消费，不等ER05/ER06。学生训练收益由后续独立消费receipt回流，不作本节点前置。；按用途/范围区分任务处置完成与能力/采用资格。可选且未授权或明确不必要时有依据的 DONE_DISPOSITION_SCOPED 可满足研究任务处置依赖，但能力仍 NOT_VALIDATED，不释放实际采用/教师数据；必要或未判定范围缺证据保持阻塞。",
       "reuseFrom": [
         "M02-B",
         "M02-L2"
@@ -980,7 +980,7 @@
       "kind": "experiment",
       "status": "PENDING_R5_ADMISSION",
       "deliverable": "进化分析与问题归因专项比较",
-      "exitEvidence": "从已存在的实际执行/失败轨迹或明确标注的模拟证据出发，比较问题归因和有界修改建议的独立验证结果；覆盖知识、规则、上下文、提示词、工具、模型、父子Workflow，实际改进消费另按授权。只在必要/授权时调用；无调用记录未验证，非provider合格。",
+      "exitEvidence": "从已存在的实际执行/失败轨迹或明确标注的模拟证据出发，比较问题归因和有界修改建议的独立验证结果；覆盖知识、规则、上下文、提示词、工具、模型、父子Workflow，实际改进消费另按授权。只在必要/授权时调用；无调用记录未验证，非provider合格。；按用途/范围区分任务处置完成与能力/采用资格。可选且未授权或明确不必要时有依据的 DONE_DISPOSITION_SCOPED 可满足研究任务处置依赖，但能力仍 NOT_VALIDATED，不释放实际采用/教师数据；必要或未判定范围缺证据保持阻塞。",
       "reuseFrom": [
         "M04-X"
       ],
@@ -997,7 +997,7 @@
       "kind": "experiment",
       "status": "PENDING_R5_ADMISSION",
       "deliverable": "灰度与必要兜底专项比较",
-      "exitEvidence": "分别测独立语义/事实正确性、剩余问题解决率、成本、延迟、失败安全及验证成本；优先ASK/native/合格DM1/DM2，确需时才调用已授权服务；真实服务成绩与故障注入分开。可记明条件性未调用/不适用，不能算实际provider通过。",
+      "exitEvidence": "分别测独立语义/事实正确性、剩余问题解决率、成本、延迟、失败安全及验证成本；优先ASK/native/合格DM1/DM2，确需时才调用已授权服务；真实服务成绩与故障注入分开。可记明条件性未调用/不适用，不能算实际provider通过。；按用途/范围区分任务处置完成与能力/采用资格。可选且未授权或明确不必要时有依据的 DONE_DISPOSITION_SCOPED 可满足研究任务处置依赖，但能力仍 NOT_VALIDATED，不释放实际采用/教师数据；必要或未判定范围缺证据保持阻塞。",
       "reuseFrom": [
         "M04-X"
       ],
@@ -1015,7 +1015,7 @@
       "kind": "portfolio",
       "status": "PENDING_R5_ADMISSION",
       "deliverable": "专项强模型来源选型资产及可执行评价/调用模板",
-      "exitEvidence": "按用途记录可比较真实证据、历史适用性、未验证/不可用、费用和替换条件；不以统一冠军或服务调用率为目标。实际差异化方案必须有可追溯证据；明确未获授权用途为NOT_VALIDATED，不伪造合格。教师实际学生收益可在获得消费receipt后补充，非先前产物释放条件。",
+      "exitEvidence": "按用途记录可比较真实证据、历史适用性、未验证/不可用、费用和替换条件；不以统一冠军或服务调用率为目标。实际差异化方案必须有可追溯证据；明确未获授权用途为NOT_VALIDATED，不伪造合格。教师实际学生收益可在获得消费receipt后补充，非先前产物释放条件。；按用途/范围区分任务处置完成与能力/采用资格。可选且未授权或明确不必要时有依据的 DONE_DISPOSITION_SCOPED 可满足研究任务处置依赖，但能力仍 NOT_VALIDATED，不释放实际采用/教师数据；必要或未判定范围缺证据保持阻塞。",
       "reuseFrom": [
         "M04-X",
         "M04-T"
@@ -1032,7 +1032,7 @@
       "kind": "qualification",
       "status": "PENDING_R5_ADMISSION",
       "deliverable": "按实际用途的精确独立能力与权限核定",
-      "exitEvidence": "只有拟消费且有实际足够证据的具体外部服务/版本/投影/任务/预算/guard按scope独立核定；未获授权或不必要保留有依据的NOT_APPLICABLE或BLOCKED_NOT_VALIDATED，非成功资格。新增必需范围无法验证须Owner裁决，不改变原R4条件性外部调用原则。",
+      "exitEvidence": "只有拟消费且有实际足够证据的具体外部服务/版本/投影/任务/预算/guard按scope独立核定；未获授权或不必要保留有依据的NOT_APPLICABLE或BLOCKED_NOT_VALIDATED，非成功资格。新增必需范围无法验证须Owner裁决，不改变原R4条件性外部调用原则。；按用途/范围区分任务处置完成与能力/采用资格。可选且未授权或明确不必要时有依据的 DONE_DISPOSITION_SCOPED 可满足研究任务处置依赖，但能力仍 NOT_VALIDATED，不释放实际采用/教师数据；必要或未判定范围缺证据保持阻塞。",
       "reuseFrom": [
         "M04-X"
       ],
@@ -1048,7 +1048,7 @@
       "kind": "consumption",
       "status": "PENDING_R5_ADMISSION",
       "deliverable": "实际授权消费或条件性未消费处置",
-      "exitEvidence": "仅匹配精确独立资格、现有授权和预算的用途可消费，保留实际结果/反馈/安全失败/版本；教师数据可以先经独立数据seal和权限进入指定学生任务，不等待本研究流最终完成（不等同外部服务生产采用）。无必要/无授权给条件性处置，未验证不得宣称provider合格；若原必要业务scope依赖DM3且缺资格则该scope阻塞。",
+      "exitEvidence": "仅匹配精确独立资格、现有授权和预算的用途可消费，保留实际结果/反馈/安全失败/版本；教师数据可以先经独立数据seal和权限进入指定学生任务，不等待本研究流最终完成（不等同外部服务生产采用）。无必要/无授权给条件性处置，未验证不得宣称provider合格；若原必要业务scope依赖DM3且缺资格则该scope阻塞。；按用途/范围区分任务处置完成与能力/采用资格。可选且未授权或明确不必要时有依据的 DONE_DISPOSITION_SCOPED 可满足研究任务处置依赖，但能力仍 NOT_VALIDATED，不释放实际采用/教师数据；必要或未判定范围缺证据保持阻塞。",
       "reuseFrom": [
         "M04-X"
       ],
@@ -1377,9 +1377,9 @@
         {
           "kind": "TEACHER_TRAIN_ARTIFACT",
           "producer": "ER04T",
-          "release": "specific candidate data independently sealed, approved, provenance and train-only split identity; exact asset receipt; no wait ER05/ER06Q/V",
+          "release": "specific candidate data independently sealed, approved, provenance and train-only split identity; exact asset receipt; no wait ER05/ER06Q/V; data candidate seal is independent of teacher implementation, separate approval/data usage identity; no unverified or optional disposition release",
           "consumer": "actual BR04A/BR04B/LR04A/LR04B/M03 role scope that elects use",
-          "feedback": "student outcome receipt returned after training; not producer dependency"
+          "feedback": "exact actual student consumption receipt after training, may update teacher usefulness as later result without static backward edge; absence of student use means downstream benefit NOT_MEASURED, not teacher proven"
         },
         {
           "kind": "DM1_IN_DM2",
@@ -1406,7 +1406,29 @@
         "notApplicable": "SCOPED_NOT_APPLICABLE_REASON",
         "unapproved": "BLOCKED_NOT_VALIDATED",
         "required": "actual necessary scope blocked absent qualification/authorization; optional unneeded or unapproved may document not validated at cumulative join only under unchanged original conditional use policy; no fabricated provider evidence",
-        "providerAsOracle": false
+        "providerAsOracle": false,
+        "taskCompletionContract": {
+          "purposeStateSeparateFromTaskCompletion": true,
+          "perPurposeRequiredFields": [
+            "scopeId",
+            "purpose",
+            "need",
+            "authority",
+            "providerVersion",
+            "projectionDigest",
+            "evidenceOrReason",
+            "capabilityVerdict",
+            "consumptionVerdict"
+          ],
+          "needStates": [
+            "REQUIRED",
+            "OPTIONAL",
+            "NOT_APPLICABLE",
+            "UNRESOLVED"
+          ],
+          "taskCompletion": "ER04T/D/F, ER05, ER06Q and ER06V may complete actual applicable work and explicit conditional dispositions; record DONE_DISPOSITION_SCOPED for optional/unneeded scope with no authorized call, not QUALIFIED or ADOPTED. UNRESOLVED need or REQUIRED scope missing necessary evidence/authority is BLOCKED for affected scope; version-required scope blocks M07. E06Q/V can resolve no-use disposition without qualification or call when not needed. No release of actual provider use/teacher consumption from disposition alone.",
+          "m07": "Evaluate E receipt at purpose/scope granularity: applicable actual required consumption must match qualification/authority/actual outcome; unchanged original conditional external use may close with explicit optional/no-need nonqualification disposition. Unknown need or missing actual required consumption blocks version delivery. No completed optional disposition is counted as provider quality/adoption."
+        }
       },
       "finalJoin": "M07 preserves all R4 required witnesses/adoptions and adds BR05/LR05/ER06V disposition and actual selected scope evidence; negative research outcome != adoption; necessary DM3 blocked scope cannot pass. Template finalizes from real consumption receipts; no release."
     }
@@ -1451,7 +1473,14 @@
     "dm3RequiredUnauthorizedFails": true,
     "dm3RequiredFixtureFails": true,
     "dm3RequiredQualifiedPass": true,
-    "notActive": true
+    "notActive": true,
+    "optionalDispositionResolvesTask": true,
+    "optionalDispositionCannotQualify": true,
+    "unknownNeedFails": true,
+    "requiredDispositionFails": true,
+    "requiredActualPass": true,
+    "notApplicableRequiresReason": true,
+    "optionalWithoutReasonFails": true
   },
   "frontier": {
     "completed": [
@@ -1691,8 +1720,8 @@
   },
   "independentReview": {
     "status": "PENDING_R5_DELTA",
-    "scope": "Owner-confirmed R5 changed graph and policy only; reuse R4 independent accepted evidence, no full architecture re-review",
-    "builderChecks": 40,
+    "scope": "Owner-confirmed R5 changed graph and policy only; reuse R4 independent accepted evidence, no full architecture re-review; explicit E task-disposition vs provider qualification/adoption and required final scope",
+    "builderChecks": 47,
     "notIndependent": true
   }
 }

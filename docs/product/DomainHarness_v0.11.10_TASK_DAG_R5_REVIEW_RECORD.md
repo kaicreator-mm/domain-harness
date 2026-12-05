@@ -56,3 +56,14 @@ BASE=815c765865400153149657a70165986d751cf46d
 - notActive: PASS
 
 40/40 graph/field and illustrative synthetic policy predicates pass. These are builder checks run on candidate object, not implementation scheduler tests, independent acceptance, real task training, provider tests or business qualification. Review code and exact JSON separately. No R5 activation. Original gates object compared for exact structural equality.
+
+## Additional adversarial refinement: optional DM3 status cannot be a deadlock or a fake pass
+The static ER06Q→ER06V→M07 dependency needs explicit separation of task disposition from provider qualification. Without that separation, optional unapproved use could either block final delivery indefinitely or be mislabeled as qualified. Added per-purpose need/authority/evidence state; explicit optional/no-need disposition can resolve the research task without unlocking actual consumption; required or unresolved scope remains blocked. Teacher usefulness feedback absent actual student use is NOT_MEASURED. Seven additional executable synthetic predicates:
+- optionalDispositionResolvesTask: PASS
+- optionalDispositionCannotQualify: PASS
+- unknownNeedFails: PASS
+- requiredDispositionFails: PASS
+- requiredActualPass: PASS
+- notApplicableRequiresReason: PASS
+- optionalWithoutReasonFails: PASS
+Cumulative 47/47 builder graph/field/predicate checks; independent review still pending. Not a runtime implementation or actual provider result.
