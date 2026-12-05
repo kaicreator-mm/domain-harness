@@ -833,6 +833,82 @@
           ]
         }
       ]
+    },
+    {
+      "package": "@kaicreator/dh-ext-workflow",
+      "version": "0.11.9",
+      "node": ">=22.12.0",
+      "dependencies": {
+        "@kaicreator/domain-harness": "0.11.9",
+        "@kaicreator/dh-ext-network": "0.11.9"
+      },
+      "skill": "packages/ext-workflow/SKILL.md",
+      "exports": [
+        {
+          "name": "ExternalWorkflowElement",
+          "kind": "class",
+          "constructors": [
+            "(identity: WorkflowIdentity, transport: WorkflowTransport): ExternalWorkflowElement"
+          ],
+          "members": [
+            {
+              "name": "invoke",
+              "signatures": [
+                "(root: NativeWorkflowContext, input: StandardJsonValue, current: () => boolean, verify: (value: StandardJsonValue, reply: WorkflowReply) => boolean): Promise<StandardWorkflowOutcome<StandardJsonValue>>"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "WorkflowCall",
+          "kind": "interface"
+        },
+        {
+          "name": "WorkflowEndpointElement",
+          "kind": "class",
+          "constructors": [
+            "(options: WorkflowEndpointOptions): WorkflowEndpointElement"
+          ],
+          "members": [
+            {
+              "name": "handle",
+              "signatures": [
+                "(raw: unknown): Promise<WorkflowReply>"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "WorkflowEndpointOptions",
+          "kind": "interface"
+        },
+        {
+          "name": "WorkflowIdentity",
+          "kind": "interface"
+        },
+        {
+          "name": "WorkflowReply",
+          "kind": "interface"
+        },
+        {
+          "name": "WorkflowTransport",
+          "kind": "type"
+        },
+        {
+          "name": "httpWorkflowTransport",
+          "kind": "function",
+          "signatures": [
+            "(http: HttpElement, url: string, headers?: Readonly<Record<string, string>>): WorkflowTransport"
+          ]
+        },
+        {
+          "name": "ipcWorkflowTransport",
+          "kind": "function",
+          "signatures": [
+            "(ipc: IpcElement, endpoint: string): WorkflowTransport"
+          ]
+        }
+      ]
     }
   ]
 }

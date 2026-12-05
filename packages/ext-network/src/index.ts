@@ -27,7 +27,7 @@ function operation<T>(ms:number,signal:AbortSignal|undefined,start:(done:(error:
  */
 export class TcpElement {
   readonly #limits:NetworkLimits;
-  #socket:Socket|undefined;#busy=false;#closed=false;
+  #socket:Socket|undefined;#busy=false;#closed=false;#eof=false;
   constructor(l:NetworkLimits){this.#limits=limits(l);}
   async connect(host:string,remotePort:number,signal?:AbortSignal):Promise<void>{
     port(remotePort);if(!host||this.#socket||this.#closed||this.#busy)throw Error('TCP_STATE');
@@ -37,6 +37,7 @@ export class TcpElement {
       const error=()=>done(Error('TCP_CONNECT_FAILED'));
       const connected=()=>done(null);
       s.on('error',()=>{this.close();});
+      s.once('end',()=>{this.#eof=true;});
       s.once('error',error);s.once('connect',connected);
       return ()=>{s.off('error',error);s.off('connect',connected);};
     },()=>this.close());}catch(e){this.close();throw e;}finally{this.#busy=false;}
@@ -51,6 +52,8 @@ export class TcpElement {
     },()=>this.close());}finally{this.#busy=false;}
   }
   async receive(signal?:AbortSignal):Promise<Uint8Array|null>{
+    if(signal?.aborted)throw Error('NETWORK_CANCELLED');
+    if(this.#eof&&!this.#closed&&!this.#busy)return null;
     const s=this.#ready();this.#busy=true;
     try{return await operation<Uint8Array|null>(this.#limits.timeoutMs,signal,done=>{
       const read=()=>{const b=s.read(Math.min(s.readableLength,this.#limits.maxBytes));if(b!==null)done(null,new Uint8Array(b));};
@@ -128,7 +131,7 @@ export type WebSocketMessage=string|Uint8Array;
 export class WebSocketElement{
   readonly #limits:NetworkLimits;readonly #queue:WebSocketMessage[]=[];
   #socket:WebSocket|undefined;#waiting:((error:Error|null,value?:WebSocketMessage)=>void)|undefined;
-  #closed=false;#connected=false;#failed:string|undefined;
+  #closed=false;#connected=false;#peerEnded=false;#failed:string|undefined;
   constructor(l:NetworkLimits,private readonly maxQueued=16){
     this.#limits=limits(l);
     if(!Number.isSafeInteger(maxQueued)||maxQueued<1||maxQueued>64||maxQueued*l.maxBytes>32*1024*1024)throw Error('WEBSOCKET_LIMIT');
@@ -140,11 +143,17 @@ export class WebSocketElement{
       const ws=new WebSocket(url);this.#socket=ws;ws.binaryType='arraybuffer';
       const opened=()=>{this.#connected=true;done(null);};
       const failed=()=>{this.#failed='WEBSOCKET_FAILED';done(Error(this.#failed));this.close();};
-      const ended=()=>{done(Error('WEBSOCKET_CLOSED'));this.#closed=true;this.#waiting?.(Error(this.#failed??'WEBSOCKET_CLOSED'));this.#queue.length=0;};
+      const ended=(event:CloseEvent)=>{
+        done(Error('WEBSOCKET_CLOSED'));
+        if(this.#closed)return;
+        this.#peerEnded=true;
+        if(!event.wasClean||event.code!==1000){this.#failed='WEBSOCKET_FAILED';this.#queue.length=0;}
+        this.#waiting?.(Error(this.#failed??'WEBSOCKET_CLOSED'));
+      };
       ws.addEventListener('open',opened,{once:true});
       ws.addEventListener('error',failed);ws.addEventListener('close',ended,{once:true});
       ws.addEventListener('message',event=>{
-        if(this.#closed)return;
+        if(this.#closed||this.#peerEnded)return;
         const raw:unknown=event.data;
         const message=typeof raw==='string'?raw:raw instanceof ArrayBuffer?new Uint8Array(raw):undefined;
         if(message===undefined||(typeof message==='string'?Buffer.byteLength(message):message.byteLength)>this.#limits.maxBytes||
@@ -167,6 +176,7 @@ export class WebSocketElement{
     if(signal?.aborted)throw Error('NETWORK_CANCELLED');
     if(!this.#connected||this.#closed||this.#waiting)throw Error(this.#failed??'WEBSOCKET_STATE');
     const queued=this.#queue.shift();if(queued!==undefined)return queued;
+    if(this.#peerEnded)throw Error(this.#failed??'WEBSOCKET_CLOSED');
     return operation<WebSocketMessage>(this.#limits.timeoutMs,signal,done=>{
       this.#waiting=done;return ()=>{this.#waiting=undefined;};
     },()=>{});

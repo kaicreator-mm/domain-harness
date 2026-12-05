@@ -6,6 +6,7 @@ import {cpSync,existsSync,mkdirSync,mkdtempSync,readFileSync,realpathSync,rmSync
 import {tmpdir} from 'node:os';
 import {dirname,join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {verifySdkComposition} from './verify-sdk-composition.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const work=mkdtempSync(join(tmpdir(),'dh-ext-installed-'));
@@ -20,7 +21,7 @@ if(process.env.DH_NATIVE_NPM_REGISTRY)env.npm_config_registry=process.env.DH_NAT
 const run=(step,exe,args,cwd)=>{
   const r=spawnSync(exe,args,{cwd,env,encoding:'utf8',timeout:150000,maxBuffer:16*1024*1024,windowsHide:true});
   if(r.status!==0||r.error){
-    if(['TYPECHECK','BUSINESS','SOLVER','PROFESSIONAL','EVOLUTION','MAINTENANCE','PROFESSIONAL_ML','EXPANSION'].includes(step))console.error(((r.stdout??'')+'\n'+(r.stderr??'')).replaceAll(cwd,'<consumer>').replaceAll(root,'<workspace>').split(/\r?\n/u).filter(x=>/error TS\d{4}:|Error:|AssertionError|ERR_MODULE_NOT_FOUND/u.test(x)).slice(0,15).join('\n'));
+    if(['TYPECHECK','BUSINESS','SOLVER','PROFESSIONAL','EVOLUTION','MAINTENANCE','PROFESSIONAL_ML','EXPANSION','WORKFLOW_INTERACTION'].includes(step))console.error(((r.stdout??'')+'\n'+(r.stderr??'')).replaceAll(cwd,'<consumer>').replaceAll(root,'<workspace>').split(/\r?\n/u).filter(x=>/error TS\d{4}:|Error:|AssertionError|ERR_MODULE_NOT_FOUND/u.test(x)).slice(0,15).join('\n'));
     throw Error('EXT_CONSUMER_'+step+'_FAILED exit='+r.status+' spawnCode='+(r.error?.code??'NONE'));
   }
   return r.stdout;
@@ -28,9 +29,10 @@ const run=(step,exe,args,cwd)=>{
 const sdk='@kaicreator/domain-harness',solver='@kaicreator/dh-ext-solver',data='@kaicreator/dh-ext-data',model='@kaicreator/dh-ext-model';
 const network='@kaicreator/dh-ext-network',text='@kaicreator/dh-ext-text',knowledge='@kaicreator/dh-ext-knowledge',asset='@kaicreator/dh-ext-asset',evidence='@kaicreator/dh-ext-evidence';
 const rule='@kaicreator/dh-ext-rule',evaluation='@kaicreator/dh-ext-evaluation',media='@kaicreator/dh-ext-media',document='@kaicreator/dh-ext-document';
-const names=[sdk,solver,data,model,network,text,knowledge,asset,evidence,rule,evaluation,media,document];
-const sourceDirs=['domain-harness','ext-solver','ext-data','ext-model','ext-network','ext-text','ext-knowledge','ext-asset','ext-evidence','ext-rule','ext-evaluation','ext-media','ext-document'];
-const dependencies={[sdk]:['@photostructure/sqlite','xstate','yaml'],[solver]:[sdk],[data]:[],[model]:[sdk],[network]:[],[text]:[],[knowledge]:[],[asset]:[sdk,data],[evidence]:[sdk,data],[rule]:[],[evaluation]:[],[media]:[sdk],[document]:[sdk]};
+const workflow='@kaicreator/dh-ext-workflow';
+const names=[sdk,solver,data,model,network,text,knowledge,asset,evidence,rule,evaluation,media,document,workflow];
+const sourceDirs=['domain-harness','ext-solver','ext-data','ext-model','ext-network','ext-text','ext-knowledge','ext-asset','ext-evidence','ext-rule','ext-evaluation','ext-media','ext-document','ext-workflow'];
+const dependencies={[sdk]:['@photostructure/sqlite','xstate','yaml'],[solver]:[sdk],[data]:[],[model]:[sdk],[network]:[],[text]:[],[knowledge]:[],[asset]:[sdk,data],[evidence]:[sdk,data],[rule]:[],[evaluation]:[],[media]:[sdk],[document]:[sdk],[workflow]:[sdk,network]};
 const manifest={};
 const supplied=process.env.DH_FINAL_PACK_DIR;
 const pinned=supplied?JSON.parse(readFileSync(join(supplied,'pack-set.json'),'utf8')):undefined;
@@ -97,6 +99,7 @@ try{
   install('evaluation-only',[evaluation]);
   install('media-only',[sdk,media]);
   install('document-only',[sdk,document]);
+  install('workflow-only',[sdk,network,workflow]);
   const combined=install('combined',names);
   cpSync(join(root,'scripts/tests/ext-expansion.test.mjs'),join(combined,'ext-expansion.test.mjs'));
   mkdirSync(join(combined,'fixtures'),{recursive:true});
@@ -104,15 +107,21 @@ try{
   cpSync(join(root,'scripts/tests/ext-professional.test.mjs'),join(combined,'ext-professional.test.mjs'));
   cpSync(join(root,'scripts/tests/ext-composition.test.mjs'),join(combined,'ext-composition.test.mjs'));
   cpSync(join(root,'scripts/tests/ext-practical.test.mjs'),join(combined,'ext-practical.test.mjs'));
-  const expansion=run('EXPANSION',node,['--test','--test-reporter=tap',join(combined,'ext-expansion.test.mjs'),join(combined,'ext-professional.test.mjs'),join(combined,'ext-composition.test.mjs'),join(combined,'ext-practical.test.mjs')],combined);
+  cpSync(join(root,'scripts/tests/ext-network-completion.test.mjs'),join(combined,'ext-network-completion.test.mjs'));
+  const expansion=run('EXPANSION',node,['--test','--test-reporter=tap',join(combined,'ext-expansion.test.mjs'),join(combined,'ext-professional.test.mjs'),join(combined,'ext-composition.test.mjs'),join(combined,'ext-practical.test.mjs'),join(combined,'ext-network-completion.test.mjs')],combined);
   assert.match(expansion,/actual child process IPC on native local endpoint with framed bytes/u);
   assert.match(expansion,/dependency graph layers, critical path and actual constrained scheduling/u);
   const count=(key)=>Number(expansion.match(new RegExp('^# '+key+' (\\d+)$','m'))?.[1]);
   const expansionCounts={tests:count('tests'),pass:count('pass'),fail:count('fail'),skipped:count('skipped')};
-  assert.equal(expansionCounts.tests,23);assert.equal(expansionCounts.fail,0);assert.equal(expansionCounts.pass+expansionCounts.skipped,23);
+  assert.equal(expansionCounts.tests,25);assert.equal(expansionCounts.fail,0);assert.equal(expansionCounts.pass+expansionCounts.skipped,25);
   const expectedSkips=Number(!env.DH_EXT_DOCUMENT_PYTHON)+2*Number(!env.DH_EXT_FFMPEG||!env.DH_EXT_FFPROBE)+Number(!env.DH_EXT_DOCUMENT_PYTHON||env.DH_EXT_PDF_TEST!=='1');
   assert.equal(expansionCounts.skipped,expectedSkips);
   assert.match(expansion,/actual TCP device byte stream/u);assert.match(expansion,/real loopback websocket client text and binary message exchange/u);
+  const interactionDir=join(combined,'interaction');mkdirSync(interactionDir);
+  for(const f of ['host.mjs','verify.mjs'])cpSync(join(root,'examples/qualification/workflow-interaction',f),join(interactionDir,f));
+  assert.match(run('WORKFLOW_INTERACTION',node,[join(interactionDir,'verify.mjs')],combined),/WORKFLOW_INTERACTION_LOCAL_PASS/u);
+  const sdkComposition=verifySdkComposition({installed:combined,archives:manifest,node,npmCli:consumerNpm,env});
+  assert.equal(sdkComposition.status,'SDK_COMPOSITION_ACTUAL_PASS');
   // 用已安装包解析类型与真实业务模块；编译工具来自开发环境，但执行只使用仓外安装包。
   const source=join(combined,'src','examples'),target=join(combined,'dist','examples');
   for(const folder of ['native-domain-app/combined','native-domain-app/action','qualification/workshop','qualification/source-evidence','qualification/typed-decision','qualification/evolution','native-domain-app/maintenance','qualification/procurement-witness']){
@@ -142,7 +151,7 @@ try{
     professionalML='PASS_SCOPED';
   }
   const result={status:'NATIVE_EXT_CLEAN_INSTALL_PASS_SCOPED',runtime,packages:Object.fromEntries(names.map(n=>[n,{version:manifest[n].version,sha256:manifest[n].sha256}])),
-    independentData:true,independentSolver:true,independentModel:true,independentLightweight:true,independentAsset:true,independentEvidence:true,independentRule:true,independentEvaluation:true,independentMedia:true,independentDocument:true,expansionTests:true,expansionCounts,combinedBusiness:true,installedTypecheck:true,professionalEvidenceReplay:true,evolutionEvidenceReplay:true,maintenance,professionalML,liveModelCalls:0};
+    independentData:true,independentSolver:true,independentModel:true,independentLightweight:true,independentAsset:true,independentEvidence:true,independentRule:true,independentEvaluation:true,independentMedia:true,independentDocument:true,independentWorkflow:true,workflowInteraction:true,sdkComposition:sdkComposition.profiles.map(p=>({name:p.name,sha256:p.sha256,tarballBytes:p.tarballBytes,distFiles:p.composition.retainedDistFiles,dependencies:p.composition.dependencies,extPackages:p.composition.extPackages})),expansionTests:true,expansionCounts,combinedBusiness:true,installedTypecheck:true,professionalEvidenceReplay:true,evolutionEvidenceReplay:true,maintenance,professionalML,liveModelCalls:0};
   if(process.env.DH_EXT_INSTALL_EVIDENCE_OUT)writeFileSync(process.env.DH_EXT_INSTALL_EVIDENCE_OUT,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
   console.log(JSON.stringify(result));
 }finally{

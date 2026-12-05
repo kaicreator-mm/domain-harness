@@ -10,3 +10,5 @@ Bounded native TCP and UDP transport elements. Optional package, independent of 
 WebSocketElement: native Node client with separate text/binary message handling, bounded application queue and send buffer, explicit close/cancel. Native decoder allocates before message delivery; do not treat it as an untrusted-peer memory sandbox. No reconnect or server helper.
 
 - IpcElement(limits).request(endpoint,payload,signal?): one length-prefixed binary request/response over trusted Unix socket or Windows named pipe, 4-byte big-endian byte count, bounded reply/time and explicit cancellation. No server framework, retry, multiplex or authentication.
+
+Normal peer completion: TCP returns null after the final bytes (including later reads); WebSocket clean code 1000 drains already received messages, then rejects with WEBSOCKET_CLOSED. Explicit local close discards the queue; failures/limits remain failures.

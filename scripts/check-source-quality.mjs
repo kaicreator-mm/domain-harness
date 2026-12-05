@@ -35,7 +35,7 @@ assert.deepEqual(Object.keys(sdk.dependencies).sort(), ['@photostructure/sqlite'
   'SDK 不应继续依赖旧 Contracts/Microkernel 或第二组合系统');
 assert.equal(sdk.engines.node, '>=22.12.0');
 const app=JSON.parse(await readFile(new URL('package.json',root),'utf8'));
-assert.deepEqual(app.workspaces,["packages/domain-harness","packages/ext-solver","packages/ext-data","packages/ext-model","packages/ext-network","packages/ext-text","packages/ext-knowledge","packages/ext-asset","packages/ext-evidence","packages/ext-rule","packages/ext-evaluation","packages/ext-media","packages/ext-document"]);
+assert.deepEqual(app.workspaces,["packages/domain-harness","packages/ext-solver","packages/ext-data","packages/ext-model","packages/ext-network","packages/ext-text","packages/ext-knowledge","packages/ext-asset","packages/ext-evidence","packages/ext-rule","packages/ext-evaluation","packages/ext-media","packages/ext-document","packages/ext-workflow"]);
 for(const name of ["network","text","knowledge","asset","evidence"]){
   const pkg=JSON.parse(await readFile(new URL('packages/ext-'+name+'/package.json',root),'utf8'));
   assert.deepEqual(Object.keys(pkg.exports),['.']);
@@ -48,6 +48,10 @@ for(const name of ["rule","evaluation","media","document"]){
   assert.equal(pkg.engines.node,'>=22.12.0');
   assert.deepEqual(Object.keys(pkg.dependencies??{}).sort(),['media','document'].includes(name)?['@kaicreator/domain-harness']:[]);
 }
+const workflow=JSON.parse(await readFile(new URL('packages/ext-workflow/package.json',root),'utf8'));
+assert.deepEqual(Object.keys(workflow.exports),['.']);
+assert.equal(workflow.engines.node,'>=22.12.0');
+assert.deepEqual(Object.keys(workflow.dependencies).sort(),['@kaicreator/dh-ext-network','@kaicreator/domain-harness']);
 const ext=JSON.parse(await readFile(new URL('packages/ext-solver/package.json',root),'utf8'));
 assert.deepEqual(Object.keys(ext.exports),['.']);
 assert.deepEqual(Object.keys(ext.dependencies),['@kaicreator/domain-harness']);
