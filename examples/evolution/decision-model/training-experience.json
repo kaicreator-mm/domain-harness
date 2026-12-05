@@ -1992,7 +1992,7 @@
     {
       "id": "product-r7-matched-architecture-training-and-development",
       "status": "OBSERVED",
-      "source": "r7-actual-job-receipt-summary.json",
+      "source": "r7-actual-job-receipt-summary.json; r7-actual-evidence.json",
       "observation": {
         "actualUpdates": 696,
         "developmentRequests": 896,
@@ -2184,9 +2184,9 @@
             }
           }
         },
-        "assemblyStatus": "SSH_BANNER_TIMEOUT_NOT_ASSEMBLED"
+        "assemblyStatus": "COMPLETE_ACTUAL_READBACK"
       },
-      "decision": "Reject N1 and L1 adoption and do not run NL combination; R3/depth1 remains best observed conditioned model, unqualified. This is evidence against these bounded implementations/configurations, not all N-gram or Loop Transformer approaches. Full evidence assembly pending connectivity; do not rerun training or inference. Next prioritize novel domain semantic data and context/generalization, not repeated architecture or hyperparameter sweeps.",
+      "decision": "Reject N1 and L1 adoption and do not run NL combination; R3/depth1 remains best observed conditioned model, unqualified. This is evidence against these bounded implementations/configurations, not all N-gram or Loop Transformer approaches. Full evidence assembly recovered, all four checkpoint bytes and prior receipt hashes matched; no repeated training or inference. Next prioritize novel domain semantic data and context/generalization, not repeated architecture or hyperparameter sweeps.",
       "quality": "NOT_QUALIFIED"
     }
   ]

@@ -10,7 +10,7 @@
   "evaluationJobStatus": "succeeded",
   "assemblyJob": "job_01M92XXGX100N8AJM3XC7R1CD5",
   "probeJob": "job_01M92XYGPM00FP4R8X2QBP7MZQ",
-  "assemblyStatus": "SSH_BANNER_TIMEOUT_NOT_ASSEMBLED",
+  "assemblyStatus": "COMPLETE_ACTUAL_READBACK",
   "trainRows": 114,
   "updatesEach": 174,
   "actualUpdates": 696,
@@ -205,5 +205,8 @@
       }
     }
   },
-  "decision": "Reject N1 and L1 adoption and do not run NL combination; R3/depth1 remains best observed conditioned model, unqualified. This is evidence against these bounded implementations/configurations, not all N-gram or Loop Transformer approaches. Full evidence assembly pending connectivity; do not rerun training or inference. Next prioritize novel domain semantic data and context/generalization, not repeated architecture or hyperparameter sweeps."
+  "decision": "Reject N1 and L1 adoption and do not run NL combination; R3/depth1 remains best observed conditioned model, unqualified. This is evidence against these bounded implementations/configurations, not all N-gram or Loop Transformer approaches. Full evidence assembly recovered, all four checkpoint bytes and prior receipt hashes matched; no repeated training or inference. Next prioritize novel domain semantic data and context/generalization, not repeated architecture or hyperparameter sweeps.",
+  "aggregateSha256": "4468a80bf44e0ec4d8d12142284b30dea05c35bac707d49941a443f5b90a3b51",
+  "aggregateRecoveryJob": "job_01M92YCBF200ATDN56W9WJB2VV",
+  "aggregateReadbackJob": "job_01M92YDPC600F2Q2JWHCXD7826"
 }
