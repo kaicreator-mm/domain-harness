@@ -1,0 +1,42 @@
+{
+  "schema": "dh-typed-foundation-t0/v1",
+  "status": "ACTUAL_D1_MECHANISM_PASS_NOT_QUALIFIED",
+  "baseRevision": "04437a6ce781aa9fbd3063f74d372cf7e1999c06",
+  "sourcePins": {
+    "config.json": "1900e8c4d0650adc1a522f3f1267f33dc3bab0c1dd3bd35e8d8e967861593b45",
+    "configuration_olmicro.py": "c02d1b5b3c9981464e3e35fe146f297cbf43be3c5406fa7858d645e648bac966",
+    "modeling_olmicro.py": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1",
+    "model.safetensors": "bb77306893c698ce69e17d66c6eb855da8766147bf6ecff74f2b5afdbe31ff9d",
+    "tokenizer.json": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+    "tokenizer_config.json": "61ee5d6512841da94f3a8efbea2865d9436d414efaabe900a389741ab2b2537a"
+  },
+  "runnerSha256": "b51549cc424d1000afc71a9c76180aadbe5741262dd57a3fb5ed4b162acc2849",
+  "trainSha256": "609d40c9bcaeade0d3ff0c65b04c5ee733438676d9f772759a96a62d89a31d0c",
+  "trainRowId": "author-v1-catalog-06-1",
+  "device": "cuda",
+  "fullParameters": 275493760,
+  "backboneParameters": 211268480,
+  "untiedOutputParameters": 64225280,
+  "headParameters": 641,
+  "partialBackboneGradientParameters": 640,
+  "candidateTokens": {
+    "not-preview": 100,
+    "preview": 101,
+    "abstain": 103
+  },
+  "lossBeforeUpdate": 0.9439194202423096,
+  "lossAfterUpdate": 0.5200210809707642,
+  "actualHeadUpdates": 1,
+  "actualBackboneUpdates": 0,
+  "nativeLMReadoutParity": true,
+  "candidateOrderParity": true,
+  "headStrictReload": true,
+  "headSha256": "cf02b0c95a65763000c5408b228642aeb8c170c9a1f56c7b1476f48a9d6e2c2b",
+  "memory": {
+    "allocated": 1137228800,
+    "reserved": 1214251008
+  },
+  "seconds": 1.8302561109958333,
+  "scope": "one sealed train row, partial norm gradient and head-only update/reload; not full model training or language/decision quality",
+  "quality": "NOT_QUALIFIED"
+}

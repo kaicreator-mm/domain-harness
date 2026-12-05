@@ -1,0 +1,76 @@
+{
+  "schema": "dh-domain-decision-training/v1",
+  "id": "catalog-workshop-r9-context",
+  "projectionRevision": "1",
+  "contracts": [
+    {
+      "id": "catalog.preview-intent",
+      "contextKeys": [
+        "request",
+        "task",
+        "utterance",
+        "visiblePriorTurn"
+      ],
+      "requiredContextKeys": [
+        "utterance"
+      ],
+      "candidateIds": [
+        "not-preview",
+        "preview"
+      ],
+      "nativeBoundary": "read-only preview; native source verification, never effect authorization"
+    },
+    {
+      "id": "workshop.schedule-goal",
+      "contextKeys": [
+        "currentPolicy",
+        "scenarioOptions",
+        "task",
+        "utterance",
+        "visiblePriorTurn"
+      ],
+      "requiredContextKeys": [
+        "utterance"
+      ],
+      "candidateIds": [
+        "current",
+        "what-if"
+      ],
+      "nativeBoundary": "native independent user confirmation and solver/verification; never create a scenario"
+    }
+  ],
+  "abstainDefinition": "The visible request and context do not establish a unique eligible intent. Ask or defer.",
+  "languages": [
+    "en",
+    "zh"
+  ],
+  "referenceSeal": {
+    "head": "ae88ddd35311f124abd00aec28a405e8bef499c1",
+    "manifestSha256": "de16215616082b74b6051cb305c3cb52d2e60263908487a201ee8918f8be75be",
+    "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+    "trainInputsSha256": "4c7e3595f494eca986ec2b3556ad9d344b39d4ff9edcd7aae0fdddc9d6856765",
+    "trainReferencesSha256": "b1fc68a634aac45b6dcf4ae6c2ddaf6907338834ed7282eb083733c2586cf9bd"
+  },
+  "backend": {
+    "kind": "laya-native",
+    "baseWeightsSha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+    "trainerSha256": "7fd4af5124817f4b7220c706a1386e2512a1e19b2ee374e037cd0ce4959832ac",
+    "config": {
+      "epochs": 5,
+      "micro_batch": 2,
+      "grad_accum": 2,
+      "max_len": 256,
+      "head_max_len": 128,
+      "amp": false,
+      "gradient_checkpointing": true,
+      "freeze_encoder": false,
+      "loss": "soft-ce",
+      "shuffle_options": [
+        "choice"
+      ],
+      "calib_frac": 0,
+      "seed": 110,
+      "log_every": 10
+    }
+  }
+}

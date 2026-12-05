@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {sha} from './prepare-prediction.mjs';
+import {decide,calibrateSealed,applyCalibration} from './calibrate-domain.mjs';
+import {summarizeDomain} from './summarize-domain.mjs';
+const [profileFile,manifestFile,policyFile,calInputFile,calRefFile,valInputFile,valRefFile,calPredFile,valPredFile,output]=process.argv.slice(2);
+assert.ok(output,'USAGE: diagnose-development.mjs profile manifest policy cal-input cal-ref val-input val-ref cal-probabilities val-probabilities output');
+const read=readFileSync,pb=read(profileFile),mb=read(manifestFile),qb=read(policyFile),ci=read(calInputFile),cr=read(calRefFile),vi=read(valInputFile),vr=read(valRefFile),cp=read(calPredFile),vp=read(valPredFile);
+const profile=JSON.parse(pb),manifest=JSON.parse(mb),cal=JSON.parse(cp),val=JSON.parse(vp);
+assert.equal(sha(mb),profile.referenceSeal.manifestSha256);
+for(const [file,bytes] of [['calibration/inputs.json',ci],['calibration/references.json',cr],['validation/inputs.json',vi],['validation/references.json',vr]])assert.equal(sha(bytes),manifest.files[file].sha256);
+assert.ok(cal.split==='calibration'&&val.split==='validation'&&cal.modelSha256===val.modelSha256&&cal.mode===val.mode&&cal.profileSha256===sha(pb)&&val.profileSha256===sha(pb)&&cal.inputSha256===sha(ci)&&val.inputSha256===sha(vi),'DEVELOPMENT_PANEL_IDENTITY');
+const summarize=(input,ref,panel)=>{
+ const rows=JSON.parse(input),refs=JSON.parse(ref),by=new Map(panel.rows.map(x=>[x.id,x]));assert.equal(by.size,rows.length);
+ const predictions=rows.map(r=>{const ids=[...r.input.candidates.map(c=>c.id),'abstain'],p=by.get(r.id);assert.ok(p);return {id:r.id,normal:decide(p.normal,ids,{minConfidence:0,minMargin:0}),reversed:decide(p.reversed,ids,{minConfidence:0,minMargin:0})}});
+ const report=summarizeDomain(profile,rows,refs,predictions);
+ const trace=panel.trace??[];assert.equal(trace.length,rows.length*2,'TRACE_COUNT');
+ return {metrics:report.results,requests:trace.length,truncated:trace.filter(t=>Boolean(t.usage?.truncated)).length,collapsedOptions:trace.filter(t=>Boolean(t.usage?.options)).length,predictionSha256:sha(JSON.stringify(predictions))};
+};
+const calibration=calibrateSealed(pb,mb,ci,cr,cp,qb);
+const validationRaw=summarize(vi,vr,val);
+const validationCalibrated=calibration.status==='CALIBRATION_READY_NOT_QUALIFIED'?summarizeDomain(profile,JSON.parse(vi),JSON.parse(vr),applyCalibration(JSON.parse(vi),val,calibration)).results:null;
+const result={schema:'dh-development-diagnosis/v1',status:'PRETEST_DIAGNOSIS_NOT_QUALIFIED',modelSha256:cal.modelSha256,profileSha256:sha(pb),mode:cal.mode,calibrationProbabilitySha256:sha(cp),validationProbabilitySha256:sha(vp),calibrationRaw:summarize(ci,cr,cal),calibration,validationRaw,validationCalibrated,independentTest:'NOT_RUN'};
+writeFileSync(output,JSON.stringify(result,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({status:result.status,model:result.modelSha256,mode:result.mode,calibration:calibration.status,validation:validationRaw.metrics,truncated:validationRaw.truncated,collapsed:validationRaw.collapsedOptions}));

@@ -1,0 +1,38 @@
+{
+  "schema": "dh-r4-execution-preparation-evidence/v1",
+  "status": "PREPARED_GPU_BUSY_NOT_TRAINED",
+  "profileSha256": "1fbb9172725016317f3e364e0e74ceb2d089d4370d28d83e34a06ba9997f501e",
+  "planSha256": "e0a52763e52e6fe2b1588e318cf7ccc8485663b5e105c277e6b28d52232f8395",
+  "trainSha256": "03b98f4b1b5f125d5638b6368bdb496682e075cd01e5362fa192bcdced1e5185",
+  "runnerSha256": "3f2bbf1f5c54b4217cff600788fe914e26473d4bba37f999398147301ae32d4b",
+  "requestsPrepared": 224,
+  "requestsIdenticalToR3": true,
+  "panels": {
+    "calibration-conditioned": "1d5905b819a9e450dc3afb20805fa2be89b706c7e98b0dca76d7ebad3e578d0a",
+    "calibration-unconditioned": "0714bb13ab7d2b120936e75905b2803c8b83d1d7b06b1c2b482751be6faf0dcc",
+    "validation-conditioned": "710c3741f59201cd1225aed7e73fb314dad5de902a06319dd8abd8cbd8ce4f4d",
+    "validation-unconditioned": "db10ce83e59ca8c44fa44ff0246714e31db9814d5ca4346a84159c6123cf61fd"
+  },
+  "actualR3CandidateCheck": {
+    "modelSha256": "928f5321176c513cd1d934c987e4ff587176bfef9f64518841e5ade2115b7d0e",
+    "bytes": 678201842,
+    "files": 5,
+    "checkpointReadback": "PASS",
+    "candidateRejected": "CALIBRATION_IDENTITY"
+  },
+  "jobs": {
+    "probe": "job_01M92Q84CS00N0KWAWZ7R3FPM5",
+    "panels": "job_01M92Q9EAT0004YFBQRBZ1DGFC",
+    "developmentScreen": "job_01M92QBWQ3000PRE0YQYF6CTD0",
+    "guardedExecution": "job_01M92QDS2B00ZKVWBAX11QP963",
+    "readback": "job_01M92QFN7C00PY9M1JJP4M0NF2"
+  },
+  "lastGpu": {
+    "usedMiB": 5871,
+    "computePid": 187010,
+    "status": "BUSY"
+  },
+  "actualTraining": "NOT_RUN",
+  "independentTest": "NOT_RUN",
+  "quality": "NOT_QUALIFIED"
+}

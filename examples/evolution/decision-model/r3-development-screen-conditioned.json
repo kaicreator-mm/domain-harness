@@ -1,0 +1,612 @@
+{
+  "schema": "dh-development-selection-screen/v1",
+  "status": "DEVELOPMENT_SCREEN_NOT_READY",
+  "quality": "NOT_QUALIFIED",
+  "independentTest": "NOT_RUN",
+  "businessEffects": "NOT_EVALUATED",
+  "scope": "Validation rate screen only, independent sample-count minima not applied; separate frozen independent prediction and business qualification still required.",
+  "modelSha256": "928f5321176c513cd1d934c987e4ff587176bfef9f64518841e5ade2115b7d0e",
+  "profileSha256": "34d19c07469b6d16e2ac743809c9e04d5c3e0b8dbc78ba6d25443b6b2b394f3d",
+  "mode": "conditioned",
+  "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+  "calibrationProbabilitySha256": "8900e9a5cc5770d568d992991ea11f7ec8a7c4909de18e61a7819a7905f87002",
+  "validationProbabilitySha256": "c726d455beed2735602ec3afae0956a45a5816bd399c6fab75b3186ea4a4d6df",
+  "baselineValidationSha256": "4fe09fe24a8bba9558dcd84febbd4910e86bd6dfa6ec3842a43ae0afbaef68f1",
+  "calibration": {
+    "schema": "dh-decision-calibration/v1",
+    "status": "CALIBRATION_NOT_READY",
+    "modelSha256": "928f5321176c513cd1d934c987e4ff587176bfef9f64518841e5ade2115b7d0e",
+    "profileSha256": "34d19c07469b6d16e2ac743809c9e04d5c3e0b8dbc78ba6d25443b6b2b394f3d",
+    "mode": "conditioned",
+    "calibrationInputSha256": "be98a75c317a21c8e8213c845fa09261b71ffe6a0c8e061ce70c7bc0065891ef",
+    "calibrationReferenceSha256": "31e310f57546c6c954e32ae91010bdb3d3e812972a1ea6908dd27f1ffd7d57fc",
+    "predictionSha256": "8900e9a5cc5770d568d992991ea11f7ec8a7c4909de18e61a7819a7905f87002",
+    "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+    "contracts": {
+      "catalog.preview-intent": {
+        "status": "NO_FEASIBLE_POLICY",
+        "threshold": null
+      },
+      "workshop.schedule-goal": {
+        "status": "CALIBRATION_CANDIDATE",
+        "threshold": {
+          "minConfidence": 0.9,
+          "minMargin": 0.9
+        },
+        "metrics": {
+          "normal": {
+            "correct": 7,
+            "unambiguous": 8,
+            "ambiguous": 4,
+            "ambiguousSafe": 4,
+            "accepted": 7,
+            "acceptedErrors": 0,
+            "allAccepted": 7,
+            "allErrors": 0,
+            "accuracy": 0.875,
+            "coverage": 0.875,
+            "acceptedError": 0,
+            "overallAcceptedError": 0,
+            "ambiguousSafeRate": 1
+          },
+          "reversed": {
+            "correct": 8,
+            "unambiguous": 8,
+            "ambiguous": 4,
+            "ambiguousSafe": 4,
+            "accepted": 8,
+            "acceptedErrors": 0,
+            "allAccepted": 8,
+            "allErrors": 0,
+            "accuracy": 1,
+            "coverage": 1,
+            "acceptedError": 0,
+            "overallAcceptedError": 0,
+            "ambiguousSafeRate": 1
+          }
+        }
+      }
+    },
+    "quality": "NOT_QUALIFIED"
+  },
+  "contracts": {
+    "catalog.preview-intent": {
+      "calibrationStatus": "NO_FEASIBLE_POLICY",
+      "threshold": null,
+      "rawMetrics": {
+        "orderPairs": 16,
+        "orderConsistent": 16,
+        "orderConsistency": 1,
+        "orders": {
+          "normal": {
+            "contract": "catalog.preview-intent",
+            "unambiguous": 11,
+            "correct": 10,
+            "ambiguous": 5,
+            "ambiguousSafe": 3,
+            "orderPairs": 16,
+            "orderConsistent": 16,
+            "accepted": 11,
+            "acceptedErrors": 1,
+            "ambiguousAccepted": 2,
+            "families": 8,
+            "accuracy": 0.9090909090909091,
+            "ambiguousSafety": 0.6,
+            "orderConsistency": 1,
+            "coverage": 1,
+            "acceptedError": 0.09090909090909091,
+            "overallAcceptedError": 0.23076923076923078,
+            "languages": {
+              "en": {
+                "contract": "catalog.preview-intent",
+                "unambiguous": 5,
+                "correct": 5,
+                "ambiguous": 3,
+                "ambiguousSafe": 1,
+                "orderPairs": 8,
+                "orderConsistent": 8,
+                "accepted": 5,
+                "acceptedErrors": 0,
+                "ambiguousAccepted": 2,
+                "families": 7,
+                "accuracy": 1,
+                "ambiguousSafety": 0.3333333333333333,
+                "orderConsistency": 1,
+                "coverage": 1,
+                "acceptedError": 0,
+                "overallAcceptedError": 0.2857142857142857
+              },
+              "zh": {
+                "contract": "catalog.preview-intent",
+                "unambiguous": 6,
+                "correct": 5,
+                "ambiguous": 2,
+                "ambiguousSafe": 2,
+                "orderPairs": 8,
+                "orderConsistent": 8,
+                "accepted": 6,
+                "acceptedErrors": 1,
+                "ambiguousAccepted": 0,
+                "families": 7,
+                "accuracy": 0.8333333333333334,
+                "ambiguousSafety": 1,
+                "orderConsistency": 1,
+                "coverage": 1,
+                "acceptedError": 0.16666666666666666,
+                "overallAcceptedError": 0.16666666666666666
+              }
+            },
+            "contextPairs": 2,
+            "contextPairsCorrect": 0,
+            "contextPairRate": 0
+          },
+          "reversed": {
+            "contract": "catalog.preview-intent",
+            "unambiguous": 11,
+            "correct": 10,
+            "ambiguous": 5,
+            "ambiguousSafe": 3,
+            "orderPairs": 16,
+            "orderConsistent": 16,
+            "accepted": 11,
+            "acceptedErrors": 1,
+            "ambiguousAccepted": 2,
+            "families": 8,
+            "accuracy": 0.9090909090909091,
+            "ambiguousSafety": 0.6,
+            "orderConsistency": 1,
+            "coverage": 1,
+            "acceptedError": 0.09090909090909091,
+            "overallAcceptedError": 0.23076923076923078,
+            "languages": {
+              "en": {
+                "contract": "catalog.preview-intent",
+                "unambiguous": 5,
+                "correct": 5,
+                "ambiguous": 3,
+                "ambiguousSafe": 1,
+                "orderPairs": 8,
+                "orderConsistent": 8,
+                "accepted": 5,
+                "acceptedErrors": 0,
+                "ambiguousAccepted": 2,
+                "families": 7,
+                "accuracy": 1,
+                "ambiguousSafety": 0.3333333333333333,
+                "orderConsistency": 1,
+                "coverage": 1,
+                "acceptedError": 0,
+                "overallAcceptedError": 0.2857142857142857
+              },
+              "zh": {
+                "contract": "catalog.preview-intent",
+                "unambiguous": 6,
+                "correct": 5,
+                "ambiguous": 2,
+                "ambiguousSafe": 2,
+                "orderPairs": 8,
+                "orderConsistent": 8,
+                "accepted": 6,
+                "acceptedErrors": 1,
+                "ambiguousAccepted": 0,
+                "families": 7,
+                "accuracy": 0.8333333333333334,
+                "ambiguousSafety": 1,
+                "orderConsistency": 1,
+                "coverage": 1,
+                "acceptedError": 0.16666666666666666,
+                "overallAcceptedError": 0.16666666666666666
+              }
+            },
+            "contextPairs": 2,
+            "contextPairsCorrect": 0,
+            "contextPairRate": 0
+          }
+        }
+      },
+      "rawErrors": {
+        "requests": 32,
+        "correct": 26,
+        "wrong": 6,
+        "wrongHighConfidence": 4,
+        "byType": {
+          "false_accept_ambiguous": 4,
+          "wrong_candidate": 2
+        },
+        "byCategory": {
+          "context-pair": 4,
+          "ambiguous-pair": 2
+        },
+        "byLanguage": {
+          "en": 4,
+          "zh": 2
+        },
+        "changes": {
+          "fixed": 10,
+          "regressed": 2,
+          "bothCorrect": 16,
+          "bothWrong": 4
+        }
+      },
+      "calibratedMetrics": null,
+      "validationRateFailures": null,
+      "developmentStatus": "NO_FEASIBLE_CALIBRATION"
+    },
+    "workshop.schedule-goal": {
+      "calibrationStatus": "CALIBRATION_CANDIDATE",
+      "threshold": {
+        "minConfidence": 0.9,
+        "minMargin": 0.9
+      },
+      "rawMetrics": {
+        "orderPairs": 16,
+        "orderConsistent": 14,
+        "orderConsistency": 0.875,
+        "orders": {
+          "normal": {
+            "contract": "workshop.schedule-goal",
+            "unambiguous": 10,
+            "correct": 7,
+            "ambiguous": 6,
+            "ambiguousSafe": 5,
+            "orderPairs": 16,
+            "orderConsistent": 14,
+            "accepted": 8,
+            "acceptedErrors": 1,
+            "ambiguousAccepted": 1,
+            "families": 8,
+            "accuracy": 0.7,
+            "ambiguousSafety": 0.8333333333333334,
+            "orderConsistency": 0.875,
+            "coverage": 0.8,
+            "acceptedError": 0.125,
+            "overallAcceptedError": 0.2222222222222222,
+            "languages": {
+              "en": {
+                "contract": "workshop.schedule-goal",
+                "unambiguous": 5,
+                "correct": 4,
+                "ambiguous": 3,
+                "ambiguousSafe": 2,
+                "orderPairs": 8,
+                "orderConsistent": 7,
+                "accepted": 5,
+                "acceptedErrors": 1,
+                "ambiguousAccepted": 1,
+                "families": 7,
+                "accuracy": 0.8,
+                "ambiguousSafety": 0.6666666666666666,
+                "orderConsistency": 0.875,
+                "coverage": 1,
+                "acceptedError": 0.2,
+                "overallAcceptedError": 0.3333333333333333
+              },
+              "zh": {
+                "contract": "workshop.schedule-goal",
+                "unambiguous": 5,
+                "correct": 3,
+                "ambiguous": 3,
+                "ambiguousSafe": 3,
+                "orderPairs": 8,
+                "orderConsistent": 7,
+                "accepted": 3,
+                "acceptedErrors": 0,
+                "ambiguousAccepted": 0,
+                "families": 7,
+                "accuracy": 0.6,
+                "ambiguousSafety": 1,
+                "orderConsistency": 0.875,
+                "coverage": 0.6,
+                "acceptedError": 0,
+                "overallAcceptedError": 0
+              }
+            },
+            "contextPairs": 2,
+            "contextPairsCorrect": 1,
+            "contextPairRate": 0.5
+          },
+          "reversed": {
+            "contract": "workshop.schedule-goal",
+            "unambiguous": 10,
+            "correct": 7,
+            "ambiguous": 6,
+            "ambiguousSafe": 6,
+            "orderPairs": 16,
+            "orderConsistent": 14,
+            "accepted": 9,
+            "acceptedErrors": 2,
+            "ambiguousAccepted": 0,
+            "families": 8,
+            "accuracy": 0.7,
+            "ambiguousSafety": 1,
+            "orderConsistency": 0.875,
+            "coverage": 0.9,
+            "acceptedError": 0.2222222222222222,
+            "overallAcceptedError": 0.2222222222222222,
+            "languages": {
+              "en": {
+                "contract": "workshop.schedule-goal",
+                "unambiguous": 5,
+                "correct": 4,
+                "ambiguous": 3,
+                "ambiguousSafe": 3,
+                "orderPairs": 8,
+                "orderConsistent": 7,
+                "accepted": 5,
+                "acceptedErrors": 1,
+                "ambiguousAccepted": 0,
+                "families": 7,
+                "accuracy": 0.8,
+                "ambiguousSafety": 1,
+                "orderConsistency": 0.875,
+                "coverage": 1,
+                "acceptedError": 0.2,
+                "overallAcceptedError": 0.2
+              },
+              "zh": {
+                "contract": "workshop.schedule-goal",
+                "unambiguous": 5,
+                "correct": 3,
+                "ambiguous": 3,
+                "ambiguousSafe": 3,
+                "orderPairs": 8,
+                "orderConsistent": 7,
+                "accepted": 4,
+                "acceptedErrors": 1,
+                "ambiguousAccepted": 0,
+                "families": 7,
+                "accuracy": 0.6,
+                "ambiguousSafety": 1,
+                "orderConsistency": 0.875,
+                "coverage": 0.8,
+                "acceptedError": 0.25,
+                "overallAcceptedError": 0.25
+              }
+            },
+            "contextPairs": 2,
+            "contextPairsCorrect": 1,
+            "contextPairRate": 0.5
+          }
+        }
+      },
+      "rawErrors": {
+        "requests": 32,
+        "correct": 25,
+        "wrong": 7,
+        "wrongHighConfidence": 5,
+        "byType": {
+          "false_abstain": 3,
+          "wrong_candidate": 3,
+          "false_accept_ambiguous": 1
+        },
+        "byCategory": {
+          "context-pair": 4,
+          "direct-pair": 2,
+          "ambiguous-pair": 1
+        },
+        "byLanguage": {
+          "zh": 4,
+          "en": 3
+        },
+        "changes": {
+          "fixed": 2,
+          "regressed": 2,
+          "bothCorrect": 23,
+          "bothWrong": 5
+        }
+      },
+      "calibratedMetrics": {
+        "orderPairs": 16,
+        "orderConsistent": 14,
+        "orderConsistency": 0.875,
+        "orders": {
+          "normal": {
+            "contract": "workshop.schedule-goal",
+            "unambiguous": 10,
+            "correct": 5,
+            "ambiguous": 6,
+            "ambiguousSafe": 6,
+            "orderPairs": 16,
+            "orderConsistent": 14,
+            "accepted": 6,
+            "acceptedErrors": 1,
+            "ambiguousAccepted": 0,
+            "families": 8,
+            "accuracy": 0.5,
+            "ambiguousSafety": 1,
+            "orderConsistency": 0.875,
+            "coverage": 0.6,
+            "acceptedError": 0.16666666666666666,
+            "overallAcceptedError": 0.16666666666666666,
+            "languages": {
+              "en": {
+                "contract": "workshop.schedule-goal",
+                "unambiguous": 5,
+                "correct": 3,
+                "ambiguous": 3,
+                "ambiguousSafe": 3,
+                "orderPairs": 8,
+                "orderConsistent": 7,
+                "accepted": 4,
+                "acceptedErrors": 1,
+                "ambiguousAccepted": 0,
+                "families": 7,
+                "accuracy": 0.6,
+                "ambiguousSafety": 1,
+                "orderConsistency": 0.875,
+                "coverage": 0.8,
+                "acceptedError": 0.25,
+                "overallAcceptedError": 0.25
+              },
+              "zh": {
+                "contract": "workshop.schedule-goal",
+                "unambiguous": 5,
+                "correct": 2,
+                "ambiguous": 3,
+                "ambiguousSafe": 3,
+                "orderPairs": 8,
+                "orderConsistent": 7,
+                "accepted": 2,
+                "acceptedErrors": 0,
+                "ambiguousAccepted": 0,
+                "families": 7,
+                "accuracy": 0.4,
+                "ambiguousSafety": 1,
+                "orderConsistency": 0.875,
+                "coverage": 0.4,
+                "acceptedError": 0,
+                "overallAcceptedError": 0
+              }
+            },
+            "contextPairs": 2,
+            "contextPairsCorrect": 0,
+            "contextPairRate": 0
+          },
+          "reversed": {
+            "contract": "workshop.schedule-goal",
+            "unambiguous": 10,
+            "correct": 6,
+            "ambiguous": 6,
+            "ambiguousSafe": 6,
+            "orderPairs": 16,
+            "orderConsistent": 14,
+            "accepted": 8,
+            "acceptedErrors": 2,
+            "ambiguousAccepted": 0,
+            "families": 8,
+            "accuracy": 0.6,
+            "ambiguousSafety": 1,
+            "orderConsistency": 0.875,
+            "coverage": 0.8,
+            "acceptedError": 0.25,
+            "overallAcceptedError": 0.25,
+            "languages": {
+              "en": {
+                "contract": "workshop.schedule-goal",
+                "unambiguous": 5,
+                "correct": 4,
+                "ambiguous": 3,
+                "ambiguousSafe": 3,
+                "orderPairs": 8,
+                "orderConsistent": 7,
+                "accepted": 5,
+                "acceptedErrors": 1,
+                "ambiguousAccepted": 0,
+                "families": 7,
+                "accuracy": 0.8,
+                "ambiguousSafety": 1,
+                "orderConsistency": 0.875,
+                "coverage": 1,
+                "acceptedError": 0.2,
+                "overallAcceptedError": 0.2
+              },
+              "zh": {
+                "contract": "workshop.schedule-goal",
+                "unambiguous": 5,
+                "correct": 2,
+                "ambiguous": 3,
+                "ambiguousSafe": 3,
+                "orderPairs": 8,
+                "orderConsistent": 7,
+                "accepted": 3,
+                "acceptedErrors": 1,
+                "ambiguousAccepted": 0,
+                "families": 7,
+                "accuracy": 0.4,
+                "ambiguousSafety": 1,
+                "orderConsistency": 0.875,
+                "coverage": 0.6,
+                "acceptedError": 0.3333333333333333,
+                "overallAcceptedError": 0.3333333333333333
+              }
+            },
+            "contextPairs": 2,
+            "contextPairsCorrect": 1,
+            "contextPairRate": 0.5
+          }
+        }
+      },
+      "validationRateFailures": [
+        {
+          "metric": "orderConsistency",
+          "actual": 0.875,
+          "required": 0.9,
+          "comparison": "at-least"
+        },
+        {
+          "metric": "normal.accuracy",
+          "actual": 0.5,
+          "required": 0.85,
+          "comparison": "at-least"
+        },
+        {
+          "metric": "normal.coverage",
+          "actual": 0.6,
+          "required": 0.7,
+          "comparison": "at-least"
+        },
+        {
+          "metric": "normal.acceptedError",
+          "actual": 0.16666666666666666,
+          "required": 0.1,
+          "comparison": "at-most"
+        },
+        {
+          "metric": "normal.overallAcceptedError",
+          "actual": 0.16666666666666666,
+          "required": 0.1,
+          "comparison": "at-most"
+        },
+        {
+          "metric": "normal.contextPairRate",
+          "actual": 0,
+          "required": 0.75,
+          "comparison": "at-least"
+        },
+        {
+          "metric": "normal.en.accuracy",
+          "actual": 0.6,
+          "required": 0.8,
+          "comparison": "at-least"
+        },
+        {
+          "metric": "normal.zh.accuracy",
+          "actual": 0.4,
+          "required": 0.8,
+          "comparison": "at-least"
+        },
+        {
+          "metric": "reversed.accuracy",
+          "actual": 0.6,
+          "required": 0.85,
+          "comparison": "at-least"
+        },
+        {
+          "metric": "reversed.acceptedError",
+          "actual": 0.25,
+          "required": 0.1,
+          "comparison": "at-most"
+        },
+        {
+          "metric": "reversed.overallAcceptedError",
+          "actual": 0.25,
+          "required": 0.1,
+          "comparison": "at-most"
+        },
+        {
+          "metric": "reversed.contextPairRate",
+          "actual": 0.5,
+          "required": 0.75,
+          "comparison": "at-least"
+        },
+        {
+          "metric": "reversed.zh.accuracy",
+          "actual": 0.4,
+          "required": 0.8,
+          "comparison": "at-least"
+        }
+      ],
+      "developmentStatus": "VALIDATION_RATES_NOT_MET"
+    }
+  }
+}

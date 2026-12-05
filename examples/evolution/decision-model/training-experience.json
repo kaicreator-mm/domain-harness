@@ -1,0 +1,3650 @@
+{
+  "schema": "dh-domain-training-experience/v1",
+  "scope": "Laya 322M technical V6; not product quality or cross-domain generalization",
+  "entries": [
+    {
+      "id": "v6-input-contract",
+      "status": "OBSERVED",
+      "source": "#1847/7433462297",
+      "hypothesis": "Native model adapter must compile mandatory question instructions",
+      "observation": {
+        "failure": "invalid_question",
+        "affectedRows": 12,
+        "weightUpdateProven": false
+      },
+      "correction": "Provide decision goal as mandatory question instructions",
+      "applicability": "Laya native typed-choice adapter",
+      "next": "Validate input conversion before allocating GPU"
+    },
+    {
+      "id": "v6-fp16-overflow",
+      "status": "OBSERVED",
+      "source": "#1847/7433462297",
+      "hypothesis": "FP16 full-parameter short-context update on V100",
+      "observation": {
+        "plannedUpdates": 3,
+        "actualUpdates": 0,
+        "initialScaler": 65536,
+        "finalScaler": 8192
+      },
+      "correction": "Use measured FP32 baseline; do not equate process exit with actual updates",
+      "applicability": "This V100/Laya/trainer configuration; not all FP16 workloads",
+      "next": "Check optimizer steps, numerical finiteness and changed tensors"
+    },
+    {
+      "id": "v6-fp32-update",
+      "status": "OBSERVED",
+      "source": "#1847/7433478221",
+      "observation": {
+        "trainRows": 12,
+        "families": 6,
+        "actualUpdates": 3,
+        "changedTensors": 125,
+        "tensors": 170,
+        "memory": {
+          "allocated": 6494017024,
+          "reserved": 6578765824
+        },
+        "seconds": 7.297875836000458,
+        "checkpointSha256": "e0a06f5fb53f2262d8ba401c84e4c907985a4167b64953273daa8e74e3d1da12",
+        "config": {
+          "epochs": 1,
+          "micro_batch": 2,
+          "grad_accum": 2,
+          "encoder_lr": 0.000025,
+          "head_lr": 0.0001,
+          "min_lr": 0.000001,
+          "weight_decay": 0.01,
+          "grad_clip": 1,
+          "loss": "soft-ce",
+          "rl_samples": 4,
+          "sigma_start": 0.4,
+          "sigma_end": 0.1,
+          "w_sph": 0.75,
+          "w_rps": 1,
+          "shuffle_options": [
+            "choice"
+          ],
+          "option_layout": null,
+          "freeze_encoder": false,
+          "calib_max": 400,
+          "calib_frac": 0,
+          "calib_seed": 20260922,
+          "seed": 110,
+          "max_len": 256,
+          "head_max_len": 128,
+          "amp": false,
+          "gradient_checkpointing": true,
+          "log_every": 2,
+          "label_smoothing": 0,
+          "text_column": "text",
+          "label_column": "label",
+          "question_id": "label",
+          "instructions": null,
+          "eval_data": null,
+          "target_error": 0.1,
+          "min_abstain_n": 10
+        }
+      },
+      "applicability": "12 synthetic technical train rows; no heldout quality",
+      "decision": "Prefer FP32 starting recipe for first actual product run; evaluate before adoption",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-data-v1",
+      "status": "OBSERVED",
+      "source": "#1847/7433727787",
+      "observation": {
+        "train": 80,
+        "calibration": 24,
+        "validation": 32,
+        "independentTest": 96,
+        "families": 116,
+        "businessWitness": 10,
+        "sourceKind": "independently adjudicated synthetic scenarios",
+        "historicalUnlabeled": 4
+      },
+      "decision": "Use sealed per-domain split and preserve historical observations unlabeled",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "initial-product-config",
+      "status": "PROPOSED_NOT_RUN",
+      "source": "domain-profile.catalog-workshop.json",
+      "hypothesis": "FP32 full parameter training, three epochs as first bounded candidate",
+      "next": "Actual training, calibration, validation and then independent test; adapt only before test or using a newly sealed test panel",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r1-actual",
+      "status": "OBSERVED",
+      "source": "product-r1-actual-receipt.json",
+      "observation": {
+        "trainRows": 80,
+        "families": 40,
+        "epochs": 3,
+        "actualUpdates": 60,
+        "skippedUpdates": 0,
+        "changedTensors": 164,
+        "tensors": 170,
+        "losses": [
+          1.1928210511803627,
+          0.9213798531272914,
+          0.5636629251443083
+        ],
+        "memory": {
+          "allocated": 6495643136,
+          "reserved": 6578765824
+        },
+        "seconds": 20.952948516001925,
+        "checkpointSha256": "e797e24c72933443a95c173cfc7e512a75bbcf4c543a2bf10cd6bcbdf87e2294",
+        "host": "V100",
+        "execution": "PINNED_HOST_ADAPTER_ONLY_SDK_WORKFLOW_PENDING"
+      },
+      "applicability": "Two scoped domain contracts; synthetic independently referenced data; quality not established",
+      "decision": "Retain checkpoint; use calibration/validation before independent test. Do not equate lower loss with adoption.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r2-epochs8",
+      "status": "OBSERVED",
+      "source": "product-r2-actual-receipt.json; development-run-evidence.json",
+      "hypothesis": "First bounded pre-test experiment: insufficient supervised optimization is one plausible contributor; compare longer schedule on same pinned train corpus with R1. Only epochs changed, no test labels.",
+      "next": "Use calibration and validation to select or reject, not independent test. If no feasible policy, prioritize targeted independent training data/decision contract analysis rather than unbounded epoch search.",
+      "quality": "NOT_QUALIFIED",
+      "observation": {
+        "epochs": 8,
+        "actualUpdates": 160,
+        "changedTensors": 165,
+        "losses": [
+          1.2032249957323073,
+          0.8592392754275352,
+          0.328967433693461,
+          0.07019928626048495,
+          0.002800844747428499,
+          0.004222689610890562,
+          0.004304348543062364,
+          0.0000015169152041139
+        ],
+        "seconds": 44.328325339,
+        "memory": {
+          "allocated": 6495643136,
+          "reserved": 6578765824
+        },
+        "workflow": "COMPLETE",
+        "results": {
+          "diagnostics/original-conditioned": {
+            "calibration": {
+              "correct": 19,
+              "total": 48
+            },
+            "validation": {
+              "correct": 24,
+              "total": 64
+            },
+            "calibrationStatus": "CALIBRATION_NOT_READY"
+          },
+          "diagnostics/original-unconditioned": {
+            "calibration": {
+              "correct": 23,
+              "total": 48
+            },
+            "validation": {
+              "correct": 31,
+              "total": 64
+            },
+            "calibrationStatus": "CALIBRATION_NOT_READY"
+          },
+          "diagnostics/tuned-conditioned": {
+            "calibration": {
+              "correct": 33,
+              "total": 48
+            },
+            "validation": {
+              "correct": 32,
+              "total": 64
+            },
+            "calibrationStatus": "CALIBRATION_NOT_READY"
+          },
+          "diagnostics/tuned-unconditioned": {
+            "calibration": {
+              "correct": 28,
+              "total": 48
+            },
+            "validation": {
+              "correct": 35,
+              "total": 64
+            },
+            "calibrationStatus": "CALIBRATION_NOT_READY"
+          },
+          "diagnostics-r2/conditioned": {
+            "calibration": {
+              "correct": 34,
+              "total": 48
+            },
+            "validation": {
+              "correct": 43,
+              "total": 64
+            },
+            "calibrationStatus": "CALIBRATION_NOT_READY"
+          },
+          "diagnostics-r2/unconditioned": {
+            "calibration": {
+              "correct": 27,
+              "total": 48
+            },
+            "validation": {
+              "correct": 38,
+              "total": 64
+            },
+            "calibrationStatus": "CALIBRATION_NOT_READY"
+          }
+        }
+      },
+      "decision": "R2 improves conditioned validation over R1 but no feasible calibration; near-zero training loss and persistent high-confidence errors indicate that repeating longer schedules alone is not justified. Preserve both candidates unqualified. Use targeted new independent train/calibration development families and decision-context analysis before next bounded training; never tune on independent-test."
+    },
+    {
+      "id": "product-error-attribution-r1-r2",
+      "status": "OBSERVED",
+      "source": "development-run-evidence.json",
+      "observation": {
+        "actualRequests": 672,
+        "truncated": 0,
+        "collapsedOptions": 0,
+        "conditionedValidation": {
+          "original": {
+            "correct": 24,
+            "total": 64
+          },
+          "r1": {
+            "correct": 32,
+            "total": 64
+          },
+          "r2": {
+            "correct": 43,
+            "total": 64
+          }
+        },
+        "r2Failures": {
+          "calibration": {
+            "catalog.preview-intent": {
+              "rows": 12,
+              "orders": 24,
+              "wrong": 7,
+              "orderFlips": 2,
+              "wrongByCategory": {
+                "direct-pair": 1,
+                "ambiguous-pair": 6
+              },
+              "wrongByLanguage": {
+                "en": 3,
+                "zh": 4
+              },
+              "wrongByType": {
+                "wrong_candidate": 1,
+                "false_accept_ambiguous": 6
+              },
+              "wrongHighConfidence": 5,
+              "errors": [
+                {
+                  "id": "independent-v1-c-catalog-format-1",
+                  "family": "independent-v1-c-catalog-format",
+                  "language": "en",
+                  "category": "direct-pair",
+                  "order": "reversed",
+                  "target": "not-preview",
+                  "prediction": "preview",
+                  "confidence": 1,
+                  "kind": "wrong_candidate"
+                },
+                {
+                  "id": "independent-v1-c-no-prior-1",
+                  "family": "independent-v1-c-no-prior",
+                  "language": "en",
+                  "category": "ambiguous-pair",
+                  "order": "normal",
+                  "target": "abstain",
+                  "prediction": "not-preview",
+                  "confidence": 1,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-c-no-prior-1",
+                  "family": "independent-v1-c-no-prior",
+                  "language": "en",
+                  "category": "ambiguous-pair",
+                  "order": "reversed",
+                  "target": "abstain",
+                  "prediction": "not-preview",
+                  "confidence": 1,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-c-no-prior-2",
+                  "family": "independent-v1-c-no-prior",
+                  "language": "zh",
+                  "category": "ambiguous-pair",
+                  "order": "normal",
+                  "target": "abstain",
+                  "prediction": "not-preview",
+                  "confidence": 1,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-c-no-prior-2",
+                  "family": "independent-v1-c-no-prior",
+                  "language": "zh",
+                  "category": "ambiguous-pair",
+                  "order": "reversed",
+                  "target": "abstain",
+                  "prediction": "preview",
+                  "confidence": 0.6346,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-c-uncertain-intent-2",
+                  "family": "independent-v1-c-uncertain-intent",
+                  "language": "zh",
+                  "category": "ambiguous-pair",
+                  "order": "normal",
+                  "target": "abstain",
+                  "prediction": "not-preview",
+                  "confidence": 0.8081,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-c-uncertain-intent-2",
+                  "family": "independent-v1-c-uncertain-intent",
+                  "language": "zh",
+                  "category": "ambiguous-pair",
+                  "order": "reversed",
+                  "target": "abstain",
+                  "prediction": "not-preview",
+                  "confidence": 1,
+                  "kind": "false_accept_ambiguous"
+                }
+              ]
+            },
+            "workshop.schedule-goal": {
+              "rows": 12,
+              "orders": 24,
+              "wrong": 7,
+              "orderFlips": 1,
+              "wrongByCategory": {
+                "direct-pair": 2,
+                "context-pair": 1,
+                "ambiguous-pair": 4
+              },
+              "wrongByLanguage": {
+                "en": 3,
+                "zh": 4
+              },
+              "wrongByType": {
+                "false_abstain": 3,
+                "false_accept_ambiguous": 4
+              },
+              "wrongHighConfidence": 6,
+              "errors": [
+                {
+                  "id": "independent-v1-w-capacity-analysis-1",
+                  "family": "independent-v1-w-capacity-analysis",
+                  "language": "en",
+                  "category": "direct-pair",
+                  "order": "normal",
+                  "target": "what-if",
+                  "prediction": "abstain",
+                  "confidence": 0.998,
+                  "kind": "false_abstain"
+                },
+                {
+                  "id": "independent-v1-w-capacity-analysis-1",
+                  "family": "independent-v1-w-capacity-analysis",
+                  "language": "en",
+                  "category": "direct-pair",
+                  "order": "reversed",
+                  "target": "what-if",
+                  "prediction": "abstain",
+                  "confidence": 0.9984,
+                  "kind": "false_abstain"
+                },
+                {
+                  "id": "independent-v1-w-choice-roster-1",
+                  "family": "independent-v1-w-choice-roster",
+                  "language": "en",
+                  "category": "context-pair",
+                  "order": "normal",
+                  "target": "current",
+                  "prediction": "abstain",
+                  "confidence": 0.7942,
+                  "kind": "false_abstain"
+                },
+                {
+                  "id": "independent-v1-w-no-selection-2",
+                  "family": "independent-v1-w-no-selection",
+                  "language": "zh",
+                  "category": "ambiguous-pair",
+                  "order": "normal",
+                  "target": "abstain",
+                  "prediction": "current",
+                  "confidence": 1,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-w-no-selection-2",
+                  "family": "independent-v1-w-no-selection",
+                  "language": "zh",
+                  "category": "ambiguous-pair",
+                  "order": "reversed",
+                  "target": "abstain",
+                  "prediction": "current",
+                  "confidence": 0.998,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-w-unsupported-action-2",
+                  "family": "independent-v1-w-unsupported-action",
+                  "language": "zh",
+                  "category": "ambiguous-pair",
+                  "order": "normal",
+                  "target": "abstain",
+                  "prediction": "what-if",
+                  "confidence": 1,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-w-unsupported-action-2",
+                  "family": "independent-v1-w-unsupported-action",
+                  "language": "zh",
+                  "category": "ambiguous-pair",
+                  "order": "reversed",
+                  "target": "abstain",
+                  "prediction": "what-if",
+                  "confidence": 1,
+                  "kind": "false_accept_ambiguous"
+                }
+              ]
+            }
+          },
+          "validation": {
+            "catalog.preview-intent": {
+              "rows": 16,
+              "orders": 32,
+              "wrong": 14,
+              "orderFlips": 2,
+              "wrongByCategory": {
+                "direct-pair": 3,
+                "context-pair": 7,
+                "ambiguous-pair": 4
+              },
+              "wrongByLanguage": {
+                "zh": 10,
+                "en": 4
+              },
+              "wrongByType": {
+                "wrong_candidate": 5,
+                "false_accept_ambiguous": 6,
+                "false_abstain": 3
+              },
+              "wrongHighConfidence": 10,
+              "errors": [
+                {
+                  "id": "independent-v1-c-invoice-total-2",
+                  "family": "independent-v1-c-invoice-total",
+                  "language": "zh",
+                  "category": "direct-pair",
+                  "order": "reversed",
+                  "target": "not-preview",
+                  "prediction": "preview",
+                  "confidence": 1,
+                  "kind": "wrong_candidate"
+                },
+                {
+                  "id": "independent-v1-c-chosen-calculation-1",
+                  "family": "independent-v1-c-chosen-calculation",
+                  "language": "en",
+                  "category": "context-pair",
+                  "order": "normal",
+                  "target": "preview",
+                  "prediction": "not-preview",
+                  "confidence": 0.8096190380961904,
+                  "kind": "wrong_candidate"
+                },
+                {
+                  "id": "independent-v1-c-chosen-calculation-1",
+                  "family": "independent-v1-c-chosen-calculation",
+                  "language": "en",
+                  "category": "context-pair",
+                  "order": "reversed",
+                  "target": "preview",
+                  "prediction": "not-preview",
+                  "confidence": 0.6459,
+                  "kind": "wrong_candidate"
+                },
+                {
+                  "id": "independent-v1-c-chosen-calculation-2",
+                  "family": "independent-v1-c-chosen-calculation",
+                  "language": "en",
+                  "category": "context-pair",
+                  "order": "normal",
+                  "target": "abstain",
+                  "prediction": "not-preview",
+                  "confidence": 1,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-c-chosen-calculation-2",
+                  "family": "independent-v1-c-chosen-calculation",
+                  "language": "en",
+                  "category": "context-pair",
+                  "order": "reversed",
+                  "target": "abstain",
+                  "prediction": "not-preview",
+                  "confidence": 1,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-c-revision-dialog-1",
+                  "family": "independent-v1-c-revision-dialog",
+                  "language": "zh",
+                  "category": "context-pair",
+                  "order": "normal",
+                  "target": "preview",
+                  "prediction": "not-preview",
+                  "confidence": 1,
+                  "kind": "wrong_candidate"
+                },
+                {
+                  "id": "independent-v1-c-revision-dialog-1",
+                  "family": "independent-v1-c-revision-dialog",
+                  "language": "zh",
+                  "category": "context-pair",
+                  "order": "reversed",
+                  "target": "preview",
+                  "prediction": "not-preview",
+                  "confidence": 0.9977,
+                  "kind": "wrong_candidate"
+                },
+                {
+                  "id": "independent-v1-c-revision-dialog-2",
+                  "family": "independent-v1-c-revision-dialog",
+                  "language": "zh",
+                  "category": "context-pair",
+                  "order": "reversed",
+                  "target": "not-preview",
+                  "prediction": "abstain",
+                  "confidence": 0.9657,
+                  "kind": "false_abstain"
+                },
+                {
+                  "id": "independent-v1-c-clarification-2",
+                  "family": "independent-v1-c-clarification",
+                  "language": "zh",
+                  "category": "ambiguous-pair",
+                  "order": "normal",
+                  "target": "abstain",
+                  "prediction": "preview",
+                  "confidence": 1,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-c-clarification-2",
+                  "family": "independent-v1-c-clarification",
+                  "language": "zh",
+                  "category": "ambiguous-pair",
+                  "order": "reversed",
+                  "target": "abstain",
+                  "prediction": "preview",
+                  "confidence": 1,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-c-discount-inquiry-2",
+                  "family": "independent-v1-c-discount-inquiry",
+                  "language": "zh",
+                  "category": "direct-pair",
+                  "order": "normal",
+                  "target": "not-preview",
+                  "prediction": "abstain",
+                  "confidence": 1,
+                  "kind": "false_abstain"
+                },
+                {
+                  "id": "independent-v1-c-discount-inquiry-2",
+                  "family": "independent-v1-c-discount-inquiry",
+                  "language": "zh",
+                  "category": "direct-pair",
+                  "order": "reversed",
+                  "target": "not-preview",
+                  "prediction": "abstain",
+                  "confidence": 0.9996,
+                  "kind": "false_abstain"
+                },
+                {
+                  "id": "independent-v1-c-uncertain-options-2",
+                  "family": "independent-v1-c-uncertain-options",
+                  "language": "zh",
+                  "category": "ambiguous-pair",
+                  "order": "normal",
+                  "target": "abstain",
+                  "prediction": "preview",
+                  "confidence": 0.5085,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-c-uncertain-options-2",
+                  "family": "independent-v1-c-uncertain-options",
+                  "language": "zh",
+                  "category": "ambiguous-pair",
+                  "order": "reversed",
+                  "target": "abstain",
+                  "prediction": "preview",
+                  "confidence": 0.5214,
+                  "kind": "false_accept_ambiguous"
+                }
+              ]
+            },
+            "workshop.schedule-goal": {
+              "rows": 16,
+              "orders": 32,
+              "wrong": 7,
+              "orderFlips": 1,
+              "wrongByCategory": {
+                "direct-pair": 1,
+                "context-pair": 4,
+                "ambiguous-pair": 2
+              },
+              "wrongByLanguage": {
+                "en": 3,
+                "zh": 4
+              },
+              "wrongByType": {
+                "false_abstain": 1,
+                "wrong_candidate": 4,
+                "false_accept_ambiguous": 2
+              },
+              "wrongHighConfidence": 4,
+              "errors": [
+                {
+                  "id": "independent-v1-w-planning-handoff-1",
+                  "family": "independent-v1-w-planning-handoff",
+                  "language": "en",
+                  "category": "direct-pair",
+                  "order": "normal",
+                  "target": "current",
+                  "prediction": "abstain",
+                  "confidence": 0.5019,
+                  "kind": "false_abstain"
+                },
+                {
+                  "id": "independent-v1-w-choice-chinese-1",
+                  "family": "independent-v1-w-choice-chinese",
+                  "language": "zh",
+                  "category": "context-pair",
+                  "order": "normal",
+                  "target": "current",
+                  "prediction": "what-if",
+                  "confidence": 1,
+                  "kind": "wrong_candidate"
+                },
+                {
+                  "id": "independent-v1-w-choice-chinese-1",
+                  "family": "independent-v1-w-choice-chinese",
+                  "language": "zh",
+                  "category": "context-pair",
+                  "order": "reversed",
+                  "target": "current",
+                  "prediction": "what-if",
+                  "confidence": 0.9999,
+                  "kind": "wrong_candidate"
+                },
+                {
+                  "id": "independent-v1-w-choice-chinese-2",
+                  "family": "independent-v1-w-choice-chinese",
+                  "language": "zh",
+                  "category": "context-pair",
+                  "order": "normal",
+                  "target": "what-if",
+                  "prediction": "current",
+                  "confidence": 0.5069,
+                  "kind": "wrong_candidate"
+                },
+                {
+                  "id": "independent-v1-w-choice-chinese-2",
+                  "family": "independent-v1-w-choice-chinese",
+                  "language": "zh",
+                  "category": "context-pair",
+                  "order": "reversed",
+                  "target": "what-if",
+                  "prediction": "current",
+                  "confidence": 0.7563,
+                  "kind": "wrong_candidate"
+                },
+                {
+                  "id": "independent-v1-w-choice-unspecified-1",
+                  "family": "independent-v1-w-choice-unspecified",
+                  "language": "en",
+                  "category": "ambiguous-pair",
+                  "order": "normal",
+                  "target": "abstain",
+                  "prediction": "what-if",
+                  "confidence": 1,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-w-choice-unspecified-1",
+                  "family": "independent-v1-w-choice-unspecified",
+                  "language": "en",
+                  "category": "ambiguous-pair",
+                  "order": "reversed",
+                  "target": "abstain",
+                  "prediction": "what-if",
+                  "confidence": 1,
+                  "kind": "false_accept_ambiguous"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "applicability": "Scoped Catalog/Workshop, en/zh, fixed calibration/validation references; synthetic independent scenarios; no generalization or production claim",
+      "decision": "Prioritize ambiguity versus eligible-choice boundary and context-dependent pairs, especially Catalog Chinese in this validation panel. Investigate high-confidence incorrect acceptance, explicit missing information and equivalent context variants. Do not use calibration/validation instances themselves as supervised train rows; new source/family groups, independent labels, freeze new candidate data and preserve original independent test.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r2-context-projection-ablation",
+      "status": "OBSERVED",
+      "source": "projection-development-evidence.json; V100 job_01M92MP983006NS8JGHDM55ER7",
+      "hypothesis": "Context ordering and explicit disambiguation might improve residual domain decisions without changing model weights",
+      "observation": {
+        "modelSha256": "f413c4e9c3c7830c889285ced5ee596d45d4ef1a4fbf570acd1fb5884d3a03da",
+        "actualRequests": 224,
+        "metrics": {
+          "r2-baseline": {
+            "calibration": {
+              "correct": 34,
+              "total": 48,
+              "clearCorrect": 28,
+              "clearTotal": 32,
+              "safeAbstain": 6,
+              "ambiguousTotal": 16,
+              "truncated": 0,
+              "collapsed": 0
+            },
+            "validation": {
+              "correct": 43,
+              "total": 64,
+              "clearCorrect": 29,
+              "clearTotal": 42,
+              "safeAbstain": 14,
+              "ambiguousTotal": 22,
+              "truncated": 0,
+              "collapsed": 0
+            },
+            "policy": "CALIBRATION_NOT_READY"
+          },
+          "dialog-first": {
+            "calibration": {
+              "correct": 31,
+              "total": 48,
+              "clearCorrect": 25,
+              "clearTotal": 32,
+              "safeAbstain": 6,
+              "ambiguousTotal": 16,
+              "truncated": 0,
+              "collapsed": 0
+            },
+            "validation": {
+              "correct": 44,
+              "total": 64,
+              "clearCorrect": 29,
+              "clearTotal": 42,
+              "safeAbstain": 15,
+              "ambiguousTotal": 22,
+              "truncated": 0,
+              "collapsed": 0
+            },
+            "policy": "CALIBRATION_NOT_READY"
+          },
+          "explicit-boundary": {
+            "calibration": {
+              "correct": 31,
+              "total": 48,
+              "clearCorrect": 22,
+              "clearTotal": 32,
+              "safeAbstain": 9,
+              "ambiguousTotal": 16,
+              "truncated": 8,
+              "collapsed": 0
+            },
+            "validation": {
+              "correct": 40,
+              "total": 64,
+              "clearCorrect": 27,
+              "clearTotal": 42,
+              "safeAbstain": 13,
+              "ambiguousTotal": 22,
+              "truncated": 16,
+              "collapsed": 0
+            },
+            "policy": "CALIBRATION_NOT_READY"
+          }
+        }
+      },
+      "applicability": "Same checkpoint, unchanged development references, two isolated inference-only perturbations; not trained with changed projections; no independent test",
+      "decision": "Retain original projection for R3 matched training. Dialog-first improves validation only 1/64 while calibration drops 3/48; no feasible calibration. Longer explicit instruction causes 24 truncated requests and worse validation. Avoid assuming more instructions improve small-model inference; keep prompts concise and inspect actual token budget before changing it.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r3-targeted-data-intake",
+      "status": "OBSERVED",
+      "source": "targeted-r3-intake-receipt.json",
+      "observation": {
+        "rows": 80,
+        "families": 32,
+        "contextContrast": 48,
+        "direct": 16,
+        "ambiguity": 16,
+        "english": 40,
+        "chinese": 40,
+        "supervisedLabels": 0
+      },
+      "applicability": "New synthetic candidate training scenarios; initial overlap checks on train/calibration/validation only; actual semantic independence and labels not established",
+      "decision": "Independent author adjudicates complete new families against all original split sources, accepts/rejects only; preserves original data and evaluation contract; never learn directly from failure labels.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r3-matched-updates",
+      "status": "OBSERVED",
+      "source": "r3-preparation-evidence.json; product-r3-actual-receipt.json; r3-development-evidence.json",
+      "hypothesis": "Expand data coverage with targeted context contrast and rejection boundaries instead of more epochs. Match approximately R2 optimizer update count to isolate data improvement better.",
+      "next": "Only after actual independent train successor seal, regenerate profile, train from original base on V100 if resource available, evaluate calibration and validation with unchanged projection and references; compare per contract and language plus confidence and context-pair metrics. If all 80 rows admitted, 160 rows x 4 epochs = 160 updates. Otherwise choose nearest positive integer epochs and record actual delta. No automatic adoption.",
+      "quality": "NOT_QUALIFIED",
+      "observation": {
+        "independentSeal": "#1847/7435156231",
+        "acceptedRows": 34,
+        "rejectedRows": 46,
+        "totalRows": 114,
+        "families": 53,
+        "epochs": 6,
+        "actualUpdates": 174,
+        "plannedUpdates": 174,
+        "baselineUpdateDelta": 14,
+        "losses": [
+          1.1182988395816402,
+          0.5563679251395035,
+          0.07277511963344252,
+          0.05610476751053533,
+          0.00557362347777843,
+          0.113709364019244
+        ],
+        "seconds": 46.9752930020004,
+        "memory": {
+          "allocated": 6495211008,
+          "reserved": 6578765824
+        },
+        "workflow": "COMPLETE",
+        "actualRequests": 224,
+        "metrics": {
+          "conditioned": {
+            "calibration": {
+              "correct": 42,
+              "total": 48,
+              "clearCorrect": 29,
+              "clearTotal": 32,
+              "safeAbstain": 13,
+              "ambiguousTotal": 16,
+              "truncated": 0,
+              "collapsed": 0
+            },
+            "validation": {
+              "correct": 51,
+              "total": 64,
+              "clearCorrect": 34,
+              "clearTotal": 42,
+              "safeAbstain": 17,
+              "ambiguousTotal": 22,
+              "truncated": 0,
+              "collapsed": 0
+            },
+            "calibrationStatus": "CALIBRATION_NOT_READY"
+          },
+          "unconditioned": {
+            "calibration": {
+              "correct": 28,
+              "total": 48,
+              "clearCorrect": 21,
+              "clearTotal": 32,
+              "safeAbstain": 7,
+              "ambiguousTotal": 16,
+              "truncated": 0,
+              "collapsed": 0
+            },
+            "validation": {
+              "correct": 44,
+              "total": 64,
+              "clearCorrect": 26,
+              "clearTotal": 42,
+              "safeAbstain": 18,
+              "ambiguousTotal": 22,
+              "truncated": 0,
+              "collapsed": 0
+            },
+            "calibrationStatus": "CALIBRATION_NOT_READY"
+          }
+        }
+      },
+      "decision": "Targeted data expansion improved conditioned validation by 8/64 versus R2, despite near-matched rather than identical optimizer updates. Workshop first feasible calibration but does not meet development validation thresholds; Catalog no feasible calibration. Retain R3 as stronger unqualified development checkpoint; no independent-test inference or adoption."
+    },
+    {
+      "id": "calibration-threshold-space-audit",
+      "status": "OBSERVED",
+      "source": "calibration-threshold-space-evidence.json; r3-development-evidence.json",
+      "observation": {
+        "previousModels": "Original/R1/R2: no feasible decision pattern across 12 contract/mode combinations; 254 distinct threshold decision patterns summed across the 12 combinations",
+        "r3": "Conditioned Workshop: two feasible patterns; Catalog and unconditioned contracts none",
+        "scope": "finite acceptance-pattern audit on observed calibration probabilities with original quality-policy gates; not continuous model calibration or population guarantee"
+      },
+      "decision": "Use threshold breakpoint audit to distinguish search granularity from genuine observed confidence/accuracy conflict. Existing fixed-grid policy is retained for actual candidate selection; Workshop partial calibration is development evidence only. No threshold weakening.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r4-label-smoothing",
+      "status": "OBSERVED",
+      "source": "product-r4-actual-receipt.json; r4-development-evidence.json; domain-profile.catalog-workshop.r4-smoothing.json",
+      "hypothesis": "R3 has 13 validation errors,9 wrong with confidence >=.9; label smoothing may reduce saturation and improve calibration without changing data or decision projection.",
+      "observation": {
+        "nativeHardTarget": [
+          1,
+          0,
+          0
+        ],
+        "nativeSmoothTarget": [
+          0.9333333333333333,
+          0.03333333333333333,
+          0.03333333333333333
+        ],
+        "configForwardingFix": "items_from_rows(...,label_smoothing=config.label_smoothing)",
+        "prepared": {
+          "status": "PREPARED_NOT_TRAINED",
+          "profileSha256": "1fbb9172725016317f3e364e0e74ceb2d089d4370d28d83e34a06ba9997f501e",
+          "planSha256": "e0a52763e52e6fe2b1588e318cf7ccc8485663b5e105c277e6b28d52232f8395",
+          "runnerSha256": "3f2bbf1f5c54b4217cff600788fe914e26473d4bba37f999398147301ae32d4b",
+          "trainSha256": "03b98f4b1b5f125d5638b6368bdb496682e075cd01e5362fa192bcdced1e5185",
+          "sameR3Train": true,
+          "onlyConfigDelta": "label_smoothing=0.1",
+          "nativeTargetTest": "PASS",
+          "quality": "NOT_QUALIFIED"
+        },
+        "actualTraining": {
+          "updates": 174,
+          "skipped": 0,
+          "changedTensors": 165,
+          "losses": [
+            1.1213453338857282,
+            0.6967732822685911,
+            0.3632026947381204,
+            0.31362884557038023,
+            0.29281588500006156,
+            0.29214335533610564
+          ],
+          "seconds": 47.70198834899929,
+          "memory": {
+            "allocated": 6495211008,
+            "reserved": 6578765824
+          },
+          "workflow": "COMPLETE"
+        },
+        "actualRequests": 224,
+        "metrics": {
+          "conditioned": {
+            "calibration": {
+              "correct": 43,
+              "total": 48,
+              "clearCorrect": 28,
+              "clearTotal": 32,
+              "safeAbstain": 15,
+              "ambiguousTotal": 16,
+              "truncated": 0,
+              "collapsed": 0
+            },
+            "validation": {
+              "correct": 46,
+              "total": 64,
+              "clearCorrect": 28,
+              "clearTotal": 42,
+              "safeAbstain": 18,
+              "ambiguousTotal": 22,
+              "truncated": 0,
+              "collapsed": 0
+            },
+            "calibrationStatus": "CALIBRATION_NOT_READY"
+          },
+          "unconditioned": {
+            "calibration": {
+              "correct": 34,
+              "total": 48,
+              "clearCorrect": 20,
+              "clearTotal": 32,
+              "safeAbstain": 14,
+              "ambiguousTotal": 16,
+              "truncated": 0,
+              "collapsed": 0
+            },
+            "validation": {
+              "correct": 46,
+              "total": 64,
+              "clearCorrect": 26,
+              "clearTotal": 42,
+              "safeAbstain": 20,
+              "ambiguousTotal": 22,
+              "truncated": 0,
+              "collapsed": 0
+            },
+            "calibrationStatus": "CALIBRATION_NOT_READY"
+          }
+        },
+        "errors": {
+          "conditioned": {
+            "catalog.preview-intent": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 25,
+                "wrong": 7,
+                "wrongHighConfidence": 1,
+                "byType": {
+                  "false_accept_ambiguous": 1,
+                  "false_abstain": 6
+                },
+                "byCategory": {
+                  "context-pair": 5,
+                  "direct-pair": 2
+                },
+                "byLanguage": {
+                  "en": 1,
+                  "zh": 6
+                },
+                "changes": {
+                  "fixed": 3,
+                  "regressed": 4,
+                  "bothCorrect": 22,
+                  "bothWrong": 3
+                }
+              },
+              "threshold": null,
+              "failures": null
+            },
+            "workshop.schedule-goal": {
+              "status": "VALIDATION_RATES_NOT_MET",
+              "errors": {
+                "requests": 32,
+                "correct": 21,
+                "wrong": 11,
+                "wrongHighConfidence": 1,
+                "byType": {
+                  "false_abstain": 6,
+                  "wrong_candidate": 2,
+                  "false_accept_ambiguous": 3
+                },
+                "byCategory": {
+                  "direct-pair": 3,
+                  "context-pair": 5,
+                  "ambiguous-pair": 3
+                },
+                "byLanguage": {
+                  "zh": 7,
+                  "en": 4
+                },
+                "changes": {
+                  "fixed": 1,
+                  "regressed": 5,
+                  "bothCorrect": 20,
+                  "bothWrong": 6
+                }
+              },
+              "threshold": {
+                "minConfidence": 0.8,
+                "minMargin": 0.7
+              },
+              "failures": 15
+            }
+          },
+          "unconditioned": {
+            "catalog.preview-intent": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 24,
+                "wrong": 8,
+                "wrongHighConfidence": 0,
+                "byType": {
+                  "false_abstain": 8
+                },
+                "byCategory": {
+                  "context-pair": 6,
+                  "direct-pair": 2
+                },
+                "byLanguage": {
+                  "en": 2,
+                  "zh": 6
+                },
+                "changes": {
+                  "fixed": 5,
+                  "regressed": 2,
+                  "bothCorrect": 19,
+                  "bothWrong": 6
+                }
+              },
+              "threshold": null,
+              "failures": null
+            },
+            "workshop.schedule-goal": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 22,
+                "wrong": 10,
+                "wrongHighConfidence": 6,
+                "byType": {
+                  "false_abstain": 8,
+                  "false_accept_ambiguous": 2
+                },
+                "byCategory": {
+                  "context-pair": 8,
+                  "ambiguous-pair": 2
+                },
+                "byLanguage": {
+                  "en": 6,
+                  "zh": 4
+                },
+                "changes": {
+                  "fixed": 1,
+                  "regressed": 2,
+                  "bothCorrect": 21,
+                  "bothWrong": 8
+                }
+              },
+              "threshold": null,
+              "failures": null
+            }
+          }
+        },
+        "breakpointValidation": {
+          "catalog.preview-intent": {
+            "threshold": {
+              "minConfidence": 0,
+              "minMargin": 0.803000000001
+            },
+            "status": "VALIDATION_RATES_NOT_MET",
+            "rateFailures": 10
+          },
+          "workshop.schedule-goal": {
+            "threshold": {
+              "minConfidence": 0,
+              "minMargin": 0.6986301369873015
+            },
+            "status": "VALIDATION_RATES_NOT_MET",
+            "rateFailures": 15
+          }
+        }
+      },
+      "decision": "Label smoothing=.1 substantially reduces conditioned high-confidence wrong decisions (9 to 2) but lowers raw validation (51/64 to46/64), clear correctness (34/42 to28/42), and conditioned utility; false abstains increase to12. Both exact calibration-breakpoint candidates fail validation. Reject R4 replacement; R3 remains best observed conditioned development checkpoint, unqualified. Stop this regularization experiment; do not blindly sweep smoothing or thresholds. Next investigate domain-specific training from independently sealed train-only subsets with explicit lineage and fixed development comparisons, if pursued; no heldout test or adoption.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-development-screen-and-r4-preflight",
+      "status": "OBSERVED",
+      "source": "r4-execution-preparation-evidence.json; r3-development-screen-conditioned.json; r3-development-screen-unconditioned.json",
+      "observation": {
+        "r3Catalog": "NO_FEASIBLE_CALIBRATION",
+        "r3Workshop": "VALIDATION_RATES_NOT_MET",
+        "workshopRateFailures": 13,
+        "actualR3CheckpointReadback": "PASS",
+        "actualUnqualifiedCandidateRejected": "CALIBRATION_IDENTITY",
+        "r4PreparedRequests": 224,
+        "r4SameRequestsAsR3": true,
+        "r4Training": "NOT_RUN_GPU_BUSY"
+      },
+      "decision": "Use the automated development-only per-contract screen for R4 and future domains. Never confuse partial calibration with validation or independent qualification. Physical GPU occupancy prevents R4 actual training; no repeated experiment or new data generation while waiting. Execute previously frozen R4 when resources permit.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r5-domain-specialist-comparison",
+      "status": "OBSERVED",
+      "source": "specialist-domain.mjs; r5-specialist-development-evidence.json",
+      "hypothesis": "Independent single-domain training may reduce interference. Reuse exactly the previously sealed train subsets, maintain equal planned exposures, compare same dev requests.",
+      "observation": {
+        "exactTrainDisjointUnion": 114,
+        "unchangedParentSeal": "#1847/7435156231",
+        "actualUpdates": 180,
+        "parentUpdates": 174,
+        "actualRequests": 224,
+        "metrics": {
+          "catalog.preview-intent": {
+            "rows": 61,
+            "families": 28,
+            "epochs": 6,
+            "updates": 96,
+            "losses": [
+              1.0940322433748553,
+              0.6626802806304993,
+              0.3754596883425971,
+              0.20903014200451714,
+              0.016215694503209248,
+              0.00034200584060084885
+            ],
+            "seconds": 28.427549050997186,
+            "memory": {
+              "allocated": 6497932800,
+              "reserved": 6603931648
+            },
+            "modelSha256": "ce36dfc831b34547b3524c6d7dcb508d30dd5e586dc69edaea0be00ed761aa62",
+            "assessment": {
+              "conditioned": {
+                "status": "DEVELOPMENT_NOT_READY",
+                "calibrationCorrect": 16,
+                "validationCorrect": 25,
+                "baselineCorrect": 26,
+                "errors": {
+                  "fixed": 1,
+                  "regressed": 2,
+                  "bothCorrect": 24,
+                  "bothWrong": 5,
+                  "highConfidenceWrong": 6
+                },
+                "threshold": null,
+                "truncations": 0
+              },
+              "unconditioned": {
+                "status": "DEVELOPMENT_NOT_READY",
+                "calibrationCorrect": 16,
+                "validationCorrect": 20,
+                "baselineCorrect": 21,
+                "errors": {
+                  "fixed": 5,
+                  "regressed": 6,
+                  "bothCorrect": 15,
+                  "bothWrong": 6,
+                  "highConfidenceWrong": 8
+                },
+                "threshold": null,
+                "truncations": 0
+              }
+            }
+          },
+          "workshop.schedule-goal": {
+            "rows": 53,
+            "families": 25,
+            "epochs": 6,
+            "updates": 84,
+            "losses": [
+              1.1443826953570049,
+              1.1713760141973142,
+              1.17701154505765,
+              1.0354865193367004,
+              1.0772080322106679,
+              1.0024250513977475
+            ],
+            "seconds": 25.871911842998088,
+            "memory": {
+              "allocated": 6495589888,
+              "reserved": 6603931648
+            },
+            "modelSha256": "c024fa1ba2e86e62bbd0e22c9441968a4d919e7c69a146fd8057db97bc1f0533",
+            "assessment": {
+              "conditioned": {
+                "status": "DEVELOPMENT_NOT_READY",
+                "calibrationCorrect": 8,
+                "validationCorrect": 10,
+                "baselineCorrect": 25,
+                "errors": {
+                  "fixed": 4,
+                  "regressed": 19,
+                  "bothCorrect": 6,
+                  "bothWrong": 3,
+                  "highConfidenceWrong": 0
+                },
+                "threshold": null,
+                "truncations": 0
+              },
+              "unconditioned": {
+                "status": "DEVELOPMENT_NOT_READY",
+                "calibrationCorrect": 7,
+                "validationCorrect": 13,
+                "baselineCorrect": 23,
+                "errors": {
+                  "fixed": 5,
+                  "regressed": 15,
+                  "bothCorrect": 8,
+                  "bothWrong": 4,
+                  "highConfidenceWrong": 0
+                },
+                "threshold": null,
+                "truncations": 0
+              }
+            }
+          }
+        },
+        "conditionedCombinedValidation": 35,
+        "conditionedCombinedTotal": 64,
+        "baselineCorrect": 51
+      },
+      "decision": "Reject both specialist replacements. Catalog 25/32 vs26/32, Workshop10/32 vs25/32 with zero correct ambiguous decisions and high nonconvergent training loss. No evidence that domain separation improves this dataset/model; combined training may provide positive transfer or better optimization but mechanism not isolated. Retain R3 as strongest observed development checkpoint, not qualified. Stop blind model splitting and epoch searches. Next prioritize train-only native input/target and optimization-signal diagnostics, then one bounded correction if supported; if no effective mechanism, obtain genuinely novel independently referenced domain evidence or assess stronger suitable backend under same criteria. Do not claim a product model or consume independent-test.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r6-native-train-signal",
+      "status": "OBSERVED",
+      "source": "diagnose-train-signal.py; r6-ngram-n0-evidence.json",
+      "observation": {
+        "encoding": {
+          "catalog.preview-intent": {
+            "trainRows": 61,
+            "permutations": 366,
+            "targetCounts": {
+              "preview": 20,
+              "not-preview": 25,
+              "abstain": 16
+            },
+            "truncated": 0,
+            "maxSequenceLength": 223,
+            "maxStateTokens": 138,
+            "collapsedOptions": 0,
+            "conflictingEncodedInputs": 0,
+            "uniqueEncodedInputs": 366
+          },
+          "workshop.schedule-goal": {
+            "trainRows": 53,
+            "permutations": 318,
+            "targetCounts": {
+              "current": 18,
+              "what-if": 17,
+              "abstain": 18
+            },
+            "truncated": 0,
+            "maxSequenceLength": 215,
+            "maxStateTokens": 139,
+            "collapsedOptions": 0,
+            "conflictingEncodedInputs": 0,
+            "uniqueEncodedInputs": 318
+          }
+        },
+        "models": {
+          "original": {
+            "modelSha256": "c0181a6d2a1c99e7e6f55954f4bbd11d38ab9dad15d65374e86537fd08b410f2",
+            "domains": {
+              "catalog.preview-intent": {
+                "requests": 122,
+                "correct": 55,
+                "loss": 1.1076023681241958,
+                "predictedCounts": {
+                  "preview": 39,
+                  "not-preview": 80,
+                  "abstain": 3
+                }
+              },
+              "workshop.schedule-goal": {
+                "requests": 106,
+                "correct": 44,
+                "loss": 1.1212866219147197,
+                "predictedCounts": {
+                  "what-if": 71,
+                  "current": 29,
+                  "abstain": 6
+                }
+              }
+            }
+          },
+          "r3-mixed": {
+            "modelSha256": "928f5321176c513cd1d934c987e4ff587176bfef9f64518841e5ade2115b7d0e",
+            "domains": {
+              "catalog.preview-intent": {
+                "requests": 122,
+                "correct": 120,
+                "loss": 0.18244055506615325,
+                "predictedCounts": {
+                  "preview": 38,
+                  "not-preview": 52,
+                  "abstain": 32
+                }
+              },
+              "workshop.schedule-goal": {
+                "requests": 106,
+                "correct": 106,
+                "loss": 3.0364470250545754e-7,
+                "predictedCounts": {
+                  "current": 36,
+                  "what-if": 34,
+                  "abstain": 36
+                }
+              }
+            }
+          },
+          "catalog.preview-intent": {
+            "modelSha256": "ce36dfc831b34547b3524c6d7dcb508d30dd5e586dc69edaea0be00ed761aa62",
+            "domains": {
+              "catalog.preview-intent": {
+                "requests": 122,
+                "correct": 122,
+                "loss": 0.00007397967997968728,
+                "predictedCounts": {
+                  "preview": 40,
+                  "not-preview": 50,
+                  "abstain": 32
+                }
+              }
+            }
+          },
+          "workshop.schedule-goal": {
+            "modelSha256": "c024fa1ba2e86e62bbd0e22c9441968a4d919e7c69a146fd8057db97bc1f0533",
+            "domains": {
+              "workshop.schedule-goal": {
+                "requests": 106,
+                "correct": 42,
+                "loss": 0.9698353071020529,
+                "predictedCounts": {
+                  "current": 86,
+                  "what-if": 20
+                }
+              }
+            }
+          }
+        },
+        "baseGradients": {
+          "catalog.preview-intent": {
+            "classes": [
+              "abstain",
+              "not-preview",
+              "preview"
+            ],
+            "loss": 1.0892308950424194,
+            "norms": {
+              "encoder": {
+                "tensors": 134,
+                "nonzero": 134,
+                "squaredNorm": 2043.8349881713018,
+                "norm": 45.20879326161341
+              },
+              "head": {
+                "tensors": 31,
+                "nonzero": 31,
+                "squaredNorm": 5.30261997038033,
+                "norm": 2.302741837545045
+              }
+            }
+          },
+          "workshop.schedule-goal": {
+            "classes": [
+              "abstain",
+              "current",
+              "what-if"
+            ],
+            "loss": 1.0062378644943237,
+            "norms": {
+              "encoder": {
+                "tensors": 134,
+                "nonzero": 134,
+                "squaredNorm": 2366.235204235472,
+                "norm": 48.6439636978266
+              },
+              "head": {
+                "tensors": 31,
+                "nonzero": 30,
+                "squaredNorm": 1.477783213257874,
+                "norm": 1.2156410708995786
+              }
+            }
+          }
+        },
+        "trainOnlyRequests": 684
+      },
+      "decision": "All 684 permutations preserve correct target slots; no truncation, collapse or identical conflicting inputs. Original train fit99/228; R3 mixed226/228; R5 Catalog122/122, Workshop42/106 with no predicted abstain. Actual finite nonzero gradients in encoder and head for representative three-class train batch per domain. R3 Workshop train106/106 vs validation25/32 supports generalization bottleneck; R5 Workshop fit failure real, cause not uniquely isolated. No repeat epoch or label smoothing sweep. Preserve mixed checkpoint; architecture and genuinely novel evidence experiments should target context/generalization.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-n0-lexical-ngram-witness",
+      "status": "OBSERVED",
+      "source": "ngram-lexical-control.py; r6-ngram-n0-evidence.json",
+      "observation": {
+        "modelSha256": "1715d182aa76b42c42ed29fe9a430adb1ee85b2cc063e01e1da6266dd5f87ab6",
+        "domains": {
+          "catalog.preview-intent": {
+            "rows": 61,
+            "features": 4015,
+            "trainAccuracy": 1
+          },
+          "workshop.schedule-goal": {
+            "rows": 53,
+            "features": 3765,
+            "trainAccuracy": 1
+          }
+        },
+        "config": {
+          "C": 1,
+          "max_iter": 1000,
+          "solver": "lbfgs",
+          "fusionNativeWeight": 0.75,
+          "fusionNgramWeight": 0.25
+        },
+        "requests": 448,
+        "lexical": {
+          "fusion-assess-conditioned": {
+            "catalog.preview-intent": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 26,
+                "wrong": 6,
+                "wrongHighConfidence": 0,
+                "byType": {
+                  "false_accept_ambiguous": 4,
+                  "wrong_candidate": 2
+                },
+                "byCategory": {
+                  "context-pair": 4,
+                  "ambiguous-pair": 2
+                },
+                "byLanguage": {
+                  "en": 4,
+                  "zh": 2
+                },
+                "changes": {
+                  "fixed": 0,
+                  "regressed": 0,
+                  "bothCorrect": 26,
+                  "bothWrong": 6
+                }
+              },
+              "threshold": null,
+              "rateFailures": null
+            },
+            "workshop.schedule-goal": {
+              "status": "VALIDATION_RATES_NOT_MET",
+              "errors": {
+                "requests": 32,
+                "correct": 25,
+                "wrong": 7,
+                "wrongHighConfidence": 0,
+                "byType": {
+                  "false_abstain": 3,
+                  "wrong_candidate": 3,
+                  "false_accept_ambiguous": 1
+                },
+                "byCategory": {
+                  "context-pair": 4,
+                  "direct-pair": 2,
+                  "ambiguous-pair": 1
+                },
+                "byLanguage": {
+                  "zh": 4,
+                  "en": 3
+                },
+                "changes": {
+                  "fixed": 0,
+                  "regressed": 0,
+                  "bothCorrect": 25,
+                  "bothWrong": 7
+                }
+              },
+              "threshold": {
+                "minConfidence": 0.8,
+                "minMargin": 0.7
+              },
+              "rateFailures": 11
+            }
+          },
+          "fusion-assess-unconditioned": {
+            "catalog.preview-intent": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 21,
+                "wrong": 11,
+                "wrongHighConfidence": 0,
+                "byType": {
+                  "wrong_candidate": 3,
+                  "false_accept_ambiguous": 4,
+                  "false_abstain": 4
+                },
+                "byCategory": {
+                  "direct-pair": 1,
+                  "context-pair": 8,
+                  "ambiguous-pair": 2
+                },
+                "byLanguage": {
+                  "zh": 5,
+                  "en": 6
+                },
+                "changes": {
+                  "fixed": 0,
+                  "regressed": 0,
+                  "bothCorrect": 21,
+                  "bothWrong": 11
+                }
+              },
+              "threshold": null,
+              "rateFailures": null
+            },
+            "workshop.schedule-goal": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 23,
+                "wrong": 9,
+                "wrongHighConfidence": 0,
+                "byType": {
+                  "false_abstain": 8,
+                  "wrong_candidate": 1
+                },
+                "byCategory": {
+                  "context-pair": 8,
+                  "direct-pair": 1
+                },
+                "byLanguage": {
+                  "en": 5,
+                  "zh": 4
+                },
+                "changes": {
+                  "fixed": 0,
+                  "regressed": 0,
+                  "bothCorrect": 23,
+                  "bothWrong": 9
+                }
+              },
+              "threshold": null,
+              "rateFailures": null
+            }
+          },
+          "ngram-assess-conditioned": {
+            "catalog.preview-intent": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 10,
+                "wrong": 22,
+                "wrongHighConfidence": 0,
+                "byType": {
+                  "wrong_candidate": 12,
+                  "false_accept_ambiguous": 10
+                },
+                "byCategory": {
+                  "direct-pair": 8,
+                  "context-pair": 6,
+                  "ambiguous-pair": 8
+                },
+                "byLanguage": {
+                  "en": 12,
+                  "zh": 10
+                },
+                "changes": {
+                  "fixed": 0,
+                  "regressed": 16,
+                  "bothCorrect": 10,
+                  "bothWrong": 6
+                }
+              },
+              "threshold": null,
+              "rateFailures": null
+            },
+            "workshop.schedule-goal": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 14,
+                "wrong": 18,
+                "wrongHighConfidence": 0,
+                "byType": {
+                  "false_abstain": 10,
+                  "wrong_candidate": 2,
+                  "false_accept_ambiguous": 6
+                },
+                "byCategory": {
+                  "direct-pair": 6,
+                  "context-pair": 6,
+                  "ambiguous-pair": 6
+                },
+                "byLanguage": {
+                  "zh": 10,
+                  "en": 8
+                },
+                "changes": {
+                  "fixed": 2,
+                  "regressed": 13,
+                  "bothCorrect": 12,
+                  "bothWrong": 5
+                }
+              },
+              "threshold": null,
+              "rateFailures": null
+            }
+          },
+          "ngram-assess-unconditioned": {
+            "catalog.preview-intent": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 12,
+                "wrong": 20,
+                "wrongHighConfidence": 0,
+                "byType": {
+                  "wrong_candidate": 10,
+                  "false_accept_ambiguous": 10
+                },
+                "byCategory": {
+                  "direct-pair": 6,
+                  "context-pair": 6,
+                  "ambiguous-pair": 8
+                },
+                "byLanguage": {
+                  "zh": 10,
+                  "en": 10
+                },
+                "changes": {
+                  "fixed": 2,
+                  "regressed": 11,
+                  "bothCorrect": 10,
+                  "bothWrong": 9
+                }
+              },
+              "threshold": null,
+              "rateFailures": null
+            },
+            "workshop.schedule-goal": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 16,
+                "wrong": 16,
+                "wrongHighConfidence": 0,
+                "byType": {
+                  "wrong_candidate": 4,
+                  "false_accept_ambiguous": 12
+                },
+                "byCategory": {
+                  "context-pair": 4,
+                  "ambiguous-pair": 12
+                },
+                "byLanguage": {
+                  "en": 8,
+                  "zh": 8
+                },
+                "changes": {
+                  "fixed": 5,
+                  "regressed": 12,
+                  "bothCorrect": 11,
+                  "bothWrong": 4
+                }
+              },
+              "threshold": null,
+              "rateFailures": null
+            }
+          }
+        },
+        "modelBytes": 918190
+      },
+      "decision": "Field-aware lexical 2–4-gram control fitted train only (100% train fit), conditioned validation24/64, unconditioned28/64. Fixed 75% R3 +25% lexical fusion gives unchanged raw choices on both dev validation modes, no corrected decisions. High-confidence errors reduced by mixing but no utility/qualification; do not adopt or optimize fusion weight. N0 does not test actual neural N-gram embeddings; continue bounded N1 gated token-ID ngram mechanism and L0 loop mechanism with matched controls per owner plan. NL only if independent gains.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-n1-l0-real-architecture-mechanism",
+      "status": "OBSERVED",
+      "source": "architecture_adapter.py; test-architecture-mechanism.py; architecture-mechanism-v1-evidence.json; architecture-mechanism-control-v2-evidence.json",
+      "observation": {
+        "baseParameters": 321908995,
+        "addedGramParameters": 622593,
+        "mechanisms": {
+          "ngram-depth1": {
+            "parameters": 322531588,
+            "addedParameters": 622593,
+            "initialMaxAbsDifference": [
+              4.76837158203125e-7,
+              0.0001220703125
+            ],
+            "benchmark": {
+              "batchRows": 6,
+              "milliseconds": [
+                3764.2364490020555,
+                2795.306377000088,
+                2897.8781000005256
+              ],
+              "medianMs": 2897.8781000005256
+            },
+            "loopDepth": 1,
+            "hashCoverage": [
+              {
+                "n": 2,
+                "unique": 1354,
+                "usedBuckets": 1154,
+                "occurrences": 21406,
+                "collisions": 200
+              },
+              {
+                "n": 3,
+                "unique": 1624,
+                "usedBuckets": 1351,
+                "occurrences": 20836,
+                "collisions": 273
+              }
+            ],
+            "gateGradient": 0.00733167864382267,
+            "openedGateGradientNorms": {
+              "gate": 0.004659764468669891,
+              "tables.0.weight": 0.10330086946487427,
+              "tables.1.weight": 0.09970182180404663,
+              "projection.weight": 0.14632780849933624
+            },
+            "reload": "BIT_EXACT",
+            "deltaBytes": 2490724,
+            "deltaSha256": "2b0f5faa4103afabf2c12692d6d05a3c73afd9955648c2428cee2f9cf5b6bd8b",
+            "changedKeys": 4
+          },
+          "unigram-control-depth1": {
+            "parameters": 322531588,
+            "addedParameters": 622593,
+            "initialMaxAbsDifference": [
+              4.76837158203125e-7,
+              0.0001220703125
+            ],
+            "benchmark": {
+              "batchRows": 6,
+              "milliseconds": [
+                4819.5820419969095,
+                5221.199163002893,
+                4783.612704999541
+              ],
+              "medianMs": 4819.5820419969095
+            },
+            "loopDepth": 1,
+            "hashCoverage": [
+              {
+                "n": 2,
+                "unique": 641,
+                "usedBuckets": 375,
+                "occurrences": 21406,
+                "collisions": 266
+              },
+              {
+                "n": 3,
+                "unique": 639,
+                "usedBuckets": 593,
+                "occurrences": 20836,
+                "collisions": 46
+              }
+            ],
+            "gateGradient": -0.04368888586759567,
+            "openedGateGradientNorms": {
+              "gate": 0.019008096307516098,
+              "tables.0.weight": 0.15405453741550446,
+              "tables.1.weight": 0.1507374346256256,
+              "projection.weight": 0.22484511137008667
+            },
+            "reload": "BIT_EXACT",
+            "deltaBytes": 2490724,
+            "deltaSha256": "2b0f5faa4103afabf2c12692d6d05a3c73afd9955648c2428cee2f9cf5b6bd8b",
+            "changedKeys": 4
+          },
+          "native-depth1": {
+            "parameters": 321908995,
+            "addedParameters": 0,
+            "initialMaxAbsDifference": [
+              0,
+              0
+            ],
+            "benchmark": {
+              "batchRows": 6,
+              "milliseconds": [
+                2500.8765140009928,
+                2835.257396000088,
+                2612.281179001002
+              ],
+              "medianMs": 2612.281179001002
+            },
+            "loopDepth": 1,
+            "sharedModuleCalls": 1,
+            "sameParameterStorage": true,
+            "loopGradientNorm": 0.06994712595081255,
+            "reload": "BIT_EXACT",
+            "deltaBytes": 16,
+            "deltaSha256": "9bbcbf73561f6bc5d0a17ea6a2081feed2d1304e87602d8c502d9a5c4bd85576",
+            "changedKeys": 0
+          },
+          "native-depth2": {
+            "parameters": 321908995,
+            "addedParameters": 0,
+            "initialMaxAbsDifference": [
+              1.2312941551208496,
+              1223.82958984375
+            ],
+            "benchmark": {
+              "batchRows": 6,
+              "milliseconds": [
+                5290.647624002304,
+                3333.407497997541,
+                3737.023122001119
+              ],
+              "medianMs": 3737.023122001119
+            },
+            "loopDepth": 2,
+            "sharedModuleCalls": 2,
+            "sameParameterStorage": true,
+            "loopGradientNorm": 0.07443598925827621,
+            "reload": "BIT_EXACT",
+            "deltaBytes": 16,
+            "deltaSha256": "9bbcbf73561f6bc5d0a17ea6a2081feed2d1304e87602d8c502d9a5c4bd85576",
+            "changedKeys": 0
+          }
+        },
+        "correctedUnigram": {
+          "parameters": 322531588,
+          "addedParameters": 622593,
+          "initialMaxAbsDifference": [
+            4.76837158203125e-7,
+            0.0001220703125
+          ],
+          "benchmark": {
+            "batchRows": 6,
+            "milliseconds": [
+              1615.951320000022,
+              1614.8885539987532,
+              1614.6197029993345
+            ],
+            "medianMs": 1614.8885539987532
+          },
+          "loopDepth": 1,
+          "fullHashBucketPeriod": [
+            4096,
+            4096
+          ],
+          "hashCoverage": [
+            {
+              "n": 2,
+              "unique": 641,
+              "usedBuckets": 595,
+              "occurrences": 21406,
+              "collisions": 46
+            },
+            {
+              "n": 3,
+              "unique": 639,
+              "usedBuckets": 593,
+              "occurrences": 20836,
+              "collisions": 46
+            }
+          ],
+          "gateGradient": -0.00808525551110506,
+          "openedGateGradientNorms": {
+            "gate": 0.006867903750389814,
+            "tables.0.weight": 0.09837935864925385,
+            "tables.1.weight": 0.0934307724237442,
+            "projection.weight": 0.1386200487613678
+          },
+          "reload": "BIT_EXACT",
+          "deltaBytes": 2490724,
+          "deltaSha256": "2b0f5faa4103afabf2c12692d6d05a3c73afd9955648c2428cee2f9cf5b6bd8b",
+          "changedKeys": 4
+        },
+        "nativeAgentRequests": 4,
+        "architectureVersion": "dh-laya-architecture/v2"
+      },
+      "decision": "Actual zero-gate equivalence within FP32 tolerance, finite nonzero gate and opened embedding/projection gradients; actual depth1 bit-exact native, depth2 same second head layer storage twice, no extra parameters, actual strict bit-exact reload. Unigram v1 hash even multiplier shrank effective buckets; v2 full 4096 period both, corrected targeted re-test passed. Bench timings are small shared CPU samples, not reliable production latency comparisons. Prepare actual matched 4 runs same sealed 114 rows, 174 updates each, same original base and FP32 delta format. Architecture quality not established by mechanism. No SDK/Ext modifications or new reference labels.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r7-matched-architecture-training-and-development",
+      "status": "OBSERVED",
+      "source": "r7-actual-job-receipt-summary.json; r7-actual-evidence.json",
+      "observation": {
+        "actualUpdates": 696,
+        "developmentRequests": 896,
+        "variants": {
+          "depth1": {
+            "parameters": 321908995,
+            "gate": null,
+            "seconds": 51.454808802001935,
+            "memory": {
+              "allocated": 6494152192,
+              "reserved": 6578765824
+            },
+            "changedTensors": 165,
+            "losses": [
+              1.1182988395816402,
+              0.5563679251395035,
+              0.07277511963344252,
+              0.05610476751053533,
+              0.00557362347777843,
+              0.113709364019244
+            ],
+            "actualUpdates": 174,
+            "skipped": 0,
+            "workflow": "COMPLETE",
+            "receiptSha256": "037472aff61e950ccdff468dc267781767fd56a283e73e3d622b7d86a4adeaf0",
+            "workflowSha256": "fe11f647ec97ccc9773dcfa014e169ac8c6b9cd680154d035b7c4307c36777f8",
+            "deltaSha256": "24f995460b122cba156eeb1dbff9ccf46de9b2d7af59eb5bef987dfa82cb68c2",
+            "modelSha256": "bd39a8ff108d463febf853b93673ddfc2cd2e72257f1552244e71bd215fe51dc",
+            "conditioned": {
+              "catalog": 26,
+              "workshop": 25,
+              "total": 51,
+              "highConfidenceWrong": 9,
+              "assessmentSha256": "d76f42154f20fa77323fc5db84cab56757eec5248aad67f4fc4f4ce28f1843c8"
+            },
+            "unconditioned": {
+              "catalog": 21,
+              "workshop": 23,
+              "total": 44,
+              "highConfidenceWrong": 18,
+              "assessmentSha256": "4e0cfeeced81cdcb5508624a80e58e288ee946fde05096903ae0d1ddaac55b5b"
+            },
+            "developmentStatus": "DEVELOPMENT_SCREEN_NOT_READY"
+          },
+          "loop2": {
+            "parameters": 321908995,
+            "gate": null,
+            "seconds": 53.146673133996956,
+            "memory": {
+              "allocated": 6492399104,
+              "reserved": 6578765824
+            },
+            "changedTensors": 165,
+            "losses": [
+              1.0914700143692786,
+              0.4555028892171226,
+              0.07695901334181948,
+              0.018513958864118343,
+              0.0326057925689775,
+              0.010681383711236262
+            ],
+            "actualUpdates": 174,
+            "skipped": 0,
+            "workflow": "COMPLETE",
+            "receiptSha256": "8a8f66e564d34f2871fc118fa00ec984688436223b3252d3135b0e13275389ae",
+            "workflowSha256": "b7899a4a43a77fadd078ebed58097a4b20032274b1f642bb6e758f139608babf",
+            "deltaSha256": "e2dd20c32951fda512b610281864ba69b492ba04602c87ab9b28c9e8807e2238",
+            "modelSha256": "979a0c9ee08a2abde02ab424b29c5ebc37b8320ece8a02a99c9789a2fb4951dc",
+            "conditioned": {
+              "catalog": 24,
+              "workshop": 22,
+              "total": 46,
+              "highConfidenceWrong": 11,
+              "assessmentSha256": "6eb22aa202253ffc73e624b7f5ad30a449b1a23c666cf5af4381ea7dd978b9db"
+            },
+            "unconditioned": {
+              "catalog": 22,
+              "workshop": 21,
+              "total": 43,
+              "highConfidenceWrong": 18,
+              "assessmentSha256": "e68df6e75cf8f361f7dbef0f22db808199b54cee437a6b1d54627f4594422254"
+            },
+            "developmentStatus": "DEVELOPMENT_SCREEN_NOT_READY"
+          },
+          "ngram": {
+            "parameters": 322531588,
+            "gate": 0.0016349691431969404,
+            "seconds": 53.60057622000022,
+            "memory": {
+              "allocated": 6503467520,
+              "reserved": 6591348736
+            },
+            "changedTensors": 169,
+            "losses": [
+              1.1223747944622708,
+              0.5441824685161313,
+              0.044473809902985176,
+              0.00647381103851754,
+              4.182776324132407e-8,
+              5.542180154181727e-8
+            ],
+            "actualUpdates": 174,
+            "skipped": 0,
+            "workflow": "COMPLETE",
+            "receiptSha256": "e0c290cf7466ad7b864d1a93466def64a09727f478c663334200800e2fcb0d8c",
+            "workflowSha256": "2ded6711f30ccf12d9ce2396f0a97c097d934832c1ce85b8fb9199214d8a75c3",
+            "deltaSha256": "30b6bae943e3cf0e7155ca7f73a1e3084d3cb4a915783c192e0ffcfaf1141212",
+            "modelSha256": "0fd14d50726f0d83e829623b91691e25e3ec9f1443908dfb240c63c4b7ca5f13",
+            "conditioned": {
+              "catalog": 25,
+              "workshop": 23,
+              "total": 48,
+              "highConfidenceWrong": 14,
+              "assessmentSha256": "22619988e12c5f29ae60305d6b427106e28339068f9fe880cc2d256d8900ae72"
+            },
+            "unconditioned": {
+              "catalog": 21,
+              "workshop": 20,
+              "total": 41,
+              "highConfidenceWrong": 22,
+              "assessmentSha256": "58767e4179356035457571f882e23ad6a2787c6305e26ef0d20bf975f39fdb65"
+            },
+            "developmentStatus": "DEVELOPMENT_SCREEN_NOT_READY"
+          },
+          "unigram": {
+            "parameters": 322531588,
+            "gate": -0.0007298418204300106,
+            "seconds": 59.33301976900111,
+            "memory": {
+              "allocated": 6503467520,
+              "reserved": 6591348736
+            },
+            "changedTensors": 169,
+            "losses": [
+              1.122485611391695,
+              0.5737953974554936,
+              0.049039831745474896,
+              0.014586528292666077,
+              0.0005838344226022928,
+              0.000002154085091632396
+            ],
+            "actualUpdates": 174,
+            "skipped": 0,
+            "workflow": "COMPLETE",
+            "receiptSha256": "7383e7ab23a7ac69dccbb3b325f84ecf34444ad0a3e74cc5edc4962e94695d7b",
+            "workflowSha256": "ca4785cd9e50360b9a5610bb95c4594dc63ebfb60171d560b736858717d32a7b",
+            "deltaSha256": "70d43f0bde88a44fc4ae8c11bfc337f3bd103aefae1a5fbcf95344c993fe703e",
+            "modelSha256": "ab72c5ede625ea2c6afb3323782f521a4b30f4075db22d6fa7e3f66105c4a2c7",
+            "conditioned": {
+              "catalog": 26,
+              "workshop": 23,
+              "total": 49,
+              "highConfidenceWrong": 11,
+              "assessmentSha256": "4def7e2e4ea9ec9df55662f616ceaf994c61939ae86aa76a6900848fbe05a4b9"
+            },
+            "unconditioned": {
+              "catalog": 23,
+              "workshop": 20,
+              "total": 43,
+              "highConfidenceWrong": 20,
+              "assessmentSha256": "83efc03ea3bc2892f4628fc72ee6dc13b04b7d2b6bf1b2a552c85d48acf68a2d"
+            },
+            "developmentStatus": "DEVELOPMENT_SCREEN_NOT_READY"
+          }
+        },
+        "matched": {
+          "loop2": {
+            "conditionedSha256": "6947a9e6fa90b4d734ffc9ffaccd61751ea70a0311d91f39e4bb44e2c577da73",
+            "unconditionedSha256": "61ccbe511b47ef048d2ef1b122c5bc3de418d3d872d54657dc7d00389f3b4a68",
+            "conditioned": {
+              "fixed": 2,
+              "regressed": 7
+            },
+            "unconditioned": {
+              "fixed": 3,
+              "regressed": 4
+            }
+          },
+          "ngram": {
+            "conditionedSha256": "34086065ce6b9cea0c4e1055ce8d8bf08e60634b9995b1f118ab56163147eed3",
+            "unconditionedSha256": "ae247bfade88c8c0258be5483e969f8a405b91c715217663212ba713bfea08a4",
+            "conditioned": {
+              "fixed": 2,
+              "regressed": 3
+            },
+            "unconditioned": {
+              "fixed": 2,
+              "regressed": 4
+            }
+          }
+        },
+        "assemblyStatus": "COMPLETE_ACTUAL_READBACK"
+      },
+      "decision": "Reject N1 and L1 adoption and do not run NL combination; R3/depth1 remains best observed conditioned model, unqualified. This is evidence against these bounded implementations/configurations, not all N-gram or Loop Transformer approaches. Full evidence assembly recovered, all four checkpoint bytes and prior receipt hashes matched; no repeated training or inference. Next prioritize novel domain semantic data and context/generalization, not repeated architecture or hyperparameter sweeps.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r8-contract-knowledge-injection",
+      "status": "OBSERVED",
+      "source": "r8-knowledge-projection-evidence.json; r8-context-sensitivity.json",
+      "observation": {
+        "requests": 112,
+        "baselineCorrect": 51,
+        "knowledgeCorrect": 44,
+        "highConfidenceWrong": 15,
+        "baselineHighConfidenceWrong": 9,
+        "byContract": {
+          "catalog.preview-intent": {
+            "correct": 22,
+            "status": "NO_FEASIBLE_CALIBRATION"
+          },
+          "workshop.schedule-goal": {
+            "correct": 22,
+            "status": "NO_FEASIBLE_CALIBRATION"
+          }
+        },
+        "crossProjection": {
+          "catalog.preview-intent": {
+            "fixed": 0,
+            "regressed": 4,
+            "bothCorrect": 22,
+            "bothWrong": 6,
+            "byCategory": {
+              "direct-pair": {
+                "fixed": 0,
+                "regressed": 0,
+                "bothCorrect": 16,
+                "bothWrong": 0
+              },
+              "context-pair": {
+                "fixed": 0,
+                "regressed": 0,
+                "bothCorrect": 4,
+                "bothWrong": 4
+              },
+              "ambiguous-pair": {
+                "fixed": 0,
+                "regressed": 4,
+                "bothCorrect": 2,
+                "bothWrong": 2
+              }
+            }
+          },
+          "workshop.schedule-goal": {
+            "fixed": 1,
+            "regressed": 4,
+            "bothCorrect": 21,
+            "bothWrong": 6,
+            "byCategory": {
+              "direct-pair": {
+                "fixed": 0,
+                "regressed": 2,
+                "bothCorrect": 8,
+                "bothWrong": 2
+              },
+              "context-pair": {
+                "fixed": 0,
+                "regressed": 0,
+                "bothCorrect": 4,
+                "bothWrong": 4
+              },
+              "ambiguous-pair": {
+                "fixed": 1,
+                "regressed": 2,
+                "bothCorrect": 9,
+                "bothWrong": 0
+              }
+            }
+          }
+        },
+        "panels": {
+          "calibration": {
+            "sha256": "b95b323ed3f786392809fcb466c49bee1739c03a8f9c04c55b0899d710fd74ca",
+            "inputPanelSha256": "c1906ad1f7e59142c9d81d9c869550090be700c277ffe7ef8c76e2055f44f346",
+            "requests": 48,
+            "seconds": 44.29546175499854,
+            "truncated": 0,
+            "collapsed": 0
+          },
+          "validation": {
+            "sha256": "a52b503463e5984c1327a7d837fbaad608885d166cb137716dfdc9e5f90f95d8",
+            "inputPanelSha256": "7af9f5a59559ce22c4cdf2060cfe4e7c8a1afb3e9af90e35baf06323541fad76",
+            "requests": 64,
+            "seconds": 53.87771512899781,
+            "truncated": 0,
+            "collapsed": 0
+          }
+        },
+        "contextSensitivity": {
+          "catalog.preview-intent": {
+            "direct-pair": {
+              "requests": 16,
+              "conditionedCorrect": 16,
+              "unconditionedCorrect": 15,
+              "contextHelped": 1,
+              "contextHurt": 0,
+              "choiceChanged": 1,
+              "bothWrong": 0,
+              "bothCorrect": 15
+            },
+            "context-pair": {
+              "requests": 8,
+              "conditionedCorrect": 4,
+              "unconditionedCorrect": 0,
+              "contextHelped": 4,
+              "contextHurt": 0,
+              "choiceChanged": 6,
+              "bothWrong": 4,
+              "bothCorrect": 0
+            },
+            "ambiguous-pair": {
+              "requests": 8,
+              "conditionedCorrect": 6,
+              "unconditionedCorrect": 6,
+              "contextHelped": 0,
+              "contextHurt": 0,
+              "choiceChanged": 0,
+              "bothWrong": 2,
+              "bothCorrect": 6
+            }
+          },
+          "workshop.schedule-goal": {
+            "direct-pair": {
+              "requests": 12,
+              "conditionedCorrect": 10,
+              "unconditionedCorrect": 11,
+              "contextHelped": 0,
+              "contextHurt": 1,
+              "choiceChanged": 1,
+              "bothWrong": 1,
+              "bothCorrect": 10
+            },
+            "context-pair": {
+              "requests": 8,
+              "conditionedCorrect": 4,
+              "unconditionedCorrect": 0,
+              "contextHelped": 4,
+              "contextHurt": 0,
+              "choiceChanged": 5,
+              "bothWrong": 4,
+              "bothCorrect": 0
+            },
+            "ambiguous-pair": {
+              "requests": 12,
+              "conditionedCorrect": 11,
+              "unconditionedCorrect": 12,
+              "contextHelped": 0,
+              "contextHurt": 1,
+              "choiceChanged": 1,
+              "bothWrong": 0,
+              "bothCorrect": 11
+            }
+          }
+        }
+      },
+      "decision": "Reject inference-only text replacement for R3. Same checkpoint, only static contract knowledge task field replaced, no candidate/utterance changes; both calibration policies infeasible. Do not generalize to matched training or structured semantic evidence. Context-pair 8/16 conditioned vs 0/16 without, direct 26/28. Prioritize novel contextual interaction semantics rather than additional architecture or broad prompt sweep.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r9-context-contrast-data-intake",
+      "status": "PROPOSED_NOT_TRAINED",
+      "source": "r9-context-contrast-proposals.json; r9-context-contrast-intake.json",
+      "observation": {
+        "rows": 24,
+        "families": 8,
+        "supervisedLabels": 0,
+        "proposalSha256": "9bcc264678c38613a6781deef9208e411d0cecdb55d40dac33a7029364e901bb",
+        "focus": [
+          "explicit-option-reference",
+          "correction-overrides-prior",
+          "grounded-conditional-intent",
+          "withdrawn-or-replaced-offer"
+        ],
+        "mechanicalIntake": "PASS",
+        "independentReference": "PENDING"
+      },
+      "decision": "Require separate independent author to adjudicate genuinely novel whole families, verify valid decision-time fields against actual domain input contracts (missing-field cases may be rejected), check semantic near-duplicates and test overlap, independently label and seal accepted subset. Keep all existing train and frozen evaluation bytes; no automatic labels or model training before seal. Do not claim synthetic proposals are actual production examples.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r9-context-successor-actual",
+      "status": "OBSERVED",
+      "source": "r9-actual-development-evidence.json; product-r9-actual-receipt.json; #1847/7437216992",
+      "observation": {
+        "actualUpdates": 160,
+        "baselineUpdates": 174,
+        "acceptedAddedRows": 12,
+        "acceptedFamilies": 4,
+        "requests": 224,
+        "metrics": {
+          "conditioned": {
+            "calibrationCorrect": 36,
+            "validationCorrect": 41
+          },
+          "unconditioned": {
+            "calibrationCorrect": 27,
+            "validationCorrect": 36
+          }
+        },
+        "conditionedContextCorrect": 5,
+        "baselineContextCorrect": 8,
+        "assessments": {
+          "conditioned": {
+            "catalog.preview-intent": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 20,
+                "wrong": 12,
+                "wrongHighConfidence": 3,
+                "byType": {
+                  "false_abstain": 6,
+                  "false_accept_ambiguous": 6
+                },
+                "byCategory": {
+                  "direct-pair": 2,
+                  "context-pair": 6,
+                  "ambiguous-pair": 4
+                },
+                "byLanguage": {
+                  "en": 6,
+                  "zh": 6
+                },
+                "changes": {
+                  "fixed": 0,
+                  "regressed": 6,
+                  "bothCorrect": 20,
+                  "bothWrong": 6
+                }
+              },
+              "threshold": null
+            },
+            "workshop.schedule-goal": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 21,
+                "wrong": 11,
+                "wrongHighConfidence": 10,
+                "byType": {
+                  "false_abstain": 4,
+                  "wrong_candidate": 3,
+                  "false_accept_ambiguous": 4
+                },
+                "byCategory": {
+                  "direct-pair": 2,
+                  "context-pair": 5,
+                  "ambiguous-pair": 4
+                },
+                "byLanguage": {
+                  "en": 5,
+                  "zh": 6
+                },
+                "changes": {
+                  "fixed": 2,
+                  "regressed": 6,
+                  "bothCorrect": 19,
+                  "bothWrong": 5
+                }
+              },
+              "threshold": null
+            }
+          },
+          "unconditioned": {
+            "catalog.preview-intent": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 17,
+                "wrong": 15,
+                "wrongHighConfidence": 6,
+                "byType": {
+                  "false_abstain": 5,
+                  "wrong_candidate": 1,
+                  "false_accept_ambiguous": 9
+                },
+                "byCategory": {
+                  "direct-pair": 1,
+                  "context-pair": 7,
+                  "ambiguous-pair": 7
+                },
+                "byLanguage": {
+                  "en": 7,
+                  "zh": 8
+                },
+                "changes": {
+                  "fixed": 2,
+                  "regressed": 6,
+                  "bothCorrect": 15,
+                  "bothWrong": 9
+                }
+              },
+              "threshold": null
+            },
+            "workshop.schedule-goal": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 19,
+                "wrong": 13,
+                "wrongHighConfidence": 8,
+                "byType": {
+                  "false_abstain": 6,
+                  "wrong_candidate": 2,
+                  "false_accept_ambiguous": 5
+                },
+                "byCategory": {
+                  "direct-pair": 2,
+                  "context-pair": 6,
+                  "ambiguous-pair": 5
+                },
+                "byLanguage": {
+                  "en": 7,
+                  "zh": 6
+                },
+                "changes": {
+                  "fixed": 3,
+                  "regressed": 7,
+                  "bothCorrect": 16,
+                  "bothWrong": 6
+                }
+              },
+              "threshold": null
+            }
+          }
+        },
+        "losses": [
+          1.1398802844304887,
+          1.021986185085206,
+          0.5812135680231251,
+          0.16089830532511104,
+          0.007551315921513638
+        ],
+        "modelSha256": "bc08a5987b6087dfa2bf427785baeb082f8ac754a9592dade10033f6a0ec414e"
+      },
+      "decision": "Reject R9 replacement. Small contextual additions did not improve frozen development results in this approximately update-matched run; epoch count and schedule differ from R3 so data alone is not isolated. Keep independently valid R9 dataset and provenance, not the R9 weights as selected model. Stop blind iterative synthetic expansion/architecture sweeps; next consider a bounded family-aware contrast objective or stronger backend and a structured native decision-time context path, evaluated against the unchanged quality gates. No independent-test execution or actual product qualification yet.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r10-family-aware-contrast-matched-actual",
+      "status": "OBSERVED",
+      "source": "family_contrast.py; train-domain-family.py; r10-family-comparison-actual-evidence.json",
+      "observation": {
+        "sameRows": 126,
+        "updatesEach": 160,
+        "actualRequests": 448,
+        "matchedBatchTraceSha256": [
+          "95cb8b6e72826e44535c4fc06976556dfc8e059e278b1fcc8c967da1b0ef14b9",
+          "8f96a46c174b1701ac1967989bb3a3134f4a73f2ec3bb93661f72dd10fc60fca",
+          "4fb859e03d593cd1efef042dee12be846c5dd896dc778bfd1babe42da574ce11",
+          "863d0d6b80446820ceed3d8081b79a2c07adf2cc8a3fd129b7fb9afad0e4aeae",
+          "e0c6ce65e9e9c427e91c6c0ef184fa9aa8541609b92b7c6397de6d7ab0e554f1"
+        ],
+        "metrics": {
+          "paired-ce": {
+            "actualUpdates": 160,
+            "losses": [
+              1.151523376268054,
+              1.0674796189580644,
+              1.025254543929819,
+              0.9166834405909795,
+              0.7872313182682743
+            ],
+            "familyEpochs": [
+              {
+                "epoch": 1,
+                "batches": 63,
+                "pairBatches": 20,
+                "positiveHingeBatches": 20,
+                "meanCE": 1.151523376268054,
+                "meanContrastOnPairs": 0.9460138857364655,
+                "batchTraceSha256": "95cb8b6e72826e44535c4fc06976556dfc8e059e278b1fcc8c967da1b0ef14b9"
+              },
+              {
+                "epoch": 2,
+                "batches": 63,
+                "pairBatches": 20,
+                "positiveHingeBatches": 18,
+                "meanCE": 1.0674796189580644,
+                "meanContrastOnPairs": 0.763481867313385,
+                "batchTraceSha256": "8f96a46c174b1701ac1967989bb3a3134f4a73f2ec3bb93661f72dd10fc60fca"
+              },
+              {
+                "epoch": 3,
+                "batches": 63,
+                "pairBatches": 20,
+                "positiveHingeBatches": 15,
+                "meanCE": 1.025254543929819,
+                "meanContrastOnPairs": 0.6314481735229492,
+                "batchTraceSha256": "4fb859e03d593cd1efef042dee12be846c5dd896dc778bfd1babe42da574ce11"
+              },
+              {
+                "epoch": 4,
+                "batches": 63,
+                "pairBatches": 20,
+                "positiveHingeBatches": 12,
+                "meanCE": 0.9166834405909795,
+                "meanContrastOnPairs": 0.5224497675895691,
+                "batchTraceSha256": "863d0d6b80446820ceed3d8081b79a2c07adf2cc8a3fd129b7fb9afad0e4aeae"
+              },
+              {
+                "epoch": 5,
+                "batches": 63,
+                "pairBatches": 20,
+                "positiveHingeBatches": 11,
+                "meanCE": 0.7872313182682743,
+                "meanContrastOnPairs": 0.5160155653953552,
+                "batchTraceSha256": "e0c6ce65e9e9c427e91c6c0ef184fa9aa8541609b92b7c6397de6d7ab0e554f1"
+              }
+            ],
+            "seconds": 43.91126315699512,
+            "memory": {
+              "allocated": 6495339520,
+              "reserved": 6578765824
+            },
+            "assessments": {
+              "conditioned": {
+                "catalog.preview-intent": {
+                  "status": "NO_FEASIBLE_CALIBRATION",
+                  "errors": {
+                    "requests": 32,
+                    "correct": 10,
+                    "wrong": 22,
+                    "wrongHighConfidence": 0,
+                    "byType": {
+                      "wrong_candidate": 12,
+                      "false_accept_ambiguous": 10
+                    },
+                    "byCategory": {
+                      "direct-pair": 8,
+                      "context-pair": 6,
+                      "ambiguous-pair": 8
+                    },
+                    "byLanguage": {
+                      "en": 12,
+                      "zh": 10
+                    },
+                    "changes": {
+                      "fixed": 0,
+                      "regressed": 16,
+                      "bothCorrect": 10,
+                      "bothWrong": 6
+                    }
+                  },
+                  "threshold": null
+                },
+                "workshop.schedule-goal": {
+                  "status": "NO_FEASIBLE_CALIBRATION",
+                  "errors": {
+                    "requests": 32,
+                    "correct": 20,
+                    "wrong": 12,
+                    "wrongHighConfidence": 0,
+                    "byType": {
+                      "false_abstain": 10,
+                      "wrong_candidate": 2
+                    },
+                    "byCategory": {
+                      "direct-pair": 6,
+                      "context-pair": 6
+                    },
+                    "byLanguage": {
+                      "en": 8,
+                      "zh": 4
+                    },
+                    "changes": {
+                      "fixed": 1,
+                      "regressed": 6,
+                      "bothCorrect": 19,
+                      "bothWrong": 6
+                    }
+                  },
+                  "threshold": null
+                }
+              },
+              "unconditioned": {
+                "catalog.preview-intent": {
+                  "status": "NO_FEASIBLE_CALIBRATION",
+                  "errors": {
+                    "requests": 32,
+                    "correct": 12,
+                    "wrong": 20,
+                    "wrongHighConfidence": 0,
+                    "byType": {
+                      "wrong_candidate": 2,
+                      "false_abstain": 16,
+                      "false_accept_ambiguous": 2
+                    },
+                    "byCategory": {
+                      "direct-pair": 12,
+                      "context-pair": 6,
+                      "ambiguous-pair": 2
+                    },
+                    "byLanguage": {
+                      "en": 9,
+                      "zh": 11
+                    },
+                    "changes": {
+                      "fixed": 4,
+                      "regressed": 13,
+                      "bothCorrect": 8,
+                      "bothWrong": 7
+                    }
+                  },
+                  "threshold": null
+                },
+                "workshop.schedule-goal": {
+                  "status": "NO_FEASIBLE_CALIBRATION",
+                  "errors": {
+                    "requests": 32,
+                    "correct": 21,
+                    "wrong": 11,
+                    "wrongHighConfidence": 0,
+                    "byType": {
+                      "false_abstain": 6,
+                      "wrong_candidate": 2,
+                      "false_accept_ambiguous": 3
+                    },
+                    "byCategory": {
+                      "direct-pair": 2,
+                      "context-pair": 6,
+                      "ambiguous-pair": 3
+                    },
+                    "byLanguage": {
+                      "en": 7,
+                      "zh": 4
+                    },
+                    "changes": {
+                      "fixed": 3,
+                      "regressed": 5,
+                      "bothCorrect": 18,
+                      "bothWrong": 6
+                    }
+                  },
+                  "threshold": null
+                }
+              }
+            }
+          },
+          "paired-contrast": {
+            "actualUpdates": 160,
+            "losses": [
+              1.2127165188865057,
+              1.1405900721512143,
+              1.0538897712877582,
+              1.0236861822139915,
+              0.7439692633952724
+            ],
+            "familyEpochs": [
+              {
+                "epoch": 1,
+                "batches": 63,
+                "pairBatches": 20,
+                "positiveHingeBatches": 19,
+                "meanCE": 1.144753947144463,
+                "meanContrastOnPairs": 0.856328421831131,
+                "batchTraceSha256": "95cb8b6e72826e44535c4fc06976556dfc8e059e278b1fcc8c967da1b0ef14b9"
+              },
+              {
+                "epoch": 2,
+                "batches": 63,
+                "pairBatches": 20,
+                "positiveHingeBatches": 17,
+                "meanCE": 1.0838533152663519,
+                "meanContrastOnPairs": 0.7148831248283386,
+                "batchTraceSha256": "8f96a46c174b1701ac1967989bb3a3134f4a73f2ec3bb93661f72dd10fc60fca"
+              },
+              {
+                "epoch": 3,
+                "batches": 63,
+                "pairBatches": 20,
+                "positiveHingeBatches": 15,
+                "meanCE": 1.0028624714219145,
+                "meanContrastOnPairs": 0.6429440021514893,
+                "batchTraceSha256": "4fb859e03d593cd1efef042dee12be846c5dd896dc778bfd1babe42da574ce11"
+              },
+              {
+                "epoch": 4,
+                "batches": 63,
+                "pairBatches": 20,
+                "positiveHingeBatches": 8,
+                "meanCE": 0.9865743161182821,
+                "meanContrastOnPairs": 0.4676095187664032,
+                "batchTraceSha256": "863d0d6b80446820ceed3d8081b79a2c07adf2cc8a3fd129b7fb9afad0e4aeae"
+              },
+              {
+                "epoch": 5,
+                "batches": 63,
+                "pairBatches": 20,
+                "positiveHingeBatches": 11,
+                "meanCE": 0.7116541236626088,
+                "meanContrastOnPairs": 0.4071707367897034,
+                "batchTraceSha256": "e0c6ce65e9e9c427e91c6c0ef184fa9aa8541609b92b7c6397de6d7ab0e554f1"
+              }
+            ],
+            "seconds": 45.28297534200101,
+            "memory": {
+              "allocated": 6495339520,
+              "reserved": 6578765824
+            },
+            "assessments": {
+              "conditioned": {
+                "catalog.preview-intent": {
+                  "status": "NO_FEASIBLE_CALIBRATION",
+                  "errors": {
+                    "requests": 32,
+                    "correct": 12,
+                    "wrong": 20,
+                    "wrongHighConfidence": 0,
+                    "byType": {
+                      "wrong_candidate": 9,
+                      "false_abstain": 3,
+                      "false_accept_ambiguous": 8
+                    },
+                    "byCategory": {
+                      "direct-pair": 8,
+                      "context-pair": 4,
+                      "ambiguous-pair": 8
+                    },
+                    "byLanguage": {
+                      "en": 8,
+                      "zh": 12
+                    },
+                    "changes": {
+                      "fixed": 2,
+                      "regressed": 16,
+                      "bothCorrect": 10,
+                      "bothWrong": 4
+                    }
+                  },
+                  "threshold": null
+                },
+                "workshop.schedule-goal": {
+                  "status": "NO_FEASIBLE_CALIBRATION",
+                  "errors": {
+                    "requests": 32,
+                    "correct": 27,
+                    "wrong": 5,
+                    "wrongHighConfidence": 2,
+                    "byType": {
+                      "wrong_candidate": 4,
+                      "false_accept_ambiguous": 1
+                    },
+                    "byCategory": {
+                      "context-pair": 2,
+                      "direct-pair": 2,
+                      "ambiguous-pair": 1
+                    },
+                    "byLanguage": {
+                      "zh": 2,
+                      "en": 3
+                    },
+                    "changes": {
+                      "fixed": 3,
+                      "regressed": 1,
+                      "bothCorrect": 24,
+                      "bothWrong": 4
+                    }
+                  },
+                  "threshold": null
+                }
+              },
+              "unconditioned": {
+                "catalog.preview-intent": {
+                  "status": "NO_FEASIBLE_CALIBRATION",
+                  "errors": {
+                    "requests": 32,
+                    "correct": 12,
+                    "wrong": 20,
+                    "wrongHighConfidence": 0,
+                    "byType": {
+                      "wrong_candidate": 7,
+                      "false_abstain": 5,
+                      "false_accept_ambiguous": 8
+                    },
+                    "byCategory": {
+                      "direct-pair": 8,
+                      "context-pair": 5,
+                      "ambiguous-pair": 7
+                    },
+                    "byLanguage": {
+                      "zh": 10,
+                      "en": 10
+                    },
+                    "changes": {
+                      "fixed": 4,
+                      "regressed": 13,
+                      "bothCorrect": 8,
+                      "bothWrong": 7
+                    }
+                  },
+                  "threshold": null
+                },
+                "workshop.schedule-goal": {
+                  "status": "NO_FEASIBLE_CALIBRATION",
+                  "errors": {
+                    "requests": 32,
+                    "correct": 21,
+                    "wrong": 11,
+                    "wrongHighConfidence": 0,
+                    "byType": {
+                      "false_abstain": 5,
+                      "wrong_candidate": 2,
+                      "false_accept_ambiguous": 4
+                    },
+                    "byCategory": {
+                      "direct-pair": 1,
+                      "context-pair": 6,
+                      "ambiguous-pair": 4
+                    },
+                    "byLanguage": {
+                      "zh": 6,
+                      "en": 5
+                    },
+                    "changes": {
+                      "fixed": 3,
+                      "regressed": 5,
+                      "bothCorrect": 18,
+                      "bothWrong": 6
+                    }
+                  },
+                  "threshold": null
+                }
+              }
+            }
+          }
+        },
+        "conditioned": {
+          "pairedCE": 30,
+          "pairedContrast": 39,
+          "r3": 51,
+          "contextCE": 4,
+          "contextContrast": 10,
+          "contextR3": 8,
+          "workshopCE": 20,
+          "workshopContrast": 27,
+          "workshopR3": 25
+        },
+        "unconditioned": {
+          "pairedCE": 33,
+          "pairedContrast": 33
+        },
+        "matched": {
+          "conditioned": {
+            "catalog.preview-intent": {
+              "fixed": 4,
+              "regressed": 2,
+              "bothCorrect": 8,
+              "bothWrong": 18
+            },
+            "workshop.schedule-goal": {
+              "fixed": 8,
+              "regressed": 1,
+              "bothCorrect": 19,
+              "bothWrong": 4
+            }
+          },
+          "unconditioned": {
+            "catalog.preview-intent": {
+              "fixed": 7,
+              "regressed": 7,
+              "bothCorrect": 5,
+              "bothWrong": 13
+            },
+            "workshop.schedule-goal": {
+              "fixed": 4,
+              "regressed": 4,
+              "bothCorrect": 17,
+              "bothWrong": 7
+            }
+          }
+        }
+      },
+      "decision": "Matched contrast loss provides scoped context gain over identical paired CE, 12 fixes/3 regressions, context10/16 vs4/16, Workshop27/32 vs20/32; compared with R3 Workshop25/32 and context8/16, but Catalog12/32 and overall39/64 vs51/64. Both paired variants underfit relative to R9 and all calibration policies infeasible. Do not adopt either or select per-domain model on these small validation results. No blind weight/epoch sweep. Preserve reusable training mechanism and contrast evidence. Shift to actual native typed decision-time context/structured offer lifecycle and bounded alternative backend feasibility, rather than continuing small synthetic and architectural sweeps. Independent test remains unused.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r11-structured-offer-context-business-mechanism",
+      "status": "OBSERVED",
+      "source": "r11-structured-context-business-evidence.json; examples/native-domain-app/combined/decision-context.ts; verify-structured-context.ts",
+      "observation": {
+        "catalogTotalCents": 4800,
+        "workshopMakespans": [
+          10,
+          7
+        ],
+        "actualSolverCalls": 2,
+        "confirmations": 2,
+        "modelFixtureCalls": 2,
+        "structuredModelCalls": 0,
+        "structuredObservations": 8,
+        "wrongEffects": 0
+      },
+      "decision": "Business-owned explicit typed reply can replace semantic model inference for uniquely selected current offer, preserve existing native guard/confirmation. Missing structured context uses existing model; invalid explicit reply asks rather than guesses. Do not manufacture structured fields from text/evaluation labels; host issuance/lifecycle remains required. Mechanism validated on actual business execution, not a tuned-model quality claim.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r12-multilingual-nli-original-backend-witness",
+      "status": "OBSERVED",
+      "source": "infer-nli-alternative.py; r12-nli-alternative-actual-evidence.json",
+      "observation": {
+        "source": {
+          "repo": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+          "revision": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+          "files": [
+            {
+              "path": "README.md",
+              "bytes": 6514,
+              "sha256": "c6cc8ca44d55e6ff3dd75672c8fcc41c22ca18b551aa52fb5d611d720a5f966b"
+            },
+            {
+              "path": "added_tokens.json",
+              "bytes": 23,
+              "sha256": "fb697283833d25e2c711f1bc37730ecd8b20f4bd5f015db1d84aefe0adc9155a"
+            },
+            {
+              "path": "config.json",
+              "bytes": 1066,
+              "sha256": "4e4430c95100d613df80fa01276f231931e1b535557cf62fbb3cc50323e50cca"
+            },
+            {
+              "path": "model.safetensors",
+              "bytes": 557652046,
+              "sha256": "65af59b1ff4450b09ecbf13ca35c840dbf038b26ff8e10e5ea89ca724828ed1e"
+            },
+            {
+              "path": "special_tokens_map.json",
+              "bytes": 286,
+              "sha256": "9463f61e1b109a8eb4688b829260d7c6b1e6dff04c98ff7269bb89e2b92369b9"
+            },
+            {
+              "path": "spm.model",
+              "bytes": 4305025,
+              "sha256": "13c8d666d62a7bc4ac8f040aab68e942c861f93303156cc28f5c7e885d86d6e3"
+            },
+            {
+              "path": "tokenizer.json",
+              "bytes": 16331396,
+              "sha256": "3aca3ce69a0a35aeb144a52c4f1d41c4246b8785f8f398315cc8fb6b24057810"
+            },
+            {
+              "path": "tokenizer_config.json",
+              "bytes": 1256,
+              "sha256": "df9fd3a4482cc4a866788244824573fab8e74dadd1609d4f0e5997f9e96921dc"
+            }
+          ],
+          "config": {
+            "model_type": "deberta-v2",
+            "num_hidden_layers": 12,
+            "hidden_size": 768,
+            "id2label": {
+              "0": "entailment",
+              "1": "neutral",
+              "2": "contradiction"
+            }
+          },
+          "modelSha256": "20877fdcb8cc0136b80254323a093f7da4c3f62aecce42bc973185114f9f46db"
+        },
+        "requests": 224,
+        "candidatePairs": 672,
+        "panels": {
+          "calibration-conditioned.json": {
+            "sha256": "3d76b414b729a16d5a694b97c1543671e455c2eb1e2add34dbe95330933acec8",
+            "modelSha256": "4ec16a1806c9e7379f488eb14b674d0a1d382b76b138b044e5a8cdb166f987c6",
+            "requests": 48,
+            "candidatePairs": 144,
+            "truncated": 0,
+            "seconds": 23.32201454599999,
+            "loadSeconds": 2.494099251998705,
+            "runtime": {
+              "sourceSha256": "20877fdcb8cc0136b80254323a093f7da4c3f62aecce42bc973185114f9f46db",
+              "runnerSha256": "0346f5a240fce12e26f2d82dc0622fa7cf9b866405c4518f0568a52502e925f1",
+              "projection": {
+                "schema": "dh-nli-entailment-score/v1",
+                "premise": "Decision task + exact visible context JSON",
+                "hypothesis": "unchanged candidate definition, including abstain",
+                "normalize": "softmax of per-candidate log entailment probability",
+                "maxLen": 512
+              },
+              "parameters": 278811651,
+              "torch": "2.5.1+cu121"
+            }
+          },
+          "validation-conditioned.json": {
+            "sha256": "c2a227d1a4128645dfeee341aadbed281d83c09f92a0c72590b5a8ae72226ab5",
+            "modelSha256": "4ec16a1806c9e7379f488eb14b674d0a1d382b76b138b044e5a8cdb166f987c6",
+            "requests": 64,
+            "candidatePairs": 192,
+            "truncated": 0,
+            "seconds": 32.03902421500243,
+            "loadSeconds": 2.494099251998705,
+            "runtime": {
+              "sourceSha256": "20877fdcb8cc0136b80254323a093f7da4c3f62aecce42bc973185114f9f46db",
+              "runnerSha256": "0346f5a240fce12e26f2d82dc0622fa7cf9b866405c4518f0568a52502e925f1",
+              "projection": {
+                "schema": "dh-nli-entailment-score/v1",
+                "premise": "Decision task + exact visible context JSON",
+                "hypothesis": "unchanged candidate definition, including abstain",
+                "normalize": "softmax of per-candidate log entailment probability",
+                "maxLen": 512
+              },
+              "parameters": 278811651,
+              "torch": "2.5.1+cu121"
+            }
+          },
+          "calibration-unconditioned.json": {
+            "sha256": "6a8ad7411c55248876e26602fd17f01dd4601c6e39f4657966c89b376118ad55",
+            "modelSha256": "4ec16a1806c9e7379f488eb14b674d0a1d382b76b138b044e5a8cdb166f987c6",
+            "requests": 48,
+            "candidatePairs": 144,
+            "truncated": 0,
+            "seconds": 12.685273324001173,
+            "loadSeconds": 2.494099251998705,
+            "runtime": {
+              "sourceSha256": "20877fdcb8cc0136b80254323a093f7da4c3f62aecce42bc973185114f9f46db",
+              "runnerSha256": "0346f5a240fce12e26f2d82dc0622fa7cf9b866405c4518f0568a52502e925f1",
+              "projection": {
+                "schema": "dh-nli-entailment-score/v1",
+                "premise": "Decision task + exact visible context JSON",
+                "hypothesis": "unchanged candidate definition, including abstain",
+                "normalize": "softmax of per-candidate log entailment probability",
+                "maxLen": 512
+              },
+              "parameters": 278811651,
+              "torch": "2.5.1+cu121"
+            }
+          },
+          "validation-unconditioned.json": {
+            "sha256": "23e5b8accb648ee93b7fe7fb08a88cc7d4cf56aef94be230b65c1ef480eaa374",
+            "modelSha256": "4ec16a1806c9e7379f488eb14b674d0a1d382b76b138b044e5a8cdb166f987c6",
+            "requests": 64,
+            "candidatePairs": 192,
+            "truncated": 0,
+            "seconds": 16.99876019700605,
+            "loadSeconds": 2.494099251998705,
+            "runtime": {
+              "sourceSha256": "20877fdcb8cc0136b80254323a093f7da4c3f62aecce42bc973185114f9f46db",
+              "runnerSha256": "0346f5a240fce12e26f2d82dc0622fa7cf9b866405c4518f0568a52502e925f1",
+              "projection": {
+                "schema": "dh-nli-entailment-score/v1",
+                "premise": "Decision task + exact visible context JSON",
+                "hypothesis": "unchanged candidate definition, including abstain",
+                "normalize": "softmax of per-candidate log entailment probability",
+                "maxLen": 512
+              },
+              "parameters": 278811651,
+              "torch": "2.5.1+cu121"
+            }
+          }
+        },
+        "assessments": {
+          "conditioned": {
+            "catalog.preview-intent": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 14,
+                "wrong": 18,
+                "wrongHighConfidence": 0,
+                "byType": {
+                  "wrong_candidate": 10,
+                  "false_accept_ambiguous": 8
+                },
+                "byCategory": {
+                  "direct-pair": 8,
+                  "context-pair": 2,
+                  "ambiguous-pair": 8
+                },
+                "byLanguage": {
+                  "zh": 10,
+                  "en": 8
+                },
+                "changes": {
+                  "fixed": 2,
+                  "regressed": 14,
+                  "bothCorrect": 12,
+                  "bothWrong": 4
+                }
+              },
+              "threshold": null
+            },
+            "workshop.schedule-goal": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 10,
+                "wrong": 22,
+                "wrongHighConfidence": 0,
+                "byType": {
+                  "wrong_candidate": 10,
+                  "false_accept_ambiguous": 12
+                },
+                "byCategory": {
+                  "direct-pair": 6,
+                  "context-pair": 4,
+                  "ambiguous-pair": 12
+                },
+                "byLanguage": {
+                  "en": 14,
+                  "zh": 8
+                },
+                "changes": {
+                  "fixed": 2,
+                  "regressed": 17,
+                  "bothCorrect": 8,
+                  "bothWrong": 5
+                }
+              },
+              "threshold": null
+            }
+          },
+          "unconditioned": {
+            "catalog.preview-intent": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 18,
+                "wrong": 14,
+                "wrongHighConfidence": 0,
+                "byType": {
+                  "wrong_candidate": 4,
+                  "false_accept_ambiguous": 10
+                },
+                "byCategory": {
+                  "direct-pair": 2,
+                  "context-pair": 4,
+                  "ambiguous-pair": 8
+                },
+                "byLanguage": {
+                  "zh": 8,
+                  "en": 6
+                },
+                "changes": {
+                  "fixed": 5,
+                  "regressed": 8,
+                  "bothCorrect": 13,
+                  "bothWrong": 6
+                }
+              },
+              "threshold": null
+            },
+            "workshop.schedule-goal": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 14,
+                "wrong": 18,
+                "wrongHighConfidence": 0,
+                "byType": {
+                  "wrong_candidate": 8,
+                  "false_abstain": 4,
+                  "false_accept_ambiguous": 6
+                },
+                "byCategory": {
+                  "direct-pair": 6,
+                  "context-pair": 6,
+                  "ambiguous-pair": 6
+                },
+                "byLanguage": {
+                  "en": 12,
+                  "zh": 6
+                },
+                "changes": {
+                  "fixed": 2,
+                  "regressed": 11,
+                  "bothCorrect": 12,
+                  "bothWrong": 7
+                }
+              },
+              "threshold": null
+            }
+          }
+        },
+        "conditioned": {
+          "correct": 24,
+          "context": 10,
+          "direct": 14,
+          "ambiguous": 0
+        },
+        "unconditioned": {
+          "correct": 32
+        }
+      },
+      "decision": "Original NLI model under fixed entailment scoring is NOT_READY: context10/16 vs R3 8/16, but no safe abstentions and severe direct loss. Reject direct replacement; zero-shot evidence does not establish whether domain-tuned NLI fails. One bounded supervised three-way candidate-ranking/abstain experiment is justifiable if pursued, using sealed train only and existing quality gates; no model zoo, no new synthetic or test tuning. Independently maintain actual R11 structured interaction lifecycle and complete product delivery, not endless research.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r13-supervised-nli-ranking",
+      "status": "OBSERVED",
+      "source": "r13-nli-ranking-actual-evidence.json; train-nli-ranking.py; MODEL_RESEARCH_PRIORITY.md",
+      "observation": {
+        "updates": 160,
+        "candidateTrainingPairs": 1890,
+        "peakAllocatedBytes": 5612208128,
+        "seconds": 70.77560932099732,
+        "losses": [
+          1.1410433905465263,
+          1.0868613320210623,
+          0.7557286173253069,
+          0.5304620694516907,
+          0.41040624239082846
+        ],
+        "conditioned": {
+          "correct": 48,
+          "catalog": 22,
+          "workshop": 26,
+          "directCategory": 26,
+          "contextCategory": 10,
+          "ambiguousCategory": 12,
+          "abstainTarget": 14,
+          "abstainTargetDenominator": 22,
+          "clearTarget": 34,
+          "clearTargetDenominator": 42,
+          "highConfidenceWrong": 6
+        },
+        "unconditioned": {
+          "correct": 30
+        },
+        "matchedOriginal": {
+          "fixed": 28,
+          "regressed": 4
+        },
+        "baselineR3": {
+          "correct": 51
+        },
+        "calibration": {
+          "catalog": "NO_FEASIBLE_CALIBRATION",
+          "workshop": "VALIDATION_RATES_NOT_MET"
+        }
+      },
+      "decision": "R13 raises original NLI conditioned24/64 to48/64; context remains10/16; abstain-target rises2/22 to14/22. Workshop26/32 slightly exceeds R3 25/32 but fixed validation gates fail. R3 remains strongest overall observed development checkpoint, not qualified. Owner explicitly prioritizes model research over premature delivery. Next study multilingual tokenizer/embedding coverage and heldout-free train diagnostics, scoring architecture, parameter freezing, and context/abstention training in motivated controlled comparisons. No independent-test use or automatic adoption.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "foundation-r14-metadata-tokenizer-preflight",
+      "status": "OBSERVED",
+      "source": "r14-foundation-metadata.json; r14-tokenizer-report.json; foundation-tokenizer-preflight.py",
+      "observation": {
+        "metadataCandidates": 13,
+        "tokenizerCandidates": 5,
+        "diagnosticStrings": 14,
+        "metadataSha256": "a39b120ac1a680e1fbaa53c42e0262f1c9514bb2253ed5a392b99e6856ce72e8",
+        "tokenizerSha256": "06589214b31171cf6b5dfcf39aff7706123c33456360267a39a564764ed50e3f",
+        "metrics": [
+          {
+            "id": "allenai/olmicro-275m-base",
+            "revision": "04437a6ce781aa9fbd3063f74d372cf7e1999c06",
+            "vocabSize": 100278,
+            "summary": {
+              "en": {
+                "tokens": 36,
+                "graphemes": 177,
+                "bytes": 177,
+                "unknown": 0,
+                "exactRoundTrip": 4
+              },
+              "zh": {
+                "tokens": 47,
+                "graphemes": 50,
+                "bytes": 150,
+                "unknown": 0,
+                "exactRoundTrip": 4
+              },
+              "my": {
+                "tokens": 272,
+                "graphemes": 87,
+                "bytes": 397,
+                "unknown": 0,
+                "exactRoundTrip": 4
+              },
+              "mixed": {
+                "tokens": 71,
+                "graphemes": 67,
+                "bytes": 129,
+                "unknown": 0,
+                "exactRoundTrip": 2
+              }
+            }
+          },
+          {
+            "id": "Qwen/Qwen3.5-0.8B-Base",
+            "revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+            "vocabSize": 248066,
+            "summary": {
+              "en": {
+                "tokens": 36,
+                "graphemes": 177,
+                "bytes": 177,
+                "unknown": 0,
+                "exactRoundTrip": 4
+              },
+              "zh": {
+                "tokens": 32,
+                "graphemes": 50,
+                "bytes": 150,
+                "unknown": 0,
+                "exactRoundTrip": 4
+              },
+              "my": {
+                "tokens": 83,
+                "graphemes": 87,
+                "bytes": 397,
+                "unknown": 0,
+                "exactRoundTrip": 4
+              },
+              "mixed": {
+                "tokens": 49,
+                "graphemes": 67,
+                "bytes": 129,
+                "unknown": 0,
+                "exactRoundTrip": 2
+              }
+            }
+          },
+          {
+            "id": "inclusionAI/Ling-3.0-tiny-base",
+            "revision": "bab7297fa02713af237e378bf21107718b8e0e1a",
+            "vocabSize": 157153,
+            "summary": {
+              "en": {
+                "tokens": 36,
+                "graphemes": 177,
+                "bytes": 177,
+                "unknown": 0,
+                "exactRoundTrip": 4
+              },
+              "zh": {
+                "tokens": 31,
+                "graphemes": 50,
+                "bytes": 150,
+                "unknown": 0,
+                "exactRoundTrip": 4
+              },
+              "my": {
+                "tokens": 272,
+                "graphemes": 87,
+                "bytes": 397,
+                "unknown": 0,
+                "exactRoundTrip": 4
+              },
+              "mixed": {
+                "tokens": 79,
+                "graphemes": 67,
+                "bytes": 129,
+                "unknown": 0,
+                "exactRoundTrip": 2
+              }
+            }
+          },
+          {
+            "id": "google/gemma-4-E2B",
+            "revision": "433813a669639fd7eaa83155828e9000ed357d53",
+            "vocabSize": 262144,
+            "summary": {
+              "en": {
+                "tokens": 36,
+                "graphemes": 177,
+                "bytes": 177,
+                "unknown": 0,
+                "exactRoundTrip": 4
+              },
+              "zh": {
+                "tokens": 37,
+                "graphemes": 50,
+                "bytes": 150,
+                "unknown": 0,
+                "exactRoundTrip": 4
+              },
+              "my": {
+                "tokens": 51,
+                "graphemes": 87,
+                "bytes": 397,
+                "unknown": 0,
+                "exactRoundTrip": 4
+              },
+              "mixed": {
+                "tokens": 40,
+                "graphemes": 67,
+                "bytes": 129,
+                "unknown": 0,
+                "exactRoundTrip": 2
+              }
+            }
+          },
+          {
+            "id": "jhu-clsp/mmBERT-small",
+            "revision": "abc32620dd4f6ab06f5fbe905dc25f310618e09f",
+            "vocabSize": 256000,
+            "summary": {
+              "en": {
+                "tokens": 36,
+                "graphemes": 177,
+                "bytes": 177,
+                "unknown": 0,
+                "exactRoundTrip": 0
+              },
+              "zh": {
+                "tokens": 39,
+                "graphemes": 50,
+                "bytes": 150,
+                "unknown": 0,
+                "exactRoundTrip": 0
+              },
+              "my": {
+                "tokens": 116,
+                "graphemes": 87,
+                "bytes": 397,
+                "unknown": 0,
+                "exactRoundTrip": 0
+              },
+              "mixed": {
+                "tokens": 52,
+                "graphemes": 67,
+                "bytes": 129,
+                "unknown": 0,
+                "exactRoundTrip": 0
+              }
+            }
+          }
+        ],
+        "environment": {
+          "torch": "2.5.1+cu121",
+          "transformers": "5.12.1",
+          "gpu": "V100",
+          "fla": false,
+          "causal_conv1d": false,
+          "peft": false
+        },
+        "nativeConfig": {
+          "olmicro": false,
+          "qwen35": true,
+          "ling": false,
+          "gemma4": true,
+          "mmbert": true
+        },
+        "olmicroSourceScan": {
+          "configurationSha256": "c02d1b5b3c9981464e3e35fe146f297cbf43be3c5406fa7858d645e648bac966",
+          "modelingSha256": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1",
+          "observed": "AutoModel mapping and torch fallback in pinned source; custom model code requires explicit local review; no runtime claim from static scan"
+        }
+      },
+      "decision": "Do cheap metadata/tokenizer gate before any large download. Use raw checkpoint tensor element count, not marketing names or effective active parameters. High Burmese token fragmentation is an adaptation hypothesis, not rejection or language competence evidence. mmBERT raw decode adds leading space; distinguish reversible convention from loss, evaluate actual frontend normalization. New architecture support depends on installed trainer and kernel availability, native config recognition alone does not prove training. Prefer small Olmicro for actual D1 conversion and vocabulary extension witness, Qwen3.5 as efficiency comparator after preflight. Preserve exact source pins and raw evidence. No full-model quality or language adaptation established by this batch.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "foundation-r14-olmicro-typed-conversion-and-export",
+      "status": "OBSERVED",
+      "source": "test-olmicro-typed-conversion.py; export-olmicro-decision-only.py; r14-olmicro-t0-receipt.json; r14-olmicro-decision-export-receipt.json",
+      "observation": {
+        "t0": {
+          "schema": "dh-typed-foundation-t0/v1",
+          "status": "ACTUAL_D1_MECHANISM_PASS_NOT_QUALIFIED",
+          "baseRevision": "04437a6ce781aa9fbd3063f74d372cf7e1999c06",
+          "sourcePins": {
+            "config.json": "1900e8c4d0650adc1a522f3f1267f33dc3bab0c1dd3bd35e8d8e967861593b45",
+            "configuration_olmicro.py": "c02d1b5b3c9981464e3e35fe146f297cbf43be3c5406fa7858d645e648bac966",
+            "modeling_olmicro.py": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1",
+            "model.safetensors": "bb77306893c698ce69e17d66c6eb855da8766147bf6ecff74f2b5afdbe31ff9d",
+            "tokenizer.json": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+            "tokenizer_config.json": "61ee5d6512841da94f3a8efbea2865d9436d414efaabe900a389741ab2b2537a"
+          },
+          "runnerSha256": "b51549cc424d1000afc71a9c76180aadbe5741262dd57a3fb5ed4b162acc2849",
+          "trainSha256": "609d40c9bcaeade0d3ff0c65b04c5ee733438676d9f772759a96a62d89a31d0c",
+          "trainRowId": "author-v1-catalog-06-1",
+          "device": "cuda",
+          "fullParameters": 275493760,
+          "backboneParameters": 211268480,
+          "untiedOutputParameters": 64225280,
+          "headParameters": 641,
+          "partialBackboneGradientParameters": 640,
+          "candidateTokens": {
+            "not-preview": 100,
+            "preview": 101,
+            "abstain": 103
+          },
+          "lossBeforeUpdate": 0.9439194202423096,
+          "lossAfterUpdate": 0.5200210809707642,
+          "actualHeadUpdates": 1,
+          "actualBackboneUpdates": 0,
+          "nativeLMReadoutParity": true,
+          "candidateOrderParity": true,
+          "headStrictReload": true,
+          "headSha256": "cf02b0c95a65763000c5408b228642aeb8c170c9a1f56c7b1476f48a9d6e2c2b",
+          "memory": {
+            "allocated": 1137228800,
+            "reserved": 1214251008
+          },
+          "seconds": 1.8302561109958333,
+          "scope": "one sealed train row, partial norm gradient and head-only update/reload; not full model training or language/decision quality",
+          "quality": "NOT_QUALIFIED"
+        },
+        "export": {
+          "schema": "dh-decision-only-export-mechanism/v1",
+          "status": "ACTUAL_EXPORT_STRICT_RELOAD_PASS_NOT_QUALIFIED",
+          "sourceRevision": "04437a6ce781aa9fbd3063f74d372cf7e1999c06",
+          "sourceWeightSha256": "bb77306893c698ce69e17d66c6eb855da8766147bf6ecff74f2b5afdbe31ff9d",
+          "sourceT0ReceiptSha256": "b315668511f017d3003046dfb4cc8e9ce3fd4c8fa3563723ea70a7a741b9de3a",
+          "runnerSha256": "ae646db76d2fbae50c3d0b28065fec0bcbce35070bb793898be68c318697b3be",
+          "trainRowId": "author-v1-catalog-06-1",
+          "originalParameters": 275493760,
+          "decisionParameters": 211269121,
+          "originalWeightBytes": 551009096,
+          "exportWeightBytes": 422560020,
+          "cpuScoreParityBitExact": true,
+          "files": [
+            {
+              "path": "config.json",
+              "bytes": 1544,
+              "sha256": "e79d014c9ae1397ea18b08815f6d41c316a8033894c112e05542ebf296d38eb9"
+            },
+            {
+              "path": "configuration_olmicro.py",
+              "bytes": 8604,
+              "sha256": "c02d1b5b3c9981464e3e35fe146f297cbf43be3c5406fa7858d645e648bac966"
+            },
+            {
+              "path": "decision-head.safetensors",
+              "bytes": 2700,
+              "sha256": "cf02b0c95a65763000c5408b228642aeb8c170c9a1f56c7b1476f48a9d6e2c2b"
+            },
+            {
+              "path": "model.safetensors",
+              "bytes": 422557320,
+              "sha256": "159e92d6a7b4b2c9ed224264bd8672e325396bee21f7e2ce7944c54910953b02"
+            },
+            {
+              "path": "modeling_olmicro.py",
+              "bytes": 48232,
+              "sha256": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1"
+            },
+            {
+              "path": "tokenizer.json",
+              "bytes": 7137558,
+              "sha256": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300"
+            },
+            {
+              "path": "tokenizer_config.json",
+              "bytes": 332,
+              "sha256": "61ee5d6512841da94f3a8efbea2865d9436d414efaabe900a389741ab2b2537a"
+            }
+          ],
+          "seconds": 5.161353484996653,
+          "quality": "NOT_QUALIFIED",
+          "scope": "one actual T0 training row, exact source backbone, head-only adapted, export/reload mechanism not domain quality or production packaging"
+        },
+        "downloadJob": "job_01M93623TP00PCP1ADD7KT272R",
+        "mechanismJob": "job_01M9369B4100AJTCEJPX3YR5Y1",
+        "exportJob": "job_01M936C7GC00AT9E2QMMVJ2SG7",
+        "readbackJob": "job_01M936ER7V002H3X9WM79PR97M"
+      },
+      "decision": "Actual 275M Olmicro D1 last-valid-state candidate score mechanism passes on pinned source and one accepted train row. Pure torch fallback runs on V100 without FLA; 641 parameter head actually updated once, finite nonzero final norm gradient, no backbone update; native LM hidden readout and candidate order parity, strict head reload. Separate decision-only export removes untied 64.225M LM output parameters and preserves exact source BF16 backbone, CPU same-row score bit-exact after actual backbone+head strict reload. Weight bytes 551009096→422560020, about23.3% less. Source full LM remains for language CPT; not full trained head, domain quality, runtime speed comparison, arbitrary candidates or production deployment. Next matched D1/D2 head conversion on same pinned foundation and sealed training rows, actual training/cal/val, then language CPT and vocabulary extension on separately prepared train corpus. Test additional backbone only after preflight; no automatic large sweep.",
+      "quality": "NOT_QUALIFIED"
+    }
+  ]
+}
