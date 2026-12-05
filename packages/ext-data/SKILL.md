@@ -7,3 +7,5 @@
 
 - parseCsv(text,limits) / formatCsv(rows,limits): bounded literal CSV, explicit bytes/rows/columns. No implicit header or scalar coercion, caller handles formula-injection policy.
 - diffRecords(before,after,maxRows?): unique keyed records, fingerprint equality, added/removed/changed/unchanged.
+
+- summarizeNumbers(values,maxRows?), aggregateGroups(rows,maxRows?,maxGroups?): finite numeric count/sum/min/max/mean; no coercion; empty summary has null min/max/mean. validateRecord(value,fields,allowUnknown?): explicit flat required/optional scalar fields, no getters, coercion or full JSON Schema.

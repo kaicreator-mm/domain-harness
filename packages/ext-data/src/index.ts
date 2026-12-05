@@ -69,3 +69,5 @@ export async function fileFingerprint(path:string,maxBytes:number):Promise<strin
 
 export {parseCsv,formatCsv,diffRecords} from './records.js';
 export type {CsvLimits,KeyedRecord} from './records.js';
+export {summarizeNumbers,aggregateGroups,validateRecord} from './aggregate.js';
+export type {NumericSummary,NumericGroupRow,FieldType,RecordField,RecordIssue} from './aggregate.js';

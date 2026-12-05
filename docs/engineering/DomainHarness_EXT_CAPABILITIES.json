@@ -66,12 +66,39 @@
           "kind": "interface"
         },
         {
+          "name": "FieldType",
+          "kind": "type"
+        },
+        {
           "name": "FingerprintValue",
           "kind": "type"
         },
         {
           "name": "KeyedRecord",
           "kind": "interface"
+        },
+        {
+          "name": "NumericGroupRow",
+          "kind": "interface"
+        },
+        {
+          "name": "NumericSummary",
+          "kind": "interface"
+        },
+        {
+          "name": "RecordField",
+          "kind": "interface"
+        },
+        {
+          "name": "RecordIssue",
+          "kind": "interface"
+        },
+        {
+          "name": "aggregateGroups",
+          "kind": "function",
+          "signatures": [
+            "(rows: readonly NumericGroupRow[], maxRows?: number, maxGroups?: number): { count: number; sum: number; min: number | null; max: number | null; mean: number | null; group: string; }[]"
+          ]
         },
         {
           "name": "contentFingerprint",
@@ -106,6 +133,20 @@
           "kind": "function",
           "signatures": [
             "(text: string, l: CsvLimits): string[][]"
+          ]
+        },
+        {
+          "name": "summarizeNumbers",
+          "kind": "function",
+          "signatures": [
+            "(values: readonly number[], maxRows?: number): NumericSummary"
+          ]
+        },
+        {
+          "name": "validateRecord",
+          "kind": "function",
+          "signatures": [
+            "(value: unknown, fields: readonly RecordField[], allowUnknown?: boolean): { readonly valid: boolean; readonly issues: readonly RecordIssue[]; }"
           ]
         }
       ]
@@ -236,7 +277,34 @@
           "kind": "interface"
         },
         {
+          "name": "LexicalLimits",
+          "kind": "interface"
+        },
+        {
+          "name": "LexicalMatch",
+          "kind": "interface"
+        },
+        {
+          "name": "LexicalSearchElement",
+          "kind": "class",
+          "constructors": [
+            "(documents: readonly TokenDocument[], limits: LexicalLimits): LexicalSearchElement"
+          ],
+          "members": [
+            {
+              "name": "search",
+              "signatures": [
+                "(query: readonly string[], limit: number): LexicalMatch[]"
+              ]
+            }
+          ]
+        },
+        {
           "name": "RankedSource",
+          "kind": "interface"
+        },
+        {
+          "name": "TokenDocument",
           "kind": "interface"
         },
         {
@@ -377,6 +445,21 @@
           "kind": "interface"
         },
         {
+          "name": "EmbeddingRankElement",
+          "kind": "class",
+          "constructors": [
+            "(embedding: EmbeddingElement): EmbeddingRankElement"
+          ],
+          "members": [
+            {
+              "name": "rank",
+              "signatures": [
+                "(query: string, candidates: readonly TextCandidate[], limit: number, signal?: AbortSignal): Promise<TextRankingResult>"
+              ]
+            }
+          ]
+        },
+        {
           "name": "EmbeddingResult",
           "kind": "interface"
         },
@@ -424,10 +507,33 @@
           "kind": "interface"
         },
         {
+          "name": "SimilarityRank",
+          "kind": "interface"
+        },
+        {
+          "name": "TextCandidate",
+          "kind": "interface"
+        },
+        {
+          "name": "TextRankingResult",
+          "kind": "interface"
+        },
+        {
+          "name": "VectorCandidate",
+          "kind": "interface"
+        },
+        {
           "name": "cosineSimilarity",
           "kind": "function",
           "signatures": [
             "(a: readonly number[], b: readonly number[]): number"
+          ]
+        },
+        {
+          "name": "rankVectors",
+          "kind": "function",
+          "signatures": [
+            "(query: readonly number[], candidates: readonly VectorCandidate[], limit: number): SimilarityRank[]"
           ]
         }
       ]
@@ -605,6 +711,14 @@
       "skill": "packages/ext-solver/SKILL.md",
       "exports": [
         {
+          "name": "DependencyPlan",
+          "kind": "interface"
+        },
+        {
+          "name": "DependencyTask",
+          "kind": "interface"
+        },
+        {
           "name": "ResourceSchedule",
           "kind": "interface"
         },
@@ -619,6 +733,13 @@
         {
           "name": "ResourceTask",
           "kind": "interface"
+        },
+        {
+          "name": "planDependencies",
+          "kind": "function",
+          "signatures": [
+            "(tasks: readonly DependencyTask[], maxTasks?: number, maxEdges?: number): DependencyPlan"
+          ]
         },
         {
           "name": "solveResourceSchedule",

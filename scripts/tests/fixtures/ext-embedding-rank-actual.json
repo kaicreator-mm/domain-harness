@@ -1,0 +1,34 @@
+{
+  "status": "EMBEDDING_RANK_ACTUAL_PASS_SCOPED",
+  "query": "维修工单排程",
+  "candidates": [
+    {
+      "id": "repair",
+      "text": "设备维修时间安排"
+    },
+    {
+      "id": "inventory",
+      "text": "图书库存"
+    }
+  ],
+  "result": {
+    "model": "embedding-3",
+    "responseSha256": "ad582907c6d9aa10b547d2fc7c7b0037117e5051164b078cc4b5ce0f701f7394",
+    "ranks": [
+      {
+        "id": "repair",
+        "score": 0.8739243392344227
+      },
+      {
+        "id": "inventory",
+        "score": 0.6530969687238681
+      }
+    ],
+    "providerUsage": {
+      "input": 23,
+      "total": 23
+    }
+  },
+  "modelCalls": 1,
+  "runtime": "22.12.0"
+}

@@ -15,3 +15,5 @@ const fileDigest = await fileFingerprint('result.json',1024*1024);
 
 ## Common data operations
 parseCsv(text,limits), formatCsv(rows,limits) operate on bounded literal string cells (comma, quotes and CRLF/LF). No formula escaping or implicit numeric conversion; business owns spreadsheet safety and schema. diffRecords(before,after,maxRows?) compares unique string IDs using bounded stable fingerprints; returns added/removed/changed/unchanged IDs.
+
+- summarizeNumbers(values,maxRows?), aggregateGroups(rows,maxRows?,maxGroups?): finite numeric count/sum/min/max/mean; no coercion; empty summary has null min/max/mean. validateRecord(value,fields,allowUnknown?): explicit flat required/optional scalar fields, no getters, coercion or full JSON Schema.

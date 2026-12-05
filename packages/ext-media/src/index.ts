@@ -33,8 +33,8 @@ export class MediaElement{
       const temporary=join(dir,'output.'+extension);
       const result=await produce(temporary);
       try{await link(temporary,output);}catch(e){
-        if((e as NodeJS.ErrnoException).code==='EEXIST')throw Error('MEDIA_OUTPUT_EXISTS');
-        throw Error('MEDIA_PUBLISH_FAILED');
+        if((e as NodeJS.ErrnoException).code==='EEXIST')throw Error('MEDIA_OUTPUT_EXISTS',{cause:e});
+        throw Error('MEDIA_PUBLISH_FAILED',{cause:e});
       }
       return result;
     }finally{await rm(dir,{recursive:true,force:true});}

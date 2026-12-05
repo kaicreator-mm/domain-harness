@@ -10,3 +10,5 @@
 
 - EmbeddingElement(profile:EmbeddingProfile).embed(texts,signal?): independent HTTPS text vectors, at most 64 strings per call, dimensions <=2048, actual response/usage; no implicit retries.
 - cosineSimilarity(a,b): numeric vector similarity, not probability.
+
+- rankVectors(query,candidates,limit): exact bounded cosine ranks, stable ties. EmbeddingRankElement(embedding).rank(query,candidates,limit,signal?): single batch of up to 63 candidates through actual EmbeddingElement, returns actual provider response identity and ranks; not cross-encoder reranking or calibrated probabilities.

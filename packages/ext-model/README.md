@@ -12,3 +12,5 @@ Laya 真实可选 runner 与业务见 examples/qualification/typed-decision；�
 
 ## Independent embeddings
 EmbeddingElement(profile).embed(texts,signal?) returns actual validated vectors, input and response identity plus reported usage. HttpEmbeddingDecisionAdapter composes it, preserving prior candidate/abstain rules. HTTPS only, bounded request/response, trusted credentials and endpoint; no provider weight or business accuracy qualification. Reuse for SDK vector retrieval, ranking and decision workflows.
+
+- rankVectors(query,candidates,limit): exact bounded cosine ranks, stable ties. EmbeddingRankElement(embedding).rank(query,candidates,limit,signal?): single batch of up to 63 candidates through actual EmbeddingElement, returns actual provider response identity and ranks; not cross-encoder reranking or calibrated probabilities.

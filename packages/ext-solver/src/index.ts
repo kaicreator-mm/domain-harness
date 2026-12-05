@@ -98,3 +98,5 @@ export function solveResourceSchedule(input:ResourceScheduleInput,limits:Resourc
   }
   return best?{status:'COMPLETE',value:best}:{status:'REJECT',reason:{code:'NO_FEASIBLE_PLAN',message:'NO_FEASIBLE_PLAN'}};
 }
+export {planDependencies} from './dependencies.js';
+export type {DependencyTask,DependencyPlan} from './dependencies.js';

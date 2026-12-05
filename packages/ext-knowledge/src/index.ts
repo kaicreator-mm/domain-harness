@@ -14,3 +14,5 @@ export function fuseRankings(sources:readonly RankedSource[],limit:number,k=60,m
     }
   }return [...found.values()].sort((a,b)=>b.score-a.score||(a.id<b.id?-1:a.id>b.id?1:0)).slice(0,limit);
 }
+export {LexicalSearchElement} from './lexical.js';
+export type {TokenDocument,LexicalMatch,LexicalLimits} from './lexical.js';

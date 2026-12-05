@@ -35,3 +35,5 @@ export type {KnnRegressionInput,KnnRegressionResult} from './regression.js';
 export {HttpEmbeddingDecisionAdapter,EmbeddingElement,cosineSimilarity} from './embedding-decision.js';
 export type {EmbeddingProfile,EmbeddingResult,EmbeddingDecisionProfile,EmbeddingDecisionObservation} from './embedding-decision.js';
 
+export {rankVectors,EmbeddingRankElement} from './ranking.js';
+export type {VectorCandidate,SimilarityRank,TextCandidate,TextRankingResult} from './ranking.js';
