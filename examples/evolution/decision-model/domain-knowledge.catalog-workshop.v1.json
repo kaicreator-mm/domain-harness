@@ -1,0 +1,15 @@
+{
+  "schema": "dh-domain-decision-knowledge/v1",
+  "id": "catalog-workshop-intent-guidance-v1",
+  "scope": "decision-time domain knowledge, derived from frozen domain contracts and sealed train references only; no validation/test examples, labels, outcomes or instance lookup",
+  "contracts": {
+    "catalog.preview-intent": {
+      "guidance": "Price or total without ordering is a preview. Stock, reservation or order requests differ. Resolve a short reply using one visible prior offer; unresolved or conflicting intent: ask. No effect permission.",
+      "source": "Catalog preview-intent goal, eligible choice definitions, read-only native boundary and train reference semantics"
+    },
+    "workshop.schedule-goal": {
+      "guidance": "Use the authorized calendar for current planning; hypothetical planning is comparison only. Resolve a short reply using one visible prior offer; unresolved or conflicting intent: ask. Confirm separately; never change the calendar or select a scenario.",
+      "source": "Workshop schedule-goal goal, eligible choice definitions, native confirmation and solver boundary, and train reference semantics"
+    }
+  }
+}
