@@ -45,7 +45,7 @@ def main():
     params["shuffle_options"]=tuple(params["shuffle_options"])
     config=TrainConfig(**params)
     max_len,head_max_len=config.max_len,config.head_max_len
-    items,skipped=items_from_rows(tok,rows,max_len,head_max_len)
+    items,skipped=items_from_rows(tok,rows,max_len,head_max_len,label_smoothing=config.label_smoothing)
     assert not skipped and len(items)==len(rows),(len(items),skipped)
     start=time.monotonic();torch.cuda.reset_peak_memory_stats()
     log=io.StringIO()
