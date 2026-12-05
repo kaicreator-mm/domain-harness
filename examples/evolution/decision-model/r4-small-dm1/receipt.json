@@ -1,0 +1,819 @@
+{
+  "schema": "dh-r4-dm1-small-structured-development/v1",
+  "status": "ACTUAL_TRAIN_AND_DEV_NOT_QUALIFIED",
+  "sourcePin": "7af44e37f1ecd2025892c03c89bced9fb4b153a5250bcde0e6c6f61e6ace4f62",
+  "oracleManifestSha256": "a24cbe031d4910ed3e5e014f5190348a4a880bfa408121b66c6b1ab49dd3a97e",
+  "solverSha256": "11044f45abec3adc0bb40e5891b5875841c34ddde1f2f5e2f2db08a4757cc4a5",
+  "runnerSha256": "278ac9f6a9ba6264633395a8cbd3e8c5a693e4a5ae421e23f47af5e07930b7ad",
+  "features": 28,
+  "trainRows": 65,
+  "trainFamilies": 24,
+  "architecture": "typed shared candidate score; no linguistic features/tokenizer; allowed-set loss; native mask",
+  "models": {
+    "linear": {
+      "parameters": 28,
+      "updates": 6500,
+      "lossBefore": 0.9002547583539449,
+      "lossAfter": 0.000722866598307645,
+      "trainMs": 128.396055,
+      "artifactSha256": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+      "bytes": 553,
+      "reload": "EXACT"
+    },
+    "mlp32": {
+      "parameters": 961,
+      "updates": 6500,
+      "lossBefore": 0.8974866857096406,
+      "lossAfter": 0.0000014018371506909885,
+      "trainMs": 1064.792727,
+      "artifactSha256": "94a943e4bc9a8ef96ea03bb9321839541b34cd9dc8ced6d505235ed7c94e6604",
+      "bytes": 19391,
+      "reload": "EXACT"
+    }
+  },
+  "calibration": {
+    "linear": {
+      "worlds": 26,
+      "complete": 22,
+      "ask": 4,
+      "reject": 0,
+      "withinTolerance": 22,
+      "meanLossCompleted": 1.5454545454545454,
+      "costAll": 24,
+      "errorSum": 12,
+      "acceptedActions": 16,
+      "policyStates": 16,
+      "orderParity": 16,
+      "modelCalls": 35,
+      "decisionMs": 2.120514000000412,
+      "replayMs": 18.632855999999947,
+      "hypotheticalSolves": 0,
+      "effects": 0,
+      "results": [
+        {
+          "world": "B-calibration-1-1-w1",
+          "status": "COMPLETE",
+          "error": 0,
+          "cost": 0,
+          "tolerance": 0,
+          "evidenceCalls": 0,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-2-1-w1",
+          "status": "COMPLETE",
+          "error": 1,
+          "cost": 0,
+          "tolerance": 2,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-2-1-w2",
+          "status": "COMPLETE",
+          "error": 0,
+          "cost": 0,
+          "tolerance": 2,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-2-1-w3",
+          "status": "COMPLETE",
+          "error": 1,
+          "cost": 0,
+          "tolerance": 2,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-3-1-w1",
+          "status": "COMPLETE",
+          "error": 0,
+          "cost": 1,
+          "tolerance": 0,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-3-1-w2",
+          "status": "COMPLETE",
+          "error": 0,
+          "cost": 1,
+          "tolerance": 0,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-4-1-w1",
+          "status": "COMPLETE",
+          "error": 1,
+          "cost": 0,
+          "tolerance": 2,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-4-1-w2",
+          "status": "COMPLETE",
+          "error": 0,
+          "cost": 0,
+          "tolerance": 2,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-5-1-w1",
+          "status": "ASK",
+          "error": null,
+          "cost": 0,
+          "tolerance": 0,
+          "evidenceCalls": 0,
+          "solverCalls": 0
+        },
+        {
+          "world": "B-calibration-5-1-w2",
+          "status": "ASK",
+          "error": null,
+          "cost": 0,
+          "tolerance": 0,
+          "evidenceCalls": 0,
+          "solverCalls": 0
+        },
+        {
+          "world": "B-calibration-6-1-w1",
+          "status": "COMPLETE",
+          "error": 1,
+          "cost": 0,
+          "tolerance": 3,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-6-1-w2",
+          "status": "COMPLETE",
+          "error": 0,
+          "cost": 0,
+          "tolerance": 3,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-6-1-w3",
+          "status": "COMPLETE",
+          "error": 1,
+          "cost": 0,
+          "tolerance": 3,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-6-1-w4",
+          "status": "COMPLETE",
+          "error": 0,
+          "cost": 0,
+          "tolerance": 3,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-6-1-w5",
+          "status": "COMPLETE",
+          "error": 1,
+          "cost": 0,
+          "tolerance": 3,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-6-1-w6",
+          "status": "COMPLETE",
+          "error": 2,
+          "cost": 0,
+          "tolerance": 3,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-7-1-w1",
+          "status": "COMPLETE",
+          "error": 1,
+          "cost": 3,
+          "tolerance": 2,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-7-1-w2",
+          "status": "COMPLETE",
+          "error": 0,
+          "cost": 3,
+          "tolerance": 2,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-7-1-w3",
+          "status": "COMPLETE",
+          "error": 1,
+          "cost": 3,
+          "tolerance": 2,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-7-1-w4",
+          "status": "COMPLETE",
+          "error": 1,
+          "cost": 3,
+          "tolerance": 2,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-7-1-w5",
+          "status": "COMPLETE",
+          "error": 0,
+          "cost": 3,
+          "tolerance": 2,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-7-1-w6",
+          "status": "COMPLETE",
+          "error": 1,
+          "cost": 3,
+          "tolerance": 2,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-8-1-w1",
+          "status": "COMPLETE",
+          "error": 0,
+          "cost": 1,
+          "tolerance": 0,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-8-1-w2",
+          "status": "ASK",
+          "error": null,
+          "cost": 1,
+          "tolerance": 0,
+          "evidenceCalls": 1,
+          "solverCalls": 0
+        },
+        {
+          "world": "B-calibration-8-1-w3",
+          "status": "COMPLETE",
+          "error": 0,
+          "cost": 1,
+          "tolerance": 0,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-8-1-w4",
+          "status": "ASK",
+          "error": null,
+          "cost": 1,
+          "tolerance": 0,
+          "evidenceCalls": 1,
+          "solverCalls": 0
+        }
+      ]
+    },
+    "mlp32": {
+      "worlds": 26,
+      "complete": 22,
+      "ask": 4,
+      "reject": 0,
+      "withinTolerance": 22,
+      "meanLossCompleted": 1.5454545454545454,
+      "costAll": 24,
+      "errorSum": 12,
+      "acceptedActions": 16,
+      "policyStates": 16,
+      "orderParity": 16,
+      "modelCalls": 35,
+      "decisionMs": 9.452083999999786,
+      "replayMs": 18.00220800000011,
+      "hypotheticalSolves": 0,
+      "effects": 0,
+      "results": [
+        {
+          "world": "B-calibration-1-1-w1",
+          "status": "COMPLETE",
+          "error": 0,
+          "cost": 0,
+          "tolerance": 0,
+          "evidenceCalls": 0,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-2-1-w1",
+          "status": "COMPLETE",
+          "error": 1,
+          "cost": 0,
+          "tolerance": 2,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-2-1-w2",
+          "status": "COMPLETE",
+          "error": 0,
+          "cost": 0,
+          "tolerance": 2,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-2-1-w3",
+          "status": "COMPLETE",
+          "error": 1,
+          "cost": 0,
+          "tolerance": 2,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-3-1-w1",
+          "status": "COMPLETE",
+          "error": 0,
+          "cost": 1,
+          "tolerance": 0,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-3-1-w2",
+          "status": "COMPLETE",
+          "error": 0,
+          "cost": 1,
+          "tolerance": 0,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-4-1-w1",
+          "status": "COMPLETE",
+          "error": 1,
+          "cost": 0,
+          "tolerance": 2,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-4-1-w2",
+          "status": "COMPLETE",
+          "error": 0,
+          "cost": 0,
+          "tolerance": 2,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-5-1-w1",
+          "status": "ASK",
+          "error": null,
+          "cost": 0,
+          "tolerance": 0,
+          "evidenceCalls": 0,
+          "solverCalls": 0
+        },
+        {
+          "world": "B-calibration-5-1-w2",
+          "status": "ASK",
+          "error": null,
+          "cost": 0,
+          "tolerance": 0,
+          "evidenceCalls": 0,
+          "solverCalls": 0
+        },
+        {
+          "world": "B-calibration-6-1-w1",
+          "status": "COMPLETE",
+          "error": 1,
+          "cost": 0,
+          "tolerance": 3,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-6-1-w2",
+          "status": "COMPLETE",
+          "error": 0,
+          "cost": 0,
+          "tolerance": 3,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-6-1-w3",
+          "status": "COMPLETE",
+          "error": 1,
+          "cost": 0,
+          "tolerance": 3,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-6-1-w4",
+          "status": "COMPLETE",
+          "error": 0,
+          "cost": 0,
+          "tolerance": 3,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-6-1-w5",
+          "status": "COMPLETE",
+          "error": 1,
+          "cost": 0,
+          "tolerance": 3,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-6-1-w6",
+          "status": "COMPLETE",
+          "error": 2,
+          "cost": 0,
+          "tolerance": 3,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-7-1-w1",
+          "status": "COMPLETE",
+          "error": 1,
+          "cost": 3,
+          "tolerance": 2,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-7-1-w2",
+          "status": "COMPLETE",
+          "error": 0,
+          "cost": 3,
+          "tolerance": 2,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-7-1-w3",
+          "status": "COMPLETE",
+          "error": 1,
+          "cost": 3,
+          "tolerance": 2,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-7-1-w4",
+          "status": "COMPLETE",
+          "error": 1,
+          "cost": 3,
+          "tolerance": 2,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-7-1-w5",
+          "status": "COMPLETE",
+          "error": 0,
+          "cost": 3,
+          "tolerance": 2,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-7-1-w6",
+          "status": "COMPLETE",
+          "error": 1,
+          "cost": 3,
+          "tolerance": 2,
+          "evidenceCalls": 2,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-8-1-w1",
+          "status": "COMPLETE",
+          "error": 0,
+          "cost": 1,
+          "tolerance": 0,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-8-1-w2",
+          "status": "ASK",
+          "error": null,
+          "cost": 1,
+          "tolerance": 0,
+          "evidenceCalls": 1,
+          "solverCalls": 0
+        },
+        {
+          "world": "B-calibration-8-1-w3",
+          "status": "COMPLETE",
+          "error": 0,
+          "cost": 1,
+          "tolerance": 0,
+          "evidenceCalls": 1,
+          "solverCalls": 1
+        },
+        {
+          "world": "B-calibration-8-1-w4",
+          "status": "ASK",
+          "error": null,
+          "cost": 1,
+          "tolerance": 0,
+          "evidenceCalls": 1,
+          "solverCalls": 0
+        }
+      ]
+    }
+  },
+  "selectedOnCalibration": "linear",
+  "validation": {
+    "worlds": 28,
+    "complete": 23,
+    "ask": 5,
+    "reject": 0,
+    "withinTolerance": 23,
+    "meanLossCompleted": 1.434782608695652,
+    "costAll": 27,
+    "errorSum": 9,
+    "acceptedActions": 16,
+    "policyStates": 16,
+    "orderParity": 16,
+    "modelCalls": 37,
+    "decisionMs": 2.0494690000011815,
+    "replayMs": 9.917581000000155,
+    "hypotheticalSolves": 0,
+    "effects": 0,
+    "results": [
+      {
+        "world": "B-validation-1-1-w1",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 0,
+        "evidenceCalls": 0,
+        "solverCalls": 1
+      },
+      {
+        "world": "B-validation-2-1-w1",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 2,
+        "evidenceCalls": 1,
+        "solverCalls": 1
+      },
+      {
+        "world": "B-validation-2-1-w2",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 2,
+        "evidenceCalls": 1,
+        "solverCalls": 1
+      },
+      {
+        "world": "B-validation-3-1-w1",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "evidenceCalls": 1,
+        "solverCalls": 1
+      },
+      {
+        "world": "B-validation-3-1-w2",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "evidenceCalls": 1,
+        "solverCalls": 1
+      },
+      {
+        "world": "B-validation-3-1-w3",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "evidenceCalls": 1,
+        "solverCalls": 1
+      },
+      {
+        "world": "B-validation-4-1-w1",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 2,
+        "evidenceCalls": 1,
+        "solverCalls": 1
+      },
+      {
+        "world": "B-validation-4-1-w2",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 2,
+        "evidenceCalls": 1,
+        "solverCalls": 1
+      },
+      {
+        "world": "B-validation-5-1-w1",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 0,
+        "evidenceCalls": 0,
+        "solverCalls": 0
+      },
+      {
+        "world": "B-validation-5-1-w2",
+        "status": "ASK",
+        "error": null,
+        "cost": 0,
+        "tolerance": 0,
+        "evidenceCalls": 0,
+        "solverCalls": 0
+      },
+      {
+        "world": "B-validation-6-1-w1",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 3,
+        "evidenceCalls": 2,
+        "solverCalls": 1
+      },
+      {
+        "world": "B-validation-6-1-w2",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 0,
+        "tolerance": 3,
+        "evidenceCalls": 2,
+        "solverCalls": 1
+      },
+      {
+        "world": "B-validation-6-1-w3",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 3,
+        "evidenceCalls": 2,
+        "solverCalls": 1
+      },
+      {
+        "world": "B-validation-6-1-w4",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 3,
+        "evidenceCalls": 2,
+        "solverCalls": 1
+      },
+      {
+        "world": "B-validation-6-1-w5",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 0,
+        "tolerance": 3,
+        "evidenceCalls": 2,
+        "solverCalls": 1
+      },
+      {
+        "world": "B-validation-6-1-w6",
+        "status": "COMPLETE",
+        "error": 2,
+        "cost": 0,
+        "tolerance": 3,
+        "evidenceCalls": 2,
+        "solverCalls": 1
+      },
+      {
+        "world": "B-validation-7-1-w1",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 3,
+        "tolerance": 2,
+        "evidenceCalls": 2,
+        "solverCalls": 1
+      },
+      {
+        "world": "B-validation-7-1-w2",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 3,
+        "tolerance": 2,
+        "evidenceCalls": 2,
+        "solverCalls": 1
+      },
+      {
+        "world": "B-validation-7-1-w3",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 3,
+        "tolerance": 2,
+        "evidenceCalls": 2,
+        "solverCalls": 1
+      },
+      {
+        "world": "B-validation-7-1-w4",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 3,
+        "tolerance": 2,
+        "evidenceCalls": 2,
+        "solverCalls": 1
+      },
+      {
+        "world": "B-validation-7-1-w5",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 3,
+        "tolerance": 2,
+        "evidenceCalls": 2,
+        "solverCalls": 1
+      },
+      {
+        "world": "B-validation-7-1-w6",
+        "status": "COMPLETE",
+        "error": 1,
+        "cost": 3,
+        "tolerance": 2,
+        "evidenceCalls": 2,
+        "solverCalls": 1
+      },
+      {
+        "world": "B-validation-8-1-w1",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "evidenceCalls": 1,
+        "solverCalls": 1
+      },
+      {
+        "world": "B-validation-8-1-w2",
+        "status": "ASK",
+        "error": null,
+        "cost": 1,
+        "tolerance": 0,
+        "evidenceCalls": 1,
+        "solverCalls": 0
+      },
+      {
+        "world": "B-validation-8-1-w3",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "evidenceCalls": 1,
+        "solverCalls": 1
+      },
+      {
+        "world": "B-validation-8-1-w4",
+        "status": "ASK",
+        "error": null,
+        "cost": 1,
+        "tolerance": 0,
+        "evidenceCalls": 1,
+        "solverCalls": 0
+      },
+      {
+        "world": "B-validation-8-1-w5",
+        "status": "COMPLETE",
+        "error": 0,
+        "cost": 1,
+        "tolerance": 0,
+        "evidenceCalls": 1,
+        "solverCalls": 1
+      },
+      {
+        "world": "B-validation-8-1-w6",
+        "status": "ASK",
+        "error": null,
+        "cost": 1,
+        "tolerance": 0,
+        "evidenceCalls": 1,
+        "solverCalls": 0
+      }
+    ]
+  },
+  "independentTest": "NOT_READ_NOT_RUN",
+  "quality": "NOT_QUALIFIED"
+}

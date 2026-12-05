@@ -4415,6 +4415,97 @@
       },
       "decision": "Resume pinned revision after tunnel recovery; do not repeat metadata or 275M mechanism experiment. No completed download/gradient/reload claim.",
       "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "r4-dm1-small-structured-development",
+      "status": "OBSERVED_ACTUAL_TRAIN_AND_DEV",
+      "source": "examples/evolution/decision-model/r4-small-dm1/receipt.json",
+      "resourceSource": "examples/evolution/decision-model/r4-small-dm1/benchmark-receipt.json",
+      "executionJobs": [
+        "job_01M93QBKG50049GD1FCP2VXETJ",
+        "job_01M93QE54500CQ76XTV279544J"
+      ],
+      "observation": {
+        "features": 28,
+        "trainRows": 65,
+        "trainFamilies": 24,
+        "models": {
+          "linear": {
+            "parameters": 28,
+            "updates": 6500,
+            "lossBefore": 0.9002547583539449,
+            "lossAfter": 0.000722866598307645,
+            "trainMs": 128.396055,
+            "artifactSha256": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+            "bytes": 553,
+            "reload": "EXACT"
+          },
+          "mlp32": {
+            "parameters": 961,
+            "updates": 6500,
+            "lossBefore": 0.8974866857096406,
+            "lossAfter": 1.4018371506909885e-06,
+            "trainMs": 1064.792727,
+            "artifactSha256": "94a943e4bc9a8ef96ea03bb9321839541b34cd9dc8ced6d505235ed7c94e6604",
+            "bytes": 19391,
+            "reload": "EXACT"
+          }
+        },
+        "selected": "linear",
+        "validation": {
+          "worlds": 28,
+          "complete": 23,
+          "ask": 5,
+          "reject": 0,
+          "withinTolerance": 23,
+          "meanLossCompleted": 1.434782608695652,
+          "costAll": 27,
+          "errorSum": 9,
+          "acceptedActions": 16,
+          "policyStates": 16,
+          "orderParity": 16,
+          "modelCalls": 37,
+          "decisionMs": 2.0494690000011815,
+          "replayMs": 9.917581000000155,
+          "hypotheticalSolves": 0,
+          "effects": 0
+        },
+        "pairedCalibration": {
+          "dm0": {
+            "median": 39.30616050000003,
+            "p95": 41.68425500000001,
+            "min": 21.104757999999947,
+            "max": 43.41573799999992,
+            "hypotheticalSolves": 102
+          },
+          "dm1": {
+            "median": 7.199064499999963,
+            "p95": 8.080878999999982,
+            "min": 3.74130799999989,
+            "max": 8.277699999999982,
+            "hypotheticalSolves": 0
+          },
+          "repeats": 40,
+          "parity": "26/26 all 40 repetitions"
+        }
+      },
+      "decision": "Train smallest shared candidate scorer on sealed structured-only data, using acceptable-set loss and opaque identifiers. Learned scorer can amortize finite-belief internal solver calls when resource cost warrants it. No scale expansion; independent test untouched. Benchmark is calibration simulator CPU only, fresh chooser per episode; preserve limitations and measure actual domain deployment later.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "r4-lp-download-recovery",
+      "status": "OBSERVED_INFRASTRUCTURE_RECOVERY",
+      "observation": {
+        "sshJob": "job_01M93Q8VD600AR2TFKBA0EB0M3",
+        "duplicateJob": "job_01M93Q9AFN00SAW2V2NDTR1M18",
+        "duplicateExit": 75,
+        "partialBytes": 5263851520,
+        "probeJob": "job_01M93QEZK2002N7N87R8J9Z507",
+        "lock": "HELD",
+        "originalProcess": "ALIVE"
+      },
+      "decision": "Transport timeout is not process exit; observe original lock and progress, do not start a duplicate download. Verify complete exact hashes before loading.",
+      "quality": "NOT_QUALIFIED"
     }
   ]
 }

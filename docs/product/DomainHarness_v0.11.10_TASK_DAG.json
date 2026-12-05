@@ -308,13 +308,13 @@
       ],
       "priority": "P0",
       "kind": "REQUIRED",
-      "status": "BLOCKED_WEIGHT_DOWNLOAD_TIMEOUT_V100_TUNNEL_UNREACHABLE",
+      "status": "IN_PROGRESS_ORIGINAL_WEIGHT_DOWNLOAD_RECOVERED_TRANSPORT",
       "deliverable": "DM2 基模选型及实际训练可行性",
       "exitEvidence": "优先复用13元数据/5 tokenizer/R14实际转换，刷新有实质变化才增量；按任务/语言/许可/参数/算子/训练/生成与类型输出筛选代表，实际 load/gradient/reload；不穷举参数段",
       "reuseFrom": "M03-L1,M03-L0; R12–R15.2; matrix v3; S1/S3/T0",
       "resources": "V100_CPU_GPU_GUARDED",
       "receiptRef": "examples/evolution/decision-model/r4-lp-causal-control-receipt.json",
-      "limitations": "275M causal control passed. 2.7B download timed out job_01M93NW74V00QPYYJJ13XQ17CH; tunnel banner timeout job_01M93PXADH00ABR7YE03HEC9WY. Partial weight state unknown; no load/update/reload evidence. Resume exact revision after recovery.",
+      "limitations": "SSH recovered. Initial timed-out transport left download process alive; original download lock held, duplicate retry exited 75. Observed partial 5263851520 bytes, exact model not yet verified. No load/update/reload claim.",
       "acquisitionJob": "job_01M93NW74V00QPYYJJ13XQ17CH"
     },
     {
@@ -325,12 +325,13 @@
       ],
       "priority": "P0",
       "kind": "REQUIRED",
-      "status": "READY_DEPENDENCIES_MET_CURRENT_SCOPE_LEARNING_DEFERRED",
+      "status": "COMPLETE_SCOPED_SMALL_STRUCTURED_TRAIN",
       "deliverable": "DM1 首个自主训练模型及训练配方",
       "exitEvidence": "首批100K–1M（可小于此的 baseline）；实际权重更新、严格重载、完整参数统计和资源；选择知识/工具/绑定预测；失败依据训练内诊断再增量，不盲扫规模",
       "reuseFrom": "M03-B1; existing runner/receipt, B2/B5, R13 matching lessons",
       "resources": "V100_CPU_GPU_GUARDED",
-      "limitations": "No demonstrated residual learning advantage in current small Workshop simulator. Preserve required DM1 model-construction witness; seek justified residual task or measured resource benefit before scaling; no blanket DM1 waiver."
+      "limitations": "28-param linear and 961-param MLP trained on sealed residual states. Cal-selected linear matches DM0 development outcomes; paired calibration benchmark supports resource benefit in simulator. No 100K-1M expansion justified, no independent qualification.",
+      "receiptRef": "examples/evolution/decision-model/r4-small-dm1/receipt.json"
     },
     {
       "id": "M03-L2",
@@ -354,11 +355,14 @@
       ],
       "priority": "P0",
       "kind": "REQUIRED",
-      "status": "PENDING_DEPENDENCIES",
+      "status": "IN_PROGRESS_DEV_COMPARATOR_AND_RESOURCE_WITNESS",
       "deliverable": "DM1 单步知识应用和工具决策开发证据",
       "exitEvidence": "固定开发集对照 rule/simple/learned；知识去除/改变、候选顺序、eligible mask、绑定、ASK；模型-only与assisted分开；质量/效用/成本及误差归因，输出多步候选或明确缺口",
       "reuseFrom": "M04-B1; existing assess/calibrate patterns; R8/R10/R15 order and context",
-      "resources": "V100_CPU"
+      "resources": "V100_CPU",
+      "developmentReceipt": "examples/evolution/decision-model/r4-small-dm1/receipt.json",
+      "resourceReceipt": "examples/evolution/decision-model/r4-small-dm1/benchmark-receipt.json",
+      "limitations": "Remaining scoped knowledge/relationship ablation and model-only/native-assisted distinction; not independently qualified."
     },
     {
       "id": "M03-B2",
@@ -850,14 +854,15 @@
       "M01-L2",
       "M03-B0",
       "M02-B",
-      "M02-L2"
-    ],
-    "ready": [
-      "M03-LP",
-      "M02-LA",
+      "M02-L2",
       "M03-B1"
     ],
-    "formalTraining": "B_SCOPE_DEFERRED_RESIDUAL_UTILITY_L_BLOCKED_FEW_B_FEASIBILITY",
+    "ready": [
+      "M04-B1",
+      "M03-LP",
+      "M02-LA"
+    ],
+    "formalTraining": "DM1_SCOPED_SMALL_TRAIN_COMPLETE_DM2_BLOCKED_FEW_B_FEASIBILITY",
     "modelQuality": "NOT_QUALIFIED",
     "release": "NO",
     "scopeRegister": "examples/evolution/decision-model/r4-m01-task-scopes.json",
@@ -871,7 +876,7 @@
       "BTrainSha256": "7af44e37f1ecd2025892c03c89bced9fb4b153a5250bcde0e6c6f61e6ace4f62",
       "LTrainSha256": "a061f7bd81b3d52cf0ea693e19506882afc1acd561f8f75d7ad3435fbcaa4d38"
     },
-    "dm1Development": "DM0_SUFFICIENT_ON_CURRENT_SMALL_DEVELOPMENT_PANEL_ONLY",
+    "dm1Development": "SMALL_STRUCTURED_MODEL_ACTUAL_TRAIN_DEV_AND_RESOURCE_EVIDENCE_NOT_QUALIFIED",
     "dm2DataPreparation": {
       "status": "STAGED_TRAIN_COMPILER_PASS",
       "receiptRef": "examples/evolution/decision-model/r4-dm2-staged-train-receipt.json",
@@ -881,6 +886,13 @@
         "ADVISE": 56
       },
       "training": "NOT_RUN"
+    },
+    "dm1SmallModel": {
+      "receiptRef": "examples/evolution/decision-model/r4-small-dm1/receipt.json",
+      "resourceReceiptRef": "examples/evolution/decision-model/r4-small-dm1/benchmark-receipt.json",
+      "modelSha256": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+      "parameters": 28,
+      "status": "DEV_ONLY_NOT_QUALIFIED"
     }
   }
 }
