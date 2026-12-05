@@ -733,7 +733,7 @@
       ],
       "priority": "P0",
       "kind": "experiment",
-      "status": "IN_PROGRESS_MEDIATED_DEVELOPMENT_COMPLETE_BOUNDED_LEARNING_CURVE_PENDING",
+      "status": "IN_PROGRESS_FULL_SIZE_DEV_COMPLETE_HALF_FAMILY_TRAINED_MEDIATED_CURVE_PENDING",
       "deliverable": "表格/基础预测与排序多方案对比",
       "exitEvidence": "实际训练/开发执行，按同一scope/数据/预算比较native、统计/树/MLP等；指标含业务效用/约束、校准、覆盖、泛化、时间/内存；使用cal选型、dev验证，不读独立test；不同训练量作有界学习曲线，保存正负证据和模型产物。；实际使用教师数据时按teacherBenefitClosure记录独立数据seal、授权、实际训练split/recipe与候选，预声明适用对照，保存实际消费、增益/负结果及独立效用核定；未使用不新增实验。",
       "reuseFrom": [
@@ -756,7 +756,9 @@
         "trajectories": 1300,
         "learnedUtilityPositive": 0,
         "conclusion": "No positive frozen learned utility; measured strongest DM0 sufficient on current candidate distribution. BR04A mediated development complete; bounded training-size curve still explicitly required by DAG. Do not retrain to force a positive result."
-      }
+      },
+      "learningCurveReceipt": "examples/evolution/decision-model/r5-dm1-br04a-learning-curve.json",
+      "learningCurveRunner": "examples/evolution/decision-model/r5-dm1-br04a-curve-mediated.mjs"
     },
     {
       "id": "BR04B",
@@ -778,7 +780,9 @@
       "resources": "CPU first; V100 only if justified",
       "trainingReceipt": "examples/evolution/decision-model/r5-dm1-br04b-candidates.json",
       "trainingDriver": "examples/evolution/decision-model/r5-dm1-br04b-train.mjs",
-      "limitations": "7 actual candidates, two strong train-statistics comparators; local relation attributes not graph topology. Need actual reversed candidate and weighted-world tool-result execution under independent evaluator."
+      "limitations": "7 actual candidates, two strong train-statistics comparators; local relation attributes not graph topology. Need actual reversed candidate and weighted-world tool-result execution under independent evaluator.",
+      "mediatedRunner": "examples/evolution/decision-model/r5-dm1-br04b-mediated.mjs",
+      "mediatedRunnerFixture": "examples/evolution/decision-model/r5-dm1-br04b-mediated-fixture.json"
     },
     {
       "id": "BR05",
@@ -1893,7 +1897,7 @@
       "formalTrain": "BR04A_AND_BR04B_ACTUAL_TRAIN_ONLY_16",
       "technicalNodeRuntime": "PASS",
       "BR04A": {
-        "status": "IN_PROGRESS_MEDIATED_DEVELOPMENT_COMPLETE_BOUNDED_LEARNING_CURVE_PENDING",
+        "status": "IN_PROGRESS_FULL_SIZE_DEV_COMPLETE_HALF_FAMILY_TRAINED_MEDIATED_CURVE_PENDING",
         "candidates": 9,
         "scopeKinds": [
           "device-risk",
@@ -1917,7 +1921,7 @@
           "learnedUtilityPositive": 0,
           "conclusion": "No positive frozen learned utility; measured strongest DM0 sufficient on current candidate distribution. BR04A mediated development complete; bounded training-size curve still explicitly required by DAG. Do not retrain to force a positive result."
         },
-        "boundedLearningCurve": "PENDING"
+        "boundedLearningCurve": "50% actual train complete, 100% independent dev inherited, half cal/dev pending"
       },
       "BR04B": {
         "status": "IN_PROGRESS_ACTUAL_TRAIN_ONLY_7_CANDIDATES_MEDIATED_EVALUATION_PENDING",

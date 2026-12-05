@@ -1,0 +1,22 @@
+{
+  "schema": "dh-r5-br04b-mediated-runner-fixture/v1",
+  "status": "ACTUAL_FIXTURE_PASS_NOT_REFERENCE_EVALUATION",
+  "execution": "Actual replayRoute function body exercised with committed model assets and self-authored non-sealed fixture inputs, not independent evaluator or runner CLI.",
+  "checks": {
+    "relation-candidate/cost-linear": true,
+    "relation-candidate/cost-boost": true,
+    "relation-candidate/cost-mlp": true,
+    "relation-candidate/cost-mlp-pooled": true,
+    "relation-candidate/train-relation-frequency-native-cost": true,
+    "relation-candidate/original-native": true,
+    "evidence-choice/cost-linear": true,
+    "evidence-choice/cost-boost": true,
+    "evidence-choice/cost-mlp": true,
+    "evidence-choice/train-joint-belief-native-dp": true,
+    "evidence-choice/original-native": true
+  },
+  "trajectories": 368,
+  "reversals": 48,
+  "actualReadReturns": 320,
+  "limitations": "No reference cal/dev or independent-test read. Runner CLI, exact reference compatibility and authority must be checked on independent reference side. Millisecond proposal timing insufficient for microbenchmarks; independent controller may measure separately."
+}
