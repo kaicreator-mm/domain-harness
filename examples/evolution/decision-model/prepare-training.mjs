@@ -34,7 +34,7 @@ export function prepare(rows,references,split){
   const ref=refs.get(row.id);
   assert.ok(ref&&ref.status==='ACCEPTED'&&ref.inputSha256===sha(JSON.stringify(p))&&typeof ref.referenceId==='string'&&ref.referenceId.length>0&&typeof ref.reason==='string'&&ref.reason.length>0,'REFERENCE_REQUIRED');
   assert.ok(Object.hasOwn(choices,ref.target),'TARGET_NOT_ELIGIBLE');
-  outputs.push({id:row.id,family:row.family,sourceGroup:row.sourceGroup,state:JSON.stringify({decisionId:p.decisionId,goal:p.goal,context:p.context}),questions:{choice:{type:'choice',criteria:choices}},expected:{choice:ref.target}});
+  outputs.push({id:row.id,family:row.family,sourceGroup:row.sourceGroup,state:JSON.stringify({decisionId:p.decisionId,goal:p.goal,context:p.context}),questions:{choice:{type:'choice',instructions:p.goal,criteria:choices}},expected:{choice:ref.target}});
  }
  return outputs;
 }
