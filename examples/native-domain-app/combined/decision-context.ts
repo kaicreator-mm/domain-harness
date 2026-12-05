@@ -27,7 +27,7 @@ const canonical=(value:unknown):string=>{
 export function decisionFactsDigest(request:Pick<TypedDecisionRequest,'decisionId'|'factsRef'|'context'|'candidates'>):string{
  const context=request.context;
  if(!context||typeof context!=='object'||Array.isArray(context))throw Error('DECISION_CONTEXT_INVALID');
- const {utterance:_utterance,task:_task,visiblePriorTurn:_prior,...facts}=context;
+ const facts=Object.fromEntries(Object.entries(context).filter(([key])=>!['utterance','task','visiblePriorTurn'].includes(key)));
  return createHash('sha256').update(canonical({decisionId:request.decisionId,factsRef:request.factsRef,facts,candidates:[...request.candidates].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0)})).digest('hex');
 }
 type Result=StandardWorkflowOutcome<TypedDecisionResult>;
