@@ -1,0 +1,27 @@
+{
+  "BR04A_CURVE": "COMPLETE_SCOPED_BOUNDED_CURVE_EVIDENCE",
+  "BR04B": "COMPLETE_SCOPED_DEVELOPMENT_EVIDENCE",
+  "files": {
+    "cal-dev-evidence.tar.gz.enc": {
+      "bytes": 1104160,
+      "gitBlob": "fa763410a1ccd455d201f93d42b9322662b006e5",
+      "sha256": "48d129c65c2735c6e37477fe9f5b170e9060cb339cdbe9d52482d49b99cdc96d"
+    },
+    "evaluation-seal.json": {
+      "bytes": 20697,
+      "gitBlob": "e687617d85f42dbbb3107ed8874e6cf89a51fadd",
+      "sha256": "cf35fb760ac3ec6834f7dff2197518670d9bf6321f1e94237b65bd0c31740089"
+    },
+    "evaluation-summary.json": {
+      "bytes": 165988,
+      "gitBlob": "b8d2719e80c2c005c1f16d2bca585f8d7b6eb1f9",
+      "sha256": "1377b923d50bb5154bd3973a10263ea3f0c846921591b4bdf1a767ad1ceeb443"
+    }
+  },
+  "modelQuality": "NOT_QUALIFIED",
+  "policyDigest": "b6946db0ee4414b76b258b0a8e4a2e88e24e6fce032d2e319c51b0e7672f6d3b",
+  "referenceSealDigest": "8572853efd7469bb9e7025a14d0fd072229d630bc46fdacceed6ccdee5f10ca4",
+  "schema": "dh-r5-br04b-curve-mediated-receipt/v1",
+  "sourceHead": "1773621afffb0c9f8f5f8b6a6f831f1a16153343",
+  "sourceTree": "0c5ea61cd80ff3e5aeab42d9805ef7c9ee5515af"
+}
