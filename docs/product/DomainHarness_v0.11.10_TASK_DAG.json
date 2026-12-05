@@ -733,7 +733,7 @@
       ],
       "priority": "P0",
       "kind": "experiment",
-      "status": "IN_PROGRESS_ACTUAL_TRAIN_ONLY_CANDIDATES_MEDIATED_EVALUATION_PENDING",
+      "status": "IN_PROGRESS_MEDIATED_DEVELOPMENT_COMPLETE_BOUNDED_LEARNING_CURVE_PENDING",
       "deliverable": "表格/基础预测与排序多方案对比",
       "exitEvidence": "实际训练/开发执行，按同一scope/数据/预算比较native、统计/树/MLP等；指标含业务效用/约束、校准、覆盖、泛化、时间/内存；使用cal选型、dev验证，不读独立test；不同训练量作有界学习曲线，保存正负证据和模型产物。；实际使用教师数据时按teacherBenefitClosure记录独立数据seal、授权、实际训练split/recipe与候选，预声明适用对照，保存实际消费、增益/负结果及独立效用核定；未使用不新增实验。",
       "reuseFrom": [
@@ -743,7 +743,20 @@
       "resources": "CPU first",
       "trainingReceipt": "examples/evolution/decision-model/r5-dm1-br04a-candidates.json",
       "trainingDriver": "examples/evolution/decision-model/r5-dm1-br04a-train.mjs",
-      "limitations": "9 actual train-only candidates, two train-statistic native comparators, no cal/dev, independent inference or qualification."
+      "limitations": "No independent-test run or adoption. Learning curve required in original BR04A exit evidence; close after bounded diagnostic rather than false completion.",
+      "independentDevelopmentReceipt": {
+        "issue": 1856,
+        "comment": 7445577571,
+        "head": "e373569ae879c7a0c647219c3b80fcf0115e2308",
+        "tree": "095e5836df5c72e3014d68d229587254db856b83",
+        "manifestSha256": "811195b028077e38de23eaaff633ef6b9d10fdef0cad043b6a1e404beeb43fde",
+        "summarySha256": "7044b838537028e9cb0b8b8df5b814076b88a37f673bb68e91d0c2bbd9170a12",
+        "candidates": 9,
+        "controls": 4,
+        "trajectories": 1300,
+        "learnedUtilityPositive": 0,
+        "conclusion": "No positive frozen learned utility; measured strongest DM0 sufficient on current candidate distribution. BR04A mediated development complete; bounded training-size curve still explicitly required by DAG. Do not retrain to force a positive result."
+      }
     },
     {
       "id": "BR04B",
@@ -754,7 +767,7 @@
       ],
       "priority": "P0",
       "kind": "experiment",
-      "status": "PENDING_DEPENDENCIES",
+      "status": "IN_PROGRESS_ACTUAL_TRAIN_ONLY_7_CANDIDATES_MEDIATED_EVALUATION_PENDING",
       "deliverable": "集合/关系/优化/序贯策略及组合对比",
       "exitEvidence": "实际选用与合同匹配的多路线：共享候选评分/集合、关系特征/GNN、预测+solver、模仿/有界序贯；与可比原生与简单方案同条件执行，改变工具结果/关系/候选规模并测真实业务影响；native guard权威，分开model-only/assisted。仅证据驱动增加复杂度，记录不适用/负结果，不要求全排列。；实际使用教师数据时按teacherBenefitClosure记录独立数据seal、授权、实际训练split/recipe与候选，预声明适用对照，保存实际消费、增益/负结果及独立效用核定；未使用不新增实验。",
       "reuseFrom": [
@@ -762,7 +775,10 @@
         "M04-B1",
         "M04-B2"
       ],
-      "resources": "CPU first; V100 only if justified"
+      "resources": "CPU first; V100 only if justified",
+      "trainingReceipt": "examples/evolution/decision-model/r5-dm1-br04b-candidates.json",
+      "trainingDriver": "examples/evolution/decision-model/r5-dm1-br04b-train.mjs",
+      "limitations": "7 actual candidates, two strong train-statistics comparators; local relation attributes not graph topology. Need actual reversed candidate and weighted-world tool-result execution under independent evaluator."
     },
     {
       "id": "BR05",
@@ -1874,16 +1890,39 @@
         "scope": "four additive structured simulator contracts; original witness unchanged"
       },
       "BR03I": "COMPLETE_SCOPED_CPU_MODEL_IMPLEMENTATIONS_AND_TECHNICAL_FIXTURE",
-      "formalTrain": "BR04A_ACTUAL_TRAIN_ONLY",
+      "formalTrain": "BR04A_AND_BR04B_ACTUAL_TRAIN_ONLY_16",
       "technicalNodeRuntime": "PASS",
       "BR04A": {
-        "status": "IN_PROGRESS_ACTUAL_TRAIN_ONLY_CANDIDATES_MEDIATED_EVALUATION_PENDING",
+        "status": "IN_PROGRESS_MEDIATED_DEVELOPMENT_COMPLETE_BOUNDED_LEARNING_CURVE_PENDING",
         "candidates": 9,
         "scopeKinds": [
           "device-risk",
           "inventory-quantity"
         ],
         "policyTrainStates": 293,
+        "outcomeRows": 300,
+        "formalTraining": "ACTUAL_TRAIN_ONLY",
+        "calDev": "PENDING_MEDIATED",
+        "independentInference": "NOT_RUN",
+        "mediatedDevelopment": {
+          "issue": 1856,
+          "comment": 7445577571,
+          "head": "e373569ae879c7a0c647219c3b80fcf0115e2308",
+          "tree": "095e5836df5c72e3014d68d229587254db856b83",
+          "manifestSha256": "811195b028077e38de23eaaff633ef6b9d10fdef0cad043b6a1e404beeb43fde",
+          "summarySha256": "7044b838537028e9cb0b8b8df5b814076b88a37f673bb68e91d0c2bbd9170a12",
+          "candidates": 9,
+          "controls": 4,
+          "trajectories": 1300,
+          "learnedUtilityPositive": 0,
+          "conclusion": "No positive frozen learned utility; measured strongest DM0 sufficient on current candidate distribution. BR04A mediated development complete; bounded training-size curve still explicitly required by DAG. Do not retrain to force a positive result."
+        },
+        "boundedLearningCurve": "PENDING"
+      },
+      "BR04B": {
+        "status": "IN_PROGRESS_ACTUAL_TRAIN_ONLY_7_CANDIDATES_MEDIATED_EVALUATION_PENDING",
+        "candidates": 7,
+        "policyTrainStates": 959,
         "outcomeRows": 300,
         "formalTraining": "ACTUAL_TRAIN_ONLY",
         "calDev": "PENDING_MEDIATED",

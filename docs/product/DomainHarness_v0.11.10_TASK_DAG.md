@@ -41,8 +41,8 @@ Unified method, separate DM1 structured-only / DM2 Few-B / DM3 optional external
 | BR02 | DM1 | BR01, M01-B0 | COMPLETE_SCOPED_CONTRACTS_REGISTERED_REFERENCE_PENDING | 代表性多场景任务与评价合同 |
 | BR03D | DM1 | BR02 | COMPLETE_SCOPED_INDEPENDENT_REFERENCE | 模拟器、可核定结构化数据及独立参考 |
 | BR03I | DM1 | BR02 | COMPLETE_SCOPED_CPU_MODEL_IMPLEMENTATIONS_AND_TECHNICAL_FIXTURE | 基础与结构化候选实现/训练推理适配 |
-| BR04A | DM1 | BR03D, BR03I | IN_PROGRESS_ACTUAL_TRAIN_ONLY_CANDIDATES_MEDIATED_EVALUATION_PENDING | 表格/基础预测与排序多方案对比 |
-| BR04B | DM1 | BR03D, BR03I | PENDING_DEPENDENCIES | 集合/关系/优化/序贯策略及组合对比 |
+| BR04A | DM1 | BR03D, BR03I | IN_PROGRESS_MEDIATED_DEVELOPMENT_COMPLETE_BOUNDED_LEARNING_CURVE_PENDING | 表格/基础预测与排序多方案对比 |
+| BR04B | DM1 | BR03D, BR03I | IN_PROGRESS_ACTUAL_TRAIN_ONLY_7_CANDIDATES_MEDIATED_EVALUATION_PENDING | 集合/关系/优化/序贯策略及组合对比 |
 | BR05 | DM1 | BR04A, BR04B | PENDING_DEPENDENCIES | 结构化方案库、选择规则、可执行自主训练/部署模板 |
 | LR01 | DM2 | M01-R | COMPLETE_SCOPED_PINNED_OPTION_MATRIX | 基模/知识/适配/部署技术选项 |
 | LR02 | DM2 | LR01, M01-L2 | IN_PROGRESS_COMPACT_RESIDUAL_CONTRACT | 领域能力及多方案评价合同 |
@@ -81,3 +81,5 @@ Owner directs priority DM1→DM2→DM3→integration, limited separate exception
 BR03I scoped implementation complete after actual Node24 technical fixture: 70/70 checks, 16/16 route guard checks and 512 native trajectories. BR04A/B ready under exact BR03D seal; no formal train in this receipt. Model quality not qualified. 16/49 completed scoped.
 
 BR04A actual train-only CPU candidates: nine across device and inventory, four frozen train export SHA256 match, 293 residual policy states and 300 outcome rows. Two deterministic train-statistic comparator recipes pinned alongside native baseline. Candidate bundle includes actual weights and training diagnostics, no cal/dev or heldout inference. BR04A remains in progress pending mediated actual evaluation. BR04B not trained yet. 16/49 scoped complete unchanged.
+
+BR04A independent cal/dev #1856/7445577571 completed: 1300 actual trajectories, 9 learned/4 controls, 0/9 positive loss utility, measured statistical DM0 sufficient on candidate-law dev. Bounded training-size curve remains original exit item; do not force a positive candidate. BR04B actual train-only seven candidates on 959 decision states and 300 outcome rows, four exact export pins verified. Train-only deterministic relation frequency and empirical joint belief bounded DP controls; no new graph framework or heldout access. Scoped count remains 16/49 until exit evidence completed.
