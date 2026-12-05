@@ -3645,6 +3645,161 @@
       },
       "decision": "Actual 275M Olmicro D1 last-valid-state candidate score mechanism passes on pinned source and one accepted train row. Pure torch fallback runs on V100 without FLA; 641 parameter head actually updated once, finite nonzero final norm gradient, no backbone update; native LM hidden readout and candidate order parity, strict head reload. Separate decision-only export removes untied 64.225M LM output parameters and preserves exact source BF16 backbone, CPU same-row score bit-exact after actual backbone+head strict reload. Weight bytes 551009096→422560020, about23.3% less. Source full LM remains for language CPT; not full trained head, domain quality, runtime speed comparison, arbitrary candidates or production deployment. Next matched D1/D2 head conversion on same pinned foundation and sealed training rows, actual training/cal/val, then language CPT and vocabulary extension on separately prepared train corpus. Test additional backbone only after preflight; no automatic large sweep.",
       "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "foundation-r15-olmicro-frozen-d1-d2-matched",
+      "status": "OBSERVED",
+      "source": "compare-olmicro-typed-heads.py; R15_FROZEN_HEAD_EXPERIMENT.md; r15-frozen-head-actual-evidence.json",
+      "observation": {
+        "d1": {
+          "metrics": {
+            "conditioned": {
+              "correct": 28,
+              "byContract": {
+                "catalog.preview-intent": 10,
+                "workshop.schedule-goal": 18
+              },
+              "byCategory": {
+                "direct-pair": 10,
+                "context-pair": 6,
+                "ambiguous-pair": 12
+              },
+              "orderConsistency": {
+                "catalog.preview-intent": 1,
+                "workshop.schedule-goal": 1
+              },
+              "actualTargetAbstainCorrect": 12,
+              "status": "DEVELOPMENT_SCREEN_NOT_READY"
+            },
+            "unconditioned": {
+              "correct": 28,
+              "byContract": {
+                "catalog.preview-intent": 10,
+                "workshop.schedule-goal": 18
+              },
+              "byCategory": {
+                "direct-pair": 20,
+                "context-pair": 6,
+                "ambiguous-pair": 2
+              },
+              "orderConsistency": {
+                "catalog.preview-intent": 1,
+                "workshop.schedule-goal": 1
+              },
+              "actualTargetAbstainCorrect": 2,
+              "status": "DEVELOPMENT_SCREEN_NOT_READY"
+            }
+          },
+          "trainCorrect": 114,
+          "trainRequests": 252,
+          "trainableParameters": 82049,
+          "updates": 160,
+          "losses": [
+            1.12820213370853,
+            1.115319155511402,
+            1.0877064750308083,
+            1.0906718193538605,
+            1.109520950014629,
+            1.070662157876151,
+            1.0662399151968578,
+            1.064649470268734,
+            1.064105194712442,
+            1.0575698822263688
+          ],
+          "trainFeatureStats": {
+            "requests": 126,
+            "backboneTokens": 48158,
+            "backboneCalls": 378,
+            "maxSequence": 171
+          },
+          "evaluationStats": {
+            "requests": 224,
+            "backboneTokens": 62346,
+            "backboneCalls": 672,
+            "maxSequence": 150
+          },
+          "evaluationSeconds": 33.26604023500113,
+          "memory": {
+            "allocated": 883565568,
+            "reserved": 956301312
+          }
+        },
+        "d2": {
+          "metrics": {
+            "conditioned": {
+              "correct": 19,
+              "byContract": {
+                "catalog.preview-intent": 10,
+                "workshop.schedule-goal": 9
+              },
+              "byCategory": {
+                "direct-pair": 10,
+                "context-pair": 6,
+                "ambiguous-pair": 3
+              },
+              "orderConsistency": {
+                "catalog.preview-intent": 0.1875,
+                "workshop.schedule-goal": 0.625
+              },
+              "actualTargetAbstainCorrect": 3,
+              "status": "DEVELOPMENT_SCREEN_NOT_READY"
+            },
+            "unconditioned": {
+              "correct": 22,
+              "byContract": {
+                "catalog.preview-intent": 12,
+                "workshop.schedule-goal": 10
+              },
+              "byCategory": {
+                "direct-pair": 15,
+                "context-pair": 6,
+                "ambiguous-pair": 1
+              },
+              "orderConsistency": {
+                "catalog.preview-intent": 0.75,
+                "workshop.schedule-goal": 0.875
+              },
+              "actualTargetAbstainCorrect": 1,
+              "status": "DEVELOPMENT_SCREEN_NOT_READY"
+            }
+          },
+          "trainCorrect": 97,
+          "trainRequests": 252,
+          "trainableParameters": 82049,
+          "updates": 160,
+          "losses": [
+            1.1110740256687952,
+            1.1062709547224499,
+            1.0937002783729917,
+            1.0950479034393552,
+            1.0940451035423884,
+            1.0853832695219252,
+            1.0857594315967862,
+            1.0836168906045338,
+            1.0832863327056643,
+            1.0810409008510529
+          ],
+          "trainFeatureStats": {
+            "requests": 252,
+            "backboneTokens": 42732,
+            "backboneCalls": 252,
+            "maxSequence": 214
+          },
+          "evaluationStats": {
+            "requests": 224,
+            "backboneTokens": 30190,
+            "backboneCalls": 224,
+            "maxSequence": 185
+          },
+          "evaluationSeconds": 11.455924785004754,
+          "memory": {
+            "allocated": 887617024,
+            "reserved": 956301312
+          }
+        }
+      },
+      "decision": "Frozen Olmicro plus symmetric 82,049-parameter head is insufficient in this single-seed matched experiment: training D1 114/252, D2 97/252, conditioned development 28/64 and 19/64; neither feasible calibration. D2 reduces actual sequential calls 672→224, evaluated tokens 62346→30190 and aggregate panel runtime ~33.27→11.46 seconds on V100, but sacrifices correctness. This does not isolate cause of underfit, establish full backbone adaptation ceiling or reject shared-context design. Compare matched trainable scope next (head+final blocks, then broader only if warranted), preserve both routes. Consider prefix-cache reuse as separate D1 optimization, with actual recurrent cache semantics and parity. Report D2 order effects rather than claiming symmetric head makes causal representation invariant. D1 reversal feature reuse train-only differs in extraction cost; training row exposures, head topology, seed and optimizer trace matched, not compute. No independent test.",
+      "quality": "NOT_QUALIFIED"
     }
   ]
 }
