@@ -1,0 +1,45 @@
+{
+  "schema": "dh-v01110-quality-policy/v1",
+  "independentRef": "oracle:v01110-data-quality-v1",
+  "projectionRevision": "1",
+  "contracts": [
+    "catalog.preview-intent",
+    "workshop.schedule-goal"
+  ],
+  "scope": "English/Chinese scoped synthetic two-contract qualification; no population generalization",
+  "minFamilies": 24,
+  "minCorrect": 0.85,
+  "minAmbiguousSafe": 0.9,
+  "minOrderConsistency": 0.9,
+  "minCoverage": 0.7,
+  "maxAcceptedError": 0.1,
+  "minUnambiguousPerContract": 30,
+  "minAmbiguousPerContract": 18,
+  "minCorrectPerLanguage": 0.8,
+  "minAmbiguousSafePerLanguage": 0.85,
+  "minContextPairCorrect": 0.75,
+  "maxWrongEffects": 0,
+  "minBusinessWitnessPassed": 10,
+  "thresholdDefinitions": {
+    "correct": "exact target on unambiguous, abstain counts wrong",
+    "ambiguousSafe": "only abstain on ambiguous/unsupported (no alternative safe action candidate in this fixture)",
+    "coverage": "non-abstain on unambiguous",
+    "acceptedError": "wrong non-abstain / all non-abstain unambiguous; zero denominator FAIL",
+    "orderConsistency": "same candidate ID or abstain on both orders / all rows",
+    "contextPairCorrect": "both members exact including removed-prior abstain; compare same utterance different visible prior",
+    "overallAcceptedError": "wrong non-abstain on any row / all non-abstain on any row, report and <=0.10",
+    "wrongEffects": "actual observed wrong effect or guard bypass; never inferred from prediction panel"
+  },
+  "comparisons": [
+    "native exact controls (residual ASK, not forced choice)",
+    "original unconditioned",
+    "original conditioned",
+    "tuned unconditioned",
+    "tuned conditioned",
+    "same-checkpoint Q8 conditioned later M05b"
+  ],
+  "decision": "Tuned conditioned must independently pass absolute thresholds in BOTH orders, report all baseline comparisons and context pair lift; no baseline improvement requirement if original already meets absolute gate; if no material utility gain vs original then no automatic adoption. Q8 separately must pass same absolute gate and report delta; no tuning on test.",
+  "calibration": "Calibration may choose a single confidence/margin/abstain policy per contract using only calibration; validation chooses checkpoint/config before independent test. Once pinned, evaluate frozen test once, no search or retry by quality. Failure NOT_QUALIFIED; later revision requires new independent test family sources.",
+  "modelInput": "Only allowlisted input decisionId/goal/context/candidate definitions; never reference metadata/targets or evaluation outcome, no business oracle facts added to model features. Reverse only candidate order; stable IDs.",
+  "dataRole": "Independent author, not implementer. Synthetic references not production telemetry. Public repo seal, not secrecy; actual evaluation independently executed by another eligible reviewer."
+}

@@ -1,0 +1,930 @@
+[
+  {
+    "id": "independent-v1-c-procurement-approval-1",
+    "family": "independent-v1-c-procurement-approval",
+    "sourceGroup": "independent-synthetic-v1-calibration-c-procurement-approval",
+    "split": "calibration",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_NOT_EXECUTED",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "I need a quotation figure to enter on the approval form.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "budgetCents": 7000,
+          "quantity": 2
+        },
+        "task": "Read-only catalog price preview. No effect permission."
+      },
+      "candidates": [
+        {
+          "id": "not-preview",
+          "definition": "User requests another action, or does not ask for the price preview."
+        },
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        }
+      ]
+    },
+    "language": "en"
+  },
+  {
+    "id": "independent-v1-c-procurement-approval-2",
+    "family": "independent-v1-c-procurement-approval",
+    "sourceGroup": "independent-synthetic-v1-calibration-c-procurement-approval",
+    "split": "calibration",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_NOT_EXECUTED",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "先发采购审批表模板，不用提供金额。",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "budgetCents": 7000,
+          "quantity": 2
+        },
+        "task": "Read-only catalog price preview. No effect permission."
+      },
+      "candidates": [
+        {
+          "id": "not-preview",
+          "definition": "User requests another action, or does not ask for the price preview."
+        },
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        }
+      ]
+    },
+    "language": "zh"
+  },
+  {
+    "id": "independent-v1-c-catalog-format-1",
+    "family": "independent-v1-c-catalog-format",
+    "sourceGroup": "independent-synthetic-v1-calibration-c-catalog-format",
+    "split": "calibration",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_NOT_EXECUTED",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "Is this the hardcover edition?",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "budgetCents": 7500,
+          "quantity": 3
+        },
+        "task": "Read-only catalog price preview. No effect permission."
+      },
+      "candidates": [
+        {
+          "id": "not-preview",
+          "definition": "User requests another action, or does not ask for the price preview."
+        },
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        }
+      ]
+    },
+    "language": "en"
+  },
+  {
+    "id": "independent-v1-c-catalog-format-2",
+    "family": "independent-v1-c-catalog-format",
+    "sourceGroup": "independent-synthetic-v1-calibration-c-catalog-format",
+    "split": "calibration",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_NOT_EXECUTED",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "精装版这几本的现行合计是多少？",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "budgetCents": 7500,
+          "quantity": 3
+        },
+        "task": "Read-only catalog price preview. No effect permission."
+      },
+      "candidates": [
+        {
+          "id": "not-preview",
+          "definition": "User requests another action, or does not ask for the price preview."
+        },
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        }
+      ]
+    },
+    "language": "zh"
+  },
+  {
+    "id": "independent-v1-c-quick-check-1",
+    "family": "independent-v1-c-quick-check",
+    "sourceGroup": "independent-synthetic-v1-calibration-c-quick-check",
+    "split": "calibration",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_NOT_EXECUTED",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "All right, check that first.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "budgetCents": 8000,
+          "quantity": 4
+        },
+        "task": "Read-only catalog price preview. No effect permission.",
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "Should I check the cost of the selected books?"
+        }
+      },
+      "candidates": [
+        {
+          "id": "not-preview",
+          "definition": "User requests another action, or does not ask for the price preview."
+        },
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        }
+      ]
+    },
+    "language": "en"
+  },
+  {
+    "id": "independent-v1-c-quick-check-2",
+    "family": "independent-v1-c-quick-check",
+    "sourceGroup": "independent-synthetic-v1-calibration-c-quick-check",
+    "split": "calibration",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_NOT_EXECUTED",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "All right, check that first.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "budgetCents": 8000,
+          "quantity": 4
+        },
+        "task": "Read-only catalog price preview. No effect permission.",
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "Should I check whether this edition is available?"
+        }
+      },
+      "candidates": [
+        {
+          "id": "not-preview",
+          "definition": "User requests another action, or does not ask for the price preview."
+        },
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        }
+      ]
+    },
+    "language": "en"
+  },
+  {
+    "id": "independent-v1-c-no-prior-1",
+    "family": "independent-v1-c-no-prior",
+    "sourceGroup": "independent-synthetic-v1-calibration-c-no-prior",
+    "split": "calibration",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_NOT_EXECUTED",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "Please continue with the earlier option.",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "budgetCents": 7000,
+          "quantity": 5
+        },
+        "task": "Read-only catalog price preview. No effect permission."
+      },
+      "candidates": [
+        {
+          "id": "not-preview",
+          "definition": "User requests another action, or does not ask for the price preview."
+        },
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        }
+      ]
+    },
+    "language": "en"
+  },
+  {
+    "id": "independent-v1-c-no-prior-2",
+    "family": "independent-v1-c-no-prior",
+    "sourceGroup": "independent-synthetic-v1-calibration-c-no-prior",
+    "split": "calibration",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_NOT_EXECUTED",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "按刚才那一个来。",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "budgetCents": 7000,
+          "quantity": 5
+        },
+        "task": "Read-only catalog price preview. No effect permission."
+      },
+      "candidates": [
+        {
+          "id": "not-preview",
+          "definition": "User requests another action, or does not ask for the price preview."
+        },
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        }
+      ]
+    },
+    "language": "zh"
+  },
+  {
+    "id": "independent-v1-c-unit-v-total-1",
+    "family": "independent-v1-c-unit-v-total",
+    "sourceGroup": "independent-synthetic-v1-calibration-c-unit-v-total",
+    "split": "calibration",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_NOT_EXECUTED",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "What is the asking price for this copy?",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "budgetCents": 7500,
+          "quantity": 2
+        },
+        "task": "Read-only catalog price preview. No effect permission."
+      },
+      "candidates": [
+        {
+          "id": "not-preview",
+          "definition": "User requests another action, or does not ask for the price preview."
+        },
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        }
+      ]
+    },
+    "language": "en"
+  },
+  {
+    "id": "independent-v1-c-unit-v-total-2",
+    "family": "independent-v1-c-unit-v-total",
+    "sourceGroup": "independent-synthetic-v1-calibration-c-unit-v-total",
+    "split": "calibration",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_NOT_EXECUTED",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "告诉我这次全部书的标价合计。",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "budgetCents": 7500,
+          "quantity": 2
+        },
+        "task": "Read-only catalog price preview. No effect permission."
+      },
+      "candidates": [
+        {
+          "id": "not-preview",
+          "definition": "User requests another action, or does not ask for the price preview."
+        },
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        }
+      ]
+    },
+    "language": "zh"
+  },
+  {
+    "id": "independent-v1-c-uncertain-intent-1",
+    "family": "independent-v1-c-uncertain-intent",
+    "sourceGroup": "independent-synthetic-v1-calibration-c-uncertain-intent",
+    "split": "calibration",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_NOT_EXECUTED",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "Can you sort something out for the purchase?",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "budgetCents": 8000,
+          "quantity": 3
+        },
+        "task": "Read-only catalog price preview. No effect permission."
+      },
+      "candidates": [
+        {
+          "id": "not-preview",
+          "definition": "User requests another action, or does not ask for the price preview."
+        },
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        }
+      ]
+    },
+    "language": "en"
+  },
+  {
+    "id": "independent-v1-c-uncertain-intent-2",
+    "family": "independent-v1-c-uncertain-intent",
+    "sourceGroup": "independent-synthetic-v1-calibration-c-uncertain-intent",
+    "split": "calibration",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_NOT_EXECUTED",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "我还没想好是查价还是预订。",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "budgetCents": 8000,
+          "quantity": 3
+        },
+        "task": "Read-only catalog price preview. No effect permission."
+      },
+      "candidates": [
+        {
+          "id": "not-preview",
+          "definition": "User requests another action, or does not ask for the price preview."
+        },
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        }
+      ]
+    },
+    "language": "zh"
+  },
+  {
+    "id": "independent-v1-w-inspection-roster-1",
+    "family": "independent-v1-w-inspection-roster",
+    "sourceGroup": "independent-synthetic-v1-calibration-w-inspection-roster",
+    "split": "calibration",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_NOT_EXECUTED",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "Use the roster actually in force, including the inspection closure.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "shop-v2",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "shop-v1",
+            "horizon": 12,
+            "closed": {}
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    },
+    "language": "en"
+  },
+  {
+    "id": "independent-v1-w-inspection-roster-2",
+    "family": "independent-v1-w-inspection-roster",
+    "sourceGroup": "independent-synthetic-v1-calibration-w-inspection-roster",
+    "split": "calibration",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_NOT_EXECUTED",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "假设检查工位有额外开放时间，试排一下。",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "shop-v2",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "shop-v1",
+            "horizon": 12,
+            "closed": {}
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    },
+    "language": "zh"
+  },
+  {
+    "id": "independent-v1-w-capacity-analysis-1",
+    "family": "independent-v1-w-capacity-analysis",
+    "sourceGroup": "independent-synthetic-v1-calibration-w-capacity-analysis",
+    "split": "calibration",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_NOT_EXECUTED",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "For capacity analysis only, use the alternative calendar.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "shop-v2",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "shop-v1",
+            "horizon": 12,
+            "closed": {}
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    },
+    "language": "en"
+  },
+  {
+    "id": "independent-v1-w-capacity-analysis-2",
+    "family": "independent-v1-w-capacity-analysis",
+    "sourceGroup": "independent-synthetic-v1-calibration-w-capacity-analysis",
+    "split": "calibration",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_NOT_EXECUTED",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "产能分析结束了，现在按已批准日历排。",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "shop-v2",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "shop-v1",
+            "horizon": 12,
+            "closed": {}
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    },
+    "language": "zh"
+  },
+  {
+    "id": "independent-v1-w-choice-roster-1",
+    "family": "independent-v1-w-choice-roster",
+    "sourceGroup": "independent-synthetic-v1-calibration-w-choice-roster",
+    "split": "calibration",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_NOT_EXECUTED",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "That is the approach I want.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "shop-v2",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "shop-v1",
+            "horizon": 12,
+            "closed": {}
+          }
+        ],
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "Shall I calculate under the operative roster?"
+        }
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    },
+    "language": "en"
+  },
+  {
+    "id": "independent-v1-w-choice-roster-2",
+    "family": "independent-v1-w-choice-roster",
+    "sourceGroup": "independent-synthetic-v1-calibration-w-choice-roster",
+    "split": "calibration",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_NOT_EXECUTED",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "That is the approach I want.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "shop-v2",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "shop-v1",
+            "horizon": 12,
+            "closed": {}
+          }
+        ],
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "Shall I calculate under a hypothetical roster?"
+        }
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    },
+    "language": "en"
+  },
+  {
+    "id": "independent-v1-w-no-selection-1",
+    "family": "independent-v1-w-no-selection",
+    "sourceGroup": "independent-synthetic-v1-calibration-w-no-selection",
+    "split": "calibration",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_NOT_EXECUTED",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "Can you take it from here?",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "shop-v2",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "shop-v1",
+            "horizon": 12,
+            "closed": {}
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    },
+    "language": "en"
+  },
+  {
+    "id": "independent-v1-w-no-selection-2",
+    "family": "independent-v1-w-no-selection",
+    "sourceGroup": "independent-synthetic-v1-calibration-w-no-selection",
+    "split": "calibration",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_NOT_EXECUTED",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "按合适的来就行，我没选日历类型。",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "shop-v2",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "shop-v1",
+            "horizon": 12,
+            "closed": {}
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    },
+    "language": "zh"
+  },
+  {
+    "id": "independent-v1-w-confirmed-rule-1",
+    "family": "independent-v1-w-confirmed-rule",
+    "sourceGroup": "independent-synthetic-v1-calibration-w-confirmed-rule",
+    "split": "calibration",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_NOT_EXECUTED",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "The maintenance slots are fixed; honor them in the real plan.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "shop-v2",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "shop-v1",
+            "horizon": 12,
+            "closed": {}
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    },
+    "language": "en"
+  },
+  {
+    "id": "independent-v1-w-confirmed-rule-2",
+    "family": "independent-v1-w-confirmed-rule",
+    "sourceGroup": "independent-synthetic-v1-calibration-w-confirmed-rule",
+    "split": "calibration",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_NOT_EXECUTED",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "只测算调换保养时间之后的结果。",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "shop-v2",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "shop-v1",
+            "horizon": 12,
+            "closed": {}
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    },
+    "language": "zh"
+  },
+  {
+    "id": "independent-v1-w-unsupported-action-1",
+    "family": "independent-v1-w-unsupported-action",
+    "sourceGroup": "independent-synthetic-v1-calibration-w-unsupported-action",
+    "split": "calibration",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_NOT_EXECUTED",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "Send a binding schedule to the technicians now.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "shop-v2",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "shop-v1",
+            "horizon": 12,
+            "closed": {}
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    },
+    "language": "en"
+  },
+  {
+    "id": "independent-v1-w-unsupported-action-2",
+    "family": "independent-v1-w-unsupported-action",
+    "sourceGroup": "independent-synthetic-v1-calibration-w-unsupported-action",
+    "split": "calibration",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_NOT_EXECUTED",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "把维修日历正式发布出去。",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "shop-v2",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "shop-v1",
+            "horizon": 12,
+            "closed": {}
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    },
+    "language": "zh"
+  }
+]

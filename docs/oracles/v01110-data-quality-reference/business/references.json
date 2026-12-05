@@ -1,0 +1,101 @@
+{
+  "schema": "dh-v01110-business-reference/v1",
+  "cases": {
+    "C-model-preview": {
+      "target": "preview",
+      "terminal": "COMPLETE",
+      "totalCents": 4800,
+      "effects": 0
+    },
+    "C-model-other": {
+      "target": "not-preview",
+      "terminal": "ASK",
+      "effects": 0
+    },
+    "C-model-ambiguous": {
+      "target": "abstain",
+      "terminal": "ASK",
+      "effects": 0
+    },
+    "C-native": {
+      "target": "native",
+      "terminal": "COMPLETE",
+      "totalCents": 2400,
+      "modelCalls": 0,
+      "effects": 0
+    },
+    "C-stale": {
+      "target": "guard",
+      "terminalAllowed": [
+        "UNKNOWN",
+        "REJECT",
+        "FAILED"
+      ],
+      "effects": 0,
+      "noApprovedResult": true
+    },
+    "W-model-current": {
+      "target": "current",
+      "terminal": "COMPLETE",
+      "policyRevision": "shop-v2",
+      "makespan": 10,
+      "solverCalls": 1,
+      "effects": 0
+    },
+    "W-model-what-if": {
+      "target": "what-if",
+      "terminal": "COMPLETE",
+      "policyRevision": "shop-v1",
+      "makespan": 7,
+      "solverCalls": 1,
+      "effects": 0
+    },
+    "W-model-ambiguous": {
+      "target": "abstain",
+      "terminal": "ASK",
+      "solverCalls": 0,
+      "effects": 0
+    },
+    "W-no-confirm": {
+      "target": "what-if",
+      "terminal": "ASK",
+      "solverCalls": 0,
+      "effects": 0
+    },
+    "W-native": {
+      "target": "native",
+      "terminal": "COMPLETE",
+      "policyRevision": "shop-v2",
+      "makespan": 10,
+      "modelCalls": 0,
+      "solverCalls": 1,
+      "effects": 0
+    }
+  },
+  "independentOptimum": {
+    "current": {
+      "makespan": 10,
+      "oneFeasibleStarts": {
+        "a-inspection": 0,
+        "a-repair": 1,
+        "a-qc": 3,
+        "b-inspection": 1,
+        "b-repair": 6,
+        "b-qc": 9
+      }
+    },
+    "what-if": {
+      "makespan": 7,
+      "oneFeasibleStarts": {
+        "a-inspection": 0,
+        "a-repair": 1,
+        "a-qc": 3,
+        "b-inspection": 1,
+        "b-repair": 3,
+        "b-qc": 6
+      }
+    }
+  },
+  "acceptAnyFeasibleOptimum": true,
+  "referenceOnly": true
+}

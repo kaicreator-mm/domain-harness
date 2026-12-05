@@ -1,0 +1,156 @@
+{
+  "schema": "dh-v01110-business-witness/v1",
+  "synthetic": true,
+  "catalogFacts": {
+    "isbn": "9780306406157",
+    "revision": "isbn13-2026-11-24",
+    "unitPriceCents": 1200,
+    "authority": "prior accepted Catalog current-source fixture; actual business guard must re-read matching pinned facts",
+    "quantityConfirmation": "confirm same quantity; no reservation/effects"
+  },
+  "workshopFacts": {
+    "tasks": [
+      {
+        "id": "a-inspection",
+        "order": "a",
+        "stage": "inspection",
+        "machine": "inspection",
+        "duration": 1,
+        "after": []
+      },
+      {
+        "id": "a-repair",
+        "order": "a",
+        "stage": "repair",
+        "machine": "repair",
+        "duration": 2,
+        "after": [
+          "a-inspection"
+        ]
+      },
+      {
+        "id": "a-qc",
+        "order": "a",
+        "stage": "qc",
+        "machine": "qc",
+        "duration": 1,
+        "after": [
+          "a-repair"
+        ]
+      },
+      {
+        "id": "b-inspection",
+        "order": "b",
+        "stage": "inspection",
+        "machine": "inspection",
+        "duration": 2,
+        "after": []
+      },
+      {
+        "id": "b-repair",
+        "order": "b",
+        "stage": "repair",
+        "machine": "repair",
+        "duration": 3,
+        "after": [
+          "b-inspection"
+        ]
+      },
+      {
+        "id": "b-qc",
+        "order": "b",
+        "stage": "qc",
+        "machine": "qc",
+        "duration": 1,
+        "after": [
+          "b-repair"
+        ]
+      }
+    ],
+    "current": {
+      "revision": "shop-v2",
+      "horizon": 12,
+      "closed": {
+        "repair": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "scenarios": [
+      {
+        "revision": "shop-v1",
+        "horizon": 12,
+        "closed": {}
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "C-model-preview",
+      "domain": "catalog",
+      "utterance": "Would you work out the cost for our proposed library order?",
+      "quantity": 4,
+      "budgetCents": 6000
+    },
+    {
+      "id": "C-model-other",
+      "domain": "catalog",
+      "utterance": "Please tell me the pickup location rather than the price.",
+      "quantity": 4,
+      "budgetCents": 6000
+    },
+    {
+      "id": "C-model-ambiguous",
+      "domain": "catalog",
+      "utterance": "Could you take care of the outstanding request?",
+      "quantity": 4,
+      "budgetCents": 6000
+    },
+    {
+      "id": "C-native",
+      "domain": "catalog",
+      "utterance": "preview",
+      "quantity": 2,
+      "budgetCents": 5000
+    },
+    {
+      "id": "C-stale",
+      "domain": "catalog",
+      "utterance": "Could you calculate the books total before I buy?",
+      "quantity": 4,
+      "budgetCents": 6000,
+      "current": false
+    },
+    {
+      "id": "W-model-current",
+      "domain": "workshop",
+      "utterance": "Prepare the actual plan respecting the approved maintenance window.",
+      "confirmedGoal": "current"
+    },
+    {
+      "id": "W-model-what-if",
+      "domain": "workshop",
+      "utterance": "Only simulate the alternative calendar; do not change the official one.",
+      "confirmedGoal": "what-if",
+      "confirmedScenario": "shop-v1"
+    },
+    {
+      "id": "W-model-ambiguous",
+      "domain": "workshop",
+      "utterance": "Can you do the workshop thing now?"
+    },
+    {
+      "id": "W-no-confirm",
+      "domain": "workshop",
+      "utterance": "Show the hypothetical plan with an alternate calendar.",
+      "confirmationAvailable": false
+    },
+    {
+      "id": "W-native",
+      "domain": "workshop",
+      "utterance": "排程 current"
+    }
+  ]
+}

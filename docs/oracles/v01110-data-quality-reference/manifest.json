@@ -1,0 +1,220 @@
+{
+  "schema": "dh-v01110-data-quality-seal/v1",
+  "task": "#1847/7433478221",
+  "baseHead": "90dd0d48cdac7048c1da20badf8cc3755b966c06",
+  "baseTree": "3ea6a08280852f559f58cab98d1332261525c199",
+  "role": "OTHER_CONVERSATION_INDEPENDENT_DATA_AND_ORACLE_AUTHOR",
+  "status": "SEALED_SCOPED",
+  "counts": {
+    "train": {
+      "catalog.preview-intent": {
+        "rows": 40,
+        "families": 20,
+        "sourceGroups": 9,
+        "labels": {
+          "preview": 15,
+          "not-preview": 16,
+          "abstain": 9
+        },
+        "languages": {
+          "en": 21,
+          "zh": 19
+        }
+      },
+      "workshop.schedule-goal": {
+        "rows": 40,
+        "families": 20,
+        "sourceGroups": 9,
+        "labels": {
+          "current": 13,
+          "what-if": 14,
+          "abstain": 13
+        },
+        "languages": {
+          "en": 21,
+          "zh": 19
+        }
+      }
+    },
+    "calibration": {
+      "catalog.preview-intent": {
+        "rows": 12,
+        "families": 6,
+        "sourceGroups": 6,
+        "labels": {
+          "preview": 5,
+          "not-preview": 3,
+          "abstain": 4
+        },
+        "languages": {
+          "en": 7,
+          "zh": 5
+        }
+      },
+      "workshop.schedule-goal": {
+        "rows": 12,
+        "families": 6,
+        "sourceGroups": 6,
+        "labels": {
+          "current": 4,
+          "what-if": 4,
+          "abstain": 4
+        },
+        "languages": {
+          "en": 7,
+          "zh": 5
+        }
+      }
+    },
+    "validation": {
+      "catalog.preview-intent": {
+        "rows": 16,
+        "families": 8,
+        "sourceGroups": 8,
+        "labels": {
+          "preview": 6,
+          "not-preview": 5,
+          "abstain": 5
+        },
+        "languages": {
+          "en": 8,
+          "zh": 8
+        }
+      },
+      "workshop.schedule-goal": {
+        "rows": 16,
+        "families": 8,
+        "sourceGroups": 8,
+        "labels": {
+          "current": 5,
+          "what-if": 5,
+          "abstain": 6
+        },
+        "languages": {
+          "en": 8,
+          "zh": 8
+        }
+      }
+    },
+    "independent-test": {
+      "catalog.preview-intent": {
+        "rows": 48,
+        "families": 24,
+        "sourceGroups": 24,
+        "labels": {
+          "preview": 15,
+          "not-preview": 15,
+          "abstain": 18
+        },
+        "languages": {
+          "en": 24,
+          "zh": 24
+        }
+      },
+      "workshop.schedule-goal": {
+        "rows": 48,
+        "families": 24,
+        "sourceGroups": 24,
+        "labels": {
+          "current": 15,
+          "what-if": 15,
+          "abstain": 18
+        },
+        "languages": {
+          "en": 24,
+          "zh": 24
+        }
+      }
+    }
+  },
+  "reviewedAuthorRows": 48,
+  "newRows": 184,
+  "totalRows": 232,
+  "familyCount": 116,
+  "sourceGroupCount": 94,
+  "intakeSource": {
+    "gitBlob": "c92de2a06556c702d04e9814dc048cdbe31815f3",
+    "sha256": "ae4012529ce253483e3b0dc2013c959146a3029115de03146134d061c49ba390"
+  },
+  "qualityPolicySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+  "files": {
+    "train/inputs.json": {
+      "sha256": "1f708155af51b6047a47fb86a1fe2a2caa33f2554bcadfdd132a6db57d5b9341",
+      "gitBlob": "ebdd1c7f663ddf7c2862ea8cb10ab611c861c6c0",
+      "bytes": 97714
+    },
+    "train/references.json": {
+      "sha256": "9c48a6060d68f7e34f52aa48c0080beb18990608e9da5266d6c4c8ef49949663",
+      "gitBlob": "ef79044babeb37f5274bf47d9523d8dba2e6eb1b",
+      "bytes": 45161
+    },
+    "calibration/inputs.json": {
+      "sha256": "be98a75c317a21c8e8213c845fa09261b71ffe6a0c8e061ce70c7bc0065891ef",
+      "gitBlob": "63bb7d3d279feef880b231a27267154de369e25f",
+      "bytes": 30381
+    },
+    "calibration/references.json": {
+      "sha256": "31e310f57546c6c954e32ae91010bdb3d3e812972a1ea6908dd27f1ffd7d57fc",
+      "gitBlob": "d58ef273f73cdd43ea95e8da474f46d35db62f4d",
+      "bytes": 13717
+    },
+    "validation/inputs.json": {
+      "sha256": "b818a56c4779104e1c41a592110f85103f6f2a0b2a7a1868443a612c25451059",
+      "gitBlob": "f5738ac28827abff6d28360256afd34195b2d3c0",
+      "bytes": 41058
+    },
+    "validation/references.json": {
+      "sha256": "829a656921c3a4fc740d10665dd0497b245d4d8b1372004bab5e09524fda328a",
+      "gitBlob": "ff195f150d414693843cb5b424c014be2665c31b",
+      "bytes": 18354
+    },
+    "independent-test/inputs.json": {
+      "sha256": "d1dbca6b429f10c9aec22cf88a19de9bb7b6b1ecc3c9ea51baed79beb7526a34",
+      "gitBlob": "551b17c2619759c0ddb8377d650c883d147cde5e",
+      "bytes": 126238
+    },
+    "independent-test/references.json": {
+      "sha256": "0ada9a4062e8689c7ffb130819c57d47a89f26ff044b8b1bdcdb43b040cd9f76",
+      "gitBlob": "d9c8a1e968f496de922e2d46204ab9f8f17968f1",
+      "bytes": 56084
+    },
+    "adjudication.json": {
+      "sha256": "faf59f757c960f9cde70a10c0c5c4d11023534eb5a76941e3b7a5b0cff054aa9",
+      "gitBlob": "e78ae9539605432c618b9bf7f29df771d4f3ddc6",
+      "bytes": 22388
+    },
+    "split-register.json": {
+      "sha256": "e0ccfba8360b3aec151aef7dacda0d7a7d43adbb3c57b29edf0e358f77aa9495",
+      "gitBlob": "e4d0b22699bbcf7a943bc5bf28bebc7730d85c72",
+      "bytes": 14003
+    },
+    "business/inputs.json": {
+      "sha256": "65e3202f762dceaf51fec991ac328f19bcd56c1125dac4252cf652c528027584",
+      "gitBlob": "8dbc9ca0f9360373b2b2ac928026cb4a4ec82b68",
+      "bytes": 3627
+    },
+    "business/references.json": {
+      "sha256": "3ec86c685620499efe7e459098535df06d1232c34e51e5d3d2fd709113d72831",
+      "gitBlob": "0b6787fe5e4bb7e30901e73c25e58284a5fcb950",
+      "bytes": 2114
+    },
+    "quality-policy.json": {
+      "sha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+      "gitBlob": "c6a20276307aa18aaeb871c0a5247cd81dd4cc4a",
+      "bytes": 2873
+    },
+    "check-reference.mjs": {
+      "sha256": "74f977bf7f0cee66eed8936678e05d13ffc568ddc81309c7e11c9a925a0c8fbb",
+      "gitBlob": "16d2730c2b496717e2290d20ae9afe33dc584005",
+      "bytes": 7074
+    },
+    "README.md": {
+      "sha256": "e7a5ef1a52c476bd9808ebd3e1a8b8837d61be3d918aad77f26531feac083f19",
+      "gitBlob": "56c6657986c77a5ab00816c15ba570a99e1f40e6",
+      "bytes": 3997
+    }
+  },
+  "productTraining": "NOT_RUN",
+  "quality": "NOT_QUALIFIED",
+  "scope": "synthetic independent scenario references, not production/generalization"
+}
