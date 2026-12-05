@@ -1,0 +1,51 @@
+[
+  {
+    "id": "@kaicreator/dh-ext-knowledge@0.11.9",
+    "name": "@kaicreator/dh-ext-knowledge",
+    "version": "0.11.9",
+    "size": 2595,
+    "unpackedSize": 7205,
+    "shasum": "23379cc2290386c455e44db78965304bf7169710",
+    "integrity": "sha512-/od7GWNhjsTvV35K3YFf9aV/buxmCFMJMnl6IOrqgpuJd3F62xlzsSxTZ2INGcSjLLCS6EZDoCj2HC7BfP1yHg==",
+    "filename": "kaicreator-dh-ext-knowledge-0.11.9.tgz",
+    "files": [
+      {
+        "path": "README.md",
+        "size": 942,
+        "mode": 420
+      },
+      {
+        "path": "SKILL.md",
+        "size": 764,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.d.ts",
+        "size": 639,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js",
+        "size": 1232,
+        "mode": 420
+      },
+      {
+        "path": "dist/lexical.d.ts",
+        "size": 642,
+        "mode": 420
+      },
+      {
+        "path": "dist/lexical.js",
+        "size": 2512,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 474,
+        "mode": 420
+      }
+    ],
+    "entryCount": 7,
+    "bundled": []
+  }
+]

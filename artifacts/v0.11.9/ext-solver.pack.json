@@ -3,30 +3,50 @@
     "id": "@kaicreator/dh-ext-solver@0.11.9",
     "name": "@kaicreator/dh-ext-solver",
     "version": "0.11.9",
-    "size": 3558,
-    "unpackedSize": 8154,
-    "shasum": "2c03cb9b23f53206cfabea2d985462ffbad14d60",
-    "integrity": "sha512-0iNEf8k6ymn3HnWjqAia4f+uWvFfbuomUWormbyOB964jZsH/cWWucGVRw9oq4+19tYBBPUYTHb6tOhGQLKsyQ==",
+    "size": 5699,
+    "unpackedSize": 16728,
+    "shasum": "5582fe8d6e17a3795e42bcabe5eb912ea5bda478",
+    "integrity": "sha512-PZgTvTRsITiOa7sjj5UluO6pvbxvERc9g4CyUKHLm7VpyhBmEftfRIL0MJZKPp3KlzIEi+u33/4BgxyOXk+unQ==",
     "filename": "kaicreator-dh-ext-solver-0.11.9.tgz",
     "files": [
       {
         "path": "README.md",
-        "size": 1396,
+        "size": 1862,
         "mode": 420
       },
       {
         "path": "SKILL.md",
-        "size": 589,
+        "size": 1055,
+        "mode": 420
+      },
+      {
+        "path": "dist/assignment.d.ts",
+        "size": 842,
+        "mode": 420
+      },
+      {
+        "path": "dist/assignment.js",
+        "size": 2893,
+        "mode": 420
+      },
+      {
+        "path": "dist/dependencies.d.ts",
+        "size": 626,
+        "mode": 420
+      },
+      {
+        "path": "dist/dependencies.js",
+        "size": 2889,
         "mode": 420
       },
       {
         "path": "dist/index.d.ts",
-        "size": 1177,
+        "size": 1464,
         "mode": 420
       },
       {
         "path": "dist/index.js",
-        "size": 4468,
+        "size": 4573,
         "mode": 420
       },
       {
@@ -35,7 +55,7 @@
         "mode": 420
       }
     ],
-    "entryCount": 5,
+    "entryCount": 9,
     "bundled": []
   }
 ]

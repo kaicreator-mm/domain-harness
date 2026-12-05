@@ -1,0 +1,41 @@
+[
+  {
+    "id": "@kaicreator/dh-ext-rule@0.11.9",
+    "name": "@kaicreator/dh-ext-rule",
+    "version": "0.11.9",
+    "size": 1785,
+    "unpackedSize": 3853,
+    "shasum": "9bde5431292cedda8846f0854012057d45143387",
+    "integrity": "sha512-b4gxkk1MXdWtRXyF4UDjoXdxojivaT4c3vQ3xFVtVvG8mGAcaIS0ocbEK7WQ/YpsokQIsktWFfTAcPIXdcg8tA==",
+    "filename": "kaicreator-dh-ext-rule-0.11.9.tgz",
+    "files": [
+      {
+        "path": "README.md",
+        "size": 298,
+        "mode": 420
+      },
+      {
+        "path": "SKILL.md",
+        "size": 234,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.d.ts",
+        "size": 951,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js",
+        "size": 1918,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 452,
+        "mode": 420
+      }
+    ],
+    "entryCount": 5,
+    "bundled": []
+  }
+]

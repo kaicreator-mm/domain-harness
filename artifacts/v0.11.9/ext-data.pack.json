@@ -3,30 +3,50 @@
     "id": "@kaicreator/dh-ext-data@0.11.9",
     "name": "@kaicreator/dh-ext-data",
     "version": "0.11.9",
-    "size": 2730,
-    "unpackedSize": 6460,
-    "shasum": "0ae6f47e50547a175cc86aaa1c944208a2424f1d",
-    "integrity": "sha512-qxjvdlZnzRF2abkceQHH82XNik5VmKwclgk8KeN+eLepVa+5Whpg9MTf0/pG8/W3RCAKoBGikXUb4IkPLz+Fow==",
+    "size": 5748,
+    "unpackedSize": 17611,
+    "shasum": "d928c6445fd43e6aa9a2928c871cdc98e11b38d6",
+    "integrity": "sha512-tkXPYfBQWjBYEKcJJqE2j+oCiTAglZ9dN4aWHfi+ufSinTIrLrTZCFon+tSYDxGN5J8yR7ZtQCBBhfPpYuW25Q==",
     "filename": "kaicreator-dh-ext-data-0.11.9.tgz",
     "files": [
       {
         "path": "README.md",
-        "size": 991,
+        "size": 1675,
         "mode": 420
       },
       {
         "path": "SKILL.md",
-        "size": 422,
+        "size": 1021,
+        "mode": 420
+      },
+      {
+        "path": "dist/aggregate.d.ts",
+        "size": 1326,
+        "mode": 420
+      },
+      {
+        "path": "dist/aggregate.js",
+        "size": 3245,
         "mode": 420
       },
       {
         "path": "dist/index.d.ts",
-        "size": 639,
+        "size": 956,
         "mode": 420
       },
       {
         "path": "dist/index.js",
-        "size": 3963,
+        "size": 4112,
+        "mode": 420
+      },
+      {
+        "path": "dist/records.d.ts",
+        "size": 923,
+        "mode": 420
+      },
+      {
+        "path": "dist/records.js",
+        "size": 3908,
         "mode": 420
       },
       {
@@ -35,7 +55,7 @@
         "mode": 420
       }
     ],
-    "entryCount": 5,
+    "entryCount": 9,
     "bundled": []
   }
 ]

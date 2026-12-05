@@ -1,0 +1,41 @@
+[
+  {
+    "id": "@kaicreator/dh-ext-asset@0.11.9",
+    "name": "@kaicreator/dh-ext-asset",
+    "version": "0.11.9",
+    "size": 2990,
+    "unpackedSize": 8850,
+    "shasum": "72abf24d015f71381c16ea64f60614da5c67eb56",
+    "integrity": "sha512-CFqG3srdgC01lcGA45z824/iMe20/i12JoRlZSB2KX84oRM1l+wP7Hv8b1CmOzmacUI8RAUawg0IqtKpAhB1+Q==",
+    "filename": "kaicreator-dh-ext-asset-0.11.9.tgz",
+    "files": [
+      {
+        "path": "README.md",
+        "size": 920,
+        "mode": 420
+      },
+      {
+        "path": "SKILL.md",
+        "size": 742,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.d.ts",
+        "size": 1570,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js",
+        "size": 5043,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 575,
+        "mode": 420
+      }
+    ],
+    "entryCount": 5,
+    "bundled": []
+  }
+]

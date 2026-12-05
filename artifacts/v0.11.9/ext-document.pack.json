@@ -1,0 +1,46 @@
+[
+  {
+    "id": "@kaicreator/dh-ext-document@0.11.9",
+    "name": "@kaicreator/dh-ext-document",
+    "version": "0.11.9",
+    "size": 3850,
+    "unpackedSize": 10148,
+    "shasum": "791655d7fee71a022e687bfb5cbc459cee47bf57",
+    "integrity": "sha512-/tCQseBCDAKvhoHwt8TbWK16FwHhzKznz4+YM1YBphe2vl3qN+aW81Ow6N8J1k+Mo9+rrbou3eWTQEkZCisWxQ==",
+    "filename": "kaicreator-dh-ext-document-0.11.9.tgz",
+    "files": [
+      {
+        "path": "README.md",
+        "size": 560,
+        "mode": 420
+      },
+      {
+        "path": "SKILL.md",
+        "size": 493,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.d.ts",
+        "size": 849,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js",
+        "size": 2107,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 541,
+        "mode": 420
+      },
+      {
+        "path": "python/read_document.py",
+        "size": 5598,
+        "mode": 420
+      }
+    ],
+    "entryCount": 6,
+    "bundled": []
+  }
+]

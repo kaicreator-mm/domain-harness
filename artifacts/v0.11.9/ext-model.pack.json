@@ -3,40 +3,50 @@
     "id": "@kaicreator/dh-ext-model@0.11.9",
     "name": "@kaicreator/dh-ext-model",
     "version": "0.11.9",
-    "size": 5984,
-    "unpackedSize": 16581,
-    "shasum": "d9e47207b9221181064e92fa0424d74b91be20da",
-    "integrity": "sha512-rYMFMLP2Y7+mG7fvsgXCjysSY327ML87CH1eiqYjXjTN36IJt51xI6NSMNJzFtm1KXrAjbRe/hJWg5SCdT8A4w==",
+    "size": 7299,
+    "unpackedSize": 23307,
+    "shasum": "94011b1b3f53f6aca6d31ecc6fa6192b72b3ddd3",
+    "integrity": "sha512-bBq52Z3S7qsT1tAhV8R3Zqbp2e3tEFLXTYKP6xmfi6fgywTWdqSWbTN19USt6t+wiKm6uso6CQShaCx0d39ptw==",
     "filename": "kaicreator-dh-ext-model-0.11.9.tgz",
     "files": [
       {
         "path": "README.md",
-        "size": 1893,
+        "size": 2655,
         "mode": 420
       },
       {
         "path": "SKILL.md",
-        "size": 825,
+        "size": 1416,
         "mode": 420
       },
       {
         "path": "dist/embedding-decision.d.ts",
-        "size": 1886,
+        "size": 2545,
         "mode": 420
       },
       {
         "path": "dist/embedding-decision.js",
-        "size": 4720,
+        "size": 5957,
         "mode": 420
       },
       {
         "path": "dist/index.d.ts",
-        "size": 1224,
+        "size": 1446,
         "mode": 420
       },
       {
         "path": "dist/index.js",
-        "size": 1537,
+        "size": 1621,
+        "mode": 420
+      },
+      {
+        "path": "dist/ranking.d.ts",
+        "size": 1176,
+        "mode": 420
+      },
+      {
+        "path": "dist/ranking.js",
+        "size": 1995,
         "mode": 420
       },
       {
@@ -60,7 +70,7 @@
         "mode": 420
       }
     ],
-    "entryCount": 10,
+    "entryCount": 12,
     "bundled": []
   }
 ]

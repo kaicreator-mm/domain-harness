@@ -1,0 +1,41 @@
+[
+  {
+    "id": "@kaicreator/dh-ext-evidence@0.11.9",
+    "name": "@kaicreator/dh-ext-evidence",
+    "version": "0.11.9",
+    "size": 2523,
+    "unpackedSize": 7318,
+    "shasum": "1bc2ba593b0b1d01c1ab6d23d509bb827b3d3abe",
+    "integrity": "sha512-XtgPv3ac2tLi3m8u3/JDQ4Xomqsaqtg9ayzla0p8WPN8asI1SseFAl5QPZywSq4XB6rkgN9kMDY26T1OG0XvQQ==",
+    "filename": "kaicreator-dh-ext-evidence-0.11.9.tgz",
+    "files": [
+      {
+        "path": "README.md",
+        "size": 923,
+        "mode": 420
+      },
+      {
+        "path": "SKILL.md",
+        "size": 765,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.d.ts",
+        "size": 2001,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js",
+        "size": 3068,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 561,
+        "mode": 420
+      }
+    ],
+    "entryCount": 5,
+    "bundled": []
+  }
+]

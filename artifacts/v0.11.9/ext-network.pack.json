@@ -1,0 +1,41 @@
+[
+  {
+    "id": "@kaicreator/dh-ext-network@0.11.9",
+    "name": "@kaicreator/dh-ext-network",
+    "version": "0.11.9",
+    "size": 5131,
+    "unpackedSize": 21222,
+    "shasum": "f722f3231bea59678826541e9604b0169a657a52",
+    "integrity": "sha512-L9oZLp7BA02q7b3Asf4AklJElGpjLMJ3aZOHH73u4FVDYG9qcZ0Xp6Y5gr01GfAq/4aM+pqJSyJPX977hYcfAg==",
+    "filename": "kaicreator-dh-ext-network-0.11.9.tgz",
+    "files": [
+      {
+        "path": "README.md",
+        "size": 1561,
+        "mode": 420
+      },
+      {
+        "path": "SKILL.md",
+        "size": 1456,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.d.ts",
+        "size": 2388,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js",
+        "size": 15364,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 453,
+        "mode": 420
+      }
+    ],
+    "entryCount": 5,
+    "bundled": []
+  }
+]

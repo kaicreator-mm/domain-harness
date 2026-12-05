@@ -1,8 +1,9 @@
 {
-  "sourceHead": "28f0b6afa86bd3ca2a7e0bf997dc68666281490d",
-  "sourceTree": "b5f20447f44edc368aa9c23009480437ba66c3bb",
+  "sourceHead": "b7d2917228a4df7b0359dfc0f1fedfaa43b6e49f",
+  "sourceTree": "85c1058101d4f70fa0e79ddb7bb83710447760ec",
   "acceptedHead": "6a343b50b4ae06b2b68ed38e46c7204c3501a347",
-  "acceptedReceipt": "#1854/7420942303",
+  "priorArchive": "03c63baa73b145addf37c844fc6b40a4a863e982",
+  "scope": "Actual tested staged successor; exact integrated CI and independent delta still required. SDK bytes inherited unchanged.",
   "packages": [
     {
       "name": "@kaicreator/domain-harness",
@@ -21,37 +22,97 @@
       "name": "@kaicreator/dh-ext-solver",
       "version": "0.11.9",
       "filename": "kaicreator-dh-ext-solver-0.11.9.tgz",
-      "sha256": "583fb72ea44a5082fa6ca8bd057a2829b24bd91d720bdba01e449d221e3a8539",
-      "integrity": "sha512-0iNEf8k6ymn3HnWjqAia4f+uWvFfbuomUWormbyOB964jZsH/cWWucGVRw9oq4+19tYBBPUYTHb6tOhGQLKsyQ==",
-      "priorSha256": "be69d9f751299b1d74602b28336c01df731746a2c5e7d88c5fc1f9ca15fe0027",
-      "changedMembers": [
-        "package/package.json"
-      ],
-      "unchangedMemberCount": 4
+      "sha256": "dddc610793782a54c316c721954e8cd6da784d6b736d632c36cf82a8f0b996b4",
+      "integrity": "sha512-PZgTvTRsITiOa7sjj5UluO6pvbxvERc9g4CyUKHLm7VpyhBmEftfRIL0MJZKPp3KlzIEi+u33/4BgxyOXk+unQ==",
+      "gitBlob": "86665d9b4edcd4198008da0f3082f8f72fd329f7"
     },
     {
       "name": "@kaicreator/dh-ext-data",
       "version": "0.11.9",
       "filename": "kaicreator-dh-ext-data-0.11.9.tgz",
-      "sha256": "b54d90804078ce536a2d3c7789b0ef17a5a4d32f140a8ea3a4ebb52d3aba3c1e",
-      "integrity": "sha512-qxjvdlZnzRF2abkceQHH82XNik5VmKwclgk8KeN+eLepVa+5Whpg9MTf0/pG8/W3RCAKoBGikXUb4IkPLz+Fow==",
-      "priorSha256": "31a8a0580ac5d8d28e1ce40362f788e8ce1c2810ba0149841733dcd0d9019204",
-      "changedMembers": [
-        "package/package.json"
-      ],
-      "unchangedMemberCount": 4
+      "sha256": "5a41b35e3dd081a98b86cd0e14bb4cb9c31fed9e9ace2c1c7daf179ee011f6e5",
+      "integrity": "sha512-tkXPYfBQWjBYEKcJJqE2j+oCiTAglZ9dN4aWHfi+ufSinTIrLrTZCFon+tSYDxGN5J8yR7ZtQCBBhfPpYuW25Q==",
+      "gitBlob": "042d51b83f89206feb31dfcd0c12d731a2c0f8c8"
     },
     {
       "name": "@kaicreator/dh-ext-model",
       "version": "0.11.9",
       "filename": "kaicreator-dh-ext-model-0.11.9.tgz",
-      "sha256": "b24d6db25877a10de3ae2ff2ecba47772a40510a5bfdb8239ddaf1cc448ffeaf",
-      "integrity": "sha512-rYMFMLP2Y7+mG7fvsgXCjysSY327ML87CH1eiqYjXjTN36IJt51xI6NSMNJzFtm1KXrAjbRe/hJWg5SCdT8A4w==",
-      "priorSha256": "5ef20d63a165a81f78a36b3f1cb82d35223d6d6596d19fed9accae9f4d803ca4",
-      "changedMembers": [
-        "package/package.json"
-      ],
-      "unchangedMemberCount": 9
+      "sha256": "831c12fa523a4cb4b922bfdaef8a8c6532f9bb16c9af2e294be3ab47a08f0b03",
+      "integrity": "sha512-bBq52Z3S7qsT1tAhV8R3Zqbp2e3tEFLXTYKP6xmfi6fgywTWdqSWbTN19USt6t+wiKm6uso6CQShaCx0d39ptw==",
+      "gitBlob": "e01e4bd0e18b1bd9b18f3a624fa54579c5236bf0"
+    },
+    {
+      "name": "@kaicreator/dh-ext-network",
+      "version": "0.11.9",
+      "filename": "kaicreator-dh-ext-network-0.11.9.tgz",
+      "sha256": "da16541bd86e2ea03100e5be2d7bf55c0e254b85407d748f26374198b33f3a48",
+      "integrity": "sha512-L9oZLp7BA02q7b3Asf4AklJElGpjLMJ3aZOHH73u4FVDYG9qcZ0Xp6Y5gr01GfAq/4aM+pqJSyJPX977hYcfAg==",
+      "gitBlob": "edafa8ba022d07ed49f5e9a573639c960d1a2903"
+    },
+    {
+      "name": "@kaicreator/dh-ext-text",
+      "version": "0.11.9",
+      "filename": "kaicreator-dh-ext-text-0.11.9.tgz",
+      "sha256": "623a6788938221e02340c616b3838978aa4156257d45010a09b1309e86c162bd",
+      "integrity": "sha512-pK9MWEOpPBwzsTf7LrmXsngZbh7qUpESgzQtfRnL9OEo35okIymBzszFESmwlHIXcoi0rP4qpA6FnD1DWWOi4g==",
+      "gitBlob": "348e63ef1c881aac89b5aa39ac5afd25b0c07fac"
+    },
+    {
+      "name": "@kaicreator/dh-ext-knowledge",
+      "version": "0.11.9",
+      "filename": "kaicreator-dh-ext-knowledge-0.11.9.tgz",
+      "sha256": "8c0597430c2a3391e3c8e064b1c21d950814fd993628c87f69fc6aebc49804a2",
+      "integrity": "sha512-/od7GWNhjsTvV35K3YFf9aV/buxmCFMJMnl6IOrqgpuJd3F62xlzsSxTZ2INGcSjLLCS6EZDoCj2HC7BfP1yHg==",
+      "gitBlob": "f612c319aaf46e8ecd9aa78c2d3651e7569cdae4"
+    },
+    {
+      "name": "@kaicreator/dh-ext-asset",
+      "version": "0.11.9",
+      "filename": "kaicreator-dh-ext-asset-0.11.9.tgz",
+      "sha256": "e61fd822519a02bcb3302aebc65a7961c304b1d367f54555baf59de9bf9e51b9",
+      "integrity": "sha512-CFqG3srdgC01lcGA45z824/iMe20/i12JoRlZSB2KX84oRM1l+wP7Hv8b1CmOzmacUI8RAUawg0IqtKpAhB1+Q==",
+      "gitBlob": "ea0fd9212f7fb15ed9984aa1a2ea37ec43041f94"
+    },
+    {
+      "name": "@kaicreator/dh-ext-evidence",
+      "version": "0.11.9",
+      "filename": "kaicreator-dh-ext-evidence-0.11.9.tgz",
+      "sha256": "3d06ea1f0e94c827c784dd9bbe9975db8d56ca9cf1a34afea95e42d6e2e24815",
+      "integrity": "sha512-XtgPv3ac2tLi3m8u3/JDQ4Xomqsaqtg9ayzla0p8WPN8asI1SseFAl5QPZywSq4XB6rkgN9kMDY26T1OG0XvQQ==",
+      "gitBlob": "40867b770f88c04ea555d6312f161a9843833c32"
+    },
+    {
+      "name": "@kaicreator/dh-ext-rule",
+      "version": "0.11.9",
+      "filename": "kaicreator-dh-ext-rule-0.11.9.tgz",
+      "sha256": "d442788c20605a953fbea9dda6e59ea81ba4bb3a2af914fd23aeb30a60c440d8",
+      "integrity": "sha512-b4gxkk1MXdWtRXyF4UDjoXdxojivaT4c3vQ3xFVtVvG8mGAcaIS0ocbEK7WQ/YpsokQIsktWFfTAcPIXdcg8tA==",
+      "gitBlob": "a9c457b497d94b9db905b365360489383ccc63ab"
+    },
+    {
+      "name": "@kaicreator/dh-ext-evaluation",
+      "version": "0.11.9",
+      "filename": "kaicreator-dh-ext-evaluation-0.11.9.tgz",
+      "sha256": "54f174ad1f6dff6899041b3248d9b898442d4c47c74cc70ff0476f809eda8cc4",
+      "integrity": "sha512-vSlluipC5iM2AS24LpqgvBBI1VCaEC/416yVw9YPIsb0J3riAT+MpeIGRTGJONkfrtCLOViOojnbgTeOTaLFKQ==",
+      "gitBlob": "3e2193b11ae05598e5e5b8acaa3b34d82233c649"
+    },
+    {
+      "name": "@kaicreator/dh-ext-media",
+      "version": "0.11.9",
+      "filename": "kaicreator-dh-ext-media-0.11.9.tgz",
+      "sha256": "76d833d25c90f5927a8d55b8bfc68a60e1655563ce817f31ce0920e1936877c2",
+      "integrity": "sha512-b5bxi1sHxN3z4gU8iDnF4j/3zN4MTarPhbbByyMZ06rz6LaSNLRc8fAilrlG9kWR+Nw24FHCflc5/wNL7mddcg==",
+      "gitBlob": "abbed4310e33e3c7b358b26176e7324ddbed7bb0"
+    },
+    {
+      "name": "@kaicreator/dh-ext-document",
+      "version": "0.11.9",
+      "filename": "kaicreator-dh-ext-document-0.11.9.tgz",
+      "sha256": "9d94def18c774a4943f133205b6a4dfda47cac8f462e47950d88c30ef0545ff9",
+      "integrity": "sha512-/tCQseBCDAKvhoHwt8TbWK16FwHhzKznz4+YM1YBphe2vl3qN+aW81Ow6N8J1k+Mo9+rrbou3eWTQEkZCisWxQ==",
+      "gitBlob": "2167b5aa802bb7d4dfa260c30e1806f6db54059e"
     }
   ]
 }

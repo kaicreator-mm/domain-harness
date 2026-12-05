@@ -1,0 +1,51 @@
+[
+  {
+    "id": "@kaicreator/dh-ext-text@0.11.9",
+    "name": "@kaicreator/dh-ext-text",
+    "version": "0.11.9",
+    "size": 2151,
+    "unpackedSize": 5889,
+    "shasum": "1681357de061e62e13b1ca6ebc65ec5986efb8cb",
+    "integrity": "sha512-pK9MWEOpPBwzsTf7LrmXsngZbh7qUpESgzQtfRnL9OEo35okIymBzszFESmwlHIXcoi0rP4qpA6FnD1DWWOi4g==",
+    "filename": "kaicreator-dh-ext-text-0.11.9.tgz",
+    "files": [
+      {
+        "path": "README.md",
+        "size": 855,
+        "mode": 420
+      },
+      {
+        "path": "SKILL.md",
+        "size": 680,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.d.ts",
+        "size": 596,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js",
+        "size": 1814,
+        "mode": 420
+      },
+      {
+        "path": "dist/matching.d.ts",
+        "size": 261,
+        "mode": 420
+      },
+      {
+        "path": "dist/matching.js",
+        "size": 1222,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 461,
+        "mode": 420
+      }
+    ],
+    "entryCount": 7,
+    "bundled": []
+  }
+]
