@@ -24,7 +24,7 @@ Unified method, separate DM1 structured-only / DM2 Few-B / DM3 optional external
 | M03-L2 | DM2 | M02-L2, M03-LP | COMPLETE_SCOPED_FROZEN_BODY_DOMAIN_ADAPTATION | DM2 已有基模领域适配与动态任务候选 |
 | M04-B1 | DM1 | M03-B1 | COMPLETE_SCOPED_DEVELOPMENT_ABLATION | DM1 单步知识应用和工具决策开发证据 |
 | M03-B2 | DM1 | M04-B1 | COMPLETE_SCOPED_ACTUAL_SDK_WORKFLOW_SIMULATOR | DM1 真实多步工具调用 Workflow 与结果反馈 |
-| M04-B2 | DM1 | M03-B2 | IN_PROGRESS_SCOPED_DEVELOPMENT_EVIDENCE_AVAILABLE | DM1 多步开发闭环及候选选择 |
+| M04-B2 | DM1 | M03-B2 | COMPLETE_SCOPED_MATCHED_DEVELOPMENT_AND_RESOURCE_EVIDENCE | DM1 多步开发闭环及候选选择 |
 | M04-L2 | DM2 | M03-L2 | IN_PROGRESS_NEGATIVE_DEVELOPMENT_RESULT_TARGETED_REWORK | DM2 动态内容和残余意图开发评价 |
 | M03-LA | DM2 | M02-LA, M03-L2 | PENDING_DEPENDENCIES | DM2 语言扩展与保持方法实证 |
 | M04-C | INTEGRATION | M04-B2, M04-L2 | PENDING_DEPENDENCIES | 按真实混合输入需求的适配与评价或不适用 |
@@ -41,9 +41,9 @@ Unified method, separate DM1 structured-only / DM2 Few-B / DM3 optional external
 | BR02 | DM1 | BR01, M01-B0 | COMPLETE_SCOPED_CONTRACTS_REGISTERED_REFERENCE_PENDING | 代表性多场景任务与评价合同 |
 | BR03D | DM1 | BR02 | COMPLETE_SCOPED_INDEPENDENT_REFERENCE | 模拟器、可核定结构化数据及独立参考 |
 | BR03I | DM1 | BR02 | COMPLETE_SCOPED_CPU_MODEL_IMPLEMENTATIONS_AND_TECHNICAL_FIXTURE | 基础与结构化候选实现/训练推理适配 |
-| BR04A | DM1 | BR03D, BR03I | IN_PROGRESS_MEDIATED_DEVELOPMENT_COMPLETE_BOUNDED_LEARNING_CURVE_PENDING | 表格/基础预测与排序多方案对比 |
-| BR04B | DM1 | BR03D, BR03I | IN_PROGRESS_ACTUAL_TRAIN_ONLY_7_CANDIDATES_MEDIATED_EVALUATION_PENDING | 集合/关系/优化/序贯策略及组合对比 |
-| BR05 | DM1 | BR04A, BR04B | PENDING_DEPENDENCIES | 结构化方案库、选择规则、可执行自主训练/部署模板 |
+| BR04A | DM1 | BR03D, BR03I | COMPLETE_SCOPED_DEVELOPMENT_AND_BOUNDED_CURVE | 表格/基础预测与排序多方案对比 |
+| BR04B | DM1 | BR03D, BR03I | COMPLETE_SCOPED_MEDIATED_DEVELOPMENT_EVIDENCE | 集合/关系/优化/序贯策略及组合对比 |
+| BR05 | DM1 | BR04A, BR04B | IN_PROGRESS_SCOPE_PROFILES_AND_TEMPLATE | 结构化方案库、选择规则、可执行自主训练/部署模板 |
 | LR01 | DM2 | M01-R | COMPLETE_SCOPED_PINNED_OPTION_MATRIX | 基模/知识/适配/部署技术选项 |
 | LR02 | DM2 | LR01, M01-L2 | IN_PROGRESS_COMPACT_RESIDUAL_CONTRACT | 领域能力及多方案评价合同 |
 | LR03D | DM2 | LR02 | PENDING_DEPENDENCIES | 领域、流程、知识、工具轨迹与新范围独立参考 |
@@ -85,3 +85,5 @@ BR04A actual train-only CPU candidates: nine across device and inventory, four f
 BR04A independent cal/dev #1856/7445577571 completed: 1300 actual trajectories, 9 learned/4 controls, 0/9 positive loss utility, measured statistical DM0 sufficient on candidate-law dev. Bounded training-size curve remains original exit item; do not force a positive candidate. BR04B actual train-only seven candidates on 959 decision states and 300 outcome rows, four exact export pins verified. Train-only deterministic relation frequency and empirical joint belief bounded DP controls; no new graph framework or heldout access. Scoped count remains 16/49 until exit evidence completed.
 
 BR04A bounded curve: train-only 15/30 complete families, 73/75 policy rows and 75/75 outcome rows; MLP and measured statistical controls fitted at half-size, full-size independent evidence reused. Actual half-size calibration/development comparison still pending. BR04B reference-side runner prepared; 368 non-sealed technical trajectories, 48 reverse proposals, 320 read receipts; 11/11 route fixtures pass. No independent cal/dev run by builder.
+
+Independent #1856/7445993526 closes BR04A curve and BR04B (5000 new actual trajectories). Two relation MLP routes positive synthetic expected-loss utility, no pooling benefit; other learned routes no demonstrated gain. Original M04-B2 matched 28/28 exact paired historical dev outcomes and prior 40x26 calibration resource comparison; 15/15 changed result pairs, zero effects, no new SDK replay. Scoped complete for original simulator, not original business witness or qualification. BR05 in progress; M05-B original preparation ready. 19/49 scoped complete.

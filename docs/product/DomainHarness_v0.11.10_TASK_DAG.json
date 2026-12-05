@@ -438,15 +438,16 @@
       ],
       "priority": "P0",
       "kind": "REQUIRED",
-      "status": "IN_PROGRESS_SCOPED_DEVELOPMENT_EVIDENCE_AVAILABLE",
+      "status": "COMPLETE_SCOPED_MATCHED_DEVELOPMENT_AND_RESOURCE_EVIDENCE",
       "deliverable": "DM1 多步开发闭环及候选选择",
       "exitEvidence": "同起点不同实际结果导致正确后续决策；预算/终止、原生规则/求解器 comparator、真实业务效用/成本/拒答/错误及 guard；只在证据表明不足时扩容/改架构",
       "reuseFrom": "M04-B2; B3/B5; prior native guard",
       "resources": "V100_CPU",
       "developmentReceipt": "examples/evolution/decision-model/r4-small-dm1/workflow-dev-receipt.json",
-      "limitations": "Multi-step actual SDK run with prior development parity and native rejection. Remaining candidate/contract scope closure and resource/outcome comparison consolidation; not independent qualification.",
+      "limitations": "Exact original additive Workshop simulator development receipt, actual SDK replay, matched native comparator and paired historical compute evidence; no independent qualification or original business witness substitution.",
       "role": "DM1",
-      "consolidationReceipt": "examples/evolution/decision-model/r5-m04-b2-consolidation.json"
+      "consolidationReceipt": "examples/evolution/decision-model/r5-m04-b2-consolidation.json",
+      "pairedConsolidation": "examples/evolution/decision-model/r5-m04-b2-paired-consolidation.json"
     },
     {
       "id": "M04-L2",
@@ -733,7 +734,7 @@
       ],
       "priority": "P0",
       "kind": "experiment",
-      "status": "IN_PROGRESS_FULL_SIZE_DEV_COMPLETE_HALF_FAMILY_TRAINED_MEDIATED_CURVE_PENDING",
+      "status": "COMPLETE_SCOPED_DEVELOPMENT_AND_BOUNDED_CURVE",
       "deliverable": "表格/基础预测与排序多方案对比",
       "exitEvidence": "实际训练/开发执行，按同一scope/数据/预算比较native、统计/树/MLP等；指标含业务效用/约束、校准、覆盖、泛化、时间/内存；使用cal选型、dev验证，不读独立test；不同训练量作有界学习曲线，保存正负证据和模型产物。；实际使用教师数据时按teacherBenefitClosure记录独立数据seal、授权、实际训练split/recipe与候选，预声明适用对照，保存实际消费、增益/负结果及独立效用核定；未使用不新增实验。",
       "reuseFrom": [
@@ -743,7 +744,7 @@
       "resources": "CPU first",
       "trainingReceipt": "examples/evolution/decision-model/r5-dm1-br04a-candidates.json",
       "trainingDriver": "examples/evolution/decision-model/r5-dm1-br04a-train.mjs",
-      "limitations": "No independent-test run or adoption. Learning curve required in original BR04A exit evidence; close after bounded diagnostic rather than false completion.",
+      "limitations": "Negative learned utility valid research outcome; one fixed half-family subset; independent-test and adoption not run.",
       "independentDevelopmentReceipt": {
         "issue": 1856,
         "comment": 7445577571,
@@ -758,7 +759,18 @@
         "conclusion": "No positive frozen learned utility; measured strongest DM0 sufficient on current candidate distribution. BR04A mediated development complete; bounded training-size curve still explicitly required by DAG. Do not retrain to force a positive result."
       },
       "learningCurveReceipt": "examples/evolution/decision-model/r5-dm1-br04a-learning-curve.json",
-      "learningCurveRunner": "examples/evolution/decision-model/r5-dm1-br04a-curve-mediated.mjs"
+      "learningCurveRunner": "examples/evolution/decision-model/r5-dm1-br04a-curve-mediated.mjs",
+      "independentCurveReceipt": {
+        "issue": 1856,
+        "comment": 7445993526,
+        "head": "f0676f1b947c4e08491f5eecd7aabe323f20d7c9",
+        "tree": "7baf7cff3b26be097bf977cb4cf398b6a2823518",
+        "manifestSha256": "0e3363fe38e89ebe8ea687beb7cc88b6a5bb760dea30a240838264af7c1deb66",
+        "summarySha256": "1377b923d50bb5154bd3973a10263ea3f0c846921591b4bdf1a767ad1ceeb443",
+        "trajectories": 4600,
+        "curveTrajectories": 400,
+        "positiveLearned": 2
+      }
     },
     {
       "id": "BR04B",
@@ -769,7 +781,7 @@
       ],
       "priority": "P0",
       "kind": "experiment",
-      "status": "IN_PROGRESS_ACTUAL_TRAIN_ONLY_7_CANDIDATES_MEDIATED_EVALUATION_PENDING",
+      "status": "COMPLETE_SCOPED_MEDIATED_DEVELOPMENT_EVIDENCE",
       "deliverable": "集合/关系/优化/序贯策略及组合对比",
       "exitEvidence": "实际选用与合同匹配的多路线：共享候选评分/集合、关系特征/GNN、预测+solver、模仿/有界序贯；与可比原生与简单方案同条件执行，改变工具结果/关系/候选规模并测真实业务影响；native guard权威，分开model-only/assisted。仅证据驱动增加复杂度，记录不适用/负结果，不要求全排列。；实际使用教师数据时按teacherBenefitClosure记录独立数据seal、授权、实际训练split/recipe与候选，预声明适用对照，保存实际消费、增益/负结果及独立效用核定；未使用不新增实验。",
       "reuseFrom": [
@@ -780,9 +792,20 @@
       "resources": "CPU first; V100 only if justified",
       "trainingReceipt": "examples/evolution/decision-model/r5-dm1-br04b-candidates.json",
       "trainingDriver": "examples/evolution/decision-model/r5-dm1-br04b-train.mjs",
-      "limitations": "7 actual candidates, two strong train-statistics comparators; local relation attributes not graph topology. Need actual reversed candidate and weighted-world tool-result execution under independent evaluator.",
+      "limitations": "Two positive relation candidates on candidate-law only; no pooled/GNN advantage; no independent test or adoption.",
       "mediatedRunner": "examples/evolution/decision-model/r5-dm1-br04b-mediated.mjs",
-      "mediatedRunnerFixture": "examples/evolution/decision-model/r5-dm1-br04b-mediated-fixture.json"
+      "mediatedRunnerFixture": "examples/evolution/decision-model/r5-dm1-br04b-mediated-fixture.json",
+      "independentDevelopmentReceipt": {
+        "issue": 1856,
+        "comment": 7445993526,
+        "head": "f0676f1b947c4e08491f5eecd7aabe323f20d7c9",
+        "tree": "7baf7cff3b26be097bf977cb4cf398b6a2823518",
+        "manifestSha256": "0e3363fe38e89ebe8ea687beb7cc88b6a5bb760dea30a240838264af7c1deb66",
+        "summarySha256": "1377b923d50bb5154bd3973a10263ea3f0c846921591b4bdf1a767ad1ceeb443",
+        "trajectories": 4600,
+        "curveTrajectories": 400,
+        "positiveLearned": 2
+      }
     },
     {
       "id": "BR05",
@@ -793,7 +816,7 @@
       ],
       "priority": "P0",
       "kind": "portfolio",
-      "status": "PENDING_DEPENDENCIES",
+      "status": "IN_PROGRESS_SCOPE_PROFILES_AND_TEMPLATE",
       "deliverable": "结构化方案库、选择规则、可执行自主训练/部署模板",
       "exitEvidence": "聚合 scope-bound 方案profile，保留多个有差异化收益的候选、负结果及边界；专用/共享/组合按证据对比；至少实际多种技术及代表性任务实验，未达门槛不进入合格资产。形成普通Workflow参考实现和可执行模板；新增范围进入M05-B/QB/M06-B适用资格链，原scope可独立走原链。；依据scopedReadiness.stageRules先释放已具备实际匹配证据的scope收据，不宣称聚合节点完成；未适用前驱须注册理由；开发表示不得伪造runtime digest。",
       "reuseFrom": [
@@ -1780,14 +1803,16 @@
       "BR02",
       "LR01",
       "BR03D",
-      "BR03I"
+      "BR03I",
+      "BR04A",
+      "BR04B",
+      "M04-B2"
     ],
     "ready": [
       "M02-LA",
-      "M04-B2",
       "M04-L2",
-      "BR04A",
-      "BR04B",
+      "M05-B",
+      "BR05",
       "LR02",
       "ER01"
     ],
@@ -1897,18 +1922,8 @@
       "formalTrain": "BR04A_AND_BR04B_ACTUAL_TRAIN_ONLY_16",
       "technicalNodeRuntime": "PASS",
       "BR04A": {
-        "status": "IN_PROGRESS_FULL_SIZE_DEV_COMPLETE_HALF_FAMILY_TRAINED_MEDIATED_CURVE_PENDING",
-        "candidates": 9,
-        "scopeKinds": [
-          "device-risk",
-          "inventory-quantity"
-        ],
-        "policyTrainStates": 293,
-        "outcomeRows": 300,
-        "formalTraining": "ACTUAL_TRAIN_ONLY",
-        "calDev": "PENDING_MEDIATED",
-        "independentInference": "NOT_RUN",
-        "mediatedDevelopment": {
+        "status": "COMPLETE_SCOPED_DEVELOPMENT_AND_BOUNDED_CURVE",
+        "fullReceipt": {
           "issue": 1856,
           "comment": 7445577571,
           "head": "e373569ae879c7a0c647219c3b80fcf0115e2308",
@@ -1921,16 +1936,35 @@
           "learnedUtilityPositive": 0,
           "conclusion": "No positive frozen learned utility; measured strongest DM0 sufficient on current candidate distribution. BR04A mediated development complete; bounded training-size curve still explicitly required by DAG. Do not retrain to force a positive result."
         },
-        "boundedLearningCurve": "50% actual train complete, 100% independent dev inherited, half cal/dev pending"
+        "curveReceipt": {
+          "issue": 1856,
+          "comment": 7445993526,
+          "head": "f0676f1b947c4e08491f5eecd7aabe323f20d7c9",
+          "tree": "7baf7cff3b26be097bf977cb4cf398b6a2823518",
+          "manifestSha256": "0e3363fe38e89ebe8ea687beb7cc88b6a5bb760dea30a240838264af7c1deb66",
+          "summarySha256": "1377b923d50bb5154bd3973a10263ea3f0c846921591b4bdf1a767ad1ceeb443",
+          "trajectories": 4600,
+          "curveTrajectories": 400,
+          "positiveLearned": 2
+        }
       },
       "BR04B": {
-        "status": "IN_PROGRESS_ACTUAL_TRAIN_ONLY_7_CANDIDATES_MEDIATED_EVALUATION_PENDING",
-        "candidates": 7,
-        "policyTrainStates": 959,
-        "outcomeRows": 300,
-        "formalTraining": "ACTUAL_TRAIN_ONLY",
-        "calDev": "PENDING_MEDIATED",
-        "independentInference": "NOT_RUN"
+        "status": "COMPLETE_SCOPED_MEDIATED_DEVELOPMENT_EVIDENCE",
+        "receipt": {
+          "issue": 1856,
+          "comment": 7445993526,
+          "head": "f0676f1b947c4e08491f5eecd7aabe323f20d7c9",
+          "tree": "7baf7cff3b26be097bf977cb4cf398b6a2823518",
+          "manifestSha256": "0e3363fe38e89ebe8ea687beb7cc88b6a5bb760dea30a240838264af7c1deb66",
+          "summarySha256": "1377b923d50bb5154bd3973a10263ea3f0c846921591b4bdf1a767ad1ceeb443",
+          "trajectories": 4600,
+          "curveTrajectories": 400,
+          "positiveLearned": 2
+        }
+      },
+      "M04_B2": {
+        "status": "COMPLETE_SCOPED_MATCHED_DEVELOPMENT_AND_RESOURCE_EVIDENCE",
+        "receipt": "examples/evolution/decision-model/r5-m04-b2-paired-consolidation.json"
       }
     }
   },
