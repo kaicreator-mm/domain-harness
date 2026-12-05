@@ -64,9 +64,9 @@ DM1 first; D1-01 decision-pattern map complete scoped, D1-02 scoped technology r
 | ER06V | DM3 | ER06Q | PENDING_DEPENDENCIES | 实际授权消费或条件性未消费处置 |
 | D1-01 | DM1 | BR01, BR02, M01-B0 | COMPLETE_SCOPED_PATTERN_AND_ASSET_MAP | 决策模式与历史资产映射 |
 | D1-02 | DM1 | BR01 | COMPLETE_SCOPED_TECHNOLOGY_REGISTER | 模型/训练技术选项及实现版本登记 |
-| D1-03 | DM1 | D1-01, D1-02 | IN_PROGRESS_FOUR_CANDIDATE_CONTRACTS | 按决策模式×模型×训练配方预注册实验矩阵 |
-| D1-04 | DM1 | D1-03, BR03I | PENDING_DEPENDENCIES | 共用训练、评估及普通Workflow执行框架 |
-| D1-05 | DM1 | D1-03, BR03D | PENDING_DEPENDENCIES | 按scope补齐模拟器、训练数据及独立参考 |
+| D1-03 | DM1 | D1-01, D1-02 | IN_PROGRESS_FOUR_FROZEN_SCOPE_CONTRACTS_16_RECIPES | 按决策模式×模型×训练配方预注册实验矩阵 |
+| D1-04 | DM1 | D1-03, BR03I | IN_PROGRESS_SCOPED_TECHNICAL_PORTABLE_TABULAR_CORE | 共用训练、评估及普通Workflow执行框架 |
+| D1-05 | DM1 | D1-03, BR03D | IN_PROGRESS_SCOPED_CANDIDATE_CLI_INDEPENDENT_SEAL_PENDING | 按scope补齐模拟器、训练数据及独立参考 |
 | D1-F01 | DM1 | D1-04, D1-05 | PENDING_DEPENDENCIES | Linear/Logistic 独立模型研究与实际训练/执行 |
 | D1-F02 | DM1 | D1-04, D1-05 | PENDING_DEPENDENCIES | Decision Tree 独立模型研究与实际训练/执行 |
 | D1-F03 | DM1 | D1-04, D1-05 | PENDING_DEPENDENCIES | Random Forest 独立模型研究与实际训练/执行 |
@@ -87,3 +87,6 @@ The exact candidate [human contract](DomainHarness_v0.11.10_TASK_DAG_R5_1_DM1_RE
 
 ## First R5.1 research execution batch
 D1-02 [technology register](../../examples/evolution/decision-model/r5_1-d1-02-technology-register.json); D1-03 [candidate contracts](../../examples/evolution/decision-model/r5_1-d1-03-candidate-contracts.json); D1-05 [candidate generator technical receipt](../../examples/evolution/decision-model/r5_1-preparation/r5_1-candidate-generator-receipt.json). Actual JS function execution 17/17; Node CLI not yet executed; no formal training or independent reference/test. Initial temporal pair failed decision discrimination and was corrected; independent strata must address low monitor coverage. Original gates unchanged.
+
+## R5.1 initial implementation batch
+Four additive scope contract identities frozen for independent reference handoff, 16 concrete recipe rows; D1-03 aggregate incomplete (P02/P06 exact crosswalk and P07 feedback contract pending). D1-04 per-scope technical implementation: three tabular families, binary-outcome and cost-regression actual Python fit, JSON export, Node22 reloaded inference 384/384, max delta 4.440892098500626e-16, invalid digest 6/6 rejected. No SDK Workflow or scoped implementation release yet. D1-05 exact candidate CLI executed Node24, 1600 visible + aligned candidate reference, 17/17 checks, source hash matched, temporary build cleaned. Independent thresholds and new reference/test seal required before applicable training. Existing static aggregate dependencies and original gates unchanged.
