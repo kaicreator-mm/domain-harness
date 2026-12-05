@@ -1,0 +1,251 @@
+{
+  "schema": "dh-domain-foundation-candidate-inventory/v1",
+  "status": "RESEARCH_PROPOSAL_NOT_ADMISSION",
+  "maxTotalParametersExclusive": 10000000000,
+  "languages": [
+    "zh",
+    "en",
+    "my"
+  ],
+  "bandsB": [
+    [
+      0,
+      0.3
+    ],
+    [
+      0.3,
+      1
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      5,
+      10
+    ]
+  ],
+  "existingEvidence": "R01–R13; existing source pins in actual receipts, not new admission",
+  "candidates": [
+    {
+      "name": "mmBERT-small",
+      "nominalB": 0.14,
+      "architecture": "encoder",
+      "source": "jhu-clsp/mmBERT-small",
+      "start": "pretrained",
+      "priority": "first",
+      "languageEvidence": "1800+ pretraining languages; exact my coverage/task ability to verify",
+      "url": "https://huggingface.co/jhu-clsp/mmBERT-small",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null
+    },
+    {
+      "name": "Gemma-3-270m",
+      "nominalB": 0.27,
+      "architecture": "decoder",
+      "source": "google/gemma-3-270m",
+      "start": "pretrained",
+      "priority": "reserve",
+      "languageEvidence": "140+ family languages; my task ability unverified; Gemma terms",
+      "url": "https://huggingface.co/google/gemma-3-270m",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null
+    },
+    {
+      "name": "mDeBERTa-v3-base-mnli-xnli",
+      "nominalB": 0.278811651,
+      "architecture": "cross-encoder",
+      "source": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+      "start": "NLI posttrained",
+      "priority": "existing",
+      "languageEvidence": "R12/R13 actual en/zh; my unverified",
+      "url": "https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null
+    },
+    {
+      "name": "XLM-R-base",
+      "nominalB": 0.278,
+      "architecture": "encoder",
+      "source": "FacebookAI/xlm-roberta-base",
+      "start": "pretrained",
+      "priority": "reserve",
+      "languageEvidence": "XLM-R documented Burmese pretraining language",
+      "url": "https://github.com/facebookresearch/XLM",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null
+    },
+    {
+      "name": "mmBERT-base",
+      "nominalB": 0.307,
+      "architecture": "encoder",
+      "source": "jhu-clsp/mmBERT-base",
+      "start": "pretrained",
+      "priority": "reserve",
+      "languageEvidence": "1800+ languages; isolate base from existing Laya head",
+      "url": "https://huggingface.co/jhu-clsp/mmBERT-base",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null
+    },
+    {
+      "name": "Laya",
+      "nominalB": 0.321908995,
+      "architecture": "encoder native typed head",
+      "source": "existing pinned R3 base",
+      "start": "decision-posttrained",
+      "priority": "existing",
+      "languageEvidence": "actual en/zh, Burmese unverified",
+      "url": "MODEL_RESEARCH_PRIORITY.md",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null
+    },
+    {
+      "name": "Qwen3-0.6B-Base",
+      "nominalB": 0.6,
+      "architecture": "decoder",
+      "source": "Qwen/Qwen3-0.6B-Base",
+      "start": "pretrained",
+      "priority": "first",
+      "languageEvidence": "Qwen3 family explicitly lists Burmese; task verify",
+      "url": "https://qwenlm.github.io/blog/qwen3/",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null
+    },
+    {
+      "name": "Qwen3-Reranker-0.6B",
+      "nominalB": 0.6,
+      "architecture": "decoder ranker",
+      "source": "Qwen/Qwen3-Reranker-0.6B",
+      "start": "ranking posttrained",
+      "priority": "first",
+      "languageEvidence": "multilingual; verify Burmese task and abstention",
+      "url": "https://huggingface.co/Qwen/Qwen3-Reranker-0.6B",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null
+    },
+    {
+      "name": "Qwen3-1.7B-Base",
+      "nominalB": 1.7,
+      "architecture": "decoder",
+      "source": "Qwen/Qwen3-1.7B-Base",
+      "start": "pretrained",
+      "priority": "first",
+      "languageEvidence": "Qwen3 family explicitly lists Burmese",
+      "url": "https://qwenlm.github.io/blog/qwen3/",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null
+    },
+    {
+      "name": "Gemma-3-1b",
+      "nominalB": 1,
+      "architecture": "decoder",
+      "source": "google/gemma-3-1b-pt",
+      "start": "pretrained",
+      "priority": "reserve",
+      "languageEvidence": "multilingual family, my task unverified; Gemma terms",
+      "url": "https://gemma.ai/models/gemma-3/",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null
+    },
+    {
+      "name": "Tiny Aya Base",
+      "nominalB": 3.35,
+      "architecture": "decoder",
+      "source": "CohereLabs/tiny-aya-base",
+      "start": "pretrained",
+      "priority": "research-only reserve",
+      "languageEvidence": "70+ languages; verify my; CC-BY-NC + AUP",
+      "url": "https://huggingface.co/CohereLabs/tiny-aya-base",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null
+    },
+    {
+      "name": "Tiny Aya Water",
+      "nominalB": 3.35,
+      "architecture": "decoder",
+      "source": "CohereLabs/tiny-aya-water",
+      "start": "regional posttrained",
+      "priority": "research-only reserve",
+      "languageEvidence": "regional multilingual comparator; verify my; CC-BY-NC + AUP",
+      "url": "https://huggingface.co/CohereLabs/tiny-aya-water",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null
+    },
+    {
+      "name": "Qwen3-4B-Base",
+      "nominalB": 4,
+      "architecture": "decoder",
+      "source": "Qwen/Qwen3-4B-Base",
+      "start": "pretrained",
+      "priority": "first",
+      "languageEvidence": "Qwen3 family explicitly lists Burmese",
+      "url": "https://qwenlm.github.io/blog/qwen3/",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null
+    },
+    {
+      "name": "Qwen3-8B-Base",
+      "nominalB": 8,
+      "architecture": "decoder",
+      "source": "Qwen/Qwen3-8B-Base",
+      "start": "pretrained",
+      "priority": "first",
+      "languageEvidence": "Qwen3 family explicitly lists Burmese",
+      "url": "https://qwenlm.github.io/blog/qwen3/",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null
+    },
+    {
+      "name": "Apertus-8B",
+      "nominalB": 8,
+      "architecture": "decoder",
+      "source": "swiss-ai/Apertus-8B-2509",
+      "start": "pretrained",
+      "priority": "reserve",
+      "languageEvidence": "1000+ languages; check my task; Apache-2.0",
+      "url": "https://huggingface.co/swiss-ai/Apertus-8B-2509",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null
+    },
+    {
+      "name": "Apertus-SEA-LION-v4-8B-IT",
+      "nominalB": 8,
+      "architecture": "decoder",
+      "source": "Apertus-SEA-LION-v4-8B-IT",
+      "start": "regional posttrained",
+      "priority": "first",
+      "languageEvidence": "documented Burmese posttraining; verify actual license/source",
+      "url": "https://docs.sea-lion.ai/models/sea-lion-v4/apertus-sea-lion-v4-8b",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null
+    },
+    {
+      "name": "ByT5-small",
+      "nominalB": null,
+      "architecture": "encoder-decoder byte-level",
+      "source": "google/byt5-small",
+      "start": "pretrained",
+      "priority": "reserve",
+      "languageEvidence": "byte-level script coverage, not proof of Burmese semantics; count exact checkpoint",
+      "url": "https://huggingface.co/google/byt5-small",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null
+    },
+    {
+      "name": "Qwen3.5 small base series",
+      "nominalB": null,
+      "architecture": "hybrid multimodal decoder",
+      "source": "Qwen3.5-0.8B/2B/4B/9B-Base",
+      "start": "pretrained",
+      "priority": "reserve",
+      "languageEvidence": "verify actual total <10B, text-only extraction and Volta support",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-0.8B-Base",
+      "admission": "UNVERIFIED_CANDIDATE",
+      "revision": null
+    }
+  ]
+}
