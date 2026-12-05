@@ -2968,6 +2968,26 @@
       },
       "decision": "Matched contrast loss provides scoped context gain over identical paired CE, 12 fixes/3 regressions, context10/16 vs4/16, Workshop27/32 vs20/32; compared with R3 Workshop25/32 and context8/16, but Catalog12/32 and overall39/64 vs51/64. Both paired variants underfit relative to R9 and all calibration policies infeasible. Do not adopt either or select per-domain model on these small validation results. No blind weight/epoch sweep. Preserve reusable training mechanism and contrast evidence. Shift to actual native typed decision-time context/structured offer lifecycle and bounded alternative backend feasibility, rather than continuing small synthetic and architectural sweeps. Independent test remains unused.",
       "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r11-structured-offer-context-business-mechanism",
+      "status": "OBSERVED",
+      "source": "r11-structured-context-business-evidence.json; examples/native-domain-app/combined/decision-context.ts; verify-structured-context.ts",
+      "observation": {
+        "catalogTotalCents": 4800,
+        "workshopMakespans": [
+          10,
+          7
+        ],
+        "actualSolverCalls": 2,
+        "confirmations": 2,
+        "modelFixtureCalls": 2,
+        "structuredModelCalls": 0,
+        "structuredObservations": 8,
+        "wrongEffects": 0
+      },
+      "decision": "Business-owned explicit typed reply can replace semantic model inference for uniquely selected current offer, preserve existing native guard/confirmation. Missing structured context uses existing model; invalid explicit reply asks rather than guesses. Do not manufacture structured fields from text/evaluation labels; host issuance/lifecycle remains required. Mechanism validated on actual business execution, not a tuned-model quality claim.",
+      "quality": "NOT_QUALIFIED"
     }
   ]
 }
