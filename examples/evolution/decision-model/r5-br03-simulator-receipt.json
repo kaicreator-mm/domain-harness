@@ -1,7 +1,7 @@
 {
   "schema": "dh-r5-br03-candidate-simulator-receipt/v1",
-  "status": "ACTUAL_CANDIDATE_SIMULATION_NOT_SEALED",
-  "execution": "Executed exact function bodies in isolated JavaScript computation environment; Node CLI wrapper not independently invoked.",
+  "status": "ACTUAL_CANDIDATE_SIMULATION_REVISED_DISTRIBUTION_NOT_SEALED",
+  "execution": "Executed exact revised generator and validator function bodies from committed-source candidate; Node CLI wrapper not independently invoked.",
   "worlds": 1000,
   "splitCounts": {
     "train": 600,
@@ -26,14 +26,35 @@
     "same_start_changed_return": true,
     "duplicate_read_rejected": true,
     "test_generation_rejected": true,
-    "sha_known_vector": true
+    "sha_known_vector": true,
+    "coverage_train_temperature": true,
+    "coverage_train_vibration": true,
+    "coverage_train_failure": true,
+    "coverage_train_inventory_stock": true,
+    "coverage_train_category": true,
+    "coverage_train_candidate_count": true,
+    "coverage_train_mode": true,
+    "coverage_cal_temperature": true,
+    "coverage_cal_vibration": true,
+    "coverage_cal_failure": true,
+    "coverage_cal_inventory_stock": true,
+    "coverage_cal_category": true,
+    "coverage_cal_candidate_count": true,
+    "coverage_cal_mode": true,
+    "coverage_dev_temperature": true,
+    "coverage_dev_vibration": true,
+    "coverage_dev_failure": true,
+    "coverage_dev_inventory_stock": true,
+    "coverage_dev_category": true,
+    "coverage_dev_candidate_count": true,
+    "coverage_dev_mode": true
   },
   "summary": {
     "device-risk/train": {
       "n": 150,
-      "complete": 139,
-      "ask": 11,
-      "loss": 483,
+      "complete": 141,
+      "ask": 9,
+      "loss": 437,
       "reads": 0,
       "effects": 0
     },
@@ -41,15 +62,15 @@
       "n": 50,
       "complete": 47,
       "ask": 3,
-      "loss": 149,
+      "loss": 127,
       "reads": 0,
       "effects": 0
     },
     "device-risk/dev": {
       "n": 50,
-      "complete": 46,
-      "ask": 4,
-      "loss": 168,
+      "complete": 47,
+      "ask": 3,
+      "loss": 131,
       "reads": 0,
       "effects": 0
     },
@@ -57,7 +78,7 @@
       "n": 150,
       "complete": 150,
       "ask": 0,
-      "loss": 2565,
+      "loss": 1859,
       "reads": 0,
       "effects": 0
     },
@@ -65,7 +86,7 @@
       "n": 50,
       "complete": 50,
       "ask": 0,
-      "loss": 874,
+      "loss": 627,
       "reads": 0,
       "effects": 0
     },
@@ -73,15 +94,15 @@
       "n": 50,
       "complete": 50,
       "ask": 0,
-      "loss": 884,
+      "loss": 688,
       "reads": 0,
       "effects": 0
     },
     "relation-candidate/train": {
       "n": 150,
-      "complete": 150,
-      "ask": 0,
-      "loss": 372,
+      "complete": 149,
+      "ask": 1,
+      "loss": 386,
       "reads": 0,
       "effects": 0
     },
@@ -89,7 +110,7 @@
       "n": 50,
       "complete": 49,
       "ask": 1,
-      "loss": 86,
+      "loss": 104,
       "reads": 0,
       "effects": 0
     },
@@ -97,36 +118,299 @@
       "n": 50,
       "complete": 49,
       "ask": 1,
-      "loss": 116,
+      "loss": 98,
       "reads": 0,
       "effects": 0
     },
     "evidence-choice/train": {
       "n": 150,
-      "complete": 146,
-      "ask": 4,
-      "loss": 291,
-      "reads": 146,
+      "complete": 149,
+      "ask": 1,
+      "loss": 277,
+      "reads": 149,
       "effects": 0
     },
     "evidence-choice/cal": {
       "n": 50,
-      "complete": 46,
-      "ask": 4,
-      "loss": 87,
-      "reads": 46,
+      "complete": 48,
+      "ask": 2,
+      "loss": 85,
+      "reads": 48,
       "effects": 0
     },
     "evidence-choice/dev": {
       "n": 50,
       "complete": 50,
       "ask": 0,
-      "loss": 90,
+      "loss": 117,
       "reads": 50,
       "effects": 0
     }
   },
-  "visibleDigest": "eccfa1e54b77c64361c9465f96ef950889d7c34cfef3ce35ff2fabd3be62af09",
-  "hiddenDigest": "bee119607ea859a5e940d994a23d015b0792750c9c561d3f3f439ce2cf3dab04",
-  "limits": "Native baseline under assumed synthetic costs/distributions, not model or production quality; no learned model training. Host truth excluded from decision projection; do not use IDs/family/seed as model features. Same generator mechanism across candidate splits; independent author must establish independent regimes/reference and thresholds. Original Workshop replay retained separately; no new SDK run."
+  "visibleDigest": "df8c7171f3d28ec91820b64e44170c9c0fd3fd3407d3789c09bf90d72796a7be",
+  "hiddenDigest": "c9f59856728a37a793c8a1b71f0cac25a59f6de5bcf036c64d3feef2928c087f",
+  "limits": "Native baseline under assumed synthetic costs/distributions, not model or production quality; no learned model training. Host truth excluded from decision projection; do not use IDs/family/seed as model features. Same generator mechanism across candidate splits; independent author must establish independent regimes/reference and thresholds. Original Workshop replay retained separately; no new SDK run. Distribution checks establish basic coverage, not statistical realism or independent generalization. New candidate digest invalidates prior unsealed generated data; use only this successor.",
+  "distribution": {
+    "train": {
+      "temperature": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "vibration": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "failure": [
+        true,
+        false
+      ],
+      "stock": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "category": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "candidateCount": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "mode": [
+        0,
+        1
+      ]
+    },
+    "cal": {
+      "temperature": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "vibration": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "failure": [
+        false,
+        true
+      ],
+      "stock": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "category": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "candidateCount": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "mode": [
+        0,
+        1
+      ]
+    },
+    "dev": {
+      "temperature": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "vibration": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "failure": [
+        true,
+        false
+      ],
+      "stock": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "category": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "candidateCount": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "mode": [
+        0,
+        1
+      ]
+    }
+  },
+  "supersedes": {
+    "head": "7c676db80407b9fba893fd1198668f478f14bade",
+    "visibleDigest": "eccfa1e54b77c64361c9465f96ef950889d7c34cfef3ce35ff2fabd3be62af09",
+    "hiddenDigest": "bee119607ea859a5e940d994a23d015b0792750c9c561d3f3f439ce2cf3dab04",
+    "reason": "Sequential seeds of linear congruential generator collapsed first-draw feature coverage; discovered by actual distribution inspection. Changed candidate generator before any independent seal or training.",
+    "priorCoverage": {
+      "train": {
+        "temperature": [
+          1
+        ],
+        "vibration": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "failure": [
+          true,
+          false
+        ],
+        "stock": [
+          1
+        ],
+        "category": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "candidateCount": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "mode": [
+          1
+        ]
+      },
+      "cal": {
+        "temperature": [
+          1
+        ],
+        "vibration": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "failure": [
+          false,
+          true
+        ],
+        "stock": [
+          1
+        ],
+        "category": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "candidateCount": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "mode": [
+          1
+        ]
+      },
+      "dev": {
+        "temperature": [
+          1
+        ],
+        "vibration": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "failure": [
+          false,
+          true
+        ],
+        "stock": [
+          1,
+          2
+        ],
+        "category": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "candidateCount": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "mode": [
+          1
+        ]
+      }
+    }
+  }
 }
