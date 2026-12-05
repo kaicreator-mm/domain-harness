@@ -3,10 +3,10 @@
     "id": "@kaicreator/domain-harness@0.11.9",
     "name": "@kaicreator/domain-harness",
     "version": "0.11.9",
-    "size": 555716,
-    "unpackedSize": 2572351,
-    "shasum": "c90ba4136e1496834c009c3abd681bfb1f739b3a",
-    "integrity": "sha512-b9R8NcBrPJup9rK6VSa61hCAArXtxxKTql7zbzZp0baURmfMJdTvPIDCr5GIxqK6BAEXUFZaWl8MHo0Z6pNaOA==",
+    "size": 559867,
+    "unpackedSize": 2590658,
+    "shasum": "f54969f8b2260d73a9ada011f99a5e2cea45aadc",
+    "integrity": "sha512-yWZxT687hnAa0qMfgYeMKWxBQKAGUqgbbIciIg+IjTEyQckgOOZztH4u1Fu5Wd5iAWZuvTrC+7wvCHw+0uce3g==",
     "filename": "kaicreator-domain-harness-0.11.9.tgz",
     "files": [
       {
@@ -16,17 +16,17 @@
       },
       {
         "path": "composition.json",
-        "size": 4739,
+        "size": 5822,
         "mode": 420
       },
       {
         "path": "dist/index.d.ts",
-        "size": 405,
+        "size": 416,
         "mode": 420
       },
       {
         "path": "dist/index.js",
-        "size": 200,
+        "size": 345,
         "mode": 420
       },
       {
@@ -37,6 +37,16 @@
       {
         "path": "dist/model-contract.js",
         "size": 11,
+        "mode": 420
+      },
+      {
+        "path": "dist/model-json.d.ts",
+        "size": 751,
+        "mode": 420
+      },
+      {
+        "path": "dist/model-json.js",
+        "size": 8139,
         "mode": 420
       },
       {
@@ -70,6 +80,16 @@
         "mode": 420
       },
       {
+        "path": "dist/standard-external-workflow.d.ts",
+        "size": 2757,
+        "mode": 420
+      },
+      {
+        "path": "dist/standard-external-workflow.js",
+        "size": 4448,
+        "mode": 420
+      },
+      {
         "path": "dist/standard-files.d.ts",
         "size": 2204,
         "mode": 420
@@ -87,6 +107,16 @@
       {
         "path": "dist/standard-http.js",
         "size": 4462,
+        "mode": 420
+      },
+      {
+        "path": "dist/standard-workflow-http.d.ts",
+        "size": 398,
+        "mode": 420
+      },
+      {
+        "path": "dist/standard-workflow-http.js",
+        "size": 575,
         "mode": 420
       },
       {
@@ -815,7 +845,7 @@
         "mode": 420
       }
     ],
-    "entryCount": 161,
+    "entryCount": 167,
     "bundled": [
       "xstate"
     ]

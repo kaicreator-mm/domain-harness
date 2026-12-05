@@ -1,29 +1,33 @@
 {
   "schema": "dh-sdk-composition/v1",
   "baseVersion": "0.11.9",
-  "baseRootSha256": "4eebef0b604ce4f0adbdbee2ee96ff1baae0f55ce5ad9d0fceeeb4cebc6d293c",
-  "baseDistSha256": "6d1838c101909d772b525672eef46bd94eb6a46d5293e6ac3d5e516f2d719e8d",
+  "baseRootSha256": "e044995ad148b6c7b433589f03b2fb609b9bcb0bdb6a79e0a598c3ab148282d4",
+  "baseDistSha256": "3bb5e2712eb377d393f3a0cd33382d92a35acdddc6ae0ed5ff3edc5d57a611cf",
   "requestedExtPackages": [
-    "@kaicreator/dh-ext-solver",
-    "@kaicreator/dh-ext-workflow"
+    "@kaicreator/dh-ext-asset",
+    "@kaicreator/dh-ext-network",
+    "@kaicreator/dh-ext-solver"
   ],
   "selected": [
+    "ExternalWorkflowElement",
     "HttpElement",
-    "NativeWorkflowContext",
-    "StandardJsonValue",
     "StandardWorkflowOutcome",
     "StandardWorkflowSession",
-    "WorkflowLimits"
+    "WorkflowEndpointElement",
+    "httpWorkflowTransport"
   ],
   "runtimeExports": [
+    "ExternalWorkflowElement",
     "HttpElement",
-    "NativeWorkflowContext",
-    "StandardWorkflowSession"
+    "StandardWorkflowSession",
+    "WorkflowEndpointElement",
+    "httpWorkflowTransport"
   ],
   "extPackages": [
+    "@kaicreator/dh-ext-asset",
+    "@kaicreator/dh-ext-data",
     "@kaicreator/dh-ext-network",
-    "@kaicreator/dh-ext-solver",
-    "@kaicreator/dh-ext-workflow"
+    "@kaicreator/dh-ext-solver"
   ],
   "dependencies": {
     "xstate": "5.33.2-dh.1",
@@ -39,6 +43,16 @@
       "file": "model-contract.js",
       "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
       "bytes": 11
+    },
+    {
+      "file": "model-json.d.ts",
+      "sha256": "7cad26b900d1c3e8d301a3b781164d37b16abd79d51eba5e87cca30ba0ed2084",
+      "bytes": 751
+    },
+    {
+      "file": "model-json.js",
+      "sha256": "975fda35ea9e57060b3456860ac1b237744ecb987719a587a458944f4411f190",
+      "bytes": 8139
     },
     {
       "file": "native-workflow-composition.d.ts",
@@ -71,6 +85,16 @@
       "bytes": 8337
     },
     {
+      "file": "standard-external-workflow.d.ts",
+      "sha256": "e97a08710f60ea193412287e84f684aa6b7a746f94463e188d5750d27964ff01",
+      "bytes": 2757
+    },
+    {
+      "file": "standard-external-workflow.js",
+      "sha256": "751fd279b80c06e0d3cb7964b8a10ed31cb0d382f71eb9715f0a5d395eabf033",
+      "bytes": 4448
+    },
+    {
       "file": "standard-files.d.ts",
       "sha256": "5a6a3d2a9e31f6971feee9e78e7e8d3a495dd67667cc29ec69dc9fa4b38e6cad",
       "bytes": 2204
@@ -89,6 +113,16 @@
       "file": "standard-http.js",
       "sha256": "80c678b2a77d8b92dbfdef788fb1ac36643d2da41a3db18c854f1b62e26a3f4e",
       "bytes": 4462
+    },
+    {
+      "file": "standard-workflow-http.d.ts",
+      "sha256": "067ca2f3114b0cbbc563fc73e5451f1bf087212ca64aa40edae9e88162bd02c1",
+      "bytes": 398
+    },
+    {
+      "file": "standard-workflow-http.js",
+      "sha256": "4136b883fe50a0529aedf9e6c4913129bf9c33650f0790ef7aac02f9a7a429a1",
+      "bytes": 575
     },
     {
       "file": "standard-workflow.d.ts",
@@ -151,8 +185,8 @@
       "bytes": 18587
     }
   ],
-  "fullDistFiles": 94,
-  "retainedDistFiles": 26,
-  "fullDistBytes": 1263048,
-  "retainedDistBytes": 253446
+  "fullDistFiles": 98,
+  "retainedDistFiles": 32,
+  "fullDistBytes": 1271710,
+  "retainedDistBytes": 270670
 }

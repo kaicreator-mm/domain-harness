@@ -1,3 +1,3 @@
-# 0.11.9 candidate archives
+# 0.11.9 final boundary candidate
 
-Source 5644a8ca67c3e1c7d69d30893aaf493d0ac9616f / fda50d53bfbeae3aa7b75307fdd685b1e0e2bad2. Fourteen actual full-SDK/Ext tarballs, including fixed Network and new Ext Workflow. Two private SDK compositions are in variants/light and variants/workflow; do not publish them as the complete SDK. All original unchanged tarballs inherited from ac581bec3c86aeebda6f8897fba075a25cf293dc. Actual Linux Node22.12 25/25, Windows affected network/workflow, actual cross-device Workflow, strict private variants installed. CI and independent delta remain pending.
+Source 1e252435742f0dc662da55759bc3704d2cacd430 / 8f215a623e755a965e64e851e8e4a0ffec3e12b9. SDK includes Workflow interaction core and HTTP adapter, Ext Network includes IPC adapter, standalone Ext Workflow is removed. 13 full packages and three private SDK variants (light, remote-only, workflow). Actual Linux Node22.12 installed 25/25, three strict private compositions. Previous archive 40b6a38a1e64cf086e2aaf13b37118da0e33de48 remains immutable. No merge, tag or npm publication authorized.

@@ -1,8 +1,8 @@
 {
   "schema": "dh-sdk-composition/v1",
   "baseVersion": "0.11.9",
-  "baseRootSha256": "4eebef0b604ce4f0adbdbee2ee96ff1baae0f55ce5ad9d0fceeeb4cebc6d293c",
-  "baseDistSha256": "6d1838c101909d772b525672eef46bd94eb6a46d5293e6ac3d5e516f2d719e8d",
+  "baseRootSha256": "e044995ad148b6c7b433589f03b2fb609b9bcb0bdb6a79e0a598c3ab148282d4",
+  "baseDistSha256": "3bb5e2712eb377d393f3a0cd33382d92a35acdddc6ae0ed5ff3edc5d57a611cf",
   "requestedExtPackages": [],
   "selected": [
     "CliElement",
@@ -37,8 +37,8 @@
       "bytes": 4462
     }
   ],
-  "fullDistFiles": 94,
+  "fullDistFiles": 98,
   "retainedDistFiles": 6,
-  "fullDistBytes": 1263048,
+  "fullDistBytes": 1271710,
   "retainedDistBytes": 13859
 }

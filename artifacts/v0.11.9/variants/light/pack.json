@@ -3,10 +3,10 @@
     "id": "@kaicreator/domain-harness@0.11.9",
     "name": "@kaicreator/domain-harness",
     "version": "0.11.9",
-    "size": 5214,
+    "size": 5218,
     "unpackedSize": 15723,
-    "shasum": "8c1edf7f05c4b378b6f8ed6a526cbdf060c9d202",
-    "integrity": "sha512-j/3NSwYLWivq7Eef5vIbzQGXYkxPP2ZuCgdxoxyJyVsanitFqaXw8deCHkbZo7BoV1vOYtBuew8mXbh4n6I5WA==",
+    "shasum": "e4d010185d212f950066f86f2f64b7a2f72fc780",
+    "integrity": "sha512-A5HZE6fOPEUCW5PnTDWYFwiOtwlN7xawfH6vYsE4lA2tIvyNWnD8NZLvPQTy5XjlOFBYJyQqAm8Ve+XmCe3HFg==",
     "filename": "kaicreator-domain-harness-0.11.9.tgz",
     "files": [
       {

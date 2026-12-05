@@ -1,0 +1,439 @@
+{
+  "status": "SDK_COMPOSITION_ACTUAL_PASS",
+  "profiles": [
+    {
+      "name": "light",
+      "sha256": "2276ae4e69a37d6e60522e11a52f811ffc7342396c7289317058792a0329d8a4",
+      "tarballBytes": 5218,
+      "composition": {
+        "schema": "dh-sdk-composition/v1",
+        "baseVersion": "0.11.9",
+        "baseRootSha256": "e044995ad148b6c7b433589f03b2fb609b9bcb0bdb6a79e0a598c3ab148282d4",
+        "baseDistSha256": "3bb5e2712eb377d393f3a0cd33382d92a35acdddc6ae0ed5ff3edc5d57a611cf",
+        "requestedExtPackages": [],
+        "selected": [
+          "CliElement",
+          "HttpElement",
+          "HttpLimits"
+        ],
+        "runtimeExports": [
+          "CliElement",
+          "HttpElement"
+        ],
+        "extPackages": [],
+        "dependencies": {},
+        "modules": [
+          {
+            "file": "standard-cli.d.ts",
+            "sha256": "99b01d7a1f81561eec2679210dee8ed61b0e6b979d6bd549a741c25d9ad94650",
+            "bytes": 1057
+          },
+          {
+            "file": "standard-cli.js",
+            "sha256": "0653f52833c2c07d6e75e1ab86234e7dc5cf5a82d8389f9e649a6966d2cb46ff",
+            "bytes": 6861
+          },
+          {
+            "file": "standard-http.d.ts",
+            "sha256": "369c17a351420b4e32921d65a3dd7c6fde6939b6fc7700e6ef76fb85829dab40",
+            "bytes": 1229
+          },
+          {
+            "file": "standard-http.js",
+            "sha256": "80c678b2a77d8b92dbfdef788fb1ac36643d2da41a3db18c854f1b62e26a3f4e",
+            "bytes": 4462
+          }
+        ],
+        "fullDistFiles": 98,
+        "retainedDistFiles": 6,
+        "fullDistBytes": 1271710,
+        "retainedDistBytes": 13859
+      }
+    },
+    {
+      "name": "remote-only",
+      "sha256": "3a03b7ddce4542ad9f2ec5f206c294a184ade294710614c8bd7c4524eea918ca",
+      "tarballBytes": 559846,
+      "composition": {
+        "schema": "dh-sdk-composition/v1",
+        "baseVersion": "0.11.9",
+        "baseRootSha256": "e044995ad148b6c7b433589f03b2fb609b9bcb0bdb6a79e0a598c3ab148282d4",
+        "baseDistSha256": "3bb5e2712eb377d393f3a0cd33382d92a35acdddc6ae0ed5ff3edc5d57a611cf",
+        "requestedExtPackages": [],
+        "selected": [
+          "ExternalWorkflowElement",
+          "HttpElement",
+          "StandardWorkflowSession",
+          "WorkflowEndpointElement",
+          "WorkflowIdentity",
+          "httpWorkflowTransport"
+        ],
+        "runtimeExports": [
+          "ExternalWorkflowElement",
+          "HttpElement",
+          "StandardWorkflowSession",
+          "WorkflowEndpointElement",
+          "httpWorkflowTransport"
+        ],
+        "extPackages": [],
+        "dependencies": {
+          "xstate": "5.33.2-dh.1",
+          "yaml": "2.9.1"
+        },
+        "modules": [
+          {
+            "file": "model-contract.d.ts",
+            "sha256": "884c26f4d18d7dd8a68623535b56ebfd03751af0e19d6a910098c224ceb41be5",
+            "bytes": 2939
+          },
+          {
+            "file": "model-contract.js",
+            "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+            "bytes": 11
+          },
+          {
+            "file": "model-json.d.ts",
+            "sha256": "7cad26b900d1c3e8d301a3b781164d37b16abd79d51eba5e87cca30ba0ed2084",
+            "bytes": 751
+          },
+          {
+            "file": "model-json.js",
+            "sha256": "975fda35ea9e57060b3456860ac1b237744ecb987719a587a458944f4411f190",
+            "bytes": 8139
+          },
+          {
+            "file": "native-workflow-composition.d.ts",
+            "sha256": "596c23de5d5af7e74900848bbe769a43a29e15c4acfa2e46dcda947272f46996",
+            "bytes": 15019
+          },
+          {
+            "file": "native-workflow-composition.js",
+            "sha256": "bc1e0940d227eb458cf5dfe3b9f7b5c114f438dcda7b1a9a2cc818acf634b9f6",
+            "bytes": 48078
+          },
+          {
+            "file": "semantic-data.d.ts",
+            "sha256": "1524b8af74f02f814c7250325196cc7c006373390e5f5257babcf6b728c42ff6",
+            "bytes": 589
+          },
+          {
+            "file": "semantic-data.js",
+            "sha256": "7f1a9eaf9f9ded60d47cb43cb235f22021d0c7cf308801dc4ff703e1b539f090",
+            "bytes": 1135
+          },
+          {
+            "file": "standard-evidence.d.ts",
+            "sha256": "e1b2e1a9779d5ff0a6464eca7be99d05fa3eb94c9fa250cfa64e85e7b6082278",
+            "bytes": 3686
+          },
+          {
+            "file": "standard-evidence.js",
+            "sha256": "e837570e4d10752701021156f6e9fb212754a22ad9950f5b42a5b855c3a8bd73",
+            "bytes": 8337
+          },
+          {
+            "file": "standard-external-workflow.d.ts",
+            "sha256": "e97a08710f60ea193412287e84f684aa6b7a746f94463e188d5750d27964ff01",
+            "bytes": 2757
+          },
+          {
+            "file": "standard-external-workflow.js",
+            "sha256": "751fd279b80c06e0d3cb7964b8a10ed31cb0d382f71eb9715f0a5d395eabf033",
+            "bytes": 4448
+          },
+          {
+            "file": "standard-files.d.ts",
+            "sha256": "5a6a3d2a9e31f6971feee9e78e7e8d3a495dd67667cc29ec69dc9fa4b38e6cad",
+            "bytes": 2204
+          },
+          {
+            "file": "standard-files.js",
+            "sha256": "ca74c1d2e88d1ceae1d8c064a073adfbc443aca5e47db003e742390a494aab5b",
+            "bytes": 5938
+          },
+          {
+            "file": "standard-http.d.ts",
+            "sha256": "369c17a351420b4e32921d65a3dd7c6fde6939b6fc7700e6ef76fb85829dab40",
+            "bytes": 1229
+          },
+          {
+            "file": "standard-http.js",
+            "sha256": "80c678b2a77d8b92dbfdef788fb1ac36643d2da41a3db18c854f1b62e26a3f4e",
+            "bytes": 4462
+          },
+          {
+            "file": "standard-workflow-http.d.ts",
+            "sha256": "067ca2f3114b0cbbc563fc73e5451f1bf087212ca64aa40edae9e88162bd02c1",
+            "bytes": 398
+          },
+          {
+            "file": "standard-workflow-http.js",
+            "sha256": "4136b883fe50a0529aedf9e6c4913129bf9c33650f0790ef7aac02f9a7a429a1",
+            "bytes": 575
+          },
+          {
+            "file": "standard-workflow.d.ts",
+            "sha256": "dffc49b088699c2ff5a21153c2a036fa21fafb709aeec012d4f1dc70485ac3f2",
+            "bytes": 1888
+          },
+          {
+            "file": "standard-workflow.js",
+            "sha256": "a588400c71110689e622fa2084436ef40243120613e355580d695e6591eede28",
+            "bytes": 7206
+          },
+          {
+            "file": "workflow-managed-contract.d.ts",
+            "sha256": "c577c66870f4b2897e64c112c8f43d4f7f9ba1a2bda5374b6aa7ceffd333ea3a",
+            "bytes": 10387
+          },
+          {
+            "file": "workflow-managed-contract.js",
+            "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+            "bytes": 11
+          },
+          {
+            "file": "workflow-managed-node.d.ts",
+            "sha256": "a7f6da599588249808df812b43b524cde5a5496d1685a4c58105701066aaa070",
+            "bytes": 2150
+          },
+          {
+            "file": "workflow-managed-node.js",
+            "sha256": "d42d95511683c29fe453b6b62d3fb854d5c8612585cc327cb199a8372fdb18d8",
+            "bytes": 21474
+          },
+          {
+            "file": "workflow-managed-runtime.d.ts",
+            "sha256": "4612b6c085ae31849946e7b7728a3ccd92e75425a2c18442226db4c1755747db",
+            "bytes": 14738
+          },
+          {
+            "file": "workflow-managed-runtime.js",
+            "sha256": "a74d0f8e8b2aca9164981bd6a98fedc3053e5160a79a43b68bf84e1289936233",
+            "bytes": 57978
+          },
+          {
+            "file": "workflow-resource-control.d.ts",
+            "sha256": "fccf6998148c548369a812eb03cedd9d214bbc670f86afb9405636a002820ec7",
+            "bytes": 5339
+          },
+          {
+            "file": "workflow-resource-control.js",
+            "sha256": "ea000b3fab0762b0ea50a419bc22219d6ee99b58dc31faee73b9cc79082f410b",
+            "bytes": 14040
+          },
+          {
+            "file": "workflow-slots.d.ts",
+            "sha256": "11d27589b3dd62392a07034ee67f43afc89d4482dacd87754da644fda21d7f01",
+            "bytes": 5416
+          },
+          {
+            "file": "workflow-slots.js",
+            "sha256": "a020dbbe3dda73d3375fe214f58d800fc74f5d1ceb9ce33fa3b4bbfcc3fbf80e",
+            "bytes": 18587
+          }
+        ],
+        "fullDistFiles": 98,
+        "retainedDistFiles": 32,
+        "fullDistBytes": 1271710,
+        "retainedDistBytes": 270672
+      }
+    },
+    {
+      "name": "workflow",
+      "sha256": "3ddd2bc4d1e25b9ab2e311ab738f6c6147b5ce9e41084f0598f10a0f14cc5b4d",
+      "tarballBytes": 559867,
+      "composition": {
+        "schema": "dh-sdk-composition/v1",
+        "baseVersion": "0.11.9",
+        "baseRootSha256": "e044995ad148b6c7b433589f03b2fb609b9bcb0bdb6a79e0a598c3ab148282d4",
+        "baseDistSha256": "3bb5e2712eb377d393f3a0cd33382d92a35acdddc6ae0ed5ff3edc5d57a611cf",
+        "requestedExtPackages": [
+          "@kaicreator/dh-ext-asset",
+          "@kaicreator/dh-ext-network",
+          "@kaicreator/dh-ext-solver"
+        ],
+        "selected": [
+          "ExternalWorkflowElement",
+          "HttpElement",
+          "StandardWorkflowOutcome",
+          "StandardWorkflowSession",
+          "WorkflowEndpointElement",
+          "httpWorkflowTransport"
+        ],
+        "runtimeExports": [
+          "ExternalWorkflowElement",
+          "HttpElement",
+          "StandardWorkflowSession",
+          "WorkflowEndpointElement",
+          "httpWorkflowTransport"
+        ],
+        "extPackages": [
+          "@kaicreator/dh-ext-asset",
+          "@kaicreator/dh-ext-data",
+          "@kaicreator/dh-ext-network",
+          "@kaicreator/dh-ext-solver"
+        ],
+        "dependencies": {
+          "xstate": "5.33.2-dh.1",
+          "yaml": "2.9.1"
+        },
+        "modules": [
+          {
+            "file": "model-contract.d.ts",
+            "sha256": "884c26f4d18d7dd8a68623535b56ebfd03751af0e19d6a910098c224ceb41be5",
+            "bytes": 2939
+          },
+          {
+            "file": "model-contract.js",
+            "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+            "bytes": 11
+          },
+          {
+            "file": "model-json.d.ts",
+            "sha256": "7cad26b900d1c3e8d301a3b781164d37b16abd79d51eba5e87cca30ba0ed2084",
+            "bytes": 751
+          },
+          {
+            "file": "model-json.js",
+            "sha256": "975fda35ea9e57060b3456860ac1b237744ecb987719a587a458944f4411f190",
+            "bytes": 8139
+          },
+          {
+            "file": "native-workflow-composition.d.ts",
+            "sha256": "596c23de5d5af7e74900848bbe769a43a29e15c4acfa2e46dcda947272f46996",
+            "bytes": 15019
+          },
+          {
+            "file": "native-workflow-composition.js",
+            "sha256": "bc1e0940d227eb458cf5dfe3b9f7b5c114f438dcda7b1a9a2cc818acf634b9f6",
+            "bytes": 48078
+          },
+          {
+            "file": "semantic-data.d.ts",
+            "sha256": "1524b8af74f02f814c7250325196cc7c006373390e5f5257babcf6b728c42ff6",
+            "bytes": 589
+          },
+          {
+            "file": "semantic-data.js",
+            "sha256": "7f1a9eaf9f9ded60d47cb43cb235f22021d0c7cf308801dc4ff703e1b539f090",
+            "bytes": 1135
+          },
+          {
+            "file": "standard-evidence.d.ts",
+            "sha256": "e1b2e1a9779d5ff0a6464eca7be99d05fa3eb94c9fa250cfa64e85e7b6082278",
+            "bytes": 3686
+          },
+          {
+            "file": "standard-evidence.js",
+            "sha256": "e837570e4d10752701021156f6e9fb212754a22ad9950f5b42a5b855c3a8bd73",
+            "bytes": 8337
+          },
+          {
+            "file": "standard-external-workflow.d.ts",
+            "sha256": "e97a08710f60ea193412287e84f684aa6b7a746f94463e188d5750d27964ff01",
+            "bytes": 2757
+          },
+          {
+            "file": "standard-external-workflow.js",
+            "sha256": "751fd279b80c06e0d3cb7964b8a10ed31cb0d382f71eb9715f0a5d395eabf033",
+            "bytes": 4448
+          },
+          {
+            "file": "standard-files.d.ts",
+            "sha256": "5a6a3d2a9e31f6971feee9e78e7e8d3a495dd67667cc29ec69dc9fa4b38e6cad",
+            "bytes": 2204
+          },
+          {
+            "file": "standard-files.js",
+            "sha256": "ca74c1d2e88d1ceae1d8c064a073adfbc443aca5e47db003e742390a494aab5b",
+            "bytes": 5938
+          },
+          {
+            "file": "standard-http.d.ts",
+            "sha256": "369c17a351420b4e32921d65a3dd7c6fde6939b6fc7700e6ef76fb85829dab40",
+            "bytes": 1229
+          },
+          {
+            "file": "standard-http.js",
+            "sha256": "80c678b2a77d8b92dbfdef788fb1ac36643d2da41a3db18c854f1b62e26a3f4e",
+            "bytes": 4462
+          },
+          {
+            "file": "standard-workflow-http.d.ts",
+            "sha256": "067ca2f3114b0cbbc563fc73e5451f1bf087212ca64aa40edae9e88162bd02c1",
+            "bytes": 398
+          },
+          {
+            "file": "standard-workflow-http.js",
+            "sha256": "4136b883fe50a0529aedf9e6c4913129bf9c33650f0790ef7aac02f9a7a429a1",
+            "bytes": 575
+          },
+          {
+            "file": "standard-workflow.d.ts",
+            "sha256": "dffc49b088699c2ff5a21153c2a036fa21fafb709aeec012d4f1dc70485ac3f2",
+            "bytes": 1888
+          },
+          {
+            "file": "standard-workflow.js",
+            "sha256": "a588400c71110689e622fa2084436ef40243120613e355580d695e6591eede28",
+            "bytes": 7206
+          },
+          {
+            "file": "workflow-managed-contract.d.ts",
+            "sha256": "c577c66870f4b2897e64c112c8f43d4f7f9ba1a2bda5374b6aa7ceffd333ea3a",
+            "bytes": 10387
+          },
+          {
+            "file": "workflow-managed-contract.js",
+            "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+            "bytes": 11
+          },
+          {
+            "file": "workflow-managed-node.d.ts",
+            "sha256": "a7f6da599588249808df812b43b524cde5a5496d1685a4c58105701066aaa070",
+            "bytes": 2150
+          },
+          {
+            "file": "workflow-managed-node.js",
+            "sha256": "d42d95511683c29fe453b6b62d3fb854d5c8612585cc327cb199a8372fdb18d8",
+            "bytes": 21474
+          },
+          {
+            "file": "workflow-managed-runtime.d.ts",
+            "sha256": "4612b6c085ae31849946e7b7728a3ccd92e75425a2c18442226db4c1755747db",
+            "bytes": 14738
+          },
+          {
+            "file": "workflow-managed-runtime.js",
+            "sha256": "a74d0f8e8b2aca9164981bd6a98fedc3053e5160a79a43b68bf84e1289936233",
+            "bytes": 57978
+          },
+          {
+            "file": "workflow-resource-control.d.ts",
+            "sha256": "fccf6998148c548369a812eb03cedd9d214bbc670f86afb9405636a002820ec7",
+            "bytes": 5339
+          },
+          {
+            "file": "workflow-resource-control.js",
+            "sha256": "ea000b3fab0762b0ea50a419bc22219d6ee99b58dc31faee73b9cc79082f410b",
+            "bytes": 14040
+          },
+          {
+            "file": "workflow-slots.d.ts",
+            "sha256": "11d27589b3dd62392a07034ee67f43afc89d4482dacd87754da644fda21d7f01",
+            "bytes": 5416
+          },
+          {
+            "file": "workflow-slots.js",
+            "sha256": "a020dbbe3dda73d3375fe214f58d800fc74f5d1ceb9ce33fa3b4bbfcc3fbf80e",
+            "bytes": 18587
+          }
+        ],
+        "fullDistFiles": 98,
+        "retainedDistFiles": 32,
+        "fullDistBytes": 1271710,
+        "retainedDistBytes": 270670
+      }
+    }
+  ]
+}
