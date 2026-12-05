@@ -105,45 +105,7 @@ try{
   cpSync(join(root,'scripts/tests/ext-composition.test.mjs'),join(combined,'ext-composition.test.mjs'));
   const expansion=run('EXPANSION',node,['--test',join(combined,'ext-expansion.test.mjs'),join(combined,'ext-professional.test.mjs'),join(combined,'ext-composition.test.mjs')],combined);
   assert.match(expansion,/dependency graph layers, critical path and actual constrained scheduling/u);
-  const count=(key)=>Number(expansion.match(new RegExp('^# '+key+' (\\d+)
-  assert.match(expansion,/actual TCP device byte stream/u);assert.match(expansion,/real loopback websocket client text and binary message exchange/u);
-  // 用已安装包解析类型与真实业务模块；编译工具来自开发环境，但执行只使用仓外安装包。
-  const source=join(combined,'src','examples'),target=join(combined,'dist','examples');
-  for(const folder of ['native-domain-app/combined','native-domain-app/action','qualification/workshop','qualification/source-evidence','qualification/typed-decision','qualification/evolution','native-domain-app/maintenance','qualification/procurement-witness']){
-    cpSync(join(root,'examples',folder),join(source,folder),{recursive:true});
-  }
-  const entries=['native-domain-app/action/host.ts','native-domain-app/maintenance/verify.ts','qualification/workshop/verify-ml.ts','qualification/source-evidence/verify.ts','qualification/workshop/verify-ext-solver.ts','qualification/workshop/verify-professional-archive.ts','qualification/evolution/verify-evolution-archive.ts','qualification/evolution/verify-remediation-archive.ts'];
-  writeFileSync(join(combined,'tsconfig.json'),JSON.stringify({compilerOptions:{target:'ES2022',module:'NodeNext',moduleResolution:'NodeNext',strict:true,exactOptionalPropertyTypes:true,noUncheckedIndexedAccess:true,skipLibCheck:true,
-    types:['node'],typeRoots:[join(root,'node_modules/@types')],rootDir:'src',outDir:'dist'},files:entries.map(v=>'src/examples/'+v)},null,2));
-  run('TYPECHECK',process.execPath,[join(root,'node_modules/typescript/bin/tsc'),'--pretty','false','-p',join(combined,'tsconfig.json')],combined);
-  for(const folder of ['qualification/workshop','qualification/typed-decision','qualification/evolution']){
-    const input=join(source,folder,'evidence');if(existsSync(input))cpSync(input,join(target,folder,'evidence'),{recursive:true});
-  }
-  cpSync(join(source,'qualification/workshop/solver.py'),join(target,'qualification/workshop/solver.py'));
-  const business=run('BUSINESS',node,[join(target,'qualification/source-evidence/verify.js')],combined);
-  assert.match(business,/TWO_DOMAIN_NATIVE_FEEDBACK_PASS_SCOPED/u);assert.match(business,/SOURCE_EVIDENCE_PASS_SCOPED/u);
-  assert.match(run('SOLVER',node,[join(target,'qualification/workshop/verify-ext-solver.js')],combined),/WORKSHOP_EXT_PASS/u);
-  assert.match(run('PROFESSIONAL',node,[join(target,'qualification/workshop/verify-professional-archive.js')],combined),/PROFESSIONAL_ARCHIVE_CONSUMPTION_PASS_SCOPED/u);
-  assert.match(run('EVOLUTION',node,[join(target,'qualification/evolution/verify-evolution-archive.js'),join(target,'qualification/evolution/evidence/live-evolution.json'),'0fe3df28562486f6cda561892c88e6a7c22e51218aa07f50aafa3477d9dafba6'],combined),/EVOLUTION_ARCHIVE_CONSUMPTION_PASS_SCOPED/u);
-  assert.match(run('EVOLUTION',node,[join(target,'qualification/evolution/verify-remediation-archive.js')],combined),/T07_REMEDIATION_ARCHIVE_PASS_SCOPED/u);
-  let maintenance='NOT_RUN_PYTHON_NOT_CONFIGURED',professionalML='NOT_RUN_PYTHON_NOT_CONFIGURED';
-  if(process.env.DH_PYTHON){
-    for(const scenario of ['baseline','revision','unknown','invalid','no-current'])assert.match(run('MAINTENANCE',node,[join(target,'native-domain-app/maintenance/verify.js'),'native',scenario],combined),/PASS_NESTED_MAINTENANCE/u);
-    maintenance='PASS_SCOPED';
-  }
-  if(process.env.DH_ML_PYTHON){
-    assert.match(run('PROFESSIONAL_ML',node,[join(target,'qualification/workshop/verify-ml.js')],combined),/WORKSHOP_PROFESSIONAL_ML_PASS_SCOPED/u);
-    professionalML='PASS_SCOPED';
-  }
-  const result={status:'NATIVE_EXT_CLEAN_INSTALL_PASS_SCOPED',runtime,packages:Object.fromEntries(names.map(n=>[n,{version:manifest[n].version,sha256:manifest[n].sha256}])),
-    independentData:true,independentSolver:true,independentModel:true,independentLightweight:true,independentAsset:true,independentEvidence:true,independentRule:true,independentEvaluation:true,independentMedia:true,independentDocument:true,expansionTests:true,expansionCounts,combinedBusiness:true,installedTypecheck:true,professionalEvidenceReplay:true,evolutionEvidenceReplay:true,maintenance,professionalML,liveModelCalls:0};
-  if(process.env.DH_EXT_INSTALL_EVIDENCE_OUT)writeFileSync(process.env.DH_EXT_INSTALL_EVIDENCE_OUT,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
-  console.log(JSON.stringify(result));
-}finally{
-  if(process.env.DH_EXT_KEEP_EVIDENCE==='1')console.error('EXT_EVIDENCE_DIR='+work);
-  else rmSync(work,{recursive:true,force:true});
-}
-,'m'))?.[1]);
+  const count=(key)=>Number(expansion.match(new RegExp('^# '+key+' (\\d+)$','m'))?.[1]);
   const expansionCounts={tests:count('tests'),pass:count('pass'),fail:count('fail'),skipped:count('skipped')};
   assert.equal(expansionCounts.tests,19);assert.equal(expansionCounts.fail,0);assert.equal(expansionCounts.pass+expansionCounts.skipped,19);
   const expectedSkips=Number(!env.DH_EXT_DOCUMENT_PYTHON)+Number(!env.DH_EXT_FFMPEG||!env.DH_EXT_FFPROBE)+Number(!env.DH_EXT_DOCUMENT_PYTHON||env.DH_EXT_PDF_TEST!=='1');
@@ -178,7 +140,7 @@ try{
     professionalML='PASS_SCOPED';
   }
   const result={status:'NATIVE_EXT_CLEAN_INSTALL_PASS_SCOPED',runtime,packages:Object.fromEntries(names.map(n=>[n,{version:manifest[n].version,sha256:manifest[n].sha256}])),
-    independentData:true,independentSolver:true,independentModel:true,independentLightweight:true,independentAsset:true,independentEvidence:true,independentRule:true,independentEvaluation:true,independentMedia:true,independentDocument:true,expansionTests:true,combinedBusiness:true,installedTypecheck:true,professionalEvidenceReplay:true,evolutionEvidenceReplay:true,maintenance,professionalML,liveModelCalls:0};
+    independentData:true,independentSolver:true,independentModel:true,independentLightweight:true,independentAsset:true,independentEvidence:true,independentRule:true,independentEvaluation:true,independentMedia:true,independentDocument:true,expansionTests:true,expansionCounts,combinedBusiness:true,installedTypecheck:true,professionalEvidenceReplay:true,evolutionEvidenceReplay:true,maintenance,professionalML,liveModelCalls:0};
   if(process.env.DH_EXT_INSTALL_EVIDENCE_OUT)writeFileSync(process.env.DH_EXT_INSTALL_EVIDENCE_OUT,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
   console.log(JSON.stringify(result));
 }finally{
