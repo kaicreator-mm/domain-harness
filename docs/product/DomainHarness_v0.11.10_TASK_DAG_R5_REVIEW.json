@@ -1592,7 +1592,16 @@
             "QUALIFIED_EXACT_SCOPE",
             "AUTHORIZED_ADOPTION"
           ],
-          "purposeDisposition": "DONE_DISPOSITION_SCOPED can resolve only registered OPTIONAL/NOT_APPLICABLE task disposition with reason, NOT_VALIDATED remains. It cannot satisfy actual qualification, actual consumption or teacher data release. REQUIRED/UNRESOLVED absent actual evidence blocks."
+          "purposeDisposition": "DONE_DISPOSITION_SCOPED can resolve only registered OPTIONAL/NOT_APPLICABLE task disposition with reason, NOT_VALIDATED remains. It cannot satisfy actual qualification, actual consumption or teacher data release. REQUIRED/UNRESOLVED absent actual evidence blocks.",
+          "predecessorTypes": {
+            "BR05": "PORTFOLIO_DEVELOPMENT",
+            "LR05": "PORTFOLIO_DEVELOPMENT",
+            "ER05": "PURPOSE_PORTFOLIO",
+            "M05_B_L": "DEPLOYMENT_PINNED",
+            "M04_QB_QL_ER06Q": "QUALIFIED_EXACT_SCOPE",
+            "otherActualDevelopment": "ACTUAL_DEVELOPMENT"
+          },
+          "er05Qualification": "ER06Q consumes actual purpose portfolio receipt with exact deployment/service identity pinned and appropriate independent reference, not a development-only representation; optional non-use may propagate disposition separately on contract identity without runtime/qualification claim."
         },
         "crossRole": {
           "developmentShadow": "prequalification shadow/dev may consume an explicitly labeled DEV_ONLY exact candidate, read-only safe native guard, no adoption/production claims; actual authority and budget still required for external provider calls. No downstream qualified adoption prerequisite for prequalification shadow.",
@@ -1953,7 +1962,7 @@
       "R5-P1-01",
       "R5-P1-02"
     ],
-    "builderDeltaChecks": 45
+    "builderDeltaChecks": 51
   },
   "r5P1DeltaChecks": {
     "type": "builder executable design/fixture predicates, not actual scheduling/runtime, independent acceptance or model/provider experiment",
@@ -1988,6 +1997,12 @@
       "representation_required_at_Q": true,
       "optional_disposition_resolves_research": true,
       "optional_disposition_cannot_qualify": true,
+      "ER06Q_service_representation_required": true,
+      "ER06V_dev_receipt_not_qualification": true,
+      "B_adoption_dev_receipt_not_qualification": true,
+      "L_Q_unpinned_development_not_deployment": true,
+      "optional_E_Q_disposition_propagates_without_runtime": true,
+      "optional_E_V_disposition_propagates_without_runtime": true,
       "required_disposition_blocks": true,
       "dev_shadow_no_adoption_dependency": true,
       "dev_shadow_not_actual_adoption": true,

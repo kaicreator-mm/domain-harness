@@ -16,9 +16,16 @@ function check(before,after){
    if(rule.select){if(selected.length<rule.minSelected||new Set(selected).size!==selected.length||selected.some(x=>!rule.select.includes(x))||rule.select.some(x=>!selected.includes(x)&&!excluded[x]))return false;req.push(...selected)}
    if(rule.languageRequired){if(language==="REQUIRED")req.push(...rule.languageRequired);else if(language!=="NOT_APPLICABLE"||!languageReason)return false;}
    if(rule.newEvidence&&scopeClass!=="original"&&!equivalent)return false;
-   return [...new Set(req)].every(n=>receipts.some(r=>r.node===n&&match(r,n.startsWith("M05")||n.startsWith("M04-Q")||n==="ER06Q"?"deployment":"development")&&(actual?r.status==="ACTUAL":(["OPTIONAL","NOT_APPLICABLE"].includes(need)&&r.status==="DISPOSITION"&&!!r.reason))));
+   return [...new Set(req)].every(n=>receipts.some(r=>{
+      const deployed=n.startsWith("M05")||n.startsWith("M04-Q")||n==="ER06Q"||(n==="ER05"&&node==="ER06Q");
+      const expectedStatus=receiptType(n);
+      if(r.node!==n)return false;
+      if(!actual)return ["OPTIONAL","NOT_APPLICABLE"].includes(need)&&r.status==="DISPOSITION"&&!!r.reason&&match(r,"contract");
+      return match(r,deployed?"deployment":"development")&&r.status===expectedStatus;
+   }));
  }
- const r=(node,extra={})=>({node,status:"ACTUAL",...identity,...extra});
+ const receiptType=node=>node.startsWith("M05")?"DEPLOYMENT_PINNED":node.startsWith("M04-Q")||node==="ER06Q"?"QUALIFIED_EXACT_SCOPE":node==="ER05"?"PURPOSE_PORTFOLIO":["BR05","LR05"].includes(node)?"PORTFOLIO_DEVELOPMENT":"ACTUAL_DEVELOPMENT";
+ const r=(node,extra={})=>({node,status:receiptType(node),...identity,...extra});
  test("49_nodes_74_edges_unchanged",after.nodes.length===49&&edges(after).length===74&&same(edges(before),edges(after))&&same(before.nodes.map(x=>x.id),after.nodes.map(x=>x.id)));
  test("original_gate_objects_unchanged",Object.keys(before.gatePolicy).filter(k=>k!=="r5Portfolio").every(k=>same(before.gatePolicy[k],after.gatePolicy[k])));
  test("11_scoped_completions_unchanged",after.frontier.completed.length===11&&same(before.frontier.completed,after.frontier.completed));
@@ -48,6 +55,12 @@ function check(before,after){
  test("representation_required_at_Q",!ready("M04-QB",{receipts:[r("M05-B",{runtimeRepresentationDigest:undefined})]}));
  test("optional_disposition_resolves_research",ready("ER05",{need:"OPTIONAL",actual:false,selected:["ER04F"],excluded:{ER04T:"different",ER04D:"different"},receipts:[r("ER04F",{status:"DISPOSITION",reason:"not needed"})]}));
  test("optional_disposition_cannot_qualify",!ready("ER06Q",{receipts:[r("ER05",{status:"DISPOSITION",reason:"not needed"})]}));
+ test("ER06Q_service_representation_required",!ready("ER06Q",{receipts:[r("ER05",{runtimeRepresentationDigest:undefined})]}));
+ test("ER06V_dev_receipt_not_qualification",!ready("ER06V",{receipts:[r("ER06Q",{status:"ACTUAL_DEVELOPMENT"})]}));
+ test("B_adoption_dev_receipt_not_qualification",!ready("M06-B",{receipts:[r("M04-QB",{status:"ACTUAL_DEVELOPMENT"})]}));
+ test("L_Q_unpinned_development_not_deployment",!ready("M04-QL",{receipts:[r("M05-L",{status:"ACTUAL_DEVELOPMENT"})]}));
+ test("optional_E_Q_disposition_propagates_without_runtime",ready("ER06Q",{need:"OPTIONAL",actual:false,receipts:[r("ER05",{status:"DISPOSITION",reason:"not needed",runtimeRepresentationDigest:undefined})]}));
+ test("optional_E_V_disposition_propagates_without_runtime",ready("ER06V",{need:"NOT_APPLICABLE",actual:false,receipts:[r("ER06Q",{status:"DISPOSITION",reason:"not needed",runtimeRepresentationDigest:undefined})]}));
  test("required_disposition_blocks",!ready("ER05",{actual:false,selected:["ER04F"],excluded:{ER04T:"different",ER04D:"different"},receipts:[r("ER04F",{status:"DISPOSITION",reason:"unapproved"})]}));
  const use=(x)=>x.mode==="shadow"?x.nativeGuard&&x.exact&&(x.status==="DEV_ONLY"||x.status==="QUALIFIED_EXACT_SCOPE")&&(x.external!==true||x.authorized):x.exact&&x.authorized&&x.status==="AUTHORIZED_ADOPTION";
  test("dev_shadow_no_adoption_dependency",use({mode:"shadow",nativeGuard:true,exact:true,status:"DEV_ONLY"}));

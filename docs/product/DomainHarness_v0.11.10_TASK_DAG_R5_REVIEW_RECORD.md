@@ -116,3 +116,12 @@ P1-01: explicit scope receipt readiness vs aggregate closure; applicable predece
 - teacher_owner_scope_change_no_benefit_claim: PASS
 - teacher_release_no_student_back_edge: PASS
 No actual runtime scheduling, training, independent test, provider call, qualification or activation. No repeated R4 design review.
+
+### Stage receipt predicate refinement
+6 additional executable synthetic design checks, cumulative 51/51. Prior 45 checks rerun with typed predecessor status and deployment identity, all pass. Not runtime or model evidence.
+- ER06Q_service_representation_required: PASS
+- ER06V_dev_receipt_not_qualification: PASS
+- B_adoption_dev_receipt_not_qualification: PASS
+- L_Q_unpinned_development_not_deployment: PASS
+- optional_E_Q_disposition_propagates_without_runtime: PASS
+- optional_E_V_disposition_propagates_without_runtime: PASS
