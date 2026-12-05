@@ -2715,7 +2715,40 @@
       "qualification": "If a new D1 scope is selected, D1-10 (or a completed per-family scope substep under the same validation contract) supplies evidence to a BR05 supplemental per-scope validation step. BR05 is the registered portfolio receipt producer under the unchanged R5 gate; emit a new immutable PORTFOLIO_DEVELOPMENT receipt with producer=BR05 only after validating exact applicable family experiment, independently sealed scope, strong comparator and all existing development identity fields. Historical BR05 receipts and original aggregate completion remain historical, not proof for new scopes. Register applicable predecessors and matching exact seals, apply existing M05-B/QB/M06-B and all R5 scoped gatePolicy; no replacement of original BR05 artifact or old witness, and no reuse of research test as product Q. For D1-11 novel scopes repeat the D1-03/04/05 scoped contract, implementation and independent data seal before actual training. No global D1-10 wait for a validated scope and no adoption prerequisite for research.",
       "teacher": "All new family/feedback training using teacher assets inherits original teacherBenefitClosure; no additional external call authorization.",
       "requiredResearch": "All eight P0 family tracks (nine concrete routes) require actual applicable train/run/eval or exact compatible reuse; only explicit Owner scope adjustment can remove mandatory route. P1 scope disposition allowed only if nonrequired with rationale; NOT_VALIDATED remains.",
-      "releaseSemantics": "D1-12 research completion only; original M07 aggregate still requires product adoption and actual witnesses; no release."
+      "releaseSemantics": "D1-12 research completion only; original M07 aggregate still requires product adoption and actual witnesses; no release.",
+      "researchTestContract": {
+        "partition": "New independently authored research holdout disjoint by family/entity/graph/time from train/cal/dev and any product Q holdout. Old Q never accessed or reclassified.",
+        "dataAuthority": "Independent controller supplies train-only exports and mediated cal/dev as required; heldout separate from implementation; prefreeze criteria before training.",
+        "evaluation": "Freeze candidate/recipe/feature/projection/runtime/metric/seal; independently execute once per preregistered candidate. Share aggregate limits not labels. Negative research valid; redesign requires new independent test, no iterative old-test tuning.",
+        "productQ": "Separate exact qualification under M05-B/QB/M06-B; research cannot release adoption."
+      },
+      "p1Disposition": {
+        "D1_08": "All registered options must have disposition; necessary option actual evidence, optional reasoned NOT_VALIDATED only. D1-10 waits disposition not optional implementations.",
+        "D1_09": "Actual feedback experiment required in current DAG despite P1 scheduling; absent source explicit Owner scope change."
+      },
+      "familyReceipt": {
+        "required": [
+          "familyNode",
+          "concreteRoute",
+          "scopeId",
+          "contractDigest",
+          "referenceSealDigest",
+          "researchTestSealDigest",
+          "trainSplitDigest",
+          "recipeDigest",
+          "candidateDigest",
+          "implementationDigest",
+          "projectionSchemaAdapterDigest",
+          "runtimeRepresentationDigest",
+          "routeManifestDigest",
+          "developmentEvidenceDigest",
+          "independentResearchReceiptDigest",
+          "resourceEvidence",
+          "limitations"
+        ],
+        "scopeRelease": "D1-04/05 receipts release matching route only; sealed train data and actual implementation; all mandatory concrete routes for aggregate, GRU/TCN separate.",
+        "negative": "Actual training/execution/independent evaluation with limits may close research without gain; missing evidence not negative."
+      }
     },
     "structuralChecks": {
       "unique": true,
@@ -2746,6 +2779,54 @@
       "D1-01",
       "D1-02",
       "M05-B (existing exact scope only)"
-    ]
+    ],
+    "roleProjectionRef": "docs/product/DomainHarness_v0.11.10_R5_1_ROLE_EXECUTION_REVIEW.json",
+    "preparationRef": "examples/evolution/decision-model/r5_1-dm1-preparation-catalog.json",
+    "status": "BUILDER_DELTA_REVIEWED_PENDING_INDEPENDENT",
+    "builderDeltaChecks": {
+      "count": 38,
+      "checks": {
+        "unique": true,
+        "depsExist": true,
+        "topo": true,
+        "oldNodes": true,
+        "oldEdges": true,
+        "oldGates": true,
+        "oldFrontier": true,
+        "oldComplete": true,
+        "roleProjection": true,
+        "sharedM01R": true,
+        "otherRolesExact": true,
+        "noCrossRoleDeps": true,
+        "familyDeps": true,
+        "nineRoutes": true,
+        "profiles": true,
+        "learnedControl": true,
+        "patterns": true,
+        "contracts": true,
+        "treeNotStandalone": true,
+        "poolNotDeepSets": true,
+        "boostSource": true,
+        "matchingScope": true,
+        "wrongScope": true,
+        "unsealed": true,
+        "missingImplementation": true,
+        "negativeResearch": true,
+        "missingIndependent": true,
+        "sameTest": true,
+        "missingRuntime": true,
+        "wrongProducer": true,
+        "correctProducer": true,
+        "wrongIdentity": true,
+        "requiredP1Missing": true,
+        "optionalReasoned": true,
+        "unknownNeed": true,
+        "optionalNoReason": true,
+        "newPending": true,
+        "finalJoin": true
+      },
+      "initialFailure": "First candidate projection omitted SHARED M01-R; initial 36/37 predicates passed, no mutation. Corrected using existing five groups then reran including explicit shared-node check.",
+      "limitations": "Executed structural and synthetic contract predicates, not runtime authorization, independent acceptance, inference or CI."
+    }
   }
 }

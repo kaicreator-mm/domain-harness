@@ -134,3 +134,13 @@ Transformer、Bayesian、Policy/Value、Bandit、Neural+Solver/Search逐项登�
 - oldRolePolicyExact: PASS
 
 These checks verify graph structure and preservation only; no independent design verdict, no new model experiments. R5 active remains byte-identical until targeted delta admission; synchronize role register and active Markdown/JSON only on activation. Existing R5 evidence/independent test protections remain.
+
+
+## Targeted builder delta
+1. Candidate role projection must include existing SHARED M01-R; first actual check failed, no source mutation. Fixed by preserving all five original groups. Active role register remains unchanged.
+2. Independent research holdout vs product Q separated with distinct split, frozen metrics, data authority and one-shot evaluation contract.
+3. Mandatory family receipts bind concrete route, candidate, train, reference, runtime, Workflow and independent research evidence; negative actual research counts, missing evidence does not. GRU and TCN each required.
+4. P1 scheduling does not waive necessary evidence: D1-08 dispositions explicit; D1-09 actual feedback study remains required absent Owner scope change.
+5. Code inspection distinguishes standalone tree from internal boosting tree, fixed pooling from full learned Deep Sets; 24 profiles =16 learned +8 controls. Mapped exact scope/route/digest/receipt and 10 decision patterns.
+
+38/38 checks PASS; see [review record](./DomainHarness_v0.11.10_TASK_DAG_R5_1_DM1_REVIEW_RECORD.md), [candidate role projection](./DomainHarness_v0.11.10_R5_1_ROLE_EXECUTION_REVIEW.json), [preparation catalog](../../examples/evolution/decision-model/r5_1-dm1-preparation-catalog.json). Not independent acceptance.
