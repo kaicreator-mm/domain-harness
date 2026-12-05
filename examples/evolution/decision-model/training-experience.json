@@ -1784,6 +1784,210 @@
       },
       "decision": "Field-aware lexical 2–4-gram control fitted train only (100% train fit), conditioned validation24/64, unconditioned28/64. Fixed 75% R3 +25% lexical fusion gives unchanged raw choices on both dev validation modes, no corrected decisions. High-confidence errors reduced by mixing but no utility/qualification; do not adopt or optimize fusion weight. N0 does not test actual neural N-gram embeddings; continue bounded N1 gated token-ID ngram mechanism and L0 loop mechanism with matched controls per owner plan. NL only if independent gains.",
       "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-n1-l0-real-architecture-mechanism",
+      "status": "OBSERVED",
+      "source": "architecture_adapter.py; test-architecture-mechanism.py; architecture-mechanism-v1-evidence.json; architecture-mechanism-control-v2-evidence.json",
+      "observation": {
+        "baseParameters": 321908995,
+        "addedGramParameters": 622593,
+        "mechanisms": {
+          "ngram-depth1": {
+            "parameters": 322531588,
+            "addedParameters": 622593,
+            "initialMaxAbsDifference": [
+              4.76837158203125e-7,
+              0.0001220703125
+            ],
+            "benchmark": {
+              "batchRows": 6,
+              "milliseconds": [
+                3764.2364490020555,
+                2795.306377000088,
+                2897.8781000005256
+              ],
+              "medianMs": 2897.8781000005256
+            },
+            "loopDepth": 1,
+            "hashCoverage": [
+              {
+                "n": 2,
+                "unique": 1354,
+                "usedBuckets": 1154,
+                "occurrences": 21406,
+                "collisions": 200
+              },
+              {
+                "n": 3,
+                "unique": 1624,
+                "usedBuckets": 1351,
+                "occurrences": 20836,
+                "collisions": 273
+              }
+            ],
+            "gateGradient": 0.00733167864382267,
+            "openedGateGradientNorms": {
+              "gate": 0.004659764468669891,
+              "tables.0.weight": 0.10330086946487427,
+              "tables.1.weight": 0.09970182180404663,
+              "projection.weight": 0.14632780849933624
+            },
+            "reload": "BIT_EXACT",
+            "deltaBytes": 2490724,
+            "deltaSha256": "2b0f5faa4103afabf2c12692d6d05a3c73afd9955648c2428cee2f9cf5b6bd8b",
+            "changedKeys": 4
+          },
+          "unigram-control-depth1": {
+            "parameters": 322531588,
+            "addedParameters": 622593,
+            "initialMaxAbsDifference": [
+              4.76837158203125e-7,
+              0.0001220703125
+            ],
+            "benchmark": {
+              "batchRows": 6,
+              "milliseconds": [
+                4819.5820419969095,
+                5221.199163002893,
+                4783.612704999541
+              ],
+              "medianMs": 4819.5820419969095
+            },
+            "loopDepth": 1,
+            "hashCoverage": [
+              {
+                "n": 2,
+                "unique": 641,
+                "usedBuckets": 375,
+                "occurrences": 21406,
+                "collisions": 266
+              },
+              {
+                "n": 3,
+                "unique": 639,
+                "usedBuckets": 593,
+                "occurrences": 20836,
+                "collisions": 46
+              }
+            ],
+            "gateGradient": -0.04368888586759567,
+            "openedGateGradientNorms": {
+              "gate": 0.019008096307516098,
+              "tables.0.weight": 0.15405453741550446,
+              "tables.1.weight": 0.1507374346256256,
+              "projection.weight": 0.22484511137008667
+            },
+            "reload": "BIT_EXACT",
+            "deltaBytes": 2490724,
+            "deltaSha256": "2b0f5faa4103afabf2c12692d6d05a3c73afd9955648c2428cee2f9cf5b6bd8b",
+            "changedKeys": 4
+          },
+          "native-depth1": {
+            "parameters": 321908995,
+            "addedParameters": 0,
+            "initialMaxAbsDifference": [
+              0,
+              0
+            ],
+            "benchmark": {
+              "batchRows": 6,
+              "milliseconds": [
+                2500.8765140009928,
+                2835.257396000088,
+                2612.281179001002
+              ],
+              "medianMs": 2612.281179001002
+            },
+            "loopDepth": 1,
+            "sharedModuleCalls": 1,
+            "sameParameterStorage": true,
+            "loopGradientNorm": 0.06994712595081255,
+            "reload": "BIT_EXACT",
+            "deltaBytes": 16,
+            "deltaSha256": "9bbcbf73561f6bc5d0a17ea6a2081feed2d1304e87602d8c502d9a5c4bd85576",
+            "changedKeys": 0
+          },
+          "native-depth2": {
+            "parameters": 321908995,
+            "addedParameters": 0,
+            "initialMaxAbsDifference": [
+              1.2312941551208496,
+              1223.82958984375
+            ],
+            "benchmark": {
+              "batchRows": 6,
+              "milliseconds": [
+                5290.647624002304,
+                3333.407497997541,
+                3737.023122001119
+              ],
+              "medianMs": 3737.023122001119
+            },
+            "loopDepth": 2,
+            "sharedModuleCalls": 2,
+            "sameParameterStorage": true,
+            "loopGradientNorm": 0.07443598925827621,
+            "reload": "BIT_EXACT",
+            "deltaBytes": 16,
+            "deltaSha256": "9bbcbf73561f6bc5d0a17ea6a2081feed2d1304e87602d8c502d9a5c4bd85576",
+            "changedKeys": 0
+          }
+        },
+        "correctedUnigram": {
+          "parameters": 322531588,
+          "addedParameters": 622593,
+          "initialMaxAbsDifference": [
+            4.76837158203125e-7,
+            0.0001220703125
+          ],
+          "benchmark": {
+            "batchRows": 6,
+            "milliseconds": [
+              1615.951320000022,
+              1614.8885539987532,
+              1614.6197029993345
+            ],
+            "medianMs": 1614.8885539987532
+          },
+          "loopDepth": 1,
+          "fullHashBucketPeriod": [
+            4096,
+            4096
+          ],
+          "hashCoverage": [
+            {
+              "n": 2,
+              "unique": 641,
+              "usedBuckets": 595,
+              "occurrences": 21406,
+              "collisions": 46
+            },
+            {
+              "n": 3,
+              "unique": 639,
+              "usedBuckets": 593,
+              "occurrences": 20836,
+              "collisions": 46
+            }
+          ],
+          "gateGradient": -0.00808525551110506,
+          "openedGateGradientNorms": {
+            "gate": 0.006867903750389814,
+            "tables.0.weight": 0.09837935864925385,
+            "tables.1.weight": 0.0934307724237442,
+            "projection.weight": 0.1386200487613678
+          },
+          "reload": "BIT_EXACT",
+          "deltaBytes": 2490724,
+          "deltaSha256": "2b0f5faa4103afabf2c12692d6d05a3c73afd9955648c2428cee2f9cf5b6bd8b",
+          "changedKeys": 4
+        },
+        "nativeAgentRequests": 4,
+        "architectureVersion": "dh-laya-architecture/v2"
+      },
+      "decision": "Actual zero-gate equivalence within FP32 tolerance, finite nonzero gate and opened embedding/projection gradients; actual depth1 bit-exact native, depth2 same second head layer storage twice, no extra parameters, actual strict bit-exact reload. Unigram v1 hash even multiplier shrank effective buckets; v2 full 4096 period both, corrected targeted re-test passed. Bench timings are small shared CPU samples, not reliable production latency comparisons. Prepare actual matched 4 runs same sealed 114 rows, 174 updates each, same original base and FP32 delta format. Architecture quality not established by mechanism. No SDK/Ext modifications or new reference labels.",
+      "quality": "NOT_QUALIFIED"
     }
   ]
 }
