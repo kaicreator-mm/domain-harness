@@ -10,3 +10,6 @@ See `FOUNDATION_SELECTION_AND_DOMAIN_SPECIALIZATION.md` and `model-candidate-mat
 
 ## Latest-first foundations and language extension (owner clarification)
 Native Burmese support is not a selection constraint. Prefer recent trainable Base checkpoints and especially open training ecosystems with intermediate-stage access; add language adaptation as an explicit pre/post measurement, then domain specialization. See `LANGUAGE_EXTENSION_RESEARCH.md`, revised foundation plan and candidate inventory v2. Burmese is first onboarding witness, Chinese/English retention controls; later language determined by actual demand. Keep older actual baselines and prior evidence. No new model admitted or trained by this update.
+
+## Typed decision conversion priority (owner clarification)
+Treat typed decision convertibility as P0 in foundation selection, not native generative quality or already-supported languages. See `TYPED_DECISION_CONVERSION_RESEARCH.md` (D0–D4, T0–T4) and inventory v3. Choice/abstain first using current SDK contract; evaluate candidate semantics, mask/readout, ranking and shared head, confidence/abstain, type transfer and trainability. Preserve R01–R13, language extension research and all existing seals. Proposed routes only; no new model conversion or qualification.

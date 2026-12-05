@@ -1,5 +1,5 @@
 {
-  "schema": "dh-domain-foundation-candidate-inventory/v2",
+  "schema": "dh-domain-foundation-candidate-inventory/v3",
   "status": "RESEARCH_PROPOSAL_NOT_ADMISSION",
   "maxTotalParametersExclusive": 10000000000,
   "languages": [
@@ -43,7 +43,22 @@
       "admission": "UNVERIFIED_CANDIDATE",
       "revision": null,
       "languageEvidenceRole": "descriptive baseline only",
-      "languageAdaptationStatus": "NOT_EVALUATED"
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "Gemma-3-270m",
@@ -57,7 +72,23 @@
       "admission": "UNVERIFIED_CANDIDATE",
       "revision": null,
       "languageEvidenceRole": "descriptive baseline only",
-      "languageAdaptationStatus": "NOT_EVALUATED"
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "mDeBERTa-v3-base-mnli-xnli",
@@ -71,7 +102,22 @@
       "admission": "UNVERIFIED_CANDIDATE",
       "revision": null,
       "languageEvidenceRole": "descriptive baseline only",
-      "languageAdaptationStatus": "NOT_EVALUATED"
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "existing NLI grouped ranking",
+          "D1",
+          "D3"
+        ],
+        "status": "EXISTING_SCOPED_RANKING_EVIDENCE_NOT_QUALIFIED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "XLM-R-base",
@@ -85,7 +131,22 @@
       "admission": "UNVERIFIED_CANDIDATE",
       "revision": null,
       "languageEvidenceRole": "descriptive baseline only",
-      "languageAdaptationStatus": "NOT_EVALUATED"
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "mmBERT-base",
@@ -99,7 +160,22 @@
       "admission": "UNVERIFIED_CANDIDATE",
       "revision": null,
       "languageEvidenceRole": "descriptive baseline only",
-      "languageAdaptationStatus": "NOT_EVALUATED"
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "Laya",
@@ -113,7 +189,22 @@
       "admission": "UNVERIFIED_CANDIDATE",
       "revision": null,
       "languageEvidenceRole": "descriptive baseline only",
-      "languageAdaptationStatus": "NOT_EVALUATED"
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "existing native typed head",
+          "D2",
+          "D3"
+        ],
+        "status": "EXISTING_SCOPED_NATIVE_EVIDENCE_NOT_QUALIFIED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "Qwen3-0.6B-Base",
@@ -127,7 +218,23 @@
       "admission": "UNVERIFIED_CANDIDATE",
       "revision": null,
       "languageEvidenceRole": "descriptive baseline only",
-      "languageAdaptationStatus": "NOT_EVALUATED"
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "Qwen3-Reranker-0.6B",
@@ -141,7 +248,23 @@
       "admission": "UNVERIFIED_CANDIDATE",
       "revision": null,
       "languageEvidenceRole": "descriptive baseline only",
-      "languageAdaptationStatus": "NOT_EVALUATED"
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "Qwen3-1.7B-Base",
@@ -155,7 +278,23 @@
       "admission": "UNVERIFIED_CANDIDATE",
       "revision": null,
       "languageEvidenceRole": "descriptive baseline only",
-      "languageAdaptationStatus": "NOT_EVALUATED"
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "Gemma-3-1b",
@@ -169,7 +308,23 @@
       "admission": "UNVERIFIED_CANDIDATE",
       "revision": null,
       "languageEvidenceRole": "descriptive baseline only",
-      "languageAdaptationStatus": "NOT_EVALUATED"
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "Tiny Aya Base",
@@ -183,7 +338,23 @@
       "admission": "UNVERIFIED_CANDIDATE",
       "revision": null,
       "languageEvidenceRole": "descriptive baseline only",
-      "languageAdaptationStatus": "NOT_EVALUATED"
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "Tiny Aya Water",
@@ -197,7 +368,23 @@
       "admission": "UNVERIFIED_CANDIDATE",
       "revision": null,
       "languageEvidenceRole": "descriptive baseline only",
-      "languageAdaptationStatus": "NOT_EVALUATED"
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "Qwen3-4B-Base",
@@ -211,7 +398,23 @@
       "admission": "UNVERIFIED_CANDIDATE",
       "revision": null,
       "languageEvidenceRole": "descriptive baseline only",
-      "languageAdaptationStatus": "NOT_EVALUATED"
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "Qwen3-8B-Base",
@@ -225,7 +428,23 @@
       "admission": "UNVERIFIED_CANDIDATE",
       "revision": null,
       "languageEvidenceRole": "descriptive baseline only",
-      "languageAdaptationStatus": "NOT_EVALUATED"
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "Apertus-8B",
@@ -239,7 +458,23 @@
       "admission": "UNVERIFIED_CANDIDATE",
       "revision": null,
       "languageEvidenceRole": "descriptive baseline only",
-      "languageAdaptationStatus": "NOT_EVALUATED"
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "Apertus-SEA-LION-v4-8B-IT",
@@ -253,7 +488,23 @@
       "admission": "UNVERIFIED_CANDIDATE",
       "revision": null,
       "languageEvidenceRole": "descriptive baseline only",
-      "languageAdaptationStatus": "NOT_EVALUATED"
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "ByT5-small",
@@ -267,7 +518,22 @@
       "admission": "UNVERIFIED_CANDIDATE",
       "revision": null,
       "languageEvidenceRole": "descriptive baseline only",
-      "languageAdaptationStatus": "NOT_EVALUATED"
+      "languageAdaptationStatus": "NOT_EVALUATED",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "Olmicro-275m",
@@ -284,7 +550,23 @@
       "admission": "UNVERIFIED_CANDIDATE",
       "revision": null,
       "releaseEvidence": "https://allenai.org/blog/olmicro",
-      "releasePeriod": "2026-11/12"
+      "releasePeriod": "2026-11/12",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "Olmicro-450m",
@@ -301,7 +583,23 @@
       "admission": "UNVERIFIED_CANDIDATE",
       "revision": null,
       "releaseEvidence": "https://allenai.org/blog/olmicro",
-      "releasePeriod": "2026-11/12"
+      "releasePeriod": "2026-11/12",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "Olmicro-810m",
@@ -318,7 +616,23 @@
       "admission": "UNVERIFIED_CANDIDATE",
       "revision": null,
       "releaseEvidence": "https://allenai.org/blog/olmicro",
-      "releasePeriod": "2026-11/12"
+      "releasePeriod": "2026-11/12",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "Olmicro-1.4b",
@@ -335,7 +649,23 @@
       "admission": "UNVERIFIED_CANDIDATE",
       "revision": null,
       "releaseEvidence": "https://allenai.org/blog/olmicro",
-      "releasePeriod": "2026-11/12"
+      "releasePeriod": "2026-11/12",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "Olmicro-2.7b",
@@ -352,7 +682,23 @@
       "admission": "UNVERIFIED_CANDIDATE",
       "revision": null,
       "releaseEvidence": "https://allenai.org/blog/olmicro",
-      "releasePeriod": "2026-11/12"
+      "releasePeriod": "2026-11/12",
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "Qwen3.5-0.8B-Base",
@@ -367,7 +713,23 @@
       "researchRationale": "Newer family capability/scale comparator; verify exact full parameter count, text-only extraction and training kernel support",
       "url": "https://huggingface.co/Qwen/Qwen3.5-0.8B-Base",
       "admission": "UNVERIFIED_CANDIDATE",
-      "revision": null
+      "revision": null,
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "Qwen3.5-2B-Base",
@@ -382,7 +744,23 @@
       "researchRationale": "Newer family capability/scale comparator; verify exact full parameter count, text-only extraction and training kernel support",
       "url": "https://huggingface.co/Qwen/Qwen3.5-2B-Base",
       "admission": "UNVERIFIED_CANDIDATE",
-      "revision": null
+      "revision": null,
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "Qwen3.5-4B-Base",
@@ -397,7 +775,23 @@
       "researchRationale": "Newer family capability/scale comparator; verify exact full parameter count, text-only extraction and training kernel support",
       "url": "https://huggingface.co/Qwen/Qwen3.5-4B-Base",
       "admission": "UNVERIFIED_CANDIDATE",
-      "revision": null
+      "revision": null,
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "Qwen3.5-9B-Base",
@@ -412,7 +806,23 @@
       "researchRationale": "Newer family capability/scale comparator; verify exact full parameter count, text-only extraction and training kernel support",
       "url": "https://huggingface.co/Qwen/Qwen3.5-9B-Base",
       "admission": "UNVERIFIED_CANDIDATE",
-      "revision": null
+      "revision": null,
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "Ling-3.0-tiny-base",
@@ -432,7 +842,23 @@
       "relatedCheckpoints": [
         "inclusionAI/Ling-3.0-tiny-base-midtrain",
         "inclusionAI/Ling-3.0-tiny-base-30T"
-      ]
+      ],
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "Gemma-4-E2B",
@@ -448,7 +874,23 @@
       "url": "https://huggingface.co/google/gemma-4-E2B",
       "admission": "UNVERIFIED_CANDIDATE",
       "revision": null,
-      "nominalEffectiveB": 2.3
+      "nominalEffectiveB": 2.3,
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "Gemma-4-E4B",
@@ -464,7 +906,23 @@
       "url": "https://huggingface.co/google/gemma-4-E4B",
       "admission": "UNVERIFIED_CANDIDATE",
       "revision": null,
-      "nominalEffectiveB": 4.5
+      "nominalEffectiveB": 4.5,
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     },
     {
       "name": "SmolLM3-3B-Base",
@@ -479,7 +937,23 @@
       "researchRationale": "Open data mixture/training configs; architecture and reproducibility control",
       "url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B-Base",
       "admission": "UNVERIFIED_CANDIDATE",
-      "revision": null
+      "revision": null,
+      "typedDecisionConversion": {
+        "proposedRoutes": [
+          "D0",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "status": "NOT_EVALUATED",
+        "preflight": [
+          "hidden state and mask/readout",
+          "candidate identity mapping",
+          "head/backbone gradient",
+          "strict save/reload",
+          "resource and rights"
+        ]
+      }
     }
   ],
   "reviewDate": "2026-12-05",
@@ -498,6 +972,7 @@
     "refreshBeforeNewWave": true,
     "freezeExactRevisionPerWave": true,
     "priorityFactors": [
+      "typed decision convertibility (P0)",
       "trainability and rights",
       "intermediate checkpoint/restart availability",
       "architecture and domain potential",
@@ -507,5 +982,20 @@
     ],
     "legacyComparatorsRetained": true,
     "parameterCountPolicy": "actual total including embeddings and modality weights; report active/effective/trainable separately"
+  },
+  "typedDecisionPolicy": {
+    "priority": "P0",
+    "initialTask": "eligible semantic choice or explicit abstain",
+    "existingBoundary": "TypedDecisionElement",
+    "nativeGenerativeOutputRequired": false,
+    "arbitraryNewCandidateIds": "research only, separate legitimate contract/reference panel",
+    "routes": [
+      "D0 constrained generation/option scoring baseline",
+      "D1 pairwise scalar ranking",
+      "D2 shared-context candidate-aware head",
+      "D3 explicit or independent abstention",
+      "D4 parameter-scope/export adaptation"
+    ],
+    "status": "PROPOSED_NOT_VERIFIED"
   }
 }
