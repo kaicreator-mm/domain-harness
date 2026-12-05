@@ -40,7 +40,7 @@ Unified method, separate DM1 structured-only / DM2 Few-B / DM3 optional external
 | BR01 | DM1 | M01-R | COMPLETE_SCOPED_TECHNOLOGY_OPTIONS | 结构化技术选项、实现和适用假设 |
 | BR02 | DM1 | BR01, M01-B0 | COMPLETE_SCOPED_CONTRACTS_REGISTERED_REFERENCE_PENDING | 代表性多场景任务与评价合同 |
 | BR03D | DM1 | BR02 | COMPLETE_SCOPED_INDEPENDENT_REFERENCE | 模拟器、可核定结构化数据及独立参考 |
-| BR03I | DM1 | BR02 | IN_PROGRESS_ACTUAL_MODEL_TECHNICAL_FIXTURE_PASS | 基础与结构化候选实现/训练推理适配 |
+| BR03I | DM1 | BR02 | COMPLETE_SCOPED_CPU_MODEL_IMPLEMENTATIONS_AND_TECHNICAL_FIXTURE | 基础与结构化候选实现/训练推理适配 |
 | BR04A | DM1 | BR03D, BR03I | PENDING_DEPENDENCIES | 表格/基础预测与排序多方案对比 |
 | BR04B | DM1 | BR03D, BR03I | PENDING_DEPENDENCIES | 集合/关系/优化/序贯策略及组合对比 |
 | BR05 | DM1 | BR04A, BR04B | PENDING_DEPENDENCIES | 结构化方案库、选择规则、可执行自主训练/部署模板 |
@@ -77,3 +77,5 @@ BR01/BR02 scoped complete; 13 scoped completions. Four additive executable contr
 
 ## DM1 concentrated implementation
 Owner directs priority DM1→DM2→DM3→integration, limited separate exceptions for genuine blocks, no new dependency. BR03D independent seal #1847/7445228314 accepted (1252 policy train states/288 independent scenarios). BR03I actual 70/70 technical checks on non-domain fixture via new data-only CPU implementations; target runtime/actual native trajectory and resource receipt pending, no formal train yet. 15/49 completed scoped; graph/gates unchanged.
+
+BR03I scoped implementation complete after actual Node24 technical fixture: 70/70 checks, 16/16 route guard checks and 512 native trajectories. BR04A/B ready under exact BR03D seal; no formal train in this receipt. Model quality not qualified. 16/49 completed scoped.

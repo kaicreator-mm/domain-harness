@@ -709,7 +709,7 @@
       ],
       "priority": "P0",
       "kind": "implementation",
-      "status": "IN_PROGRESS_ACTUAL_MODEL_TECHNICAL_FIXTURE_PASS",
+      "status": "COMPLETE_SCOPED_CPU_MODEL_IMPLEMENTATIONS_AND_TECHNICAL_FIXTURE",
       "deliverable": "基础与结构化候选实现/训练推理适配",
       "exitEvidence": "实际可运行DM0、统计/线性、树、MLP及候选评分；对关系/集合/序贯/优化真实需求准备最小实现；专用ML依赖留在Ext/研究实现，SDK不新增专用runtime。仅技术fixture允许在新参考封存前运行。版本、许可、可重载及CPU资源测量。",
       "reuseFrom": [
@@ -719,7 +719,10 @@
       ],
       "resources": "CPU; specialist optional",
       "evidence": "examples/evolution/decision-model/r5-dm1-models.mjs",
-      "technicalReceipt": "examples/evolution/decision-model/r5-dm1-model-fixture-receipt.json"
+      "technicalReceipt": "examples/evolution/decision-model/r5-dm1-model-fixture-receipt.json",
+      "runtimeTechnicalReceipt": "examples/evolution/decision-model/r5-dm1-node-fixture-receipt.json",
+      "technicalRunner": "examples/evolution/decision-model/r5-dm1-node-fixture.mjs",
+      "limitations": "16 concrete CPU routes across four scopes; actual serialized reload, Node24 runtime technical fixture and original simulator guard. Node22 deployment target and independent evaluation remain later gates; no formal results or qualification."
     },
     {
       "id": "BR04A",
@@ -1753,13 +1756,15 @@
       "BR01",
       "BR02",
       "LR01",
-      "BR03D"
+      "BR03D",
+      "BR03I"
     ],
     "ready": [
       "M02-LA",
       "M04-B2",
       "M04-L2",
-      "BR03I",
+      "BR04A",
+      "BR04B",
       "LR02",
       "ER01"
     ],
@@ -1865,8 +1870,9 @@
         "independentScenarios": 288,
         "scope": "four additive structured simulator contracts; original witness unchanged"
       },
-      "BR03I": "IN_PROGRESS_ACTUAL_MODEL_TECHNICAL_FIXTURE_PASS",
-      "formalTrain": "NOT_RUN"
+      "BR03I": "COMPLETE_SCOPED_CPU_MODEL_IMPLEMENTATIONS_AND_TECHNICAL_FIXTURE",
+      "formalTrain": "NOT_RUN",
+      "technicalNodeRuntime": "PASS"
     }
   },
   "r4Inheritance": {
