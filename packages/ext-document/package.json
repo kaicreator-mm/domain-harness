@@ -1,0 +1,28 @@
+{
+  "name": "@kaicreator/dh-ext-document",
+  "version": "0.11.9",
+  "description": "Optional local structured document text extraction",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "SKILL.md",
+    "python"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@kaicreator/domain-harness": "0.11.9"
+  }
+}

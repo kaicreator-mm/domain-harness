@@ -1,0 +1,36 @@
+{
+  "status": "NATIVE_EXT_CLEAN_INSTALL_PASS_SCOPED",
+  "runtime": {
+    "node": "22.12.0",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "packages": {
+    "@kaicreator/domain-harness": {
+      "version": "0.11.2",
+      "sha256": "2c15eb07fa654cdfc48af5679e7a02ecc260629cd776c975bfc247ee7aa288cc"
+    },
+    "@kaicreator/dh-ext-solver": {
+      "version": "0.11.2",
+      "sha256": "be69d9f751299b1d74602b28336c01df731746a2c5e7d88c5fc1f9ca15fe0027"
+    },
+    "@kaicreator/dh-ext-data": {
+      "version": "0.11.2",
+      "sha256": "31a8a0580ac5d8d28e1ce40362f788e8ce1c2810ba0149841733dcd0d9019204"
+    },
+    "@kaicreator/dh-ext-model": {
+      "version": "0.11.2",
+      "sha256": "5ef20d63a165a81f78a36b3f1cb82d35223d6d6596d19fed9accae9f4d803ca4"
+    }
+  },
+  "independentData": true,
+  "independentSolver": true,
+  "independentModel": true,
+  "combinedBusiness": true,
+  "installedTypecheck": true,
+  "professionalEvidenceReplay": true,
+  "evolutionEvidenceReplay": true,
+  "maintenance": "PASS_SCOPED",
+  "professionalML": "PASS_SCOPED",
+  "liveModelCalls": 0
+}

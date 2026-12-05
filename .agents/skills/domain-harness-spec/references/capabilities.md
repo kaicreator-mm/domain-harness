@@ -389,11 +389,25 @@
 - `ExecutionFlowSnapshot#records` · contract property readonly：`readonly ExecutionFlowRecord[]`
 - `ExecutionFlowSnapshot#status` · contract property readonly：`"complete" \| "incomplete" \| "disabled"`
 
+### ExternalWorkflowElement
+
+- 分类：`standard-element`；声明：`dist/standard-external-workflow.d.ts`
+- 职责：父任务拥有外部调用；无自动重试或分布式共享预算。 仅接纳真实关联响应及调用方已验证的结果。
+- 获取方式：public constructor / new
+- 构造声明：`(identity: WorkflowIdentity, transport: WorkflowTransport): ExternalWorkflowElement`
+- `ExternalWorkflowElement#invoke` · instance method：`(root: NativeWorkflowContext, input: StandardJsonValue, current: () => boolean, verify: (value: StandardJsonValue, reply: WorkflowReply) => boolean) => Promise<StandardWorkflowOutcome<StandardJsonValue>>`；调用：`(root: NativeWorkflowContext, input: StandardJsonValue, current: () => boolean, verify: (value: StandardJsonValue, reply: WorkflowReply) => boolean): Promise<StandardWorkflowOutcome<StandardJsonValue>>`
+
 ### generateMemoryModel
 
 - 分类：`function`；声明：`dist/model.d.ts`
 - 职责：受控记忆模型调用复用现有单轮传输；未封印的结果不会被自动重放。
 - 调用签名：`(root: NativeWorkflowContext, model: ModelElement, prepared: PreparedMemoryModelHandle): Promise<StandardWorkflowOutcome<ModelTurn>>`
+
+### httpWorkflowTransport
+
+- 分类：`function`；声明：`dist/standard-workflow-http.d.ts`
+- 职责：HTTP 传输；凭据由可信宿主提供，不属于 Workflow 证据。
+- 调用签名：`(http: HttpElement, url: string, headers?: Readonly<Record<string, string>> \| undefined): WorkflowTransport`
 
 ### KnownStoreIdentity
 
@@ -825,6 +839,56 @@
 - `TrustedTime#sourceId` · contract property readonly：`string`
 - `TrustedTime#wallMs` · contract property readonly：`number`
 
+### TypedDecisionAdapter
+
+- 分类：`type`；声明：`dist/standard-typed-decision.d.ts`
+- 职责：可信宿主提供的真实推理适配器，必须在取消后有界结算自身操作。
+- 类型声明：`interface TypedDecisionAdapter { readonly id: string; readonly revision: string; readonly limits: Readonly<{ requestBytes: number; responseBytes: number; timeoutMs: number; }>; readonly scoreSemantics?: string; infer(projection: TypedDecisionProjection, signal: AbortSignal): Promise<TypedDecisionResult>; }`
+- `TypedDecisionAdapter#id` · contract property readonly：`string`
+- `TypedDecisionAdapter#infer` · contract method：`(projection: TypedDecisionProjection, signal: AbortSignal) => Promise<TypedDecisionResult>`；调用：`(projection: TypedDecisionProjection, signal: AbortSignal): Promise<TypedDecisionResult>`
+- `TypedDecisionAdapter#limits` · contract property readonly：`Readonly<{ requestBytes: number; responseBytes: number; timeoutMs: number; }>`
+- `TypedDecisionAdapter#revision` · contract property readonly：`string`
+- `TypedDecisionAdapter#scoreSemantics` · contract property readonly optional：`string`
+
+### TypedDecisionElement
+
+- 分类：`standard-element`；声明：`dist/standard-typed-decision.d.ts`
+- 职责：单次有界非对话推理；使用原根 Workflow 预算与记录，不增加模型 token 账本。
+- 获取方式：public constructor / new
+- 构造声明：`(adapter: TypedDecisionAdapter): TypedDecisionElement`
+- `TypedDecisionElement#decide` · instance method：`(root: NativeWorkflowContext, request: TypedDecisionRequest, current: () => boolean) => Promise<StandardWorkflowOutcome<TypedDecisionResult>>`；调用：`(root: NativeWorkflowContext, request: TypedDecisionRequest, current: () => boolean): Promise<StandardWorkflowOutcome<TypedDecisionResult>>`
+
+### TypedDecisionProjection
+
+- 分类：`type`；声明：`dist/standard-typed-decision.d.ts`
+- 职责：非对话决策适配器收到的语义投影，不包含运行或资产引用。
+- 类型声明：`interface TypedDecisionProjection { readonly decisionId: string; readonly goal: string; readonly context: StandardJsonValue; readonly candidates: readonly Readonly<{ id: string; definition: string; }>[]; }`
+- `TypedDecisionProjection#candidates` · contract property readonly：`readonly Readonly<{ id: string; definition: string; }>[]`
+- `TypedDecisionProjection#context` · contract property readonly：`StandardJsonValue`
+- `TypedDecisionProjection#decisionId` · contract property readonly：`string`
+- `TypedDecisionProjection#goal` · contract property readonly：`string`
+
+### TypedDecisionRequest
+
+- 分类：`type`；声明：`dist/standard-typed-decision.d.ts`
+- 职责：当前决策及业务提供的事实、计划、资产版本引用。
+- 类型声明：`interface TypedDecisionRequest extends TypedDecisionProjection { readonly revision: string; readonly factsRef: string; readonly planRef: string; readonly assetRefs: readonly string[]; }`
+- `TypedDecisionRequest#assetRefs` · contract property readonly：`readonly string[]`
+- `TypedDecisionRequest#candidates` · contract property readonly：`readonly Readonly<{ id: string; definition: string; }>[]`
+- `TypedDecisionRequest#context` · contract property readonly：`StandardJsonValue`
+- `TypedDecisionRequest#decisionId` · contract property readonly：`string`
+- `TypedDecisionRequest#factsRef` · contract property readonly：`string`
+- `TypedDecisionRequest#goal` · contract property readonly：`string`
+- `TypedDecisionRequest#planRef` · contract property readonly：`string`
+- `TypedDecisionRequest#revision` · contract property readonly：`string`
+
+### TypedDecisionResult
+
+- 分类：`type`；声明：`dist/standard-typed-decision.d.ts`
+- 职责：类型化结果只提出候选，不授权执行业务效果。
+- 类型声明：`type TypedDecisionResult = Readonly<{ kind: 'choice'; candidateId: string; score?: number; }> \| Readonly<{ kind: 'abstain'; }>`
+- `TypedDecisionResult#kind` · contract property：`"choice" \| "abstain"`
+
 ### validateArtifactReference
 
 - 分类：`function`；声明：`dist/durable-artifact.d.ts`
@@ -905,6 +969,19 @@
 - 类型声明：`type WorkflowAttempt<O> = Readonly<{ kind: 'returned'; outcome: Outcome<O>; }> \| Readonly<{ kind: 'exception' \| 'cancelled' \| 'timeout' \| 'unsettled'; code: string; }>`
 - `WorkflowAttempt#kind` · contract property：`"returned" \| "exception" \| "cancelled" \| "timeout" \| "unsettled"`
 
+### WorkflowCall
+
+- 分类：`type`；声明：`dist/standard-external-workflow.d.ts`
+- 职责：外部调用与父运行、作用域关联。
+- 类型声明：`interface WorkflowCall extends WorkflowIdentity { readonly correlation: string; readonly parentRun: string; readonly parentScope: string; readonly input: StandardJsonValue; }`
+- `WorkflowCall#contract` · contract property readonly：`string`
+- `WorkflowCall#correlation` · contract property readonly：`string`
+- `WorkflowCall#input` · contract property readonly：`StandardJsonValue`
+- `WorkflowCall#packagePin` · contract property readonly：`string`
+- `WorkflowCall#parentRun` · contract property readonly：`string`
+- `WorkflowCall#parentScope` · contract property readonly：`string`
+- `WorkflowCall#revision` · contract property readonly：`string`
+
 ### WorkflowCapability
 
 - 分类：`type`；声明：`dist/workflow-region-contract.d.ts`
@@ -984,6 +1061,24 @@
 - 构造声明：`<Input, Output>(): WorkflowElement<Input, Output>`
 - `WorkflowElement#run` · instance method：`(input: Input) => Promise<StandardWorkflowOutcome<Output>>`；调用：`(input: Input): Promise<StandardWorkflowOutcome<Output>>`
 
+### WorkflowEndpointElement
+
+- 分类：`standard-element`；声明：`dist/standard-external-workflow.d.ts`
+- 职责：可信宿主入口：独立子任务会话、有界 JSON、显式授权。 端点归属、认证及持久效果由宿主或业务负责。
+- 获取方式：public constructor / new
+- 构造声明：`(options: WorkflowEndpointOptions): WorkflowEndpointElement`
+- `WorkflowEndpointElement#handle` · instance method：`(raw: unknown) => Promise<WorkflowReply>`；调用：`(raw: unknown): Promise<WorkflowReply>`
+
+### WorkflowEndpointOptions
+
+- 分类：`type`；声明：`dist/standard-external-workflow.d.ts`
+- 职责：独立子任务预算及宿主授权、领域执行回调。
+- 类型声明：`interface WorkflowEndpointOptions { readonly identity: WorkflowIdentity; readonly limits: WorkflowLimits; readonly authorize: (request: WorkflowCall) => boolean; readonly handle: (input: StandardJsonValue, root: NativeWorkflowContext) => Promise<StandardWorkflowOutcome<StandardJsonValue>>; }`
+- `WorkflowEndpointOptions#authorize` · contract callback readonly：`(request: WorkflowCall) => boolean`；调用：`(request: WorkflowCall): boolean`
+- `WorkflowEndpointOptions#handle` · contract callback readonly：`(input: StandardJsonValue, root: NativeWorkflowContext) => Promise<StandardWorkflowOutcome<StandardJsonValue>>`；调用：`(input: StandardJsonValue, root: NativeWorkflowContext): Promise<StandardWorkflowOutcome<StandardJsonValue>>`
+- `WorkflowEndpointOptions#identity` · contract property readonly：`WorkflowIdentity`
+- `WorkflowEndpointOptions#limits` · contract property readonly：`WorkflowLimits`
+
 ### WorkflowFunctionBinding
 
 - 分类：`type`；声明：`dist/workflow-region-contract.d.ts`
@@ -997,6 +1092,15 @@
 - `WorkflowFunctionBinding#node` · contract property readonly：`WorkflowNode<I, O>`
 - `WorkflowFunctionBinding#output` · contract callback readonly：`(value: O, writer: WorkflowSlotWriter) => Outcome<void>`；调用：`(value: O, writer: WorkflowSlotWriter): StandardWorkflowOutcome<void>`
 - `WorkflowFunctionBinding#outputs` · contract property readonly：`Readonly<Record<string, WorkflowSlot<unknown>>>`
+
+### WorkflowIdentity
+
+- 分类：`type`；声明：`dist/standard-external-workflow.d.ts`
+- 职责：业务声明的外部 Workflow 合同、修订及包指纹。
+- 类型声明：`interface WorkflowIdentity { readonly contract: string; readonly revision: string; readonly packagePin: string; }`
+- `WorkflowIdentity#contract` · contract property readonly：`string`
+- `WorkflowIdentity#packagePin` · contract property readonly：`string`
+- `WorkflowIdentity#revision` · contract property readonly：`string`
 
 ### WorkflowKnowledgeFrame
 
@@ -1177,6 +1281,21 @@
 - `WorkflowRegionView#slots` · contract property readonly：`readonly string[]`
 - `WorkflowRegionView#stage` · contract property readonly：`string`
 
+### WorkflowReply
+
+- 分类：`type`；声明：`dist/standard-external-workflow.d.ts`
+- 职责：外部子运行、作用域与实际结果。
+- 类型声明：`interface WorkflowReply extends WorkflowIdentity { readonly correlation: string; readonly parentRun: string; readonly parentScope: string; readonly childRun: string; readonly childScope: string; readonly outcome: StandardWorkflowOutcome<StandardJsonValue>; }`
+- `WorkflowReply#childRun` · contract property readonly：`string`
+- `WorkflowReply#childScope` · contract property readonly：`string`
+- `WorkflowReply#contract` · contract property readonly：`string`
+- `WorkflowReply#correlation` · contract property readonly：`string`
+- `WorkflowReply#outcome` · contract property readonly：`StandardWorkflowOutcome<StandardJsonValue>`
+- `WorkflowReply#packagePin` · contract property readonly：`string`
+- `WorkflowReply#parentRun` · contract property readonly：`string`
+- `WorkflowReply#parentScope` · contract property readonly：`string`
+- `WorkflowReply#revision` · contract property readonly：`string`
+
 ### WorkflowRoutes
 
 - 分类：`type`；声明：`dist/native-workflow-composition.d.ts`
@@ -1225,6 +1344,13 @@
 - 类型声明：`interface WorkflowTerminalContext { readonly signal: AbortSignal; read<T>(action: (signal: AbortSignal) => Maybe<Outcome<T>>): Promise<Outcome<T>>; }`
 - `WorkflowTerminalContext#read` · contract method：`<T>(action: (signal: AbortSignal) => Maybe<Outcome<T>>) => Promise<Outcome<T>>`；调用：`<T>(action: (signal: AbortSignal) => Maybe<Outcome<T>>): Promise<Outcome<T>>`
 - `WorkflowTerminalContext#signal` · contract property readonly：`AbortSignal`
+
+### WorkflowTransport
+
+- 分类：`type`；声明：`dist/standard-external-workflow.d.ts`
+- 职责：可信宿主提供的有界请求响应传输；不保证远端效果取消。
+- 调用签名：`(request: WorkflowCall, signal: AbortSignal): Promise<unknown>`
+- 类型声明：`type WorkflowTransport = (request: WorkflowCall, signal: AbortSignal) => Promise<unknown>`
 
 ### XStateWorkflowElement
 
@@ -1548,7 +1674,56 @@
 - 职责：可信前台 CLI 的通用执行 Element：无 shell、超时、stdout/stderr 合计字节限制和脱敏错误。 Linux 负责启动的进程组，其他平台仅负责直接子进程；不保证清理逃离进程组的后代。 调用方负责选择可信可执行文件、参数、权限、输入输出验证和业务结果；非沙箱或授权器。
 - 获取方式：public constructor / new
 - 构造声明：`(timeoutMs?: number, maxOutputBytes?: number): CliElement`
-- `CliElement#run` · instance method：`(file: string, args: readonly string[]) => Promise<string>`；调用：`(file: string, args: readonly string[]): Promise<string>`
+- `CliElement#run` · instance method：`(file: string, args: readonly string[], options?: CliRunOptions) => Promise<string>`；调用：`(file: string, args: readonly string[], options?: CliRunOptions): Promise<string>`
+
+### CliRunOptions
+
+- 分类：`type`；声明：`dist/standard-cli.d.ts`
+- 职责：可信调用方可选的前台命令输入及取消；输入按 UTF-8 字节限制。
+- 类型声明：`interface CliRunOptions { readonly stdin?: string; readonly signal?: AbortSignal; readonly maxInputBytes?: number; }`
+- `CliRunOptions#maxInputBytes` · contract property readonly optional：`number`
+- `CliRunOptions#signal` · contract property readonly optional：`AbortSignal`
+- `CliRunOptions#stdin` · contract property readonly optional：`string`
+
+## http
+
+[适用场景、限制与示例](capabilities/http.md)
+
+### HttpElement
+
+- 分类：`standard-element`；声明：`dist/standard-http.d.ts`
+- 职责：通用有界 HTTP Element；由宿主选择可信端点，不重试、不跟随重定向。
+- 获取方式：public constructor / new
+- 构造声明：`(limits: HttpLimits): HttpElement`
+- `HttpElement#request` · instance method：`(input: HttpRequest, signal?: AbortSignal) => Promise<HttpResponse>`；调用：`(input: HttpRequest, signal?: AbortSignal): Promise<HttpResponse>`
+
+### HttpLimits
+
+- 分类：`type`；声明：`dist/standard-http.d.ts`
+- 职责：通用 HTTP 调用的有限字节、时间及可信端点策略。
+- 类型声明：`interface HttpLimits { readonly requestBytes: number; readonly responseBytes: number; readonly timeoutMs: number; readonly allowTrustedHttp?: boolean; }`
+- `HttpLimits#allowTrustedHttp` · contract property readonly optional：`boolean`
+- `HttpLimits#requestBytes` · contract property readonly：`number`
+- `HttpLimits#responseBytes` · contract property readonly：`number`
+- `HttpLimits#timeoutMs` · contract property readonly：`number`
+
+### HttpRequest
+
+- 分类：`type`；声明：`dist/standard-http.d.ts`
+- 职责：由可信宿主指定的 HTTP 请求。
+- 类型声明：`interface HttpRequest { readonly url: string; readonly method: 'GET' \| 'POST'; readonly headers?: Readonly<Record<string, string>>; readonly body?: string; }`
+- `HttpRequest#body` · contract property readonly optional：`string`
+- `HttpRequest#headers` · contract property readonly optional：`Readonly<Record<string, string>>`
+- `HttpRequest#method` · contract property readonly：`"GET" \| "POST"`
+- `HttpRequest#url` · contract property readonly：`string`
+
+### HttpResponse
+
+- 分类：`type`；声明：`dist/standard-http.d.ts`
+- 职责：实际 HTTP 状态与有界 UTF-8 响应；非成功状态不等于传输失败。
+- 类型声明：`interface HttpResponse { readonly status: number; readonly body: string; }`
+- `HttpResponse#body` · contract property readonly：`string`
+- `HttpResponse#status` · contract property readonly：`number`
 
 ## semantic-interaction
 

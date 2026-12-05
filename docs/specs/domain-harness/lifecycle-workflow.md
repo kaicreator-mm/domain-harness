@@ -166,3 +166,6 @@ confirmation=accepted 时 B resolved 非选择字段可跳过；confirmation=use
 同一个 WorkflowNode 可用于固定路径、绑定的区域 Function 或已合法选择的 Tool；Slot token 身份、作用域和类型守卫独立于名称，原生值不经过 JSON。绑定仅声明能力，不执行或授予权限。可信布局含必需 anchor 与有界 gap，局部提案带 run/region/fact/plan revision，经实际当前性、能力身份、结构及领域策略准入；模型候选还须满足明确安全投影。支持有限插入、复用、移动、跳过、删除与显式重绑。必需 anchor 不可跳过；等价跳过须合法证明，逐 occurrence 最终 skip 记录与 edit candidate 关联、无 attempt/entered/effect，不制造假执行。无输出节点也保留义务证明；前序义务及子域证明在实际后继调用及最终接纳前仍有效。反馈或事实变化只保留可证明仍有效结果，明确只读且无已提交/未知效果才可重执行；真实历史不撤回。子区域在父级显式委托的能力和祖先额度内生成，父级只读声明的结果，私有事实不提升为父级 Slot。不是任意程序生成、全局 Registry 或第二执行器。
 ## LIFE-22 · 可选有界 Model 与事实接口
 ModelElement 显式可信 OpenAI-compatible Chat Completions / Anthropic Messages profile，单轮非流式、有界请求/响应/超时、根内调用次数、显式重试、每次输出上限；R40 不提供累计 token reservation 或商业计费。可用 usage 区分观察、估计、未知；不记录思维链。显式 thinking disabled 为兼容选项，未声明保留 Provider 默认，不接纳不支持的推理块。工具只是候选，可信域校验真实参数、权限、执行及后置，再用同轮已接纳 turn 与完整关联实际结果续接。普通 JSON 与 provider 严格 schema 不等价，域须验证业务提案。没有自动执行、重试、fallback 或任意凭据传播；模型不能生成不存在的能力或权限。真实事件以 run/scope/instance/attempt/revision/seq 关联，候选、接受、拒绝、跳过、实际效果分离；持久证据及学习不属于此阶段。具体有限额度、边界与证据见冻结 L2（状态索引）；不得将本节摘要扩展为新合同。
+ 
+### 外部 Workflow 交互边界（0.11.9）
+原生进程内 child 共享根预算。SDK WorkflowEndpointElement / ExternalWorkflowElement 负责外部请求、关联、版本匹配和结果验收，httpWorkflowTransport 复用 HttpElement。其他物理传输由 Ext 或宿主适配，SDK 不依赖 Ext；外部子任务使用独立预算。业务确定目标合同、授权、端点和事实/结果验证；不提供全局分布式调度、远端恢复、自动重试或远端效果取消保证。

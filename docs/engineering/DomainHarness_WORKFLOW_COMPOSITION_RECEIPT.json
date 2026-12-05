@@ -1,0 +1,32 @@
+{
+  "baseHead": "b7d2917228a4df7b0359dfc0f1fedfaa43b6e49f",
+  "baseCI": "3475 SUCCESS",
+  "ownerScope": "#1619/7431698570",
+  "priorReview": "#1854/7431411449 P1-NET-01 only",
+  "linuxBuildAndActual": "job_01M926VRRV00R1B4J5CPRSQAE5 EXIT0: two normal completion tests plus actual local in-process, distinct IPC process and HTTP process; initial composition",
+  "linuxStrictComposition": "job_01M926ZG1M00ECD76P9JWSCDK0 EXIT0: light and Workflow+Network+Solver actual npm ci, strict TS and actual runtime",
+  "windowsAndRemote": "job_01M9271YMY00QJRS707NBWEETV EXIT0: exact Windows Node22 three pack pin/integrity, Network normal completion 2/2, actual local Workflow 3 modes and new protocol two physical hosts via SSH forward (Linux parent, Windows child)",
+  "windowsStageSha256": "70bcaaca340c3493df8dcc82b18325bd38dd36feb1757ec31813738891e4b32e",
+  "actualPackPins": {
+    "@kaicreator/domain-harness": {
+      "sha256": "c3dde40b72bed7a631a44af573c3f1e1f9544f241c6bccb292c75bb205a8e1cc",
+      "integrity": "sha512-8tgcgXiPuJAtDR+5HyqgJSpILJUux4C9Xvnrik5qMziqGDJh7s886Av8bkmpH/YxICTUSUUjvPV7DDl7Dsnn7w==",
+      "file": "c3dde40b72bed7a6-kaicreator-domain-harness-0.11.9.tgz"
+    },
+    "@kaicreator/dh-ext-network": {
+      "sha256": "8f7fd88cc67c257b3559d16fc201edb598c237b26b0c2ffc50d4b9bd8e4e7569",
+      "integrity": "sha512-BuidsdkcZkcnluwv+1P7ETojQz936ZFOw+F1Fr4KAg61eOD2s4iwPfzUq9kwtivHePKzADW31VNpmeFxJJqv6A==",
+      "file": "8f7fd88cc67c257b-kaicreator-dh-ext-network-0.11.9.tgz"
+    },
+    "@kaicreator/dh-ext-workflow": {
+      "sha256": "03745deffca57e12c69862a2cff8d651eb634f85eb68a2500b79dd23174ac60d",
+      "integrity": "sha512-3RNPD5DMYhY2beLiTowMQ7C4eA3z3hjICACbGVAfx4hWzOr8F+u+1sCWv652QqSCEzZhnx14F6Ke1V+9oYsltg==",
+      "file": "03745deffca57e12-kaicreator-dh-ext-workflow-0.11.9.tgz"
+    }
+  },
+  "catalog": {
+    "extPackages": 13,
+    "runtimeSymbols": 39
+  },
+  "limitations": "Actual protocol and variants limited to scoped representative business; no distributed shared budget, remote resumption/effect cancellation, arbitrary dynamic SDK pruning or registry publication. Exact integrated CI and delta acceptance pending."
+}

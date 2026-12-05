@@ -1,0 +1,1 @@
+{"status": "REFERENCE_REPORT_CHECK_PASS", "fixtureId": "workshop-repair-workload-p1-02-v1", "prediction": [5, 3], "makespan": 10, "scope": "report values only; reviewer must independently verify actual job/source/lineage/authority"}

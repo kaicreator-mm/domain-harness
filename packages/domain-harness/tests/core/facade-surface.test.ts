@@ -10,6 +10,10 @@ const expected = [
   'BoundedQueryElement',
   'BoundedExpressionElement',
   'CliElement',
+  'HttpElement',
+  'WorkflowEndpointElement',
+  'ExternalWorkflowElement',
+  'httpWorkflowTransport',
   'SQLiteDatabaseElement',
   'SQLiteDatabaseError',
   'VectorQueryElement',
@@ -44,6 +48,7 @@ const expected = [
   'assembleMemoryModelRequest',
   'generateMemoryModel',
   'ModelElement',
+  'TypedDecisionElement',
   // 0.11.6 T01: 已实现并通过实际测试的持久基础入口。
   'ClientWorkflowStoreElement',
   'DurableWorkflowElement',

@@ -1,6 +1,17 @@
 import { spawn } from 'node:child_process';
 
 const MAX_LIMIT = 2_147_483_647;
+const DEFAULT_INPUT_LIMIT = 65_536;
+
+/** 可信调用方可选的前台命令输入及取消；输入按 UTF-8 字节限制。
+ * @dhKind type
+ * @dhCapability cli
+ */
+export interface CliRunOptions {
+  readonly stdin?: string;
+  readonly signal?: AbortSignal;
+  readonly maxInputBytes?: number;
+}
 
 /**
  * 可信前台 CLI 的通用执行 Element：无 shell、超时、stdout/stderr 合计字节限制和脱敏错误。
@@ -19,14 +30,28 @@ export class CliElement {
   }
 
   /** 返回成功前台命令的 UTF-8 stdout；失败拒绝 Promise，仅包含稳定 CLI_* 错误码。 */
-  run(file: string, args: readonly string[]): Promise<string> {
+  run(file: string, args: readonly string[], options?: CliRunOptions): Promise<string> {
+    const input = options?.stdin;
+    const signal = options?.signal;
+    const limit = options?.maxInputBytes ?? DEFAULT_INPUT_LIMIT;
+    if (!Number.isSafeInteger(limit) || limit < 1 || limit > MAX_LIMIT) {
+      return Promise.reject(new Error('CLI_INVALID_LIMIT'));
+    }
+    if (signal?.aborted) return Promise.reject(new Error('CLI_CANCELLED'));
+    if (input !== undefined && typeof input !== 'string') {
+      return Promise.reject(new Error('CLI_INVALID_INPUT'));
+    }
+    if (input !== undefined && Buffer.byteLength(input, 'utf8') > limit) {
+      return Promise.reject(new Error('CLI_INPUT_LIMIT'));
+    }
     return new Promise((resolve, reject) => {
       const group = process.platform === 'linux';
       let child;
       try {
-        child = spawn(file, [...args], {
-          shell: false, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true, detached: group,
-        });
+        const common = { shell: false, windowsHide: true, detached: group };
+        child = input === undefined
+          ? spawn(file, [...args], { ...common, stdio: ['ignore', 'pipe', 'pipe'] })
+          : spawn(file, [...args], { ...common, stdio: ['pipe', 'pipe', 'pipe'] });
       } catch {
         reject(new Error('CLI_SPAWN'));
         return;
@@ -42,6 +67,7 @@ export class CliElement {
       const finish = (error?: string): void => {
         if (settled) return;
         settled = true;
+        signal?.removeEventListener('abort', onAbort);
         clearTimeout(timer);
         if (grace !== undefined) clearTimeout(grace);
         if (error !== undefined) reject(new Error(error));
@@ -62,14 +88,17 @@ export class CliElement {
         if (settled || stopping !== undefined) return;
         stopping = code;
         if (!terminate()) stopping = 'CLI_CLEANUP_FAILED';
+        child.stdin?.destroy();
         child.stdout.destroy();
         child.stderr.destroy();
         if (exited || child.pid === undefined) { finish(stopping); return; }
         // 未观察到直接子进程收敛，不将清理报告成成功。
         grace = setTimeout(() => finish('CLI_REAP_TIMEOUT'), 250);
       };
+      const onAbort = (): void => stop('CLI_CANCELLED');
       const timer = setTimeout(() => stop('CLI_TIMEOUT'), this.timeoutMs);
       child.on('error', () => stop('CLI_SPAWN'));
+      child.stdin?.on('error', () => stop('CLI_STDIN'));
       child.stdout.on('error', () => stop('CLI_STREAM'));
       child.stderr.on('error', () => stop('CLI_STREAM'));
       child.stdout.on('data', (chunk: Buffer) => {
@@ -91,6 +120,15 @@ export class CliElement {
         if (group && !terminate()) stop('CLI_CLEANUP_FAILED');
       });
       child.once('close', code => finish(stopping ?? (code === 0 ? undefined : `CLI_EXIT_${code === null ? 'SIGNAL' : code}`)));
+      // 先安装结算和错误监听，再连接取消及可选输入；取消不声称外部效果已停止。
+      signal?.addEventListener('abort', onAbort, { once: true });
+      if (signal?.aborted) { onAbort(); return; }
+      if (input !== undefined) {
+        try {
+          if (child.stdin === null) { stop('CLI_STDIN'); return; }
+          child.stdin.end(input, 'utf8');
+        } catch { stop('CLI_STDIN'); }
+      }
     });
   }
 }

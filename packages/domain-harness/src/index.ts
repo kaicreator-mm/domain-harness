@@ -16,6 +16,9 @@ export type { VectorCandidate, VectorQueryOptions, VectorMatch, VectorQueryResul
 export { BoundedExpressionElement } from './standard-expression.js';
 export type { ExpressionScalar, ExpressionLimits } from './standard-expression.js';
 export { CliElement } from './standard-cli.js';
+export type { CliRunOptions } from './standard-cli.js';
+export { HttpElement } from './standard-http.js';
+export type { HttpLimits, HttpRequest, HttpResponse } from './standard-http.js';
 export { InteractionElement } from './standard-interaction.js';
 export type { InteractionCandidate, InteractionField, InteractionEvent, InteractionPrompt, InteractionPromptSpec, InteractionRecord, InteractionResponse, InteractionSubmitResult, InteractionDecision, InteractionScope } from './standard-interaction.js';
 export { resolveEvidence, invalidateEvidence } from './standard-evidence.js';
@@ -53,3 +56,10 @@ export type { ControlAction, WaitKind, WaitVerification, WaitSource, WaitSpec, W
 export { selectMemoryContext, compactMemoryContext, validateMemoryArtifact, assembleMemoryModelRequest } from './workflow-memory-context.js';
 export { generateMemoryModel } from './model.js';
 export type { MemorySelection, ContextProjection, PreparedMemoryModelRequest } from './workflow-memory-context.js';
+
+export { TypedDecisionElement } from './standard-typed-decision.js';
+export type { TypedDecisionAdapter, TypedDecisionProjection, TypedDecisionRequest, TypedDecisionResult } from './standard-typed-decision.js';
+
+export {WorkflowEndpointElement,ExternalWorkflowElement} from './standard-external-workflow.js';
+export type {WorkflowIdentity,WorkflowCall,WorkflowReply,WorkflowTransport,WorkflowEndpointOptions} from './standard-external-workflow.js';
+export {httpWorkflowTransport} from './standard-workflow-http.js';

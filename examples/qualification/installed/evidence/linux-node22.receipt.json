@@ -1,0 +1,12 @@
+{
+  "baseSourceHead": "c0b1e512fb9487810d2a8cfa4b6cf45e446bcf22",
+  "baseSourceTree": "c17c099880d407ea6fff6c219234c147ef971380",
+  "sdkJob": "job_01M90YRVW5001ZNVQBSR845KB1",
+  "extJob": "job_01M90Z24PZ00J5Z2HT53441DPE",
+  "extVerifierSha256": "1282ad6778e743eaca5fa1dbd0f00252d2c8bd9f75a752deb2c01ffc6e9c2bc5",
+  "evidenceSha256": {
+    "ext-combined-linux-node22.json": "da5f47d4dc96a3f3a044c0dd9e57f53c26c5731a1bbd5abb661a562fc305dd3c",
+    "sdk-only-linux-node22.json": "9791ac4ec6709d638e5e8aeeb4739286db3bf29b5a446c7d22b992dd228f97aa"
+  },
+  "scope": "actual Linux x64 Node22.12.0 installed SDK-only and independent/combined Ext; source plus exact new verifier, stage package metadata 0.11.2; not final frozen-tree Windows or independent acceptance"
+}

@@ -1,5 +1,5 @@
 import { bindWorkflowFunction, createWorkflowSlot, runWorkflowRegion, StandardWorkflowSession } from '@kaicreator/domain-harness';
-import type { InteractionElement, ModelElement, NativeWorkflowContext, ModelRequest, StandardWorkflowOutcome, WorkflowLimits, WorkflowNodeOptions, WorkflowObservation, ExecutionFlowSnapshot, WorkflowRegionDefinition, WorkflowRegionProposal, WorkflowRegionView } from '@kaicreator/domain-harness';
+import type { InteractionElement, ModelElement, NativeWorkflowContext, ModelRequest, StandardWorkflowOutcome, WorkflowLimits, WorkflowNodeOptions, WorkflowObservation, ExecutionFlowSnapshot, WorkflowRegionDefinition, WorkflowRegionProposal, WorkflowRegionView, TypedDecisionElement, TypedDecisionRequest, TypedDecisionResult } from '@kaicreator/domain-harness';
 import type { BookCatalogElement, BookRequest, Plan } from './book-catalog.js';
 import type { Receipt } from '../action/authority.js';
 import { finishCatalogReservation } from './catalog-reservation.js';
@@ -11,13 +11,34 @@ type Ready = Required<BookRequest>;
 export type CatalogTopology = 'fixed' | 'replace' | 'skip';
 type Outcome<T> = StandardWorkflowOutcome<T>;
 export interface CatalogReasoningResult { initial: Plan; final: Plan; receipt?: Receipt }
+export interface CatalogValueObservation {
+  readonly stage:'source'|'plan'|'verify';
+  readonly runId:string; readonly scopeId:string;
+  readonly implementation:string; readonly revision:string;
+  readonly input:unknown; readonly outcome:Outcome<unknown>;
+  readonly fromStage?:'source'|'plan';
+}
+export interface CatalogDecisionObservation {
+  readonly runId:string;readonly scopeId:string;
+  readonly request:TypedDecisionRequest;
+  readonly outcome:Outcome<TypedDecisionResult>;
+  readonly guard?:Outcome<Plan>;
+}
 export interface CatalogReasoningOptions {
+  /** Trusted read-only observation; never forwarded to the model. */
+  readonly observeDecision?: (value:CatalogDecisionObservation)=>void;
+  /** Optional trusted Business-side read-only value observation at actual execution boundary. */
+  readonly observeValue?: (value:CatalogValueObservation)=>void;
   readonly interaction: InteractionElement;
   readonly recognition?: InteractionElement;
   readonly reconsider?: InteractionElement;
   readonly model?: ModelElement;
+  /** Optional non-chat semantic decision; never receives effect authority. */
+  readonly typedDecision?: TypedDecisionElement;
   /** Optional actual preview request; exact native command or bounded model interpretation. */
   readonly previewIntent?: string;
+  /** Host-authorized visible prior turn, not a label, permission or postdecision result. */
+  readonly previewContext?: Readonly<{role:"user"|"assistant";text:string}>;
   /** App-owned qualified pure semantic experience; never an effect or approval. */
   readonly previewExperience?: CatalogPreviewExperience;
   readonly limits?: WorkflowLimits;
@@ -101,6 +122,9 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
       throw error;
     }
   };
+  const observeValue=(stage:CatalogValueObservation['stage'],scope:NativeWorkflowContext,input:unknown,outcome:Outcome<unknown>,revision:string,fromStage?:'source'|'plan'):void=>{
+    options.observeValue?.({stage,runId:scope.runId,scopeId:scope.scopeId,implementation:'catalog-'+stage,revision,input,outcome,...(fromStage?{fromStage}:{})});
+  };
   let selectedRuleRevision: string | undefined;
   const session = new StandardWorkflowSession(options.limits??{ maxCalls: 300, maxSteps: 600, maxDepth: 6 }, {
     knowledge, current: options.current,
@@ -129,8 +153,39 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
     root.recordDecision({...basis,phase:'feedback',selected:'quantity-confirmed',reason:'user-response',feedback:'quantity-updated'});
     const intent=options.previewIntent?.trim();
     if(intent!==undefined&&(intent.length===0||intent.length>256))return deny('CATALOG_PREVIEW_INTENT_INVALID');
-    const nativePreview=intent===undefined?!options.model&&!options.previewExperience:intent.toLowerCase()==='preview';
-    const previewReason=nativePreview?'native-preview-command-sufficient':intent===undefined?'explicit-model-preview':'deterministic-preview-intent-unresolved';
+    let typedPreview=false;
+    let nativePreview=intent===undefined?!options.model&&!options.previewExperience&&!options.typedDecision:intent.toLowerCase()==='preview';
+    if(!nativePreview&&options.typedDecision&&!options.model&&!options.previewExperience){
+      const visible=options.previewContext;
+      if(visible!==undefined&&(!['user','assistant'].includes(visible.role)||typeof visible.text!=='string'||!visible.text.trim()||Buffer.byteLength(visible.text)>1024))return deny('CATALOG_PREVIEW_CONTEXT_INVALID');
+      const request:TypedDecisionRequest={
+        decisionId:'catalog.preview-intent',revision:visible?'2':'1',goal:'Decide whether the current user request asks for a read-only book price quote. No reservation or effects.',
+        factsRef:'request@'+epoch,planRef:'catalog-preview',assetRefs:[demand.revision,...(options.packagePin?[options.packagePin]:[])],
+        context:{utterance:intent??'',request:demand,task:'Read-only catalog price preview. No effect permission.',...(visible?{visiblePriorTurn:{role:visible.role,text:visible.text}}:{})},
+        candidates:[{id:'preview',definition:'User wants to see the current price or total cost without placing an order.'},
+          {id:'not-preview',definition:'User requests another action, or does not ask for the price preview.'}]
+      };
+      const decision=await options.typedDecision.decide(root,request,options.current);
+      const reportDecision=(guard?:Outcome<Plan>)=>options.observeDecision?.(structuredClone({
+        runId:root.runId,scopeId:root.scopeId,request,outcome:decision,...(guard?{guard}:{})
+      }));
+      if(decision.status!=='COMPLETE'){reportDecision();return decision;}
+      if(decision.value.kind!=='choice'||decision.value.candidateId!=='preview'){
+        reportDecision();
+        return {status:'ASK',reason:{code:'CATALOG_PREVIEW_INTENT_UNRESOLVED',message:'Please confirm the preview request'}};
+      }
+      // A semantic choice only permits the existing read-only branch. Its actual price
+      // must still pass the independent current-catalog guard.
+      const candidateQuote=await catalog.planIn(root,demand);
+      if(candidateQuote.status!=='COMPLETE'){reportDecision(candidateQuote);return candidateQuote;}
+      const verifiedQuote=catalog.verifyCurrent(demand,candidateQuote.value);
+      reportDecision(verifiedQuote);
+      if(verifiedQuote.status!=='COMPLETE')return deny('CATALOG_TYPED_PREVIEW_STALE');
+      root.recordDecision({...basis,phase:'verification',selected:'typed-preview',reason:'actual-current-quote',verification:'authority-readback',outcomeStatus:'COMPLETE'});
+      typedPreview=true;
+      nativePreview=true;
+    }
+    const previewReason=typedPreview?'typed-preview-current-quote-verified':nativePreview?'native-preview-command-sufficient':intent===undefined?'explicit-model-preview':'deterministic-preview-intent-unresolved';
     // Only the read-only catalog calculation is projected as a model tool.
     // A model turn never receives the authority object, token or reservation capability.
     const tools = [{ name: 'catalog_preview', description: 'Calculate the current read-only order quote for the confirmed request',
@@ -148,7 +203,7 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
       return {status:'UNKNOWN',reason:{code:'CATALOG_EXPERIENCE_UNAVAILABLE',message:'Current experience qualification unavailable'}};
     const hit=reused?.kind==='HIT'?reused:undefined;
     const previewSelection=root.recordDecision({...basis,rule:'catalog-preview-intent',version:'1',applicability:'confirmed-read-only-request',
-      selected:nativePreview?'native-preview':hit?'experience-preview':options.model?'model-preview':'clarification-required',reason:hit?'verified-exact-experience':previewReason,factsRef:'request@'+epoch});
+      selected:typedPreview?'typed-preview':nativePreview?'native-preview':hit?'experience-preview':options.model?'model-preview':'clarification-required',reason:hit?'verified-exact-experience':previewReason,factsRef:'request@'+epoch});
     const previewDecisionRef=previewSelection.status==='COMPLETE'&&previewSelection.value!==undefined?{decisionRef:String(previewSelection.value)}:{};
     if(hit){
       // Recompute the current pure quote and run the existing independent authority Guard.
@@ -160,7 +215,7 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
       root.recordModelDecision('verified-exact-experience','not-needed');
       root.recordDecision({...basis,phase:'verification',selected:'catalog-experience',reason:'current-authority-readback',verification:'authority-readback',outcomeStatus:'COMPLETE',resultRef:hit.sourceRef});
     }
-    if(options.executionFlow&&nativePreview)root.recordModelDecision(previewReason,'not-needed');
+    if(options.executionFlow&&nativePreview&&!typedPreview)root.recordModelDecision(previewReason,'not-needed');
     if(!nativePreview&&!hit&&!options.model)return {status:'ASK',reason:{code:'CATALOG_PREVIEW_INTENT_UNRESOLVED',message:'Please confirm the preview request'}};
     if (!nativePreview && !hit && options.model) {
       const chosen = await invokeModel(root,base,{ kind:'explicit-model-request', selectedRefs:['catalog-request@'+epoch], requiredRefs:['catalog-request@'+epoch], factRevision:epoch });
@@ -202,18 +257,18 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
     const source = bindWorkflowFunction<Ready, Ready>({ id: 'catalog-source', description: 'Current confirmed catalog request',
       inputs: { value: requestSlot }, outputs: { value: requestSlot }, input: r => r.read('value', requestSlot), output: (v,w) => w.put('value', requestSlot, v),
       node: { id: 'catalog-source', goal: 'confirmed request', requiredKnowledge: [], replay: 'pure-read-only', before: () => ok(undefined),
-        run: v => ok(v), after: () => ok(undefined), project: () => ({ effect: 'none', detail: null }) } });
+        run: (v,scope) => {const outcome=ok(v);observeValue('source',scope,v,outcome,v.revision);return outcome;}, after: () => ok(undefined), project: () => ({ effect: 'none', detail: null }) } });
     const plan = bindWorkflowFunction<Ready, Plan>({ id: 'catalog-plan', description: 'Compute actual catalog plan from the confirmed request',
       inputs: { value: requestSlot }, outputs: { value: planSlot }, input: r => r.read('value', requestSlot), output: (v,w) => w.put('value', planSlot, v),
       model: { schema: { type: 'object', properties: { value: { type: 'object' } }, required: ['value'], additionalProperties: false }, describe: 'value is the typed catalog request from the source result' },
       node: { id: 'catalog-plan', goal: 'query and calculate current catalog plan', requiredKnowledge: [], replay: 'pure-read-only', before: v => v === demand || canonical(v) === canonical(demand) ? ok(undefined) : deny('STALE_REQUEST'),
-        run: (v,scope) => catalog.planIn(scope,v), after: (v,a) => a.kind === 'returned' && a.outcome.status === 'COMPLETE' && catalog.verifyCurrent(v,a.outcome.value).status === 'COMPLETE' ? ok(undefined) : deny('PLAN_POST'),
+        run: async (v,scope) => {const outcome=await catalog.planIn(scope,v);observeValue('plan',scope,v,outcome,v.revision,replacementAdmitted?'source':undefined);return outcome;}, after: (v,a) => a.kind === 'returned' && a.outcome.status === 'COMPLETE' && catalog.verifyCurrent(v,a.outcome.value).status === 'COMPLETE' ? ok(undefined) : deny('PLAN_POST'),
         project: () => ({ effect: 'none', detail: null }) } });
     const verify = bindWorkflowFunction<Plan, Plan>({ id: 'catalog-verify', description: 'Independently reread current catalog facts',
       inputs: { value: planSlot }, outputs: { value: planSlot }, input: r => r.read('value', planSlot), output: (v,w) => w.put('value', planSlot, v),
       model: { schema: { type: 'object', properties: {}, required: [], additionalProperties: false }, describe: 'Mandatory verification anchor, only rebind its input to the current plan' },
       node: { id: 'catalog-verify', goal: 'current independent catalog verification', requiredKnowledge: [], replay: 'pure-read-only',
-        before: () => ok(undefined), run: v => catalog.verifyCurrent(demand,v), after: () => ok(undefined), project: () => ({ effect: 'none', detail: null }) } });
+        before: () => ok(undefined), run: (v,scope) => {const outcome=catalog.verifyCurrent(demand,v);observeValue('verify',scope,v,outcome,demand.revision,'plan');return outcome;}, after: () => ok(undefined), project: () => ({ effect: 'none', detail: null }) } });
     function edits(view: WorkflowRegionView): WorkflowRegionProposal['edits'] {
       const read = active(view,'catalog-source'), pending = active(view,'catalog-plan'), guard = active(view,'catalog-verify');
       if (!read || !pending || !guard || read.state !== 'accepted') throw new Error('CATALOG_TOPOLOGY_STATE');

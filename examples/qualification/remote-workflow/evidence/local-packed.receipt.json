@@ -1,0 +1,11 @@
+{
+  "sourceHead": "943ae3a76fe4a8720850797b7115a0e15c817104",
+  "sdkSourceHead": "81ffa7538232c8f7d6a5b2e74a113d64fbdb7810",
+  "sdkSha256": "b783a456167602139d11b7c9e99237c2e456c97511b296d02c0f1322d7edabcb",
+  "sourceJob": "job_01M90V0QAC00MWPQZFXRDJ5V97",
+  "scope": "actual Linux Node22.12.0 same-device two-process packed SDK protocol; second device not qualified",
+  "sha256": {
+    "local-packed-node22.json": "76531a9d04d0e0dd281e7358286c9b0364cb4cbd504c38332b4fb4e5cdfc160b",
+    "local-packed-host.jsonl": "e719d98abc82e3cca3b6e104520272229ba1d084efdfc6c162ed570a4c95284e"
+  }
+}

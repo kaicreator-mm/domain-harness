@@ -10,7 +10,7 @@ const sdk=join(root,'packages/domain-harness');
 const skill=join(root,'.agents/skills/domain-harness-spec');
 export const packedSkill='skills/domain-harness-spec';
 const catalog='references/capabilities.md';
-const families=['lifecycle','workflow','structured-data','query','database','expression','cli','semantic-interaction'];
+const families=['lifecycle','workflow','structured-data','query','database','expression','cli','http','semantic-interaction'];
 const sorted=items=>[...items].sort();
 const normalized=s=>s.replace(/\r\n/g,'\n');
 const read=p=>normalized(readFileSync(p,'utf8'));

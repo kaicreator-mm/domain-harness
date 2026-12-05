@@ -1,0 +1,100 @@
+{
+  "baseHead": "b340d81d379540e40e6c020c765ef347bcc3b3d4",
+  "baseCI": "3474 FAILURE only installed test count parser NaN from Node24 default spec reporter, actual tests passed",
+  "sdkSha256": "c3dde40b72bed7a631a44af573c3f1e1f9544f241c6bccb292c75bb205a8e1cc",
+  "testedArchives": {
+    "@kaicreator/dh-ext-asset": {
+      "sha256": "e61fd822519a02bcb3302aebc65a7961c304b1d367f54555baf59de9bf9e51b9",
+      "integrity": "sha512-CFqG3srdgC01lcGA45z824/iMe20/i12JoRlZSB2KX84oRM1l+wP7Hv8b1CmOzmacUI8RAUawg0IqtKpAhB1+Q==",
+      "file": "e61fd822519a02bc-kaicreator-dh-ext-asset-0.11.9.tgz"
+    },
+    "@kaicreator/dh-ext-data": {
+      "sha256": "5a41b35e3dd081a98b86cd0e14bb4cb9c31fed9e9ace2c1c7daf179ee011f6e5",
+      "integrity": "sha512-tkXPYfBQWjBYEKcJJqE2j+oCiTAglZ9dN4aWHfi+ufSinTIrLrTZCFon+tSYDxGN5J8yR7ZtQCBBhfPpYuW25Q==",
+      "file": "5a41b35e3dd081a9-kaicreator-dh-ext-data-0.11.9.tgz"
+    },
+    "@kaicreator/dh-ext-document": {
+      "sha256": "9d94def18c774a4943f133205b6a4dfda47cac8f462e47950d88c30ef0545ff9",
+      "integrity": "sha512-/tCQseBCDAKvhoHwt8TbWK16FwHhzKznz4+YM1YBphe2vl3qN+aW81Ow6N8J1k+Mo9+rrbou3eWTQEkZCisWxQ==",
+      "file": "9d94def18c774a49-kaicreator-dh-ext-document-0.11.9.tgz"
+    },
+    "@kaicreator/dh-ext-evaluation": {
+      "sha256": "54f174ad1f6dff6899041b3248d9b898442d4c47c74cc70ff0476f809eda8cc4",
+      "integrity": "sha512-vSlluipC5iM2AS24LpqgvBBI1VCaEC/416yVw9YPIsb0J3riAT+MpeIGRTGJONkfrtCLOViOojnbgTeOTaLFKQ==",
+      "file": "54f174ad1f6dff68-kaicreator-dh-ext-evaluation-0.11.9.tgz"
+    },
+    "@kaicreator/dh-ext-evidence": {
+      "sha256": "3d06ea1f0e94c827c784dd9bbe9975db8d56ca9cf1a34afea95e42d6e2e24815",
+      "integrity": "sha512-XtgPv3ac2tLi3m8u3/JDQ4Xomqsaqtg9ayzla0p8WPN8asI1SseFAl5QPZywSq4XB6rkgN9kMDY26T1OG0XvQQ==",
+      "file": "3d06ea1f0e94c827-kaicreator-dh-ext-evidence-0.11.9.tgz"
+    },
+    "@kaicreator/dh-ext-knowledge": {
+      "sha256": "8c0597430c2a3391e3c8e064b1c21d950814fd993628c87f69fc6aebc49804a2",
+      "integrity": "sha512-/od7GWNhjsTvV35K3YFf9aV/buxmCFMJMnl6IOrqgpuJd3F62xlzsSxTZ2INGcSjLLCS6EZDoCj2HC7BfP1yHg==",
+      "file": "8c0597430c2a3391-kaicreator-dh-ext-knowledge-0.11.9.tgz"
+    },
+    "@kaicreator/dh-ext-media": {
+      "sha256": "76d833d25c90f5927a8d55b8bfc68a60e1655563ce817f31ce0920e1936877c2",
+      "integrity": "sha512-b5bxi1sHxN3z4gU8iDnF4j/3zN4MTarPhbbByyMZ06rz6LaSNLRc8fAilrlG9kWR+Nw24FHCflc5/wNL7mddcg==",
+      "file": "76d833d25c90f592-kaicreator-dh-ext-media-0.11.9.tgz"
+    },
+    "@kaicreator/dh-ext-model": {
+      "sha256": "831c12fa523a4cb4b922bfdaef8a8c6532f9bb16c9af2e294be3ab47a08f0b03",
+      "integrity": "sha512-bBq52Z3S7qsT1tAhV8R3Zqbp2e3tEFLXTYKP6xmfi6fgywTWdqSWbTN19USt6t+wiKm6uso6CQShaCx0d39ptw==",
+      "file": "831c12fa523a4cb4-kaicreator-dh-ext-model-0.11.9.tgz"
+    },
+    "@kaicreator/dh-ext-network": {
+      "sha256": "da16541bd86e2ea03100e5be2d7bf55c0e254b85407d748f26374198b33f3a48",
+      "integrity": "sha512-L9oZLp7BA02q7b3Asf4AklJElGpjLMJ3aZOHH73u4FVDYG9qcZ0Xp6Y5gr01GfAq/4aM+pqJSyJPX977hYcfAg==",
+      "file": "da16541bd86e2ea0-kaicreator-dh-ext-network-0.11.9.tgz"
+    },
+    "@kaicreator/dh-ext-rule": {
+      "sha256": "d442788c20605a953fbea9dda6e59ea81ba4bb3a2af914fd23aeb30a60c440d8",
+      "integrity": "sha512-b4gxkk1MXdWtRXyF4UDjoXdxojivaT4c3vQ3xFVtVvG8mGAcaIS0ocbEK7WQ/YpsokQIsktWFfTAcPIXdcg8tA==",
+      "file": "d442788c20605a95-kaicreator-dh-ext-rule-0.11.9.tgz"
+    },
+    "@kaicreator/dh-ext-solver": {
+      "sha256": "dddc610793782a54c316c721954e8cd6da784d6b736d632c36cf82a8f0b996b4",
+      "integrity": "sha512-PZgTvTRsITiOa7sjj5UluO6pvbxvERc9g4CyUKHLm7VpyhBmEftfRIL0MJZKPp3KlzIEi+u33/4BgxyOXk+unQ==",
+      "file": "dddc610793782a54-kaicreator-dh-ext-solver-0.11.9.tgz"
+    },
+    "@kaicreator/dh-ext-text": {
+      "sha256": "623a6788938221e02340c616b3838978aa4156257d45010a09b1309e86c162bd",
+      "integrity": "sha512-pK9MWEOpPBwzsTf7LrmXsngZbh7qUpESgzQtfRnL9OEo35okIymBzszFESmwlHIXcoi0rP4qpA6FnD1DWWOi4g==",
+      "file": "623a6788938221e0-kaicreator-dh-ext-text-0.11.9.tgz"
+    },
+    "@kaicreator/domain-harness": {
+      "sha256": "c3dde40b72bed7a631a44af573c3f1e1f9544f241c6bccb292c75bb205a8e1cc",
+      "integrity": "sha512-8tgcgXiPuJAtDR+5HyqgJSpILJUux4C9Xvnrik5qMziqGDJh7s886Av8bkmpH/YxICTUSUUjvPV7DDl7Dsnn7w==",
+      "file": "c3dde40b72bed7a6-kaicreator-domain-harness-0.11.9.tgz"
+    }
+  },
+  "linuxNode22": {
+    "job": "job_01M9244D7A007THHYVEXK1BE79",
+    "tests": 23,
+    "passed": 23,
+    "skipped": 0,
+    "installedBytes": "13/13 dist and python file sets and lock integrity"
+  },
+  "linuxNode24": {
+    "job": "job_01M9244D7A007THHYVEXK1BE79",
+    "tests": 23,
+    "passed": 19,
+    "skipped": 4,
+    "scope": "optional tools intentionally unset, actual TAP reporter"
+  },
+  "windowsNode22": {
+    "job": "job_01M92460H400AW1ERD06MX5SH8",
+    "tests": 23,
+    "passed": 22,
+    "skipped": 1,
+    "pdf": "NOT_RUN",
+    "stageSha256": "010947308ed048ff42d63ce9834d5e78b6801cd534a2018b9db088adf062933d"
+  },
+  "buildLint": "job_01M92426Y6003KKCS4D093YTXS",
+  "catalog": {
+    "extPackages": 12,
+    "runtimeExports": 35
+  },
+  "scope": "Final bounded feature expansion staged actual tested archives. Integrated exact CI and cumulative affected independent acceptance remain. SDK unchanged, no new third-party runtime npm deps."
+}

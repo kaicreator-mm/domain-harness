@@ -1,0 +1,176 @@
+{
+  "status": "WORKSHOP_PROFESSIONAL_ML_PASS_SCOPED",
+  "sourceHead": "07e0cc25247691cf120fe3c8b036316cae714cda",
+  "history": {
+    "source": "workshop-history-fixture/v1",
+    "features": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        7
+      ],
+      [
+        8
+      ],
+      [
+        9
+      ]
+    ],
+    "targets": [
+      2,
+      2,
+      2,
+      3,
+      3,
+      3
+    ]
+  },
+  "input": {
+    "features": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        7
+      ],
+      [
+        8
+      ],
+      [
+        9
+      ]
+    ],
+    "targets": [
+      2,
+      2,
+      2,
+      3,
+      3,
+      3
+    ],
+    "query": [
+      [
+        8.5
+      ],
+      [
+        2.5
+      ]
+    ],
+    "neighbors": 3
+  },
+  "prediction": {
+    "runId": "53b8269e-9b25-422d-84c9-e0e2d6363b85",
+    "scopeId": "870b7753-4d65-46d9-ae24-a5cec8abfe96",
+    "result": {
+      "implementation": "sklearn-knn-regression",
+      "version": "1.7.2",
+      "predictions": [
+        3,
+        2
+      ]
+    },
+    "reference": {
+      "source": "workshop-current-measured-fixture/v1",
+      "durations": [
+        3,
+        2
+      ]
+    },
+    "validation": "PASSED"
+  },
+  "actualMLCalls": 1,
+  "lineage": {
+    "prediction": "097a1e44d70d2bd8067aa25aa976e2d9e57bede35829216ac647b2a3ce176d5e",
+    "consumedTasks": [
+      {
+        "id": "a-inspect",
+        "order": "a",
+        "stage": "inspection",
+        "machine": "inspection",
+        "duration": 2,
+        "after": []
+      },
+      {
+        "id": "a-repair",
+        "order": "a",
+        "stage": "repair",
+        "machine": "repair",
+        "duration": 3,
+        "after": [
+          "a-inspect"
+        ]
+      },
+      {
+        "id": "a-qc",
+        "order": "a",
+        "stage": "qc",
+        "machine": "qc",
+        "duration": 1,
+        "after": [
+          "a-repair"
+        ]
+      },
+      {
+        "id": "b-inspect",
+        "order": "b",
+        "stage": "inspection",
+        "machine": "inspection",
+        "duration": 1,
+        "after": []
+      },
+      {
+        "id": "b-repair",
+        "order": "b",
+        "stage": "repair",
+        "machine": "repair",
+        "duration": 2,
+        "after": [
+          "b-inspect"
+        ]
+      },
+      {
+        "id": "b-qc",
+        "order": "b",
+        "stage": "qc",
+        "machine": "qc",
+        "duration": 2,
+        "after": [
+          "b-repair"
+        ]
+      }
+    ],
+    "validation": "PASSED"
+  },
+  "schedule": {
+    "starts": {
+      "a-inspect": 1,
+      "a-repair": 3,
+      "a-qc": 6,
+      "b-inspect": 0,
+      "b-repair": 1,
+      "b-qc": 3
+    },
+    "makespan": 7,
+    "solver": "native-bounded-schedule-v1",
+    "revision": "shop-v1",
+    "impact": [
+      "a-repair",
+      "a-qc"
+    ]
+  },
+  "independentScheduleValidation": true,
+  "effects": 0
+}

@@ -1,0 +1,12 @@
+{
+  "baseSourceHead": "acf22cdba71a524ad4ca41e152c975c9f1cc4cf0",
+  "baseSourceTree": "a04602f598e1592610860bba4e3c067f77085804",
+  "packJob": "job_01M90ZNRJH00YCZV58186JP6A6",
+  "actualJob": "job_01M90ZT9AT00BP6B66AHX3Q6RY",
+  "verifierSha256": "81205e52b1c3be27e13ebec45385b849a4b0c88cab199f14ce2fe8469a0caf27",
+  "evidenceSha256": {
+    "original-domains-linux-node22.json": "ed47759dcab2ddeb1010a0764a24b388ea1be4dc9e2cef875f9f1be2b1dfd0e4",
+    "final-candidate-pack-set.json": "e51b9b24bcca742383a5335ab9e8fcc0688bdf8436d63ad14d12b6e94edd057e"
+  },
+  "scope": "actual original media/workshop independent clean-installed Linux Node22.12 initial and maintenance; current pack set matches previous Linux installation; author qualification, not independent O70-15 ruling"
+}

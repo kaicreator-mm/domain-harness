@@ -1,0 +1,1156 @@
+{
+  "status": "V0110_TO_V0119_CUMULATIVE_DEMO_PASS",
+  "node": "v22.12.0",
+  "platform": "linux",
+  "actualInstalledPackages": 13,
+  "sdkSha256": "0c7f075642505456e0d168c7427c7d3f40fc0e6766cf3de2ceae223916b9534f",
+  "stages": [
+    {
+      "id": "01-lifecycle-interaction",
+      "status": "PASS",
+      "output": [
+        {
+          "app": "native-domain-app",
+          "status": "PASS",
+          "count": 4,
+          "total": 10,
+          "firstId": "a",
+          "interaction": {
+            "independentIntents": true,
+            "wrongIntentRejected": true,
+            "revision": true,
+            "dependencyBlocked": true,
+            "closeWaited": true,
+            "exactAndShort": true
+          },
+          "cli": {
+            "cases": 8,
+            "realReadline": true
+          },
+          "retainedBehavior": {
+            "initWorkflow": true,
+            "policySelectedByData": "order-policy-allow",
+            "strictPolicyStatus": "REJECT",
+            "multiNodeNormal": 5,
+            "rejectedBranchNodes": 4,
+            "inventoryReusesStandardReader": true,
+            "singleNode": "COMPLETE"
+          },
+          "budget": {
+            "successReads": 4,
+            "deniedReaderReads": 2,
+            "deniedReaderCode": "WORKFLOW_CALL_BUDGET",
+            "deniedHookReads": 4,
+            "deniedHookCode": "WORKFLOW_CALL_BUDGET",
+            "deniedStepReads": 2,
+            "deniedStepCode": "WORKFLOW_STEP_BUDGET"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02-query-intent-state",
+      "status": "PASS",
+      "output": [
+        {
+          "status": "PASS_CUMULATIVE_INTENT",
+          "name": "direct bounded queries share the SDK without mixing domain facts"
+        },
+        {
+          "status": "PASS_CUMULATIVE_INTENT",
+          "name": "immutable nested knowledge and statically selected revision"
+        },
+        {
+          "status": "PASS_CUMULATIVE_INTENT",
+          "name": "repair recognition preserves ASK REJECT WAIT UNKNOWN; only valid intents reach handling"
+        },
+        {
+          "status": "PASS_CUMULATIVE_QUERY_ACTION",
+          "business": "catalog + water classification",
+          "actualSqlite": true,
+          "actualAuthorizedEffect": true
+        },
+        {
+          "status": "PASS_CUMULATIVE_STATE_ACTION",
+          "name": "lost ACK after actual commit, readback unavailable then restart recovery"
+        },
+        {
+          "status": "PASS_CUMULATIVE_STATE_ACTION",
+          "name": "inventory pending rejects wrong intent and stale correlation without any Host request"
+        },
+        {
+          "status": "PASS_CUMULATIVE_STATE_ACTION",
+          "name": "D-C actual commit barrier, stale receipt and critical sink delivery"
+        }
+      ]
+    },
+    {
+      "id": "03-catalog-reasoning",
+      "status": "PASS",
+      "output": [
+        {
+          "status": "PASS_EXECUTION_FLOW_CONSUMER",
+          "protocol": "native",
+          "fixture": false,
+          "records": 60,
+          "outcome": "COMPLETE",
+          "previewReason": "native-preview-command-sufficient"
+        },
+        {
+          "status": "PASS_CATALOG_REASONING_SLICE",
+          "protocol": "native",
+          "topology": "replace",
+          "skipped": 0,
+          "prompts": 1,
+          "oneRoot": true,
+          "initial": 2400,
+          "final": 3600,
+          "quantity": 3,
+          "actualModelAttempts": 0,
+          "stalePriceRejected": true,
+          "actualHost": true,
+          "actualEffects": 1,
+          "receiptVerified": true,
+          "remaining": 2
+        }
+      ]
+    },
+    {
+      "id": "04-catalog-revision",
+      "status": "PASS",
+      "output": [
+        {
+          "status": "PASS_CATALOG_MISSING_AND_REVISION",
+          "prompts": [
+            "initial-quantity",
+            "quantity",
+            "reconsider",
+            "reserve"
+          ],
+          "initial": 2400,
+          "final": 2600,
+          "policyRuns": 1,
+          "sourceRuns": 2,
+          "oneRoot": true,
+          "effects": 1
+        }
+      ]
+    },
+    {
+      "id": "05-model-contract-fixture",
+      "status": "PASS",
+      "output": [
+        {
+          "status": "PASS_EXECUTION_FLOW_CONSUMER",
+          "protocol": "openai-chat",
+          "fixture": true,
+          "records": 74,
+          "outcome": "COMPLETE",
+          "previewReason": "deterministic-preview-intent-unresolved"
+        },
+        {
+          "status": "PASS_CATALOG_REASONING_SLICE",
+          "protocol": "openai-chat",
+          "topology": "replace",
+          "skipped": 0,
+          "prompts": 1,
+          "oneRoot": true,
+          "initial": 2400,
+          "final": 3600,
+          "quantity": 3,
+          "actualModelAttempts": 3,
+          "stalePriceRejected": true,
+          "actualHost": true,
+          "actualEffects": 1,
+          "receiptVerified": true,
+          "remaining": 2
+        }
+      ]
+    },
+    {
+      "id": "06-durable-recovery",
+      "status": "PASS",
+      "output": [
+        {
+          "status": "PASS_CATALOG_ORIGINAL_RECOVERY",
+          "sameClient": true,
+          "blockedRepeats": 2,
+          "concurrentConflict": true,
+          "wrongIdDenied": true,
+          "unauthorizedDenied": true,
+          "unknownRetained": true,
+          "independentResource": true,
+          "originalReceiptVerified": true,
+          "recoveryNoSubmit": true,
+          "noExtraGrant": true,
+          "afterReconciliationNewIntent": true,
+          "declineAndCancelReleased": true,
+          "failedRootDeliveryRetained": true,
+          "actualSubmits": 5,
+          "actualGrants": 5
+        }
+      ]
+    },
+    {
+      "id": "07-durable-experience",
+      "status": "PASS",
+      "output": [
+        {
+          "status": "CATALOG_EXPERIENCE_A3_QUALIFICATION_PASS",
+          "actualSqlite": true,
+          "fixtureAuthority": true,
+          "modelCalls": 0,
+          "effects": 0,
+          "results": {
+            "changedProfile": "MISS",
+            "changedPackage": "MISS",
+            "missingFacts": "UNKNOWN",
+            "duplicate": "UNKNOWN",
+            "incomplete": "UNKNOWN",
+            "expired": "MISS"
+          }
+        }
+      ]
+    },
+    {
+      "id": "08-feedback-early-ask",
+      "status": "PASS",
+      "output": [
+        {
+          "status": "CATALOG_EARLY_ASK_EVIDENCE_PASS_SCOPED",
+          "actualOutcome": "ASK",
+          "effectBoundaryEntries": 0,
+          "effects": 0,
+          "manifest": {
+            "workflowStatus": "ASK",
+            "reasonCode": "BOOK_INPUT_REQUIRED",
+            "planValidation": "UNKNOWN",
+            "reservationOutcome": "NOT_REACHED",
+            "reservationBoundary": "NOT_ENTERED",
+            "effectOutcome": "NONE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "09-workshop",
+      "status": "PASS",
+      "output": [
+        {
+          "status": "WORKSHOP_EXT_PASS",
+          "referenceMakespans": [
+            7,
+            10
+          ],
+          "calls": 3,
+          "actualWorkflow": true
+        }
+      ]
+    },
+    {
+      "id": "10-procurement",
+      "status": "PASS",
+      "output": [
+        {
+          "case": "maintenance_normal",
+          "output": {
+            "eligible": [
+              {
+                "id": "B",
+                "packs": 2,
+                "units": 10,
+                "cost": 1600,
+                "days": 2
+              },
+              {
+                "id": "C",
+                "packs": 4,
+                "units": 12,
+                "cost": 1650,
+                "days": 1
+              }
+            ],
+            "recommended": [
+              {
+                "id": "B",
+                "packs": 2,
+                "units": 10,
+                "cost": 1600,
+                "days": 2
+              }
+            ],
+            "unknown": [],
+            "complete": true
+          }
+        },
+        {
+          "case": "maintenance_urgent_demand10",
+          "output": {
+            "eligible": [
+              {
+                "id": "B",
+                "packs": 2,
+                "units": 10,
+                "cost": 1600,
+                "days": 2
+              },
+              {
+                "id": "C",
+                "packs": 4,
+                "units": 12,
+                "cost": 1650,
+                "days": 1
+              }
+            ],
+            "recommended": [
+              {
+                "id": "B",
+                "packs": 2,
+                "units": 10,
+                "cost": 1600,
+                "days": 2
+              }
+            ],
+            "unknown": [],
+            "complete": true
+          }
+        },
+        {
+          "case": "no_fit",
+          "output": {
+            "eligible": [],
+            "recommended": [],
+            "unknown": [],
+            "complete": true
+          }
+        },
+        {
+          "case": "unknown",
+          "output": {
+            "eligible": [
+              {
+                "id": "B",
+                "packs": 2,
+                "units": 10,
+                "cost": 1600,
+                "days": 2
+              }
+            ],
+            "recommended": [],
+            "unknown": [
+              "C"
+            ],
+            "complete": false
+          }
+        },
+        {
+          "case": "conflict",
+          "output": {
+            "status": "FAILED",
+            "reason": {
+              "code": "SUPPLIER_CONFLICT",
+              "message": "SUPPLIER_CONFLICT"
+            }
+          }
+        },
+        {
+          "case": "complete_explicit_nonrecommended",
+          "output": {
+            "eligible": [
+              {
+                "id": "B",
+                "packs": 2,
+                "units": 10,
+                "cost": 1600,
+                "days": 2
+              },
+              {
+                "id": "C",
+                "packs": 4,
+                "units": 12,
+                "cost": 1650,
+                "days": 1
+              }
+            ],
+            "recommended": [
+              {
+                "id": "B",
+                "packs": 2,
+                "units": 10,
+                "cost": 1600,
+                "days": 2
+              }
+            ],
+            "unknown": [],
+            "selected": {
+              "id": "C",
+              "packs": 4,
+              "units": 12,
+              "cost": 1650,
+              "days": 1
+            },
+            "revision": "offers-r2",
+            "demand": 10,
+            "service": "normal",
+            "prompts": 0
+          }
+        },
+        {
+          "case": "partial_text",
+          "output": {
+            "eligible": [
+              {
+                "id": "B",
+                "packs": 2,
+                "units": 10,
+                "cost": 1600,
+                "days": 2
+              },
+              {
+                "id": "C",
+                "packs": 4,
+                "units": 12,
+                "cost": 1650,
+                "days": 1
+              }
+            ],
+            "recommended": [
+              {
+                "id": "B",
+                "packs": 2,
+                "units": 10,
+                "cost": 1600,
+                "days": 2
+              }
+            ],
+            "unknown": [],
+            "selected": {
+              "id": "C",
+              "packs": 4,
+              "units": 12,
+              "cost": 1650,
+              "days": 1
+            },
+            "revision": "offers-r2",
+            "demand": 10,
+            "service": "normal",
+            "prompts": 2
+          }
+        },
+        {
+          "case": "revision_and_association",
+          "output": {
+            "eligible": [
+              {
+                "id": "C",
+                "packs": 2,
+                "units": 6,
+                "cost": 950,
+                "days": 1
+              },
+              {
+                "id": "C",
+                "packs": 3,
+                "units": 9,
+                "cost": 1300,
+                "days": 1
+              }
+            ],
+            "recommended": [
+              {
+                "id": "C",
+                "packs": 2,
+                "units": 6,
+                "cost": 950,
+                "days": 1
+              }
+            ],
+            "unknown": [],
+            "selected": {
+              "id": "C",
+              "packs": 2,
+              "units": 6,
+              "cost": 950,
+              "days": 1
+            },
+            "revision": "offers-r2",
+            "demand": 6,
+            "service": "urgent",
+            "prompts": 2
+          }
+        },
+        {
+          "case": "incomplete_explicit",
+          "output": {
+            "eligible": [
+              {
+                "id": "B",
+                "packs": 2,
+                "units": 10,
+                "cost": 1600,
+                "days": 2
+              }
+            ],
+            "recommended": [],
+            "unknown": [
+              "C"
+            ],
+            "selected": {
+              "id": "B",
+              "packs": 2,
+              "units": 10,
+              "cost": 1600,
+              "days": 2
+            },
+            "revision": "offers-r2-unknown",
+            "demand": 10,
+            "service": "normal"
+          }
+        },
+        {
+          "case": "illegal-demand",
+          "output": {
+            "status": "REJECT",
+            "reason": {
+              "code": "INVALID_INPUT",
+              "message": "INVALID_INPUT"
+            }
+          }
+        },
+        {
+          "case": "illegal-stock",
+          "output": {
+            "status": "REJECT",
+            "reason": {
+              "code": "ILLEGAL_PLAN",
+              "message": "ILLEGAL_PLAN"
+            }
+          }
+        },
+        {
+          "case": "illegal-overage",
+          "output": {
+            "status": "REJECT",
+            "reason": {
+              "code": "ILLEGAL_PLAN",
+              "message": "ILLEGAL_PLAN"
+            }
+          }
+        },
+        {
+          "case": "illegal-deadline",
+          "output": {
+            "status": "REJECT",
+            "reason": {
+              "code": "ILLEGAL_PLAN",
+              "message": "ILLEGAL_PLAN"
+            }
+          }
+        },
+        {
+          "case": "illegal-amount",
+          "output": {
+            "status": "REJECT",
+            "reason": {
+              "code": "ILLEGAL_PLAN",
+              "message": "ILLEGAL_PLAN"
+            }
+          }
+        },
+        {
+          "case": "illegal-cost",
+          "output": {
+            "status": "REJECT",
+            "reason": {
+              "code": "ILLEGAL_PLAN",
+              "message": "ILLEGAL_PLAN"
+            }
+          }
+        },
+        {
+          "case": "illegal-moq",
+          "output": {
+            "status": "REJECT",
+            "reason": {
+              "code": "ILLEGAL_PLAN",
+              "message": "ILLEGAL_PLAN"
+            }
+          }
+        },
+        {
+          "case": "no-fit-demand",
+          "output": {
+            "status": "ASK",
+            "reason": {
+              "code": "NO_FIT",
+              "message": "NO_FIT"
+            }
+          }
+        },
+        {
+          "case": "conflicting-authority",
+          "output": {
+            "status": "FAILED",
+            "reason": {
+              "code": "SUPPLIER_CONFLICT",
+              "message": "SUPPLIER_CONFLICT"
+            }
+          }
+        },
+        {
+          "case": "unsupported-text",
+          "output": {
+            "status": "REJECT",
+            "reason": {
+              "code": "UNSUPPORTED_INPUT",
+              "message": "UNSUPPORTED_INPUT"
+            }
+          }
+        },
+        {
+          "case": "short-calls",
+          "output": {
+            "status": "FAILED",
+            "reason": {
+              "code": "PLAN_BUDGET",
+              "message": "PLAN_BUDGET"
+            }
+          }
+        },
+        {
+          "case": "short-steps",
+          "output": {
+            "status": "FAILED",
+            "reason": {
+              "code": "PLAN_BUDGET",
+              "message": "PLAN_BUDGET"
+            }
+          }
+        },
+        {
+          "case": "short-depth",
+          "output": {
+            "status": "FAILED",
+            "reason": {
+              "code": "PLAN_BUDGET",
+              "message": "PLAN_BUDGET"
+            }
+          }
+        },
+        {
+          "case": "no-fit-action",
+          "output": {
+            "status": "ASK",
+            "reason": {
+              "code": "NO_FIT",
+              "message": "NO_FIT"
+            }
+          }
+        },
+        {
+          "case": "cancel-action",
+          "output": {
+            "status": "REJECT",
+            "reason": {
+              "code": "CANCELLED",
+              "message": "Interaction could not continue"
+            }
+          }
+        },
+        {
+          "case": "changed-authority",
+          "output": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "OFFER_REVISION_CHANGED",
+              "message": "OFFER_REVISION_CHANGED"
+            }
+          }
+        },
+        {
+          "case": "missing-pack",
+          "output": {
+            "eligible": [
+              {
+                "id": "B",
+                "packs": 2,
+                "units": 10,
+                "cost": 1600,
+                "days": 2
+              },
+              {
+                "id": "C",
+                "packs": 4,
+                "units": 12,
+                "cost": 1650,
+                "days": 1
+              }
+            ],
+            "recommended": [],
+            "unknown": [
+              "A"
+            ],
+            "complete": false
+          }
+        },
+        {
+          "case": "unknown-explicit-plan",
+          "output": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "SELECTED_SUPPLIER_FACT_UNKNOWN",
+              "message": "SELECTED_SUPPLIER_FACT_UNKNOWN"
+            }
+          }
+        },
+        {
+          "case": "all-candidates-unknown",
+          "output": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "CANDIDATES_UNKNOWN",
+              "message": "CANDIDATES_UNKNOWN"
+            }
+          }
+        },
+        {
+          "case": "mutated-authority-before-handle",
+          "output": {
+            "status": "UNKNOWN",
+            "reason": {
+              "code": "OFFER_REVISION_CHANGED",
+              "message": "OFFER_REVISION_CHANGED"
+            }
+          }
+        },
+        {
+          "case": "maintenance_urgent_moq",
+          "output": {
+            "eligible": [
+              {
+                "id": "C",
+                "packs": 3,
+                "units": 9,
+                "cost": 1300,
+                "days": 1
+              }
+            ],
+            "recommended": [
+              {
+                "id": "C",
+                "packs": 3,
+                "units": 9,
+                "cost": 1300,
+                "days": 1
+              }
+            ],
+            "unknown": [],
+            "complete": true
+          }
+        },
+        {
+          "case": "maintenance_urgent_moq_selected",
+          "output": {
+            "eligible": [
+              {
+                "id": "C",
+                "packs": 3,
+                "units": 9,
+                "cost": 1300,
+                "days": 1
+              }
+            ],
+            "recommended": [
+              {
+                "id": "C",
+                "packs": 3,
+                "units": 9,
+                "cost": 1300,
+                "days": 1
+              }
+            ],
+            "unknown": [],
+            "selected": {
+              "id": "C",
+              "packs": 3,
+              "units": 9,
+              "cost": 1300,
+              "days": 1
+            },
+            "revision": "offers-r2-urgent-moq",
+            "demand": 6,
+            "service": "urgent"
+          }
+        },
+        {
+          "case": "maintenance_missing",
+          "output": {
+            "eligible": [
+              {
+                "id": "B",
+                "packs": 2,
+                "units": 10,
+                "cost": 1600,
+                "days": 2
+              },
+              {
+                "id": "C",
+                "packs": 4,
+                "units": 12,
+                "cost": 1650,
+                "days": 1
+              }
+            ],
+            "recommended": [],
+            "unknown": [
+              "A"
+            ],
+            "complete": false
+          }
+        },
+        {
+          "case": "maintenance_missing_selected",
+          "output": {
+            "eligible": [
+              {
+                "id": "B",
+                "packs": 2,
+                "units": 10,
+                "cost": 1600,
+                "days": 2
+              },
+              {
+                "id": "C",
+                "packs": 4,
+                "units": 12,
+                "cost": 1650,
+                "days": 1
+              }
+            ],
+            "recommended": [],
+            "unknown": [
+              "A"
+            ],
+            "selected": {
+              "id": "B",
+              "packs": 2,
+              "units": 10,
+              "cost": 1600,
+              "days": 2
+            },
+            "revision": "offers-r2-missing-moq",
+            "demand": 10,
+            "service": "normal"
+          }
+        },
+        {
+          "case": "maintenance_invalid_minimum",
+          "output": {
+            "status": "REJECT",
+            "reason": {
+              "code": "INVALID_OFFER",
+              "message": "INVALID_OFFER"
+            }
+          }
+        },
+        {
+          "case": "notification-resolved-promise",
+          "output": {
+            "status": "FAILED",
+            "reason": {
+              "code": "INTERACTION_NOTIFICATION_FAILED",
+              "message": "Interaction could not continue"
+            }
+          }
+        },
+        {
+          "case": "notification-rejected-promise",
+          "output": {
+            "status": "FAILED",
+            "reason": {
+              "code": "INTERACTION_NOTIFICATION_FAILED",
+              "message": "Interaction could not continue"
+            }
+          }
+        },
+        "PROCUREMENT_MAINTENANCE_PASS"
+      ]
+    },
+    {
+      "id": "11-source-evidence",
+      "status": "PASS",
+      "output": [
+        {
+          "status": "TWO_DOMAIN_NATIVE_FEEDBACK_PASS_SCOPED",
+          "actualSqlite": true,
+          "closeReopen": true,
+          "independentWorkflow": true,
+          "rows": [
+            {
+              "domain": "catalog",
+              "terminal": "COMPLETE",
+              "validation": "PASSED",
+              "label": "UNLABELED"
+            },
+            {
+              "domain": "catalog",
+              "terminal": "ASK",
+              "validation": "NOT_REACHED",
+              "label": "UNLABELED"
+            },
+            {
+              "domain": "workshop",
+              "terminal": "COMPLETE",
+              "validation": "PASSED",
+              "label": "UNLABELED"
+            },
+            {
+              "domain": "workshop",
+              "terminal": "COMPLETE",
+              "validation": "PASSED",
+              "label": "UNLABELED"
+            },
+            {
+              "domain": "workshop",
+              "terminal": "ASK",
+              "validation": "NOT_REACHED",
+              "label": "UNLABELED"
+            }
+          ],
+          "crossPrincipalDenied": true
+        },
+        {
+          "status": "SOURCE_EVIDENCE_PASS_SCOPED",
+          "domains": [
+            "catalog",
+            "workshop"
+          ],
+          "runs": [
+            {
+              "domain": "catalog",
+              "status": "COMPLETE",
+              "validation": "PASSED",
+              "actualObservations": 3,
+              "actualLineage": 2
+            },
+            {
+              "domain": "catalog",
+              "status": "ASK",
+              "validation": "NOT_REACHED",
+              "actualObservations": 0,
+              "actualLineage": 0
+            },
+            {
+              "domain": "workshop",
+              "status": "COMPLETE",
+              "validation": "PASSED",
+              "actualObservations": 3,
+              "actualLineage": 2
+            },
+            {
+              "domain": "workshop",
+              "status": "COMPLETE",
+              "validation": "PASSED",
+              "actualObservations": 3,
+              "actualLineage": 2
+            },
+            {
+              "domain": "workshop",
+              "status": "ASK",
+              "validation": "NOT_REACHED",
+              "actualObservations": 1,
+              "actualLineage": 0
+            }
+          ],
+          "fileSha256": "19a6c9026405866d3a53ca52ce7d042d6d2d3e411f18f3c3bcaaf6e72753ceb7"
+        }
+      ]
+    },
+    {
+      "id": "12-actual-model-feedback-replay",
+      "status": "PASS",
+      "output": [
+        {
+          "status": "ACTUAL_DECISION_FEEDBACK_MEMORY_PASS_SCOPED",
+          "sourceArchive": "4ec8ce88a26759b3f7969719000bc9306ad1df816d70f035bd6de716887114b8",
+          "actualSqlite": true,
+          "closeReopen": true,
+          "independentWorkflow": true,
+          "rows": [
+            {
+              "runRef": "24a37140-808e-478c-9f13-6971384d5479",
+              "occurrenceRef": "a745691c-57d2-426a-8b5a-8bdcb75afbf0",
+              "choice": "not-preview",
+              "validation": "NOT_REACHED",
+              "terminal": "ASK",
+              "label": "UNLABELED"
+            },
+            {
+              "runRef": "ac661f68-6f3f-40fd-a823-8dadcb03436f",
+              "occurrenceRef": "9f9b1371-d118-4d47-a099-ecf6e0092bbe",
+              "choice": "preview",
+              "validation": "PASSED",
+              "terminal": "COMPLETE",
+              "label": "UNLABELED"
+            }
+          ],
+          "changedFactsDenied": true,
+          "changedModelDenied": true,
+          "changedAssetDenied": true,
+          "crossPrincipalDenied": true,
+          "fabricatedSourceDenied": true,
+          "trainingLabels": 0,
+          "newQuote": 3900,
+          "effects": 0
+        }
+      ]
+    },
+    {
+      "id": "13-actual-embedding-feedback-replay",
+      "status": "PASS",
+      "output": [
+        {
+          "status": "ACTUAL_DECISION_FEEDBACK_MEMORY_PASS_SCOPED",
+          "sourceArchive": "71301a77bcbbed8e53976b7b089d9dd12078c9b6b40b4e079d2221245fa236d6",
+          "actualSqlite": true,
+          "closeReopen": true,
+          "independentWorkflow": true,
+          "rows": [
+            {
+              "runRef": "132ecc06-3879-40a9-88ce-68a19ee78f8c",
+              "occurrenceRef": "2c45e4d1-0cf3-4410-bd59-3766dec4c69c",
+              "choice": "preview",
+              "validation": "PASSED",
+              "terminal": "COMPLETE",
+              "label": "UNLABELED"
+            },
+            {
+              "runRef": "2d04c38d-9854-4098-b3bb-7b5cd09ed6b7",
+              "occurrenceRef": "dbf99c25-b18a-4ff0-b194-7c5be7444d04",
+              "choice": "abstain",
+              "validation": "NOT_REACHED",
+              "terminal": "ASK",
+              "label": "UNLABELED"
+            }
+          ],
+          "changedFactsDenied": true,
+          "changedModelDenied": true,
+          "changedAssetDenied": true,
+          "crossPrincipalDenied": true,
+          "fabricatedSourceDenied": true,
+          "trainingLabels": 0,
+          "newQuote": 3900,
+          "effects": 0
+        }
+      ]
+    },
+    {
+      "id": "14-actual-professional-archive-consumption",
+      "status": "PASS",
+      "output": [
+        {
+          "status": "PROFESSIONAL_ARCHIVE_CONSUMPTION_PASS_SCOPED",
+          "actualArchivedEmbeddingCalls": 2,
+          "actualArchivedMLCalls": 1,
+          "recomputedScores": true,
+          "predictions": [
+            3,
+            2
+          ],
+          "makespan": 7,
+          "newModelCalls": 0
+        },
+        {
+          "status": "SEALED_PROFESSIONAL_ARCHIVE_CONSUMPTION_PASS_SCOPED",
+          "fixtureId": "workshop-repair-workload-p1-02-v1",
+          "actualArchivedMLCalls": 1,
+          "modelCalls": 0,
+          "predictions": [
+            5,
+            3
+          ],
+          "makespan": 10
+        }
+      ]
+    },
+    {
+      "id": "15-asset-candidate",
+      "status": "PASS",
+      "output": [
+        {
+          "status": "BUSINESS_CANDIDATE_LIFECYCLE_PASS_SCOPED",
+          "base": "2a29edd1c5c1df5900ff72a2400f8477d2a986f460afa9229eaf49327362c7f1",
+          "good": "94a16a745bff45d6f4d53ae1e12c619a78b1c26c86b7996b0d4694b7ce2ec8b5",
+          "bad": "fb76c91c72d8fa21c1a4d883f2390ca0d7defa8bcf2726d94fe9eee84f594797",
+          "validationCalls": 5,
+          "changedQuantity": 3,
+          "adopted": {
+            "activeRef": "94a16a745bff45d6f4d53ae1e12c619a78b1c26c86b7996b0d4694b7ce2ec8b5",
+            "baselineRef": "2a29edd1c5c1df5900ff72a2400f8477d2a986f460afa9229eaf49327362c7f1",
+            "feedbackRef": "quote-validation/76e401ae6cb2d0a82f90d18dcfebf9950baf7f9a59787e2004feef675e58950d"
+          },
+          "rollback": {
+            "activeRef": "2a29edd1c5c1df5900ff72a2400f8477d2a986f460afa9229eaf49327362c7f1",
+            "baselineRef": "2a29edd1c5c1df5900ff72a2400f8477d2a986f460afa9229eaf49327362c7f1",
+            "feedbackRef": "quote-validation/c9955f4812c212998ff0d4c8934a86c86ddd454c9f502f2ee849873bc2ddb407"
+          },
+          "effects": 0
+        }
+      ]
+    },
+    {
+      "id": "16-evolution-actual-archive-replay",
+      "status": "PASS",
+      "output": [
+        {
+          "status": "EVOLUTION_ARCHIVE_CONSUMPTION_PASS_SCOPED",
+          "sourceArchive": "0fe3df28562486f6cda561892c88e6a7c22e51218aa07f50aafa3477d9dafba6",
+          "modelCalls": 0,
+          "assetRefs": [
+            "3384e47db584548aca52219ff4b300353c1200b921d1c6d180c3471242a471e3",
+            "46f8029d8c343518464a6bfec1c33bc4c89d4761d750ee688d28969d455369a0"
+          ],
+          "validationSources": 5,
+          "futureRemaining": 1900,
+          "currentStatuses": [
+            "COMPLETE",
+            "REJECT"
+          ],
+          "effects": 0
+        }
+      ]
+    },
+    {
+      "id": "17-evolution-future-consumption",
+      "status": "PASS",
+      "output": [
+        {
+          "status": "T07_REMEDIATION_ARCHIVE_PASS_SCOPED",
+          "contextChoices": [
+            "abstain",
+            "not-preview"
+          ],
+          "origin": {
+            "initialCents": 2400,
+            "revisedCents": 3600,
+            "increaseCents": 1200,
+            "remainingCents": 400,
+            "withinBudget": true
+          },
+          "future": {
+            "initialCents": 1500,
+            "revisedCents": 3000,
+            "increaseCents": 1500,
+            "remainingCents": 2000,
+            "withinBudget": true
+          },
+          "defectiveIsolation": true,
+          "modelCalls": 0,
+          "effects": 0
+        }
+      ]
+    }
+  ],
+  "v0119DemoSha256": "bf33ec25c7bdef3db49be258aa029c9a1a0c5477883a3ebb45d7a53517a0fd6a",
+  "note": "Representative current native business paths across the full SDK train; historical superseded APIs not revived. Model fixture transport and actual archive reconsumption explicitly separate from new inference; no new paid model or GPU call."
+}

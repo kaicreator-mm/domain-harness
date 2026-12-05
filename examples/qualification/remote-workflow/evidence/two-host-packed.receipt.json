@@ -1,0 +1,13 @@
+{
+  "sourceHead": "612bacbd598a6c457f780e10fb075080a839ea1b",
+  "sourceTree": "f2892141833164e3110822c3c653213378349f24",
+  "sdkSourceHead": "81ffa7538232c8f7d6a5b2e74a113d64fbdb7810",
+  "sdkSha256": "b783a456167602139d11b7c9e99237c2e456c97511b296d02c0f1322d7edabcb",
+  "installJob": "job_01M90Z5GMD00ZNREB86TER5ZB1",
+  "actualJob": "job_01M90Z98Z800ZAQ9E9Q0PVK3PD",
+  "sha256": {
+    "two-host-packed-node22.json": "2c924c810cc8ad97d47f70cae712476d7c34bc1a9780a9824c73f36062a5a5fc",
+    "two-host-remote.jsonl": "6c3ccf9bf2b1c02978b033092ac66939da87115e3cc31b41afbb0802f714c6cd"
+  },
+  "scope": "actual two separate Linux Node22.12 hosts with the same staged pack; parent verified actual remote result; wrong correlation/host/total local controls on actual result; not final clean-pack Windows or independent acceptance"
+}

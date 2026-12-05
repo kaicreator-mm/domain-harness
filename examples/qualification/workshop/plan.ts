@@ -48,9 +48,24 @@ export class SolverElement{
     }catch(error){const code=error instanceof SyntaxError?'SOLVER_JSON_INVALID':error instanceof Error&&/^CLI_[A-Z0-9_-]+$/.test(error.message)?error.message:'SOLVER_UNAVAILABLE';return stop('UNKNOWN',code);}
   }
 }
+export interface WorkshopValueObservation{
+  readonly stage:'source'|'plan'|'verify';
+  readonly runId:string;readonly scopeId:string;
+  readonly implementation:string;readonly revision:string;
+  readonly input:unknown;readonly outcome:Outcome<unknown>;
+  readonly fromStage?:'source'|'plan';
+}
 export class WorkshopElement{
   private readonly graph=new GraphQueryElement();
-  constructor(private readonly solver:SolverElement,private readonly p:Policy){}
+  constructor(private readonly solver:Pick<SolverElement,'solve'>,private readonly p:Policy,
+    private readonly evidence?:{readonly solverId:string;readonly solverRevision:string;readonly observe:(value:WorkshopValueObservation)=>void}){}
+  private observeValue(stage:WorkshopValueObservation['stage'],scope:NativeWorkflowContext,input:unknown,outcome:Outcome<unknown>):void{
+    if(!this.evidence)return;
+    this.evidence.observe({stage,runId:scope.runId,scopeId:scope.scopeId,input,outcome,
+      implementation:stage==='plan'?this.evidence.solverId:'workshop-'+stage,
+      revision:stage==='plan'?this.evidence.solverRevision:this.p.revision,
+      ...(stage==='plan'?{fromStage:'source' as const}:stage==='verify'?{fromStage:'plan' as const}:{})});
+  }
   run(tasks:readonly Task[],limits:WorkflowLimits):Promise<Outcome<Plan>>{
     // The fixed business plan requires its complete budget before starting the solver.
     if(![limits.maxCalls,limits.maxSteps,limits.maxDepth].every(Number.isSafeInteger)||limits.maxCalls<4||limits.maxSteps<8||limits.maxDepth<2)return Promise.resolve(stop('FAILED','WORKSHOP_TOTAL_BUDGET'));
@@ -61,7 +76,7 @@ export class WorkshopElement{
     const remaining=root.remaining();
     if(remaining.calls<4||remaining.steps<7||remaining.maxDescendantDepth<2)return stop('FAILED','WORKSHOP_TOTAL_BUDGET');
       const facts=await root.child(1,async child=>{
-        const validated=await child.invokeOutcome(()=>validateTasks(tasks,this.p));if(validated.status!=='COMPLETE')return validated;
+        const validated=await child.invokeOutcome(()=>{const outcome=validateTasks(tasks,this.p);this.observeValue('source',child,tasks,outcome);return outcome;});if(validated.status!=='COMPLETE')return validated;
          if(signal?.aborted)return stop('REJECT','CANCELLED');
         const impact=await child.child(0,grand=>grand.invokeOutcome(()=>{
           const edges=validated.value.flatMap(t=>t.after.map(a=>({from:a,to:t.id,type:'requires'})));
@@ -72,7 +87,7 @@ export class WorkshopElement{
         return ok({tasks:validated.value,impact:impact.value});
       });if(facts.status!=='COMPLETE')return facts;
       if(signal?.aborted)return stop('REJECT','CANCELLED');
-       const solution=await root.child(0,child=>child.invokeOutcome(()=>signal?.aborted?stop('REJECT','CANCELLED'):this.solver.solve(facts.value.tasks,this.p)));if(solution.status!=='COMPLETE')return solution;
-      return root.invokeOutcome(()=>validateSchedule(facts.value.tasks,this.p,solution.value.starts,solution.value.makespan)?ok({...solution.value,revision:this.p.revision,impact:facts.value.impact}):stop('UNKNOWN','INVALID_SOLVER_SCHEDULE'));
+       const solution=await root.child(0,child=>child.invokeOutcome(async()=>{if(signal?.aborted)return stop('REJECT','CANCELLED');const outcome=await this.solver.solve(facts.value.tasks,this.p);this.observeValue('plan',child,facts.value.tasks,outcome);return outcome;}));if(solution.status!=='COMPLETE')return solution;
+      return root.invokeOutcome(()=>{const outcome=validateSchedule(facts.value.tasks,this.p,solution.value.starts,solution.value.makespan)?ok({...solution.value,revision:this.p.revision,impact:facts.value.impact}):stop('UNKNOWN','INVALID_SOLVER_SCHEDULE');this.observeValue('verify',root,solution.value,outcome);return outcome;});
   }
 }

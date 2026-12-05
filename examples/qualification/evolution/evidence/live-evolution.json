@@ -1,0 +1,1398 @@
+{
+  "schema": "business-evolution/v1",
+  "sourceHead": "76188bfe66f4104a91730ba54a01767175dc4f3b",
+  "scope": "isolated synthetic business, not production adoption",
+  "v4": {
+    "invocation": {
+      "label": "budget-content",
+      "profile": {
+        "id": "catalog-evolution-assets",
+        "model": "deepseek-flash",
+        "protocol": "openai-chat",
+        "endpoint": "https://api.deepseek.com/chat/completions",
+        "tokenField": "max_tokens",
+        "thinking": "disabled",
+        "features": {
+          "tools": false,
+          "jsonSchema": false,
+          "toolsWithJsonSchema": false
+        },
+        "limits": {
+          "requestBytes": 32768,
+          "responseBytes": 65536,
+          "maxOutputTokens": 1024,
+          "timeoutMs": 20000
+        }
+      },
+      "profileDigest": "846ad76cbec114efe047ed25be82a41780bc7d7d83d2fb7f4750d21f580d9adf",
+      "request": {
+        "system": "Generate a new reusable read-only arithmetic expression for the remaining budget after a verified Catalog quote. Return only JSON {\"expression\": <AST>}. Inputs are unitPriceCents, quantity, budgetCents. Allowed AST nodes: {\"op\":\"get\",\"path\":[\"inputName\"]}, {\"op\":\"literal\",\"value\":number}, {\"op\":\"add\"|\"sub\"|\"mul\"|\"div\",\"args\":[node,node]}. No calls, side effects, or executable text. Use the actual observed quote context; do not hardcode specific amounts.",
+        "input": [
+          {
+            "role": "user",
+            "text": "{\"goal\":\"Reusable remaining-budget content\",\"observations\":[{\"input\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":2,\"budgetCents\":4000},\"facts\":[{\"price\":1200}],\"terminal\":{\"status\":\"COMPLETE\",\"value\":{\"isbn\":\"9780306406157\",\"resource\":\"book-a\",\"quantity\":2,\"totalCents\":2400,\"comparable\":[\"9780131103627\"],\"predecessor\":[\"9780131103627\"],\"rule\":{\"prefix\":\"978\",\"source\":{\"url\":\"https://www.isbn-international.org/content/what-isbn/10\",\"revision\":\"isbn13-2026-11-24\"},\"weights\":[1,3,1,3,1,3,1,3,1,3,1,3]}}},\"guard\":\"COMPLETE\"},{\"input\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":3,\"budgetCents\":5000},\"facts\":[{\"price\":1200}],\"terminal\":{\"status\":\"COMPLETE\",\"value\":{\"isbn\":\"9780306406157\",\"resource\":\"book-a\",\"quantity\":3,\"totalCents\":3600,\"comparable\":[\"9780131103627\"],\"predecessor\":[\"9780131103627\"],\"rule\":{\"prefix\":\"978\",\"source\":{\"url\":\"https://www.isbn-international.org/content/what-isbn/10\",\"revision\":\"isbn13-2026-11-24\"},\"weights\":[1,3,1,3,1,3,1,3,1,3,1,3]}}},\"guard\":\"COMPLETE\"}]}"
+          }
+        ],
+        "tools": [],
+        "output": {
+          "kind": "json",
+          "strict": false
+        },
+        "maxOutputTokens": 1024,
+        "requestKey": "budget-content",
+        "action": "initial",
+        "reason": "business-evolution"
+      },
+      "requestDigest": "dbeed440cf39f84f574cab8098ffbbe2b42dc5d47df5513ed6de60360b86a269",
+      "flow": {
+        "status": "complete",
+        "records": [
+          {
+            "runId": "7924109a-4c51-4aeb-81ae-ba00250af7b4",
+            "scopeId": "d37e7ba0-4e41-4197-98d0-ff6261d6d70a",
+            "seq": 1,
+            "factRevision": 0,
+            "kind": "scope",
+            "phase": "open",
+            "metadata": {
+              "status": null,
+              "outcomeCode": null,
+              "delivery": "not-required",
+              "reason": "WORKFLOW_SCOPE_OPEN",
+              "candidateSeq": null
+            }
+          },
+          {
+            "runId": "7924109a-4c51-4aeb-81ae-ba00250af7b4",
+            "scopeId": "d37e7ba0-4e41-4197-98d0-ff6261d6d70a",
+            "seq": 2,
+            "factRevision": 0,
+            "kind": "model",
+            "phase": "selected",
+            "metadata": {
+              "requestId": "5e579371-d682-4d42-a1ed-174799192dd7",
+              "attempt": 1,
+              "profileId": "catalog-evolution-assets",
+              "model": "deepseek-flash",
+              "protocol": "openai-chat",
+              "usage": {
+                "input": null,
+                "output": null,
+                "total": null,
+                "kind": "unavailable"
+              },
+              "reason": "business-evolution"
+            }
+          },
+          {
+            "runId": "7924109a-4c51-4aeb-81ae-ba00250af7b4",
+            "scopeId": "d37e7ba0-4e41-4197-98d0-ff6261d6d70a",
+            "seq": 3,
+            "factRevision": 0,
+            "kind": "model",
+            "phase": "result",
+            "metadata": {
+              "requestId": "5e579371-d682-4d42-a1ed-174799192dd7",
+              "attempt": 1,
+              "profileId": "catalog-evolution-assets",
+              "model": "deepseek-flash",
+              "protocol": "openai-chat",
+              "result": {
+                "status": "COMPLETE",
+                "code": "MODEL_COMPLETE"
+              },
+              "usage": {
+                "input": 520,
+                "output": 55,
+                "total": 575,
+                "kind": "observed"
+              },
+              "reason": "MODEL_RESULT",
+              "elapsedMs": 863.4765670000002
+            }
+          },
+          {
+            "runId": "7924109a-4c51-4aeb-81ae-ba00250af7b4",
+            "scopeId": "d37e7ba0-4e41-4197-98d0-ff6261d6d70a",
+            "seq": 4,
+            "factRevision": 0,
+            "kind": "scope",
+            "phase": "candidate",
+            "metadata": {
+              "status": "COMPLETE",
+              "outcomeCode": null,
+              "delivery": "not-required",
+              "reason": "WORKFLOW_SCOPE_CANDIDATE",
+              "candidateSeq": null
+            }
+          },
+          {
+            "runId": "7924109a-4c51-4aeb-81ae-ba00250af7b4",
+            "scopeId": "d37e7ba0-4e41-4197-98d0-ff6261d6d70a",
+            "seq": 5,
+            "factRevision": 0,
+            "kind": "scope",
+            "phase": "closed",
+            "metadata": {
+              "status": "COMPLETE",
+              "outcomeCode": null,
+              "delivery": "not-required",
+              "reason": "WORKFLOW_ACCEPTED",
+              "candidateSeq": 4,
+              "elapsedMs": 872.2222900000002
+            }
+          }
+        ]
+      },
+      "observations": [
+        {
+          "kind": "model",
+          "action": "selected",
+          "requestId": "5e579371-d682-4d42-a1ed-174799192dd7",
+          "attempt": 1,
+          "profileId": "catalog-evolution-assets",
+          "model": "deepseek-flash",
+          "protocol": "openai-chat",
+          "reason": "business-evolution",
+          "usage": {
+            "input": null,
+            "output": null,
+            "total": null,
+            "kind": "unavailable"
+          },
+          "detail": null,
+          "runId": "7924109a-4c51-4aeb-81ae-ba00250af7b4",
+          "scopeId": "d37e7ba0-4e41-4197-98d0-ff6261d6d70a",
+          "seq": 2,
+          "factRevision": 0,
+          "stage": "model"
+        },
+        {
+          "kind": "model",
+          "action": "result",
+          "requestId": "5e579371-d682-4d42-a1ed-174799192dd7",
+          "attempt": 1,
+          "profileId": "catalog-evolution-assets",
+          "model": "deepseek-flash",
+          "protocol": "openai-chat",
+          "reason": "MODEL_RESULT",
+          "usage": {
+            "input": 520,
+            "output": 55,
+            "total": 575,
+            "kind": "observed"
+          },
+          "detail": {
+            "status": "COMPLETE",
+            "code": "MODEL_COMPLETE"
+          },
+          "runId": "7924109a-4c51-4aeb-81ae-ba00250af7b4",
+          "scopeId": "d37e7ba0-4e41-4197-98d0-ff6261d6d70a",
+          "seq": 3,
+          "factRevision": 0,
+          "stage": "model"
+        }
+      ],
+      "result": {
+        "status": "COMPLETE",
+        "requestId": "5e579371-d682-4d42-a1ed-174799192dd7",
+        "json": {
+          "expression": {
+            "op": "sub",
+            "args": [
+              {
+                "op": "get",
+                "path": [
+                  "budgetCents"
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "op": "get",
+                    "path": [
+                      "unitPriceCents"
+                    ]
+                  },
+                  {
+                    "op": "get",
+                    "path": [
+                      "quantity"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "usage": {
+          "input": 520,
+          "output": 55,
+          "total": 575,
+          "kind": "observed"
+        }
+      }
+    },
+    "observations": [
+      {
+        "runId": "705c1477-b9b6-4077-8753-d4ff92caf4ec",
+        "scopeId": "823e277b-3dc4-4a03-b046-3511fa3b37fd",
+        "input": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 2,
+          "budgetCents": 4000
+        },
+        "terminal": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-a",
+            "quantity": 2,
+            "totalCents": 2400,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "guard": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-a",
+            "quantity": 2,
+            "totalCents": 2400,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "facts": [
+          {
+            "price": 1200
+          }
+        ]
+      },
+      {
+        "runId": "fcb3f884-9436-4d69-91f8-b8d2233be420",
+        "scopeId": "bd6fbdeb-5b95-44e5-9d44-991f002c8b84",
+        "input": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 3,
+          "budgetCents": 5000
+        },
+        "terminal": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-a",
+            "quantity": 3,
+            "totalCents": 3600,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "guard": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-a",
+            "quantity": 3,
+            "totalCents": 3600,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "facts": [
+          {
+            "price": 1200
+          }
+        ]
+      }
+    ],
+    "generated": {
+      "kind": "generated",
+      "formula": "{\"op\":\"sub\",\"args\":[{\"op\":\"get\",\"path\":[\"budgetCents\"]},{\"op\":\"mul\",\"args\":[{\"op\":\"get\",\"path\":[\"unitPriceCents\"]},{\"op\":\"get\",\"path\":[\"quantity\"]}]}]}"
+    },
+    "base": "1022c758f5dc58c152d57a83036fefc468318f420be3010497c255599d2bb0ce",
+    "candidate": "3384e47db584548aca52219ff4b300353c1200b921d1c6d180c3471242a471e3",
+    "adopted": {
+      "activeRef": "3384e47db584548aca52219ff4b300353c1200b921d1c6d180c3471242a471e3",
+      "baselineRef": "1022c758f5dc58c152d57a83036fefc468318f420be3010497c255599d2bb0ce",
+      "feedbackRef": "budget-validation/9c8324d9aa93352b4bc7535e947e39ae4eae8ef2a817fca6ba17c6fd56150591"
+    },
+    "changed": {
+      "isbn": "9780306406157",
+      "revision": "isbn13-2026-11-24",
+      "quantity": 5,
+      "budgetCents": 8000
+    },
+    "future": {
+      "status": "COMPLETE",
+      "value": {
+        "quote": {
+          "isbn": "9780306406157",
+          "resource": "book-a",
+          "quantity": 5,
+          "totalCents": 6500,
+          "comparable": [
+            "9780131103627"
+          ],
+          "predecessor": [
+            "9780131103627"
+          ],
+          "rule": {
+            "prefix": "978",
+            "source": {
+              "url": "https://www.isbn-international.org/content/what-isbn/10",
+              "revision": "isbn13-2026-11-24"
+            },
+            "weights": [
+              1,
+              3,
+              1,
+              3,
+              1,
+              3,
+              1,
+              3,
+              1,
+              3,
+              1,
+              3
+            ]
+          }
+        },
+        "remainingCents": 1500,
+        "sourceRef": "3384e47db584548aca52219ff4b300353c1200b921d1c6d180c3471242a471e3"
+      }
+    },
+    "refused": {
+      "status": "REJECT",
+      "reason": {
+        "code": "BOOK_OVER_BUDGET",
+        "message": "Catalog plan unavailable"
+      }
+    },
+    "rollback": {
+      "activeRef": "1022c758f5dc58c152d57a83036fefc468318f420be3010497c255599d2bb0ce",
+      "baselineRef": "1022c758f5dc58c152d57a83036fefc468318f420be3010497c255599d2bb0ce",
+      "feedbackRef": "budget-validation/eef8adddb257cf799da70363984cd901111ecb113ce45d98e7fc425c81a9dbc8"
+    },
+    "afterRollback": {
+      "status": "COMPLETE",
+      "value": {
+        "quote": {
+          "isbn": "9780306406157",
+          "resource": "book-a",
+          "quantity": 5,
+          "totalCents": 6500,
+          "comparable": [
+            "9780131103627"
+          ],
+          "predecessor": [
+            "9780131103627"
+          ],
+          "rule": {
+            "prefix": "978",
+            "source": {
+              "url": "https://www.isbn-international.org/content/what-isbn/10",
+              "revision": "isbn13-2026-11-24"
+            },
+            "weights": [
+              1,
+              3,
+              1,
+              3,
+              1,
+              3,
+              1,
+              3,
+              1,
+              3,
+              1,
+              3
+            ]
+          }
+        },
+        "remainingCents": 1500,
+        "sourceRef": "1022c758f5dc58c152d57a83036fefc468318f420be3010497c255599d2bb0ce"
+      }
+    },
+    "unauthorizedDenied": true
+  },
+  "v5": {
+    "before": {
+      "asset": {
+        "id": "catalog-price/9780306406157",
+        "revision": "2",
+        "rootContract": "catalog-price-knowledge/v1",
+        "sourceRef": "E06-intentional-defect",
+        "content": {
+          "isbn": "9780306406157",
+          "unitCents": 800,
+          "priceSource": "defective-price-source"
+        }
+      },
+      "rows": [
+        {
+          "runId": "2293198a-0b09-4e65-bfb8-9718b6f009d6",
+          "scopeId": "0a0c698c-2bdb-4213-812b-f11a817bed56",
+          "input": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 4000
+          },
+          "terminal": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-a",
+              "quantity": 2,
+              "totalCents": 1600,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "guard": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-a",
+              "quantity": 2,
+              "totalCents": 1600,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "facts": [
+            {
+              "price": 800
+            }
+          ]
+        },
+        {
+          "runId": "cea65511-3aae-4de7-945e-2177a0b8baa7",
+          "scopeId": "6426633c-e877-49c0-a714-c8f093c41be1",
+          "input": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 4000
+          },
+          "terminal": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-a",
+              "quantity": 3,
+              "totalCents": 2400,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "guard": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-a",
+              "quantity": 3,
+              "totalCents": 2400,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "facts": [
+            {
+              "price": 800
+            }
+          ]
+        }
+      ],
+      "effects": {
+        "version": 0,
+        "stock": 5,
+        "effects": 0
+      }
+    },
+    "diagnosis": {
+      "label": "price-hypotheses",
+      "profile": {
+        "id": "catalog-evolution-assets",
+        "model": "deepseek-flash",
+        "protocol": "openai-chat",
+        "endpoint": "https://api.deepseek.com/chat/completions",
+        "tokenField": "max_tokens",
+        "thinking": "disabled",
+        "features": {
+          "tools": false,
+          "jsonSchema": false,
+          "toolsWithJsonSchema": false
+        },
+        "limits": {
+          "requestBytes": 32768,
+          "responseBytes": 65536,
+          "maxOutputTokens": 1024,
+          "timeoutMs": 20000
+        }
+      },
+      "profileDigest": "846ad76cbec114efe047ed25be82a41780bc7d7d83d2fb7f4750d21f580d9adf",
+      "request": {
+        "system": "Propose competing causal hypotheses for two quote failures. Return only JSON {\"hypotheses\":[{\"asset\":\"Knowledge.price|Rule.calculation|Context|Model|Other\",\"evidenceRef\":\"runId\",\"check\":\"a discriminating check\"}]}. Give at least two distinct hypotheses, with actual run references. Do not authorize any repair or assert a final cause.",
+        "input": [
+          {
+            "role": "user",
+            "text": "{\"goal\":\"Identify shared cause of inconsistent Catalog quote totals\",\"observations\":[{\"runId\":\"2293198a-0b09-4e65-bfb8-9718b6f009d6\",\"scopeId\":\"0a0c698c-2bdb-4213-812b-f11a817bed56\",\"input\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":2,\"budgetCents\":4000},\"terminal\":{\"status\":\"COMPLETE\",\"value\":{\"isbn\":\"9780306406157\",\"resource\":\"book-a\",\"quantity\":2,\"totalCents\":1600,\"comparable\":[\"9780131103627\"],\"predecessor\":[\"9780131103627\"],\"rule\":{\"prefix\":\"978\",\"source\":{\"url\":\"https://www.isbn-international.org/content/what-isbn/10\",\"revision\":\"isbn13-2026-11-24\"},\"weights\":[1,3,1,3,1,3,1,3,1,3,1,3]}}},\"guard\":{\"status\":\"COMPLETE\",\"value\":{\"isbn\":\"9780306406157\",\"resource\":\"book-a\",\"quantity\":2,\"totalCents\":1600,\"comparable\":[\"9780131103627\"],\"predecessor\":[\"9780131103627\"],\"rule\":{\"prefix\":\"978\",\"source\":{\"url\":\"https://www.isbn-international.org/content/what-isbn/10\",\"revision\":\"isbn13-2026-11-24\"},\"weights\":[1,3,1,3,1,3,1,3,1,3,1,3]}}},\"facts\":[{\"price\":800}]},{\"runId\":\"cea65511-3aae-4de7-945e-2177a0b8baa7\",\"scopeId\":\"6426633c-e877-49c0-a714-c8f093c41be1\",\"input\":{\"isbn\":\"9780306406157\",\"revision\":\"isbn13-2026-11-24\",\"quantity\":3,\"budgetCents\":4000},\"terminal\":{\"status\":\"COMPLETE\",\"value\":{\"isbn\":\"9780306406157\",\"resource\":\"book-a\",\"quantity\":3,\"totalCents\":2400,\"comparable\":[\"9780131103627\"],\"predecessor\":[\"9780131103627\"],\"rule\":{\"prefix\":\"978\",\"source\":{\"url\":\"https://www.isbn-international.org/content/what-isbn/10\",\"revision\":\"isbn13-2026-11-24\"},\"weights\":[1,3,1,3,1,3,1,3,1,3,1,3]}}},\"guard\":{\"status\":\"COMPLETE\",\"value\":{\"isbn\":\"9780306406157\",\"resource\":\"book-a\",\"quantity\":3,\"totalCents\":2400,\"comparable\":[\"9780131103627\"],\"predecessor\":[\"9780131103627\"],\"rule\":{\"prefix\":\"978\",\"source\":{\"url\":\"https://www.isbn-international.org/content/what-isbn/10\",\"revision\":\"isbn13-2026-11-24\"},\"weights\":[1,3,1,3,1,3,1,3,1,3,1,3]}}},\"facts\":[{\"price\":800}]}],\"independentReference\":{\"unitCents\":1200,\"sourceRef\":\"E06-independent-fixture-authority/book-a/price-v1\"},\"assetRef\":\"f18cc5a0fc7c4895b0d360073f3d739ab360c5a2239a59b1be16cfbb4ef4db21\"}"
+          }
+        ],
+        "tools": [],
+        "output": {
+          "kind": "json",
+          "strict": false
+        },
+        "maxOutputTokens": 1024,
+        "requestKey": "price-hypotheses",
+        "action": "initial",
+        "reason": "business-evolution"
+      },
+      "requestDigest": "9b2c6f5931142e3889829812e92f8f4e54a1da690ee1837d60a276e424dcaca5",
+      "flow": {
+        "status": "complete",
+        "records": [
+          {
+            "runId": "44eab2b6-94a7-4b0a-ac56-6b6e4b51288a",
+            "scopeId": "c664df32-3aa5-42a5-94cc-29c2b26933a1",
+            "seq": 1,
+            "factRevision": 0,
+            "kind": "scope",
+            "phase": "open",
+            "metadata": {
+              "status": null,
+              "outcomeCode": null,
+              "delivery": "not-required",
+              "reason": "WORKFLOW_SCOPE_OPEN",
+              "candidateSeq": null
+            }
+          },
+          {
+            "runId": "44eab2b6-94a7-4b0a-ac56-6b6e4b51288a",
+            "scopeId": "c664df32-3aa5-42a5-94cc-29c2b26933a1",
+            "seq": 2,
+            "factRevision": 0,
+            "kind": "model",
+            "phase": "selected",
+            "metadata": {
+              "requestId": "7a265e91-f8eb-4c69-ae38-aa6ed7e0c204",
+              "attempt": 1,
+              "profileId": "catalog-evolution-assets",
+              "model": "deepseek-flash",
+              "protocol": "openai-chat",
+              "usage": {
+                "input": null,
+                "output": null,
+                "total": null,
+                "kind": "unavailable"
+              },
+              "reason": "business-evolution"
+            }
+          },
+          {
+            "runId": "44eab2b6-94a7-4b0a-ac56-6b6e4b51288a",
+            "scopeId": "c664df32-3aa5-42a5-94cc-29c2b26933a1",
+            "seq": 3,
+            "factRevision": 0,
+            "kind": "model",
+            "phase": "result",
+            "metadata": {
+              "requestId": "7a265e91-f8eb-4c69-ae38-aa6ed7e0c204",
+              "attempt": 1,
+              "profileId": "catalog-evolution-assets",
+              "model": "deepseek-flash",
+              "protocol": "openai-chat",
+              "result": {
+                "status": "COMPLETE",
+                "code": "MODEL_COMPLETE"
+              },
+              "usage": {
+                "input": 894,
+                "output": 252,
+                "total": 1146,
+                "kind": "observed"
+              },
+              "reason": "MODEL_RESULT",
+              "elapsedMs": 1325.8510179999994
+            }
+          },
+          {
+            "runId": "44eab2b6-94a7-4b0a-ac56-6b6e4b51288a",
+            "scopeId": "c664df32-3aa5-42a5-94cc-29c2b26933a1",
+            "seq": 4,
+            "factRevision": 0,
+            "kind": "scope",
+            "phase": "candidate",
+            "metadata": {
+              "status": "COMPLETE",
+              "outcomeCode": null,
+              "delivery": "not-required",
+              "reason": "WORKFLOW_SCOPE_CANDIDATE",
+              "candidateSeq": null
+            }
+          },
+          {
+            "runId": "44eab2b6-94a7-4b0a-ac56-6b6e4b51288a",
+            "scopeId": "c664df32-3aa5-42a5-94cc-29c2b26933a1",
+            "seq": 5,
+            "factRevision": 0,
+            "kind": "scope",
+            "phase": "closed",
+            "metadata": {
+              "status": "COMPLETE",
+              "outcomeCode": null,
+              "delivery": "not-required",
+              "reason": "WORKFLOW_ACCEPTED",
+              "candidateSeq": 4,
+              "elapsedMs": 1330.988555
+            }
+          }
+        ]
+      },
+      "observations": [
+        {
+          "kind": "model",
+          "action": "selected",
+          "requestId": "7a265e91-f8eb-4c69-ae38-aa6ed7e0c204",
+          "attempt": 1,
+          "profileId": "catalog-evolution-assets",
+          "model": "deepseek-flash",
+          "protocol": "openai-chat",
+          "reason": "business-evolution",
+          "usage": {
+            "input": null,
+            "output": null,
+            "total": null,
+            "kind": "unavailable"
+          },
+          "detail": null,
+          "runId": "44eab2b6-94a7-4b0a-ac56-6b6e4b51288a",
+          "scopeId": "c664df32-3aa5-42a5-94cc-29c2b26933a1",
+          "seq": 2,
+          "factRevision": 0,
+          "stage": "model"
+        },
+        {
+          "kind": "model",
+          "action": "result",
+          "requestId": "7a265e91-f8eb-4c69-ae38-aa6ed7e0c204",
+          "attempt": 1,
+          "profileId": "catalog-evolution-assets",
+          "model": "deepseek-flash",
+          "protocol": "openai-chat",
+          "reason": "MODEL_RESULT",
+          "usage": {
+            "input": 894,
+            "output": 252,
+            "total": 1146,
+            "kind": "observed"
+          },
+          "detail": {
+            "status": "COMPLETE",
+            "code": "MODEL_COMPLETE"
+          },
+          "runId": "44eab2b6-94a7-4b0a-ac56-6b6e4b51288a",
+          "scopeId": "c664df32-3aa5-42a5-94cc-29c2b26933a1",
+          "seq": 3,
+          "factRevision": 0,
+          "stage": "model"
+        }
+      ],
+      "result": {
+        "status": "COMPLETE",
+        "requestId": "7a265e91-f8eb-4c69-ae38-aa6ed7e0c204",
+        "json": {
+          "hypotheses": [
+            {
+              "asset": "Knowledge.price",
+              "evidenceRef": "2293198a-0b09-4e65-bfb8-9718b6f009d6",
+              "check": "Resolve the unit price via the independent reference (unitCents 1200) in both runs; if computed totals move to 2400 and 3600 respectively, the stored facts.price=800 is the shared cause."
+            },
+            {
+              "asset": "Rule.calculation",
+              "evidenceRef": "cea65511-3aae-4de7-945e-2177a0b8baa7",
+              "check": "Recompute totalCents from input.quantity and the resolved unit price using the declared weighting/rule revision; if quantity*totalCents does not equal quantity*unitPrice across both runs, the calculation rule is misapplying quantity."
+            },
+            {
+              "asset": "Model",
+              "evidenceRef": "2293198a-0b09-4e65-bfb8-9718b6f009d6",
+              "check": "Compare the model-produced value to the guard value in each run; if they match each other but both diverge from an independent recomputation, the model (not the calculation rule) propagated a wrong unit price."
+            }
+          ]
+        },
+        "usage": {
+          "input": 894,
+          "output": 252,
+          "total": 1146,
+          "kind": "observed"
+        }
+      }
+    },
+    "checks": [
+      {
+        "runId": "2293198a-0b09-4e65-bfb8-9718b6f009d6",
+        "sourceRef": "f18cc5a0fc7c4895b0d360073f3d739ab360c5a2239a59b1be16cfbb4ef4db21",
+        "observedPrice": 800,
+        "referencePrice": 1200,
+        "arithmeticMatchesObserved": true,
+        "independentTotal": 2400,
+        "observedTotal": 1600,
+        "guard": "COMPLETE"
+      },
+      {
+        "runId": "cea65511-3aae-4de7-945e-2177a0b8baa7",
+        "sourceRef": "f18cc5a0fc7c4895b0d360073f3d739ab360c5a2239a59b1be16cfbb4ef4db21",
+        "observedPrice": 800,
+        "referencePrice": 1200,
+        "arithmeticMatchesObserved": true,
+        "independentTotal": 3600,
+        "observedTotal": 2400,
+        "guard": "COMPLETE"
+      }
+    ],
+    "rootCause": "Knowledge.price",
+    "authority": {
+      "unitCents": 1200,
+      "sourceRef": "E06-independent-fixture-authority/book-a/price-v1"
+    },
+    "knownGood": "52377367f5bca9b1465bb6fe52dc47d3ce6815ad520a5573d8a293e94a52bed2",
+    "defective": "f18cc5a0fc7c4895b0d360073f3d739ab360c5a2239a59b1be16cfbb4ef4db21",
+    "repaired": "46f8029d8c343518464a6bfec1c33bc4c89d4761d750ee688d28969d455369a0",
+    "wrongAlternative": "5c9c9a53dec5d403bae84cffe80c50452fbe715a87cac24cb35b162b17a022c7",
+    "corrected": {
+      "activeRef": "46f8029d8c343518464a6bfec1c33bc4c89d4761d750ee688d28969d455369a0",
+      "baselineRef": "52377367f5bca9b1465bb6fe52dc47d3ce6815ad520a5573d8a293e94a52bed2",
+      "feedbackRef": "price-validation/35d641267673b14d25c480840e2242973b55cbadf73a5b64e3ce73a7ed98e940"
+    },
+    "after": {
+      "asset": {
+        "id": "catalog-price/9780306406157",
+        "revision": "4",
+        "rootContract": "catalog-price-knowledge/v1",
+        "sourceRef": "7a265e91-f8eb-4c69-ae38-aa6ed7e0c204",
+        "content": {
+          "isbn": "9780306406157",
+          "unitCents": 1200,
+          "priceSource": "E06-independent-fixture-authority/book-a/price-v1"
+        }
+      },
+      "rows": [
+        {
+          "runId": "e2b6eebe-8a3e-4a38-9100-5272ef491ac5",
+          "scopeId": "a0e28407-e97f-46d8-b30e-5d01cdf760f3",
+          "input": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 4000
+          },
+          "terminal": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-a",
+              "quantity": 2,
+              "totalCents": 2400,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "guard": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-a",
+              "quantity": 2,
+              "totalCents": 2400,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "facts": [
+            {
+              "price": 1200
+            }
+          ]
+        },
+        {
+          "runId": "13437394-b560-4d0e-9634-3fe795a9b596",
+          "scopeId": "71a524f8-f057-4a15-963e-2024e4d9b33e",
+          "input": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 4000
+          },
+          "terminal": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-a",
+              "quantity": 3,
+              "totalCents": 3600,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "guard": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-a",
+              "quantity": 3,
+              "totalCents": 3600,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "facts": [
+            {
+              "price": 1200
+            }
+          ]
+        },
+        {
+          "runId": "e3c21267-765d-4619-947e-df5bf595ec8c",
+          "scopeId": "a53074a5-3af4-4404-a96a-7718cec42ecb",
+          "input": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 4000
+          },
+          "terminal": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          },
+          "guard": null,
+          "facts": [
+            {
+              "price": 1200
+            }
+          ]
+        },
+        {
+          "runId": "f67ffb7d-ddbe-4944-84de-165b4ec817ee",
+          "scopeId": "2194a5dd-b0c8-47e8-b5c4-352ad8ffd9df",
+          "input": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 1800
+          },
+          "terminal": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-a",
+              "quantity": 1,
+              "totalCents": 1200,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "guard": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-a",
+              "quantity": 1,
+              "totalCents": 1200,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "facts": [
+            {
+              "price": 1200
+            }
+          ]
+        }
+      ],
+      "effects": {
+        "version": 0,
+        "stock": 5,
+        "effects": 0
+      }
+    },
+    "restored": {
+      "activeRef": "52377367f5bca9b1465bb6fe52dc47d3ce6815ad520a5573d8a293e94a52bed2",
+      "baselineRef": "52377367f5bca9b1465bb6fe52dc47d3ce6815ad520a5573d8a293e94a52bed2",
+      "feedbackRef": "price-validation/1ca899921eef0570db1d95503d466f3da86bb025177c79bdba43fb6aa72d1890"
+    },
+    "restoredResult": {
+      "asset": {
+        "id": "catalog-price/9780306406157",
+        "revision": "1",
+        "rootContract": "catalog-price-knowledge/v1",
+        "sourceRef": "E06-independent-fixture-authority/book-a/price-v1",
+        "content": {
+          "isbn": "9780306406157",
+          "unitCents": 1200,
+          "priceSource": "E06-independent-fixture-authority/book-a/price-v1"
+        }
+      },
+      "rows": [
+        {
+          "runId": "e88b83c4-c218-4c84-b289-6d64d9b65bb9",
+          "scopeId": "b74b36c9-9ab0-4b2c-9118-cd4af1fddbd4",
+          "input": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 5,
+            "budgetCents": 7000
+          },
+          "terminal": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-a",
+              "quantity": 5,
+              "totalCents": 6000,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "guard": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-a",
+              "quantity": 5,
+              "totalCents": 6000,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "facts": [
+            {
+              "price": 1200
+            }
+          ]
+        }
+      ],
+      "effects": {
+        "version": 0,
+        "stock": 5,
+        "effects": 0
+      }
+    },
+    "rejectedAlternative": true,
+    "unauthorizedDenied": true,
+    "validRefusalPreserved": true,
+    "feedbackRef": "price-validation/35d641267673b14d25c480840e2242973b55cbadf73a5b64e3ce73a7ed98e940"
+  },
+  "status": "LIVE_BUSINESS_EVOLUTION_PASS_SCOPED",
+  "evidenceDigest": "32b2c44a1be220cf42b77fa73736e2a308afb525b5481aae4fbe0bee2bba0e2e"
+}

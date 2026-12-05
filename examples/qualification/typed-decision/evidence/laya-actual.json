@@ -1,0 +1,222 @@
+{
+  "status": "TYPED_MODEL_ACTUAL_WITNESS",
+  "results": [
+    {
+      "model": "laya-original",
+      "weightSha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+      "mode": "native",
+      "actualCalls": 0,
+      "choice": null,
+      "status": "COMPLETE",
+      "totalCents": 3600,
+      "runId": "f7e047da-5e38-4d62-b82a-103e33adb91a",
+      "decision": [
+        {
+          "runId": "f7e047da-5e38-4d62-b82a-103e33adb91a",
+          "scopeId": "9f8e21dd-0358-44ec-98a6-a41eaefa65dd",
+          "seq": 12,
+          "factRevision": 1,
+          "kind": "decision",
+          "phase": "selected",
+          "metadata": {
+            "rule": "catalog-preview-intent",
+            "version": "1",
+            "applicability": "confirmed-read-only-request",
+            "selected": "native-preview",
+            "reason": "native-preview-command-sufficient",
+            "domain": "catalog",
+            "strategy": "catalog-fixed",
+            "workflowRef": "catalog-reasoning",
+            "factsRef": "request@2"
+          }
+        }
+      ]
+    },
+    {
+      "model": "laya-original",
+      "weightSha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+      "mode": "missing",
+      "actualCalls": 0,
+      "choice": null,
+      "status": "ASK",
+      "reason": "BOOK_INPUT_REQUIRED",
+      "runId": "cf5a669a-c1a8-4281-8c7e-f8d7721efaea",
+      "decision": []
+    },
+    {
+      "model": "laya-original",
+      "weightSha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+      "mode": "semantic",
+      "actualCalls": 1,
+      "choice": {
+        "kind": "choice",
+        "candidateId": "not-preview"
+      },
+      "status": "ASK",
+      "reason": "CATALOG_PREVIEW_INTENT_UNRESOLVED",
+      "runId": "60e43ed6-917e-41a5-b73e-4b329cdafedc",
+      "decision": [
+        {
+          "runId": "60e43ed6-917e-41a5-b73e-4b329cdafedc",
+          "scopeId": "532f59e5-0d02-4205-9ad7-ba042233b636",
+          "seq": 12,
+          "factRevision": 2,
+          "kind": "decision",
+          "phase": "selected",
+          "metadata": {
+            "rule": "catalog.preview-intent",
+            "version": "1",
+            "applicability": "eligible",
+            "selected": "laya-original",
+            "reason": "typed-inference-admitted",
+            "strategy": "laya-original",
+            "strategyVersion": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+            "factsRef": "request@2",
+            "guardRef": "catalog-preview",
+            "occurrenceRef": "ba23aa0a-5a7c-461e-9330-91857a024d23"
+          }
+        },
+        {
+          "runId": "60e43ed6-917e-41a5-b73e-4b329cdafedc",
+          "scopeId": "532f59e5-0d02-4205-9ad7-ba042233b636",
+          "seq": 13,
+          "factRevision": 2,
+          "kind": "decision",
+          "phase": "verification",
+          "metadata": {
+            "rule": "catalog.preview-intent",
+            "version": "1",
+            "applicability": "eligible",
+            "selected": "not-preview",
+            "reason": "typed-result-contract-valid",
+            "strategy": "laya-original",
+            "verification": "unknown",
+            "strategyVersion": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+            "factsRef": "request@2",
+            "guardRef": "catalog-preview",
+            "occurrenceRef": "ba23aa0a-5a7c-461e-9330-91857a024d23",
+            "outcomeStatus": "COMPLETE"
+          }
+        }
+      ]
+    },
+    {
+      "model": "laya-r2",
+      "weightSha256": "cbf2cd20d573c7e61e5d379caab0b4ecc714735e5f8473a985a5913ee4794f8d",
+      "mode": "native",
+      "actualCalls": 0,
+      "choice": null,
+      "status": "COMPLETE",
+      "totalCents": 3600,
+      "runId": "dea131f4-3791-4a2c-95cf-1364f4aca7ad",
+      "decision": [
+        {
+          "runId": "dea131f4-3791-4a2c-95cf-1364f4aca7ad",
+          "scopeId": "d272b646-bc0a-425d-9e2b-67a8a3027e21",
+          "seq": 12,
+          "factRevision": 1,
+          "kind": "decision",
+          "phase": "selected",
+          "metadata": {
+            "rule": "catalog-preview-intent",
+            "version": "1",
+            "applicability": "confirmed-read-only-request",
+            "selected": "native-preview",
+            "reason": "native-preview-command-sufficient",
+            "domain": "catalog",
+            "strategy": "catalog-fixed",
+            "workflowRef": "catalog-reasoning",
+            "factsRef": "request@2"
+          }
+        }
+      ]
+    },
+    {
+      "model": "laya-r2",
+      "weightSha256": "cbf2cd20d573c7e61e5d379caab0b4ecc714735e5f8473a985a5913ee4794f8d",
+      "mode": "missing",
+      "actualCalls": 0,
+      "choice": null,
+      "status": "ASK",
+      "reason": "BOOK_INPUT_REQUIRED",
+      "runId": "3ddbe551-97da-4002-b5dc-62b1b878e0d0",
+      "decision": []
+    },
+    {
+      "model": "laya-r2",
+      "weightSha256": "cbf2cd20d573c7e61e5d379caab0b4ecc714735e5f8473a985a5913ee4794f8d",
+      "mode": "semantic",
+      "actualCalls": 1,
+      "choice": {
+        "kind": "choice",
+        "candidateId": "preview"
+      },
+      "status": "COMPLETE",
+      "totalCents": 3600,
+      "runId": "40d09e80-e5ec-4e57-b712-77aeba3ab7b8",
+      "decision": [
+        {
+          "runId": "40d09e80-e5ec-4e57-b712-77aeba3ab7b8",
+          "scopeId": "f78009a6-3d5c-4a97-b20d-dce2872a20a9",
+          "seq": 12,
+          "factRevision": 2,
+          "kind": "decision",
+          "phase": "selected",
+          "metadata": {
+            "rule": "catalog.preview-intent",
+            "version": "1",
+            "applicability": "eligible",
+            "selected": "laya-r2",
+            "reason": "typed-inference-admitted",
+            "strategy": "laya-r2",
+            "strategyVersion": "cbf2cd20d573c7e61e5d379caab0b4ecc714735e5f8473a985a5913ee4794f8d",
+            "factsRef": "request@2",
+            "guardRef": "catalog-preview",
+            "occurrenceRef": "d6663ea7-6520-4f10-b04e-1ca9bc840989"
+          }
+        },
+        {
+          "runId": "40d09e80-e5ec-4e57-b712-77aeba3ab7b8",
+          "scopeId": "f78009a6-3d5c-4a97-b20d-dce2872a20a9",
+          "seq": 13,
+          "factRevision": 2,
+          "kind": "decision",
+          "phase": "verification",
+          "metadata": {
+            "rule": "catalog.preview-intent",
+            "version": "1",
+            "applicability": "eligible",
+            "selected": "preview",
+            "reason": "typed-result-contract-valid",
+            "strategy": "laya-r2",
+            "verification": "unknown",
+            "strategyVersion": "cbf2cd20d573c7e61e5d379caab0b4ecc714735e5f8473a985a5913ee4794f8d",
+            "factsRef": "request@2",
+            "guardRef": "catalog-preview",
+            "occurrenceRef": "d6663ea7-6520-4f10-b04e-1ca9bc840989",
+            "outcomeStatus": "COMPLETE"
+          }
+        },
+        {
+          "runId": "40d09e80-e5ec-4e57-b712-77aeba3ab7b8",
+          "scopeId": "f78009a6-3d5c-4a97-b20d-dce2872a20a9",
+          "seq": 21,
+          "factRevision": 2,
+          "kind": "decision",
+          "phase": "selected",
+          "metadata": {
+            "rule": "catalog-preview-intent",
+            "version": "1",
+            "applicability": "confirmed-read-only-request",
+            "selected": "typed-preview",
+            "reason": "typed-preview-current-quote-verified",
+            "domain": "catalog",
+            "strategy": "catalog-fixed",
+            "workflowRef": "catalog-reasoning",
+            "factsRef": "request@2"
+          }
+        }
+      ]
+    }
+  ]
+}

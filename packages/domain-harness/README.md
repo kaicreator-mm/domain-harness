@@ -4,7 +4,7 @@ Embedded foundation for Domain Apps inside host applications, not a standalone e
 
 核心 SDK 提供通用能力与调用契约，不要求 Python、SciPy 或商业 LLM 凭据。CliElement 仅执行调用者显式选择的可信命令；ModelElement 使用调用者提供的端点与凭据，支持两种通用 wire 协议；车间 SolverElement/SciPy 属于应用示例。只有实际可复用的专业实现才进入可选独立扩展包，扩展单向消费核心公开入口，不是核心的必要依赖。详见 CORE-01A/QA-10。
 
-Language-native Domain SDK for TypeScript and Node.js. Node >=22.12.0; one public package root, no legacy runtime or loader. This is an internal 0.11.x stage artifact, not a release. Use the exact supplied SDK archive and SHA256; the internal npm version remains 0.11.2 until release coordination, so version text alone cannot identify a stage. Do not infer npm registry availability.
+Language-native Domain SDK for TypeScript and Node.js. Node >=22.12.0; one public package root, no legacy runtime or loader. This package uses version 0.11.9. Use the exact supplied SDK archive and SHA256; version text alone does not establish artifact identity or registry availability. Publication requires the project release authorization.
 
 ```sh
 npm install --ignore-scripts ./sdk.tgz

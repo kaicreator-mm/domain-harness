@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const root='compiled/examples/';
+const rows=[];
+const env={...process.env};delete env.DH_DEEPSEEK_API_KEY;delete env.DH_PYTHON;delete env.NODE_PATH;delete env.NODE_OPTIONS;
+const run=(id,path,args=[],extra={})=>{
+ const result=spawnSync(process.execPath,[root+path,...args],{env:{...env,...extra},encoding:'utf8',timeout:60000,maxBuffer:8*1024*1024});
+ if(result.status!==0||result.error){console.error(id,result.status,result.stdout?.slice(-1500),result.stderr?.slice(-3000));throw Error('CUMULATIVE_DEMO_FAILED:'+id);}
+ const output=result.stdout.trim().split('\n').map(s=>{try{return JSON.parse(s);}catch{return s;}});
+ rows.push({id,status:'PASS',output});console.log(JSON.stringify({id,status:'PASS',output:output.length>4?[output[0],output.at(-1)]:output}));
+};
+run('01-lifecycle-interaction','native-domain-app/main.mjs');
+run('02-query-intent-state','release-demo/cumulative.js');
+run('03-catalog-reasoning','native-domain-app/combined/catalog-reasoning-verify.js',['native','approve','replace']);
+run('04-catalog-revision','native-domain-app/combined/catalog-revision-verify.js');
+run('05-model-contract-fixture','native-domain-app/combined/catalog-reasoning-verify.js',['openai-chat','approve','replace'],{DH_CATALOG_FIXTURE_MODEL:'1'});
+run('06-durable-recovery','native-domain-app/combined/catalog-recovery-verify.js');
+run('07-durable-experience','native-domain-app/combined/verify-catalog-experience-qualification.js');
+run('08-feedback-early-ask','native-domain-app/combined/verify-catalog-experience-early-ask.js');
+run('09-workshop','qualification/workshop/verify-ext-solver.js');
+run('10-procurement','qualification/procurement-witness/verify.js');
+run('11-source-evidence','qualification/source-evidence/verify.js');
+run('12-actual-model-feedback-replay','qualification/source-evidence/verify-decision-feedback.js',['compiled/examples/qualification/typed-decision/evidence/laya-feedback.json','4ec8ce88a26759b3f7969719000bc9306ad1df816d70f035bd6de716887114b8']);
+run('13-actual-embedding-feedback-replay','qualification/source-evidence/verify-decision-feedback.js',['compiled/examples/qualification/typed-decision/evidence/embedding-actual.json','71301a77bcbbed8e53976b7b089d9dd12078c9b6b40b4e079d2221245fa236d6']);
+run('14-actual-professional-archive-consumption','qualification/workshop/verify-professional-archive.js');
+run('15-asset-candidate','qualification/evolution/verify-candidate.js');
+run('16-evolution-actual-archive-replay','qualification/evolution/verify-evolution-archive.js',['compiled/examples/qualification/evolution/evidence/live-evolution.json','0fe3df28562486f6cda561892c88e6a7c22e51218aa07f50aafa3477d9dafba6']);
+run('17-evolution-future-consumption','qualification/evolution/verify-remediation-archive.js');
+const v9=JSON.parse(readFileSync('v0119-demo.json','utf8'));assert.equal(v9.status,'V0119_DEMO_PASS');
+const pins=JSON.parse(readFileSync('pins.json','utf8'));
+const report={status:'V0110_TO_V0119_CUMULATIVE_DEMO_PASS',node:process.version,platform:process.platform,actualInstalledPackages:Object.keys(pins).length,sdkSha256:pins['@kaicreator/domain-harness'].sha256,stages:rows,v0119DemoSha256:createHash('sha256').update(readFileSync('v0119-demo.json')).digest('hex'),note:'Representative current native business paths across the full SDK train; historical superseded APIs not revived. Model fixture transport and actual archive reconsumption explicitly separate from new inference; no new paid model or GPU call.'};
+writeFileSync('cumulative-demo.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({status:report.status,stages:rows.length}));

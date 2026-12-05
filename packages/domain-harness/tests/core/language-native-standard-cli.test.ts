@@ -74,3 +74,44 @@ for (const kind of ['success', 'nonzero', 'signal', 'overflow', 'timeout'] as co
     }
   });
 }
+
+test('CLI 可选 UTF-8 stdin 精确字节边界、关闭输入及旧调用兼容', async () => {
+  const cli = new CliElement(5000);
+  const echo = 'process.stdin.pipe(process.stdout)';
+  assert.equal(await cli.run(node, ['-e', echo], { stdin: '中文🙂', maxInputBytes: 10 }), '中文🙂');
+  assert.equal(await cli.run(node, ['-e', echo], { stdin: '' }), '');
+  assert.equal(await cli.run(node, ['-e', echo]), '');
+  await assert.rejects(cli.run(node, ['-e', echo], { stdin: '中文🙂', maxInputBytes: 9 }), { message: 'CLI_INPUT_LIMIT' });
+  await assert.rejects(cli.run(node, ['-e', echo], { stdin: 'x'.repeat(65537) }), { message: 'CLI_INPUT_LIMIT' });
+  await assert.rejects(cli.run(node, ['-e', echo], { stdin: 'x', maxInputBytes: 0 }), { message: 'CLI_INVALID_LIMIT' });
+});
+
+test('CLI 预取消及输入超限在启动前拒绝，活动取消观察直接子进程终止', { timeout: 12000 }, async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'dh-cli-abort-'));
+  const marker = join(dir, 'pid');
+  const script = 'require("node:fs").writeFileSync(process.argv[1],String(process.pid));setInterval(()=>{},1000)';
+  const cli = new CliElement(8000);
+  try {
+    const pre = new AbortController(); pre.abort();
+    await assert.rejects(cli.run(node, ['-e', script, marker], { signal: pre.signal }), { message: 'CLI_CANCELLED' });
+    await assert.rejects(cli.run(node, ['-e', script, marker], { stdin: 'é', maxInputBytes: 1 }), { message: 'CLI_INPUT_LIMIT' });
+    await assert.rejects(readFile(marker), { code: 'ENOENT' });
+    const controller = new AbortController();
+    const active = cli.run(node, ['-e', script, marker], { signal: controller.signal });
+    const rejection = assert.rejects(active, { message: 'CLI_CANCELLED' });
+    // 即使测试屏障失败，也避免让拒绝 Promise 无人消费。
+    void rejection.catch(() => undefined);
+    let pid = 0;
+    try {
+      for (let i = 0; i < 250 && pid === 0; i++) {
+        try { pid = Number(await readFile(marker, 'utf8')); }
+        catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
+        if (!pid) await delay(20);
+      }
+      assert.ok(Number.isSafeInteger(pid) && pid > 0, 'direct child did not enter');
+      controller.abort();
+      await rejection;
+      assert.throws(() => process.kill(pid, 0), { code: 'ESRCH' });
+    } finally { controller.abort(); await rejection.catch(() => undefined); }
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
