@@ -6,3 +6,5 @@ Bounded native TCP and UDP transport elements. Optional package, independent of 
 - UdpElement(limits,maxQueued?): bind(port?,address?,signal?), send(bytes,address,port,signal?), receive(signal?), close(); IPv4, loopback default, bounded datagrams and queue, dropped counter.
 - No implicit retries, remote receipt, authentication or message framing. Trusted host chooses addresses; close on TCP cancellation/timeout. No inbound TCP server helper.
 - Example: connect to an explicitly authorized device; send bytes and read until the application frame is complete; always close in finally.
+
+WebSocketElement: native Node client with separate text/binary message handling, bounded application queue and send buffer, explicit close/cancel. Native decoder allocates before message delivery; do not treat it as an untrusted-peer memory sandbox. No reconnect or server helper.

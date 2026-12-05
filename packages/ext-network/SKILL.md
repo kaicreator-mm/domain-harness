@@ -5,3 +5,4 @@
 - No implicit retries, remote receipt, authentication or message framing. Trusted host chooses addresses; close on TCP cancellation/timeout. No inbound TCP server helper.
 - Example: connect to an explicitly authorized device; send bytes and read until the application frame is complete; always close in finally.
 - Actual representative tests: scripts/tests/ext-expansion.test.mjs in source repository.
+- WebSocketElement(limits,maxQueued?): connect(ws/wss URL,signal?), send(text/bytes), receive(signal?), close(). Native client, bounded application queue and outbound bufferedAmount. Inbound bound checked after native message decoding; trusted endpoint only, not hard decoder memory limit. No automatic reconnect or remote receipt claim.

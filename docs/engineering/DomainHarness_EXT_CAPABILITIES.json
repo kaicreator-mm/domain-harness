@@ -111,6 +111,83 @@
       ]
     },
     {
+      "package": "@kaicreator/dh-ext-document",
+      "version": "0.11.9",
+      "node": ">=22.12.0",
+      "dependencies": {
+        "@kaicreator/domain-harness": "0.11.9"
+      },
+      "skill": "packages/ext-document/SKILL.md",
+      "exports": [
+        {
+          "name": "DocumentElement",
+          "kind": "class",
+          "constructors": [
+            "(python: string, limits: DocumentLimits): DocumentElement"
+          ],
+          "members": [
+            {
+              "name": "read",
+              "signatures": [
+                "(path: string, format: DocumentFormat, signal?: AbortSignal): Promise<DocumentResult>"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "DocumentFormat",
+          "kind": "type"
+        },
+        {
+          "name": "DocumentLimits",
+          "kind": "interface"
+        },
+        {
+          "name": "DocumentResult",
+          "kind": "interface"
+        },
+        {
+          "name": "DocumentSection",
+          "kind": "interface"
+        }
+      ]
+    },
+    {
+      "package": "@kaicreator/dh-ext-evaluation",
+      "version": "0.11.9",
+      "node": ">=22.12.0",
+      "dependencies": {},
+      "skill": "packages/ext-evaluation/SKILL.md",
+      "exports": [
+        {
+          "name": "ClassMetric",
+          "kind": "interface"
+        },
+        {
+          "name": "ClassificationPair",
+          "kind": "interface"
+        },
+        {
+          "name": "DatasetRow",
+          "kind": "interface"
+        },
+        {
+          "name": "classificationMetrics",
+          "kind": "function",
+          "signatures": [
+            "(pairs: readonly ClassificationPair[], labels: readonly string[], maxRows?: number): { count: number; labels: string[]; matrix: number[][]; accuracy: number; macroF1: number; perClass: ClassMetric[]; }"
+          ]
+        },
+        {
+          "name": "splitDataset",
+          "kind": "function",
+          "signatures": [
+            "<T>(rows: readonly DatasetRow<T>[], seed: string, validationFraction: number, testFraction: number, maxRows?: number): { train: DatasetRow<T>[]; validation: DatasetRow<T>[]; test: DatasetRow<T>[]; }"
+          ]
+        }
+      ]
+    },
+    {
       "package": "@kaicreator/dh-ext-evidence",
       "version": "0.11.9",
       "node": ">=22.12.0",
@@ -168,6 +245,56 @@
           "signatures": [
             "(sources: readonly RankedSource[], limit: number, k?: number, maxItems?: number): FusedRank[]"
           ]
+        }
+      ]
+    },
+    {
+      "package": "@kaicreator/dh-ext-media",
+      "version": "0.11.9",
+      "node": ">=22.12.0",
+      "dependencies": {
+        "@kaicreator/domain-harness": "0.11.9"
+      },
+      "skill": "packages/ext-media/SKILL.md",
+      "exports": [
+        {
+          "name": "MediaElement",
+          "kind": "class",
+          "constructors": [
+            "(tools: MediaTools): MediaElement"
+          ],
+          "members": [
+            {
+              "name": "audioWav",
+              "signatures": [
+                "(input: string, output: string, sampleRate: number, channels: 1 | 2, maxSeconds: number, signal?: AbortSignal): Promise<MediaInfo>"
+              ]
+            },
+            {
+              "name": "probe",
+              "signatures": [
+                "(path: string, signal?: AbortSignal): Promise<MediaInfo>"
+              ]
+            },
+            {
+              "name": "thumbnail",
+              "signatures": [
+                "(input: string, output: string, maxSide: number, signal?: AbortSignal): Promise<MediaInfo>"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MediaInfo",
+          "kind": "interface"
+        },
+        {
+          "name": "MediaStream",
+          "kind": "interface"
+        },
+        {
+          "name": "MediaTools",
+          "kind": "interface"
         }
       ]
     },
@@ -388,6 +515,82 @@
                 "(data: Uint8Array, address: string, remotePort: number, signal?: AbortSignal): Promise<void>"
               ]
             }
+          ]
+        },
+        {
+          "name": "WebSocketElement",
+          "kind": "class",
+          "constructors": [
+            "(l: NetworkLimits, maxQueued?: number): WebSocketElement"
+          ],
+          "members": [
+            {
+              "name": "close",
+              "signatures": [
+                "(): void"
+              ]
+            },
+            {
+              "name": "connect",
+              "signatures": [
+                "(endpoint: string, signal?: AbortSignal): Promise<void>"
+              ]
+            },
+            {
+              "name": "receive",
+              "signatures": [
+                "(signal?: AbortSignal): Promise<WebSocketMessage>"
+              ]
+            },
+            {
+              "name": "send",
+              "signatures": [
+                "(message: WebSocketMessage): void"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "WebSocketMessage",
+          "kind": "type"
+        }
+      ]
+    },
+    {
+      "package": "@kaicreator/dh-ext-rule",
+      "version": "0.11.9",
+      "node": ">=22.12.0",
+      "dependencies": {},
+      "skill": "packages/ext-rule/SKILL.md",
+      "exports": [
+        {
+          "name": "DecisionRow",
+          "kind": "interface"
+        },
+        {
+          "name": "RuleCondition",
+          "kind": "type"
+        },
+        {
+          "name": "RuleConflict",
+          "kind": "interface"
+        },
+        {
+          "name": "RuleScalar",
+          "kind": "type"
+        },
+        {
+          "name": "findRuleConflicts",
+          "kind": "function",
+          "signatures": [
+            "<T>(rows: readonly DecisionRow<T>[], maxRows?: number): RuleConflict[]"
+          ]
+        },
+        {
+          "name": "matchDecisionRows",
+          "kind": "function",
+          "signatures": [
+            "<T>(rows: readonly DecisionRow<T>[], facts: Readonly<Record<string, RuleScalar>>, maxRows?: number): readonly DecisionRow<T>[]"
           ]
         }
       ]

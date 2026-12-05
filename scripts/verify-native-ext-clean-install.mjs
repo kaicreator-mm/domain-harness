@@ -27,9 +27,10 @@ const run=(step,exe,args,cwd)=>{
 };
 const sdk='@kaicreator/domain-harness',solver='@kaicreator/dh-ext-solver',data='@kaicreator/dh-ext-data',model='@kaicreator/dh-ext-model';
 const network='@kaicreator/dh-ext-network',text='@kaicreator/dh-ext-text',knowledge='@kaicreator/dh-ext-knowledge',asset='@kaicreator/dh-ext-asset',evidence='@kaicreator/dh-ext-evidence';
-const names=[sdk,solver,data,model,network,text,knowledge,asset,evidence];
-const sourceDirs=['domain-harness','ext-solver','ext-data','ext-model','ext-network','ext-text','ext-knowledge','ext-asset','ext-evidence'];
-const dependencies={[sdk]:['@photostructure/sqlite','xstate','yaml'],[solver]:[sdk],[data]:[],[model]:[sdk],[network]:[],[text]:[],[knowledge]:[],[asset]:[sdk,data],[evidence]:[sdk,data]};
+const rule='@kaicreator/dh-ext-rule',evaluation='@kaicreator/dh-ext-evaluation',media='@kaicreator/dh-ext-media',document='@kaicreator/dh-ext-document';
+const names=[sdk,solver,data,model,network,text,knowledge,asset,evidence,rule,evaluation,media,document];
+const sourceDirs=['domain-harness','ext-solver','ext-data','ext-model','ext-network','ext-text','ext-knowledge','ext-asset','ext-evidence','ext-rule','ext-evaluation','ext-media','ext-document'];
+const dependencies={[sdk]:['@photostructure/sqlite','xstate','yaml'],[solver]:[sdk],[data]:[],[model]:[sdk],[network]:[],[text]:[],[knowledge]:[],[asset]:[sdk,data],[evidence]:[sdk,data],[rule]:[],[evaluation]:[],[media]:[sdk],[document]:[sdk]};
 const manifest={};
 const supplied=process.env.DH_FINAL_PACK_DIR;
 const pinned=supplied?JSON.parse(readFileSync(join(supplied,'pack-set.json'),'utf8')):undefined;
@@ -55,7 +56,10 @@ try{
     assert.ok(details.files.some(x=>x.path==='dist/index.d.ts'));
     if(name===sdk)assert.deepEqual(details.bundled,['xstate']);
     if(name===model)assert.ok(details.files.some(x=>x.path==='python/knn.py'));
-    manifest[name]={file,version:details.version,sha256:createHash('sha256').update(bytes).digest('hex')};
+    const sha256=createHash('sha256').update(bytes).digest('hex');
+    const uniqueFile=join(packs,sha256.slice(0,16)+'-'+details.filename);
+    cpSync(file,uniqueFile);
+    manifest[name]={file:uniqueFile,version:details.version,sha256,integrity:details.integrity};
   }
   function install(label,selected){
     const dir=join(work,label);mkdirSync(dir);
@@ -63,6 +67,8 @@ try{
       dependencies:Object.fromEntries(selected.map(n=>[n,'file:'+manifest[n].file]))},null,2));
     run('LOCK',node,[consumerNpm,'install','--package-lock-only','--ignore-scripts','--no-audit','--no-fund'],dir);
     run('CI',node,[consumerNpm,'ci','--ignore-scripts','--no-audit','--no-fund'],dir);
+    const installedLock=JSON.parse(readFileSync(join(dir,'package-lock.json'),'utf8'));
+    for(const name of selected)assert.equal(installedLock.packages['node_modules/'+name].integrity,manifest[name].integrity,'EXT_INSTALLED_INTEGRITY '+name);
     run('TREE',node,[consumerNpm,'ls','--all'],dir);
     for(const name of names){
       const path=join(dir,'node_modules',name);
@@ -87,11 +93,17 @@ try{
   assert.equal(run('LIGHTWEIGHT',node,['--input-type=module','-e',`import {TcpElement,UdpElement} from '${network}';import {chunkText} from '${text}';import {fuseRankings} from '${knowledge}';if(typeof TcpElement!=='function'||typeof UdpElement!=='function'||chunkText('abc',2).length!==2||fuseRankings([{ids:['a']}],1)[0].id!=='a')throw Error('EXT_LIGHTWEIGHT');console.log('LIGHTWEIGHT_PASS')`],lightweight).trim(),'LIGHTWEIGHT_PASS');
   install('asset-only',[sdk,data,asset]);
   install('evidence-only',[sdk,data,evidence]);
+  install('rule-only',[rule]);
+  install('evaluation-only',[evaluation]);
+  install('media-only',[sdk,media]);
+  install('document-only',[sdk,document]);
   const combined=install('combined',names);
   cpSync(join(root,'scripts/tests/ext-expansion.test.mjs'),join(combined,'ext-expansion.test.mjs'));
   mkdirSync(join(combined,'fixtures'),{recursive:true});
   cpSync(join(root,'scripts/tests/fixtures/ext-embedding-actual.json'),join(combined,'fixtures/ext-embedding-actual.json'));
-  assert.match(run('EXPANSION',node,['--test',join(combined,'ext-expansion.test.mjs')],combined),/actual TCP device byte stream/u);
+  cpSync(join(root,'scripts/tests/ext-professional.test.mjs'),join(combined,'ext-professional.test.mjs'));
+  const expansion=run('EXPANSION',node,['--test',join(combined,'ext-expansion.test.mjs'),join(combined,'ext-professional.test.mjs')],combined);
+  assert.match(expansion,/actual TCP device byte stream/u);assert.match(expansion,/real loopback websocket client text and binary message exchange/u);
   // 用已安装包解析类型与真实业务模块；编译工具来自开发环境，但执行只使用仓外安装包。
   const source=join(combined,'src','examples'),target=join(combined,'dist','examples');
   for(const folder of ['native-domain-app/combined','native-domain-app/action','qualification/workshop','qualification/source-evidence','qualification/typed-decision','qualification/evolution','native-domain-app/maintenance','qualification/procurement-witness']){
@@ -121,7 +133,7 @@ try{
     professionalML='PASS_SCOPED';
   }
   const result={status:'NATIVE_EXT_CLEAN_INSTALL_PASS_SCOPED',runtime,packages:Object.fromEntries(names.map(n=>[n,{version:manifest[n].version,sha256:manifest[n].sha256}])),
-    independentData:true,independentSolver:true,independentModel:true,independentLightweight:true,independentAsset:true,independentEvidence:true,expansionTests:true,combinedBusiness:true,installedTypecheck:true,professionalEvidenceReplay:true,evolutionEvidenceReplay:true,maintenance,professionalML,liveModelCalls:0};
+    independentData:true,independentSolver:true,independentModel:true,independentLightweight:true,independentAsset:true,independentEvidence:true,independentRule:true,independentEvaluation:true,independentMedia:true,independentDocument:true,expansionTests:true,combinedBusiness:true,installedTypecheck:true,professionalEvidenceReplay:true,evolutionEvidenceReplay:true,maintenance,professionalML,liveModelCalls:0};
   if(process.env.DH_EXT_INSTALL_EVIDENCE_OUT)writeFileSync(process.env.DH_EXT_INSTALL_EVIDENCE_OUT,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
   console.log(JSON.stringify(result));
 }finally{

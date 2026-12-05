@@ -120,3 +120,59 @@ export class UdpElement {
     try{this.#socket.close();}catch{/* never bound or already closed */}
   }
 }
+
+export type WebSocketMessage=string|Uint8Array;
+/** 原生 WebSocket 客户端：应用层队列和消息限制，底层解码内存由 Node 管理。
+ * 可信端点；不提供服务端、自动重连、远端送达确认或硬解码内存上限。
+ */
+export class WebSocketElement{
+  readonly #limits:NetworkLimits;readonly #queue:WebSocketMessage[]=[];
+  #socket:WebSocket|undefined;#waiting:((error:Error|null,value?:WebSocketMessage)=>void)|undefined;
+  #closed=false;#connected=false;#failed:string|undefined;
+  constructor(l:NetworkLimits,private readonly maxQueued=16){
+    this.#limits=limits(l);
+    if(!Number.isSafeInteger(maxQueued)||maxQueued<1||maxQueued>64||maxQueued*l.maxBytes>32*1024*1024)throw Error('WEBSOCKET_LIMIT');
+  }
+  async connect(endpoint:string,signal?:AbortSignal):Promise<void>{
+    const url=new URL(endpoint);
+    if(!['ws:','wss:'].includes(url.protocol)||url.username||url.password||url.hash||this.#socket||this.#closed)throw Error('WEBSOCKET_STATE');
+    try{await operation<void>(this.#limits.timeoutMs,signal,done=>{
+      const ws=new WebSocket(url);this.#socket=ws;ws.binaryType='arraybuffer';
+      const opened=()=>{this.#connected=true;done(null);};
+      const failed=()=>{this.#failed='WEBSOCKET_FAILED';done(Error(this.#failed));this.close();};
+      const ended=()=>{done(Error('WEBSOCKET_CLOSED'));this.#closed=true;this.#waiting?.(Error(this.#failed??'WEBSOCKET_CLOSED'));this.#queue.length=0;};
+      ws.addEventListener('open',opened,{once:true});
+      ws.addEventListener('error',failed);ws.addEventListener('close',ended,{once:true});
+      ws.addEventListener('message',event=>{
+        if(this.#closed)return;
+        const raw:unknown=event.data;
+        const message=typeof raw==='string'?raw:raw instanceof ArrayBuffer?new Uint8Array(raw):undefined;
+        if(message===undefined||(typeof message==='string'?Buffer.byteLength(message):message.byteLength)>this.#limits.maxBytes||
+          !this.#waiting&&this.#queue.length>=this.maxQueued){
+          this.#failed='WEBSOCKET_LIMIT';this.close();return;
+        }
+        if(this.#waiting)this.#waiting(null,message);else this.#queue.push(message);
+      });
+      return ()=>ws.removeEventListener('open',opened);
+    },()=>this.close());}catch(e){this.close();throw e;}
+  }
+  send(message:WebSocketMessage):void{
+    const s=this.#socket;
+    if(!s||!this.#connected||this.#closed||s.readyState!==WebSocket.OPEN)throw Error('WEBSOCKET_STATE');
+    const size=typeof message==='string'?Buffer.byteLength(message):message.byteLength;
+    if(size>this.#limits.maxBytes||s.bufferedAmount+size>this.#limits.maxBytes)throw Error('WEBSOCKET_LIMIT');
+    s.send(typeof message==='string'?message:Buffer.from(message));
+  }
+  async receive(signal?:AbortSignal):Promise<WebSocketMessage>{
+    if(signal?.aborted)throw Error('NETWORK_CANCELLED');
+    if(!this.#connected||this.#closed||this.#waiting)throw Error(this.#failed??'WEBSOCKET_STATE');
+    const queued=this.#queue.shift();if(queued!==undefined)return queued;
+    return operation<WebSocketMessage>(this.#limits.timeoutMs,signal,done=>{
+      this.#waiting=done;return ()=>{this.#waiting=undefined;};
+    },()=>{});
+  }
+  close():void{
+    if(this.#closed)return;this.#closed=true;this.#queue.length=0;this.#waiting?.(Error(this.#failed??'WEBSOCKET_CLOSED'));
+    try{this.#socket?.close();}catch{/* 原生客户端已经关闭 */}
+  }
+}
