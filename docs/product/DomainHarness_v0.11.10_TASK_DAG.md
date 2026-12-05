@@ -39,8 +39,8 @@ Unified method, separate DM1 structured-only / DM2 Few-B / DM3 optional external
 | M07 | INTEGRATION | M06-B, M06-L, M04-X, M04-C, M04-T, BR05, LR05, ER06V | PENDING_DEPENDENCIES | 真实后续业务消费、反馈及版本方法交付验收 |
 | BR01 | DM1 | M01-R | COMPLETE_SCOPED_TECHNOLOGY_OPTIONS | 结构化技术选项、实现和适用假设 |
 | BR02 | DM1 | BR01, M01-B0 | COMPLETE_SCOPED_CONTRACTS_REGISTERED_REFERENCE_PENDING | 代表性多场景任务与评价合同 |
-| BR03D | DM1 | BR02 | IN_PROGRESS_REVISED_CANDIDATE_SIMULATOR_INDEPENDENT_SEAL_PENDING | 模拟器、可核定结构化数据及独立参考 |
-| BR03I | DM1 | BR02 | IN_PROGRESS_NATIVE_SIMULATOR_BASELINE_ONLY | 基础与结构化候选实现/训练推理适配 |
+| BR03D | DM1 | BR02 | COMPLETE_SCOPED_INDEPENDENT_REFERENCE | 模拟器、可核定结构化数据及独立参考 |
+| BR03I | DM1 | BR02 | IN_PROGRESS_ACTUAL_MODEL_TECHNICAL_FIXTURE_PASS | 基础与结构化候选实现/训练推理适配 |
 | BR04A | DM1 | BR03D, BR03I | PENDING_DEPENDENCIES | 表格/基础预测与排序多方案对比 |
 | BR04B | DM1 | BR03D, BR03I | PENDING_DEPENDENCIES | 集合/关系/优化/序贯策略及组合对比 |
 | BR05 | DM1 | BR04A, BR04B | PENDING_DEPENDENCIES | 结构化方案库、选择规则、可执行自主训练/部署模板 |
@@ -74,3 +74,6 @@ BR01/BR02 scoped complete; 13 scoped completions. Four additive executable contr
 
 ## Second execution wave — DM2/DM3 and candidate distribution successor
 14 scoped completions: new BR01/BR02/LR01. Superseding candidate simulator fixed seed/feature distribution; 1000 worlds, 39/39 actual mechanics+coverage checks, no independent test. LR01 exact four model revision pins; LR02 compact residual draft in progress with original witness retained. ER01 official version/rates research in progress, ER02 prep draft only; no provider authority. M04-B2 recomputed prior 28 SDK development rows (8/8 receipt consistency checks), not new run. Current dependency frontier: M02-LA, M04-B2, M04-L2, BR03D, BR03I, LR02, ER01. Original gate/graph/reference unchanged; no formal model training, provider calls or qualification.
+
+## DM1 concentrated implementation
+Owner directs priority DM1→DM2→DM3→integration, limited separate exceptions for genuine blocks, no new dependency. BR03D independent seal #1847/7445228314 accepted (1252 policy train states/288 independent scenarios). BR03I actual 70/70 technical checks on non-domain fixture via new data-only CPU implementations; target runtime/actual native trajectory and resource receipt pending, no formal train yet. 15/49 completed scoped; graph/gates unchanged.

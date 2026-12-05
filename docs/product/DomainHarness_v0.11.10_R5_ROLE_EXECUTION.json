@@ -131,7 +131,17 @@
     "conditionalDependencies": "No global phase or role completion prerequisites. Only existing R5 exact scope conditional consumption links. Do not waive original business/language witnesses, independent references, native guard, teacher benefit closure or M07.",
     "references": "Already issued BR03D independent contract #1847/7445008449 remains valid; independent author writes formal receipt to original location, role issue records exact link. New role-specific reference contracts may live in role issue. No new design review or approval gate.",
     "resources": "CPU-first DM1; DM2 V100 only under existing resource coordination; DM3 external service call requires actual need, rights, budget and authorization. Resource conflict is not global task dependency.",
-    "methods": "Local role experience in its own receipt/document. Promote cross-role transferable principles to common ledger with master coordination. Distinguish observed evidence from proposals."
+    "methods": "Local role experience in its own receipt/document. Promote cross-role transferable principles to common ledger with master coordination. Distinguish observed evidence from proposals.",
+    "executionPriority": {
+      "order": [
+        "DM1",
+        "DM2",
+        "DM3",
+        "INTEGRATION"
+      ],
+      "current": "DM1",
+      "rule": "Concentrate role mainline until core delivery; if all executable DM1 work blocked or genuine early asset/resource preparation necessary, permit limited work on another role separately; no new DAG edge or blanket wait. This is scheduling priority not readiness/qualification change."
+    }
   },
   "nonChanges": [
     "R5 accepted DAG bytes unchanged",

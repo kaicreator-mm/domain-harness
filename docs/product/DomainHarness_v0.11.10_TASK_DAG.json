@@ -681,14 +681,25 @@
       ],
       "priority": "P0",
       "kind": "independent-reference",
-      "status": "IN_PROGRESS_REVISED_CANDIDATE_SIMULATOR_INDEPENDENT_SEAL_PENDING",
+      "status": "COMPLETE_SCOPED_INDEPENDENT_REFERENCE",
       "deliverable": "模拟器、可核定结构化数据及独立参考",
       "exitEvidence": "复用formal-tools/现有SDK/SQLite/Graph/solver，先最小可执行生成器；分离可见状态/真值/实际工具反馈/Oracle；按场景族、实体、关系、seed隔离 train/cal/dev/test；独立作者预先封存新增范围和门槛。首档约千级独立情境按能力/成本调整，避免随机变体泄漏；原M02-B不改；未封存不得正式训练。",
       "reuseFrom": [
         "M02-B"
       ],
       "resources": "CPU; independent reference author",
-      "evidence": "examples/evolution/decision-model/r5-br03-simulator-receipt.json"
+      "evidence": "examples/evolution/decision-model/r5-br03-simulator-receipt.json",
+      "independentReceipt": {
+        "issue": 1847,
+        "comment": 7445228314,
+        "head": "0cb2522246bb2180198848acc6c2a76edbf3af1f",
+        "tree": "dd8964fc593baee5981eb6a8117f33b08ab18f3d",
+        "manifestSha256": "8572853efd7469bb9e7025a14d0fd072229d630bc46fdacceed6ccdee5f10ca4",
+        "policySha256": "b6946db0ee4414b76b258b0a8e4a2e88e24e6fce032d2e319c51b0e7672f6d3b",
+        "trainStates": 1252,
+        "independentScenarios": 288,
+        "scope": "four additive structured simulator contracts; original witness unchanged"
+      }
     },
     {
       "id": "BR03I",
@@ -698,7 +709,7 @@
       ],
       "priority": "P0",
       "kind": "implementation",
-      "status": "IN_PROGRESS_NATIVE_SIMULATOR_BASELINE_ONLY",
+      "status": "IN_PROGRESS_ACTUAL_MODEL_TECHNICAL_FIXTURE_PASS",
       "deliverable": "基础与结构化候选实现/训练推理适配",
       "exitEvidence": "实际可运行DM0、统计/线性、树、MLP及候选评分；对关系/集合/序贯/优化真实需求准备最小实现；专用ML依赖留在Ext/研究实现，SDK不新增专用runtime。仅技术fixture允许在新参考封存前运行。版本、许可、可重载及CPU资源测量。",
       "reuseFrom": [
@@ -707,7 +718,8 @@
         "M03-B2"
       ],
       "resources": "CPU; specialist optional",
-      "evidence": "examples/evolution/decision-model/r5-br03-simulator.mjs"
+      "evidence": "examples/evolution/decision-model/r5-dm1-models.mjs",
+      "technicalReceipt": "examples/evolution/decision-model/r5-dm1-model-fixture-receipt.json"
     },
     {
       "id": "BR04A",
@@ -1740,13 +1752,13 @@
       "M03-B2",
       "BR01",
       "BR02",
-      "LR01"
+      "LR01",
+      "BR03D"
     ],
     "ready": [
       "M02-LA",
       "M04-B2",
       "M04-L2",
-      "BR03D",
       "BR03I",
       "LR02",
       "ER01"
@@ -1840,6 +1852,21 @@
       "ER01": "IN_PROGRESS_PUBLIC_VERSION_PRICE",
       "ER02": "PREPARATION_DRAFT_NOT_READY",
       "M04_B2": "RECOMPUTED_EXISTING_DEV_RECEIPT"
+    },
+    "dm1Implementation": {
+      "BR03D": {
+        "issue": 1847,
+        "comment": 7445228314,
+        "head": "0cb2522246bb2180198848acc6c2a76edbf3af1f",
+        "tree": "dd8964fc593baee5981eb6a8117f33b08ab18f3d",
+        "manifestSha256": "8572853efd7469bb9e7025a14d0fd072229d630bc46fdacceed6ccdee5f10ca4",
+        "policySha256": "b6946db0ee4414b76b258b0a8e4a2e88e24e6fce032d2e319c51b0e7672f6d3b",
+        "trainStates": 1252,
+        "independentScenarios": 288,
+        "scope": "four additive structured simulator contracts; original witness unchanged"
+      },
+      "BR03I": "IN_PROGRESS_ACTUAL_MODEL_TECHNICAL_FIXTURE_PASS",
+      "formalTrain": "NOT_RUN"
     }
   },
   "r4Inheritance": {
