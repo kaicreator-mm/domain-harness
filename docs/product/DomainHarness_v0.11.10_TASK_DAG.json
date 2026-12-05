@@ -1187,7 +1187,7 @@
       ],
       "priority": "P0",
       "kind": "contract",
-      "status": "IN_PROGRESS_FOUR_FROZEN_SCOPE_CONTRACTS_16_RECIPES",
+      "status": "IN_PROGRESS_FOUR_SEALED_SCOPES_16_RECIPES_REMAINING_CROSSWALKS",
       "deliverable": "按决策模式×模型×训练配方预注册实验矩阵",
       "exitEvidence": "每个P0系列至少一项实际训练及真实Workflow能力实验；每条GRU/TCN路线有独立收据。TM01监督、TM02成本敏感、TM03排序、TM04模仿、TM05模拟数据生成、TM06反馈、TM07离线RL、TM08蒸馏、TM09增量、TM10组合；区分优化目标、数据来源、学习范式及生命周期，允许组合不强做全积。先注册同scope强DM0、简单学习对照、必要/可选scope、原witness crosswalk、预算、收益/失败阈值、数据量档位、分布变化和停止规则；仅预注册合理组合。教师按原gate且不默认调用。；按r5_1ScopeOverlay注册新增不可变scope；modeCoverage预注册DP/TM覆盖行、数据来源/目标/更新方式/生命周期、对照和处置；必要锚点与8系列9路线均须实际证据或exact crosswalk，不做全排列。",
       "reuseFrom": [
@@ -1197,7 +1197,7 @@
       ],
       "resources": "CPU first; guarded GPU only for measured need",
       "preparation": "examples/evolution/decision-model/r5_1-d1-03-candidate-contracts.json",
-      "limitations": "Four frozen additive registration identities for reference handoff. P02/P06 historical exact crosswalk and P07 feedback contract remain; independent thresholds pending, no formal training.",
+      "limitations": "Four additive contracts independently sealed; P02/P06 exact historical crosswalks and P07 feedback contract remain. Scope release does not complete aggregate.",
       "scopeRegistration": "examples/evolution/decision-model/r5_1-d1-03-scope-registration.json"
     },
     {
@@ -1209,7 +1209,7 @@
       ],
       "priority": "P0",
       "kind": "implementation",
-      "status": "IN_PROGRESS_SCOPED_TECHNICAL_PORTABLE_TABULAR_CORE",
+      "status": "IN_PROGRESS_SIX_TABULAR_RECIPES_IMPLEMENTED_RELEASED",
       "deliverable": "共用训练、评估及普通Workflow执行框架",
       "exitEvidence": "复用现有脚本/SDK；独立模型模块、recipe、typed dataset、seed、权重更新/导出/重载、校准、评价、资源测量与结果收据；训练器专业依赖在Ext或研究，Node22普通Workflow+native guard；对照相同起点、观测、预算、原生执行。技术fixture可先于正式数据seal；fixture不算能力。；逐scope/路线出具D1_IMPLEMENTATION，建设可复用训练导出评价入口、recipe registry/config schema及领域adapter。",
       "reuseFrom": [
@@ -1219,7 +1219,8 @@
       ],
       "resources": "CPU first; guarded GPU only for measured need",
       "technicalReceipt": "examples/evolution/decision-model/r5_1-training/receipt.json",
-      "limitations": "First three model families and two objectives tested via Python to Node22 data-only export; no ordinary SDK Workflow, actual D1_IMPLEMENTATION scoped release or complete generation core yet."
+      "limitations": "Actual ordinary SDK Node22.12 technical fixture 24 runs, 12 forced, 18 rejection checks; first six tabular recipe scope implementation released. Other ten recipes, reusable full entry, controls/evaluation and isolated resource evidence remain.",
+      "implementationReceipt": "examples/evolution/decision-model/r5_1-training/implementation-receipt.json"
     },
     {
       "id": "D1-05",
@@ -1230,7 +1231,7 @@
       ],
       "priority": "P0",
       "kind": "independent-reference",
-      "status": "IN_PROGRESS_SCOPED_CANDIDATE_CLI_INDEPENDENT_SEAL_PENDING",
+      "status": "IN_PROGRESS_FOUR_SCOPES_REFERENCE_SEALED",
       "deliverable": "按scope补齐模拟器、训练数据及独立参考",
       "exitEvidence": "仅对新/变化能力缺口生成代表性结构化场景，优先非线性交互、序列历史依赖、全局集合交互、多跳图、目标/成本变化；复用旧sealed范围的exact crosswalk，不改旧seal。独立作者封存按场景/实体/图/时间族分隔train/cal/dev和独立研究测试；与产品Q holdout分离，不将真值/未来观测输入模型。逐scope释放封存收据，不等待其他scope；旧产品test不读、不调参。；独立D1_REFERENCE_SEAL绑定train/researchTest/threshold身份，原Q/旧seal不改。",
       "reuseFrom": [
@@ -1239,8 +1240,23 @@
       ],
       "resources": "CPU first; guarded GPU only for measured need",
       "preparation": "examples/evolution/decision-model/r5_1-preparation/r5_1-candidate-generator-receipt.json",
-      "limitations": "Exact candidate CLI actual Node24; independent threshold, train-only data and new research-test seal pending; no test access by builder.",
-      "technicalReceipt": "examples/evolution/decision-model/r5_1-preparation/r5_1-candidate-cli-receipt.json"
+      "limitations": "Four new exact scope reference receipts accepted. Remaining historical/feedback scope crosswalks not complete. Controller custody; no cal/dev/research/product Q access by builder.",
+      "technicalReceipt": "examples/evolution/decision-model/r5_1-preparation/r5_1-candidate-cli-receipt.json",
+      "reference": {
+        "comment": 7447778092,
+        "head": "67ad5ffb3c2f1fc647b44db0f51f9bb5fee54f51",
+        "tree": "54cae0d76fbb3b479cf21055cef808f540426acb",
+        "manifestBlob": "5b8d20713b2a9b68c8ad557d014579266e37d8e1",
+        "manifestSha256": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+        "thresholdPolicyDigest": "d7c2af2643ea2042053f1fc3f38c7c25802d640c41ab9d35a348399b476b7770",
+        "scopes": 4,
+        "recipes": 16,
+        "trainScenarios": 960,
+        "calScenarios": 320,
+        "devScenarios": 320,
+        "independentResearchScenarios": 960,
+        "status": "SEALED_FOUR_ADDITIVE_SCOPES_ONLY"
+      }
     },
     {
       "id": "D1-F01",
@@ -1251,7 +1267,7 @@
       ],
       "priority": "P0",
       "kind": "family-experiment",
-      "status": "PENDING_DEPENDENCIES",
+      "status": "IN_PROGRESS_SCOPED_ACTUAL_TRAIN_ONLY_CAL_DEV_PENDING",
       "deliverable": "Linear/Logistic 独立模型研究与实际训练/执行",
       "exitEvidence": "目标：分类、连续预测、候选线性评分；训练配方：监督、成本敏感；验证：加性关系与特征交互对照；复用28参数、logistic、cost-linear；检查预测误差与业务成本不一致的情况；匹配对照：强统计/线性规则。按scope依次完成实现版本pin→独立数据seal/配方→实际fit/权重更新→产物导出重载→cal校准→dev普通Workflow实际执行和强对照→冻结后独立研究测试（不替代产品Q）→资源及数据量/泛化证据。既有完全匹配实际证据逐项复用，缺项补齐；模型-only与assisted分开；记录无效/不适用边界，不能因无正收益淘汰整个系列或用技术smoke充数。研究测试失败保留，不同新候选须新参考。不得未经Owner调整跳过该P0系列。；按r5_1ScopeOverlay及modeCoverage绑定实验行、DP/TM/配方、实际训练、Workflow及独立研究收据，未验证模式不计支持。",
       "reuseFrom": [
@@ -1262,7 +1278,9 @@
         "M03-B1",
         "M04-B2"
       ],
-      "resources": "CPU first; guarded GPU only for measured need"
+      "resources": "CPU first; guarded GPU only for measured need",
+      "trainingReceipt": "examples/evolution/decision-model/r5_1-training/trained-tabular-67ad5ffb/receipt.json",
+      "limitations": "Two recipes x 24/48 families, actual sealed training, data-only target export and train-row reload parity. Mediated cal/dev, independent research and resource/curve evaluation pending; no quality/adoption claim."
     },
     {
       "id": "D1-F02",
@@ -1273,7 +1291,7 @@
       ],
       "priority": "P0",
       "kind": "family-experiment",
-      "status": "PENDING_DEPENDENCIES",
+      "status": "IN_PROGRESS_SCOPED_ACTUAL_TRAIN_ONLY_CAL_DEV_PENDING",
       "deliverable": "Decision Tree 独立模型研究与实际训练/执行",
       "exitEvidence": "目标：分类、状态阈值、可解释规则；训练配方：监督、成本敏感；验证：非线性阈值与交互、规则提取、未见实体；独立树而非仅boost内部树；匹配对照：规则、Linear。按scope依次完成实现版本pin→独立数据seal/配方→实际fit/权重更新→产物导出重载→cal校准→dev普通Workflow实际执行和强对照→冻结后独立研究测试（不替代产品Q）→资源及数据量/泛化证据。既有完全匹配实际证据逐项复用，缺项补齐；模型-only与assisted分开；记录无效/不适用边界，不能因无正收益淘汰整个系列或用技术smoke充数。研究测试失败保留，不同新候选须新参考。不得未经Owner调整跳过该P0系列。；按r5_1ScopeOverlay及modeCoverage绑定实验行、DP/TM/配方、实际训练、Workflow及独立研究收据，未验证模式不计支持。",
       "reuseFrom": [
@@ -1284,7 +1302,9 @@
         "M03-B1",
         "M04-B2"
       ],
-      "resources": "CPU first; guarded GPU only for measured need"
+      "resources": "CPU first; guarded GPU only for measured need",
+      "trainingReceipt": "examples/evolution/decision-model/r5_1-training/trained-tabular-67ad5ffb/receipt.json",
+      "limitations": "Two recipes x 24/48 families, actual sealed training, data-only target export and train-row reload parity. Mediated cal/dev, independent research and resource/curve evaluation pending; no quality/adoption claim."
     },
     {
       "id": "D1-F03",
@@ -1295,7 +1315,7 @@
       ],
       "priority": "P0",
       "kind": "family-experiment",
-      "status": "PENDING_DEPENDENCIES",
+      "status": "IN_PROGRESS_SCOPED_ACTUAL_TRAIN_ONLY_CAL_DEV_PENDING",
       "deliverable": "Random Forest 独立模型研究与实际训练/执行",
       "exitEvidence": "目标：表格分类/预测、噪声及特征交互；训练配方：监督、成本敏感或加权样本；验证：袋装树实际训练、样本效率、模型体积及不确定性校准；不把集成与单树混同；匹配对照：单树、统计、Linear。按scope依次完成实现版本pin→独立数据seal/配方→实际fit/权重更新→产物导出重载→cal校准→dev普通Workflow实际执行和强对照→冻结后独立研究测试（不替代产品Q）→资源及数据量/泛化证据。既有完全匹配实际证据逐项复用，缺项补齐；模型-only与assisted分开；记录无效/不适用边界，不能因无正收益淘汰整个系列或用技术smoke充数。研究测试失败保留，不同新候选须新参考。不得未经Owner调整跳过该P0系列。；按r5_1ScopeOverlay及modeCoverage绑定实验行、DP/TM/配方、实际训练、Workflow及独立研究收据，未验证模式不计支持。",
       "reuseFrom": [
@@ -1306,7 +1326,9 @@
         "M03-B1",
         "M04-B2"
       ],
-      "resources": "CPU first; guarded GPU only for measured need"
+      "resources": "CPU first; guarded GPU only for measured need",
+      "trainingReceipt": "examples/evolution/decision-model/r5_1-training/trained-tabular-67ad5ffb/receipt.json",
+      "limitations": "Two recipes x 24/48 families, actual sealed training, data-only target export and train-row reload parity. Mediated cal/dev, independent research and resource/curve evaluation pending; no quality/adoption claim."
     },
     {
       "id": "D1-F04",
@@ -2421,19 +2443,22 @@
         "D1-05"
       ],
       "independentAdmission": 7447244591,
-      "training": "NO_NEW_FORMAL_TRAINING",
+      "training": "ACTUAL_SCOPED_TRAIN_ONLY_NOT_EVALUATED",
       "researchPreparation": {
         "technologyRegister": "examples/evolution/decision-model/r5_1-d1-02-technology-register.json",
         "candidateContracts": "examples/evolution/decision-model/r5_1-d1-03-candidate-contracts.json",
         "candidateGenerator": "examples/evolution/decision-model/r5_1-preparation/r5_1-candidate-generator-receipt.json",
         "candidateRows": 1600,
         "mechanismChecks": 17,
-        "formalTraining": "NOT_RUN",
-        "independentReference": "NOT_SEALED"
+        "formalTraining": "ACTUAL_FIRST_SIX_RECIPES",
+        "independentReference": "SEALED_FOUR_NEW_SCOPES"
       },
       "scopedInProgress": [
         "D1-04",
-        "D1-05"
+        "D1-05",
+        "D1-F01",
+        "D1-F02",
+        "D1-F03"
       ],
       "scopeContractRegistration": {
         "ref": "examples/evolution/decision-model/r5_1-d1-03-scope-registration.json",
@@ -2445,7 +2470,7 @@
           "r5.1.dm1.temporal-risk/v1",
           "r5.1.dm1.topology-dependency/v1"
         ],
-        "status": "FROZEN_FOR_REFERENCE_HANDOFF_NOT_TRAIN_READY"
+        "status": "FOUR_ADDITIVE_SCOPES_SEALED_SIX_RECIPES_RELEASED"
       },
       "portableTabular": {
         "receipt": "examples/evolution/decision-model/r5_1-training/receipt.json",
@@ -2463,8 +2488,47 @@
         "checks": 17,
         "job": "job_01M948A35800TG4C61AB0KDVNS"
       },
-      "formalTraining": "NOT_RUN_NEW_R5_1",
-      "researchReference": "PENDING_INDEPENDENT_SEAL"
+      "formalTraining": "ACTUAL_TABULAR_SIX_RECIPES_12_ASSETS_TRAIN_ONLY",
+      "researchReference": {
+        "comment": 7447778092,
+        "head": "67ad5ffb3c2f1fc647b44db0f51f9bb5fee54f51",
+        "tree": "54cae0d76fbb3b479cf21055cef808f540426acb",
+        "manifestBlob": "5b8d20713b2a9b68c8ad557d014579266e37d8e1",
+        "manifestSha256": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+        "thresholdPolicyDigest": "d7c2af2643ea2042053f1fc3f38c7c25802d640c41ab9d35a348399b476b7770",
+        "scopes": 4,
+        "recipes": 16,
+        "trainScenarios": 960,
+        "calScenarios": 320,
+        "devScenarios": 320,
+        "independentResearchScenarios": 960,
+        "status": "SEALED_FOUR_ADDITIVE_SCOPES_ONLY"
+      },
+      "firstTabularBatch": {
+        "implementationReceipt": "examples/evolution/decision-model/r5_1-training/implementation-receipt.json",
+        "trainingReceipt": "examples/evolution/decision-model/r5_1-training/trained-tabular-67ad5ffb/receipt.json",
+        "assetHead": "62f76056d0c8066b3a818a6d3ee456b89f491761",
+        "assetTree": "02dcba4e185e16e74691efadeaa5bff16cbebbf2",
+        "receiptSha256": "5fd059ccfa8b62850ac2224f8ed558fb5f53625dca90b7b945b43ea2f16c8332",
+        "workflowFixtureJob": "job_01M949Q1M40007MC0SK075KX84",
+        "actualWorkflowFixtureRuns": 24,
+        "forced": 12,
+        "rejections": 18,
+        "trainingJob": "job_01M949VKG1001Q12YQ6KAWEFHS",
+        "publicationJob": "job_01M949WHNA005F1D3T1NB4091W",
+        "recipes": 6,
+        "fits": 12,
+        "trainFamilies": [
+          24,
+          48
+        ],
+        "reloadPredictions": 192,
+        "maxDelta": 8.881784197001252e-16,
+        "readback": "13/13",
+        "next": "CONTROLLER_MATCHED_CAL_DEV_AND_STRONG_CONTROLS; parallel remaining ten implementation recipes",
+        "modelQuality": "NOT_QUALIFIED",
+        "release": "NO"
+      }
     }
   },
   "r4Inheritance": {
