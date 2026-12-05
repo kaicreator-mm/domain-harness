@@ -14,13 +14,19 @@
       ],
       "targetMaxParameters": 100000000,
       "training": "from scratch where suitable; smaller controls; expand on evidence",
-      "branch": "B"
+      "branch": "B",
+      "inputModality": "STRUCTURED_ONLY",
+      "languageAdaptation": "NOT_APPLICABLE",
+      "naturalLanguageUnderstanding": "NOT_REQUIRED",
+      "tokenizerVocabularyCPT": "NOT_APPLICABLE",
+      "boundary": "DM1 accepts structured decision-time state, typed numeric/categorical/relational knowledge and eligible candidate/tool/binding descriptors only; natural-language parsing/generation, tokenizers, vocabulary/CPT and language adaptation/retention are outside DM1. Text labels/IDs are opaque binding identifiers, not linguistic features; use structured projection before DM1 when originating in language. DM2 owns application natural-language/language expansion; DM3 may assist subject to policy. Historical text-intent evidence retained in its original scope, not DM1 qualification; preserve original required witnesses and references, no silent reassignment or cancellation."
     },
     "DM2": {
       "role": "domain dynamic content and residual semantic intent workhorse",
       "researchMaxParametersExclusive": 10000000000,
       "training": "pretrained base + domain/language adaptation",
-      "branch": "L and conditional C"
+      "branch": "L and conditional C",
+      "languageAdaptationScope": "DM2 only for application model language expansion; DM3 external capabilities conditional"
     },
     "DM3": {
       "role": "approved external strong model for evolution, gray data candidates, teacher and exceptional fallback",
@@ -52,7 +58,8 @@
     "parallelAfterM01R": [
       "M01-B0",
       "M01-L2"
-    ]
+    ],
+    "dm1StructuredOnly": "DM1 accepts structured decision-time state, typed numeric/categorical/relational knowledge and eligible candidate/tool/binding descriptors only; natural-language parsing/generation, tokenizers, vocabulary/CPT and language adaptation/retention are outside DM1. Text labels/IDs are opaque binding identifiers, not linguistic features; use structured projection before DM1 when originating in language. DM2 owns application natural-language/language expansion; DM3 may assist subject to policy. Historical text-intent evidence retained in its original scope, not DM1 qualification; preserve original required witnesses and references, no silent reassignment or cancellation."
   },
   "historicalEvidence": [
     {
@@ -275,7 +282,8 @@
       "deliverable": "新增语言适配语料与独立语言参考",
       "exitEvidence": "缅语为首个新增语言适配 witness，已有语言保持；许可/来源/Unicode/词表训练语料与评估隔离；另一语言按实际需求验证，若需延期由 Owner 明确裁决，不默认为完成",
       "reuseFrom": "M02-LA; LANGUAGE_EXTENSION_RESEARCH A0–A6, R14 tokenizer",
-      "resources": "CPU/PREP"
+      "resources": "CPU/PREP",
+      "roleScope": "DM2_ONLY_LANGUAGE_ADAPTATION"
     },
     {
       "id": "M03-B0",
@@ -300,13 +308,13 @@
       ],
       "priority": "P0",
       "kind": "REQUIRED",
-      "status": "IN_PROGRESS_FEW_B_WEIGHT_ACQUISITION_STARTED",
+      "status": "BLOCKED_WEIGHT_DOWNLOAD_TIMEOUT_V100_TUNNEL_UNREACHABLE",
       "deliverable": "DM2 基模选型及实际训练可行性",
       "exitEvidence": "优先复用13元数据/5 tokenizer/R14实际转换，刷新有实质变化才增量；按任务/语言/许可/参数/算子/训练/生成与类型输出筛选代表，实际 load/gradient/reload；不穷举参数段",
       "reuseFrom": "M03-L1,M03-L0; R12–R15.2; matrix v3; S1/S3/T0",
       "resources": "V100_CPU_GPU_GUARDED",
       "receiptRef": "examples/evolution/decision-model/r4-lp-causal-control-receipt.json",
-      "limitations": "275M causal control passed. 2.7B exact revision download initiated, completion/load/update/reload not established.",
+      "limitations": "275M causal control passed. 2.7B download timed out job_01M93NW74V00QPYYJJ13XQ17CH; tunnel banner timeout job_01M93PXADH00ABR7YE03HEC9WY. Partial weight state unknown; no load/update/reload evidence. Resume exact revision after recovery.",
       "acquisitionJob": "job_01M93NW74V00QPYYJJ13XQ17CH"
     },
     {
@@ -336,7 +344,8 @@
       "deliverable": "DM2 已有基模领域适配与动态任务候选",
       "exitEvidence": "实际训练及 reload；同任务原始基模/直接微调/必要知识或流程训练对照；Few-B主力研究而非只测小头，资源不足记录并选择可行方案；先在开发集筛选，不读取独立测试；记录可复用训练计划；针对所选工具任务训练需要学习的知识/工具提议、typed 绑定或结果消费行为，复用既有 SDK/Ext/formal-tools 与适用 DM1 接口；保留实际调用前后分离，不新增执行框架或强制本可确定化的工具调用",
       "reuseFrom": "M03-L2,M03-L1; R1–R15.2; S3/S4/D0–D4",
-      "resources": "V100_GPU_GUARDED"
+      "resources": "V100_GPU_GUARDED",
+      "preparationReceipt": "examples/evolution/decision-model/r4-dm2-staged-train-receipt.json"
     },
     {
       "id": "M04-B1",
@@ -402,7 +411,8 @@
       "deliverable": "DM2 语言扩展与保持方法实证",
       "exitEvidence": "复用 M03-L2 直接适配对照仅当同语料/任务/源版本/预算适用；否则最小必要匹配控制；实际原词表语言 CPT vs 条件词表扩展及任务适配，保持原语言/领域，测量新语言增长；不要求全候选；训练和开发评价同节点",
       "reuseFrom": "M03-LA,M04-L; A0–A6; R14 tokenizer; M03-L2 actual comparator",
-      "resources": "V100_GPU_GUARDED"
+      "resources": "V100_GPU_GUARDED",
+      "roleScope": "DM2_ONLY_LANGUAGE_ADAPTATION"
     },
     {
       "id": "M04-C",
@@ -861,6 +871,16 @@
       "BTrainSha256": "7af44e37f1ecd2025892c03c89bced9fb4b153a5250bcde0e6c6f61e6ace4f62",
       "LTrainSha256": "a061f7bd81b3d52cf0ea693e19506882afc1acd561f8f75d7ad3435fbcaa4d38"
     },
-    "dm1Development": "DM0_SUFFICIENT_ON_CURRENT_SMALL_DEVELOPMENT_PANEL_ONLY"
+    "dm1Development": "DM0_SUFFICIENT_ON_CURRENT_SMALL_DEVELOPMENT_PANEL_ONLY",
+    "dm2DataPreparation": {
+      "status": "STAGED_TRAIN_COMPILER_PASS",
+      "receiptRef": "examples/evolution/decision-model/r4-dm2-staged-train-receipt.json",
+      "sourceRows": 64,
+      "stages": {
+        "PROPOSE": 64,
+        "ADVISE": 56
+      },
+      "training": "NOT_RUN"
+    }
   }
 }
