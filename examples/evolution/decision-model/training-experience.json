@@ -978,6 +978,23 @@
       },
       "decision": "One bounded comparison on same 114 rows,6 epochs,174 updates and original model with label_smoothing=.1; compare per-domain raw accuracy, rejection, high-confidence wrong decisions and calibration; no independent test. GPU busy at end of turn; actual R4 not executed.",
       "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-development-screen-and-r4-preflight",
+      "status": "OBSERVED",
+      "source": "r4-execution-preparation-evidence.json; r3-development-screen-conditioned.json; r3-development-screen-unconditioned.json",
+      "observation": {
+        "r3Catalog": "NO_FEASIBLE_CALIBRATION",
+        "r3Workshop": "VALIDATION_RATES_NOT_MET",
+        "workshopRateFailures": 13,
+        "actualR3CheckpointReadback": "PASS",
+        "actualUnqualifiedCandidateRejected": "CALIBRATION_IDENTITY",
+        "r4PreparedRequests": 224,
+        "r4SameRequestsAsR3": true,
+        "r4Training": "NOT_RUN_GPU_BUSY"
+      },
+      "decision": "Use the automated development-only per-contract screen for R4 and future domains. Never confuse partial calibration with validation or independent qualification. Physical GPU occupancy prevents R4 actual training; no repeated experiment or new data generation while waiting. Execute previously frozen R4 when resources permit.",
+      "quality": "NOT_QUALIFIED"
     }
   ]
 }
