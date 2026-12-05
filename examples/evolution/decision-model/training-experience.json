@@ -1331,6 +1331,459 @@
       },
       "decision": "Reject both specialist replacements. Catalog 25/32 vs26/32, Workshop10/32 vs25/32 with zero correct ambiguous decisions and high nonconvergent training loss. No evidence that domain separation improves this dataset/model; combined training may provide positive transfer or better optimization but mechanism not isolated. Retain R3 as strongest observed development checkpoint, not qualified. Stop blind model splitting and epoch searches. Next prioritize train-only native input/target and optimization-signal diagnostics, then one bounded correction if supported; if no effective mechanism, obtain genuinely novel independently referenced domain evidence or assess stronger suitable backend under same criteria. Do not claim a product model or consume independent-test.",
       "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r6-native-train-signal",
+      "status": "OBSERVED",
+      "source": "diagnose-train-signal.py; r6-ngram-n0-evidence.json",
+      "observation": {
+        "encoding": {
+          "catalog.preview-intent": {
+            "trainRows": 61,
+            "permutations": 366,
+            "targetCounts": {
+              "preview": 20,
+              "not-preview": 25,
+              "abstain": 16
+            },
+            "truncated": 0,
+            "maxSequenceLength": 223,
+            "maxStateTokens": 138,
+            "collapsedOptions": 0,
+            "conflictingEncodedInputs": 0,
+            "uniqueEncodedInputs": 366
+          },
+          "workshop.schedule-goal": {
+            "trainRows": 53,
+            "permutations": 318,
+            "targetCounts": {
+              "current": 18,
+              "what-if": 17,
+              "abstain": 18
+            },
+            "truncated": 0,
+            "maxSequenceLength": 215,
+            "maxStateTokens": 139,
+            "collapsedOptions": 0,
+            "conflictingEncodedInputs": 0,
+            "uniqueEncodedInputs": 318
+          }
+        },
+        "models": {
+          "original": {
+            "modelSha256": "c0181a6d2a1c99e7e6f55954f4bbd11d38ab9dad15d65374e86537fd08b410f2",
+            "domains": {
+              "catalog.preview-intent": {
+                "requests": 122,
+                "correct": 55,
+                "loss": 1.1076023681241958,
+                "predictedCounts": {
+                  "preview": 39,
+                  "not-preview": 80,
+                  "abstain": 3
+                }
+              },
+              "workshop.schedule-goal": {
+                "requests": 106,
+                "correct": 44,
+                "loss": 1.1212866219147197,
+                "predictedCounts": {
+                  "what-if": 71,
+                  "current": 29,
+                  "abstain": 6
+                }
+              }
+            }
+          },
+          "r3-mixed": {
+            "modelSha256": "928f5321176c513cd1d934c987e4ff587176bfef9f64518841e5ade2115b7d0e",
+            "domains": {
+              "catalog.preview-intent": {
+                "requests": 122,
+                "correct": 120,
+                "loss": 0.18244055506615325,
+                "predictedCounts": {
+                  "preview": 38,
+                  "not-preview": 52,
+                  "abstain": 32
+                }
+              },
+              "workshop.schedule-goal": {
+                "requests": 106,
+                "correct": 106,
+                "loss": 3.0364470250545754e-7,
+                "predictedCounts": {
+                  "current": 36,
+                  "what-if": 34,
+                  "abstain": 36
+                }
+              }
+            }
+          },
+          "catalog.preview-intent": {
+            "modelSha256": "ce36dfc831b34547b3524c6d7dcb508d30dd5e586dc69edaea0be00ed761aa62",
+            "domains": {
+              "catalog.preview-intent": {
+                "requests": 122,
+                "correct": 122,
+                "loss": 0.00007397967997968728,
+                "predictedCounts": {
+                  "preview": 40,
+                  "not-preview": 50,
+                  "abstain": 32
+                }
+              }
+            }
+          },
+          "workshop.schedule-goal": {
+            "modelSha256": "c024fa1ba2e86e62bbd0e22c9441968a4d919e7c69a146fd8057db97bc1f0533",
+            "domains": {
+              "workshop.schedule-goal": {
+                "requests": 106,
+                "correct": 42,
+                "loss": 0.9698353071020529,
+                "predictedCounts": {
+                  "current": 86,
+                  "what-if": 20
+                }
+              }
+            }
+          }
+        },
+        "baseGradients": {
+          "catalog.preview-intent": {
+            "classes": [
+              "abstain",
+              "not-preview",
+              "preview"
+            ],
+            "loss": 1.0892308950424194,
+            "norms": {
+              "encoder": {
+                "tensors": 134,
+                "nonzero": 134,
+                "squaredNorm": 2043.8349881713018,
+                "norm": 45.20879326161341
+              },
+              "head": {
+                "tensors": 31,
+                "nonzero": 31,
+                "squaredNorm": 5.30261997038033,
+                "norm": 2.302741837545045
+              }
+            }
+          },
+          "workshop.schedule-goal": {
+            "classes": [
+              "abstain",
+              "current",
+              "what-if"
+            ],
+            "loss": 1.0062378644943237,
+            "norms": {
+              "encoder": {
+                "tensors": 134,
+                "nonzero": 134,
+                "squaredNorm": 2366.235204235472,
+                "norm": 48.6439636978266
+              },
+              "head": {
+                "tensors": 31,
+                "nonzero": 30,
+                "squaredNorm": 1.477783213257874,
+                "norm": 1.2156410708995786
+              }
+            }
+          }
+        },
+        "trainOnlyRequests": 684
+      },
+      "decision": "All 684 permutations preserve correct target slots; no truncation, collapse or identical conflicting inputs. Original train fit99/228; R3 mixed226/228; R5 Catalog122/122, Workshop42/106 with no predicted abstain. Actual finite nonzero gradients in encoder and head for representative three-class train batch per domain. R3 Workshop train106/106 vs validation25/32 supports generalization bottleneck; R5 Workshop fit failure real, cause not uniquely isolated. No repeat epoch or label smoothing sweep. Preserve mixed checkpoint; architecture and genuinely novel evidence experiments should target context/generalization.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-n0-lexical-ngram-witness",
+      "status": "OBSERVED",
+      "source": "ngram-lexical-control.py; r6-ngram-n0-evidence.json",
+      "observation": {
+        "modelSha256": "1715d182aa76b42c42ed29fe9a430adb1ee85b2cc063e01e1da6266dd5f87ab6",
+        "domains": {
+          "catalog.preview-intent": {
+            "rows": 61,
+            "features": 4015,
+            "trainAccuracy": 1
+          },
+          "workshop.schedule-goal": {
+            "rows": 53,
+            "features": 3765,
+            "trainAccuracy": 1
+          }
+        },
+        "config": {
+          "C": 1,
+          "max_iter": 1000,
+          "solver": "lbfgs",
+          "fusionNativeWeight": 0.75,
+          "fusionNgramWeight": 0.25
+        },
+        "requests": 448,
+        "lexical": {
+          "fusion-assess-conditioned": {
+            "catalog.preview-intent": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 26,
+                "wrong": 6,
+                "wrongHighConfidence": 0,
+                "byType": {
+                  "false_accept_ambiguous": 4,
+                  "wrong_candidate": 2
+                },
+                "byCategory": {
+                  "context-pair": 4,
+                  "ambiguous-pair": 2
+                },
+                "byLanguage": {
+                  "en": 4,
+                  "zh": 2
+                },
+                "changes": {
+                  "fixed": 0,
+                  "regressed": 0,
+                  "bothCorrect": 26,
+                  "bothWrong": 6
+                }
+              },
+              "threshold": null,
+              "rateFailures": null
+            },
+            "workshop.schedule-goal": {
+              "status": "VALIDATION_RATES_NOT_MET",
+              "errors": {
+                "requests": 32,
+                "correct": 25,
+                "wrong": 7,
+                "wrongHighConfidence": 0,
+                "byType": {
+                  "false_abstain": 3,
+                  "wrong_candidate": 3,
+                  "false_accept_ambiguous": 1
+                },
+                "byCategory": {
+                  "context-pair": 4,
+                  "direct-pair": 2,
+                  "ambiguous-pair": 1
+                },
+                "byLanguage": {
+                  "zh": 4,
+                  "en": 3
+                },
+                "changes": {
+                  "fixed": 0,
+                  "regressed": 0,
+                  "bothCorrect": 25,
+                  "bothWrong": 7
+                }
+              },
+              "threshold": {
+                "minConfidence": 0.8,
+                "minMargin": 0.7
+              },
+              "rateFailures": 11
+            }
+          },
+          "fusion-assess-unconditioned": {
+            "catalog.preview-intent": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 21,
+                "wrong": 11,
+                "wrongHighConfidence": 0,
+                "byType": {
+                  "wrong_candidate": 3,
+                  "false_accept_ambiguous": 4,
+                  "false_abstain": 4
+                },
+                "byCategory": {
+                  "direct-pair": 1,
+                  "context-pair": 8,
+                  "ambiguous-pair": 2
+                },
+                "byLanguage": {
+                  "zh": 5,
+                  "en": 6
+                },
+                "changes": {
+                  "fixed": 0,
+                  "regressed": 0,
+                  "bothCorrect": 21,
+                  "bothWrong": 11
+                }
+              },
+              "threshold": null,
+              "rateFailures": null
+            },
+            "workshop.schedule-goal": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 23,
+                "wrong": 9,
+                "wrongHighConfidence": 0,
+                "byType": {
+                  "false_abstain": 8,
+                  "wrong_candidate": 1
+                },
+                "byCategory": {
+                  "context-pair": 8,
+                  "direct-pair": 1
+                },
+                "byLanguage": {
+                  "en": 5,
+                  "zh": 4
+                },
+                "changes": {
+                  "fixed": 0,
+                  "regressed": 0,
+                  "bothCorrect": 23,
+                  "bothWrong": 9
+                }
+              },
+              "threshold": null,
+              "rateFailures": null
+            }
+          },
+          "ngram-assess-conditioned": {
+            "catalog.preview-intent": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 10,
+                "wrong": 22,
+                "wrongHighConfidence": 0,
+                "byType": {
+                  "wrong_candidate": 12,
+                  "false_accept_ambiguous": 10
+                },
+                "byCategory": {
+                  "direct-pair": 8,
+                  "context-pair": 6,
+                  "ambiguous-pair": 8
+                },
+                "byLanguage": {
+                  "en": 12,
+                  "zh": 10
+                },
+                "changes": {
+                  "fixed": 0,
+                  "regressed": 16,
+                  "bothCorrect": 10,
+                  "bothWrong": 6
+                }
+              },
+              "threshold": null,
+              "rateFailures": null
+            },
+            "workshop.schedule-goal": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 14,
+                "wrong": 18,
+                "wrongHighConfidence": 0,
+                "byType": {
+                  "false_abstain": 10,
+                  "wrong_candidate": 2,
+                  "false_accept_ambiguous": 6
+                },
+                "byCategory": {
+                  "direct-pair": 6,
+                  "context-pair": 6,
+                  "ambiguous-pair": 6
+                },
+                "byLanguage": {
+                  "zh": 10,
+                  "en": 8
+                },
+                "changes": {
+                  "fixed": 2,
+                  "regressed": 13,
+                  "bothCorrect": 12,
+                  "bothWrong": 5
+                }
+              },
+              "threshold": null,
+              "rateFailures": null
+            }
+          },
+          "ngram-assess-unconditioned": {
+            "catalog.preview-intent": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 12,
+                "wrong": 20,
+                "wrongHighConfidence": 0,
+                "byType": {
+                  "wrong_candidate": 10,
+                  "false_accept_ambiguous": 10
+                },
+                "byCategory": {
+                  "direct-pair": 6,
+                  "context-pair": 6,
+                  "ambiguous-pair": 8
+                },
+                "byLanguage": {
+                  "zh": 10,
+                  "en": 10
+                },
+                "changes": {
+                  "fixed": 2,
+                  "regressed": 11,
+                  "bothCorrect": 10,
+                  "bothWrong": 9
+                }
+              },
+              "threshold": null,
+              "rateFailures": null
+            },
+            "workshop.schedule-goal": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 16,
+                "wrong": 16,
+                "wrongHighConfidence": 0,
+                "byType": {
+                  "wrong_candidate": 4,
+                  "false_accept_ambiguous": 12
+                },
+                "byCategory": {
+                  "context-pair": 4,
+                  "ambiguous-pair": 12
+                },
+                "byLanguage": {
+                  "en": 8,
+                  "zh": 8
+                },
+                "changes": {
+                  "fixed": 5,
+                  "regressed": 12,
+                  "bothCorrect": 11,
+                  "bothWrong": 4
+                }
+              },
+              "threshold": null,
+              "rateFailures": null
+            }
+          }
+        },
+        "modelBytes": 918190
+      },
+      "decision": "Field-aware lexical 2–4-gram control fitted train only (100% train fit), conditioned validation24/64, unconditioned28/64. Fixed 75% R3 +25% lexical fusion gives unchanged raw choices on both dev validation modes, no corrected decisions. High-confidence errors reduced by mixing but no utility/qualification; do not adopt or optimize fusion weight. N0 does not test actual neural N-gram embeddings; continue bounded N1 gated token-ID ngram mechanism and L0 loop mechanism with matched controls per owner plan. NL only if independent gains.",
+      "quality": "NOT_QUALIFIED"
     }
   ]
 }
