@@ -4890,6 +4890,57 @@
       },
       "decision": "Separate runtime feature/scoring module from training/evaluation harness. Consume pinned 28-param artifact in ordinary SDK Workflow; native tool authority and bounded evidence/solver invocations remain independent of model. Simulated measurement source, no production data or quality claim. Reuse existing solver and SDK unchanged.",
       "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "r4-dm2-real-tool-development-negative",
+      "status": "OBSERVED_DEVELOPMENT_NEGATIVE_RESULT",
+      "source": "examples/evolution/decision-model/r4-dm2-domain/dev/receipt.json",
+      "diagnostic": "examples/evolution/decision-model/r4-dm2-domain/dev/diagnostics.json",
+      "executionJobs": [
+        "job_01M93RDP6T00H0ESKSG3FFVRY",
+        "job_01M93RS9WD00DAW2HRKRTAM7YK",
+        "job_01M93RWAEC00GYXVW7BN6ZKDBD"
+      ],
+      "observation": {
+        "base": {
+          "proposalJson": 6,
+          "validExpectedAction": 0,
+          "correctCallSet": 0,
+          "focusMatch": 0,
+          "factsMatch": 0,
+          "expectedAsk": 2,
+          "correctAsk": 0,
+          "nativeCalls": 0,
+          "postJson": 0,
+          "postSchemaAndFocus": 0,
+          "necessaryGate": 0,
+          "effects": 0,
+          "cases": 16,
+          "proposalFocusDistribution": {
+            "UNSPECIFIED": 16
+          }
+        },
+        "tuned": {
+          "proposalJson": 16,
+          "validExpectedAction": 14,
+          "correctCallSet": 8,
+          "focusMatch": 4,
+          "factsMatch": 8,
+          "expectedAsk": 2,
+          "correctAsk": 0,
+          "nativeCalls": 18,
+          "postJson": 8,
+          "postSchemaAndFocus": 2,
+          "necessaryGate": 0,
+          "effects": 0,
+          "cases": 16,
+          "proposalFocusDistribution": {
+            "feasibility": 16
+          }
+        }
+      },
+      "decision": "Do not qualify the rank16 final-hidden adapter. It learns JSON shape but collapses focus; wrong call sets, no required ASK, unsupported amounts. Preserve negative evidence. Next train compact semantic decisions separated from native exact binding and authoritative arithmetic; verify changed scope identity if projection changes; constrain grounded output and compare actual tool use. Escalate to internal-layer adaptation only after targeted semantic evidence. Fix scorer so invalid empty proposals never receive credit. No independent test.",
+      "quality": "NOT_QUALIFIED"
     }
   ]
 }

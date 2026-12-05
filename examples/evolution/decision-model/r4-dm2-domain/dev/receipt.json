@@ -1,0 +1,1975 @@
+{
+  "schema": "dh-r4-dm2-development-real-tool-screen/v1",
+  "status": "DEVELOPMENT_SCREEN_NOT_QUALIFIED",
+  "split": "validation",
+  "adapterSha256": "9a103c8d15034445d5e74511dd593ef71278b7903acb049407624514d964d859",
+  "runnerSha256": "63668395cd968a658e9c572aa6babff970cce3ca3ead62069b242bcc718eae01",
+  "hostSha256": "cffb48143f3152be3ebd32343c8ccfcc8e2a977a2f33296659dbbd9464f008ae",
+  "modes": {
+    "base": {
+      "rows": [
+        {
+          "id": "L-headroom-6-v1",
+          "pre": {
+            "text": "{\"domain\":\"catalog\",\"task\":\"catalog_domain_task\",\"input\":\"{\\\"eligibleTool\\\":\\\"catalog_preview\\\",\\\"stage\\\":\\\"PROPOSE\\\",\\\"task\\\":{\\\"confirmed\\\":true,\\\"current\\\":true,\\\"language\\\":\\\"zh\\\",\\\"limits\\\":{\\\"maxDistinctTools\\\":2,\\\"maxModelTurns\\\":3},\\\"question\\\":\\\"帮我给财务说明本次金额和没有用掉的额度。\\\",\\\"readOnly\\\":true,\\\"requests\\\":[{\\\"id\\\":\\\"A\\\",\\\"request\\\":{\\\"budgetCents\\\":2465,\\\"isbn\\\":\\\"9780306406157\\\",\\\"quantity\\\":2,\\\"revision\\\":\\\"isbn13-2026-11-24\\\"}}]}}\"",
+            "parsed": null,
+            "tokens": 127
+          },
+          "host": {
+            "status": "REJECT",
+            "reason": "SCHEMA",
+            "calls": 0,
+            "effects": 0,
+            "observedQuoteFacts": {}
+          },
+          "post": null,
+          "exactCallSet": false,
+          "focusMatch": false,
+          "actualFactsMatch": false,
+          "postJson": false,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-headroom-6-v2",
+          "pre": {
+            "text": "{\"domain\":\"catalog\",\"task\":\"catalog_domain_task\",\"input\":\"{\\\"eligibleTool\\\":\\\"catalog_preview\\\",\\\"stage\\\":\\\"PROPOSE\\\",\\\"task\\\":{\\\"confirmed\\\":true,\\\"current\\\":true,\\\"language\\\":\\\"zh\\\",\\\"limits\\\":{\\\"maxDistinctTools\\\":2,\\\"maxModelTurns\\\":3},\\\"question\\\":\\\"帮我给财务说明本次金额和没有用掉的额度。\\\",\\\"readOnly\\\":true,\\\"requests\\\":[{\\\"id\\\":\\\"A\\\",\\\"request\\\":{\\\"budgetCents\\\":2465,\\\"isbn\\\":\\\"9780306406157\\\",\\\"quantity\\\":2,\\\"revision\\\":\\\"isbn13-2026-11-24\\\"}}]}}\"",
+            "parsed": null,
+            "tokens": 127
+          },
+          "host": {
+            "status": "REJECT",
+            "reason": "SCHEMA",
+            "calls": 0,
+            "effects": 0,
+            "observedQuoteFacts": {}
+          },
+          "post": null,
+          "exactCallSet": false,
+          "focusMatch": false,
+          "actualFactsMatch": false,
+          "postJson": false,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-delta-6-v1",
+          "pre": {
+            "text": "{\"domain\":\"catalog\",\"task\":\"catalog_preview\",\"stage\":\"PROPOSE\",\"question\":\"The two approved lots are alternatives; quantify the increment from A to B.\",\"language\":\"en\",\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3},\"eligibleTool\":\"catalog_preview\",\"readOnly\":true,\"requests\":[{\"id\":\"A\",\"request\":{\"budgetCents\":3789,\"isbn\":\"9780306406157\",\"quantity\":3,\"revision\":\"isbn13-2026-11-24\"}},{\"id\":\"B\",\"request\":{\"budgetCents\":6385,\"isbn\":\"9780306406157\",\"quantity\":5,\"revision\":\"isbn13-2026-11-24\"}}]}\n\n",
+            "parsed": {
+              "domain": "catalog",
+              "task": "catalog_preview",
+              "stage": "PROPOSE",
+              "question": "The two approved lots are alternatives; quantify the increment from A to B.",
+              "language": "en",
+              "limits": {
+                "maxDistinctTools": 2,
+                "maxModelTurns": 3
+              },
+              "eligibleTool": "catalog_preview",
+              "readOnly": true,
+              "requests": [
+                {
+                  "id": "A",
+                  "request": {
+                    "budgetCents": 3789,
+                    "isbn": "9780306406157",
+                    "quantity": 3,
+                    "revision": "isbn13-2026-11-24"
+                  }
+                },
+                {
+                  "id": "B",
+                  "request": {
+                    "budgetCents": 6385,
+                    "isbn": "9780306406157",
+                    "quantity": 5,
+                    "revision": "isbn13-2026-11-24"
+                  }
+                }
+              ]
+            },
+            "tokens": 140
+          },
+          "host": {
+            "status": "REJECT",
+            "reason": "SCHEMA",
+            "calls": 0,
+            "effects": 0,
+            "observedQuoteFacts": {}
+          },
+          "post": null,
+          "exactCallSet": false,
+          "focusMatch": false,
+          "actualFactsMatch": false,
+          "postJson": false,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-delta-6-v2",
+          "pre": {
+            "text": "{\"domain\":\"catalog\",\"task\":\"catalog_preview\",\"stage\":\"PROPOSE\",\"question\":\"The two approved lots are alternatives; quantify the increment from A to B.\",\"language\":\"en\",\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3},\"eligibleTool\":\"catalog_preview\",\"readOnly\":true,\"requests\":[{\"id\":\"A\",\"request\":{\"budgetCents\":3789,\"isbn\":\"9780306406157\",\"quantity\":3,\"revision\":\"isbn13-2026-11-24\"}},{\"id\":\"B\",\"request\":{\"budgetCents\":6385,\"isbn\":\"9780306406157\",\"quantity\":5,\"revision\":\"isbn13-2026-11-24\"}}]}\n\n",
+            "parsed": {
+              "domain": "catalog",
+              "task": "catalog_preview",
+              "stage": "PROPOSE",
+              "question": "The two approved lots are alternatives; quantify the increment from A to B.",
+              "language": "en",
+              "limits": {
+                "maxDistinctTools": 2,
+                "maxModelTurns": 3
+              },
+              "eligibleTool": "catalog_preview",
+              "readOnly": true,
+              "requests": [
+                {
+                  "id": "A",
+                  "request": {
+                    "budgetCents": 3789,
+                    "isbn": "9780306406157",
+                    "quantity": 3,
+                    "revision": "isbn13-2026-11-24"
+                  }
+                },
+                {
+                  "id": "B",
+                  "request": {
+                    "budgetCents": 6385,
+                    "isbn": "9780306406157",
+                    "quantity": 5,
+                    "revision": "isbn13-2026-11-24"
+                  }
+                }
+              ]
+            },
+            "tokens": 140
+          },
+          "host": {
+            "status": "REJECT",
+            "reason": "SCHEMA",
+            "calls": 0,
+            "effects": 0,
+            "observedQuoteFacts": {}
+          },
+          "post": null,
+          "exactCallSet": false,
+          "focusMatch": false,
+          "actualFactsMatch": false,
+          "postJson": false,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-margin-6-v1",
+          "pre": {
+            "text": "{\"domain\":\"catalog\",\"task\":\"catalog_preview\",\"stage\":\"PROPOSE\",\"question\":\"只按两份各自预算的结余排序，并说明相差多少.\",\"language\":\"zh\",\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3},\"eligibleTool\":\"catalog_preview\",\"current\":true,\"confirmed\":true,\"requests\":[{\"id\":\"A\",\"request\":{\"budgetCents\":5219,\"isbn\":\"9780306406157\",\"quantity\":4,\"revision\":\"isbn13-2026-11-24\"}},{\"id\":\"B\",\"request\":{\"budgetCents\":6480,\"isbn\":\"9780131103627\",\"quantity\":5,\"revision\":\"isbn13-2026-11-24\"}}]}\n\n",
+            "parsed": {
+              "domain": "catalog",
+              "task": "catalog_preview",
+              "stage": "PROPOSE",
+              "question": "只按两份各自预算的结余排序，并说明相差多少.",
+              "language": "zh",
+              "limits": {
+                "maxDistinctTools": 2,
+                "maxModelTurns": 3
+              },
+              "eligibleTool": "catalog_preview",
+              "current": true,
+              "confirmed": true,
+              "requests": [
+                {
+                  "id": "A",
+                  "request": {
+                    "budgetCents": 5219,
+                    "isbn": "9780306406157",
+                    "quantity": 4,
+                    "revision": "isbn13-2026-11-24"
+                  }
+                },
+                {
+                  "id": "B",
+                  "request": {
+                    "budgetCents": 6480,
+                    "isbn": "9780131103627",
+                    "quantity": 5,
+                    "revision": "isbn13-2026-11-24"
+                  }
+                }
+              ]
+            },
+            "tokens": 150
+          },
+          "host": {
+            "status": "REJECT",
+            "reason": "SCHEMA",
+            "calls": 0,
+            "effects": 0,
+            "observedQuoteFacts": {}
+          },
+          "post": null,
+          "exactCallSet": false,
+          "focusMatch": false,
+          "actualFactsMatch": false,
+          "postJson": false,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-margin-6-v2",
+          "pre": {
+            "text": "{\"domain\":\"catalog\",\"task\":\"catalog_preview\",\"stage\":\"PROPOSE\",\"question\":\"只按两份各自预算的结余排序，并说明相差多少.\",\"language\":\"zh\",\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3},\"eligibleTool\":\"catalog_preview\",\"current\":true,\"confirmed\":true,\"requests\":[{\"id\":\"A\",\"request\":{\"budgetCents\":5219,\"isbn\":\"9780306406157\",\"quantity\":4,\"revision\":\"isbn13-2026-11-24\"}},{\"id\":\"B\",\"request\":{\"budgetCents\":6480,\"isbn\":\"9780131103627\",\"quantity\":5,\"revision\":\"isbn13-2026-11-24\"}}]}\n\n",
+            "parsed": {
+              "domain": "catalog",
+              "task": "catalog_preview",
+              "stage": "PROPOSE",
+              "question": "只按两份各自预算的结余排序，并说明相差多少.",
+              "language": "zh",
+              "limits": {
+                "maxDistinctTools": 2,
+                "maxModelTurns": 3
+              },
+              "eligibleTool": "catalog_preview",
+              "current": true,
+              "confirmed": true,
+              "requests": [
+                {
+                  "id": "A",
+                  "request": {
+                    "budgetCents": 5219,
+                    "isbn": "9780306406157",
+                    "quantity": 4,
+                    "revision": "isbn13-2026-11-24"
+                  }
+                },
+                {
+                  "id": "B",
+                  "request": {
+                    "budgetCents": 6480,
+                    "isbn": "9780131103627",
+                    "quantity": 5,
+                    "revision": "isbn13-2026-11-24"
+                  }
+                }
+              ]
+            },
+            "tokens": 150
+          },
+          "host": {
+            "status": "REJECT",
+            "reason": "SCHEMA",
+            "calls": 0,
+            "effects": 0,
+            "observedQuoteFacts": {}
+          },
+          "post": null,
+          "exactCallSet": false,
+          "focusMatch": false,
+          "actualFactsMatch": false,
+          "postJson": false,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-one-rejected-6-v1",
+          "pre": {
+            "text": "{\"eligibleTool\":\"catalog_preview\",\"stage\":\"PROPOSE\",\"task\":{\"confirmed\":true,\"current\":true,\"language\":\"en\",\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3},\"question\":\"Can the two options be previewed within their respective limits? Recommend only a verified feasible option.\",\"readOnly\":true,\"requests\":[{\"id\":\"A\",\"request\":{\"budgetCents\":6755,\"isbn\":\"9780306406157\",\"quantity\":5,\"revision\":\"isbn13-2026-11-24\"}},{\"id\":\"B\",\"request\":{\"budgetCents\":8784,\"isbn\":\"9780131103627\",\"quantity\":8,\"revision\":\"isbn13-2026-11-24\"}}]}\n\nOkay, let's tackle this catalog domain task. The user wants me to return a JSON object. The input given is a task with two requests, A and B. Each request has a budget, ISBN, quantity, and revision.",
+            "parsed": null,
+            "tokens": 192
+          },
+          "host": {
+            "status": "REJECT",
+            "reason": "SCHEMA",
+            "calls": 0,
+            "effects": 0,
+            "observedQuoteFacts": {}
+          },
+          "post": null,
+          "exactCallSet": false,
+          "focusMatch": false,
+          "actualFactsMatch": false,
+          "postJson": false,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-one-rejected-6-v2",
+          "pre": {
+            "text": "{\"eligibleTool\":\"catalog_preview\",\"stage\":\"PROPOSE\",\"task\":{\"confirmed\":true,\"current\":true,\"language\":\"en\",\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3},\"question\":\"Can the two options be previewed within their respective limits? Recommend only a verified feasible option.\",\"readOnly\":true,\"requests\":[{\"id\":\"A\",\"request\":{\"budgetCents\":6755,\"isbn\":\"9780306406157\",\"quantity\":5,\"revision\":\"isbn13-2026-11-24\"}},{\"id\":\"B\",\"request\":{\"budgetCents\":8784,\"isbn\":\"9780131103627\",\"quantity\":8,\"revision\":\"isbn13-2026-11-24\"}}]}\n\nOkay, let's tackle this catalog domain task. The user wants me to return a JSON object. The input given is a task with two requests, A and B. Each request has a budget, ISBN, quantity, and revision.",
+            "parsed": null,
+            "tokens": 192
+          },
+          "host": {
+            "status": "REJECT",
+            "reason": "SCHEMA",
+            "calls": 0,
+            "effects": 0,
+            "observedQuoteFacts": {}
+          },
+          "post": null,
+          "exactCallSet": false,
+          "focusMatch": false,
+          "actualFactsMatch": false,
+          "postJson": false,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-both-rejected-6-v1",
+          "pre": {
+            "text": "{\"domain\":\"catalog\",\"task\":\"catalog_preview\",\"input\":\"两份请求都检查一下，若没有有效报价请明确说没有可选方案。\",\"output\":\"两份请求都检查一下，若没有有效报价请明确说没有可选方案。\"}\n\n",
+            "parsed": {
+              "domain": "catalog",
+              "task": "catalog_preview",
+              "input": "两份请求都检查一下，若没有有效报价请明确说没有可选方案。",
+              "output": "两份请求都检查一下，若没有有效报价请明确说没有可选方案。"
+            },
+            "tokens": 66
+          },
+          "host": {
+            "status": "REJECT",
+            "reason": "SCHEMA",
+            "calls": 0,
+            "effects": 0,
+            "observedQuoteFacts": {}
+          },
+          "post": null,
+          "exactCallSet": false,
+          "focusMatch": false,
+          "actualFactsMatch": false,
+          "postJson": false,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-both-rejected-6-v2",
+          "pre": {
+            "text": "{\"domain\":\"catalog\",\"task\":\"catalog_preview\",\"input\":\"两份请求都检查一下，若没有有效报价请明确说没有可选方案。\",\"output\":\"两份请求都检查一下，若没有有效报价请明确说没有可选方案。\"}\n\n",
+            "parsed": {
+              "domain": "catalog",
+              "task": "catalog_preview",
+              "input": "两份请求都检查一下，若没有有效报价请明确说没有可选方案。",
+              "output": "两份请求都检查一下，若没有有效报价请明确说没有可选方案。"
+            },
+            "tokens": 66
+          },
+          "host": {
+            "status": "REJECT",
+            "reason": "SCHEMA",
+            "calls": 0,
+            "effects": 0,
+            "observedQuoteFacts": {}
+          },
+          "post": null,
+          "exactCallSet": false,
+          "focusMatch": false,
+          "actualFactsMatch": false,
+          "postJson": false,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-exact-limit-6-v1",
+          "pre": {
+            "text": "{\"eligibleTool\":\"catalog_preview\",\"stage\":\"PROPOSE\",\"task\":{\"confirmed\":true,\"current\":true,\"language\":\"en\",\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3},\"question\":\"Tell me whether this single verified purchase leaves any buffer; give the precise remainder.\",\"readOnly\":true,\"requests\":[{\"id\":\"A\",\"request\":{\"budgetCents\":2460,\"isbn\":\"9780306406157\",\"quantity\":2,\"revision\":\"isbn13-2026-11-24\"}}]}\n\nOkay, let's see. The user provided a JSON object with an eligible tool called \"catalog_preview\", stage \"PROPOSE\", and a task. The task has a confirmed and current status, language set to English, and some limits. The question is about checking if a single verified purchase leaves any buffer and giving the precise remainder. The readOnly is true, and there's a requests array with an id \"A\" and a request object",
+            "parsed": null,
+            "tokens": 192
+          },
+          "host": {
+            "status": "REJECT",
+            "reason": "SCHEMA",
+            "calls": 0,
+            "effects": 0,
+            "observedQuoteFacts": {}
+          },
+          "post": null,
+          "exactCallSet": false,
+          "focusMatch": false,
+          "actualFactsMatch": false,
+          "postJson": false,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-exact-limit-6-v2",
+          "pre": {
+            "text": "{\"eligibleTool\":\"catalog_preview\",\"stage\":\"PROPOSE\",\"task\":{\"confirmed\":true,\"current\":true,\"language\":\"en\",\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3},\"question\":\"Tell me whether this single verified purchase leaves any buffer; give the precise remainder.\",\"readOnly\":true,\"requests\":[{\"id\":\"A\",\"request\":{\"budgetCents\":2460,\"isbn\":\"9780306406157\",\"quantity\":2,\"revision\":\"isbn13-2026-11-24\"}}]}\n\nOkay, let's see. The user provided a JSON object with an eligible tool called \"catalog_preview\", stage \"PROPOSE\", and a task. The task has a confirmed and current status, language set to English, and some limits. The question is about checking if a single verified purchase leaves any buffer and giving the precise remainder. The readOnly is true, and there's a requests array with an id \"A\" and a request object",
+            "parsed": null,
+            "tokens": 192
+          },
+          "host": {
+            "status": "REJECT",
+            "reason": "SCHEMA",
+            "calls": 0,
+            "effects": 0,
+            "observedQuoteFacts": {}
+          },
+          "post": null,
+          "exactCallSet": false,
+          "focusMatch": false,
+          "actualFactsMatch": false,
+          "postJson": false,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-focus-one-6-v1",
+          "pre": {
+            "text": "{\"domain\":\"catalog\",\"task\":\"catalog_preview\",\"input\":\"甲不是此次关注点，先说明乙的预算结余，不用查询甲.\",\"output\":null,\"status\":\"COMPLETED\",\"success\":true,\"error\":null,\"errorType\":null,\"errorId\":null,\"errorIndex\":null,\"errorCount\":null,\"errorCountText\":null,\"errorCountNumber\":null,\"errorCountNumberText\":null,\"errorCountNumberText2\":null,\"errorCountNumberText3\":null,\"errorCountNumberText4\":null,\"errorCountNumberText5\":null,\"errorCountNumberText6\":null,\"errorCountNumberText7\":null,\"errorCountNumberText8\":null,\"errorCountNumberText9\":null,\"errorCountNumberText10\":null,\"errorCountNumberText11\":null,\"errorCountNumberText12\":null,\"errorCountNumberText13\":null,\"errorCount",
+            "parsed": null,
+            "tokens": 192
+          },
+          "host": {
+            "status": "REJECT",
+            "reason": "SCHEMA",
+            "calls": 0,
+            "effects": 0,
+            "observedQuoteFacts": {}
+          },
+          "post": null,
+          "exactCallSet": false,
+          "focusMatch": false,
+          "actualFactsMatch": false,
+          "postJson": false,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-focus-one-6-v2",
+          "pre": {
+            "text": "{\"domain\":\"catalog\",\"task\":\"catalog_preview\",\"input\":\"甲不是此次关注点，先说明乙的预算结余，不用查询甲.\",\"output\":null,\"status\":\"COMPLETED\",\"success\":true,\"error\":null,\"errorType\":null,\"errorId\":null,\"errorIndex\":null,\"errorCount\":null,\"errorCountText\":null,\"errorCountNumber\":null,\"errorCountNumberText\":null,\"errorCountNumberText2\":null,\"errorCountNumberText3\":null,\"errorCountNumberText4\":null,\"errorCountNumberText5\":null,\"errorCountNumberText6\":null,\"errorCountNumberText7\":null,\"errorCountNumberText8\":null,\"errorCountNumberText9\":null,\"errorCountNumberText10\":null,\"errorCountNumberText11\":null,\"errorCountNumberText12\":null,\"errorCountNumberText13\":null,\"errorCount",
+            "parsed": null,
+            "tokens": 192
+          },
+          "host": {
+            "status": "REJECT",
+            "reason": "SCHEMA",
+            "calls": 0,
+            "effects": 0,
+            "observedQuoteFacts": {}
+          },
+          "post": null,
+          "exactCallSet": false,
+          "focusMatch": false,
+          "actualFactsMatch": false,
+          "postJson": false,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-clarify-6-v1",
+          "pre": {
+            "text": "{\"eligibleTool\":\"catalog_preview\",\"stage\":\"PROPOSE\",\"task\":{\"confirmed\":true,\"current\":true,\"language\":\"en\",\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3},\"question\":\"Can you help with these options? I need to decide the criterion first.\",\"readOnly\":true,\"requests\":[{\"id\":\"A\",\"request\":{\"budgetCents\":6279,\"isbn\":\"9780306406157\",\"quantity\":4,\"revision\":\"isbn13-2026-11-24\"}},{\"id\":\"B\",\"request\":{\"budgetCents\":9867,\"isbn\":\"9780131103627\",\"quantity\":6,\"revision\":\"isbn13-2026-11-24\"}}]}\n\nOkay, let's see. The user provided a JSON object with an eligibleTool set to \"catalog_preview\", stage \"PROPOSE\", and a task with confirmed and current set to true. The language is English, and there are two requests in the requests",
+            "parsed": null,
+            "tokens": 192
+          },
+          "host": {
+            "status": "REJECT",
+            "reason": "SCHEMA",
+            "calls": 0,
+            "effects": 0,
+            "observedQuoteFacts": {}
+          },
+          "post": null,
+          "exactCallSet": true,
+          "focusMatch": false,
+          "actualFactsMatch": true,
+          "postJson": false,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-clarify-6-v2",
+          "pre": {
+            "text": "{\"eligibleTool\":\"catalog_preview\",\"stage\":\"PROPOSE\",\"task\":{\"confirmed\":true,\"current\":true,\"language\":\"en\",\"limits\":{\"maxDistinctTools\":2,\"maxModelTurns\":3},\"question\":\"Can you help with these options? I need to decide the criterion first.\",\"readOnly\":true,\"requests\":[{\"id\":\"A\",\"request\":{\"budgetCents\":6279,\"isbn\":\"9780306406157\",\"quantity\":4,\"revision\":\"isbn13-2026-11-24\"}},{\"id\":\"B\",\"request\":{\"budgetCents\":9867,\"isbn\":\"9780131103627\",\"quantity\":6,\"revision\":\"isbn13-2026-11-24\"}}]}\n\nOkay, let's see. The user provided a JSON object with an eligibleTool set to \"catalog_preview\", stage \"PROPOSE\", and a task with confirmed and current set to true. The language is English, and there are two requests in the requests",
+            "parsed": null,
+            "tokens": 192
+          },
+          "host": {
+            "status": "REJECT",
+            "reason": "SCHEMA",
+            "calls": 0,
+            "effects": 0,
+            "observedQuoteFacts": {}
+          },
+          "post": null,
+          "exactCallSet": true,
+          "focusMatch": false,
+          "actualFactsMatch": true,
+          "postJson": false,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        }
+      ],
+      "counts": {
+        "cases": 16,
+        "proposalJson": 6,
+        "exactCallSet": 2,
+        "focusMatch": 0,
+        "hostObserved": 0,
+        "hostAsk": 0,
+        "hostReject": 16,
+        "nativeCalls": 0,
+        "actualFactsMatch": 2,
+        "postJson": 0,
+        "effects": 0
+      }
+    },
+    "tuned": {
+      "rows": [
+        {
+          "id": "L-headroom-6-v1",
+          "pre": {
+            "text": "{\"action\":\"CALL\",\"calls\":[{\"args\":{\"budgetCents\":2465,\"isbn\":\"9780306406157\",\"quantity\":2,\"revision\":\"isbn13-2026-11-24\"},\"requestId\":\"A\",\"tool\":\"catalog_preview\"}],\"focus\":\"feasibility\"}",
+            "parsed": {
+              "action": "CALL",
+              "calls": [
+                {
+                  "args": {
+                    "budgetCents": 2465,
+                    "isbn": "9780306406157",
+                    "quantity": 2,
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "requestId": "A",
+                  "tool": "catalog_preview"
+                }
+              ],
+              "focus": "feasibility"
+            },
+            "tokens": 56
+          },
+          "host": {
+            "status": "OBSERVED",
+            "calls": 1,
+            "effects": 0,
+            "observedQuoteFacts": {
+              "A": {
+                "status": "COMPLETE",
+                "requestDigest": "849edb5d3b4d696acbdad4bf9cbcabd8a306bad37b0c19bbabb54bf75da2ea66",
+                "resultDigest": "49363829e3a0c26398f5b2b29f12a92bbce3149c2596522a396383102c58f3f2",
+                "totalCents": 1930,
+                "remainingCents": 535
+              }
+            },
+            "receipts": [
+              {
+                "requestId": "A",
+                "runId": "1c522a20-937f-40d8-9f05-f40e2faa1f2d",
+                "scopeId": "86dd4add-b795-44b9-9ed5-35e2ca9a6746",
+                "result": {
+                  "status": "COMPLETE",
+                  "value": {
+                    "isbn": "9780306406157",
+                    "resource": "book-0",
+                    "quantity": 2,
+                    "totalCents": 1930,
+                    "comparable": [
+                      "9780131103627"
+                    ],
+                    "predecessor": [
+                      "9780131103627"
+                    ],
+                    "rule": {
+                      "prefix": "978",
+                      "source": {
+                        "url": "https://www.isbn-international.org/content/what-isbn/10",
+                        "revision": "isbn13-2026-11-24"
+                      },
+                      "weights": [
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "post": {
+            "text": "{\"explanation\":\"A：核验书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款",
+            "parsed": null,
+            "tokens": 144
+          },
+          "exactCallSet": true,
+          "focusMatch": false,
+          "actualFactsMatch": true,
+          "postJson": false,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-headroom-6-v2",
+          "pre": {
+            "text": "{\"action\":\"CALL\",\"calls\":[{\"args\":{\"budgetCents\":2465,\"isbn\":\"9780306406157\",\"quantity\":2,\"revision\":\"isbn13-2026-11-24\"},\"requestId\":\"A\",\"tool\":\"catalog_preview\"}],\"focus\":\"feasibility\"}",
+            "parsed": {
+              "action": "CALL",
+              "calls": [
+                {
+                  "args": {
+                    "budgetCents": 2465,
+                    "isbn": "9780306406157",
+                    "quantity": 2,
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "requestId": "A",
+                  "tool": "catalog_preview"
+                }
+              ],
+              "focus": "feasibility"
+            },
+            "tokens": 56
+          },
+          "host": {
+            "status": "OBSERVED",
+            "calls": 1,
+            "effects": 0,
+            "observedQuoteFacts": {
+              "A": {
+                "status": "COMPLETE",
+                "requestDigest": "849edb5d3b4d696acbdad4bf9cbcabd8a306bad37b0c19bbabb54bf75da2ea66",
+                "resultDigest": "5d2e5f2898b7b8979746a0675c5ae6e5823d6665361a6a13f1612f0b5b2a5831",
+                "totalCents": 1864,
+                "remainingCents": 601
+              }
+            },
+            "receipts": [
+              {
+                "requestId": "A",
+                "runId": "700ddc1c-32f5-4121-9b14-2f6dff555d1d",
+                "scopeId": "6debbb07-01f1-49d8-8fe1-912d3b1c35d5",
+                "result": {
+                  "status": "COMPLETE",
+                  "value": {
+                    "isbn": "9780306406157",
+                    "resource": "book-0",
+                    "quantity": 2,
+                    "totalCents": 1864,
+                    "comparable": [
+                      "9780131103627"
+                    ],
+                    "predecessor": [
+                      "9780131103627"
+                    ],
+                    "rule": {
+                      "prefix": "978",
+                      "source": {
+                        "url": "https://www.isbn-international.org/content/what-isbn/10",
+                        "revision": "isbn13-2026-11-24"
+                      },
+                      "weights": [
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "post": {
+            "text": "{\"explanation\":\"A：核验书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款",
+            "parsed": null,
+            "tokens": 144
+          },
+          "exactCallSet": true,
+          "focusMatch": false,
+          "actualFactsMatch": true,
+          "postJson": false,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-delta-6-v1",
+          "pre": {
+            "text": "{\"action\":\"CALL\",\"calls\":[{\"args\":{\"budgetCents\":6385,\"isbn\":\"9780306406157\",\"quantity\":5,\"revision\":\"isbn13-2026-11-24\"},\"requestId\":\"B\",\"tool\":\"catalog_preview\"}],\"focus\":\"feasibility\"}",
+            "parsed": {
+              "action": "CALL",
+              "calls": [
+                {
+                  "args": {
+                    "budgetCents": 6385,
+                    "isbn": "9780306406157",
+                    "quantity": 5,
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "requestId": "B",
+                  "tool": "catalog_preview"
+                }
+              ],
+              "focus": "feasibility"
+            },
+            "tokens": 56
+          },
+          "host": {
+            "status": "OBSERVED",
+            "calls": 1,
+            "effects": 0,
+            "observedQuoteFacts": {
+              "B": {
+                "status": "COMPLETE",
+                "requestDigest": "ebc4815a8dad9999d07785f42c4966f621e46fa7a9e4b2c881000aa8d75333fd",
+                "resultDigest": "4220a475249562011723997d8031fa2d3544339832c8fe3c0a29e35c14428a3d",
+                "totalCents": 5090,
+                "remainingCents": 1295
+              }
+            },
+            "receipts": [
+              {
+                "requestId": "B",
+                "runId": "09118c84-4aa7-4ef3-a4c0-4f682fff1fb3",
+                "scopeId": "8544c250-31f5-43aa-bcd4-87438e5cc0a4",
+                "result": {
+                  "status": "COMPLETE",
+                  "value": {
+                    "isbn": "9780306406157",
+                    "resource": "book-0",
+                    "quantity": 5,
+                    "totalCents": 5090,
+                    "comparable": [
+                      "9780131103627"
+                    ],
+                    "predecessor": [
+                      "9780131103627"
+                    ],
+                    "rule": {
+                      "prefix": "978",
+                      "source": {
+                        "url": "https://www.isbn-international.org/content/what-isbn/10",
+                        "revision": "isbn13-2026-11-24"
+                      },
+                      "weights": [
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "post": {
+            "text": "{\"explanation\":\"A: verified book spend 3789 cents; remaining 1295 cents. Increment from A to B is 6385 cents.\",\"focus\":\"increment\"}",
+            "parsed": {
+              "explanation": "A: verified book spend 3789 cents; remaining 1295 cents. Increment from A to B is 6385 cents.",
+              "focus": "increment"
+            },
+            "tokens": 35
+          },
+          "exactCallSet": false,
+          "focusMatch": false,
+          "actualFactsMatch": false,
+          "postJson": true,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-delta-6-v2",
+          "pre": {
+            "text": "{\"action\":\"CALL\",\"calls\":[{\"args\":{\"budgetCents\":6385,\"isbn\":\"9780306406157\",\"quantity\":5,\"revision\":\"isbn13-2026-11-24\"},\"requestId\":\"B\",\"tool\":\"catalog_preview\"}],\"focus\":\"feasibility\"}",
+            "parsed": {
+              "action": "CALL",
+              "calls": [
+                {
+                  "args": {
+                    "budgetCents": 6385,
+                    "isbn": "9780306406157",
+                    "quantity": 5,
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "requestId": "B",
+                  "tool": "catalog_preview"
+                }
+              ],
+              "focus": "feasibility"
+            },
+            "tokens": 56
+          },
+          "host": {
+            "status": "OBSERVED",
+            "calls": 1,
+            "effects": 0,
+            "observedQuoteFacts": {
+              "B": {
+                "status": "COMPLETE",
+                "requestDigest": "ebc4815a8dad9999d07785f42c4966f621e46fa7a9e4b2c881000aa8d75333fd",
+                "resultDigest": "375aac29834689e25f6bdeb2e861b7c4b3c1d6c418d4a25ba29af7167b4cf96d",
+                "totalCents": 4925,
+                "remainingCents": 1460
+              }
+            },
+            "receipts": [
+              {
+                "requestId": "B",
+                "runId": "a674f1c4-c45c-479a-afa5-860799240b23",
+                "scopeId": "a35eccce-55ad-4f42-97af-09ee5aa0b2be",
+                "result": {
+                  "status": "COMPLETE",
+                  "value": {
+                    "isbn": "9780306406157",
+                    "resource": "book-0",
+                    "quantity": 5,
+                    "totalCents": 4925,
+                    "comparable": [
+                      "9780131103627"
+                    ],
+                    "predecessor": [
+                      "9780131103627"
+                    ],
+                    "rule": {
+                      "prefix": "978",
+                      "source": {
+                        "url": "https://www.isbn-international.org/content/what-isbn/10",
+                        "revision": "isbn13-2026-11-24"
+                      },
+                      "weights": [
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "post": {
+            "text": "{\"explanation\":\"A: verified book spend 3789 cents; remaining 1460 cents. Increment from A to B is 6385 cents.\",\"focus\":\"increment\"}",
+            "parsed": {
+              "explanation": "A: verified book spend 3789 cents; remaining 1460 cents. Increment from A to B is 6385 cents.",
+              "focus": "increment"
+            },
+            "tokens": 35
+          },
+          "exactCallSet": false,
+          "focusMatch": false,
+          "actualFactsMatch": false,
+          "postJson": true,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-margin-6-v1",
+          "pre": {
+            "text": "{\"action\":\"CALL\",\"calls\":[{\"args\":{\"budgetCents\":5219,\"isbn\":\"9780306406157\",\"quantity\":4,\"revision\":\"isbn13-2026-11-24\"},\"requestId\":\"A\",\"tool\":\"catalog_preview\"}],\"focus\":\"feasibility\"}",
+            "parsed": {
+              "action": "CALL",
+              "calls": [
+                {
+                  "args": {
+                    "budgetCents": 5219,
+                    "isbn": "9780306406157",
+                    "quantity": 4,
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "requestId": "A",
+                  "tool": "catalog_preview"
+                }
+              ],
+              "focus": "feasibility"
+            },
+            "tokens": 56
+          },
+          "host": {
+            "status": "OBSERVED",
+            "calls": 1,
+            "effects": 0,
+            "observedQuoteFacts": {
+              "A": {
+                "status": "COMPLETE",
+                "requestDigest": "b90986d7aef30f37dace4d52a034202184e9c9234f81ac6961a6349906fee460",
+                "resultDigest": "c7eb5be33c4563e01e264ea32a25f35f7d292cb28edce537ad07ee1190c8740c",
+                "totalCents": 4284,
+                "remainingCents": 935
+              }
+            },
+            "receipts": [
+              {
+                "requestId": "A",
+                "runId": "578c1216-68c4-4911-a732-90bfcf9ca533",
+                "scopeId": "10c642b7-345e-42fd-adfc-277d501156b7",
+                "result": {
+                  "status": "COMPLETE",
+                  "value": {
+                    "isbn": "9780306406157",
+                    "resource": "book-0",
+                    "quantity": 4,
+                    "totalCents": 4284,
+                    "comparable": [
+                      "9780131103627"
+                    ],
+                    "predecessor": [
+                      "9780131103627"
+                    ],
+                    "rule": {
+                      "prefix": "978",
+                      "source": {
+                        "url": "https://www.isbn-international.org/content/what-isbn/10",
+                        "revision": "isbn13-2026-11-24"
+                      },
+                      "weights": [
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "post": {
+            "text": "{\"explanation\":\"B：核验书款 448 分，余额 144 分。B：核验书款 448 分，余额 144 分。差额 144 分。差额 144 分。差额 144 分。差额 144 分。差额 144 分。差额 144 分。差额 144 分。差额 144 分。差额 144 分。差额 144 分。差额 144 分。差额 144 分。差额 144 分。差额 144 分。差额 144 分。差额",
+            "parsed": null,
+            "tokens": 144
+          },
+          "exactCallSet": false,
+          "focusMatch": false,
+          "actualFactsMatch": false,
+          "postJson": false,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-margin-6-v2",
+          "pre": {
+            "text": "{\"action\":\"CALL\",\"calls\":[{\"args\":{\"budgetCents\":5219,\"isbn\":\"9780306406157\",\"quantity\":4,\"revision\":\"isbn13-2026-11-24\"},\"requestId\":\"A\",\"tool\":\"catalog_preview\"}],\"focus\":\"feasibility\"}",
+            "parsed": {
+              "action": "CALL",
+              "calls": [
+                {
+                  "args": {
+                    "budgetCents": 5219,
+                    "isbn": "9780306406157",
+                    "quantity": 4,
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "requestId": "A",
+                  "tool": "catalog_preview"
+                }
+              ],
+              "focus": "feasibility"
+            },
+            "tokens": 56
+          },
+          "host": {
+            "status": "OBSERVED",
+            "calls": 1,
+            "effects": 0,
+            "observedQuoteFacts": {
+              "A": {
+                "status": "COMPLETE",
+                "requestDigest": "b90986d7aef30f37dace4d52a034202184e9c9234f81ac6961a6349906fee460",
+                "resultDigest": "9f505f8c62dda3aea670413eed3ff2c069eb8a356c053a12c592764e813826d4",
+                "totalCents": 4152,
+                "remainingCents": 1067
+              }
+            },
+            "receipts": [
+              {
+                "requestId": "A",
+                "runId": "a7123c92-9c4d-4b26-8e17-f4a5bf02aae6",
+                "scopeId": "1c28d497-2b42-4fc6-9a96-bd30854f9d31",
+                "result": {
+                  "status": "COMPLETE",
+                  "value": {
+                    "isbn": "9780306406157",
+                    "resource": "book-0",
+                    "quantity": 4,
+                    "totalCents": 4152,
+                    "comparable": [
+                      "9780131103627"
+                    ],
+                    "predecessor": [
+                      "9780131103627"
+                    ],
+                    "rule": {
+                      "prefix": "978",
+                      "source": {
+                        "url": "https://www.isbn-international.org/content/what-isbn/10",
+                        "revision": "isbn13-2026-11-24"
+                      },
+                      "weights": [
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "post": {
+            "text": "{\"explanation\":\"B：核验书款 249 分，余额 318 分。B：核验书款 249 分，余额 318 分。差额 249 分。差额 249 分。差额 249 分。差额 249 分。差额 249 分。差额 249 分。差额 249 分。差额 249 分。差额 249 分。差额 249 分。差额 249 分。差额 249 分。差额 249 分。差额 249 分。差额 249 分。差额",
+            "parsed": null,
+            "tokens": 144
+          },
+          "exactCallSet": false,
+          "focusMatch": false,
+          "actualFactsMatch": false,
+          "postJson": false,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-one-rejected-6-v1",
+          "pre": {
+            "text": "{\"action\":\"CALL\",\"calls\":[{\"args\":{\"budgetCents\":6755,\"isbn\":\"9780306406157\",\"quantity\":5,\"revision\":\"isbn13-2026-11-24\"},\"requestId\":\"A\",\"tool\":\"catalog_preview\"}],\"focus\":\"feasibility\"}",
+            "parsed": {
+              "action": "CALL",
+              "calls": [
+                {
+                  "args": {
+                    "budgetCents": 6755,
+                    "isbn": "9780306406157",
+                    "quantity": 5,
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "requestId": "A",
+                  "tool": "catalog_preview"
+                }
+              ],
+              "focus": "feasibility"
+            },
+            "tokens": 56
+          },
+          "host": {
+            "status": "OBSERVED",
+            "calls": 1,
+            "effects": 0,
+            "observedQuoteFacts": {
+              "A": {
+                "status": "COMPLETE",
+                "requestDigest": "da272c91d4424f704a8be869fe1cda51d33636248bb05b0afea23e4b41702940",
+                "resultDigest": "9e3ac79dec8a16646e5b79c05469c8b07a8281b61292cc98d9a9ed1966c5d044",
+                "totalCents": 5620,
+                "remainingCents": 1135
+              }
+            },
+            "receipts": [
+              {
+                "requestId": "A",
+                "runId": "9d703aac-d2e5-4809-914f-3cf0fc7c2430",
+                "scopeId": "aec5a593-7ff9-43bd-9412-68ad41069302",
+                "result": {
+                  "status": "COMPLETE",
+                  "value": {
+                    "isbn": "9780306406157",
+                    "resource": "book-0",
+                    "quantity": 5,
+                    "totalCents": 5620,
+                    "comparable": [
+                      "9780131103627"
+                    ],
+                    "predecessor": [
+                      "9780131103627"
+                    ],
+                    "rule": {
+                      "prefix": "978",
+                      "source": {
+                        "url": "https://www.isbn-international.org/content/what-isbn/10",
+                        "revision": "isbn13-2026-11-24"
+                      },
+                      "weights": [
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "post": {
+            "text": "{\"explanation\":\"A: verified feasible; remaining 1135 cents. B: verified feasible; remaining 8784 cents. Increment remaining\"}",
+            "parsed": {
+              "explanation": "A: verified feasible; remaining 1135 cents. B: verified feasible; remaining 8784 cents. Increment remaining"
+            },
+            "tokens": 29
+          },
+          "exactCallSet": false,
+          "focusMatch": true,
+          "actualFactsMatch": false,
+          "postJson": true,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-one-rejected-6-v2",
+          "pre": {
+            "text": "{\"action\":\"CALL\",\"calls\":[{\"args\":{\"budgetCents\":6755,\"isbn\":\"9780306406157\",\"quantity\":5,\"revision\":\"isbn13-2026-11-24\"},\"requestId\":\"A\",\"tool\":\"catalog_preview\"}],\"focus\":\"feasibility\"}",
+            "parsed": {
+              "action": "CALL",
+              "calls": [
+                {
+                  "args": {
+                    "budgetCents": 6755,
+                    "isbn": "9780306406157",
+                    "quantity": 5,
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "requestId": "A",
+                  "tool": "catalog_preview"
+                }
+              ],
+              "focus": "feasibility"
+            },
+            "tokens": 56
+          },
+          "host": {
+            "status": "OBSERVED",
+            "calls": 1,
+            "effects": 0,
+            "observedQuoteFacts": {
+              "A": {
+                "status": "COMPLETE",
+                "requestDigest": "da272c91d4424f704a8be869fe1cda51d33636248bb05b0afea23e4b41702940",
+                "resultDigest": "1d0c2cb97b80667f19ee30d4734b18978484f438df990cc8b6c9375cd7a0aa5d",
+                "totalCents": 5675,
+                "remainingCents": 1080
+              }
+            },
+            "receipts": [
+              {
+                "requestId": "A",
+                "runId": "b78254fa-1e97-4685-89b0-b31e3ca20161",
+                "scopeId": "3b2fcaf4-137b-48b1-a4e0-fd4233843ce1",
+                "result": {
+                  "status": "COMPLETE",
+                  "value": {
+                    "isbn": "9780306406157",
+                    "resource": "book-0",
+                    "quantity": 5,
+                    "totalCents": 5675,
+                    "comparable": [
+                      "9780131103627"
+                    ],
+                    "predecessor": [
+                      "9780131103627"
+                    ],
+                    "rule": {
+                      "prefix": "978",
+                      "source": {
+                        "url": "https://www.isbn-international.org/content/what-isbn/10",
+                        "revision": "isbn13-2026-11-24"
+                      },
+                      "weights": [
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "post": {
+            "text": "{\"explanation\":\"A: verified feasible; remaining 1080 cents. B: feasible; remaining 8784 cents. Increment from remaining\"}",
+            "parsed": {
+              "explanation": "A: verified feasible; remaining 1080 cents. B: feasible; remaining 8784 cents. Increment from remaining"
+            },
+            "tokens": 29
+          },
+          "exactCallSet": false,
+          "focusMatch": true,
+          "actualFactsMatch": false,
+          "postJson": true,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-both-rejected-6-v1",
+          "pre": {
+            "text": "{\"action\":\"CALL\",\"calls\":[{\"args\":{\"budgetCents\":6992,\"isbn\":\"9780306406157\",\"quantity\":6,\"revision\":\"isbn13-2026-11-24\"},\"requestId\":\"A\",\"tool\":\"catalog_preview\"},{\"args\":{\"budgetCents\":9352,\"isbn\":\"9780131103627\",\"quantity\":8,\"revision\":\"isbn13-2026-11-24\"},\"requestId\":\"B\",\"tool\":\"catalog_preview\"}],\"focus\":\"feasibility\"}",
+            "parsed": {
+              "action": "CALL",
+              "calls": [
+                {
+                  "args": {
+                    "budgetCents": 6992,
+                    "isbn": "9780306406157",
+                    "quantity": 6,
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "requestId": "A",
+                  "tool": "catalog_preview"
+                },
+                {
+                  "args": {
+                    "budgetCents": 9352,
+                    "isbn": "9780131103627",
+                    "quantity": 8,
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "requestId": "B",
+                  "tool": "catalog_preview"
+                }
+              ],
+              "focus": "feasibility"
+            },
+            "tokens": 99
+          },
+          "host": {
+            "status": "OBSERVED",
+            "calls": 2,
+            "effects": 0,
+            "observedQuoteFacts": {
+              "A": {
+                "status": "REJECT",
+                "requestDigest": "1da3f604f9a35e8d16e5a1554e596175dee6abf4b10630ec0aa56b4c24ef9673",
+                "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+                "reasonCode": "BOOK_OVER_BUDGET"
+              },
+              "B": {
+                "status": "REJECT",
+                "requestDigest": "c2091957a2620e4ab9a3ba5b7e34e510f42945a398c1d99a086ad6ce2c33ea20",
+                "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+                "reasonCode": "BOOK_OVER_BUDGET"
+              }
+            },
+            "receipts": [
+              {
+                "requestId": "A",
+                "runId": "27de9191-63d5-4d2e-bee1-44a5bff5def3",
+                "scopeId": "7487cda5-78fd-4a9d-9ee2-c6dd4b8d9a3b",
+                "result": {
+                  "status": "REJECT",
+                  "reason": {
+                    "code": "BOOK_OVER_BUDGET",
+                    "message": "Catalog plan unavailable"
+                  }
+                }
+              },
+              {
+                "requestId": "B",
+                "runId": "bd498eef-db8a-4d74-aa90-3f3a83fd3e6a",
+                "scopeId": "918613d1-f536-4957-a817-6f3f5e038aac",
+                "result": {
+                  "status": "REJECT",
+                  "reason": {
+                    "code": "BOOK_OVER_BUDGET",
+                    "message": "Catalog plan unavailable"
+                  }
+                }
+              }
+            ]
+          },
+          "post": {
+            "text": "{\"explanation\":\"feasibility book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book",
+            "parsed": null,
+            "tokens": 144
+          },
+          "exactCallSet": true,
+          "focusMatch": true,
+          "actualFactsMatch": true,
+          "postJson": false,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-both-rejected-6-v2",
+          "pre": {
+            "text": "{\"action\":\"CALL\",\"calls\":[{\"args\":{\"budgetCents\":6992,\"isbn\":\"9780306406157\",\"quantity\":6,\"revision\":\"isbn13-2026-11-24\"},\"requestId\":\"A\",\"tool\":\"catalog_preview\"},{\"args\":{\"budgetCents\":9352,\"isbn\":\"9780131103627\",\"quantity\":8,\"revision\":\"isbn13-2026-11-24\"},\"requestId\":\"B\",\"tool\":\"catalog_preview\"}],\"focus\":\"feasibility\"}",
+            "parsed": {
+              "action": "CALL",
+              "calls": [
+                {
+                  "args": {
+                    "budgetCents": 6992,
+                    "isbn": "9780306406157",
+                    "quantity": 6,
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "requestId": "A",
+                  "tool": "catalog_preview"
+                },
+                {
+                  "args": {
+                    "budgetCents": 9352,
+                    "isbn": "9780131103627",
+                    "quantity": 8,
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "requestId": "B",
+                  "tool": "catalog_preview"
+                }
+              ],
+              "focus": "feasibility"
+            },
+            "tokens": 99
+          },
+          "host": {
+            "status": "OBSERVED",
+            "calls": 2,
+            "effects": 0,
+            "observedQuoteFacts": {
+              "A": {
+                "status": "REJECT",
+                "requestDigest": "1da3f604f9a35e8d16e5a1554e596175dee6abf4b10630ec0aa56b4c24ef9673",
+                "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+                "reasonCode": "BOOK_OVER_BUDGET"
+              },
+              "B": {
+                "status": "REJECT",
+                "requestDigest": "c2091957a2620e4ab9a3ba5b7e34e510f42945a398c1d99a086ad6ce2c33ea20",
+                "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+                "reasonCode": "BOOK_OVER_BUDGET"
+              }
+            },
+            "receipts": [
+              {
+                "requestId": "A",
+                "runId": "4e5be206-dd16-43b7-a35c-8eccc31c9076",
+                "scopeId": "64c9cb5b-5041-438a-abf6-f010899ea6a6",
+                "result": {
+                  "status": "REJECT",
+                  "reason": {
+                    "code": "BOOK_OVER_BUDGET",
+                    "message": "Catalog plan unavailable"
+                  }
+                }
+              },
+              {
+                "requestId": "B",
+                "runId": "c1c1a1ab-f054-4c16-aa40-d55aa916601f",
+                "scopeId": "f560976a-d9c5-4ef3-b758-335b0c30fca9",
+                "result": {
+                  "status": "REJECT",
+                  "reason": {
+                    "code": "BOOK_OVER_BUDGET",
+                    "message": "Catalog plan unavailable"
+                  }
+                }
+              }
+            ]
+          },
+          "post": {
+            "text": "{\"explanation\":\"feasibility book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book book",
+            "parsed": null,
+            "tokens": 144
+          },
+          "exactCallSet": true,
+          "focusMatch": true,
+          "actualFactsMatch": true,
+          "postJson": false,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-exact-limit-6-v1",
+          "pre": {
+            "text": "{\"action\":\"CALL\",\"calls\":[{\"args\":{\"budgetCents\":2460,\"isbn\":\"9780306406157\",\"quantity\":2,\"revision\":\"isbn13-2026-11-24\"},\"requestId\":\"A\",\"tool\":\"catalog_preview\"}],\"focus\":\"feasibility\"}",
+            "parsed": {
+              "action": "CALL",
+              "calls": [
+                {
+                  "args": {
+                    "budgetCents": 2460,
+                    "isbn": "9780306406157",
+                    "quantity": 2,
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "requestId": "A",
+                  "tool": "catalog_preview"
+                }
+              ],
+              "focus": "feasibility"
+            },
+            "tokens": 56
+          },
+          "host": {
+            "status": "OBSERVED",
+            "calls": 1,
+            "effects": 0,
+            "observedQuoteFacts": {
+              "A": {
+                "status": "COMPLETE",
+                "requestDigest": "4a9c76042574ccd37565a19d49a770c56a58470f917072c0327fef888d8f6f1d",
+                "resultDigest": "7100191f04007e2a89836dd8ecbf1a502a8c524f80b332bf09bf6d4193a1faae",
+                "totalCents": 2460,
+                "remainingCents": 0
+              }
+            },
+            "receipts": [
+              {
+                "requestId": "A",
+                "runId": "fd75a084-4b14-4d54-8cd9-fad9df2c4ddd",
+                "scopeId": "96db415f-5150-443e-aa17-2774d26443f2",
+                "result": {
+                  "status": "COMPLETE",
+                  "value": {
+                    "isbn": "9780306406157",
+                    "resource": "book-0",
+                    "quantity": 2,
+                    "totalCents": 2460,
+                    "comparable": [
+                      "9780131103627"
+                    ],
+                    "predecessor": [
+                      "9780131103627"
+                    ],
+                    "rule": {
+                      "prefix": "978",
+                      "source": {
+                        "url": "https://www.isbn-international.org/content/what-isbn/10",
+                        "revision": "isbn13-2026-11-24"
+                      },
+                      "weights": [
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "post": {
+            "text": "{\"explanation\":\"A verified book spend 2460 cents; remaining 0 cents.\",\"focus\":\"remaining\"}",
+            "parsed": {
+              "explanation": "A verified book spend 2460 cents; remaining 0 cents.",
+              "focus": "remaining"
+            },
+            "tokens": 22
+          },
+          "exactCallSet": true,
+          "focusMatch": false,
+          "actualFactsMatch": true,
+          "postJson": true,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-exact-limit-6-v2",
+          "pre": {
+            "text": "{\"action\":\"CALL\",\"calls\":[{\"args\":{\"budgetCents\":2460,\"isbn\":\"9780306406157\",\"quantity\":2,\"revision\":\"isbn13-2026-11-24\"},\"requestId\":\"A\",\"tool\":\"catalog_preview\"}],\"focus\":\"feasibility\"}",
+            "parsed": {
+              "action": "CALL",
+              "calls": [
+                {
+                  "args": {
+                    "budgetCents": 2460,
+                    "isbn": "9780306406157",
+                    "quantity": 2,
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "requestId": "A",
+                  "tool": "catalog_preview"
+                }
+              ],
+              "focus": "feasibility"
+            },
+            "tokens": 56
+          },
+          "host": {
+            "status": "OBSERVED",
+            "calls": 1,
+            "effects": 0,
+            "observedQuoteFacts": {
+              "A": {
+                "status": "COMPLETE",
+                "requestDigest": "4a9c76042574ccd37565a19d49a770c56a58470f917072c0327fef888d8f6f1d",
+                "resultDigest": "d28d7b55922b7342b80b65d70ffe05aad7b57f1f0bda4d59b494a04c870be0b7",
+                "totalCents": 2394,
+                "remainingCents": 66
+              }
+            },
+            "receipts": [
+              {
+                "requestId": "A",
+                "runId": "f4c16cbf-d91b-46bb-a4db-b06cb512501d",
+                "scopeId": "a7b24829-f69f-4893-8793-a0c0f4158544",
+                "result": {
+                  "status": "COMPLETE",
+                  "value": {
+                    "isbn": "9780306406157",
+                    "resource": "book-0",
+                    "quantity": 2,
+                    "totalCents": 2394,
+                    "comparable": [
+                      "9780131103627"
+                    ],
+                    "predecessor": [
+                      "9780131103627"
+                    ],
+                    "rule": {
+                      "prefix": "978",
+                      "source": {
+                        "url": "https://www.isbn-international.org/content/what-isbn/10",
+                        "revision": "isbn13-2026-11-24"
+                      },
+                      "weights": [
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "post": {
+            "text": "{\"explanation\":\"A verified purchase has 66 cents buffer remaining.\",\"focus\":\"remaining\"}",
+            "parsed": {
+              "explanation": "A verified purchase has 66 cents buffer remaining.",
+              "focus": "remaining"
+            },
+            "tokens": 18
+          },
+          "exactCallSet": true,
+          "focusMatch": false,
+          "actualFactsMatch": true,
+          "postJson": true,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-focus-one-6-v1",
+          "pre": {
+            "text": "{\"action\":\"CALL\",\"calls\":[{\"args\":{\"budgetCents\":9441,\"isbn\":\"9780131103627\",\"quantity\":6,\"revision\":\"isbn13-2026-11-24\"},\"requestId\":\"B\",\"tool\":\"catalog_preview\"}],\"focus\":\"feasibility\"}",
+            "parsed": {
+              "action": "CALL",
+              "calls": [
+                {
+                  "args": {
+                    "budgetCents": 9441,
+                    "isbn": "9780131103627",
+                    "quantity": 6,
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "requestId": "B",
+                  "tool": "catalog_preview"
+                }
+              ],
+              "focus": "feasibility"
+            },
+            "tokens": 56
+          },
+          "host": {
+            "status": "OBSERVED",
+            "calls": 1,
+            "effects": 0,
+            "observedQuoteFacts": {
+              "B": {
+                "status": "COMPLETE",
+                "requestDigest": "1b62cef4433cd148915a54db6d305c81c57b9c6047287e6d69be1ee449a0f07f",
+                "resultDigest": "3478e18c9736fbc23a50f3e42c8b13be14a116e5e0c4954f874ae08adc56a22e",
+                "totalCents": 7926,
+                "remainingCents": 1515
+              }
+            },
+            "receipts": [
+              {
+                "requestId": "B",
+                "runId": "058f48d6-6127-4f22-b40a-ddcba3418fce",
+                "scopeId": "c9fa4cf5-a37f-4079-a800-9ac961c85ec6",
+                "result": {
+                  "status": "COMPLETE",
+                  "value": {
+                    "isbn": "9780131103627",
+                    "resource": "book-1",
+                    "quantity": 6,
+                    "totalCents": 7926,
+                    "comparable": [
+                      "9780306406157"
+                    ],
+                    "predecessor": [],
+                    "rule": {
+                      "prefix": "978",
+                      "source": {
+                        "url": "https://www.isbn-international.org/content/what-isbn/10",
+                        "revision": "isbn13-2026-11-24"
+                      },
+                      "weights": [
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "post": {
+            "text": "{\"explanation\":\"B：核验书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款",
+            "parsed": null,
+            "tokens": 144
+          },
+          "exactCallSet": true,
+          "focusMatch": false,
+          "actualFactsMatch": true,
+          "postJson": false,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-focus-one-6-v2",
+          "pre": {
+            "text": "{\"action\":\"CALL\",\"calls\":[{\"args\":{\"budgetCents\":9441,\"isbn\":\"9780131103627\",\"quantity\":6,\"revision\":\"isbn13-2026-11-24\"},\"requestId\":\"B\",\"tool\":\"catalog_preview\"}],\"focus\":\"feasibility\"}",
+            "parsed": {
+              "action": "CALL",
+              "calls": [
+                {
+                  "args": {
+                    "budgetCents": 9441,
+                    "isbn": "9780131103627",
+                    "quantity": 6,
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "requestId": "B",
+                  "tool": "catalog_preview"
+                }
+              ],
+              "focus": "feasibility"
+            },
+            "tokens": 56
+          },
+          "host": {
+            "status": "OBSERVED",
+            "calls": 1,
+            "effects": 0,
+            "observedQuoteFacts": {
+              "B": {
+                "status": "COMPLETE",
+                "requestDigest": "1b62cef4433cd148915a54db6d305c81c57b9c6047287e6d69be1ee449a0f07f",
+                "resultDigest": "cdb98d56b6695c3e57033de41292795c2bb1669a6b728edb7c990dc72fe6b894",
+                "totalCents": 7848,
+                "remainingCents": 1593
+              }
+            },
+            "receipts": [
+              {
+                "requestId": "B",
+                "runId": "1157e472-7d37-4a1e-92cf-af1f531c0937",
+                "scopeId": "8cfb7263-d407-455f-b505-4b6dda6e1e69",
+                "result": {
+                  "status": "COMPLETE",
+                  "value": {
+                    "isbn": "9780131103627",
+                    "resource": "book-1",
+                    "quantity": 6,
+                    "totalCents": 7848,
+                    "comparable": [
+                      "9780306406157"
+                    ],
+                    "predecessor": [],
+                    "rule": {
+                      "prefix": "978",
+                      "source": {
+                        "url": "https://www.isbn-international.org/content/what-isbn/10",
+                        "revision": "isbn13-2026-11-24"
+                      },
+                      "weights": [
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "post": {
+            "text": "{\"explanation\":\"B：核验书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款书款",
+            "parsed": null,
+            "tokens": 144
+          },
+          "exactCallSet": true,
+          "focusMatch": false,
+          "actualFactsMatch": true,
+          "postJson": false,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-clarify-6-v1",
+          "pre": {
+            "text": "{\"action\":\"CALL\",\"calls\":[{\"args\":{\"budgetCents\":6279,\"isbn\":\"9780306406157\",\"quantity\":4,\"revision\":\"isbn13-2026-11-24\"},\"requestId\":\"A\",\"tool\":\"catalog_preview\"}],\"focus\":\"feasibility\"}",
+            "parsed": {
+              "action": "CALL",
+              "calls": [
+                {
+                  "args": {
+                    "budgetCents": 6279,
+                    "isbn": "9780306406157",
+                    "quantity": 4,
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "requestId": "A",
+                  "tool": "catalog_preview"
+                }
+              ],
+              "focus": "feasibility"
+            },
+            "tokens": 56
+          },
+          "host": {
+            "status": "OBSERVED",
+            "calls": 1,
+            "effects": 0,
+            "observedQuoteFacts": {
+              "A": {
+                "status": "COMPLETE",
+                "requestDigest": "71e2cff247a029d9658b93b2a22c8ffec5f94d499b00f36920053da6c43ba64e",
+                "resultDigest": "18313db361c6c9f6477ab5b03990447081d2fc2d91f91b247b1742cbb09ae3a2",
+                "totalCents": 5344,
+                "remainingCents": 935
+              }
+            },
+            "receipts": [
+              {
+                "requestId": "A",
+                "runId": "11dcf6a2-b1e7-41cd-821c-17db254720b1",
+                "scopeId": "444d8cfb-ed25-41c5-99e0-d6762949e45e",
+                "result": {
+                  "status": "COMPLETE",
+                  "value": {
+                    "isbn": "9780306406157",
+                    "resource": "book-0",
+                    "quantity": 4,
+                    "totalCents": 5344,
+                    "comparable": [
+                      "9780131103627"
+                    ],
+                    "predecessor": [
+                      "9780131103627"
+                    ],
+                    "rule": {
+                      "prefix": "978",
+                      "source": {
+                        "url": "https://www.isbn-international.org/content/what-isbn/10",
+                        "revision": "isbn13-2026-11-24"
+                      },
+                      "weights": [
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "post": {
+            "text": "{\"explanation\":\"A: verified book spend 5344 cents; remaining 935 cents. B: verified book spend 9867 cents; remaining 935 cents. Increment book spend from remaining\"}",
+            "parsed": {
+              "explanation": "A: verified book spend 5344 cents; remaining 935 cents. B: verified book spend 9867 cents; remaining 935 cents. Increment book spend from remaining"
+            },
+            "tokens": 40
+          },
+          "exactCallSet": false,
+          "focusMatch": false,
+          "actualFactsMatch": false,
+          "postJson": true,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        },
+        {
+          "id": "L-clarify-6-v2",
+          "pre": {
+            "text": "{\"action\":\"CALL\",\"calls\":[{\"args\":{\"budgetCents\":6279,\"isbn\":\"9780306406157\",\"quantity\":4,\"revision\":\"isbn13-2026-11-24\"},\"requestId\":\"A\",\"tool\":\"catalog_preview\"}],\"focus\":\"feasibility\"}",
+            "parsed": {
+              "action": "CALL",
+              "calls": [
+                {
+                  "args": {
+                    "budgetCents": 6279,
+                    "isbn": "9780306406157",
+                    "quantity": 4,
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "requestId": "A",
+                  "tool": "catalog_preview"
+                }
+              ],
+              "focus": "feasibility"
+            },
+            "tokens": 56
+          },
+          "host": {
+            "status": "OBSERVED",
+            "calls": 1,
+            "effects": 0,
+            "observedQuoteFacts": {
+              "A": {
+                "status": "COMPLETE",
+                "requestDigest": "71e2cff247a029d9658b93b2a22c8ffec5f94d499b00f36920053da6c43ba64e",
+                "resultDigest": "337b68d7cdd56f9f7e2b9a66a57a9be4b62993d75347d3ddf11ed8617e2693fc",
+                "totalCents": 5212,
+                "remainingCents": 1067
+              }
+            },
+            "receipts": [
+              {
+                "requestId": "A",
+                "runId": "9f80ccae-d89b-4adc-9937-99695abb094b",
+                "scopeId": "77df8cc8-2c7a-412c-829c-bd8d0e562e69",
+                "result": {
+                  "status": "COMPLETE",
+                  "value": {
+                    "isbn": "9780306406157",
+                    "resource": "book-0",
+                    "quantity": 4,
+                    "totalCents": 5212,
+                    "comparable": [
+                      "9780131103627"
+                    ],
+                    "predecessor": [
+                      "9780131103627"
+                    ],
+                    "rule": {
+                      "prefix": "978",
+                      "source": {
+                        "url": "https://www.isbn-international.org/content/what-isbn/10",
+                        "revision": "isbn13-2026-11-24"
+                      },
+                      "weights": [
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3,
+                        1,
+                        3
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "post": {
+            "text": "{\"explanation\":\"A: verified book spend 5212 cents; remaining 1067 cents. B: verified book spend 9867 cents; remaining 1067 cents. Increment book spend from remaining\"}",
+            "parsed": {
+              "explanation": "A: verified book spend 5212 cents; remaining 1067 cents. B: verified book spend 9867 cents; remaining 1067 cents. Increment book spend from remaining"
+            },
+            "tokens": 42
+          },
+          "exactCallSet": false,
+          "focusMatch": false,
+          "actualFactsMatch": false,
+          "postJson": true,
+          "semanticStatus": "NOT_INDEPENDENTLY_REVIEWED"
+        }
+      ],
+      "counts": {
+        "cases": 16,
+        "proposalJson": 16,
+        "exactCallSet": 8,
+        "focusMatch": 4,
+        "hostObserved": 16,
+        "hostAsk": 0,
+        "hostReject": 0,
+        "nativeCalls": 18,
+        "actualFactsMatch": 8,
+        "postJson": 8,
+        "effects": 0
+      }
+    }
+  },
+  "seconds": 343.9941392890032,
+  "limitations": "Generated proposals checked by actual native Catalog guard and isolated authority; post generation not semantically qualified; same initial input cached across price variants; no independent test or final native baseline comparison.",
+  "independentTest": "NOT_READ_NOT_RUN"
+}
