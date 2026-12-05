@@ -1,5 +1,5 @@
 # R5 builder adversarial review and revision record
-STATUS=BUILDER_CHECKED_INDEPENDENT_REVIEW_PENDING
+STATUS=BUILDER_P1_DELTA_CHECKED_INDEPENDENT_DELTA_PENDING
 BASE=815c765865400153149657a70165986d751cf46d
 
 ## Opposing hypotheses and disposition
@@ -67,3 +67,52 @@ The static ER06Q→ER06V→M07 dependency needs explicit separation of task disp
 - notApplicableRequiresReason: PASS
 - optionalWithoutReasonFails: PASS
 Cumulative 47/47 builder graph/field/predicate checks; independent review still pending. Not a runtime implementation or actual provider result.
+
+## Independent findings delta (#1847/7444278735)
+P1-01: explicit scope receipt readiness vs aggregate closure; applicable predecessor registration, exact identity and stage pins, original hard gates retained, approved successor only, shadow/adoption split. P1-02: exact actual teacher data consumption and independently reviewed attributable matched control; mandatory reconciliation at ER05/M07, no-use exempt, required missing benefit blocks, no backward edge. See JSON policy and MD delta. 45/45 new executable fixture/graph predicates, results embedded in JSON r5P1DeltaChecks and runnable script; inherited 47 builder and 27 independent checks are historical, not rerun or claimed as new qualification. Actual results:
+- 49_nodes_74_edges_unchanged: PASS
+- original_gate_objects_unchanged: PASS
+- 11_scoped_completions_unchanged: PASS
+- candidate_inactive: PASS
+- BR05_basic_independent_of_relation: PASS
+- BR05_missing_applicable_blocks: PASS
+- BR05_unknown_other_blocks: PASS
+- ER05_fallback_independent_of_diagnosis: PASS
+- ER06Q_own_scope_only: PASS
+- ER06V_own_scope_only: PASS
+- ER06V_missing_own_Q_blocks: PASS
+- new_B_M05_not_wait_legacy_B2: PASS
+- original_B_still_requires_B2: PASS
+- original_B_exact_B2_pass: PASS
+- new_B_missing_equivalent_dev_blocks: PASS
+- new_L_without_language_scope_ready: PASS
+- new_L_language_required_blocks: PASS
+- new_L_language_required_pass: PASS
+- unknown_language_blocks: PASS
+- original_L_still_requires_both: PASS
+- original_L_exact_both_pass: PASS
+- affected_successor_unapproved_blocks: PASS
+- affected_successor_approved_equivalent_pass: PASS
+- stale_candidate_blocks: PASS
+- other_scope_blocks: PASS
+- representation_not_required_before_M05: PASS
+- representation_required_at_Q: PASS
+- optional_disposition_resolves_research: PASS
+- optional_disposition_cannot_qualify: PASS
+- required_disposition_blocks: PASS
+- dev_shadow_no_adoption_dependency: PASS
+- dev_shadow_not_actual_adoption: PASS
+- unauthorized_external_shadow_blocks: PASS
+- aggregate_required_other_scope_blocks: PASS
+- teacher_unconsumed_no_forced_experiment: PASS
+- teacher_consumed_absolute_pass_no_benefit_claim: PASS
+- teacher_required_unmeasured_blocks: PASS
+- teacher_unmeasured_nonrequired_no_claim: PASS
+- teacher_negative_no_claim: PASS
+- teacher_negative_required_blocks: PASS
+- teacher_matched_benefit_closes: PASS
+- teacher_stale_recipe_blocks_claim: PASS
+- teacher_missing_actual_split_blocks: PASS
+- teacher_owner_scope_change_no_benefit_claim: PASS
+- teacher_release_no_student_back_edge: PASS
+No actual runtime scheduling, training, independent test, provider call, qualification or activation. No repeated R4 design review.
