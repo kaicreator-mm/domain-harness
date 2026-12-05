@@ -14,6 +14,7 @@ when:
         - 'examples/qualification/typed-decision/**'
         - 'examples/qualification/evolution/**'
         - 'examples/qualification/remote-workflow/**'
+        - 'examples/qualification/workflow-interaction/**'
         - 'examples/qualification/installed/**'
         - '.agents/**'
         - 'docs/specs/domain-harness/**'
@@ -46,6 +47,7 @@ clone:
         - examples/qualification/typed-decision
         - examples/qualification/evolution
         - examples/qualification/remote-workflow
+        - examples/qualification/workflow-interaction
         - examples/qualification/installed
         - .agents
         - docs/specs/domain-harness
