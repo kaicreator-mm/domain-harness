@@ -1,5 +1,7 @@
 import {StandardWorkflowSession,TypedDecisionElement} from '@kaicreator/domain-harness';
 import type {StandardWorkflowOutcome,TypedDecisionRequest,TypedDecisionResult} from '@kaicreator/domain-harness';
+import {decideWithStructuredContext} from '../../native-domain-app/combined/decision-context.js';
+import type {StructuredDecisionContext} from '../../native-domain-app/combined/decision-context.js';
 import {WorkshopElement,validateTasks} from '../../qualification/workshop/plan.js';
 import type {Task,Policy,Plan,SolverElement} from '../../qualification/workshop/plan.js';
 
@@ -15,7 +17,7 @@ type Observation=Readonly<{runId:string;scopeId:string;request:TypedDecisionRequ
  * model output itself as the confirmation. No effect or calendar modification.
  */
 export function runWorkshopDecision(input:WorkshopDecisionInput,facts:Facts,solver:Pick<SolverElement,'solve'>,options:Readonly<{
- decision?:TypedDecisionElement;prior?:Prior;assetRef:string;current:()=>boolean;
+ decision?:TypedDecisionElement;prior?:Prior;structuredGoal?:StructuredDecisionContext;assetRef:string;current:()=>boolean;
  confirm:(suggestion:Goal)=>Promise<Confirmed|undefined>;
  observe?:(value:Observation)=>void;
 }>):Promise<StandardWorkflowOutcome<Plan>>{
@@ -28,16 +30,16 @@ export function runWorkshopDecision(input:WorkshopDecisionInput,facts:Facts,solv
   if(typeof input!=='string')selected=input;
   else {
    const native=/^排程 (current|what-if)(?: ([a-zA-Z0-9_.:-]+))?$/u.exec(input);
-   if(native)selected={goal:native[1] as Goal,...(native[2]?{scenario:native[2]}:{})};
+   if(native&&!options.structuredGoal)selected={goal:native[1] as Goal,...(native[2]?{scenario:native[2]}:{})};
    else{
-    if(!options.decision||!input.trim()||Buffer.byteLength(input)>1024)return stop('ASK','WORKSHOP_GOAL_UNRESOLVED');
+    if((!options.decision&&!options.structuredGoal)||!input.trim()||Buffer.byteLength(input)>1024)return stop('ASK','WORKSHOP_GOAL_UNRESOLVED');
     if(options.prior&&(!['user','assistant'].includes(options.prior.role)||!options.prior.text.trim()||Buffer.byteLength(options.prior.text)>1024))return stop('REJECT','WORKSHOP_CONTEXT_INVALID');
     const eligible=snapshot.scenarios.filter(p=>validateTasks(snapshot.tasks,p).status==='COMPLETE');
     if(!eligible.length)return stop('ASK','WORKSHOP_NO_ELIGIBLE_CONTRAST');
     const request:TypedDecisionRequest={decisionId:'workshop.schedule-goal',revision:'1',goal:'Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.',factsRef:snapshot.current.revision,planRef:'workshop-goal',assetRefs:[options.assetRef],
      context:{utterance:input,task:'Read-only Workshop scheduling; user confirms goal and hypothetical calendar.',currentPolicy:{revision:snapshot.current.revision,horizon:snapshot.current.horizon,closed:snapshot.current.closed},scenarioOptions:eligible.map(p=>({revision:p.revision,horizon:p.horizon,closed:p.closed})),...(options.prior?{visiblePriorTurn:options.prior}:{})},
      candidates:[{id:'current',definition:'Plan using the currently authorized workshop calendar.'},{id:'what-if',definition:'Compare or plan using a hypothetical calendar, selected by the user.'}]};
-    const decision=await options.decision.decide(root,request,options.current);
+    const decision=await decideWithStructuredContext(root,request,options.current,options.decision,options.structuredGoal);
     options.observe?.(structuredClone({runId:root.runId,scopeId:root.scopeId,request,outcome:decision,label:'UNLABELED'}));
     if(decision.status!=='COMPLETE')return decision;
     if(decision.value.kind!=='choice'||!['current','what-if'].includes(decision.value.candidateId))return stop('ASK','WORKSHOP_GOAL_UNRESOLVED');

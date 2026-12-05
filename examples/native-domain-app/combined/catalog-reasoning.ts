@@ -1,5 +1,7 @@
 import { bindWorkflowFunction, createWorkflowSlot, runWorkflowRegion, StandardWorkflowSession } from '@kaicreator/domain-harness';
 import type { InteractionElement, ModelElement, NativeWorkflowContext, ModelRequest, StandardWorkflowOutcome, WorkflowLimits, WorkflowNodeOptions, WorkflowObservation, ExecutionFlowSnapshot, WorkflowRegionDefinition, WorkflowRegionProposal, WorkflowRegionView, TypedDecisionElement, TypedDecisionRequest, TypedDecisionResult } from '@kaicreator/domain-harness';
+import {decideWithStructuredContext} from './decision-context.js';
+import type {StructuredDecisionContext} from './decision-context.js';
 import type { BookCatalogElement, BookRequest, Plan } from './book-catalog.js';
 import type { Receipt } from '../action/authority.js';
 import { finishCatalogReservation } from './catalog-reservation.js';
@@ -39,6 +41,8 @@ export interface CatalogReasoningOptions {
   readonly previewIntent?: string;
   /** Host-authorized visible prior turn, not a label, permission or postdecision result. */
   readonly previewContext?: Readonly<{role:"user"|"assistant";text:string}>;
+  /** Host-authenticated structured response to an issued offer; never derived from text. */
+  readonly structuredPreview?: StructuredDecisionContext;
   /** App-owned qualified pure semantic experience; never an effect or approval. */
   readonly previewExperience?: CatalogPreviewExperience;
   readonly limits?: WorkflowLimits;
@@ -154,8 +158,8 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
     const intent=options.previewIntent?.trim();
     if(intent!==undefined&&(intent.length===0||intent.length>256))return deny('CATALOG_PREVIEW_INTENT_INVALID');
     let typedPreview=false;
-    let nativePreview=intent===undefined?!options.model&&!options.previewExperience&&!options.typedDecision:intent.toLowerCase()==='preview';
-    if(!nativePreview&&options.typedDecision&&!options.model&&!options.previewExperience){
+    let nativePreview=intent===undefined?!options.model&&!options.previewExperience&&!options.typedDecision&&!options.structuredPreview:intent.toLowerCase()==='preview'&&!options.structuredPreview;
+    if(!nativePreview&&(options.typedDecision||options.structuredPreview)&&!options.model&&!options.previewExperience){
       const visible=options.previewContext;
       if(visible!==undefined&&(!['user','assistant'].includes(visible.role)||typeof visible.text!=='string'||!visible.text.trim()||Buffer.byteLength(visible.text)>1024))return deny('CATALOG_PREVIEW_CONTEXT_INVALID');
       const request:TypedDecisionRequest={
@@ -165,7 +169,7 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
         candidates:[{id:'preview',definition:'User wants to see the current price or total cost without placing an order.'},
           {id:'not-preview',definition:'User requests another action, or does not ask for the price preview.'}]
       };
-      const decision=await options.typedDecision.decide(root,request,options.current);
+      const decision=await decideWithStructuredContext(root,request,options.current,options.typedDecision,options.structuredPreview);
       const reportDecision=(guard?:Outcome<Plan>)=>options.observeDecision?.(structuredClone({
         runId:root.runId,scopeId:root.scopeId,request,outcome:decision,...(guard?{guard}:{})
       }));
