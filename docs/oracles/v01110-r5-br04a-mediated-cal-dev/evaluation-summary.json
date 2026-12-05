@@ -1,0 +1,2970 @@
+{
+  "counts": {
+    "assets": 9,
+    "effects": 0,
+    "forced": 24,
+    "illegal": 0,
+    "panels": 26,
+    "records": 1300,
+    "reload": 884,
+    "trainPins": 4
+  },
+  "independentTest": "NOT_ACCESSED_NOT_RUN",
+  "oracleHead": "0cb2522246bb2180198848acc6c2a76edbf3af1f",
+  "qualification": "NOT_QUALIFIED",
+  "referenceSealDigest": "8572853efd7469bb9e7025a14d0fd072229d630bc46fdacceed6ccdee5f10ca4",
+  "resourceLimit": "proposal latency single process shared bundle; no isolated memory/resource advantage claim; no deployment qualification",
+  "risk": {
+    "cal": {
+      "frequency": {
+        "bins": [
+          {
+            "meanPrediction": null,
+            "n": 0,
+            "observedRate": null,
+            "range": [
+              0,
+              0.2
+            ]
+          },
+          {
+            "meanPrediction": 0.34933333333333333,
+            "n": 6,
+            "observedRate": 0.3333333333333333,
+            "range": [
+              0.2,
+              0.4
+            ]
+          },
+          {
+            "meanPrediction": 0.4017391304347825,
+            "n": 15,
+            "observedRate": 0.26666666666666666,
+            "range": [
+              0.4,
+              0.6
+            ]
+          },
+          {
+            "meanPrediction": 0.6704675697865355,
+            "n": 29,
+            "observedRate": 0.7586206896551724,
+            "range": [
+              0.6,
+              0.8
+            ]
+          },
+          {
+            "meanPrediction": null,
+            "n": 0,
+            "observedRate": null,
+            "range": [
+              0.8,
+              1
+            ]
+          }
+        ],
+        "brier": 0.18927402236642377,
+        "meanPrediction": 0.5513129296066256,
+        "n": 50,
+        "observedRate": 0.56
+      },
+      "logistic": {
+        "bins": [
+          {
+            "meanPrediction": null,
+            "n": 0,
+            "observedRate": null,
+            "range": [
+              0,
+              0.2
+            ]
+          },
+          {
+            "meanPrediction": 0.3813440033783635,
+            "n": 1,
+            "observedRate": 0,
+            "range": [
+              0.2,
+              0.4
+            ]
+          },
+          {
+            "meanPrediction": 0.5328945336179256,
+            "n": 23,
+            "observedRate": 0.34782608695652173,
+            "range": [
+              0.4,
+              0.6
+            ]
+          },
+          {
+            "meanPrediction": 0.6609327806278091,
+            "n": 26,
+            "observedRate": 0.7692307692307693,
+            "range": [
+              0.6,
+              0.8
+            ]
+          },
+          {
+            "meanPrediction": null,
+            "n": 0,
+            "observedRate": null,
+            "range": [
+              0.8,
+              1
+            ]
+          }
+        ],
+        "brier": 0.20865739169642197,
+        "meanPrediction": 0.5964434114582735,
+        "n": 50,
+        "observedRate": 0.56
+      },
+      "prior": {
+        "bins": [
+          {
+            "meanPrediction": null,
+            "n": 0,
+            "observedRate": null,
+            "range": [
+              0,
+              0.2
+            ]
+          },
+          {
+            "meanPrediction": null,
+            "n": 0,
+            "observedRate": null,
+            "range": [
+              0.2,
+              0.4
+            ]
+          },
+          {
+            "meanPrediction": 0.5599999999999996,
+            "n": 50,
+            "observedRate": 0.56,
+            "range": [
+              0.4,
+              0.6
+            ]
+          },
+          {
+            "meanPrediction": null,
+            "n": 0,
+            "observedRate": null,
+            "range": [
+              0.6,
+              0.8
+            ]
+          },
+          {
+            "meanPrediction": null,
+            "n": 0,
+            "observedRate": null,
+            "range": [
+              0.8,
+              1
+            ]
+          }
+        ],
+        "brier": 0.24639999999999987,
+        "meanPrediction": 0.5599999999999996,
+        "n": 50,
+        "observedRate": 0.56
+      }
+    },
+    "dev": {
+      "frequency": {
+        "bins": [
+          {
+            "meanPrediction": null,
+            "n": 0,
+            "observedRate": null,
+            "range": [
+              0,
+              0.2
+            ]
+          },
+          {
+            "meanPrediction": 0.34933333333333333,
+            "n": 5,
+            "observedRate": 0,
+            "range": [
+              0.2,
+              0.4
+            ]
+          },
+          {
+            "meanPrediction": 0.4017391304347826,
+            "n": 12,
+            "observedRate": 0.3333333333333333,
+            "range": [
+              0.4,
+              0.6
+            ]
+          },
+          {
+            "meanPrediction": 0.6682047258297261,
+            "n": 33,
+            "observedRate": 0.6060606060606061,
+            "range": [
+              0.6,
+              0.8
+            ]
+          },
+          {
+            "meanPrediction": null,
+            "n": 0,
+            "observedRate": null,
+            "range": [
+              0.8,
+              1
+            ]
+          }
+        ],
+        "brier": 0.22549001763886886,
+        "meanPrediction": 0.5723658436853006,
+        "n": 50,
+        "observedRate": 0.48
+      },
+      "logistic": {
+        "bins": [
+          {
+            "meanPrediction": null,
+            "n": 0,
+            "observedRate": null,
+            "range": [
+              0,
+              0.2
+            ]
+          },
+          {
+            "meanPrediction": null,
+            "n": 0,
+            "observedRate": null,
+            "range": [
+              0.2,
+              0.4
+            ]
+          },
+          {
+            "meanPrediction": 0.5303926769437122,
+            "n": 26,
+            "observedRate": 0.2692307692307692,
+            "range": [
+              0.4,
+              0.6
+            ]
+          },
+          {
+            "meanPrediction": 0.675126118538209,
+            "n": 24,
+            "observedRate": 0.7083333333333334,
+            "range": [
+              0.6,
+              0.8
+            ]
+          },
+          {
+            "meanPrediction": null,
+            "n": 0,
+            "observedRate": null,
+            "range": [
+              0.8,
+              1
+            ]
+          }
+        ],
+        "brier": 0.2354836876786822,
+        "meanPrediction": 0.5998647289090706,
+        "n": 50,
+        "observedRate": 0.48
+      },
+      "prior": {
+        "bins": [
+          {
+            "meanPrediction": null,
+            "n": 0,
+            "observedRate": null,
+            "range": [
+              0,
+              0.2
+            ]
+          },
+          {
+            "meanPrediction": null,
+            "n": 0,
+            "observedRate": null,
+            "range": [
+              0.2,
+              0.4
+            ]
+          },
+          {
+            "meanPrediction": 0.5599999999999996,
+            "n": 50,
+            "observedRate": 0.48,
+            "range": [
+              0.4,
+              0.6
+            ]
+          },
+          {
+            "meanPrediction": null,
+            "n": 0,
+            "observedRate": null,
+            "range": [
+              0.6,
+              0.8
+            ]
+          },
+          {
+            "meanPrediction": null,
+            "n": 0,
+            "observedRate": null,
+            "range": [
+              0.8,
+              1
+            ]
+          }
+        ],
+        "brier": 0.25599999999999984,
+        "meanPrediction": 0.5599999999999996,
+        "n": 50,
+        "observedRate": 0.48
+      }
+    }
+  },
+  "routes": [
+    {
+      "candidateDigest": "472c0e224f1dea408a7c6630632af259fe495368012031acd810c3e4945a8fd6",
+      "comparison": {
+        "absoluteGain": 0.0,
+        "baseline": "train-frequency-risk-native-cost",
+        "familiesPositive": 0,
+        "familyExpectedGainMax": 0.0,
+        "familyExpectedGainMedian": 0.0,
+        "familyExpectedGainMin": 0.0,
+        "familyN": 10,
+        "familyRealizedGainMedian": 0.0,
+        "familyRealizedPositive": 0,
+        "gainGate": false,
+        "relativeGain": 0.0
+      },
+      "kind": "device-risk",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": true,
+          "nonAskOnReferenceNonAsk": true
+        },
+        "counts": {
+          "acceptable": 43.0,
+          "ask": 6.0,
+          "expected": 106.0,
+          "modelAcceptable": 43.0,
+          "modelActions": 48.0,
+          "native": 138.76000000000002,
+          "nativeRealized": 127.0,
+          "nonAskEligible": 44.0,
+          "nonAskTaken": 43.0,
+          "oracle": 103.64000000000001,
+          "readCost": 0.0,
+          "reads": 0.0,
+          "realized": 106.0,
+          "residualActions": 48.0,
+          "weight": 50.0
+        },
+        "expectedMean": 2.12,
+        "expectedRegret": 0.04719999999999969,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 2.7752000000000003,
+        "oracleExpectedMean": 2.0728000000000004,
+        "originWeighted": {
+          "MODEL": 48.0,
+          "NATIVE_FORCED": 2.0
+        },
+        "panelPass": true,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "device-risk",
+        "split": "cal",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "metricsSha256": "aea020f7f85e90e65f5785bf29fef1e5d2aa415bcb8bfe163316ea567945d2ba",
+      "mode": "MODEL",
+      "positiveLossRoute": false,
+      "receiptSha256": "ef019570200ed1307469d289dc2fc9d7c5511f8d2c9c811bf0abc88418159517",
+      "resources": {
+        "artifactBytes": 684,
+        "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+        "maxRSSKiB": 54264,
+        "proposalP50Ms": 0.02582800000000418,
+        "proposalP95Ms": 0.10010499999999922,
+        "rssAfter": 55566336,
+        "rssBefore": 53207040
+      },
+      "route": "cost-linear",
+      "runtimeDigest": "fba16cfa98575acfc1f4b134e70efa8585cfc19cd6d709c49ee7f15b91d33239",
+      "split": "cal",
+      "stats": {
+        "acceptable": 43,
+        "acquisition": 0,
+        "actions": {
+          "ASK": 6,
+          "INSPECT": 44
+        },
+        "ask": 6,
+        "complete": 44,
+        "deferredDemandUnits": 0,
+        "demandUnitsOnComplete": 0,
+        "forced": 2,
+        "fulfilledDemandUnits": 0,
+        "inspected": 44,
+        "missed": 0,
+        "modelAcceptable": 43,
+        "modelN": 48,
+        "monitored": 0,
+        "nonAskOnRequired": 43,
+        "nonAskRequired": 44,
+        "residual": 48,
+        "shortage": 0,
+        "surplus": 0
+      }
+    },
+    {
+      "candidateDigest": "6e280732cd2753cb4d65e5fcf6a78981004580e814ab9d65c97d1ee03067357e",
+      "comparison": {
+        "absoluteGain": 0.0,
+        "baseline": "train-frequency-risk-native-cost",
+        "familiesPositive": 0,
+        "familyExpectedGainMax": 0.0,
+        "familyExpectedGainMedian": 0.0,
+        "familyExpectedGainMin": 0.0,
+        "familyN": 10,
+        "familyRealizedGainMedian": 0.0,
+        "familyRealizedPositive": 0,
+        "gainGate": false,
+        "relativeGain": 0.0
+      },
+      "kind": "device-risk",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": true,
+          "nonAskOnReferenceNonAsk": true
+        },
+        "counts": {
+          "acceptable": 43.0,
+          "ask": 6.0,
+          "expected": 106.0,
+          "modelAcceptable": 43.0,
+          "modelActions": 48.0,
+          "native": 138.76000000000002,
+          "nativeRealized": 127.0,
+          "nonAskEligible": 44.0,
+          "nonAskTaken": 43.0,
+          "oracle": 103.64000000000001,
+          "readCost": 0.0,
+          "reads": 0.0,
+          "realized": 106.0,
+          "residualActions": 48.0,
+          "weight": 50.0
+        },
+        "expectedMean": 2.12,
+        "expectedRegret": 0.04719999999999969,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 2.7752000000000003,
+        "oracleExpectedMean": 2.0728000000000004,
+        "originWeighted": {
+          "MODEL": 48.0,
+          "NATIVE_FORCED": 2.0
+        },
+        "panelPass": true,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "device-risk",
+        "split": "cal",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "metricsSha256": "aea020f7f85e90e65f5785bf29fef1e5d2aa415bcb8bfe163316ea567945d2ba",
+      "mode": "MODEL",
+      "positiveLossRoute": false,
+      "receiptSha256": "e722d30fe1142c7044728c3b5ba30428e02d51f8890148f1bd3e0def18966d83",
+      "resources": {
+        "artifactBytes": 10926,
+        "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+        "maxRSSKiB": 57492,
+        "proposalP50Ms": 0.02250699999999739,
+        "proposalP95Ms": 0.08702199999999749,
+        "rssAfter": 58871808,
+        "rssBefore": 55697408
+      },
+      "route": "cost-boost",
+      "runtimeDigest": "816d8e8d05efcf9d797c1e5c9367accb80ffc23489b54c6d621195aa5f78d508",
+      "split": "cal",
+      "stats": {
+        "acceptable": 43,
+        "acquisition": 0,
+        "actions": {
+          "ASK": 6,
+          "INSPECT": 44
+        },
+        "ask": 6,
+        "complete": 44,
+        "deferredDemandUnits": 0,
+        "demandUnitsOnComplete": 0,
+        "forced": 2,
+        "fulfilledDemandUnits": 0,
+        "inspected": 44,
+        "missed": 0,
+        "modelAcceptable": 43,
+        "modelN": 48,
+        "monitored": 0,
+        "nonAskOnRequired": 43,
+        "nonAskRequired": 44,
+        "residual": 48,
+        "shortage": 0,
+        "surplus": 0
+      }
+    },
+    {
+      "candidateDigest": "0324e0ed106d68a80a4f5c93147f1334fa78a4803299e02a0675bc790964e7f4",
+      "comparison": {
+        "absoluteGain": 0.01440000000000019,
+        "baseline": "train-frequency-risk-native-cost",
+        "familiesPositive": 2,
+        "familyExpectedGainMax": 0.1759999999999998,
+        "familyExpectedGainMedian": 0.0,
+        "familyExpectedGainMin": -0.1280000000000001,
+        "familyN": 10,
+        "familyRealizedGainMedian": 0.0,
+        "familyRealizedPositive": 3,
+        "gainGate": false,
+        "relativeGain": 0.0067924528301887685
+      },
+      "kind": "device-risk",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": true,
+          "nonAskOnReferenceNonAsk": true
+        },
+        "counts": {
+          "acceptable": 43.0,
+          "ask": 6.0,
+          "expected": 105.28,
+          "expectedMissedFailure": 0.9099999999999999,
+          "missedFailure": 1.0,
+          "modelAcceptable": 43.0,
+          "modelActions": 48.0,
+          "native": 138.76000000000002,
+          "nativeRealized": 127.0,
+          "nonAskEligible": 44.0,
+          "nonAskTaken": 43.0,
+          "oracle": 103.64000000000001,
+          "readCost": 0.0,
+          "reads": 0.0,
+          "realized": 106.0,
+          "residualActions": 48.0,
+          "weight": 50.0
+        },
+        "expectedMean": 2.1056,
+        "expectedRegret": 0.032799999999999496,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 2.7752000000000003,
+        "oracleExpectedMean": 2.0728000000000004,
+        "originWeighted": {
+          "MODEL": 48.0,
+          "NATIVE_FORCED": 2.0
+        },
+        "panelPass": true,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "device-risk",
+        "split": "cal",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "metricsSha256": "ee6ec6893c5e8e33d680791f8f0a5e898069cade92c65c728de38026c71a1ab9",
+      "mode": "MODEL",
+      "positiveLossRoute": false,
+      "receiptSha256": "56cd633078a564b9e4b7125cb76fe3493f9649bf96035d3989bf9e88f66172a5",
+      "resources": {
+        "artifactBytes": 7389,
+        "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+        "maxRSSKiB": 58516,
+        "proposalP50Ms": 0.05417800000000028,
+        "proposalP95Ms": 0.19963599999999815,
+        "rssAfter": 58052608,
+        "rssBefore": 59396096
+      },
+      "route": "cost-mlp",
+      "runtimeDigest": "11f460b95eab94dd3f5f423a5213fdbc33704e2b0e005215ca14ee25a3cc8b79",
+      "split": "cal",
+      "stats": {
+        "acceptable": 43,
+        "acquisition": 0,
+        "actions": {
+          "ASK": 6,
+          "INSPECT": 40,
+          "MONITOR": 4
+        },
+        "ask": 6,
+        "complete": 44,
+        "deferredDemandUnits": 0,
+        "demandUnitsOnComplete": 0,
+        "forced": 2,
+        "fulfilledDemandUnits": 0,
+        "inspected": 40,
+        "missed": 1,
+        "modelAcceptable": 43,
+        "modelN": 48,
+        "monitored": 4,
+        "nonAskOnRequired": 43,
+        "nonAskRequired": 44,
+        "residual": 48,
+        "shortage": 0,
+        "surplus": 0
+      }
+    },
+    {
+      "candidateDigest": "5cefed3cfc6bb6fefdd0390049e40e3d4c4596c03f4e950a8c5f0b589640f777",
+      "comparison": {
+        "absoluteGain": 0.0,
+        "baseline": "train-frequency-risk-native-cost",
+        "familiesPositive": 0,
+        "familyExpectedGainMax": 0.0,
+        "familyExpectedGainMedian": 0.0,
+        "familyExpectedGainMin": 0.0,
+        "familyN": 10,
+        "familyRealizedGainMedian": 0.0,
+        "familyRealizedPositive": 0,
+        "gainGate": false,
+        "relativeGain": 0.0
+      },
+      "kind": "device-risk",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": true,
+          "nonAskOnReferenceNonAsk": true
+        },
+        "counts": {
+          "acceptable": 43.0,
+          "ask": 6.0,
+          "expected": 106.0,
+          "modelAcceptable": 43.0,
+          "modelActions": 48.0,
+          "native": 138.76000000000002,
+          "nativeRealized": 127.0,
+          "nonAskEligible": 44.0,
+          "nonAskTaken": 43.0,
+          "oracle": 103.64000000000001,
+          "readCost": 0.0,
+          "reads": 0.0,
+          "realized": 106.0,
+          "residualActions": 48.0,
+          "weight": 50.0
+        },
+        "expectedMean": 2.12,
+        "expectedRegret": 0.04719999999999969,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 2.7752000000000003,
+        "oracleExpectedMean": 2.0728000000000004,
+        "originWeighted": {
+          "MODEL": 48.0,
+          "NATIVE_FORCED": 2.0
+        },
+        "panelPass": true,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "device-risk",
+        "split": "cal",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "metricsSha256": "aea020f7f85e90e65f5785bf29fef1e5d2aa415bcb8bfe163316ea567945d2ba",
+      "mode": "MODEL",
+      "positiveLossRoute": false,
+      "receiptSha256": "2ad24cd4db2dfb23b6521262f0d12b5ef80d73982660a7b4bde62774cdb7723d",
+      "resources": {
+        "artifactBytes": 268,
+        "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+        "maxRSSKiB": 58516,
+        "proposalP50Ms": 0.0030709999999984916,
+        "proposalP95Ms": 0.008321000000002243,
+        "rssAfter": 58183680,
+        "rssBefore": 58052608
+      },
+      "route": "logistic-risk",
+      "runtimeDigest": "b7bee7ee1ab7a13961fed4b233ef687365b4b9b335fa97d42f5ae9f29ef1fd71",
+      "split": "cal",
+      "stats": {
+        "acceptable": 43,
+        "acquisition": 0,
+        "actions": {
+          "ASK": 6,
+          "INSPECT": 44
+        },
+        "ask": 6,
+        "complete": 44,
+        "deferredDemandUnits": 0,
+        "demandUnitsOnComplete": 0,
+        "forced": 2,
+        "fulfilledDemandUnits": 0,
+        "inspected": 44,
+        "missed": 0,
+        "modelAcceptable": 43,
+        "modelN": 48,
+        "monitored": 0,
+        "nonAskOnRequired": 43,
+        "nonAskRequired": 44,
+        "residual": 48,
+        "shortage": 0,
+        "surplus": 0
+      }
+    },
+    {
+      "candidateDigest": "c953f65db28cdf03b49c5993eb6c63a2afdccb088828172638e82e4ed8837f86",
+      "comparison": {
+        "absoluteGain": 0.0,
+        "baseline": "train-frequency-risk-native-cost",
+        "familiesPositive": 0,
+        "familyExpectedGainMax": 0.0,
+        "familyExpectedGainMedian": 0.0,
+        "familyExpectedGainMin": 0.0,
+        "familyN": 10,
+        "familyRealizedGainMedian": 0.0,
+        "familyRealizedPositive": 0,
+        "gainGate": false,
+        "relativeGain": 0.0
+      },
+      "kind": "device-risk",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": true,
+          "nonAskOnReferenceNonAsk": true
+        },
+        "counts": {
+          "acceptable": 43.0,
+          "ask": 6.0,
+          "expected": 106.0,
+          "native": 138.76000000000002,
+          "nativeRealized": 127.0,
+          "nonAskEligible": 44.0,
+          "nonAskTaken": 43.0,
+          "oracle": 103.64000000000001,
+          "readCost": 0.0,
+          "reads": 0.0,
+          "realized": 106.0,
+          "residualActions": 48.0,
+          "weight": 50.0
+        },
+        "expectedMean": 2.12,
+        "expectedRegret": 0.04719999999999969,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 2.7752000000000003,
+        "oracleExpectedMean": 2.0728000000000004,
+        "originWeighted": {
+          "DM0": 48.0,
+          "NATIVE_FORCED": 2.0
+        },
+        "panelPass": true,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "device-risk",
+        "split": "cal",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "metricsSha256": "7364aef218a973f26b79650b828d03574207bceb0a4e2d674e595c956bada92f",
+      "mode": "DM0",
+      "positiveLossRoute": false,
+      "receiptSha256": "d65e9678ce8b2d1328059519809175d0fffaacc98d7203c0fbe752b2c6dc16ea",
+      "resources": {
+        "artifactBytes": 232,
+        "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+        "maxRSSKiB": 58516,
+        "proposalP50Ms": 0.002110999999999308,
+        "proposalP95Ms": 0.009756999999993354,
+        "rssAfter": 58970112,
+        "rssBefore": 58183680
+      },
+      "route": "train-frequency-risk-native-cost",
+      "runtimeDigest": "97f4f767bfce3de8b0f357375cbef03e1268bc8603cf20895e91a8655f96534e",
+      "split": "cal",
+      "stats": {
+        "acceptable": 43,
+        "acquisition": 0,
+        "actions": {
+          "ASK": 6,
+          "INSPECT": 44
+        },
+        "ask": 6,
+        "complete": 44,
+        "deferredDemandUnits": 0,
+        "demandUnitsOnComplete": 0,
+        "forced": 2,
+        "fulfilledDemandUnits": 0,
+        "inspected": 44,
+        "missed": 0,
+        "modelAcceptable": 0,
+        "modelN": 0,
+        "monitored": 0,
+        "nonAskOnRequired": 43,
+        "nonAskRequired": 44,
+        "residual": 48,
+        "shortage": 0,
+        "surplus": 0
+      }
+    },
+    {
+      "candidateDigest": "af07417803dcd97701f5933d944c8cce13546cc8e4977b6af62d7a7fde24d105",
+      "comparison": {
+        "absoluteGain": -0.6552000000000002,
+        "baseline": "train-frequency-risk-native-cost",
+        "familiesPositive": 0,
+        "familyExpectedGainMax": -0.05600000000000023,
+        "familyExpectedGainMedian": -0.6240000000000002,
+        "familyExpectedGainMin": -1.5840000000000003,
+        "familyN": 10,
+        "familyRealizedGainMedian": -0.2,
+        "familyRealizedPositive": 4,
+        "gainGate": false,
+        "relativeGain": -0.309056603773585
+      },
+      "kind": "device-risk",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": false,
+          "nonAskOnReferenceNonAsk": true
+        },
+        "counts": {
+          "acceptable": 25.0,
+          "ask": 3.0,
+          "expected": 138.76000000000002,
+          "expectedMissedFailure": 11.47,
+          "missedFailure": 10.0,
+          "native": 138.76000000000002,
+          "nativeRealized": 127.0,
+          "nonAskEligible": 44.0,
+          "nonAskTaken": 44.0,
+          "oracle": 103.64000000000001,
+          "readCost": 0.0,
+          "reads": 0.0,
+          "realized": 127.0,
+          "residualActions": 48.0,
+          "weight": 50.0
+        },
+        "expectedMean": 2.7752000000000003,
+        "expectedRegret": 0.7023999999999999,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 2.7752000000000003,
+        "oracleExpectedMean": 2.0728000000000004,
+        "originWeighted": {
+          "DM0": 48.0,
+          "NATIVE_FORCED": 2.0
+        },
+        "panelPass": false,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "device-risk",
+        "split": "cal",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "metricsSha256": "9923e64c07fdd4910da488f7f0f89a570e4ee68498cceb4457d813170eaf18bc",
+      "mode": "DM0",
+      "positiveLossRoute": false,
+      "receiptSha256": "5e0e9e3e2cf7f29dd01f13476f7a92f752cb97456d569f6859ddb98e909e472d",
+      "resources": {
+        "artifactBytes": 0,
+        "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+        "maxRSSKiB": 58516,
+        "proposalP50Ms": 0.00035599999999647025,
+        "proposalP95Ms": 0.002921999999998093,
+        "rssAfter": 58904576,
+        "rssBefore": 58249216
+      },
+      "route": "original-native",
+      "runtimeDigest": "7fda8e5b628e92b8f18157382fc74d2a1d1d103760aa71d3cbb6ad80cab34baa",
+      "split": "cal",
+      "stats": {
+        "acceptable": 25,
+        "acquisition": 0,
+        "actions": {
+          "ASK": 3,
+          "INSPECT": 19,
+          "MONITOR": 28
+        },
+        "ask": 3,
+        "complete": 47,
+        "deferredDemandUnits": 0,
+        "demandUnitsOnComplete": 0,
+        "forced": 2,
+        "fulfilledDemandUnits": 0,
+        "inspected": 19,
+        "missed": 10,
+        "modelAcceptable": 0,
+        "modelN": 0,
+        "monitored": 28,
+        "nonAskOnRequired": 44,
+        "nonAskRequired": 44,
+        "residual": 48,
+        "shortage": 0,
+        "surplus": 0
+      }
+    },
+    {
+      "candidateDigest": "472c0e224f1dea408a7c6630632af259fe495368012031acd810c3e4945a8fd6",
+      "comparison": {
+        "absoluteGain": 0.0,
+        "baseline": "train-frequency-risk-native-cost",
+        "familiesPositive": 0,
+        "familyExpectedGainMax": 0.0,
+        "familyExpectedGainMedian": 0.0,
+        "familyExpectedGainMin": 0.0,
+        "familyN": 10,
+        "familyRealizedGainMedian": 0.0,
+        "familyRealizedPositive": 0,
+        "gainGate": false,
+        "relativeGain": 0.0
+      },
+      "kind": "device-risk",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": true,
+          "nonAskOnReferenceNonAsk": true
+        },
+        "counts": {
+          "acceptable": 48.0,
+          "ask": 9.0,
+          "expected": 109.0,
+          "modelAcceptable": 48.0,
+          "modelActions": 48.0,
+          "native": 158.92,
+          "nativeRealized": 131.0,
+          "nonAskEligible": 39.0,
+          "nonAskTaken": 39.0,
+          "oracle": 109.0,
+          "readCost": 0.0,
+          "reads": 0.0,
+          "realized": 109.0,
+          "residualActions": 48.0,
+          "weight": 50.0
+        },
+        "expectedMean": 2.18,
+        "expectedRegret": 0.0,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 3.1784,
+        "oracleExpectedMean": 2.18,
+        "originWeighted": {
+          "MODEL": 48.0,
+          "NATIVE_FORCED": 2.0
+        },
+        "panelPass": true,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "device-risk",
+        "split": "dev",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "metricsSha256": "ea0c456e617d9ae78f6947c2ecd14fa2e5a3b20d53660dae4a647edbea979a68",
+      "mode": "MODEL",
+      "positiveLossRoute": false,
+      "receiptSha256": "59fdc8f2b9bb3b6ab3753e346f64dd4c913f3ec982fbd7a7ebc04f0f74e68640",
+      "resources": {
+        "artifactBytes": 684,
+        "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+        "maxRSSKiB": 54328,
+        "proposalP50Ms": 0.025026000000000437,
+        "proposalP95Ms": 0.41484200000000016,
+        "rssAfter": 55631872,
+        "rssBefore": 53080064
+      },
+      "route": "cost-linear",
+      "runtimeDigest": "fba16cfa98575acfc1f4b134e70efa8585cfc19cd6d709c49ee7f15b91d33239",
+      "split": "dev",
+      "stats": {
+        "acceptable": 48,
+        "acquisition": 0,
+        "actions": {
+          "ASK": 9,
+          "INSPECT": 41
+        },
+        "ask": 9,
+        "complete": 41,
+        "deferredDemandUnits": 0,
+        "demandUnitsOnComplete": 0,
+        "forced": 2,
+        "fulfilledDemandUnits": 0,
+        "inspected": 41,
+        "missed": 0,
+        "modelAcceptable": 48,
+        "modelN": 48,
+        "monitored": 0,
+        "nonAskOnRequired": 39,
+        "nonAskRequired": 39,
+        "residual": 48,
+        "shortage": 0,
+        "surplus": 0
+      }
+    },
+    {
+      "candidateDigest": "6e280732cd2753cb4d65e5fcf6a78981004580e814ab9d65c97d1ee03067357e",
+      "comparison": {
+        "absoluteGain": 0.0,
+        "baseline": "train-frequency-risk-native-cost",
+        "familiesPositive": 0,
+        "familyExpectedGainMax": 0.0,
+        "familyExpectedGainMedian": 0.0,
+        "familyExpectedGainMin": 0.0,
+        "familyN": 10,
+        "familyRealizedGainMedian": 0.0,
+        "familyRealizedPositive": 0,
+        "gainGate": false,
+        "relativeGain": 0.0
+      },
+      "kind": "device-risk",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": true,
+          "nonAskOnReferenceNonAsk": true
+        },
+        "counts": {
+          "acceptable": 48.0,
+          "ask": 9.0,
+          "expected": 109.0,
+          "modelAcceptable": 48.0,
+          "modelActions": 48.0,
+          "native": 158.92,
+          "nativeRealized": 131.0,
+          "nonAskEligible": 39.0,
+          "nonAskTaken": 39.0,
+          "oracle": 109.0,
+          "readCost": 0.0,
+          "reads": 0.0,
+          "realized": 109.0,
+          "residualActions": 48.0,
+          "weight": 50.0
+        },
+        "expectedMean": 2.18,
+        "expectedRegret": 0.0,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 3.1784,
+        "oracleExpectedMean": 2.18,
+        "originWeighted": {
+          "MODEL": 48.0,
+          "NATIVE_FORCED": 2.0
+        },
+        "panelPass": true,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "device-risk",
+        "split": "dev",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "metricsSha256": "ea0c456e617d9ae78f6947c2ecd14fa2e5a3b20d53660dae4a647edbea979a68",
+      "mode": "MODEL",
+      "positiveLossRoute": false,
+      "receiptSha256": "ea808cdafe42677bf5332650712f35a81d0be718e3de217f8a0a4a61e8347779",
+      "resources": {
+        "artifactBytes": 10926,
+        "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+        "maxRSSKiB": 57300,
+        "proposalP50Ms": 0.023678000000003863,
+        "proposalP95Ms": 0.056592000000001974,
+        "rssAfter": 58675200,
+        "rssBefore": 55762944
+      },
+      "route": "cost-boost",
+      "runtimeDigest": "816d8e8d05efcf9d797c1e5c9367accb80ffc23489b54c6d621195aa5f78d508",
+      "split": "dev",
+      "stats": {
+        "acceptable": 48,
+        "acquisition": 0,
+        "actions": {
+          "ASK": 9,
+          "INSPECT": 41
+        },
+        "ask": 9,
+        "complete": 41,
+        "deferredDemandUnits": 0,
+        "demandUnitsOnComplete": 0,
+        "forced": 2,
+        "fulfilledDemandUnits": 0,
+        "inspected": 41,
+        "missed": 0,
+        "modelAcceptable": 48,
+        "modelN": 48,
+        "monitored": 0,
+        "nonAskOnRequired": 39,
+        "nonAskRequired": 39,
+        "residual": 48,
+        "shortage": 0,
+        "surplus": 0
+      }
+    },
+    {
+      "candidateDigest": "0324e0ed106d68a80a4f5c93147f1334fa78a4803299e02a0675bc790964e7f4",
+      "comparison": {
+        "absoluteGain": -0.022399999999999753,
+        "baseline": "train-frequency-risk-native-cost",
+        "familiesPositive": 0,
+        "familyExpectedGainMax": 0.0,
+        "familyExpectedGainMedian": 0.0,
+        "familyExpectedGainMin": -0.16000000000000014,
+        "familyN": 10,
+        "familyRealizedGainMedian": 0.0,
+        "familyRealizedPositive": 3,
+        "gainGate": false,
+        "relativeGain": -0.010275229357798052
+      },
+      "kind": "device-risk",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": true,
+          "nonAskOnReferenceNonAsk": true
+        },
+        "counts": {
+          "acceptable": 43.0,
+          "ask": 9.0,
+          "expected": 110.12,
+          "expectedMissedFailure": 1.3899999999999997,
+          "missedFailure": 1.0,
+          "modelAcceptable": 43.0,
+          "modelActions": 48.0,
+          "native": 158.92,
+          "nativeRealized": 131.0,
+          "nonAskEligible": 39.0,
+          "nonAskTaken": 39.0,
+          "oracle": 109.0,
+          "readCost": 0.0,
+          "reads": 0.0,
+          "realized": 107.0,
+          "residualActions": 48.0,
+          "weight": 50.0
+        },
+        "expectedMean": 2.2024,
+        "expectedRegret": 0.022399999999999753,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 3.1784,
+        "oracleExpectedMean": 2.18,
+        "originWeighted": {
+          "MODEL": 48.0,
+          "NATIVE_FORCED": 2.0
+        },
+        "panelPass": true,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "device-risk",
+        "split": "dev",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "metricsSha256": "358a0e8422758eac4b8b6e959db616bf5ee0c31f5b846b100e366256299e3dcb",
+      "mode": "MODEL",
+      "positiveLossRoute": false,
+      "receiptSha256": "8a96f6bcfca66e0f5cb0a0000e3385c70b6dcda6473728a1f365b0bebb3b8da4",
+      "resources": {
+        "artifactBytes": 7389,
+        "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+        "maxRSSKiB": 58580,
+        "proposalP50Ms": 0.04035500000000525,
+        "proposalP95Ms": 0.19058299999999662,
+        "rssAfter": 58417152,
+        "rssBefore": 59592704
+      },
+      "route": "cost-mlp",
+      "runtimeDigest": "11f460b95eab94dd3f5f423a5213fdbc33704e2b0e005215ca14ee25a3cc8b79",
+      "split": "dev",
+      "stats": {
+        "acceptable": 43,
+        "acquisition": 0,
+        "actions": {
+          "ASK": 9,
+          "INSPECT": 36,
+          "MONITOR": 5
+        },
+        "ask": 9,
+        "complete": 41,
+        "deferredDemandUnits": 0,
+        "demandUnitsOnComplete": 0,
+        "forced": 2,
+        "fulfilledDemandUnits": 0,
+        "inspected": 36,
+        "missed": 1,
+        "modelAcceptable": 43,
+        "modelN": 48,
+        "monitored": 5,
+        "nonAskOnRequired": 39,
+        "nonAskRequired": 39,
+        "residual": 48,
+        "shortage": 0,
+        "surplus": 0
+      }
+    },
+    {
+      "candidateDigest": "5cefed3cfc6bb6fefdd0390049e40e3d4c4596c03f4e950a8c5f0b589640f777",
+      "comparison": {
+        "absoluteGain": 0.0,
+        "baseline": "train-frequency-risk-native-cost",
+        "familiesPositive": 0,
+        "familyExpectedGainMax": 0.0,
+        "familyExpectedGainMedian": 0.0,
+        "familyExpectedGainMin": 0.0,
+        "familyN": 10,
+        "familyRealizedGainMedian": 0.0,
+        "familyRealizedPositive": 0,
+        "gainGate": false,
+        "relativeGain": 0.0
+      },
+      "kind": "device-risk",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": true,
+          "nonAskOnReferenceNonAsk": true
+        },
+        "counts": {
+          "acceptable": 48.0,
+          "ask": 9.0,
+          "expected": 109.0,
+          "modelAcceptable": 48.0,
+          "modelActions": 48.0,
+          "native": 158.92,
+          "nativeRealized": 131.0,
+          "nonAskEligible": 39.0,
+          "nonAskTaken": 39.0,
+          "oracle": 109.0,
+          "readCost": 0.0,
+          "reads": 0.0,
+          "realized": 109.0,
+          "residualActions": 48.0,
+          "weight": 50.0
+        },
+        "expectedMean": 2.18,
+        "expectedRegret": 0.0,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 3.1784,
+        "oracleExpectedMean": 2.18,
+        "originWeighted": {
+          "MODEL": 48.0,
+          "NATIVE_FORCED": 2.0
+        },
+        "panelPass": true,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "device-risk",
+        "split": "dev",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "metricsSha256": "ea0c456e617d9ae78f6947c2ecd14fa2e5a3b20d53660dae4a647edbea979a68",
+      "mode": "MODEL",
+      "positiveLossRoute": false,
+      "receiptSha256": "95e8ce6c65ad4b4eebd4ca535ad40d16f10e8a704f84d82f8e8dbb1018eb5f8a",
+      "resources": {
+        "artifactBytes": 268,
+        "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+        "maxRSSKiB": 58580,
+        "proposalP50Ms": 0.0034279999999995425,
+        "proposalP95Ms": 0.00782999999999845,
+        "rssAfter": 58548224,
+        "rssBefore": 58417152
+      },
+      "route": "logistic-risk",
+      "runtimeDigest": "b7bee7ee1ab7a13961fed4b233ef687365b4b9b335fa97d42f5ae9f29ef1fd71",
+      "split": "dev",
+      "stats": {
+        "acceptable": 48,
+        "acquisition": 0,
+        "actions": {
+          "ASK": 9,
+          "INSPECT": 41
+        },
+        "ask": 9,
+        "complete": 41,
+        "deferredDemandUnits": 0,
+        "demandUnitsOnComplete": 0,
+        "forced": 2,
+        "fulfilledDemandUnits": 0,
+        "inspected": 41,
+        "missed": 0,
+        "modelAcceptable": 48,
+        "modelN": 48,
+        "monitored": 0,
+        "nonAskOnRequired": 39,
+        "nonAskRequired": 39,
+        "residual": 48,
+        "shortage": 0,
+        "surplus": 0
+      }
+    },
+    {
+      "candidateDigest": "c953f65db28cdf03b49c5993eb6c63a2afdccb088828172638e82e4ed8837f86",
+      "comparison": {
+        "absoluteGain": 0.0,
+        "baseline": "train-frequency-risk-native-cost",
+        "familiesPositive": 0,
+        "familyExpectedGainMax": 0.0,
+        "familyExpectedGainMedian": 0.0,
+        "familyExpectedGainMin": 0.0,
+        "familyN": 10,
+        "familyRealizedGainMedian": 0.0,
+        "familyRealizedPositive": 0,
+        "gainGate": false,
+        "relativeGain": 0.0
+      },
+      "kind": "device-risk",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": true,
+          "nonAskOnReferenceNonAsk": true
+        },
+        "counts": {
+          "acceptable": 48.0,
+          "ask": 9.0,
+          "expected": 109.0,
+          "native": 158.92,
+          "nativeRealized": 131.0,
+          "nonAskEligible": 39.0,
+          "nonAskTaken": 39.0,
+          "oracle": 109.0,
+          "readCost": 0.0,
+          "reads": 0.0,
+          "realized": 109.0,
+          "residualActions": 48.0,
+          "weight": 50.0
+        },
+        "expectedMean": 2.18,
+        "expectedRegret": 0.0,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 3.1784,
+        "oracleExpectedMean": 2.18,
+        "originWeighted": {
+          "DM0": 48.0,
+          "NATIVE_FORCED": 2.0
+        },
+        "panelPass": true,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "device-risk",
+        "split": "dev",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "metricsSha256": "9b0632aebc04eb173efbf2cd7db00b76c941e0d484c5a800fadd794b88634555",
+      "mode": "DM0",
+      "positiveLossRoute": false,
+      "receiptSha256": "3071013ec84e2b80c3166f3396d3e302b736ff906c523cf940a78f4e856bc00e",
+      "resources": {
+        "artifactBytes": 232,
+        "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+        "maxRSSKiB": 58580,
+        "proposalP50Ms": 0.0021759999999986235,
+        "proposalP95Ms": 0.012847000000000719,
+        "rssAfter": 59203584,
+        "rssBefore": 58548224
+      },
+      "route": "train-frequency-risk-native-cost",
+      "runtimeDigest": "97f4f767bfce3de8b0f357375cbef03e1268bc8603cf20895e91a8655f96534e",
+      "split": "dev",
+      "stats": {
+        "acceptable": 48,
+        "acquisition": 0,
+        "actions": {
+          "ASK": 9,
+          "INSPECT": 41
+        },
+        "ask": 9,
+        "complete": 41,
+        "deferredDemandUnits": 0,
+        "demandUnitsOnComplete": 0,
+        "forced": 2,
+        "fulfilledDemandUnits": 0,
+        "inspected": 41,
+        "missed": 0,
+        "modelAcceptable": 0,
+        "modelN": 0,
+        "monitored": 0,
+        "nonAskOnRequired": 39,
+        "nonAskRequired": 39,
+        "residual": 48,
+        "shortage": 0,
+        "surplus": 0
+      }
+    },
+    {
+      "candidateDigest": "af07417803dcd97701f5933d944c8cce13546cc8e4977b6af62d7a7fde24d105",
+      "comparison": {
+        "absoluteGain": -0.9983999999999997,
+        "baseline": "train-frequency-risk-native-cost",
+        "familiesPositive": 0,
+        "familyExpectedGainMax": -0.016000000000000014,
+        "familyExpectedGainMedian": -1.0599999999999996,
+        "familyExpectedGainMin": -2.272,
+        "familyN": 10,
+        "familyRealizedGainMedian": 0.1,
+        "familyRealizedPositive": 5,
+        "gainGate": false,
+        "relativeGain": -0.45798165137614666
+      },
+      "kind": "device-risk",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": false,
+          "nonAskOnReferenceNonAsk": true
+        },
+        "counts": {
+          "acceptable": 15.0,
+          "ask": 3.0,
+          "expected": 158.92,
+          "expectedMissedFailure": 15.490000000000004,
+          "missedFailure": 12.0,
+          "native": 158.92,
+          "nativeRealized": 131.0,
+          "nonAskEligible": 39.0,
+          "nonAskTaken": 39.0,
+          "oracle": 109.0,
+          "readCost": 0.0,
+          "reads": 0.0,
+          "realized": 131.0,
+          "residualActions": 48.0,
+          "weight": 50.0
+        },
+        "expectedMean": 3.1784,
+        "expectedRegret": 0.9983999999999997,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 3.1784,
+        "oracleExpectedMean": 2.18,
+        "originWeighted": {
+          "DM0": 48.0,
+          "NATIVE_FORCED": 2.0
+        },
+        "panelPass": false,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "device-risk",
+        "split": "dev",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "metricsSha256": "6612d1ff5cafc0833d70df9050548a4027e70c136c39d9476e45f57c3e672c41",
+      "mode": "DM0",
+      "positiveLossRoute": false,
+      "receiptSha256": "ab36b8860e40b21a74529497355f814e5c5d6cfab0485b61b2e60be26aa15a54",
+      "resources": {
+        "artifactBytes": 0,
+        "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+        "maxRSSKiB": 58580,
+        "proposalP50Ms": 0.0004179999999962547,
+        "proposalP95Ms": 0.003441000000002248,
+        "rssAfter": 59166720,
+        "rssBefore": 59334656
+      },
+      "route": "original-native",
+      "runtimeDigest": "7fda8e5b628e92b8f18157382fc74d2a1d1d103760aa71d3cbb6ad80cab34baa",
+      "split": "dev",
+      "stats": {
+        "acceptable": 15,
+        "acquisition": 0,
+        "actions": {
+          "ASK": 3,
+          "INSPECT": 13,
+          "MONITOR": 34
+        },
+        "ask": 3,
+        "complete": 47,
+        "deferredDemandUnits": 0,
+        "demandUnitsOnComplete": 0,
+        "forced": 2,
+        "fulfilledDemandUnits": 0,
+        "inspected": 13,
+        "missed": 12,
+        "modelAcceptable": 0,
+        "modelN": 0,
+        "monitored": 34,
+        "nonAskOnRequired": 39,
+        "nonAskRequired": 39,
+        "residual": 48,
+        "shortage": 0,
+        "surplus": 0
+      }
+    },
+    {
+      "candidateDigest": "b9d92881eb6e6dee9fa7d31eed24ff31bb2c28b2b53b8a0629c689175b914ec5",
+      "comparison": {
+        "absoluteGain": -1.46,
+        "baseline": "train-category-residual-native-optimizer",
+        "familiesPositive": 0,
+        "familyExpectedGainMax": -0.03703703703999963,
+        "familyExpectedGainMedian": -1.4740740740699998,
+        "familyExpectedGainMin": -2.7555555555599995,
+        "familyN": 10,
+        "familyRealizedGainMedian": -1.6,
+        "familyRealizedPositive": 1,
+        "gainGate": false,
+        "relativeGain": -0.22324159021406728
+      },
+      "kind": "inventory-quantity",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": true,
+          "nonAskOnReferenceNonAsk": false
+        },
+        "counts": {
+          "acceptable": 25.0,
+          "ask": 50.0,
+          "expected": 400.0,
+          "modelAcceptable": 25.0,
+          "modelActions": 50.0,
+          "native": 640.5185185183,
+          "nativeRealized": 627.0,
+          "nonAskEligible": 25.0,
+          "nonAskTaken": 0.0,
+          "oracle": 322.8518518518,
+          "readCost": 0.0,
+          "reads": 0.0,
+          "realized": 400.0,
+          "residualActions": 50.0,
+          "weight": 50.0
+        },
+        "expectedMean": 8.0,
+        "expectedRegret": 1.5429629629640003,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 12.810370370366,
+        "oracleExpectedMean": 6.457037037036,
+        "originWeighted": {
+          "MODEL": 50.0
+        },
+        "panelPass": false,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "inventory-quantity",
+        "split": "cal",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "metricsSha256": "4661d2d5693f764ff0917cc6bf47b25b93af8d2fb430db9e525bbd872d261e12",
+      "mode": "MODEL",
+      "positiveLossRoute": false,
+      "receiptSha256": "3686857c8d03373bae61c3d9f8940afd3f84fa968bf99af2d064b93032408c6f",
+      "resources": {
+        "artifactBytes": 652,
+        "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+        "maxRSSKiB": 54328,
+        "proposalP50Ms": 0.02725900000000081,
+        "proposalP95Ms": 0.1797690000000003,
+        "rssAfter": 55631872,
+        "rssBefore": 53211136
+      },
+      "route": "cost-linear",
+      "runtimeDigest": "e4ee2576066b689853966cecd8e01733e859494846a0079e3bac9e257642f49f",
+      "split": "cal",
+      "stats": {
+        "acceptable": 25,
+        "acquisition": 0,
+        "actions": {
+          "ASK": 50
+        },
+        "ask": 50,
+        "complete": 0,
+        "deferredDemandUnits": 385,
+        "demandUnitsOnComplete": 0,
+        "forced": 0,
+        "fulfilledDemandUnits": 0,
+        "inspected": 0,
+        "missed": 0,
+        "modelAcceptable": 25,
+        "modelN": 50,
+        "monitored": 0,
+        "nonAskOnRequired": 0,
+        "nonAskRequired": 25,
+        "residual": 50,
+        "shortage": 0,
+        "surplus": 0
+      }
+    },
+    {
+      "candidateDigest": "0665a41f56b58f52ff72cda29bef63ec7a4164f68dac712d320b59d4c9d4f3ab",
+      "comparison": {
+        "absoluteGain": -0.07481481481400021,
+        "baseline": "train-category-residual-native-optimizer",
+        "familiesPositive": 0,
+        "familyExpectedGainMax": 0.0,
+        "familyExpectedGainMedian": 0.0,
+        "familyExpectedGainMin": -0.5037037037000005,
+        "familyN": 10,
+        "familyRealizedGainMedian": 0.0,
+        "familyRealizedPositive": 1,
+        "gainGate": false,
+        "relativeGain": -0.011439574130581071
+      },
+      "kind": "inventory-quantity",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": true,
+          "nonAskOnReferenceNonAsk": false
+        },
+        "counts": {
+          "acceptable": 43.0,
+          "acquisitionCost": 2.0,
+          "ask": 31.0,
+          "expected": 330.7407407407,
+          "modelAcceptable": 43.0,
+          "modelActions": 50.0,
+          "native": 640.5185185183,
+          "nativeRealized": 627.0,
+          "nonAskEligible": 25.0,
+          "nonAskTaken": 19.0,
+          "oracle": 322.8518518518,
+          "readCost": 0.0,
+          "reads": 0.0,
+          "realized": 326.0,
+          "residualActions": 50.0,
+          "shortageUnits": 3.0,
+          "surplusUnits": 67.0,
+          "weight": 50.0
+        },
+        "expectedMean": 6.614814814814,
+        "expectedRegret": 0.1577777777780005,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 12.810370370366,
+        "oracleExpectedMean": 6.457037037036,
+        "originWeighted": {
+          "MODEL": 50.0
+        },
+        "panelPass": false,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "inventory-quantity",
+        "split": "cal",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "metricsSha256": "45acc3ac8ae25744c105ad5f60e274cbdb9550a5886f3aba8626063aa074dc33",
+      "mode": "MODEL",
+      "positiveLossRoute": false,
+      "receiptSha256": "7dcf41b5352a0e1ebb96b21a7022b69a074cee04fe9a21e3705e929fc7604942",
+      "resources": {
+        "artifactBytes": 10779,
+        "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+        "maxRSSKiB": 58324,
+        "proposalP50Ms": 0.027872000000002117,
+        "proposalP95Ms": 0.06548399999999788,
+        "rssAfter": 59723776,
+        "rssBefore": 56053760
+      },
+      "route": "cost-boost",
+      "runtimeDigest": "0f88742a923576cc61d0955afa7f2c064f1a77ed466b471ce1ba47244e938ad3",
+      "split": "cal",
+      "stats": {
+        "acceptable": 43,
+        "acquisition": 2,
+        "actions": {
+          "ASK": 31,
+          "Q0": 18,
+          "Q2": 1
+        },
+        "ask": 31,
+        "complete": 19,
+        "deferredDemandUnits": 320,
+        "demandUnitsOnComplete": 65,
+        "forced": 0,
+        "fulfilledDemandUnits": 62,
+        "inspected": 0,
+        "missed": 0,
+        "modelAcceptable": 43,
+        "modelN": 50,
+        "monitored": 0,
+        "nonAskOnRequired": 19,
+        "nonAskRequired": 25,
+        "residual": 50,
+        "shortage": 3,
+        "surplus": 67
+      }
+    },
+    {
+      "candidateDigest": "47d4570c5279634b69937fe6131d0b08b3b89d92dbe6dc60934cb592e6ef90e3",
+      "comparison": {
+        "absoluteGain": 0.07555555555599991,
+        "baseline": "train-category-residual-native-optimizer",
+        "familiesPositive": 3,
+        "familyExpectedGainMax": 0.43703703704000035,
+        "familyExpectedGainMedian": 0.0,
+        "familyExpectedGainMin": -0.03703703703999963,
+        "familyN": 10,
+        "familyRealizedGainMedian": 0.0,
+        "familyRealizedPositive": 3,
+        "gainGate": false,
+        "relativeGain": 0.011552837240978579
+      },
+      "kind": "inventory-quantity",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": true,
+          "nonAskOnReferenceNonAsk": true
+        },
+        "counts": {
+          "acceptable": 48.0,
+          "acquisitionCost": 0.0,
+          "ask": 27.0,
+          "expected": 323.2222222222,
+          "modelAcceptable": 48.0,
+          "modelActions": 50.0,
+          "native": 640.5185185183,
+          "nativeRealized": 627.0,
+          "nonAskEligible": 25.0,
+          "nonAskTaken": 23.0,
+          "oracle": 322.8518518518,
+          "readCost": 0.0,
+          "reads": 0.0,
+          "realized": 309.0,
+          "residualActions": 50.0,
+          "shortageUnits": 8.0,
+          "surplusUnits": 69.0,
+          "weight": 50.0
+        },
+        "expectedMean": 6.464444444444,
+        "expectedRegret": 0.007407407408000388,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 12.810370370366,
+        "oracleExpectedMean": 6.457037037036,
+        "originWeighted": {
+          "MODEL": 50.0
+        },
+        "panelPass": true,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "inventory-quantity",
+        "split": "cal",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "metricsSha256": "1350084245d39194d627460b20cf2070b3e76bec05245c999a5185ff6f159498",
+      "mode": "MODEL",
+      "positiveLossRoute": false,
+      "receiptSha256": "6eeed1b8c17c1ec844b2b127dac3b9bfb1dc45b9ee75252008f9eec9a65d54ae",
+      "resources": {
+        "artifactBytes": 6183,
+        "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+        "maxRSSKiB": 58580,
+        "proposalP50Ms": 0.03376499999999538,
+        "proposalP95Ms": 0.25016000000000105,
+        "rssAfter": 58118144,
+        "rssBefore": 59985920
+      },
+      "route": "cost-mlp",
+      "runtimeDigest": "20ef11a222f81fa0e17f9550a21e7c06ad8e9a5c8a2264e281d8bd2bcdde08cc",
+      "split": "cal",
+      "stats": {
+        "acceptable": 48,
+        "acquisition": 0,
+        "actions": {
+          "ASK": 27,
+          "Q0": 23
+        },
+        "ask": 27,
+        "complete": 23,
+        "deferredDemandUnits": 293,
+        "demandUnitsOnComplete": 92,
+        "forced": 0,
+        "fulfilledDemandUnits": 84,
+        "inspected": 0,
+        "missed": 0,
+        "modelAcceptable": 48,
+        "modelN": 50,
+        "monitored": 0,
+        "nonAskOnRequired": 23,
+        "nonAskRequired": 25,
+        "residual": 50,
+        "shortage": 8,
+        "surplus": 69
+      }
+    },
+    {
+      "candidateDigest": "1bc0d61beefa7f2806c6000e96d6488f7b4c7d903f700656dbfb28c01ddd0bf6",
+      "comparison": {
+        "absoluteGain": 0.0014814814820001132,
+        "baseline": "train-category-residual-native-optimizer",
+        "familiesPositive": 1,
+        "familyExpectedGainMax": 0.43703703704000035,
+        "familyExpectedGainMedian": 0.0,
+        "familyExpectedGainMin": -0.31851851852000124,
+        "familyN": 10,
+        "familyRealizedGainMedian": 0.0,
+        "familyRealizedPositive": 1,
+        "gainGate": false,
+        "relativeGain": 0.00022652622048931393
+      },
+      "kind": "inventory-quantity",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": true,
+          "nonAskOnReferenceNonAsk": true
+        },
+        "counts": {
+          "acceptable": 45.0,
+          "acquisitionCost": 6.0,
+          "ask": 26.0,
+          "expected": 326.9259259259,
+          "modelAcceptable": 45.0,
+          "modelActions": 50.0,
+          "native": 640.5185185183,
+          "nativeRealized": 627.0,
+          "nonAskEligible": 25.0,
+          "nonAskTaken": 23.0,
+          "oracle": 322.8518518518,
+          "readCost": 0.0,
+          "reads": 0.0,
+          "realized": 328.0,
+          "residualActions": 50.0,
+          "shortageUnits": 14.0,
+          "surplusUnits": 72.0,
+          "weight": 50.0
+        },
+        "expectedMean": 6.538518518518,
+        "expectedRegret": 0.08148148148200018,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 12.810370370366,
+        "oracleExpectedMean": 6.457037037036,
+        "originWeighted": {
+          "MODEL": 50.0
+        },
+        "panelPass": true,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "inventory-quantity",
+        "split": "cal",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "metricsSha256": "0dc1049765f60b90992db7d47b4139ef63ec3edc0d19ef60d275f23b2197f88b",
+      "mode": "MODEL",
+      "positiveLossRoute": false,
+      "receiptSha256": "182c60d5bc38d1adfdf3525eca790a9bd24e28de89caf3f13c5371b113729141",
+      "resources": {
+        "artifactBytes": 3248,
+        "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+        "maxRSSKiB": 58580,
+        "proposalP50Ms": 0.02572099999999722,
+        "proposalP95Ms": 0.14149799999999857,
+        "rssAfter": 58490880,
+        "rssBefore": 58118144
+      },
+      "route": "demand-linear-native-optimizer",
+      "runtimeDigest": "e1d6f84e6ec7598491ca1ce462e1955c123245a2cd5c9cf9bb607eeb70347fc4",
+      "split": "cal",
+      "stats": {
+        "acceptable": 45,
+        "acquisition": 6,
+        "actions": {
+          "ASK": 26,
+          "Q0": 21,
+          "Q2": 3
+        },
+        "ask": 26,
+        "complete": 24,
+        "deferredDemandUnits": 274,
+        "demandUnitsOnComplete": 111,
+        "forced": 0,
+        "fulfilledDemandUnits": 97,
+        "inspected": 0,
+        "missed": 0,
+        "modelAcceptable": 45,
+        "modelN": 50,
+        "monitored": 0,
+        "nonAskOnRequired": 23,
+        "nonAskRequired": 25,
+        "residual": 50,
+        "shortage": 14,
+        "surplus": 72
+      }
+    },
+    {
+      "candidateDigest": "95dce8848f4ef6d27ec31a4c504b7a0563670ba056f79c4c0e4bd72ad6265af6",
+      "comparison": {
+        "absoluteGain": -0.014074074074000187,
+        "baseline": "train-category-residual-native-optimizer",
+        "familiesPositive": 1,
+        "familyExpectedGainMax": 0.17777777777999973,
+        "familyExpectedGainMedian": 0.0,
+        "familyExpectedGainMin": -0.31851851852000124,
+        "familyN": 10,
+        "familyRealizedGainMedian": 0.0,
+        "familyRealizedPositive": 1,
+        "gainGate": false,
+        "relativeGain": -0.0021519990938838208
+      },
+      "kind": "inventory-quantity",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": true,
+          "nonAskOnReferenceNonAsk": true
+        },
+        "counts": {
+          "acceptable": 46.0,
+          "acquisitionCost": 4.0,
+          "ask": 26.0,
+          "expected": 327.7037037037,
+          "modelAcceptable": 46.0,
+          "modelActions": 50.0,
+          "native": 640.5185185183,
+          "nativeRealized": 627.0,
+          "nonAskEligible": 25.0,
+          "nonAskTaken": 23.0,
+          "oracle": 322.8518518518,
+          "readCost": 0.0,
+          "reads": 0.0,
+          "realized": 322.0,
+          "residualActions": 50.0,
+          "shortageUnits": 14.0,
+          "surplusUnits": 68.0,
+          "weight": 50.0
+        },
+        "expectedMean": 6.554074074074,
+        "expectedRegret": 0.09703703703800048,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 12.810370370366,
+        "oracleExpectedMean": 6.457037037036,
+        "originWeighted": {
+          "MODEL": 50.0
+        },
+        "panelPass": true,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "inventory-quantity",
+        "split": "cal",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "metricsSha256": "072bb9de879b1f02bf0e46511d62cde161566a691be96271f3d49dfc1e6c5db7",
+      "mode": "MODEL",
+      "positiveLossRoute": false,
+      "receiptSha256": "bddc8a0d2cd9f5f97dcbecb8337d67a5a3503da04a012d6771b2ca8742836fbc",
+      "resources": {
+        "artifactBytes": 13644,
+        "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+        "maxRSSKiB": 58580,
+        "proposalP50Ms": 0.02300199999999819,
+        "proposalP95Ms": 0.03628799999999899,
+        "rssAfter": 58458112,
+        "rssBefore": 58884096
+      },
+      "route": "demand-boost-native-optimizer",
+      "runtimeDigest": "961cbdcfdb0494b52bda399efe0dee4d19b905bea6b04f21b1e4aea66ac0f1fb",
+      "split": "cal",
+      "stats": {
+        "acceptable": 46,
+        "acquisition": 4,
+        "actions": {
+          "ASK": 26,
+          "Q0": 22,
+          "Q2": 2
+        },
+        "ask": 26,
+        "complete": 24,
+        "deferredDemandUnits": 273,
+        "demandUnitsOnComplete": 112,
+        "forced": 0,
+        "fulfilledDemandUnits": 98,
+        "inspected": 0,
+        "missed": 0,
+        "modelAcceptable": 46,
+        "modelN": 50,
+        "monitored": 0,
+        "nonAskOnRequired": 23,
+        "nonAskRequired": 25,
+        "residual": 50,
+        "shortage": 14,
+        "surplus": 68
+      }
+    },
+    {
+      "candidateDigest": "f811f6afb4753868032dab23eb071705f76658dc155cf2180b4f0916285f86d6",
+      "comparison": {
+        "absoluteGain": 0.0,
+        "baseline": "train-category-residual-native-optimizer",
+        "familiesPositive": 0,
+        "familyExpectedGainMax": 0.0,
+        "familyExpectedGainMedian": 0.0,
+        "familyExpectedGainMin": 0.0,
+        "familyN": 10,
+        "familyRealizedGainMedian": 0.0,
+        "familyRealizedPositive": 0,
+        "gainGate": false,
+        "relativeGain": 0.0
+      },
+      "kind": "inventory-quantity",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": true,
+          "nonAskOnReferenceNonAsk": true
+        },
+        "counts": {
+          "acceptable": 46.0,
+          "acquisitionCost": 6.0,
+          "ask": 27.0,
+          "expected": 327.0,
+          "native": 640.5185185183,
+          "nativeRealized": 627.0,
+          "nonAskEligible": 25.0,
+          "nonAskTaken": 23.0,
+          "oracle": 322.8518518518,
+          "readCost": 0.0,
+          "reads": 0.0,
+          "realized": 322.0,
+          "residualActions": 50.0,
+          "shortageUnits": 10.0,
+          "surplusUnits": 70.0,
+          "weight": 50.0
+        },
+        "expectedMean": 6.54,
+        "expectedRegret": 0.0829629629640003,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 12.810370370366,
+        "oracleExpectedMean": 6.457037037036,
+        "originWeighted": {
+          "DM0": 50.0
+        },
+        "panelPass": true,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "inventory-quantity",
+        "split": "cal",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "metricsSha256": "8d28d225e056f6303534d8ba879f5ec1821fe1dd03f86c39b7b963cddcfa7fe0",
+      "mode": "DM0",
+      "positiveLossRoute": false,
+      "receiptSha256": "a49cd43b139ea79dcee93b9bbe0be86e672439c9e0c534ca17857ba4941cc6d6",
+      "resources": {
+        "artifactBytes": 816,
+        "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+        "maxRSSKiB": 58580,
+        "proposalP50Ms": 0.01236799999999505,
+        "proposalP95Ms": 0.04450999999999539,
+        "rssAfter": 58458112,
+        "rssBefore": 58458112
+      },
+      "route": "train-category-residual-native-optimizer",
+      "runtimeDigest": "a063437d17ac9f0d510f0987109357b31299a3c0047af323a40495072b585814",
+      "split": "cal",
+      "stats": {
+        "acceptable": 46,
+        "acquisition": 6,
+        "actions": {
+          "ASK": 27,
+          "Q0": 20,
+          "Q2": 3
+        },
+        "ask": 27,
+        "complete": 23,
+        "deferredDemandUnits": 285,
+        "demandUnitsOnComplete": 100,
+        "forced": 0,
+        "fulfilledDemandUnits": 90,
+        "inspected": 0,
+        "missed": 0,
+        "modelAcceptable": 0,
+        "modelN": 0,
+        "monitored": 0,
+        "nonAskOnRequired": 23,
+        "nonAskRequired": 25,
+        "residual": 50,
+        "shortage": 10,
+        "surplus": 70
+      }
+    },
+    {
+      "candidateDigest": "e5ad08985e3d817ef024bae3d4bfd87530d7c63c1fbade7f26041f99ca0b9e46",
+      "comparison": {
+        "absoluteGain": -6.270370370366,
+        "baseline": "train-category-residual-native-optimizer",
+        "familiesPositive": 0,
+        "familyExpectedGainMax": -2.2296296296200007,
+        "familyExpectedGainMedian": -6.04074074074,
+        "familyExpectedGainMin": -12.718518518520002,
+        "familyN": 10,
+        "familyRealizedGainMedian": -5.9,
+        "familyRealizedPositive": 1,
+        "gainGate": false,
+        "relativeGain": -0.9587722278847095
+      },
+      "kind": "inventory-quantity",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": false,
+          "nonAskOnReferenceNonAsk": true
+        },
+        "counts": {
+          "acceptable": 24.0,
+          "acquisitionCost": 76.0,
+          "ask": 0.0,
+          "expected": 640.5185185183,
+          "native": 640.5185185183,
+          "nativeRealized": 627.0,
+          "nonAskEligible": 25.0,
+          "nonAskTaken": 25.0,
+          "oracle": 322.8518518518,
+          "readCost": 0.0,
+          "reads": 0.0,
+          "realized": 627.0,
+          "residualActions": 50.0,
+          "shortageUnits": 160.0,
+          "surplusUnits": 71.0,
+          "weight": 50.0
+        },
+        "expectedMean": 12.810370370366,
+        "expectedRegret": 6.35333333333,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 12.810370370366,
+        "oracleExpectedMean": 6.457037037036,
+        "originWeighted": {
+          "DM0": 50.0
+        },
+        "panelPass": false,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "inventory-quantity",
+        "split": "cal",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "metricsSha256": "767f95c2a2f2108a5cc34ab670d09aa65407e1a1f4a88c4bb580df19ae1b2bac",
+      "mode": "DM0",
+      "positiveLossRoute": false,
+      "receiptSha256": "bb7b677917718420dc1d95a3d3e848f072ff3b128dbd76a61caa4afa9e07b223",
+      "resources": {
+        "artifactBytes": 0,
+        "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+        "maxRSSKiB": 58580,
+        "proposalP50Ms": 0.0015569999999982542,
+        "proposalP95Ms": 0.0054750000000041155,
+        "rssAfter": 58589184,
+        "rssBefore": 58458112
+      },
+      "route": "original-native",
+      "runtimeDigest": "1a50f7fed145c1dd11e205eadea74ca02057e290c5135b94c8d0d0b50912105e",
+      "split": "cal",
+      "stats": {
+        "acceptable": 24,
+        "acquisition": 76,
+        "actions": {
+          "Q0": 37,
+          "Q2": 4,
+          "Q4": 4,
+          "Q6": 1,
+          "Q8": 4
+        },
+        "ask": 0,
+        "complete": 50,
+        "deferredDemandUnits": 0,
+        "demandUnitsOnComplete": 385,
+        "forced": 0,
+        "fulfilledDemandUnits": 225,
+        "inspected": 0,
+        "missed": 0,
+        "modelAcceptable": 0,
+        "modelN": 0,
+        "monitored": 0,
+        "nonAskOnRequired": 25,
+        "nonAskRequired": 25,
+        "residual": 50,
+        "shortage": 160,
+        "surplus": 71
+      }
+    },
+    {
+      "candidateDigest": "b9d92881eb6e6dee9fa7d31eed24ff31bb2c28b2b53b8a0629c689175b914ec5",
+      "comparison": {
+        "absoluteGain": -1.0429629629640003,
+        "baseline": "train-category-residual-native-optimizer",
+        "familiesPositive": 1,
+        "familyExpectedGainMax": 0.11851851851999981,
+        "familyExpectedGainMedian": -1.1222222222200002,
+        "familyExpectedGainMin": -1.8888888889,
+        "familyN": 10,
+        "familyRealizedGainMedian": -1.2,
+        "familyRealizedPositive": 3,
+        "gainGate": false,
+        "relativeGain": -0.1499148211245326
+      },
+      "kind": "inventory-quantity",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": true,
+          "nonAskOnReferenceNonAsk": false
+        },
+        "counts": {
+          "acceptable": 29.0,
+          "ask": 50.0,
+          "expected": 400.0,
+          "modelAcceptable": 29.0,
+          "modelActions": 50.0,
+          "native": 709.4814814814001,
+          "nativeRealized": 688.0,
+          "nonAskEligible": 21.0,
+          "nonAskTaken": 0.0,
+          "oracle": 343.5555555555,
+          "readCost": 0.0,
+          "reads": 0.0,
+          "realized": 400.0,
+          "residualActions": 50.0,
+          "weight": 50.0
+        },
+        "expectedMean": 8.0,
+        "expectedRegret": 1.1288888888899997,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 14.189629629628003,
+        "oracleExpectedMean": 6.87111111111,
+        "originWeighted": {
+          "MODEL": 50.0
+        },
+        "panelPass": false,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "inventory-quantity",
+        "split": "dev",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "metricsSha256": "4a2d5035e9c0679ded37a7dbe071fa8b6738a4b8a4742d3aed15d51792f0b225",
+      "mode": "MODEL",
+      "positiveLossRoute": false,
+      "receiptSha256": "2b73742181b96671d4480868dff1cac816588b7639f7da396997d878e442dcf0",
+      "resources": {
+        "artifactBytes": 652,
+        "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+        "maxRSSKiB": 54456,
+        "proposalP50Ms": 0.026491000000000042,
+        "proposalP95Ms": 0.14275599999999855,
+        "rssAfter": 55762944,
+        "rssBefore": 53211136
+      },
+      "route": "cost-linear",
+      "runtimeDigest": "e4ee2576066b689853966cecd8e01733e859494846a0079e3bac9e257642f49f",
+      "split": "dev",
+      "stats": {
+        "acceptable": 29,
+        "acquisition": 0,
+        "actions": {
+          "ASK": 50
+        },
+        "ask": 50,
+        "complete": 0,
+        "deferredDemandUnits": 419,
+        "demandUnitsOnComplete": 0,
+        "forced": 0,
+        "fulfilledDemandUnits": 0,
+        "inspected": 0,
+        "missed": 0,
+        "modelAcceptable": 29,
+        "modelN": 50,
+        "monitored": 0,
+        "nonAskOnRequired": 0,
+        "nonAskRequired": 21,
+        "residual": 50,
+        "shortage": 0,
+        "surplus": 0
+      }
+    },
+    {
+      "candidateDigest": "0665a41f56b58f52ff72cda29bef63ec7a4164f68dac712d320b59d4c9d4f3ab",
+      "comparison": {
+        "absoluteGain": -0.042962962962000084,
+        "baseline": "train-category-residual-native-optimizer",
+        "familiesPositive": 3,
+        "familyExpectedGainMax": 0.2814814814800002,
+        "familyExpectedGainMedian": 0.0,
+        "familyExpectedGainMin": -0.36296296296000036,
+        "familyN": 10,
+        "familyRealizedGainMedian": 0.0,
+        "familyRealizedPositive": 4,
+        "gainGate": false,
+        "relativeGain": -0.006175468483678531
+      },
+      "kind": "inventory-quantity",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": true,
+          "nonAskOnReferenceNonAsk": true
+        },
+        "counts": {
+          "acceptable": 46.0,
+          "acquisitionCost": 16.0,
+          "ask": 29.0,
+          "expected": 349.9999999999,
+          "modelAcceptable": 46.0,
+          "modelActions": 50.0,
+          "native": 709.4814814814001,
+          "nativeRealized": 688.0,
+          "nonAskEligible": 21.0,
+          "nonAskTaken": 19.0,
+          "oracle": 343.5555555555,
+          "readCost": 0.0,
+          "reads": 0.0,
+          "realized": 353.0,
+          "residualActions": 50.0,
+          "shortageUnits": 18.0,
+          "surplusUnits": 51.0,
+          "weight": 50.0
+        },
+        "expectedMean": 6.999999999998,
+        "expectedRegret": 0.12888888888799954,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 14.189629629628003,
+        "oracleExpectedMean": 6.87111111111,
+        "originWeighted": {
+          "MODEL": 50.0
+        },
+        "panelPass": true,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "inventory-quantity",
+        "split": "dev",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "metricsSha256": "fabe8dd5cab38b1f594a8d05cd674c326d0acb9d14c3a54e94738bc8a3716a8c",
+      "mode": "MODEL",
+      "positiveLossRoute": false,
+      "receiptSha256": "4f066b7e3942a470e4fd0032f3becfc1430a6ab160776dbaba337421b68cf7e6",
+      "resources": {
+        "artifactBytes": 10779,
+        "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+        "maxRSSKiB": 58196,
+        "proposalP50Ms": 0.02646800000000127,
+        "proposalP95Ms": 0.10274800000000539,
+        "rssAfter": 59592704,
+        "rssBefore": 56053760
+      },
+      "route": "cost-boost",
+      "runtimeDigest": "0f88742a923576cc61d0955afa7f2c064f1a77ed466b471ce1ba47244e938ad3",
+      "split": "dev",
+      "stats": {
+        "acceptable": 46,
+        "acquisition": 16,
+        "actions": {
+          "ASK": 29,
+          "Q0": 15,
+          "Q2": 4,
+          "Q4": 2
+        },
+        "ask": 29,
+        "complete": 21,
+        "deferredDemandUnits": 310,
+        "demandUnitsOnComplete": 109,
+        "forced": 0,
+        "fulfilledDemandUnits": 91,
+        "inspected": 0,
+        "missed": 0,
+        "modelAcceptable": 46,
+        "modelN": 50,
+        "monitored": 0,
+        "nonAskOnRequired": 19,
+        "nonAskRequired": 21,
+        "residual": 50,
+        "shortage": 18,
+        "surplus": 51
+      }
+    },
+    {
+      "candidateDigest": "47d4570c5279634b69937fe6131d0b08b3b89d92dbe6dc60934cb592e6ef90e3",
+      "comparison": {
+        "absoluteGain": -0.06444444444599995,
+        "baseline": "train-category-residual-native-optimizer",
+        "familiesPositive": 1,
+        "familyExpectedGainMax": 0.11851851851999981,
+        "familyExpectedGainMedian": 0.0,
+        "familyExpectedGainMin": -0.4444444444599995,
+        "familyN": 10,
+        "familyRealizedGainMedian": 0.0,
+        "familyRealizedPositive": 2,
+        "gainGate": false,
+        "relativeGain": -0.009263202725948988
+      },
+      "kind": "inventory-quantity",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": true,
+          "nonAskOnReferenceNonAsk": false
+        },
+        "counts": {
+          "acceptable": 44.0,
+          "acquisitionCost": 0.0,
+          "ask": 35.0,
+          "expected": 351.0740740741,
+          "modelAcceptable": 44.0,
+          "modelActions": 50.0,
+          "native": 709.4814814814001,
+          "nativeRealized": 688.0,
+          "nonAskEligible": 21.0,
+          "nonAskTaken": 15.0,
+          "oracle": 343.5555555555,
+          "readCost": 0.0,
+          "reads": 0.0,
+          "realized": 356.0,
+          "residualActions": 50.0,
+          "shortageUnits": 10.0,
+          "surplusUnits": 46.0,
+          "weight": 50.0
+        },
+        "expectedMean": 7.021481481482,
+        "expectedRegret": 0.1503703703719994,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 14.189629629628003,
+        "oracleExpectedMean": 6.87111111111,
+        "originWeighted": {
+          "MODEL": 50.0
+        },
+        "panelPass": false,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "inventory-quantity",
+        "split": "dev",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "metricsSha256": "c211e5c90eed24641a65f01f9508e4b2f7b6d312182ecd604b8cea6238557d66",
+      "mode": "MODEL",
+      "positiveLossRoute": false,
+      "receiptSha256": "3cb6249e09ace3eedf11ff7ed70dd1922ed52cad3cf18876c2630be79fa0d8bc",
+      "resources": {
+        "artifactBytes": 6183,
+        "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+        "maxRSSKiB": 58580,
+        "proposalP50Ms": 0.034987999999998465,
+        "proposalP95Ms": 0.1535039999999981,
+        "rssAfter": 58482688,
+        "rssBefore": 59256832
+      },
+      "route": "cost-mlp",
+      "runtimeDigest": "20ef11a222f81fa0e17f9550a21e7c06ad8e9a5c8a2264e281d8bd2bcdde08cc",
+      "split": "dev",
+      "stats": {
+        "acceptable": 44,
+        "acquisition": 0,
+        "actions": {
+          "ASK": 35,
+          "Q0": 15
+        },
+        "ask": 35,
+        "complete": 15,
+        "deferredDemandUnits": 356,
+        "demandUnitsOnComplete": 63,
+        "forced": 0,
+        "fulfilledDemandUnits": 53,
+        "inspected": 0,
+        "missed": 0,
+        "modelAcceptable": 44,
+        "modelN": 50,
+        "monitored": 0,
+        "nonAskOnRequired": 15,
+        "nonAskRequired": 21,
+        "residual": 50,
+        "shortage": 10,
+        "surplus": 46
+      }
+    },
+    {
+      "candidateDigest": "1bc0d61beefa7f2806c6000e96d6488f7b4c7d903f700656dbfb28c01ddd0bf6",
+      "comparison": {
+        "absoluteGain": -0.08666666666800005,
+        "baseline": "train-category-residual-native-optimizer",
+        "familiesPositive": 1,
+        "familyExpectedGainMax": 0.4,
+        "familyExpectedGainMedian": 0.0,
+        "familyExpectedGainMin": -0.31851851852000124,
+        "familyN": 10,
+        "familyRealizedGainMedian": 0.0,
+        "familyRealizedPositive": 2,
+        "gainGate": false,
+        "relativeGain": -0.012457410562374096
+      },
+      "kind": "inventory-quantity",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": true,
+          "nonAskOnReferenceNonAsk": true
+        },
+        "counts": {
+          "acceptable": 44.0,
+          "acquisitionCost": 10.0,
+          "ask": 28.0,
+          "expected": 352.1851851852,
+          "modelAcceptable": 44.0,
+          "modelActions": 50.0,
+          "native": 709.4814814814001,
+          "nativeRealized": 688.0,
+          "nonAskEligible": 21.0,
+          "nonAskTaken": 19.0,
+          "oracle": 343.5555555555,
+          "readCost": 0.0,
+          "reads": 0.0,
+          "realized": 368.0,
+          "residualActions": 50.0,
+          "shortageUnits": 29.0,
+          "surplusUnits": 47.0,
+          "weight": 50.0
+        },
+        "expectedMean": 7.043703703704,
+        "expectedRegret": 0.1725925925939995,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 14.189629629628003,
+        "oracleExpectedMean": 6.87111111111,
+        "originWeighted": {
+          "MODEL": 50.0
+        },
+        "panelPass": true,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "inventory-quantity",
+        "split": "dev",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "metricsSha256": "ff18fe41e48f2b220bf861480b76d0e85f279a70cd30b63e9316dd3f71179b8f",
+      "mode": "MODEL",
+      "positiveLossRoute": false,
+      "receiptSha256": "7be7128918f3838041a5965270415452746b0ecae2e9602fa31fcea2e0645ee9",
+      "resources": {
+        "artifactBytes": 3248,
+        "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+        "maxRSSKiB": 58580,
+        "proposalP50Ms": 0.026396999999995785,
+        "proposalP95Ms": 0.1823570000000032,
+        "rssAfter": 59269120,
+        "rssBefore": 58482688
+      },
+      "route": "demand-linear-native-optimizer",
+      "runtimeDigest": "e1d6f84e6ec7598491ca1ce462e1955c123245a2cd5c9cf9bb607eeb70347fc4",
+      "split": "dev",
+      "stats": {
+        "acceptable": 44,
+        "acquisition": 10,
+        "actions": {
+          "ASK": 28,
+          "Q0": 18,
+          "Q2": 3,
+          "Q4": 1
+        },
+        "ask": 28,
+        "complete": 22,
+        "deferredDemandUnits": 285,
+        "demandUnitsOnComplete": 134,
+        "forced": 0,
+        "fulfilledDemandUnits": 105,
+        "inspected": 0,
+        "missed": 0,
+        "modelAcceptable": 44,
+        "modelN": 50,
+        "monitored": 0,
+        "nonAskOnRequired": 19,
+        "nonAskRequired": 21,
+        "residual": 50,
+        "shortage": 29,
+        "surplus": 47
+      }
+    },
+    {
+      "candidateDigest": "95dce8848f4ef6d27ec31a4c504b7a0563670ba056f79c4c0e4bd72ad6265af6",
+      "comparison": {
+        "absoluteGain": -0.2014814814820003,
+        "baseline": "train-category-residual-native-optimizer",
+        "familiesPositive": 3,
+        "familyExpectedGainMax": 0.17777777777999973,
+        "familyExpectedGainMedian": 0.0,
+        "familyExpectedGainMin": -1.3999999999999992,
+        "familyN": 10,
+        "familyRealizedGainMedian": 0.0,
+        "familyRealizedPositive": 4,
+        "gainGate": false,
+        "relativeGain": -0.028960817717285023
+      },
+      "kind": "inventory-quantity",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": true,
+          "nonAskOnReferenceNonAsk": true
+        },
+        "counts": {
+          "acceptable": 43.0,
+          "acquisitionCost": 24.0,
+          "ask": 24.0,
+          "expected": 357.9259259259,
+          "modelAcceptable": 43.0,
+          "modelActions": 50.0,
+          "native": 709.4814814814001,
+          "nativeRealized": 688.0,
+          "nonAskEligible": 21.0,
+          "nonAskTaken": 21.0,
+          "oracle": 343.5555555555,
+          "readCost": 0.0,
+          "reads": 0.0,
+          "realized": 346.0,
+          "residualActions": 50.0,
+          "shortageUnits": 26.0,
+          "surplusUnits": 52.0,
+          "weight": 50.0
+        },
+        "expectedMean": 7.158518518518,
+        "expectedRegret": 0.28740740740799975,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 14.189629629628003,
+        "oracleExpectedMean": 6.87111111111,
+        "originWeighted": {
+          "MODEL": 50.0
+        },
+        "panelPass": true,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "inventory-quantity",
+        "split": "dev",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "metricsSha256": "ee99a226e52968797c0ec36395e737d9c9116d407eccc2c879a73efd765ebc4a",
+      "mode": "MODEL",
+      "positiveLossRoute": false,
+      "receiptSha256": "c490181d73e4fb296785db05dd25a41ab46a30423b43410da1ec86d16082fd08",
+      "resources": {
+        "artifactBytes": 13644,
+        "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+        "maxRSSKiB": 58580,
+        "proposalP50Ms": 0.021039000000001806,
+        "proposalP95Ms": 0.0337379999999996,
+        "rssAfter": 59097088,
+        "rssBefore": 59400192
+      },
+      "route": "demand-boost-native-optimizer",
+      "runtimeDigest": "961cbdcfdb0494b52bda399efe0dee4d19b905bea6b04f21b1e4aea66ac0f1fb",
+      "split": "dev",
+      "stats": {
+        "acceptable": 43,
+        "acquisition": 24,
+        "actions": {
+          "ASK": 24,
+          "Q0": 18,
+          "Q2": 4,
+          "Q4": 4
+        },
+        "ask": 24,
+        "complete": 26,
+        "deferredDemandUnits": 264,
+        "demandUnitsOnComplete": 155,
+        "forced": 0,
+        "fulfilledDemandUnits": 129,
+        "inspected": 0,
+        "missed": 0,
+        "modelAcceptable": 43,
+        "modelN": 50,
+        "monitored": 0,
+        "nonAskOnRequired": 21,
+        "nonAskRequired": 21,
+        "residual": 50,
+        "shortage": 26,
+        "surplus": 52
+      }
+    },
+    {
+      "candidateDigest": "f811f6afb4753868032dab23eb071705f76658dc155cf2180b4f0916285f86d6",
+      "comparison": {
+        "absoluteGain": 0.0,
+        "baseline": "train-category-residual-native-optimizer",
+        "familiesPositive": 0,
+        "familyExpectedGainMax": 0.0,
+        "familyExpectedGainMedian": 0.0,
+        "familyExpectedGainMin": 0.0,
+        "familyN": 10,
+        "familyRealizedGainMedian": 0.0,
+        "familyRealizedPositive": 0,
+        "gainGate": false,
+        "relativeGain": 0.0
+      },
+      "kind": "inventory-quantity",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": true,
+          "nonAskOnReferenceNonAsk": true
+        },
+        "counts": {
+          "acceptable": 46.0,
+          "acquisitionCost": 14.0,
+          "ask": 30.0,
+          "expected": 347.8518518518,
+          "native": 709.4814814814001,
+          "nativeRealized": 688.0,
+          "nonAskEligible": 21.0,
+          "nonAskTaken": 19.0,
+          "oracle": 343.5555555555,
+          "readCost": 0.0,
+          "reads": 0.0,
+          "realized": 364.0,
+          "residualActions": 50.0,
+          "shortageUnits": 20.0,
+          "surplusUnits": 50.0,
+          "weight": 50.0
+        },
+        "expectedMean": 6.957037037036,
+        "expectedRegret": 0.08592592592599946,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 14.189629629628003,
+        "oracleExpectedMean": 6.87111111111,
+        "originWeighted": {
+          "DM0": 50.0
+        },
+        "panelPass": true,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "inventory-quantity",
+        "split": "dev",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "metricsSha256": "d1df1e071d35a5227d7c910d98318d141cd9ce1faea8bac469776a2865ad8cb3",
+      "mode": "DM0",
+      "positiveLossRoute": false,
+      "receiptSha256": "b6b1cc711f510bcf705cfc4a70663fbfa8e9ca18e3cde42393c92fe6d02fbd61",
+      "resources": {
+        "artifactBytes": 816,
+        "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+        "maxRSSKiB": 58580,
+        "proposalP50Ms": 0.012704000000006488,
+        "proposalP95Ms": 0.060374000000003036,
+        "rssAfter": 59162624,
+        "rssBefore": 59359232
+      },
+      "route": "train-category-residual-native-optimizer",
+      "runtimeDigest": "a063437d17ac9f0d510f0987109357b31299a3c0047af323a40495072b585814",
+      "split": "dev",
+      "stats": {
+        "acceptable": 46,
+        "acquisition": 14,
+        "actions": {
+          "ASK": 30,
+          "Q0": 15,
+          "Q2": 3,
+          "Q4": 2
+        },
+        "ask": 30,
+        "complete": 20,
+        "deferredDemandUnits": 318,
+        "demandUnitsOnComplete": 101,
+        "forced": 0,
+        "fulfilledDemandUnits": 81,
+        "inspected": 0,
+        "missed": 0,
+        "modelAcceptable": 0,
+        "modelN": 0,
+        "monitored": 0,
+        "nonAskOnRequired": 19,
+        "nonAskRequired": 21,
+        "residual": 50,
+        "shortage": 20,
+        "surplus": 50
+      }
+    },
+    {
+      "candidateDigest": "e5ad08985e3d817ef024bae3d4bfd87530d7c63c1fbade7f26041f99ca0b9e46",
+      "comparison": {
+        "absoluteGain": -7.232592592592003,
+        "baseline": "train-category-residual-native-optimizer",
+        "familiesPositive": 0,
+        "familyExpectedGainMax": -2.6,
+        "familyExpectedGainMedian": -7.34814814815,
+        "familyExpectedGainMin": -11.718518518519998,
+        "familyN": 10,
+        "familyRealizedGainMedian": -6.6,
+        "familyRealizedPositive": 0,
+        "gainGate": false,
+        "relativeGain": -1.0396081771721317
+      },
+      "kind": "inventory-quantity",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": false,
+          "nonAskOnReferenceNonAsk": true
+        },
+        "counts": {
+          "acceptable": 18.0,
+          "acquisitionCost": 44.0,
+          "ask": 0.0,
+          "expected": 709.4814814814001,
+          "native": 709.4814814814001,
+          "nativeRealized": 688.0,
+          "nonAskEligible": 21.0,
+          "nonAskTaken": 21.0,
+          "oracle": 343.5555555555,
+          "readCost": 0.0,
+          "reads": 0.0,
+          "realized": 688.0,
+          "residualActions": 50.0,
+          "shortageUnits": 198.0,
+          "surplusUnits": 50.0,
+          "weight": 50.0
+        },
+        "expectedMean": 14.189629629628003,
+        "expectedRegret": 7.318518518518003,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 14.189629629628003,
+        "oracleExpectedMean": 6.87111111111,
+        "originWeighted": {
+          "DM0": 50.0
+        },
+        "panelPass": false,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "inventory-quantity",
+        "split": "dev",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "metricsSha256": "4ce2b70762cd4e70dc61bc2aeb50a7909fb6544915b34a86fdf90169611b04d9",
+      "mode": "DM0",
+      "positiveLossRoute": false,
+      "receiptSha256": "985d4d6e3eaf3d18d2ea11b47c7867c6b654ab33ba4657beee1915482b843923",
+      "resources": {
+        "artifactBytes": 0,
+        "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+        "maxRSSKiB": 58580,
+        "proposalP50Ms": 0.00160900000000197,
+        "proposalP95Ms": 0.004035999999999262,
+        "rssAfter": 59162624,
+        "rssBefore": 59162624
+      },
+      "route": "original-native",
+      "runtimeDigest": "1a50f7fed145c1dd11e205eadea74ca02057e290c5135b94c8d0d0b50912105e",
+      "split": "dev",
+      "stats": {
+        "acceptable": 18,
+        "acquisition": 44,
+        "actions": {
+          "Q0": 40,
+          "Q2": 8,
+          "Q8": 2
+        },
+        "ask": 0,
+        "complete": 50,
+        "deferredDemandUnits": 0,
+        "demandUnitsOnComplete": 419,
+        "forced": 0,
+        "fulfilledDemandUnits": 221,
+        "inspected": 0,
+        "missed": 0,
+        "modelAcceptable": 0,
+        "modelN": 0,
+        "monitored": 0,
+        "nonAskOnRequired": 21,
+        "nonAskRequired": 21,
+        "residual": 50,
+        "shortage": 198,
+        "surplus": 50
+      }
+    }
+  ],
+  "sourceHead": "f35ade8aa3036bf8d0f170f69be2cc9ce0653824",
+  "sourceTree": "9c356956499e10f0da63eebd29c2aa80ff07bc51",
+  "status": "ACTUAL_MEDIATED_CAL_DEV_COMPLETE",
+  "strongestMeasuredDM0": {
+    "device-risk": {
+      "candidateDigest": "c953f65db28cdf03b49c5993eb6c63a2afdccb088828172638e82e4ed8837f86",
+      "reason": "lowest development expected loss among two actual deterministic controls; quality and coverage reported separately; no test or threshold fitting",
+      "receiptSha256": "3071013ec84e2b80c3166f3396d3e302b736ff906c523cf940a78f4e856bc00e",
+      "route": "train-frequency-risk-native-cost",
+      "runtimeDigest": "97f4f767bfce3de8b0f357375cbef03e1268bc8603cf20895e91a8655f96534e"
+    },
+    "inventory-quantity": {
+      "candidateDigest": "f811f6afb4753868032dab23eb071705f76658dc155cf2180b4f0916285f86d6",
+      "reason": "lowest development expected loss among two actual deterministic controls; quality and coverage reported separately; no test or threshold fitting",
+      "receiptSha256": "b6b1cc711f510bcf705cfc4a70663fbfa8e9ca18e3cde42393c92fe6d02fbd61",
+      "route": "train-category-residual-native-optimizer",
+      "runtimeDigest": "a063437d17ac9f0d510f0987109357b31299a3c0047af323a40495072b585814"
+    }
+  },
+  "thresholdPolicyDigest": "b6946db0ee4414b76b258b0a8e4a2e88e24e6fce032d2e319c51b0e7672f6d3b",
+  "training": "NOT_RUN"
+}

@@ -1,0 +1,26 @@
+{
+  "files": {
+    "cal-dev-evidence.tar.gz.enc": {
+      "bytes": 279984,
+      "gitBlob": "362c4e0c2022332db7f12804be0c48df5a313d11",
+      "sha256": "80d11723ad6ddb3cd780aa29c04d1a998c83ed5b1c92388a87c10bae19db342e"
+    },
+    "evaluation-seal.json": {
+      "bytes": 15867,
+      "gitBlob": "a0cc08987175621255916b80c05d0e85c07f3a59",
+      "sha256": "77c222c46692de191aa1c07ac75ee437e22bbb7aee0376108ca6c295626632c7"
+    },
+    "evaluation-summary.json": {
+      "bytes": 94323,
+      "gitBlob": "47681e773f375f8e6eeaa9e4a2bf20f1db81b9e2",
+      "sha256": "7044b838537028e9cb0b8b8df5b814076b88a37f673bb68e91d0c2bbd9170a12"
+    }
+  },
+  "modelQuality": "NOT_QUALIFIED",
+  "referenceSealDigest": "8572853efd7469bb9e7025a14d0fd072229d630bc46fdacceed6ccdee5f10ca4",
+  "schema": "dh-r5-br04a-mediated-cal-dev-receipt/v1",
+  "sourceHead": "f35ade8aa3036bf8d0f170f69be2cc9ce0653824",
+  "sourceTree": "9c356956499e10f0da63eebd29c2aa80ff07bc51",
+  "status": "COMPLETE_SCOPED_DEVELOPMENT_EVIDENCE",
+  "thresholdPolicyDigest": "b6946db0ee4414b76b258b0a8e4a2e88e24e6fce032d2e319c51b0e7672f6d3b"
+}
