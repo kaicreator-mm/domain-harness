@@ -3,7 +3,11 @@ import argparse, collections, hashlib, itertools, json, pathlib, time
 import torch
 import laya.train as t
 from transformers import AutoTokenizer
-from infer_laya_native import identity
+import importlib.util
+_spec=importlib.util.spec_from_file_location('dh_native_inference',pathlib.Path(__file__).with_name('infer-laya-native.py'))
+_native=importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_native)
+identity=_native.identity
 
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
