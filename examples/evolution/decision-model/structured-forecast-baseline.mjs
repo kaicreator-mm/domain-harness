@@ -16,7 +16,12 @@ const candidates=s=>{
   if(!missing.length&&!s.solved)out.push({id:'solve-forecast',kind:'solve-forecast',taskId:null});
   if(s.remainingEvidence>0)for(const t of missing){
     if(t.readAvailable&&!s.failedReads.includes(t.id))out.push({id:'read-duration:'+t.id,kind:'read-duration',taskId:t.id});
-    if(s.allowEstimates&&s.history.some(h=>h.workload===t.workload))out.push({id:'estimate-duration:'+t.id,kind:'estimate-duration',taskId:t.id});
+    if(s.allowEstimates){
+      const e=estimate(s,t);
+      // Native uncertainty permission is a conservative empirical proxy, NOT a statistical guarantee.
+      const spent=s.tasks.filter(q=>q.provenance==='HISTORICAL_ESTIMATE').reduce((n,q)=>n+(estimate(s,q)?.spread??13),0);
+      if(e&&spent+e.spread<=s.tolerance)out.push({id:'estimate-duration:'+t.id,kind:'estimate-duration',taskId:t.id});
+    }
   }
   return out;
 };
@@ -79,13 +84,16 @@ function nativeSchedule(s,solver){
 function run(initial,measurement,solver,choose){
  const s=validateState(clone(initial)),trace=[];let cost=0,evidenceCalls=0,solverCalls=0;
  for(let i=0;i<4;i++){
-   const c=choose(s);const legal=candidates(s).find(x=>x.id===c.id);
+   const eligible=candidates(s);
+   // A resolved forecast or a forced stop is native, not a learned choice.
+   const forced=eligible.find(x=>x.kind==='solve-forecast')??(eligible.length===1?eligible[0]:null);
+   const c=forced??choose(s);const legal=eligible.find(x=>x.id===c.id);
    if(!legal)return {status:'REJECT',reason:'NATIVE_MASK',trace,cost,evidenceCalls,solverCalls,effects:0};
    const before=clone(s);
-   if(legal.kind==='stop-ask')return {status:'ASK',trace:[...trace,{before,choice:legal,result:{status:'ASK'}}],cost,evidenceCalls,solverCalls,effects:0};
+   if(legal.kind==='stop-ask')return {status:'ASK',trace:[...trace,{before,choice:legal,decisionOrigin:forced?'NATIVE':'POLICY',result:{status:'ASK'}}],cost,evidenceCalls,solverCalls,effects:0};
    if(legal.kind==='solve-forecast'){
      assert.equal(solverCalls,0);solverCalls++;const result=nativeSchedule(s,solver);
-     return {status:result.status,plan:result.value??null,trace:[...trace,{before,choice:legal,result}],cost,evidenceCalls,solverCalls,effects:0,provenance:s.tasks.map(t=>({id:t.id,kind:t.provenance}))};
+     return {status:result.status,plan:result.value??null,trace:[...trace,{before,choice:legal,decisionOrigin:forced?'NATIVE':'POLICY',result}],cost,evidenceCalls,solverCalls,effects:0,provenance:s.tasks.map(t=>({id:t.id,kind:t.provenance}))};
    }
    assert.ok(s.remainingEvidence>0);s.remainingEvidence--;evidenceCalls++;
    const t=s.tasks.find(x=>x.id===legal.taskId);
@@ -97,7 +105,7 @@ function run(initial,measurement,solver,choose){
    }else{
      cost+=s.estimateCost;const e=estimate(s,t);assert.ok(e);t.duration=e.duration;t.provenance='HISTORICAL_ESTIMATE';result={status:'COMPLETE',...e};
    }
-   trace.push({before,choice:legal,result});
+   trace.push({before,choice:legal,decisionOrigin:forced?'NATIVE':'POLICY',result});
  }
  throw Error('UNBOUNDED_TECHNICAL_LOOP');
 }
@@ -133,7 +141,7 @@ export async function main(solverPath,out){
  for(let i=0;i<12;i++){
   const f=makeCase(i);
   const result=run(f.state,id=>f.truth[id],solver,s=>native(s,'empirical'));
-  for(const t of result.trace)examples.push({s:t.before,target:t.choice.id});
+  for(const t of result.trace)if(t.decisionOrigin==='POLICY')examples.push({s:t.before,target:t.choice.id});
  }
  const m=trainTechnical(examples),artifact={schema:'dh-structured-linear-technical/v1',featureRevision:'1',weights:m.weights,scope:'TECHNICAL_FIXTURE_ONLY_NOT_QUALIFIED'};
  const b=JSON.stringify(artifact)+'\n';writeFileSync(out+'/linear.json',b,{flag:'wx'});const re=JSON.parse(readFileSync(out+'/linear.json','utf8'));assert.deepEqual(re,artifact);
@@ -155,8 +163,12 @@ export async function main(solverPath,out){
  const f=makeCase(13);f.state.allowEstimates=false;const forced=s=>native(s,'read-first');
  const one=run(f.state,id=>f.truth[id],solver,forced),two=run(f.state,id=>f.truth[id]+2,solver,forced),bad=run(f.state,()=>null,solver,forced);
  assert.equal(one.status,'COMPLETE');assert.equal(two.status,'COMPLETE');assert.notEqual(one.plan.makespan,two.plan.makespan);assert.equal(bad.status,'ASK');assert.equal(bad.solverCalls,0);
+ const zero=makeCase(20);assert.equal(zero.state.tolerance,0);assert.deepEqual(candidates(zero.state).map(c=>c.id),['stop-ask']);
+ const refused=run(zero.state,()=>{throw Error('unexpected read');},solver,()=>{throw Error('native forced stop must bypass model');});
+ assert.equal(refused.status,'ASK');assert.equal(refused.solverCalls,0);
+ const known=makeCase(12);const direct=run(known.state,()=>{throw Error('unexpected read');},solver,()=>{throw Error('known facts must bypass model');});assert.equal(direct.status,'COMPLETE');assert.equal(direct.evidenceCalls,0);
  const totals=Object.fromEntries(['read-first','empirical','linear'].map(k=>{const a=rows.map(r=>r.modes[k]),c=a.filter(r=>r.status==='COMPLETE');return [k,{rows:a.length,complete:c.length,ask:a.filter(r=>r.status==='ASK').length,absoluteErrorSum:c.reduce((s,r)=>s+r.absoluteError,0),costSum:a.reduce((s,r)=>s+r.cost,0),evidenceCalls:a.reduce((s,r)=>s+r.evidenceCalls,0),solverCalls:a.reduce((s,r)=>s+r.solverCalls,0)}]}));
- const report={schema:'dh-r4-b0-technical-receipt/v1',scope:'AUTHOR_TECHNICAL_FIXTURE_ONLY',status:'MECHANISM_PASS_NOT_QUALIFIED',node:process.version,model:m,artifactSha256:sha(b),nativeSolverSha256:sha(readFileSync(solverPath)),trainTechnicalExamples:examples.length,technicalProbeCases:rows.length,orderParity:parity,maskTests,changedReturn:{makespans:[one.plan.makespan,two.plan.makespan],failedRead:bad.status},totals,rows,elapsedMs:performance.now()-begin,independentReference:'NOT_RUN',formalTraining:'NOT_RUN',quality:'NOT_QUALIFIED'};
+ const report={schema:'dh-r4-b0-technical-receipt/v1',scope:'AUTHOR_TECHNICAL_FIXTURE_ONLY',status:'MECHANISM_PASS_NOT_QUALIFIED',node:process.version,model:m,artifactSha256:sha(b),nativeSolverSha256:sha(readFileSync(solverPath)),trainTechnicalExamples:examples.length,technicalProbeCases:rows.length,orderParity:parity,maskTests,changedReturn:{makespans:[one.plan.makespan,two.plan.makespan],failedRead:bad.status},uncertaintyMask:'PASS_ZERO_TOLERANCE',nativeBypass:'PASS_KNOWN_AND_FORCED_STOP',totals,rows,elapsedMs:performance.now()-begin,independentReference:'NOT_RUN',formalTraining:'NOT_RUN',quality:'NOT_QUALIFIED'};
  writeFileSync(out+'/receipt.json',JSON.stringify(report,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify(report));
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){assert.ok(process.argv.length===4,'usage: node structured-forecast-baseline.mjs SOLVER_JS OUTPUT_DIR');await main(process.argv[2],process.argv[3]);}
