@@ -3800,6 +3800,387 @@
       },
       "decision": "Frozen Olmicro plus symmetric 82,049-parameter head is insufficient in this single-seed matched experiment: training D1 114/252, D2 97/252, conditioned development 28/64 and 19/64; neither feasible calibration. D2 reduces actual sequential calls 672→224, evaluated tokens 62346→30190 and aggregate panel runtime ~33.27→11.46 seconds on V100, but sacrifices correctness. This does not isolate cause of underfit, establish full backbone adaptation ceiling or reject shared-context design. Compare matched trainable scope next (head+final blocks, then broader only if warranted), preserve both routes. Consider prefix-cache reuse as separate D1 optimization, with actual recurrent cache semantics and parity. Report D2 order effects rather than claiming symmetric head makes causal representation invariant. D1 reversal feature reuse train-only differs in extraction cost; training row exposures, head topology, seed and optimizer trace matched, not compute. No independent test.",
       "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "foundation-r15-2-partial-final-block-matched",
+      "status": "OBSERVED",
+      "source": "train-olmicro-partial-block.py; R15_PARTIAL_BLOCK_EXPERIMENT.md; r15-partial-block-actual-evidence.json",
+      "observation": {
+        "d1": {
+          "metrics": {
+            "conditioned": {
+              "correct": 26,
+              "byContract": {
+                "catalog.preview-intent": 10,
+                "workshop.schedule-goal": 16
+              },
+              "byCategory": {
+                "direct-pair": 8,
+                "context-pair": 6,
+                "ambiguous-pair": 12
+              },
+              "abstainTargetCorrect": 12,
+              "orderConsistency": {
+                "catalog.preview-intent": 1,
+                "workshop.schedule-goal": 1
+              },
+              "status": "DEVELOPMENT_SCREEN_NOT_READY"
+            },
+            "unconditioned": {
+              "correct": 26,
+              "byContract": {
+                "catalog.preview-intent": 10,
+                "workshop.schedule-goal": 16
+              },
+              "byCategory": {
+                "direct-pair": 16,
+                "context-pair": 6,
+                "ambiguous-pair": 4
+              },
+              "abstainTargetCorrect": 4,
+              "orderConsistency": {
+                "catalog.preview-intent": 1,
+                "workshop.schedule-goal": 1
+              },
+              "status": "DEVELOPMENT_SCREEN_NOT_READY"
+            }
+          },
+          "trainCorrect": 114,
+          "losses": [
+            1.1338005198372736,
+            1.1139347118044656,
+            1.0844367401940482,
+            1.0890992775795951,
+            1.0965777843717546,
+            1.0703812591613284,
+            1.065191918895358,
+            1.058598426599351,
+            1.058397508802868,
+            1.0554146426064628
+          ],
+          "updates": 160,
+          "trainableBackboneParameters": 13110656,
+          "headParameters": 82049,
+          "firstGradient": {
+            "lastBlock": {
+              "tensors": 14,
+              "finiteNonzero": 14
+            },
+            "norm": {
+              "tensors": 1,
+              "finiteNonzero": 1
+            },
+            "head": {
+              "tensors": 4,
+              "finiteNonzero": 4
+            }
+          },
+          "changedTensors": 15,
+          "parameterChange": [
+            {
+              "tensor": "layers.9.ffn_layernorm.weight",
+              "parameters": 640,
+              "relativeL2": 0.0005832932656630874,
+              "rmsDelta": 0.00018380906840320677,
+              "maxAbsDelta": 0.0005810856819152832
+            },
+            {
+              "tensor": "layers.9.input_layernorm.weight",
+              "parameters": 640,
+              "relativeL2": 0.0006485836347565055,
+              "rmsDelta": 0.0002008244628086686,
+              "maxAbsDelta": 0.0006950199604034424
+            },
+            {
+              "tensor": "layers.9.mlp.down_proj.weight",
+              "parameters": 3276800,
+              "relativeL2": 0.00451742485165596,
+              "rmsDelta": 0.00016606821736786515,
+              "maxAbsDelta": 0.0009414255619049072
+            },
+            {
+              "tensor": "layers.9.mlp.gate_proj.weight",
+              "parameters": 3276800,
+              "relativeL2": 0.0036657212767750025,
+              "rmsDelta": 0.00016436442092526704,
+              "maxAbsDelta": 0.001124972477555275
+            },
+            {
+              "tensor": "layers.9.mlp.up_proj.weight",
+              "parameters": 3276800,
+              "relativeL2": 0.004226506222039461,
+              "rmsDelta": 0.00016219256212934852,
+              "maxAbsDelta": 0.001164805144071579
+            },
+            {
+              "tensor": "layers.9.post_attention_layernorm.weight",
+              "parameters": 640,
+              "relativeL2": 0.0022668892052024603,
+              "rmsDelta": 0.00018320702656637877,
+              "maxAbsDelta": 0.000788763165473938
+            },
+            {
+              "tensor": "layers.9.post_feedforward_layernorm.weight",
+              "parameters": 640,
+              "relativeL2": 0.001411888049915433,
+              "rmsDelta": 0.00016362048336304724,
+              "maxAbsDelta": 0.0004711225628852844
+            },
+            {
+              "tensor": "layers.9.self_attn.attn_gate.weight",
+              "parameters": 655360,
+              "relativeL2": 0.0022724310401827097,
+              "rmsDelta": 0.00018151116091758013,
+              "maxAbsDelta": 0.0010233372449874878
+            },
+            {
+              "tensor": "layers.9.self_attn.k_norm.weight",
+              "parameters": 128,
+              "relativeL2": 0.00012987242371309549,
+              "rmsDelta": 0.00018674464081414044,
+              "maxAbsDelta": 0.0006014108657836914
+            },
+            {
+              "tensor": "layers.9.self_attn.k_proj.weight",
+              "parameters": 655360,
+              "relativeL2": 0.004803570453077555,
+              "rmsDelta": 0.0001933784078573808,
+              "maxAbsDelta": 0.0012150905095040798
+            },
+            {
+              "tensor": "layers.9.self_attn.o_proj.weight",
+              "parameters": 655360,
+              "relativeL2": 0.004551290068775415,
+              "rmsDelta": 0.0001728906063362956,
+              "maxAbsDelta": 0.0008085630834102631
+            },
+            {
+              "tensor": "layers.9.self_attn.q_norm.weight",
+              "parameters": 128,
+              "relativeL2": 0.00012954336125403643,
+              "rmsDelta": 0.00018674999591894448,
+              "maxAbsDelta": 0.0006014108657836914
+            },
+            {
+              "tensor": "layers.9.self_attn.q_proj.weight",
+              "parameters": 655360,
+              "relativeL2": 0.004511798731982708,
+              "rmsDelta": 0.00018367910524830222,
+              "maxAbsDelta": 0.0010780729353427887
+            },
+            {
+              "tensor": "layers.9.self_attn.v_proj.weight",
+              "parameters": 655360,
+              "relativeL2": 0.0054151033982634544,
+              "rmsDelta": 0.0001861111231846735,
+              "maxAbsDelta": 0.0010881200432777405
+            },
+            {
+              "tensor": "norm.weight",
+              "parameters": 640,
+              "relativeL2": 0.00007385758362943307,
+              "rmsDelta": 0.00020277353178244084,
+              "maxAbsDelta": 0.0006315708160400391
+            }
+          ],
+          "cacheSeconds": 24.096239255995897,
+          "trainingSeconds": 6.493251608997525,
+          "boundaryMaxAbs": 0.00005435943603515625,
+          "reloadMaxAbs": 0.000001430511474609375,
+          "memory": {
+            "allocated": 1348816896,
+            "reserved": 1795162112
+          }
+        },
+        "d2": {
+          "metrics": {
+            "conditioned": {
+              "correct": 18,
+              "byContract": {
+                "catalog.preview-intent": 9,
+                "workshop.schedule-goal": 9
+              },
+              "byCategory": {
+                "direct-pair": 9,
+                "context-pair": 3,
+                "ambiguous-pair": 6
+              },
+              "abstainTargetCorrect": 6,
+              "orderConsistency": {
+                "catalog.preview-intent": 0.25,
+                "workshop.schedule-goal": 0.1875
+              },
+              "status": "DEVELOPMENT_SCREEN_NOT_READY"
+            },
+            "unconditioned": {
+              "correct": 17,
+              "byContract": {
+                "catalog.preview-intent": 10,
+                "workshop.schedule-goal": 7
+              },
+              "byCategory": {
+                "direct-pair": 10,
+                "context-pair": 3,
+                "ambiguous-pair": 4
+              },
+              "abstainTargetCorrect": 4,
+              "orderConsistency": {
+                "catalog.preview-intent": 0.9375,
+                "workshop.schedule-goal": 0.625
+              },
+              "status": "DEVELOPMENT_SCREEN_NOT_READY"
+            }
+          },
+          "trainCorrect": 95,
+          "losses": [
+            1.1098471359601096,
+            1.1004602814477586,
+            1.0932512661767384,
+            1.0937463764160398,
+            1.0926437434696017,
+            1.0854749925552853,
+            1.0851429095343939,
+            1.0824271677032349,
+            1.081152149609157,
+            1.0800507636297316
+          ],
+          "updates": 160,
+          "trainableBackboneParameters": 13110656,
+          "headParameters": 82049,
+          "firstGradient": {
+            "lastBlock": {
+              "tensors": 14,
+              "finiteNonzero": 14
+            },
+            "norm": {
+              "tensors": 1,
+              "finiteNonzero": 1
+            },
+            "head": {
+              "tensors": 4,
+              "finiteNonzero": 4
+            }
+          },
+          "changedTensors": 15,
+          "parameterChange": [
+            {
+              "tensor": "layers.9.ffn_layernorm.weight",
+              "parameters": 640,
+              "relativeL2": 0.0005113814841024578,
+              "rmsDelta": 0.00016114802565425634,
+              "maxAbsDelta": 0.0005233883857727051
+            },
+            {
+              "tensor": "layers.9.input_layernorm.weight",
+              "parameters": 640,
+              "relativeL2": 0.0005468406016007066,
+              "rmsDelta": 0.0001693212252575904,
+              "maxAbsDelta": 0.000510483980178833
+            },
+            {
+              "tensor": "layers.9.mlp.down_proj.weight",
+              "parameters": 3276800,
+              "relativeL2": 0.0037411125376820564,
+              "rmsDelta": 0.00013752792438026518,
+              "maxAbsDelta": 0.000934746116399765
+            },
+            {
+              "tensor": "layers.9.mlp.gate_proj.weight",
+              "parameters": 3276800,
+              "relativeL2": 0.0031394297257065773,
+              "rmsDelta": 0.00014076517254579812,
+              "maxAbsDelta": 0.0011817188933491707
+            },
+            {
+              "tensor": "layers.9.mlp.up_proj.weight",
+              "parameters": 3276800,
+              "relativeL2": 0.003624986857175827,
+              "rmsDelta": 0.00013910781126469374,
+              "maxAbsDelta": 0.0011318367905914783
+            },
+            {
+              "tensor": "layers.9.post_attention_layernorm.weight",
+              "parameters": 640,
+              "relativeL2": 0.0018700523069128394,
+              "rmsDelta": 0.00015113517292775214,
+              "maxAbsDelta": 0.0004741251468658447
+            },
+            {
+              "tensor": "layers.9.post_feedforward_layernorm.weight",
+              "parameters": 640,
+              "relativeL2": 0.001201216015033424,
+              "rmsDelta": 0.00013920616765972227,
+              "maxAbsDelta": 0.0004074797034263611
+            },
+            {
+              "tensor": "layers.9.self_attn.attn_gate.weight",
+              "parameters": 655360,
+              "relativeL2": 0.0020154574885964394,
+              "rmsDelta": 0.00016098516061902046,
+              "maxAbsDelta": 0.001033250242471695
+            },
+            {
+              "tensor": "layers.9.self_attn.k_norm.weight",
+              "parameters": 128,
+              "relativeL2": 0.00011587710469029844,
+              "rmsDelta": 0.00016662066627759486,
+              "maxAbsDelta": 0.0004748106002807617
+            },
+            {
+              "tensor": "layers.9.self_attn.k_proj.weight",
+              "parameters": 655360,
+              "relativeL2": 0.003980766981840134,
+              "rmsDelta": 0.00016025493096094579,
+              "maxAbsDelta": 0.0009936350397765636
+            },
+            {
+              "tensor": "layers.9.self_attn.o_proj.weight",
+              "parameters": 655360,
+              "relativeL2": 0.003818421857431531,
+              "rmsDelta": 0.000145050827995874,
+              "maxAbsDelta": 0.0008012736216187477
+            },
+            {
+              "tensor": "layers.9.self_attn.q_norm.weight",
+              "parameters": 128,
+              "relativeL2": 0.00011559737322386354,
+              "rmsDelta": 0.00016664541908539832,
+              "maxAbsDelta": 0.0004748106002807617
+            },
+            {
+              "tensor": "layers.9.self_attn.q_proj.weight",
+              "parameters": 655360,
+              "relativeL2": 0.003916111309081316,
+              "rmsDelta": 0.0001594280474819243,
+              "maxAbsDelta": 0.0009625193197280169
+            },
+            {
+              "tensor": "layers.9.self_attn.v_proj.weight",
+              "parameters": 655360,
+              "relativeL2": 0.004721962846815586,
+              "rmsDelta": 0.00016228896856773645,
+              "maxAbsDelta": 0.000807594507932663
+            },
+            {
+              "tensor": "norm.weight",
+              "parameters": 640,
+              "relativeL2": 0.00006196288450155407,
+              "rmsDelta": 0.00017011704039759934,
+              "maxAbsDelta": 0.0005245208740234375
+            }
+          ],
+          "cacheSeconds": 17.280775155995798,
+          "trainingSeconds": 6.482609816004697,
+          "boundaryMaxAbs": 0.00005435943603515625,
+          "reloadMaxAbs": 7.152557373046875e-7,
+          "memory": {
+            "allocated": 1304803328,
+            "reserved": 1495269376
+          }
+        }
+      },
+      "decision": "Actual cached frozen-prefix training works with native mask and all train readouts checked; separate adapted suffix artifact strict reload restores full-forward score. Both final-block arms changed all 15 backbone tensors but conditioned quality fell from frozen D1 28→26 and D2 19→18; training fit unchanged or slightly worse. This is negative evidence for current last-block recipe, not proof that deeper adaptation or Olmicro fails. Frozen-vs-partial LR schedule differs; do not claim strict causality. Prioritize train-only representation/optimization diagnostics, then a wider or full adaptation route with appropriately selected learning rate and resource verification, rather than one layer at a time or blind epoch sweep. Continue D1 prefix cache parity and recent comparator/language corpus separately.",
+      "quality": "NOT_QUALIFIED"
     }
   ]
 }
