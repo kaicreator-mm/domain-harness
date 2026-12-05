@@ -92,10 +92,10 @@ Transformer、Bayesian、Policy/Value、Bandit、Neural+Solver/Search逐项登�
 选择真实存在反馈价值的代表性结构化任务，至少一组实际有/无反馈或增量对照，记录反馈来源/授权/数据版本/训练更新/旧能力保持及后续Workflow收益，负结果可完成研究；不强制在线RL或线上自学习。无反馈来源需Owner明确范围调整。教师资产按原gate实际消费闭环。
 
 ### D1-10 — 模型能力目录、适用矩阵和可执行方案库
-每P0及实际P1路线交付实现/recipe/模型或可重训资产/数据与评估收据、正负边界、适用/不适用条件、资源区间、选择/组合建议。分开技术可运行、开发能力、独立研究能力、产品Q、采用；不要求每个研究模型有收益或产品Q。新选用scope须输出兼容原BR05 schema的独立追加portfolio receipt及exact identity，不覆盖原BR05记录；只在原M05-B/QB/M06-B通过后声称采用。
+每P0及实际P1路线交付实现/recipe/模型或可重训资产/数据与评估收据、正负边界、适用/不适用条件、资源区间、选择/组合建议。分开技术可运行、开发能力、独立研究能力、产品Q、采用；不要求每个研究模型有收益或产品Q。新选用scope须由BR05追加scope验证步骤按原producer/schema输出不可变portfolio receipt及exact identity，不覆盖原BR05记录；只在原M05-B/QB/M06-B通过后声称采用。
 
 ### D1-11 — 新领域从零到模型的可复用生成验证
-至少两个具有不同决策特征的领域/Workflow配置实际走完模式识别→模型/recipe选择→数据生成/独立参考→训练→导出→普通Workflow验证→评价；至少一个非既有配置，清楚标真实业务数据/模拟；可选择DM0作为对照或业务方案，不强制两者都有learned正收益，但两次实际训练链和模型执行须存在。新领域研究不得替代原Catalog/Workshop/第三配置等硬witness；生产采用另走原资格链。
+至少两个具有不同决策特征的领域/Workflow配置实际走完模式识别→模型/recipe选择→数据生成/独立参考→训练→导出→普通Workflow验证→评价；至少一个非既有配置，清楚标真实业务数据/模拟；可选择DM0作为对照或业务方案，不强制两者都有learned正收益，但两次实际训练链和模型执行须存在。新领域研究不得替代原Catalog/Workshop/第三配置等硬witness；生产采用另走原资格链。；新scope训练前必须执行D1-03/04/05逐scope合同、实现与独立参考封存，不能以目录完成代替数据门。
 
 ### D1-12 — DM1研究交付与累计能力验收
 检查8系列/9具体路线及实际证据、必要P1与反馈实验、选型矩阵、复用代码与训练工具、新领域可重复执行、限制与方法论；核对历史14项限定完成和原17节点/所有原资格义务未降级。仅研究完成，不授权产品采用。M07需同时满足原所有依赖及本节点。
@@ -105,7 +105,7 @@ Transformer、Bayesian、Policy/Value、Bandit、Neural+Solver/Search逐项登�
 - **registration**: D1-03 immutable scopes including all original R5 gatePolicy.r5Portfolio.scopeRegistration fields; new scopes are additive and crosswalked, old scope identity unchanged
 - **release**: D1-04 implementation and D1-05 independently sealed data exact receipts release corresponding family substeps; aggregates wait all required rows. Existing R5 M05-B/QB/M06-B scoped frontier does not wait D1 tasks.
 - **evaluation**: Independent research test distinct from product qualification test; freeze recipe/runtime/metrics on cal/dev, independent controller executes locked new research set, only aggregate results shared. No iterative tuning on same test; negative outcomes are valid research, never qualify.
-- **qualification**: If new D1 scope selected, emit BR05-compatible additive per-scope development receipt from D1-10 (or earlier family scope with exact D1-10 validation contract), register applicable predecessors and matching exact seals, apply existing M05-B/QB/M06-B and all R5 scoped gatePolicy; no replacement of original BR05 artifact or old witness, and no reuse of research test as product Q.
+- **qualification**: If a new D1 scope is selected, D1-10 (or a completed per-family scope substep under the same validation contract) supplies evidence to a BR05 supplemental per-scope validation step. BR05 is the registered portfolio receipt producer under the unchanged R5 gate; emit a new immutable PORTFOLIO_DEVELOPMENT receipt with producer=BR05 only after validating exact applicable family experiment, independently sealed scope, strong comparator and all existing development identity fields. Historical BR05 receipts and original aggregate completion remain historical, not proof for new scopes. Register applicable predecessors and matching exact seals, apply existing M05-B/QB/M06-B and all R5 scoped gatePolicy; no replacement of original BR05 artifact or old witness, and no reuse of research test as product Q. For D1-11 novel scopes repeat the D1-03/04/05 scoped contract, implementation and independent data seal before actual training. No global D1-10 wait for a validated scope and no adoption prerequisite for research.
 - **teacher**: All new family/feedback training using teacher assets inherits original teacherBenefitClosure; no additional external call authorization.
 - **requiredResearch**: All eight P0 family tracks (nine concrete routes) require actual applicable train/run/eval or exact compatible reuse; only explicit Owner scope adjustment can remove mandatory route. P1 scope disposition allowed only if nonrequired with rationale; NOT_VALIDATED remains.
 - **releaseSemantics**: D1-12 research completion only; original M07 aggregate still requires product adoption and actual witnesses; no release.
