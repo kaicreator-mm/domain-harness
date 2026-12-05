@@ -64,12 +64,12 @@ DM1 first; D1-01 decision-pattern map complete scoped, D1-02 scoped technology r
 | ER06V | DM3 | ER06Q | PENDING_DEPENDENCIES | 实际授权消费或条件性未消费处置 |
 | D1-01 | DM1 | BR01, BR02, M01-B0 | COMPLETE_SCOPED_PATTERN_AND_ASSET_MAP | 决策模式与历史资产映射 |
 | D1-02 | DM1 | BR01 | COMPLETE_SCOPED_TECHNOLOGY_REGISTER | 模型/训练技术选项及实现版本登记 |
-| D1-03 | DM1 | D1-01, D1-02 | IN_PROGRESS_FOUR_FROZEN_SCOPE_CONTRACTS_16_RECIPES | 按决策模式×模型×训练配方预注册实验矩阵 |
-| D1-04 | DM1 | D1-03, BR03I | IN_PROGRESS_SCOPED_TECHNICAL_PORTABLE_TABULAR_CORE | 共用训练、评估及普通Workflow执行框架 |
-| D1-05 | DM1 | D1-03, BR03D | IN_PROGRESS_SCOPED_CANDIDATE_CLI_INDEPENDENT_SEAL_PENDING | 按scope补齐模拟器、训练数据及独立参考 |
-| D1-F01 | DM1 | D1-04, D1-05 | PENDING_DEPENDENCIES | Linear/Logistic 独立模型研究与实际训练/执行 |
-| D1-F02 | DM1 | D1-04, D1-05 | PENDING_DEPENDENCIES | Decision Tree 独立模型研究与实际训练/执行 |
-| D1-F03 | DM1 | D1-04, D1-05 | PENDING_DEPENDENCIES | Random Forest 独立模型研究与实际训练/执行 |
+| D1-03 | DM1 | D1-01, D1-02 | IN_PROGRESS_FOUR_SEALED_SCOPES_16_RECIPES_REMAINING_CROSSWALKS | 按决策模式×模型×训练配方预注册实验矩阵 |
+| D1-04 | DM1 | D1-03, BR03I | IN_PROGRESS_SIX_TABULAR_RECIPES_IMPLEMENTED_RELEASED | 共用训练、评估及普通Workflow执行框架 |
+| D1-05 | DM1 | D1-03, BR03D | IN_PROGRESS_FOUR_SCOPES_REFERENCE_SEALED | 按scope补齐模拟器、训练数据及独立参考 |
+| D1-F01 | DM1 | D1-04, D1-05 | IN_PROGRESS_SCOPED_ACTUAL_TRAIN_ONLY_CAL_DEV_PENDING | Linear/Logistic 独立模型研究与实际训练/执行 |
+| D1-F02 | DM1 | D1-04, D1-05 | IN_PROGRESS_SCOPED_ACTUAL_TRAIN_ONLY_CAL_DEV_PENDING | Decision Tree 独立模型研究与实际训练/执行 |
+| D1-F03 | DM1 | D1-04, D1-05 | IN_PROGRESS_SCOPED_ACTUAL_TRAIN_ONLY_CAL_DEV_PENDING | Random Forest 独立模型研究与实际训练/执行 |
 | D1-F04 | DM1 | D1-04, D1-05 | PENDING_DEPENDENCIES | GBDT 独立模型研究与实际训练/执行 |
 | D1-F05 | DM1 | D1-04, D1-05 | PENDING_DEPENDENCIES | MLP 独立模型研究与实际训练/执行 |
 | D1-F06 | DM1 | D1-04, D1-05 | PENDING_DEPENDENCIES | Deep Sets 独立模型研究与实际训练/执行 |
@@ -90,3 +90,6 @@ D1-02 [technology register](../../examples/evolution/decision-model/r5_1-d1-02-t
 
 ## R5.1 initial implementation batch
 Four additive scope contract identities frozen for independent reference handoff, 16 concrete recipe rows; D1-03 aggregate incomplete (P02/P06 exact crosswalk and P07 feedback contract pending). D1-04 per-scope technical implementation: three tabular families, binary-outcome and cost-regression actual Python fit, JSON export, Node22 reloaded inference 384/384, max delta 4.440892098500626e-16, invalid digest 6/6 rejected. No SDK Workflow or scoped implementation release yet. D1-05 exact candidate CLI executed Node24, 1600 visible + aligned candidate reference, 17/17 checks, source hash matched, temporary build cleaned. Independent thresholds and new reference/test seal required before applicable training. Existing static aggregate dependencies and original gates unchanged.
+
+## R5.1 first actual sealed training batch
+Independent D1-05 receipt #1856/7447778092 accepted for four exact new scopes, 16 recipes (960 train / 320 cal / 320 dev / 960 independent research), reference head 67ad5ffb3c2f1fc647b44db0f51f9bb5fee54f51. D1-04 scoped release for first six tabular recipes: actual Node22.12 ordinary SDK technical fixture 24 runs / 12 native forced / 18 rejections. Canonical threshold digest mismatch initially blocked fit; verified exact canonical SHA and fixed loader without weakening raw manifest/train SHA. Six recipes x 24/48 train families = 12 actual CPU fits, 192 target reload outputs (max delta 8.88e-16); exact [train receipt](../../examples/evolution/decision-model/r5_1-training/trained-tabular-67ad5ffb/receipt.json), asset commit 62f76056d0c8066b3a818a6d3ee456b89f491761, 13/13 readback. Controller still owns cal/dev/research; no independent test, quality, product Q, or release. Aggregate D1-03/04/05 and F01/02/03 remain in progress; graph and 22/68 (16/36 DM1) completions unchanged. Next matched strong controls and mediated cal/dev, plus remaining model implementation.
