@@ -1148,7 +1148,7 @@
       "kind": "contract",
       "status": "PENDING_DEPENDENCIES",
       "deliverable": "决策模式与历史资产映射",
-      "exitEvidence": "DP01分类、DP02预测、DP03排序、DP04资源分配、DP05时序、DP06关系图、DP07多步、DP08不确定性、DP09取证、DP10组合优化；按数据结构、决策时可见信息、约束、反馈和资源登记。逐一映射既有4新增scope及原Workshop、24路线、历史参考；标明缺口/证据级别、DM0优先。原witness不替换。",
+      "exitEvidence": "DP01分类、DP02预测、DP03排序、DP04资源分配、DP05时序、DP06关系图、DP07多步、DP08不确定性、DP09取证、DP10组合优化；按数据结构、决策时可见信息、约束、反馈和资源登记。逐一映射既有4新增scope及原Workshop、24路线、历史参考；标明缺口/证据级别、DM0优先。原witness不替换。；按modeCoverage登记DP01–10与实际证据/必要缺口，不外推整个模式。",
       "reuseFrom": [
         "BR01",
         "BR02",
@@ -1185,7 +1185,7 @@
       "kind": "contract",
       "status": "PENDING_DEPENDENCIES",
       "deliverable": "按决策模式×模型×训练配方预注册实验矩阵",
-      "exitEvidence": "每个P0系列至少一项实际训练及真实Workflow能力实验；每条GRU/TCN路线有独立收据。TM01监督、TM02成本敏感、TM03排序、TM04模仿、TM05模拟数据生成、TM06反馈、TM07离线RL、TM08蒸馏、TM09增量、TM10组合；区分优化目标、数据来源、学习范式及生命周期，允许组合不强做全积。先注册同scope强DM0、简单学习对照、必要/可选scope、原witness crosswalk、预算、收益/失败阈值、数据量档位、分布变化和停止规则；仅预注册合理组合。教师按原gate且不默认调用。",
+      "exitEvidence": "每个P0系列至少一项实际训练及真实Workflow能力实验；每条GRU/TCN路线有独立收据。TM01监督、TM02成本敏感、TM03排序、TM04模仿、TM05模拟数据生成、TM06反馈、TM07离线RL、TM08蒸馏、TM09增量、TM10组合；区分优化目标、数据来源、学习范式及生命周期，允许组合不强做全积。先注册同scope强DM0、简单学习对照、必要/可选scope、原witness crosswalk、预算、收益/失败阈值、数据量档位、分布变化和停止规则；仅预注册合理组合。教师按原gate且不默认调用。；按r5_1ScopeOverlay注册新增不可变scope；modeCoverage预注册DP/TM覆盖行、数据来源/目标/更新方式/生命周期、对照和处置；必要锚点与8系列9路线均须实际证据或exact crosswalk，不做全排列。",
       "reuseFrom": [
         "BR02",
         "BR04A",
@@ -1204,7 +1204,7 @@
       "kind": "implementation",
       "status": "PENDING_DEPENDENCIES",
       "deliverable": "共用训练、评估及普通Workflow执行框架",
-      "exitEvidence": "复用现有脚本/SDK；独立模型模块、recipe、typed dataset、seed、权重更新/导出/重载、校准、评价、资源测量与结果收据；训练器专业依赖在Ext或研究，Node22普通Workflow+native guard；对照相同起点、观测、预算、原生执行。技术fixture可先于正式数据seal；fixture不算能力。",
+      "exitEvidence": "复用现有脚本/SDK；独立模型模块、recipe、typed dataset、seed、权重更新/导出/重载、校准、评价、资源测量与结果收据；训练器专业依赖在Ext或研究，Node22普通Workflow+native guard；对照相同起点、观测、预算、原生执行。技术fixture可先于正式数据seal；fixture不算能力。；逐scope/路线出具D1_IMPLEMENTATION，建设可复用训练导出评价入口、recipe registry/config schema及领域adapter。",
       "reuseFrom": [
         "BR03I",
         "BR05",
@@ -1223,7 +1223,7 @@
       "kind": "independent-reference",
       "status": "PENDING_DEPENDENCIES",
       "deliverable": "按scope补齐模拟器、训练数据及独立参考",
-      "exitEvidence": "仅对新/变化能力缺口生成代表性结构化场景，优先非线性交互、序列历史依赖、全局集合交互、多跳图、目标/成本变化；复用旧sealed范围的exact crosswalk，不改旧seal。独立作者封存按场景/实体/图/时间族分隔train/cal/dev和独立研究测试；与产品Q holdout分离，不将真值/未来观测输入模型。逐scope释放封存收据，不等待其他scope；旧产品test不读、不调参。",
+      "exitEvidence": "仅对新/变化能力缺口生成代表性结构化场景，优先非线性交互、序列历史依赖、全局集合交互、多跳图、目标/成本变化；复用旧sealed范围的exact crosswalk，不改旧seal。独立作者封存按场景/实体/图/时间族分隔train/cal/dev和独立研究测试；与产品Q holdout分离，不将真值/未来观测输入模型。逐scope释放封存收据，不等待其他scope；旧产品test不读、不调参。；独立D1_REFERENCE_SEAL绑定train/researchTest/threshold身份，原Q/旧seal不改。",
       "reuseFrom": [
         "M02-B",
         "BR03D"
@@ -1241,7 +1241,7 @@
       "kind": "family-experiment",
       "status": "PENDING_DEPENDENCIES",
       "deliverable": "Linear/Logistic 独立模型研究与实际训练/执行",
-      "exitEvidence": "目标：分类、连续预测、候选线性评分；训练配方：监督、成本敏感；验证：加性关系与特征交互对照；复用28参数、logistic、cost-linear；检查预测误差与业务成本不一致的情况；匹配对照：强统计/线性规则。按scope依次完成实现版本pin→独立数据seal/配方→实际fit/权重更新→产物导出重载→cal校准→dev普通Workflow实际执行和强对照→冻结后独立研究测试（不替代产品Q）→资源及数据量/泛化证据。既有完全匹配实际证据逐项复用，缺项补齐；模型-only与assisted分开；记录无效/不适用边界，不能因无正收益淘汰整个系列或用技术smoke充数。研究测试失败保留，不同新候选须新参考。不得未经Owner调整跳过该P0系列。",
+      "exitEvidence": "目标：分类、连续预测、候选线性评分；训练配方：监督、成本敏感；验证：加性关系与特征交互对照；复用28参数、logistic、cost-linear；检查预测误差与业务成本不一致的情况；匹配对照：强统计/线性规则。按scope依次完成实现版本pin→独立数据seal/配方→实际fit/权重更新→产物导出重载→cal校准→dev普通Workflow实际执行和强对照→冻结后独立研究测试（不替代产品Q）→资源及数据量/泛化证据。既有完全匹配实际证据逐项复用，缺项补齐；模型-only与assisted分开；记录无效/不适用边界，不能因无正收益淘汰整个系列或用技术smoke充数。研究测试失败保留，不同新候选须新参考。不得未经Owner调整跳过该P0系列。；按r5_1ScopeOverlay及modeCoverage绑定实验行、DP/TM/配方、实际训练、Workflow及独立研究收据，未验证模式不计支持。",
       "reuseFrom": [
         "BR03I",
         "BR04A",
@@ -1263,7 +1263,7 @@
       "kind": "family-experiment",
       "status": "PENDING_DEPENDENCIES",
       "deliverable": "Decision Tree 独立模型研究与实际训练/执行",
-      "exitEvidence": "目标：分类、状态阈值、可解释规则；训练配方：监督、成本敏感；验证：非线性阈值与交互、规则提取、未见实体；独立树而非仅boost内部树；匹配对照：规则、Linear。按scope依次完成实现版本pin→独立数据seal/配方→实际fit/权重更新→产物导出重载→cal校准→dev普通Workflow实际执行和强对照→冻结后独立研究测试（不替代产品Q）→资源及数据量/泛化证据。既有完全匹配实际证据逐项复用，缺项补齐；模型-only与assisted分开；记录无效/不适用边界，不能因无正收益淘汰整个系列或用技术smoke充数。研究测试失败保留，不同新候选须新参考。不得未经Owner调整跳过该P0系列。",
+      "exitEvidence": "目标：分类、状态阈值、可解释规则；训练配方：监督、成本敏感；验证：非线性阈值与交互、规则提取、未见实体；独立树而非仅boost内部树；匹配对照：规则、Linear。按scope依次完成实现版本pin→独立数据seal/配方→实际fit/权重更新→产物导出重载→cal校准→dev普通Workflow实际执行和强对照→冻结后独立研究测试（不替代产品Q）→资源及数据量/泛化证据。既有完全匹配实际证据逐项复用，缺项补齐；模型-only与assisted分开；记录无效/不适用边界，不能因无正收益淘汰整个系列或用技术smoke充数。研究测试失败保留，不同新候选须新参考。不得未经Owner调整跳过该P0系列。；按r5_1ScopeOverlay及modeCoverage绑定实验行、DP/TM/配方、实际训练、Workflow及独立研究收据，未验证模式不计支持。",
       "reuseFrom": [
         "BR03I",
         "BR04A",
@@ -1285,7 +1285,7 @@
       "kind": "family-experiment",
       "status": "PENDING_DEPENDENCIES",
       "deliverable": "Random Forest 独立模型研究与实际训练/执行",
-      "exitEvidence": "目标：表格分类/预测、噪声及特征交互；训练配方：监督、成本敏感或加权样本；验证：袋装树实际训练、样本效率、模型体积及不确定性校准；不把集成与单树混同；匹配对照：单树、统计、Linear。按scope依次完成实现版本pin→独立数据seal/配方→实际fit/权重更新→产物导出重载→cal校准→dev普通Workflow实际执行和强对照→冻结后独立研究测试（不替代产品Q）→资源及数据量/泛化证据。既有完全匹配实际证据逐项复用，缺项补齐；模型-only与assisted分开；记录无效/不适用边界，不能因无正收益淘汰整个系列或用技术smoke充数。研究测试失败保留，不同新候选须新参考。不得未经Owner调整跳过该P0系列。",
+      "exitEvidence": "目标：表格分类/预测、噪声及特征交互；训练配方：监督、成本敏感或加权样本；验证：袋装树实际训练、样本效率、模型体积及不确定性校准；不把集成与单树混同；匹配对照：单树、统计、Linear。按scope依次完成实现版本pin→独立数据seal/配方→实际fit/权重更新→产物导出重载→cal校准→dev普通Workflow实际执行和强对照→冻结后独立研究测试（不替代产品Q）→资源及数据量/泛化证据。既有完全匹配实际证据逐项复用，缺项补齐；模型-only与assisted分开；记录无效/不适用边界，不能因无正收益淘汰整个系列或用技术smoke充数。研究测试失败保留，不同新候选须新参考。不得未经Owner调整跳过该P0系列。；按r5_1ScopeOverlay及modeCoverage绑定实验行、DP/TM/配方、实际训练、Workflow及独立研究收据，未验证模式不计支持。",
       "reuseFrom": [
         "BR03I",
         "BR04A",
@@ -1307,7 +1307,7 @@
       "kind": "family-experiment",
       "status": "PENDING_DEPENDENCIES",
       "deliverable": "GBDT 独立模型研究与实际训练/执行",
-      "exitEvidence": "目标：表格预测、风险、排序/资源分配；训练配方：监督、成本敏感、排序（适用时）；验证：复用cost-boost；核定是否真正属于所声明实现；高价值类别特征仅在真实机制有需要时比较CatBoost；预测+solver下游效用；匹配对照：统计、树、RF、native solver。按scope依次完成实现版本pin→独立数据seal/配方→实际fit/权重更新→产物导出重载→cal校准→dev普通Workflow实际执行和强对照→冻结后独立研究测试（不替代产品Q）→资源及数据量/泛化证据。既有完全匹配实际证据逐项复用，缺项补齐；模型-only与assisted分开；记录无效/不适用边界，不能因无正收益淘汰整个系列或用技术smoke充数。研究测试失败保留，不同新候选须新参考。不得未经Owner调整跳过该P0系列。",
+      "exitEvidence": "目标：表格预测、风险、排序/资源分配；训练配方：监督、成本敏感、排序（适用时）；验证：复用cost-boost；核定是否真正属于所声明实现；高价值类别特征仅在真实机制有需要时比较CatBoost；预测+solver下游效用；匹配对照：统计、树、RF、native solver。按scope依次完成实现版本pin→独立数据seal/配方→实际fit/权重更新→产物导出重载→cal校准→dev普通Workflow实际执行和强对照→冻结后独立研究测试（不替代产品Q）→资源及数据量/泛化证据。既有完全匹配实际证据逐项复用，缺项补齐；模型-only与assisted分开；记录无效/不适用边界，不能因无正收益淘汰整个系列或用技术smoke充数。研究测试失败保留，不同新候选须新参考。不得未经Owner调整跳过该P0系列。；按r5_1ScopeOverlay及modeCoverage绑定实验行、DP/TM/配方、实际训练、Workflow及独立研究收据，未验证模式不计支持。",
       "reuseFrom": [
         "BR03I",
         "BR04A",
@@ -1329,7 +1329,7 @@
       "kind": "family-experiment",
       "status": "PENDING_DEPENDENCIES",
       "deliverable": "MLP 独立模型研究与实际训练/执行",
-      "exitEvidence": "目标：多变量预测、候选评分与短策略；训练配方：监督、成本敏感、模仿（适用时）；验证：复用961参数及BR04 A/B MLP；区分监督标签与成本目标；实际多变量交互、候选掩码、分布变化；匹配对照：Linear、GBDT、native。按scope依次完成实现版本pin→独立数据seal/配方→实际fit/权重更新→产物导出重载→cal校准→dev普通Workflow实际执行和强对照→冻结后独立研究测试（不替代产品Q）→资源及数据量/泛化证据。既有完全匹配实际证据逐项复用，缺项补齐；模型-only与assisted分开；记录无效/不适用边界，不能因无正收益淘汰整个系列或用技术smoke充数。研究测试失败保留，不同新候选须新参考。不得未经Owner调整跳过该P0系列。",
+      "exitEvidence": "目标：多变量预测、候选评分与短策略；训练配方：监督、成本敏感、模仿（适用时）；验证：复用961参数及BR04 A/B MLP；区分监督标签与成本目标；实际多变量交互、候选掩码、分布变化；匹配对照：Linear、GBDT、native。按scope依次完成实现版本pin→独立数据seal/配方→实际fit/权重更新→产物导出重载→cal校准→dev普通Workflow实际执行和强对照→冻结后独立研究测试（不替代产品Q）→资源及数据量/泛化证据。既有完全匹配实际证据逐项复用，缺项补齐；模型-only与assisted分开；记录无效/不适用边界，不能因无正收益淘汰整个系列或用技术smoke充数。研究测试失败保留，不同新候选须新参考。不得未经Owner调整跳过该P0系列。；按r5_1ScopeOverlay及modeCoverage绑定实验行、DP/TM/配方、实际训练、Workflow及独立研究收据，未验证模式不计支持。",
       "reuseFrom": [
         "BR03I",
         "BR04A",
@@ -1351,7 +1351,7 @@
       "kind": "family-experiment",
       "status": "PENDING_DEPENDENCIES",
       "deliverable": "Deep Sets 独立模型研究与实际训练/执行",
-      "exitEvidence": "目标：变长无序候选集合、集合间交互；训练配方：共享评分、排序/成本敏感；验证：复用pooled MLP；在集合整体上下文会改变正确行动的任务中比较独立评分与置换不变聚合，测大小变化与反序；旧局部属性负结果不得外推；匹配对照：逐项评分、MLP、native。按scope依次完成实现版本pin→独立数据seal/配方→实际fit/权重更新→产物导出重载→cal校准→dev普通Workflow实际执行和强对照→冻结后独立研究测试（不替代产品Q）→资源及数据量/泛化证据。既有完全匹配实际证据逐项复用，缺项补齐；模型-only与assisted分开；记录无效/不适用边界，不能因无正收益淘汰整个系列或用技术smoke充数。研究测试失败保留，不同新候选须新参考。不得未经Owner调整跳过该P0系列。",
+      "exitEvidence": "目标：变长无序候选集合、集合间交互；训练配方：共享评分、排序/成本敏感；验证：复用pooled MLP；在集合整体上下文会改变正确行动的任务中比较独立评分与置换不变聚合，测大小变化与反序；旧局部属性负结果不得外推；匹配对照：逐项评分、MLP、native。按scope依次完成实现版本pin→独立数据seal/配方→实际fit/权重更新→产物导出重载→cal校准→dev普通Workflow实际执行和强对照→冻结后独立研究测试（不替代产品Q）→资源及数据量/泛化证据。既有完全匹配实际证据逐项复用，缺项补齐；模型-only与assisted分开；记录无效/不适用边界，不能因无正收益淘汰整个系列或用技术smoke充数。研究测试失败保留，不同新候选须新参考。不得未经Owner调整跳过该P0系列。；按r5_1ScopeOverlay及modeCoverage绑定实验行、DP/TM/配方、实际训练、Workflow及独立研究收据，未验证模式不计支持。",
       "reuseFrom": [
         "BR03I",
         "BR04A",
@@ -1373,7 +1373,7 @@
       "kind": "family-experiment",
       "status": "PENDING_DEPENDENCIES",
       "deliverable": "GRU/TCN 独立模型研究与实际训练/执行",
-      "exitEvidence": "目标：时序状态、趋势、状态历史依赖；训练配方：序列监督、预测+确定性行动；验证：首选一条GRU及一条小TCN技术路线；另一条可在有界预筛后显式Owner调整研究范围，不以接口冒烟替代实际训练；对比历史窗口与无时序特征；按轨迹/时间切分；匹配对照：持久预测、滑窗Linear/GBDT。按scope依次完成实现版本pin→独立数据seal/配方→实际fit/权重更新→产物导出重载→cal校准→dev普通Workflow实际执行和强对照→冻结后独立研究测试（不替代产品Q）→资源及数据量/泛化证据。既有完全匹配实际证据逐项复用，缺项补齐；模型-only与assisted分开；记录无效/不适用边界，不能因无正收益淘汰整个系列或用技术smoke充数。研究测试失败保留，不同新候选须新参考。不得未经Owner调整跳过该P0系列。",
+      "exitEvidence": "目标：时序状态、趋势、状态历史依赖；训练配方：序列监督、预测+确定性行动；验证：首选一条GRU及一条小TCN技术路线；另一条可在有界预筛后显式Owner调整研究范围，不以接口冒烟替代实际训练；对比历史窗口与无时序特征；按轨迹/时间切分；匹配对照：持久预测、滑窗Linear/GBDT。按scope依次完成实现版本pin→独立数据seal/配方→实际fit/权重更新→产物导出重载→cal校准→dev普通Workflow实际执行和强对照→冻结后独立研究测试（不替代产品Q）→资源及数据量/泛化证据。既有完全匹配实际证据逐项复用，缺项补齐；模型-only与assisted分开；记录无效/不适用边界，不能因无正收益淘汰整个系列或用技术smoke充数。研究测试失败保留，不同新候选须新参考。不得未经Owner调整跳过该P0系列。；按r5_1ScopeOverlay及modeCoverage绑定实验行、DP/TM/配方、实际训练、Workflow及独立研究收据，未验证模式不计支持。",
       "reuseFrom": [
         "BR03I",
         "BR04A",
@@ -1395,7 +1395,7 @@
       "kind": "family-experiment",
       "status": "PENDING_DEPENDENCIES",
       "deliverable": "GNN 独立模型研究与实际训练/执行",
-      "exitEvidence": "目标：多实体关系、依赖图、拓扑变化；训练配方：节点/边/图评分监督或排序；验证：最小message passing；必须有多跳关系/拓扑影响决策的场景，与显式聚合/图查询对照；按图家族隔离，测试新拓扑；不在三属性局部relation重复刷分；匹配对照：Graph查询、关系聚合、MLP。按scope依次完成实现版本pin→独立数据seal/配方→实际fit/权重更新→产物导出重载→cal校准→dev普通Workflow实际执行和强对照→冻结后独立研究测试（不替代产品Q）→资源及数据量/泛化证据。既有完全匹配实际证据逐项复用，缺项补齐；模型-only与assisted分开；记录无效/不适用边界，不能因无正收益淘汰整个系列或用技术smoke充数。研究测试失败保留，不同新候选须新参考。不得未经Owner调整跳过该P0系列。",
+      "exitEvidence": "目标：多实体关系、依赖图、拓扑变化；训练配方：节点/边/图评分监督或排序；验证：最小message passing；必须有多跳关系/拓扑影响决策的场景，与显式聚合/图查询对照；按图家族隔离，测试新拓扑；不在三属性局部relation重复刷分；匹配对照：Graph查询、关系聚合、MLP。按scope依次完成实现版本pin→独立数据seal/配方→实际fit/权重更新→产物导出重载→cal校准→dev普通Workflow实际执行和强对照→冻结后独立研究测试（不替代产品Q）→资源及数据量/泛化证据。既有完全匹配实际证据逐项复用，缺项补齐；模型-only与assisted分开；记录无效/不适用边界，不能因无正收益淘汰整个系列或用技术smoke充数。研究测试失败保留，不同新候选须新参考。不得未经Owner调整跳过该P0系列。；按r5_1ScopeOverlay及modeCoverage绑定实验行、DP/TM/配方、实际训练、Workflow及独立研究收据，未验证模式不计支持。",
       "reuseFrom": [
         "BR03I",
         "BR04A",
@@ -1423,7 +1423,7 @@
       "kind": "evaluation",
       "status": "PENDING_DEPENDENCIES",
       "deliverable": "跨模型数据效率、泛化与资源适用边界",
-      "exitEvidence": "复用家族实验，不重跑全量；每系列有匹配数据量至少两档（历史半量可匹配复用）、至少一项代表性分布变化；报告样本/独立家族数、实际训练开销、模型大小、目标CPU p50/p95及隔离内存（不可测如实标记并阻塞相应资源声明）、业务损失、覆盖/ASK、硬约束、校准、泛化/工具反馈。分层不做跨scope总冠军排名。负结果、测量不确定性与未覆盖范围均保留。",
+      "exitEvidence": "复用家族实验，不重跑全量；每系列有匹配数据量至少两档（历史半量可匹配复用）、至少一项代表性分布变化；报告样本/独立家族数、实际训练开销、模型大小、目标CPU p50/p95及隔离内存（不可测如实标记并阻塞相应资源声明）、业务损失、覆盖/ASK、硬约束、校准、泛化/工具反馈。分层不做跨scope总冠军排名。负结果、测量不确定性与未覆盖范围均保留。；核对DP/TM注册与实际收据，区分数据量诊断、运行反馈及反馈训练。",
       "reuseFrom": [
         "BR04A",
         "BR04B",
@@ -1441,7 +1441,7 @@
       "kind": "conditional-experiment",
       "status": "PENDING_DEPENDENCIES",
       "deliverable": "缺口驱动P1有界扩展",
-      "exitEvidence": "Transformer、Bayesian、Policy/Value、Bandit、Neural+Solver/Search逐项登记适用假设/已覆盖证据/是否必要；预测+solver已有结果可复用；必要的未覆盖能力执行实际训练及Workflow评估，按D1-03/04/05追加不可变scope并独立seal，不读旧test。可选无需实验须具体理由、NOT_VALIDATED，不宣称模型有效；不得无上限循环或用P1失败掩盖P0。",
+      "exitEvidence": "Transformer、Bayesian、Policy/Value、Bandit、Neural+Solver/Search逐项登记适用假设/已覆盖证据/是否必要；预测+solver已有结果可复用；必要的未覆盖能力执行实际训练及Workflow评估，按D1-03/04/05追加不可变scope并独立seal，不读旧test。可选无需实验须具体理由、NOT_VALIDATED，不宣称模型有效；不得无上限循环或用P1失败掩盖P0。；必要新增实验按overlay/modeCoverage封存、实际训练、普通Workflow及冻结独立研究测试；可选仅处置。",
       "reuseFrom": [
         "BR01",
         "BR05"
@@ -1458,7 +1458,7 @@
       "kind": "experiment",
       "status": "PENDING_DEPENDENCIES",
       "deliverable": "反馈、模仿与增量训练能力验证",
-      "exitEvidence": "选择真实存在反馈价值的代表性结构化任务，至少一组实际有/无反馈或增量对照，记录反馈来源/授权/数据版本/训练更新/旧能力保持及后续Workflow收益，负结果可完成研究；不强制在线RL或线上自学习。无反馈来源需Owner明确范围调整。教师资产按原gate实际消费闭环。",
+      "exitEvidence": "选择真实存在反馈价值的代表性结构化任务，至少一组实际有/无反馈或增量对照，记录反馈来源/授权/数据版本/训练更新/旧能力保持及后续Workflow收益，负结果可完成研究；不强制在线RL或线上自学习。无反馈来源需Owner明确范围调整。教师资产按原gate实际消费闭环。；TM06/TM09必须实际消费授权反馈更新模型，保存更新/无反馈对照/旧能力保持/后续Workflow及独立研究；静态加行、运行时读取不可替代。",
       "reuseFrom": [
         "M03-B2",
         "BR04B"
@@ -1477,7 +1477,7 @@
       "kind": "deliverable",
       "status": "PENDING_DEPENDENCIES",
       "deliverable": "模型能力目录、适用矩阵和可执行方案库",
-      "exitEvidence": "每P0及实际P1路线交付实现/recipe/模型或可重训资产/数据与评估收据、正负边界、适用/不适用条件、资源区间、选择/组合建议。分开技术可运行、开发能力、独立研究能力、产品Q、采用；不要求每个研究模型有收益或产品Q。新选用scope须由BR05追加scope验证步骤按原producer/schema输出不可变portfolio receipt及exact identity，不覆盖原BR05记录；只在原M05-B/QB/M06-B通过后声称采用。",
+      "exitEvidence": "每P0及实际P1路线交付实现/recipe/模型或可重训资产/数据与评估收据、正负边界、适用/不适用条件、资源区间、选择/组合建议。分开技术可运行、开发能力、独立研究能力、产品Q、采用；不要求每个研究模型有收益或产品Q。新选用scope须由BR05追加scope验证步骤按原producer/schema输出不可变portfolio receipt及exact identity，不覆盖原BR05记录；只在原M05-B/QB/M06-B通过后声称采用。；modeCoverage对账20个ID及必要实际行；交付generationTransfer实际可执行共用入口、registry/schema/flow及复现说明；BR05按overlay逐scope释放。",
       "reuseFrom": [
         "BR05"
       ],
@@ -1493,7 +1493,7 @@
       "kind": "integration",
       "status": "PENDING_DEPENDENCIES",
       "deliverable": "新领域从零到模型的可复用生成验证",
-      "exitEvidence": "至少两个具有不同决策特征的领域/Workflow配置实际走完模式识别→模型/recipe选择→数据生成/独立参考→训练→导出→普通Workflow验证→评价；至少一个非既有配置，清楚标真实业务数据/模拟；可选择DM0作为对照或业务方案，不强制两者都有learned正收益，但两次实际训练链和模型执行须存在。新领域研究不得替代原Catalog/Workshop/第三配置等硬witness；生产采用另走原资格链。；新scope训练前必须执行D1-03/04/05逐scope合同、实现与独立参考封存，不能以目录完成代替数据门。",
+      "exitEvidence": "至少两个具有不同决策特征的领域/Workflow配置实际走完模式识别→模型/recipe选择→数据生成/独立参考→训练→导出→普通Workflow验证→评价；至少一个非既有配置，清楚标真实业务数据/模拟；可选择DM0作为对照或业务方案，不强制两者都有learned正收益，但两次实际训练链和模型执行须存在。新领域研究不得替代原Catalog/Workshop/第三配置等硬witness；生产采用另走原资格链。；新scope训练前必须执行D1-03/04/05逐scope合同、实现与独立参考封存，不能以目录完成代替数据门。；按generationTransfer两不同决策特征领域消费同一冻结可执行核心/入口/registry/schema/flow，至少一新领域通过合同/配置/数据/recipe/adapter扩展；实际训练导出重载、普通Workflow结果消费、强对照及独立研究收据；通用修复后固定同一身份，两套手工脚本不可替代。",
       "reuseFrom": [
         "BR05",
         "M04-B2"
@@ -1510,7 +1510,7 @@
       "kind": "acceptance",
       "status": "PENDING_DEPENDENCIES",
       "deliverable": "DM1研究交付与累计能力验收",
-      "exitEvidence": "检查8系列/9具体路线及实际证据、必要P1与反馈实验、选型矩阵、复用代码与训练工具、新领域可重复执行、限制与方法论；核对历史14项限定完成和原17节点/所有原资格义务未降级。仅研究完成，不授权产品采用。M07需同时满足原所有依赖及本节点。",
+      "exitEvidence": "检查8系列/9具体路线及实际证据、必要P1与反馈实验、选型矩阵、复用代码与训练工具、新领域可重复执行、限制与方法论；核对历史14项限定完成和原17节点/所有原资格义务未降级。仅研究完成，不授权产品采用。M07需同时满足原所有依赖及本节点。；对账全部必要DP/TM实际行和负面/可选处置，核验两个精确域收据、共用可执行生成入口、真实消费及独立研究结果、复现说明及迁移经验更新模板。",
       "reuseFrom": [
         "BR05",
         "M05-B",
@@ -2709,11 +2709,11 @@
       }
     ],
     "scopePolicy": {
-      "registration": "D1-03 immutable scopes including all original R5 gatePolicy.r5Portfolio.scopeRegistration fields; new scopes are additive and crosswalked, old scope identity unchanged",
-      "release": "D1-04 implementation and D1-05 independently sealed data exact receipts release corresponding family substeps; aggregates wait all required rows. Existing R5 M05-B/QB/M06-B scoped frontier does not wait D1 tasks.",
+      "registration": "D1-03 immutable scopes including all original R5 gatePolicy.r5Portfolio.scopeRegistration fields; new scopes are additive and crosswalked, old scope identity unchanged Explicit additive authority/predicate: r5_1ScopeOverlay.registration; original scopes unchanged.",
+      "release": "D1-04 implementation and D1-05 independently sealed data exact receipts release corresponding family substeps; aggregates wait all required rows. Existing R5 M05-B/QB/M06-B scoped frontier does not wait D1 tasks. Exact scope-stage receipts in r5_1ScopeOverlay.stages, no aggregate-only release.",
       "evaluation": "Independent research test distinct from product qualification test; freeze recipe/runtime/metrics on cal/dev, independent controller executes locked new research set, only aggregate results shared. No iterative tuning on same test; negative outcomes are valid research, never qualify.",
-      "qualification": "If a new D1 scope is selected, D1-10 (or a completed per-family scope substep under the same validation contract) supplies evidence to a BR05 supplemental per-scope validation step. BR05 is the registered portfolio receipt producer under the unchanged R5 gate; emit a new immutable PORTFOLIO_DEVELOPMENT receipt with producer=BR05 only after validating exact applicable family experiment, independently sealed scope, strong comparator and all existing development identity fields. Historical BR05 receipts and original aggregate completion remain historical, not proof for new scopes. Register applicable predecessors and matching exact seals, apply existing M05-B/QB/M06-B and all R5 scoped gatePolicy; no replacement of original BR05 artifact or old witness, and no reuse of research test as product Q. For D1-11 novel scopes repeat the D1-03/04/05 scoped contract, implementation and independent data seal before actual training. No global D1-10 wait for a validated scope and no adoption prerequisite for research.",
-      "teacher": "All new family/feedback training using teacher assets inherits original teacherBenefitClosure; no additional external call authorization.",
+      "qualification": "If a new D1 scope is selected, D1-10 (or a completed per-family scope substep under the same validation contract) supplies evidence to a BR05 supplemental per-scope validation step. BR05 is the registered portfolio receipt producer under the unchanged R5 gate; emit a new immutable PORTFOLIO_DEVELOPMENT receipt with producer=BR05 only after validating exact applicable family experiment, independently sealed scope, strong comparator and all existing development identity fields. Historical BR05 receipts and original aggregate completion remain historical, not proof for new scopes. Register applicable predecessors and matching exact seals, apply existing M05-B/QB/M06-B and all R5 scoped gatePolicy; no replacement of original BR05 artifact or old witness, and no reuse of research test as product Q. For D1-11 novel scopes repeat the D1-03/04/05 scoped contract, implementation and independent data seal before actual training. No global D1-10 wait for a validated scope and no adoption prerequisite for research. Authoritative additive registration and alternate predecessor rule: r5_1ScopeOverlay; old rules elsewhere.",
+      "teacher": "All new family/feedback training using teacher assets inherits original teacherBenefitClosure; no additional external call authorization. D1 consumer/reconciliation mapping: r5_1ScopeOverlay.teacher.",
       "requiredResearch": "All eight P0 family tracks (nine concrete routes) require actual applicable train/run/eval or exact compatible reuse; only explicit Owner scope adjustment can remove mandatory route. P1 scope disposition allowed only if nonrequired with rationale; NOT_VALIDATED remains.",
       "releaseSemantics": "D1-12 research completion only; original M07 aggregate still requires product adoption and actual witnesses; no release.",
       "researchTestContract": {
@@ -2744,10 +2744,356 @@
           "developmentEvidenceDigest",
           "independentResearchReceiptDigest",
           "resourceEvidence",
-          "limitations"
+          "limitations",
+          "experimentRowId",
+          "coverageRowDigest",
+          "decisionPatternIds",
+          "trainingModeIds",
+          "dataOriginDigest",
+          "objectiveDigest",
+          "updateMode",
+          "lifecycle",
+          "actualTrainingReceiptDigest",
+          "actualTrainConsumptionDigest",
+          "actualWorkflowReceiptDigest",
+          "matchedControlReceiptDigest",
+          "metricDefinitionDigest",
+          "resultAndLimits"
         ],
-        "scopeRelease": "D1-04/05 receipts release matching route only; sealed train data and actual implementation; all mandatory concrete routes for aggregate, GRU/TCN separate.",
+        "scopeRelease": "D1-04/05 receipts release matching route only; sealed train data and actual implementation; all mandatory concrete routes for aggregate, GRU/TCN separate. Bind coverageRowDigest and registered DP/TM evidence, not opaque recipe alone.",
         "negative": "Actual training/execution/independent evaluation with limits may close research without gain; missing evidence not negative."
+      },
+      "r5_1ScopeOverlay": {
+        "version": 1,
+        "appliesTo": {
+          "role": "DM1",
+          "scopeClass": "new",
+          "registrationProducer": "D1-03",
+          "origin": "R5_1_ADDITIVE"
+        },
+        "precedence": "Explicit registration and predecessor extension only for new additive D1 scopes; original/affected-original scopes use unchanged R5 and Owner-approved successor crosswalk. No relabeling old scope. All other gates remain authoritative.",
+        "registration": {
+          "producer": "D1-03",
+          "inheritsFields": [
+            "scopeId",
+            "role",
+            "contractDigest",
+            "referenceRequirement",
+            "originalWitnessCrosswalk",
+            "candidateOptions",
+            "requiredMixed",
+            "requiredRoute",
+            "teacherArtifactRequirement",
+            "externalAuthorityRequirement",
+            "scopeClass",
+            "applicablePredecessorReceipts",
+            "languageRequirement",
+            "versionRequired",
+            "teacherBenefitRequirement"
+          ],
+          "additionalFields": [
+            "origin",
+            "registrationDigest",
+            "experimentRows",
+            "researchTestRequirement"
+          ],
+          "rule": "Immutable registered scope and applicable rows; absent/unknown/unregistered blocks affected scope. Never overwrite prior identity/witness."
+        },
+        "stages": {
+          "D1-04": {
+            "producer": "D1-04",
+            "receipt": "D1_IMPLEMENTATION",
+            "predecessors": [
+              "D1-03"
+            ],
+            "identity": [
+              "scopeId",
+              "role",
+              "contractDigest",
+              "registrationDigest",
+              "concreteRoute",
+              "implementationDigest",
+              "recipeDigest",
+              "projectionSchemaAdapterDigest"
+            ]
+          },
+          "D1-05": {
+            "producer": "D1-05",
+            "receipt": "D1_REFERENCE_SEAL",
+            "predecessors": [
+              "D1-03"
+            ],
+            "identity": [
+              "scopeId",
+              "role",
+              "contractDigest",
+              "registrationDigest",
+              "referenceSealDigest",
+              "trainSplitDigest",
+              "researchTestSealDigest",
+              "thresholdPolicyDigest"
+            ],
+            "authority": "Independent controller/author; pretraining seal, disjoint train/cal/dev/research/product Q."
+          },
+          "experiment": {
+            "producers": [
+              "D1-F01",
+              "D1-F02",
+              "D1-F03",
+              "D1-F04",
+              "D1-F05",
+              "D1-F06",
+              "D1-F07",
+              "D1-F08",
+              "D1-08",
+              "D1-09",
+              "D1-11"
+            ],
+            "receipt": "D1_ACTUAL_EXPERIMENT",
+            "predecessors": [
+              "D1-03",
+              "D1-04",
+              "D1-05"
+            ],
+            "identity": [
+              "scopeId",
+              "role",
+              "contractDigest",
+              "referenceSealDigest",
+              "candidateDigest",
+              "developmentEvidenceDigest",
+              "projectionSchemaAdapterDigest",
+              "routeManifestDigest",
+              "thresholdPolicyDigest",
+              "registrationDigest",
+              "experimentRowId",
+              "concreteRoute",
+              "recipeDigest",
+              "implementationDigest",
+              "trainSplitDigest",
+              "researchTestSealDigest",
+              "runtimeRepresentationDigest",
+              "independentResearchReceiptDigest"
+            ],
+            "rule": "Match registered applicable row and actual implementation/independent reference, actual fit/export/reload/ordinary Workflow/independent research and mode evidence. D1-08/09/11 actual new experiments follow same protocol. Exact historical reuse only by independent compatible crosswalk. Release scope without aggregate wait."
+          },
+          "BR05": {
+            "producer": "BR05",
+            "receipt": "PORTFOLIO_DEVELOPMENT",
+            "newScopeAlternativePredecessors": [
+              "D1-F01",
+              "D1-F02",
+              "D1-F03",
+              "D1-F04",
+              "D1-F05",
+              "D1-F06",
+              "D1-F07",
+              "D1-F08",
+              "D1-08",
+              "D1-09",
+              "D1-11"
+            ],
+            "minSelected": 1,
+            "identity": [
+              "scopeId",
+              "role",
+              "contractDigest",
+              "referenceSealDigest",
+              "candidateDigest",
+              "developmentEvidenceDigest",
+              "projectionSchemaAdapterDigest",
+              "routeManifestDigest",
+              "thresholdPolicyDigest"
+            ],
+            "rule": "Only R5_1_ADDITIVE: select registered applicable exact D1_ACTUAL_EXPERIMENT receipts, validate all applicable required rows, unrelated BR04A/B explicitly NOT_APPLICABLE with reason. No fake BR04A/B, no aggregate COMPLETE or D1-10 wait. Require actual equivalent development/target witness criteria, independent seal, strong matched comparator, native guard, applicable C/X/authority, positive scoped utility or original applicable preparation criteria. Negative actual research alone is not qualification. New immutable BR05 receipt; M05-B pins actual runtime; original receipts unchanged."
+          },
+          "M05-B/M04-QB/M06-B": {
+            "identity": [
+              "scopeId",
+              "role",
+              "contractDigest",
+              "referenceSealDigest",
+              "candidateDigest",
+              "developmentEvidenceDigest",
+              "projectionSchemaAdapterDigest",
+              "routeManifestDigest",
+              "thresholdPolicyDigest",
+              "runtimeRepresentationDigest"
+            ],
+            "rule": "Unchanged original stage rules after supplemental BR05. Actual target bridge for changed representation/projection/route; independent product Q not research test; exact authorization/rollback/consumption and applicable C/X. Never adopt from research."
+          }
+        },
+        "teacher": {
+          "consumerProducers": [
+            "D1-F01",
+            "D1-F02",
+            "D1-F03",
+            "D1-F04",
+            "D1-F05",
+            "D1-F06",
+            "D1-F07",
+            "D1-F08",
+            "D1-08",
+            "D1-09",
+            "D1-11"
+          ],
+          "producer": "ER04T",
+          "inherits": "gatePolicy.r5Portfolio.teacherBenefitClosure",
+          "release": "Only electing scope: independently sealed authorized exact train-only asset, provenance/approval and declared comparison before training. No benefit/ER05/ER06Q/V prerequisite or provider authorization.",
+          "reconciliation": "Actual D1 student recipe/split/rows/training and attributable outcome receipts enter original ER05/M07 benefit reconciliation. Required missing benefit blocks affected scope/M07 absent Owner adjustment; optional no gain/unmeasured no usefulness claim. No backward dependency."
+        },
+        "aggregate": "Original static graph/witnesses unchanged. D1-12 reconciles required rows/dispositions; M07 original plus D1-12 and actual adopted identity/result."
+      },
+      "modeCoverage": {
+        "version": 1,
+        "registrationProducer": "D1-03",
+        "aggregateConsumers": [
+          "D1-10",
+          "D1-12"
+        ],
+        "dispositions": [
+          "REQUIRED_ACTUAL",
+          "EXACT_REUSE",
+          "OPTIONAL_NOT_VALIDATED"
+        ],
+        "rule": "All DP01–10/TM01–10 have explicit registered disposition before applicable training. Mandatory representative anchors actual evidence or independently verified exact crosswalk of every required component. Only explicit Owner adjustment removes mandatory anchor/route. No unknown or unsupported claim. No factorial grid; one row covers multiple modes only with separate hypotheses/evidence. Actual negative boundary valid; optional remains NOT_VALIDATED.",
+        "rowFields": [
+          "experimentRowId",
+          "scopeId",
+          "contractDigest",
+          "registrationDigest",
+          "familyNode",
+          "concreteRoute",
+          "decisionPatternIds",
+          "trainingModeIds",
+          "dataOrigin",
+          "objective",
+          "updateMode",
+          "lifecycle",
+          "recipeDigest",
+          "disposition",
+          "reason",
+          "hypothesis",
+          "matchedControlPlanDigest",
+          "thresholdPolicyDigest",
+          "dataSizePlan",
+          "distributionShiftPlan"
+        ],
+        "mandatoryModes": {
+          "TM01": "Actual observed-outcome prediction/classification, predictive metrics and ordinary downstream Workflow vs statistical/native control.",
+          "TM02": "Actual cost-sensitive direct policy/cost learning, legal utility/ASK, compare same-scope outcome prediction+native optimizer when applicable.",
+          "TM03": "One representative ranking/choice task actual ranking objective or pairwise/listwise training vs pointwise cost scoring; legal order, permutation/tie behavior and utility.",
+          "TM05": "Actual independently referenced simulated data generation and train-only consumption, visibility and lineage.",
+          "TM06": "D1-09 actual authorized feedback-derived training update, matched no-feedback and post-update Workflow/independent research; not runtime read/static extra rows.",
+          "TM09": "Actual incremental update and old ability retention; same feedback experiment may cover both separately demonstrated.",
+          "TM10": "Actual learned prediction/decision with native rule/optimizer/solver, legal binding/downstream result vs DM0 and model-only/assisted separation."
+        },
+        "conditionalModes": {
+          "TM04": "Imitation if vetted policy/trajectory and meaningful comparison; otherwise reasoned NOT_VALIDATED; oracle cost labels not imitation.",
+          "TM07": "Offline RL only adequate logged transitions and genuine benefit hypothesis; otherwise reasoned NOT_VALIDATED.",
+          "TM08": "Distillation only needed and authorized independently sealed source with teacher attribution; otherwise reasoned NOT_VALIDATED."
+        },
+        "patternAnchors": {
+          "DP01": "classification/state",
+          "DP02": "numeric prediction",
+          "DP03": "ranking/choice",
+          "DP04": "bounded quantity/solver; no general coupled allocation",
+          "DP05": "history-dependent sequence",
+          "DP06": "multi-hop/topology",
+          "DP07": "bounded multistep",
+          "DP08": "uncertainty/ASK/calibration where applicable",
+          "DP09": "actual evidence acquisition",
+          "DP10": "structured combinatorial native solver combination, no generalized learned optimizer"
+        },
+        "patternRule": "Each anchor representative actual or exact reuse; beyond-anchor optional reasoned NOT_VALIDATED, shared tasks allowed, no low-frequency expansion.",
+        "actualReceiptFields": [
+          "experimentRowId",
+          "coverageRowDigest",
+          "decisionPatternIds",
+          "trainingModeIds",
+          "dataOriginDigest",
+          "objectiveDigest",
+          "updateMode",
+          "lifecycle",
+          "recipeDigest",
+          "actualTrainingReceiptDigest",
+          "actualTrainConsumptionDigest",
+          "actualWorkflowReceiptDigest",
+          "matchedControlReceiptDigest",
+          "independentResearchReceiptDigest",
+          "metricDefinitionDigest",
+          "resultAndLimits"
+        ],
+        "feedback": {
+          "producer": "D1-09",
+          "requiredModes": [
+            "TM06",
+            "TM09"
+          ],
+          "requiredFields": [
+            "feedbackSourceReceiptDigest",
+            "feedbackAuthorizationDigest",
+            "feedbackDataDigest",
+            "priorCandidateDigest",
+            "actualConsumedFeedbackRowsDigest",
+            "updatedCandidateDigest",
+            "trainingUpdateReceiptDigest",
+            "matchedNoFeedbackControlReceiptDigest",
+            "oldCapabilityRetentionReceiptDigest",
+            "postUpdateWorkflowReceiptDigest",
+            "independentResearchReceiptDigest"
+          ],
+          "rule": "Authorized feedback-derived actual update with exact consumed rows and changed fitted asset; matched no-feedback, prior ability retention, same task/budget except attributable update, frozen distinct independent research test. Negative actual valid; missing evidence invalid. Runtime read or static subsampling cannot satisfy. No feasible feedback source needs Owner scope decision."
+        },
+        "reconciliation": "D1-10/12 reconcile every DP/TM and mandatory row, exact registered recipe/scope/reference/actual evidence; negative actual boundary valid, optional reasoned not validated. D1-08/09/11 actual new experiments follow D1-03/04/05 and separate frozen research test, not product Q."
+      },
+      "generationTransfer": {
+        "version": 1,
+        "producer": "D1-10",
+        "witnessProducer": "D1-11",
+        "consumer": "D1-12",
+        "minActualDomains": 2,
+        "minNovelDomains": 1,
+        "reusableEntryFields": [
+          "generatorCoreDigest",
+          "entrypointDigest",
+          "recipeRegistryDigest",
+          "configSchemaDigest",
+          "trainingExportEvaluationFlowDigest",
+          "reproductionInstructionsDigest"
+        ],
+        "domainReceiptFields": [
+          "domainId",
+          "scopeId",
+          "contractDigest",
+          "registrationDigest",
+          "decisionFeatureProfileDigest",
+          "configDigest",
+          "adapterDigest",
+          "generatorCoreDigest",
+          "entrypointDigest",
+          "recipeRegistryDigest",
+          "configSchemaDigest",
+          "trainingExportEvaluationFlowDigest",
+          "reproductionInstructionsDigest",
+          "recipeDigest",
+          "seed",
+          "trainSplitDigest",
+          "referenceSealDigest",
+          "researchTestSealDigest",
+          "actualTrainingReceiptDigest",
+          "candidateDigest",
+          "exportReloadReceiptDigest",
+          "actualWorkflowReceiptDigest",
+          "consumedDecisionResultDigest",
+          "matchedControlReceiptDigest",
+          "independentResearchReceiptDigest",
+          "resourceEvidence",
+          "resultAndLimits",
+          "environmentClass"
+        ],
+        "rule": "Two actual different decision-feature domains, at least one novel configuration, consume same pinned executable common generator/training/export/evaluation flow and documented entry. Novel domain changes contract/config/data/recipe/adapter not bespoke core rewrite. General fixes before freeze permitted with changed identity and affected verification; both final witnesses same verified core/entry/schema/registry/flow. Actual D1-03/04/05, fit/export/reload, ordinary Workflow consumes actual result under native guard, matched strong DM0, independently sealed research evaluation distinct from product Q, resource/negative limits, real vs synthetic explicit. Actual documented invocation on novel domain; no extra full retraining if exact execution sufficient. No forced gain. Reject two unrelated bespoke scripts, missing consumption/research or mismatched core.",
+        "handoff": "D1-12 reconciles two exact domain receipts, executable entry/registry/schema/flow, reproduction instructions, actual transfer lessons/limits and updated method/template receipt. No universal runtime/compiler or all-family reproduction. Original Catalog/Workshop/third config and product Q separate."
       }
     },
     "structuralChecks": {
@@ -2782,7 +3128,7 @@
     ],
     "roleProjectionRef": "docs/product/DomainHarness_v0.11.10_R5_1_ROLE_EXECUTION_REVIEW.json",
     "preparationRef": "examples/evolution/decision-model/r5_1-dm1-preparation-catalog.json",
-    "status": "BUILDER_DELTA_REVIEWED_PENDING_INDEPENDENT",
+    "status": "BUILDER_THREE_P1_DELTA_PENDING_INDEPENDENT",
     "builderDeltaChecks": {
       "count": 38,
       "checks": {
@@ -2827,6 +3173,95 @@
       },
       "initialFailure": "First candidate projection omitted SHARED M01-R; initial 36/37 predicates passed, no mutation. Corrected using existing five groups then reran including explicit shared-node check.",
       "limitations": "Executed structural and synthetic contract predicates, not runtime authorization, independent acceptance, inference or CI."
+    },
+    "threeP1Delta": {
+      "sourceReview": 7446925882,
+      "baseHead": "5bfdb8fbd2d1d8394d969638439ede825f9462b1",
+      "baseTree": "9e99899069d53974e51572931c04cf142bda3774",
+      "status": "BUILDER_REMEDIATED_PENDING_INDEPENDENT",
+      "findings": {
+        "R5.1-P1-01": "scopePolicy.r5_1ScopeOverlay",
+        "R5.1-P1-02": "scopePolicy.modeCoverage",
+        "R5.1-P1-03": "scopePolicy.generationTransfer"
+      },
+      "checks": {
+        "count": 71,
+        "pass": 71,
+        "checks": {
+          "68_116": true,
+          "all_node_metadata": true,
+          "old_gates_exact": true,
+          "history_frontier_mappings_exact": true,
+          "inactive": true,
+          "old_BR05": true,
+          "old_scope_no_override": true,
+          "new_register": true,
+          "unregistered": true,
+          "missing_registration": true,
+          "new_graph_BR05": true,
+          "BR05_producer": true,
+          "dev_identity_exact": true,
+          "deployment_identity_exact": true,
+          "no_fake_BR04": true,
+          "no_aggregate_only": true,
+          "missing_implementation": true,
+          "missing_seal": true,
+          "reject_scopeId": true,
+          "reject_recipeDigest": true,
+          "reject_referenceSealDigest": true,
+          "reject_producer": true,
+          "reject_runtimeRepresentationDigest": true,
+          "reject_workflow": true,
+          "reject_artifacts": true,
+          "reject_control": true,
+          "reject_registered": true,
+          "reject_actualTrain": true,
+          "reject_independentResearch": true,
+          "same_research_product": true,
+          "negative_research_not_Q": true,
+          "teacher_consumers": true,
+          "teacher_unused": true,
+          "teacher_valid": true,
+          "teacher_reject_independent": true,
+          "teacher_reject_authorized": true,
+          "teacher_reject_trainOnly": true,
+          "teacher_reject_exact": true,
+          "teacher_reject_plan": true,
+          "teacher_no_back_edge": true,
+          "20_DP_TM": true,
+          "coverage_complete": true,
+          "supervised_only": true,
+          "missing_DP06": true,
+          "missing_TM06": true,
+          "required_optional": true,
+          "optional_no_reason": true,
+          "unknown": true,
+          "wrong_recipe_crosswalk": true,
+          "negative_actual": true,
+          "missing_train_consumption": true,
+          "feedback_actual": true,
+          "feedback_reject_actualFeedbackUpdate": true,
+          "feedback_reject_authorized": true,
+          "feedback_reject_independent": true,
+          "feedback_reject_retention": true,
+          "feedback_reject_matched": true,
+          "static_rows_only": true,
+          "no_update": true,
+          "same_core_novel": true,
+          "transfer_reject_entrypointDigest": true,
+          "transfer_reject_generatorCoreDigest": true,
+          "transfer_reject_actualConsumption": true,
+          "transfer_reject_independentResearchReceiptDigest": true,
+          "transfer_reject_novel": true,
+          "transfer_reject_decisionFeatureProfileDigest": true,
+          "transfer_reject_researchTestSealDigest": true,
+          "transfer_reject_actualFit": true,
+          "transfer_reject_actualEntry": true,
+          "transfer_negative": true,
+          "transfer_handoff": true
+        },
+        "limitations": "Builder actual JS structural and synthetic predicates only; not scheduler/authority, model training, independent test, qualification or independent acceptance."
+      }
     }
   }
 }
