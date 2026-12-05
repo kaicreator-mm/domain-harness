@@ -16,3 +16,6 @@ Treat typed decision convertibility as P0 in foundation selection, not native ge
 
 ## Structured Domain App models (owner question, proposed)
 Consider direct structured domain model as distinct from language recognition and mixed-input models. Existing dynamic UI/confirmed inputs can bypass model where facts determine choice. Prefer rule/solver where sufficient; research small typed models for genuine residual decision. See STRUCTURED_DOMAIN_DECISION_RESEARCH.md and proposed M06. No experiment/adoption yet; existing R01–R15.2 preserved.
+
+## Canonical task DAG v2 (owner clarification)
+The version DAG is the only execution scheduler, not this priority note or subordinate research plans. See docs/product/DomainHarness_v0.11.10_TASK_DAG.md. Structured branch M01-B0 first (P0), then contract/reference/baseline before 100K–1M training and real knowledge/tool/result-dependent decisions. Language work remains bounded parallel, mixed only actual need. Original M01–M07 lifecycle and exact evidence retained. No new model or data admitted by this planning adjustment.

@@ -1,0 +1,254 @@
+{
+  "schema": "dh-v01110-task-dag/v2",
+  "versionMaster": 1847,
+  "predecessor": 1619,
+  "pr": 1855,
+  "priorDagHead": "49a16dfad33c159fc315f5bd3072dc26d2591618",
+  "scope": "research-first; reusable domain-model construction; structured B priority; preserve original M01–M07 lifecycle",
+  "nodes": [
+    {
+      "id": "M01-L",
+      "depends": [],
+      "status": "OBSERVED_SCOPED",
+      "priority": "P0",
+      "deliverable": "原语义决策契约、两业务及训练工具基线；复用原 M01a/M01t",
+      "evidence": "#1847/7433462297,7433913507"
+    },
+    {
+      "id": "M02-L",
+      "depends": [
+        "M01-L"
+      ],
+      "status": "SEALED_SCOPED",
+      "priority": "P0",
+      "deliverable": "原 EN/ZH 训练、校准、验证及独立参考；保留 R3/R9 后继 train-only 封存",
+      "evidence": "#1847/7433727787,7435156231,7437216992"
+    },
+    {
+      "id": "M03-L0",
+      "depends": [
+        "M01-L",
+        "M02-L"
+      ],
+      "status": "OBSERVED_SCOPED",
+      "priority": "P0",
+      "deliverable": "R01–R15.2 实际训练、评估、基模预检、Olmicro D1/D2 及部分微调证据；不重复",
+      "evidence": "#1847/7434621371,7435339553,7438142250,7438832847,7438978182,7439634442"
+    },
+    {
+      "id": "M01-B0",
+      "depends": [],
+      "status": "READY",
+      "priority": "P0",
+      "deliverable": "真实 Domain App 决策节点清单、结构化任务选型、确定性基线及真实剩余决策价值；B0/B5.0",
+      "evidence": null
+    },
+    {
+      "id": "M01-B1",
+      "depends": [
+        "M01-B0"
+      ],
+      "status": "PENDING",
+      "priority": "P0",
+      "deliverable": "固定结构化决策契约：知识/工具输入输出、候选与绑定、预算、ASK/STOP、状态与真实业务效用；B1/B5.1",
+      "evidence": null
+    },
+    {
+      "id": "M02-B",
+      "depends": [
+        "M01-B1"
+      ],
+      "status": "PENDING",
+      "priority": "P0",
+      "deliverable": "结构化轨迹生成/采集、独立参考封存、train/cal/dev/test 家族与来源分割；不复用删除语义字段后的旧标签",
+      "evidence": null
+    },
+    {
+      "id": "M03-B0",
+      "depends": [
+        "M01-B1"
+      ],
+      "status": "PENDING",
+      "priority": "P0",
+      "deliverable": "确定性规则/求解器、线性/MLP 小基线、特征与掩码、训练/reload 机制；可与 M02-B 并行，未封存数据不得训练正式候选",
+      "evidence": null
+    },
+    {
+      "id": "M03-B1",
+      "depends": [
+        "M02-B",
+        "M03-B0"
+      ],
+      "status": "PENDING",
+      "priority": "P0",
+      "deliverable": "首个 100K–1M 自主训练共享候选评分模型；知识/工具描述编码、参数绑定；实际训练和模型导出、可重复执行",
+      "evidence": null
+    },
+    {
+      "id": "M04-B1",
+      "depends": [
+        "M03-B1"
+      ],
+      "status": "PENDING",
+      "priority": "P0",
+      "deliverable": "知识消融与反事实、工具选择/绑定、模型-only 与 assisted、顺序/掩码、ASK；固定开发集比较效用/成本和确定性基线",
+      "evidence": null
+    },
+    {
+      "id": "M03-B2",
+      "depends": [
+        "M04-B1"
+      ],
+      "status": "PENDING",
+      "priority": "P0",
+      "deliverable": "实际普通 Workflow 中的有界多步读工具执行、结果驱动下一步、STOP/ASK；现有模型足够则不新增架构",
+      "evidence": null
+    },
+    {
+      "id": "M04-B2",
+      "depends": [
+        "M03-B2"
+      ],
+      "status": "PENDING",
+      "priority": "P0",
+      "deliverable": "同起点不同知识/工具结果的闭环反事实、无效调用/多余调用、终止预算、真实结果及原生守卫；有需要才扩大参数",
+      "evidence": null
+    },
+    {
+      "id": "M03-L1",
+      "depends": [
+        "M03-L0"
+      ],
+      "status": "READY_BOUNDED",
+      "priority": "P1",
+      "deliverable": "延续 Olmicro 表示/优化诊断、合理宽范围适配；Qwen3.5-0.8B typed preflight、D1/D2/prefix-cache；按证据选择，不全网格",
+      "evidence": null
+    },
+    {
+      "id": "M02-LA",
+      "depends": [
+        "M01-L"
+      ],
+      "status": "READY_PARALLEL",
+      "priority": "P1",
+      "deliverable": "许可可追踪的新语言训练语料和独立原生参考，首个缅语适配、EN/ZH retention；后续语言按需；A0–A6",
+      "evidence": null
+    },
+    {
+      "id": "M03-LA",
+      "depends": [
+        "M02-LA",
+        "M03-L0"
+      ],
+      "status": "PENDING",
+      "priority": "P1",
+      "deliverable": "直接任务适配 vs language CPT，按证据词表扩展/中间 checkpoint；实际训练、语言保持与类型决策评价",
+      "evidence": null
+    },
+    {
+      "id": "M04-L",
+      "depends": [
+        "M03-L1",
+        "M03-LA"
+      ],
+      "status": "PENDING",
+      "priority": "P1",
+      "deliverable": "总结语言型模型选择/改造/训练/扩展的实际证据，优先形成可迁移方法；不强制每个候选或所有实验；与 B 评价不混用",
+      "evidence": null
+    },
+    {
+      "id": "M03-C",
+      "depends": [
+        "M04-B2",
+        "M03-L0"
+      ],
+      "status": "CONDITIONAL",
+      "priority": "P1",
+      "deliverable": "真实 mixed-input 需求成立才做结构化+语义混合，同信息 typed/serialized/mixed 对照；若无需要记录不适用",
+      "evidence": null
+    },
+    {
+      "id": "M04-C",
+      "depends": [
+        "M03-C"
+      ],
+      "status": "CONDITIONAL",
+      "priority": "P1",
+      "deliverable": "混合模型收益/成本/边界，或记录不适用；不以无实际价值的实验阻塞主线",
+      "evidence": null
+    },
+    {
+      "id": "M04-T",
+      "depends": [
+        "M04-B2",
+        "M04-L",
+        "M04-C"
+      ],
+      "status": "PENDING",
+      "priority": "P0",
+      "deliverable": "跨领域复用见证、相同选型/训练模板可在新契约使用，独立评价与候选资格，收束条件由实际证据和 Owner 决定",
+      "evidence": null
+    },
+    {
+      "id": "M05",
+      "depends": [
+        "M04-T"
+      ],
+      "status": "PENDING",
+      "priority": "P0",
+      "deliverable": "按目标平台模型资产、原模型/适配器/独立决策资产 lineage，实际导出和必要量化/部署比较；复用原 M05a/b/t",
+      "evidence": null
+    },
+    {
+      "id": "M06",
+      "depends": [
+        "M05"
+      ],
+      "status": "PENDING",
+      "priority": "P0",
+      "deliverable": "独立 Evolution Workflow 管理模型，授权采用或明确拒绝；未合格模型不得部署；复用原 M06a/b/t",
+      "evidence": null
+    },
+    {
+      "id": "M07",
+      "depends": [
+        "M06"
+      ],
+      "status": "PENDING",
+      "priority": "P0",
+      "deliverable": "实际业务消费/反馈、模板经验迁移、受影响累计回归、exact CI 和独立最终验收；复用原 M07a/b/c/t，暂不发布",
+      "evidence": null
+    }
+  ],
+  "topologicalOrder": [
+    "M01-L",
+    "M02-L",
+    "M03-L0",
+    "M01-B0",
+    "M01-B1",
+    "M02-B",
+    "M03-B0",
+    "M03-B1",
+    "M04-B1",
+    "M03-B2",
+    "M04-B2",
+    "M03-L1",
+    "M02-LA",
+    "M03-LA",
+    "M04-L",
+    "M03-C",
+    "M04-C",
+    "M04-T",
+    "M05",
+    "M06",
+    "M07"
+  ],
+  "readyPriority": [
+    "M01-B0",
+    "M02-LA",
+    "M03-L1"
+  ],
+  "conditionalResolution": "CONDITIONAL nodes require an explicit measured result or scoped NOT_APPLICABLE receipt before descendants; no fake completion",
+  "completionPolicy": "Observed scoped research does not grant quality or product acceptance; independent test only after candidate selection and frozen contract; no release",
+  "methodology": "FOUNDATION_RESEARCH_METHOD.md M01–M07 are method identifiers, not DAG node identifiers"
+}
