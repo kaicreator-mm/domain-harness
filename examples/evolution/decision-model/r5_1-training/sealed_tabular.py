@@ -20,7 +20,7 @@ def require(ok,msg):
 def load(root):
     manifest=read(root/"manifest.json"); policy=read(root/"threshold.json")
     require(sha(root/"manifest.json")==MANIFEST and manifest["thresholdPolicyDigest"]==THRESHOLD,"manifest identity")
-    require(sha(root/"threshold.json")==THRESHOLD,"threshold identity")
+    require(hashlib.sha256(json.dumps(policy,sort_keys=True,separators=(",",":"),ensure_ascii=True,allow_nan=False).encode("ascii")).hexdigest()==THRESHOLD,"threshold canonical identity")
     seal=next(s for s in manifest["scopes"] if s["scopeId"]==SCOPE)
     require(seal["trainExportSha256"]==TRAIN and sha(root/"train-export.json")==TRAIN,"train export identity")
     reg=next(s for s in read(root/"scope-registration.json")["scopes"] if s["scopeId"]==SCOPE)
