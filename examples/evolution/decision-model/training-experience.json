@@ -1207,6 +1207,130 @@
       },
       "decision": "Use the automated development-only per-contract screen for R4 and future domains. Never confuse partial calibration with validation or independent qualification. Physical GPU occupancy prevents R4 actual training; no repeated experiment or new data generation while waiting. Execute previously frozen R4 when resources permit.",
       "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r5-domain-specialist-comparison",
+      "status": "OBSERVED",
+      "source": "specialist-domain.mjs; r5-specialist-development-evidence.json",
+      "hypothesis": "Independent single-domain training may reduce interference. Reuse exactly the previously sealed train subsets, maintain equal planned exposures, compare same dev requests.",
+      "observation": {
+        "exactTrainDisjointUnion": 114,
+        "unchangedParentSeal": "#1847/7435156231",
+        "actualUpdates": 180,
+        "parentUpdates": 174,
+        "actualRequests": 224,
+        "metrics": {
+          "catalog.preview-intent": {
+            "rows": 61,
+            "families": 28,
+            "epochs": 6,
+            "updates": 96,
+            "losses": [
+              1.0940322433748553,
+              0.6626802806304993,
+              0.3754596883425971,
+              0.20903014200451714,
+              0.016215694503209248,
+              0.00034200584060084885
+            ],
+            "seconds": 28.427549050997186,
+            "memory": {
+              "allocated": 6497932800,
+              "reserved": 6603931648
+            },
+            "modelSha256": "ce36dfc831b34547b3524c6d7dcb508d30dd5e586dc69edaea0be00ed761aa62",
+            "assessment": {
+              "conditioned": {
+                "status": "DEVELOPMENT_NOT_READY",
+                "calibrationCorrect": 16,
+                "validationCorrect": 25,
+                "baselineCorrect": 26,
+                "errors": {
+                  "fixed": 1,
+                  "regressed": 2,
+                  "bothCorrect": 24,
+                  "bothWrong": 5,
+                  "highConfidenceWrong": 6
+                },
+                "threshold": null,
+                "truncations": 0
+              },
+              "unconditioned": {
+                "status": "DEVELOPMENT_NOT_READY",
+                "calibrationCorrect": 16,
+                "validationCorrect": 20,
+                "baselineCorrect": 21,
+                "errors": {
+                  "fixed": 5,
+                  "regressed": 6,
+                  "bothCorrect": 15,
+                  "bothWrong": 6,
+                  "highConfidenceWrong": 8
+                },
+                "threshold": null,
+                "truncations": 0
+              }
+            }
+          },
+          "workshop.schedule-goal": {
+            "rows": 53,
+            "families": 25,
+            "epochs": 6,
+            "updates": 84,
+            "losses": [
+              1.1443826953570049,
+              1.1713760141973142,
+              1.17701154505765,
+              1.0354865193367004,
+              1.0772080322106679,
+              1.0024250513977475
+            ],
+            "seconds": 25.871911842998088,
+            "memory": {
+              "allocated": 6495589888,
+              "reserved": 6603931648
+            },
+            "modelSha256": "c024fa1ba2e86e62bbd0e22c9441968a4d919e7c69a146fd8057db97bc1f0533",
+            "assessment": {
+              "conditioned": {
+                "status": "DEVELOPMENT_NOT_READY",
+                "calibrationCorrect": 8,
+                "validationCorrect": 10,
+                "baselineCorrect": 25,
+                "errors": {
+                  "fixed": 4,
+                  "regressed": 19,
+                  "bothCorrect": 6,
+                  "bothWrong": 3,
+                  "highConfidenceWrong": 0
+                },
+                "threshold": null,
+                "truncations": 0
+              },
+              "unconditioned": {
+                "status": "DEVELOPMENT_NOT_READY",
+                "calibrationCorrect": 7,
+                "validationCorrect": 13,
+                "baselineCorrect": 23,
+                "errors": {
+                  "fixed": 5,
+                  "regressed": 15,
+                  "bothCorrect": 8,
+                  "bothWrong": 4,
+                  "highConfidenceWrong": 0
+                },
+                "threshold": null,
+                "truncations": 0
+              }
+            }
+          }
+        },
+        "conditionedCombinedValidation": 35,
+        "conditionedCombinedTotal": 64,
+        "baselineCorrect": 51
+      },
+      "decision": "Reject both specialist replacements. Catalog 25/32 vs26/32, Workshop10/32 vs25/32 with zero correct ambiguous decisions and high nonconvergent training loss. No evidence that domain separation improves this dataset/model; combined training may provide positive transfer or better optimization but mechanism not isolated. Retain R3 as strongest observed development checkpoint, not qualified. Stop blind model splitting and epoch searches. Next prioritize train-only native input/target and optimization-signal diagnostics, then one bounded correction if supported; if no effective mechanism, obtain genuinely novel independently referenced domain evidence or assess stronger suitable backend under same criteria. Do not claim a product model or consume independent-test.",
+      "quality": "NOT_QUALIFIED"
     }
   ]
 }
