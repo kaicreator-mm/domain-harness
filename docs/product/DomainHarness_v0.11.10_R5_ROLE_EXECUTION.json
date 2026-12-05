@@ -1,15 +1,17 @@
 {
-  "schema": "dh-v01110-r5-role-execution-ownership/v1",
-  "status": "ACTIVE_ROLE_EXECUTION",
+  "schema": "dh-v01110-r5-1-role-execution-ownership/v1",
+  "status": "ACTIVE_R5_1_ROLE_EXECUTION",
   "parentIssue": 1847,
   "pr": 1855,
-  "baseHead": "24384ffda30c6f6bd8b4da6aba7b8b5a236df1b4",
-  "baseTree": "f4f1c904c071dbdca1094b505e926161ebc23580",
+  "baseHead": "e8f7958109100e52d1bbede628f2b62b9d0724f0",
+  "baseTree": "6e0607741700e2fb9f2d535e09d450bf0f14dbfc",
   "dagPath": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
   "graph": {
-    "nodes": 49,
-    "edges": 74,
-    "unchanged": true
+    "nodes": 68,
+    "edges": 116,
+    "priorNodes": 49,
+    "priorEdges": 74,
+    "originalEdgesPreserved": true
   },
   "groups": {
     "DM1": {
@@ -31,22 +33,47 @@
         "BR03I",
         "BR04A",
         "BR04B",
-        "BR05"
+        "BR05",
+        "D1-01",
+        "D1-02",
+        "D1-03",
+        "D1-04",
+        "D1-05",
+        "D1-F01",
+        "D1-F02",
+        "D1-F03",
+        "D1-F04",
+        "D1-F05",
+        "D1-F06",
+        "D1-F07",
+        "D1-F08",
+        "D1-07",
+        "D1-08",
+        "D1-09",
+        "D1-10",
+        "D1-11",
+        "D1-12"
       ],
-      "completedAtSplit": [
+      "completedAtActivation": [
         "M01-B0",
         "M02-B",
         "M03-B0",
         "M03-B1",
         "M04-B1",
         "M03-B2",
-        "BR01",
-        "BR02"
-      ],
-      "readyAtSplit": [
         "M04-B2",
+        "BR01",
+        "BR02",
         "BR03D",
-        "BR03I"
+        "BR03I",
+        "BR04A",
+        "BR04B",
+        "BR05",
+        "D1-01"
+      ],
+      "readyAtActivation": [
+        "M05-B",
+        "D1-02"
       ]
     },
     "DM2": {
@@ -70,14 +97,14 @@
         "LR04B",
         "LR05"
       ],
-      "completedAtSplit": [
+      "completedAtActivation": [
         "M01-L2",
         "M02-L2",
         "M03-LP",
         "M03-L2",
         "LR01"
       ],
-      "readyAtSplit": [
+      "readyAtActivation": [
         "M02-LA",
         "M04-L2",
         "LR02"
@@ -97,8 +124,8 @@
         "ER06Q",
         "ER06V"
       ],
-      "completedAtSplit": [],
-      "readyAtSplit": [
+      "completedAtActivation": [],
+      "readyAtActivation": [
         "ER01"
       ]
     },
@@ -107,10 +134,10 @@
       "nodes": [
         "M01-R"
       ],
-      "completedAtSplit": [
+      "completedAtActivation": [
         "M01-R"
       ],
-      "readyAtSplit": []
+      "readyAtActivation": []
     },
     "INTEGRATION": {
       "issue": 1847,
@@ -120,8 +147,8 @@
         "M04-T",
         "M07"
       ],
-      "completedAtSplit": [],
-      "readyAtSplit": []
+      "completedAtActivation": [],
+      "readyAtActivation": []
     }
   },
   "policy": {
@@ -149,5 +176,14 @@
     "No model/provider qualification/adoption",
     "No training or external call in this management adjustment",
     "No release"
-  ]
+  ],
+  "admission": {
+    "acceptedHead": "e8f7958109100e52d1bbede628f2b62b9d0724f0",
+    "acceptedTree": "6e0607741700e2fb9f2d535e09d450bf0f14dbfc",
+    "independentAcceptanceComment": 7447244591,
+    "ownerDirection": "Owner requested start R5.1 then continue",
+    "preparationHead": "7b4281b643f4899f5268d082a996fd6cb25c3a57",
+    "priorActive": "R5",
+    "noRelease": true
+  }
 }

@@ -1,0 +1,163 @@
+{
+  "schema": "dh-r5-1-preparation-matrix/v1",
+  "status": "PRE_ADMISSION_DRAFT_ONLY",
+  "baseReviewHead": "e8f7958109100e52d1bbede628f2b62b9d0724f0",
+  "scopeRows": [
+    {
+      "id": "P01",
+      "proposedScope": "tabular-risk",
+      "families": "D1-F01/F02/F03/F04/F05",
+      "patterns": [
+        "DP01",
+        "DP08"
+      ],
+      "modes": [
+        "TM01",
+        "TM02",
+        "TM05"
+      ],
+      "mechanism": "Use old device risk exact where possible; add nonlinear interaction only if required; known unsafe remains native.",
+      "control": "statistical risk / linear / tree; matched cal/dev, independently frozen research set",
+      "status": "DRAFT_NOT_REGISTERED_OR_SEALED",
+      "dataSizePlan": "two nested family-level sizes; decide counts and thresholds before independent seal",
+      "shiftPlan": "independent author defines meaningful shift; no test access"
+    },
+    {
+      "id": "P02",
+      "proposedScope": "inventory-predict-optimize",
+      "families": "D1-F01/F04/F05",
+      "patterns": [
+        "DP02",
+        "DP04",
+        "DP10"
+      ],
+      "modes": [
+        "TM01",
+        "TM02",
+        "TM05",
+        "TM10"
+      ],
+      "mechanism": "Reuse old quantity and Workshop forecast where applicable; predict demand then native solver vs directly learned cost.",
+      "control": "statistical + same optimizer; report forecast errors and legal business regret",
+      "status": "DRAFT_NOT_REGISTERED_OR_SEALED",
+      "dataSizePlan": "two nested family-level sizes; decide counts and thresholds before independent seal",
+      "shiftPlan": "independent author defines meaningful shift; no test access"
+    },
+    {
+      "id": "P03",
+      "proposedScope": "set-ranking",
+      "families": "D1-F05/F06",
+      "patterns": [
+        "DP03",
+        "DP08"
+      ],
+      "modes": [
+        "TM02",
+        "TM03",
+        "TM05"
+      ],
+      "mechanism": "New set-level interaction (e.g. shared capacity/relative coverage) that changes choice; pairwise ranking vs pointwise cost, same candidate family.",
+      "control": "independent scorer, explicit set aggregates, legal mask; reversal/size shift",
+      "status": "DRAFT_NOT_REGISTERED_OR_SEALED",
+      "dataSizePlan": "two nested family-level sizes; decide counts and thresholds before independent seal",
+      "shiftPlan": "independent author defines meaningful shift; no test access"
+    },
+    {
+      "id": "P04",
+      "proposedScope": "temporal-risk",
+      "families": "D1-F07",
+      "patterns": [
+        "DP05",
+        "DP01",
+        "DP08"
+      ],
+      "modes": [
+        "TM01",
+        "TM05"
+      ],
+      "mechanism": "New history-dependent sequence with equal latest observation but different histories; both GRU and causal TCN.",
+      "control": "persistence, sliding-window linear/GBDT; temporal/entity split; no future observations",
+      "status": "DRAFT_NOT_REGISTERED_OR_SEALED",
+      "dataSizePlan": "two nested family-level sizes; decide counts and thresholds before independent seal",
+      "shiftPlan": "independent author defines meaningful shift; no test access"
+    },
+    {
+      "id": "P05",
+      "proposedScope": "topology-dependency",
+      "families": "D1-F08",
+      "patterns": [
+        "DP06",
+        "DP03"
+      ],
+      "modes": [
+        "TM02",
+        "TM05"
+      ],
+      "mechanism": "New multihop graph state; topology changes eligibility-independent residual cost. Known hard graph constraint native.",
+      "control": "explicit graph query/aggregation and MLP; new graph-family split",
+      "status": "DRAFT_NOT_REGISTERED_OR_SEALED",
+      "dataSizePlan": "two nested family-level sizes; decide counts and thresholds before independent seal",
+      "shiftPlan": "independent author defines meaningful shift; no test access"
+    },
+    {
+      "id": "P06",
+      "proposedScope": "bounded-evidence",
+      "families": "D1-F01/F05",
+      "patterns": [
+        "DP07",
+        "DP09",
+        "DP08"
+      ],
+      "modes": [
+        "TM02",
+        "TM05"
+      ],
+      "mechanism": "Reuse existing finite read/stop policies; actual read changes decision. No claim that reading updates weights.",
+      "control": "native finite belief DP; actual return consumption, budget and terminal guards",
+      "status": "DRAFT_NOT_REGISTERED_OR_SEALED",
+      "dataSizePlan": "two nested family-level sizes; decide counts and thresholds before independent seal",
+      "shiftPlan": "independent author defines meaningful shift; no test access"
+    },
+    {
+      "id": "P07",
+      "proposedScope": "feedback-increment",
+      "families": "D1-09",
+      "patterns": [
+        "DP01",
+        "DP08"
+      ],
+      "modes": [
+        "TM06",
+        "TM09"
+      ],
+      "mechanism": "Simulated authorized execution feedback on independently defined shifted condition; exact observed feedback rows actually update candidate; held-back control.",
+      "control": "same prior candidate/no-feedback control; old ability retention and separate post-update research test",
+      "status": "DRAFT_NOT_REGISTERED_OR_SEALED",
+      "dataSizePlan": "two nested family-level sizes; decide counts and thresholds before independent seal",
+      "shiftPlan": "independent author defines meaningful shift; no test access"
+    }
+  ],
+  "conditionalModes": [
+    {
+      "id": "TM04",
+      "status": "OPTIONAL_NOT_VALIDATED_PENDING_REGISTRATION",
+      "reason": "No vetted trajectory imitation source selected yet; cost labels alone not imitation."
+    },
+    {
+      "id": "TM07",
+      "status": "OPTIONAL_NOT_VALIDATED_PENDING_REGISTRATION",
+      "reason": "No sufficient logged transition benefit hypothesis."
+    },
+    {
+      "id": "TM08",
+      "status": "OPTIONAL_NOT_VALIDATED_PENDING_REGISTRATION",
+      "reason": "No authorized necessary distillation source."
+    }
+  ],
+  "limits": [
+    "Not a D1-03 immutable scope register. No formal training until exact independent seal and implementation receipt. No product Q access.",
+    "D1-F02/F03 standalone; D1-F06 learned phi; GRU/TCN separately; GNN multi-hop. Reuse only exact compatible history.",
+    "Rows are preparation hypotheses, not data/metric seals. Independent controller must set and freeze scope thresholds and holdout."
+  ],
+  "fixture": "Arbitrary non-domain arrays, Python only. No ordinary SDK Workflow, isolated resource benchmark or domain quality proof. Pickle roundtrip only on locally generated trusted objects; deployment format still to design."
+}

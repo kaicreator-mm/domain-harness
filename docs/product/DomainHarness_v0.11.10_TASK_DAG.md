@@ -1,14 +1,15 @@
-# DomainHarness 0.11.10 — Task DAG R5（正式执行）
-STATUS=ACTIVE_R5
-ACCEPTED_HEAD=649a333e6e9acacf0c5fa06928d1d2e022b60102
-ACCEPTED_TREE=8672f0e41083be98bccc18e8925a0c30559fb040
-INDEPENDENT_ACCEPTANCE=#1847/7444620722
-OWNER_DIRECTION=CONTINUE_ACCEPTED_R5
+# DomainHarness 0.11.10 — Task DAG R5.1（正式执行）
+STATUS=ACTIVE_R5_1
+ACCEPTED_HEAD=e8f7958109100e52d1bbede628f2b62b9d0724f0
+ACCEPTED_TREE=6e0607741700e2fb9f2d535e09d450bf0f14dbfc
+INDEPENDENT_ACCEPTANCE=#1856/7447244591 (ACCEPT, P0/P1/P2=0)
+OWNER_DIRECTION=CONTINUE_ACCEPTED_R5_1
 PR=#1855
-49 nodes / 74 static edges; 11 scoped completions unchanged. Exact accepted candidate is preserved in _R5_REVIEW.md/json at the accepted head. R4 history remains at 815c765865400153149657a70165986d751cf46d. No new model qualification, no release.
- 
-## Active execution
-Unified method, separate DM1 structured-only / DM2 Few-B / DM3 optional external purposes. Technical options → task contract → data/reference and implementation → actual experiments → applicability-bound portfolios → exact independent qualification and actual authorized consumption. Native first, no global champion, no special SDK runtime. Scope receipt readiness separate from aggregate closure; teacher actual benefit closure per accepted JSON; original gates remain. Current first frontier: BR01/LR01/ER01 now in progress; M04-B2/M04-L2/M02-LA inherited ready. No extra design review. Formal training under scope independent references, external call only approved and necessary. No release. 
+68 nodes / 116 static edges; 21 scoped completions, DM1 15/36 (14 historical + D1-01). Original 49 nodes, 74 edges, original gates, reference seals, qualification, witnesses and DM2/DM3 preserved. Exact reviewed candidate remains in _R5_1_DM1_REVIEW.md/json at accepted head. No release.
+
+## Current execution
+DM1 first; D1-01 decision-pattern map complete scoped, D1-02 actual CPU technical routes and implementation option register in progress; D1-03 contract draft and D1-04/05 preparatory work only. Existing exact-scope product qualification M05-B remains eligible under original contract, not blocked by D1. All new formal training requires registered applicable scope, exact implementation receipt and independent train/reference seal; research holdout separate from product Q. Preparation branch assets integrated byte-identically, technical fixture is not domain model evidence.
+
 ## Complete active node register
 | Node | Role | Depends (aggregate) | Status | Deliverable |
 |---|---|---|---|---|
@@ -36,7 +37,7 @@ Unified method, separate DM1 structured-only / DM2 Few-B / DM3 optional external
 | M04-QL | DM2 | M05-L | PENDING_DEPENDENCIES | DM2 精确模型/运行形态独立资格 |
 | M06-B | DM1 | M04-QB | PENDING_DEPENDENCIES | DM1 独立 Evolution Workflow 授权采用/拒绝及回滚 |
 | M06-L | DM2 | M04-QL | PENDING_DEPENDENCIES | DM2 独立 Evolution Workflow 授权采用/拒绝及回滚 |
-| M07 | INTEGRATION | M06-B, M06-L, M04-X, M04-C, M04-T, BR05, LR05, ER06V | PENDING_DEPENDENCIES | 真实后续业务消费、反馈及版本方法交付验收 |
+| M07 | INTEGRATION | M06-B, M06-L, M04-X, M04-C, M04-T, BR05, LR05, ER06V, D1-12 | PENDING_DEPENDENCIES | 真实后续业务消费、反馈及版本方法交付验收 |
 | BR01 | DM1 | M01-R | COMPLETE_SCOPED_TECHNOLOGY_OPTIONS | 结构化技术选项、实现和适用假设 |
 | BR02 | DM1 | BR01, M01-B0 | COMPLETE_SCOPED_CONTRACTS_REGISTERED_REFERENCE_PENDING | 代表性多场景任务与评价合同 |
 | BR03D | DM1 | BR02 | COMPLETE_SCOPED_INDEPENDENT_REFERENCE | 模拟器、可核定结构化数据及独立参考 |
@@ -61,33 +62,25 @@ Unified method, separate DM1 structured-only / DM2 Few-B / DM3 optional external
 | ER05 | DM3 | ER04T, ER04D, ER04F | PENDING_DEPENDENCIES | 专项强模型来源选型资产及可执行评价/调用模板 |
 | ER06Q | DM3 | ER05 | PENDING_DEPENDENCIES | 按实际用途的精确独立能力与权限核定 |
 | ER06V | DM3 | ER06Q | PENDING_DEPENDENCIES | 实际授权消费或条件性未消费处置 |
- 
-## First execution wave
-- BR01: public technology and installed implementation research, actual local CPU API smoke, draft representative capability matrix. Not a business experiment.
-- LR01: existing negative evidence, public model cards and adaptation options, causal low-cost comparison route. Exact new revisions unresolved.
-- ER01: public provider interfaces/data-use policy research and purpose matrix; no external provider calls or authority.
-Original M04-B2 / M04-L2 / M02-LA not advanced in this wave; no new V100 work claimed. See machine DAG and the three option documents for evidence and remaining gaps. 
-## Accepted contract
-The immutable reviewed document and JSON at 649a333e6e9acacf0c5fa06928d1d2e022b60102 define the detailed per-scope exit/conditional/qualification/teacher rules. Active JSON retains these and original R4 gates; changes in this wave are activation/frontier/status and evidence links, not policy changes.
-## Second execution wave — DM1
-BR01/BR02 scoped complete; 13 scoped completions. Four additive executable contracts plus original Workshop. 1000 candidate worlds (600/200/200), 18/18 actual simulator checks; BR03D independent reference pending, BR03I native baseline only. No formal model train, independent test, production evidence or new qualification. Ready: M02-LA, M04-B2, M04-L2, BR03D, BR03I, LR01, ER01. Graph/gates unchanged.
+| D1-01 | DM1 | BR01, BR02, M01-B0 | COMPLETE_SCOPED_PATTERN_AND_ASSET_MAP | 决策模式与历史资产映射 |
+| D1-02 | DM1 | BR01 | IN_PROGRESS_PINNED_CPU_FIXTURE_AND_TECHNOLOGY_REGISTER | 模型/训练技术选项及实现版本登记 |
+| D1-03 | DM1 | D1-01, D1-02 | PENDING_DEPENDENCIES | 按决策模式×模型×训练配方预注册实验矩阵 |
+| D1-04 | DM1 | D1-03, BR03I | PENDING_DEPENDENCIES | 共用训练、评估及普通Workflow执行框架 |
+| D1-05 | DM1 | D1-03, BR03D | PENDING_DEPENDENCIES | 按scope补齐模拟器、训练数据及独立参考 |
+| D1-F01 | DM1 | D1-04, D1-05 | PENDING_DEPENDENCIES | Linear/Logistic 独立模型研究与实际训练/执行 |
+| D1-F02 | DM1 | D1-04, D1-05 | PENDING_DEPENDENCIES | Decision Tree 独立模型研究与实际训练/执行 |
+| D1-F03 | DM1 | D1-04, D1-05 | PENDING_DEPENDENCIES | Random Forest 独立模型研究与实际训练/执行 |
+| D1-F04 | DM1 | D1-04, D1-05 | PENDING_DEPENDENCIES | GBDT 独立模型研究与实际训练/执行 |
+| D1-F05 | DM1 | D1-04, D1-05 | PENDING_DEPENDENCIES | MLP 独立模型研究与实际训练/执行 |
+| D1-F06 | DM1 | D1-04, D1-05 | PENDING_DEPENDENCIES | Deep Sets 独立模型研究与实际训练/执行 |
+| D1-F07 | DM1 | D1-04, D1-05 | PENDING_DEPENDENCIES | GRU/TCN 独立模型研究与实际训练/执行 |
+| D1-F08 | DM1 | D1-04, D1-05 | PENDING_DEPENDENCIES | GNN 独立模型研究与实际训练/执行 |
+| D1-07 | DM1 | D1-F01, D1-F02, D1-F03, D1-F04, D1-F05, D1-F06, D1-F07, D1-F08 | PENDING_DEPENDENCIES | 跨模型数据效率、泛化与资源适用边界 |
+| D1-08 | DM1 | D1-07 | PENDING_DEPENDENCIES | 缺口驱动P1有界扩展 |
+| D1-09 | DM1 | D1-07 | PENDING_DEPENDENCIES | 反馈、模仿与增量训练能力验证 |
+| D1-10 | DM1 | D1-07, D1-08, D1-09 | PENDING_DEPENDENCIES | 模型能力目录、适用矩阵和可执行方案库 |
+| D1-11 | DM1 | D1-10 | PENDING_DEPENDENCIES | 新领域从零到模型的可复用生成验证 |
+| D1-12 | DM1 | D1-11 | PENDING_DEPENDENCIES | DM1研究交付与累计能力验收 |
 
-## Second execution wave — DM2/DM3 and candidate distribution successor
-14 scoped completions: new BR01/BR02/LR01. Superseding candidate simulator fixed seed/feature distribution; 1000 worlds, 39/39 actual mechanics+coverage checks, no independent test. LR01 exact four model revision pins; LR02 compact residual draft in progress with original witness retained. ER01 official version/rates research in progress, ER02 prep draft only; no provider authority. M04-B2 recomputed prior 28 SDK development rows (8/8 receipt consistency checks), not new run. Current dependency frontier: M02-LA, M04-B2, M04-L2, BR03D, BR03I, LR02, ER01. Original gate/graph/reference unchanged; no formal model training, provider calls or qualification.
-
-## DM1 concentrated implementation
-Owner directs priority DM1→DM2→DM3→integration, limited separate exceptions for genuine blocks, no new dependency. BR03D independent seal #1847/7445228314 accepted (1252 policy train states/288 independent scenarios). BR03I actual 70/70 technical checks on non-domain fixture via new data-only CPU implementations; target runtime/actual native trajectory and resource receipt pending, no formal train yet. 15/49 completed scoped; graph/gates unchanged.
-
-BR03I scoped implementation complete after actual Node24 technical fixture: 70/70 checks, 16/16 route guard checks and 512 native trajectories. BR04A/B ready under exact BR03D seal; no formal train in this receipt. Model quality not qualified. 16/49 completed scoped.
-
-BR04A actual train-only CPU candidates: nine across device and inventory, four frozen train export SHA256 match, 293 residual policy states and 300 outcome rows. Two deterministic train-statistic comparator recipes pinned alongside native baseline. Candidate bundle includes actual weights and training diagnostics, no cal/dev or heldout inference. BR04A remains in progress pending mediated actual evaluation. BR04B not trained yet. 16/49 scoped complete unchanged.
-
-BR04A independent cal/dev #1856/7445577571 completed: 1300 actual trajectories, 9 learned/4 controls, 0/9 positive loss utility, measured statistical DM0 sufficient on candidate-law dev. Bounded training-size curve remains original exit item; do not force a positive candidate. BR04B actual train-only seven candidates on 959 decision states and 300 outcome rows, four exact export pins verified. Train-only deterministic relation frequency and empirical joint belief bounded DP controls; no new graph framework or heldout access. Scoped count remains 16/49 until exit evidence completed.
-
-BR04A bounded curve: train-only 15/30 complete families, 73/75 policy rows and 75/75 outcome rows; MLP and measured statistical controls fitted at half-size, full-size independent evidence reused. Actual half-size calibration/development comparison still pending. BR04B reference-side runner prepared; 368 non-sealed technical trajectories, 48 reverse proposals, 320 read receipts; 11/11 route fixtures pass. No independent cal/dev run by builder.
-
-Independent #1856/7445993526 closes BR04A curve and BR04B (5000 new actual trajectories). Two relation MLP routes positive synthetic expected-loss utility, no pooling benefit; other learned routes no demonstrated gain. Original M04-B2 matched 28/28 exact paired historical dev outcomes and prior 40x26 calibration resource comparison; 15/15 changed result pairs, zero effects, no new SDK replay. Scoped complete for original simulator, not original business witness or qualification. BR05 in progress; M05-B original preparation ready. 19/49 scoped complete.
-
-BR05: four scope profiles, 24 full-size measured options, ordinary StandardWorkflowSession reference implementation and fixture, pending actual target run. No deployment representation or qualification claims.
-
-BR05 scoped completed: 24 measured options, ordinary SDK actual fixture 66 runs / 12 checks, executable training + target preparation template. M05-B actual CPU target preparation for exact original linear-28 (scope pin 9138d8488064a521ea537570294400a4829f087e61a1d0defc1aa1142f89ed2a) and relation MLP (actual technical identity b081e8e4b1865287bbdf6738fcff0a0e5842aee96f3e7e28c543bd1208786105, bridge pending). Workshop changed read 2→5, makespan 6→9, exact reload, native rejection; relation 8 reverse pairs actual SDK. Original scoped Q may proceed under existing exact gates; relation new adapter actual cal/dev bridge first. Aggregate M05-B remains in progress. 20/49 scoped complete; no independent test or adoption.
+## Accepted R5.1 contract
+The exact candidate [human contract](DomainHarness_v0.11.10_TASK_DAG_R5_1_DM1_REVIEW.md) and active machine JSON govern execution. R5.1 scope overlay, actual DP/TM coverage, generation transfer and all original gatePolicy mandatory. No broad review or rerun of matching evidence. Scoped research completion is not product Q/adoption. Previous R5 active Markdown remains in Git at e8f7958109100e52d1bbede628f2b62b9d0724f0.
