@@ -49,7 +49,7 @@ def main():
     assert not skipped and len(items)==len(rows),(len(items),skipped)
     start=time.monotonic();torch.cuda.reset_peak_memory_stats()
     log=io.StringIO()
-    with contextlib.redirect_stdout(log):losses=train_model(model,tok,items,config,device,256,128)
+    with contextlib.redirect_stdout(log):losses=train_model(model,tok,items,config,device,max_len,head_max_len)
     text=log.getvalue();(args.output/"train.log").write_text(text)
     updates=[json.loads(s) for s in text.splitlines() if s.startswith('{"event": "TRAIN_UPDATE"')]
     assert updates and all(u["planned"]==i+1 for i,u in enumerate(updates))

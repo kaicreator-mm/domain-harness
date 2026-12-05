@@ -1,0 +1,119 @@
+{
+  "schema": "dh-domain-training-experience/v1",
+  "scope": "Laya 322M technical V6; not product quality or cross-domain generalization",
+  "entries": [
+    {
+      "id": "v6-input-contract",
+      "status": "OBSERVED",
+      "source": "#1847/7433462297",
+      "hypothesis": "Native model adapter must compile mandatory question instructions",
+      "observation": {
+        "failure": "invalid_question",
+        "affectedRows": 12,
+        "weightUpdateProven": false
+      },
+      "correction": "Provide decision goal as mandatory question instructions",
+      "applicability": "Laya native typed-choice adapter",
+      "next": "Validate input conversion before allocating GPU"
+    },
+    {
+      "id": "v6-fp16-overflow",
+      "status": "OBSERVED",
+      "source": "#1847/7433462297",
+      "hypothesis": "FP16 full-parameter short-context update on V100",
+      "observation": {
+        "plannedUpdates": 3,
+        "actualUpdates": 0,
+        "initialScaler": 65536,
+        "finalScaler": 8192
+      },
+      "correction": "Use measured FP32 baseline; do not equate process exit with actual updates",
+      "applicability": "This V100/Laya/trainer configuration; not all FP16 workloads",
+      "next": "Check optimizer steps, numerical finiteness and changed tensors"
+    },
+    {
+      "id": "v6-fp32-update",
+      "status": "OBSERVED",
+      "source": "#1847/7433478221",
+      "observation": {
+        "trainRows": 12,
+        "families": 6,
+        "actualUpdates": 3,
+        "changedTensors": 125,
+        "tensors": 170,
+        "memory": {
+          "allocated": 6494017024,
+          "reserved": 6578765824
+        },
+        "seconds": 7.297875836000458,
+        "checkpointSha256": "e0a06f5fb53f2262d8ba401c84e4c907985a4167b64953273daa8e74e3d1da12",
+        "config": {
+          "epochs": 1,
+          "micro_batch": 2,
+          "grad_accum": 2,
+          "encoder_lr": 0.000025,
+          "head_lr": 0.0001,
+          "min_lr": 0.000001,
+          "weight_decay": 0.01,
+          "grad_clip": 1,
+          "loss": "soft-ce",
+          "rl_samples": 4,
+          "sigma_start": 0.4,
+          "sigma_end": 0.1,
+          "w_sph": 0.75,
+          "w_rps": 1,
+          "shuffle_options": [
+            "choice"
+          ],
+          "option_layout": null,
+          "freeze_encoder": false,
+          "calib_max": 400,
+          "calib_frac": 0,
+          "calib_seed": 20260922,
+          "seed": 110,
+          "max_len": 256,
+          "head_max_len": 128,
+          "amp": false,
+          "gradient_checkpointing": true,
+          "log_every": 2,
+          "label_smoothing": 0,
+          "text_column": "text",
+          "label_column": "label",
+          "question_id": "label",
+          "instructions": null,
+          "eval_data": null,
+          "target_error": 0.1,
+          "min_abstain_n": 10
+        }
+      },
+      "applicability": "12 synthetic technical train rows; no heldout quality",
+      "decision": "Prefer FP32 starting recipe for first actual product run; evaluate before adoption",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-data-v1",
+      "status": "OBSERVED",
+      "source": "#1847/7433727787",
+      "observation": {
+        "train": 80,
+        "calibration": 24,
+        "validation": 32,
+        "independentTest": 96,
+        "families": 116,
+        "businessWitness": 10,
+        "sourceKind": "independently adjudicated synthetic scenarios",
+        "historicalUnlabeled": 4
+      },
+      "decision": "Use sealed per-domain split and preserve historical observations unlabeled",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "initial-product-config",
+      "status": "PROPOSED_NOT_RUN",
+      "source": "domain-profile.catalog-workshop.json",
+      "hypothesis": "FP32 full parameter training, three epochs as first bounded candidate",
+      "next": "Actual training, calibration, validation and then independent test; adapt only before test or using a newly sealed test panel",
+      "quality": "NOT_QUALIFIED"
+    }
+  ]
+}
