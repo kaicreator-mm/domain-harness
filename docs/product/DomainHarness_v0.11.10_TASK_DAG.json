@@ -333,5 +333,28 @@
       "ordinaryWorkhorse": false,
       "branch": "conditional cross-role witness; no automatic oracle or effects authority"
     }
+  },
+  "implementationPrinciples": {
+    "objective": "Research and validate how to construct the strongest practical domain models for concrete tasks under explicit constraints, not select a universal winning checkpoint. Deliver reusable executable and transferable methods, templates, tools and experience; validate on actual trained models and business consumption.",
+    "reuseFirst": "Before each node, inventory prior applicable research, tools, code, data, seals, assets, methods and positive/negative evidence; record source and scope, reuse directly or adapt, only perform justified missing delta. No repeated research, no blind reuse beyond evidence, no independent test leakage.",
+    "reuseEvidence": [
+      "accepted .9 / E08",
+      "original V6 technical seal",
+      "R01–R15.2",
+      "other relevant existing project research as actually identified"
+    ],
+    "nodeReceiptFields": [
+      "priorEvidenceRefs",
+      "applicabilityAndReuseDecision",
+      "necessaryDeltaAndReason",
+      "actualResult",
+      "experienceAndMethodRefs"
+    ],
+    "noNewGate": true,
+    "unchangedFrontier": [
+      "M01-B0",
+      "M01-L2"
+    ],
+    "roles": "DM1 from-scratch small models; DM2 pretrained base adaptation; DM3 conditional verified teacher/evolution/gray/fallback; deterministic first"
   }
 }
