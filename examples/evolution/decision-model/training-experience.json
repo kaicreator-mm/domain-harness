@@ -4181,6 +4181,21 @@
       },
       "decision": "Actual cached frozen-prefix training works with native mask and all train readouts checked; separate adapted suffix artifact strict reload restores full-forward score. Both final-block arms changed all 15 backbone tensors but conditioned quality fell from frozen D1 28→26 and D2 19→18; training fit unchanged or slightly worse. This is negative evidence for current last-block recipe, not proof that deeper adaptation or Olmicro fails. Frozen-vs-partial LR schedule differs; do not claim strict causality. Prioritize train-only representation/optimization diagnostics, then a wider or full adaptation route with appropriately selected learning rate and resource verification, rather than one layer at a time or blind epoch sweep. Continue D1 prefix cache parity and recent comparator/language corpus separately.",
       "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "r4-m01-reuse-and-task-contracts",
+      "status": "PREPARATION_OBSERVED_NOT_MODEL_EXPERIMENT",
+      "source": "r4-m01-reuse-register.json; r4-m01-task-scopes.json; #1847/7441866777",
+      "observation": {
+        "exactSourcePins": 18,
+        "originalWitnesses": 2,
+        "businessReferences": 10,
+        "independentTestRows": 96,
+        "training": "NOT_RUN",
+        "inference": "NOT_RUN"
+      },
+      "decision": "Reuse-first activation. Known-duration native solver remains DM0; DM1 explicitly simulator research until actual comparator establishes utility; DM2 actual tool-grounded advisory task contract; no old test tuning or model qualification.",
+      "quality": "NOT_QUALIFIED"
     }
   ]
 }
