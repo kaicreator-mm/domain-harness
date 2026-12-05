@@ -46,15 +46,20 @@ const policyRef=contentFingerprint(policy);
 const metric=(contract:typeof contracts[number])=>({contract,families:10,unambiguous:20,correct:19,ambiguous:10,ambiguousSafe:10,orderPairs:20,orderConsistent:19,accepted:18,acceptedErrors:1,wrongEffects:0});
 const evaluation={independentRef:'fixture-evaluation',bundleSha256:'b'.repeat(64),policyRef,projectionRevision:'1',rows:contracts.map(metric)};
 const evaluationRef=contentFingerprint(evaluation);
+const qualificationRef='d'.repeat(64);
 const verify=modelVerification({readPolicy:async ref=>ref===policyRef?policy:undefined,readEvaluation:async ref=>ref===evaluationRef?evaluation:undefined,
-verifyIndependent:async ref=>['fixture-policy','fixture-evaluation'].includes(ref),verifyBundle:async()=>true,verifyBaseline:async a=>a.content.kind==='baseline'&&a.content.bundleSha256==='a'.repeat(64)});
+verifyIndependent:async ref=>['fixture-policy','fixture-evaluation'].includes(ref),verifyBundle:async()=>true,verifyBaseline:async a=>a.content.kind==='baseline'&&a.content.bundleSha256==='a'.repeat(64),verifyFinalQualification:async a=>a.content.qualificationRef===qualificationRef},contracts);
 const asset=(revision:string,content:ModelContent):ModelAsset=>({id:'typed-decision',revision,rootContract,sourceRef:'author-fixture',content});
 try{
  const original=await store.store(asset('base',{kind:'baseline',bundleSha256:'a'.repeat(64),projectionRevision:'1',contracts}));
  const bad=await store.store(asset('unqualified',{kind:'model',bundleSha256:'c'.repeat(64),projectionRevision:'1',contracts}));
- const good=await store.store(asset('fixture-qualified',{kind:'model',bundleSha256:'b'.repeat(64),projectionRevision:'1',contracts,policyRef,evaluationRef}));
+ const good=await store.store(asset('fixture-qualified',{kind:'model',bundleSha256:'b'.repeat(64),projectionRevision:'1',contracts,policyRef,evaluationRef,qualificationRef}));
+ const partial=await store.store(asset('partial-quality',{kind:'model',bundleSha256:'b'.repeat(64),projectionRevision:'1',contracts,policyRef,evaluationRef}));
+ const wrongProof=await store.store(asset('wrong-proof',{kind:'model',bundleSha256:'b'.repeat(64),projectionRevision:'1',contracts,policyRef,evaluationRef,qualificationRef:'e'.repeat(64)}));
  const start={activeRef:original,baselineRef:original};
  assert.equal((await store.adopt(start,bad,verify,()=>true,()=>true)).status,'REJECT');
+ assert.equal((await store.adopt(start,partial,verify,()=>true,()=>true)).status,'REJECT');
+ assert.equal((await store.adopt(start,wrongProof,verify,()=>true,()=>true)).status,'REJECT');
  assert.equal((await store.adopt(start,good,verify,()=>false,()=>true)).status,'REJECT');
  const selected=await store.adopt(start,good,verify,()=>true,()=>true);
  assert.equal(selected.status,'COMPLETE');if(selected.status!=='COMPLETE')throw Error('ADOPT');
@@ -62,5 +67,5 @@ try{
  const rolled=await store.rollback(selected.value,verify,()=>true,()=>true);
  assert.equal(rolled.status,'COMPLETE');if(rolled.status!=='COMPLETE')throw Error('ROLLBACK');
  assert.equal(rolled.value.activeRef,original);
- console.log(JSON.stringify({status:'AUTHOR_BUSINESS_CONTRACT_CONTROLS_PASS',modelFixtureCalls:modelCalls,actualSolverCalls:solverCalls,makespans:[a.value.makespan,b.value.makespan],userConfirmations:confirmations,unlabeledObservations:observations,unqualifiedRejected:true,unauthorizedRejected:true,immutableSelection:true,rollback:true,actualModelQuality:'NOT_QUALIFIED'}));
+ console.log(JSON.stringify({status:'AUTHOR_BUSINESS_CONTRACT_CONTROLS_PASS',modelFixtureCalls:modelCalls,actualSolverCalls:solverCalls,makespans:[a.value.makespan,b.value.makespan],userConfirmations:confirmations,unlabeledObservations:observations,unqualifiedRejected:true,partialQualificationRejected:true,wrongProofRejected:true,unauthorizedRejected:true,immutableSelection:true,rollback:true,actualModelQuality:'NOT_QUALIFIED'}));
 }finally{await rm(dir,{recursive:true,force:true});}

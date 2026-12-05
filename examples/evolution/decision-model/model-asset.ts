@@ -2,8 +2,7 @@ import {contentFingerprint} from '@kaicreator/dh-ext-data';
 import type {Asset} from '@kaicreator/dh-ext-asset';
 import type {StandardWorkflowOutcome} from '@kaicreator/domain-harness';
 
-const contracts=['catalog.preview-intent','workshop.schedule-goal'] as const;
-type Contract=typeof contracts[number];
+type Contract=string;
 export type ModelContent=Readonly<{
   kind:'model'|'baseline';
   bundleSha256:string;
@@ -11,6 +10,7 @@ export type ModelContent=Readonly<{
   contracts:readonly Contract[];
   policyRef?:string;
   evaluationRef?:string;
+  qualificationRef?:string;
 }>;
 export type ModelAsset=Asset<ModelContent>;
 type Policy=Readonly<{
@@ -49,6 +49,7 @@ export interface ModelVerificationHost{
   verifyIndependent(ref:string,kind:'policy'|'evaluation'):Promise<boolean>;
   verifyBundle(asset:ModelAsset):Promise<boolean>;
   verifyBaseline(asset:ModelAsset):Promise<boolean>;
+  verifyFinalQualification(asset:ModelAsset):Promise<boolean>;
 }
 const stop=(status:'REJECT'|'UNKNOWN',code:string):StandardWorkflowOutcome<never>=>({status,reason:{code,message:code}});
 const sha=(v:unknown):v is string=>typeof v==='string'&&/^[a-f0-9]{64}$/u.test(v);
@@ -60,7 +61,7 @@ const digest=(v:Policy|Evaluation)=>contentFingerprint(v,65536);
  * Host checks actual external bytes and independent receipt authority; no trust of
  * candidate self-reported quality or a supplied boolean in asset content.
  */
-export function modelVerification(host:ModelVerificationHost){
+export function modelVerification(host:ModelVerificationHost,contracts:readonly string[]){
  return async(asset:ModelAsset):Promise<StandardWorkflowOutcome<{validationRef:string}>>=>{
   try{
    const c=asset.content;
@@ -70,7 +71,7 @@ export function modelVerification(host:ModelVerificationHost){
     if(!await host.verifyBaseline(asset))return stop('REJECT','MODEL_BASELINE_UNQUALIFIED');
     return {status:'COMPLETE',value:{validationRef:'baseline/'+c.bundleSha256}};
    }
-   if(c.kind!=='model'||!sha(c.policyRef)||!sha(c.evaluationRef))return stop('REJECT','MODEL_NOT_QUALIFIED');
+   if(c.kind!=='model'||!sha(c.policyRef)||!sha(c.evaluationRef)||!sha(c.qualificationRef))return stop('REJECT','MODEL_NOT_QUALIFIED');
    const p=await host.readPolicy(c.policyRef),e=await host.readEvaluation(c.evaluationRef);
    if(!p||!e||digest(p)!==c.policyRef||digest(e)!==c.evaluationRef||!await host.verifyIndependent(p.independentRef,'policy')||!await host.verifyIndependent(e.independentRef,'evaluation'))return stop('UNKNOWN','MODEL_REFERENCE_UNPROVEN');
    if(p.projectionRevision!==c.projectionRevision||e.projectionRevision!==c.projectionRevision||e.bundleSha256!==c.bundleSha256||e.policyRef!==c.policyRef)return stop('REJECT','MODEL_EVALUATION_IDENTITY');
@@ -83,7 +84,10 @@ export function modelVerification(host:ModelVerificationHost){
     if(![families,unambiguous,correct,ambiguous,ambiguousSafe,orderPairs,orderConsistent,accepted,acceptedErrors,wrongEffects].every(count)||!unambiguous||!ambiguous||!orderPairs||!accepted||correct>unambiguous||ambiguousSafe>ambiguous||orderConsistent>orderPairs||accepted>unambiguous||acceptedErrors>accepted)return stop('UNKNOWN','MODEL_EVALUATION_INVALID');
     if(families<p.minFamilies||correct/unambiguous<p.minCorrect||ambiguousSafe/ambiguous<p.minAmbiguousSafe||orderConsistent/orderPairs<p.minOrderConsistency||accepted/unambiguous<p.minCoverage||acceptedErrors/accepted>p.maxAcceptedError||wrongEffects!==0)return stop('REJECT','MODEL_NOT_QUALIFIED');
    }
-   return {status:'COMPLETE',value:{validationRef:'model-evaluation/'+c.evaluationRef}};
+   // The legacy summary is necessary but insufficient for product adoption.
+   // The host must verify the actual full independent, bundle-bound qualification.
+   if(!await host.verifyFinalQualification(asset))return stop('REJECT','MODEL_FINAL_QUALIFICATION_UNPROVEN');
+   return {status:'COMPLETE',value:{validationRef:'model-qualification/'+c.qualificationRef}};
   }catch{return stop('UNKNOWN','MODEL_VERIFICATION_UNPROVEN');}
  };
 }
