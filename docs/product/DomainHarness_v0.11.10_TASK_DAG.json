@@ -1,10 +1,10 @@
 {
-  "schema": "dh-v01110-task-dag/v2",
+  "schema": "dh-v01110-task-dag/v3",
   "versionMaster": 1847,
   "predecessor": 1619,
   "pr": 1855,
-  "priorDagHead": "49a16dfad33c159fc315f5bd3072dc26d2591618",
-  "scope": "research-first; reusable domain-model construction; structured B priority; preserve original M01–M07 lifecycle",
+  "priorDagHead": "2674e161f749e2ee7c2f522e0dafbfe24881a066",
+  "scope": "research-first; DM1 structured embedded decision, DM2 domain workhorse, DM3 exceptional external teacher/evolution/fallback; preserve M01–M07",
   "nodes": [
     {
       "id": "M01-L",
@@ -40,7 +40,7 @@
       "depends": [],
       "status": "READY",
       "priority": "P0",
-      "deliverable": "真实 Domain App 决策节点清单、结构化任务选型、确定性基线及真实剩余决策价值；B0/B5.0",
+      "deliverable": "DM1 真实 Domain App 决策节点清单、无法充分预固化的结构化剩余任务、确定性基线及真实效用；B0/B5.0",
       "evidence": null
     },
     {
@@ -81,7 +81,7 @@
       ],
       "status": "PENDING",
       "priority": "P0",
-      "deliverable": "首个 100K–1M 自主训练共享候选评分模型；知识/工具描述编码、参数绑定；实际训练和模型导出、可重复执行",
+      "deliverable": "DM1 首个 100K–1M 自主训练共享候选评分模型；知识/工具描述编码、参数绑定；实际训练和模型导出；更小基线、按证据扩大至百M以内",
       "evidence": null
     },
     {
@@ -153,7 +153,7 @@
       ],
       "status": "PENDING",
       "priority": "P1",
-      "deliverable": "总结语言型模型选择/改造/训练/扩展的实际证据，优先形成可迁移方法；不强制每个候选或所有实验；与 B 评价不混用",
+      "deliverable": "DM2 基模选型/语言扩展/类型改造方法证据；保留 R 系列，非动态内容能力验收",
       "evidence": null
     },
     {
@@ -178,11 +178,64 @@
       "evidence": null
     },
     {
+      "id": "M01-L2",
+      "depends": [
+        "M01-L"
+      ],
+      "status": "READY_PARALLEL",
+      "priority": "P0",
+      "deliverable": "DM2 实际动态内容及残余语言任务清单/契约，确定性边界、知识/流程上下文、验证及真实业务价值",
+      "evidence": null
+    },
+    {
+      "id": "M02-L2",
+      "depends": [
+        "M01-L2"
+      ],
+      "status": "PENDING",
+      "priority": "P0",
+      "deliverable": "DM2 独立参考、动态内容及残余意图训练数据与来源/家族分割，教师输出仅候选",
+      "evidence": null
+    },
+    {
+      "id": "M03-L2",
+      "depends": [
+        "M02-L2",
+        "M03-L0"
+      ],
+      "status": "PENDING",
+      "priority": "P0",
+      "deliverable": "选择合适已有基模，实际领域训练/微调、模型重载、结构化输出与动态内容处理；复用 L/LA 证据，不强制全候选",
+      "evidence": null
+    },
+    {
+      "id": "M04-L2",
+      "depends": [
+        "M03-L2"
+      ],
+      "status": "PENDING",
+      "priority": "P0",
+      "deliverable": "DM2 独立评价：动态内容正确性、知识/流程理解、残余意图、验证/拒答、成本及实际业务消费；不以原语义分类代替",
+      "evidence": null
+    },
+    {
+      "id": "M04-X",
+      "depends": [
+        "M04-B2",
+        "M04-L2"
+      ],
+      "status": "PENDING",
+      "priority": "P0",
+      "deliverable": "实际 scoped 多角色协作与分流验证；DM3 按需/许可教师、灰度与兜底，服务不可用安全降级；分别记录实际和未验证外部能力，不强制外部调用",
+      "evidence": null
+    },
+    {
       "id": "M04-T",
       "depends": [
         "M04-B2",
         "M04-L",
-        "M04-C"
+        "M04-C",
+        "M04-X"
       ],
       "status": "PENDING",
       "priority": "P0",
@@ -238,6 +291,11 @@
     "M04-L",
     "M03-C",
     "M04-C",
+    "M01-L2",
+    "M02-L2",
+    "M03-L2",
+    "M04-L2",
+    "M04-X",
     "M04-T",
     "M05",
     "M06",
@@ -245,10 +303,35 @@
   ],
   "readyPriority": [
     "M01-B0",
+    "M01-L2",
     "M02-LA",
     "M03-L1"
   ],
   "conditionalResolution": "CONDITIONAL nodes require an explicit measured result or scoped NOT_APPLICABLE receipt before descendants; no fake completion",
   "completionPolicy": "Observed scoped research does not grant quality or product acceptance; independent test only after candidate selection and frozen contract; no release",
-  "methodology": "FOUNDATION_RESEARCH_METHOD.md M01–M07 are method identifiers, not DAG node identifiers"
+  "methodology": "FOUNDATION_RESEARCH_METHOD.md M01–M07 are method identifiers, not DAG node identifiers",
+  "rolePolicy": {
+    "deterministic": "Workflow/state machine/rules/solver first where adequate",
+    "DM1": {
+      "role": "structured residual embedded model",
+      "firstLearnedParameters": [
+        100000,
+        1000000
+      ],
+      "targetMaxParameters": 100000000,
+      "training": "from scratch where suitable; smaller controls; expand on evidence",
+      "branch": "B"
+    },
+    "DM2": {
+      "role": "domain dynamic content and residual semantic intent workhorse",
+      "researchMaxParametersExclusive": 10000000000,
+      "training": "pretrained base + domain/language adaptation",
+      "branch": "L and conditional C"
+    },
+    "DM3": {
+      "role": "approved external strong model for evolution, gray data candidates, teacher and exceptional fallback",
+      "ordinaryWorkhorse": false,
+      "branch": "conditional cross-role witness; no automatic oracle or effects authority"
+    }
+  }
 }

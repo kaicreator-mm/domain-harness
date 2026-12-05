@@ -19,3 +19,6 @@ Consider direct structured domain model as distinct from language recognition an
 
 ## Canonical task DAG v2 (owner clarification)
 The version DAG is the only execution scheduler, not this priority note or subordinate research plans. See docs/product/DomainHarness_v0.11.10_TASK_DAG.md. Structured branch M01-B0 first (P0), then contract/reference/baseline before 100K–1M training and real knowledge/tool/result-dependent decisions. Language work remains bounded parallel, mixed only actual need. Original M01–M07 lifecycle and exact evidence retained. No new model or data admitted by this planning adjustment.
+
+## Role-based research refinement
+Canonical DAG v3 maps B to DM1, L to DM2, conditional C to mixed representation, and adds M01-L2/M02-L2/M03-L2/M04-L2 for actual workhorse dynamic content and M04-X for bounded multi-role routing/DM3 policy witness. DM3 external strong model not main online path; no mandatory external call, no provider selected. M01-B0 next, M01-L2 parallel; original M01–M07 and prior data/quality unchanged. See DOMAIN_MODEL_ROLE_ARCHITECTURE.md.
