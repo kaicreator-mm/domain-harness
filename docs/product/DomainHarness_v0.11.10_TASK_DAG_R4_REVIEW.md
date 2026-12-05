@@ -46,22 +46,22 @@ M01–M07 生命周期保留，按真实输入/输出依赖重组；历史已完
 - 资源：CPU/PREP
 
 ### M01-B0
-- 出口：现有业务节点、确定性 comparator、任务/状态/知识/候选/工具绑定/结果/预算/ASK STOP；若现有案例不足选真实其他领域或标明模拟；不能以明确选择或算术充数
+- 出口：现有业务节点、确定性 comparator、任务/状态/知识/候选/工具绑定/结果/预算/ASK STOP；若现有案例不足选真实其他领域或标明模拟；不能以明确选择或算术充数；登记原 Catalog/Workshop 真实业务 witness 与现有十项 shadow 参考/96条独立测试的契约对应关系、适用证据与受影响后继；若换领域或改变原必须交付范围，明确 Owner 决策。按 scopeId 注册是否需要 mixed 输入、是否需要新增路由，初始未判定不得当作 NOT_APPLICABLE
 - 复用：M01-B0,M01-B1; R11; B0/B5; existing Workflow/typed contracts
 - 资源：CPU/PREP
 
 ### M01-L2
-- 出口：固定内容正确性/可验证结果、动态节点及语言需求，明确规则可处理部分；候选按任务选择，数B主力、<10B研究；现有语义分类仅为控制
+- 出口：固定内容正确性/可验证结果、动态节点及语言需求，明确规则可处理部分；候选按任务选择，数B主力、<10B研究；现有语义分类仅为控制；必须选至少一个常用真实动态任务，其中领域知识/流程及工具结果对实际内容或决策有必要贡献；固定 eligible tools、typed 参数与绑定、前置条件、native authority/预算/ASK、真实结果消费及验证目标。可与原动态内容 witness 合并；原 Catalog/Workshop 及十项 shadow/96条独立测试按契约核对适用性，变更原交付范围须 Owner 决策；按 scopeId 声明 mixed/route 需求
 - 复用：M01-L2,M01-L; candidate matrix, S0, D0–D4
 - 资源：CPU/PREP
 
 ### M02-B
-- 出口：真实/模拟来源区分，决策前状态和后续工具结果分离；按家族/来源分割 train/cal/dev/test，含知识改变及多步轨迹；独立参考/效用/门槛预先固定；不得去掉旧文本后复制标签
+- 出口：真实/模拟来源区分，决策前状态和后续工具结果分离；按家族/来源分割 train/cal/dev/test，含知识改变及多步轨迹；独立参考/效用/门槛预先固定；不得去掉旧文本后复制标签；保留原 seal；记录 witness→contract→reference crosswalk，仅对实际新语义独立封存受影响参考，旧文本标签不复制为结构化标签；按 scopeId 锁定评价适用范围
 - 复用：M02-B,M02-L; compile-domain split/pin mechanisms, R3/R9 seal patterns
 - 资源：CPU/PREP
 
 ### M02-L2
-- 出口：独立内容/任务正确性、语言和领域来源、约束/拒答、实际可验证结果；训练/校准/开发/独立测试分割；教师仅候选，不把生成结果当真值
+- 出口：独立内容/任务正确性、语言和领域来源、约束/拒答、实际可验证结果；训练/校准/开发/独立测试分割；教师仅候选，不把生成结果当真值；工具任务独立参考必须涵盖决策时可见状态、eligible tool、类型参数/绑定及允许多解、工具执行后实际结果/下一状态或生成内容的验证；结果不得泄漏到调用前输入，教师不作唯一 gold。登记旧 witness/reference 与后继参考的对应，不重做未受影响面板
 - 复用：M02-L2,M02-L; existing intake/verification; DM3 candidate policy
 - 资源：CPU/PREP
 
@@ -86,7 +86,7 @@ M01–M07 生命周期保留，按真实输入/输出依赖重组；历史已完
 - 资源：V100_CPU_GPU_GUARDED
 
 ### M03-L2
-- 出口：实际训练及 reload；同任务原始基模/直接微调/必要知识或流程训练对照；Few-B主力研究而非只测小头，资源不足记录并选择可行方案；先在开发集筛选，不读取独立测试；记录可复用训练计划
+- 出口：实际训练及 reload；同任务原始基模/直接微调/必要知识或流程训练对照；Few-B主力研究而非只测小头，资源不足记录并选择可行方案；先在开发集筛选，不读取独立测试；记录可复用训练计划；针对所选工具任务训练需要学习的知识/工具提议、typed 绑定或结果消费行为，复用既有 SDK/Ext/formal-tools 与适用 DM1 接口；保留实际调用前后分离，不新增执行框架或强制本可确定化的工具调用
 - 复用：M03-L2,M03-L1; R1–R15.2; S3/S4/D0–D4
 - 资源：V100_GPU_GUARDED
 
@@ -106,7 +106,7 @@ M01–M07 生命周期保留，按真实输入/输出依赖重组；历史已完
 - 资源：V100_CPU
 
 ### M04-L2
-- 出口：基模和适配候选实际生成/结构化输出；内容正确性、知识/流程理解、任务完成/验证、幻觉及拒答、成本；不将 R3 等分类正确数代替；固定 dev 选择可用候选或记录失败
+- 出口：基模和适配候选实际生成/结构化输出；内容正确性、知识/流程理解、任务完成/验证、幻觉及拒答、成本；不将 R3 等分类正确数代替；固定 dev 选择可用候选或记录失败；至少一项真实常用工具任务实证：DM2 模型提议→原生 eligibility/typed binding/validation/budget guard→现有工具实际调用→实际结果被 DM2 消费用于可验证内容/下一决策；native/base/tuned 以同任务/可比资源对照，记录非法提议、ASK、工具成本和实际业务收益、零未授权效果。仅 JSON/工具名生成、模拟工具返回或 DM1 的工具调用不能代替 DM2 witness
 - 复用：M04-L2,M04-L; S4; reusable calibration/assessment
 - 资源：V100_CPU_GPU_GUARDED
 
@@ -116,52 +116,52 @@ M01–M07 生命周期保留，按真实输入/输出依赖重组；历史已完
 - 资源：V100_GPU_GUARDED
 
 ### M04-C
-- 出口：仅实际需要时同信息 typed/serialized/mixed 对照；无需求给 scoped NOT_APPLICABLE 依据，不强制混合模型；单独语言/结构化能力不冒充混合资格
+- 出口：仅实际需要时同信息 typed/serialized/mixed 对照；无需求给 scoped NOT_APPLICABLE 依据，不强制混合模型；单独语言/结构化能力不冒充混合资格；按 scopeId 产出适用性/必要性、选定 projection/schema/adapter digest、精确 candidate/model+tokenizer/encoder digest 与开发证据，或明确 scoped NOT_APPLICABLE；影响已选/已采用资产时回到受影响角色 M05→M04-Q→M06，重新固定候选并独立核定变化范围，不扩大其他角色的硬依赖。未决不得启用该 mixed scope
 - 复用：M03-C,M04-C; B3/D2
 - 资源：V100_CPU_GPU_GUARDED
 
 ### M04-X
-- 出口：确定性优先/DM1结构化/DM2动态，合法必要时 DM3；记录外部调用率/成本、实际结果、外部失败时安全停止/降级（故障注入只证明路径）；教师/灰度可在数据准备期经允许使用，独立参考；不强制调用，不证明未实际调用的 provider 能力
+- 出口：确定性优先/DM1结构化/DM2动态，合法必要时 DM3；记录外部调用率/成本、实际结果、外部失败时安全停止/降级（故障注入只证明路径）；教师/灰度可在数据准备期经允许使用，独立参考；不强制调用，不证明未实际调用的 provider 能力；按 scopeId、candidate identity、projection/schema/adapter、route manifest（含 eligible tools/guard/authority/fallback）及实际结果绑定 shadow 证据；仅开启已独立合格并授权路由；新增/改变跨角色路由、工具契约或 fallback 导致资格范围变化时按 affected-role M05/Q/M06 loop 核定后启用，原已合格且未变化 scope 继续运行
 - 复用：M04-X; role architecture; .9 existing provider/Workflow
 - 资源：V100_CPU
 
 ### M04-T
-- 出口：从实际两类训练抽取通用/专业差异；复用配置、编译、训练、评价、资产接口；原两个真实业务模型 train/eval/deploy/consume 仍由最终链兑现；第三不同契约配置可执行且不改通用编译器（不强制第三 GPU 训练）；以独立任务参考测量复用，不把配置测试冒充业务采用
+- 出口：从实际两类训练抽取通用/专业差异；复用配置、编译、训练、评价、资产接口；原两个真实业务模型 train/eval/deploy/consume 仍由最终链兑现；第三不同契约配置可执行且不改通用编译器（不强制第三 GPU 训练）；以独立任务参考测量复用，不把配置测试冒充业务采用；准备阶段以当前可执行模板和适用 adapter 做第三不同契约配置扩展（不改通用编译器）；旧 fixture 仅在契约不变且适用时复用，不能代替新方法验证；待各角色采用后以实际部署/反馈/rollback 收据在 M07 完成方法收束
 - 复用：M04-T,M01t–M07t; DOMAIN_TRAINING_TEMPLATE; existing third-contract fixture
 - 资源：CPU/PREP
 
 ### M05-B
-- 出口：绑定精确 checkpoint/typed schema/encoder/calibration/lineage/limits；实际 CPU/目标平台导出重载/性能，必要 Q8/Q4 另资格；未达 dev 不选作部署候选，明确阻塞
+- 出口：绑定精确 checkpoint/typed schema/encoder/calibration/lineage/limits；实际 CPU/目标平台导出重载/性能，必要 Q8/Q4 另资格；未达 dev 不选作部署候选，明确阻塞；逐 scope 执行 gatePolicy.scopeArtifactDependencies：冻结候选与 runtime representation、projection/schema/adapter、route manifest、contract/reference/threshold pins。必要 mixed scope 须有匹配 M04-C receipt，新增/变化且需跨角色路由证据的 scope 须有匹配 M04-X receipt；不适用需有依据，不得按未知/待定放行。Standalone 不依赖其他角色研究，仅冻结自身已验证范围
 - 复用：M05; prior asset/reload/quant tooling; R14 export
 - 资源：V100_CPU
 
 ### M05-L
-- 出口：语言与领域证据联合选择目标候选（非强制采用词表改造）；精确 base/adapter/tokenizer/plan/receipt/quality，实际目标运行资源/重载/必要量化；DM1资产无需等此节点；可在 L 研究前准备非采用资产工具
+- 出口：语言与领域证据联合选择目标候选（非强制采用词表改造）；精确 base/adapter/tokenizer/plan/receipt/quality，实际目标运行资源/重载/必要量化；DM1资产无需等此节点；可在 L 研究前准备非采用资产工具；逐 scope 执行 gatePolicy.scopeArtifactDependencies：冻结候选与 runtime representation、projection/schema/adapter、route manifest、contract/reference/threshold pins。必要 mixed scope 须有匹配 M04-C receipt，新增/变化且需跨角色路由证据的 scope 须有匹配 M04-X receipt；不适用需有依据，不得按未知/待定放行。Standalone 不依赖其他角色研究，仅冻结自身已验证范围
 - 复用：M05; prior asset/reload/quant tooling; R14 source/decision export
 - 资源：V100_CPU_GPU_GUARDED
 
 ### M04-QB
-- 出口：冻结开发候选、运行表示及已封存任务门槛后，由独立参考/资格方执行新独立 test、真实业务 shadow、原生 guard 与该角色路由；未通过不得采用。模型-only/assisted 分开；拒答与效用/成本。量化另证；不读 test 调参。独立失败明确阻塞该角色。
+- 出口：冻结开发候选、运行表示及已封存任务门槛后，由独立参考/资格方执行新独立 test、真实业务 shadow、原生 guard 与该角色路由；未通过不得采用。模型-only/assisted 分开；拒答与效用/成本。量化另证；不读 test 调参。独立失败明确阻塞该角色。；独立裁决绑定 scopeId 与 M05 全部 exact identity、适用 C/X 收据及实际原生路由；任何不匹配、资格不覆盖的投影/适配器/运行形态/路由拒绝该范围，变化部分须按新候选重新独立核定（不调旧 test）
 - 复用：M04a/b/t,M06b; verify-product-qualification; original seal boundaries
 - 资源：V100_CPU_GPU_GUARDED
 
 ### M04-QL
-- 出口：冻结开发候选、运行表示及已封存任务门槛后，由独立参考/资格方执行新独立 test、真实动态内容与残余意图 shadow、实际业务验证与该角色原生路由；保留新语言/旧语言证据要求，量化另证；未通过不得采用，不调同一 test。
+- 出口：冻结开发候选、运行表示及已封存任务门槛后，由独立参考/资格方执行新独立 test、真实动态内容与残余意图 shadow、实际业务验证与该角色原生路由；保留新语言/旧语言证据要求，量化另证；未通过不得采用，不调同一 test。；独立裁决绑定 scopeId 与 M05 全部 exact identity、适用 C/X 收据及实际原生路由；任何不匹配、资格不覆盖的投影/适配器/运行形态/路由拒绝该范围，变化部分须按新候选重新独立核定（不调旧 test）；必须在正式独立工具任务 witness 中实际执行 DM2 模型提议→原生验证绑定→真实既有工具调用→DM2 消费实际结果→独立验证内容/决策；对照 native/base/tuned 的适用证据，记录非法提议/ASK/零未授权效果。仅 DM1 工具证据不能满足
 - 复用：M04a/b/t,M06b; verify-product-qualification; original seal boundaries
 - 资源：V100_CPU_GPU_GUARDED
 
 ### M06-B
-- 出口：仅认证匹配实际独立资格、root compatibility、native authorization 之后采用；拒绝候选记录 NOT_QUALIFIED 并保持 known-good，不能释放实际采用依赖；不得以 DM2 质量阻断已合格 DM1 的 scoped 采用。
+- 出口：仅认证匹配实际独立资格、root compatibility、native authorization 之后采用；拒绝候选记录 NOT_QUALIFIED 并保持 known-good，不能释放实际采用依赖；不得以 DM2 质量阻断已合格 DM1 的 scoped 采用。；启用的 scopeId/asset/projection/route 必须与该范围独立资格严格相等且授权有效，拒绝扩权；若 C/X 之后发现需变更，不扩大旧采用范围，执行 affected-role loop；成功采用即时释放本角色实际 future-task 与 rollback 收据采集子步骤（无需等待 M07 或另一角色），失败不释放
 - 复用：M06a/b/t; .9 candidate lifecycle
 - 资源：V100_CPU
 
 ### M06-L
-- 出口：同 DM1 资格/授权原则；按 DM2 实际模型、数据、领域/语言、运行形态和 root 绑定，保持 fallback；不因 DM1 未完成阻断已合格 DM2 的 scoped 采用。
+- 出口：同 DM1 资格/授权原则；按 DM2 实际模型、数据、领域/语言、运行形态和 root 绑定，保持 fallback；不因 DM1 未完成阻断已合格 DM2 的 scoped 采用。；启用的 scopeId/asset/projection/route 必须与该范围独立资格严格相等且授权有效，拒绝扩权；若 C/X 之后发现需变更，不扩大旧采用范围，执行 affected-role loop；成功采用即时释放本角色实际 future-task 与 rollback 收据采集子步骤（无需等待 M07 或另一角色），失败不释放
 - 复用：M06a/b/t; .9 candidate lifecycle
 - 资源：V100_CPU
 
 ### M07
-- 出口：实际合格资产在两真实业务见证中的后续任务消费（各角色授权后可独立采集，累计验收时完整）；实际路由/反馈/rollback、跨契约模板与语言建设方法复用、受影响累计回归、exact Woodpecker CI、独立最终验收。角色独立失败/拒绝不能释放采用成功依赖；未完成明确阻塞，Owner 决定范围调整而非伪造完成；不发布
+- 出口：实际合格资产在两真实业务见证中的后续任务消费（各角色授权后可独立采集，累计验收时完整）；实际路由/反馈/rollback、跨契约模板与语言建设方法复用、受影响累计回归、exact Woodpecker CI、独立最终验收。角色独立失败/拒绝不能释放采用成功依赖；未完成明确阻塞，Owner 决定范围调整而非伪造完成；不发布；逐实际业务 witness 校验 contract/reference/candidate/representation/projection/route/qualification/adoption/consumed result 全链 crosswalk（原 Catalog/Workshop、十项 shadow/96条测试适用性或经 Owner 明确批准的后继范围）；核实 DM2 独立工具 witness 及实际合格消费；C/X 所需范围与实际采用资产和结果严格匹配，不能以两个不同资产的证据拼接，未覆盖的变化需重新核定。汇总本角色采用后即采集的 future-task、feedback/rollback 实际收据并更新可执行模板和经验/限制/下一次复用步骤，不能只引用采用前 M04-T。
 - 复用：M07a/b/c/t; prior demos/CI and evolution principles
 - 资源：V100_CPU_GPU_GUARDED
 
@@ -204,4 +204,12 @@ M01–M07 生命周期保留，按真实输入/输出依赖重组；历史已完
 - 任务完成、负实验结果、开发候选、独立合格、正式采用、后续业务消费分别记状态。负实验可作为研究收据，不自动满足资格。两分支通过 M05-B/L → M04-QB/QL → M06-B/L 各自形成资产、独立资格及授权结果；实际采用后各自采集新业务消费，累计 M07 才汇合；未合格或任务不适用而影响版本目标时提交 Owner 明确决策，不默认为通过。
 - 正式训练只消费独立认可 train 数据；cal/dev 用于筛选；先冻结任务/评价标准，再冻结最终候选和实际部署表示进行独立 test 与业务 shadow；不读取 test expected 或失败后调同一 test。独立参考与最终资格作者区别于实施者，实际授权与后续消费分开。原生 guard 不因模型信心或 DM3 输出绕过。
 - M04-C 条件项明确不适用或实际完成；DM3 在 M02/M04-X 合法按需使用，不需要为了测试而传外部数据。未调用 provider 只验证分流/不可用策略，不冒称外部模型资格。语言扩展的首个实际 witness 保留；后续语言按需求，任何必要目标延期须 Owner 裁决。M05-B/L 可按各自任务独立准备；若候选未达到开发条件则明确阻塞而不是假装导出质量合格。M04-X shadow 可用 scoped 候选，不能替代独立资格；M06-B/L 各自采用后才能采集该角色真实新任务，M07 汇总。
-- Owner 审核批准后才将 R4 提升为唯一正式 DAG。当前只交付计划和两轮自审记录，不做训练/运行/正式独立质量审核。
+- Owner 审核批准后才将 R4 提升为唯一正式 DAG。当前为独立审核整改候选；须先完成 #7441528583 的定向增量复核，再由 Owner 最终批准，不做训练/运行/正式独立模型质量审核。
+
+## 6. 独立审核 R4-P1/P2 最小增量（#1847/7441528583）
+独立裁决 REVISE_REQUIRED（P0=0/P1=2/P2=2）；本次仅整改四项，不新增任务节点或全局边，不将 builder 自检视为独立接受。
+- P1-01: M01-L2/M02-L2/M03-L2/M04-L2/M04-QL/M07 明确实际 DM2 工具提议→原生验证与绑定→真实工具调用→DM2 消费真实结果→独立验证的同一常用任务 witness，native/base/tuned 对照，记录非法提议/ASK/成本/效用/零未授权效果。不得使用 DM1 或单纯生成 JSON 代替；无需新运行时或额外全矩阵。
+- P1-02: scope 条件依赖由 JSON gatePolicy.scopeArtifactDependencies 正式定义（不是额外静态全局边）。M01 按 scopeId 声明 REQUIRED / NOT_APPLICABLE（证据）/ UNRESOLVED；未决阻塞受影响范围。必需 mixed 由 C 产生匹配 scope/candidate/projection/adapter 和实际 dev 收据，必需新增或变化路由由 X 产生匹配 scope/candidate/projection/route 的 shadow 收据；先满足受影响 M05，Q 核定确切身份与适用收据，M06 仅启用匹配独立资格和授权的范围。身份包括 scopeId、role、contract、candidate、runtime representation、projection/schema/adapter、route、reference seal、threshold policy 的 digest。无需求的 standalone 可独立走原链；其自身原生路由/guard 仍必验。后发现 mixed/route 或身份变化时冻结新/变更 scope，重新进入相应 M05→Q→M06，适用的开发证据及独立受影响参考先就绪，旧合格且不变 scope 不受影响；不调旧独立测试。M07 逐业务结果核对实际采用/资格/适用 C/X identity，不允许拼接不一致资产。C/X 并非全局阻塞。
+- P2-01: 原 Catalog/Workshop、10 shadow refs、96 test rows、第三契约配置交付逐 witness crosswalk。原 seal 不动；语义变化仅独立封存受影响部分，原交付范围变化须 Owner 批准；旧配置 fixture 按适用性复用，当前模板需用合适 adapter 完成第三配置验证，不强制第三 GPU 训练。
+- P2-02: M06-B/L 各自授权采用后立刻释放本角色 future-task/feedback/rollback receipt 子步骤；不等另一角色或累计 M07；M07 基于真实部署/消费/反馈更新实际可执行模板与方法经验，不以采用前 M04-T 替代。失败不释放采用成功条件。
+本次 25 节点/36 静态边与原26/26映射不变。设计谓词合成反例及结构自检通过 18/18（非实际调度实现或模型资格），独立 delta 待审，Owner 待审，R4 未激活。

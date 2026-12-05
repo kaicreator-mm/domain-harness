@@ -41,3 +41,30 @@ Base ec80754f5797a48e163a5ab48b9b63f00b176ff7. 两轮均由本会话执行；第
 - finalCoverage: PASS
 - ownerGate: PASS
 以上为计划结构自审证据，不是第三方独立模型资格。
+
+## 正式独立审核及本轮整改增量
+独立审核原文：https://github.com/kaicreator-mm/domain-harness/issues/1847#issuecomment-7441528583 。原裁决针对 a6140a06490544f8ec8c04559fbfe84e79d42c08 / 79542a4e6b27bc25da3f19851a1f907ae86e0027: REVISE_REQUIRED，P0=0/P1=2/P2=2。保留其接受范围，不重做历史审核。
+- R4-P1-01：明确 DM2 实际工具链及结果消费，涉及 L2 契约/参考/训练/dev/独立资格/最终消费，单个常用真实任务即可。JSON gatePolicy.dm2ToolWitness 为交付约束。
+- R4-P1-02：JSON gatePolicy.scopeArtifactDependencies 按需绑定 C/X 产物与受影响角色的 M05/Q/M06/M07；unknown/missing/mismatch fail-closed；scope 不变独立链保持。后发现变化回 affected-role loop，而不是让已采用 standalone 自动继承混合/跨角色资格。
+- R4-P2-01：原业务 witness/reference crosswalk 与第三契约当前模板配置义务，在现有节点完成。
+- R4-P2-02：各角色授权即释放后续实际消费/rollback receipt，M07 以真实部署及反馈收束模板方法。
+### Builder 增量结构/谓词检查
+- graphUnchanged: PASS
+- all25Nodes: PASS
+- all36Edges: PASS
+- all26Mappings: PASS
+- dm1NoCrossRoleHardWait: PASS
+- dm2NoCrossRoleHardWait: PASS
+- standaloneCanPassWithoutCOrX: PASS
+- requiredMixedMissingBlocked: PASS
+- requiredRouteMissingBlocked: PASS
+- unknownRequirementBlocked: PASS
+- mismatchedProjectionBlocked: PASS
+- mismatchedCandidateBlocked: PASS
+- mismatchedRouteBlocked: PASS
+- changedQualificationIdentityBlocked: PASS
+- matchingRequiredArtifactsPass: PASS
+- dm2ToolChainExplicit: PASS
+- postAdoptionReleaseScoped: PASS
+- ownerPaused: PASS
+合成谓词仅验证设计条件的反例，不是运行时调度器、真实工具调用、训练、独立质量或正式复审。四项整改待独立 delta 裁决；Owner 最终批准仍待。原25节点36边与全部映射不变；无新任务或审核门，无任何实验。
