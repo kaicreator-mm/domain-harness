@@ -4851,6 +4851,45 @@
       },
       "decision": "First verify frozen representation plus rank16 residual adapter then run full sealed staged corpus; cache shifted target hidden states with immutable body/head. Training fit and short train generation improve; not business accuracy. Full developer screen with actual tool binding required, no independent test. Subset receipt has duplicate base key overwritten by metrics; exact base still pinned by revision and pins, full runner corrects field name.",
       "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "r4-dm1-actual-sdk-workflow",
+      "status": "OBSERVED_ACTUAL_SDK_WORKFLOW_DEVELOPMENT",
+      "source": "examples/evolution/decision-model/r4-small-dm1/workflow-dev-receipt.json",
+      "executionJob": "job_01M93RMKPR00WP5EH99NFY86K5",
+      "observation": {
+        "schema": "dh-r4-dm1-sdk-workflow-development/v1",
+        "status": "ACTUAL_NATIVE_WORKFLOW_DEV_NOT_QUALIFIED",
+        "split": "validation",
+        "cases": 28,
+        "complete": 23,
+        "ask": 5,
+        "parity": 28,
+        "modelCalls": 37,
+        "nativeEvidenceCalls": 37,
+        "nativeSolverCalls": 23,
+        "effects": 0,
+        "invalidProposal": {
+          "status": "REJECT",
+          "reason": "NATIVE_MASK",
+          "trace": [],
+          "cost": 0,
+          "evidenceCalls": 0,
+          "solverCalls": 0,
+          "modelCalls": 1,
+          "effects": 0,
+          "runId": "45efd43a-0e74-4039-8c28-0722e33d388a",
+          "scopeId": "f81b1e12-3188-4df5-bbe5-20026ca379ca"
+        },
+        "modelSha256": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
+        "solverSha256": "11044f45abec3adc0bb40e5891b5875841c34ddde1f2f5e2f2db08a4757cc4a5",
+        "runnerSha256": "bb8113c57436996eb12ff793244ba9cc70f3c2c087b21320546140306b0a00ad",
+        "workflowSha256": "6ac55651d81d435af74c3a63848b7c6c8cdff2b555bdc5022ec8daf0d382a7e9",
+        "featureSha256": "aa8ab07173f69af107693144ff273ecb927fe0e62ad8462ed5597b736155677e",
+        "scope": "Ordinary StandardWorkflowSession, structured scoring, simulator measurement outcomes, actual native solver, no train or independent-test inputs at runtime. No production qualification."
+      },
+      "decision": "Separate runtime feature/scoring module from training/evaluation harness. Consume pinned 28-param artifact in ordinary SDK Workflow; native tool authority and bounded evidence/solver invocations remain independent of model. Simulated measurement source, no production data or quality claim. Reuse existing solver and SDK unchanged.",
+      "quality": "NOT_QUALIFIED"
     }
   ]
 }

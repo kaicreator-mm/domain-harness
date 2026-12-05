@@ -374,11 +374,13 @@
       ],
       "priority": "P0",
       "kind": "REQUIRED",
-      "status": "PENDING_DEPENDENCIES",
+      "status": "COMPLETE_SCOPED_ACTUAL_SDK_WORKFLOW_SIMULATOR",
       "deliverable": "DM1 真实多步工具调用 Workflow 与结果反馈",
       "exitEvidence": "按实际需要复用单步模型/普通 Workflow，执行受约束的读工具/绑定/状态更新/STOP；不新增智能 runtime；必要时根据训练参考增加短轨迹学习；失败不得跳过约束",
       "reuseFrom": "M03-B2; R11, .9 Workflow/Element/Function/Memory, B5",
-      "resources": "V100_CPU_GPU_GUARDED"
+      "resources": "V100_CPU_GPU_GUARDED",
+      "receiptRef": "examples/evolution/decision-model/r4-small-dm1/workflow-dev-receipt.json",
+      "limitations": "Actual ordinary StandardWorkflowSession with structured model inference and guarded native solver. 28/28 development replay parity; simulated measurement source, not factory data; no production qualification."
     },
     {
       "id": "M04-B2",
@@ -387,11 +389,13 @@
       ],
       "priority": "P0",
       "kind": "REQUIRED",
-      "status": "PENDING_DEPENDENCIES",
+      "status": "IN_PROGRESS_SCOPED_DEVELOPMENT_EVIDENCE_AVAILABLE",
       "deliverable": "DM1 多步开发闭环及候选选择",
       "exitEvidence": "同起点不同实际结果导致正确后续决策；预算/终止、原生规则/求解器 comparator、真实业务效用/成本/拒答/错误及 guard；只在证据表明不足时扩容/改架构",
       "reuseFrom": "M04-B2; B3/B5; prior native guard",
-      "resources": "V100_CPU"
+      "resources": "V100_CPU",
+      "developmentReceipt": "examples/evolution/decision-model/r4-small-dm1/workflow-dev-receipt.json",
+      "limitations": "Multi-step actual SDK run with prior development parity and native rejection. Remaining candidate/contract scope closure and resource/outcome comparison consolidation; not independent qualification."
     },
     {
       "id": "M04-L2",
@@ -862,10 +866,11 @@
       "M03-B1",
       "M03-LP",
       "M04-B1",
-      "M03-L2"
+      "M03-L2",
+      "M03-B2"
     ],
     "ready": [
-      "M03-B2",
+      "M04-B2",
       "M04-L2",
       "M02-LA"
     ],
@@ -883,7 +888,7 @@
       "BTrainSha256": "7af44e37f1ecd2025892c03c89bced9fb4b153a5250bcde0e6c6f61e6ace4f62",
       "LTrainSha256": "a061f7bd81b3d52cf0ea693e19506882afc1acd561f8f75d7ad3435fbcaa4d38"
     },
-    "dm1Development": "SCOPED_ABLATION_COMPLETE_NATIVE_GUARD_REQUIRED",
+    "dm1Development": "SCOPED_ACTUAL_SDK_WORKFLOW_REPLAY_PASS",
     "dm2DataPreparation": {
       "status": "STAGED_TRAIN_COMPILER_PASS",
       "receiptRef": "examples/evolution/decision-model/r4-dm2-staged-train-receipt.json",
