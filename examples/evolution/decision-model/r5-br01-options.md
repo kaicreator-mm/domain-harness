@@ -1,5 +1,5 @@
 # BR01 structured-only technology options — first executed research wave
-STATUS=IN_PROGRESS_OPTION_MATRIX_AND_CPU_API_SMOKE
+STATUS=COMPLETE_SCOPED_TECHNOLOGY_OPTIONS
 DATE=2026-12-06
 Reuse M01-R, 28-param and 961-param controls, native DM0, M04-B1 ablations, M03-B2 actual Workflow 28/28 parity; no language data or tokenizer. Existing R4 scope preserved. Literature from r5-initial-option-sources.md is seed evidence, not domain quality. Local package metadata and executed smoke establish practical CPU candidates. No formal training before BR03D independent reference and BR03I.
  
@@ -27,3 +27,5 @@ Initial ~1k independent scenarios total adjustable per BR02, group/family/seed i
  
 ## Actual CPU API smoke
 Four fits/predict_proba on 128 arbitrary structured fixtures succeeded, finite 8x2 outputs; Deep Sets permutation delta 1.1920928955078125e-7; SciPy assignment cost 5. See executable `r5-br01-cpu-smoke.py` and receipt. No formal business training, quality result, independent labels, timing ranking or export qualification. BR01 still in progress: verify exact GNN/optional dependencies only if applicable, complete executable option/contract crosswalk and existing assets review before node closure.
+## Closure
+Four new contracts and existing Workshop registered in r5-br02-scopes.json. Use existing exact installed pins; defer external GNN library until actual gap, first explicit relation aggregation or minimal PyTorch message passing. No all-route sweep. Candidate simulator executed; 18/18 technical checks. This closes scoped research option selection, not implementation or model quality.

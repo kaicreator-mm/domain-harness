@@ -640,7 +640,7 @@
       ],
       "priority": "P0",
       "kind": "research",
-      "status": "IN_PROGRESS_OPTION_MATRIX_AND_CPU_API_SMOKE",
+      "status": "COMPLETE_SCOPED_TECHNOLOGY_OPTIONS",
       "deliverable": "结构化技术选项、实现和适用假设",
       "exitEvidence": "复用28/961参数与DM0；按实际能力检索论文、库、许可证/版本/依赖/资源，记录统计/树/MLP/集合/图/优化/序贯可执行候选；先低成本筛选，复杂选项按证据追加。形成每个场景待检验假设及最小实验矩阵，不以论文结论代本领域结果。",
       "reuseFrom": [
@@ -662,14 +662,15 @@
       ],
       "priority": "P0",
       "kind": "contract",
-      "status": "PENDING_DEPENDENCIES",
+      "status": "COMPLETE_SCOPED_CONTRACTS_REGISTERED_REFERENCE_PENDING",
       "deliverable": "代表性多场景任务与评价合同",
       "exitEvidence": "复用Workshop，覆盖状态识别/预测、库存/资源选择、关系/知识、排程、工具选择、取证；可合并互补场景为3–6个可执行合同但须说明能力覆盖、不可替代的差异和未覆盖；优先真实高频残余，native充分的任务不强制学习。固定可见状态、合法候选、效用/硬约束、泛化、资源及可证伪假设；新 scope 与原 witness crosswalk、独立封存要求。；按 gatePolicy.r5Portfolio.scopedReadiness 注册各scope适用前驱、原witness crosswalk、语言/混合/路由/授权及必要范围；未知阻塞。",
       "reuseFrom": [
         "M01-B0",
         "M04-B1"
       ],
-      "resources": "ChatGPT/CPU"
+      "resources": "ChatGPT/CPU",
+      "evidence": "examples/evolution/decision-model/r5-br02-scopes.json"
     },
     {
       "id": "BR03D",
@@ -679,13 +680,14 @@
       ],
       "priority": "P0",
       "kind": "independent-reference",
-      "status": "PENDING_DEPENDENCIES",
+      "status": "IN_PROGRESS_CANDIDATE_SIMULATOR_EXECUTED_INDEPENDENT_SEAL_PENDING",
       "deliverable": "模拟器、可核定结构化数据及独立参考",
       "exitEvidence": "复用formal-tools/现有SDK/SQLite/Graph/solver，先最小可执行生成器；分离可见状态/真值/实际工具反馈/Oracle；按场景族、实体、关系、seed隔离 train/cal/dev/test；独立作者预先封存新增范围和门槛。首档约千级独立情境按能力/成本调整，避免随机变体泄漏；原M02-B不改；未封存不得正式训练。",
       "reuseFrom": [
         "M02-B"
       ],
-      "resources": "CPU; independent reference author"
+      "resources": "CPU; independent reference author",
+      "evidence": "examples/evolution/decision-model/r5-br03-simulator-receipt.json"
     },
     {
       "id": "BR03I",
@@ -695,7 +697,7 @@
       ],
       "priority": "P0",
       "kind": "implementation",
-      "status": "PENDING_DEPENDENCIES",
+      "status": "IN_PROGRESS_NATIVE_SIMULATOR_BASELINE_ONLY",
       "deliverable": "基础与结构化候选实现/训练推理适配",
       "exitEvidence": "实际可运行DM0、统计/线性、树、MLP及候选评分；对关系/集合/序贯/优化真实需求准备最小实现；专用ML依赖留在Ext/研究实现，SDK不新增专用runtime。仅技术fixture允许在新参考封存前运行。版本、许可、可重载及CPU资源测量。",
       "reuseFrom": [
@@ -703,7 +705,8 @@
         "M03-B1",
         "M03-B2"
       ],
-      "resources": "CPU; specialist optional"
+      "resources": "CPU; specialist optional",
+      "evidence": "examples/evolution/decision-model/r5-br03-simulator.mjs"
     },
     {
       "id": "BR04A",
@@ -1730,13 +1733,16 @@
       "M03-LP",
       "M04-B1",
       "M03-L2",
-      "M03-B2"
+      "M03-B2",
+      "BR01",
+      "BR02"
     ],
     "ready": [
       "M02-LA",
       "M04-B2",
       "M04-L2",
-      "BR01",
+      "BR03D",
+      "BR03I",
       "LR01",
       "ER01"
     ],
@@ -1818,6 +1824,12 @@
         "status": "IN_PROGRESS_PUBLIC_METADATA_ONLY_NO_PROVIDER_AUTHORITY",
         "evidence": "examples/evolution/decision-model/r5-er01-options.md"
       }
+    },
+    "researchWave2": {
+      "BR01": "COMPLETE_SCOPED",
+      "BR02": "COMPLETE_SCOPED_CONTRACTS",
+      "BR03D": "CANDIDATE_1000_NO_INDEPENDENT_TEST",
+      "BR03I": "NATIVE_SIMULATOR_ONLY"
     }
   },
   "r4Inheritance": {

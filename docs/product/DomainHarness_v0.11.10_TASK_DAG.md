@@ -37,10 +37,10 @@ Unified method, separate DM1 structured-only / DM2 Few-B / DM3 optional external
 | M06-B | DM1 | M04-QB | PENDING_DEPENDENCIES | DM1 独立 Evolution Workflow 授权采用/拒绝及回滚 |
 | M06-L | DM2 | M04-QL | PENDING_DEPENDENCIES | DM2 独立 Evolution Workflow 授权采用/拒绝及回滚 |
 | M07 | INTEGRATION | M06-B, M06-L, M04-X, M04-C, M04-T, BR05, LR05, ER06V | PENDING_DEPENDENCIES | 真实后续业务消费、反馈及版本方法交付验收 |
-| BR01 | DM1 | M01-R | IN_PROGRESS_OPTION_MATRIX_AND_CPU_API_SMOKE | 结构化技术选项、实现和适用假设 |
-| BR02 | DM1 | BR01, M01-B0 | PENDING_DEPENDENCIES | 代表性多场景任务与评价合同 |
-| BR03D | DM1 | BR02 | PENDING_DEPENDENCIES | 模拟器、可核定结构化数据及独立参考 |
-| BR03I | DM1 | BR02 | PENDING_DEPENDENCIES | 基础与结构化候选实现/训练推理适配 |
+| BR01 | DM1 | M01-R | COMPLETE_SCOPED_TECHNOLOGY_OPTIONS | 结构化技术选项、实现和适用假设 |
+| BR02 | DM1 | BR01, M01-B0 | COMPLETE_SCOPED_CONTRACTS_REGISTERED_REFERENCE_PENDING | 代表性多场景任务与评价合同 |
+| BR03D | DM1 | BR02 | IN_PROGRESS_CANDIDATE_SIMULATOR_EXECUTED_INDEPENDENT_SEAL_PENDING | 模拟器、可核定结构化数据及独立参考 |
+| BR03I | DM1 | BR02 | IN_PROGRESS_NATIVE_SIMULATOR_BASELINE_ONLY | 基础与结构化候选实现/训练推理适配 |
 | BR04A | DM1 | BR03D, BR03I | PENDING_DEPENDENCIES | 表格/基础预测与排序多方案对比 |
 | BR04B | DM1 | BR03D, BR03I | PENDING_DEPENDENCIES | 集合/关系/优化/序贯策略及组合对比 |
 | BR05 | DM1 | BR04A, BR04B | PENDING_DEPENDENCIES | 结构化方案库、选择规则、可执行自主训练/部署模板 |
@@ -69,3 +69,5 @@ Unified method, separate DM1 structured-only / DM2 Few-B / DM3 optional external
 Original M04-B2 / M04-L2 / M02-LA not advanced in this wave; no new V100 work claimed. See machine DAG and the three option documents for evidence and remaining gaps. 
 ## Accepted contract
 The immutable reviewed document and JSON at 649a333e6e9acacf0c5fa06928d1d2e022b60102 define the detailed per-scope exit/conditional/qualification/teacher rules. Active JSON retains these and original R4 gates; changes in this wave are activation/frontier/status and evidence links, not policy changes.
+## Second execution wave — DM1
+BR01/BR02 scoped complete; 13 scoped completions. Four additive executable contracts plus original Workshop. 1000 candidate worlds (600/200/200), 18/18 actual simulator checks; BR03D independent reference pending, BR03I native baseline only. No formal model train, independent test, production evidence or new qualification. Ready: M02-LA, M04-B2, M04-L2, BR03D, BR03I, LR01, ER01. Graph/gates unchanged.

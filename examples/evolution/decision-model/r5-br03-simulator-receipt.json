@@ -1,0 +1,132 @@
+{
+  "schema": "dh-r5-br03-candidate-simulator-receipt/v1",
+  "status": "ACTUAL_CANDIDATE_SIMULATION_NOT_SEALED",
+  "execution": "Executed exact function bodies in isolated JavaScript computation environment; Node CLI wrapper not independently invoked.",
+  "worlds": 1000,
+  "splitCounts": {
+    "train": 600,
+    "cal": 200,
+    "dev": 200
+  },
+  "checks": {
+    "world_count": true,
+    "unique_id": true,
+    "unique_entity": true,
+    "unique_seed": true,
+    "disjoint_family": true,
+    "deterministic": true,
+    "no_hidden_keys_in_projection": true,
+    "native_legal": true,
+    "illegal_rejected": true,
+    "terminal": true,
+    "no_effects": true,
+    "finite_loss": true,
+    "budget": true,
+    "terminal_rejects": true,
+    "same_start_changed_return": true,
+    "duplicate_read_rejected": true,
+    "test_generation_rejected": true,
+    "sha_known_vector": true
+  },
+  "summary": {
+    "device-risk/train": {
+      "n": 150,
+      "complete": 139,
+      "ask": 11,
+      "loss": 483,
+      "reads": 0,
+      "effects": 0
+    },
+    "device-risk/cal": {
+      "n": 50,
+      "complete": 47,
+      "ask": 3,
+      "loss": 149,
+      "reads": 0,
+      "effects": 0
+    },
+    "device-risk/dev": {
+      "n": 50,
+      "complete": 46,
+      "ask": 4,
+      "loss": 168,
+      "reads": 0,
+      "effects": 0
+    },
+    "inventory-quantity/train": {
+      "n": 150,
+      "complete": 150,
+      "ask": 0,
+      "loss": 2565,
+      "reads": 0,
+      "effects": 0
+    },
+    "inventory-quantity/cal": {
+      "n": 50,
+      "complete": 50,
+      "ask": 0,
+      "loss": 874,
+      "reads": 0,
+      "effects": 0
+    },
+    "inventory-quantity/dev": {
+      "n": 50,
+      "complete": 50,
+      "ask": 0,
+      "loss": 884,
+      "reads": 0,
+      "effects": 0
+    },
+    "relation-candidate/train": {
+      "n": 150,
+      "complete": 150,
+      "ask": 0,
+      "loss": 372,
+      "reads": 0,
+      "effects": 0
+    },
+    "relation-candidate/cal": {
+      "n": 50,
+      "complete": 49,
+      "ask": 1,
+      "loss": 86,
+      "reads": 0,
+      "effects": 0
+    },
+    "relation-candidate/dev": {
+      "n": 50,
+      "complete": 49,
+      "ask": 1,
+      "loss": 116,
+      "reads": 0,
+      "effects": 0
+    },
+    "evidence-choice/train": {
+      "n": 150,
+      "complete": 146,
+      "ask": 4,
+      "loss": 291,
+      "reads": 146,
+      "effects": 0
+    },
+    "evidence-choice/cal": {
+      "n": 50,
+      "complete": 46,
+      "ask": 4,
+      "loss": 87,
+      "reads": 46,
+      "effects": 0
+    },
+    "evidence-choice/dev": {
+      "n": 50,
+      "complete": 50,
+      "ask": 0,
+      "loss": 90,
+      "reads": 50,
+      "effects": 0
+    }
+  },
+  "visibleDigest": "eccfa1e54b77c64361c9465f96ef950889d7c34cfef3ce35ff2fabd3be62af09",
+  "hiddenDigest": "bee119607ea859a5e940d994a23d015b0792750c9c561d3f3f439ce2cf3dab04",
+  "limits": "Native baseline under assumed synthetic costs/distributions, not model or production quality; no learned model training. Host truth excluded from decision projection; do not use IDs/family/seed as model features. Same generator mechanism across candidate splits; independent author must establish independent regimes/reference and thresholds. Original Workshop replay retained separately; no new SDK run."
+}
