@@ -51,9 +51,9 @@
           "epochs": 1,
           "micro_batch": 2,
           "grad_accum": 2,
-          "encoder_lr": 0.000025,
+          "encoder_lr": 2.5e-05,
           "head_lr": 0.0001,
-          "min_lr": 0.000001,
+          "min_lr": 1e-06,
           "weight_decay": 0.01,
           "grad_clip": 1,
           "loss": "soft-ce",
@@ -164,7 +164,7 @@
           0.002800844747428499,
           0.004222689610890562,
           0.004304348543062364,
-          0.0000015169152041139
+          1.5169152041139e-06
         ],
         "seconds": 44.328325339,
         "memory": {
@@ -1411,7 +1411,7 @@
               "workshop.schedule-goal": {
                 "requests": 106,
                 "correct": 106,
-                "loss": 3.0364470250545754e-7,
+                "loss": 3.0364470250545754e-07,
                 "predictedCounts": {
                   "current": 36,
                   "what-if": 34,
@@ -1426,7 +1426,7 @@
               "catalog.preview-intent": {
                 "requests": 122,
                 "correct": 122,
-                "loss": 0.00007397967997968728,
+                "loss": 7.397967997968728e-05,
                 "predictedCounts": {
                   "preview": 40,
                   "not-preview": 50,
@@ -1797,7 +1797,7 @@
             "parameters": 322531588,
             "addedParameters": 622593,
             "initialMaxAbsDifference": [
-              4.76837158203125e-7,
+              4.76837158203125e-07,
               0.0001220703125
             ],
             "benchmark": {
@@ -1842,7 +1842,7 @@
             "parameters": 322531588,
             "addedParameters": 622593,
             "initialMaxAbsDifference": [
-              4.76837158203125e-7,
+              4.76837158203125e-07,
               0.0001220703125
             ],
             "benchmark": {
@@ -1938,7 +1938,7 @@
           "parameters": 322531588,
           "addedParameters": 622593,
           "initialMaxAbsDifference": [
-            4.76837158203125e-7,
+            4.76837158203125e-07,
             0.0001220703125
           ],
           "benchmark": {
@@ -2091,8 +2091,8 @@
               0.5441824685161313,
               0.044473809902985176,
               0.00647381103851754,
-              4.182776324132407e-8,
-              5.542180154181727e-8
+              4.182776324132407e-08,
+              5.542180154181727e-08
             ],
             "actualUpdates": 174,
             "skipped": 0,
@@ -2132,7 +2132,7 @@
               0.049039831745474896,
               0.014586528292666077,
               0.0005838344226022928,
-              0.000002154085091632396
+              2.154085091632396e-06
             ],
             "actualUpdates": 174,
             "skipped": 0,
@@ -3978,15 +3978,15 @@
             {
               "tensor": "norm.weight",
               "parameters": 640,
-              "relativeL2": 0.00007385758362943307,
+              "relativeL2": 7.385758362943307e-05,
               "rmsDelta": 0.00020277353178244084,
               "maxAbsDelta": 0.0006315708160400391
             }
           ],
           "cacheSeconds": 24.096239255995897,
           "trainingSeconds": 6.493251608997525,
-          "boundaryMaxAbs": 0.00005435943603515625,
-          "reloadMaxAbs": 0.000001430511474609375,
+          "boundaryMaxAbs": 5.435943603515625e-05,
+          "reloadMaxAbs": 1.430511474609375e-06,
           "memory": {
             "allocated": 1348816896,
             "reserved": 1795162112
@@ -4164,15 +4164,15 @@
             {
               "tensor": "norm.weight",
               "parameters": 640,
-              "relativeL2": 0.00006196288450155407,
+              "relativeL2": 6.196288450155407e-05,
               "rmsDelta": 0.00017011704039759934,
               "maxAbsDelta": 0.0005245208740234375
             }
           ],
           "cacheSeconds": 17.280775155995798,
           "trainingSeconds": 6.482609816004697,
-          "boundaryMaxAbs": 0.00005435943603515625,
-          "reloadMaxAbs": 7.152557373046875e-7,
+          "boundaryMaxAbs": 5.435943603515625e-05,
+          "reloadMaxAbs": 7.152557373046875e-07,
           "memory": {
             "allocated": 1304803328,
             "reserved": 1495269376
@@ -4252,6 +4252,123 @@
         "seconds": 5.50512678999803
       },
       "decision": "New causal LM mechanism control only; keep full output head for dynamic generation, no quality claim. Few-B representative feasibility pending; reuse pinned metadata and actual local runtime.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "r4-b-dm0-development-comparison",
+      "status": "OBSERVED",
+      "source": "examples/evolution/decision-model/r4-b-dm0-development-receipt.json",
+      "oracle": {
+        "head": "e070670ffb19f4e25d17eeb7b49d1df002054c30",
+        "tree": "7155bf885dffe571f208a31c6996f8166e6542ac",
+        "manifestSha256": "a24cbe031d4910ed3e5e014f5190348a4a880bfa408121b66c6b1ab49dd3a97e",
+        "qualityPolicySha256": "9e4e971c4dc1ea244f12f803e214229b624da0a1b0bfb0852abfecba084bef3d",
+        "issueComment": 7442611448,
+        "path": "docs/oracles/v01110-r4-m02-reference",
+        "BTrainSha256": "7af44e37f1ecd2025892c03c89bced9fb4b153a5250bcde0e6c6f61e6ace4f62",
+        "LTrainSha256": "a061f7bd81b3d52cf0ea693e19506882afc1acd561f8f75d7ad3435fbcaa4d38"
+      },
+      "executionJob": "job_01M93NZA6N00Y74TFM5BYJTRMW",
+      "observation": {
+        "calibration": {
+          "read-first": {
+            "worlds": 26,
+            "complete": 14,
+            "ask": 12,
+            "reject": 0,
+            "errorSum": 0,
+            "costAll": 57,
+            "meanLossCompleted": 2.642857142857143,
+            "withinTolerance": 14,
+            "hypotheticalSolves": 0,
+            "replayMs": 4.867019000000003,
+            "familyTotalMs": 4.931441999999993
+          },
+          "empirical": {
+            "worlds": 26,
+            "complete": 16,
+            "ask": 10,
+            "reject": 0,
+            "errorSum": 8,
+            "costAll": 6,
+            "meanLossCompleted": 0.75,
+            "withinTolerance": 16,
+            "hypotheticalSolves": 0,
+            "replayMs": 3.497124999999997,
+            "familyTotalMs": 3.5345869999999877
+          },
+          "belief-no-failure": {
+            "worlds": 26,
+            "complete": 22,
+            "ask": 4,
+            "reject": 0,
+            "errorSum": 12,
+            "costAll": 24,
+            "meanLossCompleted": 1.5454545454545454,
+            "withinTolerance": 22,
+            "hypotheticalSolves": 24,
+            "replayMs": 11.71502699999997,
+            "familyTotalMs": 15.32086399999999
+          },
+          "belief-half-failure": {
+            "worlds": 26,
+            "complete": 22,
+            "ask": 4,
+            "reject": 0,
+            "errorSum": 12,
+            "costAll": 24,
+            "meanLossCompleted": 1.5454545454545454,
+            "withinTolerance": 22,
+            "hypotheticalSolves": 24,
+            "replayMs": 5.852588000000004,
+            "familyTotalMs": 8.332695000000001
+          }
+        },
+        "selectedOnCalibration": "belief-half-failure",
+        "validation": {
+          "belief-half-failure": {
+            "worlds": 28,
+            "complete": 23,
+            "ask": 5,
+            "reject": 0,
+            "errorSum": 9,
+            "costAll": 27,
+            "meanLossCompleted": 1.434782608695652,
+            "withinTolerance": 23,
+            "hypotheticalSolves": 25,
+            "replayMs": 5.373889999999982,
+            "familyTotalMs": 7.297639999999987
+          },
+          "read-first": {
+            "worlds": 28,
+            "complete": 15,
+            "ask": 13,
+            "reject": 0,
+            "errorSum": 0,
+            "costAll": 57,
+            "meanLossCompleted": 2.4,
+            "withinTolerance": 15,
+            "hypotheticalSolves": 0,
+            "replayMs": 2.2336640000000045,
+            "familyTotalMs": 2.249145999999996
+          },
+          "empirical": {
+            "worlds": 28,
+            "complete": 17,
+            "ask": 11,
+            "reject": 0,
+            "errorSum": 7,
+            "costAll": 9,
+            "meanLossCompleted": 0.7647058823529411,
+            "withinTolerance": 17,
+            "hypotheticalSolves": 0,
+            "replayMs": 2.492728999999983,
+            "familyTotalMs": 2.5067439999999976
+          }
+        },
+        "independentTest": "NOT_READ_NOT_RUN"
+      },
+      "decision": "Current finite simulated task: deterministic baseline matches reference achievable development coverage. Do not scale learned model without demonstrated residual utility; retain mandatory model construction research and original real business witnesses. Hypothetical support/failure assumption not production law. Timing single run, not deployment benchmark.",
       "quality": "NOT_QUALIFIED"
     }
   ]

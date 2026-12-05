@@ -172,3 +172,5 @@ export async function main(solverPath,out){
  writeFileSync(out+'/receipt.json',JSON.stringify(report,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify(report));
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){assert.ok(process.argv.length===4,'usage: node structured-forecast-baseline.mjs SOLVER_JS OUTPUT_DIR');await main(process.argv[2],process.argv[3]);}
+
+export {candidates,estimate,native,nativeSchedule,run};

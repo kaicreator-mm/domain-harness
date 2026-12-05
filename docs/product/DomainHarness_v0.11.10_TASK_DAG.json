@@ -225,11 +225,21 @@
       ],
       "priority": "P0",
       "kind": "REQUIRED",
-      "status": "READY_SUBJECT_TO_NODE_CONTRACT",
+      "status": "COMPLETE_SCOPED_REFERENCE_SEAL",
       "deliverable": "DM1 结构化数据与独立参考封存",
       "exitEvidence": "真实/模拟来源区分，决策前状态和后续工具结果分离；按家族/来源分割 train/cal/dev/test，含知识改变及多步轨迹；独立参考/效用/门槛预先固定；不得去掉旧文本后复制标签；保留原 seal；记录 witness→contract→reference crosswalk，仅对实际新语义独立封存受影响参考，旧文本标签不复制为结构化标签；按 scopeId 锁定评价适用范围",
       "reuseFrom": "M02-B,M02-L; compile-domain split/pin mechanisms, R3/R9 seal patterns",
-      "resources": "CPU/PREP"
+      "resources": "CPU/PREP",
+      "referenceSeal": {
+        "head": "e070670ffb19f4e25d17eeb7b49d1df002054c30",
+        "tree": "7155bf885dffe571f208a31c6996f8166e6542ac",
+        "manifestSha256": "a24cbe031d4910ed3e5e014f5190348a4a880bfa408121b66c6b1ab49dd3a97e",
+        "qualityPolicySha256": "9e4e971c4dc1ea244f12f803e214229b624da0a1b0bfb0852abfecba084bef3d",
+        "issueComment": 7442611448,
+        "path": "docs/oracles/v01110-r4-m02-reference",
+        "BTrainSha256": "7af44e37f1ecd2025892c03c89bced9fb4b153a5250bcde0e6c6f61e6ace4f62",
+        "LTrainSha256": "a061f7bd81b3d52cf0ea693e19506882afc1acd561f8f75d7ad3435fbcaa4d38"
+      }
     },
     {
       "id": "M02-L2",
@@ -238,11 +248,21 @@
       ],
       "priority": "P0",
       "kind": "REQUIRED",
-      "status": "READY_SUBJECT_TO_NODE_CONTRACT",
+      "status": "COMPLETE_SCOPED_REFERENCE_SEAL",
       "deliverable": "DM2 动态内容、领域流程与残余意图数据、独立评价参考",
       "exitEvidence": "独立内容/任务正确性、语言和领域来源、约束/拒答、实际可验证结果；训练/校准/开发/独立测试分割；教师仅候选，不把生成结果当真值；工具任务独立参考必须涵盖决策时可见状态、eligible tool、类型参数/绑定及允许多解、工具执行后实际结果/下一状态或生成内容的验证；结果不得泄漏到调用前输入，教师不作唯一 gold。登记旧 witness/reference 与后继参考的对应，不重做未受影响面板",
       "reuseFrom": "M02-L2,M02-L; existing intake/verification; DM3 candidate policy",
-      "resources": "CPU/PREP"
+      "resources": "CPU/PREP",
+      "referenceSeal": {
+        "head": "e070670ffb19f4e25d17eeb7b49d1df002054c30",
+        "tree": "7155bf885dffe571f208a31c6996f8166e6542ac",
+        "manifestSha256": "a24cbe031d4910ed3e5e014f5190348a4a880bfa408121b66c6b1ab49dd3a97e",
+        "qualityPolicySha256": "9e4e971c4dc1ea244f12f803e214229b624da0a1b0bfb0852abfecba084bef3d",
+        "issueComment": 7442611448,
+        "path": "docs/oracles/v01110-r4-m02-reference",
+        "BTrainSha256": "7af44e37f1ecd2025892c03c89bced9fb4b153a5250bcde0e6c6f61e6ace4f62",
+        "LTrainSha256": "a061f7bd81b3d52cf0ea693e19506882afc1acd561f8f75d7ad3435fbcaa4d38"
+      }
     },
     {
       "id": "M02-LA",
@@ -264,13 +284,14 @@
       ],
       "priority": "P0",
       "kind": "REQUIRED",
-      "status": "COMPLETE_SCOPED_TECHNICAL_BASELINE",
+      "status": "COMPLETE_SCOPED_TECHNICAL_AND_DEVELOPMENT_BASELINE",
       "deliverable": "DM1 确定性/简单模型基线与可执行训练适配",
       "exitEvidence": "实际 rule/solver baseline 与技术小 fixture（不冒充业务数据）；类型编码、可变候选掩码、导出重载及成本测量；正式数据训练必须等 M02-B",
       "reuseFrom": "M03-B0; existing compiler/host/Workflow adapter; M03/M04/M05 methods",
       "resources": "V100_CPU",
       "receiptRef": "examples/evolution/decision-model/r4-b0-guarded-technical-receipt.json",
-      "limitations": "Author technical simulator only; no independent utility or model qualification. Formal training still requires M02-B and justified residual benefit; deterministic baseline may suffice."
+      "limitations": "Simulator only. Strong deterministic comparator matches development reference achievable coverage and error tolerance; no independent model test or production qualification.",
+      "developmentReceipt": "examples/evolution/decision-model/r4-b-dm0-development-receipt.json"
     },
     {
       "id": "M03-LP",
@@ -279,13 +300,14 @@
       ],
       "priority": "P0",
       "kind": "REQUIRED",
-      "status": "IN_PROGRESS_CAUSAL_CONTROL_PASS_FEW_B_PENDING",
+      "status": "IN_PROGRESS_FEW_B_WEIGHT_ACQUISITION_STARTED",
       "deliverable": "DM2 基模选型及实际训练可行性",
       "exitEvidence": "优先复用13元数据/5 tokenizer/R14实际转换，刷新有实质变化才增量；按任务/语言/许可/参数/算子/训练/生成与类型输出筛选代表，实际 load/gradient/reload；不穷举参数段",
       "reuseFrom": "M03-L1,M03-L0; R12–R15.2; matrix v3; S1/S3/T0",
       "resources": "V100_CPU_GPU_GUARDED",
       "receiptRef": "examples/evolution/decision-model/r4-lp-causal-control-receipt.json",
-      "limitations": "275M control verifies full causal LM continuation/update/reload; few-B representative acquisition and actual feasibility remain pending."
+      "limitations": "275M causal control passed. 2.7B exact revision download initiated, completion/load/update/reload not established.",
+      "acquisitionJob": "job_01M93NW74V00QPYYJJ13XQ17CH"
     },
     {
       "id": "M03-B1",
@@ -295,11 +317,12 @@
       ],
       "priority": "P0",
       "kind": "REQUIRED",
-      "status": "PENDING_DEPENDENCIES",
+      "status": "READY_DEPENDENCIES_MET_CURRENT_SCOPE_LEARNING_DEFERRED",
       "deliverable": "DM1 首个自主训练模型及训练配方",
       "exitEvidence": "首批100K–1M（可小于此的 baseline）；实际权重更新、严格重载、完整参数统计和资源；选择知识/工具/绑定预测；失败依据训练内诊断再增量，不盲扫规模",
       "reuseFrom": "M03-B1; existing runner/receipt, B2/B5, R13 matching lessons",
-      "resources": "V100_CPU_GPU_GUARDED"
+      "resources": "V100_CPU_GPU_GUARDED",
+      "limitations": "No demonstrated residual learning advantage in current small Workshop simulator. Preserve required DM1 model-construction witness; seek justified residual task or measured resource benefit before scaling; no blanket DM1 waiver."
     },
     {
       "id": "M03-L2",
@@ -815,17 +838,29 @@
       "M01-R",
       "M01-B0",
       "M01-L2",
-      "M03-B0"
+      "M03-B0",
+      "M02-B",
+      "M02-L2"
     ],
     "ready": [
-      "M02-B",
-      "M02-L2",
       "M03-LP",
-      "M02-LA"
+      "M02-LA",
+      "M03-B1"
     ],
-    "formalTraining": "BLOCKED_M02_B_OR_M02_L2_REFERENCE_AND_ACTUAL_FEW_B_FEASIBILITY",
+    "formalTraining": "B_SCOPE_DEFERRED_RESIDUAL_UTILITY_L_BLOCKED_FEW_B_FEASIBILITY",
     "modelQuality": "NOT_QUALIFIED",
     "release": "NO",
-    "scopeRegister": "examples/evolution/decision-model/r4-m01-task-scopes.json"
+    "scopeRegister": "examples/evolution/decision-model/r4-m01-task-scopes.json",
+    "independentReference": {
+      "head": "e070670ffb19f4e25d17eeb7b49d1df002054c30",
+      "tree": "7155bf885dffe571f208a31c6996f8166e6542ac",
+      "manifestSha256": "a24cbe031d4910ed3e5e014f5190348a4a880bfa408121b66c6b1ab49dd3a97e",
+      "qualityPolicySha256": "9e4e971c4dc1ea244f12f803e214229b624da0a1b0bfb0852abfecba084bef3d",
+      "issueComment": 7442611448,
+      "path": "docs/oracles/v01110-r4-m02-reference",
+      "BTrainSha256": "7af44e37f1ecd2025892c03c89bced9fb4b153a5250bcde0e6c6f61e6ace4f62",
+      "LTrainSha256": "a061f7bd81b3d52cf0ea693e19506882afc1acd561f8f75d7ad3435fbcaa4d38"
+    },
+    "dm1Development": "DM0_SUFFICIENT_ON_CURRENT_SMALL_DEVELOPMENT_PANEL_ONLY"
   }
 }
