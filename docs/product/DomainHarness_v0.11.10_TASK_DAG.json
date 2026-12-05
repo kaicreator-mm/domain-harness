@@ -341,13 +341,14 @@
       ],
       "priority": "P0",
       "kind": "REQUIRED",
-      "status": "READY_DEPENDENCIES_MET_BOUNDED_DOMAIN_ADAPTATION",
+      "status": "COMPLETE_SCOPED_FROZEN_BODY_DOMAIN_ADAPTATION",
       "deliverable": "DM2 已有基模领域适配与动态任务候选",
       "exitEvidence": "实际训练及 reload；同任务原始基模/直接微调/必要知识或流程训练对照；Few-B主力研究而非只测小头，资源不足记录并选择可行方案；先在开发集筛选，不读取独立测试；记录可复用训练计划；针对所选工具任务训练需要学习的知识/工具提议、typed 绑定或结果消费行为，复用既有 SDK/Ext/formal-tools 与适用 DM1 接口；保留实际调用前后分离，不新增执行框架或强制本可确定化的工具调用",
       "reuseFrom": "M03-L2,M03-L1; R1–R15.2; S3/S4/D0–D4",
       "resources": "V100_GPU_GUARDED",
       "preparationReceipt": "examples/evolution/decision-model/r4-dm2-staged-train-receipt.json",
-      "limitations": "Use staged train-only input and measured Few-B mechanism. First verify actual scoped adapter/sequence memory; do not extrapolate norm-only probe to full fine-tuning. Original independent qualification and actual tool workflow remain required."
+      "limitations": "Full 120 staged train rows, 49152-param rank16 residual adapter before frozen LM head, 894 updates, exact reload. Not backbone LoRA or full fine-tuning. Teacher-forced fit and short train generation only; full task quality pending.",
+      "receiptRef": "examples/evolution/decision-model/r4-dm2-domain/full/receipt.json"
     },
     {
       "id": "M04-B1",
@@ -356,14 +357,15 @@
       ],
       "priority": "P0",
       "kind": "REQUIRED",
-      "status": "IN_PROGRESS_DEV_COMPARATOR_AND_RESOURCE_WITNESS",
+      "status": "COMPLETE_SCOPED_DEVELOPMENT_ABLATION",
       "deliverable": "DM1 单步知识应用和工具决策开发证据",
       "exitEvidence": "固定开发集对照 rule/simple/learned；知识去除/改变、候选顺序、eligible mask、绑定、ASK；模型-only与assisted分开；质量/效用/成本及误差归因，输出多步候选或明确缺口",
       "reuseFrom": "M04-B1; existing assess/calibrate patterns; R8/R10/R15 order and context",
       "resources": "V100_CPU",
       "developmentReceipt": "examples/evolution/decision-model/r4-small-dm1/receipt.json",
       "resourceReceipt": "examples/evolution/decision-model/r4-small-dm1/benchmark-receipt.json",
-      "limitations": "Remaining scoped knowledge/relationship ablation and model-only/native-assisted distinction; not independently qualified."
+      "limitations": "16/16 accepted/order/opaque ID parity with native eligibility; unmasked 13/16 (3 invalid), 28 native states. No history or relation ablation advantage on this simulator. 15 changed read pairs alter forecast or status. No independent qualification; no wider feature architecture justified.",
+      "ablationReceipt": "examples/evolution/decision-model/r4-small-dm1/ablation-receipt.json"
     },
     {
       "id": "M03-B2",
@@ -398,11 +400,12 @@
       ],
       "priority": "P0",
       "kind": "REQUIRED",
-      "status": "PENDING_DEPENDENCIES",
+      "status": "IN_PROGRESS_REAL_TOOL_DEVELOPMENT_SCREEN",
       "deliverable": "DM2 动态内容和残余意图开发评价",
       "exitEvidence": "基模和适配候选实际生成/结构化输出；内容正确性、知识/流程理解、任务完成/验证、幻觉及拒答、成本；不将 R3 等分类正确数代替；固定 dev 选择可用候选或记录失败；至少一项真实常用工具任务实证：DM2 模型提议→原生 eligibility/typed binding/validation/budget guard→现有工具实际调用→实际结果被 DM2 消费用于可验证内容/下一决策；native/base/tuned 以同任务/可比资源对照，记录非法提议、ASK、工具成本和实际业务收益、零未授权效果。仅 JSON/工具名生成、模拟工具返回或 DM1 的工具调用不能代替 DM2 witness",
       "reuseFrom": "M04-L2,M04-L; S4; reusable calibration/assessment",
-      "resources": "V100_CPU_GPU_GUARDED"
+      "resources": "V100_CPU_GPU_GUARDED",
+      "limitations": "Actual model-generated proposal + native binding and Catalog execution development screen initiated job_01M93RDP6T00H0ESKSHG3FFVRY; semantic quality and full comparison not established."
     },
     {
       "id": "M03-LA",
@@ -857,14 +860,16 @@
       "M02-B",
       "M02-L2",
       "M03-B1",
-      "M03-LP"
+      "M03-LP",
+      "M04-B1",
+      "M03-L2"
     ],
     "ready": [
-      "M04-B1",
-      "M03-L2",
+      "M03-B2",
+      "M04-L2",
       "M02-LA"
     ],
-    "formalTraining": "DM1_SCOPED_SMALL_TRAIN_COMPLETE_DM2_BOUNDED_ADAPTATION_READY",
+    "formalTraining": "DM1_SMALL_MODEL_AND_DM2_FROZEN_BODY_DOMAIN_ADAPTATION_COMPLETE_SCOPED",
     "modelQuality": "NOT_QUALIFIED",
     "release": "NO",
     "scopeRegister": "examples/evolution/decision-model/r4-m01-task-scopes.json",
@@ -878,7 +883,7 @@
       "BTrainSha256": "7af44e37f1ecd2025892c03c89bced9fb4b153a5250bcde0e6c6f61e6ace4f62",
       "LTrainSha256": "a061f7bd81b3d52cf0ea693e19506882afc1acd561f8f75d7ad3435fbcaa4d38"
     },
-    "dm1Development": "SMALL_STRUCTURED_MODEL_ACTUAL_TRAIN_DEV_AND_RESOURCE_EVIDENCE_NOT_QUALIFIED",
+    "dm1Development": "SCOPED_ABLATION_COMPLETE_NATIVE_GUARD_REQUIRED",
     "dm2DataPreparation": {
       "status": "STAGED_TRAIN_COMPILER_PASS",
       "receiptRef": "examples/evolution/decision-model/r4-dm2-staged-train-receipt.json",
@@ -903,6 +908,14 @@
       "parameters": 2688613632,
       "peakAllocatedBytes": 10801166336,
       "actualUpdates": 1
+    },
+    "dm2Domain": {
+      "status": "ACTUAL_TRAIN_NOT_QUALIFIED",
+      "receiptRef": "examples/evolution/decision-model/r4-dm2-domain/full/receipt.json",
+      "adapterSha256": "9a103c8d15034445d5e74511dd593ef71278b7903acb049407624514d964d859",
+      "trainableParameters": 49152,
+      "updates": 894,
+      "developmentJob": "job_01M93RDP6T00H0ESKSHG3FFVRY"
     }
   }
 }

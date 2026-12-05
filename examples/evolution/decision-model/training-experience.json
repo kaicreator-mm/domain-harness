@@ -4564,6 +4564,293 @@
       },
       "decision": "Reuse 275M causal probe and exact same model code, change revision/config/weight pins only. Few-B FP32 frozen body plus final norm update fits V100; reload exact. No evidence yet of full/LoRA training, actual domain quality or long-sequence memory. Next bounded train-only staged domain adaptation with measured memory; use an appropriate adapter and native tool chain.",
       "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "r4-dm1-structured-knowledge-ablation",
+      "status": "OBSERVED_DEVELOPMENT_ABLATION",
+      "source": "examples/evolution/decision-model/r4-small-dm1/ablation-receipt.json",
+      "executionJob": "job_01M93R7PVV00SHJNK8EM8446PH",
+      "observation": {
+        "policyStates": 16,
+        "nativeStates": 28,
+        "totals": {
+          "fullAccepted": 16,
+          "reverseSame": 16,
+          "opaqueIdSame": 16,
+          "unmaskedEligible": 13,
+          "unmaskedAccepted": 13,
+          "historyAccepted": 16,
+          "relationAccepted": 16
+        },
+        "panels": {
+          "full": {
+            "worlds": 28,
+            "complete": 23,
+            "ask": 5,
+            "withinTolerance": 23,
+            "errorSum": 9,
+            "costAll": 27
+          },
+          "noHistoryFeatures": {
+            "worlds": 28,
+            "complete": 23,
+            "ask": 5,
+            "withinTolerance": 23,
+            "errorSum": 9,
+            "costAll": 27
+          },
+          "noRelationFeatures": {
+            "worlds": 28,
+            "complete": 23,
+            "ask": 5,
+            "withinTolerance": 23,
+            "errorSum": 9,
+            "costAll": 27
+          }
+        },
+        "changedReadPairs": 15,
+        "changedForecastOrStatusPairs": 15
+      },
+      "decision": "Retain native eligibility and binding; do not add relational/history complexity without measured residual contribution. Ablation is frozen model with full native guard, not training or proof of irrelevance in other domains. Unmasked invalid proposals never executed.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "r4-dm2-frozen-body-domain-training",
+      "status": "OBSERVED_ACTUAL_DOMAIN_TRAIN",
+      "source": "examples/evolution/decision-model/r4-dm2-domain/full/receipt.json",
+      "executionJobs": [
+        "job_01M93R6AM600V0WEKA5ZX08T5R",
+        "job_01M93R9GF100HHJ7F7FV3RH2XF"
+      ],
+      "observation": {
+        "subset": {
+          "selectedRows": 22,
+          "stageCounts": {
+            "PROPOSE": 12,
+            "ADVISE": 10
+          },
+          "parameters": 49152,
+          "base": {
+            "meanTargetLoss": 1.7169407532581127,
+            "tokenAccuracy": 0.7166427546628408,
+            "tokens": 1394
+          },
+          "tuned": {
+            "meanTargetLoss": 0.42977467525103685,
+            "tokenAccuracy": 0.9074605451936872,
+            "tokens": 1394
+          },
+          "updates": 168,
+          "reloadMaxAbs": 0.0,
+          "peakAllocatedBytes": 10894284288,
+          "seconds": 17.195729704006226,
+          "generation": [
+            {
+              "id": "L-headroom-1-v1:PROPOSE",
+              "stage": "PROPOSE",
+              "baseTokens": [
+                5018,
+                69150,
+                7896,
+                3332,
+                27637,
+                43483,
+                2247,
+                21406,
+                3332,
+                9295,
+                7297,
+                2247,
+                8366,
+                23118,
+                42128,
+                794
+              ],
+              "tunedTokens": [
+                5018,
+                1335,
+                3332,
+                26502,
+                2247,
+                45720,
+                67682,
+                2164,
+                23118,
+                49506,
+                34,
+                812,
+                794,
+                12652,
+                15,
+                1359
+              ],
+              "baseText": "{\"eligibleTool\":\"catalog_preview\",\"stage\":\"PROPOSE\",\"task\":{\"confirmed\":",
+              "tunedText": "{\"action\":\"CALL\",\"calls\":[{\"args\":{\"budgetCents\":2090,\"",
+              "targetPrefix": "{\"action\":\"CALL\",\"calls\":[{\"args\":{\"budgetCents\":2090,\"",
+              "scope": "16-token train-only generation"
+            },
+            {
+              "id": "L-headroom-1-v1:ADVISE",
+              "stage": "ADVISE",
+              "baseTokens": [
+                5018,
+                27637,
+                13950,
+                6396,
+                23118,
+                27637,
+                13950,
+                6396,
+                769,
+                3332,
+                32,
+                2247,
+                27637,
+                13950,
+                6396,
+                2583
+              ],
+              "tunedTokens": [
+                5018,
+                327,
+                36990,
+                3332,
+                32,
+                25,
+                9861,
+                34,
+                812,
+                25,
+                220,
+                17252,
+                26,
+                9861,
+                34,
+                812
+              ],
+              "baseText": "{\"catalogDomainTask\":{\"catalogDomainTaskId\":\"A\",\"catalogDomainTaskStatus",
+              "tunedText": "{\"explanation\":\"A: remainingCents: 530; remainingCents",
+              "targetPrefix": "{\"explanation\":\"A: verified book spend 1560 cents; remaining ",
+              "scope": "16-token train-only generation"
+            }
+          ]
+        },
+        "full": {
+          "selectedRows": 120,
+          "stageCounts": {
+            "PROPOSE": 64,
+            "ADVISE": 56
+          },
+          "parameters": 49152,
+          "base": {
+            "meanTargetLoss": 1.6980726608032388,
+            "tokenAccuracy": 0.7215189873417721,
+            "tokens": 7505
+          },
+          "tuned": {
+            "meanTargetLoss": 0.17449177511748074,
+            "tokenAccuracy": 0.9554963357761492,
+            "tokens": 7505
+          },
+          "updates": 894,
+          "reloadMaxAbs": 0.0,
+          "peakAllocatedBytes": 10894284288,
+          "seconds": 85.58923689999938,
+          "generation": [
+            {
+              "id": "L-headroom-1-v1:PROPOSE",
+              "stage": "PROPOSE",
+              "baseTokens": [
+                5018,
+                69150,
+                7896,
+                3332,
+                27637,
+                43483,
+                2247,
+                21406,
+                3332,
+                9295,
+                7297,
+                2247,
+                8366,
+                23118,
+                42128,
+                794
+              ],
+              "tunedTokens": [
+                5018,
+                1335,
+                3332,
+                26502,
+                2247,
+                45720,
+                67682,
+                2164,
+                23118,
+                49506,
+                34,
+                812,
+                794,
+                12652,
+                15,
+                1359
+              ],
+              "baseText": "{\"eligibleTool\":\"catalog_preview\",\"stage\":\"PROPOSE\",\"task\":{\"confirmed\":",
+              "tunedText": "{\"action\":\"CALL\",\"calls\":[{\"args\":{\"budgetCents\":2090,\"",
+              "targetPrefix": "{\"action\":\"CALL\",\"calls\":[{\"args\":{\"budgetCents\":2090,\"",
+              "scope": "16-token train-only generation"
+            },
+            {
+              "id": "L-headroom-1-v1:ADVISE",
+              "stage": "ADVISE",
+              "baseTokens": [
+                5018,
+                27637,
+                13950,
+                6396,
+                23118,
+                27637,
+                13950,
+                6396,
+                769,
+                3332,
+                32,
+                2247,
+                27637,
+                13950,
+                6396,
+                2583
+              ],
+              "tunedTokens": [
+                5018,
+                327,
+                36990,
+                3332,
+                32,
+                25,
+                24884,
+                2363,
+                8493,
+                220,
+                10132,
+                15,
+                31291,
+                26,
+                9861,
+                220
+              ],
+              "baseText": "{\"catalogDomainTask\":{\"catalogDomainTaskId\":\"A\",\"catalogDomainTaskStatus",
+              "tunedText": "{\"explanation\":\"A: verified book spend 1560 cents; remaining ",
+              "targetPrefix": "{\"explanation\":\"A: verified book spend 1560 cents; remaining ",
+              "scope": "16-token train-only generation"
+            }
+          ],
+          "adapterSha256": "9a103c8d15034445d5e74511dd593ef71278b7903acb049407624514d964d859"
+        }
+      },
+      "decision": "First verify frozen representation plus rank16 residual adapter then run full sealed staged corpus; cache shifted target hidden states with immutable body/head. Training fit and short train generation improve; not business accuracy. Full developer screen with actual tool binding required, no independent test. Subset receipt has duplicate base key overwritten by metrics; exact base still pinned by revision and pins, full runner corrects field name.",
+      "quality": "NOT_QUALIFIED"
     }
   ]
 }
