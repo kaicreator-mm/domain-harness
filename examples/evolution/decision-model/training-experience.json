@@ -114,6 +114,44 @@
       "hypothesis": "FP32 full parameter training, three epochs as first bounded candidate",
       "next": "Actual training, calibration, validation and then independent test; adapt only before test or using a newly sealed test panel",
       "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r1-actual",
+      "status": "OBSERVED",
+      "source": "product-r1-actual-receipt.json",
+      "observation": {
+        "trainRows": 80,
+        "families": 40,
+        "epochs": 3,
+        "actualUpdates": 60,
+        "skippedUpdates": 0,
+        "changedTensors": 164,
+        "tensors": 170,
+        "losses": [
+          1.1928210511803627,
+          0.9213798531272914,
+          0.5636629251443083
+        ],
+        "memory": {
+          "allocated": 6495643136,
+          "reserved": 6578765824
+        },
+        "seconds": 20.952948516001925,
+        "checkpointSha256": "e797e24c72933443a95c173cfc7e512a75bbcf4c543a2bf10cd6bcbdf87e2294",
+        "host": "V100",
+        "execution": "PINNED_HOST_ADAPTER_ONLY_SDK_WORKFLOW_PENDING"
+      },
+      "applicability": "Two scoped domain contracts; synthetic independently referenced data; quality not established",
+      "decision": "Retain checkpoint; use calibration/validation before independent test. Do not equate lower loss with adoption.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r2-epochs8",
+      "status": "PROPOSED_NOT_RUN",
+      "source": "domain-profile.catalog-workshop.epochs8.json",
+      "hypothesis": "First bounded pre-test experiment: insufficient supervised optimization is one plausible contributor; compare longer schedule on same pinned train corpus with R1. Only epochs changed, no test labels.",
+      "next": "Use calibration and validation to select or reject, not independent test. If no feasible policy, prioritize targeted independent training data/decision contract analysis rather than unbounded epoch search.",
+      "quality": "NOT_QUALIFIED"
     }
   ]
 }
