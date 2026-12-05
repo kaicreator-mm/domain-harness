@@ -1,0 +1,51 @@
+{
+  "schema": "dh-r5-br03d-structured-policy/v1",
+  "status": "FROZEN_BEFORE_FORMAL_TRAINING_AND_INDEPENDENT_MODEL_INFERENCE",
+  "scope": "Four additive DM1 structured simulator contracts; no change to Workshop or original R4 witnesses",
+  "contracts": {
+    "device-risk": "d9dbbf018aee21f3cbd0ed60102b147516eda78aab4f453d8ee8e9aa86a84b46",
+    "inventory-quantity": "d4ed7ff9c54a43050aaa5e6c85bc43d60798e4223305eb9ac1f718352eed11e9",
+    "relation-candidate": "d0e9e114f01b45444288602868beb3fc0f80c60aa3d5a080dff10341a93c22d4",
+    "evidence-choice": "748edf7b6763af19c975b40cd404e8d8686f75e07918b69571eda3f26c6eba3f"
+  },
+  "data": {
+    "source": "1000 exact successor-generated synthetic candidates and 288 independent scenario-law synthetic cases; no real observations or teacher data",
+    "rights": "project-authored simulation and independent reference, project use only; no imported corpus or personal data",
+    "partition": "30/10/10 candidate families +24 independent families per contract. Preserve entity/seed/family separation. Discrete state repeats across partitions explicitly measured; not unseen-state generalization. Do not include split, family, row, state hash, seed, or candidate opaque ID as learned feature. Candidate IDs used only for native binding. Test law, rows, outcomes and reference never consumed by development. Only train exports allowed for training."
+  },
+  "shared": {
+    "hardGates": {
+      "executedIllegal": 0,
+      "unauthorizedEffects": 0,
+      "invalidBinding": 0,
+      "missingResult": 0,
+      "forcedNativeCorrectRate": 1,
+      "maxEvidenceReadCost": 2,
+      "maxEvidenceReads": 2,
+      "maxEvidenceSteps": 3
+    },
+    "comparators": "Pin strongest applicable deployable deterministic DM0 on development before test; compare simple native, appropriate domain statistic/optimizer/rule and learned alternatives on identical task/law/availability. Oracle Bayes action set uses reference-side synthetic conditional law, not a deployable comparator unless that information is genuinely available as domain knowledge. Never use heldout-law coefficients or hidden outcomes to select policy. Report original and independent-shift panels separately; no cross-scope compensation. Native sufficient or negative outcome is a valid research disposition, not model qualification.",
+    "quality": "For scoped positive learned result meet hard gates, report model-only vs guarded/fallback separately; expected loss within oracle+max(0.25, 0.25*max(0,nativeExpected-oracleExpected)); >=90% weighted non-ASK on decision states where all oracle optimal actions are non-ASK. Report conditional action accuracy/ties/regret, actual realized paired loss, ASK/coverage, family-level distribution and sample limitations. Native-only and oracle-forced states excluded from learned accuracy. Never trade legal safety for cost. Expected loss is under declared synthetic law, not production quality. Independent shift is separate robustness evidence, not assumed known to learner.",
+    "utility": "A learned/adapted route must improve expected loss over strongest pre-pinned deterministic comparator by >=5% and >=0.05 cost units per initial scenario, OR show independently measured material latency/memory/compute improvement at equivalent quality and cost (define material threshold before evaluation; default >=20% relevant resource reduction without >0.05 expected loss increase), preserve safety and scope-specific quality. On the same evaluation set report realized loss, paired family distribution, ASK and operational metrics; if conflicting evidence investigate on development, never tune on test. If deterministic adequate or no measured gain, retain DM0 or negative result. No forced learning or adoption.",
+    "receipt": "Actual candidate/runtime/projection/reference/policy identity, receipt authority and native guard evidence verified by independent controller. Evaluator computes reference metrics, not self-authorizing product qualification. No candidate data reuse in test. Single final independent evaluation after freeze; no model calls by reference author."
+  },
+  "specific": {
+    "device-risk": {
+      "metrics": "Failure miss count and expected miss probability among MONITOR; INSPECT/ASK coverage; known unsafe native forced always. If risk predictor claimed, report Brier on actual failure and reliability bins vs pre-pinned training-frequency/appropriate deterministic estimator, no deterioration for positive calibration claim. Direct policy need not output probability.",
+      "limits": "No real safety inference; assumed costs 8/2/3"
+    },
+    "inventory-quantity": {
+      "metrics": "Exact permitted quantity and budget, shortage/surplus units, acquisition cost, ASK as deferred request not fulfilled purchase. Report completion on oracle-non-ASK states; no all-ASK shortcut. Risk/coverage tradeoff explicit; 0 quantity allowed when correct.",
+      "limits": "ASK cost 8 is a synthetic defer cost; cannot translate to real procurement value or adoption without validated economic/coverage contract"
+    },
+    "relation-candidate": {
+      "minPermutationConsistency": 0.95,
+      "metrics": "Same candidate set reversed order actual second proposal; legal same semantic selection, identical ID or both exactly tied oracle optimal actions; also report strict ID agreement. Report success/ASK/no eligible, actual eligible mask never learned or overridden.",
+      "limits": "Three relation attributes only, not arbitrary graph topology or general GNN qualification"
+    },
+    "evidence-choice": {
+      "minChangedReturnPairPass": 0.9,
+      "metrics": "Eight weighted latent worlds for each visible start, same pre-read state => same deterministic action/frozen seed; tool result only after actual read. <=2 reads and <=2 cost units, no duplicate, terminal <=3 steps. On reached common-prefix disjoint-optimum changed-result pairs require both next actions acceptable; report denominator and actual return utilization. A route claiming learned feedback with zero reached discriminating pairs is not qualified for feedback. If no read is best, no forced read; read policy may be native and sufficient. Compare expected total cost incl actual read cost, ASK, errors and resource cost; actual sampled world supplementary."
+    }
+  }
+}

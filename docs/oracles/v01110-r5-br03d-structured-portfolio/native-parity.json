@@ -1,0 +1,12 @@
+{
+  "status": "EXACT_NATIVE_GUARD_REFERENCE_PARITY_PASS",
+  "stateMask": 2636,
+  "trajectory": 7728,
+  "actualRead": 4977,
+  "illegalRejection": 2636,
+  "terminalRejection": 7728,
+  "weightedWorlds": 2576,
+  "scopeRows": 1288,
+  "training": "NOT_RUN",
+  "independentModelInference": "NOT_RUN"
+}

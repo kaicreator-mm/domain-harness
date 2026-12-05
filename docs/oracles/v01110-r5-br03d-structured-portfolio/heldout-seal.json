@@ -1,0 +1,56 @@
+{
+  "algorithm": "openssl aes-256-cbc PBKDF2 250000 iterations random salt random 256-bit passphrase",
+  "ciphertextSha256": "9d0c3377b4aef621c3a07f85013b9e9bcba24e27ae5720ffdec7e322ad5927cb",
+  "decryptionRoundTrip": "PASS",
+  "heldoutLawAndInputsInClearGitHub": false,
+  "hostPath": "~/.cache/domain-harness/v01110/independent-r5-br03d-24384ffd",
+  "integrity": "SHA256 pin of ciphertext and decrypted compressed archive; per-file plaintext pins",
+  "keyFile": "heldout.key",
+  "keyInGitHub": false,
+  "keyMode": "0600",
+  "note": "Host operational separation; no account-level ACL claim. Never send key/plaintext to implementation.",
+  "plaintextArchiveSha256": "12842a83afa8ccbf6bb688741d3a20f157fb02643563e4c417eda1abb7ec4ef4",
+  "plaintextFiles": {
+    "build.py": {
+      "bytes": 11766,
+      "sha256": "56bbce0ef23c88efc25bae5a85aa21b48659ac6d5ed302250e67308fd87ca7c5"
+    },
+    "heldout/device-risk/independent-test/inputs.json": {
+      "bytes": 17930,
+      "sha256": "ea638d96c196d09baa1eaa211a93ad44f6e481bdfc6366c9848efae74a248d56"
+    },
+    "heldout/device-risk/independent-test/references.json": {
+      "bytes": 68649,
+      "sha256": "77427ae80f5e3b570e69356343448e608acac517af7c2d70e810fb9cf289e1e0"
+    },
+    "heldout/evidence-choice/independent-test/inputs.json": {
+      "bytes": 21845,
+      "sha256": "f7ba32345793cdaa11cc75f6cd61d4c84c6b8d30540a62774d6570410ae231bc"
+    },
+    "heldout/evidence-choice/independent-test/references.json": {
+      "bytes": 571161,
+      "sha256": "d3f5015d74beae27b686763e0fad62e0e22254c84f8f4f5e4876ffca7999c05a"
+    },
+    "heldout/inventory-quantity/independent-test/inputs.json": {
+      "bytes": 20526,
+      "sha256": "0afa5f21f570e4df8be6c2c8773f83016680e799d29ec4a1cdeeabcd79744d60"
+    },
+    "heldout/inventory-quantity/independent-test/references.json": {
+      "bytes": 74889,
+      "sha256": "99d75cf1894c53953267230f2546a57b400964f35534a4a56134ffa7025efa80"
+    },
+    "heldout/relation-candidate/independent-test/inputs.json": {
+      "bytes": 39119,
+      "sha256": "9642bb2aa2c53af042c8e37ad71e38a4489832f300d530a551e5750c80245266"
+    },
+    "heldout/relation-candidate/independent-test/references.json": {
+      "bytes": 127024,
+      "sha256": "03a9c2ce8c7d2cae63e559dd1e4a0c2712429e289f3a4896b96186139641e19f"
+    },
+    "heldout/summary.json": {
+      "bytes": 1326,
+      "sha256": "62047dd55f3a00050c0e79b2dc4adfc0fa1717e37dbdc658c1d22e0211bcf177"
+    }
+  },
+  "privateFileCount": 10
+}
