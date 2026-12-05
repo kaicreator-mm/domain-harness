@@ -308,13 +308,13 @@
       ],
       "priority": "P0",
       "kind": "REQUIRED",
-      "status": "IN_PROGRESS_ORIGINAL_WEIGHT_DOWNLOAD_RECOVERED_TRANSPORT",
+      "status": "COMPLETE_SCOPED_FEW_B_CAUSAL_FEASIBILITY",
       "deliverable": "DM2 基模选型及实际训练可行性",
       "exitEvidence": "优先复用13元数据/5 tokenizer/R14实际转换，刷新有实质变化才增量；按任务/语言/许可/参数/算子/训练/生成与类型输出筛选代表，实际 load/gradient/reload；不穷举参数段",
       "reuseFrom": "M03-L1,M03-L0; R12–R15.2; matrix v3; S1/S3/T0",
       "resources": "V100_CPU_GPU_GUARDED",
-      "receiptRef": "examples/evolution/decision-model/r4-lp-causal-control-receipt.json",
-      "limitations": "SSH recovered. Initial timed-out transport left download process alive; original download lock held, duplicate retry exited 75. Observed partial 5263851520 bytes, exact model not yet verified. No load/update/reload claim.",
+      "receiptRef": "examples/evolution/decision-model/r4-few-b/receipt.json",
+      "limitations": "Exact 2.7B FP32 base, actual generation and single norm update, strict reload. Narrow technical feasibility only; full or LoRA fine-tuning, domain sequence memory and quality unverified.",
       "acquisitionJob": "job_01M93NW74V00QPYYJJ13XQ17CH"
     },
     {
@@ -341,12 +341,13 @@
       ],
       "priority": "P0",
       "kind": "REQUIRED",
-      "status": "PENDING_DEPENDENCIES",
+      "status": "READY_DEPENDENCIES_MET_BOUNDED_DOMAIN_ADAPTATION",
       "deliverable": "DM2 已有基模领域适配与动态任务候选",
       "exitEvidence": "实际训练及 reload；同任务原始基模/直接微调/必要知识或流程训练对照；Few-B主力研究而非只测小头，资源不足记录并选择可行方案；先在开发集筛选，不读取独立测试；记录可复用训练计划；针对所选工具任务训练需要学习的知识/工具提议、typed 绑定或结果消费行为，复用既有 SDK/Ext/formal-tools 与适用 DM1 接口；保留实际调用前后分离，不新增执行框架或强制本可确定化的工具调用",
       "reuseFrom": "M03-L2,M03-L1; R1–R15.2; S3/S4/D0–D4",
       "resources": "V100_GPU_GUARDED",
-      "preparationReceipt": "examples/evolution/decision-model/r4-dm2-staged-train-receipt.json"
+      "preparationReceipt": "examples/evolution/decision-model/r4-dm2-staged-train-receipt.json",
+      "limitations": "Use staged train-only input and measured Few-B mechanism. First verify actual scoped adapter/sequence memory; do not extrapolate norm-only probe to full fine-tuning. Original independent qualification and actual tool workflow remain required."
     },
     {
       "id": "M04-B1",
@@ -855,14 +856,15 @@
       "M03-B0",
       "M02-B",
       "M02-L2",
-      "M03-B1"
+      "M03-B1",
+      "M03-LP"
     ],
     "ready": [
       "M04-B1",
-      "M03-LP",
+      "M03-L2",
       "M02-LA"
     ],
-    "formalTraining": "DM1_SCOPED_SMALL_TRAIN_COMPLETE_DM2_BLOCKED_FEW_B_FEASIBILITY",
+    "formalTraining": "DM1_SCOPED_SMALL_TRAIN_COMPLETE_DM2_BOUNDED_ADAPTATION_READY",
     "modelQuality": "NOT_QUALIFIED",
     "release": "NO",
     "scopeRegister": "examples/evolution/decision-model/r4-m01-task-scopes.json",
@@ -893,6 +895,14 @@
       "modelSha256": "c467603ace28fe76b6f931a008226f0218befd5979a0d29fc24f5518961ab9e1",
       "parameters": 28,
       "status": "DEV_ONLY_NOT_QUALIFIED"
+    },
+    "dm2FewB": {
+      "status": "TECHNICAL_FEASIBILITY_PASS_NOT_QUALIFIED",
+      "receiptRef": "examples/evolution/decision-model/r4-few-b/receipt.json",
+      "revision": "7a7826f1f95306b8e8f11da69a4ae6905dceab89",
+      "parameters": 2688613632,
+      "peakAllocatedBytes": 10801166336,
+      "actualUpdates": 1
     }
   }
 }
