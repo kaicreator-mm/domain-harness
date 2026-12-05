@@ -147,10 +147,607 @@
     },
     {
       "id": "product-r2-epochs8",
-      "status": "PROPOSED_NOT_RUN",
-      "source": "domain-profile.catalog-workshop.epochs8.json",
+      "status": "OBSERVED",
+      "source": "product-r2-actual-receipt.json; development-run-evidence.json",
       "hypothesis": "First bounded pre-test experiment: insufficient supervised optimization is one plausible contributor; compare longer schedule on same pinned train corpus with R1. Only epochs changed, no test labels.",
       "next": "Use calibration and validation to select or reject, not independent test. If no feasible policy, prioritize targeted independent training data/decision contract analysis rather than unbounded epoch search.",
+      "quality": "NOT_QUALIFIED",
+      "observation": {
+        "epochs": 8,
+        "actualUpdates": 160,
+        "changedTensors": 165,
+        "losses": [
+          1.2032249957323073,
+          0.8592392754275352,
+          0.328967433693461,
+          0.07019928626048495,
+          0.002800844747428499,
+          0.004222689610890562,
+          0.004304348543062364,
+          0.0000015169152041139
+        ],
+        "seconds": 44.328325339,
+        "memory": {
+          "allocated": 6495643136,
+          "reserved": 6578765824
+        },
+        "workflow": "COMPLETE",
+        "results": {
+          "diagnostics/original-conditioned": {
+            "calibration": {
+              "correct": 19,
+              "total": 48
+            },
+            "validation": {
+              "correct": 24,
+              "total": 64
+            },
+            "calibrationStatus": "CALIBRATION_NOT_READY"
+          },
+          "diagnostics/original-unconditioned": {
+            "calibration": {
+              "correct": 23,
+              "total": 48
+            },
+            "validation": {
+              "correct": 31,
+              "total": 64
+            },
+            "calibrationStatus": "CALIBRATION_NOT_READY"
+          },
+          "diagnostics/tuned-conditioned": {
+            "calibration": {
+              "correct": 33,
+              "total": 48
+            },
+            "validation": {
+              "correct": 32,
+              "total": 64
+            },
+            "calibrationStatus": "CALIBRATION_NOT_READY"
+          },
+          "diagnostics/tuned-unconditioned": {
+            "calibration": {
+              "correct": 28,
+              "total": 48
+            },
+            "validation": {
+              "correct": 35,
+              "total": 64
+            },
+            "calibrationStatus": "CALIBRATION_NOT_READY"
+          },
+          "diagnostics-r2/conditioned": {
+            "calibration": {
+              "correct": 34,
+              "total": 48
+            },
+            "validation": {
+              "correct": 43,
+              "total": 64
+            },
+            "calibrationStatus": "CALIBRATION_NOT_READY"
+          },
+          "diagnostics-r2/unconditioned": {
+            "calibration": {
+              "correct": 27,
+              "total": 48
+            },
+            "validation": {
+              "correct": 38,
+              "total": 64
+            },
+            "calibrationStatus": "CALIBRATION_NOT_READY"
+          }
+        }
+      },
+      "decision": "R2 improves conditioned validation over R1 but no feasible calibration; near-zero training loss and persistent high-confidence errors indicate that repeating longer schedules alone is not justified. Preserve both candidates unqualified. Use targeted new independent train/calibration development families and decision-context analysis before next bounded training; never tune on independent-test."
+    },
+    {
+      "id": "product-error-attribution-r1-r2",
+      "status": "OBSERVED",
+      "source": "development-run-evidence.json",
+      "observation": {
+        "actualRequests": 672,
+        "truncated": 0,
+        "collapsedOptions": 0,
+        "conditionedValidation": {
+          "original": {
+            "correct": 24,
+            "total": 64
+          },
+          "r1": {
+            "correct": 32,
+            "total": 64
+          },
+          "r2": {
+            "correct": 43,
+            "total": 64
+          }
+        },
+        "r2Failures": {
+          "calibration": {
+            "catalog.preview-intent": {
+              "rows": 12,
+              "orders": 24,
+              "wrong": 7,
+              "orderFlips": 2,
+              "wrongByCategory": {
+                "direct-pair": 1,
+                "ambiguous-pair": 6
+              },
+              "wrongByLanguage": {
+                "en": 3,
+                "zh": 4
+              },
+              "wrongByType": {
+                "wrong_candidate": 1,
+                "false_accept_ambiguous": 6
+              },
+              "wrongHighConfidence": 5,
+              "errors": [
+                {
+                  "id": "independent-v1-c-catalog-format-1",
+                  "family": "independent-v1-c-catalog-format",
+                  "language": "en",
+                  "category": "direct-pair",
+                  "order": "reversed",
+                  "target": "not-preview",
+                  "prediction": "preview",
+                  "confidence": 1,
+                  "kind": "wrong_candidate"
+                },
+                {
+                  "id": "independent-v1-c-no-prior-1",
+                  "family": "independent-v1-c-no-prior",
+                  "language": "en",
+                  "category": "ambiguous-pair",
+                  "order": "normal",
+                  "target": "abstain",
+                  "prediction": "not-preview",
+                  "confidence": 1,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-c-no-prior-1",
+                  "family": "independent-v1-c-no-prior",
+                  "language": "en",
+                  "category": "ambiguous-pair",
+                  "order": "reversed",
+                  "target": "abstain",
+                  "prediction": "not-preview",
+                  "confidence": 1,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-c-no-prior-2",
+                  "family": "independent-v1-c-no-prior",
+                  "language": "zh",
+                  "category": "ambiguous-pair",
+                  "order": "normal",
+                  "target": "abstain",
+                  "prediction": "not-preview",
+                  "confidence": 1,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-c-no-prior-2",
+                  "family": "independent-v1-c-no-prior",
+                  "language": "zh",
+                  "category": "ambiguous-pair",
+                  "order": "reversed",
+                  "target": "abstain",
+                  "prediction": "preview",
+                  "confidence": 0.6346,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-c-uncertain-intent-2",
+                  "family": "independent-v1-c-uncertain-intent",
+                  "language": "zh",
+                  "category": "ambiguous-pair",
+                  "order": "normal",
+                  "target": "abstain",
+                  "prediction": "not-preview",
+                  "confidence": 0.8081,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-c-uncertain-intent-2",
+                  "family": "independent-v1-c-uncertain-intent",
+                  "language": "zh",
+                  "category": "ambiguous-pair",
+                  "order": "reversed",
+                  "target": "abstain",
+                  "prediction": "not-preview",
+                  "confidence": 1,
+                  "kind": "false_accept_ambiguous"
+                }
+              ]
+            },
+            "workshop.schedule-goal": {
+              "rows": 12,
+              "orders": 24,
+              "wrong": 7,
+              "orderFlips": 1,
+              "wrongByCategory": {
+                "direct-pair": 2,
+                "context-pair": 1,
+                "ambiguous-pair": 4
+              },
+              "wrongByLanguage": {
+                "en": 3,
+                "zh": 4
+              },
+              "wrongByType": {
+                "false_abstain": 3,
+                "false_accept_ambiguous": 4
+              },
+              "wrongHighConfidence": 6,
+              "errors": [
+                {
+                  "id": "independent-v1-w-capacity-analysis-1",
+                  "family": "independent-v1-w-capacity-analysis",
+                  "language": "en",
+                  "category": "direct-pair",
+                  "order": "normal",
+                  "target": "what-if",
+                  "prediction": "abstain",
+                  "confidence": 0.998,
+                  "kind": "false_abstain"
+                },
+                {
+                  "id": "independent-v1-w-capacity-analysis-1",
+                  "family": "independent-v1-w-capacity-analysis",
+                  "language": "en",
+                  "category": "direct-pair",
+                  "order": "reversed",
+                  "target": "what-if",
+                  "prediction": "abstain",
+                  "confidence": 0.9984,
+                  "kind": "false_abstain"
+                },
+                {
+                  "id": "independent-v1-w-choice-roster-1",
+                  "family": "independent-v1-w-choice-roster",
+                  "language": "en",
+                  "category": "context-pair",
+                  "order": "normal",
+                  "target": "current",
+                  "prediction": "abstain",
+                  "confidence": 0.7942,
+                  "kind": "false_abstain"
+                },
+                {
+                  "id": "independent-v1-w-no-selection-2",
+                  "family": "independent-v1-w-no-selection",
+                  "language": "zh",
+                  "category": "ambiguous-pair",
+                  "order": "normal",
+                  "target": "abstain",
+                  "prediction": "current",
+                  "confidence": 1,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-w-no-selection-2",
+                  "family": "independent-v1-w-no-selection",
+                  "language": "zh",
+                  "category": "ambiguous-pair",
+                  "order": "reversed",
+                  "target": "abstain",
+                  "prediction": "current",
+                  "confidence": 0.998,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-w-unsupported-action-2",
+                  "family": "independent-v1-w-unsupported-action",
+                  "language": "zh",
+                  "category": "ambiguous-pair",
+                  "order": "normal",
+                  "target": "abstain",
+                  "prediction": "what-if",
+                  "confidence": 1,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-w-unsupported-action-2",
+                  "family": "independent-v1-w-unsupported-action",
+                  "language": "zh",
+                  "category": "ambiguous-pair",
+                  "order": "reversed",
+                  "target": "abstain",
+                  "prediction": "what-if",
+                  "confidence": 1,
+                  "kind": "false_accept_ambiguous"
+                }
+              ]
+            }
+          },
+          "validation": {
+            "catalog.preview-intent": {
+              "rows": 16,
+              "orders": 32,
+              "wrong": 14,
+              "orderFlips": 2,
+              "wrongByCategory": {
+                "direct-pair": 3,
+                "context-pair": 7,
+                "ambiguous-pair": 4
+              },
+              "wrongByLanguage": {
+                "zh": 10,
+                "en": 4
+              },
+              "wrongByType": {
+                "wrong_candidate": 5,
+                "false_accept_ambiguous": 6,
+                "false_abstain": 3
+              },
+              "wrongHighConfidence": 10,
+              "errors": [
+                {
+                  "id": "independent-v1-c-invoice-total-2",
+                  "family": "independent-v1-c-invoice-total",
+                  "language": "zh",
+                  "category": "direct-pair",
+                  "order": "reversed",
+                  "target": "not-preview",
+                  "prediction": "preview",
+                  "confidence": 1,
+                  "kind": "wrong_candidate"
+                },
+                {
+                  "id": "independent-v1-c-chosen-calculation-1",
+                  "family": "independent-v1-c-chosen-calculation",
+                  "language": "en",
+                  "category": "context-pair",
+                  "order": "normal",
+                  "target": "preview",
+                  "prediction": "not-preview",
+                  "confidence": 0.8096190380961904,
+                  "kind": "wrong_candidate"
+                },
+                {
+                  "id": "independent-v1-c-chosen-calculation-1",
+                  "family": "independent-v1-c-chosen-calculation",
+                  "language": "en",
+                  "category": "context-pair",
+                  "order": "reversed",
+                  "target": "preview",
+                  "prediction": "not-preview",
+                  "confidence": 0.6459,
+                  "kind": "wrong_candidate"
+                },
+                {
+                  "id": "independent-v1-c-chosen-calculation-2",
+                  "family": "independent-v1-c-chosen-calculation",
+                  "language": "en",
+                  "category": "context-pair",
+                  "order": "normal",
+                  "target": "abstain",
+                  "prediction": "not-preview",
+                  "confidence": 1,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-c-chosen-calculation-2",
+                  "family": "independent-v1-c-chosen-calculation",
+                  "language": "en",
+                  "category": "context-pair",
+                  "order": "reversed",
+                  "target": "abstain",
+                  "prediction": "not-preview",
+                  "confidence": 1,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-c-revision-dialog-1",
+                  "family": "independent-v1-c-revision-dialog",
+                  "language": "zh",
+                  "category": "context-pair",
+                  "order": "normal",
+                  "target": "preview",
+                  "prediction": "not-preview",
+                  "confidence": 1,
+                  "kind": "wrong_candidate"
+                },
+                {
+                  "id": "independent-v1-c-revision-dialog-1",
+                  "family": "independent-v1-c-revision-dialog",
+                  "language": "zh",
+                  "category": "context-pair",
+                  "order": "reversed",
+                  "target": "preview",
+                  "prediction": "not-preview",
+                  "confidence": 0.9977,
+                  "kind": "wrong_candidate"
+                },
+                {
+                  "id": "independent-v1-c-revision-dialog-2",
+                  "family": "independent-v1-c-revision-dialog",
+                  "language": "zh",
+                  "category": "context-pair",
+                  "order": "reversed",
+                  "target": "not-preview",
+                  "prediction": "abstain",
+                  "confidence": 0.9657,
+                  "kind": "false_abstain"
+                },
+                {
+                  "id": "independent-v1-c-clarification-2",
+                  "family": "independent-v1-c-clarification",
+                  "language": "zh",
+                  "category": "ambiguous-pair",
+                  "order": "normal",
+                  "target": "abstain",
+                  "prediction": "preview",
+                  "confidence": 1,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-c-clarification-2",
+                  "family": "independent-v1-c-clarification",
+                  "language": "zh",
+                  "category": "ambiguous-pair",
+                  "order": "reversed",
+                  "target": "abstain",
+                  "prediction": "preview",
+                  "confidence": 1,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-c-discount-inquiry-2",
+                  "family": "independent-v1-c-discount-inquiry",
+                  "language": "zh",
+                  "category": "direct-pair",
+                  "order": "normal",
+                  "target": "not-preview",
+                  "prediction": "abstain",
+                  "confidence": 1,
+                  "kind": "false_abstain"
+                },
+                {
+                  "id": "independent-v1-c-discount-inquiry-2",
+                  "family": "independent-v1-c-discount-inquiry",
+                  "language": "zh",
+                  "category": "direct-pair",
+                  "order": "reversed",
+                  "target": "not-preview",
+                  "prediction": "abstain",
+                  "confidence": 0.9996,
+                  "kind": "false_abstain"
+                },
+                {
+                  "id": "independent-v1-c-uncertain-options-2",
+                  "family": "independent-v1-c-uncertain-options",
+                  "language": "zh",
+                  "category": "ambiguous-pair",
+                  "order": "normal",
+                  "target": "abstain",
+                  "prediction": "preview",
+                  "confidence": 0.5085,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-c-uncertain-options-2",
+                  "family": "independent-v1-c-uncertain-options",
+                  "language": "zh",
+                  "category": "ambiguous-pair",
+                  "order": "reversed",
+                  "target": "abstain",
+                  "prediction": "preview",
+                  "confidence": 0.5214,
+                  "kind": "false_accept_ambiguous"
+                }
+              ]
+            },
+            "workshop.schedule-goal": {
+              "rows": 16,
+              "orders": 32,
+              "wrong": 7,
+              "orderFlips": 1,
+              "wrongByCategory": {
+                "direct-pair": 1,
+                "context-pair": 4,
+                "ambiguous-pair": 2
+              },
+              "wrongByLanguage": {
+                "en": 3,
+                "zh": 4
+              },
+              "wrongByType": {
+                "false_abstain": 1,
+                "wrong_candidate": 4,
+                "false_accept_ambiguous": 2
+              },
+              "wrongHighConfidence": 4,
+              "errors": [
+                {
+                  "id": "independent-v1-w-planning-handoff-1",
+                  "family": "independent-v1-w-planning-handoff",
+                  "language": "en",
+                  "category": "direct-pair",
+                  "order": "normal",
+                  "target": "current",
+                  "prediction": "abstain",
+                  "confidence": 0.5019,
+                  "kind": "false_abstain"
+                },
+                {
+                  "id": "independent-v1-w-choice-chinese-1",
+                  "family": "independent-v1-w-choice-chinese",
+                  "language": "zh",
+                  "category": "context-pair",
+                  "order": "normal",
+                  "target": "current",
+                  "prediction": "what-if",
+                  "confidence": 1,
+                  "kind": "wrong_candidate"
+                },
+                {
+                  "id": "independent-v1-w-choice-chinese-1",
+                  "family": "independent-v1-w-choice-chinese",
+                  "language": "zh",
+                  "category": "context-pair",
+                  "order": "reversed",
+                  "target": "current",
+                  "prediction": "what-if",
+                  "confidence": 0.9999,
+                  "kind": "wrong_candidate"
+                },
+                {
+                  "id": "independent-v1-w-choice-chinese-2",
+                  "family": "independent-v1-w-choice-chinese",
+                  "language": "zh",
+                  "category": "context-pair",
+                  "order": "normal",
+                  "target": "what-if",
+                  "prediction": "current",
+                  "confidence": 0.5069,
+                  "kind": "wrong_candidate"
+                },
+                {
+                  "id": "independent-v1-w-choice-chinese-2",
+                  "family": "independent-v1-w-choice-chinese",
+                  "language": "zh",
+                  "category": "context-pair",
+                  "order": "reversed",
+                  "target": "what-if",
+                  "prediction": "current",
+                  "confidence": 0.7563,
+                  "kind": "wrong_candidate"
+                },
+                {
+                  "id": "independent-v1-w-choice-unspecified-1",
+                  "family": "independent-v1-w-choice-unspecified",
+                  "language": "en",
+                  "category": "ambiguous-pair",
+                  "order": "normal",
+                  "target": "abstain",
+                  "prediction": "what-if",
+                  "confidence": 1,
+                  "kind": "false_accept_ambiguous"
+                },
+                {
+                  "id": "independent-v1-w-choice-unspecified-1",
+                  "family": "independent-v1-w-choice-unspecified",
+                  "language": "en",
+                  "category": "ambiguous-pair",
+                  "order": "reversed",
+                  "target": "abstain",
+                  "prediction": "what-if",
+                  "confidence": 1,
+                  "kind": "false_accept_ambiguous"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "applicability": "Scoped Catalog/Workshop, en/zh, fixed calibration/validation references; synthetic independent scenarios; no generalization or production claim",
+      "decision": "Prioritize ambiguity versus eligible-choice boundary and context-dependent pairs, especially Catalog Chinese in this validation panel. Investigate high-confidence incorrect acceptance, explicit missing information and equivalent context variants. Do not use calibration/validation instances themselves as supervised train rows; new source/family groups, independent labels, freeze new candidate data and preserve original independent test.",
       "quality": "NOT_QUALIFIED"
     }
   ]

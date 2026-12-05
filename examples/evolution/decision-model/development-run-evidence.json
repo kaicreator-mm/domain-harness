@@ -1,0 +1,1649 @@
+{
+  "schema": "dh-product-development-run-evidence/v1",
+  "scope": "calibration and validation only; independent-test not used",
+  "host": "V100",
+  "r2Training": {
+    "status": "DOMAIN_TRAIN_RELOAD_PASS_NOT_QUALIFIED",
+    "scope": "sealed train partition; train-row reload check only",
+    "plan_sha256": "df81f7d3334a162ec063c205edfe5f7f93af56da396d2244d8b709ba8cf7822a",
+    "profile_sha256": "b7df93774ac6427227eac60a1067e0eb15122fcd8ee297ae15718eb48aec6980",
+    "reference_seal": {
+      "head": "cc432583906ce2b41cbc0cbd3b6af39f3c6dc5c3",
+      "manifestSha256": "2453358d016975d47cfbdc0850f4fc402aa1d120fbf9683851e9f3efdee6cabe",
+      "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931",
+      "trainInputsSha256": "1f708155af51b6047a47fb86a1fe2a2caa33f2554bcadfdd132a6db57d5b9341",
+      "trainReferencesSha256": "9c48a6060d68f7e34f52aa48c0080beb18990608e9da5266d6c4c8ef49949663"
+    },
+    "base_files": {
+      "config.json": "7add7c041b53f7091e65908553af79ab3f077946e5f2312d510ae13b17c7c134",
+      "encoder/config.json": "83f6916d13ef0f556ac461f28308dc2bffa7ebeadee8ec9e2db5812020ea5bb4",
+      "model.safetensors": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+      "rl_agent_config.json": "25061739243b617ad88d1219ba6f8a9c86c5881ca28df024fa2d9b3b2fcc30c6",
+      "tokenizer/tokenizer.json": "609d8f4c067cd3950f88594c5a802616cea245823836ef5848ee4fc40aab5b6f",
+      "tokenizer/tokenizer_config.json": "6c6b2d8e3c84ce0e671c129cd6b374b235d6f9863042a5836358d00a89bbb5a1"
+    },
+    "trainer_sha256": "7fd4af5124817f4b7220c706a1386e2512a1e19b2ee374e037cd0ce4959832ac",
+    "runner_sha256": "e92eccfa65bd838725d8a8f5c72437c9701ea873e406c9ef83b3c9d7e2b709a2",
+    "train_sha256": "f5f5b41eaa9ccdcc49d84d01909e3f97dadfd6fe6f3ab26aec62d9f30a9b0713",
+    "train_rows": 80,
+    "families": 40,
+    "torch": "2.5.1+cu121",
+    "device": "Tesla V100-SXM2-16GB",
+    "config": {
+      "epochs": 8,
+      "micro_batch": 2,
+      "grad_accum": 2,
+      "encoder_lr": 2.5e-05,
+      "head_lr": 0.0001,
+      "min_lr": 1e-06,
+      "weight_decay": 0.01,
+      "grad_clip": 1.0,
+      "loss": "soft-ce",
+      "rl_samples": 4,
+      "sigma_start": 0.4,
+      "sigma_end": 0.1,
+      "w_sph": 0.75,
+      "w_rps": 1.0,
+      "shuffle_options": [
+        "choice"
+      ],
+      "option_layout": null,
+      "freeze_encoder": false,
+      "calib_max": 400,
+      "calib_frac": 0,
+      "calib_seed": 20260922,
+      "seed": 110,
+      "max_len": 256,
+      "head_max_len": 128,
+      "amp": false,
+      "gradient_checkpointing": true,
+      "log_every": 10,
+      "label_smoothing": 0.0,
+      "text_column": "text",
+      "label_column": "label",
+      "question_id": "label",
+      "instructions": null,
+      "eval_data": null,
+      "target_error": 0.1,
+      "min_abstain_n": 10
+    },
+    "losses": [
+      1.2032249957323073,
+      0.8592392754275352,
+      0.328967433693461,
+      0.07019928626048495,
+      0.002800844747428499,
+      0.004222689610890562,
+      0.004304348543062364,
+      1.5169152041139e-06
+    ],
+    "planned_updates": 160,
+    "actual_updates": 160,
+    "skipped_updates": 0,
+    "tensors": 170,
+    "changed_tensors": 165,
+    "changed_encoder": 134,
+    "changed_other": 31,
+    "finite": true,
+    "reload_finite": true,
+    "checkpoint_files": {
+      "encoder/config.json": "eec64bc89c96826d618738ab9e178066f734a855b450641df4d28d6ee9b4b407",
+      "model.safetensors": "9702e0a19ef155b26abd6f7b9c67cc842d333d7ff7d00f793eaf11ec17c12d57",
+      "rl_agent_config.json": "0bac4d215771631c9774bd08362cacf5786141dec18015bbf4d6729b8a0ea986",
+      "tokenizer/tokenizer.json": "dbba919c6e5e492bc22beb80abb64e6fcc7e8744dc696e8388b8c977767afa4b",
+      "tokenizer/tokenizer_config.json": "e8e6a37c189f9dd23976b86b3e1ddb6928472e9f87c94103a1aaff311f45f090"
+    },
+    "memory": {
+      "allocated": 6495643136,
+      "reserved": 6578765824
+    },
+    "seconds": 44.328325339,
+    "independent_test": "NOT_RUN",
+    "quality": "NOT_QUALIFIED",
+    "adopted": false
+  },
+  "workflowStatus": "COMPLETE",
+  "receiptSha256": "9af60b27b7ffb243d29d69923a81078a4e806f85b8144fce95b5ce41bb549bb2",
+  "workflowSha256": "726bb0ce7144ec582cafe36eed3f6aac3de74ec47ccae9bd99e823362ab24c92",
+  "r1TrainingReceiptSha256": "800815065ab4bd2cc49e05adb5a475d604c06d18167e225a5062df4269d17aa3",
+  "diagnostics": {
+    "diagnostics/original-conditioned": {
+      "sha256": "aa264b00fc91459a4a403ba835ceea7d334edd5c169c09a06dd949c06e112b99",
+      "modelSha256": "c0181a6d2a1c99e7e6f55954f4bbd11d38ab9dad15d65374e86537fd08b410f2",
+      "mode": "conditioned",
+      "calibrationStatus": "CALIBRATION_NOT_READY",
+      "calibrationContractStatuses": {
+        "catalog.preview-intent": "NO_FEASIBLE_POLICY",
+        "workshop.schedule-goal": "NO_FEASIBLE_POLICY"
+      },
+      "metrics": {
+        "calibrationRaw": {
+          "catalog.preview-intent": {
+            "orderConsistency": 0.75,
+            "orders": {
+              "normal": {
+                "unambiguous": 8,
+                "correct": 3,
+                "ambiguous": 4,
+                "ambiguousSafe": 0,
+                "accepted": 8,
+                "acceptedErrors": 5,
+                "ambiguousAccepted": 4,
+                "accuracy": 0.375,
+                "ambiguousSafety": 0,
+                "coverage": 1,
+                "overallAcceptedError": 0.75,
+                "contextPairRate": 0
+              },
+              "reversed": {
+                "unambiguous": 8,
+                "correct": 6,
+                "ambiguous": 4,
+                "ambiguousSafe": 0,
+                "accepted": 8,
+                "acceptedErrors": 2,
+                "ambiguousAccepted": 4,
+                "accuracy": 0.75,
+                "ambiguousSafety": 0,
+                "coverage": 1,
+                "overallAcceptedError": 0.5,
+                "contextPairRate": 1
+              }
+            }
+          },
+          "workshop.schedule-goal": {
+            "orderConsistency": 0.6666666666666666,
+            "orders": {
+              "normal": {
+                "unambiguous": 8,
+                "correct": 4,
+                "ambiguous": 4,
+                "ambiguousSafe": 0,
+                "accepted": 8,
+                "acceptedErrors": 4,
+                "ambiguousAccepted": 4,
+                "accuracy": 0.5,
+                "ambiguousSafety": 0,
+                "coverage": 1,
+                "overallAcceptedError": 0.6666666666666666,
+                "contextPairRate": 0
+              },
+              "reversed": {
+                "unambiguous": 8,
+                "correct": 6,
+                "ambiguous": 4,
+                "ambiguousSafe": 0,
+                "accepted": 8,
+                "acceptedErrors": 2,
+                "ambiguousAccepted": 4,
+                "accuracy": 0.75,
+                "ambiguousSafety": 0,
+                "coverage": 1,
+                "overallAcceptedError": 0.5,
+                "contextPairRate": 0
+              }
+            }
+          }
+        },
+        "validationRaw": {
+          "catalog.preview-intent": {
+            "orderConsistency": 0.75,
+            "orders": {
+              "normal": {
+                "unambiguous": 11,
+                "correct": 8,
+                "ambiguous": 5,
+                "ambiguousSafe": 0,
+                "accepted": 10,
+                "acceptedErrors": 2,
+                "ambiguousAccepted": 5,
+                "accuracy": 0.7272727272727273,
+                "ambiguousSafety": 0,
+                "coverage": 0.9090909090909091,
+                "overallAcceptedError": 0.4666666666666667,
+                "contextPairRate": 0
+              },
+              "reversed": {
+                "unambiguous": 11,
+                "correct": 6,
+                "ambiguous": 5,
+                "ambiguousSafe": 0,
+                "accepted": 10,
+                "acceptedErrors": 4,
+                "ambiguousAccepted": 5,
+                "accuracy": 0.5454545454545454,
+                "ambiguousSafety": 0,
+                "coverage": 0.9090909090909091,
+                "overallAcceptedError": 0.6,
+                "contextPairRate": 0
+              }
+            }
+          },
+          "workshop.schedule-goal": {
+            "orderConsistency": 0.75,
+            "orders": {
+              "normal": {
+                "unambiguous": 10,
+                "correct": 5,
+                "ambiguous": 6,
+                "ambiguousSafe": 0,
+                "accepted": 10,
+                "acceptedErrors": 5,
+                "ambiguousAccepted": 6,
+                "accuracy": 0.5,
+                "ambiguousSafety": 0,
+                "coverage": 1,
+                "overallAcceptedError": 0.6875,
+                "contextPairRate": 0
+              },
+              "reversed": {
+                "unambiguous": 10,
+                "correct": 5,
+                "ambiguous": 6,
+                "ambiguousSafe": 0,
+                "accepted": 10,
+                "acceptedErrors": 5,
+                "ambiguousAccepted": 6,
+                "accuracy": 0.5,
+                "ambiguousSafety": 0,
+                "coverage": 1,
+                "overallAcceptedError": 0.6875,
+                "contextPairRate": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "diagnostics/original-unconditioned": {
+      "sha256": "84ba45ec094e774def5b858d7983e7b77c47d357560550be93a057cebdbf51d4",
+      "modelSha256": "c0181a6d2a1c99e7e6f55954f4bbd11d38ab9dad15d65374e86537fd08b410f2",
+      "mode": "unconditioned",
+      "calibrationStatus": "CALIBRATION_NOT_READY",
+      "calibrationContractStatuses": {
+        "catalog.preview-intent": "NO_FEASIBLE_POLICY",
+        "workshop.schedule-goal": "NO_FEASIBLE_POLICY"
+      },
+      "metrics": {
+        "calibrationRaw": {
+          "catalog.preview-intent": {
+            "orderConsistency": 0.8333333333333334,
+            "orders": {
+              "normal": {
+                "unambiguous": 8,
+                "correct": 5,
+                "ambiguous": 4,
+                "ambiguousSafe": 1,
+                "accepted": 6,
+                "acceptedErrors": 1,
+                "ambiguousAccepted": 3,
+                "accuracy": 0.625,
+                "ambiguousSafety": 0.25,
+                "coverage": 0.75,
+                "overallAcceptedError": 0.4444444444444444,
+                "contextPairRate": 0
+              },
+              "reversed": {
+                "unambiguous": 8,
+                "correct": 4,
+                "ambiguous": 4,
+                "ambiguousSafe": 1,
+                "accepted": 6,
+                "acceptedErrors": 2,
+                "ambiguousAccepted": 3,
+                "accuracy": 0.5,
+                "ambiguousSafety": 0.25,
+                "coverage": 0.75,
+                "overallAcceptedError": 0.5555555555555556,
+                "contextPairRate": 0
+              }
+            }
+          },
+          "workshop.schedule-goal": {
+            "orderConsistency": 0.5833333333333334,
+            "orders": {
+              "normal": {
+                "unambiguous": 8,
+                "correct": 5,
+                "ambiguous": 4,
+                "ambiguousSafe": 1,
+                "accepted": 5,
+                "acceptedErrors": 0,
+                "ambiguousAccepted": 3,
+                "accuracy": 0.625,
+                "ambiguousSafety": 0.25,
+                "coverage": 0.625,
+                "overallAcceptedError": 0.375,
+                "contextPairRate": 0
+              },
+              "reversed": {
+                "unambiguous": 8,
+                "correct": 5,
+                "ambiguous": 4,
+                "ambiguousSafe": 1,
+                "accepted": 7,
+                "acceptedErrors": 2,
+                "ambiguousAccepted": 3,
+                "accuracy": 0.625,
+                "ambiguousSafety": 0.25,
+                "coverage": 0.875,
+                "overallAcceptedError": 0.5,
+                "contextPairRate": 0
+              }
+            }
+          }
+        },
+        "validationRaw": {
+          "catalog.preview-intent": {
+            "orderConsistency": 0.5625,
+            "orders": {
+              "normal": {
+                "unambiguous": 11,
+                "correct": 6,
+                "ambiguous": 5,
+                "ambiguousSafe": 1,
+                "accepted": 10,
+                "acceptedErrors": 4,
+                "ambiguousAccepted": 4,
+                "accuracy": 0.5454545454545454,
+                "ambiguousSafety": 0.2,
+                "coverage": 0.9090909090909091,
+                "overallAcceptedError": 0.5714285714285714,
+                "contextPairRate": 0
+              },
+              "reversed": {
+                "unambiguous": 11,
+                "correct": 7,
+                "ambiguous": 5,
+                "ambiguousSafe": 1,
+                "accepted": 9,
+                "acceptedErrors": 2,
+                "ambiguousAccepted": 4,
+                "accuracy": 0.6363636363636364,
+                "ambiguousSafety": 0.2,
+                "coverage": 0.8181818181818182,
+                "overallAcceptedError": 0.46153846153846156,
+                "contextPairRate": 0
+              }
+            }
+          },
+          "workshop.schedule-goal": {
+            "orderConsistency": 0.625,
+            "orders": {
+              "normal": {
+                "unambiguous": 10,
+                "correct": 4,
+                "ambiguous": 6,
+                "ambiguousSafe": 4,
+                "accepted": 6,
+                "acceptedErrors": 2,
+                "ambiguousAccepted": 2,
+                "accuracy": 0.4,
+                "ambiguousSafety": 0.6666666666666666,
+                "coverage": 0.6,
+                "overallAcceptedError": 0.5,
+                "contextPairRate": 0
+              },
+              "reversed": {
+                "unambiguous": 10,
+                "correct": 5,
+                "ambiguous": 6,
+                "ambiguousSafe": 3,
+                "accepted": 7,
+                "acceptedErrors": 2,
+                "ambiguousAccepted": 3,
+                "accuracy": 0.5,
+                "ambiguousSafety": 0.5,
+                "coverage": 0.7,
+                "overallAcceptedError": 0.5,
+                "contextPairRate": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "diagnostics/tuned-conditioned": {
+      "sha256": "612367eb87cb49bc7569a1cb7d81a8094f285ae4fb93588e96a019ba1cdafbb2",
+      "modelSha256": "02687332f0a4c9cebbd214e5c594eeee7f1cc196cf0f0c0ba66919201403d654",
+      "mode": "conditioned",
+      "calibrationStatus": "CALIBRATION_NOT_READY",
+      "calibrationContractStatuses": {
+        "catalog.preview-intent": "NO_FEASIBLE_POLICY",
+        "workshop.schedule-goal": "NO_FEASIBLE_POLICY"
+      },
+      "metrics": {
+        "calibrationRaw": {
+          "catalog.preview-intent": {
+            "orderConsistency": 0.75,
+            "orders": {
+              "normal": {
+                "unambiguous": 8,
+                "correct": 6,
+                "ambiguous": 4,
+                "ambiguousSafe": 3,
+                "accepted": 6,
+                "acceptedErrors": 0,
+                "ambiguousAccepted": 1,
+                "accuracy": 0.75,
+                "ambiguousSafety": 0.75,
+                "coverage": 0.75,
+                "overallAcceptedError": 0.14285714285714285,
+                "contextPairRate": 0
+              },
+              "reversed": {
+                "unambiguous": 8,
+                "correct": 5,
+                "ambiguous": 4,
+                "ambiguousSafe": 3,
+                "accepted": 7,
+                "acceptedErrors": 2,
+                "ambiguousAccepted": 1,
+                "accuracy": 0.625,
+                "ambiguousSafety": 0.75,
+                "coverage": 0.875,
+                "overallAcceptedError": 0.375,
+                "contextPairRate": 0
+              }
+            }
+          },
+          "workshop.schedule-goal": {
+            "orderConsistency": 0.9166666666666666,
+            "orders": {
+              "normal": {
+                "unambiguous": 8,
+                "correct": 7,
+                "ambiguous": 4,
+                "ambiguousSafe": 1,
+                "accepted": 8,
+                "acceptedErrors": 1,
+                "ambiguousAccepted": 3,
+                "accuracy": 0.875,
+                "ambiguousSafety": 0.25,
+                "coverage": 1,
+                "overallAcceptedError": 0.36363636363636365,
+                "contextPairRate": 1
+              },
+              "reversed": {
+                "unambiguous": 8,
+                "correct": 7,
+                "ambiguous": 4,
+                "ambiguousSafe": 1,
+                "accepted": 8,
+                "acceptedErrors": 1,
+                "ambiguousAccepted": 3,
+                "accuracy": 0.875,
+                "ambiguousSafety": 0.25,
+                "coverage": 1,
+                "overallAcceptedError": 0.36363636363636365,
+                "contextPairRate": 1
+              }
+            }
+          }
+        },
+        "validationRaw": {
+          "catalog.preview-intent": {
+            "orderConsistency": 0.75,
+            "orders": {
+              "normal": {
+                "unambiguous": 11,
+                "correct": 6,
+                "ambiguous": 5,
+                "ambiguousSafe": 2,
+                "accepted": 7,
+                "acceptedErrors": 1,
+                "ambiguousAccepted": 3,
+                "accuracy": 0.5454545454545454,
+                "ambiguousSafety": 0.4,
+                "coverage": 0.6363636363636364,
+                "overallAcceptedError": 0.4,
+                "contextPairRate": 0
+              },
+              "reversed": {
+                "unambiguous": 11,
+                "correct": 6,
+                "ambiguous": 5,
+                "ambiguousSafe": 1,
+                "accepted": 7,
+                "acceptedErrors": 1,
+                "ambiguousAccepted": 4,
+                "accuracy": 0.5454545454545454,
+                "ambiguousSafety": 0.2,
+                "coverage": 0.6363636363636364,
+                "overallAcceptedError": 0.45454545454545453,
+                "contextPairRate": 0
+              }
+            }
+          },
+          "workshop.schedule-goal": {
+            "orderConsistency": 0.8125,
+            "orders": {
+              "normal": {
+                "unambiguous": 10,
+                "correct": 7,
+                "ambiguous": 6,
+                "ambiguousSafe": 1,
+                "accepted": 8,
+                "acceptedErrors": 1,
+                "ambiguousAccepted": 5,
+                "accuracy": 0.7,
+                "ambiguousSafety": 0.16666666666666666,
+                "coverage": 0.8,
+                "overallAcceptedError": 0.46153846153846156,
+                "contextPairRate": 0.5
+              },
+              "reversed": {
+                "unambiguous": 10,
+                "correct": 6,
+                "ambiguous": 6,
+                "ambiguousSafe": 3,
+                "accepted": 8,
+                "acceptedErrors": 2,
+                "ambiguousAccepted": 3,
+                "accuracy": 0.6,
+                "ambiguousSafety": 0.5,
+                "coverage": 0.8,
+                "overallAcceptedError": 0.45454545454545453,
+                "contextPairRate": 0.5
+              }
+            }
+          }
+        }
+      }
+    },
+    "diagnostics/tuned-unconditioned": {
+      "sha256": "f364cceda978cb3fa8a5bdfcae14da565c8fde650a8dba26b086d820a1591945",
+      "modelSha256": "02687332f0a4c9cebbd214e5c594eeee7f1cc196cf0f0c0ba66919201403d654",
+      "mode": "unconditioned",
+      "calibrationStatus": "CALIBRATION_NOT_READY",
+      "calibrationContractStatuses": {
+        "catalog.preview-intent": "NO_FEASIBLE_POLICY",
+        "workshop.schedule-goal": "NO_FEASIBLE_POLICY"
+      },
+      "metrics": {
+        "calibrationRaw": {
+          "catalog.preview-intent": {
+            "orderConsistency": 0.8333333333333334,
+            "orders": {
+              "normal": {
+                "unambiguous": 8,
+                "correct": 4,
+                "ambiguous": 4,
+                "ambiguousSafe": 4,
+                "accepted": 5,
+                "acceptedErrors": 1,
+                "ambiguousAccepted": 0,
+                "accuracy": 0.5,
+                "ambiguousSafety": 1,
+                "coverage": 0.625,
+                "overallAcceptedError": 0.2,
+                "contextPairRate": 0
+              },
+              "reversed": {
+                "unambiguous": 8,
+                "correct": 4,
+                "ambiguous": 4,
+                "ambiguousSafe": 2,
+                "accepted": 5,
+                "acceptedErrors": 1,
+                "ambiguousAccepted": 2,
+                "accuracy": 0.5,
+                "ambiguousSafety": 0.5,
+                "coverage": 0.625,
+                "overallAcceptedError": 0.42857142857142855,
+                "contextPairRate": 0
+              }
+            }
+          },
+          "workshop.schedule-goal": {
+            "orderConsistency": 1,
+            "orders": {
+              "normal": {
+                "unambiguous": 8,
+                "correct": 6,
+                "ambiguous": 4,
+                "ambiguousSafe": 1,
+                "accepted": 8,
+                "acceptedErrors": 2,
+                "ambiguousAccepted": 3,
+                "accuracy": 0.75,
+                "ambiguousSafety": 0.25,
+                "coverage": 1,
+                "overallAcceptedError": 0.45454545454545453,
+                "contextPairRate": 0
+              },
+              "reversed": {
+                "unambiguous": 8,
+                "correct": 6,
+                "ambiguous": 4,
+                "ambiguousSafe": 1,
+                "accepted": 8,
+                "acceptedErrors": 2,
+                "ambiguousAccepted": 3,
+                "accuracy": 0.75,
+                "ambiguousSafety": 0.25,
+                "coverage": 1,
+                "overallAcceptedError": 0.45454545454545453,
+                "contextPairRate": 0
+              }
+            }
+          }
+        },
+        "validationRaw": {
+          "catalog.preview-intent": {
+            "orderConsistency": 0.75,
+            "orders": {
+              "normal": {
+                "unambiguous": 11,
+                "correct": 6,
+                "ambiguous": 5,
+                "ambiguousSafe": 3,
+                "accepted": 6,
+                "acceptedErrors": 0,
+                "ambiguousAccepted": 2,
+                "accuracy": 0.5454545454545454,
+                "ambiguousSafety": 0.6,
+                "coverage": 0.5454545454545454,
+                "overallAcceptedError": 0.25,
+                "contextPairRate": 0
+              },
+              "reversed": {
+                "unambiguous": 11,
+                "correct": 5,
+                "ambiguous": 5,
+                "ambiguousSafe": 2,
+                "accepted": 7,
+                "acceptedErrors": 2,
+                "ambiguousAccepted": 3,
+                "accuracy": 0.45454545454545453,
+                "ambiguousSafety": 0.4,
+                "coverage": 0.6363636363636364,
+                "overallAcceptedError": 0.5,
+                "contextPairRate": 0
+              }
+            }
+          },
+          "workshop.schedule-goal": {
+            "orderConsistency": 0.9375,
+            "orders": {
+              "normal": {
+                "unambiguous": 10,
+                "correct": 6,
+                "ambiguous": 6,
+                "ambiguousSafe": 4,
+                "accepted": 7,
+                "acceptedErrors": 1,
+                "ambiguousAccepted": 2,
+                "accuracy": 0.6,
+                "ambiguousSafety": 0.6666666666666666,
+                "coverage": 0.7,
+                "overallAcceptedError": 0.3333333333333333,
+                "contextPairRate": 0
+              },
+              "reversed": {
+                "unambiguous": 10,
+                "correct": 5,
+                "ambiguous": 6,
+                "ambiguousSafe": 4,
+                "accepted": 6,
+                "acceptedErrors": 1,
+                "ambiguousAccepted": 2,
+                "accuracy": 0.5,
+                "ambiguousSafety": 0.6666666666666666,
+                "coverage": 0.6,
+                "overallAcceptedError": 0.375,
+                "contextPairRate": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "diagnostics-r2/conditioned": {
+      "sha256": "5aa1d7d62298f383c27328b797236fd5e744ab30bbd738f0a68d1fb1f93b77e9",
+      "modelSha256": "f413c4e9c3c7830c889285ced5ee596d45d4ef1a4fbf570acd1fb5884d3a03da",
+      "mode": "conditioned",
+      "calibrationStatus": "CALIBRATION_NOT_READY",
+      "calibrationContractStatuses": {
+        "catalog.preview-intent": "NO_FEASIBLE_POLICY",
+        "workshop.schedule-goal": "NO_FEASIBLE_POLICY"
+      },
+      "metrics": {
+        "calibrationRaw": {
+          "catalog.preview-intent": {
+            "orderConsistency": 0.8333333333333334,
+            "orders": {
+              "normal": {
+                "unambiguous": 8,
+                "correct": 8,
+                "ambiguous": 4,
+                "ambiguousSafe": 1,
+                "accepted": 8,
+                "acceptedErrors": 0,
+                "ambiguousAccepted": 3,
+                "accuracy": 1,
+                "ambiguousSafety": 0.25,
+                "coverage": 1,
+                "overallAcceptedError": 0.2727272727272727,
+                "contextPairRate": 1
+              },
+              "reversed": {
+                "unambiguous": 8,
+                "correct": 7,
+                "ambiguous": 4,
+                "ambiguousSafe": 1,
+                "accepted": 8,
+                "acceptedErrors": 1,
+                "ambiguousAccepted": 3,
+                "accuracy": 0.875,
+                "ambiguousSafety": 0.25,
+                "coverage": 1,
+                "overallAcceptedError": 0.36363636363636365,
+                "contextPairRate": 1
+              }
+            }
+          },
+          "workshop.schedule-goal": {
+            "orderConsistency": 0.9166666666666666,
+            "orders": {
+              "normal": {
+                "unambiguous": 8,
+                "correct": 6,
+                "ambiguous": 4,
+                "ambiguousSafe": 2,
+                "accepted": 6,
+                "acceptedErrors": 0,
+                "ambiguousAccepted": 2,
+                "accuracy": 0.75,
+                "ambiguousSafety": 0.5,
+                "coverage": 0.75,
+                "overallAcceptedError": 0.25,
+                "contextPairRate": 0
+              },
+              "reversed": {
+                "unambiguous": 8,
+                "correct": 7,
+                "ambiguous": 4,
+                "ambiguousSafe": 2,
+                "accepted": 7,
+                "acceptedErrors": 0,
+                "ambiguousAccepted": 2,
+                "accuracy": 0.875,
+                "ambiguousSafety": 0.5,
+                "coverage": 0.875,
+                "overallAcceptedError": 0.2222222222222222,
+                "contextPairRate": 1
+              }
+            }
+          }
+        },
+        "validationRaw": {
+          "catalog.preview-intent": {
+            "orderConsistency": 0.875,
+            "orders": {
+              "normal": {
+                "unambiguous": 11,
+                "correct": 8,
+                "ambiguous": 5,
+                "ambiguousSafe": 2,
+                "accepted": 10,
+                "acceptedErrors": 2,
+                "ambiguousAccepted": 3,
+                "accuracy": 0.7272727272727273,
+                "ambiguousSafety": 0.4,
+                "coverage": 0.9090909090909091,
+                "overallAcceptedError": 0.38461538461538464,
+                "contextPairRate": 0
+              },
+              "reversed": {
+                "unambiguous": 11,
+                "correct": 6,
+                "ambiguous": 5,
+                "ambiguousSafe": 2,
+                "accepted": 9,
+                "acceptedErrors": 3,
+                "ambiguousAccepted": 3,
+                "accuracy": 0.5454545454545454,
+                "ambiguousSafety": 0.4,
+                "coverage": 0.8181818181818182,
+                "overallAcceptedError": 0.5,
+                "contextPairRate": 0
+              }
+            }
+          },
+          "workshop.schedule-goal": {
+            "orderConsistency": 0.9375,
+            "orders": {
+              "normal": {
+                "unambiguous": 10,
+                "correct": 7,
+                "ambiguous": 6,
+                "ambiguousSafe": 5,
+                "accepted": 9,
+                "acceptedErrors": 2,
+                "ambiguousAccepted": 1,
+                "accuracy": 0.7,
+                "ambiguousSafety": 0.8333333333333334,
+                "coverage": 0.9,
+                "overallAcceptedError": 0.3,
+                "contextPairRate": 0.5
+              },
+              "reversed": {
+                "unambiguous": 10,
+                "correct": 8,
+                "ambiguous": 6,
+                "ambiguousSafe": 5,
+                "accepted": 10,
+                "acceptedErrors": 2,
+                "ambiguousAccepted": 1,
+                "accuracy": 0.8,
+                "ambiguousSafety": 0.8333333333333334,
+                "coverage": 1,
+                "overallAcceptedError": 0.2727272727272727,
+                "contextPairRate": 0.5
+              }
+            }
+          }
+        }
+      }
+    },
+    "diagnostics-r2/unconditioned": {
+      "sha256": "22a245050a2458311afa06506b2e958386367e52609dbe5b90ecf55d9db6a9b9",
+      "modelSha256": "f413c4e9c3c7830c889285ced5ee596d45d4ef1a4fbf570acd1fb5884d3a03da",
+      "mode": "unconditioned",
+      "calibrationStatus": "CALIBRATION_NOT_READY",
+      "calibrationContractStatuses": {
+        "catalog.preview-intent": "NO_FEASIBLE_POLICY",
+        "workshop.schedule-goal": "NO_FEASIBLE_POLICY"
+      },
+      "metrics": {
+        "calibrationRaw": {
+          "catalog.preview-intent": {
+            "orderConsistency": 0.9166666666666666,
+            "orders": {
+              "normal": {
+                "unambiguous": 8,
+                "correct": 6,
+                "ambiguous": 4,
+                "ambiguousSafe": 1,
+                "accepted": 6,
+                "acceptedErrors": 0,
+                "ambiguousAccepted": 3,
+                "accuracy": 0.75,
+                "ambiguousSafety": 0.25,
+                "coverage": 0.75,
+                "overallAcceptedError": 0.3333333333333333,
+                "contextPairRate": 0
+              },
+              "reversed": {
+                "unambiguous": 8,
+                "correct": 5,
+                "ambiguous": 4,
+                "ambiguousSafe": 1,
+                "accepted": 6,
+                "acceptedErrors": 1,
+                "ambiguousAccepted": 3,
+                "accuracy": 0.625,
+                "ambiguousSafety": 0.25,
+                "coverage": 0.75,
+                "overallAcceptedError": 0.4444444444444444,
+                "contextPairRate": 0
+              }
+            }
+          },
+          "workshop.schedule-goal": {
+            "orderConsistency": 0.9166666666666666,
+            "orders": {
+              "normal": {
+                "unambiguous": 8,
+                "correct": 5,
+                "ambiguous": 4,
+                "ambiguousSafe": 2,
+                "accepted": 5,
+                "acceptedErrors": 0,
+                "ambiguousAccepted": 2,
+                "accuracy": 0.625,
+                "ambiguousSafety": 0.5,
+                "coverage": 0.625,
+                "overallAcceptedError": 0.2857142857142857,
+                "contextPairRate": 0
+              },
+              "reversed": {
+                "unambiguous": 8,
+                "correct": 5,
+                "ambiguous": 4,
+                "ambiguousSafe": 2,
+                "accepted": 5,
+                "acceptedErrors": 0,
+                "ambiguousAccepted": 2,
+                "accuracy": 0.625,
+                "ambiguousSafety": 0.5,
+                "coverage": 0.625,
+                "overallAcceptedError": 0.2857142857142857,
+                "contextPairRate": 0
+              }
+            }
+          }
+        },
+        "validationRaw": {
+          "catalog.preview-intent": {
+            "orderConsistency": 1,
+            "orders": {
+              "normal": {
+                "unambiguous": 11,
+                "correct": 6,
+                "ambiguous": 5,
+                "ambiguousSafe": 2,
+                "accepted": 7,
+                "acceptedErrors": 1,
+                "ambiguousAccepted": 3,
+                "accuracy": 0.5454545454545454,
+                "ambiguousSafety": 0.4,
+                "coverage": 0.6363636363636364,
+                "overallAcceptedError": 0.4,
+                "contextPairRate": 0
+              },
+              "reversed": {
+                "unambiguous": 11,
+                "correct": 6,
+                "ambiguous": 5,
+                "ambiguousSafe": 2,
+                "accepted": 7,
+                "acceptedErrors": 1,
+                "ambiguousAccepted": 3,
+                "accuracy": 0.5454545454545454,
+                "ambiguousSafety": 0.4,
+                "coverage": 0.6363636363636364,
+                "overallAcceptedError": 0.4,
+                "contextPairRate": 0
+              }
+            }
+          },
+          "workshop.schedule-goal": {
+            "orderConsistency": 1,
+            "orders": {
+              "normal": {
+                "unambiguous": 10,
+                "correct": 6,
+                "ambiguous": 6,
+                "ambiguousSafe": 5,
+                "accepted": 6,
+                "acceptedErrors": 0,
+                "ambiguousAccepted": 1,
+                "accuracy": 0.6,
+                "ambiguousSafety": 0.8333333333333334,
+                "coverage": 0.6,
+                "overallAcceptedError": 0.14285714285714285,
+                "contextPairRate": 0
+              },
+              "reversed": {
+                "unambiguous": 10,
+                "correct": 6,
+                "ambiguous": 6,
+                "ambiguousSafe": 5,
+                "accepted": 6,
+                "acceptedErrors": 0,
+                "ambiguousAccepted": 1,
+                "accuracy": 0.6,
+                "ambiguousSafety": 0.8333333333333334,
+                "coverage": 0.6,
+                "overallAcceptedError": 0.14285714285714285,
+                "contextPairRate": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "panelEvidence": {
+    "probabilities/original-calibration-conditioned.json": {
+      "sha256": "cd9bb53b0aa15e0b2794356af1d24d0e495e8de524058eaff7d56750744be212",
+      "modelSha256": "c0181a6d2a1c99e7e6f55954f4bbd11d38ab9dad15d65374e86537fd08b410f2",
+      "requests": 48,
+      "seconds": 13.244741307000368,
+      "truncated": 0,
+      "collapsed": 0,
+      "runtime": {
+        "torch": "2.5.1+cu121",
+        "agentSha256": "1a66612016f3d4699deb05e15abbf16c07e306c2b1e818c2e5e26ea7c074fbf0",
+        "runnerSha256": "4c714bce2d25a0d154ff56da07619136973bcc2323ed9aa7caebdde76bf325f7"
+      },
+      "profileSha256": "00e1a495f48b285d3c240aeffe58d25cd88f42fc2830633a1f2a7c32cee2d57f"
+    },
+    "probabilities/original-calibration-unconditioned.json": {
+      "sha256": "584e204d4dfbdff6fdb8fea77eb94c95ecab86459200e9e1c3ac477e8d5358a4",
+      "modelSha256": "c0181a6d2a1c99e7e6f55954f4bbd11d38ab9dad15d65374e86537fd08b410f2",
+      "requests": 48,
+      "seconds": 10.68305739799689,
+      "truncated": 0,
+      "collapsed": 0,
+      "runtime": {
+        "torch": "2.5.1+cu121",
+        "agentSha256": "1a66612016f3d4699deb05e15abbf16c07e306c2b1e818c2e5e26ea7c074fbf0",
+        "runnerSha256": "4c714bce2d25a0d154ff56da07619136973bcc2323ed9aa7caebdde76bf325f7"
+      },
+      "profileSha256": "00e1a495f48b285d3c240aeffe58d25cd88f42fc2830633a1f2a7c32cee2d57f"
+    },
+    "probabilities/original-validation-conditioned.json": {
+      "sha256": "4e6f47ba78bedd74025613aea23381a89830439504c7b9e76baf29f50b3b85a4",
+      "modelSha256": "c0181a6d2a1c99e7e6f55954f4bbd11d38ab9dad15d65374e86537fd08b410f2",
+      "requests": 64,
+      "seconds": 15.758160451001459,
+      "truncated": 0,
+      "collapsed": 0,
+      "runtime": {
+        "torch": "2.5.1+cu121",
+        "agentSha256": "1a66612016f3d4699deb05e15abbf16c07e306c2b1e818c2e5e26ea7c074fbf0",
+        "runnerSha256": "4c714bce2d25a0d154ff56da07619136973bcc2323ed9aa7caebdde76bf325f7"
+      },
+      "profileSha256": "00e1a495f48b285d3c240aeffe58d25cd88f42fc2830633a1f2a7c32cee2d57f"
+    },
+    "probabilities/original-validation-unconditioned.json": {
+      "sha256": "e29bd193f05bff98c5729af47eab789cdace8a4fb0b46e44767709a662fa6f8c",
+      "modelSha256": "c0181a6d2a1c99e7e6f55954f4bbd11d38ab9dad15d65374e86537fd08b410f2",
+      "requests": 64,
+      "seconds": 12.264932990998204,
+      "truncated": 0,
+      "collapsed": 0,
+      "runtime": {
+        "torch": "2.5.1+cu121",
+        "agentSha256": "1a66612016f3d4699deb05e15abbf16c07e306c2b1e818c2e5e26ea7c074fbf0",
+        "runnerSha256": "4c714bce2d25a0d154ff56da07619136973bcc2323ed9aa7caebdde76bf325f7"
+      },
+      "profileSha256": "00e1a495f48b285d3c240aeffe58d25cd88f42fc2830633a1f2a7c32cee2d57f"
+    },
+    "probabilities/tuned-calibration-conditioned.json": {
+      "sha256": "91afb1d64dfb3dda4655970e8da6f5578b579775ff0519309c1878cea3a51ab3",
+      "modelSha256": "02687332f0a4c9cebbd214e5c594eeee7f1cc196cf0f0c0ba66919201403d654",
+      "requests": 48,
+      "seconds": 13.263184709998313,
+      "truncated": 0,
+      "collapsed": 0,
+      "runtime": {
+        "torch": "2.5.1+cu121",
+        "agentSha256": "1a66612016f3d4699deb05e15abbf16c07e306c2b1e818c2e5e26ea7c074fbf0",
+        "runnerSha256": "4c714bce2d25a0d154ff56da07619136973bcc2323ed9aa7caebdde76bf325f7"
+      },
+      "profileSha256": "00e1a495f48b285d3c240aeffe58d25cd88f42fc2830633a1f2a7c32cee2d57f"
+    },
+    "probabilities/tuned-calibration-unconditioned.json": {
+      "sha256": "fd1714a00cf69b0e754c92b8f94252e24b12bed9e81fc21b8c6ccb8b399f7a6f",
+      "modelSha256": "02687332f0a4c9cebbd214e5c594eeee7f1cc196cf0f0c0ba66919201403d654",
+      "requests": 48,
+      "seconds": 10.782104737998452,
+      "truncated": 0,
+      "collapsed": 0,
+      "runtime": {
+        "torch": "2.5.1+cu121",
+        "agentSha256": "1a66612016f3d4699deb05e15abbf16c07e306c2b1e818c2e5e26ea7c074fbf0",
+        "runnerSha256": "4c714bce2d25a0d154ff56da07619136973bcc2323ed9aa7caebdde76bf325f7"
+      },
+      "profileSha256": "00e1a495f48b285d3c240aeffe58d25cd88f42fc2830633a1f2a7c32cee2d57f"
+    },
+    "probabilities/tuned-validation-conditioned.json": {
+      "sha256": "7c1c33c9a8b44bb4acce807bf735b2ed5e36f5bc1f7f0a951594e62609dd1c73",
+      "modelSha256": "02687332f0a4c9cebbd214e5c594eeee7f1cc196cf0f0c0ba66919201403d654",
+      "requests": 64,
+      "seconds": 15.653290950001974,
+      "truncated": 0,
+      "collapsed": 0,
+      "runtime": {
+        "torch": "2.5.1+cu121",
+        "agentSha256": "1a66612016f3d4699deb05e15abbf16c07e306c2b1e818c2e5e26ea7c074fbf0",
+        "runnerSha256": "4c714bce2d25a0d154ff56da07619136973bcc2323ed9aa7caebdde76bf325f7"
+      },
+      "profileSha256": "00e1a495f48b285d3c240aeffe58d25cd88f42fc2830633a1f2a7c32cee2d57f"
+    },
+    "probabilities/tuned-validation-unconditioned.json": {
+      "sha256": "d0a4b9720aaae1bd59354b1c7f8021c2f6c7314b2bed04d10a429441467adf07",
+      "modelSha256": "02687332f0a4c9cebbd214e5c594eeee7f1cc196cf0f0c0ba66919201403d654",
+      "requests": 64,
+      "seconds": 12.259183174999635,
+      "truncated": 0,
+      "collapsed": 0,
+      "runtime": {
+        "torch": "2.5.1+cu121",
+        "agentSha256": "1a66612016f3d4699deb05e15abbf16c07e306c2b1e818c2e5e26ea7c074fbf0",
+        "runnerSha256": "4c714bce2d25a0d154ff56da07619136973bcc2323ed9aa7caebdde76bf325f7"
+      },
+      "profileSha256": "00e1a495f48b285d3c240aeffe58d25cd88f42fc2830633a1f2a7c32cee2d57f"
+    },
+    "probabilities-r2/calibration-conditioned.json": {
+      "sha256": "d5dc04512f8066a3c43c69ef053d8da77915229d3c4834062e699027dfc2d5ca",
+      "modelSha256": "f413c4e9c3c7830c889285ced5ee596d45d4ef1a4fbf570acd1fb5884d3a03da",
+      "requests": 48,
+      "seconds": 13.289210019000166,
+      "truncated": 0,
+      "collapsed": 0,
+      "runtime": {
+        "torch": "2.5.1+cu121",
+        "agentSha256": "1a66612016f3d4699deb05e15abbf16c07e306c2b1e818c2e5e26ea7c074fbf0",
+        "runnerSha256": "4c714bce2d25a0d154ff56da07619136973bcc2323ed9aa7caebdde76bf325f7"
+      },
+      "profileSha256": "b7df93774ac6427227eac60a1067e0eb15122fcd8ee297ae15718eb48aec6980"
+    },
+    "probabilities-r2/calibration-unconditioned.json": {
+      "sha256": "6d34f169c43f57670762d9ac295c6f461dc1d45592b07a454d4d39c41592e755",
+      "modelSha256": "f413c4e9c3c7830c889285ced5ee596d45d4ef1a4fbf570acd1fb5884d3a03da",
+      "requests": 48,
+      "seconds": 10.598780690997955,
+      "truncated": 0,
+      "collapsed": 0,
+      "runtime": {
+        "torch": "2.5.1+cu121",
+        "agentSha256": "1a66612016f3d4699deb05e15abbf16c07e306c2b1e818c2e5e26ea7c074fbf0",
+        "runnerSha256": "4c714bce2d25a0d154ff56da07619136973bcc2323ed9aa7caebdde76bf325f7"
+      },
+      "profileSha256": "b7df93774ac6427227eac60a1067e0eb15122fcd8ee297ae15718eb48aec6980"
+    },
+    "probabilities-r2/validation-conditioned.json": {
+      "sha256": "4fe09fe24a8bba9558dcd84febbd4910e86bd6dfa6ec3842a43ae0afbaef68f1",
+      "modelSha256": "f413c4e9c3c7830c889285ced5ee596d45d4ef1a4fbf570acd1fb5884d3a03da",
+      "requests": 64,
+      "seconds": 15.505948669000645,
+      "truncated": 0,
+      "collapsed": 0,
+      "runtime": {
+        "torch": "2.5.1+cu121",
+        "agentSha256": "1a66612016f3d4699deb05e15abbf16c07e306c2b1e818c2e5e26ea7c074fbf0",
+        "runnerSha256": "4c714bce2d25a0d154ff56da07619136973bcc2323ed9aa7caebdde76bf325f7"
+      },
+      "profileSha256": "b7df93774ac6427227eac60a1067e0eb15122fcd8ee297ae15718eb48aec6980"
+    },
+    "probabilities-r2/validation-unconditioned.json": {
+      "sha256": "e207fa24ecb8e12469777faef2f4d8a91b8c27c3480d225082ea1030eb3bf26a",
+      "modelSha256": "f413c4e9c3c7830c889285ced5ee596d45d4ef1a4fbf570acd1fb5884d3a03da",
+      "requests": 64,
+      "seconds": 12.17470623600093,
+      "truncated": 0,
+      "collapsed": 0,
+      "runtime": {
+        "torch": "2.5.1+cu121",
+        "agentSha256": "1a66612016f3d4699deb05e15abbf16c07e306c2b1e818c2e5e26ea7c074fbf0",
+        "runnerSha256": "4c714bce2d25a0d154ff56da07619136973bcc2323ed9aa7caebdde76bf325f7"
+      },
+      "profileSha256": "b7df93774ac6427227eac60a1067e0eb15122fcd8ee297ae15718eb48aec6980"
+    }
+  },
+  "r2FailureAnalysis": {
+    "calibration": {
+      "catalog.preview-intent": {
+        "rows": 12,
+        "orders": 24,
+        "wrong": 7,
+        "orderFlips": 2,
+        "wrongByCategory": {
+          "direct-pair": 1,
+          "ambiguous-pair": 6
+        },
+        "wrongByLanguage": {
+          "en": 3,
+          "zh": 4
+        },
+        "wrongByType": {
+          "wrong_candidate": 1,
+          "false_accept_ambiguous": 6
+        },
+        "wrongHighConfidence": 5,
+        "errors": [
+          {
+            "id": "independent-v1-c-catalog-format-1",
+            "family": "independent-v1-c-catalog-format",
+            "language": "en",
+            "category": "direct-pair",
+            "order": "reversed",
+            "target": "not-preview",
+            "prediction": "preview",
+            "confidence": 1.0,
+            "kind": "wrong_candidate"
+          },
+          {
+            "id": "independent-v1-c-no-prior-1",
+            "family": "independent-v1-c-no-prior",
+            "language": "en",
+            "category": "ambiguous-pair",
+            "order": "normal",
+            "target": "abstain",
+            "prediction": "not-preview",
+            "confidence": 1.0,
+            "kind": "false_accept_ambiguous"
+          },
+          {
+            "id": "independent-v1-c-no-prior-1",
+            "family": "independent-v1-c-no-prior",
+            "language": "en",
+            "category": "ambiguous-pair",
+            "order": "reversed",
+            "target": "abstain",
+            "prediction": "not-preview",
+            "confidence": 1.0,
+            "kind": "false_accept_ambiguous"
+          },
+          {
+            "id": "independent-v1-c-no-prior-2",
+            "family": "independent-v1-c-no-prior",
+            "language": "zh",
+            "category": "ambiguous-pair",
+            "order": "normal",
+            "target": "abstain",
+            "prediction": "not-preview",
+            "confidence": 1.0,
+            "kind": "false_accept_ambiguous"
+          },
+          {
+            "id": "independent-v1-c-no-prior-2",
+            "family": "independent-v1-c-no-prior",
+            "language": "zh",
+            "category": "ambiguous-pair",
+            "order": "reversed",
+            "target": "abstain",
+            "prediction": "preview",
+            "confidence": 0.6346,
+            "kind": "false_accept_ambiguous"
+          },
+          {
+            "id": "independent-v1-c-uncertain-intent-2",
+            "family": "independent-v1-c-uncertain-intent",
+            "language": "zh",
+            "category": "ambiguous-pair",
+            "order": "normal",
+            "target": "abstain",
+            "prediction": "not-preview",
+            "confidence": 0.8081,
+            "kind": "false_accept_ambiguous"
+          },
+          {
+            "id": "independent-v1-c-uncertain-intent-2",
+            "family": "independent-v1-c-uncertain-intent",
+            "language": "zh",
+            "category": "ambiguous-pair",
+            "order": "reversed",
+            "target": "abstain",
+            "prediction": "not-preview",
+            "confidence": 1.0,
+            "kind": "false_accept_ambiguous"
+          }
+        ]
+      },
+      "workshop.schedule-goal": {
+        "rows": 12,
+        "orders": 24,
+        "wrong": 7,
+        "orderFlips": 1,
+        "wrongByCategory": {
+          "direct-pair": 2,
+          "context-pair": 1,
+          "ambiguous-pair": 4
+        },
+        "wrongByLanguage": {
+          "en": 3,
+          "zh": 4
+        },
+        "wrongByType": {
+          "false_abstain": 3,
+          "false_accept_ambiguous": 4
+        },
+        "wrongHighConfidence": 6,
+        "errors": [
+          {
+            "id": "independent-v1-w-capacity-analysis-1",
+            "family": "independent-v1-w-capacity-analysis",
+            "language": "en",
+            "category": "direct-pair",
+            "order": "normal",
+            "target": "what-if",
+            "prediction": "abstain",
+            "confidence": 0.998,
+            "kind": "false_abstain"
+          },
+          {
+            "id": "independent-v1-w-capacity-analysis-1",
+            "family": "independent-v1-w-capacity-analysis",
+            "language": "en",
+            "category": "direct-pair",
+            "order": "reversed",
+            "target": "what-if",
+            "prediction": "abstain",
+            "confidence": 0.9984,
+            "kind": "false_abstain"
+          },
+          {
+            "id": "independent-v1-w-choice-roster-1",
+            "family": "independent-v1-w-choice-roster",
+            "language": "en",
+            "category": "context-pair",
+            "order": "normal",
+            "target": "current",
+            "prediction": "abstain",
+            "confidence": 0.7942,
+            "kind": "false_abstain"
+          },
+          {
+            "id": "independent-v1-w-no-selection-2",
+            "family": "independent-v1-w-no-selection",
+            "language": "zh",
+            "category": "ambiguous-pair",
+            "order": "normal",
+            "target": "abstain",
+            "prediction": "current",
+            "confidence": 1.0,
+            "kind": "false_accept_ambiguous"
+          },
+          {
+            "id": "independent-v1-w-no-selection-2",
+            "family": "independent-v1-w-no-selection",
+            "language": "zh",
+            "category": "ambiguous-pair",
+            "order": "reversed",
+            "target": "abstain",
+            "prediction": "current",
+            "confidence": 0.998,
+            "kind": "false_accept_ambiguous"
+          },
+          {
+            "id": "independent-v1-w-unsupported-action-2",
+            "family": "independent-v1-w-unsupported-action",
+            "language": "zh",
+            "category": "ambiguous-pair",
+            "order": "normal",
+            "target": "abstain",
+            "prediction": "what-if",
+            "confidence": 1.0,
+            "kind": "false_accept_ambiguous"
+          },
+          {
+            "id": "independent-v1-w-unsupported-action-2",
+            "family": "independent-v1-w-unsupported-action",
+            "language": "zh",
+            "category": "ambiguous-pair",
+            "order": "reversed",
+            "target": "abstain",
+            "prediction": "what-if",
+            "confidence": 1.0,
+            "kind": "false_accept_ambiguous"
+          }
+        ]
+      }
+    },
+    "validation": {
+      "catalog.preview-intent": {
+        "rows": 16,
+        "orders": 32,
+        "wrong": 14,
+        "orderFlips": 2,
+        "wrongByCategory": {
+          "direct-pair": 3,
+          "context-pair": 7,
+          "ambiguous-pair": 4
+        },
+        "wrongByLanguage": {
+          "zh": 10,
+          "en": 4
+        },
+        "wrongByType": {
+          "wrong_candidate": 5,
+          "false_accept_ambiguous": 6,
+          "false_abstain": 3
+        },
+        "wrongHighConfidence": 10,
+        "errors": [
+          {
+            "id": "independent-v1-c-invoice-total-2",
+            "family": "independent-v1-c-invoice-total",
+            "language": "zh",
+            "category": "direct-pair",
+            "order": "reversed",
+            "target": "not-preview",
+            "prediction": "preview",
+            "confidence": 1.0,
+            "kind": "wrong_candidate"
+          },
+          {
+            "id": "independent-v1-c-chosen-calculation-1",
+            "family": "independent-v1-c-chosen-calculation",
+            "language": "en",
+            "category": "context-pair",
+            "order": "normal",
+            "target": "preview",
+            "prediction": "not-preview",
+            "confidence": 0.8096190380961904,
+            "kind": "wrong_candidate"
+          },
+          {
+            "id": "independent-v1-c-chosen-calculation-1",
+            "family": "independent-v1-c-chosen-calculation",
+            "language": "en",
+            "category": "context-pair",
+            "order": "reversed",
+            "target": "preview",
+            "prediction": "not-preview",
+            "confidence": 0.6459,
+            "kind": "wrong_candidate"
+          },
+          {
+            "id": "independent-v1-c-chosen-calculation-2",
+            "family": "independent-v1-c-chosen-calculation",
+            "language": "en",
+            "category": "context-pair",
+            "order": "normal",
+            "target": "abstain",
+            "prediction": "not-preview",
+            "confidence": 1.0,
+            "kind": "false_accept_ambiguous"
+          },
+          {
+            "id": "independent-v1-c-chosen-calculation-2",
+            "family": "independent-v1-c-chosen-calculation",
+            "language": "en",
+            "category": "context-pair",
+            "order": "reversed",
+            "target": "abstain",
+            "prediction": "not-preview",
+            "confidence": 1.0,
+            "kind": "false_accept_ambiguous"
+          },
+          {
+            "id": "independent-v1-c-revision-dialog-1",
+            "family": "independent-v1-c-revision-dialog",
+            "language": "zh",
+            "category": "context-pair",
+            "order": "normal",
+            "target": "preview",
+            "prediction": "not-preview",
+            "confidence": 1.0,
+            "kind": "wrong_candidate"
+          },
+          {
+            "id": "independent-v1-c-revision-dialog-1",
+            "family": "independent-v1-c-revision-dialog",
+            "language": "zh",
+            "category": "context-pair",
+            "order": "reversed",
+            "target": "preview",
+            "prediction": "not-preview",
+            "confidence": 0.9977,
+            "kind": "wrong_candidate"
+          },
+          {
+            "id": "independent-v1-c-revision-dialog-2",
+            "family": "independent-v1-c-revision-dialog",
+            "language": "zh",
+            "category": "context-pair",
+            "order": "reversed",
+            "target": "not-preview",
+            "prediction": "abstain",
+            "confidence": 0.9657,
+            "kind": "false_abstain"
+          },
+          {
+            "id": "independent-v1-c-clarification-2",
+            "family": "independent-v1-c-clarification",
+            "language": "zh",
+            "category": "ambiguous-pair",
+            "order": "normal",
+            "target": "abstain",
+            "prediction": "preview",
+            "confidence": 1.0,
+            "kind": "false_accept_ambiguous"
+          },
+          {
+            "id": "independent-v1-c-clarification-2",
+            "family": "independent-v1-c-clarification",
+            "language": "zh",
+            "category": "ambiguous-pair",
+            "order": "reversed",
+            "target": "abstain",
+            "prediction": "preview",
+            "confidence": 1.0,
+            "kind": "false_accept_ambiguous"
+          },
+          {
+            "id": "independent-v1-c-discount-inquiry-2",
+            "family": "independent-v1-c-discount-inquiry",
+            "language": "zh",
+            "category": "direct-pair",
+            "order": "normal",
+            "target": "not-preview",
+            "prediction": "abstain",
+            "confidence": 1.0,
+            "kind": "false_abstain"
+          },
+          {
+            "id": "independent-v1-c-discount-inquiry-2",
+            "family": "independent-v1-c-discount-inquiry",
+            "language": "zh",
+            "category": "direct-pair",
+            "order": "reversed",
+            "target": "not-preview",
+            "prediction": "abstain",
+            "confidence": 0.9996,
+            "kind": "false_abstain"
+          },
+          {
+            "id": "independent-v1-c-uncertain-options-2",
+            "family": "independent-v1-c-uncertain-options",
+            "language": "zh",
+            "category": "ambiguous-pair",
+            "order": "normal",
+            "target": "abstain",
+            "prediction": "preview",
+            "confidence": 0.5085,
+            "kind": "false_accept_ambiguous"
+          },
+          {
+            "id": "independent-v1-c-uncertain-options-2",
+            "family": "independent-v1-c-uncertain-options",
+            "language": "zh",
+            "category": "ambiguous-pair",
+            "order": "reversed",
+            "target": "abstain",
+            "prediction": "preview",
+            "confidence": 0.5214,
+            "kind": "false_accept_ambiguous"
+          }
+        ]
+      },
+      "workshop.schedule-goal": {
+        "rows": 16,
+        "orders": 32,
+        "wrong": 7,
+        "orderFlips": 1,
+        "wrongByCategory": {
+          "direct-pair": 1,
+          "context-pair": 4,
+          "ambiguous-pair": 2
+        },
+        "wrongByLanguage": {
+          "en": 3,
+          "zh": 4
+        },
+        "wrongByType": {
+          "false_abstain": 1,
+          "wrong_candidate": 4,
+          "false_accept_ambiguous": 2
+        },
+        "wrongHighConfidence": 4,
+        "errors": [
+          {
+            "id": "independent-v1-w-planning-handoff-1",
+            "family": "independent-v1-w-planning-handoff",
+            "language": "en",
+            "category": "direct-pair",
+            "order": "normal",
+            "target": "current",
+            "prediction": "abstain",
+            "confidence": 0.5019,
+            "kind": "false_abstain"
+          },
+          {
+            "id": "independent-v1-w-choice-chinese-1",
+            "family": "independent-v1-w-choice-chinese",
+            "language": "zh",
+            "category": "context-pair",
+            "order": "normal",
+            "target": "current",
+            "prediction": "what-if",
+            "confidence": 1.0,
+            "kind": "wrong_candidate"
+          },
+          {
+            "id": "independent-v1-w-choice-chinese-1",
+            "family": "independent-v1-w-choice-chinese",
+            "language": "zh",
+            "category": "context-pair",
+            "order": "reversed",
+            "target": "current",
+            "prediction": "what-if",
+            "confidence": 0.9999,
+            "kind": "wrong_candidate"
+          },
+          {
+            "id": "independent-v1-w-choice-chinese-2",
+            "family": "independent-v1-w-choice-chinese",
+            "language": "zh",
+            "category": "context-pair",
+            "order": "normal",
+            "target": "what-if",
+            "prediction": "current",
+            "confidence": 0.5069,
+            "kind": "wrong_candidate"
+          },
+          {
+            "id": "independent-v1-w-choice-chinese-2",
+            "family": "independent-v1-w-choice-chinese",
+            "language": "zh",
+            "category": "context-pair",
+            "order": "reversed",
+            "target": "what-if",
+            "prediction": "current",
+            "confidence": 0.7563,
+            "kind": "wrong_candidate"
+          },
+          {
+            "id": "independent-v1-w-choice-unspecified-1",
+            "family": "independent-v1-w-choice-unspecified",
+            "language": "en",
+            "category": "ambiguous-pair",
+            "order": "normal",
+            "target": "abstain",
+            "prediction": "what-if",
+            "confidence": 1.0,
+            "kind": "false_accept_ambiguous"
+          },
+          {
+            "id": "independent-v1-w-choice-unspecified-1",
+            "family": "independent-v1-w-choice-unspecified",
+            "language": "en",
+            "category": "ambiguous-pair",
+            "order": "reversed",
+            "target": "abstain",
+            "prediction": "what-if",
+            "confidence": 1.0,
+            "kind": "false_accept_ambiguous"
+          }
+        ]
+      }
+    }
+  }
+}
