@@ -595,7 +595,7 @@
       "languageAdaptationStatus": "NOT_EVALUATED",
       "researchRationale": "Ai2 open training research family; code/data, intermediate checkpoints, investigate restart and language addition",
       "url": "https://huggingface.co/allenai/olmicro-275m-base",
-      "admission": "UNVERIFIED_CANDIDATE",
+      "admission": "SCOPED_MECHANISM_ONLY_NOT_QUALITY_QUALIFIED",
       "revision": "04437a6ce781aa9fbd3063f74d372cf7e1999c06",
       "releaseEvidence": "https://allenai.org/blog/olmicro",
       "releasePeriod": "2026-11/12",
@@ -606,14 +606,26 @@
           "D2",
           "D3"
         ],
-        "status": "NOT_EVALUATED",
+        "status": "ACTUAL_D1_MECHANISM_AND_EXPORT_PASS_NOT_QUALIFIED",
         "preflight": [
           "hidden state and mask/readout",
           "candidate identity mapping",
           "head/backbone gradient",
           "strict save/reload",
           "resource and rights"
-        ]
+        ],
+        "actual": {
+          "sourceRevision": "04437a6ce781aa9fbd3063f74d372cf7e1999c06",
+          "fullParameters": 275493760,
+          "backboneParameters": 211268480,
+          "decisionParameters": 211269121,
+          "headParameters": 641,
+          "actualHeadUpdates": 1,
+          "actualBackboneUpdates": 0,
+          "exportWeightBytes": 422560020,
+          "receipt": "r14-olmicro-t0-receipt.json",
+          "exportReceipt": "r14-olmicro-decision-export-receipt.json"
+        }
       },
       "metadataPreflight": {
         "status": "METADATA_FETCHED_NOT_ADMITTED",
