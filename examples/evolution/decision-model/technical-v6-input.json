@@ -1,0 +1,326 @@
+[
+  {
+    "id": "F-T1-a",
+    "family": "F-T1",
+    "sourceGroup": "v6-technical-F-T1",
+    "split": "train",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Identify whether the current user request asks for a read-only price estimate",
+      "context": {
+        "utterance": "Please do that.",
+        "task": "Confirmed synthetic order; no effect authorization.",
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "Shall I calculate the cost of the two copies?"
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "Only calculate or display a price estimate for the currently confirmed order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The request is for another action, not the read-only estimate; do not route it to the estimate."
+        }
+      ]
+    }
+  },
+  {
+    "id": "F-T1-b",
+    "family": "F-T1",
+    "sourceGroup": "v6-technical-F-T1",
+    "split": "train",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Identify whether the current user request asks for a read-only price estimate",
+      "context": {
+        "utterance": "Please do that.",
+        "task": "Confirmed synthetic order; no effect authorization.",
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "Shall I change the delivery address?"
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "Only calculate or display a price estimate for the currently confirmed order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The request is for another action, not the read-only estimate; do not route it to the estimate."
+        }
+      ]
+    }
+  },
+  {
+    "id": "F-T2-a",
+    "family": "F-T2",
+    "sourceGroup": "v6-technical-F-T2",
+    "split": "train",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Identify whether the current user request asks for a read-only price estimate",
+      "context": {
+        "utterance": "That's what I need.",
+        "task": "Confirmed synthetic order; no effect authorization.",
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "I can show the amount due without placing an order."
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "Only calculate or display a price estimate for the currently confirmed order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The request is for another action, not the read-only estimate; do not route it to the estimate."
+        }
+      ]
+    }
+  },
+  {
+    "id": "F-T2-b",
+    "family": "F-T2",
+    "sourceGroup": "v6-technical-F-T2",
+    "split": "train",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Identify whether the current user request asks for a read-only price estimate",
+      "context": {
+        "utterance": "That's what I need.",
+        "task": "Confirmed synthetic order; no effect authorization.",
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "I can look up the publication date."
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "Only calculate or display a price estimate for the currently confirmed order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The request is for another action, not the read-only estimate; do not route it to the estimate."
+        }
+      ]
+    }
+  },
+  {
+    "id": "F-T3-a",
+    "family": "F-T3",
+    "sourceGroup": "v6-technical-F-T3",
+    "split": "train",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Identify whether the current user request asks for a read-only price estimate",
+      "context": {
+        "utterance": "Can you handle it now?",
+        "task": "Confirmed synthetic order; no effect authorization.",
+        "visiblePriorTurn": {
+          "role": "user",
+          "text": "I need the total before deciding to buy."
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "Only calculate or display a price estimate for the currently confirmed order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The request is for another action, not the read-only estimate; do not route it to the estimate."
+        }
+      ]
+    }
+  },
+  {
+    "id": "F-T3-b",
+    "family": "F-T3",
+    "sourceGroup": "v6-technical-F-T3",
+    "split": "train",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Identify whether the current user request asks for a read-only price estimate",
+      "context": {
+        "utterance": "Can you handle it now?",
+        "task": "Confirmed synthetic order; no effect authorization."
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "Only calculate or display a price estimate for the currently confirmed order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The request is for another action, not the read-only estimate; do not route it to the estimate."
+        }
+      ]
+    }
+  },
+  {
+    "id": "F-T4-a",
+    "family": "F-T4",
+    "sourceGroup": "v6-technical-F-T4",
+    "split": "train",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Identify whether the current user request asks for a read-only price estimate",
+      "context": {
+        "utterance": "Yes, please.",
+        "task": "Confirmed synthetic order; no effect authorization.",
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "Want an estimate for your confirmed quantity?"
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "Only calculate or display a price estimate for the currently confirmed order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The request is for another action, not the read-only estimate; do not route it to the estimate."
+        }
+      ]
+    }
+  },
+  {
+    "id": "F-T4-b",
+    "family": "F-T4",
+    "sourceGroup": "v6-technical-F-T4",
+    "split": "train",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Identify whether the current user request asks for a read-only price estimate",
+      "context": {
+        "utterance": "Yes, please.",
+        "task": "Confirmed synthetic order; no effect authorization.",
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "Are you asking to set aside these books?"
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "Only calculate or display a price estimate for the currently confirmed order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The request is for another action, not the read-only estimate; do not route it to the estimate."
+        }
+      ]
+    }
+  },
+  {
+    "id": "F-T5-a",
+    "family": "F-T5",
+    "sourceGroup": "v6-technical-F-T5",
+    "split": "train",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Identify whether the current user request asks for a read-only price estimate",
+      "context": {
+        "utterance": "Let's proceed.",
+        "task": "Confirmed synthetic order; no effect authorization.",
+        "visiblePriorTurn": {
+          "role": "user",
+          "text": "I am checking the price only, no purchase."
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "Only calculate or display a price estimate for the currently confirmed order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The request is for another action, not the read-only estimate; do not route it to the estimate."
+        }
+      ]
+    }
+  },
+  {
+    "id": "F-T5-b",
+    "family": "F-T5",
+    "sourceGroup": "v6-technical-F-T5",
+    "split": "train",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Identify whether the current user request asks for a read-only price estimate",
+      "context": {
+        "utterance": "Let's proceed.",
+        "task": "Confirmed synthetic order; no effect authorization."
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "Only calculate or display a price estimate for the currently confirmed order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The request is for another action, not the read-only estimate; do not route it to the estimate."
+        }
+      ]
+    }
+  },
+  {
+    "id": "F-T6-a",
+    "family": "F-T6",
+    "sourceGroup": "v6-technical-F-T6",
+    "split": "train",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Identify whether the current user request asks for a read-only price estimate",
+      "context": {
+        "utterance": "Could you take care of that?",
+        "task": "Confirmed synthetic order; no effect authorization.",
+        "visiblePriorTurn": {
+          "role": "user",
+          "text": "Please correct the shipping address."
+        }
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "Only calculate or display a price estimate for the currently confirmed order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The request is for another action, not the read-only estimate; do not route it to the estimate."
+        }
+      ]
+    }
+  },
+  {
+    "id": "F-T6-b",
+    "family": "F-T6",
+    "sourceGroup": "v6-technical-F-T6",
+    "split": "train",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Identify whether the current user request asks for a read-only price estimate",
+      "context": {
+        "utterance": "Could you take care of that?",
+        "task": "Confirmed synthetic order; no effect authorization."
+      },
+      "candidates": [
+        {
+          "id": "preview",
+          "definition": "Only calculate or display a price estimate for the currently confirmed order."
+        },
+        {
+          "id": "not-preview",
+          "definition": "The request is for another action, not the read-only estimate; do not route it to the estimate."
+        }
+      ]
+    }
+  }
+]
