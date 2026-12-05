@@ -6,6 +6,7 @@ import { root, packedSkill, verifyPackedSkill } from './sdk-capability-catalog.m
 
 // 独立预期名单；不能由被测包或其 README 生成。
 const values = [
+  'WorkflowEndpointElement', 'ExternalWorkflowElement', 'httpWorkflowTransport',
   'KernelLifecycle', 'WorkflowElement', 'XStateWorkflowElement', 'NativeWorkflowContext',
   'StandardWorkflowSession', 'routeWorkflowOutcome', 'JsonReader', 'YamlReader',
   'readJson', 'readYaml', 'writeJson', 'writeYaml', 'BoundedQueryElement',
@@ -21,6 +22,7 @@ const values = [
   'selectMemoryContext', 'compactMemoryContext', 'validateMemoryArtifact', 'assembleMemoryModelRequest', 'generateMemoryModel',
 ].sort();
 const types = [
+  'WorkflowIdentity', 'WorkflowCall', 'WorkflowReply', 'WorkflowTransport', 'WorkflowEndpointOptions',
   'CorePackageMetadata', 'DomainAppContext', 'LifecycleInitContext', 'PackageInitElement',
   'StaticCorePackage', 'LifecycleLogRecord', 'LifecycleLogger', 'StandardWorkflowOutcome',
   'WorkflowLimits', 'WorkflowRoutes', 'StandardJsonValue', 'StandardFileOutcome',
@@ -51,8 +53,8 @@ const types = [
 
 /** 安装后检查实际字节、公开根运行行为并准备类型探针；调用者仍须完成原有 TYPECHECK。 */
 export function verifyS05InstalledStandard({ packageDir, installed, consumer, actorConsumer, consumerNode, packedPaths, run }) {
-  assert.equal(values.length,46); assert.equal(types.length,152);
-  assert.equal(new Set(values).size,46); assert.equal(new Set(types).size,152);
+  assert.equal(values.length,49); assert.equal(types.length,157);
+  assert.equal(new Set(values).size,49); assert.equal(new Set(types).size,157);
   assert.ok(packedPaths.includes('README.md'));
   assert.ok(packedPaths.includes('dist/standard-cli.js'));
   assert.ok(packedPaths.includes('dist/standard-cli.d.ts'));
