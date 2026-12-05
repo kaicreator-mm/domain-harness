@@ -6,7 +6,7 @@ SOURCE_DECISIONS=#1563/7392322105,#1563/7392562594,#1563/7392828569,#1563/741170
 
 | 版本 | 唯一主 Issue | 正式规划内容 | 当前状态 |
 | --- | --- | --- | --- |
-| 0.11.9 | [#1619](https://github.com/kaicreator-mm/domain-harness/issues/1619) | SDK 架构优化、Ext 可复用组件库首期交付与进化准备；最终 SDK rewrite qualification | IMPLEMENTATION_IN_PROGRESS |
+| 0.11.9 | [#1619](https://github.com/kaicreator-mm/domain-harness/issues/1619) | SDK 架构优化、Ext 可复用组件库首期交付与进化准备；最终 SDK rewrite qualification | COMPLETED_SCOPED / RELEASE_NOT_AUTHORIZED |
 | 0.11.10 | [#1847](https://github.com/kaicreator-mm/domain-harness/issues/1847) | 类型决策模型微调与进化 | PLANNED_SCOPE_ONLY |
 | 0.11.11 | [#1848](https://github.com/kaicreator-mm/domain-harness/issues/1848) | 动态智能成果固化（原 .10 顺延） | PLANNED_SCOPE_ONLY |
 | 0.11.12 | [#1849](https://github.com/kaicreator-mm/domain-harness/issues/1849) | 已有领域资产进化（原 .11 顺延） | PLANNED_SCOPE_ONLY |
@@ -19,6 +19,7 @@ SOURCE_DECISIONS=#1563/7392322105,#1563/7392562594,#1563/7392828569,#1563/741170
 - .12：从真实业务结果及 lineage 归因已有 Knowledge/Rule/Context/Prompt/Model/Function/父子当前 Workflow 等问题，LLM 与确定性/形式化工具协作、证据不足 UNKNOWN；有界修复、独立前后对照、未来真实消费/反馈。扩展 .9 V5，不重复历史 E01–E07。
 - .11/.12 共用候选→独立验证→授权→兼容根合同版本交付→真实消费/反馈及回退；不相容则拒绝或显式 Domain App 版本变更。Shadow Qualification 和 Governed Promotion 是共同生命周期，不是单独顺延版本。11月21日 R6 #7050409997 仅历史；正确来源为12月3日两起点产品范围及纠错收据。按实际依赖并行，不强制 .10 特定模型质量阻塞全部 .11/.12，也不强制 .11 全部完成后才修复现有资产。
 - .9 是原 0.11.0–.9 SDK train 最终重构/资格；.10–.12 为项目 Evolution 建设阶段，主要 Business/Extension，不是强制 SDK 再重构或独立 Backend/Forge/Simulator 发布编号。后续各阶段当前只登记范围，不是实施准入或已发布。无需重复历史审核；仅实际变化受影响验证。
+- .9 最终开发交付已完成（2026-12-05）：[当前交付索引](./DomainHarness_v0.11.9_DELIVERY.md)，[独立最终裁决](https://github.com/kaicreator-mm/domain-harness/issues/1854#issuecomment-7432639615)，exact CI3481 SUCCESS，P0/P1/P2=0/0/0。SDK49/157、12 Ext/36、实际 W1–W3/S1–S2 与 16 个实际工件通过。独立发布授权仍待 Owner；.10–.12 保持原规划状态。本条仅更新实际交付状态，不改变编号、范围或发布授权。
 <!-- /DH_V011X_CANONICAL_REMAINING_VERSION_INDEX -->
 
 <!-- DH_V011X_PROJECT_ARCHITECTURE_SCOPE_RECONCILIATION -->
