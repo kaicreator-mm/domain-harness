@@ -11,7 +11,7 @@ type Facts=Readonly<{tasks:readonly Task[];current?:Policy;scenarios:readonly Po
 export type WorkshopDecisionInput=Confirmed|string;
 type Prior=Readonly<{role:'user'|'assistant';text:string}>;
 const stop=(status:'ASK'|'UNKNOWN'|'REJECT',code:string):StandardWorkflowOutcome<never>=>({status,reason:{code,message:code}});
-type Observation=Readonly<{runId:string;scopeId:string;request:TypedDecisionRequest;outcome:StandardWorkflowOutcome<TypedDecisionResult>;label:'UNLABELED'}>;
+type Observation=Readonly<{runId:string;scopeId:string;request:TypedDecisionRequest;outcome:StandardWorkflowOutcome<TypedDecisionResult>;label:'UNLABELED';source?:'structured-user'}>;
 /** Existing native Workshop remains authority; model suggests a goal only.
  * Caller owns authenticated user confirmation and current snapshot, never supplies
  * model output itself as the confirmation. No effect or calendar modification.
@@ -26,6 +26,7 @@ export function runWorkshopDecision(input:WorkshopDecisionInput,facts:Facts,solv
   if(!snapshot.current||!options.current())return stop('UNKNOWN','WORKSHOP_CURRENT_UNPROVEN');
   const valid=validateTasks(snapshot.tasks,snapshot.current);if(valid.status!=='COMPLETE')return valid;
   if(snapshot.scenarios.length>16||new Set(snapshot.scenarios.map(p=>p.revision)).size!==snapshot.scenarios.length)return stop('REJECT','WORKSHOP_SCENARIOS_INVALID');
+  if(typeof input!=='string'&&options.structuredGoal)return stop('REJECT','WORKSHOP_STRUCTURED_GOAL_CONFLICT');
   let selected:Confirmed;
   if(typeof input!=='string')selected=input;
   else {
@@ -40,7 +41,7 @@ export function runWorkshopDecision(input:WorkshopDecisionInput,facts:Facts,solv
      context:{utterance:input,task:'Read-only Workshop scheduling; user confirms goal and hypothetical calendar.',currentPolicy:{revision:snapshot.current.revision,horizon:snapshot.current.horizon,closed:snapshot.current.closed},scenarioOptions:eligible.map(p=>({revision:p.revision,horizon:p.horizon,closed:p.closed})),...(options.prior?{visiblePriorTurn:options.prior}:{})},
      candidates:[{id:'current',definition:'Plan using the currently authorized workshop calendar.'},{id:'what-if',definition:'Compare or plan using a hypothetical calendar, selected by the user.'}]};
     const decision=await decideWithStructuredContext(root,request,options.current,options.decision,options.structuredGoal);
-    options.observe?.(structuredClone({runId:root.runId,scopeId:root.scopeId,request,outcome:decision,label:'UNLABELED'}));
+    options.observe?.(structuredClone({runId:root.runId,scopeId:root.scopeId,request,outcome:decision,label:'UNLABELED',...(options.structuredGoal?{source:'structured-user' as const}:{})}));
     if(decision.status!=='COMPLETE')return decision;
     if(decision.value.kind!=='choice'||!['current','what-if'].includes(decision.value.candidateId))return stop('ASK','WORKSHOP_GOAL_UNRESOLVED');
     const confirmed=await root.invoke(()=>options.confirm((decision.value as {candidateId:Goal}).candidateId));

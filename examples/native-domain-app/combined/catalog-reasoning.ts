@@ -24,7 +24,7 @@ export interface CatalogDecisionObservation {
   readonly runId:string;readonly scopeId:string;
   readonly request:TypedDecisionRequest;
   readonly outcome:Outcome<TypedDecisionResult>;
-  readonly guard?:Outcome<Plan>;
+  readonly guard?:Outcome<Plan>; readonly source?:'structured-user';
 }
 export interface CatalogReasoningOptions {
   /** Trusted read-only observation; never forwarded to the model. */
@@ -155,6 +155,7 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
     epoch++;
     const basis={rule:'catalog-policy',version:demand.revision,applicability:'confirmed-request',domain:'catalog',strategy:'catalog-'+topology,workflowRef:'catalog-reasoning'};
     root.recordDecision({...basis,phase:'feedback',selected:'quantity-confirmed',reason:'user-response',feedback:'quantity-updated'});
+    if(options.structuredPreview&&(options.model||options.previewExperience))return deny('CATALOG_STRUCTURED_PREVIEW_CONFLICT');
     const intent=options.previewIntent?.trim();
     if(intent!==undefined&&(intent.length===0||intent.length>256))return deny('CATALOG_PREVIEW_INTENT_INVALID');
     let typedPreview=false;
@@ -171,7 +172,7 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
       };
       const decision=await decideWithStructuredContext(root,request,options.current,options.typedDecision,options.structuredPreview);
       const reportDecision=(guard?:Outcome<Plan>)=>options.observeDecision?.(structuredClone({
-        runId:root.runId,scopeId:root.scopeId,request,outcome:decision,...(guard?{guard}:{})
+        runId:root.runId,scopeId:root.scopeId,request,outcome:decision,...(options.structuredPreview?{source:'structured-user' as const}:{}),...(guard?{guard}:{})
       }));
       if(decision.status!=='COMPLETE'){reportDecision();return decision;}
       if(decision.value.kind!=='choice'||decision.value.candidateId!=='preview'){
@@ -185,7 +186,7 @@ export async function runCatalogReasoning(catalog: BookCatalogElement, input: Bo
       const verifiedQuote=catalog.verifyCurrent(demand,candidateQuote.value);
       reportDecision(verifiedQuote);
       if(verifiedQuote.status!=='COMPLETE')return deny('CATALOG_TYPED_PREVIEW_STALE');
-      root.recordDecision({...basis,phase:'verification',selected:'typed-preview',reason:'actual-current-quote',verification:'authority-readback',outcomeStatus:'COMPLETE'});
+      root.recordDecision({...basis,phase:'verification',selected:'typed-preview',reason:options.structuredPreview?'structured-user-current-quote':'actual-current-quote',verification:'authority-readback',outcomeStatus:'COMPLETE'});
       typedPreview=true;
       nativePreview=true;
     }
