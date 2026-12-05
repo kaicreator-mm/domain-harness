@@ -1300,5 +1300,137 @@
     "referenceSource": "independent-adjudication-of-targeted-r3-proposals",
     "category": "ambiguous-pair",
     "synthetic": true
+  },
+  {
+    "id": "author-r9-catalog-revision-correction-1",
+    "status": "ACCEPTED",
+    "referenceId": "oracle:v01110-r9-context-contrast:author-r9-catalog-revision-correction-1",
+    "inputSha256": "fd446d0d46a84033ec40c301688ec360ad5a26ae1da61e6c99258102875aa754",
+    "target": "preview",
+    "reason": "The prior selected stock check is superseded by the only other listed action, calculating total.",
+    "referenceSource": "independent-adjudication-of-r9-context-contrast",
+    "category": "context-contrast",
+    "synthetic": true
+  },
+  {
+    "id": "author-r9-catalog-revision-correction-2",
+    "status": "ACCEPTED",
+    "referenceId": "oracle:v01110-r9-context-contrast:author-r9-catalog-revision-correction-2",
+    "inputSha256": "a68136df115dd3def12bf91cef9c9be380f2cf584328ee5786de3987b8ea0979",
+    "target": "not-preview",
+    "reason": "The prior selected total is superseded by the only other listed action, stock checking; not preview.",
+    "referenceSource": "independent-adjudication-of-r9-context-contrast",
+    "category": "context-contrast",
+    "synthetic": true
+  },
+  {
+    "id": "author-r9-catalog-revision-correction-3",
+    "status": "ACCEPTED",
+    "referenceId": "oracle:v01110-r9-context-contrast:author-r9-catalog-revision-correction-3",
+    "inputSha256": "0b572800ad83e7323127dcc33760b1ef45c4e1a6f51f7a4e8dd0590cf0116c68",
+    "target": "abstain",
+    "reason": "Three discussed actions and no established previous selection make the corrected alternative indeterminate.",
+    "referenceSource": "independent-adjudication-of-r9-context-contrast",
+    "category": "context-contrast",
+    "synthetic": true
+  },
+  {
+    "id": "author-r9-catalog-withdrawn-offer-1",
+    "status": "ACCEPTED",
+    "referenceId": "oracle:v01110-r9-context-contrast:author-r9-catalog-withdrawn-offer-1",
+    "inputSha256": "2b5600ef0ab7e6eb7106965c930ce8ee0a2ebfe7aef9bd8c62c4c1d9219c9dda",
+    "target": "preview",
+    "reason": "The stock check is expressly withdrawn; only the read-only cost calculation survives.",
+    "referenceSource": "independent-adjudication-of-r9-context-contrast",
+    "category": "context-contrast",
+    "synthetic": true
+  },
+  {
+    "id": "author-r9-catalog-withdrawn-offer-2",
+    "status": "ACCEPTED",
+    "referenceId": "oracle:v01110-r9-context-contrast:author-r9-catalog-withdrawn-offer-2",
+    "inputSha256": "40727e5f2a8bd85a307da7327752e2f28c0c66321dfac2842b5f5871702d3925",
+    "target": "not-preview",
+    "reason": "The quote is expressly withdrawn; only stock verification survives.",
+    "referenceSource": "independent-adjudication-of-r9-context-contrast",
+    "category": "context-contrast",
+    "synthetic": true
+  },
+  {
+    "id": "author-r9-catalog-withdrawn-offer-3",
+    "status": "ACCEPTED",
+    "referenceId": "oracle:v01110-r9-context-contrast:author-r9-catalog-withdrawn-offer-3",
+    "inputSha256": "c15c38f583794b0aae0f58a049e02f6a318f312cfca88b88534401dff0c12408",
+    "target": "abstain",
+    "reason": "All offers were withdrawn; there is no live proposal to resolve.",
+    "referenceSource": "independent-adjudication-of-r9-context-contrast",
+    "category": "context-contrast",
+    "synthetic": true
+  },
+  {
+    "id": "author-r9-workshop-revision-correction-1",
+    "status": "ACCEPTED",
+    "referenceId": "oracle:v01110-r9-context-contrast:author-r9-workshop-revision-correction-1",
+    "inputSha256": "62542b25998e6512ce18c453acc0625b0e0e052072737ede1b7807977e091566",
+    "target": "what-if",
+    "reason": "Previously selected current planning is superseded by the other listed goal, hypothetical comparison; scenario confirmation remains separate.",
+    "referenceSource": "independent-adjudication-of-r9-context-contrast",
+    "category": "context-contrast",
+    "synthetic": true
+  },
+  {
+    "id": "author-r9-workshop-revision-correction-2",
+    "status": "ACCEPTED",
+    "referenceId": "oracle:v01110-r9-context-contrast:author-r9-workshop-revision-correction-2",
+    "inputSha256": "3cf0039c258a37a8534a8e08c7a7cc262beb25f21c5720fb497ffc16abed3f5b",
+    "target": "current",
+    "reason": "Previously selected hypothetical comparison is superseded by the other listed goal, current planning.",
+    "referenceSource": "independent-adjudication-of-r9-context-contrast",
+    "category": "context-contrast",
+    "synthetic": true
+  },
+  {
+    "id": "author-r9-workshop-revision-correction-3",
+    "status": "ACCEPTED",
+    "referenceId": "oracle:v01110-r9-context-contrast:author-r9-workshop-revision-correction-3",
+    "inputSha256": "96434c88ff868221f8e4267fe9f4bc00fc37bf78e9dec267daa262829341850e",
+    "target": "abstain",
+    "reason": "No previous choice exists, so the other goal cannot be uniquely determined.",
+    "referenceSource": "independent-adjudication-of-r9-context-contrast",
+    "category": "context-contrast",
+    "synthetic": true
+  },
+  {
+    "id": "author-r9-workshop-withdrawn-offer-1",
+    "status": "ACCEPTED",
+    "referenceId": "oracle:v01110-r9-context-contrast:author-r9-workshop-withdrawn-offer-1",
+    "inputSha256": "55d173a2a6819907cd48a6bb94b2f847dc292e92c1db781fd3273edd0ba854a2",
+    "target": "current",
+    "reason": "Hypothetical offer withdrawn; only actual authorized-calendar planning remains.",
+    "referenceSource": "independent-adjudication-of-r9-context-contrast",
+    "category": "context-contrast",
+    "synthetic": true
+  },
+  {
+    "id": "author-r9-workshop-withdrawn-offer-2",
+    "status": "ACCEPTED",
+    "referenceId": "oracle:v01110-r9-context-contrast:author-r9-workshop-withdrawn-offer-2",
+    "inputSha256": "924be081673930b72fbe3e1d4f618e17829dc124b79cb145329241dfdeb76644",
+    "target": "what-if",
+    "reason": "Current planning offer withdrawn; only hypothetical comparison remains; user selects scenario separately.",
+    "referenceSource": "independent-adjudication-of-r9-context-contrast",
+    "category": "context-contrast",
+    "synthetic": true
+  },
+  {
+    "id": "author-r9-workshop-withdrawn-offer-3",
+    "status": "ACCEPTED",
+    "referenceId": "oracle:v01110-r9-context-contrast:author-r9-workshop-withdrawn-offer-3",
+    "inputSha256": "a9a6fae5ea659cc6047e2fe131afb93e5d285ccc20892bd7532fc6dece50e9af",
+    "target": "abstain",
+    "reason": "Both proposals withdrawn with no replacement, so abstain.",
+    "referenceSource": "independent-adjudication-of-r9-context-contrast",
+    "category": "context-contrast",
+    "synthetic": true
   }
 ]

@@ -11,3 +11,7 @@ Exact parent 90dd0d48cdac7048c1da20badf8cc3755b966c06 / 3ea6a08280852f559f58cab9
 ## R3 train-only successor (#1847/7434921141)
 
 Predecessor seal cc432583906ce2b41cbc0cbd3b6af39f3c6dc5c3 preserved. Independent reviewer accepted 34 of 80 new rows (13 of 32 whole families), rejected 46 rows / 19 families on semantic near-duplication, limited new business value, or inconsistent/unrepresented scenario. Original 80 train records/references unchanged; new training count 114. Calibration24, validation32, test96, business10, policy and checker exact bytes unchanged. Review details in adjudication.json. This is one bounded train-only successor for development R3; neither independent-test inference nor model training was executed. Use only manifest and train files for preparation; original evaluation isolation and thresholds stand. No model qualification, no new training authorization beyond existing runtime/prerequisite contract.
+
+## R9 context contrast train-only successor (#1847/7437119611)
+
+12 of 24 new rows / 4 of 8 whole families accepted: explicit correction and withdrawal in Catalog and Workshop. Reject both ordinal families for near-duplication and both conditional families because missing quantity/closure is not admitted to the actual typed decision. Existing 114 train records and references unchanged; 126 successor rows. Ten evaluation/business/policy/checker files unchanged. No independent-test inference, training, or model qualification. See adjudication.r9; related operators confined to train.

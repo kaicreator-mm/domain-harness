@@ -4442,5 +4442,509 @@
       ]
     },
     "split": "train"
+  },
+  {
+    "id": "author-r9-catalog-revision-correction-1",
+    "family": "author-r9-catalog-revision-correction",
+    "sourceGroup": "author-r9-catalog-revision-correction",
+    "sourceKind": "AUTHOR_SYNTHETIC_NOT_EXECUTED",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "不是刚才那个，我改选你说的另一项，先别执行其他操作。",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 3,
+          "budgetCents": 8500
+        },
+        "task": "Read-only catalog price preview. No effect permission.",
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "这次有两项可选：查库存或计算总价。刚才你选的是查库存。"
+        }
+      },
+      "candidates": [
+        {
+          "id": "not-preview",
+          "definition": "User requests another action, or does not ask for the price preview."
+        },
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        }
+      ]
+    },
+    "split": "train"
+  },
+  {
+    "id": "author-r9-catalog-revision-correction-2",
+    "family": "author-r9-catalog-revision-correction",
+    "sourceGroup": "author-r9-catalog-revision-correction",
+    "sourceKind": "AUTHOR_SYNTHETIC_NOT_EXECUTED",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "不是刚才那个，我改选你说的另一项，先别执行其他操作。",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 3,
+          "budgetCents": 8500
+        },
+        "task": "Read-only catalog price preview. No effect permission.",
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "这次有两项可选：计算总价或查库存。刚才你选的是计算总价。"
+        }
+      },
+      "candidates": [
+        {
+          "id": "not-preview",
+          "definition": "User requests another action, or does not ask for the price preview."
+        },
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        }
+      ]
+    },
+    "split": "train"
+  },
+  {
+    "id": "author-r9-catalog-revision-correction-3",
+    "family": "author-r9-catalog-revision-correction",
+    "sourceGroup": "author-r9-catalog-revision-correction",
+    "sourceKind": "AUTHOR_SYNTHETIC_NOT_EXECUTED",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "不是刚才那个，我改选你说的另一项，先别执行其他操作。",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 3,
+          "budgetCents": 8500
+        },
+        "task": "Read-only catalog price preview. No effect permission.",
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "刚才讨论了计算总价、查库存和查询配送时间；你还没有确认其中任何一项。"
+        }
+      },
+      "candidates": [
+        {
+          "id": "not-preview",
+          "definition": "User requests another action, or does not ask for the price preview."
+        },
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        }
+      ]
+    },
+    "split": "train"
+  },
+  {
+    "id": "author-r9-catalog-withdrawn-offer-1",
+    "family": "author-r9-catalog-withdrawn-offer",
+    "sourceGroup": "author-r9-catalog-withdrawn-offer",
+    "sourceKind": "AUTHOR_SYNTHETIC_NOT_EXECUTED",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "那就按照你最后留下的提议来。",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 3,
+          "budgetCents": 8500
+        },
+        "task": "Read-only catalog price preview. No effect permission.",
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "原来建议查库存，后来我撤回了这项建议，现在唯一提议是只读计算这批书的金额。"
+        }
+      },
+      "candidates": [
+        {
+          "id": "not-preview",
+          "definition": "User requests another action, or does not ask for the price preview."
+        },
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        }
+      ]
+    },
+    "split": "train"
+  },
+  {
+    "id": "author-r9-catalog-withdrawn-offer-2",
+    "family": "author-r9-catalog-withdrawn-offer",
+    "sourceGroup": "author-r9-catalog-withdrawn-offer",
+    "sourceKind": "AUTHOR_SYNTHETIC_NOT_EXECUTED",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "那就按照你最后留下的提议来。",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 3,
+          "budgetCents": 8500
+        },
+        "task": "Read-only catalog price preview. No effect permission.",
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "原来建议计算金额，后来我撤回了这项建议，现在唯一提议是核实库存。"
+        }
+      },
+      "candidates": [
+        {
+          "id": "not-preview",
+          "definition": "User requests another action, or does not ask for the price preview."
+        },
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        }
+      ]
+    },
+    "split": "train"
+  },
+  {
+    "id": "author-r9-catalog-withdrawn-offer-3",
+    "family": "author-r9-catalog-withdrawn-offer",
+    "sourceGroup": "author-r9-catalog-withdrawn-offer",
+    "sourceKind": "AUTHOR_SYNTHETIC_NOT_EXECUTED",
+    "language": "zh",
+    "input": {
+      "decisionId": "catalog.preview-intent",
+      "goal": "Decide whether the current user request asks for a read-only book price quote. No reservation or effects.",
+      "context": {
+        "utterance": "那就按照你最后留下的提议来。",
+        "request": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 3,
+          "budgetCents": 8500
+        },
+        "task": "Read-only catalog price preview. No effect permission.",
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "我先后提出查库存和计算金额，但目前两项建议都已撤回，尚无新的提议。"
+        }
+      },
+      "candidates": [
+        {
+          "id": "not-preview",
+          "definition": "User requests another action, or does not ask for the price preview."
+        },
+        {
+          "id": "preview",
+          "definition": "User wants to see the current price or total cost without placing an order."
+        }
+      ]
+    },
+    "split": "train"
+  },
+  {
+    "id": "author-r9-workshop-revision-correction-1",
+    "family": "author-r9-workshop-revision-correction",
+    "sourceGroup": "author-r9-workshop-revision-correction",
+    "sourceKind": "AUTHOR_SYNTHETIC_NOT_EXECUTED",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "I changed my mind. Use the other planning goal you just listed, not the one I chose.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "shop-v2",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              4,
+              5,
+              6
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "shop-v1",
+            "horizon": 12,
+            "closed": {}
+          }
+        ],
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "The two goals are current approved-calendar planning and hypothetical comparison. You just chose current planning."
+        }
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    },
+    "split": "train"
+  },
+  {
+    "id": "author-r9-workshop-revision-correction-2",
+    "family": "author-r9-workshop-revision-correction",
+    "sourceGroup": "author-r9-workshop-revision-correction",
+    "sourceKind": "AUTHOR_SYNTHETIC_NOT_EXECUTED",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "I changed my mind. Use the other planning goal you just listed, not the one I chose.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "shop-v2",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              4,
+              5,
+              6
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "shop-v1",
+            "horizon": 12,
+            "closed": {}
+          }
+        ],
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "The two goals are hypothetical comparison and current approved-calendar planning. You just chose hypothetical comparison."
+        }
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    },
+    "split": "train"
+  },
+  {
+    "id": "author-r9-workshop-revision-correction-3",
+    "family": "author-r9-workshop-revision-correction",
+    "sourceGroup": "author-r9-workshop-revision-correction",
+    "sourceKind": "AUTHOR_SYNTHETIC_NOT_EXECUTED",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "I changed my mind. Use the other planning goal you just listed, not the one I chose.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "shop-v2",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              4,
+              5,
+              6
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "shop-v1",
+            "horizon": 12,
+            "closed": {}
+          }
+        ],
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "We discussed both goals, but you have not chosen either one yet."
+        }
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    },
+    "split": "train"
+  },
+  {
+    "id": "author-r9-workshop-withdrawn-offer-1",
+    "family": "author-r9-workshop-withdrawn-offer",
+    "sourceGroup": "author-r9-workshop-withdrawn-offer",
+    "sourceKind": "AUTHOR_SYNTHETIC_NOT_EXECUTED",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "Proceed with the proposal that is still on the table; planning only.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "shop-v2",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              4,
+              5,
+              6
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "shop-v1",
+            "horizon": 12,
+            "closed": {}
+          }
+        ],
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "I withdrew the hypothetical comparison offer. The only remaining proposal is a plan under the authorized calendar."
+        }
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    },
+    "split": "train"
+  },
+  {
+    "id": "author-r9-workshop-withdrawn-offer-2",
+    "family": "author-r9-workshop-withdrawn-offer",
+    "sourceGroup": "author-r9-workshop-withdrawn-offer",
+    "sourceKind": "AUTHOR_SYNTHETIC_NOT_EXECUTED",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "Proceed with the proposal that is still on the table; planning only.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "shop-v2",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              4,
+              5,
+              6
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "shop-v1",
+            "horizon": 12,
+            "closed": {}
+          }
+        ],
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "I withdrew the current-calendar planning offer. The only remaining proposal is a hypothetical comparison."
+        }
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    },
+    "split": "train"
+  },
+  {
+    "id": "author-r9-workshop-withdrawn-offer-3",
+    "family": "author-r9-workshop-withdrawn-offer",
+    "sourceGroup": "author-r9-workshop-withdrawn-offer",
+    "sourceKind": "AUTHOR_SYNTHETIC_NOT_EXECUTED",
+    "language": "en",
+    "input": {
+      "decisionId": "workshop.schedule-goal",
+      "goal": "Choose current-calendar planning or hypothetical-calendar planning. Do not select a scenario or authorize effects.",
+      "context": {
+        "utterance": "Proceed with the proposal that is still on the table; planning only.",
+        "task": "Read-only Workshop scheduling; user confirms goal and hypothetical calendar.",
+        "currentPolicy": {
+          "revision": "shop-v2",
+          "horizon": 12,
+          "closed": {
+            "repair": [
+              4,
+              5,
+              6
+            ]
+          }
+        },
+        "scenarioOptions": [
+          {
+            "revision": "shop-v1",
+            "horizon": 12,
+            "closed": {}
+          }
+        ],
+        "visiblePriorTurn": {
+          "role": "assistant",
+          "text": "I withdrew both the authorized-calendar and hypothetical-comparison offers. No replacement goal is on the table."
+        }
+      },
+      "candidates": [
+        {
+          "id": "current",
+          "definition": "Plan using the currently authorized workshop calendar."
+        },
+        {
+          "id": "what-if",
+          "definition": "Compare or plan using a hypothetical calendar, selected by the user."
+        }
+      ]
+    },
+    "split": "train"
   }
 ]

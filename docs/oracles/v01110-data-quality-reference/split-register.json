@@ -129,7 +129,11 @@
     "author-r3-workshop-dispatch-meeting-zh": "train",
     "author-r3-workshop-scope-confirmation-zh": "train",
     "author-r3-workshop-existing-roster-report": "train",
-    "author-r3-workshop-action-outside": "train"
+    "author-r3-workshop-action-outside": "train",
+    "author-r9-catalog-revision-correction": "train",
+    "author-r9-catalog-withdrawn-offer": "train",
+    "author-r9-workshop-revision-correction": "train",
+    "author-r9-workshop-withdrawn-offer": "train"
   },
   "sourceToSplit": {
     "author-synthetic-v1-catalog": "train",
@@ -238,7 +242,11 @@
     "author-synthetic-r3-workshop-dispatch-meeting-zh": "train",
     "author-synthetic-r3-workshop-scope-confirmation-zh": "train",
     "author-synthetic-r3-workshop-existing-roster-report": "train",
-    "author-synthetic-r3-workshop-action-outside": "train"
+    "author-synthetic-r3-workshop-action-outside": "train",
+    "author-r9-catalog-revision-correction": "train",
+    "author-r9-catalog-withdrawn-offer": "train",
+    "author-r9-workshop-revision-correction": "train",
+    "author-r9-workshop-withdrawn-offer": "train"
   },
   "excluded": [
     "historical V6 train/calibration/heldout and original Oracle",
@@ -257,5 +265,38 @@
       "reason": "Bilingual related semantic situation; both confined to train."
     }
   ],
-  "r3Scope": "Accepted entire families only; source groups are author scenario IDs, not real independent populations. Exact dedup and manual semantic comparison against all four original partitions. No heldout rows copied."
+  "r3Scope": "Accepted entire families only; source groups are author scenario IDs, not real independent populations. Exact dedup and manual semantic comparison against all four original partitions. No heldout rows copied.",
+  "r9RelatedSourceGroups": [
+    {
+      "groups": [
+        "author-r9-catalog-revision-correction",
+        "author-r9-workshop-revision-correction"
+      ],
+      "conceptualGroup": "r9-cross-domain-correction",
+      "split": "train",
+      "reason": "Related discourse operator, confined to train, no independent generalization claim."
+    },
+    {
+      "groups": [
+        "author-r9-catalog-withdrawn-offer",
+        "author-r9-workshop-withdrawn-offer"
+      ],
+      "conceptualGroup": "r9-cross-domain-withdrawal",
+      "split": "train",
+      "reason": "Related discourse operator, confined to train."
+    }
+  ],
+  "r9Scope": {
+    "acceptedRows": 12,
+    "acceptedFamilies": 4,
+    "rejectedRows": 12,
+    "rejectedFamilies": [
+      "author-r9-catalog-ordinal-choice",
+      "author-r9-catalog-quantity-condition",
+      "author-r9-workshop-ordinal-choice",
+      "author-r9-workshop-closure-condition"
+    ],
+    "originalTrainRows": 114,
+    "successorTrainRows": 126
+  }
 }

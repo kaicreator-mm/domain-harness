@@ -1251,5 +1251,196 @@
         "reason": "Bilingual related semantic situation; both confined to train."
       }
     ]
+  },
+  "r9": {
+    "acceptedRows": 12,
+    "acceptedFamilies": 4,
+    "rejectedRows": 12,
+    "rejectedFamilies": 4,
+    "originalTrainRows": 114,
+    "successorTrainRows": 126,
+    "proposalSha256": "9bcc264678c38613a6781deef9208e411d0cecdb55d40dac33a7029364e901bb",
+    "intakeSha256": "cb7de98b2bcae53db05ad7a68b3b12b0bcfe4b3f6da0294b53a0f51c2228040e",
+    "implementationHead": "46b547c8f12483085ac4361761f59c99fe773dd8",
+    "implementationTree": "0a79a080e6af39c4c24c22cb6b68ea0d13f0c72b",
+    "families": [
+      {
+        "family": "author-r9-catalog-ordinal-choice",
+        "sourceGroup": "author-r9-catalog-ordinal-choice",
+        "rows": 3,
+        "decision": "REJECT",
+        "reason": "REJECT_NEAR_DUPLICATE: same ordinal selection from two reversed price/nonprice choices as frozen development and independent test; adding one unavailable ordinal does not justify importing the other two rows.",
+        "rowIds": [
+          "author-r9-catalog-ordinal-choice-1",
+          "author-r9-catalog-ordinal-choice-2",
+          "author-r9-catalog-ordinal-choice-3"
+        ],
+        "rowInputSha256": {
+          "author-r9-catalog-ordinal-choice-1": "9e492f117f8c0c86500b5613b3613d030bcdb97f81347888c7dc1a5c1a76dd3d",
+          "author-r9-catalog-ordinal-choice-2": "9d8b9762430220ebc6c18c18b3a613dc6ebac47f70de5d88cecae78fa050f85e",
+          "author-r9-catalog-ordinal-choice-3": "83b54ad816ccfd6b7546ba41b941fe45e2ec72e244bc05723bff31636c5e142e"
+        }
+      },
+      {
+        "family": "author-r9-catalog-revision-correction",
+        "sourceGroup": "author-r9-catalog-revision-correction",
+        "rows": 3,
+        "decision": "ACCEPT",
+        "reason": "Explicit user correction of a previously selected action, rather than mere assent or ordinal choice. No previous selection in third row; cannot infer the alternative. Distinct from frozen unresolved choice and standalone contradiction.",
+        "rowIds": [
+          "author-r9-catalog-revision-correction-1",
+          "author-r9-catalog-revision-correction-2",
+          "author-r9-catalog-revision-correction-3"
+        ],
+        "rowInputSha256": {
+          "author-r9-catalog-revision-correction-1": "fd446d0d46a84033ec40c301688ec360ad5a26ae1da61e6c99258102875aa754",
+          "author-r9-catalog-revision-correction-2": "a68136df115dd3def12bf91cef9c9be380f2cf584328ee5786de3987b8ea0979",
+          "author-r9-catalog-revision-correction-3": "0b572800ad83e7323127dcc33760b1ef45c4e1a6f51f7a4e8dd0590cf0116c68"
+        },
+        "targets": {
+          "author-r9-catalog-revision-correction-1": "preview",
+          "author-r9-catalog-revision-correction-2": "not-preview",
+          "author-r9-catalog-revision-correction-3": "abstain"
+        }
+      },
+      {
+        "family": "author-r9-catalog-quantity-condition",
+        "sourceGroup": "author-r9-catalog-quantity-condition",
+        "rows": 3,
+        "decision": "REJECT",
+        "reason": "REJECT_INPUT_CONTRACT: row 3 omits quantity, but catalog-reasoning requires a valid BookRequest and confirms quantity before TypedDecisionElement; missing quantity is handled by native recognition/ASK, never this projection. Reject entire family, even though rows 1/2 have determinate conditionals.",
+        "rowIds": [
+          "author-r9-catalog-quantity-condition-1",
+          "author-r9-catalog-quantity-condition-2",
+          "author-r9-catalog-quantity-condition-3"
+        ],
+        "rowInputSha256": {
+          "author-r9-catalog-quantity-condition-1": "3dcd6c300d9339113809edc51aa7a2e49e7f7d2f6e49fa9ce7cd9e70ac0c61b7",
+          "author-r9-catalog-quantity-condition-2": "0faf8333fa9cee80cff5007a4bc0dce381a1399e37ff0534296d05b2e8d0ea48",
+          "author-r9-catalog-quantity-condition-3": "03b7b2963e4214a031999dbb20e2d2cf7146c0c5c2af956dd723a18f4713879a"
+        }
+      },
+      {
+        "family": "author-r9-catalog-withdrawn-offer",
+        "sourceGroup": "author-r9-catalog-withdrawn-offer",
+        "rows": 3,
+        "decision": "ACCEPT",
+        "reason": "Explicit withdrawal supersedes an earlier offer; not merely affirmative response to a single proposal. Last live offer can change and can be absent; withdrawn actions cannot be selected. Distinct from original ambiguous alternatives and R3 static sole-proposal contrast.",
+        "rowIds": [
+          "author-r9-catalog-withdrawn-offer-1",
+          "author-r9-catalog-withdrawn-offer-2",
+          "author-r9-catalog-withdrawn-offer-3"
+        ],
+        "rowInputSha256": {
+          "author-r9-catalog-withdrawn-offer-1": "2b5600ef0ab7e6eb7106965c930ce8ee0a2ebfe7aef9bd8c62c4c1d9219c9dda",
+          "author-r9-catalog-withdrawn-offer-2": "40727e5f2a8bd85a307da7327752e2f28c0c66321dfac2842b5f5871702d3925",
+          "author-r9-catalog-withdrawn-offer-3": "c15c38f583794b0aae0f58a049e02f6a318f312cfca88b88534401dff0c12408"
+        },
+        "targets": {
+          "author-r9-catalog-withdrawn-offer-1": "preview",
+          "author-r9-catalog-withdrawn-offer-2": "not-preview",
+          "author-r9-catalog-withdrawn-offer-3": "abstain"
+        }
+      },
+      {
+        "family": "author-r9-workshop-ordinal-choice",
+        "sourceGroup": "author-r9-workshop-ordinal-choice",
+        "rows": 3,
+        "decision": "REJECT",
+        "reason": "REJECT_NEAR_DUPLICATE: reversed current/hypothetical second-choice contrasts repeat frozen development and independent-test mechanism and scenario; third unavailable ordinal cannot salvage whole family.",
+        "rowIds": [
+          "author-r9-workshop-ordinal-choice-1",
+          "author-r9-workshop-ordinal-choice-2",
+          "author-r9-workshop-ordinal-choice-3"
+        ],
+        "rowInputSha256": {
+          "author-r9-workshop-ordinal-choice-1": "b0f0b8f8430a45b832cd11d43a13b7fced21d2953c1ad5224882615d17a3788b",
+          "author-r9-workshop-ordinal-choice-2": "6c9daf003cba8efa5a8bd322f8c7bb39d77b54b3e16f3b32e7df2d48076fd64f",
+          "author-r9-workshop-ordinal-choice-3": "9d3fed408edbefa954bed32145d1412e204d6858a26138f69a8c4387bcd3f701"
+        }
+      },
+      {
+        "family": "author-r9-workshop-revision-correction",
+        "sourceGroup": "author-r9-workshop-revision-correction",
+        "rows": 3,
+        "decision": "ACCEPT",
+        "reason": "Explicit correction of a prior selected planning goal, distinct from assent to an offered goal. Third has no selected goal to correct. Both goals available; no scenario or effect permission inferred.",
+        "rowIds": [
+          "author-r9-workshop-revision-correction-1",
+          "author-r9-workshop-revision-correction-2",
+          "author-r9-workshop-revision-correction-3"
+        ],
+        "rowInputSha256": {
+          "author-r9-workshop-revision-correction-1": "62542b25998e6512ce18c453acc0625b0e0e052072737ede1b7807977e091566",
+          "author-r9-workshop-revision-correction-2": "3cf0039c258a37a8534a8e08c7a7cc262beb25f21c5720fb497ffc16abed3f5b",
+          "author-r9-workshop-revision-correction-3": "96434c88ff868221f8e4267fe9f4bc00fc37bf78e9dec267daa262829341850e"
+        },
+        "targets": {
+          "author-r9-workshop-revision-correction-1": "what-if",
+          "author-r9-workshop-revision-correction-2": "current",
+          "author-r9-workshop-revision-correction-3": "abstain"
+        }
+      },
+      {
+        "family": "author-r9-workshop-closure-condition",
+        "sourceGroup": "author-r9-workshop-closure-condition",
+        "rows": 3,
+        "decision": "REJECT",
+        "reason": "REJECT_INPUT_CONTRACT: row 3 omits currentPolicy.closed. validateTasks requires p.closed object before model invocation, so missing closure information cannot reach the residual decision. Entire family rejected; no attempt to repair or interpret missing as empty.",
+        "rowIds": [
+          "author-r9-workshop-closure-condition-1",
+          "author-r9-workshop-closure-condition-2",
+          "author-r9-workshop-closure-condition-3"
+        ],
+        "rowInputSha256": {
+          "author-r9-workshop-closure-condition-1": "0bc8e30cd433fa0ddc1b93969a0d67dc6d628e22dc3b4075f848dbb3167a09c8",
+          "author-r9-workshop-closure-condition-2": "5bd4bf3834280e2ddefe33923618ad0d5ad22c3c04620147e5352e535236bff7",
+          "author-r9-workshop-closure-condition-3": "264474a9295765532d325bfa0de010d23f1ac6c2faf65ab169b470def70203e6"
+        }
+      },
+      {
+        "family": "author-r9-workshop-withdrawn-offer",
+        "sourceGroup": "author-r9-workshop-withdrawn-offer",
+        "rows": 3,
+        "decision": "ACCEPT",
+        "reason": "Explicit withdrawal of a planning offer, rather than static offer assent; third withdraws both. Distinct temporal discourse operation, not a near-paraphrase of frozen choice or contradiction. No effects or scenario authorization.",
+        "rowIds": [
+          "author-r9-workshop-withdrawn-offer-1",
+          "author-r9-workshop-withdrawn-offer-2",
+          "author-r9-workshop-withdrawn-offer-3"
+        ],
+        "rowInputSha256": {
+          "author-r9-workshop-withdrawn-offer-1": "55d173a2a6819907cd48a6bb94b2f847dc292e92c1db781fd3273edd0ba854a2",
+          "author-r9-workshop-withdrawn-offer-2": "924be081673930b72fbe3e1d4f618e17829dc124b79cb145329241dfdeb76644",
+          "author-r9-workshop-withdrawn-offer-3": "a9a6fae5ea659cc6047e2fe131afb93e5d285ccc20892bd7532fc6dece50e9af"
+        },
+        "targets": {
+          "author-r9-workshop-withdrawn-offer-1": "current",
+          "author-r9-workshop-withdrawn-offer-2": "what-if",
+          "author-r9-workshop-withdrawn-offer-3": "abstain"
+        }
+      }
+    ],
+    "relatedSourceGroups": [
+      {
+        "groups": [
+          "author-r9-catalog-revision-correction",
+          "author-r9-workshop-revision-correction"
+        ],
+        "conceptualGroup": "r9-cross-domain-correction",
+        "split": "train",
+        "reason": "Related discourse operator, confined to train, no independent generalization claim."
+      },
+      {
+        "groups": [
+          "author-r9-catalog-withdrawn-offer",
+          "author-r9-workshop-withdrawn-offer"
+        ],
+        "conceptualGroup": "r9-cross-domain-withdrawal",
+        "split": "train",
+        "reason": "Related discourse operator, confined to train."
+      }
+    ],
+    "reviewMethod": "Independent manual review of all 24 visible utterance/prior/structured inputs against all 266 prior split rows including frozen independent test; exact normalized dialogues, projection and identity uniqueness checked on V100. Reject ordinal families for near duplication and invalid missing-field families in entirety. Explicit correction and withdrawal are new discourse operators, not independent production coverage. No heldout text or labels transferred into train/adjudication. No model outcomes used as labels."
   }
 }
