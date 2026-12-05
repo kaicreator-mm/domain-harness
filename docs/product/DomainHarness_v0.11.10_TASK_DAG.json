@@ -816,7 +816,7 @@
       ],
       "priority": "P0",
       "kind": "portfolio",
-      "status": "IN_PROGRESS_SCOPE_PROFILES_AND_TEMPLATE",
+      "status": "IN_PROGRESS_PROFILES_AND_ORDINARY_WORKFLOW_IMPLEMENTED_TARGET_FIXTURE_PENDING",
       "deliverable": "结构化方案库、选择规则、可执行自主训练/部署模板",
       "exitEvidence": "聚合 scope-bound 方案profile，保留多个有差异化收益的候选、负结果及边界；专用/共享/组合按证据对比；至少实际多种技术及代表性任务实验，未达门槛不进入合格资产。形成普通Workflow参考实现和可执行模板；新增范围进入M05-B/QB/M06-B适用资格链，原scope可独立走原链。；依据scopedReadiness.stageRules先释放已具备实际匹配证据的scope收据，不宣称聚合节点完成；未适用前驱须注册理由；开发表示不得伪造runtime digest。",
       "reuseFrom": [
@@ -824,7 +824,9 @@
         "M04-B2",
         "M04-T"
       ],
-      "resources": "ChatGPT/CPU"
+      "resources": "ChatGPT/CPU",
+      "portfolio": "examples/evolution/decision-model/r5-dm1-br05-portfolio.json",
+      "referenceWorkflow": "examples/evolution/decision-model/r5-dm1-portfolio-workflow.mjs"
     },
     {
       "id": "LR01",
@@ -1965,6 +1967,10 @@
       "M04_B2": {
         "status": "COMPLETE_SCOPED_MATCHED_DEVELOPMENT_AND_RESOURCE_EVIDENCE",
         "receipt": "examples/evolution/decision-model/r5-m04-b2-paired-consolidation.json"
+      },
+      "BR05": {
+        "status": "IN_PROGRESS_PROFILES_AND_ORDINARY_WORKFLOW_IMPLEMENTED_TARGET_FIXTURE_PENDING",
+        "portfolio": "examples/evolution/decision-model/r5-dm1-br05-portfolio.json"
       }
     }
   },
