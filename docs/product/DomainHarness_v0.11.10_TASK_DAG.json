@@ -1166,7 +1166,7 @@
       ],
       "priority": "P0",
       "kind": "research",
-      "status": "IN_PROGRESS_PINNED_CPU_FIXTURE_AND_TECHNOLOGY_REGISTER",
+      "status": "COMPLETE_SCOPED_TECHNOLOGY_REGISTER",
       "deliverable": "模型/训练技术选项及实现版本登记",
       "exitEvidence": "第一批8系列（GRU/TCN双路线），P1 Transformer、Bayesian、Policy/Value、Bandit、Neural+Solver/Search按缺口筛选；复用已核定资料，补充官方/论文来源、适用假设、版本/许可、CPU/内存、训练/导出/推理支持；不把文献或API smoke视为领域证据。",
       "reuseFrom": [
@@ -1174,7 +1174,9 @@
         "BR03I"
       ],
       "resources": "CPU first; guarded GPU only for measured need",
-      "evidence": "examples/evolution/decision-model/r5_1-preparation/cpu_fixture_receipt.json"
+      "evidence": "examples/evolution/decision-model/r5_1-d1-02-technology-register.json",
+      "technicalReceipt": "examples/evolution/decision-model/r5_1-preparation/cpu_fixture_receipt.json",
+      "limitations": "Technical route selection only; formal domain fit, target export/Workflow and isolated memory remain later deliverables."
     },
     {
       "id": "D1-03",
@@ -1185,7 +1187,7 @@
       ],
       "priority": "P0",
       "kind": "contract",
-      "status": "PENDING_DEPENDENCIES",
+      "status": "IN_PROGRESS_FOUR_CANDIDATE_CONTRACTS",
       "deliverable": "按决策模式×模型×训练配方预注册实验矩阵",
       "exitEvidence": "每个P0系列至少一项实际训练及真实Workflow能力实验；每条GRU/TCN路线有独立收据。TM01监督、TM02成本敏感、TM03排序、TM04模仿、TM05模拟数据生成、TM06反馈、TM07离线RL、TM08蒸馏、TM09增量、TM10组合；区分优化目标、数据来源、学习范式及生命周期，允许组合不强做全积。先注册同scope强DM0、简单学习对照、必要/可选scope、原witness crosswalk、预算、收益/失败阈值、数据量档位、分布变化和停止规则；仅预注册合理组合。教师按原gate且不默认调用。；按r5_1ScopeOverlay注册新增不可变scope；modeCoverage预注册DP/TM覆盖行、数据来源/目标/更新方式/生命周期、对照和处置；必要锚点与8系列9路线均须实际证据或exact crosswalk，不做全排列。",
       "reuseFrom": [
@@ -1194,7 +1196,8 @@
         "BR04B"
       ],
       "resources": "CPU first; guarded GPU only for measured need",
-      "preparation": "examples/evolution/decision-model/r5_1-preparation/experiment-matrix-draft.json"
+      "preparation": "examples/evolution/decision-model/r5_1-d1-03-candidate-contracts.json",
+      "limitations": "Not immutable scope registration, remaining P02/P06/P07 crosswalk and recipe/threshold contracts pending."
     },
     {
       "id": "D1-04",
@@ -1231,7 +1234,9 @@
         "M02-B",
         "BR03D"
       ],
-      "resources": "CPU first; guarded GPU only for measured need"
+      "resources": "CPU first; guarded GPU only for measured need",
+      "preparation": "examples/evolution/decision-model/r5_1-preparation/r5_1-candidate-generator-receipt.json",
+      "limitations": "Candidate generator technical execution only; formal scope registration and independent reference seal pending; monitor coverage imbalance recorded."
     },
     {
       "id": "D1-F01",
@@ -2223,7 +2228,8 @@
       "BR04B",
       "M04-B2",
       "BR05",
-      "D1-01"
+      "D1-01",
+      "D1-02"
     ],
     "ready": [
       "M02-LA",
@@ -2231,7 +2237,7 @@
       "M05-B",
       "LR02",
       "ER01",
-      "D1-02"
+      "D1-03"
     ],
     "formalTraining": "DM1_SMALL_MODEL_AND_DM2_FROZEN_BODY_DOMAIN_ADAPTATION_COMPLETE_SCOPED",
     "modelQuality": "NOT_QUALIFIED",
@@ -2401,18 +2407,26 @@
     "r5_1": {
       "status": "ACTIVE_R5_1",
       "rolePriority": "DM1_FIRST",
-      "completed": 21,
-      "dm1Completed": 15,
+      "completed": 22,
+      "dm1Completed": 16,
       "readyResearch": [
-        "D1-02"
+        "D1-03"
       ],
       "preparedNext": [
-        "D1-03",
         "D1-04",
         "D1-05"
       ],
       "independentAdmission": 7447244591,
-      "training": "NO_NEW_FORMAL_TRAINING"
+      "training": "NO_NEW_FORMAL_TRAINING",
+      "researchPreparation": {
+        "technologyRegister": "examples/evolution/decision-model/r5_1-d1-02-technology-register.json",
+        "candidateContracts": "examples/evolution/decision-model/r5_1-d1-03-candidate-contracts.json",
+        "candidateGenerator": "examples/evolution/decision-model/r5_1-preparation/r5_1-candidate-generator-receipt.json",
+        "candidateRows": 1600,
+        "mechanismChecks": 17,
+        "formalTraining": "NOT_RUN",
+        "independentReference": "NOT_SEALED"
+      }
     }
   },
   "r4Inheritance": {
