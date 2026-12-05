@@ -3278,6 +3278,53 @@
       },
       "decision": "Original NLI model under fixed entailment scoring is NOT_READY: context10/16 vs R3 8/16, but no safe abstentions and severe direct loss. Reject direct replacement; zero-shot evidence does not establish whether domain-tuned NLI fails. One bounded supervised three-way candidate-ranking/abstain experiment is justifiable if pursued, using sealed train only and existing quality gates; no model zoo, no new synthetic or test tuning. Independently maintain actual R11 structured interaction lifecycle and complete product delivery, not endless research.",
       "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r13-supervised-nli-ranking",
+      "status": "OBSERVED",
+      "source": "r13-nli-ranking-actual-evidence.json; train-nli-ranking.py; MODEL_RESEARCH_PRIORITY.md",
+      "observation": {
+        "updates": 160,
+        "candidateTrainingPairs": 1890,
+        "peakAllocatedBytes": 5612208128,
+        "seconds": 70.77560932099732,
+        "losses": [
+          1.1410433905465263,
+          1.0868613320210623,
+          0.7557286173253069,
+          0.5304620694516907,
+          0.41040624239082846
+        ],
+        "conditioned": {
+          "correct": 48,
+          "catalog": 22,
+          "workshop": 26,
+          "directCategory": 26,
+          "contextCategory": 10,
+          "ambiguousCategory": 12,
+          "abstainTarget": 14,
+          "abstainTargetDenominator": 22,
+          "clearTarget": 34,
+          "clearTargetDenominator": 42,
+          "highConfidenceWrong": 6
+        },
+        "unconditioned": {
+          "correct": 30
+        },
+        "matchedOriginal": {
+          "fixed": 28,
+          "regressed": 4
+        },
+        "baselineR3": {
+          "correct": 51
+        },
+        "calibration": {
+          "catalog": "NO_FEASIBLE_CALIBRATION",
+          "workshop": "VALIDATION_RATES_NOT_MET"
+        }
+      },
+      "decision": "R13 raises original NLI conditioned24/64 to48/64; context remains10/16; abstain-target rises2/22 to14/22. Workshop26/32 slightly exceeds R3 25/32 but fixed validation gates fail. R3 remains strongest overall observed development checkpoint, not qualified. Owner explicitly prioritizes model research over premature delivery. Next study multilingual tokenizer/embedding coverage and heldout-free train diagnostics, scoring architecture, parameter freezing, and context/abstention training in motivated controlled comparisons. No independent-test use or automatic adoption.",
+      "quality": "NOT_QUALIFIED"
     }
   ]
 }
