@@ -1,0 +1,526 @@
+{
+  "schema": "dh-v01110-task-dag/r4-review",
+  "status": "OWNER_REVIEW_PENDING_NOT_ACTIVE",
+  "versionMaster": 1847,
+  "pr": 1855,
+  "previousActiveHead": "ec80754f5797a48e163a5ab48b9b63f00b176ff7",
+  "rolePolicy": {
+    "deterministic": "Workflow/state machine/rules/solver first where adequate",
+    "DM1": {
+      "role": "structured residual embedded model",
+      "firstLearnedParameters": [
+        100000,
+        1000000
+      ],
+      "targetMaxParameters": 100000000,
+      "training": "from scratch where suitable; smaller controls; expand on evidence",
+      "branch": "B"
+    },
+    "DM2": {
+      "role": "domain dynamic content and residual semantic intent workhorse",
+      "researchMaxParametersExclusive": 10000000000,
+      "training": "pretrained base + domain/language adaptation",
+      "branch": "L and conditional C"
+    },
+    "DM3": {
+      "role": "approved external strong model for evolution, gray data candidates, teacher and exceptional fallback",
+      "ordinaryWorkhorse": false,
+      "branch": "conditional cross-role witness; no automatic oracle or effects authority"
+    }
+  },
+  "implementationPrinciples": {
+    "objective": "Research and validate how to construct the strongest practical domain models for concrete tasks under explicit constraints, not select a universal winning checkpoint. Deliver reusable executable and transferable methods, templates, tools and experience; validate on actual trained models and business consumption.",
+    "reuseFirst": "Every node reuses applicable previous studies/assets first; M01-R is lightweight implementation work, not approval. Only actual gaps researched; separate negative/positive/proposed evidence and scope.",
+    "reuseEvidence": [
+      "accepted .9 / E08",
+      "original V6 technical seal",
+      "R01–R15.2",
+      "other relevant existing project research as actually identified"
+    ],
+    "nodeReceiptFields": [
+      "priorEvidenceRefs",
+      "applicabilityAndReuseDecision",
+      "necessaryDeltaAndReason",
+      "actualResult",
+      "experienceAndMethodRefs"
+    ],
+    "noNewGate": true,
+    "roles": "DM1 from-scratch small models; DM2 pretrained base adaptation; DM3 conditional verified teacher/evolution/gray/fallback; deterministic first",
+    "nextAfterOwnerApproval": [
+      "M01-R"
+    ],
+    "parallelAfterM01R": [
+      "M01-B0",
+      "M01-L2"
+    ]
+  },
+  "historicalEvidence": [
+    {
+      "id": "M01-L",
+      "depends": [],
+      "status": "OBSERVED_SCOPED",
+      "priority": "P0",
+      "deliverable": "原语义决策契约、两业务及训练工具基线；复用原 M01a/M01t",
+      "evidence": "#1847/7433462297,7433913507"
+    },
+    {
+      "id": "M02-L",
+      "depends": [
+        "M01-L"
+      ],
+      "status": "SEALED_SCOPED",
+      "priority": "P0",
+      "deliverable": "原 EN/ZH 训练、校准、验证及独立参考；保留 R3/R9 后继 train-only 封存",
+      "evidence": "#1847/7433727787,7435156231,7437216992"
+    },
+    {
+      "id": "M03-L0",
+      "depends": [
+        "M01-L",
+        "M02-L"
+      ],
+      "status": "OBSERVED_SCOPED",
+      "priority": "P0",
+      "deliverable": "R01–R15.2 实际训练、评估、基模预检、Olmicro D1/D2 及部分微调证据；不重复",
+      "evidence": "#1847/7434621371,7435339553,7438142250,7438832847,7438978182,7439634442"
+    }
+  ],
+  "priorNodeMapping": {
+    "M01-L": [
+      "M01-R",
+      "M01-L2"
+    ],
+    "M02-L": [
+      "M01-R",
+      "M02-B",
+      "M02-L2"
+    ],
+    "M03-L0": [
+      "M01-R",
+      "M03-LP",
+      "M03-L2"
+    ],
+    "M01-B0": [
+      "M01-B0"
+    ],
+    "M01-B1": [
+      "M01-B0"
+    ],
+    "M02-B": [
+      "M02-B"
+    ],
+    "M03-B0": [
+      "M03-B0"
+    ],
+    "M03-B1": [
+      "M03-B1"
+    ],
+    "M04-B1": [
+      "M04-B1"
+    ],
+    "M03-B2": [
+      "M03-B2"
+    ],
+    "M04-B2": [
+      "M04-B2"
+    ],
+    "M03-L1": [
+      "M03-LP",
+      "M03-L2"
+    ],
+    "M02-LA": [
+      "M02-LA"
+    ],
+    "M03-LA": [
+      "M03-LA"
+    ],
+    "M04-L": [
+      "M03-LA",
+      "M04-L2",
+      "M04-T"
+    ],
+    "M03-C": [
+      "M04-C"
+    ],
+    "M04-C": [
+      "M04-C"
+    ],
+    "M01-L2": [
+      "M01-L2"
+    ],
+    "M02-L2": [
+      "M02-L2"
+    ],
+    "M03-L2": [
+      "M03-L2"
+    ],
+    "M04-L2": [
+      "M04-L2"
+    ],
+    "M04-X": [
+      "M04-X"
+    ],
+    "M04-T": [
+      "M04-T"
+    ],
+    "M05": [
+      "M05-B",
+      "M05-L",
+      "M04-Q"
+    ],
+    "M06": [
+      "M06"
+    ],
+    "M07": [
+      "M07"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "M01-R",
+      "depends": [],
+      "priority": "P0",
+      "kind": "REQUIRED",
+      "status": "PENDING_OWNER",
+      "deliverable": "复用与差距清单、统一模型建设 Profile/收据最小骨架",
+      "exitEvidence": "实际检索相关已有研究/代码/工具/数据/负结果；列 direct/adapt/reference/gap 与精确来源、适用边界；只登记首批任务所需，后续节点滚动更新，不全库重审",
+      "reuseFrom": "M01-L,M02-L,M03-L0; M09; DOMAIN_TRAINING_TEMPLATE; .9/E08/V6/R01–R15.2",
+      "resources": "CPU/PREP"
+    },
+    {
+      "id": "M01-B0",
+      "depends": [
+        "M01-R"
+      ],
+      "priority": "P0",
+      "kind": "REQUIRED",
+      "status": "PENDING_OWNER_AND_DEPENDENCIES",
+      "deliverable": "DM1 真实剩余结构化决策、可度量业务效用与最小契约",
+      "exitEvidence": "现有业务节点、确定性 comparator、任务/状态/知识/候选/工具绑定/结果/预算/ASK STOP；若现有案例不足选真实其他领域或标明模拟；不能以明确选择或算术充数",
+      "reuseFrom": "M01-B0,M01-B1; R11; B0/B5; existing Workflow/typed contracts",
+      "resources": "CPU/PREP"
+    },
+    {
+      "id": "M01-L2",
+      "depends": [
+        "M01-R"
+      ],
+      "priority": "P0",
+      "kind": "REQUIRED",
+      "status": "PENDING_OWNER_AND_DEPENDENCIES",
+      "deliverable": "DM2 实际动态内容/残余意图任务及领域知识流程契约、基模要求",
+      "exitEvidence": "固定内容正确性/可验证结果、动态节点及语言需求，明确规则可处理部分；候选按任务选择，数B主力、<10B研究；现有语义分类仅为控制",
+      "reuseFrom": "M01-L2,M01-L; candidate matrix, S0, D0–D4",
+      "resources": "CPU/PREP"
+    },
+    {
+      "id": "M02-B",
+      "depends": [
+        "M01-B0"
+      ],
+      "priority": "P0",
+      "kind": "REQUIRED",
+      "status": "PENDING_OWNER_AND_DEPENDENCIES",
+      "deliverable": "DM1 结构化数据与独立参考封存",
+      "exitEvidence": "真实/模拟来源区分，决策前状态和后续工具结果分离；按家族/来源分割 train/cal/dev/test，含知识改变及多步轨迹；独立参考/效用/门槛预先固定；不得去掉旧文本后复制标签",
+      "reuseFrom": "M02-B,M02-L; compile-domain split/pin mechanisms, R3/R9 seal patterns",
+      "resources": "CPU/PREP"
+    },
+    {
+      "id": "M02-L2",
+      "depends": [
+        "M01-L2"
+      ],
+      "priority": "P0",
+      "kind": "REQUIRED",
+      "status": "PENDING_OWNER_AND_DEPENDENCIES",
+      "deliverable": "DM2 动态内容、领域流程与残余意图数据、独立评价参考",
+      "exitEvidence": "独立内容/任务正确性、语言和领域来源、约束/拒答、实际可验证结果；训练/校准/开发/独立测试分割；教师仅候选，不把生成结果当真值",
+      "reuseFrom": "M02-L2,M02-L; existing intake/verification; DM3 candidate policy",
+      "resources": "CPU/PREP"
+    },
+    {
+      "id": "M02-LA",
+      "depends": [
+        "M01-L2"
+      ],
+      "priority": "P1",
+      "kind": "REQUIRED",
+      "status": "PENDING_OWNER_AND_DEPENDENCIES",
+      "deliverable": "新增语言适配语料与独立语言参考",
+      "exitEvidence": "缅语为首个新增语言适配 witness，已有语言保持；许可/来源/Unicode/词表训练语料与评估隔离；另一语言按实际需求验证，若需延期由 Owner 明确裁决，不默认为完成",
+      "reuseFrom": "M02-LA; LANGUAGE_EXTENSION_RESEARCH A0–A6, R14 tokenizer",
+      "resources": "CPU/PREP"
+    },
+    {
+      "id": "M03-B0",
+      "depends": [
+        "M01-B0"
+      ],
+      "priority": "P0",
+      "kind": "REQUIRED",
+      "status": "PENDING_OWNER_AND_DEPENDENCIES",
+      "deliverable": "DM1 确定性/简单模型基线与可执行训练适配",
+      "exitEvidence": "实际 rule/solver baseline 与技术小 fixture（不冒充业务数据）；类型编码、可变候选掩码、导出重载及成本测量；正式数据训练必须等 M02-B",
+      "reuseFrom": "M03-B0; existing compiler/host/Workflow adapter; M03/M04/M05 methods",
+      "resources": "V100_CPU"
+    },
+    {
+      "id": "M03-LP",
+      "depends": [
+        "M01-L2"
+      ],
+      "priority": "P0",
+      "kind": "REQUIRED",
+      "status": "PENDING_OWNER_AND_DEPENDENCIES",
+      "deliverable": "DM2 基模选型及实际训练可行性",
+      "exitEvidence": "优先复用13元数据/5 tokenizer/R14实际转换，刷新有实质变化才增量；按任务/语言/许可/参数/算子/训练/生成与类型输出筛选代表，实际 load/gradient/reload；不穷举参数段",
+      "reuseFrom": "M03-L1,M03-L0; R12–R15.2; matrix v3; S1/S3/T0",
+      "resources": "V100_CPU_GPU_GUARDED"
+    },
+    {
+      "id": "M03-B1",
+      "depends": [
+        "M02-B",
+        "M03-B0"
+      ],
+      "priority": "P0",
+      "kind": "REQUIRED",
+      "status": "PENDING_OWNER_AND_DEPENDENCIES",
+      "deliverable": "DM1 首个自主训练模型及训练配方",
+      "exitEvidence": "首批100K–1M（可小于此的 baseline）；实际权重更新、严格重载、完整参数统计和资源；选择知识/工具/绑定预测；失败依据训练内诊断再增量，不盲扫规模",
+      "reuseFrom": "M03-B1; existing runner/receipt, B2/B5, R13 matching lessons",
+      "resources": "V100_CPU_GPU_GUARDED"
+    },
+    {
+      "id": "M03-L2",
+      "depends": [
+        "M02-L2",
+        "M03-LP"
+      ],
+      "priority": "P0",
+      "kind": "REQUIRED",
+      "status": "PENDING_OWNER_AND_DEPENDENCIES",
+      "deliverable": "DM2 已有基模领域适配与动态任务候选",
+      "exitEvidence": "实际训练及 reload；同任务原始基模/直接微调/必要知识或流程训练对照；Few-B主力研究而非只测小头，资源不足记录并选择可行方案；先在开发集筛选，不读取独立测试；记录可复用训练计划",
+      "reuseFrom": "M03-L2,M03-L1; R1–R15.2; S3/S4/D0–D4",
+      "resources": "V100_GPU_GUARDED"
+    },
+    {
+      "id": "M04-B1",
+      "depends": [
+        "M03-B1"
+      ],
+      "priority": "P0",
+      "kind": "REQUIRED",
+      "status": "PENDING_OWNER_AND_DEPENDENCIES",
+      "deliverable": "DM1 单步知识应用和工具决策开发证据",
+      "exitEvidence": "固定开发集对照 rule/simple/learned；知识去除/改变、候选顺序、eligible mask、绑定、ASK；模型-only与assisted分开；质量/效用/成本及误差归因，输出多步候选或明确缺口",
+      "reuseFrom": "M04-B1; existing assess/calibrate patterns; R8/R10/R15 order and context",
+      "resources": "V100_CPU"
+    },
+    {
+      "id": "M03-B2",
+      "depends": [
+        "M04-B1"
+      ],
+      "priority": "P0",
+      "kind": "REQUIRED",
+      "status": "PENDING_OWNER_AND_DEPENDENCIES",
+      "deliverable": "DM1 真实多步工具调用 Workflow 与结果反馈",
+      "exitEvidence": "按实际需要复用单步模型/普通 Workflow，执行受约束的读工具/绑定/状态更新/STOP；不新增智能 runtime；必要时根据训练参考增加短轨迹学习；失败不得跳过约束",
+      "reuseFrom": "M03-B2; R11, .9 Workflow/Element/Function/Memory, B5",
+      "resources": "V100_CPU_GPU_GUARDED"
+    },
+    {
+      "id": "M04-B2",
+      "depends": [
+        "M03-B2"
+      ],
+      "priority": "P0",
+      "kind": "REQUIRED",
+      "status": "PENDING_OWNER_AND_DEPENDENCIES",
+      "deliverable": "DM1 多步开发闭环及候选选择",
+      "exitEvidence": "同起点不同实际结果导致正确后续决策；预算/终止、原生规则/求解器 comparator、真实业务效用/成本/拒答/错误及 guard；只在证据表明不足时扩容/改架构",
+      "reuseFrom": "M04-B2; B3/B5; prior native guard",
+      "resources": "V100_CPU"
+    },
+    {
+      "id": "M04-L2",
+      "depends": [
+        "M03-L2"
+      ],
+      "priority": "P0",
+      "kind": "REQUIRED",
+      "status": "PENDING_OWNER_AND_DEPENDENCIES",
+      "deliverable": "DM2 动态内容和残余意图开发评价",
+      "exitEvidence": "基模和适配候选实际生成/结构化输出；内容正确性、知识/流程理解、任务完成/验证、幻觉及拒答、成本；不将 R3 等分类正确数代替；固定 dev 选择可用候选或记录失败",
+      "reuseFrom": "M04-L2,M04-L; S4; reusable calibration/assessment",
+      "resources": "V100_CPU_GPU_GUARDED"
+    },
+    {
+      "id": "M03-LA",
+      "depends": [
+        "M02-LA",
+        "M03-L2"
+      ],
+      "priority": "P1",
+      "kind": "REQUIRED",
+      "status": "PENDING_OWNER_AND_DEPENDENCIES",
+      "deliverable": "DM2 语言扩展与保持方法实证",
+      "exitEvidence": "复用 M03-L2 直接适配对照仅当同语料/任务/源版本/预算适用；否则最小必要匹配控制；实际原词表语言 CPT vs 条件词表扩展及任务适配，保持原语言/领域，测量新语言增长；不要求全候选；训练和开发评价同节点",
+      "reuseFrom": "M03-LA,M04-L; A0–A6; R14 tokenizer; M03-L2 actual comparator",
+      "resources": "V100_GPU_GUARDED"
+    },
+    {
+      "id": "M04-C",
+      "depends": [
+        "M04-B2",
+        "M04-L2"
+      ],
+      "priority": "P1",
+      "kind": "CONDITIONAL",
+      "status": "PENDING_OWNER_AND_DEPENDENCIES",
+      "deliverable": "按真实混合输入需求的适配与评价或不适用",
+      "exitEvidence": "仅实际需要时同信息 typed/serialized/mixed 对照；无需求给 scoped NOT_APPLICABLE 依据，不强制混合模型；单独语言/结构化能力不冒充混合资格",
+      "reuseFrom": "M03-C,M04-C; B3/D2",
+      "resources": "V100_CPU_GPU_GUARDED"
+    },
+    {
+      "id": "M04-X",
+      "depends": [
+        "M04-B2",
+        "M04-L2"
+      ],
+      "priority": "P0",
+      "kind": "REQUIRED",
+      "status": "PENDING_OWNER_AND_DEPENDENCIES",
+      "deliverable": "多角色分流与 DM3 条件协同的真实 shadow 路径",
+      "exitEvidence": "确定性优先/DM1结构化/DM2动态，合法必要时 DM3；记录外部调用率/成本、实际结果、外部失败时安全停止/降级（故障注入只证明路径）；教师/灰度可在数据准备期经允许使用，独立参考；不强制调用，不证明未实际调用的 provider 能力",
+      "reuseFrom": "M04-X; role architecture; .9 existing provider/Workflow",
+      "resources": "V100_CPU"
+    },
+    {
+      "id": "M04-T",
+      "depends": [
+        "M04-B2",
+        "M04-L2"
+      ],
+      "priority": "P0",
+      "kind": "REQUIRED",
+      "status": "PENDING_OWNER_AND_DEPENDENCIES",
+      "deliverable": "可执行模型建设方法、模板、跨领域迁移见证",
+      "exitEvidence": "从实际两类训练抽取通用/专业差异；复用配置、编译、训练、评价、资产接口；原两个真实业务模型 train/eval/deploy/consume 仍由最终链兑现；第三不同契约配置可执行且不改通用编译器（不强制第三 GPU 训练）；以独立任务参考测量复用，不把配置测试冒充业务采用",
+      "reuseFrom": "M04-T,M01t–M07t; DOMAIN_TRAINING_TEMPLATE; existing third-contract fixture",
+      "resources": "CPU/PREP"
+    },
+    {
+      "id": "M05-B",
+      "depends": [
+        "M04-B2"
+      ],
+      "priority": "P0",
+      "kind": "REQUIRED",
+      "status": "PENDING_OWNER_AND_DEPENDENCIES",
+      "deliverable": "DM1 候选资产及目标运行形态",
+      "exitEvidence": "绑定精确 checkpoint/typed schema/encoder/calibration/lineage/limits；实际 CPU/目标平台导出重载/性能，必要 Q8/Q4 另资格；未达 dev 不选作部署候选，明确阻塞",
+      "reuseFrom": "M05; prior asset/reload/quant tooling; R14 export",
+      "resources": "V100_CPU"
+    },
+    {
+      "id": "M05-L",
+      "depends": [
+        "M04-L2",
+        "M03-LA"
+      ],
+      "priority": "P0",
+      "kind": "REQUIRED",
+      "status": "PENDING_OWNER_AND_DEPENDENCIES",
+      "deliverable": "DM2 候选资产及目标运行形态",
+      "exitEvidence": "语言与领域证据联合选择目标候选（非强制采用词表改造）；精确 base/adapter/tokenizer/plan/receipt/quality，实际目标运行资源/重载/必要量化；DM1资产无需等此节点；可在 L 研究前准备非采用资产工具",
+      "reuseFrom": "M05; prior asset/reload/quant tooling; R14 source/decision export",
+      "resources": "V100_CPU_GPU_GUARDED"
+    },
+    {
+      "id": "M04-Q",
+      "depends": [
+        "M05-B",
+        "M05-L",
+        "M04-X",
+        "M04-C",
+        "M04-T"
+      ],
+      "priority": "P0",
+      "kind": "REQUIRED",
+      "status": "PENDING_OWNER_AND_DEPENDENCIES",
+      "deliverable": "候选最终独立资格及方法完整性",
+      "exitEvidence": "冻结候选/表示/门槛后独立参考作者/审核人执行未见 test 与真实 shadow 业务结果（原封存仅匹配旧契约，新的独立参考必须覆盖新任务）；按角色/契约/语言与运行形态裁决；量化另证；测试失败不调同一 test；正式采用前实际 guard/业务收益；模型失败阻塞对应资格，不假称完成",
+      "reuseFrom": "M04a/b/t,M06b; verify-product-qualification; original independent seals",
+      "resources": "V100_CPU_GPU_GUARDED"
+    },
+    {
+      "id": "M06",
+      "depends": [
+        "M04-Q"
+      ],
+      "priority": "P0",
+      "kind": "REQUIRED",
+      "status": "PENDING_OWNER_AND_DEPENDENCIES",
+      "deliverable": "普通 Evolution Workflow 授权采用/拒绝、回滚",
+      "exitEvidence": "精确候选与独立资格认证、原生 authorization/root compatibility、known-good fallback；按候选独立裁决，失败保持未合格及阻塞；不把 shadow 当正式采用",
+      "reuseFrom": "M06a/b/t; .9 candidate lifecycle, existing qualification hook",
+      "resources": "V100_CPU"
+    },
+    {
+      "id": "M07",
+      "depends": [
+        "M06"
+      ],
+      "priority": "P0",
+      "kind": "REQUIRED",
+      "status": "PENDING_OWNER_AND_DEPENDENCIES",
+      "deliverable": "真实后续业务消费、反馈及版本方法交付验收",
+      "exitEvidence": "实际合格资产消费两真实业务见证、反馈/rollback、跨契约模板可复用、受影响累计回归、exact Woodpecker CI、独立最终验收；未完成/未合格明确阻塞，Owner决定范围调整而非伪造完成；不发布",
+      "reuseFrom": "M07a/b/c/t; prior demos/CI and evolution principles",
+      "resources": "V100_CPU_GPU_GUARDED"
+    }
+  ],
+  "topologicalOrder": [
+    "M01-R",
+    "M01-B0",
+    "M01-L2",
+    "M02-B",
+    "M02-L2",
+    "M02-LA",
+    "M03-B0",
+    "M03-LP",
+    "M03-B1",
+    "M03-L2",
+    "M04-B1",
+    "M03-B2",
+    "M04-B2",
+    "M04-L2",
+    "M03-LA",
+    "M04-C",
+    "M04-X",
+    "M04-T",
+    "M05-B",
+    "M05-L",
+    "M04-Q",
+    "M06",
+    "M07"
+  ],
+  "conditionalResolution": "Only M04-C conditional. Document actual not-applicable need or execute. DM3 external use conditional inside relevant nodes; not proof of provider if no call.",
+  "completionPolicy": "Separate work completed, research negative, development selected, independent qualified, adoption, actual consumption. No qualified model => role blocked; no false final closure. Per-role progress and assets may proceed without waiting for other branch; M04-Q may issue per-role scoped qualification once its exact candidate and matching reference/shadow/transfer requirements satisfied; final cumulative M04-Q needs all dependencies or explicit owner scope change. M06 per-candidate authorization only after respective actual qualification; M07 cumulative only after actual role-specific and business witnesses. Owner final approval required before R4 activates. No .11/.12 shift or release.",
+  "resourcePolicy": "ChatGPT-side preparation/GitHub; specialist execution V100 durable workspace; aliyun-sg transport only; CPU small models, GPU occupancy check+lease; no interruption of other jobs, prepare independent work in parallel.",
+  "gatePolicy": {
+    "beforeFormalTraining": [
+      "M02-B -> M03-B1",
+      "M02-L2 -> M03-L2",
+      "M02-LA -> M03-LA"
+    ],
+    "beforeIndependentTest": "Select and pin actual candidate and deployment representation after dev, reference thresholds already frozen; independent authors and authority; no reuse of test for tuning.",
+    "beforeAdoption": "Exact independent qualification, authorization, rollback; no unqualified production.",
+    "newGenericSDK": "Only demonstrated generic gap; no new dedicated runtime."
+  }
+}
