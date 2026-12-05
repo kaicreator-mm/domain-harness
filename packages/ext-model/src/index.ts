@@ -32,5 +32,6 @@ export class CliDecisionAdapter implements TypedDecisionAdapter {
 }
 export {CliKnnRegressor} from './regression.js';
 export type {KnnRegressionInput,KnnRegressionResult} from './regression.js';
-export {HttpEmbeddingDecisionAdapter,cosineSimilarity} from './embedding-decision.js';
-export type {EmbeddingDecisionProfile,EmbeddingDecisionObservation} from './embedding-decision.js';
+export {HttpEmbeddingDecisionAdapter,EmbeddingElement,cosineSimilarity} from './embedding-decision.js';
+export type {EmbeddingProfile,EmbeddingResult,EmbeddingDecisionProfile,EmbeddingDecisionObservation} from './embedding-decision.js';
+

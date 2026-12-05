@@ -66,3 +66,6 @@ export async function fileFingerprint(path:string,maxBytes:number):Promise<strin
     return hash.digest('hex');
   }finally{await file.close();}
 }
+
+export {parseCsv,formatCsv,diffRecords} from './records.js';
+export type {CsvLimits,KeyedRecord} from './records.js';

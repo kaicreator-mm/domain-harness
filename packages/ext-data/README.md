@@ -12,3 +12,6 @@ const fileDigest = await fileFingerprint('result.json',1024*1024);
 ```
 
 实际组合消费由 Workshop/Catalog source-evidence witness 验证。原 SDK-only 业务入口不强制引入本包。
+
+## Common data operations
+parseCsv(text,limits), formatCsv(rows,limits) operate on bounded literal string cells (comma, quotes and CRLF/LF). No formula escaping or implicit numeric conversion; business owns spreadsheet safety and schema. diffRecords(before,after,maxRows?) compares unique string IDs using bounded stable fingerprints; returns added/removed/changed/unchanged IDs.

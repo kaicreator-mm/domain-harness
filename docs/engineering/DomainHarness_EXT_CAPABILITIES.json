@@ -1,0 +1,457 @@
+{
+  "schema": "dh-ext-capabilities/v1",
+  "packages": [
+    {
+      "package": "@kaicreator/dh-ext-asset",
+      "version": "0.11.9",
+      "node": ">=22.12.0",
+      "dependencies": {
+        "@kaicreator/domain-harness": "0.11.9",
+        "@kaicreator/dh-ext-data": "0.11.9"
+      },
+      "skill": "packages/ext-asset/SKILL.md",
+      "exports": [
+        {
+          "name": "Asset",
+          "kind": "type"
+        },
+        {
+          "name": "CandidateAssetElement",
+          "kind": "class",
+          "constructors": [
+            "<T extends FingerprintValue>(dir: string, rootContract: string): CandidateAssetElement<T>"
+          ],
+          "members": [
+            {
+              "name": "adopt",
+              "signatures": [
+                "(selection: Selection, candidateRef: string, verify: (asset: Asset<T>) => Promise<Outcome<{ validationRef: string; }>>, authorize: (ref: string, validationRef: string) => boolean, current: () => boolean): Promise<Outcome<Selection>>"
+              ]
+            },
+            {
+              "name": "read",
+              "signatures": [
+                "(ref: string): Promise<Asset<T>>"
+              ]
+            },
+            {
+              "name": "rollback",
+              "signatures": [
+                "(selection: Selection, verify: (asset: Asset<T>) => Promise<Outcome<{ validationRef: string; }>>, authorize: (ref: string, validationRef: string) => boolean, current: () => boolean): Promise<Outcome<Selection>>"
+              ]
+            },
+            {
+              "name": "store",
+              "signatures": [
+                "(asset: Asset<T>): Promise<string>"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Selection",
+          "kind": "type"
+        }
+      ]
+    },
+    {
+      "package": "@kaicreator/dh-ext-data",
+      "version": "0.11.9",
+      "node": ">=22.12.0",
+      "dependencies": {},
+      "skill": "packages/ext-data/SKILL.md",
+      "exports": [
+        {
+          "name": "CsvLimits",
+          "kind": "interface"
+        },
+        {
+          "name": "FingerprintValue",
+          "kind": "type"
+        },
+        {
+          "name": "KeyedRecord",
+          "kind": "interface"
+        },
+        {
+          "name": "contentFingerprint",
+          "kind": "function",
+          "signatures": [
+            "(value: FingerprintValue, maxBytes?: number): string"
+          ]
+        },
+        {
+          "name": "diffRecords",
+          "kind": "function",
+          "signatures": [
+            "(before: readonly KeyedRecord[], after: readonly KeyedRecord[], maxRows?: number): { added: string[]; removed: string[]; changed: string[]; unchanged: string[]; }"
+          ]
+        },
+        {
+          "name": "fileFingerprint",
+          "kind": "function",
+          "signatures": [
+            "(path: string, maxBytes: number): Promise<string>"
+          ]
+        },
+        {
+          "name": "formatCsv",
+          "kind": "function",
+          "signatures": [
+            "(rows: readonly (readonly string[])[], l: CsvLimits): string"
+          ]
+        },
+        {
+          "name": "parseCsv",
+          "kind": "function",
+          "signatures": [
+            "(text: string, l: CsvLimits): string[][]"
+          ]
+        }
+      ]
+    },
+    {
+      "package": "@kaicreator/dh-ext-evidence",
+      "version": "0.11.9",
+      "node": ">=22.12.0",
+      "dependencies": {
+        "@kaicreator/domain-harness": "0.11.9",
+        "@kaicreator/dh-ext-data": "0.11.9"
+      },
+      "skill": "packages/ext-evidence/SKILL.md",
+      "exports": [
+        {
+          "name": "ObservedValue",
+          "kind": "interface"
+        },
+        {
+          "name": "SourceEvidenceElement",
+          "kind": "class",
+          "constructors": [
+            "<D extends string = string>(domain: D, assetRevision: string): SourceEvidenceElement<D>"
+          ],
+          "members": [
+            {
+              "name": "finish",
+              "signatures": [
+                "(outcome: StandardWorkflowOutcome<unknown>, runRef?: string): { schema: string; domain: D; assetRevision: string; runRef: string | null; terminal: { outputDigest: string; status: \"REJECT\" | \"ASK\" | \"WAIT\" | \"UNKNOWN\" | \"FAILED\" | \"COMPLETE\"; } | { reason: string; status: \"REJECT\" | \"ASK\" | \"WAIT\" | \"UNKNOWN\" | \"FAILED\" | \"COMPLETE\"; }; validation: string; rows: { readonly ref: string; readonly runId: string; readonly scopeId: string; readonly stage: ObservedValue[\"stage\"]; readonly implementation: string; readonly revision: string; readonly inputDigest: string; readonly input: unknown; readonly outputDigest?: string; readonly output?: unknown; readonly status: string; readonly reason?: string; }[]; lineage: { fromRef: string; toRef: string; valueDigest: string; relation: \"passed_as_input\"; }[]; }"
+              ]
+            },
+            {
+              "name": "observe",
+              "signatures": [
+                "(v: ObservedValue): void"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": "@kaicreator/dh-ext-knowledge",
+      "version": "0.11.9",
+      "node": ">=22.12.0",
+      "dependencies": {},
+      "skill": "packages/ext-knowledge/SKILL.md",
+      "exports": [
+        {
+          "name": "FusedRank",
+          "kind": "interface"
+        },
+        {
+          "name": "RankedSource",
+          "kind": "interface"
+        },
+        {
+          "name": "fuseRankings",
+          "kind": "function",
+          "signatures": [
+            "(sources: readonly RankedSource[], limit: number, k?: number, maxItems?: number): FusedRank[]"
+          ]
+        }
+      ]
+    },
+    {
+      "package": "@kaicreator/dh-ext-model",
+      "version": "0.11.9",
+      "node": ">=22.12.0",
+      "dependencies": {
+        "@kaicreator/domain-harness": "0.11.9"
+      },
+      "skill": "packages/ext-model/SKILL.md",
+      "exports": [
+        {
+          "name": "CliDecisionAdapter",
+          "kind": "class",
+          "constructors": [
+            "(command: NativeDecisionCommand): CliDecisionAdapter"
+          ],
+          "members": [
+            {
+              "name": "id",
+              "type": "string"
+            },
+            {
+              "name": "infer",
+              "signatures": [
+                "(projection: TypedDecisionProjection, signal: AbortSignal): Promise<TypedDecisionResult>"
+              ]
+            },
+            {
+              "name": "limits",
+              "type": "Readonly<{ requestBytes: number; responseBytes: number; timeoutMs: number; }>"
+            },
+            {
+              "name": "revision",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "name": "CliKnnRegressor",
+          "kind": "class",
+          "constructors": [
+            "(python: string, version: string, timeoutMs?: number): CliKnnRegressor"
+          ],
+          "members": [
+            {
+              "name": "predict",
+              "signatures": [
+                "(input: KnnRegressionInput, signal?: AbortSignal): Promise<KnnRegressionResult>"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "EmbeddingDecisionObservation",
+          "kind": "interface"
+        },
+        {
+          "name": "EmbeddingDecisionProfile",
+          "kind": "interface"
+        },
+        {
+          "name": "EmbeddingElement",
+          "kind": "class",
+          "constructors": [
+            "(profile: EmbeddingProfile): EmbeddingElement"
+          ],
+          "members": [
+            {
+              "name": "embed",
+              "signatures": [
+                "(texts: readonly string[], signal?: AbortSignal): Promise<EmbeddingResult>"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "EmbeddingProfile",
+          "kind": "interface"
+        },
+        {
+          "name": "EmbeddingResult",
+          "kind": "interface"
+        },
+        {
+          "name": "HttpEmbeddingDecisionAdapter",
+          "kind": "class",
+          "constructors": [
+            "(profile: EmbeddingDecisionProfile, observe?: ((value: EmbeddingDecisionObservation) => void) | undefined): HttpEmbeddingDecisionAdapter"
+          ],
+          "members": [
+            {
+              "name": "id",
+              "type": "string"
+            },
+            {
+              "name": "infer",
+              "signatures": [
+                "(projection: TypedDecisionProjection, signal: AbortSignal): Promise<TypedDecisionResult>"
+              ]
+            },
+            {
+              "name": "limits",
+              "type": "Readonly<{ requestBytes: number; responseBytes: number; timeoutMs: number; }>"
+            },
+            {
+              "name": "revision",
+              "type": "string"
+            },
+            {
+              "name": "scoreSemantics",
+              "type": "\"cosine similarity, not calibrated probability\""
+            }
+          ]
+        },
+        {
+          "name": "KnnRegressionInput",
+          "kind": "interface"
+        },
+        {
+          "name": "KnnRegressionResult",
+          "kind": "interface"
+        },
+        {
+          "name": "NativeDecisionCommand",
+          "kind": "interface"
+        },
+        {
+          "name": "cosineSimilarity",
+          "kind": "function",
+          "signatures": [
+            "(a: readonly number[], b: readonly number[]): number"
+          ]
+        }
+      ]
+    },
+    {
+      "package": "@kaicreator/dh-ext-network",
+      "version": "0.11.9",
+      "node": ">=22.12.0",
+      "dependencies": {},
+      "skill": "packages/ext-network/SKILL.md",
+      "exports": [
+        {
+          "name": "Datagram",
+          "kind": "interface"
+        },
+        {
+          "name": "NetworkLimits",
+          "kind": "interface"
+        },
+        {
+          "name": "TcpElement",
+          "kind": "class",
+          "constructors": [
+            "(l: NetworkLimits): TcpElement"
+          ],
+          "members": [
+            {
+              "name": "close",
+              "signatures": [
+                "(): void"
+              ]
+            },
+            {
+              "name": "connect",
+              "signatures": [
+                "(host: string, remotePort: number, signal?: AbortSignal): Promise<void>"
+              ]
+            },
+            {
+              "name": "receive",
+              "signatures": [
+                "(signal?: AbortSignal): Promise<Uint8Array | null>"
+              ]
+            },
+            {
+              "name": "send",
+              "signatures": [
+                "(data: Uint8Array, signal?: AbortSignal): Promise<void>"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "UdpElement",
+          "kind": "class",
+          "constructors": [
+            "(l: NetworkLimits, maxQueued?: number): UdpElement"
+          ],
+          "members": [
+            {
+              "name": "bind",
+              "signatures": [
+                "(localPort?: number, address?: string, signal?: AbortSignal): Promise<number>"
+              ]
+            },
+            {
+              "name": "close",
+              "signatures": [
+                "(): void"
+              ]
+            },
+            {
+              "name": "dropped",
+              "type": "number"
+            },
+            {
+              "name": "receive",
+              "signatures": [
+                "(signal?: AbortSignal): Promise<Datagram>"
+              ]
+            },
+            {
+              "name": "send",
+              "signatures": [
+                "(data: Uint8Array, address: string, remotePort: number, signal?: AbortSignal): Promise<void>"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": "@kaicreator/dh-ext-solver",
+      "version": "0.11.9",
+      "node": ">=22.12.0",
+      "dependencies": {
+        "@kaicreator/domain-harness": "0.11.9"
+      },
+      "skill": "packages/ext-solver/SKILL.md",
+      "exports": [
+        {
+          "name": "ResourceSchedule",
+          "kind": "interface"
+        },
+        {
+          "name": "ResourceScheduleInput",
+          "kind": "interface"
+        },
+        {
+          "name": "ResourceScheduleLimits",
+          "kind": "interface"
+        },
+        {
+          "name": "ResourceTask",
+          "kind": "interface"
+        },
+        {
+          "name": "solveResourceSchedule",
+          "kind": "function",
+          "signatures": [
+            "(input: ResourceScheduleInput, limits: ResourceScheduleLimits): StandardWorkflowOutcome<ResourceSchedule>"
+          ]
+        }
+      ]
+    },
+    {
+      "package": "@kaicreator/dh-ext-text",
+      "version": "0.11.9",
+      "node": ">=22.12.0",
+      "dependencies": {},
+      "skill": "packages/ext-text/SKILL.md",
+      "exports": [
+        {
+          "name": "TextChunk",
+          "kind": "interface"
+        },
+        {
+          "name": "chunkText",
+          "kind": "function",
+          "signatures": [
+            "(text: string, maxGraphemes: number, overlap?: number, maxBytes?: number, maxChunks?: number): TextChunk[]"
+          ]
+        },
+        {
+          "name": "normalizeText",
+          "kind": "function",
+          "signatures": [
+            "(text: string, maxBytes?: number): string"
+          ]
+        }
+      ]
+    }
+  ]
+}

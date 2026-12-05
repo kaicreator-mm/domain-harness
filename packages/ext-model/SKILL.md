@@ -7,3 +7,6 @@
 - CliKnnRegressor(python,version,timeoutMs?)：predict(input,signal?) -> bounded numeric predictions; actual sklearn optional external runtime, no SDK or npm dependency. Business validates measurements and consumes predictions only under its own policy.
 
 - HttpEmbeddingDecisionAdapter(profile,observe?)：实际 HTTPS embeddings 非对话推理、固定候选相似度和弃权策略；配置版本不等于供应商权重；不提供业务授权。
+
+- EmbeddingElement(profile:EmbeddingProfile).embed(texts,signal?): independent HTTPS text vectors, at most 64 strings per call, dimensions <=2048, actual response/usage; no implicit retries.
+- cosineSimilarity(a,b): numeric vector similarity, not probability.

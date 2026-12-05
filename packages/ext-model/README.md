@@ -9,3 +9,6 @@ Laya 真实可选 runner 与业务见 examples/qualification/typed-decision；�
 
 ## Non-chat HTTP embeddings
 `HttpEmbeddingDecisionAdapter(profile, observe?)` implements the existing SDK TypedDecisionAdapter with one bounded HTTPS embeddings request and a caller-owned semantic query projection. It accepts finite indexed vectors of the configured dimension, compares actual cosine similarity, and abstains below the fixed similarity/margin policy. No automatic resend, calibrated confidence, business authorization, or supplier-weight identity claim. The optional trusted observation receives projected texts, actual returned vectors, scores, a response digest and reported usage; only authorized business data may be retained. The actual Catalog witness uses an opt-in Zhipu embedding-3 configured profile.
+
+## Independent embeddings
+EmbeddingElement(profile).embed(texts,signal?) returns actual validated vectors, input and response identity plus reported usage. HttpEmbeddingDecisionAdapter composes it, preserving prior candidate/abstain rules. HTTPS only, bounded request/response, trusted credentials and endpoint; no provider weight or business accuracy qualification. Reuse for SDK vector retrieval, ranking and decision workflows.

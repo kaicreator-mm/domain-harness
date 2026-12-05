@@ -1,0 +1,8 @@
+# @kaicreator/dh-ext-network
+
+Bounded native TCP and UDP transport elements. Optional package, independent of Kernel and no runtime registry. Install with the explicit direct dependencies declared in package.json. See [SKILL](./SKILL.md) for interfaces, usage and boundaries. Source repository tests execute real representative uses.
+
+- TcpElement(limits): connect(host,port,signal?), send(bytes,signal?), receive(signal?), close(); one operation at a time; reads byte chunks, not messages.
+- UdpElement(limits,maxQueued?): bind(port?,address?,signal?), send(bytes,address,port,signal?), receive(signal?), close(); IPv4, loopback default, bounded datagrams and queue, dropped counter.
+- No implicit retries, remote receipt, authentication or message framing. Trusted host chooses addresses; close on TCP cancellation/timeout. No inbound TCP server helper.
+- Example: connect to an explicitly authorized device; send bytes and read until the application frame is complete; always close in finally.

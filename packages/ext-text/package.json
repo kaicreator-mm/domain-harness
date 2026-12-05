@@ -1,0 +1,24 @@
+{
+  "name": "@kaicreator/dh-ext-text",
+  "version": "0.11.9",
+  "description": "Bounded Unicode text normalization and grapheme chunking",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "SKILL.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build"
+  }
+}

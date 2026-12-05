@@ -20,15 +20,16 @@ if(process.env.DH_NATIVE_NPM_REGISTRY)env.npm_config_registry=process.env.DH_NAT
 const run=(step,exe,args,cwd)=>{
   const r=spawnSync(exe,args,{cwd,env,encoding:'utf8',timeout:150000,maxBuffer:16*1024*1024,windowsHide:true});
   if(r.status!==0||r.error){
-    if(['TYPECHECK','BUSINESS','SOLVER','PROFESSIONAL','EVOLUTION','MAINTENANCE','PROFESSIONAL_ML'].includes(step))console.error(((r.stdout??'')+'\n'+(r.stderr??'')).replaceAll(cwd,'<consumer>').replaceAll(root,'<workspace>').split(/\r?\n/u).filter(x=>/error TS\d{4}:|Error:|AssertionError|ERR_MODULE_NOT_FOUND/u.test(x)).slice(0,15).join('\n'));
+    if(['TYPECHECK','BUSINESS','SOLVER','PROFESSIONAL','EVOLUTION','MAINTENANCE','PROFESSIONAL_ML','EXPANSION'].includes(step))console.error(((r.stdout??'')+'\n'+(r.stderr??'')).replaceAll(cwd,'<consumer>').replaceAll(root,'<workspace>').split(/\r?\n/u).filter(x=>/error TS\d{4}:|Error:|AssertionError|ERR_MODULE_NOT_FOUND/u.test(x)).slice(0,15).join('\n'));
     throw Error('EXT_CONSUMER_'+step+'_FAILED exit='+r.status+' spawnCode='+(r.error?.code??'NONE'));
   }
   return r.stdout;
 };
 const sdk='@kaicreator/domain-harness',solver='@kaicreator/dh-ext-solver',data='@kaicreator/dh-ext-data',model='@kaicreator/dh-ext-model';
-const names=[sdk,solver,data,model];
-const sourceDirs=['domain-harness','ext-solver','ext-data','ext-model'];
-const dependencies={[sdk]:['@photostructure/sqlite','xstate','yaml'],[solver]:[sdk],[data]:[],[model]:[sdk]};
+const network='@kaicreator/dh-ext-network',text='@kaicreator/dh-ext-text',knowledge='@kaicreator/dh-ext-knowledge',asset='@kaicreator/dh-ext-asset',evidence='@kaicreator/dh-ext-evidence';
+const names=[sdk,solver,data,model,network,text,knowledge,asset,evidence];
+const sourceDirs=['domain-harness','ext-solver','ext-data','ext-model','ext-network','ext-text','ext-knowledge','ext-asset','ext-evidence'];
+const dependencies={[sdk]:['@photostructure/sqlite','xstate','yaml'],[solver]:[sdk],[data]:[],[model]:[sdk],[network]:[],[text]:[],[knowledge]:[],[asset]:[sdk,data],[evidence]:[sdk,data]};
 const manifest={};
 const supplied=process.env.DH_FINAL_PACK_DIR;
 const pinned=supplied?JSON.parse(readFileSync(join(supplied,'pack-set.json'),'utf8')):undefined;
@@ -82,7 +83,15 @@ try{
   assert.equal(run('SOLVER_ONLY',node,['--input-type=module','-e',`import assert from 'node:assert/strict';import {solveResourceSchedule} from '${solver}';const r=solveResourceSchedule({tasks:[{id:'a',machine:'m',duration:2,after:[]}],horizon:4,closed:{}},{maxNodes:100,timeoutMs:1000});assert.equal(r.status,'COMPLETE');assert.equal(r.value.makespan,2);console.log('SOLVER_ONLY_PASS')`],solverDir).trim(),'SOLVER_ONLY_PASS');
   const modelDir=install('model-only',[sdk,model]);
   assert.equal(run('MODEL_ONLY',node,['--input-type=module','-e',`import assert from 'node:assert/strict';import {CliDecisionAdapter,HttpEmbeddingDecisionAdapter,CliKnnRegressor,cosineSimilarity} from '${model}';assert.equal(typeof CliDecisionAdapter,'function');assert.equal(typeof HttpEmbeddingDecisionAdapter,'function');assert.equal(typeof CliKnnRegressor,'function');assert.equal(cosineSimilarity([1,0],[0,1]),0);console.log('MODEL_ONLY_PASS')`],modelDir).trim(),'MODEL_ONLY_PASS');
+  const lightweight=install('lightweight',[network,text,knowledge]);
+  assert.equal(run('LIGHTWEIGHT',node,['--input-type=module','-e',`import {TcpElement,UdpElement} from '${network}';import {chunkText} from '${text}';import {fuseRankings} from '${knowledge}';if(typeof TcpElement!=='function'||typeof UdpElement!=='function'||chunkText('abc',2).length!==2||fuseRankings([{ids:['a']}],1)[0].id!=='a')throw Error('EXT_LIGHTWEIGHT');console.log('LIGHTWEIGHT_PASS')`],lightweight).trim(),'LIGHTWEIGHT_PASS');
+  install('asset-only',[sdk,data,asset]);
+  install('evidence-only',[sdk,data,evidence]);
   const combined=install('combined',names);
+  cpSync(join(root,'scripts/tests/ext-expansion.test.mjs'),join(combined,'ext-expansion.test.mjs'));
+  mkdirSync(join(combined,'fixtures'),{recursive:true});
+  cpSync(join(root,'scripts/tests/fixtures/ext-embedding-actual.json'),join(combined,'fixtures/ext-embedding-actual.json'));
+  assert.match(run('EXPANSION',node,['--test',join(combined,'ext-expansion.test.mjs')],combined),/actual TCP device byte stream/u);
   // 用已安装包解析类型与真实业务模块；编译工具来自开发环境，但执行只使用仓外安装包。
   const source=join(combined,'src','examples'),target=join(combined,'dist','examples');
   for(const folder of ['native-domain-app/combined','native-domain-app/action','qualification/workshop','qualification/source-evidence','qualification/typed-decision','qualification/evolution','native-domain-app/maintenance','qualification/procurement-witness']){
@@ -112,7 +121,7 @@ try{
     professionalML='PASS_SCOPED';
   }
   const result={status:'NATIVE_EXT_CLEAN_INSTALL_PASS_SCOPED',runtime,packages:Object.fromEntries(names.map(n=>[n,{version:manifest[n].version,sha256:manifest[n].sha256}])),
-    independentData:true,independentSolver:true,independentModel:true,combinedBusiness:true,installedTypecheck:true,professionalEvidenceReplay:true,evolutionEvidenceReplay:true,maintenance,professionalML,liveModelCalls:0};
+    independentData:true,independentSolver:true,independentModel:true,independentLightweight:true,independentAsset:true,independentEvidence:true,expansionTests:true,combinedBusiness:true,installedTypecheck:true,professionalEvidenceReplay:true,evolutionEvidenceReplay:true,maintenance,professionalML,liveModelCalls:0};
   if(process.env.DH_EXT_INSTALL_EVIDENCE_OUT)writeFileSync(process.env.DH_EXT_INSTALL_EVIDENCE_OUT,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
   console.log(JSON.stringify(result));
 }finally{
