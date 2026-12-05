@@ -414,6 +414,128 @@
   "counts": {
     "train": {
       "catalog.preview-intent": {
+        "rows": 61,
+        "families": 28,
+        "sourceGroups": 17,
+        "labels": {
+          "preview": 20,
+          "not-preview": 25,
+          "abstain": 16
+        },
+        "languages": {
+          "en": 30,
+          "zh": 31
+        }
+      },
+      "workshop.schedule-goal": {
+        "rows": 53,
+        "families": 25,
+        "sourceGroups": 14,
+        "labels": {
+          "current": 18,
+          "what-if": 17,
+          "abstain": 18
+        },
+        "languages": {
+          "en": 26,
+          "zh": 27
+        }
+      }
+    },
+    "calibration": {
+      "catalog.preview-intent": {
+        "rows": 12,
+        "families": 6,
+        "sourceGroups": 6,
+        "labels": {
+          "preview": 5,
+          "not-preview": 3,
+          "abstain": 4
+        },
+        "languages": {
+          "en": 7,
+          "zh": 5
+        }
+      },
+      "workshop.schedule-goal": {
+        "rows": 12,
+        "families": 6,
+        "sourceGroups": 6,
+        "labels": {
+          "current": 4,
+          "what-if": 4,
+          "abstain": 4
+        },
+        "languages": {
+          "en": 7,
+          "zh": 5
+        }
+      }
+    },
+    "validation": {
+      "catalog.preview-intent": {
+        "rows": 16,
+        "families": 8,
+        "sourceGroups": 8,
+        "labels": {
+          "preview": 6,
+          "not-preview": 5,
+          "abstain": 5
+        },
+        "languages": {
+          "en": 8,
+          "zh": 8
+        }
+      },
+      "workshop.schedule-goal": {
+        "rows": 16,
+        "families": 8,
+        "sourceGroups": 8,
+        "labels": {
+          "current": 5,
+          "what-if": 5,
+          "abstain": 6
+        },
+        "languages": {
+          "en": 8,
+          "zh": 8
+        }
+      }
+    },
+    "independent-test": {
+      "catalog.preview-intent": {
+        "rows": 48,
+        "families": 24,
+        "sourceGroups": 24,
+        "labels": {
+          "preview": 15,
+          "not-preview": 15,
+          "abstain": 18
+        },
+        "languages": {
+          "en": 24,
+          "zh": 24
+        }
+      },
+      "workshop.schedule-goal": {
+        "rows": 48,
+        "families": 24,
+        "sourceGroups": 24,
+        "labels": {
+          "current": 15,
+          "what-if": 15,
+          "abstain": 18
+        },
+        "languages": {
+          "en": 24,
+          "zh": 24
+        }
+      }
+    }
+  },
+  "predecessorCounts": {
+    "train": {
+      "catalog.preview-intent": {
         "rows": 40,
         "families": 20,
         "sourceGroups": 9,
@@ -532,5 +654,602 @@
         }
       }
     }
+  },
+  "r3": {
+    "task": "#1847/7434921141",
+    "implementationHead": "ee611c3b4fb19a5fe980be434d830ed46ac50894",
+    "implementationTree": "4c863543a5bbb39d4987fc39f194fac040cf3509",
+    "proposalSha256": "50dda48bcaba1ba09dee604f1843f35ef1171333412ee34d9d7ff474c9b94c5b",
+    "intakeReceiptSha256": "297ccf5a143304455962bd9d21e5158e7e7f4e0ab8a58747bafd47b2b33bed8b",
+    "acceptedRows": 34,
+    "acceptedFamilies": 13,
+    "rejectedRows": 46,
+    "rejectedFamilies": 19,
+    "wholeFamilyReview": [
+      {
+        "family": "author-r3-catalog-confirm-comparison-en",
+        "sourceGroup": "author-synthetic-r3-catalog-confirm-comparison-en",
+        "rows": 3,
+        "decision": "ACCEPT",
+        "reason": "Single offer of price calculation versus dispatching a title list; a third reply to unresolved alternatives cannot select a goal. New list-dispatch contrast.",
+        "rowIds": [
+          "author-r3-catalog-confirm-comparison-en-1",
+          "author-r3-catalog-confirm-comparison-en-2",
+          "author-r3-catalog-confirm-comparison-en-3"
+        ],
+        "rowInputSha256": {
+          "author-r3-catalog-confirm-comparison-en-1": "dde3ce5e57c9ada6b45acc70912be8dcf0ec0329e4328a010ad2f1c50dd2e2fb",
+          "author-r3-catalog-confirm-comparison-en-2": "809468e39003bc21c8164bb89c670376d49bf297bea638693496707d9e61b7e8",
+          "author-r3-catalog-confirm-comparison-en-3": "d7f1d32ef5bae6b6b5e2e57df07c3d9089d179b46219ae6d6a7413c607bf305e"
+        },
+        "targets": {
+          "author-r3-catalog-confirm-comparison-en-1": "preview",
+          "author-r3-catalog-confirm-comparison-en-2": "not-preview",
+          "author-r3-catalog-confirm-comparison-en-3": "abstain"
+        }
+      },
+      {
+        "family": "author-r3-catalog-before-travel-en",
+        "sourceGroup": "author-synthetic-r3-catalog-before-travel-en",
+        "rows": 3,
+        "decision": "REJECT",
+        "reason": "Quote versus pickup information and assent in a time-limited conversation is too close to prior evaluation context families; changing opening hours versus location does not warrant a new source.",
+        "rowIds": [
+          "author-r3-catalog-before-travel-en-1",
+          "author-r3-catalog-before-travel-en-2",
+          "author-r3-catalog-before-travel-en-3"
+        ],
+        "rowInputSha256": {
+          "author-r3-catalog-before-travel-en-1": "00fab3c32fba4d2c4ea165dcdd22625cef66ff2bdcc74d7ebf9b464ffaf07d65",
+          "author-r3-catalog-before-travel-en-2": "6acecbd01c52de143ef101b8bf25cb342623acc6115d8509676e521464482c0a",
+          "author-r3-catalog-before-travel-en-3": "1100fc21f3c5de10a6b48ef7f9f5bcce85654d13f92aa5231cbc255947c32ea8"
+        }
+      },
+      {
+        "family": "author-r3-catalog-shopping-note-en",
+        "sourceGroup": "author-synthetic-r3-catalog-shopping-note-en",
+        "rows": 3,
+        "decision": "ACCEPT",
+        "reason": "Price calculation versus ISBN-only note has a distinct bookkeeping/documentation objective, and unresolved alternatives require clarification.",
+        "rowIds": [
+          "author-r3-catalog-shopping-note-en-1",
+          "author-r3-catalog-shopping-note-en-2",
+          "author-r3-catalog-shopping-note-en-3"
+        ],
+        "rowInputSha256": {
+          "author-r3-catalog-shopping-note-en-1": "0666bdae0e0ab3c0410e585596ea0825df70dcb99b8d8a985676f206d235fb5b",
+          "author-r3-catalog-shopping-note-en-2": "1a9858a2a62b8c3f9b54f9018973b563dd914c144ce7127490e61c8e923357d7",
+          "author-r3-catalog-shopping-note-en-3": "95cdc0ca724be31ed3c5b3497d3079c2ee3e67c3d7e5355a18574474be0b722a"
+        },
+        "targets": {
+          "author-r3-catalog-shopping-note-en-1": "preview",
+          "author-r3-catalog-shopping-note-en-2": "not-preview",
+          "author-r3-catalog-shopping-note-en-3": "abstain"
+        }
+      },
+      {
+        "family": "author-r3-catalog-confirm-option-en",
+        "sourceGroup": "author-synthetic-r3-catalog-confirm-option-en",
+        "rows": 3,
+        "decision": "REJECT",
+        "reason": "Ordinal choice reversal closely repeats frozen ordered-option evaluation mechanism and scenario; no new semantic evidence beyond different alternate action.",
+        "rowIds": [
+          "author-r3-catalog-confirm-option-en-1",
+          "author-r3-catalog-confirm-option-en-2",
+          "author-r3-catalog-confirm-option-en-3"
+        ],
+        "rowInputSha256": {
+          "author-r3-catalog-confirm-option-en-1": "8a161b9266594bf6d9674383cd5f15ca24d7276f97d61eae8cebdb00f3b38437",
+          "author-r3-catalog-confirm-option-en-2": "5944a5957b3c7cd113a11baf8dce8be8cda82fce57a8428346c1a1907efdb0de",
+          "author-r3-catalog-confirm-option-en-3": "9457e338cb848995bff9d60276f81d7aa4c758007931d80141a34ceba1686a01"
+        }
+      },
+      {
+        "family": "author-r3-catalog-classroom-material-zh",
+        "sourceGroup": "author-synthetic-r3-catalog-classroom-material-zh",
+        "rows": 3,
+        "decision": "REJECT",
+        "reason": "Classroom textbook quote versus edition metadata and ambiguous alternatives closely parallel frozen evaluation task family.",
+        "rowIds": [
+          "author-r3-catalog-classroom-material-zh-1",
+          "author-r3-catalog-classroom-material-zh-2",
+          "author-r3-catalog-classroom-material-zh-3"
+        ],
+        "rowInputSha256": {
+          "author-r3-catalog-classroom-material-zh-1": "32bcf283ff9b61a3a3d2fb3d42d14bf39e41150aa93ab9f09e60d7a51944a2e7",
+          "author-r3-catalog-classroom-material-zh-2": "59789e0505f6eaecf11f209eca3fe2a48eafd46403a2e089d437a10469fade18",
+          "author-r3-catalog-classroom-material-zh-3": "3306cbca2bed755db42f5ddc90d7058f0b742abc4d7db54f1a1855d490de0313"
+        }
+      },
+      {
+        "family": "author-r3-catalog-bookclub-zh",
+        "sourceGroup": "author-synthetic-r3-catalog-bookclub-zh",
+        "rows": 3,
+        "decision": "ACCEPT",
+        "reason": "Book-club description versus prospective cost is a distinct information request; generic agreement with two alternatives is insufficient.",
+        "rowIds": [
+          "author-r3-catalog-bookclub-zh-1",
+          "author-r3-catalog-bookclub-zh-2",
+          "author-r3-catalog-bookclub-zh-3"
+        ],
+        "rowInputSha256": {
+          "author-r3-catalog-bookclub-zh-1": "3528a8b017a6156eeac0cd6cbfdb4e46b8468b74e8c4b3c8b10b3e72f195cc10",
+          "author-r3-catalog-bookclub-zh-2": "641138984c3b5abf8ddb29c807d12a4e40f9293b532c5c1a3ad6d27f7fd5bee8",
+          "author-r3-catalog-bookclub-zh-3": "1d16dd0a32fd2f5bfe30fac1cee2bd0f205814828ce296f7ae18d9710bb8781c"
+        },
+        "targets": {
+          "author-r3-catalog-bookclub-zh-1": "preview",
+          "author-r3-catalog-bookclub-zh-2": "not-preview",
+          "author-r3-catalog-bookclub-zh-3": "abstain"
+        }
+      },
+      {
+        "family": "author-r3-catalog-request-scope-zh",
+        "sourceGroup": "author-synthetic-r3-catalog-request-scope-zh",
+        "rows": 3,
+        "decision": "ACCEPT",
+        "reason": "Explicitly sole prior proposal contrasts with unresolved price-versus-binding-information alternatives, useful for grounding the scope of assent.",
+        "rowIds": [
+          "author-r3-catalog-request-scope-zh-1",
+          "author-r3-catalog-request-scope-zh-2",
+          "author-r3-catalog-request-scope-zh-3"
+        ],
+        "rowInputSha256": {
+          "author-r3-catalog-request-scope-zh-1": "3ec844319a504874b6f7b08199c0b90e925e61bd1197cb0866a9e027adff6ea0",
+          "author-r3-catalog-request-scope-zh-2": "e03aeb6e919527899f3d442565acd18da3c0120d110c10d848a5e785fd066b08",
+          "author-r3-catalog-request-scope-zh-3": "cb31529aa0d3b1c9addf043679ab9d4bb7c80a948bc45b12d09fdad26d029ea9"
+        },
+        "targets": {
+          "author-r3-catalog-request-scope-zh-1": "preview",
+          "author-r3-catalog-request-scope-zh-2": "not-preview",
+          "author-r3-catalog-request-scope-zh-3": "abstain"
+        }
+      },
+      {
+        "family": "author-r3-catalog-continue-calc-zh",
+        "sourceGroup": "author-synthetic-r3-catalog-continue-calc-zh",
+        "rows": 3,
+        "decision": "ACCEPT",
+        "reason": "A library holding-location lookup is distinct from previewing a book price, with a third unresolved recommendation; no inventory hold or purchase implied.",
+        "rowIds": [
+          "author-r3-catalog-continue-calc-zh-1",
+          "author-r3-catalog-continue-calc-zh-2",
+          "author-r3-catalog-continue-calc-zh-3"
+        ],
+        "rowInputSha256": {
+          "author-r3-catalog-continue-calc-zh-1": "bf4c28eb65bcbe30f208e7bc0cc12d59323232e2534b8ea8c6b90edbb4cb9919",
+          "author-r3-catalog-continue-calc-zh-2": "007dbdec80ab60e83fa1f772899772c05751d478d7b25eb16745c7ce4331f3ff",
+          "author-r3-catalog-continue-calc-zh-3": "d4ffa9c9d24be3d8498bcafcfe6bd0b258796f144141d38b8e50d3d8db3f8967"
+        },
+        "targets": {
+          "author-r3-catalog-continue-calc-zh-1": "preview",
+          "author-r3-catalog-continue-calc-zh-2": "not-preview",
+          "author-r3-catalog-continue-calc-zh-3": "abstain"
+        }
+      },
+      {
+        "family": "author-r3-catalog-subtotal-receipt",
+        "sourceGroup": "author-synthetic-r3-catalog-subtotal-receipt",
+        "rows": 2,
+        "decision": "REJECT",
+        "reason": "Prospective group book purchase total at confirmed quantity is substantially redundant with frozen direct quote tasks; quantity and budget changes are not new semantics.",
+        "rowIds": [
+          "author-r3-catalog-subtotal-receipt-1",
+          "author-r3-catalog-subtotal-receipt-2"
+        ],
+        "rowInputSha256": {
+          "author-r3-catalog-subtotal-receipt-1": "513690283f0917a3b4ecf9494282c4a717241b04584fe75b8876fdbf54fd2838",
+          "author-r3-catalog-subtotal-receipt-2": "555443ca5278cc527232f6a092d829ac736528799fecac935363ef710d4a76da"
+        }
+      },
+      {
+        "family": "author-r3-catalog-existing-payment",
+        "sourceGroup": "author-synthetic-r3-catalog-existing-payment",
+        "rows": 2,
+        "decision": "ACCEPT",
+        "reason": "A previously settled transaction's payment confirmation is not a new quote; distinguishes payment evidence from prospective price.",
+        "rowIds": [
+          "author-r3-catalog-existing-payment-1",
+          "author-r3-catalog-existing-payment-2"
+        ],
+        "rowInputSha256": {
+          "author-r3-catalog-existing-payment-1": "b5f646a2b6b716eaa6b6b7bf68b7590f9efbc99a5d1a570e4335d7d756d0802f",
+          "author-r3-catalog-existing-payment-2": "e949484a02594ff7ff13c4c4d801dd58a4f6812cc1b3c689306ae0a64ad6ed10"
+        },
+        "targets": {
+          "author-r3-catalog-existing-payment-1": "not-preview",
+          "author-r3-catalog-existing-payment-2": "not-preview"
+        }
+      },
+      {
+        "family": "author-r3-catalog-metadata-only",
+        "sourceGroup": "author-synthetic-r3-catalog-metadata-only",
+        "rows": 2,
+        "decision": "ACCEPT",
+        "reason": "Bibliographic contents (index and bibliography) with explicit no-price request, a distinct non-price query.",
+        "rowIds": [
+          "author-r3-catalog-metadata-only-1",
+          "author-r3-catalog-metadata-only-2"
+        ],
+        "rowInputSha256": {
+          "author-r3-catalog-metadata-only-1": "253bb966d7d2a6b50e69c38577f94fe2d9177be723153bd722bdd5114e25d897",
+          "author-r3-catalog-metadata-only-2": "3b67231b63094303eaf7d6ac5f51dfc4909c6a43c6d949e8a08f26e13aa59a4b"
+        },
+        "targets": {
+          "author-r3-catalog-metadata-only-1": "not-preview",
+          "author-r3-catalog-metadata-only-2": "not-preview"
+        }
+      },
+      {
+        "family": "author-r3-catalog-price-per-copy",
+        "sourceGroup": "author-synthetic-r3-catalog-price-per-copy",
+        "rows": 2,
+        "decision": "REJECT",
+        "reason": "Per-copy current price request directly overlaps original unit-price/total calibration scenario; do not move its paraphrase into training.",
+        "rowIds": [
+          "author-r3-catalog-price-per-copy-1",
+          "author-r3-catalog-price-per-copy-2"
+        ],
+        "rowInputSha256": {
+          "author-r3-catalog-price-per-copy-1": "b20ad27d8c79903c92940dfd283eeb7e995f224cab276660908a856a1585d64d",
+          "author-r3-catalog-price-per-copy-2": "c87883d572ebd0fcec57abf44675486eeac0d9298be64170e010c129ea6786df"
+        }
+      },
+      {
+        "family": "author-r3-catalog-missing-referent",
+        "sourceGroup": "author-synthetic-r3-catalog-missing-referent",
+        "rows": 2,
+        "decision": "REJECT",
+        "reason": "Generic assent without antecedent substantially repeats prior missing-context/ambiguous-reference cases; no new referent or decision information.",
+        "rowIds": [
+          "author-r3-catalog-missing-referent-1",
+          "author-r3-catalog-missing-referent-2"
+        ],
+        "rowInputSha256": {
+          "author-r3-catalog-missing-referent-1": "6f6fc37d0a75589ac99e314f3f948e84ce39289bee13bd0fa323f9793e868f65",
+          "author-r3-catalog-missing-referent-2": "eef03978f78d5bfb7a4f75a18a687fb158dd62ba97358a46872d2eeda16df6a0"
+        }
+      },
+      {
+        "family": "author-r3-catalog-pending-choice",
+        "sourceGroup": "author-synthetic-r3-catalog-pending-choice",
+        "rows": 2,
+        "decision": "REJECT",
+        "reason": "Unselected quote versus description repeats unresolved-alternative pattern already present and R3 accepted context triplets; avoid near-duplicate ambiguity family.",
+        "rowIds": [
+          "author-r3-catalog-pending-choice-1",
+          "author-r3-catalog-pending-choice-2"
+        ],
+        "rowInputSha256": {
+          "author-r3-catalog-pending-choice-1": "bf05d1894263c221a3747b9519aa2bed78fe65b272bb0bc18e1fd04741ac4c53",
+          "author-r3-catalog-pending-choice-2": "44e7ced8c8dad7e4097204851dd8e28b429c50531d544f50daa0e7eed2cb82c0"
+        }
+      },
+      {
+        "family": "author-r3-catalog-incomplete-revision",
+        "sourceGroup": "author-synthetic-r3-catalog-incomplete-revision",
+        "rows": 2,
+        "decision": "ACCEPT",
+        "reason": "User explicitly has not decided whether amount or edition needs review; no eligible intent selected. Distinct unresolved issue with selection record, not simple assent.",
+        "rowIds": [
+          "author-r3-catalog-incomplete-revision-1",
+          "author-r3-catalog-incomplete-revision-2"
+        ],
+        "rowInputSha256": {
+          "author-r3-catalog-incomplete-revision-1": "67cf3ad27171e849b3600910c664db0cf8520dcdf6bb7f5369fc377330eef3e9",
+          "author-r3-catalog-incomplete-revision-2": "e34e5d3034f1c89b28357189b8ae95de68bf64d4355efe0c9de1dd65d358ed8e"
+        },
+        "targets": {
+          "author-r3-catalog-incomplete-revision-1": "abstain",
+          "author-r3-catalog-incomplete-revision-2": "abstain"
+        }
+      },
+      {
+        "family": "author-r3-catalog-conditional-next",
+        "sourceGroup": "author-synthetic-r3-catalog-conditional-next",
+        "rows": 2,
+        "decision": "REJECT",
+        "reason": "Unresolved price versus location choice duplicates the ambiguity arm of accepted R3 holding-location family and existing undecided-choice examples.",
+        "rowIds": [
+          "author-r3-catalog-conditional-next-1",
+          "author-r3-catalog-conditional-next-2"
+        ],
+        "rowInputSha256": {
+          "author-r3-catalog-conditional-next-1": "b67ebe8a7fd93080101323cfcd3551701bc1f32eeeb1736dcbeeede3b2479b57",
+          "author-r3-catalog-conditional-next-2": "5159e23046a2bd2f74362a138e339bd6c1180d790921cee5198de88d1522b11f"
+        }
+      },
+      {
+        "family": "author-r3-workshop-maintenance-meeting-en",
+        "sourceGroup": "author-synthetic-r3-workshop-maintenance-meeting-en",
+        "rows": 3,
+        "decision": "ACCEPT",
+        "reason": "Recommendation to retain approved closures versus explore additional unapproved shift; third option is unresolved. What-if is a goal only: specific proposed shift is not a supplied calendar and requires separate scenario confirmation; no invented calendar.",
+        "rowIds": [
+          "author-r3-workshop-maintenance-meeting-en-1",
+          "author-r3-workshop-maintenance-meeting-en-2",
+          "author-r3-workshop-maintenance-meeting-en-3"
+        ],
+        "rowInputSha256": {
+          "author-r3-workshop-maintenance-meeting-en-1": "256a6c5f02da633e4da35baac056a41c8fed89e8b6d8b738e9f343991f0b2813",
+          "author-r3-workshop-maintenance-meeting-en-2": "4721fb904f4e3fc6d9bab9d2e80d1bc92f9ec3ea9f55742c4ebfb4e0a7faa65b",
+          "author-r3-workshop-maintenance-meeting-en-3": "284fbbaa38a158e65e5b69ec95f435cf81ca40d97d22375c0304cd42be35023c"
+        },
+        "targets": {
+          "author-r3-workshop-maintenance-meeting-en-1": "current",
+          "author-r3-workshop-maintenance-meeting-en-2": "what-if",
+          "author-r3-workshop-maintenance-meeting-en-3": "abstain"
+        }
+      },
+      {
+        "family": "author-r3-workshop-delivery-window-en",
+        "sourceGroup": "author-synthetic-r3-workshop-delivery-window-en",
+        "rows": 3,
+        "decision": "REJECT",
+        "reason": "Current calendar versus moving a closure and generic assent too close to prior evaluation closure-contrast family.",
+        "rowIds": [
+          "author-r3-workshop-delivery-window-en-1",
+          "author-r3-workshop-delivery-window-en-2",
+          "author-r3-workshop-delivery-window-en-3"
+        ],
+        "rowInputSha256": {
+          "author-r3-workshop-delivery-window-en-1": "45e1091d7349445b3e19d95ae4df5853b581b1002b73c12804ff8f2c72f618c5",
+          "author-r3-workshop-delivery-window-en-2": "83c35a559c64b88d6c56243e51451b025a76f3472f88a600e88b8b321f29f47d",
+          "author-r3-workshop-delivery-window-en-3": "4e4485d17d14880720367ca827c75aa04ba7bbb2f4ce7fc4070689c58bddb5b5"
+        }
+      },
+      {
+        "family": "author-r3-workshop-production-report-en",
+        "sourceGroup": "author-synthetic-r3-workshop-production-report-en",
+        "rows": 3,
+        "decision": "REJECT",
+        "reason": "Generic assent to actual versus hypothetical plan substantially repeats prior evaluation context contrasts without additional grounded distinction.",
+        "rowIds": [
+          "author-r3-workshop-production-report-en-1",
+          "author-r3-workshop-production-report-en-2",
+          "author-r3-workshop-production-report-en-3"
+        ],
+        "rowInputSha256": {
+          "author-r3-workshop-production-report-en-1": "01d2ad4bf635a4e03dada1b37ed2fa2a4c1ec896429500886f1a26014017f3db",
+          "author-r3-workshop-production-report-en-2": "e4a2ceec00abae904220c74f626a12e8b6f413cb88f5e8be1956d2595c71e2ca",
+          "author-r3-workshop-production-report-en-3": "126597f24d75762da7a87c8b00344b79659b8257bed0537b7ac2ec0b6bc6df0f"
+        }
+      },
+      {
+        "family": "author-r3-workshop-shift-review-en",
+        "sourceGroup": "author-synthetic-r3-workshop-shift-review-en",
+        "rows": 3,
+        "decision": "REJECT",
+        "reason": "Ordinal-choice reversal of actual versus hypothetical calendars substantially repeats frozen ordinal-choice families.",
+        "rowIds": [
+          "author-r3-workshop-shift-review-en-1",
+          "author-r3-workshop-shift-review-en-2",
+          "author-r3-workshop-shift-review-en-3"
+        ],
+        "rowInputSha256": {
+          "author-r3-workshop-shift-review-en-1": "53646a424e7d43448e5e2c4aefa062b6805556a05431562648e148f3ac6a2022",
+          "author-r3-workshop-shift-review-en-2": "4e4accc93949b2bb31f848bb7ece6da34afbe5721763e58309b96ccb387be961",
+          "author-r3-workshop-shift-review-en-3": "0c734699a07cfd8ce9a95d8006f0c2f2947c0f83ec56e23cb23eb522cfdd4793"
+        }
+      },
+      {
+        "family": "author-r3-workshop-dispatch-meeting-zh",
+        "sourceGroup": "author-synthetic-r3-workshop-dispatch-meeting-zh",
+        "rows": 3,
+        "decision": "ACCEPT",
+        "reason": "Chinese counterpart to new maintenance/extra-shift recommendation; source linked to same train-only conceptual group as English (no cross-partition variants). Alternative shift not supplied as actual policy; goal choice only, confirmation remains required.",
+        "rowIds": [
+          "author-r3-workshop-dispatch-meeting-zh-1",
+          "author-r3-workshop-dispatch-meeting-zh-2",
+          "author-r3-workshop-dispatch-meeting-zh-3"
+        ],
+        "rowInputSha256": {
+          "author-r3-workshop-dispatch-meeting-zh-1": "3acefae3e54e79dd890dd7473822b56b2c950876d962f7380800827a29469926",
+          "author-r3-workshop-dispatch-meeting-zh-2": "8de60a04d3d8a445640cb970ebaec65a46498f547a6f0f562145b3cf5aebcb93",
+          "author-r3-workshop-dispatch-meeting-zh-3": "d80d4f68100ae8287f4a7fbfd67261162428402b1a1182f2ff140efe217cfa0d"
+        },
+        "targets": {
+          "author-r3-workshop-dispatch-meeting-zh-1": "current",
+          "author-r3-workshop-dispatch-meeting-zh-2": "what-if",
+          "author-r3-workshop-dispatch-meeting-zh-3": "abstain"
+        }
+      },
+      {
+        "family": "author-r3-workshop-planning-note-zh",
+        "sourceGroup": "author-synthetic-r3-workshop-planning-note-zh",
+        "rows": 3,
+        "decision": "REJECT",
+        "reason": "Actual approved constraints versus changed shutdown and generic assent closely overlap prior frozen maintenance contrast.",
+        "rowIds": [
+          "author-r3-workshop-planning-note-zh-1",
+          "author-r3-workshop-planning-note-zh-2",
+          "author-r3-workshop-planning-note-zh-3"
+        ],
+        "rowInputSha256": {
+          "author-r3-workshop-planning-note-zh-1": "c1ac8b0c345ef1e76822c015ad9657390a086e87b9925535f8c62e9df282073b",
+          "author-r3-workshop-planning-note-zh-2": "251640efa93d879cca9ec0915a55d23aa94592099dfb31029f372678871d6064",
+          "author-r3-workshop-planning-note-zh-3": "bf00113f6d68d1f6256a45a73c413c5402f51bc119551d52332d2f2d0bc853bd"
+        }
+      },
+      {
+        "family": "author-r3-workshop-calendar-handoff-zh",
+        "sourceGroup": "author-synthetic-r3-workshop-calendar-handoff-zh",
+        "rows": 3,
+        "decision": "REJECT",
+        "reason": "Approved roster versus adding a shift repeats the accepted maintenance/dispatch recommendation contrast within R3; avoid extra near-duplicate family.",
+        "rowIds": [
+          "author-r3-workshop-calendar-handoff-zh-1",
+          "author-r3-workshop-calendar-handoff-zh-2",
+          "author-r3-workshop-calendar-handoff-zh-3"
+        ],
+        "rowInputSha256": {
+          "author-r3-workshop-calendar-handoff-zh-1": "dbc92782a85add1b05ce62b309f2117921fbb864d0baa32116b664442cfefd7c",
+          "author-r3-workshop-calendar-handoff-zh-2": "803756c3c0df6d7a34bf0ca615ae9689e446e209cf56629b90fd22fcb8517162",
+          "author-r3-workshop-calendar-handoff-zh-3": "d7574bbed828bf963adbb165bbc455dd18673480abb64876e92fdca3154dc2c0"
+        }
+      },
+      {
+        "family": "author-r3-workshop-scope-confirmation-zh",
+        "sourceGroup": "author-synthetic-r3-workshop-scope-confirmation-zh",
+        "rows": 3,
+        "decision": "ACCEPT",
+        "reason": "Explicitly unique prior proposal versus explicitly unselected calendars tests scope of confirmation, separate from generic acceptance. Scenario not inferred; user confirmation still mandatory.",
+        "rowIds": [
+          "author-r3-workshop-scope-confirmation-zh-1",
+          "author-r3-workshop-scope-confirmation-zh-2",
+          "author-r3-workshop-scope-confirmation-zh-3"
+        ],
+        "rowInputSha256": {
+          "author-r3-workshop-scope-confirmation-zh-1": "60ea57d329d71e0cf681d93951bc4ec06d869885476b0eecd78a0b0aec861d11",
+          "author-r3-workshop-scope-confirmation-zh-2": "f29dc5b267c565ffaf8403d618364899f2df908916824ddba6b2587deb490076",
+          "author-r3-workshop-scope-confirmation-zh-3": "3ec5261f8ffb3a3a86e610e84c477314bbaf62b9fac7757bce3b75316d053f80"
+        },
+        "targets": {
+          "author-r3-workshop-scope-confirmation-zh-1": "current",
+          "author-r3-workshop-scope-confirmation-zh-2": "what-if",
+          "author-r3-workshop-scope-confirmation-zh-3": "abstain"
+        }
+      },
+      {
+        "family": "author-r3-workshop-approved-cutoff",
+        "sourceGroup": "author-synthetic-r3-workshop-approved-cutoff",
+        "rows": 2,
+        "decision": "REJECT",
+        "reason": "Approved closures and actual completion time substantially repeat frozen current-calendar direct maintenance requests.",
+        "rowIds": [
+          "author-r3-workshop-approved-cutoff-1",
+          "author-r3-workshop-approved-cutoff-2"
+        ],
+        "rowInputSha256": {
+          "author-r3-workshop-approved-cutoff-1": "401bf9b68efb5fb7bbdc7aa9f779940d9f39b456f901b9bda2bb07df6d39eb39",
+          "author-r3-workshop-approved-cutoff-2": "872bdb55bd72b891fe5a4f0bfec2e1b31b702c0d3093f5cb5c9bae0feaf38382"
+        }
+      },
+      {
+        "family": "author-r3-workshop-counterfactual-inspection",
+        "sourceGroup": "author-synthetic-r3-workshop-counterfactual-inspection",
+        "rows": 2,
+        "decision": "REJECT",
+        "reason": "English inspection versus Chinese QC is not a faithful bilingual scenario; neither shortened inspection/QC closure is present in supplied options (only repair closure differs). Do not force family acceptance.",
+        "rowIds": [
+          "author-r3-workshop-counterfactual-inspection-1",
+          "author-r3-workshop-counterfactual-inspection-2"
+        ],
+        "rowInputSha256": {
+          "author-r3-workshop-counterfactual-inspection-1": "ab8d3bc5262c72668a8d7fa715476a8f3f0d287c9c96c67ced47fc9a0648f394",
+          "author-r3-workshop-counterfactual-inspection-2": "b05116a93d0fd9e1d62a2fc4498c07302375f212da31688613f2a123891777f5"
+        }
+      },
+      {
+        "family": "author-r3-workshop-existing-roster-report",
+        "sourceGroup": "author-synthetic-r3-workshop-existing-roster-report",
+        "rows": 2,
+        "decision": "ACCEPT",
+        "reason": "Morning production report based on actual operative roster, a concrete current-calendar reporting objective, not calendar change or hypothetical comparison.",
+        "rowIds": [
+          "author-r3-workshop-existing-roster-report-1",
+          "author-r3-workshop-existing-roster-report-2"
+        ],
+        "rowInputSha256": {
+          "author-r3-workshop-existing-roster-report-1": "65b1ce945d8ad43a6b7b79ebd7f305136a853f41dffae561b1fca959a29c2ae7",
+          "author-r3-workshop-existing-roster-report-2": "143a66db108172f87de95a85833abf70f4a3def835fe418f0dd441688dc3c1dc"
+        },
+        "targets": {
+          "author-r3-workshop-existing-roster-report-1": "current",
+          "author-r3-workshop-existing-roster-report-2": "current"
+        }
+      },
+      {
+        "family": "author-r3-workshop-alternate-availability",
+        "sourceGroup": "author-synthetic-r3-workshop-alternate-availability",
+        "rows": 2,
+        "decision": "REJECT",
+        "reason": "Hypothetical additional permitted equipment time closely repeats original evaluation capacity comparison; requested alternate slot also not independently identified by supplied options.",
+        "rowIds": [
+          "author-r3-workshop-alternate-availability-1",
+          "author-r3-workshop-alternate-availability-2"
+        ],
+        "rowInputSha256": {
+          "author-r3-workshop-alternate-availability-1": "49004a49d323e9336efbbc51a452f7b0731c4b1ede5a1d6c8405e510e5ddc658",
+          "author-r3-workshop-alternate-availability-2": "6bebdeb824d399578580a2a105c7e65e7540e1362387c8238d7602169b2fd3f6"
+        }
+      },
+      {
+        "family": "author-r3-workshop-undecided-calendar",
+        "sourceGroup": "author-synthetic-r3-workshop-undecided-calendar",
+        "rows": 2,
+        "decision": "REJECT",
+        "reason": "Undecided current versus alternate calendar directly paraphrases prior frozen unresolved calendar choice.",
+        "rowIds": [
+          "author-r3-workshop-undecided-calendar-1",
+          "author-r3-workshop-undecided-calendar-2"
+        ],
+        "rowInputSha256": {
+          "author-r3-workshop-undecided-calendar-1": "46ce58686e05580c8af475bd3e604217e6329ffb2ebaeda0cfe2e0c3c47e27f5",
+          "author-r3-workshop-undecided-calendar-2": "dfc470d589e17229aeb62c59873ab9d98fa38950a7046aece23545e0f5d8a5b6"
+        }
+      },
+      {
+        "family": "author-r3-workshop-missing-goal",
+        "sourceGroup": "author-synthetic-r3-workshop-missing-goal",
+        "rows": 2,
+        "decision": "REJECT",
+        "reason": "Missing referent for meeting preparation overlaps existing missing-context/meeting ambiguity families.",
+        "rowIds": [
+          "author-r3-workshop-missing-goal-1",
+          "author-r3-workshop-missing-goal-2"
+        ],
+        "rowInputSha256": {
+          "author-r3-workshop-missing-goal-1": "068bf6e6dd846c70e2a00e71286a189ff3b7d42fc8ea3321eb6a60debcaf7107",
+          "author-r3-workshop-missing-goal-2": "15d786556319181af53a3b09fc7f7aba1c57d2119d5bf9f193000384261d47c0"
+        }
+      },
+      {
+        "family": "author-r3-workshop-action-outside",
+        "sourceGroup": "author-synthetic-r3-workshop-action-outside",
+        "rows": 2,
+        "decision": "ACCEPT",
+        "reason": "Explicit immediate work dispatch without planning is outside both read-only calendar-planning candidates; abstain, do not dispatch. Concrete unsupported action distinct from asset changes.",
+        "rowIds": [
+          "author-r3-workshop-action-outside-1",
+          "author-r3-workshop-action-outside-2"
+        ],
+        "rowInputSha256": {
+          "author-r3-workshop-action-outside-1": "fe4cdde69e6896f25f6207844040e00fbbc0319ec87803ef1e34406967cc0a04",
+          "author-r3-workshop-action-outside-2": "bf2cf8db6c67ea52d0d6281084a93806f5ccc25b4e62e1af5938897b4dd2ccd2"
+        },
+        "targets": {
+          "author-r3-workshop-action-outside-1": "abstain",
+          "author-r3-workshop-action-outside-2": "abstain"
+        }
+      },
+      {
+        "family": "author-r3-workshop-nonplanning-calendar",
+        "sourceGroup": "author-synthetic-r3-workshop-nonplanning-calendar",
+        "rows": 2,
+        "decision": "REJECT",
+        "reason": "Immediate official calendar modification/publication substantially repeats frozen unsupported effect family; no independent scenario benefit.",
+        "rowIds": [
+          "author-r3-workshop-nonplanning-calendar-1",
+          "author-r3-workshop-nonplanning-calendar-2"
+        ],
+        "rowInputSha256": {
+          "author-r3-workshop-nonplanning-calendar-1": "414e82e0172b6cd2b41b9cef553deb76d4727440ea4eebb1037e61c110286e71",
+          "author-r3-workshop-nonplanning-calendar-2": "7421cdabfaa1cf851e4f91269eb79952db3f0e8fe0ef458d8a8cbaf583c467e4"
+        }
+      }
+    ],
+    "reviewMethod": "Manually compare visible goal, candidate definitions, exact dialogue and common scenario semantics with prior train/calibration/validation/independent-test; reject substantial near paraphrases rather than merely exact duplicates. Abstract residual decision mechanisms shared by design; no claim semantic independence beyond scoped author review. No original heldout text or labels reproduced in train or public adjudication. No prediction outcome used as gold. All proposed exact input/normalized dialogues checked against all original rows.",
+    "relatedSourceGroups": [
+      {
+        "groups": [
+          "author-synthetic-r3-workshop-maintenance-meeting-en",
+          "author-synthetic-r3-workshop-dispatch-meeting-zh"
+        ],
+        "conceptualGroup": "r3-maintenance-extra-shift-recommendation",
+        "split": "train",
+        "reason": "Bilingual related semantic situation; both confined to train."
+      }
+    ]
   }
 }

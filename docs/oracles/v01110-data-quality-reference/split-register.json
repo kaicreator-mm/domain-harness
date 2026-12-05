@@ -116,7 +116,20 @@
     "independent-v1-w-ambiguous-effects": "independent-test",
     "independent-v1-w-ambiguous-which": "independent-test",
     "independent-v1-w-ambiguous-conflict": "independent-test",
-    "independent-v1-w-ambiguous-meeting": "independent-test"
+    "independent-v1-w-ambiguous-meeting": "independent-test",
+    "author-r3-catalog-confirm-comparison-en": "train",
+    "author-r3-catalog-shopping-note-en": "train",
+    "author-r3-catalog-bookclub-zh": "train",
+    "author-r3-catalog-request-scope-zh": "train",
+    "author-r3-catalog-continue-calc-zh": "train",
+    "author-r3-catalog-existing-payment": "train",
+    "author-r3-catalog-metadata-only": "train",
+    "author-r3-catalog-incomplete-revision": "train",
+    "author-r3-workshop-maintenance-meeting-en": "train",
+    "author-r3-workshop-dispatch-meeting-zh": "train",
+    "author-r3-workshop-scope-confirmation-zh": "train",
+    "author-r3-workshop-existing-roster-report": "train",
+    "author-r3-workshop-action-outside": "train"
   },
   "sourceToSplit": {
     "author-synthetic-v1-catalog": "train",
@@ -212,12 +225,37 @@
     "independent-synthetic-v1-independent-test-w-ambiguous-effects": "independent-test",
     "independent-synthetic-v1-independent-test-w-ambiguous-which": "independent-test",
     "independent-synthetic-v1-independent-test-w-ambiguous-conflict": "independent-test",
-    "independent-synthetic-v1-independent-test-w-ambiguous-meeting": "independent-test"
+    "independent-synthetic-v1-independent-test-w-ambiguous-meeting": "independent-test",
+    "author-synthetic-r3-catalog-confirm-comparison-en": "train",
+    "author-synthetic-r3-catalog-shopping-note-en": "train",
+    "author-synthetic-r3-catalog-bookclub-zh": "train",
+    "author-synthetic-r3-catalog-request-scope-zh": "train",
+    "author-synthetic-r3-catalog-continue-calc-zh": "train",
+    "author-synthetic-r3-catalog-existing-payment": "train",
+    "author-synthetic-r3-catalog-metadata-only": "train",
+    "author-synthetic-r3-catalog-incomplete-revision": "train",
+    "author-synthetic-r3-workshop-maintenance-meeting-en": "train",
+    "author-synthetic-r3-workshop-dispatch-meeting-zh": "train",
+    "author-synthetic-r3-workshop-scope-confirmation-zh": "train",
+    "author-synthetic-r3-workshop-existing-roster-report": "train",
+    "author-synthetic-r3-workshop-action-outside": "train"
   },
   "excluded": [
     "historical V6 train/calibration/heldout and original Oracle",
     "all previous E08 model quality examples and .9 actual observations",
     "no external/production telemetry"
   ],
-  "scope": "Same author creates independent synthetic scenario source units, not independent real organizations or statistical IID observations."
+  "scope": "Same author creates independent synthetic scenario source units, not independent real organizations or statistical IID observations.",
+  "r3RelatedSourceGroups": [
+    {
+      "groups": [
+        "author-synthetic-r3-workshop-maintenance-meeting-en",
+        "author-synthetic-r3-workshop-dispatch-meeting-zh"
+      ],
+      "conceptualGroup": "r3-maintenance-extra-shift-recommendation",
+      "split": "train",
+      "reason": "Bilingual related semantic situation; both confined to train."
+    }
+  ],
+  "r3Scope": "Accepted entire families only; source groups are author scenario IDs, not real independent populations. Exact dedup and manual semantic comparison against all four original partitions. No heldout rows copied."
 }
