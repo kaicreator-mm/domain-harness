@@ -39,19 +39,19 @@ Unified method, separate DM1 structured-only / DM2 Few-B / DM3 optional external
 | M07 | INTEGRATION | M06-B, M06-L, M04-X, M04-C, M04-T, BR05, LR05, ER06V | PENDING_DEPENDENCIES | 真实后续业务消费、反馈及版本方法交付验收 |
 | BR01 | DM1 | M01-R | COMPLETE_SCOPED_TECHNOLOGY_OPTIONS | 结构化技术选项、实现和适用假设 |
 | BR02 | DM1 | BR01, M01-B0 | COMPLETE_SCOPED_CONTRACTS_REGISTERED_REFERENCE_PENDING | 代表性多场景任务与评价合同 |
-| BR03D | DM1 | BR02 | IN_PROGRESS_CANDIDATE_SIMULATOR_EXECUTED_INDEPENDENT_SEAL_PENDING | 模拟器、可核定结构化数据及独立参考 |
+| BR03D | DM1 | BR02 | IN_PROGRESS_REVISED_CANDIDATE_SIMULATOR_INDEPENDENT_SEAL_PENDING | 模拟器、可核定结构化数据及独立参考 |
 | BR03I | DM1 | BR02 | IN_PROGRESS_NATIVE_SIMULATOR_BASELINE_ONLY | 基础与结构化候选实现/训练推理适配 |
 | BR04A | DM1 | BR03D, BR03I | PENDING_DEPENDENCIES | 表格/基础预测与排序多方案对比 |
 | BR04B | DM1 | BR03D, BR03I | PENDING_DEPENDENCIES | 集合/关系/优化/序贯策略及组合对比 |
 | BR05 | DM1 | BR04A, BR04B | PENDING_DEPENDENCIES | 结构化方案库、选择规则、可执行自主训练/部署模板 |
-| LR01 | DM2 | M01-R | IN_PROGRESS_METADATA_AND_ROUTE_MATRIX | 基模/知识/适配/部署技术选项 |
-| LR02 | DM2 | LR01, M01-L2 | PENDING_DEPENDENCIES | 领域能力及多方案评价合同 |
+| LR01 | DM2 | M01-R | COMPLETE_SCOPED_PINNED_OPTION_MATRIX | 基模/知识/适配/部署技术选项 |
+| LR02 | DM2 | LR01, M01-L2 | IN_PROGRESS_COMPACT_RESIDUAL_CONTRACT | 领域能力及多方案评价合同 |
 | LR03D | DM2 | LR02 | PENDING_DEPENDENCIES | 领域、流程、知识、工具轨迹与新范围独立参考 |
 | LR03I | DM2 | LR02 | PENDING_DEPENDENCIES | 候选基模及必要知识/训练/工具适配实现 |
 | LR04A | DM2 | LR03D, LR03I | PENDING_DEPENDENCIES | 多路线同任务低成本实际基线及失败归因 |
 | LR04B | DM2 | LR04A | PENDING_DEPENDENCIES | 针对性训练、知识/流程/语言及实际业务对比 |
 | LR05 | DM2 | LR04B | PENDING_DEPENDENCIES | Few-B多方案适用边界、可执行建设/部署模板 |
-| ER01 | DM3 | M01-R | IN_PROGRESS_PUBLIC_METADATA_ONLY_NO_PROVIDER_AUTHORITY | 教师/诊断/灰度/兜底技术与服务选项 |
+| ER01 | DM3 | M01-R | IN_PROGRESS_PUBLIC_VERSION_PRICE_METADATA | 教师/诊断/灰度/兜底技术与服务选项 |
 | ER02 | DM3 | ER01 | PENDING_DEPENDENCIES | 四类用途独立任务合同和授权边界 |
 | ER03D | DM3 | ER02 | PENDING_DEPENDENCIES | 专项数据与独立评价参考 |
 | ER03I | DM3 | ER02 | PENDING_DEPENDENCIES | 可选服务调用及评估适配、预算/guard |
@@ -71,3 +71,6 @@ Original M04-B2 / M04-L2 / M02-LA not advanced in this wave; no new V100 work cl
 The immutable reviewed document and JSON at 649a333e6e9acacf0c5fa06928d1d2e022b60102 define the detailed per-scope exit/conditional/qualification/teacher rules. Active JSON retains these and original R4 gates; changes in this wave are activation/frontier/status and evidence links, not policy changes.
 ## Second execution wave — DM1
 BR01/BR02 scoped complete; 13 scoped completions. Four additive executable contracts plus original Workshop. 1000 candidate worlds (600/200/200), 18/18 actual simulator checks; BR03D independent reference pending, BR03I native baseline only. No formal model train, independent test, production evidence or new qualification. Ready: M02-LA, M04-B2, M04-L2, BR03D, BR03I, LR01, ER01. Graph/gates unchanged.
+
+## Second execution wave — DM2/DM3 and candidate distribution successor
+14 scoped completions: new BR01/BR02/LR01. Superseding candidate simulator fixed seed/feature distribution; 1000 worlds, 39/39 actual mechanics+coverage checks, no independent test. LR01 exact four model revision pins; LR02 compact residual draft in progress with original witness retained. ER01 official version/rates research in progress, ER02 prep draft only; no provider authority. M04-B2 recomputed prior 28 SDK development rows (8/8 receipt consistency checks), not new run. Current dependency frontier: M02-LA, M04-B2, M04-L2, BR03D, BR03I, LR02, ER01. Original gate/graph/reference unchanged; no formal model training, provider calls or qualification.

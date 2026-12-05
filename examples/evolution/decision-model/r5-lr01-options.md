@@ -1,5 +1,5 @@
 # LR01 Few-B domain model options — public metadata and R4 evidence first wave
-STATUS=IN_PROGRESS_METADATA_AND_ROUTE_MATRIX
+STATUS=COMPLETE_SCOPED_PINNED_OPTION_MATRIX
 DATE=2026-12-06
 Reuse R14 metadata/tokenizers, R01–R15.2 and R4 exact Olmicro 2.7B revision 7a7826f1f95306b8e8f11da69a4ae6905dceab89: actual 2,688,613,632 parameters, frozen body FP32 peak ~10.8GB, rank16 final-hidden 49,152 params 894 updates, 95.55% token fit yet 0/16 necessary gate. Do not repeat failed 120-stage recipe. No independent test access.
 
@@ -13,3 +13,12 @@ Reuse R14 metadata/tokenizers, R01–R15.2 and R4 exact Olmicro 2.7B revision 7a
 
 Public sources checked: https://huggingface.co/Qwen/Qwen3-1.7B ; https://huggingface.co/Qwen/Qwen3-1.7B-Base ; https://huggingface.co/Qwen/Qwen3-4B ; https://huggingface.co/HuggingFaceTB/SmolLM3-3B ; https://github.com/huggingface/peft ; https://huggingface.co/docs/bitsandbytes/main/en/installation ; original RAG/LoRA/QLoRA references in seed register. SmolLM3 card reports transformers 4.53.0 support; published model language claims not independent Burmese/Chinese domain results.
 V100 sm70: documentation reports NF4/FP4 CC>=6.0 but LLM.int8 CC>=7.5; use compatible CUDA wheels targeting sm70 and FP16/FP32, not assume BF16 or newer kernels. No claim QLoRA works until actual bounded smoke. Raw 4B FP16 weights ~8GB excludes activations/optimizer, not runtime proof. Exact new checkpoint pins and dependencies/weights unavailable in current CPU environment (transformers/peft absent). HF metadata endpoint access unsuccessful, model cards retrieved; LR01 remains in progress. Cheap next action exact revision/tokenizer/config/license before any new download, then same task native/base route. Separate actual tool witness and language retention; no forced multiple full training runs.
+## Exact source pins (2026-12-06)
+Retrieved official HF file trees and linked verified commit pages. Repository sizes include more than weight storage; not device memory. HF API unavailable and local DNS failed, direct commit links supplied exact revision. All four list Apache-2.0 and safetensors. Exact raw configs retrieved for Qwen3-1.7B-Base and SmolLM3; the other two raw requests unavailable, no inferred exact config. No new downloads or inference.
+| Model | Exact revision | Repository size | Role |
+|---|---|---|---|
+| [Qwen/Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B/commit/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e) | 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e | 4.08 GB | instruct |
+| [Qwen/Qwen3-1.7B-Base](https://huggingface.co/Qwen/Qwen3-1.7B-Base/commit/ea980cb0a6c2ae4b936e82123acc929f1cec04c1) | ea980cb0a6c2ae4b936e82123acc929f1cec04c1 | 3.45 GB | base |
+| [Qwen/Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B/commit/1cfa9a7208912126459214e8b04321603b3df60c) | 1cfa9a7208912126459214e8b04321603b3df60c | 8.06 GB | instruct |
+| [HuggingFaceTB/SmolLM3-3B](https://huggingface.co/HuggingFaceTB/SmolLM3-3B/commit/a07cc9a04f16550a088caea529712d1d335b0ac1) | a07cc9a04f16550a088caea529712d1d335b0ac1 | 6.17 GB | instruct |
+Qwen3-1.7B-Base exact config: 28 layers, hidden 2048, 16 attention/8 KV heads, vocabulary 151936, 32768 positions, BF16 checkpoint, transformers 4.51.0. SmolLM3 exact config: 36 layers, hidden 2048, 16 attention/4 KV heads, vocab 128256, 65536 positions, BF16 checkpoint, transformers 4.54.0.dev0. BF16 checkpoint does not imply V100 BF16 execution; validate cast, kernels, gradients, actual load/reload. Exact tokenizer/file checks and actual environment pins are execution prerequisites in LR03I. L1 reuse existing Olmicro exact revision first; L2 Qwen3 1.7B base/instruct controls when justified; 4B and SmolLM3 optional gap-driven. LR01 completes scoped option research, not domain or language feasibility. Original 0/16 negative result and en/zh retention + Burmese witness unchanged.

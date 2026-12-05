@@ -445,7 +445,8 @@
       "resources": "V100_CPU",
       "developmentReceipt": "examples/evolution/decision-model/r4-small-dm1/workflow-dev-receipt.json",
       "limitations": "Multi-step actual SDK run with prior development parity and native rejection. Remaining candidate/contract scope closure and resource/outcome comparison consolidation; not independent qualification.",
-      "role": "DM1"
+      "role": "DM1",
+      "consolidationReceipt": "examples/evolution/decision-model/r5-m04-b2-consolidation.json"
     },
     {
       "id": "M04-L2",
@@ -680,7 +681,7 @@
       ],
       "priority": "P0",
       "kind": "independent-reference",
-      "status": "IN_PROGRESS_CANDIDATE_SIMULATOR_EXECUTED_INDEPENDENT_SEAL_PENDING",
+      "status": "IN_PROGRESS_REVISED_CANDIDATE_SIMULATOR_INDEPENDENT_SEAL_PENDING",
       "deliverable": "模拟器、可核定结构化数据及独立参考",
       "exitEvidence": "复用formal-tools/现有SDK/SQLite/Graph/solver，先最小可执行生成器；分离可见状态/真值/实际工具反馈/Oracle；按场景族、实体、关系、seed隔离 train/cal/dev/test；独立作者预先封存新增范围和门槛。首档约千级独立情境按能力/成本调整，避免随机变体泄漏；原M02-B不改；未封存不得正式训练。",
       "reuseFrom": [
@@ -772,7 +773,7 @@
       ],
       "priority": "P0",
       "kind": "research",
-      "status": "IN_PROGRESS_METADATA_AND_ROUTE_MATRIX",
+      "status": "COMPLETE_SCOPED_PINNED_OPTION_MATRIX",
       "deliverable": "基模/知识/适配/部署技术选项",
       "exitEvidence": "复用R14元数据/tokenizer、R01–R15.2、Olmicro技术与负结果；检索可训练Few-B候选、base/instruct、语言与结构化能力、许可/算子/资源；先元数据和廉价筛选，至少两个有差异化依据的候选路线（不同基模或适配组合），不强制下载/微调每个。",
       "reuseFrom": [
@@ -793,7 +794,7 @@
       ],
       "priority": "P0",
       "kind": "contract",
-      "status": "PENDING_DEPENDENCIES",
+      "status": "IN_PROGRESS_COMPACT_RESIDUAL_CONTRACT",
       "deliverable": "领域能力及多方案评价合同",
       "exitEvidence": "保留Catalog真实工具任务和原业务合同，按领域知识/流程/残余意图/动态内容/ASK/实际工具反馈划分必要范围；固定相同合法工具、预算、native/base/tuned对照、事实/算术/语言/保持及独立参考，区分可确定性绑定与残余语义。新语义需受影响独立封存，不以新任务代替原必需witness。；按 gatePolicy.r5Portfolio.scopedReadiness 注册各scope适用前驱、原witness crosswalk、语言/混合/路由/授权及必要范围；未知阻塞。",
       "reuseFrom": [
@@ -801,7 +802,8 @@
         "M04-L2",
         "M02-LA"
       ],
-      "resources": "ChatGPT/CPU"
+      "resources": "ChatGPT/CPU",
+      "evidence": "examples/evolution/decision-model/r5-lr02-contract-draft.json"
     },
     {
       "id": "LR03D",
@@ -898,7 +900,7 @@
       ],
       "priority": "P0",
       "kind": "research",
-      "status": "IN_PROGRESS_PUBLIC_METADATA_ONLY_NO_PROVIDER_AUTHORITY",
+      "status": "IN_PROGRESS_PUBLIC_VERSION_PRICE_METADATA",
       "deliverable": "教师/诊断/灰度/兜底技术与服务选项",
       "exitEvidence": "复用E01–E07等已适用证据，检索公开能力/接口/版本/许可/数据政策/费用、可验证性，按用途建候选矩阵；不指定唯一供应商，不自动接入或调用。公开文献及已获准历史证据仅按原scope引用。",
       "reuseFrom": [
@@ -906,7 +908,8 @@
         "M04-X"
       ],
       "resources": "ChatGPT/public metadata; no provider invocation",
-      "researchEvidence": "examples/evolution/decision-model/r5-er01-options.md"
+      "researchEvidence": "examples/evolution/decision-model/r5-er01-options.md",
+      "evidence": "examples/evolution/decision-model/r5-er01-options.md"
     },
     {
       "id": "ER02",
@@ -922,7 +925,8 @@
       "reuseFrom": [
         "M04-X"
       ],
-      "resources": "ChatGPT/CPU"
+      "resources": "ChatGPT/CPU",
+      "preparationDraft": "examples/evolution/decision-model/r5-er02-prep-draft.json"
     },
     {
       "id": "ER03D",
@@ -1735,7 +1739,8 @@
       "M03-L2",
       "M03-B2",
       "BR01",
-      "BR02"
+      "BR02",
+      "LR01"
     ],
     "ready": [
       "M02-LA",
@@ -1743,7 +1748,7 @@
       "M04-L2",
       "BR03D",
       "BR03I",
-      "LR01",
+      "LR02",
       "ER01"
     ],
     "formalTraining": "DM1_SMALL_MODEL_AND_DM2_FROZEN_BODY_DOMAIN_ADAPTATION_COMPLETE_SCOPED",
@@ -1828,8 +1833,13 @@
     "researchWave2": {
       "BR01": "COMPLETE_SCOPED",
       "BR02": "COMPLETE_SCOPED_CONTRACTS",
-      "BR03D": "CANDIDATE_1000_NO_INDEPENDENT_TEST",
-      "BR03I": "NATIVE_SIMULATOR_ONLY"
+      "BR03D": "CANDIDATE_1000_REVISED_DISTRIBUTION_39_CHECKS_NO_INDEPENDENT_TEST",
+      "BR03I": "NATIVE_SIMULATOR_ONLY",
+      "LR01": "COMPLETE_SCOPED_PINNED",
+      "LR02": "IN_PROGRESS_COMPACT_RESIDUAL_CONTRACT",
+      "ER01": "IN_PROGRESS_PUBLIC_VERSION_PRICE",
+      "ER02": "PREPARATION_DRAFT_NOT_READY",
+      "M04_B2": "RECOMPUTED_EXISTING_DEV_RECEIPT"
     }
   },
   "r4Inheritance": {
