@@ -1,0 +1,823 @@
+[
+  {
+    "id": "@kaicreator/domain-harness@0.11.9",
+    "name": "@kaicreator/domain-harness",
+    "version": "0.11.9",
+    "size": 555716,
+    "unpackedSize": 2572351,
+    "shasum": "c90ba4136e1496834c009c3abd681bfb1f739b3a",
+    "integrity": "sha512-b9R8NcBrPJup9rK6VSa61hCAArXtxxKTql7zbzZp0baURmfMJdTvPIDCr5GIxqK6BAEXUFZaWl8MHo0Z6pNaOA==",
+    "filename": "kaicreator-domain-harness-0.11.9.tgz",
+    "files": [
+      {
+        "path": "README.md",
+        "size": 209,
+        "mode": 420
+      },
+      {
+        "path": "composition.json",
+        "size": 4739,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.d.ts",
+        "size": 405,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js",
+        "size": 200,
+        "mode": 420
+      },
+      {
+        "path": "dist/model-contract.d.ts",
+        "size": 2939,
+        "mode": 420
+      },
+      {
+        "path": "dist/model-contract.js",
+        "size": 11,
+        "mode": 420
+      },
+      {
+        "path": "dist/native-workflow-composition.d.ts",
+        "size": 15019,
+        "mode": 420
+      },
+      {
+        "path": "dist/native-workflow-composition.js",
+        "size": 48078,
+        "mode": 420
+      },
+      {
+        "path": "dist/semantic-data.d.ts",
+        "size": 589,
+        "mode": 420
+      },
+      {
+        "path": "dist/semantic-data.js",
+        "size": 1135,
+        "mode": 420
+      },
+      {
+        "path": "dist/standard-evidence.d.ts",
+        "size": 3686,
+        "mode": 420
+      },
+      {
+        "path": "dist/standard-evidence.js",
+        "size": 8337,
+        "mode": 420
+      },
+      {
+        "path": "dist/standard-files.d.ts",
+        "size": 2204,
+        "mode": 420
+      },
+      {
+        "path": "dist/standard-files.js",
+        "size": 5938,
+        "mode": 420
+      },
+      {
+        "path": "dist/standard-http.d.ts",
+        "size": 1229,
+        "mode": 420
+      },
+      {
+        "path": "dist/standard-http.js",
+        "size": 4462,
+        "mode": 420
+      },
+      {
+        "path": "dist/standard-workflow.d.ts",
+        "size": 1888,
+        "mode": 420
+      },
+      {
+        "path": "dist/standard-workflow.js",
+        "size": 7206,
+        "mode": 420
+      },
+      {
+        "path": "dist/workflow-managed-contract.d.ts",
+        "size": 10387,
+        "mode": 420
+      },
+      {
+        "path": "dist/workflow-managed-contract.js",
+        "size": 11,
+        "mode": 420
+      },
+      {
+        "path": "dist/workflow-managed-node.d.ts",
+        "size": 2150,
+        "mode": 420
+      },
+      {
+        "path": "dist/workflow-managed-node.js",
+        "size": 21474,
+        "mode": 420
+      },
+      {
+        "path": "dist/workflow-managed-runtime.d.ts",
+        "size": 14738,
+        "mode": 420
+      },
+      {
+        "path": "dist/workflow-managed-runtime.js",
+        "size": 57978,
+        "mode": 420
+      },
+      {
+        "path": "dist/workflow-resource-control.d.ts",
+        "size": 5339,
+        "mode": 420
+      },
+      {
+        "path": "dist/workflow-resource-control.js",
+        "size": 14040,
+        "mode": 420
+      },
+      {
+        "path": "dist/workflow-slots.d.ts",
+        "size": 5416,
+        "mode": 420
+      },
+      {
+        "path": "dist/workflow-slots.js",
+        "size": 18587,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/actions/package.json",
+        "size": 198,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/actors/package.json",
+        "size": 194,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dev/package.json",
+        "size": 182,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/assign-22c2f2aa.development.cjs.js",
+        "size": 3976,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/assign-08205f93.development.esm.js",
+        "size": 3960,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/assign-b4b1f28f.esm.js",
+        "size": 3645,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/assign-b8c7b733.cjs.js",
+        "size": 3671,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/actions.d.ts",
+        "size": 671,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/actions/assign.d.ts",
+        "size": 2069,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/actions/cancel.d.ts",
+        "size": 1711,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/actions/emit.d.ts",
+        "size": 1599,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/actions/enqueueActions.d.ts",
+        "size": 4621,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/actions/log.d.ts",
+        "size": 1245,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/actions/raise.d.ts",
+        "size": 1502,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/actions/send.d.ts",
+        "size": 3733,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/actions/spawnChild.d.ts",
+        "size": 2681,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/actions/stopChild.d.ts",
+        "size": 1227,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/actors/callback.d.ts",
+        "size": 5163,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/actors/index.d.ts",
+        "size": 710,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/actors/observable.d.ts",
+        "size": 5442,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/actors/promise.d.ts",
+        "size": 3349,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/actors/transition.d.ts",
+        "size": 4796,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/assert.d.ts",
+        "size": 933,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/createActor.d.ts",
+        "size": 8345,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/createMachine.d.ts",
+        "size": 2400,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/dev/index.d.ts",
+        "size": 555,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/getNextSnapshot.d.ts",
+        "size": 1348,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/graph/adjacency.d.ts",
+        "size": 632,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/graph/graph.d.ts",
+        "size": 1678,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/graph/index.d.ts",
+        "size": 516,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/graph/pathFromEvents.d.ts",
+        "size": 471,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/graph/pathGenerators.d.ts",
+        "size": 427,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/graph/shortestPaths.d.ts",
+        "size": 398,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/graph/simplePaths.d.ts",
+        "size": 396,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/graph/TestModel.d.ts",
+        "size": 3917,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/graph/types.d.ts",
+        "size": 6563,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/guards.d.ts",
+        "size": 5238,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/index.d.ts",
+        "size": 1611,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/inspection.d.ts",
+        "size": 1696,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/mapState.d.ts",
+        "size": 1185,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/setup.d.ts",
+        "size": 9506,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/SimulatedClock.d.ts",
+        "size": 531,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/spawn.d.ts",
+        "size": 2044,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/State.d.ts",
+        "size": 6665,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/StateMachine.d.ts",
+        "size": 5822,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/StateNode.d.ts",
+        "size": 4895,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/stateUtils.d.ts",
+        "size": 4977,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/symbolObservable.d.ts",
+        "size": 65,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/system.d.ts",
+        "size": 1423,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/toPromise.d.ts",
+        "size": 522,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/transition.d.ts",
+        "size": 2928,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/types.d.ts",
+        "size": 62567,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/utils.d.ts",
+        "size": 2514,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/declarations/src/waitFor.d.ts",
+        "size": 1207,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/log-01babe9f.development.cjs.js",
+        "size": 13315,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/log-45b0e07b.cjs.js",
+        "size": 12146,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/log-c3c57652.development.esm.js",
+        "size": 13182,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/log-ddf17a4a.esm.js",
+        "size": 12020,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/raise-4d6182c1.development.esm.js",
+        "size": 91032,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/raise-6dbf7d60.development.cjs.js",
+        "size": 92142,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/raise-97446fd4.esm.js",
+        "size": 87855,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/raise-ad56cf14.cjs.js",
+        "size": 88958,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/StateMachine-385ea6e2.cjs.js",
+        "size": 18884,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/StateMachine-521e1f66.esm.js",
+        "size": 18756,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/StateMachine-d4a4d688.development.cjs.js",
+        "size": 19244,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/StateMachine-e5453556.development.esm.js",
+        "size": 19116,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-actions.cjs.d.mts",
+        "size": 296,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-actions.cjs.d.ts",
+        "size": 296,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-actions.cjs.js",
+        "size": 717,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-actions.cjs.mjs",
+        "size": 176,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-actions.development.cjs.js",
+        "size": 765,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-actions.development.cjs.mjs",
+        "size": 188,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-actions.development.esm.js",
+        "size": 373,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-actions.esm.js",
+        "size": 325,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-actions.umd.min.js",
+        "size": 18658,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-actions.umd.min.js.map",
+        "size": 281827,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-actors.cjs.d.mts",
+        "size": 309,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-actors.cjs.d.ts",
+        "size": 305,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-actors.cjs.js",
+        "size": 22976,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-actors.cjs.mjs",
+        "size": 151,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-actors.development.cjs.js",
+        "size": 23000,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-actors.development.cjs.mjs",
+        "size": 163,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-actors.development.esm.js",
+        "size": 22706,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-actors.esm.js",
+        "size": 22682,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-actors.umd.min.js",
+        "size": 13144,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-actors.umd.min.js.map",
+        "size": 97846,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-dev.cjs.d.mts",
+        "size": 298,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-dev.cjs.d.ts",
+        "size": 294,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-dev.cjs.js",
+        "size": 1061,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-dev.cjs.mjs",
+        "size": 89,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-dev.development.cjs.js",
+        "size": 1249,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-dev.development.cjs.mjs",
+        "size": 101,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-dev.development.esm.js",
+        "size": 1109,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-dev.esm.js",
+        "size": 921,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-dev.umd.min.js",
+        "size": 624,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-dev.umd.min.js.map",
+        "size": 2288,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-graph.cjs.d.mts",
+        "size": 304,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-graph.cjs.d.ts",
+        "size": 304,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-graph.cjs.js",
+        "size": 28644,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-graph.cjs.mjs",
+        "size": 294,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-graph.development.cjs.js",
+        "size": 28704,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-graph.development.cjs.mjs",
+        "size": 306,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-graph.development.esm.js",
+        "size": 28246,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-graph.esm.js",
+        "size": 28186,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-graph.umd.min.js",
+        "size": 46912,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-graph.umd.min.js.map",
+        "size": 308461,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-guards.cjs.d.mts",
+        "size": 295,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-guards.cjs.d.ts",
+        "size": 291,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-guards.cjs.js",
+        "size": 385,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-guards.cjs.mjs",
+        "size": 89,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-guards.development.cjs.js",
+        "size": 409,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-guards.development.cjs.mjs",
+        "size": 101,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-guards.development.esm.js",
+        "size": 159,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-guards.esm.js",
+        "size": 135,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-guards.umd.min.js",
+        "size": 1489,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate-guards.umd.min.js.map",
+        "size": 63991,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate.cjs.d.mts",
+        "size": 282,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate.cjs.d.ts",
+        "size": 282,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate.cjs.js",
+        "size": 19255,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate.cjs.mjs",
+        "size": 753,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate.development.cjs.js",
+        "size": 19491,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate.development.cjs.mjs",
+        "size": 765,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate.development.esm.js",
+        "size": 18132,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate.esm.js",
+        "size": 17848,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate.umd.min.js",
+        "size": 47478,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/dist/xstate.umd.min.js.map",
+        "size": 427194,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/graph/package.json",
+        "size": 190,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/guards/package.json",
+        "size": 194,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/invoke/package.json",
+        "size": 83,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/LICENSE",
+        "size": 1083,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/package.json",
+        "size": 4504,
+        "mode": 420
+      },
+      {
+        "path": "node_modules/xstate/README.md",
+        "size": 16224,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 587,
+        "mode": 420
+      }
+    ],
+    "entryCount": 161,
+    "bundled": [
+      "xstate"
+    ]
+  }
+]

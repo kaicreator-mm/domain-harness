@@ -3,20 +3,20 @@
     "id": "@kaicreator/dh-ext-network@0.11.9",
     "name": "@kaicreator/dh-ext-network",
     "version": "0.11.9",
-    "size": 5131,
-    "unpackedSize": 21222,
-    "shasum": "f722f3231bea59678826541e9604b0169a657a52",
-    "integrity": "sha512-L9oZLp7BA02q7b3Asf4AklJElGpjLMJ3aZOHH73u4FVDYG9qcZ0Xp6Y5gr01GfAq/4aM+pqJSyJPX977hYcfAg==",
+    "size": 5364,
+    "unpackedSize": 22431,
+    "shasum": "162563adba39e5195dd05aecd4d2578a37d5066b",
+    "integrity": "sha512-BuidsdkcZkcnluwv+1P7ETojQz936ZFOw+F1Fr4KAg61eOD2s4iwPfzUq9kwtivHePKzADW31VNpmeFxJJqv6A==",
     "filename": "kaicreator-dh-ext-network-0.11.9.tgz",
     "files": [
       {
         "path": "README.md",
-        "size": 1561,
+        "size": 1820,
         "mode": 420
       },
       {
         "path": "SKILL.md",
-        "size": 1456,
+        "size": 1715,
         "mode": 420
       },
       {
@@ -26,7 +26,7 @@
       },
       {
         "path": "dist/index.js",
-        "size": 15364,
+        "size": 16055,
         "mode": 420
       },
       {

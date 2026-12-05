@@ -1,0 +1,61 @@
+[
+  {
+    "id": "@kaicreator/domain-harness@0.11.9",
+    "name": "@kaicreator/domain-harness",
+    "version": "0.11.9",
+    "size": 5214,
+    "unpackedSize": 15723,
+    "shasum": "8c1edf7f05c4b378b6f8ed6a526cbdf060c9d202",
+    "integrity": "sha512-j/3NSwYLWivq7Eef5vIbzQGXYkxPP2ZuCgdxoxyJyVsanitFqaXw8deCHkbZo7BoV1vOYtBuew8mXbh4n6I5WA==",
+    "filename": "kaicreator-domain-harness-0.11.9.tgz",
+    "files": [
+      {
+        "path": "README.md",
+        "size": 209,
+        "mode": 420
+      },
+      {
+        "path": "composition.json",
+        "size": 1186,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.d.ts",
+        "size": 152,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js",
+        "size": 98,
+        "mode": 420
+      },
+      {
+        "path": "dist/standard-cli.d.ts",
+        "size": 1057,
+        "mode": 420
+      },
+      {
+        "path": "dist/standard-cli.js",
+        "size": 6861,
+        "mode": 420
+      },
+      {
+        "path": "dist/standard-http.d.ts",
+        "size": 1229,
+        "mode": 420
+      },
+      {
+        "path": "dist/standard-http.js",
+        "size": 4462,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 469,
+        "mode": 420
+      }
+    ],
+    "entryCount": 9,
+    "bundled": []
+  }
+]

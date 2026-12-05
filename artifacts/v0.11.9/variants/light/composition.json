@@ -1,0 +1,44 @@
+{
+  "schema": "dh-sdk-composition/v1",
+  "baseVersion": "0.11.9",
+  "baseRootSha256": "4eebef0b604ce4f0adbdbee2ee96ff1baae0f55ce5ad9d0fceeeb4cebc6d293c",
+  "baseDistSha256": "6d1838c101909d772b525672eef46bd94eb6a46d5293e6ac3d5e516f2d719e8d",
+  "requestedExtPackages": [],
+  "selected": [
+    "CliElement",
+    "HttpElement",
+    "HttpLimits"
+  ],
+  "runtimeExports": [
+    "CliElement",
+    "HttpElement"
+  ],
+  "extPackages": [],
+  "dependencies": {},
+  "modules": [
+    {
+      "file": "standard-cli.d.ts",
+      "sha256": "99b01d7a1f81561eec2679210dee8ed61b0e6b979d6bd549a741c25d9ad94650",
+      "bytes": 1057
+    },
+    {
+      "file": "standard-cli.js",
+      "sha256": "0653f52833c2c07d6e75e1ab86234e7dc5cf5a82d8389f9e649a6966d2cb46ff",
+      "bytes": 6861
+    },
+    {
+      "file": "standard-http.d.ts",
+      "sha256": "369c17a351420b4e32921d65a3dd7c6fde6939b6fc7700e6ef76fb85829dab40",
+      "bytes": 1229
+    },
+    {
+      "file": "standard-http.js",
+      "sha256": "80c678b2a77d8b92dbfdef788fb1ac36643d2da41a3db18c854f1b62e26a3f4e",
+      "bytes": 4462
+    }
+  ],
+  "fullDistFiles": 94,
+  "retainedDistFiles": 6,
+  "fullDistBytes": 1263048,
+  "retainedDistBytes": 13859
+}

@@ -1,9 +1,8 @@
 {
-  "sourceHead": "b7d2917228a4df7b0359dfc0f1fedfaa43b6e49f",
-  "sourceTree": "85c1058101d4f70fa0e79ddb7bb83710447760ec",
-  "acceptedHead": "6a343b50b4ae06b2b68ed38e46c7204c3501a347",
-  "priorArchive": "03c63baa73b145addf37c844fc6b40a4a863e982",
-  "scope": "Actual tested staged successor; exact integrated CI and independent delta still required. SDK bytes inherited unchanged.",
+  "sourceHead": "5644a8ca67c3e1c7d69d30893aaf493d0ac9616f",
+  "sourceTree": "fda50d53bfbeae3aa7b75307fdd685b1e0e2bad2",
+  "priorArchive": "ac581bec3c86aeebda6f8897fba075a25cf293dc",
+  "scope": "Actual installed candidate full SDK and 13 Ext packages, plus two private verified SDK variants; integrated exact CI and independent delta pending. Not a publication.",
   "packages": [
     {
       "name": "@kaicreator/domain-harness",
@@ -46,9 +45,9 @@
       "name": "@kaicreator/dh-ext-network",
       "version": "0.11.9",
       "filename": "kaicreator-dh-ext-network-0.11.9.tgz",
-      "sha256": "da16541bd86e2ea03100e5be2d7bf55c0e254b85407d748f26374198b33f3a48",
-      "integrity": "sha512-L9oZLp7BA02q7b3Asf4AklJElGpjLMJ3aZOHH73u4FVDYG9qcZ0Xp6Y5gr01GfAq/4aM+pqJSyJPX977hYcfAg==",
-      "gitBlob": "edafa8ba022d07ed49f5e9a573639c960d1a2903"
+      "sha256": "8f7fd88cc67c257b3559d16fc201edb598c237b26b0c2ffc50d4b9bd8e4e7569",
+      "integrity": "sha512-BuidsdkcZkcnluwv+1P7ETojQz936ZFOw+F1Fr4KAg61eOD2s4iwPfzUq9kwtivHePKzADW31VNpmeFxJJqv6A==",
+      "gitBlob": "f2a62fefa31b1a81b27bf669e730e39f711d3a8a"
     },
     {
       "name": "@kaicreator/dh-ext-text",
@@ -113,6 +112,45 @@
       "sha256": "9d94def18c774a4943f133205b6a4dfda47cac8f462e47950d88c30ef0545ff9",
       "integrity": "sha512-/tCQseBCDAKvhoHwt8TbWK16FwHhzKznz4+YM1YBphe2vl3qN+aW81Ow6N8J1k+Mo9+rrbou3eWTQEkZCisWxQ==",
       "gitBlob": "2167b5aa802bb7d4dfa260c30e1806f6db54059e"
+    },
+    {
+      "name": "@kaicreator/dh-ext-workflow",
+      "version": "0.11.9",
+      "filename": "kaicreator-dh-ext-workflow-0.11.9.tgz",
+      "sha256": "03745deffca57e12c69862a2cff8d651eb634f85eb68a2500b79dd23174ac60d",
+      "integrity": "sha512-3RNPD5DMYhY2beLiTowMQ7C4eA3z3hjICACbGVAfx4hWzOr8F+u+1sCWv652QqSCEzZhnx14F6Ke1V+9oYsltg==",
+      "gitBlob": "30811f81c76ddd360122045bef482844bcd11464"
+    }
+  ],
+  "privateSdkVariants": [
+    {
+      "name": "light",
+      "path": "artifacts/v0.11.9/variants/light/kaicreator-domain-harness-0.11.9.tgz",
+      "sha256": "eebd3ca729b2ed0cdc38774cb41cd84fb45ce87e5e2a5b17d44987f39518cb6a",
+      "integrity": "sha512-j/3NSwYLWivq7Eef5vIbzQGXYkxPP2ZuCgdxoxyJyVsanitFqaXw8deCHkbZo7BoV1vOYtBuew8mXbh4n6I5WA==",
+      "gitBlob": "c1687f249dabfb9e7d7d30dc78839d07866bb9ef",
+      "private": true,
+      "tarballBytes": 5214,
+      "dependencies": {},
+      "extPackages": []
+    },
+    {
+      "name": "workflow",
+      "path": "artifacts/v0.11.9/variants/workflow/kaicreator-domain-harness-0.11.9.tgz",
+      "sha256": "9e00939ccdb6c1691a6c6c08d65a89bdd496a5155a5ae683647dc6ca826b0a13",
+      "integrity": "sha512-b9R8NcBrPJup9rK6VSa61hCAArXtxxKTql7zbzZp0baURmfMJdTvPIDCr5GIxqK6BAEXUFZaWl8MHo0Z6pNaOA==",
+      "gitBlob": "b9fcaf8145b624a179d17e6f870bd77ddcd27349",
+      "private": true,
+      "tarballBytes": 555716,
+      "dependencies": {
+        "xstate": "5.33.2-dh.1",
+        "yaml": "2.9.1"
+      },
+      "extPackages": [
+        "@kaicreator/dh-ext-network",
+        "@kaicreator/dh-ext-solver",
+        "@kaicreator/dh-ext-workflow"
+      ]
     }
   ]
 }
