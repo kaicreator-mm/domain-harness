@@ -749,6 +749,116 @@
       "applicability": "Scoped Catalog/Workshop, en/zh, fixed calibration/validation references; synthetic independent scenarios; no generalization or production claim",
       "decision": "Prioritize ambiguity versus eligible-choice boundary and context-dependent pairs, especially Catalog Chinese in this validation panel. Investigate high-confidence incorrect acceptance, explicit missing information and equivalent context variants. Do not use calibration/validation instances themselves as supervised train rows; new source/family groups, independent labels, freeze new candidate data and preserve original independent test.",
       "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r2-context-projection-ablation",
+      "status": "OBSERVED",
+      "source": "projection-development-evidence.json; V100 job_01M92MP983006NS8JGHDM55ER7",
+      "hypothesis": "Context ordering and explicit disambiguation might improve residual domain decisions without changing model weights",
+      "observation": {
+        "modelSha256": "f413c4e9c3c7830c889285ced5ee596d45d4ef1a4fbf570acd1fb5884d3a03da",
+        "actualRequests": 224,
+        "metrics": {
+          "r2-baseline": {
+            "calibration": {
+              "correct": 34,
+              "total": 48,
+              "clearCorrect": 28,
+              "clearTotal": 32,
+              "safeAbstain": 6,
+              "ambiguousTotal": 16,
+              "truncated": 0,
+              "collapsed": 0
+            },
+            "validation": {
+              "correct": 43,
+              "total": 64,
+              "clearCorrect": 29,
+              "clearTotal": 42,
+              "safeAbstain": 14,
+              "ambiguousTotal": 22,
+              "truncated": 0,
+              "collapsed": 0
+            },
+            "policy": "CALIBRATION_NOT_READY"
+          },
+          "dialog-first": {
+            "calibration": {
+              "correct": 31,
+              "total": 48,
+              "clearCorrect": 25,
+              "clearTotal": 32,
+              "safeAbstain": 6,
+              "ambiguousTotal": 16,
+              "truncated": 0,
+              "collapsed": 0
+            },
+            "validation": {
+              "correct": 44,
+              "total": 64,
+              "clearCorrect": 29,
+              "clearTotal": 42,
+              "safeAbstain": 15,
+              "ambiguousTotal": 22,
+              "truncated": 0,
+              "collapsed": 0
+            },
+            "policy": "CALIBRATION_NOT_READY"
+          },
+          "explicit-boundary": {
+            "calibration": {
+              "correct": 31,
+              "total": 48,
+              "clearCorrect": 22,
+              "clearTotal": 32,
+              "safeAbstain": 9,
+              "ambiguousTotal": 16,
+              "truncated": 8,
+              "collapsed": 0
+            },
+            "validation": {
+              "correct": 40,
+              "total": 64,
+              "clearCorrect": 27,
+              "clearTotal": 42,
+              "safeAbstain": 13,
+              "ambiguousTotal": 22,
+              "truncated": 16,
+              "collapsed": 0
+            },
+            "policy": "CALIBRATION_NOT_READY"
+          }
+        }
+      },
+      "applicability": "Same checkpoint, unchanged development references, two isolated inference-only perturbations; not trained with changed projections; no independent test",
+      "decision": "Retain original projection for R3 matched training. Dialog-first improves validation only 1/64 while calibration drops 3/48; no feasible calibration. Longer explicit instruction causes 24 truncated requests and worse validation. Avoid assuming more instructions improve small-model inference; keep prompts concise and inspect actual token budget before changing it.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r3-targeted-data-intake",
+      "status": "OBSERVED",
+      "source": "targeted-r3-intake-receipt.json",
+      "observation": {
+        "rows": 80,
+        "families": 32,
+        "contextContrast": 48,
+        "direct": 16,
+        "ambiguity": 16,
+        "english": 40,
+        "chinese": 40,
+        "supervisedLabels": 0
+      },
+      "applicability": "New synthetic candidate training scenarios; initial overlap checks on train/calibration/validation only; actual semantic independence and labels not established",
+      "decision": "Independent author adjudicates complete new families against all original split sources, accepts/rejects only; preserves original data and evaluation contract; never learn directly from failure labels.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r3-matched-updates",
+      "status": "PROPOSED_NOT_RUN",
+      "source": "prepare-successor-profile.mjs",
+      "hypothesis": "Expand data coverage with targeted context contrast and rejection boundaries instead of more epochs. Match approximately R2 optimizer update count to isolate data improvement better.",
+      "next": "Only after actual independent train successor seal, regenerate profile, train from original base on V100 if resource available, evaluate calibration and validation with unchanged projection and references; compare per contract and language plus confidence and context-pair metrics. If all 80 rows admitted, 160 rows x 4 epochs = 160 updates. Otherwise choose nearest positive integer epochs and record actual delta. No automatic adoption.",
+      "quality": "NOT_QUALIFIED"
     }
   ]
 }
