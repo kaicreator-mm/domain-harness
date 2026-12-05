@@ -12,3 +12,5 @@ WebSocketElement: native Node client with separate text/binary message handling,
 - IpcElement(limits).request(endpoint,payload,signal?): one length-prefixed binary request/response over trusted Unix socket or Windows named pipe, 4-byte big-endian byte count, bounded reply/time and explicit cancellation. No server framework, retry, multiplex or authentication.
 
 Normal peer completion: TCP returns null after the final bytes (including later reads); WebSocket clean code 1000 drains already received messages, then rejects with WEBSOCKET_CLOSED. Explicit local close discards the queue; failures/limits remain failures.
+
+- ipcWorkflowTransport(ipc,endpoint): JSON request/reply adapter over IpcElement, compatible with SDK WorkflowTransport by structural typing; no SDK dependency or Workflow interpretation.

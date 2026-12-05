@@ -125,3 +125,7 @@ API: selectMemoryContext compactMemoryContext validateMemoryArtifact assembleMem
 - 区域计划结果可选带 decisionSeq，关联同一作用域和事实版本的已采集决策；候选与实际提交不同，实际提交只在原有提交边界记录。SDK 不默认持久化、上传、计费或进化，不要求收集完整 prompt/上下文/工具 payload。
 
 类型决策：TypedDecisionElement 使用可信非对话适配器，单次推理，候选与当前事实由业务提供；不发送版本引用或运行身份给模型。适配器必须响应取消并实际结算，不伪造 token；结果只接纳候选或 abstain，实际业务验证与授权仍由应用负责。
+
+## 外部 Workflow 交互
+API: WorkflowIdentity WorkflowCall WorkflowReply WorkflowTransport WorkflowEndpointOptions WorkflowEndpointElement ExternalWorkflowElement httpWorkflowTransport
+进程内继续使用 NativeWorkflowContext.child；跨进程与远程使用同一个 SDK 调用合同与独立子任务预算。业务声明合同/版本/包指纹、可信端点、授权、当前性和结果验证。HttpElement + httpWorkflowTransport 支持 HTTP，Ext Network 的 ipcWorkflowTransport 支持本机 IPC，SDK 不依赖 Ext。外部失败或不确定结果为 UNKNOWN，不自动重试、共享远端账本或保证远端取消。WAIT/ASK 不提供分布式恢复服务。只在可信宿主边界使用。

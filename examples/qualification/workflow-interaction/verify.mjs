@@ -6,9 +6,8 @@ import {tmpdir,hostname} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {randomUUID,randomBytes} from 'node:crypto';
-import {HttpElement,StandardWorkflowSession} from '@kaicreator/domain-harness';
-import {IpcElement} from '@kaicreator/dh-ext-network';
-import {ExternalWorkflowElement,httpWorkflowTransport,ipcWorkflowTransport} from '@kaicreator/dh-ext-workflow';
+import {HttpElement,StandardWorkflowSession,ExternalWorkflowElement,httpWorkflowTransport} from '@kaicreator/domain-harness';
+import {IpcElement,ipcWorkflowTransport} from '@kaicreator/dh-ext-network';
 const identity={contract:'workshop.parts-cost/v1',revision:'cost-rule-r1',packagePin:process.env.DH_WORKFLOW_PIN??'a'.repeat(64)};
 const token=process.env.DH_WORKFLOW_TOKEN??randomBytes(32).toString('hex');
 const limits={maxCalls:6,maxSteps:8,maxDepth:1};
@@ -64,6 +63,8 @@ if(process.env.DH_WORKFLOW_REMOTE_URL){
   async function failure(t,current=()=>true,verify=()=>true){return new StandardWorkflowSession(limits).run(root=>new ExternalWorkflowElement(identity,t).invoke(root,input,current,verify));}
   assert.equal((await failure(async(q,s)=>({...await transport(q,s),correlation:'wrong'}))).status,'UNKNOWN');
   assert.equal((await failure(async(q,s)=>({...await transport(q,s),revision:'wrong'}))).status,'UNKNOWN');
+  assert.equal((await failure(async(q,s)=>({...await transport(q,s),childScope:q.parentScope}))).status,'UNKNOWN');
+  assert.equal((await failure(async(q,s)=>({...await transport(q,s),outcome:{status:42}}))).status,'UNKNOWN');
   assert.equal((await failure(transport,()=>true,()=>false)).status,'UNKNOWN');
   assert.equal((await failure(httpWorkflowTransport(http,url,{authorization:'Bearer wrong'}))).status,'UNKNOWN');
   let checks=0;assert.equal((await failure(transport,()=>++checks===1)).status,'UNKNOWN');

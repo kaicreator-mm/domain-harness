@@ -3,7 +3,7 @@ import {createServer as tcpServer} from 'node:net';
 import {createServer as httpServer} from 'node:http';
 import {timingSafeEqual} from 'node:crypto';
 import {hostname} from 'node:os';
-import {WorkflowEndpointElement} from '@kaicreator/dh-ext-workflow';
+import {WorkflowEndpointElement} from '@kaicreator/domain-harness';
 const identity={contract:'workshop.parts-cost/v1',revision:'cost-rule-r1',packagePin:process.env.DH_WORKFLOW_PIN};
 const token=process.env.DH_WORKFLOW_TOKEN;
 if(!token||token.length<32)throw Error('HOST_TOKEN');

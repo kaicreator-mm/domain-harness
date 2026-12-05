@@ -222,3 +222,10 @@ export class IpcElement{
     },()=>socket?.destroy());}finally{socket?.destroy();}
   }
 }
+
+/** Transport-only JSON adapter, structurally compatible with SDK WorkflowTransport.
+ * The network package does not import SDK or define Workflow semantics.
+ */
+export function ipcWorkflowTransport(ipc:IpcElement,endpoint:string):(request:unknown,signal:AbortSignal)=>Promise<unknown>{
+  return async(q,signal)=>JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await ipc.request(endpoint,Buffer.from(JSON.stringify(q)),signal))) as unknown;
+}

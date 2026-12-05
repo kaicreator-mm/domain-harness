@@ -59,7 +59,7 @@ Workflow 的接口由抽象 Class 定义，SDK Standard `XStateWorkflowElement` 
 
 ## ARCH-10 · Capability 与 Invocation/Communication 分离
 
-能力合同表达任务语义、输入输出及验证义务；具体模型、工具、算法、子 Workflow 的实现由适用 Element/Function 封装，调用方式用 Native、Process/CLI、HTTP 或按需运行库适配。可继承确实共享实现，可组合其他 Element，可用原生接口表达替换，不预设每种角色的类或统一无类型 execute。不同调用方式的超时、取消、结算、外部效果和资源语义不可伪造为等价；统一受控 Workflow 只处理明确合同、实际结果和边界，不懂领域协议。SDK 通用请求/响应、传输与调用支持，不定义领域消息格式/协议版本、远端业务授权、任务分配、设备发现或全局调度。宿主保有实际连接/资源/事务权威。
+能力合同表达任务语义、输入输出及验证义务；具体模型、工具、算法、子 Workflow 的实现由适用 Element/Function 封装，调用方式用 Native、Process/CLI、HTTP 或按需运行库适配。可继承确实共享实现，可组合其他 Element，可用原生接口表达替换，不预设每种角色的类或统一无类型 execute。不同调用方式的超时、取消、结算、外部效果和资源语义不可伪造为等价；统一受控 Workflow 只处理明确合同、实际结果和边界，不懂领域协议。SDK 通用请求/响应、Workflow 调用关联合同和 HTTP 适配；可选 Ext 提供 IPC 等具体传输，SDK 不依赖 Ext。通用合同不定义领域消息格式/领域协议版本、远端业务授权、任务分配、设备发现或全局调度。宿主保有实际连接/资源/事务权威。
 
 ## ARCH-11 · 领域根合同与跨设备协作
 

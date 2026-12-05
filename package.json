@@ -15,8 +15,7 @@
     "packages/ext-rule",
     "packages/ext-evaluation",
     "packages/ext-media",
-    "packages/ext-document",
-    "packages/ext-workflow"
+    "packages/ext-document"
   ],
   "engines": {
     "node": ">=22.13.0"
@@ -35,7 +34,7 @@
     "verify": "npm run build && npm run typecheck && npm run lint && npm test && npm run test:demo && npm run test:consumer && npm run test:ext-consumer",
     "test:regression": "node --test scripts/tests/native-stage-regression.test.mjs",
     "test:ext-consumer": "node scripts/verify-native-ext-clean-install.mjs",
-    "build:ext": "npm run build --workspace=@kaicreator/dh-ext-solver && npm run build --workspace=@kaicreator/dh-ext-data && npm run build --workspace=@kaicreator/dh-ext-model && npm run build --workspace=@kaicreator/dh-ext-network && npm run build --workspace=@kaicreator/dh-ext-text && npm run build --workspace=@kaicreator/dh-ext-knowledge && npm run build --workspace=@kaicreator/dh-ext-asset && npm run build --workspace=@kaicreator/dh-ext-evidence && npm run build --workspace=@kaicreator/dh-ext-rule && npm run build --workspace=@kaicreator/dh-ext-evaluation && npm run build --workspace=@kaicreator/dh-ext-media && npm run build --workspace=@kaicreator/dh-ext-document && npm run build --workspace=@kaicreator/dh-ext-workflow"
+    "build:ext": "npm run build --workspace=@kaicreator/dh-ext-solver && npm run build --workspace=@kaicreator/dh-ext-data && npm run build --workspace=@kaicreator/dh-ext-model && npm run build --workspace=@kaicreator/dh-ext-network && npm run build --workspace=@kaicreator/dh-ext-text && npm run build --workspace=@kaicreator/dh-ext-knowledge && npm run build --workspace=@kaicreator/dh-ext-asset && npm run build --workspace=@kaicreator/dh-ext-evidence && npm run build --workspace=@kaicreator/dh-ext-rule && npm run build --workspace=@kaicreator/dh-ext-evaluation && npm run build --workspace=@kaicreator/dh-ext-media && npm run build --workspace=@kaicreator/dh-ext-document"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

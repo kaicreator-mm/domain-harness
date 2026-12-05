@@ -29,10 +29,9 @@ const run=(step,exe,args,cwd)=>{
 const sdk='@kaicreator/domain-harness',solver='@kaicreator/dh-ext-solver',data='@kaicreator/dh-ext-data',model='@kaicreator/dh-ext-model';
 const network='@kaicreator/dh-ext-network',text='@kaicreator/dh-ext-text',knowledge='@kaicreator/dh-ext-knowledge',asset='@kaicreator/dh-ext-asset',evidence='@kaicreator/dh-ext-evidence';
 const rule='@kaicreator/dh-ext-rule',evaluation='@kaicreator/dh-ext-evaluation',media='@kaicreator/dh-ext-media',document='@kaicreator/dh-ext-document';
-const workflow='@kaicreator/dh-ext-workflow';
-const names=[sdk,solver,data,model,network,text,knowledge,asset,evidence,rule,evaluation,media,document,workflow];
-const sourceDirs=['domain-harness','ext-solver','ext-data','ext-model','ext-network','ext-text','ext-knowledge','ext-asset','ext-evidence','ext-rule','ext-evaluation','ext-media','ext-document','ext-workflow'];
-const dependencies={[sdk]:['@photostructure/sqlite','xstate','yaml'],[solver]:[sdk],[data]:[],[model]:[sdk],[network]:[],[text]:[],[knowledge]:[],[asset]:[sdk,data],[evidence]:[sdk,data],[rule]:[],[evaluation]:[],[media]:[sdk],[document]:[sdk],[workflow]:[sdk,network]};
+const names=[sdk,solver,data,model,network,text,knowledge,asset,evidence,rule,evaluation,media,document];
+const sourceDirs=['domain-harness','ext-solver','ext-data','ext-model','ext-network','ext-text','ext-knowledge','ext-asset','ext-evidence','ext-rule','ext-evaluation','ext-media','ext-document'];
+const dependencies={[sdk]:['@photostructure/sqlite','xstate','yaml'],[solver]:[sdk],[data]:[],[model]:[sdk],[network]:[],[text]:[],[knowledge]:[],[asset]:[sdk,data],[evidence]:[sdk,data],[rule]:[],[evaluation]:[],[media]:[sdk],[document]:[sdk]};
 const manifest={};
 const supplied=process.env.DH_FINAL_PACK_DIR;
 const pinned=supplied?JSON.parse(readFileSync(join(supplied,'pack-set.json'),'utf8')):undefined;
@@ -99,7 +98,7 @@ try{
   install('evaluation-only',[evaluation]);
   install('media-only',[sdk,media]);
   install('document-only',[sdk,document]);
-  install('workflow-only',[sdk,network,workflow]);
+  install('workflow-only',[sdk,network]);
   const combined=install('combined',names);
   cpSync(join(root,'scripts/tests/ext-expansion.test.mjs'),join(combined,'ext-expansion.test.mjs'));
   mkdirSync(join(combined,'fixtures'),{recursive:true});

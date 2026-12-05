@@ -38,17 +38,53 @@ try{
 }finally{await new Promise<void>(r=>server.close(()=>r()));}
 console.log('LIGHT_ACTUAL_PASS');
 `},
-   {name:'workflow',symbols:['StandardWorkflowSession'],requested:[ext('workflow'),ext('solver')],available:[ext('network')],source:`
+   {name:'remote-only',symbols:['StandardWorkflowSession','WorkflowEndpointElement','ExternalWorkflowElement','httpWorkflowTransport','HttpElement','WorkflowIdentity'],requested:[],available:[],source:`
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {existsSync} from 'node:fs';
+import {StandardWorkflowSession,WorkflowEndpointElement,ExternalWorkflowElement,HttpElement,httpWorkflowTransport,type WorkflowIdentity} from '@kaicreator/domain-harness';
+const identity:WorkflowIdentity={contract:'parts-cost/v1',revision:'r1',packagePin:'a'.repeat(64)};
+const limits={maxCalls:4,maxSteps:6,maxDepth:1};
+const endpoint=new WorkflowEndpointElement({identity,limits,authorize:q=>q.input===3,handle:async(input,root)=>root.invoke(()=>Number(input)*1200)});
+const server=createServer(async(req,res)=>{
+ try{const parts:Buffer[]=[];for await(const chunk of req)parts.push(Buffer.from(chunk));const result=await endpoint.handle(JSON.parse(Buffer.concat(parts).toString('utf8')));res.writeHead(200);res.end(JSON.stringify(result));}catch{res.writeHead(400);res.end();}
+});
+await new Promise<void>(r=>server.listen(0,'127.0.0.1',r));
+try{
+ const port=(server.address() as {port:number}).port;
+ const http=new HttpElement({requestBytes:65536,responseBytes:65536,timeoutMs:2000,allowTrustedHttp:true});
+ const external=new ExternalWorkflowElement(identity,httpWorkflowTransport(http,'http://127.0.0.1:'+port));
+ const result=await new StandardWorkflowSession(limits).run(root=>external.invoke(root,3,()=>true,(value,reply)=>value===3600&&reply.childRun!==root.runId&&reply.childScope!==root.scopeId));
+ assert.equal(result.status,'COMPLETE');if(result.status==='COMPLETE')assert.equal(result.value,3600);
+ assert.equal(existsSync('node_modules/@kaicreator/dh-ext-network'),false);
+ assert.equal(existsSync('node_modules/@photostructure/sqlite'),false);
+}finally{await new Promise<void>(r=>server.close(()=>r()));}
+console.log('REMOTE_ONLY_ACTUAL_PASS');
+`},
+   {name:'workflow',symbols:['StandardWorkflowSession','WorkflowEndpointElement','ExternalWorkflowElement','httpWorkflowTransport','HttpElement'],requested:[ext('network'),ext('solver'),ext('asset')],available:[ext('data')],source:`
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
 import {StandardWorkflowSession,type StandardWorkflowOutcome} from '@kaicreator/domain-harness';
 import {solveAssignment} from '@kaicreator/dh-ext-solver';
-import {ExternalWorkflowElement,WorkflowEndpointElement,ipcWorkflowTransport,httpWorkflowTransport} from '@kaicreator/dh-ext-workflow';
-import {IpcElement} from '@kaicreator/dh-ext-network';
+import {CandidateAssetElement} from '@kaicreator/dh-ext-asset';
+import {contentFingerprint} from '@kaicreator/dh-ext-data';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {ExternalWorkflowElement,WorkflowEndpointElement,httpWorkflowTransport} from '@kaicreator/domain-harness';
+import {IpcElement,ipcWorkflowTransport} from '@kaicreator/dh-ext-network';
 const result:StandardWorkflowOutcome<unknown>=await new StandardWorkflowSession({maxCalls:3,maxSteps:4,maxDepth:1}).run(root=>root.child(0,child=>child.invokeOutcome(()=>solveAssignment([{id:'a',options:[{resource:'x',cost:2}]},{id:'b',options:[{resource:'y',cost:3}]}],{maxTransitions:100,timeoutMs:1000}))));
 assert.equal(result.status,'COMPLETE');if(result.status==='COMPLETE')assert.deepEqual(result.value,{assignments:{a:'x',b:'y'},cost:5});
 for(const v of [ExternalWorkflowElement,WorkflowEndpointElement,ipcWorkflowTransport,httpWorkflowTransport,IpcElement])assert.equal(typeof v,'function');
 assert.equal(existsSync('node_modules/@photostructure/sqlite'),false);
+const dir=await mkdtemp(join(tmpdir(),'dh-compose-asset-'));
+try{
+ const asset={id:'parts',revision:'r1',rootContract:'parts/v1',sourceRef:'source-r1',content:{cost:1200}};
+ const store=new CandidateAssetElement<{cost:number}>(dir,'parts/v1');
+ const ref=await store.store(asset);
+ assert.equal(ref,contentFingerprint(asset,65536));
+ assert.equal((await store.read(ref)).content.cost,1200);
+}finally{await rm(dir,{recursive:true,force:true});}
 console.log('WORKFLOW_COMBINATION_ACTUAL_PASS');
 `}
   ];
@@ -59,7 +95,8 @@ console.log('WORKFLOW_COMBINATION_ACTUAL_PASS');
    assert.ok(composition.retainedDistFiles<composition.fullDistFiles&&composition.retainedDistBytes<composition.fullDistBytes);
    assert.ok(!Object.hasOwn(composition.dependencies,'@photostructure/sqlite'));
    if(profile.name==='light')assert.deepEqual(composition.dependencies,{});
-   else assert.deepEqual(composition.extPackages,[ext('network'),ext('solver'),ext('workflow')]);
+   else if(profile.name==='workflow')assert.deepEqual(composition.extPackages,[ext('asset'),ext('data'),ext('network'),ext('solver')]);
+   else assert.deepEqual(composition.extPackages,[]);
    const packed=JSON.parse(run(node,[npmCli,'pack',variant,'--ignore-scripts','--json','--pack-destination',dir],dir))[0];
    const bytes=readFileSync(join(dir,packed.filename)),sha256=digest(bytes),file=join(dir,sha256.slice(0,16)+'-'+packed.filename);cpSync(join(dir,packed.filename),file);
    const selected={[sdk]:{file,integrity:'sha512-'+digest(bytes,'sha512')},...Object.fromEntries(composition.extPackages.map(n=>[n,archives[n]]))};

@@ -59,3 +59,7 @@ export type { MemorySelection, ContextProjection, PreparedMemoryModelRequest } f
 
 export { TypedDecisionElement } from './standard-typed-decision.js';
 export type { TypedDecisionAdapter, TypedDecisionProjection, TypedDecisionRequest, TypedDecisionResult } from './standard-typed-decision.js';
+
+export {WorkflowEndpointElement,ExternalWorkflowElement} from './standard-external-workflow.js';
+export type {WorkflowIdentity,WorkflowCall,WorkflowReply,WorkflowTransport,WorkflowEndpointOptions} from './standard-external-workflow.js';
+export {httpWorkflowTransport} from './standard-workflow-http.js';
