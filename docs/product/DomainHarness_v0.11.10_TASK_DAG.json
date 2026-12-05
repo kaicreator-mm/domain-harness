@@ -1187,7 +1187,7 @@
       ],
       "priority": "P0",
       "kind": "contract",
-      "status": "IN_PROGRESS_FOUR_CANDIDATE_CONTRACTS",
+      "status": "IN_PROGRESS_FOUR_FROZEN_SCOPE_CONTRACTS_16_RECIPES",
       "deliverable": "按决策模式×模型×训练配方预注册实验矩阵",
       "exitEvidence": "每个P0系列至少一项实际训练及真实Workflow能力实验；每条GRU/TCN路线有独立收据。TM01监督、TM02成本敏感、TM03排序、TM04模仿、TM05模拟数据生成、TM06反馈、TM07离线RL、TM08蒸馏、TM09增量、TM10组合；区分优化目标、数据来源、学习范式及生命周期，允许组合不强做全积。先注册同scope强DM0、简单学习对照、必要/可选scope、原witness crosswalk、预算、收益/失败阈值、数据量档位、分布变化和停止规则；仅预注册合理组合。教师按原gate且不默认调用。；按r5_1ScopeOverlay注册新增不可变scope；modeCoverage预注册DP/TM覆盖行、数据来源/目标/更新方式/生命周期、对照和处置；必要锚点与8系列9路线均须实际证据或exact crosswalk，不做全排列。",
       "reuseFrom": [
@@ -1197,7 +1197,8 @@
       ],
       "resources": "CPU first; guarded GPU only for measured need",
       "preparation": "examples/evolution/decision-model/r5_1-d1-03-candidate-contracts.json",
-      "limitations": "Not immutable scope registration, remaining P02/P06/P07 crosswalk and recipe/threshold contracts pending."
+      "limitations": "Four frozen additive registration identities for reference handoff. P02/P06 historical exact crosswalk and P07 feedback contract remain; independent thresholds pending, no formal training.",
+      "scopeRegistration": "examples/evolution/decision-model/r5_1-d1-03-scope-registration.json"
     },
     {
       "id": "D1-04",
@@ -1208,7 +1209,7 @@
       ],
       "priority": "P0",
       "kind": "implementation",
-      "status": "PENDING_DEPENDENCIES",
+      "status": "IN_PROGRESS_SCOPED_TECHNICAL_PORTABLE_TABULAR_CORE",
       "deliverable": "共用训练、评估及普通Workflow执行框架",
       "exitEvidence": "复用现有脚本/SDK；独立模型模块、recipe、typed dataset、seed、权重更新/导出/重载、校准、评价、资源测量与结果收据；训练器专业依赖在Ext或研究，Node22普通Workflow+native guard；对照相同起点、观测、预算、原生执行。技术fixture可先于正式数据seal；fixture不算能力。；逐scope/路线出具D1_IMPLEMENTATION，建设可复用训练导出评价入口、recipe registry/config schema及领域adapter。",
       "reuseFrom": [
@@ -1216,7 +1217,9 @@
         "BR05",
         "M03-B2"
       ],
-      "resources": "CPU first; guarded GPU only for measured need"
+      "resources": "CPU first; guarded GPU only for measured need",
+      "technicalReceipt": "examples/evolution/decision-model/r5_1-training/receipt.json",
+      "limitations": "First three model families and two objectives tested via Python to Node22 data-only export; no ordinary SDK Workflow, actual D1_IMPLEMENTATION scoped release or complete generation core yet."
     },
     {
       "id": "D1-05",
@@ -1227,7 +1230,7 @@
       ],
       "priority": "P0",
       "kind": "independent-reference",
-      "status": "PENDING_DEPENDENCIES",
+      "status": "IN_PROGRESS_SCOPED_CANDIDATE_CLI_INDEPENDENT_SEAL_PENDING",
       "deliverable": "按scope补齐模拟器、训练数据及独立参考",
       "exitEvidence": "仅对新/变化能力缺口生成代表性结构化场景，优先非线性交互、序列历史依赖、全局集合交互、多跳图、目标/成本变化；复用旧sealed范围的exact crosswalk，不改旧seal。独立作者封存按场景/实体/图/时间族分隔train/cal/dev和独立研究测试；与产品Q holdout分离，不将真值/未来观测输入模型。逐scope释放封存收据，不等待其他scope；旧产品test不读、不调参。；独立D1_REFERENCE_SEAL绑定train/researchTest/threshold身份，原Q/旧seal不改。",
       "reuseFrom": [
@@ -1236,7 +1239,8 @@
       ],
       "resources": "CPU first; guarded GPU only for measured need",
       "preparation": "examples/evolution/decision-model/r5_1-preparation/r5_1-candidate-generator-receipt.json",
-      "limitations": "Candidate generator technical execution only; formal scope registration and independent reference seal pending; monitor coverage imbalance recorded."
+      "limitations": "Exact candidate CLI actual Node24; independent threshold, train-only data and new research-test seal pending; no test access by builder.",
+      "technicalReceipt": "examples/evolution/decision-model/r5_1-preparation/r5_1-candidate-cli-receipt.json"
     },
     {
       "id": "D1-F01",
@@ -2426,7 +2430,41 @@
         "mechanismChecks": 17,
         "formalTraining": "NOT_RUN",
         "independentReference": "NOT_SEALED"
-      }
+      },
+      "scopedInProgress": [
+        "D1-04",
+        "D1-05"
+      ],
+      "scopeContractRegistration": {
+        "ref": "examples/evolution/decision-model/r5_1-d1-03-scope-registration.json",
+        "scopeCount": 4,
+        "experimentRows": 16,
+        "scopeIds": [
+          "r5.1.dm1.tabular-risk/v1",
+          "r5.1.dm1.set-ranking/v1",
+          "r5.1.dm1.temporal-risk/v1",
+          "r5.1.dm1.topology-dependency/v1"
+        ],
+        "status": "FROZEN_FOR_REFERENCE_HANDOFF_NOT_TRAIN_READY"
+      },
+      "portableTabular": {
+        "receipt": "examples/evolution/decision-model/r5_1-training/receipt.json",
+        "families": 3,
+        "objectives": 2,
+        "actualFits": 6,
+        "crossRuntimePredictions": 384,
+        "node": "v22.16.0",
+        "maxDelta": 4.440892098500626e-16,
+        "scopeQualification": "NOT_READY"
+      },
+      "candidateCLI": {
+        "receipt": "examples/evolution/decision-model/r5_1-preparation/r5_1-candidate-cli-receipt.json",
+        "rows": 1600,
+        "checks": 17,
+        "job": "job_01M948A35800TG4C61AB0KDVNS"
+      },
+      "formalTraining": "NOT_RUN_NEW_R5_1",
+      "researchReference": "PENDING_INDEPENDENT_SEAL"
     }
   },
   "r4Inheritance": {
