@@ -2188,6 +2188,189 @@
       },
       "decision": "Reject N1 and L1 adoption and do not run NL combination; R3/depth1 remains best observed conditioned model, unqualified. This is evidence against these bounded implementations/configurations, not all N-gram or Loop Transformer approaches. Full evidence assembly recovered, all four checkpoint bytes and prior receipt hashes matched; no repeated training or inference. Next prioritize novel domain semantic data and context/generalization, not repeated architecture or hyperparameter sweeps.",
       "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r8-contract-knowledge-injection",
+      "status": "OBSERVED",
+      "source": "r8-knowledge-projection-evidence.json; r8-context-sensitivity.json",
+      "observation": {
+        "requests": 112,
+        "baselineCorrect": 51,
+        "knowledgeCorrect": 44,
+        "highConfidenceWrong": 15,
+        "baselineHighConfidenceWrong": 9,
+        "byContract": {
+          "catalog.preview-intent": {
+            "correct": 22,
+            "status": "NO_FEASIBLE_CALIBRATION"
+          },
+          "workshop.schedule-goal": {
+            "correct": 22,
+            "status": "NO_FEASIBLE_CALIBRATION"
+          }
+        },
+        "crossProjection": {
+          "catalog.preview-intent": {
+            "fixed": 0,
+            "regressed": 4,
+            "bothCorrect": 22,
+            "bothWrong": 6,
+            "byCategory": {
+              "direct-pair": {
+                "fixed": 0,
+                "regressed": 0,
+                "bothCorrect": 16,
+                "bothWrong": 0
+              },
+              "context-pair": {
+                "fixed": 0,
+                "regressed": 0,
+                "bothCorrect": 4,
+                "bothWrong": 4
+              },
+              "ambiguous-pair": {
+                "fixed": 0,
+                "regressed": 4,
+                "bothCorrect": 2,
+                "bothWrong": 2
+              }
+            }
+          },
+          "workshop.schedule-goal": {
+            "fixed": 1,
+            "regressed": 4,
+            "bothCorrect": 21,
+            "bothWrong": 6,
+            "byCategory": {
+              "direct-pair": {
+                "fixed": 0,
+                "regressed": 2,
+                "bothCorrect": 8,
+                "bothWrong": 2
+              },
+              "context-pair": {
+                "fixed": 0,
+                "regressed": 0,
+                "bothCorrect": 4,
+                "bothWrong": 4
+              },
+              "ambiguous-pair": {
+                "fixed": 1,
+                "regressed": 2,
+                "bothCorrect": 9,
+                "bothWrong": 0
+              }
+            }
+          }
+        },
+        "panels": {
+          "calibration": {
+            "sha256": "b95b323ed3f786392809fcb466c49bee1739c03a8f9c04c55b0899d710fd74ca",
+            "inputPanelSha256": "c1906ad1f7e59142c9d81d9c869550090be700c277ffe7ef8c76e2055f44f346",
+            "requests": 48,
+            "seconds": 44.29546175499854,
+            "truncated": 0,
+            "collapsed": 0
+          },
+          "validation": {
+            "sha256": "a52b503463e5984c1327a7d837fbaad608885d166cb137716dfdc9e5f90f95d8",
+            "inputPanelSha256": "7af9f5a59559ce22c4cdf2060cfe4e7c8a1afb3e9af90e35baf06323541fad76",
+            "requests": 64,
+            "seconds": 53.87771512899781,
+            "truncated": 0,
+            "collapsed": 0
+          }
+        },
+        "contextSensitivity": {
+          "catalog.preview-intent": {
+            "direct-pair": {
+              "requests": 16,
+              "conditionedCorrect": 16,
+              "unconditionedCorrect": 15,
+              "contextHelped": 1,
+              "contextHurt": 0,
+              "choiceChanged": 1,
+              "bothWrong": 0,
+              "bothCorrect": 15
+            },
+            "context-pair": {
+              "requests": 8,
+              "conditionedCorrect": 4,
+              "unconditionedCorrect": 0,
+              "contextHelped": 4,
+              "contextHurt": 0,
+              "choiceChanged": 6,
+              "bothWrong": 4,
+              "bothCorrect": 0
+            },
+            "ambiguous-pair": {
+              "requests": 8,
+              "conditionedCorrect": 6,
+              "unconditionedCorrect": 6,
+              "contextHelped": 0,
+              "contextHurt": 0,
+              "choiceChanged": 0,
+              "bothWrong": 2,
+              "bothCorrect": 6
+            }
+          },
+          "workshop.schedule-goal": {
+            "direct-pair": {
+              "requests": 12,
+              "conditionedCorrect": 10,
+              "unconditionedCorrect": 11,
+              "contextHelped": 0,
+              "contextHurt": 1,
+              "choiceChanged": 1,
+              "bothWrong": 1,
+              "bothCorrect": 10
+            },
+            "context-pair": {
+              "requests": 8,
+              "conditionedCorrect": 4,
+              "unconditionedCorrect": 0,
+              "contextHelped": 4,
+              "contextHurt": 0,
+              "choiceChanged": 5,
+              "bothWrong": 4,
+              "bothCorrect": 0
+            },
+            "ambiguous-pair": {
+              "requests": 12,
+              "conditionedCorrect": 11,
+              "unconditionedCorrect": 12,
+              "contextHelped": 0,
+              "contextHurt": 1,
+              "choiceChanged": 1,
+              "bothWrong": 0,
+              "bothCorrect": 11
+            }
+          }
+        }
+      },
+      "decision": "Reject inference-only text replacement for R3. Same checkpoint, only static contract knowledge task field replaced, no candidate/utterance changes; both calibration policies infeasible. Do not generalize to matched training or structured semantic evidence. Context-pair 8/16 conditioned vs 0/16 without, direct 26/28. Prioritize novel contextual interaction semantics rather than additional architecture or broad prompt sweep.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r9-context-contrast-data-intake",
+      "status": "PROPOSED_NOT_TRAINED",
+      "source": "r9-context-contrast-proposals.json; r9-context-contrast-intake.json",
+      "observation": {
+        "rows": 24,
+        "families": 8,
+        "supervisedLabels": 0,
+        "proposalSha256": "9bcc264678c38613a6781deef9208e411d0cecdb55d40dac33a7029364e901bb",
+        "focus": [
+          "explicit-option-reference",
+          "correction-overrides-prior",
+          "grounded-conditional-intent",
+          "withdrawn-or-replaced-offer"
+        ],
+        "mechanicalIntake": "PASS",
+        "independentReference": "PENDING"
+      },
+      "decision": "Require separate independent author to adjudicate genuinely novel whole families, verify valid decision-time fields against actual domain input contracts (missing-field cases may be rejected), check semantic near-duplicates and test overlap, independently label and seal accepted subset. Keep all existing train and frozen evaluation bytes; no automatic labels or model training before seal. Do not claim synthetic proposals are actual production examples.",
+      "quality": "NOT_QUALIFIED"
     }
   ]
 }
