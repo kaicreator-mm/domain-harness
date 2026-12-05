@@ -2371,6 +2371,165 @@
       },
       "decision": "Require separate independent author to adjudicate genuinely novel whole families, verify valid decision-time fields against actual domain input contracts (missing-field cases may be rejected), check semantic near-duplicates and test overlap, independently label and seal accepted subset. Keep all existing train and frozen evaluation bytes; no automatic labels or model training before seal. Do not claim synthetic proposals are actual production examples.",
       "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "product-r9-context-successor-actual",
+      "status": "OBSERVED",
+      "source": "r9-actual-development-evidence.json; product-r9-actual-receipt.json; #1847/7437216992",
+      "observation": {
+        "actualUpdates": 160,
+        "baselineUpdates": 174,
+        "acceptedAddedRows": 12,
+        "acceptedFamilies": 4,
+        "requests": 224,
+        "metrics": {
+          "conditioned": {
+            "calibrationCorrect": 36,
+            "validationCorrect": 41
+          },
+          "unconditioned": {
+            "calibrationCorrect": 27,
+            "validationCorrect": 36
+          }
+        },
+        "conditionedContextCorrect": 5,
+        "baselineContextCorrect": 8,
+        "assessments": {
+          "conditioned": {
+            "catalog.preview-intent": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 20,
+                "wrong": 12,
+                "wrongHighConfidence": 3,
+                "byType": {
+                  "false_abstain": 6,
+                  "false_accept_ambiguous": 6
+                },
+                "byCategory": {
+                  "direct-pair": 2,
+                  "context-pair": 6,
+                  "ambiguous-pair": 4
+                },
+                "byLanguage": {
+                  "en": 6,
+                  "zh": 6
+                },
+                "changes": {
+                  "fixed": 0,
+                  "regressed": 6,
+                  "bothCorrect": 20,
+                  "bothWrong": 6
+                }
+              },
+              "threshold": null
+            },
+            "workshop.schedule-goal": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 21,
+                "wrong": 11,
+                "wrongHighConfidence": 10,
+                "byType": {
+                  "false_abstain": 4,
+                  "wrong_candidate": 3,
+                  "false_accept_ambiguous": 4
+                },
+                "byCategory": {
+                  "direct-pair": 2,
+                  "context-pair": 5,
+                  "ambiguous-pair": 4
+                },
+                "byLanguage": {
+                  "en": 5,
+                  "zh": 6
+                },
+                "changes": {
+                  "fixed": 2,
+                  "regressed": 6,
+                  "bothCorrect": 19,
+                  "bothWrong": 5
+                }
+              },
+              "threshold": null
+            }
+          },
+          "unconditioned": {
+            "catalog.preview-intent": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 17,
+                "wrong": 15,
+                "wrongHighConfidence": 6,
+                "byType": {
+                  "false_abstain": 5,
+                  "wrong_candidate": 1,
+                  "false_accept_ambiguous": 9
+                },
+                "byCategory": {
+                  "direct-pair": 1,
+                  "context-pair": 7,
+                  "ambiguous-pair": 7
+                },
+                "byLanguage": {
+                  "en": 7,
+                  "zh": 8
+                },
+                "changes": {
+                  "fixed": 2,
+                  "regressed": 6,
+                  "bothCorrect": 15,
+                  "bothWrong": 9
+                }
+              },
+              "threshold": null
+            },
+            "workshop.schedule-goal": {
+              "status": "NO_FEASIBLE_CALIBRATION",
+              "errors": {
+                "requests": 32,
+                "correct": 19,
+                "wrong": 13,
+                "wrongHighConfidence": 8,
+                "byType": {
+                  "false_abstain": 6,
+                  "wrong_candidate": 2,
+                  "false_accept_ambiguous": 5
+                },
+                "byCategory": {
+                  "direct-pair": 2,
+                  "context-pair": 6,
+                  "ambiguous-pair": 5
+                },
+                "byLanguage": {
+                  "en": 7,
+                  "zh": 6
+                },
+                "changes": {
+                  "fixed": 3,
+                  "regressed": 7,
+                  "bothCorrect": 16,
+                  "bothWrong": 6
+                }
+              },
+              "threshold": null
+            }
+          }
+        },
+        "losses": [
+          1.1398802844304887,
+          1.021986185085206,
+          0.5812135680231251,
+          0.16089830532511104,
+          0.007551315921513638
+        ],
+        "modelSha256": "bc08a5987b6087dfa2bf427785baeb082f8ac754a9592dade10033f6a0ec414e"
+      },
+      "decision": "Reject R9 replacement. Small contextual additions did not improve frozen development results in this approximately update-matched run; epoch count and schedule differ from R3 so data alone is not isolated. Keep independently valid R9 dataset and provenance, not the R9 weights as selected model. Stop blind iterative synthetic expansion/architecture sweeps; next consider a bounded family-aware contrast objective or stronger backend and a structured native decision-time context path, evaluated against the unchanged quality gates. No independent-test execution or actual product qualification yet.",
+      "quality": "NOT_QUALIFIED"
     }
   ]
 }
