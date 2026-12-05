@@ -264,11 +264,13 @@
       ],
       "priority": "P0",
       "kind": "REQUIRED",
-      "status": "READY_SUBJECT_TO_NODE_CONTRACT",
+      "status": "COMPLETE_SCOPED_TECHNICAL_BASELINE",
       "deliverable": "DM1 确定性/简单模型基线与可执行训练适配",
       "exitEvidence": "实际 rule/solver baseline 与技术小 fixture（不冒充业务数据）；类型编码、可变候选掩码、导出重载及成本测量；正式数据训练必须等 M02-B",
       "reuseFrom": "M03-B0; existing compiler/host/Workflow adapter; M03/M04/M05 methods",
-      "resources": "V100_CPU"
+      "resources": "V100_CPU",
+      "receiptRef": "examples/evolution/decision-model/r4-b0-guarded-technical-receipt.json",
+      "limitations": "Author technical simulator only; no independent utility or model qualification. Formal training still requires M02-B and justified residual benefit; deterministic baseline may suffice."
     },
     {
       "id": "M03-LP",
@@ -277,11 +279,13 @@
       ],
       "priority": "P0",
       "kind": "REQUIRED",
-      "status": "READY_SUBJECT_TO_NODE_CONTRACT",
+      "status": "IN_PROGRESS_CAUSAL_CONTROL_PASS_FEW_B_PENDING",
       "deliverable": "DM2 基模选型及实际训练可行性",
       "exitEvidence": "优先复用13元数据/5 tokenizer/R14实际转换，刷新有实质变化才增量；按任务/语言/许可/参数/算子/训练/生成与类型输出筛选代表，实际 load/gradient/reload；不穷举参数段",
       "reuseFrom": "M03-L1,M03-L0; R12–R15.2; matrix v3; S1/S3/T0",
-      "resources": "V100_CPU_GPU_GUARDED"
+      "resources": "V100_CPU_GPU_GUARDED",
+      "receiptRef": "examples/evolution/decision-model/r4-lp-causal-control-receipt.json",
+      "limitations": "275M control verifies full causal LM continuation/update/reload; few-B representative acquisition and actual feasibility remain pending."
     },
     {
       "id": "M03-B1",
@@ -810,16 +814,16 @@
     "completed": [
       "M01-R",
       "M01-B0",
-      "M01-L2"
+      "M01-L2",
+      "M03-B0"
     ],
     "ready": [
       "M02-B",
       "M02-L2",
-      "M03-B0",
       "M03-LP",
       "M02-LA"
     ],
-    "formalTraining": "BLOCKED_REQUIRED_REFERENCES_AND_BASELINE_FEASIBILITY",
+    "formalTraining": "BLOCKED_M02_B_OR_M02_L2_REFERENCE_AND_ACTUAL_FEW_B_FEASIBILITY",
     "modelQuality": "NOT_QUALIFIED",
     "release": "NO",
     "scopeRegister": "examples/evolution/decision-model/r4-m01-task-scopes.json"

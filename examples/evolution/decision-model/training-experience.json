@@ -4196,6 +4196,63 @@
       },
       "decision": "Reuse-first activation. Known-duration native solver remains DM0; DM1 explicitly simulator research until actual comparator establishes utility; DM2 actual tool-grounded advisory task contract; no old test tuning or model qualification.",
       "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "r4-b0-structured-technical-baseline",
+      "status": "OBSERVED",
+      "source": "r4-b0-initial-technical-receipt.json; r4-b0-guarded-technical-receipt.json",
+      "observation": {
+        "technicalCases": 12,
+        "technicalTrainDecisions": 11,
+        "parameters": 15,
+        "actualUpdates": 880,
+        "orderParity": 12,
+        "maskTests": 12,
+        "readFirst": {
+          "complete": 11,
+          "ask": 1,
+          "error": 0,
+          "cost": 26
+        },
+        "empirical": {
+          "complete": 11,
+          "ask": 1,
+          "error": 3,
+          "cost": 11
+        },
+        "linear": {
+          "complete": 11,
+          "ask": 1,
+          "error": 3,
+          "cost": 11
+        },
+        "changedToolReturn": [
+          8,
+          10
+        ],
+        "guardCorrection": "aggregate empirical spread proxy eligibility and native bypass; not calibrated uncertainty guarantee"
+      },
+      "decision": "Reuse baseline; no larger model until independently referenced scenarios show residual value. Technical labels from author rule not eligible M02-B gold.",
+      "quality": "NOT_QUALIFIED"
+    },
+    {
+      "id": "r4-lp-olmicro-causal-control",
+      "status": "OBSERVED",
+      "source": "r4-lp-causal-control-receipt.json",
+      "observation": {
+        "base": "allenai/olmicro-275m-base",
+        "parameters": 275493760,
+        "trainableParameters": 640,
+        "actualUpdates": 1,
+        "lossBefore": 5.085811614990234,
+        "lossAfter": 5.079893589019775,
+        "generationUnchanged": true,
+        "reloadMaxAbs": 0,
+        "peakAllocatedBytes": 1141144064,
+        "seconds": 5.50512678999803
+      },
+      "decision": "New causal LM mechanism control only; keep full output head for dynamic generation, no quality claim. Few-B representative feasibility pending; reuse pinned metadata and actual local runtime.",
+      "quality": "NOT_QUALIFIED"
     }
   ]
 }
