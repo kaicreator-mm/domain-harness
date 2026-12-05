@@ -10,7 +10,7 @@ export function compileDomain(profile,rows,refs,sha) {
  fail(profile.schema==='dh-domain-decision-training/v1'&&str(profile.id)&&str(profile.projectionRevision)&&str(profile.abstainDefinition)&&unique(profile.languages),'PROFILE');
  fail(Array.isArray(profile.contracts)&&unique(profile.contracts.map(c=>c.id)),'CONTRACTS');
  const cs=new Map(profile.contracts.map(c=>[c.id,c]));
- for(const c of cs.values())fail(unique(c.contextKeys)&&Array.isArray(c.requiredContextKeys)&&c.requiredContextKeys.every(k=>c.contextKeys.includes(k))&&unique(c.candidateIds)&&c.candidateIds.length>=2&&!c.candidateIds.includes('abstain')&&str(c.nativeBoundary),'CONTRACT');
+ for(const c of cs.values())fail(unique(c.contextKeys)&&Array.isArray(c.requiredContextKeys)&&c.requiredContextKeys.every(k=>c.contextKeys.includes(k))&&unique(c.candidateIds)&&c.candidateIds.length>=2&&!c.candidateIds.includes('abstain')&&[undefined,'fixed','eligible-subset'].includes(c.candidateMode)&&str(c.nativeBoundary),'CONTRACT');
  const blocked=new Set(['label','expected','target','outcome','terminal','feedback','originalChoice','domainValidation','evidenceDigest','correct','modelOutput']);
  const noLeak=v=>{if(v&&typeof v==='object')for(const [k,x] of Object.entries(v)){fail(!blocked.has(k),'POST_OUTCOME_INPUT');noLeak(x)}};
  const canon=v=>Array.isArray(v)?v.map(canon):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canon(v[k])])):v;
@@ -24,7 +24,7 @@ export function compileDomain(profile,rows,refs,sha) {
   fail(c&&Object.keys(p).sort().join(',')==='candidates,context,decisionId,goal'&&str(p.goal)&&p.context&&typeof p.context==='object'&&!Array.isArray(p.context),'INPUT_CONTRACT');
   fail(Object.keys(p.context).every(k=>c.contextKeys.includes(k))&&c.requiredContextKeys.every(k=>Object.hasOwn(p.context,k)),'CONTEXT_CONTRACT');
   noLeak(p);
-  fail(Array.isArray(p.candidates)&&p.candidates.every(x=>Object.keys(x).sort().join(',')==='definition,id'&&str(x.definition)&&c.candidateIds.includes(x.id))&&p.candidates.length===c.candidateIds.length&&new Set(p.candidates.map(x=>x.id)).size===c.candidateIds.length,'CANDIDATES');
+  fail(Array.isArray(p.candidates)&&p.candidates.every(x=>Object.keys(x).sort().join(',')==='definition,id'&&str(x.definition)&&c.candidateIds.includes(x.id))&&p.candidates.length>=2&&new Set(p.candidates.map(x=>x.id)).size===p.candidates.length&&(c.candidateMode==='eligible-subset'||p.candidates.length===c.candidateIds.length),'CANDIDATES');
   const key=JSON.stringify(canon({...p,candidates:[...p.candidates].sort((a,b)=>a.id.localeCompare(b.id,'en'))}));
   fail(!semantic.has(key),'DUPLICATE_SEMANTIC_STATE');semantic.add(key);
   const ref=refMap.get(row.id);

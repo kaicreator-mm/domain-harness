@@ -10,3 +10,13 @@ test('third domain and three candidate IDs via configuration only',()=>{const o=
 test('heldout/proposed/stale and invalid candidates rejected',()=>{assert.throws(()=>compileDomain(profile,[{...row,split:'independent-test'}],[reference],sha),/TRAIN_PARTITION/);assert.throws(()=>compileDomain(profile,[row],[{...reference,status:'PROPOSED_AUTHOR'}],sha),/REFERENCE/);assert.throws(()=>compileDomain(profile,[row],[{...reference,inputSha256:'bad'}],sha),/REFERENCE/);assert.throws(()=>compileDomain(profile,[{...row,input:{...row.input,candidates:row.input.candidates.slice(1)}}],[reference],sha),/CANDIDATES/);});
 test('postdecision leakage and duplicate states rejected',()=>{assert.throws(()=>compileDomain(profile,[{...row,input:{...row.input,context:{request:'x',asset:{feedback:'bad'}}}}],[reference],sha),/POST_OUTCOME/);assert.throws(()=>compileDomain(profile,[row,{...row,id:'new-2'}],[reference,{...reference,id:'new-2'}],sha),/DUPLICATE_SEMANTIC/);});
 test('sealed bytes and deterministic output',()=>{const ib=JSON.stringify([row]),rb=JSON.stringify([reference]),pb=JSON.stringify({...profile,referenceSeal:{trainInputsSha256:sha(ib),trainReferencesSha256:sha(rb)},backend:{kind:'fixture'}});const a=prepareDomainRun(pb,ib,rb);assert.deepEqual(a,prepareDomainRun(pb,ib,rb));assert.equal(a.plan.trainSha256,sha(a.train));assert.throws(()=>prepareDomainRun(pb,ib+' ',rb),/SEALED_TRAIN_BYTES/);});
+
+test('domain-native eligible candidate subset, without accepting unavailable options',()=>{
+ const p={...profile,contracts:[{...profile.contracts[0],candidateMode:'eligible-subset'}]};
+ const r={...row,input:{...row.input,candidates:row.input.candidates.slice(0,2)}};
+ const ref={...reference,inputSha256:sha(JSON.stringify(r.input))};
+ const out=compileDomain(p,[r],[ref],sha);
+ assert.deepEqual(Object.keys(out.rows[0].questions.choice.criteria),['inspect','repair','abstain']);
+ assert.throws(()=>compileDomain(p,[r],[{...ref,target:'replace'}],sha),/TARGET_NOT_ELIGIBLE/);
+ assert.throws(()=>compileDomain(profile,[r],[ref],sha),/CANDIDATES/);
+});
