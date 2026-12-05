@@ -166,10 +166,12 @@
     "M05": [
       "M05-B",
       "M05-L",
-      "M04-Q"
+      "M04-QB",
+      "M04-QL"
     ],
     "M06": [
-      "M06"
+      "M06-B",
+      "M06-L"
     ],
     "M07": [
       "M07"
@@ -404,7 +406,8 @@
       "id": "M04-T",
       "depends": [
         "M04-B2",
-        "M04-L2"
+        "M04-L2",
+        "M03-LA"
       ],
       "priority": "P0",
       "kind": "REQUIRED",
@@ -442,10 +445,62 @@
       "resources": "V100_CPU_GPU_GUARDED"
     },
     {
-      "id": "M04-Q",
+      "id": "M04-QB",
       "depends": [
-        "M05-B",
-        "M05-L",
+        "M05-B"
+      ],
+      "priority": "P0",
+      "kind": "REQUIRED",
+      "status": "PENDING_OWNER_AND_DEPENDENCIES",
+      "deliverable": "DM1 精确模型/运行形态独立资格",
+      "exitEvidence": "冻结开发候选、运行表示及已封存任务门槛后，由独立参考/资格方执行新独立 test、真实业务 shadow、原生 guard 与该角色路由；未通过不得采用。模型-only/assisted 分开；拒答与效用/成本。量化另证；不读 test 调参。独立失败明确阻塞该角色。",
+      "reuseFrom": "M04a/b/t,M06b; verify-product-qualification; original seal boundaries",
+      "resources": "V100_CPU_GPU_GUARDED"
+    },
+    {
+      "id": "M04-QL",
+      "depends": [
+        "M05-L"
+      ],
+      "priority": "P0",
+      "kind": "REQUIRED",
+      "status": "PENDING_OWNER_AND_DEPENDENCIES",
+      "deliverable": "DM2 精确模型/运行形态独立资格",
+      "exitEvidence": "冻结开发候选、运行表示及已封存任务门槛后，由独立参考/资格方执行新独立 test、真实动态内容与残余意图 shadow、实际业务验证与该角色原生路由；保留新语言/旧语言证据要求，量化另证；未通过不得采用，不调同一 test。",
+      "reuseFrom": "M04a/b/t,M06b; verify-product-qualification; original seal boundaries",
+      "resources": "V100_CPU_GPU_GUARDED"
+    },
+    {
+      "id": "M06-B",
+      "depends": [
+        "M04-QB"
+      ],
+      "priority": "P0",
+      "kind": "REQUIRED",
+      "status": "PENDING_OWNER_AND_DEPENDENCIES",
+      "deliverable": "DM1 独立 Evolution Workflow 授权采用/拒绝及回滚",
+      "exitEvidence": "仅认证匹配实际独立资格、root compatibility、native authorization 之后采用；拒绝候选记录 NOT_QUALIFIED 并保持 known-good，不能释放实际采用依赖；不得以 DM2 质量阻断已合格 DM1 的 scoped 采用。",
+      "reuseFrom": "M06a/b/t; .9 candidate lifecycle",
+      "resources": "V100_CPU"
+    },
+    {
+      "id": "M06-L",
+      "depends": [
+        "M04-QL"
+      ],
+      "priority": "P0",
+      "kind": "REQUIRED",
+      "status": "PENDING_OWNER_AND_DEPENDENCIES",
+      "deliverable": "DM2 独立 Evolution Workflow 授权采用/拒绝及回滚",
+      "exitEvidence": "同 DM1 资格/授权原则；按 DM2 实际模型、数据、领域/语言、运行形态和 root 绑定，保持 fallback；不因 DM1 未完成阻断已合格 DM2 的 scoped 采用。",
+      "reuseFrom": "M06a/b/t; .9 candidate lifecycle",
+      "resources": "V100_CPU"
+    },
+    {
+      "id": "M07",
+      "depends": [
+        "M06-B",
+        "M06-L",
         "M04-X",
         "M04-C",
         "M04-T"
@@ -453,34 +508,8 @@
       "priority": "P0",
       "kind": "REQUIRED",
       "status": "PENDING_OWNER_AND_DEPENDENCIES",
-      "deliverable": "候选最终独立资格及方法完整性",
-      "exitEvidence": "冻结候选/表示/门槛后独立参考作者/审核人执行未见 test 与真实 shadow 业务结果（原封存仅匹配旧契约，新的独立参考必须覆盖新任务）；按角色/契约/语言与运行形态裁决；量化另证；测试失败不调同一 test；正式采用前实际 guard/业务收益；模型失败阻塞对应资格，不假称完成",
-      "reuseFrom": "M04a/b/t,M06b; verify-product-qualification; original independent seals",
-      "resources": "V100_CPU_GPU_GUARDED"
-    },
-    {
-      "id": "M06",
-      "depends": [
-        "M04-Q"
-      ],
-      "priority": "P0",
-      "kind": "REQUIRED",
-      "status": "PENDING_OWNER_AND_DEPENDENCIES",
-      "deliverable": "普通 Evolution Workflow 授权采用/拒绝、回滚",
-      "exitEvidence": "精确候选与独立资格认证、原生 authorization/root compatibility、known-good fallback；按候选独立裁决，失败保持未合格及阻塞；不把 shadow 当正式采用",
-      "reuseFrom": "M06a/b/t; .9 candidate lifecycle, existing qualification hook",
-      "resources": "V100_CPU"
-    },
-    {
-      "id": "M07",
-      "depends": [
-        "M06"
-      ],
-      "priority": "P0",
-      "kind": "REQUIRED",
-      "status": "PENDING_OWNER_AND_DEPENDENCIES",
       "deliverable": "真实后续业务消费、反馈及版本方法交付验收",
-      "exitEvidence": "实际合格资产消费两真实业务见证、反馈/rollback、跨契约模板可复用、受影响累计回归、exact Woodpecker CI、独立最终验收；未完成/未合格明确阻塞，Owner决定范围调整而非伪造完成；不发布",
+      "exitEvidence": "实际合格资产在两真实业务见证中的后续任务消费（各角色授权后可独立采集，累计验收时完整）；实际路由/反馈/rollback、跨契约模板与语言建设方法复用、受影响累计回归、exact Woodpecker CI、独立最终验收。角色独立失败/拒绝不能释放采用成功依赖；未完成明确阻塞，Owner 决定范围调整而非伪造完成；不发布",
       "reuseFrom": "M07a/b/c/t; prior demos/CI and evolution principles",
       "resources": "V100_CPU_GPU_GUARDED"
     }
@@ -506,12 +535,14 @@
     "M04-T",
     "M05-B",
     "M05-L",
-    "M04-Q",
-    "M06",
+    "M04-QB",
+    "M04-QL",
+    "M06-B",
+    "M06-L",
     "M07"
   ],
   "conditionalResolution": "Only M04-C conditional. Document actual not-applicable need or execute. DM3 external use conditional inside relevant nodes; not proof of provider if no call.",
-  "completionPolicy": "Separate work completed, research negative, development selected, independent qualified, adoption, actual consumption. No qualified model => role blocked; no false final closure. Per-role progress and assets may proceed without waiting for other branch; M04-Q may issue per-role scoped qualification once its exact candidate and matching reference/shadow/transfer requirements satisfied; final cumulative M04-Q needs all dependencies or explicit owner scope change. M06 per-candidate authorization only after respective actual qualification; M07 cumulative only after actual role-specific and business witnesses. Owner final approval required before R4 activates. No .11/.12 shift or release.",
+  "completionPolicy": "Task actual work, negative result, development selection, independent qualification, authorized adoption and real consumption are distinct. Role-specific M04-QB/QL and M06-B/L are hard dependencies for their own role only; refusal/blocked is not success. M07 cumulative requires both role adoptions, cross-role witness, conditional C resolution and method transfer including language witness. Subsequent real consumption may be collected per role after its adoption, no need to wait for M07 cumulative. Explicit Owner change required if core role or witness cannot qualify. No new independent test tuning, no release.",
   "resourcePolicy": "ChatGPT-side preparation/GitHub; specialist execution V100 durable workspace; aliyun-sg transport only; CPU small models, GPU occupancy check+lease; no interruption of other jobs, prepare independent work in parallel.",
   "gatePolicy": {
     "beforeFormalTraining": [
@@ -522,5 +553,18 @@
     "beforeIndependentTest": "Select and pin actual candidate and deployment representation after dev, reference thresholds already frozen; independent authors and authority; no reuse of test for tuning.",
     "beforeAdoption": "Exact independent qualification, authorization, rollback; no unqualified production.",
     "newGenericSDK": "Only demonstrated generic gap; no new dedicated runtime."
+  },
+  "structuralChecks": {
+    "unique": true,
+    "acyclic": true,
+    "mapped": true,
+    "dm1TrainGate": true,
+    "dm2TrainGate": true,
+    "languageGate": true,
+    "dm1Independent": true,
+    "dm2Independent": true,
+    "languageNotBlocksFirstDM2": true,
+    "finalCoverage": true,
+    "ownerGate": true
   }
 }

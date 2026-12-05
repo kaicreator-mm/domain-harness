@@ -30,12 +30,14 @@ M01–M07 生命周期保留，按真实输入/输出依赖重组；历史已完
 | M03-LA | M02-LA, M03-L2 | P1 | DM2 语言扩展与保持方法实证 |
 | M04-C | M04-B2, M04-L2 | P1（按需） | 按真实混合输入需求的适配与评价或不适用 |
 | M04-X | M04-B2, M04-L2 | P0 | 多角色分流与 DM3 条件协同的真实 shadow 路径 |
-| M04-T | M04-B2, M04-L2 | P0 | 可执行模型建设方法、模板、跨领域迁移见证 |
+| M04-T | M04-B2, M04-L2, M03-LA | P0 | 可执行模型建设方法、模板、跨领域迁移见证 |
 | M05-B | M04-B2 | P0 | DM1 候选资产及目标运行形态 |
 | M05-L | M04-L2, M03-LA | P0 | DM2 候选资产及目标运行形态 |
-| M04-Q | M05-B, M05-L, M04-X, M04-C, M04-T | P0 | 候选最终独立资格及方法完整性 |
-| M06 | M04-Q | P0 | 普通 Evolution Workflow 授权采用/拒绝、回滚 |
-| M07 | M06 | P0 | 真实后续业务消费、反馈及版本方法交付验收 |
+| M04-QB | M05-B | P0 | DM1 精确模型/运行形态独立资格 |
+| M04-QL | M05-L | P0 | DM2 精确模型/运行形态独立资格 |
+| M06-B | M04-QB | P0 | DM1 独立 Evolution Workflow 授权采用/拒绝及回滚 |
+| M06-L | M04-QL | P0 | DM2 独立 Evolution Workflow 授权采用/拒绝及回滚 |
+| M07 | M06-B, M06-L, M04-X, M04-C, M04-T | P0 | 真实后续业务消费、反馈及版本方法交付验收 |
 
 ## 3. 每节点验收出口及复用对象
 ### M01-R
@@ -138,18 +140,28 @@ M01–M07 生命周期保留，按真实输入/输出依赖重组；历史已完
 - 复用：M05; prior asset/reload/quant tooling; R14 source/decision export
 - 资源：V100_CPU_GPU_GUARDED
 
-### M04-Q
-- 出口：冻结候选/表示/门槛后独立参考作者/审核人执行未见 test 与真实 shadow 业务结果（原封存仅匹配旧契约，新的独立参考必须覆盖新任务）；按角色/契约/语言与运行形态裁决；量化另证；测试失败不调同一 test；正式采用前实际 guard/业务收益；模型失败阻塞对应资格，不假称完成
-- 复用：M04a/b/t,M06b; verify-product-qualification; original independent seals
+### M04-QB
+- 出口：冻结开发候选、运行表示及已封存任务门槛后，由独立参考/资格方执行新独立 test、真实业务 shadow、原生 guard 与该角色路由；未通过不得采用。模型-only/assisted 分开；拒答与效用/成本。量化另证；不读 test 调参。独立失败明确阻塞该角色。
+- 复用：M04a/b/t,M06b; verify-product-qualification; original seal boundaries
 - 资源：V100_CPU_GPU_GUARDED
 
-### M06
-- 出口：精确候选与独立资格认证、原生 authorization/root compatibility、known-good fallback；按候选独立裁决，失败保持未合格及阻塞；不把 shadow 当正式采用
-- 复用：M06a/b/t; .9 candidate lifecycle, existing qualification hook
+### M04-QL
+- 出口：冻结开发候选、运行表示及已封存任务门槛后，由独立参考/资格方执行新独立 test、真实动态内容与残余意图 shadow、实际业务验证与该角色原生路由；保留新语言/旧语言证据要求，量化另证；未通过不得采用，不调同一 test。
+- 复用：M04a/b/t,M06b; verify-product-qualification; original seal boundaries
+- 资源：V100_CPU_GPU_GUARDED
+
+### M06-B
+- 出口：仅认证匹配实际独立资格、root compatibility、native authorization 之后采用；拒绝候选记录 NOT_QUALIFIED 并保持 known-good，不能释放实际采用依赖；不得以 DM2 质量阻断已合格 DM1 的 scoped 采用。
+- 复用：M06a/b/t; .9 candidate lifecycle
+- 资源：V100_CPU
+
+### M06-L
+- 出口：同 DM1 资格/授权原则；按 DM2 实际模型、数据、领域/语言、运行形态和 root 绑定，保持 fallback；不因 DM1 未完成阻断已合格 DM2 的 scoped 采用。
+- 复用：M06a/b/t; .9 candidate lifecycle
 - 资源：V100_CPU
 
 ### M07
-- 出口：实际合格资产消费两真实业务见证、反馈/rollback、跨契约模板可复用、受影响累计回归、exact Woodpecker CI、独立最终验收；未完成/未合格明确阻塞，Owner决定范围调整而非伪造完成；不发布
+- 出口：实际合格资产在两真实业务见证中的后续任务消费（各角色授权后可独立采集，累计验收时完整）；实际路由/反馈/rollback、跨契约模板与语言建设方法复用、受影响累计回归、exact Woodpecker CI、独立最终验收。角色独立失败/拒绝不能释放采用成功依赖；未完成明确阻塞，Owner 决定范围调整而非伪造完成；不发布
 - 复用：M07a/b/c/t; prior demos/CI and evolution principles
 - 资源：V100_CPU_GPU_GUARDED
 
@@ -181,15 +193,15 @@ M01–M07 生命周期保留，按真实输入/输出依赖重组；历史已完
 | M04-L2 | M04-L2 |
 | M04-X | M04-X |
 | M04-T | M04-T |
-| M05 | M05-B, M05-L, M04-Q |
-| M06 | M06 |
+| M05 | M05-B, M05-L, M04-QB, M04-QL |
+| M06 | M06-B, M06-L |
 | M07 | M07 |
 原 M01a/t–M07c/t 交付物继续继承；现有 DOMAIN_TRAINING_TEMPLATE.md 的两实际业务 train/eval/deploy/consume 和第三契约配置扩展保持，不新增第三 GPU 训练要求。第三配置 fixture 可复用为配置技术证据，不能代替真实业务/跨域模型资格。N-gram/Loop、进一步 Olmicro 微调、Qwen3.5 等候选、词表/中间 checkpoint、剪枝蒸馏只在实际诊断支持时纳入相应节点；不得遗漏语言扩展实际 witness 或擅自降级质量门槛。
 
 ## 5. 执行与失败处理
 - 每轮选依赖满足的 P0，再并行 P1；节点收据含 priorEvidenceRefs/applicabilityAndReuseDecision/necessaryDeltaAndReason/actualResult/experienceAndMethodRefs。更新正式 DAG、训练经验账本与方法论；不为计划写入 OBSERVED 实验。
 - 小模型优先 V100 CPU，专业训练/推理/导出/测试 V100；GPU shared occupancy/lease，忙时做独立准备，aliyun-sg transport only。GitHub source/evidence，V100 durable weights/logs。无后台工作承诺。
-- 任务完成、负实验结果、开发候选、独立合格、正式采用、后续业务消费分别记状态。负实验可作为研究收据，不自动满足资格。两分支可各自形成资产、独立 scoped 资格及授权结果，累计 M04-Q/M06/M07 需要完整所需范围；未合格或任务不适用而影响版本目标时提交 Owner 明确决策，不默认为通过。
+- 任务完成、负实验结果、开发候选、独立合格、正式采用、后续业务消费分别记状态。负实验可作为研究收据，不自动满足资格。两分支通过 M05-B/L → M04-QB/QL → M06-B/L 各自形成资产、独立资格及授权结果；实际采用后各自采集新业务消费，累计 M07 才汇合；未合格或任务不适用而影响版本目标时提交 Owner 明确决策，不默认为通过。
 - 正式训练只消费独立认可 train 数据；cal/dev 用于筛选；先冻结任务/评价标准，再冻结最终候选和实际部署表示进行独立 test 与业务 shadow；不读取 test expected 或失败后调同一 test。独立参考与最终资格作者区别于实施者，实际授权与后续消费分开。原生 guard 不因模型信心或 DM3 输出绕过。
-- M04-C 条件项明确不适用或实际完成；DM3 在 M02/M04-X 合法按需使用，不需要为了测试而传外部数据。未调用 provider 只验证分流/不可用策略，不冒称外部模型资格。语言扩展的首个实际 witness 保留；后续语言按需求，任何必要目标延期须 Owner 裁决。M05-B/L 可按各自任务独立准备；若候选未达到开发条件则明确阻塞而不是假装导出质量合格。M04-X shadow 可用 scoped 候选，不能替代独立资格；M06 采用后才是 M07 真实新任务。
+- M04-C 条件项明确不适用或实际完成；DM3 在 M02/M04-X 合法按需使用，不需要为了测试而传外部数据。未调用 provider 只验证分流/不可用策略，不冒称外部模型资格。语言扩展的首个实际 witness 保留；后续语言按需求，任何必要目标延期须 Owner 裁决。M05-B/L 可按各自任务独立准备；若候选未达到开发条件则明确阻塞而不是假装导出质量合格。M04-X shadow 可用 scoped 候选，不能替代独立资格；M06-B/L 各自采用后才能采集该角色真实新任务，M07 汇总。
 - Owner 审核批准后才将 R4 提升为唯一正式 DAG。当前只交付计划和两轮自审记录，不做训练/运行/正式独立质量审核。
