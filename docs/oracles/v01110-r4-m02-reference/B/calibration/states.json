@@ -1,0 +1,5491 @@
+[
+  {
+    "decisionOrigin": "NATIVE",
+    "eligible": [
+      "solve-forecast"
+    ],
+    "family": "B-calibration-1-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 6,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 59
+        },
+        {
+          "duration": 2,
+          "workload": 59
+        },
+        {
+          "duration": 3,
+          "workload": 59
+        },
+        {
+          "duration": 2,
+          "workload": 46
+        },
+        {
+          "duration": 2,
+          "workload": 46
+        },
+        {
+          "duration": 3,
+          "workload": 46
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            0
+          ]
+        },
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-1-1"
+      },
+      "readCost": 0,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 59
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 59
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 59
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 46
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 46
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 46
+        }
+      ],
+      "tolerance": 0
+    },
+    "stateId": "0b1e1ffe9d963645fabb1b98f5f8ca4785ac1e94b9586c9e804e53e4f3a9af0b"
+  },
+  {
+    "decisionOrigin": "NATIVE",
+    "eligible": [
+      "solve-forecast"
+    ],
+    "family": "B-calibration-2-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 6,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 95
+        },
+        {
+          "duration": 2,
+          "workload": 95
+        },
+        {
+          "duration": 3,
+          "workload": 95
+        },
+        {
+          "duration": 1,
+          "workload": 24
+        },
+        {
+          "duration": 2,
+          "workload": 24
+        },
+        {
+          "duration": 3,
+          "workload": 24
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-2-1"
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 95
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 95
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 95
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 24
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 24
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 24
+        }
+      ],
+      "tolerance": 2
+    },
+    "stateId": "d742e3a8ade377ae867500c6fc8ed6fff799119483e5a60494ecca247018e7ce"
+  },
+  {
+    "decisionOrigin": "NATIVE",
+    "eligible": [
+      "solve-forecast"
+    ],
+    "family": "B-calibration-2-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 6,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 95
+        },
+        {
+          "duration": 2,
+          "workload": 95
+        },
+        {
+          "duration": 3,
+          "workload": 95
+        },
+        {
+          "duration": 1,
+          "workload": 24
+        },
+        {
+          "duration": 2,
+          "workload": 24
+        },
+        {
+          "duration": 3,
+          "workload": 24
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-2-1"
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 95
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 1,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 95
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 95
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 24
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 24
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 24
+        }
+      ],
+      "tolerance": 2
+    },
+    "stateId": "5112516c698c632c0bcdcf75a2d2516c8cfa3eddc031c4b49a8ec17195e86388"
+  },
+  {
+    "decisionOrigin": "NATIVE",
+    "eligible": [
+      "solve-forecast"
+    ],
+    "family": "B-calibration-2-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 6,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 95
+        },
+        {
+          "duration": 2,
+          "workload": 95
+        },
+        {
+          "duration": 3,
+          "workload": 95
+        },
+        {
+          "duration": 1,
+          "workload": 24
+        },
+        {
+          "duration": 2,
+          "workload": 24
+        },
+        {
+          "duration": 3,
+          "workload": 24
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-2-1"
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 95
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 95
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 95
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 24
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 24
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 24
+        }
+      ],
+      "tolerance": 2
+    },
+    "stateId": "bf61f8cde6b484347e406a58687c7c1533653b7aa0d0cbab8c166d88b617a60c"
+  },
+  {
+    "decisionOrigin": "NATIVE",
+    "eligible": [
+      "solve-forecast"
+    ],
+    "family": "B-calibration-2-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 6,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 95
+        },
+        {
+          "duration": 2,
+          "workload": 95
+        },
+        {
+          "duration": 3,
+          "workload": 95
+        },
+        {
+          "duration": 1,
+          "workload": 24
+        },
+        {
+          "duration": 2,
+          "workload": 24
+        },
+        {
+          "duration": 3,
+          "workload": 24
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-2-1"
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 95
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 3,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 95
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 95
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 24
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 24
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 24
+        }
+      ],
+      "tolerance": 2
+    },
+    "stateId": "76a5d655d4ed19f91e57c35f9dd56985de7f076633aad83502c96db04e629d12"
+  },
+  {
+    "decisionOrigin": "POLICY",
+    "eligible": [
+      "estimate-duration:a-repair",
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "family": "B-calibration-2-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 6,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 95
+        },
+        {
+          "duration": 2,
+          "workload": 95
+        },
+        {
+          "duration": 3,
+          "workload": 95
+        },
+        {
+          "duration": 1,
+          "workload": 24
+        },
+        {
+          "duration": 2,
+          "workload": 24
+        },
+        {
+          "duration": 3,
+          "workload": 24
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-2-1"
+      },
+      "readCost": 3,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 95
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 95
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 95
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 24
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 24
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 24
+        }
+      ],
+      "tolerance": 2
+    },
+    "stateId": "1e776c86c9d17db1410a10dd44f6a93d1df6c4ec20e90dc1250b4f42581d5498"
+  },
+  {
+    "decisionOrigin": "NATIVE",
+    "eligible": [
+      "solve-forecast"
+    ],
+    "family": "B-calibration-3-1",
+    "input": {
+      "allowEstimates": false,
+      "confirmedHypothetical": true,
+      "dueSlot": 9,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 33
+        },
+        {
+          "duration": 2,
+          "workload": 33
+        },
+        {
+          "duration": 3,
+          "workload": 33
+        },
+        {
+          "duration": 2,
+          "workload": 56
+        },
+        {
+          "duration": 3,
+          "workload": 56
+        },
+        {
+          "duration": 3,
+          "workload": 56
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-3-1"
+      },
+      "readCost": 1,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 33
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 33
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 33
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 56
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 56
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 56
+        }
+      ],
+      "tolerance": 0
+    },
+    "stateId": "93c3017a1fb3d68ee9624f6f1124249cbbcfe01747c95138277f93d8866fb72e"
+  },
+  {
+    "decisionOrigin": "NATIVE",
+    "eligible": [
+      "solve-forecast"
+    ],
+    "family": "B-calibration-3-1",
+    "input": {
+      "allowEstimates": false,
+      "confirmedHypothetical": true,
+      "dueSlot": 9,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 33
+        },
+        {
+          "duration": 2,
+          "workload": 33
+        },
+        {
+          "duration": 3,
+          "workload": 33
+        },
+        {
+          "duration": 2,
+          "workload": 56
+        },
+        {
+          "duration": 3,
+          "workload": 56
+        },
+        {
+          "duration": 3,
+          "workload": 56
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-3-1"
+      },
+      "readCost": 1,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 33
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 33
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 33
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 56
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 3,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 56
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 56
+        }
+      ],
+      "tolerance": 0
+    },
+    "stateId": "25653b7d975b2673cc7df98474a53b302b1017781af582d9b9020032429b7074"
+  },
+  {
+    "decisionOrigin": "POLICY",
+    "eligible": [
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "family": "B-calibration-3-1",
+    "input": {
+      "allowEstimates": false,
+      "confirmedHypothetical": true,
+      "dueSlot": 9,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 33
+        },
+        {
+          "duration": 2,
+          "workload": 33
+        },
+        {
+          "duration": 3,
+          "workload": 33
+        },
+        {
+          "duration": 2,
+          "workload": 56
+        },
+        {
+          "duration": 3,
+          "workload": 56
+        },
+        {
+          "duration": 3,
+          "workload": 56
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-3-1"
+      },
+      "readCost": 1,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 33
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 33
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 33
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 56
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 56
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 56
+        }
+      ],
+      "tolerance": 0
+    },
+    "stateId": "17ddb9595c1f6f017d7d4aa16fb132f1e967421503c7723d9f1e91414cfa1b2b"
+  },
+  {
+    "decisionOrigin": "NATIVE",
+    "eligible": [
+      "solve-forecast"
+    ],
+    "family": "B-calibration-4-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 9,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 67
+        },
+        {
+          "duration": 3,
+          "workload": 67
+        },
+        {
+          "duration": 3,
+          "workload": 67
+        },
+        {
+          "duration": 2,
+          "workload": 3
+        },
+        {
+          "duration": 3,
+          "workload": 3
+        },
+        {
+          "duration": 3,
+          "workload": 3
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            0
+          ]
+        },
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-4-1"
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 67
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 3,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 67
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 67
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 3
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 3
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 3
+        }
+      ],
+      "tolerance": 2
+    },
+    "stateId": "ece4033b2b190d89e277e739cedc503411051b14e7b8b68d9a373b1d46869337"
+  },
+  {
+    "decisionOrigin": "POLICY",
+    "eligible": [
+      "estimate-duration:a-repair",
+      "stop-ask"
+    ],
+    "family": "B-calibration-4-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 9,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 67
+        },
+        {
+          "duration": 3,
+          "workload": 67
+        },
+        {
+          "duration": 3,
+          "workload": 67
+        },
+        {
+          "duration": 2,
+          "workload": 3
+        },
+        {
+          "duration": 3,
+          "workload": 3
+        },
+        {
+          "duration": 3,
+          "workload": 3
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            0
+          ]
+        },
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-4-1"
+      },
+      "readCost": 3,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 67
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 67
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 67
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 3
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 3
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 3
+        }
+      ],
+      "tolerance": 2
+    },
+    "stateId": "e1950c0f22cb72c93bea086f012988f6458e2f8cb671a37b0ddb060c02440ec2"
+  },
+  {
+    "decisionOrigin": "NATIVE",
+    "eligible": [
+      "stop-ask"
+    ],
+    "family": "B-calibration-5-1",
+    "input": {
+      "allowEstimates": false,
+      "confirmedHypothetical": true,
+      "dueSlot": 7,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 28
+        },
+        {
+          "duration": 2,
+          "workload": 28
+        },
+        {
+          "duration": 3,
+          "workload": 28
+        },
+        {
+          "duration": 2,
+          "workload": 16
+        },
+        {
+          "duration": 2,
+          "workload": 16
+        },
+        {
+          "duration": 3,
+          "workload": 16
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-5-1"
+      },
+      "readCost": 2,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 28
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 28
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 28
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 16
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 16
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 16
+        }
+      ],
+      "tolerance": 0
+    },
+    "stateId": "8fb6f45cd286e40c852f91d9ec7970da9710a4527880bc048bd3d7ac742f957b"
+  },
+  {
+    "decisionOrigin": "NATIVE",
+    "eligible": [
+      "solve-forecast"
+    ],
+    "family": "B-calibration-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 3,
+          "workload": 69
+        },
+        {
+          "duration": 1,
+          "workload": 62
+        },
+        {
+          "duration": 2,
+          "workload": 62
+        },
+        {
+          "duration": 3,
+          "workload": 62
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-6-1"
+      },
+      "readCost": 2,
+      "remainingEvidence": 0,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 69
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 62
+        }
+      ],
+      "tolerance": 3
+    },
+    "stateId": "a428f0431ef34b4c6e46a687b35a558c78369b91a0ee2f1c1bb1cbfa99e4da62"
+  },
+  {
+    "decisionOrigin": "NATIVE",
+    "eligible": [
+      "solve-forecast"
+    ],
+    "family": "B-calibration-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 3,
+          "workload": 69
+        },
+        {
+          "duration": 1,
+          "workload": 62
+        },
+        {
+          "duration": 2,
+          "workload": 62
+        },
+        {
+          "duration": 3,
+          "workload": 62
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-6-1"
+      },
+      "readCost": 2,
+      "remainingEvidence": 0,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 69
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 1,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 62
+        }
+      ],
+      "tolerance": 3
+    },
+    "stateId": "7f27ee8da7eebb1981d4c4a7d5f3b980b2087ed25c371cf6b77b44d36bea055c"
+  },
+  {
+    "decisionOrigin": "NATIVE",
+    "eligible": [
+      "solve-forecast"
+    ],
+    "family": "B-calibration-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 3,
+          "workload": 69
+        },
+        {
+          "duration": 1,
+          "workload": 62
+        },
+        {
+          "duration": 2,
+          "workload": 62
+        },
+        {
+          "duration": 3,
+          "workload": 62
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-6-1"
+      },
+      "readCost": 2,
+      "remainingEvidence": 0,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 69
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 62
+        }
+      ],
+      "tolerance": 3
+    },
+    "stateId": "13c751a301d73f6b0f0d08e647edc03098c54eadf71349bf61792f42d4810fc6"
+  },
+  {
+    "decisionOrigin": "NATIVE",
+    "eligible": [
+      "solve-forecast"
+    ],
+    "family": "B-calibration-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 3,
+          "workload": 69
+        },
+        {
+          "duration": 1,
+          "workload": 62
+        },
+        {
+          "duration": 2,
+          "workload": 62
+        },
+        {
+          "duration": 3,
+          "workload": 62
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-6-1"
+      },
+      "readCost": 2,
+      "remainingEvidence": 0,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 69
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 3,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 62
+        }
+      ],
+      "tolerance": 3
+    },
+    "stateId": "2861118f14148be0f0882b3c83da5566a926bafef8fa2ea1e6e812f81444f016"
+  },
+  {
+    "decisionOrigin": "POLICY",
+    "eligible": [
+      "estimate-duration:b-repair",
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "family": "B-calibration-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 3,
+          "workload": 69
+        },
+        {
+          "duration": 1,
+          "workload": 62
+        },
+        {
+          "duration": 2,
+          "workload": 62
+        },
+        {
+          "duration": 3,
+          "workload": 62
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-6-1"
+      },
+      "readCost": 2,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 69
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 62
+        }
+      ],
+      "tolerance": 3
+    },
+    "stateId": "1282efd6916963f414f5d7dc8f8e7070fd6edb064b59a66c004535e73cc66996"
+  },
+  {
+    "decisionOrigin": "NATIVE",
+    "eligible": [
+      "solve-forecast"
+    ],
+    "family": "B-calibration-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 3,
+          "workload": 69
+        },
+        {
+          "duration": 1,
+          "workload": 62
+        },
+        {
+          "duration": 2,
+          "workload": 62
+        },
+        {
+          "duration": 3,
+          "workload": 62
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-6-1"
+      },
+      "readCost": 2,
+      "remainingEvidence": 0,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 69
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 62
+        }
+      ],
+      "tolerance": 3
+    },
+    "stateId": "b7bc5462b1e4e479be2af91d3980889b059daae2325e8725ebed1643f6699bc0"
+  },
+  {
+    "decisionOrigin": "NATIVE",
+    "eligible": [
+      "solve-forecast"
+    ],
+    "family": "B-calibration-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 3,
+          "workload": 69
+        },
+        {
+          "duration": 1,
+          "workload": 62
+        },
+        {
+          "duration": 2,
+          "workload": 62
+        },
+        {
+          "duration": 3,
+          "workload": 62
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-6-1"
+      },
+      "readCost": 2,
+      "remainingEvidence": 0,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 3,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 69
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 62
+        }
+      ],
+      "tolerance": 3
+    },
+    "stateId": "bd07705436d4aa6f319f51a07ca1d44109bbbaa83baadd2d70daad6f4837e27e"
+  },
+  {
+    "decisionOrigin": "POLICY",
+    "eligible": [
+      "estimate-duration:a-repair",
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "family": "B-calibration-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 3,
+          "workload": 69
+        },
+        {
+          "duration": 1,
+          "workload": 62
+        },
+        {
+          "duration": 2,
+          "workload": 62
+        },
+        {
+          "duration": 3,
+          "workload": 62
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-6-1"
+      },
+      "readCost": 2,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 69
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 62
+        }
+      ],
+      "tolerance": 3
+    },
+    "stateId": "2ced94b61ddc191dd3deda3075d7a7ab494b7222bc599317ac00c8fc91450841"
+  },
+  {
+    "decisionOrigin": "NATIVE",
+    "eligible": [
+      "solve-forecast"
+    ],
+    "family": "B-calibration-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 3,
+          "workload": 69
+        },
+        {
+          "duration": 1,
+          "workload": 62
+        },
+        {
+          "duration": 2,
+          "workload": 62
+        },
+        {
+          "duration": 3,
+          "workload": 62
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-6-1"
+      },
+      "readCost": 2,
+      "remainingEvidence": 0,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 69
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 1,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 62
+        }
+      ],
+      "tolerance": 3
+    },
+    "stateId": "07ca83d128be8716a220dcced0c1938da9b3144c2065e6126081096d680bf2d2"
+  },
+  {
+    "decisionOrigin": "NATIVE",
+    "eligible": [
+      "solve-forecast"
+    ],
+    "family": "B-calibration-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 3,
+          "workload": 69
+        },
+        {
+          "duration": 1,
+          "workload": 62
+        },
+        {
+          "duration": 2,
+          "workload": 62
+        },
+        {
+          "duration": 3,
+          "workload": 62
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-6-1"
+      },
+      "readCost": 2,
+      "remainingEvidence": 0,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 69
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 62
+        }
+      ],
+      "tolerance": 3
+    },
+    "stateId": "c19ccee813a7a0df4eaebe5ef5d066e32369ef83730f3ab7027a0ed764bf31db"
+  },
+  {
+    "decisionOrigin": "NATIVE",
+    "eligible": [
+      "solve-forecast"
+    ],
+    "family": "B-calibration-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 3,
+          "workload": 69
+        },
+        {
+          "duration": 1,
+          "workload": 62
+        },
+        {
+          "duration": 2,
+          "workload": 62
+        },
+        {
+          "duration": 3,
+          "workload": 62
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-6-1"
+      },
+      "readCost": 2,
+      "remainingEvidence": 0,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 69
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 3,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 62
+        }
+      ],
+      "tolerance": 3
+    },
+    "stateId": "6604dea2b14660146f9c9945696953ea65f8dc7c5dc1b61a2d6079e14d35fa11"
+  },
+  {
+    "decisionOrigin": "POLICY",
+    "eligible": [
+      "estimate-duration:b-repair",
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "family": "B-calibration-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 3,
+          "workload": 69
+        },
+        {
+          "duration": 1,
+          "workload": 62
+        },
+        {
+          "duration": 2,
+          "workload": 62
+        },
+        {
+          "duration": 3,
+          "workload": 62
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-6-1"
+      },
+      "readCost": 2,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 69
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 62
+        }
+      ],
+      "tolerance": 3
+    },
+    "stateId": "fe949136931e21ff4f2bd4fcd914fcc37eb020bc5c3cd536d45e1eb304c457e2"
+  },
+  {
+    "decisionOrigin": "NATIVE",
+    "eligible": [
+      "solve-forecast"
+    ],
+    "family": "B-calibration-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 3,
+          "workload": 69
+        },
+        {
+          "duration": 1,
+          "workload": 62
+        },
+        {
+          "duration": 2,
+          "workload": 62
+        },
+        {
+          "duration": 3,
+          "workload": 62
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-6-1"
+      },
+      "readCost": 2,
+      "remainingEvidence": 0,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 3,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 69
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 1,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 62
+        }
+      ],
+      "tolerance": 3
+    },
+    "stateId": "e143effe2f41e3f1e2edaf6cdd71f3230be75ef265d8849798f4f6c33c9542c5"
+  },
+  {
+    "decisionOrigin": "NATIVE",
+    "eligible": [
+      "solve-forecast"
+    ],
+    "family": "B-calibration-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 3,
+          "workload": 69
+        },
+        {
+          "duration": 1,
+          "workload": 62
+        },
+        {
+          "duration": 2,
+          "workload": 62
+        },
+        {
+          "duration": 3,
+          "workload": 62
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-6-1"
+      },
+      "readCost": 2,
+      "remainingEvidence": 0,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 3,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 69
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 62
+        }
+      ],
+      "tolerance": 3
+    },
+    "stateId": "6665043340cc3c67e90edeeb9f84ccce23174664d62e93849533393242655f5b"
+  },
+  {
+    "decisionOrigin": "NATIVE",
+    "eligible": [
+      "solve-forecast"
+    ],
+    "family": "B-calibration-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 3,
+          "workload": 69
+        },
+        {
+          "duration": 1,
+          "workload": 62
+        },
+        {
+          "duration": 2,
+          "workload": 62
+        },
+        {
+          "duration": 3,
+          "workload": 62
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-6-1"
+      },
+      "readCost": 2,
+      "remainingEvidence": 0,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 3,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 69
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 3,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 62
+        }
+      ],
+      "tolerance": 3
+    },
+    "stateId": "2040c6c4bfacf5e0388af6c53b4095249a04e76d6a9caef36cba2338e8a4a175"
+  },
+  {
+    "decisionOrigin": "POLICY",
+    "eligible": [
+      "estimate-duration:b-repair",
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "family": "B-calibration-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 3,
+          "workload": 69
+        },
+        {
+          "duration": 1,
+          "workload": 62
+        },
+        {
+          "duration": 2,
+          "workload": 62
+        },
+        {
+          "duration": 3,
+          "workload": 62
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-6-1"
+      },
+      "readCost": 2,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 3,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 69
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 62
+        }
+      ],
+      "tolerance": 3
+    },
+    "stateId": "42f48b9ec2568abd937de222271053d49d03a0dcca1ec93d732e142e56b0259b"
+  },
+  {
+    "decisionOrigin": "POLICY",
+    "eligible": [
+      "estimate-duration:a-repair",
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "family": "B-calibration-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 3,
+          "workload": 69
+        },
+        {
+          "duration": 1,
+          "workload": 62
+        },
+        {
+          "duration": 2,
+          "workload": 62
+        },
+        {
+          "duration": 3,
+          "workload": 62
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-6-1"
+      },
+      "readCost": 2,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 69
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 1,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 62
+        }
+      ],
+      "tolerance": 3
+    },
+    "stateId": "6c3e20dc88443ba52372b66a2784eb7837e47b158d3d5777b5caab3e5d6e241c"
+  },
+  {
+    "decisionOrigin": "POLICY",
+    "eligible": [
+      "estimate-duration:a-repair",
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "family": "B-calibration-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 3,
+          "workload": 69
+        },
+        {
+          "duration": 1,
+          "workload": 62
+        },
+        {
+          "duration": 2,
+          "workload": 62
+        },
+        {
+          "duration": 3,
+          "workload": 62
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-6-1"
+      },
+      "readCost": 2,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 69
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 62
+        }
+      ],
+      "tolerance": 3
+    },
+    "stateId": "56792135c486457ad4967f7d1d585595f99fdb47a8e6dbcf1e7f6b7a3be8da65"
+  },
+  {
+    "decisionOrigin": "POLICY",
+    "eligible": [
+      "estimate-duration:a-repair",
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "family": "B-calibration-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 3,
+          "workload": 69
+        },
+        {
+          "duration": 1,
+          "workload": 62
+        },
+        {
+          "duration": 2,
+          "workload": 62
+        },
+        {
+          "duration": 3,
+          "workload": 62
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-6-1"
+      },
+      "readCost": 2,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 69
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 3,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 62
+        }
+      ],
+      "tolerance": 3
+    },
+    "stateId": "d40ca238d39f4c59db9016ff9a36b755c7b28f5fead7357cc34e273e0859faa5"
+  },
+  {
+    "decisionOrigin": "POLICY",
+    "eligible": [
+      "estimate-duration:a-repair",
+      "estimate-duration:b-repair",
+      "read-duration:a-repair",
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "family": "B-calibration-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 2,
+          "workload": 69
+        },
+        {
+          "duration": 3,
+          "workload": 69
+        },
+        {
+          "duration": 1,
+          "workload": 62
+        },
+        {
+          "duration": 2,
+          "workload": 62
+        },
+        {
+          "duration": 3,
+          "workload": 62
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-6-1"
+      },
+      "readCost": 2,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 69
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 69
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 62
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 62
+        }
+      ],
+      "tolerance": 3
+    },
+    "stateId": "f0b8b5e9347879cdb2066877ec80e370ed3ebab678f03b72f9b9b11373471cfa"
+  },
+  {
+    "decisionOrigin": "NATIVE",
+    "eligible": [
+      "stop-ask"
+    ],
+    "family": "B-calibration-7-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 9,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 10
+        },
+        {
+          "duration": 3,
+          "workload": 10
+        },
+        {
+          "duration": 3,
+          "workload": 10
+        },
+        {
+          "duration": 1,
+          "workload": 60
+        },
+        {
+          "duration": 2,
+          "workload": 60
+        },
+        {
+          "duration": 3,
+          "workload": 60
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            1
+          ]
+        },
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-7-1"
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 10
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 3,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 10
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 10
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 60
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 60
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 60
+        }
+      ],
+      "tolerance": 2
+    },
+    "stateId": "7c5496c26b1f35bf7e57105830d2949c5e9566349b85c2919e32c533959fb133"
+  },
+  {
+    "decisionOrigin": "NATIVE",
+    "eligible": [
+      "solve-forecast"
+    ],
+    "family": "B-calibration-7-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 9,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 10
+        },
+        {
+          "duration": 3,
+          "workload": 10
+        },
+        {
+          "duration": 3,
+          "workload": 10
+        },
+        {
+          "duration": 1,
+          "workload": 60
+        },
+        {
+          "duration": 2,
+          "workload": 60
+        },
+        {
+          "duration": 3,
+          "workload": 60
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            1
+          ]
+        },
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-7-1"
+      },
+      "readCost": 3,
+      "remainingEvidence": 0,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 10
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 10
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 10
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 60
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 60
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 60
+        }
+      ],
+      "tolerance": 2
+    },
+    "stateId": "f87e065f5f8acb2adc42cf9f71fd2e7457b38c16c5287543c4992a054921ba09"
+  },
+  {
+    "decisionOrigin": "NATIVE",
+    "eligible": [
+      "solve-forecast"
+    ],
+    "family": "B-calibration-7-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 9,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 10
+        },
+        {
+          "duration": 3,
+          "workload": 10
+        },
+        {
+          "duration": 3,
+          "workload": 10
+        },
+        {
+          "duration": 1,
+          "workload": 60
+        },
+        {
+          "duration": 2,
+          "workload": 60
+        },
+        {
+          "duration": 3,
+          "workload": 60
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            1
+          ]
+        },
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-7-1"
+      },
+      "readCost": 3,
+      "remainingEvidence": 0,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 10
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 3,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 10
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 10
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 60
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 60
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 60
+        }
+      ],
+      "tolerance": 2
+    },
+    "stateId": "d2e078d78a0efd842dd970a3a006a320916e8665a745bf835b61bcb4b303a7e0"
+  },
+  {
+    "decisionOrigin": "POLICY",
+    "eligible": [
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "family": "B-calibration-7-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 9,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 10
+        },
+        {
+          "duration": 3,
+          "workload": 10
+        },
+        {
+          "duration": 3,
+          "workload": 10
+        },
+        {
+          "duration": 1,
+          "workload": 60
+        },
+        {
+          "duration": 2,
+          "workload": 60
+        },
+        {
+          "duration": 3,
+          "workload": 60
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            1
+          ]
+        },
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-7-1"
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 10
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 10
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 10
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 60
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 60
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 60
+        }
+      ],
+      "tolerance": 2
+    },
+    "stateId": "e0e9cb2a5c0ab4d3194418baccb966b8c111f39f6a72541b6ffb0d718780a5ee"
+  },
+  {
+    "decisionOrigin": "POLICY",
+    "eligible": [
+      "estimate-duration:b-repair",
+      "stop-ask"
+    ],
+    "family": "B-calibration-7-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 9,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 10
+        },
+        {
+          "duration": 3,
+          "workload": 10
+        },
+        {
+          "duration": 3,
+          "workload": 10
+        },
+        {
+          "duration": 1,
+          "workload": 60
+        },
+        {
+          "duration": 2,
+          "workload": 60
+        },
+        {
+          "duration": 3,
+          "workload": 60
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            1
+          ]
+        },
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-7-1"
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 10
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 10
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 10
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 60
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 60
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 60
+        }
+      ],
+      "tolerance": 2
+    },
+    "stateId": "f886c2d44c35a2856c4fc67863c96b4c4ebadeed7174e3073bf08fd9c36ffea6"
+  },
+  {
+    "decisionOrigin": "POLICY",
+    "eligible": [
+      "estimate-duration:b-repair",
+      "stop-ask"
+    ],
+    "family": "B-calibration-7-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 9,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 10
+        },
+        {
+          "duration": 3,
+          "workload": 10
+        },
+        {
+          "duration": 3,
+          "workload": 10
+        },
+        {
+          "duration": 1,
+          "workload": 60
+        },
+        {
+          "duration": 2,
+          "workload": 60
+        },
+        {
+          "duration": 3,
+          "workload": 60
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            1
+          ]
+        },
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-7-1"
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 10
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 3,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 10
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 10
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 60
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 60
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 60
+        }
+      ],
+      "tolerance": 2
+    },
+    "stateId": "22187945e70612f13d7b09b7548fbdb4aab652f45694cc0f05a1ab83db650d1d"
+  },
+  {
+    "decisionOrigin": "POLICY",
+    "eligible": [
+      "estimate-duration:a-repair",
+      "estimate-duration:b-repair",
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "family": "B-calibration-7-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 9,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 10
+        },
+        {
+          "duration": 3,
+          "workload": 10
+        },
+        {
+          "duration": 3,
+          "workload": 10
+        },
+        {
+          "duration": 1,
+          "workload": 60
+        },
+        {
+          "duration": 2,
+          "workload": 60
+        },
+        {
+          "duration": 3,
+          "workload": 60
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            1
+          ]
+        },
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-7-1"
+      },
+      "readCost": 3,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 10
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 10
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 10
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 60
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 60
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 60
+        }
+      ],
+      "tolerance": 2
+    },
+    "stateId": "6c854634cc6198094aac4b176f69d111bd54efbe62ff1c39ef76fa3a50f55526"
+  },
+  {
+    "decisionOrigin": "NATIVE",
+    "eligible": [
+      "solve-forecast"
+    ],
+    "family": "B-calibration-8-1",
+    "input": {
+      "allowEstimates": false,
+      "confirmedHypothetical": true,
+      "dueSlot": 6,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 28
+        },
+        {
+          "duration": 2,
+          "workload": 28
+        },
+        {
+          "duration": 3,
+          "workload": 28
+        },
+        {
+          "duration": 1,
+          "workload": 95
+        },
+        {
+          "duration": 2,
+          "workload": 95
+        },
+        {
+          "duration": 3,
+          "workload": 95
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-8-1"
+      },
+      "readCost": 1,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 28
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 28
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 28
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 95
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 95
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 95
+        }
+      ],
+      "tolerance": 0
+    },
+    "stateId": "f84c7b5f4e2bd08e98c2d78d196f47c41c5178df349ae324bf8e3b2c786d5d63"
+  },
+  {
+    "decisionOrigin": "NATIVE",
+    "eligible": [
+      "stop-ask"
+    ],
+    "family": "B-calibration-8-1",
+    "input": {
+      "allowEstimates": false,
+      "confirmedHypothetical": true,
+      "dueSlot": 6,
+      "estimateCost": 0,
+      "failedReads": [
+        "a-repair"
+      ],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 28
+        },
+        {
+          "duration": 2,
+          "workload": 28
+        },
+        {
+          "duration": 3,
+          "workload": 28
+        },
+        {
+          "duration": 1,
+          "workload": 95
+        },
+        {
+          "duration": 2,
+          "workload": 95
+        },
+        {
+          "duration": 3,
+          "workload": 95
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-8-1"
+      },
+      "readCost": 1,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 28
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 28
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 28
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 95
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 95
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 95
+        }
+      ],
+      "tolerance": 0
+    },
+    "stateId": "e5de93ebf4771e0cb2b81cddb25ad56fde8462d7625aa0c0e621f0e68e88053b"
+  },
+  {
+    "decisionOrigin": "NATIVE",
+    "eligible": [
+      "solve-forecast"
+    ],
+    "family": "B-calibration-8-1",
+    "input": {
+      "allowEstimates": false,
+      "confirmedHypothetical": true,
+      "dueSlot": 6,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 28
+        },
+        {
+          "duration": 2,
+          "workload": 28
+        },
+        {
+          "duration": 3,
+          "workload": 28
+        },
+        {
+          "duration": 1,
+          "workload": 95
+        },
+        {
+          "duration": 2,
+          "workload": 95
+        },
+        {
+          "duration": 3,
+          "workload": 95
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-8-1"
+      },
+      "readCost": 1,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 28
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 3,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 28
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 28
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 95
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 95
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 95
+        }
+      ],
+      "tolerance": 0
+    },
+    "stateId": "36313432f206a5b47b19afb583100f057c184615f315e94f2c3da45d4aeeb8b5"
+  },
+  {
+    "decisionOrigin": "POLICY",
+    "eligible": [
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "family": "B-calibration-8-1",
+    "input": {
+      "allowEstimates": false,
+      "confirmedHypothetical": true,
+      "dueSlot": 6,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 28
+        },
+        {
+          "duration": 2,
+          "workload": 28
+        },
+        {
+          "duration": 3,
+          "workload": 28
+        },
+        {
+          "duration": 1,
+          "workload": 95
+        },
+        {
+          "duration": 2,
+          "workload": 95
+        },
+        {
+          "duration": 3,
+          "workload": 95
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-calibration-8-1"
+      },
+      "readCost": 1,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 28
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 28
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 28
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 95
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 95
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 95
+        }
+      ],
+      "tolerance": 0
+    },
+    "stateId": "5093fea37548849ccdf36ceeaaab89f38d4d940f8e191b81bd5cd45c6fe976e2"
+  }
+]

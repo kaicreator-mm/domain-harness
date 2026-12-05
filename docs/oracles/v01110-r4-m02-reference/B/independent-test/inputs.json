@@ -1,0 +1,2054 @@
+[
+  {
+    "family": "B-independent-test-1-1",
+    "id": "B-independent-test-1-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 6,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 9
+        },
+        {
+          "duration": 2,
+          "workload": 9
+        },
+        {
+          "duration": 3,
+          "workload": 9
+        },
+        {
+          "duration": 2,
+          "workload": 58
+        },
+        {
+          "duration": 3,
+          "workload": 58
+        },
+        {
+          "duration": 3,
+          "workload": 58
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            2
+          ]
+        },
+        "horizon": 12,
+        "revision": "sim-policy-B-independent-test-1-1"
+      },
+      "readCost": 0,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 9
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 9
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 9
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 58
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 58
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 58
+        }
+      ],
+      "tolerance": 0
+    },
+    "law": "uniform unique historical duration support; read-failure cohort success/failure equiprobable; no hidden truth in input",
+    "scopeId": "workshop.forecast-evidence-policy/v1",
+    "sourceGroup": "sim-family:B-independent-test-1-1",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_SIMULATOR",
+    "split": "independent-test"
+  },
+  {
+    "family": "B-independent-test-1-2",
+    "id": "B-independent-test-1-2",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 8,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 90
+        },
+        {
+          "duration": 3,
+          "workload": 90
+        },
+        {
+          "duration": 3,
+          "workload": 90
+        },
+        {
+          "duration": 1,
+          "workload": 47
+        },
+        {
+          "duration": 2,
+          "workload": 47
+        },
+        {
+          "duration": 3,
+          "workload": 47
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-independent-test-1-2"
+      },
+      "readCost": 1,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 90
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 90
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 90
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 47
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 47
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 47
+        }
+      ],
+      "tolerance": 0
+    },
+    "law": "uniform unique historical duration support; read-failure cohort success/failure equiprobable; no hidden truth in input",
+    "scopeId": "workshop.forecast-evidence-policy/v1",
+    "sourceGroup": "sim-family:B-independent-test-1-2",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_SIMULATOR",
+    "split": "independent-test"
+  },
+  {
+    "family": "B-independent-test-2-1",
+    "id": "B-independent-test-2-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 6,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 58
+        },
+        {
+          "duration": 3,
+          "workload": 58
+        },
+        {
+          "duration": 3,
+          "workload": 58
+        },
+        {
+          "duration": 1,
+          "workload": 29
+        },
+        {
+          "duration": 2,
+          "workload": 29
+        },
+        {
+          "duration": 3,
+          "workload": 29
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-independent-test-2-1"
+      },
+      "readCost": 3,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 58
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 58
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 58
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 29
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 29
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 29
+        }
+      ],
+      "tolerance": 2
+    },
+    "law": "uniform unique historical duration support; read-failure cohort success/failure equiprobable; no hidden truth in input",
+    "scopeId": "workshop.forecast-evidence-policy/v1",
+    "sourceGroup": "sim-family:B-independent-test-2-1",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_SIMULATOR",
+    "split": "independent-test"
+  },
+  {
+    "family": "B-independent-test-2-2",
+    "id": "B-independent-test-2-2",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 7,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 90
+        },
+        {
+          "duration": 3,
+          "workload": 90
+        },
+        {
+          "duration": 3,
+          "workload": 90
+        },
+        {
+          "duration": 2,
+          "workload": 44
+        },
+        {
+          "duration": 2,
+          "workload": 44
+        },
+        {
+          "duration": 3,
+          "workload": 44
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-independent-test-2-2"
+      },
+      "readCost": 4,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 90
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 90
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 90
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 44
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 44
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 44
+        }
+      ],
+      "tolerance": 2
+    },
+    "law": "uniform unique historical duration support; read-failure cohort success/failure equiprobable; no hidden truth in input",
+    "scopeId": "workshop.forecast-evidence-policy/v1",
+    "sourceGroup": "sim-family:B-independent-test-2-2",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_SIMULATOR",
+    "split": "independent-test"
+  },
+  {
+    "family": "B-independent-test-3-1",
+    "id": "B-independent-test-3-1",
+    "input": {
+      "allowEstimates": false,
+      "confirmedHypothetical": true,
+      "dueSlot": 6,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 98
+        },
+        {
+          "duration": 2,
+          "workload": 98
+        },
+        {
+          "duration": 3,
+          "workload": 98
+        },
+        {
+          "duration": 1,
+          "workload": 29
+        },
+        {
+          "duration": 2,
+          "workload": 29
+        },
+        {
+          "duration": 3,
+          "workload": 29
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-independent-test-3-1"
+      },
+      "readCost": 1,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 98
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 98
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 98
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 29
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 29
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 29
+        }
+      ],
+      "tolerance": 0
+    },
+    "law": "uniform unique historical duration support; read-failure cohort success/failure equiprobable; no hidden truth in input",
+    "scopeId": "workshop.forecast-evidence-policy/v1",
+    "sourceGroup": "sim-family:B-independent-test-3-1",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_SIMULATOR",
+    "split": "independent-test"
+  },
+  {
+    "family": "B-independent-test-3-2",
+    "id": "B-independent-test-3-2",
+    "input": {
+      "allowEstimates": false,
+      "confirmedHypothetical": true,
+      "dueSlot": 8,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 71
+        },
+        {
+          "duration": 2,
+          "workload": 71
+        },
+        {
+          "duration": 3,
+          "workload": 71
+        },
+        {
+          "duration": 2,
+          "workload": 35
+        },
+        {
+          "duration": 2,
+          "workload": 35
+        },
+        {
+          "duration": 3,
+          "workload": 35
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            0
+          ]
+        },
+        "horizon": 12,
+        "revision": "sim-policy-B-independent-test-3-2"
+      },
+      "readCost": 2,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 71
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 71
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 71
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 35
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 35
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 35
+        }
+      ],
+      "tolerance": 0
+    },
+    "law": "uniform unique historical duration support; read-failure cohort success/failure equiprobable; no hidden truth in input",
+    "scopeId": "workshop.forecast-evidence-policy/v1",
+    "sourceGroup": "sim-family:B-independent-test-3-2",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_SIMULATOR",
+    "split": "independent-test"
+  },
+  {
+    "family": "B-independent-test-4-1",
+    "id": "B-independent-test-4-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 6,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 78
+        },
+        {
+          "duration": 3,
+          "workload": 78
+        },
+        {
+          "duration": 3,
+          "workload": 78
+        },
+        {
+          "duration": 2,
+          "workload": 25
+        },
+        {
+          "duration": 2,
+          "workload": 25
+        },
+        {
+          "duration": 3,
+          "workload": 25
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            2
+          ]
+        },
+        "horizon": 12,
+        "revision": "sim-policy-B-independent-test-4-1"
+      },
+      "readCost": 3,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 78
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 78
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 78
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 25
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 25
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 25
+        }
+      ],
+      "tolerance": 2
+    },
+    "law": "uniform unique historical duration support; read-failure cohort success/failure equiprobable; no hidden truth in input",
+    "scopeId": "workshop.forecast-evidence-policy/v1",
+    "sourceGroup": "sim-family:B-independent-test-4-1",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_SIMULATOR",
+    "split": "independent-test"
+  },
+  {
+    "family": "B-independent-test-4-2",
+    "id": "B-independent-test-4-2",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 6,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 83
+        },
+        {
+          "duration": 3,
+          "workload": 83
+        },
+        {
+          "duration": 3,
+          "workload": 83
+        },
+        {
+          "duration": 2,
+          "workload": 77
+        },
+        {
+          "duration": 2,
+          "workload": 77
+        },
+        {
+          "duration": 3,
+          "workload": 77
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-independent-test-4-2"
+      },
+      "readCost": 4,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 83
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 83
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 83
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 77
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 77
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 77
+        }
+      ],
+      "tolerance": 2
+    },
+    "law": "uniform unique historical duration support; read-failure cohort success/failure equiprobable; no hidden truth in input",
+    "scopeId": "workshop.forecast-evidence-policy/v1",
+    "sourceGroup": "sim-family:B-independent-test-4-2",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_SIMULATOR",
+    "split": "independent-test"
+  },
+  {
+    "family": "B-independent-test-5-1",
+    "id": "B-independent-test-5-1",
+    "input": {
+      "allowEstimates": false,
+      "confirmedHypothetical": true,
+      "dueSlot": 9,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 49
+        },
+        {
+          "duration": 2,
+          "workload": 49
+        },
+        {
+          "duration": 3,
+          "workload": 49
+        },
+        {
+          "duration": 2,
+          "workload": 44
+        },
+        {
+          "duration": 2,
+          "workload": 44
+        },
+        {
+          "duration": 3,
+          "workload": 44
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-independent-test-5-1"
+      },
+      "readCost": 2,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 49
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 49
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 49
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 44
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 44
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 44
+        }
+      ],
+      "tolerance": 0
+    },
+    "law": "uniform unique historical duration support; read-failure cohort success/failure equiprobable; no hidden truth in input",
+    "scopeId": "workshop.forecast-evidence-policy/v1",
+    "sourceGroup": "sim-family:B-independent-test-5-1",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_SIMULATOR",
+    "split": "independent-test"
+  },
+  {
+    "family": "B-independent-test-5-2",
+    "id": "B-independent-test-5-2",
+    "input": {
+      "allowEstimates": false,
+      "confirmedHypothetical": true,
+      "dueSlot": 7,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 83
+        },
+        {
+          "duration": 3,
+          "workload": 83
+        },
+        {
+          "duration": 3,
+          "workload": 83
+        },
+        {
+          "duration": 1,
+          "workload": 29
+        },
+        {
+          "duration": 2,
+          "workload": 29
+        },
+        {
+          "duration": 3,
+          "workload": 29
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-independent-test-5-2"
+      },
+      "readCost": 3,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 83
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 83
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 83
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 29
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 29
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 29
+        }
+      ],
+      "tolerance": 0
+    },
+    "law": "uniform unique historical duration support; read-failure cohort success/failure equiprobable; no hidden truth in input",
+    "scopeId": "workshop.forecast-evidence-policy/v1",
+    "sourceGroup": "sim-family:B-independent-test-5-2",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_SIMULATOR",
+    "split": "independent-test"
+  },
+  {
+    "family": "B-independent-test-6-1",
+    "id": "B-independent-test-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 8,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 26
+        },
+        {
+          "duration": 3,
+          "workload": 26
+        },
+        {
+          "duration": 3,
+          "workload": 26
+        },
+        {
+          "duration": 2,
+          "workload": 58
+        },
+        {
+          "duration": 3,
+          "workload": 58
+        },
+        {
+          "duration": 3,
+          "workload": 58
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-independent-test-6-1"
+      },
+      "readCost": 2,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 26
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 26
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 26
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 58
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 58
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 58
+        }
+      ],
+      "tolerance": 3
+    },
+    "law": "uniform unique historical duration support; read-failure cohort success/failure equiprobable; no hidden truth in input",
+    "scopeId": "workshop.forecast-evidence-policy/v1",
+    "sourceGroup": "sim-family:B-independent-test-6-1",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_SIMULATOR",
+    "split": "independent-test"
+  },
+  {
+    "family": "B-independent-test-6-2",
+    "id": "B-independent-test-6-2",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 7,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 9
+        },
+        {
+          "duration": 2,
+          "workload": 9
+        },
+        {
+          "duration": 3,
+          "workload": 9
+        },
+        {
+          "duration": 2,
+          "workload": 44
+        },
+        {
+          "duration": 2,
+          "workload": 44
+        },
+        {
+          "duration": 3,
+          "workload": 44
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            3
+          ]
+        },
+        "horizon": 12,
+        "revision": "sim-policy-B-independent-test-6-2"
+      },
+      "readCost": 3,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 9
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 9
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 9
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 44
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 44
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 44
+        }
+      ],
+      "tolerance": 3
+    },
+    "law": "uniform unique historical duration support; read-failure cohort success/failure equiprobable; no hidden truth in input",
+    "scopeId": "workshop.forecast-evidence-policy/v1",
+    "sourceGroup": "sim-family:B-independent-test-6-2",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_SIMULATOR",
+    "split": "independent-test"
+  },
+  {
+    "family": "B-independent-test-7-1",
+    "id": "B-independent-test-7-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 9,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 64
+        },
+        {
+          "duration": 2,
+          "workload": 64
+        },
+        {
+          "duration": 3,
+          "workload": 64
+        },
+        {
+          "duration": 2,
+          "workload": 78
+        },
+        {
+          "duration": 3,
+          "workload": 78
+        },
+        {
+          "duration": 3,
+          "workload": 78
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            2
+          ]
+        },
+        "horizon": 12,
+        "revision": "sim-policy-B-independent-test-7-1"
+      },
+      "readCost": 3,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 64
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 64
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 64
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 78
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 78
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 78
+        }
+      ],
+      "tolerance": 2
+    },
+    "law": "uniform unique historical duration support; read-failure cohort success/failure equiprobable; no hidden truth in input",
+    "scopeId": "workshop.forecast-evidence-policy/v1",
+    "sourceGroup": "sim-family:B-independent-test-7-1",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_SIMULATOR",
+    "split": "independent-test"
+  },
+  {
+    "family": "B-independent-test-7-2",
+    "id": "B-independent-test-7-2",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 6,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 64
+        },
+        {
+          "duration": 2,
+          "workload": 64
+        },
+        {
+          "duration": 3,
+          "workload": 64
+        },
+        {
+          "duration": 2,
+          "workload": 1
+        },
+        {
+          "duration": 2,
+          "workload": 1
+        },
+        {
+          "duration": 3,
+          "workload": 1
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-independent-test-7-2"
+      },
+      "readCost": 4,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 64
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 64
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 64
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 1
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 1
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 1
+        }
+      ],
+      "tolerance": 2
+    },
+    "law": "uniform unique historical duration support; read-failure cohort success/failure equiprobable; no hidden truth in input",
+    "scopeId": "workshop.forecast-evidence-policy/v1",
+    "sourceGroup": "sim-family:B-independent-test-7-2",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_SIMULATOR",
+    "split": "independent-test"
+  },
+  {
+    "family": "B-independent-test-8-1",
+    "id": "B-independent-test-8-1",
+    "input": {
+      "allowEstimates": false,
+      "confirmedHypothetical": true,
+      "dueSlot": 8,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 64
+        },
+        {
+          "duration": 2,
+          "workload": 64
+        },
+        {
+          "duration": 3,
+          "workload": 64
+        },
+        {
+          "duration": 2,
+          "workload": 44
+        },
+        {
+          "duration": 2,
+          "workload": 44
+        },
+        {
+          "duration": 3,
+          "workload": 44
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-independent-test-8-1"
+      },
+      "readCost": 1,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 64
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 64
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 64
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 44
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 44
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 44
+        }
+      ],
+      "tolerance": 0
+    },
+    "law": "uniform unique historical duration support; read-failure cohort success/failure equiprobable; no hidden truth in input",
+    "scopeId": "workshop.forecast-evidence-policy/v1",
+    "sourceGroup": "sim-family:B-independent-test-8-1",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_SIMULATOR",
+    "split": "independent-test"
+  },
+  {
+    "family": "B-independent-test-8-2",
+    "id": "B-independent-test-8-2",
+    "input": {
+      "allowEstimates": false,
+      "confirmedHypothetical": true,
+      "dueSlot": 8,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 58
+        },
+        {
+          "duration": 3,
+          "workload": 58
+        },
+        {
+          "duration": 3,
+          "workload": 58
+        },
+        {
+          "duration": 2,
+          "workload": 11
+        },
+        {
+          "duration": 3,
+          "workload": 11
+        },
+        {
+          "duration": 3,
+          "workload": 11
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12,
+        "revision": "sim-policy-B-independent-test-8-2"
+      },
+      "readCost": 2,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 58
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 58
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 58
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 11
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 11
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 11
+        }
+      ],
+      "tolerance": 0
+    },
+    "law": "uniform unique historical duration support; read-failure cohort success/failure equiprobable; no hidden truth in input",
+    "scopeId": "workshop.forecast-evidence-policy/v1",
+    "sourceGroup": "sim-family:B-independent-test-8-2",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_SIMULATOR",
+    "split": "independent-test"
+  }
+]

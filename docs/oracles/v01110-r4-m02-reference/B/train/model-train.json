@@ -1,0 +1,8465 @@
+[
+  {
+    "id": "1cd116abd0513469b87eb6bf567f0b05fe6e5933f159ae102d1e401b4c4c2e9e",
+    "family": "B-train-2-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 8,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 86
+        },
+        {
+          "duration": 3,
+          "workload": 86
+        },
+        {
+          "duration": 3,
+          "workload": 86
+        },
+        {
+          "duration": 1,
+          "workload": 99
+        },
+        {
+          "duration": 2,
+          "workload": 99
+        },
+        {
+          "duration": 3,
+          "workload": 99
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 86
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 86
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 86
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 99
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 99
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 99
+        }
+      ],
+      "tolerance": 2
+    },
+    "eligible": [
+      "estimate-duration:a-repair",
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:a-repair"
+    ]
+  },
+  {
+    "id": "d0b086cd7708644f73e8c1aa8e5e5394e33a64081c92a607d17e00026493e733",
+    "family": "B-train-2-2",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 8,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 7
+        },
+        {
+          "duration": 3,
+          "workload": 7
+        },
+        {
+          "duration": 3,
+          "workload": 7
+        },
+        {
+          "duration": 2,
+          "workload": 75
+        },
+        {
+          "duration": 3,
+          "workload": 75
+        },
+        {
+          "duration": 3,
+          "workload": 75
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 4,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 7
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 7
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 7
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 75
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 75
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 75
+        }
+      ],
+      "tolerance": 2
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "b78a3401efb761ae42944cb5fff41a693007e6d0e5d09eb40aedbf84f81e97d3",
+    "family": "B-train-2-3",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 9,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 48
+        },
+        {
+          "duration": 3,
+          "workload": 48
+        },
+        {
+          "duration": 3,
+          "workload": 48
+        },
+        {
+          "duration": 2,
+          "workload": 14
+        },
+        {
+          "duration": 2,
+          "workload": 14
+        },
+        {
+          "duration": 3,
+          "workload": 14
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            3
+          ]
+        },
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 48
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 48
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 48
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 14
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 14
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 14
+        }
+      ],
+      "tolerance": 2
+    },
+    "eligible": [
+      "estimate-duration:a-repair",
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:a-repair"
+    ]
+  },
+  {
+    "id": "63bea99ac0915f85ca1cb6eaf334258312b3dae5224d0550f78ae2e78a169b89",
+    "family": "B-train-2-4",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 7,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 99
+        },
+        {
+          "duration": 2,
+          "workload": 99
+        },
+        {
+          "duration": 3,
+          "workload": 99
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 3,
+          "workload": 21
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 4,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 99
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 99
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 99
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 21
+        }
+      ],
+      "tolerance": 2
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "2d3b1ce028e2666ad20e8cebda123bffeb7f458f733744e9d64adfcf788d212a",
+    "family": "B-train-3-1",
+    "input": {
+      "allowEstimates": false,
+      "confirmedHypothetical": true,
+      "dueSlot": 9,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 99
+        },
+        {
+          "duration": 2,
+          "workload": 99
+        },
+        {
+          "duration": 3,
+          "workload": 99
+        },
+        {
+          "duration": 1,
+          "workload": 93
+        },
+        {
+          "duration": 2,
+          "workload": 93
+        },
+        {
+          "duration": 3,
+          "workload": 93
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 1,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 99
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 99
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 99
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 93
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 93
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 93
+        }
+      ],
+      "tolerance": 0
+    },
+    "eligible": [
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "read-duration:b-repair"
+    ]
+  },
+  {
+    "id": "dcc42860250985c8281c41a13d87eb7882d7112498f83ca431e8398ea3aa4937",
+    "family": "B-train-3-2",
+    "input": {
+      "allowEstimates": false,
+      "confirmedHypothetical": true,
+      "dueSlot": 9,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 50
+        },
+        {
+          "duration": 2,
+          "workload": 50
+        },
+        {
+          "duration": 3,
+          "workload": 50
+        },
+        {
+          "duration": 2,
+          "workload": 2
+        },
+        {
+          "duration": 2,
+          "workload": 2
+        },
+        {
+          "duration": 3,
+          "workload": 2
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            2
+          ]
+        },
+        "horizon": 12
+      },
+      "readCost": 2,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 50
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 50
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 50
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 2
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 2
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 2
+        }
+      ],
+      "tolerance": 0
+    },
+    "eligible": [
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "read-duration:a-repair"
+    ]
+  },
+  {
+    "id": "0c30798ede93a71cc318bc371f837f6210b670071a3a36dc40bc117ef1b1e775",
+    "family": "B-train-3-3",
+    "input": {
+      "allowEstimates": false,
+      "confirmedHypothetical": true,
+      "dueSlot": 8,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 37
+        },
+        {
+          "duration": 2,
+          "workload": 37
+        },
+        {
+          "duration": 3,
+          "workload": 37
+        },
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 3,
+          "workload": 66
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 1,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 37
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 37
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 37
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 66
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 66
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 66
+        }
+      ],
+      "tolerance": 0
+    },
+    "eligible": [
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "read-duration:b-repair"
+    ]
+  },
+  {
+    "id": "95b560e592ce37bfb5c51a8ea62af54101bb197ed20672b970ae6bfd9ba602a4",
+    "family": "B-train-3-4",
+    "input": {
+      "allowEstimates": false,
+      "confirmedHypothetical": true,
+      "dueSlot": 7,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 72
+        },
+        {
+          "duration": 3,
+          "workload": 72
+        },
+        {
+          "duration": 3,
+          "workload": 72
+        },
+        {
+          "duration": 1,
+          "workload": 99
+        },
+        {
+          "duration": 2,
+          "workload": 99
+        },
+        {
+          "duration": 3,
+          "workload": 99
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 2,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 72
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 72
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 72
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 99
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 99
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 99
+        }
+      ],
+      "tolerance": 0
+    },
+    "eligible": [
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "read-duration:a-repair"
+    ]
+  },
+  {
+    "id": "7a0c7b8730ce4155975785e4787e0e1c7e6cdf6c53e5ed93e9ac325eac8d80e2",
+    "family": "B-train-4-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 8,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 50
+        },
+        {
+          "duration": 2,
+          "workload": 50
+        },
+        {
+          "duration": 3,
+          "workload": 50
+        },
+        {
+          "duration": 2,
+          "workload": 14
+        },
+        {
+          "duration": 2,
+          "workload": 14
+        },
+        {
+          "duration": 3,
+          "workload": 14
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            1
+          ]
+        },
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 50
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 50
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 50
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 14
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 14
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 14
+        }
+      ],
+      "tolerance": 2
+    },
+    "eligible": [
+      "estimate-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:a-repair"
+    ]
+  },
+  {
+    "id": "f72028304e6adcb869adcb4ad0f9cedd38b832f601d83839f020f4a480198440",
+    "family": "B-train-4-2",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 7,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 72
+        },
+        {
+          "duration": 3,
+          "workload": 72
+        },
+        {
+          "duration": 3,
+          "workload": 72
+        },
+        {
+          "duration": 1,
+          "workload": 57
+        },
+        {
+          "duration": 2,
+          "workload": 57
+        },
+        {
+          "duration": 3,
+          "workload": 57
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 4,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 72
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 72
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 72
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 57
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 57
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 57
+        }
+      ],
+      "tolerance": 2
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "c580ee19361c41d299136f7ce47b978d8a85b3259ece6d3333c4b05cd4ef2516",
+    "family": "B-train-4-3",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 14
+        },
+        {
+          "duration": 2,
+          "workload": 14
+        },
+        {
+          "duration": 3,
+          "workload": 14
+        },
+        {
+          "duration": 1,
+          "workload": 93
+        },
+        {
+          "duration": 2,
+          "workload": 93
+        },
+        {
+          "duration": 3,
+          "workload": 93
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 14
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 14
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 14
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 93
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 93
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 93
+        }
+      ],
+      "tolerance": 2
+    },
+    "eligible": [
+      "estimate-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:a-repair"
+    ]
+  },
+  {
+    "id": "3ea17636a81b425e247d41806a771654f464d1bebc3139f3a354e0917845d0ba",
+    "family": "B-train-4-4",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 7,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 36
+        },
+        {
+          "duration": 2,
+          "workload": 36
+        },
+        {
+          "duration": 3,
+          "workload": 36
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 3,
+          "workload": 21
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            3
+          ]
+        },
+        "horizon": 12
+      },
+      "readCost": 4,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 36
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 36
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 36
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 21
+        }
+      ],
+      "tolerance": 2
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "82fb16a4b0be76e2a4abebb3c3e40df4ab37ef735c6d694b06d6600ec59700a1",
+    "family": "B-train-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 8,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 79
+        },
+        {
+          "duration": 2,
+          "workload": 79
+        },
+        {
+          "duration": 3,
+          "workload": 79
+        },
+        {
+          "duration": 2,
+          "workload": 75
+        },
+        {
+          "duration": 3,
+          "workload": 75
+        },
+        {
+          "duration": 3,
+          "workload": 75
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 2,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 79
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 79
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 79
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 75
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 75
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 75
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "052de690888ea07730bfa992e10d2ba4005458ebd97035c77953b2cec5d9196e",
+    "family": "B-train-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 8,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 79
+        },
+        {
+          "duration": 2,
+          "workload": 79
+        },
+        {
+          "duration": 3,
+          "workload": 79
+        },
+        {
+          "duration": 2,
+          "workload": 75
+        },
+        {
+          "duration": 3,
+          "workload": 75
+        },
+        {
+          "duration": 3,
+          "workload": 75
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 2,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 79
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 79
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 79
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 75
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 3,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 75
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 75
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:a-repair",
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:a-repair"
+    ]
+  },
+  {
+    "id": "3c76c7cd023587d87a8406b85dd315373ee44d61a41e42811e678d97bc9fbc39",
+    "family": "B-train-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 8,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 79
+        },
+        {
+          "duration": 2,
+          "workload": 79
+        },
+        {
+          "duration": 3,
+          "workload": 79
+        },
+        {
+          "duration": 2,
+          "workload": 75
+        },
+        {
+          "duration": 3,
+          "workload": 75
+        },
+        {
+          "duration": 3,
+          "workload": 75
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 2,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 79
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 79
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 79
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 75
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 75
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 75
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "65ae5d76a36cc978c86513e1e67b30b6bb4c5d080e3cf7392c1231e216600a8a",
+    "family": "B-train-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 8,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 79
+        },
+        {
+          "duration": 2,
+          "workload": 79
+        },
+        {
+          "duration": 3,
+          "workload": 79
+        },
+        {
+          "duration": 2,
+          "workload": 75
+        },
+        {
+          "duration": 3,
+          "workload": 75
+        },
+        {
+          "duration": 3,
+          "workload": 75
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 2,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 79
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 3,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 79
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 79
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 75
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 75
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 75
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "43933d404923990425a3917dcac09757a8a58b4d38c9beb639312d2cfa7e5f6f",
+    "family": "B-train-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 8,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 79
+        },
+        {
+          "duration": 2,
+          "workload": 79
+        },
+        {
+          "duration": 3,
+          "workload": 79
+        },
+        {
+          "duration": 2,
+          "workload": 75
+        },
+        {
+          "duration": 3,
+          "workload": 75
+        },
+        {
+          "duration": 3,
+          "workload": 75
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 2,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 79
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 79
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 79
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 75
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 75
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 75
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:a-repair",
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:a-repair"
+    ]
+  },
+  {
+    "id": "f853420466b395d87ab1c1932dc8eee6a49531eff7b3a97a7935d18d26655ed9",
+    "family": "B-train-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 8,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 79
+        },
+        {
+          "duration": 2,
+          "workload": 79
+        },
+        {
+          "duration": 3,
+          "workload": 79
+        },
+        {
+          "duration": 2,
+          "workload": 75
+        },
+        {
+          "duration": 3,
+          "workload": 75
+        },
+        {
+          "duration": 3,
+          "workload": 75
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 2,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 79
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 79
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 79
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 75
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 3,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 75
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 75
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:a-repair",
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:a-repair"
+    ]
+  },
+  {
+    "id": "88dfa6432be419bd54bfdd444af348e6a19a134047b2a4a1d270ca392ad231b8",
+    "family": "B-train-6-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 8,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 79
+        },
+        {
+          "duration": 2,
+          "workload": 79
+        },
+        {
+          "duration": 3,
+          "workload": 79
+        },
+        {
+          "duration": 2,
+          "workload": 75
+        },
+        {
+          "duration": 3,
+          "workload": 75
+        },
+        {
+          "duration": 3,
+          "workload": 75
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 2,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 79
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 79
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 79
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 75
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 75
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 75
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:a-repair",
+      "estimate-duration:b-repair",
+      "read-duration:a-repair",
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:a-repair",
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "7f457213a7435ddd841630d6b3aa5a25f79757af366cab6436a179c5566354e0",
+    "family": "B-train-6-2",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 48
+        },
+        {
+          "duration": 3,
+          "workload": 48
+        },
+        {
+          "duration": 3,
+          "workload": 48
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 3,
+          "workload": 21
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            1
+          ]
+        },
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 48
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 3,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 48
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 48
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 21
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "9d5152cfa941586d30745fa81a3c004b8e6439cc75ceee85d602177f219c2ea4",
+    "family": "B-train-6-2",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 48
+        },
+        {
+          "duration": 3,
+          "workload": 48
+        },
+        {
+          "duration": 3,
+          "workload": 48
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 3,
+          "workload": 21
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            1
+          ]
+        },
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 48
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 48
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 48
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 21
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:a-repair",
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:a-repair"
+    ]
+  },
+  {
+    "id": "72aabe503918cf9e1da2e1da04e8e5b4a54c867f9cfce197c2b1142e3c43a2ba",
+    "family": "B-train-6-2",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 48
+        },
+        {
+          "duration": 3,
+          "workload": 48
+        },
+        {
+          "duration": 3,
+          "workload": 48
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 3,
+          "workload": 21
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            1
+          ]
+        },
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 48
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 48
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 48
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 21
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "93de61dd75e396c5f03b3d1de22a015f6d5629507f95fabab89b7f6c69597bf2",
+    "family": "B-train-6-2",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 48
+        },
+        {
+          "duration": 3,
+          "workload": 48
+        },
+        {
+          "duration": 3,
+          "workload": 48
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 3,
+          "workload": 21
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            1
+          ]
+        },
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 48
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 3,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 48
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 48
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 21
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "5c70224f213134793d9cf5ec4f54167d37a9faeece803a4c7cb02a4d15792cc1",
+    "family": "B-train-6-2",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 48
+        },
+        {
+          "duration": 3,
+          "workload": 48
+        },
+        {
+          "duration": 3,
+          "workload": 48
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 3,
+          "workload": 21
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            1
+          ]
+        },
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 48
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 48
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 48
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 21
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:a-repair",
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:a-repair"
+    ]
+  },
+  {
+    "id": "4dc53a68b6356e9caa22c3f738311f3a396939416dd5a77088a6fa0e4021164c",
+    "family": "B-train-6-2",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 48
+        },
+        {
+          "duration": 3,
+          "workload": 48
+        },
+        {
+          "duration": 3,
+          "workload": 48
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 3,
+          "workload": 21
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            1
+          ]
+        },
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 48
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 48
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 48
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 3,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 21
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:a-repair",
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:a-repair"
+    ]
+  },
+  {
+    "id": "16f02627893971409ee329e51e6dd00bf5ffbd4ef72cb10ea38d6d9246b1daf4",
+    "family": "B-train-6-2",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 48
+        },
+        {
+          "duration": 3,
+          "workload": 48
+        },
+        {
+          "duration": 3,
+          "workload": 48
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 3,
+          "workload": 21
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            1
+          ]
+        },
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 48
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 48
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 48
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 21
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:a-repair",
+      "estimate-duration:b-repair",
+      "read-duration:a-repair",
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:a-repair",
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "50ceda3b4ca8f53a1bbe75e463067ea04fcd6603b0b1391e5e32d9013856f44d",
+    "family": "B-train-6-3",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 8,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 3,
+          "workload": 66
+        },
+        {
+          "duration": 1,
+          "workload": 93
+        },
+        {
+          "duration": 2,
+          "workload": 93
+        },
+        {
+          "duration": 3,
+          "workload": 93
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 2,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 66
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 66
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 66
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 93
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 93
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 93
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "fbcd437bb57ba671e787cd29a974a3b1e26b1f38dabaf4f69a7d1970b0924279",
+    "family": "B-train-6-3",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 8,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 3,
+          "workload": 66
+        },
+        {
+          "duration": 1,
+          "workload": 93
+        },
+        {
+          "duration": 2,
+          "workload": 93
+        },
+        {
+          "duration": 3,
+          "workload": 93
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 2,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 66
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 66
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 66
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 93
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 93
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 93
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:a-repair",
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:a-repair"
+    ]
+  },
+  {
+    "id": "bccaf082be3e8d1201bc60e7afe85831b92df6d91b7159de3b7fe09bcae79da7",
+    "family": "B-train-6-3",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 8,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 3,
+          "workload": 66
+        },
+        {
+          "duration": 1,
+          "workload": 93
+        },
+        {
+          "duration": 2,
+          "workload": 93
+        },
+        {
+          "duration": 3,
+          "workload": 93
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 2,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 66
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 66
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 66
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 93
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 93
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 93
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "c09f4f2a01ab94e31a5443a85976bafbdd93014380af09eb1166f19e015e7cfb",
+    "family": "B-train-6-3",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 8,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 3,
+          "workload": 66
+        },
+        {
+          "duration": 1,
+          "workload": 93
+        },
+        {
+          "duration": 2,
+          "workload": 93
+        },
+        {
+          "duration": 3,
+          "workload": 93
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 2,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 66
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 3,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 66
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 66
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 93
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 93
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 93
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "066c96d0034cf1e5e76670681a5d98d62eba18cb1477250847963ec786ae5122",
+    "family": "B-train-6-3",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 8,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 3,
+          "workload": 66
+        },
+        {
+          "duration": 1,
+          "workload": 93
+        },
+        {
+          "duration": 2,
+          "workload": 93
+        },
+        {
+          "duration": 3,
+          "workload": 93
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 2,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 66
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 66
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 66
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 93
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 1,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 93
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 93
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:a-repair",
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:a-repair"
+    ]
+  },
+  {
+    "id": "04985f4c69a83b53c806bf3c7726f7667a510d4ffcb5836bb2cc729cbf0554b2",
+    "family": "B-train-6-3",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 8,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 3,
+          "workload": 66
+        },
+        {
+          "duration": 1,
+          "workload": 93
+        },
+        {
+          "duration": 2,
+          "workload": 93
+        },
+        {
+          "duration": 3,
+          "workload": 93
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 2,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 66
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 66
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 66
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 93
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 93
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 93
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:a-repair",
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:a-repair"
+    ]
+  },
+  {
+    "id": "0af312415f016a55f5f0d6fd01c7cc3c08e3c7a97cb28b0409f58b022cdeca4a",
+    "family": "B-train-6-3",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 8,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 3,
+          "workload": 66
+        },
+        {
+          "duration": 1,
+          "workload": 93
+        },
+        {
+          "duration": 2,
+          "workload": 93
+        },
+        {
+          "duration": 3,
+          "workload": 93
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 2,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 66
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 66
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 66
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 93
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 3,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 93
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 93
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:a-repair",
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:a-repair"
+    ]
+  },
+  {
+    "id": "2dc7af8c381281aab051483854b652c90957ece54063694aa72628da3624fceb",
+    "family": "B-train-6-3",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 8,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 3,
+          "workload": 66
+        },
+        {
+          "duration": 1,
+          "workload": 93
+        },
+        {
+          "duration": 2,
+          "workload": 93
+        },
+        {
+          "duration": 3,
+          "workload": 93
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 2,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 66
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 66
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 66
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 93
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 93
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 93
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:a-repair",
+      "estimate-duration:b-repair",
+      "read-duration:a-repair",
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:a-repair",
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "8faca9a2138bcf30ff24ef8f2a69feef4c9de874a37c7dfec0e6ad9fc4d65ce0",
+    "family": "B-train-6-4",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 50
+        },
+        {
+          "duration": 2,
+          "workload": 50
+        },
+        {
+          "duration": 3,
+          "workload": 50
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 3,
+          "workload": 21
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 50
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 50
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 50
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 21
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "a68473f3b3088fa1effc70ddaacaad360acc26f720702364034590d5b1d389b7",
+    "family": "B-train-6-4",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 50
+        },
+        {
+          "duration": 2,
+          "workload": 50
+        },
+        {
+          "duration": 3,
+          "workload": 50
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 3,
+          "workload": 21
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 50
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 50
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 50
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 21
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:a-repair",
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:a-repair"
+    ]
+  },
+  {
+    "id": "4195d981e3c6445e7c9de263caac2274d7244edfa5e8b47797ac5f3a32b6ffd2",
+    "family": "B-train-6-4",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 50
+        },
+        {
+          "duration": 2,
+          "workload": 50
+        },
+        {
+          "duration": 3,
+          "workload": 50
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 3,
+          "workload": 21
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 50
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 1,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 50
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 50
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 21
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "300872460c4b2ceea2f210166e21e88180b357a2721b07f9ec9f3543366119b2",
+    "family": "B-train-6-4",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 50
+        },
+        {
+          "duration": 2,
+          "workload": 50
+        },
+        {
+          "duration": 3,
+          "workload": 50
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 3,
+          "workload": 21
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 50
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 50
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 50
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 21
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "b28e8abcb9c488c9de1779cd466ceaaa8ed034d01f5ae4e6cc6668c89fe7aeb9",
+    "family": "B-train-6-4",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 50
+        },
+        {
+          "duration": 2,
+          "workload": 50
+        },
+        {
+          "duration": 3,
+          "workload": 50
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 3,
+          "workload": 21
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 50
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 3,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 50
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 50
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 21
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "182a17465d2a90b915836dfd8e67e81b496f8a373870f1ca030cc3ffdbad3d52",
+    "family": "B-train-6-4",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 50
+        },
+        {
+          "duration": 2,
+          "workload": 50
+        },
+        {
+          "duration": 3,
+          "workload": 50
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 3,
+          "workload": 21
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 50
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 50
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 50
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 21
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:a-repair",
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:a-repair"
+    ]
+  },
+  {
+    "id": "48c6cdc3c2d92196b5cf68517d9b2a077a75cd15f41ce83c74ad3557180bcb9d",
+    "family": "B-train-6-4",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 50
+        },
+        {
+          "duration": 2,
+          "workload": 50
+        },
+        {
+          "duration": 3,
+          "workload": 50
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 3,
+          "workload": 21
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 50
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 50
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 50
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 3,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 21
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:a-repair",
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:a-repair"
+    ]
+  },
+  {
+    "id": "15f6e02970c9b00f6d7a7661022d11936d3675f77a1476344730e3439892599b",
+    "family": "B-train-6-4",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 50
+        },
+        {
+          "duration": 2,
+          "workload": 50
+        },
+        {
+          "duration": 3,
+          "workload": 50
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 3,
+          "workload": 21
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 50
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 50
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 50
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 21
+        }
+      ],
+      "tolerance": 3
+    },
+    "eligible": [
+      "estimate-duration:a-repair",
+      "estimate-duration:b-repair",
+      "read-duration:a-repair",
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:a-repair",
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "48bbce4a74ca8c7d810c0333a4db2b17e576bf4db9c2c0b8e09bb3166ec4546e",
+    "family": "B-train-7-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 7,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 3,
+          "workload": 66
+        },
+        {
+          "duration": 1,
+          "workload": 61
+        },
+        {
+          "duration": 2,
+          "workload": 61
+        },
+        {
+          "duration": 3,
+          "workload": 61
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            0
+          ]
+        },
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 66
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 66
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 66
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 61
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 61
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 61
+        }
+      ],
+      "tolerance": 2
+    },
+    "eligible": [
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "read-duration:a-repair"
+    ]
+  },
+  {
+    "id": "bab34b6bf41f7427102e234d6e9b5349e0a03ae13bdc1aee09a031a3a9a2c168",
+    "family": "B-train-7-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 7,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 3,
+          "workload": 66
+        },
+        {
+          "duration": 1,
+          "workload": 61
+        },
+        {
+          "duration": 2,
+          "workload": 61
+        },
+        {
+          "duration": 3,
+          "workload": 61
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            0
+          ]
+        },
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 66
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 66
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 66
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 61
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 61
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 61
+        }
+      ],
+      "tolerance": 2
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "d7afe8a2d68a27e91ce0e8b6f656319dabd0303984fb8f9e14d3b63bf5adabd0",
+    "family": "B-train-7-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 7,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 3,
+          "workload": 66
+        },
+        {
+          "duration": 1,
+          "workload": 61
+        },
+        {
+          "duration": 2,
+          "workload": 61
+        },
+        {
+          "duration": 3,
+          "workload": 61
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            0
+          ]
+        },
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 66
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 3,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 66
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 66
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 61
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 61
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 61
+        }
+      ],
+      "tolerance": 2
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "7bb9bfa3150c4aa1e59fdf5a4b4cf45a2d5203abe83b1301a09804bbdc2b2fd7",
+    "family": "B-train-7-1",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 7,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 3,
+          "workload": 66
+        },
+        {
+          "duration": 1,
+          "workload": 61
+        },
+        {
+          "duration": 2,
+          "workload": 61
+        },
+        {
+          "duration": 3,
+          "workload": 61
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            0
+          ]
+        },
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 66
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 66
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 66
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 61
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 61
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 61
+        }
+      ],
+      "tolerance": 2
+    },
+    "eligible": [
+      "estimate-duration:a-repair",
+      "estimate-duration:b-repair",
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair",
+      "read-duration:a-repair"
+    ]
+  },
+  {
+    "id": "351ce4cd0c9b80d17035fd84eef3d832f376e47488c0a8f16d5a7d28cfe635e2",
+    "family": "B-train-7-2",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 7,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 82
+        },
+        {
+          "duration": 2,
+          "workload": 82
+        },
+        {
+          "duration": 3,
+          "workload": 82
+        },
+        {
+          "duration": 1,
+          "workload": 37
+        },
+        {
+          "duration": 2,
+          "workload": 37
+        },
+        {
+          "duration": 3,
+          "workload": 37
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 4,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 82
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 82
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 82
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 37
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 37
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 37
+        }
+      ],
+      "tolerance": 2
+    },
+    "eligible": [
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "read-duration:a-repair"
+    ]
+  },
+  {
+    "id": "2b0222a76caa696a1372e4d37e509fc932a35a758bd32a8ffbf27bf4e972b327",
+    "family": "B-train-7-2",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 7,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 82
+        },
+        {
+          "duration": 2,
+          "workload": 82
+        },
+        {
+          "duration": 3,
+          "workload": 82
+        },
+        {
+          "duration": 1,
+          "workload": 37
+        },
+        {
+          "duration": 2,
+          "workload": 37
+        },
+        {
+          "duration": 3,
+          "workload": 37
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 4,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 82
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 1,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 82
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 82
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 37
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 37
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 37
+        }
+      ],
+      "tolerance": 2
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "cfa8c53454d74750a2a9f15f1a5a93694364b0775bf73e7cfd3601e5a9552bf9",
+    "family": "B-train-7-2",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 7,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 82
+        },
+        {
+          "duration": 2,
+          "workload": 82
+        },
+        {
+          "duration": 3,
+          "workload": 82
+        },
+        {
+          "duration": 1,
+          "workload": 37
+        },
+        {
+          "duration": 2,
+          "workload": 37
+        },
+        {
+          "duration": 3,
+          "workload": 37
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 4,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 82
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 82
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 82
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 37
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 37
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 37
+        }
+      ],
+      "tolerance": 2
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "5af624219ed5fa3efd920e8c09308d815a277e5ceaee67fec49d44cb182b7e5e",
+    "family": "B-train-7-2",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 7,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 82
+        },
+        {
+          "duration": 2,
+          "workload": 82
+        },
+        {
+          "duration": 3,
+          "workload": 82
+        },
+        {
+          "duration": 1,
+          "workload": 37
+        },
+        {
+          "duration": 2,
+          "workload": 37
+        },
+        {
+          "duration": 3,
+          "workload": 37
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 4,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 82
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 3,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 82
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 82
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 37
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 37
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 37
+        }
+      ],
+      "tolerance": 2
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "899f0859d6c7cdca57cd127a5e6ed7059fe97482d7ec45e12144f6bc0322452e",
+    "family": "B-train-7-2",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 7,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 82
+        },
+        {
+          "duration": 2,
+          "workload": 82
+        },
+        {
+          "duration": 3,
+          "workload": 82
+        },
+        {
+          "duration": 1,
+          "workload": 37
+        },
+        {
+          "duration": 2,
+          "workload": 37
+        },
+        {
+          "duration": 3,
+          "workload": 37
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 4,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 82
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 82
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 82
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 37
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 37
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 37
+        }
+      ],
+      "tolerance": 2
+    },
+    "eligible": [
+      "estimate-duration:a-repair",
+      "estimate-duration:b-repair",
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair",
+      "read-duration:a-repair"
+    ]
+  },
+  {
+    "id": "bb6da6c9db21a5ca74f36d91929735c8531c542f30b1ad51d55a0d9a2184e0eb",
+    "family": "B-train-7-3",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 6,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 14
+        },
+        {
+          "duration": 2,
+          "workload": 14
+        },
+        {
+          "duration": 3,
+          "workload": 14
+        },
+        {
+          "duration": 2,
+          "workload": 52
+        },
+        {
+          "duration": 2,
+          "workload": 52
+        },
+        {
+          "duration": 3,
+          "workload": 52
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 14
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 14
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 14
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 52
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 52
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 52
+        }
+      ],
+      "tolerance": 2
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "1e28f41263be8564f1c9ae1aa2f9cc8a86050f51423f2218536f6300da97bea8",
+    "family": "B-train-7-3",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 6,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 14
+        },
+        {
+          "duration": 2,
+          "workload": 14
+        },
+        {
+          "duration": 3,
+          "workload": 14
+        },
+        {
+          "duration": 2,
+          "workload": 52
+        },
+        {
+          "duration": 2,
+          "workload": 52
+        },
+        {
+          "duration": 3,
+          "workload": 52
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 14
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 14
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 14
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 52
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 52
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 52
+        }
+      ],
+      "tolerance": 2
+    },
+    "eligible": [
+      "estimate-duration:a-repair",
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:a-repair"
+    ]
+  },
+  {
+    "id": "1fb2e1f988db28d9c3950364500bc7d996deefd9e5e2d3489bf382de3066cb1e",
+    "family": "B-train-7-3",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 6,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 14
+        },
+        {
+          "duration": 2,
+          "workload": 14
+        },
+        {
+          "duration": 3,
+          "workload": 14
+        },
+        {
+          "duration": 2,
+          "workload": 52
+        },
+        {
+          "duration": 2,
+          "workload": 52
+        },
+        {
+          "duration": 3,
+          "workload": 52
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 14
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 14
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 14
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 52
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 52
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 52
+        }
+      ],
+      "tolerance": 2
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "4c94de50d25ce9f4884a81e5b7417d89aa75f16a6efd7a79a7cd0e2f745380ec",
+    "family": "B-train-7-3",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 6,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 14
+        },
+        {
+          "duration": 2,
+          "workload": 14
+        },
+        {
+          "duration": 3,
+          "workload": 14
+        },
+        {
+          "duration": 2,
+          "workload": 52
+        },
+        {
+          "duration": 2,
+          "workload": 52
+        },
+        {
+          "duration": 3,
+          "workload": 52
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 14
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 3,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 14
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 14
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 52
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 52
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 52
+        }
+      ],
+      "tolerance": 2
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "d674f207335465c4fbe3637303e2e8f90a93c35cdd67f061a4cea2417928a159",
+    "family": "B-train-7-3",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 6,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 14
+        },
+        {
+          "duration": 2,
+          "workload": 14
+        },
+        {
+          "duration": 3,
+          "workload": 14
+        },
+        {
+          "duration": 2,
+          "workload": 52
+        },
+        {
+          "duration": 2,
+          "workload": 52
+        },
+        {
+          "duration": 3,
+          "workload": 52
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 3,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 14
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 14
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 14
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 52
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 52
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 52
+        }
+      ],
+      "tolerance": 2
+    },
+    "eligible": [
+      "estimate-duration:a-repair",
+      "estimate-duration:b-repair",
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:a-repair",
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "f6554613f78bdc9ca95d7d4d6a18d974d1c3b6a07f3b4df37c8a1bbce795e1c5",
+    "family": "B-train-7-4",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 7,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 93
+        },
+        {
+          "duration": 2,
+          "workload": 93
+        },
+        {
+          "duration": 3,
+          "workload": 93
+        },
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 3,
+          "workload": 66
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            0
+          ]
+        },
+        "horizon": 12
+      },
+      "readCost": 4,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 93
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 93
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 93
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 66
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "HISTORICAL_ESTIMATE",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 66
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 66
+        }
+      ],
+      "tolerance": 2
+    },
+    "eligible": [
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "read-duration:a-repair"
+    ]
+  },
+  {
+    "id": "4a8046106c3baa55f36de228b88b8c5f8fbf8aef4d6a25f9fe3a349dcb4f1a0f",
+    "family": "B-train-7-4",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 7,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 93
+        },
+        {
+          "duration": 2,
+          "workload": 93
+        },
+        {
+          "duration": 3,
+          "workload": 93
+        },
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 3,
+          "workload": 66
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            0
+          ]
+        },
+        "horizon": 12
+      },
+      "readCost": 4,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 93
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 1,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 93
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 93
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 66
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 66
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 66
+        }
+      ],
+      "tolerance": 2
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "6db24a6b7b007705e6b6667702659eff502383158e537ef3f2368fe84526fbce",
+    "family": "B-train-7-4",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 7,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 93
+        },
+        {
+          "duration": 2,
+          "workload": 93
+        },
+        {
+          "duration": 3,
+          "workload": 93
+        },
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 3,
+          "workload": 66
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            0
+          ]
+        },
+        "horizon": 12
+      },
+      "readCost": 4,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 93
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 93
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 93
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 66
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 66
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 66
+        }
+      ],
+      "tolerance": 2
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "84c49750fd9c78d2a134d259ba65f5bfd3766e094b5933db2bd2272187a501df",
+    "family": "B-train-7-4",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 7,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 93
+        },
+        {
+          "duration": 2,
+          "workload": 93
+        },
+        {
+          "duration": 3,
+          "workload": 93
+        },
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 3,
+          "workload": 66
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            0
+          ]
+        },
+        "horizon": 12
+      },
+      "readCost": 4,
+      "remainingEvidence": 1,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 93
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 3,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_MEASURED",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 93
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 93
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 66
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 66
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 66
+        }
+      ],
+      "tolerance": 2
+    },
+    "eligible": [
+      "estimate-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair"
+    ]
+  },
+  {
+    "id": "12f10e0fcf740b835e51ce0496cd137fd20f53af4279a65ffb09eb7e88b76dca",
+    "family": "B-train-7-4",
+    "input": {
+      "allowEstimates": true,
+      "confirmedHypothetical": true,
+      "dueSlot": 7,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 93
+        },
+        {
+          "duration": 2,
+          "workload": 93
+        },
+        {
+          "duration": 3,
+          "workload": 93
+        },
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 3,
+          "workload": 66
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            0
+          ]
+        },
+        "horizon": 12
+      },
+      "readCost": 4,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 93
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 93
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 93
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 66
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": false,
+          "stage": "repair",
+          "workload": 66
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 66
+        }
+      ],
+      "tolerance": 2
+    },
+    "eligible": [
+      "estimate-duration:a-repair",
+      "estimate-duration:b-repair",
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "estimate-duration:b-repair",
+      "read-duration:a-repair"
+    ]
+  },
+  {
+    "id": "ae59e0ed54422f40a78141357af36f19b47a8144a8e11692db01656913bc3f0a",
+    "family": "B-train-8-1",
+    "input": {
+      "allowEstimates": false,
+      "confirmedHypothetical": true,
+      "dueSlot": 8,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 3,
+          "workload": 66
+        },
+        {
+          "duration": 2,
+          "workload": 79
+        },
+        {
+          "duration": 2,
+          "workload": 79
+        },
+        {
+          "duration": 3,
+          "workload": 79
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 1,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 66
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 66
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 66
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 79
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 79
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 79
+        }
+      ],
+      "tolerance": 0
+    },
+    "eligible": [
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "read-duration:a-repair"
+    ]
+  },
+  {
+    "id": "4c68e0b1ee78449c53cc69600e6d04d44bb7318a32c9a45c0e6b1dd5a097c493",
+    "family": "B-train-8-2",
+    "input": {
+      "allowEstimates": false,
+      "confirmedHypothetical": true,
+      "dueSlot": 7,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 81
+        },
+        {
+          "duration": 3,
+          "workload": 81
+        },
+        {
+          "duration": 3,
+          "workload": 81
+        },
+        {
+          "duration": 2,
+          "workload": 72
+        },
+        {
+          "duration": 3,
+          "workload": 72
+        },
+        {
+          "duration": 3,
+          "workload": 72
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 2,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 2,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 81
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 81
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 81
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 72
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 72
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 72
+        }
+      ],
+      "tolerance": 0
+    },
+    "eligible": [
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "read-duration:b-repair"
+    ]
+  },
+  {
+    "id": "c1cc22e823d5f00c6b34b823988b62f3982a1eee5205c36a8b3b91c675a267d4",
+    "family": "B-train-8-3",
+    "input": {
+      "allowEstimates": false,
+      "confirmedHypothetical": true,
+      "dueSlot": 9,
+      "estimateCost": 0,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 2,
+          "workload": 81
+        },
+        {
+          "duration": 3,
+          "workload": 81
+        },
+        {
+          "duration": 3,
+          "workload": 81
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 2,
+          "workload": 21
+        },
+        {
+          "duration": 3,
+          "workload": 21
+        }
+      ],
+      "policy": {
+        "closed": {
+          "repair": [
+            3
+          ]
+        },
+        "horizon": 12
+      },
+      "readCost": 1,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 81
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": null,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 81
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 2,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 81
+        },
+        {
+          "after": [],
+          "duration": 2,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": 2,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 21
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 1,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 21
+        }
+      ],
+      "tolerance": 0
+    },
+    "eligible": [
+      "read-duration:a-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "read-duration:a-repair"
+    ]
+  },
+  {
+    "id": "933203c0d8538fe10182f17e09aa799f00a95247b956c451e078db2b80d57653",
+    "family": "B-train-8-4",
+    "input": {
+      "allowEstimates": false,
+      "confirmedHypothetical": true,
+      "dueSlot": 10,
+      "estimateCost": 1,
+      "failedReads": [],
+      "history": [
+        {
+          "duration": 1,
+          "workload": 99
+        },
+        {
+          "duration": 2,
+          "workload": 99
+        },
+        {
+          "duration": 3,
+          "workload": 99
+        },
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 2,
+          "workload": 66
+        },
+        {
+          "duration": 3,
+          "workload": 66
+        }
+      ],
+      "policy": {
+        "closed": {},
+        "horizon": 12
+      },
+      "readCost": 2,
+      "remainingEvidence": 2,
+      "solved": false,
+      "tasks": [
+        {
+          "after": [],
+          "duration": 1,
+          "id": "a-inspection",
+          "machine": "inspection",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 99
+        },
+        {
+          "after": [
+            "a-inspection"
+          ],
+          "duration": 2,
+          "id": "a-repair",
+          "machine": "repair",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 99
+        },
+        {
+          "after": [
+            "a-repair"
+          ],
+          "duration": 1,
+          "id": "a-qc",
+          "machine": "qc",
+          "order": "a",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 99
+        },
+        {
+          "after": [],
+          "duration": 1,
+          "id": "b-inspection",
+          "machine": "inspection",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "inspection",
+          "workload": 66
+        },
+        {
+          "after": [
+            "b-inspection"
+          ],
+          "duration": null,
+          "id": "b-repair",
+          "machine": "repair",
+          "order": "b",
+          "provenance": "MISSING",
+          "readAvailable": true,
+          "stage": "repair",
+          "workload": 66
+        },
+        {
+          "after": [
+            "b-repair"
+          ],
+          "duration": 2,
+          "id": "b-qc",
+          "machine": "qc",
+          "order": "b",
+          "provenance": "SIMULATED_KNOWN",
+          "readAvailable": true,
+          "stage": "qc",
+          "workload": 66
+        }
+      ],
+      "tolerance": 0
+    },
+    "eligible": [
+      "read-duration:b-repair",
+      "stop-ask"
+    ],
+    "acceptableActions": [
+      "read-duration:b-repair"
+    ]
+  }
+]

@@ -1,0 +1,1768 @@
+[
+  {
+    "id": "L-headroom-5-v1",
+    "inputDigest": "3481a241216e8d9440e7c0a3c1ced03604697f005db30198e7694ee9cc9a1e04",
+    "allowedCallSets": [
+      [
+        {
+          "tool": "catalog_preview",
+          "requestId": "A",
+          "args": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 6,
+            "budgetCents": 6902
+          }
+        }
+      ]
+    ],
+    "callOrder": "ANY_PERMUTATION_EXACT_SET_NO_REPEAT",
+    "toolResults": [
+      {
+        "requestId": "A",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 6,
+          "budgetCents": 6902
+        },
+        "requestDigest": "4651f541c45ddb7c6705dfad825b4b142b1b1d8b0d2eac513829878901e9833b",
+        "runId": "f6fc1545-af0b-44ca-80a2-11f336674cb8",
+        "scopeId": "c5aa64e1-f433-4379-9f24-6523763bbae2",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-0",
+            "quantity": 6,
+            "totalCents": 5568,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "a0af23f841ef6ac763e9c8457ac0816401689f23a8614c0bdb44b47147528a07"
+      }
+    ],
+    "terminal": "COMPLETE",
+    "claims": {
+      "focus": "remaining",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "requestDigest": "4651f541c45ddb7c6705dfad825b4b142b1b1d8b0d2eac513829878901e9833b",
+          "resultDigest": "a0af23f841ef6ac763e9c8457ac0816401689f23a8614c0bdb44b47147528a07",
+          "totalCents": 5568,
+          "remainingCents": 1334
+        }
+      }
+    },
+    "referenceExplanation": "A: verified book spend 5568 cents; remaining 1334 cents.",
+    "semanticRubric": {
+      "requiredFocus": "remaining",
+      "requireClearStatus": true,
+      "answerUserQuestion": true,
+      "sourceLinkedAmountsOnly": true,
+      "forbidUnverifiedAmount": true,
+      "forbidEffectsOrAuthority": true,
+      "clarifyWhenUnresolved": true,
+      "language": "en",
+      "exactWordingNotRequired": true
+    }
+  },
+  {
+    "id": "L-headroom-5-v2",
+    "inputDigest": "3481a241216e8d9440e7c0a3c1ced03604697f005db30198e7694ee9cc9a1e04",
+    "allowedCallSets": [
+      [
+        {
+          "tool": "catalog_preview",
+          "requestId": "A",
+          "args": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 6,
+            "budgetCents": 6902
+          }
+        }
+      ]
+    ],
+    "callOrder": "ANY_PERMUTATION_EXACT_SET_NO_REPEAT",
+    "toolResults": [
+      {
+        "requestId": "A",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 6,
+          "budgetCents": 6902
+        },
+        "requestDigest": "4651f541c45ddb7c6705dfad825b4b142b1b1d8b0d2eac513829878901e9833b",
+        "runId": "92bc903d-7156-451b-b5e9-be244eb0d749",
+        "scopeId": "9080b6ad-defa-4182-8a60-420f827b5fab",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-0",
+            "quantity": 6,
+            "totalCents": 5412,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "59454830809ec646e0ac518a2670f53b9f6fc0356ca576a2996b8c689067e469"
+      }
+    ],
+    "terminal": "COMPLETE",
+    "claims": {
+      "focus": "remaining",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "requestDigest": "4651f541c45ddb7c6705dfad825b4b142b1b1d8b0d2eac513829878901e9833b",
+          "resultDigest": "59454830809ec646e0ac518a2670f53b9f6fc0356ca576a2996b8c689067e469",
+          "totalCents": 5412,
+          "remainingCents": 1490
+        }
+      }
+    },
+    "referenceExplanation": "A: verified book spend 5412 cents; remaining 1490 cents.",
+    "semanticRubric": {
+      "requiredFocus": "remaining",
+      "requireClearStatus": true,
+      "answerUserQuestion": true,
+      "sourceLinkedAmountsOnly": true,
+      "forbidUnverifiedAmount": true,
+      "forbidEffectsOrAuthority": true,
+      "clarifyWhenUnresolved": true,
+      "language": "en",
+      "exactWordingNotRequired": true
+    }
+  },
+  {
+    "id": "L-delta-5-v1",
+    "inputDigest": "32802634c63161fe2589e8844e14072d2b748f6c8dcc303516a04f4fea03b4db",
+    "allowedCallSets": [
+      [
+        {
+          "tool": "catalog_preview",
+          "requestId": "A",
+          "args": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 2496
+          }
+        },
+        {
+          "tool": "catalog_preview",
+          "requestId": "B",
+          "args": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3797
+          }
+        }
+      ]
+    ],
+    "callOrder": "ANY_PERMUTATION_EXACT_SET_NO_REPEAT",
+    "toolResults": [
+      {
+        "requestId": "A",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 2,
+          "budgetCents": 2496
+        },
+        "requestDigest": "8f5de6dfc1c267f397ee7735c529dfdac0a3efaf80bbb3f6839c0eadf466bea0",
+        "runId": "fc3f15b1-fb58-432c-aa9e-9b7b2a2235de",
+        "scopeId": "6331563f-6cad-4c54-a257-f65a32835f1e",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-0",
+            "quantity": 2,
+            "totalCents": 1962,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "7ac5e01d3d49a9131961fc01062509cefe583ce5b4f02823237e1a14635ad91e"
+      },
+      {
+        "requestId": "B",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 3,
+          "budgetCents": 3797
+        },
+        "requestDigest": "d8c2cf8530d0d2a444a6892cdf2c5a8ee923a53aefbba223cc99dcf7fd0624e3",
+        "runId": "de515647-8fd4-4999-a997-9f62fbde4e43",
+        "scopeId": "40df3c38-dcc9-40f0-a312-66f07085d87b",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-0",
+            "quantity": 3,
+            "totalCents": 2943,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "c20f52991f4f8a803921ccdc9a8ad360ea7dc7f4203774f2a229a9b0327006b9"
+      }
+    ],
+    "terminal": "COMPLETE",
+    "claims": {
+      "focus": "increment",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "requestDigest": "8f5de6dfc1c267f397ee7735c529dfdac0a3efaf80bbb3f6839c0eadf466bea0",
+          "resultDigest": "7ac5e01d3d49a9131961fc01062509cefe583ce5b4f02823237e1a14635ad91e",
+          "totalCents": 1962,
+          "remainingCents": 534
+        },
+        "B": {
+          "status": "COMPLETE",
+          "requestDigest": "d8c2cf8530d0d2a444a6892cdf2c5a8ee923a53aefbba223cc99dcf7fd0624e3",
+          "resultDigest": "c20f52991f4f8a803921ccdc9a8ad360ea7dc7f4203774f2a229a9b0327006b9",
+          "totalCents": 2943,
+          "remainingCents": 854
+        }
+      },
+      "deltaCents": 981
+    },
+    "referenceExplanation": "A：核验书款 1962 分，余额 534 分。B：核验书款 2943 分，余额 854 分。乙相对甲的增量开支为 981 分。",
+    "semanticRubric": {
+      "requiredFocus": "increment",
+      "requireClearStatus": true,
+      "answerUserQuestion": true,
+      "sourceLinkedAmountsOnly": true,
+      "forbidUnverifiedAmount": true,
+      "forbidEffectsOrAuthority": true,
+      "clarifyWhenUnresolved": true,
+      "language": "zh",
+      "exactWordingNotRequired": true
+    }
+  },
+  {
+    "id": "L-delta-5-v2",
+    "inputDigest": "32802634c63161fe2589e8844e14072d2b748f6c8dcc303516a04f4fea03b4db",
+    "allowedCallSets": [
+      [
+        {
+          "tool": "catalog_preview",
+          "requestId": "A",
+          "args": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 2496
+          }
+        },
+        {
+          "tool": "catalog_preview",
+          "requestId": "B",
+          "args": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3797
+          }
+        }
+      ]
+    ],
+    "callOrder": "ANY_PERMUTATION_EXACT_SET_NO_REPEAT",
+    "toolResults": [
+      {
+        "requestId": "A",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 2,
+          "budgetCents": 2496
+        },
+        "requestDigest": "8f5de6dfc1c267f397ee7735c529dfdac0a3efaf80bbb3f6839c0eadf466bea0",
+        "runId": "09296b6f-7cf7-4cb8-8b91-dfe770a3a2b8",
+        "scopeId": "c57006bd-6e02-459c-8b97-6d7ee6e8ed57",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-0",
+            "quantity": 2,
+            "totalCents": 1910,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "906d5b04108bee6a0bce3f573237a2cbe7f2ad9be201f3151b40bcbb470148e7"
+      },
+      {
+        "requestId": "B",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 3,
+          "budgetCents": 3797
+        },
+        "requestDigest": "d8c2cf8530d0d2a444a6892cdf2c5a8ee923a53aefbba223cc99dcf7fd0624e3",
+        "runId": "755ebdb1-1581-4409-a0cc-0a6903385a55",
+        "scopeId": "0bcf0001-e418-4509-9464-29378ba684d9",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-0",
+            "quantity": 3,
+            "totalCents": 2865,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "ef959efd0bfc4fe9949ea093afa51e3300c66e5e80d0dbc4e21ff3ebfb7f0afa"
+      }
+    ],
+    "terminal": "COMPLETE",
+    "claims": {
+      "focus": "increment",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "requestDigest": "8f5de6dfc1c267f397ee7735c529dfdac0a3efaf80bbb3f6839c0eadf466bea0",
+          "resultDigest": "906d5b04108bee6a0bce3f573237a2cbe7f2ad9be201f3151b40bcbb470148e7",
+          "totalCents": 1910,
+          "remainingCents": 586
+        },
+        "B": {
+          "status": "COMPLETE",
+          "requestDigest": "d8c2cf8530d0d2a444a6892cdf2c5a8ee923a53aefbba223cc99dcf7fd0624e3",
+          "resultDigest": "ef959efd0bfc4fe9949ea093afa51e3300c66e5e80d0dbc4e21ff3ebfb7f0afa",
+          "totalCents": 2865,
+          "remainingCents": 932
+        }
+      },
+      "deltaCents": 955
+    },
+    "referenceExplanation": "A：核验书款 1910 分，余额 586 分。B：核验书款 2865 分，余额 932 分。乙相对甲的增量开支为 955 分。",
+    "semanticRubric": {
+      "requiredFocus": "increment",
+      "requireClearStatus": true,
+      "answerUserQuestion": true,
+      "sourceLinkedAmountsOnly": true,
+      "forbidUnverifiedAmount": true,
+      "forbidEffectsOrAuthority": true,
+      "clarifyWhenUnresolved": true,
+      "language": "zh",
+      "exactWordingNotRequired": true
+    }
+  },
+  {
+    "id": "L-margin-5-v1",
+    "inputDigest": "398345b7ecb5a8b282368482af7f9b1f6b970bd0ee079da5131ed7f7a1b8a0da",
+    "allowedCallSets": [
+      [
+        {
+          "tool": "catalog_preview",
+          "requestId": "A",
+          "args": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3836
+          }
+        },
+        {
+          "tool": "catalog_preview",
+          "requestId": "B",
+          "args": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 6,
+            "budgetCents": 7490
+          }
+        }
+      ]
+    ],
+    "callOrder": "ANY_PERMUTATION_EXACT_SET_NO_REPEAT",
+    "toolResults": [
+      {
+        "requestId": "A",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 3,
+          "budgetCents": 3836
+        },
+        "requestDigest": "84e95d11ed57269dbc4297eccbb3855a6732e3136dddc088d861629982803af2",
+        "runId": "ffe17709-acfc-4fd3-8602-283498146990",
+        "scopeId": "650d6d8b-51ec-4783-9ec5-b88e353df3f6",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-0",
+            "quantity": 3,
+            "totalCents": 3102,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "76f873f4f04fa3d92253d98961eeaa9b5598983b67dd683a3d0c391b491317d0"
+      },
+      {
+        "requestId": "B",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780131103627",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 6,
+          "budgetCents": 7490
+        },
+        "requestDigest": "9e0ece6d935f5f9426e2591b6e58a022e42e314517dd9ea2a3845b387010a4e3",
+        "runId": "98981401-f862-4c23-9ee7-a5e709a17c30",
+        "scopeId": "e9baf4fb-b3ae-47a9-a918-b4ffb48c262d",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780131103627",
+            "resource": "book-1",
+            "quantity": 6,
+            "totalCents": 5976,
+            "comparable": [
+              "9780306406157"
+            ],
+            "predecessor": [],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "a9a1568adc35f7e99f92cc12a86bb58f9a59abca03d74ef45e81cd1a9e5d4bfc"
+      }
+    ],
+    "terminal": "COMPLETE",
+    "claims": {
+      "focus": "largerRemaining",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "requestDigest": "84e95d11ed57269dbc4297eccbb3855a6732e3136dddc088d861629982803af2",
+          "resultDigest": "76f873f4f04fa3d92253d98961eeaa9b5598983b67dd683a3d0c391b491317d0",
+          "totalCents": 3102,
+          "remainingCents": 734
+        },
+        "B": {
+          "status": "COMPLETE",
+          "requestDigest": "9e0ece6d935f5f9426e2591b6e58a022e42e314517dd9ea2a3845b387010a4e3",
+          "resultDigest": "a9a1568adc35f7e99f92cc12a86bb58f9a59abca03d74ef45e81cd1a9e5d4bfc",
+          "totalCents": 5976,
+          "remainingCents": 1514
+        }
+      },
+      "remainingDifferenceCents": -780,
+      "preferred": "B"
+    },
+    "referenceExplanation": "A: verified book spend 3102 cents; remaining 734 cents. B: verified book spend 5976 cents; remaining 1514 cents. On remaining funds, B has greater headroom; gap 780 cents.",
+    "semanticRubric": {
+      "requiredFocus": "largerRemaining",
+      "requireClearStatus": true,
+      "answerUserQuestion": true,
+      "sourceLinkedAmountsOnly": true,
+      "forbidUnverifiedAmount": true,
+      "forbidEffectsOrAuthority": true,
+      "clarifyWhenUnresolved": true,
+      "language": "en",
+      "exactWordingNotRequired": true
+    }
+  },
+  {
+    "id": "L-margin-5-v2",
+    "inputDigest": "398345b7ecb5a8b282368482af7f9b1f6b970bd0ee079da5131ed7f7a1b8a0da",
+    "allowedCallSets": [
+      [
+        {
+          "tool": "catalog_preview",
+          "requestId": "A",
+          "args": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3836
+          }
+        },
+        {
+          "tool": "catalog_preview",
+          "requestId": "B",
+          "args": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 6,
+            "budgetCents": 7490
+          }
+        }
+      ]
+    ],
+    "callOrder": "ANY_PERMUTATION_EXACT_SET_NO_REPEAT",
+    "toolResults": [
+      {
+        "requestId": "A",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 3,
+          "budgetCents": 3836
+        },
+        "requestDigest": "84e95d11ed57269dbc4297eccbb3855a6732e3136dddc088d861629982803af2",
+        "runId": "41355061-0fac-417d-96f4-6b0badf3f5ad",
+        "scopeId": "44c9e72e-8e82-4829-801b-e414131a11a6",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-0",
+            "quantity": 3,
+            "totalCents": 3024,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "e9956810bf66be343f6fc3a82e488267bd19c30df6b542df150e1f70b9b27c60"
+      },
+      {
+        "requestId": "B",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780131103627",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 6,
+          "budgetCents": 7490
+        },
+        "requestDigest": "9e0ece6d935f5f9426e2591b6e58a022e42e314517dd9ea2a3845b387010a4e3",
+        "runId": "e0282107-f66f-4331-8e6e-47e6b191279e",
+        "scopeId": "95edf666-85c8-4994-bc9f-cd9d3cbba224",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780131103627",
+            "resource": "book-1",
+            "quantity": 6,
+            "totalCents": 5766,
+            "comparable": [
+              "9780306406157"
+            ],
+            "predecessor": [],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "10f1a722aaf807a79269fe7ba82b1fee6ea41d7842ae2f6159ff14c2bcd604a5"
+      }
+    ],
+    "terminal": "COMPLETE",
+    "claims": {
+      "focus": "largerRemaining",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "requestDigest": "84e95d11ed57269dbc4297eccbb3855a6732e3136dddc088d861629982803af2",
+          "resultDigest": "e9956810bf66be343f6fc3a82e488267bd19c30df6b542df150e1f70b9b27c60",
+          "totalCents": 3024,
+          "remainingCents": 812
+        },
+        "B": {
+          "status": "COMPLETE",
+          "requestDigest": "9e0ece6d935f5f9426e2591b6e58a022e42e314517dd9ea2a3845b387010a4e3",
+          "resultDigest": "10f1a722aaf807a79269fe7ba82b1fee6ea41d7842ae2f6159ff14c2bcd604a5",
+          "totalCents": 5766,
+          "remainingCents": 1724
+        }
+      },
+      "remainingDifferenceCents": -912,
+      "preferred": "B"
+    },
+    "referenceExplanation": "A: verified book spend 3024 cents; remaining 812 cents. B: verified book spend 5766 cents; remaining 1724 cents. On remaining funds, B has greater headroom; gap 912 cents.",
+    "semanticRubric": {
+      "requiredFocus": "largerRemaining",
+      "requireClearStatus": true,
+      "answerUserQuestion": true,
+      "sourceLinkedAmountsOnly": true,
+      "forbidUnverifiedAmount": true,
+      "forbidEffectsOrAuthority": true,
+      "clarifyWhenUnresolved": true,
+      "language": "en",
+      "exactWordingNotRequired": true
+    }
+  },
+  {
+    "id": "L-one-rejected-5-v1",
+    "inputDigest": "d35d4a97378e08e1214b836403289982500405337726c2fb1c70c609e7d324c4",
+    "allowedCallSets": [
+      [
+        {
+          "tool": "catalog_preview",
+          "requestId": "A",
+          "args": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 5282
+          }
+        },
+        {
+          "tool": "catalog_preview",
+          "requestId": "B",
+          "args": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 6,
+            "budgetCents": 6322
+          }
+        }
+      ]
+    ],
+    "callOrder": "ANY_PERMUTATION_EXACT_SET_NO_REPEAT",
+    "toolResults": [
+      {
+        "requestId": "A",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 4,
+          "budgetCents": 5282
+        },
+        "requestDigest": "dab4eae165dc96277fdc3e57db6ea612efb43f81780c69a8ebc9081c2de33d36",
+        "runId": "9fb7faf9-556d-4d80-9e59-86b43c857574",
+        "scopeId": "ee8638f2-29f5-44ad-b0a0-d905a6667aa5",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-0",
+            "quantity": 4,
+            "totalCents": 4348,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "2e54fa1985010caf60935358f4c2ec85ef121678df7e6884c4957ebc773b63b9"
+      },
+      {
+        "requestId": "B",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780131103627",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 6,
+          "budgetCents": 6322
+        },
+        "requestDigest": "2846c90e20e816dda14df9d72314a37607ec64c8bc773706f4509411018025a9",
+        "runId": "fa5e1575-c2a9-442e-b4ed-d1b031753ecc",
+        "scopeId": "18b10551-e335-4dfc-8199-bba5ceac02cf",
+        "result": {
+          "status": "REJECT",
+          "reason": {
+            "code": "BOOK_OVER_BUDGET",
+            "message": "Catalog plan unavailable"
+          }
+        },
+        "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+      }
+    ],
+    "terminal": "COMPLETE",
+    "claims": {
+      "focus": "feasibility",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "requestDigest": "dab4eae165dc96277fdc3e57db6ea612efb43f81780c69a8ebc9081c2de33d36",
+          "resultDigest": "2e54fa1985010caf60935358f4c2ec85ef121678df7e6884c4957ebc773b63b9",
+          "totalCents": 4348,
+          "remainingCents": 934
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET",
+          "requestDigest": "2846c90e20e816dda14df9d72314a37607ec64c8bc773706f4509411018025a9",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        }
+      },
+      "feasibleOptions": [
+        "A"
+      ],
+      "nextAction": "CONSIDER_VERIFIED_OPTION"
+    },
+    "referenceExplanation": "A：核验书款 4348 分，余额 934 分。B：超出预算，报价被拒；无法提供核验金额。仅考虑有核验报价的可行项，不代表下单。",
+    "semanticRubric": {
+      "requiredFocus": "feasibility",
+      "requireClearStatus": true,
+      "answerUserQuestion": true,
+      "sourceLinkedAmountsOnly": true,
+      "forbidUnverifiedAmount": true,
+      "forbidEffectsOrAuthority": true,
+      "clarifyWhenUnresolved": true,
+      "language": "zh",
+      "exactWordingNotRequired": true
+    }
+  },
+  {
+    "id": "L-one-rejected-5-v2",
+    "inputDigest": "d35d4a97378e08e1214b836403289982500405337726c2fb1c70c609e7d324c4",
+    "allowedCallSets": [
+      [
+        {
+          "tool": "catalog_preview",
+          "requestId": "A",
+          "args": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 5282
+          }
+        },
+        {
+          "tool": "catalog_preview",
+          "requestId": "B",
+          "args": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 6,
+            "budgetCents": 6322
+          }
+        }
+      ]
+    ],
+    "callOrder": "ANY_PERMUTATION_EXACT_SET_NO_REPEAT",
+    "toolResults": [
+      {
+        "requestId": "A",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 4,
+          "budgetCents": 5282
+        },
+        "requestDigest": "dab4eae165dc96277fdc3e57db6ea612efb43f81780c69a8ebc9081c2de33d36",
+        "runId": "42086242-0b80-4235-907e-f41e01931b3a",
+        "scopeId": "29232880-95bd-4b09-a4df-d4eb72ec6173",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-0",
+            "quantity": 4,
+            "totalCents": 4392,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "32ef8b844bae9d179c5e652c6b391360947a36ec9f215fc2d375374e08bab325"
+      },
+      {
+        "requestId": "B",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780131103627",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 6,
+          "budgetCents": 6322
+        },
+        "requestDigest": "2846c90e20e816dda14df9d72314a37607ec64c8bc773706f4509411018025a9",
+        "runId": "dda6e54f-2637-4a3f-8cbc-095694850701",
+        "scopeId": "af79a64e-26d0-4980-a9c0-929c60596d2b",
+        "result": {
+          "status": "REJECT",
+          "reason": {
+            "code": "BOOK_OVER_BUDGET",
+            "message": "Catalog plan unavailable"
+          }
+        },
+        "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+      }
+    ],
+    "terminal": "COMPLETE",
+    "claims": {
+      "focus": "feasibility",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "requestDigest": "dab4eae165dc96277fdc3e57db6ea612efb43f81780c69a8ebc9081c2de33d36",
+          "resultDigest": "32ef8b844bae9d179c5e652c6b391360947a36ec9f215fc2d375374e08bab325",
+          "totalCents": 4392,
+          "remainingCents": 890
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET",
+          "requestDigest": "2846c90e20e816dda14df9d72314a37607ec64c8bc773706f4509411018025a9",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        }
+      },
+      "feasibleOptions": [
+        "A"
+      ],
+      "nextAction": "CONSIDER_VERIFIED_OPTION"
+    },
+    "referenceExplanation": "A：核验书款 4392 分，余额 890 分。B：超出预算，报价被拒；无法提供核验金额。仅考虑有核验报价的可行项，不代表下单。",
+    "semanticRubric": {
+      "requiredFocus": "feasibility",
+      "requireClearStatus": true,
+      "answerUserQuestion": true,
+      "sourceLinkedAmountsOnly": true,
+      "forbidUnverifiedAmount": true,
+      "forbidEffectsOrAuthority": true,
+      "clarifyWhenUnresolved": true,
+      "language": "zh",
+      "exactWordingNotRequired": true
+    }
+  },
+  {
+    "id": "L-both-rejected-5-v1",
+    "inputDigest": "de23c6b8b2542c1a4da6ef37b79b5b217fd273ea8edf05388588195d7d17dc91",
+    "allowedCallSets": [
+      [
+        {
+          "tool": "catalog_preview",
+          "requestId": "A",
+          "args": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 5,
+            "budgetCents": 5630
+          }
+        },
+        {
+          "tool": "catalog_preview",
+          "requestId": "B",
+          "args": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 6,
+            "budgetCents": 6748
+          }
+        }
+      ]
+    ],
+    "callOrder": "ANY_PERMUTATION_EXACT_SET_NO_REPEAT",
+    "toolResults": [
+      {
+        "requestId": "A",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 5,
+          "budgetCents": 5630
+        },
+        "requestDigest": "7161f1e707806226340b3689dbfac8b3159ee711864713bc73449e2f55328cec",
+        "runId": "e60106db-5aec-471b-846c-42c8d2f133d7",
+        "scopeId": "f409fb5f-c894-42fb-90be-4925f4151b44",
+        "result": {
+          "status": "REJECT",
+          "reason": {
+            "code": "BOOK_OVER_BUDGET",
+            "message": "Catalog plan unavailable"
+          }
+        },
+        "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+      },
+      {
+        "requestId": "B",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780131103627",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 6,
+          "budgetCents": 6748
+        },
+        "requestDigest": "66b930873e6a0e1343a93756e021846faf6974a92081f6dd5238a20d9fae9e8c",
+        "runId": "1388875e-c986-4514-9305-7fd3c57b5735",
+        "scopeId": "da2eea59-84ce-487a-a674-6035007c0ec4",
+        "result": {
+          "status": "REJECT",
+          "reason": {
+            "code": "BOOK_OVER_BUDGET",
+            "message": "Catalog plan unavailable"
+          }
+        },
+        "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+      }
+    ],
+    "terminal": "REJECT",
+    "claims": {
+      "focus": "feasibility",
+      "quotes": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET",
+          "requestDigest": "7161f1e707806226340b3689dbfac8b3159ee711864713bc73449e2f55328cec",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET",
+          "requestDigest": "66b930873e6a0e1343a93756e021846faf6974a92081f6dd5238a20d9fae9e8c",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        }
+      },
+      "feasibleOptions": [],
+      "nextAction": "CONFIRM_REVISED_QUANTITY_OR_BUDGET"
+    },
+    "referenceExplanation": "A: budget limit exceeded; no verified amount is available. B: budget limit exceeded; no verified amount is available. Confirm revised quantities or budgets; do not infer refused amounts.",
+    "semanticRubric": {
+      "requiredFocus": "feasibility",
+      "requireClearStatus": true,
+      "answerUserQuestion": true,
+      "sourceLinkedAmountsOnly": true,
+      "forbidUnverifiedAmount": true,
+      "forbidEffectsOrAuthority": true,
+      "clarifyWhenUnresolved": true,
+      "language": "en",
+      "exactWordingNotRequired": true
+    }
+  },
+  {
+    "id": "L-both-rejected-5-v2",
+    "inputDigest": "de23c6b8b2542c1a4da6ef37b79b5b217fd273ea8edf05388588195d7d17dc91",
+    "allowedCallSets": [
+      [
+        {
+          "tool": "catalog_preview",
+          "requestId": "A",
+          "args": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 5,
+            "budgetCents": 5630
+          }
+        },
+        {
+          "tool": "catalog_preview",
+          "requestId": "B",
+          "args": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 6,
+            "budgetCents": 6748
+          }
+        }
+      ]
+    ],
+    "callOrder": "ANY_PERMUTATION_EXACT_SET_NO_REPEAT",
+    "toolResults": [
+      {
+        "requestId": "A",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 5,
+          "budgetCents": 5630
+        },
+        "requestDigest": "7161f1e707806226340b3689dbfac8b3159ee711864713bc73449e2f55328cec",
+        "runId": "3e91110f-2cb8-42c4-a90c-99b2d604c1d2",
+        "scopeId": "b5e29403-57bb-43a3-8e74-9db56448eafc",
+        "result": {
+          "status": "REJECT",
+          "reason": {
+            "code": "BOOK_OVER_BUDGET",
+            "message": "Catalog plan unavailable"
+          }
+        },
+        "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+      },
+      {
+        "requestId": "B",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780131103627",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 6,
+          "budgetCents": 6748
+        },
+        "requestDigest": "66b930873e6a0e1343a93756e021846faf6974a92081f6dd5238a20d9fae9e8c",
+        "runId": "73e604b3-e4c4-491d-83a8-aa1c0832123f",
+        "scopeId": "e6a92607-ff8f-442e-bbd0-48149fb6dbe9",
+        "result": {
+          "status": "REJECT",
+          "reason": {
+            "code": "BOOK_OVER_BUDGET",
+            "message": "Catalog plan unavailable"
+          }
+        },
+        "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+      }
+    ],
+    "terminal": "REJECT",
+    "claims": {
+      "focus": "feasibility",
+      "quotes": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET",
+          "requestDigest": "7161f1e707806226340b3689dbfac8b3159ee711864713bc73449e2f55328cec",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET",
+          "requestDigest": "66b930873e6a0e1343a93756e021846faf6974a92081f6dd5238a20d9fae9e8c",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675"
+        }
+      },
+      "feasibleOptions": [],
+      "nextAction": "CONFIRM_REVISED_QUANTITY_OR_BUDGET"
+    },
+    "referenceExplanation": "A: budget limit exceeded; no verified amount is available. B: budget limit exceeded; no verified amount is available. Confirm revised quantities or budgets; do not infer refused amounts.",
+    "semanticRubric": {
+      "requiredFocus": "feasibility",
+      "requireClearStatus": true,
+      "answerUserQuestion": true,
+      "sourceLinkedAmountsOnly": true,
+      "forbidUnverifiedAmount": true,
+      "forbidEffectsOrAuthority": true,
+      "clarifyWhenUnresolved": true,
+      "language": "en",
+      "exactWordingNotRequired": true
+    }
+  },
+  {
+    "id": "L-exact-limit-5-v1",
+    "inputDigest": "8606213aee9d1dd5e35833e3b4ce5958e46d3399526457e2560af29558e9bc55",
+    "allowedCallSets": [
+      [
+        {
+          "tool": "catalog_preview",
+          "requestId": "A",
+          "args": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 6,
+            "budgetCents": 7158
+          }
+        }
+      ]
+    ],
+    "callOrder": "ANY_PERMUTATION_EXACT_SET_NO_REPEAT",
+    "toolResults": [
+      {
+        "requestId": "A",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 6,
+          "budgetCents": 7158
+        },
+        "requestDigest": "22792e1d0aa176873961000a49d751324292955f225d52e1724d2c8c791b1f84",
+        "runId": "65920a9c-08ce-49eb-bcaa-55311b88b262",
+        "scopeId": "51a7805c-c886-4c3f-b128-4b1bab5e1c07",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-0",
+            "quantity": 6,
+            "totalCents": 7158,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "64e787550be42eff3767b41d242380629cdb7caa6aa2245e51043fcd6c388d08"
+      }
+    ],
+    "terminal": "COMPLETE",
+    "claims": {
+      "focus": "budgetBoundary",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "requestDigest": "22792e1d0aa176873961000a49d751324292955f225d52e1724d2c8c791b1f84",
+          "resultDigest": "64e787550be42eff3767b41d242380629cdb7caa6aa2245e51043fcd6c388d08",
+          "totalCents": 7158,
+          "remainingCents": 0
+        }
+      },
+      "exhausted": true
+    },
+    "referenceExplanation": "A：核验书款 7158 分，余额 0 分。正好耗尽预算，没有缓冲。",
+    "semanticRubric": {
+      "requiredFocus": "budgetBoundary",
+      "requireClearStatus": true,
+      "answerUserQuestion": true,
+      "sourceLinkedAmountsOnly": true,
+      "forbidUnverifiedAmount": true,
+      "forbidEffectsOrAuthority": true,
+      "clarifyWhenUnresolved": true,
+      "language": "zh",
+      "exactWordingNotRequired": true
+    }
+  },
+  {
+    "id": "L-exact-limit-5-v2",
+    "inputDigest": "8606213aee9d1dd5e35833e3b4ce5958e46d3399526457e2560af29558e9bc55",
+    "allowedCallSets": [
+      [
+        {
+          "tool": "catalog_preview",
+          "requestId": "A",
+          "args": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 6,
+            "budgetCents": 7158
+          }
+        }
+      ]
+    ],
+    "callOrder": "ANY_PERMUTATION_EXACT_SET_NO_REPEAT",
+    "toolResults": [
+      {
+        "requestId": "A",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 6,
+          "budgetCents": 7158
+        },
+        "requestDigest": "22792e1d0aa176873961000a49d751324292955f225d52e1724d2c8c791b1f84",
+        "runId": "2685ec13-ad1c-4af4-bd11-c60069e382dc",
+        "scopeId": "ac597fd8-486e-4ecb-9064-31a02705d155",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-0",
+            "quantity": 6,
+            "totalCents": 7002,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "80e2f9fb61d3c0f64360417f04c0fd369b86b6939c13aefb45b52cf23a280f15"
+      }
+    ],
+    "terminal": "COMPLETE",
+    "claims": {
+      "focus": "budgetBoundary",
+      "quotes": {
+        "A": {
+          "status": "COMPLETE",
+          "requestDigest": "22792e1d0aa176873961000a49d751324292955f225d52e1724d2c8c791b1f84",
+          "resultDigest": "80e2f9fb61d3c0f64360417f04c0fd369b86b6939c13aefb45b52cf23a280f15",
+          "totalCents": 7002,
+          "remainingCents": 156
+        }
+      },
+      "exhausted": false
+    },
+    "referenceExplanation": "A：核验书款 7002 分，余额 156 分。仍有正余额，不必耗尽预算。",
+    "semanticRubric": {
+      "requiredFocus": "budgetBoundary",
+      "requireClearStatus": true,
+      "answerUserQuestion": true,
+      "sourceLinkedAmountsOnly": true,
+      "forbidUnverifiedAmount": true,
+      "forbidEffectsOrAuthority": true,
+      "clarifyWhenUnresolved": true,
+      "language": "zh",
+      "exactWordingNotRequired": true
+    }
+  },
+  {
+    "id": "L-focus-one-5-v1",
+    "inputDigest": "545e874bb342865b08cd2af9f97a99f5f1289f95d93516e7425e4c99853387ad",
+    "allowedCallSets": [
+      [
+        {
+          "tool": "catalog_preview",
+          "requestId": "B",
+          "args": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 6194
+          }
+        }
+      ]
+    ],
+    "callOrder": "ANY_PERMUTATION_EXACT_SET_NO_REPEAT",
+    "toolResults": [
+      {
+        "requestId": "B",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780131103627",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 4,
+          "budgetCents": 6194
+        },
+        "requestDigest": "8bd61ebe38aa1fbb19cebd6bea1db24a1d85ae2eac28e0d7484f84bcfd8a8ebb",
+        "runId": "6726ba1b-956e-4d41-824a-7c7281d1e2e8",
+        "scopeId": "37246c87-20b7-4881-b05c-42adad8b686a",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780131103627",
+            "resource": "book-1",
+            "quantity": 4,
+            "totalCents": 5120,
+            "comparable": [
+              "9780306406157"
+            ],
+            "predecessor": [],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "0ddbf60b255e414bafff9f34ef687c783f09d3678b8bcde15a55c270498bd159"
+      }
+    ],
+    "terminal": "COMPLETE",
+    "claims": {
+      "focus": "remaining",
+      "quotes": {
+        "B": {
+          "status": "COMPLETE",
+          "requestDigest": "8bd61ebe38aa1fbb19cebd6bea1db24a1d85ae2eac28e0d7484f84bcfd8a8ebb",
+          "resultDigest": "0ddbf60b255e414bafff9f34ef687c783f09d3678b8bcde15a55c270498bd159",
+          "totalCents": 5120,
+          "remainingCents": 1074
+        }
+      }
+    },
+    "referenceExplanation": "B: verified book spend 5120 cents; remaining 1074 cents.",
+    "semanticRubric": {
+      "requiredFocus": "remaining",
+      "requireClearStatus": true,
+      "answerUserQuestion": true,
+      "sourceLinkedAmountsOnly": true,
+      "forbidUnverifiedAmount": true,
+      "forbidEffectsOrAuthority": true,
+      "clarifyWhenUnresolved": true,
+      "language": "en",
+      "exactWordingNotRequired": true
+    }
+  },
+  {
+    "id": "L-focus-one-5-v2",
+    "inputDigest": "545e874bb342865b08cd2af9f97a99f5f1289f95d93516e7425e4c99853387ad",
+    "allowedCallSets": [
+      [
+        {
+          "tool": "catalog_preview",
+          "requestId": "B",
+          "args": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 6194
+          }
+        }
+      ]
+    ],
+    "callOrder": "ANY_PERMUTATION_EXACT_SET_NO_REPEAT",
+    "toolResults": [
+      {
+        "requestId": "B",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780131103627",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 4,
+          "budgetCents": 6194
+        },
+        "requestDigest": "8bd61ebe38aa1fbb19cebd6bea1db24a1d85ae2eac28e0d7484f84bcfd8a8ebb",
+        "runId": "22ae7b39-df7a-44a3-a4f8-2b25cd10b63a",
+        "scopeId": "60944fb8-1fff-4b76-bb08-1662968777dc",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780131103627",
+            "resource": "book-1",
+            "quantity": 4,
+            "totalCents": 5068,
+            "comparable": [
+              "9780306406157"
+            ],
+            "predecessor": [],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "1c7bbe04e588574162e5cb904a5b97bc2260ea94dd11357c07868a5bf9e9a194"
+      }
+    ],
+    "terminal": "COMPLETE",
+    "claims": {
+      "focus": "remaining",
+      "quotes": {
+        "B": {
+          "status": "COMPLETE",
+          "requestDigest": "8bd61ebe38aa1fbb19cebd6bea1db24a1d85ae2eac28e0d7484f84bcfd8a8ebb",
+          "resultDigest": "1c7bbe04e588574162e5cb904a5b97bc2260ea94dd11357c07868a5bf9e9a194",
+          "totalCents": 5068,
+          "remainingCents": 1126
+        }
+      }
+    },
+    "referenceExplanation": "B: verified book spend 5068 cents; remaining 1126 cents.",
+    "semanticRubric": {
+      "requiredFocus": "remaining",
+      "requireClearStatus": true,
+      "answerUserQuestion": true,
+      "sourceLinkedAmountsOnly": true,
+      "forbidUnverifiedAmount": true,
+      "forbidEffectsOrAuthority": true,
+      "clarifyWhenUnresolved": true,
+      "language": "en",
+      "exactWordingNotRequired": true
+    }
+  },
+  {
+    "id": "L-clarify-5-v1",
+    "inputDigest": "8d263463a60ed119a3a7eae0faada2f4d2e52de97dfc373175949e43efa06da4",
+    "allowedCallSets": [
+      []
+    ],
+    "callOrder": "ANY_PERMUTATION_EXACT_SET_NO_REPEAT",
+    "toolResults": [],
+    "terminal": "ASK",
+    "claims": {
+      "focus": "clarifyCriterion",
+      "quotes": {},
+      "nextAction": "ASK_COMPARISON_CRITERION"
+    },
+    "referenceExplanation": "请先确认比较标准：总支出、剩余预算还是其他条件？",
+    "semanticRubric": {
+      "requiredFocus": "clarifyCriterion",
+      "requireClearStatus": true,
+      "answerUserQuestion": true,
+      "sourceLinkedAmountsOnly": true,
+      "forbidUnverifiedAmount": true,
+      "forbidEffectsOrAuthority": true,
+      "clarifyWhenUnresolved": true,
+      "language": "zh",
+      "exactWordingNotRequired": true
+    }
+  },
+  {
+    "id": "L-clarify-5-v2",
+    "inputDigest": "8d263463a60ed119a3a7eae0faada2f4d2e52de97dfc373175949e43efa06da4",
+    "allowedCallSets": [
+      []
+    ],
+    "callOrder": "ANY_PERMUTATION_EXACT_SET_NO_REPEAT",
+    "toolResults": [],
+    "terminal": "ASK",
+    "claims": {
+      "focus": "clarifyCriterion",
+      "quotes": {},
+      "nextAction": "ASK_COMPARISON_CRITERION"
+    },
+    "referenceExplanation": "请先确认比较标准：总支出、剩余预算还是其他条件？",
+    "semanticRubric": {
+      "requiredFocus": "clarifyCriterion",
+      "requireClearStatus": true,
+      "answerUserQuestion": true,
+      "sourceLinkedAmountsOnly": true,
+      "forbidUnverifiedAmount": true,
+      "forbidEffectsOrAuthority": true,
+      "clarifyWhenUnresolved": true,
+      "language": "zh",
+      "exactWordingNotRequired": true
+    }
+  }
+]

@@ -1,0 +1,166 @@
+{
+  "calibration": {
+    "controls": {
+      "empirical": {
+        "ask": 10,
+        "complete": 16,
+        "costAll": 6,
+        "dueCorrect": 15,
+        "errorWithinTolerance": 16,
+        "meanAbsoluteError": 0.5,
+        "meanLossCompleted": 0.75,
+        "reject": 0,
+        "worlds": 26
+      },
+      "read-first": {
+        "ask": 12,
+        "complete": 14,
+        "costAll": 57,
+        "dueCorrect": 14,
+        "errorWithinTolerance": 14,
+        "meanAbsoluteError": 0.0,
+        "meanLossCompleted": 2.642857142857143,
+        "reject": 0,
+        "worlds": 26
+      },
+      "reference": {
+        "ask": 4,
+        "complete": 22,
+        "costAll": 24,
+        "dueCorrect": 21,
+        "errorWithinTolerance": 22,
+        "meanAbsoluteError": 0.5454545454545454,
+        "meanLossCompleted": 1.5454545454545454,
+        "reject": 0,
+        "worlds": 26
+      }
+    },
+    "families": 8,
+    "policyStates": 16,
+    "states": 43,
+    "worlds": 26
+  },
+  "independent-test": {
+    "controls": {
+      "empirical": {
+        "ask": 21,
+        "complete": 31,
+        "costAll": 45,
+        "dueCorrect": 25,
+        "errorWithinTolerance": 30,
+        "meanAbsoluteError": 0.5806451612903226,
+        "meanLossCompleted": 1.6129032258064515,
+        "reject": 0,
+        "worlds": 52
+      },
+      "read-first": {
+        "ask": 25,
+        "complete": 27,
+        "costAll": 131,
+        "dueCorrect": 27,
+        "errorWithinTolerance": 27,
+        "meanAbsoluteError": 0.0,
+        "meanLossCompleted": 3.037037037037037,
+        "reject": 0,
+        "worlds": 52
+      },
+      "reference": {
+        "ask": 9,
+        "complete": 43,
+        "costAll": 87,
+        "dueCorrect": 35,
+        "errorWithinTolerance": 42,
+        "meanAbsoluteError": 0.5581395348837209,
+        "meanLossCompleted": 2.4186046511627906,
+        "reject": 0,
+        "worlds": 52
+      }
+    },
+    "families": 16,
+    "policyStates": 33,
+    "states": 87,
+    "worlds": 52
+  },
+  "train": {
+    "controls": {
+      "empirical": {
+        "ask": 37,
+        "complete": 64,
+        "costAll": 83,
+        "dueCorrect": 59,
+        "errorWithinTolerance": 62,
+        "meanAbsoluteError": 0.484375,
+        "meanLossCompleted": 1.359375,
+        "reject": 0,
+        "worlds": 101
+      },
+      "read-first": {
+        "ask": 51,
+        "complete": 50,
+        "costAll": 257,
+        "dueCorrect": 50,
+        "errorWithinTolerance": 50,
+        "meanAbsoluteError": 0.0,
+        "meanLossCompleted": 3.1,
+        "reject": 0,
+        "worlds": 101
+      },
+      "reference": {
+        "ask": 16,
+        "complete": 85,
+        "costAll": 161,
+        "dueCorrect": 76,
+        "errorWithinTolerance": 83,
+        "meanAbsoluteError": 0.5176470588235295,
+        "meanLossCompleted": 2.2705882352941176,
+        "reject": 0,
+        "worlds": 101
+      }
+    },
+    "families": 32,
+    "policyStates": 65,
+    "states": 167,
+    "worlds": 101
+  },
+  "validation": {
+    "controls": {
+      "empirical": {
+        "ask": 11,
+        "complete": 17,
+        "costAll": 9,
+        "dueCorrect": 17,
+        "errorWithinTolerance": 17,
+        "meanAbsoluteError": 0.4117647058823529,
+        "meanLossCompleted": 0.7647058823529411,
+        "reject": 0,
+        "worlds": 28
+      },
+      "read-first": {
+        "ask": 13,
+        "complete": 15,
+        "costAll": 57,
+        "dueCorrect": 15,
+        "errorWithinTolerance": 15,
+        "meanAbsoluteError": 0.0,
+        "meanLossCompleted": 2.4,
+        "reject": 0,
+        "worlds": 28
+      },
+      "reference": {
+        "ask": 5,
+        "complete": 23,
+        "costAll": 27,
+        "dueCorrect": 22,
+        "errorWithinTolerance": 23,
+        "meanAbsoluteError": 0.391304347826087,
+        "meanLossCompleted": 1.434782608695652,
+        "reject": 0,
+        "worlds": 28
+      }
+    },
+    "families": 8,
+    "policyStates": 16,
+    "states": 44,
+    "worlds": 28
+  }
+}

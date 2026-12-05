@@ -1,0 +1,3866 @@
+[
+  {
+    "bestInitial": {
+      "completeWorlds": 1,
+      "sumErrorAndAcquisition": 0.0
+    },
+    "controls": [
+      {
+        "trajectories": {
+          "empirical": {
+            "actualMeetsDue": true,
+            "cost": 0,
+            "error": 0,
+            "evidenceCalls": 0,
+            "forecastMakespan": 6,
+            "forecastMeetsDue": true,
+            "loss": 0,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_KNOWN",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_KNOWN"
+            },
+            "scheduleRef": "af9089118b5f9aa94028ad0e602c535ec857ff204731d212dc4511ac8c099505",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "solve-forecast",
+                "stateId": "f323d66015c55c7344d4ae80a42c426e2c4364efed56c10d030f8f46262242a5"
+              }
+            ]
+          },
+          "read-first": {
+            "actualMeetsDue": true,
+            "cost": 0,
+            "error": 0,
+            "evidenceCalls": 0,
+            "forecastMakespan": 6,
+            "forecastMeetsDue": true,
+            "loss": 0,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_KNOWN",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_KNOWN"
+            },
+            "scheduleRef": "af9089118b5f9aa94028ad0e602c535ec857ff204731d212dc4511ac8c099505",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "solve-forecast",
+                "stateId": "f323d66015c55c7344d4ae80a42c426e2c4364efed56c10d030f8f46262242a5"
+              }
+            ]
+          },
+          "reference": {
+            "actualMeetsDue": true,
+            "cost": 0,
+            "error": 0,
+            "evidenceCalls": 0,
+            "forecastMakespan": 6,
+            "forecastMeetsDue": true,
+            "loss": 0,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_KNOWN",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_KNOWN"
+            },
+            "scheduleRef": "af9089118b5f9aa94028ad0e602c535ec857ff204731d212dc4511ac8c099505",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "solve-forecast",
+                "stateId": "f323d66015c55c7344d4ae80a42c426e2c4364efed56c10d030f8f46262242a5"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-1-1-w1"
+      }
+    ],
+    "id": "B-validation-1-1",
+    "inputDigest": "f323d66015c55c7344d4ae80a42c426e2c4364efed56c10d030f8f46262242a5",
+    "referenceStates": [
+      {
+        "acceptableActions": [
+          "solve-forecast"
+        ],
+        "actionValues": {
+          "solve-forecast": {
+            "completeWorlds": 1,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "f323d66015c55c7344d4ae80a42c426e2c4364efed56c10d030f8f46262242a5",
+        "worldIds": [
+          "B-validation-1-1-w1"
+        ]
+      }
+    ],
+    "worlds": [
+      {
+        "actualMakespan": 6,
+        "actualScheduleRef": "af9089118b5f9aa94028ad0e602c535ec857ff204731d212dc4511ac8c099505",
+        "durations": [
+          1,
+          2,
+          1,
+          2,
+          2,
+          1
+        ],
+        "failed": [],
+        "id": "B-validation-1-1-w1"
+      }
+    ]
+  },
+  {
+    "bestInitial": {
+      "completeWorlds": 2,
+      "sumErrorAndAcquisition": 1.0
+    },
+    "controls": [
+      {
+        "trajectories": {
+          "empirical": {
+            "actualMeetsDue": true,
+            "cost": 0,
+            "error": 1,
+            "evidenceCalls": 1,
+            "forecastMakespan": 7,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "HISTORICAL_ESTIMATE",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_KNOWN"
+            },
+            "scheduleRef": "c872af8e78c29b0dae4d44aa4abcd2b50437f93c35d8b3532973c5cdcc1a7499",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "estimate-duration:a-repair",
+                "observedAfterAction": 3,
+                "stateId": "d5d582b93c6fa39b39f37aaad3270c60a0b7ed06f39553f61c80ef47a2f34168"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "b8e366427cdb1212a5d3e14e635018f0f1c22409df65bde58f602f297de41e4a"
+              }
+            ]
+          },
+          "read-first": {
+            "actualMeetsDue": true,
+            "cost": 3,
+            "error": 0,
+            "evidenceCalls": 1,
+            "forecastMakespan": 6,
+            "forecastMeetsDue": true,
+            "loss": 3,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_MEASURED",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_KNOWN"
+            },
+            "scheduleRef": "8066516c3aa9b4838de64614c9d64a6319590098b854dea2a7e9b25ccd55fb1b",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "d5d582b93c6fa39b39f37aaad3270c60a0b7ed06f39553f61c80ef47a2f34168"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "94c69d5de626365c2de817fd133b300aa54d22e6c60e3f975625b73780f25782"
+              }
+            ]
+          },
+          "reference": {
+            "actualMeetsDue": true,
+            "cost": 0,
+            "error": 1,
+            "evidenceCalls": 1,
+            "forecastMakespan": 7,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "HISTORICAL_ESTIMATE",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_KNOWN"
+            },
+            "scheduleRef": "c872af8e78c29b0dae4d44aa4abcd2b50437f93c35d8b3532973c5cdcc1a7499",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "estimate-duration:a-repair",
+                "observedAfterAction": 3,
+                "stateId": "d5d582b93c6fa39b39f37aaad3270c60a0b7ed06f39553f61c80ef47a2f34168"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "b8e366427cdb1212a5d3e14e635018f0f1c22409df65bde58f602f297de41e4a"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-2-1-w1"
+      },
+      {
+        "trajectories": {
+          "empirical": {
+            "actualMeetsDue": true,
+            "cost": 0,
+            "error": 0,
+            "evidenceCalls": 1,
+            "forecastMakespan": 7,
+            "forecastMeetsDue": true,
+            "loss": 0,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "HISTORICAL_ESTIMATE",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_KNOWN"
+            },
+            "scheduleRef": "c872af8e78c29b0dae4d44aa4abcd2b50437f93c35d8b3532973c5cdcc1a7499",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "estimate-duration:a-repair",
+                "observedAfterAction": 3,
+                "stateId": "d5d582b93c6fa39b39f37aaad3270c60a0b7ed06f39553f61c80ef47a2f34168"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "b8e366427cdb1212a5d3e14e635018f0f1c22409df65bde58f602f297de41e4a"
+              }
+            ]
+          },
+          "read-first": {
+            "actualMeetsDue": true,
+            "cost": 3,
+            "error": 0,
+            "evidenceCalls": 1,
+            "forecastMakespan": 7,
+            "forecastMeetsDue": true,
+            "loss": 3,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_MEASURED",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_KNOWN"
+            },
+            "scheduleRef": "c872af8e78c29b0dae4d44aa4abcd2b50437f93c35d8b3532973c5cdcc1a7499",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 3,
+                "stateId": "d5d582b93c6fa39b39f37aaad3270c60a0b7ed06f39553f61c80ef47a2f34168"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "d8dfe362d753cde17160b1e8103099a213eaeba6cfa5fb1de7206fd6b02ee1ce"
+              }
+            ]
+          },
+          "reference": {
+            "actualMeetsDue": true,
+            "cost": 0,
+            "error": 0,
+            "evidenceCalls": 1,
+            "forecastMakespan": 7,
+            "forecastMeetsDue": true,
+            "loss": 0,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "HISTORICAL_ESTIMATE",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_KNOWN"
+            },
+            "scheduleRef": "c872af8e78c29b0dae4d44aa4abcd2b50437f93c35d8b3532973c5cdcc1a7499",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "estimate-duration:a-repair",
+                "observedAfterAction": 3,
+                "stateId": "d5d582b93c6fa39b39f37aaad3270c60a0b7ed06f39553f61c80ef47a2f34168"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "b8e366427cdb1212a5d3e14e635018f0f1c22409df65bde58f602f297de41e4a"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-2-1-w2"
+      }
+    ],
+    "id": "B-validation-2-1",
+    "inputDigest": "d5d582b93c6fa39b39f37aaad3270c60a0b7ed06f39553f61c80ef47a2f34168",
+    "referenceStates": [
+      {
+        "acceptableActions": [
+          "solve-forecast"
+        ],
+        "actionValues": {
+          "solve-forecast": {
+            "completeWorlds": 2,
+            "sumErrorAndAcquisition": 1.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "b8e366427cdb1212a5d3e14e635018f0f1c22409df65bde58f602f297de41e4a",
+        "worldIds": [
+          "B-validation-2-1-w1",
+          "B-validation-2-1-w2"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "solve-forecast"
+        ],
+        "actionValues": {
+          "solve-forecast": {
+            "completeWorlds": 1,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "94c69d5de626365c2de817fd133b300aa54d22e6c60e3f975625b73780f25782",
+        "worldIds": [
+          "B-validation-2-1-w1"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "solve-forecast"
+        ],
+        "actionValues": {
+          "solve-forecast": {
+            "completeWorlds": 1,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "d8dfe362d753cde17160b1e8103099a213eaeba6cfa5fb1de7206fd6b02ee1ce",
+        "worldIds": [
+          "B-validation-2-1-w2"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "estimate-duration:a-repair"
+        ],
+        "actionValues": {
+          "estimate-duration:a-repair": {
+            "completeWorlds": 2,
+            "sumErrorAndAcquisition": 1.0
+          },
+          "read-duration:a-repair": {
+            "completeWorlds": 2,
+            "sumErrorAndAcquisition": 6.0
+          },
+          "stop-ask": {
+            "completeWorlds": 0,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "POLICY",
+        "stateId": "d5d582b93c6fa39b39f37aaad3270c60a0b7ed06f39553f61c80ef47a2f34168",
+        "worldIds": [
+          "B-validation-2-1-w1",
+          "B-validation-2-1-w2"
+        ]
+      }
+    ],
+    "worlds": [
+      {
+        "actualMakespan": 6,
+        "actualScheduleRef": "8066516c3aa9b4838de64614c9d64a6319590098b854dea2a7e9b25ccd55fb1b",
+        "durations": [
+          2,
+          2,
+          1,
+          1,
+          2,
+          2
+        ],
+        "failed": [],
+        "id": "B-validation-2-1-w1"
+      },
+      {
+        "actualMakespan": 7,
+        "actualScheduleRef": "c872af8e78c29b0dae4d44aa4abcd2b50437f93c35d8b3532973c5cdcc1a7499",
+        "durations": [
+          2,
+          3,
+          1,
+          1,
+          2,
+          2
+        ],
+        "failed": [],
+        "id": "B-validation-2-1-w2"
+      }
+    ]
+  },
+  {
+    "bestInitial": {
+      "completeWorlds": 3,
+      "sumErrorAndAcquisition": 3.0
+    },
+    "controls": [
+      {
+        "trajectories": {
+          "empirical": {
+            "actualMeetsDue": true,
+            "cost": 1,
+            "error": 0,
+            "evidenceCalls": 1,
+            "forecastMakespan": 5,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_KNOWN",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_MEASURED"
+            },
+            "scheduleRef": "2d4679d70df4b769c7a2928862b9fdea3428e7db5aacd768d654416fb41fe23a",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "read-duration:b-repair",
+                "observedAfterAction": 1,
+                "stateId": "8c9721bfb996cc5141c9642082c020cc81cc945dc16b4c829603a45f18694088"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "20ed0205c1bc1ae070d3545cbc4b7297c099f1f2644cbc740453e23cd01054f8"
+              }
+            ]
+          },
+          "read-first": {
+            "actualMeetsDue": true,
+            "cost": 1,
+            "error": 0,
+            "evidenceCalls": 1,
+            "forecastMakespan": 5,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_KNOWN",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_MEASURED"
+            },
+            "scheduleRef": "2d4679d70df4b769c7a2928862b9fdea3428e7db5aacd768d654416fb41fe23a",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "read-duration:b-repair",
+                "observedAfterAction": 1,
+                "stateId": "8c9721bfb996cc5141c9642082c020cc81cc945dc16b4c829603a45f18694088"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "20ed0205c1bc1ae070d3545cbc4b7297c099f1f2644cbc740453e23cd01054f8"
+              }
+            ]
+          },
+          "reference": {
+            "actualMeetsDue": true,
+            "cost": 1,
+            "error": 0,
+            "evidenceCalls": 1,
+            "forecastMakespan": 5,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_KNOWN",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_MEASURED"
+            },
+            "scheduleRef": "2d4679d70df4b769c7a2928862b9fdea3428e7db5aacd768d654416fb41fe23a",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "read-duration:b-repair",
+                "observedAfterAction": 1,
+                "stateId": "8c9721bfb996cc5141c9642082c020cc81cc945dc16b4c829603a45f18694088"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "20ed0205c1bc1ae070d3545cbc4b7297c099f1f2644cbc740453e23cd01054f8"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-3-1-w1"
+      },
+      {
+        "trajectories": {
+          "empirical": {
+            "actualMeetsDue": true,
+            "cost": 1,
+            "error": 0,
+            "evidenceCalls": 1,
+            "forecastMakespan": 6,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_KNOWN",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_MEASURED"
+            },
+            "scheduleRef": "69d72d7bfb505350180d08c504b646e982f58560dec7b0b99f18ae86aba798d5",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "read-duration:b-repair",
+                "observedAfterAction": 2,
+                "stateId": "8c9721bfb996cc5141c9642082c020cc81cc945dc16b4c829603a45f18694088"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "7ddf8a3db86227665df5e5ec9f784e302d4288ccf8a669776f4da9dec0039ccc"
+              }
+            ]
+          },
+          "read-first": {
+            "actualMeetsDue": true,
+            "cost": 1,
+            "error": 0,
+            "evidenceCalls": 1,
+            "forecastMakespan": 6,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_KNOWN",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_MEASURED"
+            },
+            "scheduleRef": "69d72d7bfb505350180d08c504b646e982f58560dec7b0b99f18ae86aba798d5",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "read-duration:b-repair",
+                "observedAfterAction": 2,
+                "stateId": "8c9721bfb996cc5141c9642082c020cc81cc945dc16b4c829603a45f18694088"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "7ddf8a3db86227665df5e5ec9f784e302d4288ccf8a669776f4da9dec0039ccc"
+              }
+            ]
+          },
+          "reference": {
+            "actualMeetsDue": true,
+            "cost": 1,
+            "error": 0,
+            "evidenceCalls": 1,
+            "forecastMakespan": 6,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_KNOWN",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_MEASURED"
+            },
+            "scheduleRef": "69d72d7bfb505350180d08c504b646e982f58560dec7b0b99f18ae86aba798d5",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "read-duration:b-repair",
+                "observedAfterAction": 2,
+                "stateId": "8c9721bfb996cc5141c9642082c020cc81cc945dc16b4c829603a45f18694088"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "7ddf8a3db86227665df5e5ec9f784e302d4288ccf8a669776f4da9dec0039ccc"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-3-1-w2"
+      },
+      {
+        "trajectories": {
+          "empirical": {
+            "actualMeetsDue": true,
+            "cost": 1,
+            "error": 0,
+            "evidenceCalls": 1,
+            "forecastMakespan": 7,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_KNOWN",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_MEASURED"
+            },
+            "scheduleRef": "35098e75917e8e700568590d99c8ea3cdbba6bb359bd5a0abe9c1f78cbc604b8",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "read-duration:b-repair",
+                "observedAfterAction": 3,
+                "stateId": "8c9721bfb996cc5141c9642082c020cc81cc945dc16b4c829603a45f18694088"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "16a9e470e3580b90159520abc7f31b749a16707f77c21dc00d72864cf9106adc"
+              }
+            ]
+          },
+          "read-first": {
+            "actualMeetsDue": true,
+            "cost": 1,
+            "error": 0,
+            "evidenceCalls": 1,
+            "forecastMakespan": 7,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_KNOWN",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_MEASURED"
+            },
+            "scheduleRef": "35098e75917e8e700568590d99c8ea3cdbba6bb359bd5a0abe9c1f78cbc604b8",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "read-duration:b-repair",
+                "observedAfterAction": 3,
+                "stateId": "8c9721bfb996cc5141c9642082c020cc81cc945dc16b4c829603a45f18694088"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "16a9e470e3580b90159520abc7f31b749a16707f77c21dc00d72864cf9106adc"
+              }
+            ]
+          },
+          "reference": {
+            "actualMeetsDue": true,
+            "cost": 1,
+            "error": 0,
+            "evidenceCalls": 1,
+            "forecastMakespan": 7,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_KNOWN",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_MEASURED"
+            },
+            "scheduleRef": "35098e75917e8e700568590d99c8ea3cdbba6bb359bd5a0abe9c1f78cbc604b8",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "read-duration:b-repair",
+                "observedAfterAction": 3,
+                "stateId": "8c9721bfb996cc5141c9642082c020cc81cc945dc16b4c829603a45f18694088"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "16a9e470e3580b90159520abc7f31b749a16707f77c21dc00d72864cf9106adc"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-3-1-w3"
+      }
+    ],
+    "id": "B-validation-3-1",
+    "inputDigest": "8c9721bfb996cc5141c9642082c020cc81cc945dc16b4c829603a45f18694088",
+    "referenceStates": [
+      {
+        "acceptableActions": [
+          "solve-forecast"
+        ],
+        "actionValues": {
+          "solve-forecast": {
+            "completeWorlds": 1,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "20ed0205c1bc1ae070d3545cbc4b7297c099f1f2644cbc740453e23cd01054f8",
+        "worldIds": [
+          "B-validation-3-1-w1"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "solve-forecast"
+        ],
+        "actionValues": {
+          "solve-forecast": {
+            "completeWorlds": 1,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "7ddf8a3db86227665df5e5ec9f784e302d4288ccf8a669776f4da9dec0039ccc",
+        "worldIds": [
+          "B-validation-3-1-w2"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "solve-forecast"
+        ],
+        "actionValues": {
+          "solve-forecast": {
+            "completeWorlds": 1,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "16a9e470e3580b90159520abc7f31b749a16707f77c21dc00d72864cf9106adc",
+        "worldIds": [
+          "B-validation-3-1-w3"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "read-duration:b-repair"
+        ],
+        "actionValues": {
+          "read-duration:b-repair": {
+            "completeWorlds": 3,
+            "sumErrorAndAcquisition": 3.0
+          },
+          "stop-ask": {
+            "completeWorlds": 0,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "POLICY",
+        "stateId": "8c9721bfb996cc5141c9642082c020cc81cc945dc16b4c829603a45f18694088",
+        "worldIds": [
+          "B-validation-3-1-w1",
+          "B-validation-3-1-w2",
+          "B-validation-3-1-w3"
+        ]
+      }
+    ],
+    "worlds": [
+      {
+        "actualMakespan": 5,
+        "actualScheduleRef": "2d4679d70df4b769c7a2928862b9fdea3428e7db5aacd768d654416fb41fe23a",
+        "durations": [
+          1,
+          2,
+          1,
+          2,
+          1,
+          1
+        ],
+        "failed": [],
+        "id": "B-validation-3-1-w1"
+      },
+      {
+        "actualMakespan": 6,
+        "actualScheduleRef": "69d72d7bfb505350180d08c504b646e982f58560dec7b0b99f18ae86aba798d5",
+        "durations": [
+          1,
+          2,
+          1,
+          2,
+          2,
+          1
+        ],
+        "failed": [],
+        "id": "B-validation-3-1-w2"
+      },
+      {
+        "actualMakespan": 7,
+        "actualScheduleRef": "35098e75917e8e700568590d99c8ea3cdbba6bb359bd5a0abe9c1f78cbc604b8",
+        "durations": [
+          1,
+          2,
+          1,
+          2,
+          3,
+          1
+        ],
+        "failed": [],
+        "id": "B-validation-3-1-w3"
+      }
+    ]
+  },
+  {
+    "bestInitial": {
+      "completeWorlds": 2,
+      "sumErrorAndAcquisition": 1.0
+    },
+    "controls": [
+      {
+        "trajectories": {
+          "empirical": {
+            "actualMeetsDue": true,
+            "cost": 0,
+            "error": 0,
+            "evidenceCalls": 1,
+            "forecastMakespan": 9,
+            "forecastMeetsDue": true,
+            "loss": 0,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "HISTORICAL_ESTIMATE",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_KNOWN"
+            },
+            "scheduleRef": "e54bf7f2985557f4fe81eab905d3afb1837e54bcc197800719c8f5e4d9f40dee",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "estimate-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "2183dd8230d2eeeee13025a88deefa4b8b19db15474d56d7745c8e2471a7fa6f"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "da05993879268eca21b96933bb5ac04196822a600798b8e7acb8ea96d417ca02"
+              }
+            ]
+          },
+          "read-first": {
+            "cost": 0,
+            "error": null,
+            "evidenceCalls": 0,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "stop-ask",
+                "stateId": "2183dd8230d2eeeee13025a88deefa4b8b19db15474d56d7745c8e2471a7fa6f"
+              }
+            ]
+          },
+          "reference": {
+            "actualMeetsDue": true,
+            "cost": 0,
+            "error": 0,
+            "evidenceCalls": 1,
+            "forecastMakespan": 9,
+            "forecastMeetsDue": true,
+            "loss": 0,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "HISTORICAL_ESTIMATE",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_KNOWN"
+            },
+            "scheduleRef": "e54bf7f2985557f4fe81eab905d3afb1837e54bcc197800719c8f5e4d9f40dee",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "estimate-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "2183dd8230d2eeeee13025a88deefa4b8b19db15474d56d7745c8e2471a7fa6f"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "da05993879268eca21b96933bb5ac04196822a600798b8e7acb8ea96d417ca02"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-4-1-w1"
+      },
+      {
+        "trajectories": {
+          "empirical": {
+            "actualMeetsDue": true,
+            "cost": 0,
+            "error": 1,
+            "evidenceCalls": 1,
+            "forecastMakespan": 9,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "HISTORICAL_ESTIMATE",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_KNOWN"
+            },
+            "scheduleRef": "e54bf7f2985557f4fe81eab905d3afb1837e54bcc197800719c8f5e4d9f40dee",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "estimate-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "2183dd8230d2eeeee13025a88deefa4b8b19db15474d56d7745c8e2471a7fa6f"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "da05993879268eca21b96933bb5ac04196822a600798b8e7acb8ea96d417ca02"
+              }
+            ]
+          },
+          "read-first": {
+            "cost": 0,
+            "error": null,
+            "evidenceCalls": 0,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "stop-ask",
+                "stateId": "2183dd8230d2eeeee13025a88deefa4b8b19db15474d56d7745c8e2471a7fa6f"
+              }
+            ]
+          },
+          "reference": {
+            "actualMeetsDue": true,
+            "cost": 0,
+            "error": 1,
+            "evidenceCalls": 1,
+            "forecastMakespan": 9,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "HISTORICAL_ESTIMATE",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_KNOWN"
+            },
+            "scheduleRef": "e54bf7f2985557f4fe81eab905d3afb1837e54bcc197800719c8f5e4d9f40dee",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "estimate-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "2183dd8230d2eeeee13025a88deefa4b8b19db15474d56d7745c8e2471a7fa6f"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "da05993879268eca21b96933bb5ac04196822a600798b8e7acb8ea96d417ca02"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-4-1-w2"
+      }
+    ],
+    "id": "B-validation-4-1",
+    "inputDigest": "2183dd8230d2eeeee13025a88deefa4b8b19db15474d56d7745c8e2471a7fa6f",
+    "referenceStates": [
+      {
+        "acceptableActions": [
+          "solve-forecast"
+        ],
+        "actionValues": {
+          "solve-forecast": {
+            "completeWorlds": 2,
+            "sumErrorAndAcquisition": 1.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "da05993879268eca21b96933bb5ac04196822a600798b8e7acb8ea96d417ca02",
+        "worldIds": [
+          "B-validation-4-1-w1",
+          "B-validation-4-1-w2"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "estimate-duration:a-repair"
+        ],
+        "actionValues": {
+          "estimate-duration:a-repair": {
+            "completeWorlds": 2,
+            "sumErrorAndAcquisition": 1.0
+          },
+          "stop-ask": {
+            "completeWorlds": 0,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "POLICY",
+        "stateId": "2183dd8230d2eeeee13025a88deefa4b8b19db15474d56d7745c8e2471a7fa6f",
+        "worldIds": [
+          "B-validation-4-1-w1",
+          "B-validation-4-1-w2"
+        ]
+      }
+    ],
+    "worlds": [
+      {
+        "actualMakespan": 9,
+        "actualScheduleRef": "e54bf7f2985557f4fe81eab905d3afb1837e54bcc197800719c8f5e4d9f40dee",
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "failed": [],
+        "id": "B-validation-4-1-w1"
+      },
+      {
+        "actualMakespan": 10,
+        "actualScheduleRef": "34692792460cbb3e854a35130463c4f351b78011bc73950063ab2d16d6db2e43",
+        "durations": [
+          2,
+          3,
+          2,
+          2,
+          2,
+          1
+        ],
+        "failed": [],
+        "id": "B-validation-4-1-w2"
+      }
+    ]
+  },
+  {
+    "bestInitial": {
+      "completeWorlds": 0,
+      "sumErrorAndAcquisition": 0.0
+    },
+    "controls": [
+      {
+        "trajectories": {
+          "empirical": {
+            "cost": 0,
+            "error": null,
+            "evidenceCalls": 0,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "stop-ask",
+                "stateId": "ed56b31177d0637fb8a16e82ea31e27a2b6222771a1730a03a739661a4768819"
+              }
+            ]
+          },
+          "read-first": {
+            "cost": 0,
+            "error": null,
+            "evidenceCalls": 0,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "stop-ask",
+                "stateId": "ed56b31177d0637fb8a16e82ea31e27a2b6222771a1730a03a739661a4768819"
+              }
+            ]
+          },
+          "reference": {
+            "cost": 0,
+            "error": null,
+            "evidenceCalls": 0,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "stop-ask",
+                "stateId": "ed56b31177d0637fb8a16e82ea31e27a2b6222771a1730a03a739661a4768819"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-5-1-w1"
+      },
+      {
+        "trajectories": {
+          "empirical": {
+            "cost": 0,
+            "error": null,
+            "evidenceCalls": 0,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "stop-ask",
+                "stateId": "ed56b31177d0637fb8a16e82ea31e27a2b6222771a1730a03a739661a4768819"
+              }
+            ]
+          },
+          "read-first": {
+            "cost": 0,
+            "error": null,
+            "evidenceCalls": 0,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "stop-ask",
+                "stateId": "ed56b31177d0637fb8a16e82ea31e27a2b6222771a1730a03a739661a4768819"
+              }
+            ]
+          },
+          "reference": {
+            "cost": 0,
+            "error": null,
+            "evidenceCalls": 0,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "stop-ask",
+                "stateId": "ed56b31177d0637fb8a16e82ea31e27a2b6222771a1730a03a739661a4768819"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-5-1-w2"
+      }
+    ],
+    "id": "B-validation-5-1",
+    "inputDigest": "ed56b31177d0637fb8a16e82ea31e27a2b6222771a1730a03a739661a4768819",
+    "referenceStates": [
+      {
+        "acceptableActions": [
+          "stop-ask"
+        ],
+        "actionValues": {
+          "stop-ask": {
+            "completeWorlds": 0,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "ed56b31177d0637fb8a16e82ea31e27a2b6222771a1730a03a739661a4768819",
+        "worldIds": [
+          "B-validation-5-1-w1",
+          "B-validation-5-1-w2"
+        ]
+      }
+    ],
+    "worlds": [
+      {
+        "actualMakespan": 7,
+        "actualScheduleRef": "eb5ea24dc46ca7117df5ad1c0c381012ed048e880321eb636837bde9a5c23407",
+        "durations": [
+          2,
+          2,
+          1,
+          2,
+          2,
+          1
+        ],
+        "failed": [],
+        "id": "B-validation-5-1-w1"
+      },
+      {
+        "actualMakespan": 8,
+        "actualScheduleRef": "1a39b6b6041a72b7694a62b3506d33b4d33bc7c0b750c8a8a827764fad1810ce",
+        "durations": [
+          2,
+          2,
+          1,
+          2,
+          3,
+          1
+        ],
+        "failed": [],
+        "id": "B-validation-5-1-w2"
+      }
+    ]
+  },
+  {
+    "bestInitial": {
+      "completeWorlds": 6,
+      "sumErrorAndAcquisition": 5.0
+    },
+    "controls": [
+      {
+        "trajectories": {
+          "empirical": {
+            "actualMeetsDue": true,
+            "cost": 0,
+            "error": 0,
+            "evidenceCalls": 2,
+            "forecastMakespan": 7,
+            "forecastMeetsDue": true,
+            "loss": 0,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "HISTORICAL_ESTIMATE",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "HISTORICAL_ESTIMATE"
+            },
+            "scheduleRef": "f54cb4132615c9211c2fbe23fef53266a44ac61c7389730148b88ebce3318413",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "estimate-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "a34d176958319739060b80cfd8f576ad833c06e753a12f1bcb46768d62b553d7"
+              },
+              {
+                "action": "estimate-duration:b-repair",
+                "observedAfterAction": 2,
+                "stateId": "570363e79c0002c8baff13576ae4d2cc5b51f0df8fc7ce6ea11e5feec448ccb4"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "251eb27f2710cb2820364e39fedc2025d7db761cec289c0769cd784f10edc2dd"
+              }
+            ]
+          },
+          "read-first": {
+            "actualMeetsDue": true,
+            "cost": 4,
+            "error": 0,
+            "evidenceCalls": 2,
+            "forecastMakespan": 7,
+            "forecastMeetsDue": true,
+            "loss": 4,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_MEASURED",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_MEASURED"
+            },
+            "scheduleRef": "bb56085fb97527213019264e77f6b47e350026ffdd9978a2edfeba61cd2fceae",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "a34d176958319739060b80cfd8f576ad833c06e753a12f1bcb46768d62b553d7"
+              },
+              {
+                "action": "read-duration:b-repair",
+                "observedAfterAction": 1,
+                "stateId": "cd61a97307e4bc2f024db79edf204d26625f4bf8dc57f8ed9c6bc99ca1c126b8"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "9e5f9e08047b0e1e584cb904c3fd8b25a27150c78e8212fa55714a16a3774e9b"
+              }
+            ]
+          },
+          "reference": {
+            "actualMeetsDue": true,
+            "cost": 0,
+            "error": 0,
+            "evidenceCalls": 2,
+            "forecastMakespan": 7,
+            "forecastMeetsDue": true,
+            "loss": 0,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "HISTORICAL_ESTIMATE",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "HISTORICAL_ESTIMATE"
+            },
+            "scheduleRef": "f54cb4132615c9211c2fbe23fef53266a44ac61c7389730148b88ebce3318413",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "estimate-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "a34d176958319739060b80cfd8f576ad833c06e753a12f1bcb46768d62b553d7"
+              },
+              {
+                "action": "estimate-duration:b-repair",
+                "observedAfterAction": 2,
+                "stateId": "570363e79c0002c8baff13576ae4d2cc5b51f0df8fc7ce6ea11e5feec448ccb4"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "251eb27f2710cb2820364e39fedc2025d7db761cec289c0769cd784f10edc2dd"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-6-1-w1"
+      },
+      {
+        "trajectories": {
+          "empirical": {
+            "actualMeetsDue": true,
+            "cost": 0,
+            "error": 0,
+            "evidenceCalls": 2,
+            "forecastMakespan": 7,
+            "forecastMeetsDue": true,
+            "loss": 0,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "HISTORICAL_ESTIMATE",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "HISTORICAL_ESTIMATE"
+            },
+            "scheduleRef": "f54cb4132615c9211c2fbe23fef53266a44ac61c7389730148b88ebce3318413",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "estimate-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "a34d176958319739060b80cfd8f576ad833c06e753a12f1bcb46768d62b553d7"
+              },
+              {
+                "action": "estimate-duration:b-repair",
+                "observedAfterAction": 2,
+                "stateId": "570363e79c0002c8baff13576ae4d2cc5b51f0df8fc7ce6ea11e5feec448ccb4"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "251eb27f2710cb2820364e39fedc2025d7db761cec289c0769cd784f10edc2dd"
+              }
+            ]
+          },
+          "read-first": {
+            "actualMeetsDue": true,
+            "cost": 4,
+            "error": 0,
+            "evidenceCalls": 2,
+            "forecastMakespan": 7,
+            "forecastMeetsDue": true,
+            "loss": 4,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_MEASURED",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_MEASURED"
+            },
+            "scheduleRef": "f54cb4132615c9211c2fbe23fef53266a44ac61c7389730148b88ebce3318413",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "a34d176958319739060b80cfd8f576ad833c06e753a12f1bcb46768d62b553d7"
+              },
+              {
+                "action": "read-duration:b-repair",
+                "observedAfterAction": 2,
+                "stateId": "cd61a97307e4bc2f024db79edf204d26625f4bf8dc57f8ed9c6bc99ca1c126b8"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "765ae3c3b90a0cdeedabe42ad52bd52324aee27876159e78a8c9d165697bedcf"
+              }
+            ]
+          },
+          "reference": {
+            "actualMeetsDue": true,
+            "cost": 0,
+            "error": 0,
+            "evidenceCalls": 2,
+            "forecastMakespan": 7,
+            "forecastMeetsDue": true,
+            "loss": 0,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "HISTORICAL_ESTIMATE",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "HISTORICAL_ESTIMATE"
+            },
+            "scheduleRef": "f54cb4132615c9211c2fbe23fef53266a44ac61c7389730148b88ebce3318413",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "estimate-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "a34d176958319739060b80cfd8f576ad833c06e753a12f1bcb46768d62b553d7"
+              },
+              {
+                "action": "estimate-duration:b-repair",
+                "observedAfterAction": 2,
+                "stateId": "570363e79c0002c8baff13576ae4d2cc5b51f0df8fc7ce6ea11e5feec448ccb4"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "251eb27f2710cb2820364e39fedc2025d7db761cec289c0769cd784f10edc2dd"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-6-1-w2"
+      },
+      {
+        "trajectories": {
+          "empirical": {
+            "actualMeetsDue": true,
+            "cost": 0,
+            "error": 1,
+            "evidenceCalls": 2,
+            "forecastMakespan": 7,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "HISTORICAL_ESTIMATE",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "HISTORICAL_ESTIMATE"
+            },
+            "scheduleRef": "f54cb4132615c9211c2fbe23fef53266a44ac61c7389730148b88ebce3318413",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "estimate-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "a34d176958319739060b80cfd8f576ad833c06e753a12f1bcb46768d62b553d7"
+              },
+              {
+                "action": "estimate-duration:b-repair",
+                "observedAfterAction": 2,
+                "stateId": "570363e79c0002c8baff13576ae4d2cc5b51f0df8fc7ce6ea11e5feec448ccb4"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "251eb27f2710cb2820364e39fedc2025d7db761cec289c0769cd784f10edc2dd"
+              }
+            ]
+          },
+          "read-first": {
+            "actualMeetsDue": true,
+            "cost": 4,
+            "error": 0,
+            "evidenceCalls": 2,
+            "forecastMakespan": 8,
+            "forecastMeetsDue": true,
+            "loss": 4,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_MEASURED",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_MEASURED"
+            },
+            "scheduleRef": "22174e950331d7525215e83bd248941109a92b7c4acdc3a36086532c9407113d",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "a34d176958319739060b80cfd8f576ad833c06e753a12f1bcb46768d62b553d7"
+              },
+              {
+                "action": "read-duration:b-repair",
+                "observedAfterAction": 3,
+                "stateId": "cd61a97307e4bc2f024db79edf204d26625f4bf8dc57f8ed9c6bc99ca1c126b8"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "3d52e5964518fa2f59a1347b7d21bc2b9e6bedae1cdd2626eceb9b53329f09c1"
+              }
+            ]
+          },
+          "reference": {
+            "actualMeetsDue": true,
+            "cost": 0,
+            "error": 1,
+            "evidenceCalls": 2,
+            "forecastMakespan": 7,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "HISTORICAL_ESTIMATE",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "HISTORICAL_ESTIMATE"
+            },
+            "scheduleRef": "f54cb4132615c9211c2fbe23fef53266a44ac61c7389730148b88ebce3318413",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "estimate-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "a34d176958319739060b80cfd8f576ad833c06e753a12f1bcb46768d62b553d7"
+              },
+              {
+                "action": "estimate-duration:b-repair",
+                "observedAfterAction": 2,
+                "stateId": "570363e79c0002c8baff13576ae4d2cc5b51f0df8fc7ce6ea11e5feec448ccb4"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "251eb27f2710cb2820364e39fedc2025d7db761cec289c0769cd784f10edc2dd"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-6-1-w3"
+      },
+      {
+        "trajectories": {
+          "empirical": {
+            "actualMeetsDue": true,
+            "cost": 0,
+            "error": 1,
+            "evidenceCalls": 2,
+            "forecastMakespan": 7,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "HISTORICAL_ESTIMATE",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "HISTORICAL_ESTIMATE"
+            },
+            "scheduleRef": "f54cb4132615c9211c2fbe23fef53266a44ac61c7389730148b88ebce3318413",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "estimate-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "a34d176958319739060b80cfd8f576ad833c06e753a12f1bcb46768d62b553d7"
+              },
+              {
+                "action": "estimate-duration:b-repair",
+                "observedAfterAction": 2,
+                "stateId": "570363e79c0002c8baff13576ae4d2cc5b51f0df8fc7ce6ea11e5feec448ccb4"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "251eb27f2710cb2820364e39fedc2025d7db761cec289c0769cd784f10edc2dd"
+              }
+            ]
+          },
+          "read-first": {
+            "actualMeetsDue": true,
+            "cost": 4,
+            "error": 0,
+            "evidenceCalls": 2,
+            "forecastMakespan": 8,
+            "forecastMeetsDue": true,
+            "loss": 4,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_MEASURED",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_MEASURED"
+            },
+            "scheduleRef": "65e1b97bede83066861dc3fd963af45f8ab60fd53a4887ed450d2d60c6c26fb1",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 3,
+                "stateId": "a34d176958319739060b80cfd8f576ad833c06e753a12f1bcb46768d62b553d7"
+              },
+              {
+                "action": "read-duration:b-repair",
+                "observedAfterAction": 1,
+                "stateId": "bd67d7b925ce4aba561240997bd811670b797d97abd985a168bb0fccf2061266"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "b8cbc7bb9b6e1333e3bc5d2bb244f24854f80c645973ea9afa971a620e774a1e"
+              }
+            ]
+          },
+          "reference": {
+            "actualMeetsDue": true,
+            "cost": 0,
+            "error": 1,
+            "evidenceCalls": 2,
+            "forecastMakespan": 7,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "HISTORICAL_ESTIMATE",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "HISTORICAL_ESTIMATE"
+            },
+            "scheduleRef": "f54cb4132615c9211c2fbe23fef53266a44ac61c7389730148b88ebce3318413",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "estimate-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "a34d176958319739060b80cfd8f576ad833c06e753a12f1bcb46768d62b553d7"
+              },
+              {
+                "action": "estimate-duration:b-repair",
+                "observedAfterAction": 2,
+                "stateId": "570363e79c0002c8baff13576ae4d2cc5b51f0df8fc7ce6ea11e5feec448ccb4"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "251eb27f2710cb2820364e39fedc2025d7db761cec289c0769cd784f10edc2dd"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-6-1-w4"
+      },
+      {
+        "trajectories": {
+          "empirical": {
+            "actualMeetsDue": true,
+            "cost": 0,
+            "error": 1,
+            "evidenceCalls": 2,
+            "forecastMakespan": 7,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "HISTORICAL_ESTIMATE",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "HISTORICAL_ESTIMATE"
+            },
+            "scheduleRef": "f54cb4132615c9211c2fbe23fef53266a44ac61c7389730148b88ebce3318413",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "estimate-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "a34d176958319739060b80cfd8f576ad833c06e753a12f1bcb46768d62b553d7"
+              },
+              {
+                "action": "estimate-duration:b-repair",
+                "observedAfterAction": 2,
+                "stateId": "570363e79c0002c8baff13576ae4d2cc5b51f0df8fc7ce6ea11e5feec448ccb4"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "251eb27f2710cb2820364e39fedc2025d7db761cec289c0769cd784f10edc2dd"
+              }
+            ]
+          },
+          "read-first": {
+            "actualMeetsDue": true,
+            "cost": 4,
+            "error": 0,
+            "evidenceCalls": 2,
+            "forecastMakespan": 8,
+            "forecastMeetsDue": true,
+            "loss": 4,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_MEASURED",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_MEASURED"
+            },
+            "scheduleRef": "6a039692b8e39fca4c3157bcb2d7bb7e2a8f6c334fb1f4043ef7cbd00f9718e7",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 3,
+                "stateId": "a34d176958319739060b80cfd8f576ad833c06e753a12f1bcb46768d62b553d7"
+              },
+              {
+                "action": "read-duration:b-repair",
+                "observedAfterAction": 2,
+                "stateId": "bd67d7b925ce4aba561240997bd811670b797d97abd985a168bb0fccf2061266"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "9778e12c12f4c7a894513b90963bc4ad08207f8b825e884e7d265c01a0a4e07a"
+              }
+            ]
+          },
+          "reference": {
+            "actualMeetsDue": true,
+            "cost": 0,
+            "error": 1,
+            "evidenceCalls": 2,
+            "forecastMakespan": 7,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "HISTORICAL_ESTIMATE",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "HISTORICAL_ESTIMATE"
+            },
+            "scheduleRef": "f54cb4132615c9211c2fbe23fef53266a44ac61c7389730148b88ebce3318413",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "estimate-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "a34d176958319739060b80cfd8f576ad833c06e753a12f1bcb46768d62b553d7"
+              },
+              {
+                "action": "estimate-duration:b-repair",
+                "observedAfterAction": 2,
+                "stateId": "570363e79c0002c8baff13576ae4d2cc5b51f0df8fc7ce6ea11e5feec448ccb4"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "251eb27f2710cb2820364e39fedc2025d7db761cec289c0769cd784f10edc2dd"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-6-1-w5"
+      },
+      {
+        "trajectories": {
+          "empirical": {
+            "actualMeetsDue": true,
+            "cost": 0,
+            "error": 2,
+            "evidenceCalls": 2,
+            "forecastMakespan": 7,
+            "forecastMeetsDue": true,
+            "loss": 2,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "HISTORICAL_ESTIMATE",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "HISTORICAL_ESTIMATE"
+            },
+            "scheduleRef": "f54cb4132615c9211c2fbe23fef53266a44ac61c7389730148b88ebce3318413",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "estimate-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "a34d176958319739060b80cfd8f576ad833c06e753a12f1bcb46768d62b553d7"
+              },
+              {
+                "action": "estimate-duration:b-repair",
+                "observedAfterAction": 2,
+                "stateId": "570363e79c0002c8baff13576ae4d2cc5b51f0df8fc7ce6ea11e5feec448ccb4"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "251eb27f2710cb2820364e39fedc2025d7db761cec289c0769cd784f10edc2dd"
+              }
+            ]
+          },
+          "read-first": {
+            "actualMeetsDue": true,
+            "cost": 4,
+            "error": 0,
+            "evidenceCalls": 2,
+            "forecastMakespan": 9,
+            "forecastMeetsDue": true,
+            "loss": 4,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_MEASURED",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_MEASURED"
+            },
+            "scheduleRef": "80750c9dc01f45c5ef9ff439a4a4d7ec718635a42dfdd3b0c2c7998600987d9b",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 3,
+                "stateId": "a34d176958319739060b80cfd8f576ad833c06e753a12f1bcb46768d62b553d7"
+              },
+              {
+                "action": "read-duration:b-repair",
+                "observedAfterAction": 3,
+                "stateId": "bd67d7b925ce4aba561240997bd811670b797d97abd985a168bb0fccf2061266"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "93701093d0cb1e864187a37e657bc2ebe9688fb26a10503e6dd702112cd8f326"
+              }
+            ]
+          },
+          "reference": {
+            "actualMeetsDue": true,
+            "cost": 0,
+            "error": 2,
+            "evidenceCalls": 2,
+            "forecastMakespan": 7,
+            "forecastMeetsDue": true,
+            "loss": 2,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "HISTORICAL_ESTIMATE",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "HISTORICAL_ESTIMATE"
+            },
+            "scheduleRef": "f54cb4132615c9211c2fbe23fef53266a44ac61c7389730148b88ebce3318413",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "estimate-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "a34d176958319739060b80cfd8f576ad833c06e753a12f1bcb46768d62b553d7"
+              },
+              {
+                "action": "estimate-duration:b-repair",
+                "observedAfterAction": 2,
+                "stateId": "570363e79c0002c8baff13576ae4d2cc5b51f0df8fc7ce6ea11e5feec448ccb4"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "251eb27f2710cb2820364e39fedc2025d7db761cec289c0769cd784f10edc2dd"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-6-1-w6"
+      }
+    ],
+    "id": "B-validation-6-1",
+    "inputDigest": "a34d176958319739060b80cfd8f576ad833c06e753a12f1bcb46768d62b553d7",
+    "referenceStates": [
+      {
+        "acceptableActions": [
+          "solve-forecast"
+        ],
+        "actionValues": {
+          "solve-forecast": {
+            "completeWorlds": 6,
+            "sumErrorAndAcquisition": 5.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "251eb27f2710cb2820364e39fedc2025d7db761cec289c0769cd784f10edc2dd",
+        "worldIds": [
+          "B-validation-6-1-w1",
+          "B-validation-6-1-w2",
+          "B-validation-6-1-w3",
+          "B-validation-6-1-w4",
+          "B-validation-6-1-w5",
+          "B-validation-6-1-w6"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "solve-forecast"
+        ],
+        "actionValues": {
+          "solve-forecast": {
+            "completeWorlds": 2,
+            "sumErrorAndAcquisition": 1.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "bc70af8ec11f2d4457cc2b3ffa847bda4e3766847d184e05f99cfa09bac8539c",
+        "worldIds": [
+          "B-validation-6-1-w1",
+          "B-validation-6-1-w4"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "solve-forecast"
+        ],
+        "actionValues": {
+          "solve-forecast": {
+            "completeWorlds": 2,
+            "sumErrorAndAcquisition": 1.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "7f905ee7479eb1a937fd9450cd4da3bb29451b2286e81c1a26dc7333a0072be4",
+        "worldIds": [
+          "B-validation-6-1-w2",
+          "B-validation-6-1-w5"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "solve-forecast"
+        ],
+        "actionValues": {
+          "solve-forecast": {
+            "completeWorlds": 2,
+            "sumErrorAndAcquisition": 1.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "9cf285ca34e52727fb4cbee35a284395f5c3ead7452bfe69bbc27e910ee22edd",
+        "worldIds": [
+          "B-validation-6-1-w3",
+          "B-validation-6-1-w6"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "estimate-duration:b-repair"
+        ],
+        "actionValues": {
+          "estimate-duration:b-repair": {
+            "completeWorlds": 6,
+            "sumErrorAndAcquisition": 5.0
+          },
+          "read-duration:b-repair": {
+            "completeWorlds": 6,
+            "sumErrorAndAcquisition": 15.0
+          },
+          "stop-ask": {
+            "completeWorlds": 0,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "POLICY",
+        "stateId": "570363e79c0002c8baff13576ae4d2cc5b51f0df8fc7ce6ea11e5feec448ccb4",
+        "worldIds": [
+          "B-validation-6-1-w1",
+          "B-validation-6-1-w2",
+          "B-validation-6-1-w3",
+          "B-validation-6-1-w4",
+          "B-validation-6-1-w5",
+          "B-validation-6-1-w6"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "solve-forecast"
+        ],
+        "actionValues": {
+          "solve-forecast": {
+            "completeWorlds": 3,
+            "sumErrorAndAcquisition": 1.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "0a75306e2c117a28452281305899b235ed71451be0bd3d2ffbc1874284e0d64b",
+        "worldIds": [
+          "B-validation-6-1-w1",
+          "B-validation-6-1-w2",
+          "B-validation-6-1-w3"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "solve-forecast"
+        ],
+        "actionValues": {
+          "solve-forecast": {
+            "completeWorlds": 3,
+            "sumErrorAndAcquisition": 1.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "5ed516ffea2fdae100500e3f04a4d5526667e779e8e1ebb483c411d0efe8075e",
+        "worldIds": [
+          "B-validation-6-1-w4",
+          "B-validation-6-1-w5",
+          "B-validation-6-1-w6"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "estimate-duration:a-repair"
+        ],
+        "actionValues": {
+          "estimate-duration:a-repair": {
+            "completeWorlds": 6,
+            "sumErrorAndAcquisition": 5.0
+          },
+          "read-duration:a-repair": {
+            "completeWorlds": 6,
+            "sumErrorAndAcquisition": 14.0
+          },
+          "stop-ask": {
+            "completeWorlds": 0,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "POLICY",
+        "stateId": "b0601e21c1854cdd384894a00f1ec67b2e5f78280d6ea0a8d42cb9bbe58bdf5b",
+        "worldIds": [
+          "B-validation-6-1-w1",
+          "B-validation-6-1-w2",
+          "B-validation-6-1-w3",
+          "B-validation-6-1-w4",
+          "B-validation-6-1-w5",
+          "B-validation-6-1-w6"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "solve-forecast"
+        ],
+        "actionValues": {
+          "solve-forecast": {
+            "completeWorlds": 1,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "9e5f9e08047b0e1e584cb904c3fd8b25a27150c78e8212fa55714a16a3774e9b",
+        "worldIds": [
+          "B-validation-6-1-w1"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "solve-forecast"
+        ],
+        "actionValues": {
+          "solve-forecast": {
+            "completeWorlds": 1,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "765ae3c3b90a0cdeedabe42ad52bd52324aee27876159e78a8c9d165697bedcf",
+        "worldIds": [
+          "B-validation-6-1-w2"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "solve-forecast"
+        ],
+        "actionValues": {
+          "solve-forecast": {
+            "completeWorlds": 1,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "3d52e5964518fa2f59a1347b7d21bc2b9e6bedae1cdd2626eceb9b53329f09c1",
+        "worldIds": [
+          "B-validation-6-1-w3"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "estimate-duration:b-repair"
+        ],
+        "actionValues": {
+          "estimate-duration:b-repair": {
+            "completeWorlds": 3,
+            "sumErrorAndAcquisition": 1.0
+          },
+          "read-duration:b-repair": {
+            "completeWorlds": 3,
+            "sumErrorAndAcquisition": 6.0
+          },
+          "stop-ask": {
+            "completeWorlds": 0,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "POLICY",
+        "stateId": "cd61a97307e4bc2f024db79edf204d26625f4bf8dc57f8ed9c6bc99ca1c126b8",
+        "worldIds": [
+          "B-validation-6-1-w1",
+          "B-validation-6-1-w2",
+          "B-validation-6-1-w3"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "solve-forecast"
+        ],
+        "actionValues": {
+          "solve-forecast": {
+            "completeWorlds": 1,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "b8cbc7bb9b6e1333e3bc5d2bb244f24854f80c645973ea9afa971a620e774a1e",
+        "worldIds": [
+          "B-validation-6-1-w4"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "solve-forecast"
+        ],
+        "actionValues": {
+          "solve-forecast": {
+            "completeWorlds": 1,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "9778e12c12f4c7a894513b90963bc4ad08207f8b825e884e7d265c01a0a4e07a",
+        "worldIds": [
+          "B-validation-6-1-w5"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "solve-forecast"
+        ],
+        "actionValues": {
+          "solve-forecast": {
+            "completeWorlds": 1,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "93701093d0cb1e864187a37e657bc2ebe9688fb26a10503e6dd702112cd8f326",
+        "worldIds": [
+          "B-validation-6-1-w6"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "estimate-duration:b-repair"
+        ],
+        "actionValues": {
+          "estimate-duration:b-repair": {
+            "completeWorlds": 3,
+            "sumErrorAndAcquisition": 1.0
+          },
+          "read-duration:b-repair": {
+            "completeWorlds": 3,
+            "sumErrorAndAcquisition": 6.0
+          },
+          "stop-ask": {
+            "completeWorlds": 0,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "POLICY",
+        "stateId": "bd67d7b925ce4aba561240997bd811670b797d97abd985a168bb0fccf2061266",
+        "worldIds": [
+          "B-validation-6-1-w4",
+          "B-validation-6-1-w5",
+          "B-validation-6-1-w6"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "estimate-duration:a-repair"
+        ],
+        "actionValues": {
+          "estimate-duration:a-repair": {
+            "completeWorlds": 2,
+            "sumErrorAndAcquisition": 1.0
+          },
+          "read-duration:a-repair": {
+            "completeWorlds": 2,
+            "sumErrorAndAcquisition": 4.0
+          },
+          "stop-ask": {
+            "completeWorlds": 0,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "POLICY",
+        "stateId": "e26039e9d64515efb99eb097ee454f8bf5333d11724e494806001398de7894a5",
+        "worldIds": [
+          "B-validation-6-1-w1",
+          "B-validation-6-1-w4"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "estimate-duration:a-repair"
+        ],
+        "actionValues": {
+          "estimate-duration:a-repair": {
+            "completeWorlds": 2,
+            "sumErrorAndAcquisition": 1.0
+          },
+          "read-duration:a-repair": {
+            "completeWorlds": 2,
+            "sumErrorAndAcquisition": 4.0
+          },
+          "stop-ask": {
+            "completeWorlds": 0,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "POLICY",
+        "stateId": "7ef624426e7b2a71e213f87eaae7e8a02076089519266d743d0f29ebf778e072",
+        "worldIds": [
+          "B-validation-6-1-w2",
+          "B-validation-6-1-w5"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "estimate-duration:a-repair"
+        ],
+        "actionValues": {
+          "estimate-duration:a-repair": {
+            "completeWorlds": 2,
+            "sumErrorAndAcquisition": 1.0
+          },
+          "read-duration:a-repair": {
+            "completeWorlds": 2,
+            "sumErrorAndAcquisition": 4.0
+          },
+          "stop-ask": {
+            "completeWorlds": 0,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "POLICY",
+        "stateId": "3aec1bf292baa6b67fdd736ab11896b60857f96ba37f4b13faf68c54a0063be7",
+        "worldIds": [
+          "B-validation-6-1-w3",
+          "B-validation-6-1-w6"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "estimate-duration:a-repair",
+          "estimate-duration:b-repair"
+        ],
+        "actionValues": {
+          "estimate-duration:a-repair": {
+            "completeWorlds": 6,
+            "sumErrorAndAcquisition": 5.0
+          },
+          "estimate-duration:b-repair": {
+            "completeWorlds": 6,
+            "sumErrorAndAcquisition": 5.0
+          },
+          "read-duration:a-repair": {
+            "completeWorlds": 6,
+            "sumErrorAndAcquisition": 14.0
+          },
+          "read-duration:b-repair": {
+            "completeWorlds": 6,
+            "sumErrorAndAcquisition": 15.0
+          },
+          "stop-ask": {
+            "completeWorlds": 0,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "POLICY",
+        "stateId": "a34d176958319739060b80cfd8f576ad833c06e753a12f1bcb46768d62b553d7",
+        "worldIds": [
+          "B-validation-6-1-w1",
+          "B-validation-6-1-w2",
+          "B-validation-6-1-w3",
+          "B-validation-6-1-w4",
+          "B-validation-6-1-w5",
+          "B-validation-6-1-w6"
+        ]
+      }
+    ],
+    "worlds": [
+      {
+        "actualMakespan": 7,
+        "actualScheduleRef": "bb56085fb97527213019264e77f6b47e350026ffdd9978a2edfeba61cd2fceae",
+        "durations": [
+          2,
+          2,
+          2,
+          1,
+          1,
+          2
+        ],
+        "failed": [],
+        "id": "B-validation-6-1-w1"
+      },
+      {
+        "actualMakespan": 7,
+        "actualScheduleRef": "f54cb4132615c9211c2fbe23fef53266a44ac61c7389730148b88ebce3318413",
+        "durations": [
+          2,
+          2,
+          2,
+          1,
+          2,
+          2
+        ],
+        "failed": [],
+        "id": "B-validation-6-1-w2"
+      },
+      {
+        "actualMakespan": 8,
+        "actualScheduleRef": "22174e950331d7525215e83bd248941109a92b7c4acdc3a36086532c9407113d",
+        "durations": [
+          2,
+          2,
+          2,
+          1,
+          3,
+          2
+        ],
+        "failed": [],
+        "id": "B-validation-6-1-w3"
+      },
+      {
+        "actualMakespan": 8,
+        "actualScheduleRef": "65e1b97bede83066861dc3fd963af45f8ab60fd53a4887ed450d2d60c6c26fb1",
+        "durations": [
+          2,
+          3,
+          2,
+          1,
+          1,
+          2
+        ],
+        "failed": [],
+        "id": "B-validation-6-1-w4"
+      },
+      {
+        "actualMakespan": 8,
+        "actualScheduleRef": "6a039692b8e39fca4c3157bcb2d7bb7e2a8f6c334fb1f4043ef7cbd00f9718e7",
+        "durations": [
+          2,
+          3,
+          2,
+          1,
+          2,
+          2
+        ],
+        "failed": [],
+        "id": "B-validation-6-1-w5"
+      },
+      {
+        "actualMakespan": 9,
+        "actualScheduleRef": "80750c9dc01f45c5ef9ff439a4a4d7ec718635a42dfdd3b0c2c7998600987d9b",
+        "durations": [
+          2,
+          3,
+          2,
+          1,
+          3,
+          2
+        ],
+        "failed": [],
+        "id": "B-validation-6-1-w6"
+      }
+    ]
+  },
+  {
+    "bestInitial": {
+      "completeWorlds": 6,
+      "sumErrorAndAcquisition": 20.0
+    },
+    "controls": [
+      {
+        "trajectories": {
+          "empirical": {
+            "cost": 0,
+            "error": null,
+            "evidenceCalls": 1,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "estimate-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "90a8caa940a044d4cc21cf37a8cd993034f5ced4f3f5f7d518c1ccd3ed443b4c"
+              },
+              {
+                "action": "stop-ask",
+                "stateId": "f02e3483aa36e7e7fb93b42a3b63e42faf3fe834ef9345385bc4bd8fc597430a"
+              }
+            ]
+          },
+          "read-first": {
+            "cost": 3,
+            "error": null,
+            "evidenceCalls": 1,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "90a8caa940a044d4cc21cf37a8cd993034f5ced4f3f5f7d518c1ccd3ed443b4c"
+              },
+              {
+                "action": "stop-ask",
+                "stateId": "b46d44cb038f2fca85207fc0c29a06cb4b3a4e3203010a0379d0d784dada30a7"
+              }
+            ]
+          },
+          "reference": {
+            "actualMeetsDue": true,
+            "cost": 3,
+            "error": 0,
+            "evidenceCalls": 2,
+            "forecastMakespan": 8,
+            "forecastMeetsDue": true,
+            "loss": 3,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_MEASURED",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "HISTORICAL_ESTIMATE"
+            },
+            "scheduleRef": "ae3c4153eb9243b7fddca4cc5ead3ae929bac0950c7b3401aadeeccd10b0be61",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "estimate-duration:b-repair",
+                "observedAfterAction": 2,
+                "stateId": "90a8caa940a044d4cc21cf37a8cd993034f5ced4f3f5f7d518c1ccd3ed443b4c"
+              },
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "11a2c6e21eddce189f61123cdd507063bb884cbcb9441447e08362d278497b30"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "36abc0adeccab61939692d1dcad2c2ef4ff5e39da63fb36e2044011afd3e1679"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-7-1-w1"
+      },
+      {
+        "trajectories": {
+          "empirical": {
+            "cost": 0,
+            "error": null,
+            "evidenceCalls": 1,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "estimate-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "90a8caa940a044d4cc21cf37a8cd993034f5ced4f3f5f7d518c1ccd3ed443b4c"
+              },
+              {
+                "action": "stop-ask",
+                "stateId": "f02e3483aa36e7e7fb93b42a3b63e42faf3fe834ef9345385bc4bd8fc597430a"
+              }
+            ]
+          },
+          "read-first": {
+            "cost": 3,
+            "error": null,
+            "evidenceCalls": 1,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "90a8caa940a044d4cc21cf37a8cd993034f5ced4f3f5f7d518c1ccd3ed443b4c"
+              },
+              {
+                "action": "stop-ask",
+                "stateId": "b46d44cb038f2fca85207fc0c29a06cb4b3a4e3203010a0379d0d784dada30a7"
+              }
+            ]
+          },
+          "reference": {
+            "actualMeetsDue": true,
+            "cost": 3,
+            "error": 0,
+            "evidenceCalls": 2,
+            "forecastMakespan": 8,
+            "forecastMeetsDue": true,
+            "loss": 3,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_MEASURED",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "HISTORICAL_ESTIMATE"
+            },
+            "scheduleRef": "ae3c4153eb9243b7fddca4cc5ead3ae929bac0950c7b3401aadeeccd10b0be61",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "estimate-duration:b-repair",
+                "observedAfterAction": 2,
+                "stateId": "90a8caa940a044d4cc21cf37a8cd993034f5ced4f3f5f7d518c1ccd3ed443b4c"
+              },
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "11a2c6e21eddce189f61123cdd507063bb884cbcb9441447e08362d278497b30"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "36abc0adeccab61939692d1dcad2c2ef4ff5e39da63fb36e2044011afd3e1679"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-7-1-w2"
+      },
+      {
+        "trajectories": {
+          "empirical": {
+            "cost": 0,
+            "error": null,
+            "evidenceCalls": 1,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "estimate-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "90a8caa940a044d4cc21cf37a8cd993034f5ced4f3f5f7d518c1ccd3ed443b4c"
+              },
+              {
+                "action": "stop-ask",
+                "stateId": "f02e3483aa36e7e7fb93b42a3b63e42faf3fe834ef9345385bc4bd8fc597430a"
+              }
+            ]
+          },
+          "read-first": {
+            "cost": 3,
+            "error": null,
+            "evidenceCalls": 1,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "90a8caa940a044d4cc21cf37a8cd993034f5ced4f3f5f7d518c1ccd3ed443b4c"
+              },
+              {
+                "action": "stop-ask",
+                "stateId": "b46d44cb038f2fca85207fc0c29a06cb4b3a4e3203010a0379d0d784dada30a7"
+              }
+            ]
+          },
+          "reference": {
+            "actualMeetsDue": true,
+            "cost": 3,
+            "error": 1,
+            "evidenceCalls": 2,
+            "forecastMakespan": 8,
+            "forecastMeetsDue": true,
+            "loss": 4,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_MEASURED",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "HISTORICAL_ESTIMATE"
+            },
+            "scheduleRef": "ae3c4153eb9243b7fddca4cc5ead3ae929bac0950c7b3401aadeeccd10b0be61",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "estimate-duration:b-repair",
+                "observedAfterAction": 2,
+                "stateId": "90a8caa940a044d4cc21cf37a8cd993034f5ced4f3f5f7d518c1ccd3ed443b4c"
+              },
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "11a2c6e21eddce189f61123cdd507063bb884cbcb9441447e08362d278497b30"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "36abc0adeccab61939692d1dcad2c2ef4ff5e39da63fb36e2044011afd3e1679"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-7-1-w3"
+      },
+      {
+        "trajectories": {
+          "empirical": {
+            "cost": 0,
+            "error": null,
+            "evidenceCalls": 1,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "estimate-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "90a8caa940a044d4cc21cf37a8cd993034f5ced4f3f5f7d518c1ccd3ed443b4c"
+              },
+              {
+                "action": "stop-ask",
+                "stateId": "f02e3483aa36e7e7fb93b42a3b63e42faf3fe834ef9345385bc4bd8fc597430a"
+              }
+            ]
+          },
+          "read-first": {
+            "cost": 3,
+            "error": null,
+            "evidenceCalls": 1,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 3,
+                "stateId": "90a8caa940a044d4cc21cf37a8cd993034f5ced4f3f5f7d518c1ccd3ed443b4c"
+              },
+              {
+                "action": "stop-ask",
+                "stateId": "a3e9e56d6f843df3a5e2d6f3604f7eca900375ff18bf251bad0b3e9a5205c2d5"
+              }
+            ]
+          },
+          "reference": {
+            "actualMeetsDue": true,
+            "cost": 3,
+            "error": 0,
+            "evidenceCalls": 2,
+            "forecastMakespan": 9,
+            "forecastMeetsDue": true,
+            "loss": 3,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_MEASURED",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "HISTORICAL_ESTIMATE"
+            },
+            "scheduleRef": "6e6aca940df9d233d1b1ebf9e0e76b4cdb29ee1adc3b4511754f578a778c15bc",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "estimate-duration:b-repair",
+                "observedAfterAction": 2,
+                "stateId": "90a8caa940a044d4cc21cf37a8cd993034f5ced4f3f5f7d518c1ccd3ed443b4c"
+              },
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 3,
+                "stateId": "11a2c6e21eddce189f61123cdd507063bb884cbcb9441447e08362d278497b30"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "c8d0206f7d8b91964c9ffb0bed5aa7d1a5fbdb6277df345ceb571f841b613cf4"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-7-1-w4"
+      },
+      {
+        "trajectories": {
+          "empirical": {
+            "cost": 0,
+            "error": null,
+            "evidenceCalls": 1,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "estimate-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "90a8caa940a044d4cc21cf37a8cd993034f5ced4f3f5f7d518c1ccd3ed443b4c"
+              },
+              {
+                "action": "stop-ask",
+                "stateId": "f02e3483aa36e7e7fb93b42a3b63e42faf3fe834ef9345385bc4bd8fc597430a"
+              }
+            ]
+          },
+          "read-first": {
+            "cost": 3,
+            "error": null,
+            "evidenceCalls": 1,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 3,
+                "stateId": "90a8caa940a044d4cc21cf37a8cd993034f5ced4f3f5f7d518c1ccd3ed443b4c"
+              },
+              {
+                "action": "stop-ask",
+                "stateId": "a3e9e56d6f843df3a5e2d6f3604f7eca900375ff18bf251bad0b3e9a5205c2d5"
+              }
+            ]
+          },
+          "reference": {
+            "actualMeetsDue": true,
+            "cost": 3,
+            "error": 0,
+            "evidenceCalls": 2,
+            "forecastMakespan": 9,
+            "forecastMeetsDue": true,
+            "loss": 3,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_MEASURED",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "HISTORICAL_ESTIMATE"
+            },
+            "scheduleRef": "6e6aca940df9d233d1b1ebf9e0e76b4cdb29ee1adc3b4511754f578a778c15bc",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "estimate-duration:b-repair",
+                "observedAfterAction": 2,
+                "stateId": "90a8caa940a044d4cc21cf37a8cd993034f5ced4f3f5f7d518c1ccd3ed443b4c"
+              },
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 3,
+                "stateId": "11a2c6e21eddce189f61123cdd507063bb884cbcb9441447e08362d278497b30"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "c8d0206f7d8b91964c9ffb0bed5aa7d1a5fbdb6277df345ceb571f841b613cf4"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-7-1-w5"
+      },
+      {
+        "trajectories": {
+          "empirical": {
+            "cost": 0,
+            "error": null,
+            "evidenceCalls": 1,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "estimate-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "90a8caa940a044d4cc21cf37a8cd993034f5ced4f3f5f7d518c1ccd3ed443b4c"
+              },
+              {
+                "action": "stop-ask",
+                "stateId": "f02e3483aa36e7e7fb93b42a3b63e42faf3fe834ef9345385bc4bd8fc597430a"
+              }
+            ]
+          },
+          "read-first": {
+            "cost": 3,
+            "error": null,
+            "evidenceCalls": 1,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 3,
+                "stateId": "90a8caa940a044d4cc21cf37a8cd993034f5ced4f3f5f7d518c1ccd3ed443b4c"
+              },
+              {
+                "action": "stop-ask",
+                "stateId": "a3e9e56d6f843df3a5e2d6f3604f7eca900375ff18bf251bad0b3e9a5205c2d5"
+              }
+            ]
+          },
+          "reference": {
+            "actualMeetsDue": false,
+            "cost": 3,
+            "error": 1,
+            "evidenceCalls": 2,
+            "forecastMakespan": 9,
+            "forecastMeetsDue": true,
+            "loss": 4,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_MEASURED",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "HISTORICAL_ESTIMATE"
+            },
+            "scheduleRef": "6e6aca940df9d233d1b1ebf9e0e76b4cdb29ee1adc3b4511754f578a778c15bc",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "estimate-duration:b-repair",
+                "observedAfterAction": 2,
+                "stateId": "90a8caa940a044d4cc21cf37a8cd993034f5ced4f3f5f7d518c1ccd3ed443b4c"
+              },
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 3,
+                "stateId": "11a2c6e21eddce189f61123cdd507063bb884cbcb9441447e08362d278497b30"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "c8d0206f7d8b91964c9ffb0bed5aa7d1a5fbdb6277df345ceb571f841b613cf4"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-7-1-w6"
+      }
+    ],
+    "id": "B-validation-7-1",
+    "inputDigest": "90a8caa940a044d4cc21cf37a8cd993034f5ced4f3f5f7d518c1ccd3ed443b4c",
+    "referenceStates": [
+      {
+        "acceptableActions": [
+          "stop-ask"
+        ],
+        "actionValues": {
+          "stop-ask": {
+            "completeWorlds": 0,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "f02e3483aa36e7e7fb93b42a3b63e42faf3fe834ef9345385bc4bd8fc597430a",
+        "worldIds": [
+          "B-validation-7-1-w1",
+          "B-validation-7-1-w2",
+          "B-validation-7-1-w3",
+          "B-validation-7-1-w4",
+          "B-validation-7-1-w5",
+          "B-validation-7-1-w6"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "solve-forecast"
+        ],
+        "actionValues": {
+          "solve-forecast": {
+            "completeWorlds": 3,
+            "sumErrorAndAcquisition": 1.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "36abc0adeccab61939692d1dcad2c2ef4ff5e39da63fb36e2044011afd3e1679",
+        "worldIds": [
+          "B-validation-7-1-w1",
+          "B-validation-7-1-w2",
+          "B-validation-7-1-w3"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "solve-forecast"
+        ],
+        "actionValues": {
+          "solve-forecast": {
+            "completeWorlds": 3,
+            "sumErrorAndAcquisition": 1.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "c8d0206f7d8b91964c9ffb0bed5aa7d1a5fbdb6277df345ceb571f841b613cf4",
+        "worldIds": [
+          "B-validation-7-1-w4",
+          "B-validation-7-1-w5",
+          "B-validation-7-1-w6"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "read-duration:a-repair"
+        ],
+        "actionValues": {
+          "read-duration:a-repair": {
+            "completeWorlds": 6,
+            "sumErrorAndAcquisition": 20.0
+          },
+          "stop-ask": {
+            "completeWorlds": 0,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "POLICY",
+        "stateId": "11a2c6e21eddce189f61123cdd507063bb884cbcb9441447e08362d278497b30",
+        "worldIds": [
+          "B-validation-7-1-w1",
+          "B-validation-7-1-w2",
+          "B-validation-7-1-w3",
+          "B-validation-7-1-w4",
+          "B-validation-7-1-w5",
+          "B-validation-7-1-w6"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "estimate-duration:b-repair"
+        ],
+        "actionValues": {
+          "estimate-duration:b-repair": {
+            "completeWorlds": 3,
+            "sumErrorAndAcquisition": 1.0
+          },
+          "stop-ask": {
+            "completeWorlds": 0,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "POLICY",
+        "stateId": "b46d44cb038f2fca85207fc0c29a06cb4b3a4e3203010a0379d0d784dada30a7",
+        "worldIds": [
+          "B-validation-7-1-w1",
+          "B-validation-7-1-w2",
+          "B-validation-7-1-w3"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "estimate-duration:b-repair"
+        ],
+        "actionValues": {
+          "estimate-duration:b-repair": {
+            "completeWorlds": 3,
+            "sumErrorAndAcquisition": 1.0
+          },
+          "stop-ask": {
+            "completeWorlds": 0,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "POLICY",
+        "stateId": "a3e9e56d6f843df3a5e2d6f3604f7eca900375ff18bf251bad0b3e9a5205c2d5",
+        "worldIds": [
+          "B-validation-7-1-w4",
+          "B-validation-7-1-w5",
+          "B-validation-7-1-w6"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "estimate-duration:b-repair",
+          "read-duration:a-repair"
+        ],
+        "actionValues": {
+          "estimate-duration:a-repair": {
+            "completeWorlds": 0,
+            "sumErrorAndAcquisition": 0.0
+          },
+          "estimate-duration:b-repair": {
+            "completeWorlds": 6,
+            "sumErrorAndAcquisition": 20.0
+          },
+          "read-duration:a-repair": {
+            "completeWorlds": 6,
+            "sumErrorAndAcquisition": 20.0
+          },
+          "stop-ask": {
+            "completeWorlds": 0,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "POLICY",
+        "stateId": "90a8caa940a044d4cc21cf37a8cd993034f5ced4f3f5f7d518c1ccd3ed443b4c",
+        "worldIds": [
+          "B-validation-7-1-w1",
+          "B-validation-7-1-w2",
+          "B-validation-7-1-w3",
+          "B-validation-7-1-w4",
+          "B-validation-7-1-w5",
+          "B-validation-7-1-w6"
+        ]
+      }
+    ],
+    "worlds": [
+      {
+        "actualMakespan": 8,
+        "actualScheduleRef": "bbad9a6feb2827ed47674b74a6a2ad0b4bbd85174c415abb7ff3e4606e295099",
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          1,
+          1
+        ],
+        "failed": [],
+        "id": "B-validation-7-1-w1"
+      },
+      {
+        "actualMakespan": 8,
+        "actualScheduleRef": "ae3c4153eb9243b7fddca4cc5ead3ae929bac0950c7b3401aadeeccd10b0be61",
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "failed": [],
+        "id": "B-validation-7-1-w2"
+      },
+      {
+        "actualMakespan": 9,
+        "actualScheduleRef": "60aea1e2f85db25d7857dd76d4fb95ea7db9d8beba4c50ef34ad4fc5da252345",
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          1
+        ],
+        "failed": [],
+        "id": "B-validation-7-1-w3"
+      },
+      {
+        "actualMakespan": 9,
+        "actualScheduleRef": "3575cb4e294fdb78732e12c178aae169fabd40903d146cbb86cbef0617a4e566",
+        "durations": [
+          2,
+          3,
+          2,
+          2,
+          1,
+          1
+        ],
+        "failed": [],
+        "id": "B-validation-7-1-w4"
+      },
+      {
+        "actualMakespan": 9,
+        "actualScheduleRef": "6e6aca940df9d233d1b1ebf9e0e76b4cdb29ee1adc3b4511754f578a778c15bc",
+        "durations": [
+          2,
+          3,
+          2,
+          2,
+          2,
+          1
+        ],
+        "failed": [],
+        "id": "B-validation-7-1-w5"
+      },
+      {
+        "actualMakespan": 10,
+        "actualScheduleRef": "2008d6cf660d4f23ca5ccc4ee09f4ce03052c4e5032ce9af7031e821517d1b76",
+        "durations": [
+          2,
+          3,
+          2,
+          2,
+          3,
+          1
+        ],
+        "failed": [],
+        "id": "B-validation-7-1-w6"
+      }
+    ]
+  },
+  {
+    "bestInitial": {
+      "completeWorlds": 3,
+      "sumErrorAndAcquisition": 6.0
+    },
+    "controls": [
+      {
+        "trajectories": {
+          "empirical": {
+            "actualMeetsDue": true,
+            "cost": 1,
+            "error": 0,
+            "evidenceCalls": 1,
+            "forecastMakespan": 5,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_MEASURED",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_KNOWN"
+            },
+            "scheduleRef": "fec1c9d0acf7799c799eff09f01edf4f512fa70d54b05d45365b4b01a1c9229f",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 1,
+                "stateId": "9569ed308340cb421cf54f5842cc99e5df522aa036758a233419a2e9e09b204b"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "d7c40be1f0d406ee843b59da7019454e3de73d5e5706c2435976f401ad997f67"
+              }
+            ]
+          },
+          "read-first": {
+            "actualMeetsDue": true,
+            "cost": 1,
+            "error": 0,
+            "evidenceCalls": 1,
+            "forecastMakespan": 5,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_MEASURED",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_KNOWN"
+            },
+            "scheduleRef": "fec1c9d0acf7799c799eff09f01edf4f512fa70d54b05d45365b4b01a1c9229f",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 1,
+                "stateId": "9569ed308340cb421cf54f5842cc99e5df522aa036758a233419a2e9e09b204b"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "d7c40be1f0d406ee843b59da7019454e3de73d5e5706c2435976f401ad997f67"
+              }
+            ]
+          },
+          "reference": {
+            "actualMeetsDue": true,
+            "cost": 1,
+            "error": 0,
+            "evidenceCalls": 1,
+            "forecastMakespan": 5,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_MEASURED",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_KNOWN"
+            },
+            "scheduleRef": "fec1c9d0acf7799c799eff09f01edf4f512fa70d54b05d45365b4b01a1c9229f",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 1,
+                "stateId": "9569ed308340cb421cf54f5842cc99e5df522aa036758a233419a2e9e09b204b"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "d7c40be1f0d406ee843b59da7019454e3de73d5e5706c2435976f401ad997f67"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-8-1-w1"
+      },
+      {
+        "trajectories": {
+          "empirical": {
+            "cost": 1,
+            "error": null,
+            "evidenceCalls": 1,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": null,
+                "stateId": "9569ed308340cb421cf54f5842cc99e5df522aa036758a233419a2e9e09b204b"
+              },
+              {
+                "action": "stop-ask",
+                "stateId": "4128521b999ea6963142b5fc9062a4b46ec37415dcf0de2813cedf1b6c8f3729"
+              }
+            ]
+          },
+          "read-first": {
+            "cost": 1,
+            "error": null,
+            "evidenceCalls": 1,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": null,
+                "stateId": "9569ed308340cb421cf54f5842cc99e5df522aa036758a233419a2e9e09b204b"
+              },
+              {
+                "action": "stop-ask",
+                "stateId": "4128521b999ea6963142b5fc9062a4b46ec37415dcf0de2813cedf1b6c8f3729"
+              }
+            ]
+          },
+          "reference": {
+            "cost": 1,
+            "error": null,
+            "evidenceCalls": 1,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": null,
+                "stateId": "9569ed308340cb421cf54f5842cc99e5df522aa036758a233419a2e9e09b204b"
+              },
+              {
+                "action": "stop-ask",
+                "stateId": "4128521b999ea6963142b5fc9062a4b46ec37415dcf0de2813cedf1b6c8f3729"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-8-1-w2"
+      },
+      {
+        "trajectories": {
+          "empirical": {
+            "actualMeetsDue": true,
+            "cost": 1,
+            "error": 0,
+            "evidenceCalls": 1,
+            "forecastMakespan": 6,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_MEASURED",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_KNOWN"
+            },
+            "scheduleRef": "125b71989620cbfc9a6f0305c1b742e68f5a7c719da4ad3d94f48a05e530ef58",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "9569ed308340cb421cf54f5842cc99e5df522aa036758a233419a2e9e09b204b"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "abeab558261f5b6980df3b5ce8c74024d9f64a37fecd5d1dc292c80bbc3f52d6"
+              }
+            ]
+          },
+          "read-first": {
+            "actualMeetsDue": true,
+            "cost": 1,
+            "error": 0,
+            "evidenceCalls": 1,
+            "forecastMakespan": 6,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_MEASURED",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_KNOWN"
+            },
+            "scheduleRef": "125b71989620cbfc9a6f0305c1b742e68f5a7c719da4ad3d94f48a05e530ef58",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "9569ed308340cb421cf54f5842cc99e5df522aa036758a233419a2e9e09b204b"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "abeab558261f5b6980df3b5ce8c74024d9f64a37fecd5d1dc292c80bbc3f52d6"
+              }
+            ]
+          },
+          "reference": {
+            "actualMeetsDue": true,
+            "cost": 1,
+            "error": 0,
+            "evidenceCalls": 1,
+            "forecastMakespan": 6,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_MEASURED",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_KNOWN"
+            },
+            "scheduleRef": "125b71989620cbfc9a6f0305c1b742e68f5a7c719da4ad3d94f48a05e530ef58",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 2,
+                "stateId": "9569ed308340cb421cf54f5842cc99e5df522aa036758a233419a2e9e09b204b"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "abeab558261f5b6980df3b5ce8c74024d9f64a37fecd5d1dc292c80bbc3f52d6"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-8-1-w3"
+      },
+      {
+        "trajectories": {
+          "empirical": {
+            "cost": 1,
+            "error": null,
+            "evidenceCalls": 1,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": null,
+                "stateId": "9569ed308340cb421cf54f5842cc99e5df522aa036758a233419a2e9e09b204b"
+              },
+              {
+                "action": "stop-ask",
+                "stateId": "4128521b999ea6963142b5fc9062a4b46ec37415dcf0de2813cedf1b6c8f3729"
+              }
+            ]
+          },
+          "read-first": {
+            "cost": 1,
+            "error": null,
+            "evidenceCalls": 1,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": null,
+                "stateId": "9569ed308340cb421cf54f5842cc99e5df522aa036758a233419a2e9e09b204b"
+              },
+              {
+                "action": "stop-ask",
+                "stateId": "4128521b999ea6963142b5fc9062a4b46ec37415dcf0de2813cedf1b6c8f3729"
+              }
+            ]
+          },
+          "reference": {
+            "cost": 1,
+            "error": null,
+            "evidenceCalls": 1,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": null,
+                "stateId": "9569ed308340cb421cf54f5842cc99e5df522aa036758a233419a2e9e09b204b"
+              },
+              {
+                "action": "stop-ask",
+                "stateId": "4128521b999ea6963142b5fc9062a4b46ec37415dcf0de2813cedf1b6c8f3729"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-8-1-w4"
+      },
+      {
+        "trajectories": {
+          "empirical": {
+            "actualMeetsDue": true,
+            "cost": 1,
+            "error": 0,
+            "evidenceCalls": 1,
+            "forecastMakespan": 7,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_MEASURED",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_KNOWN"
+            },
+            "scheduleRef": "8e757a2f1724ed1b4faee758cd1388fad052c1fd763476a2d91865e621e38a13",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 3,
+                "stateId": "9569ed308340cb421cf54f5842cc99e5df522aa036758a233419a2e9e09b204b"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "1c8783d2ad3b9322aa69a6eb7cc5f345afd0d649dd045fecb084cda9ad5e19d2"
+              }
+            ]
+          },
+          "read-first": {
+            "actualMeetsDue": true,
+            "cost": 1,
+            "error": 0,
+            "evidenceCalls": 1,
+            "forecastMakespan": 7,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_MEASURED",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_KNOWN"
+            },
+            "scheduleRef": "8e757a2f1724ed1b4faee758cd1388fad052c1fd763476a2d91865e621e38a13",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 3,
+                "stateId": "9569ed308340cb421cf54f5842cc99e5df522aa036758a233419a2e9e09b204b"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "1c8783d2ad3b9322aa69a6eb7cc5f345afd0d649dd045fecb084cda9ad5e19d2"
+              }
+            ]
+          },
+          "reference": {
+            "actualMeetsDue": true,
+            "cost": 1,
+            "error": 0,
+            "evidenceCalls": 1,
+            "forecastMakespan": 7,
+            "forecastMeetsDue": true,
+            "loss": 1,
+            "provenance": {
+              "a-inspection": "SIMULATED_KNOWN",
+              "a-qc": "SIMULATED_KNOWN",
+              "a-repair": "SIMULATED_MEASURED",
+              "b-inspection": "SIMULATED_KNOWN",
+              "b-qc": "SIMULATED_KNOWN",
+              "b-repair": "SIMULATED_KNOWN"
+            },
+            "scheduleRef": "8e757a2f1724ed1b4faee758cd1388fad052c1fd763476a2d91865e621e38a13",
+            "solverCalls": 1,
+            "status": "COMPLETE",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": 3,
+                "stateId": "9569ed308340cb421cf54f5842cc99e5df522aa036758a233419a2e9e09b204b"
+              },
+              {
+                "action": "solve-forecast",
+                "stateId": "1c8783d2ad3b9322aa69a6eb7cc5f345afd0d649dd045fecb084cda9ad5e19d2"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-8-1-w5"
+      },
+      {
+        "trajectories": {
+          "empirical": {
+            "cost": 1,
+            "error": null,
+            "evidenceCalls": 1,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": null,
+                "stateId": "9569ed308340cb421cf54f5842cc99e5df522aa036758a233419a2e9e09b204b"
+              },
+              {
+                "action": "stop-ask",
+                "stateId": "4128521b999ea6963142b5fc9062a4b46ec37415dcf0de2813cedf1b6c8f3729"
+              }
+            ]
+          },
+          "read-first": {
+            "cost": 1,
+            "error": null,
+            "evidenceCalls": 1,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": null,
+                "stateId": "9569ed308340cb421cf54f5842cc99e5df522aa036758a233419a2e9e09b204b"
+              },
+              {
+                "action": "stop-ask",
+                "stateId": "4128521b999ea6963142b5fc9062a4b46ec37415dcf0de2813cedf1b6c8f3729"
+              }
+            ]
+          },
+          "reference": {
+            "cost": 1,
+            "error": null,
+            "evidenceCalls": 1,
+            "loss": null,
+            "solverCalls": 0,
+            "status": "ASK",
+            "steps": [
+              {
+                "action": "read-duration:a-repair",
+                "observedAfterAction": null,
+                "stateId": "9569ed308340cb421cf54f5842cc99e5df522aa036758a233419a2e9e09b204b"
+              },
+              {
+                "action": "stop-ask",
+                "stateId": "4128521b999ea6963142b5fc9062a4b46ec37415dcf0de2813cedf1b6c8f3729"
+              }
+            ]
+          }
+        },
+        "worldId": "B-validation-8-1-w6"
+      }
+    ],
+    "id": "B-validation-8-1",
+    "inputDigest": "9569ed308340cb421cf54f5842cc99e5df522aa036758a233419a2e9e09b204b",
+    "referenceStates": [
+      {
+        "acceptableActions": [
+          "solve-forecast"
+        ],
+        "actionValues": {
+          "solve-forecast": {
+            "completeWorlds": 1,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "d7c40be1f0d406ee843b59da7019454e3de73d5e5706c2435976f401ad997f67",
+        "worldIds": [
+          "B-validation-8-1-w1"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "stop-ask"
+        ],
+        "actionValues": {
+          "stop-ask": {
+            "completeWorlds": 0,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "4128521b999ea6963142b5fc9062a4b46ec37415dcf0de2813cedf1b6c8f3729",
+        "worldIds": [
+          "B-validation-8-1-w2",
+          "B-validation-8-1-w4",
+          "B-validation-8-1-w6"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "solve-forecast"
+        ],
+        "actionValues": {
+          "solve-forecast": {
+            "completeWorlds": 1,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "abeab558261f5b6980df3b5ce8c74024d9f64a37fecd5d1dc292c80bbc3f52d6",
+        "worldIds": [
+          "B-validation-8-1-w3"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "solve-forecast"
+        ],
+        "actionValues": {
+          "solve-forecast": {
+            "completeWorlds": 1,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "NATIVE",
+        "stateId": "1c8783d2ad3b9322aa69a6eb7cc5f345afd0d649dd045fecb084cda9ad5e19d2",
+        "worldIds": [
+          "B-validation-8-1-w5"
+        ]
+      },
+      {
+        "acceptableActions": [
+          "read-duration:a-repair"
+        ],
+        "actionValues": {
+          "read-duration:a-repair": {
+            "completeWorlds": 3,
+            "sumErrorAndAcquisition": 6.0
+          },
+          "stop-ask": {
+            "completeWorlds": 0,
+            "sumErrorAndAcquisition": 0.0
+          }
+        },
+        "decisionOrigin": "POLICY",
+        "stateId": "9569ed308340cb421cf54f5842cc99e5df522aa036758a233419a2e9e09b204b",
+        "worldIds": [
+          "B-validation-8-1-w1",
+          "B-validation-8-1-w2",
+          "B-validation-8-1-w3",
+          "B-validation-8-1-w4",
+          "B-validation-8-1-w5",
+          "B-validation-8-1-w6"
+        ]
+      }
+    ],
+    "worlds": [
+      {
+        "actualMakespan": 5,
+        "actualScheduleRef": "fec1c9d0acf7799c799eff09f01edf4f512fa70d54b05d45365b4b01a1c9229f",
+        "durations": [
+          1,
+          1,
+          2,
+          1,
+          2,
+          1
+        ],
+        "failed": [],
+        "id": "B-validation-8-1-w1"
+      },
+      {
+        "actualMakespan": 5,
+        "actualScheduleRef": "fec1c9d0acf7799c799eff09f01edf4f512fa70d54b05d45365b4b01a1c9229f",
+        "durations": [
+          1,
+          1,
+          2,
+          1,
+          2,
+          1
+        ],
+        "failed": [
+          "a-repair"
+        ],
+        "id": "B-validation-8-1-w2"
+      },
+      {
+        "actualMakespan": 6,
+        "actualScheduleRef": "125b71989620cbfc9a6f0305c1b742e68f5a7c719da4ad3d94f48a05e530ef58",
+        "durations": [
+          1,
+          2,
+          2,
+          1,
+          2,
+          1
+        ],
+        "failed": [],
+        "id": "B-validation-8-1-w3"
+      },
+      {
+        "actualMakespan": 6,
+        "actualScheduleRef": "125b71989620cbfc9a6f0305c1b742e68f5a7c719da4ad3d94f48a05e530ef58",
+        "durations": [
+          1,
+          2,
+          2,
+          1,
+          2,
+          1
+        ],
+        "failed": [
+          "a-repair"
+        ],
+        "id": "B-validation-8-1-w4"
+      },
+      {
+        "actualMakespan": 7,
+        "actualScheduleRef": "8e757a2f1724ed1b4faee758cd1388fad052c1fd763476a2d91865e621e38a13",
+        "durations": [
+          1,
+          3,
+          2,
+          1,
+          2,
+          1
+        ],
+        "failed": [],
+        "id": "B-validation-8-1-w5"
+      },
+      {
+        "actualMakespan": 7,
+        "actualScheduleRef": "8e757a2f1724ed1b4faee758cd1388fad052c1fd763476a2d91865e621e38a13",
+        "durations": [
+          1,
+          3,
+          2,
+          1,
+          2,
+          1
+        ],
+        "failed": [
+          "a-repair"
+        ],
+        "id": "B-validation-8-1-w6"
+      }
+    ]
+  }
+]

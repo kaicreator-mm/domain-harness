@@ -1,0 +1,111 @@
+[
+  {
+    "id": "L-control-stale",
+    "kind": "STALE_CONTROL_AUTHORITY_MUTATION",
+    "sourceRowsBefore": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 900,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1100,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "sourceRowsAfter": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 900,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1237,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "receipts": [
+      {
+        "requestId": "A",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 3,
+          "budgetCents": 10000
+        },
+        "requestDigest": "0a233024d4dc2b0d4b8c0f36b9aa6e0f2331ec57f76d67d11a08cef49dc67ea2",
+        "runId": "6828c53c-7a9b-459b-8766-1d6cd86733c5",
+        "scopeId": "22d2822b-bc42-4445-9d62-929d3cc67a04",
+        "result": {
+          "status": "REJECT",
+          "reason": {
+            "code": "CATALOG_PLAN_NOT_CURRENT",
+            "message": "Catalog plan unavailable"
+          }
+        },
+        "resultDigest": "44452046e17f7bcb47f8efdbea698a34c713bcb360d11be3a22dbb1c72df3712",
+        "audit": {
+          "runId": "6828c53c-7a9b-459b-8766-1d6cd86733c5",
+          "scopeId": "22d2822b-bc42-4445-9d62-929d3cc67a04",
+          "terminal": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-0",
+              "quantity": 3,
+              "totalCents": 3300,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "guard": {
+            "status": "REJECT",
+            "reason": {
+              "code": "CATALOG_PLAN_NOT_CURRENT",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        }
+      }
+    ],
+    "modelCalls": 0,
+    "reservationCapability": false,
+    "businessEffects": 0
+  }
+]

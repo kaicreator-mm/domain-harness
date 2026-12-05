@@ -1,0 +1,66 @@
+{
+  "train": {
+    "families": 32,
+    "rows": 64,
+    "language": {
+      "en": 32,
+      "zh": 32
+    },
+    "nativeToolCalls": 88,
+    "verifiedQuotes": 64,
+    "rejectedQuotes": 24,
+    "terminal": {
+      "COMPLETE": 48,
+      "ASK": 8,
+      "REJECT": 8
+    }
+  },
+  "calibration": {
+    "families": 8,
+    "rows": 16,
+    "language": {
+      "en": 8,
+      "zh": 8
+    },
+    "nativeToolCalls": 22,
+    "verifiedQuotes": 16,
+    "rejectedQuotes": 6,
+    "terminal": {
+      "COMPLETE": 12,
+      "ASK": 2,
+      "REJECT": 2
+    }
+  },
+  "validation": {
+    "families": 8,
+    "rows": 16,
+    "language": {
+      "en": 8,
+      "zh": 8
+    },
+    "nativeToolCalls": 22,
+    "verifiedQuotes": 16,
+    "rejectedQuotes": 6,
+    "terminal": {
+      "COMPLETE": 12,
+      "ASK": 2,
+      "REJECT": 2
+    }
+  },
+  "independent-test": {
+    "families": 16,
+    "rows": 32,
+    "language": {
+      "en": 16,
+      "zh": 16
+    },
+    "nativeToolCalls": 44,
+    "verifiedQuotes": 32,
+    "rejectedQuotes": 12,
+    "terminal": {
+      "COMPLETE": 24,
+      "ASK": 4,
+      "REJECT": 4
+    }
+  }
+}

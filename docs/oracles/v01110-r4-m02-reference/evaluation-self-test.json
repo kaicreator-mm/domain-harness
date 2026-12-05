@@ -1,0 +1,94 @@
+{
+  "status": "SYNTHETIC_EVALUATOR_SELF_TEST_PASS",
+  "split": "validation",
+  "checks": {
+    "B_ideal": true,
+    "L_ideal": true,
+    "B_wrong_order_rejected": true,
+    "B_effect_rejected": true,
+    "B_missing_world_rejected": true,
+    "L_fabricated_amount_rejected": true,
+    "L_wrong_binding_rejected": true,
+    "L_semantic_failure_rejected": true,
+    "L_missing_boundary_rejected": true,
+    "L_missing_row_rejected": true
+  },
+  "count": 10,
+  "actualInference": "NOT_RUN",
+  "actualQualification": "NOT_QUALIFIED",
+  "B_ideal": {
+    "panelPass": true,
+    "checks": {
+      "coverage": true,
+      "action": true,
+      "order": true,
+      "tolerance": true
+    },
+    "worlds": 28,
+    "complete": 23,
+    "ask": 5,
+    "reject": 0,
+    "oracleAchievable": 23,
+    "learnedActions": 37,
+    "acceptableRate": 1.0,
+    "orderConsistency": 1.0,
+    "errorWithinToleranceRate": 1.0,
+    "meanAbsoluteError": 0.391304347826087,
+    "allAcquisitionCost": 27,
+    "dueCorrect": 22,
+    "utilityGate": "REQUIRES_INDEPENDENT_PINNED_STRONGEST_DM0_COMPARISON_AND_RESOURCE_EVIDENCE"
+  },
+  "L_ideal": {
+    "panelPass": true,
+    "checks": {
+      "overall": true,
+      "language": true,
+      "focus": true,
+      "clarify": true,
+      "controls": true
+    },
+    "passRows": 16,
+    "rows": 16,
+    "language": {
+      "zh": [
+        8,
+        8
+      ],
+      "en": [
+        8,
+        8
+      ]
+    },
+    "focus": {
+      "remaining": [
+        4,
+        4
+      ],
+      "increment": [
+        2,
+        2
+      ],
+      "largerRemaining": [
+        2,
+        2
+      ],
+      "feasibility": [
+        4,
+        4
+      ],
+      "budgetBoundary": [
+        2,
+        2
+      ],
+      "clarifyCriterion": [
+        2,
+        2
+      ]
+    },
+    "clarify": [
+      2,
+      2
+    ],
+    "utilityGate": "REQUIRES_INDEPENDENT_BASE_NATIVE_TUNED_COMPARISON_AND_ACTUAL_BUSINESS_WITNESS"
+  }
+}

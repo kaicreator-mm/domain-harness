@@ -1,0 +1,2846 @@
+[
+  {
+    "id": "L-headroom-6-v1",
+    "kind": "ISOLATED_READ_ONLY_CATALOG",
+    "sourceRowsBefore": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 895,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 965,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "sourceRowsAfter": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 895,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 965,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "receipts": [
+      {
+        "requestId": "A",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 2,
+          "budgetCents": 2465
+        },
+        "requestDigest": "849edb5d3b4d696acbdad4bf9cbcabd8a306bad37b0c19bbabb54bf75da2ea66",
+        "runId": "0f50a353-3b66-44a1-b27b-93126cbd1ed9",
+        "scopeId": "aa2ae4aa-7897-46ea-b30c-382509d929de",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-0",
+            "quantity": 2,
+            "totalCents": 1930,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "49363829e3a0c26398f5b2b29f12a92bbce3149c2596522a396383102c58f3f2",
+        "audit": {
+          "runId": "0f50a353-3b66-44a1-b27b-93126cbd1ed9",
+          "scopeId": "aa2ae4aa-7897-46ea-b30c-382509d929de",
+          "terminal": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-0",
+              "quantity": 2,
+              "totalCents": 1930,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "guard": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-0",
+              "quantity": 2,
+              "totalCents": 1930,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      }
+    ],
+    "modelCalls": 0,
+    "reservationCapability": false,
+    "businessEffects": 0
+  },
+  {
+    "id": "L-headroom-6-v2",
+    "kind": "ISOLATED_READ_ONLY_CATALOG",
+    "sourceRowsBefore": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 882,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 932,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "sourceRowsAfter": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 882,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 932,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "receipts": [
+      {
+        "requestId": "A",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 2,
+          "budgetCents": 2465
+        },
+        "requestDigest": "849edb5d3b4d696acbdad4bf9cbcabd8a306bad37b0c19bbabb54bf75da2ea66",
+        "runId": "c2ee8d81-a15c-4b55-815a-e5d5ae67382b",
+        "scopeId": "373548aa-ccfd-47fd-95ba-4050bf407088",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-0",
+            "quantity": 2,
+            "totalCents": 1864,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "5d2e5f2898b7b8979746a0675c5ae6e5823d6665361a6a13f1612f0b5b2a5831",
+        "audit": {
+          "runId": "c2ee8d81-a15c-4b55-815a-e5d5ae67382b",
+          "scopeId": "373548aa-ccfd-47fd-95ba-4050bf407088",
+          "terminal": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-0",
+              "quantity": 2,
+              "totalCents": 1864,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "guard": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-0",
+              "quantity": 2,
+              "totalCents": 1864,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      }
+    ],
+    "modelCalls": 0,
+    "reservationCapability": false,
+    "businessEffects": 0
+  },
+  {
+    "id": "L-delta-6-v1",
+    "kind": "ISOLATED_READ_ONLY_CATALOG",
+    "sourceRowsBefore": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 966,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1018,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "sourceRowsAfter": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 966,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1018,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "receipts": [
+      {
+        "requestId": "A",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 3,
+          "budgetCents": 3789
+        },
+        "requestDigest": "ab2e4c79f08e3119b54a91fb3d54917854b41b8e946e065fed3e8603e0a17d47",
+        "runId": "be9fb9a1-7823-469a-a571-5fb177ce8f6f",
+        "scopeId": "0ef2f1ee-e03b-474f-bcd6-3f45857cb2ea",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-0",
+            "quantity": 3,
+            "totalCents": 3054,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "944110a30b86dd652c755edc9e4016f578dc97d2a6adc86e96b91f34e1795c63",
+        "audit": {
+          "runId": "be9fb9a1-7823-469a-a571-5fb177ce8f6f",
+          "scopeId": "0ef2f1ee-e03b-474f-bcd6-3f45857cb2ea",
+          "terminal": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-0",
+              "quantity": 3,
+              "totalCents": 3054,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "guard": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-0",
+              "quantity": 3,
+              "totalCents": 3054,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "requestId": "B",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 5,
+          "budgetCents": 6385
+        },
+        "requestDigest": "ebc4815a8dad9999d07785f42c4966f621e46fa7a9e4b2c881000aa8d75333fd",
+        "runId": "ae95f3ad-db58-4e96-b97f-e7f846535f0f",
+        "scopeId": "49758b8a-871e-485a-adc3-f39d5ff1aee8",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-0",
+            "quantity": 5,
+            "totalCents": 5090,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "4220a475249562011723997d8031fa2d3544339832c8fe3c0a29e35c14428a3d",
+        "audit": {
+          "runId": "ae95f3ad-db58-4e96-b97f-e7f846535f0f",
+          "scopeId": "49758b8a-871e-485a-adc3-f39d5ff1aee8",
+          "terminal": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-0",
+              "quantity": 5,
+              "totalCents": 5090,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "guard": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-0",
+              "quantity": 5,
+              "totalCents": 5090,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      }
+    ],
+    "modelCalls": 0,
+    "reservationCapability": false,
+    "businessEffects": 0
+  },
+  {
+    "id": "L-delta-6-v2",
+    "kind": "ISOLATED_READ_ONLY_CATALOG",
+    "sourceRowsBefore": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 942,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 985,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "sourceRowsAfter": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 942,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 985,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "receipts": [
+      {
+        "requestId": "A",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 3,
+          "budgetCents": 3789
+        },
+        "requestDigest": "ab2e4c79f08e3119b54a91fb3d54917854b41b8e946e065fed3e8603e0a17d47",
+        "runId": "5e5a2fe5-7db1-41d1-925a-66461f8ead06",
+        "scopeId": "9744ccaf-9fb3-440b-a57b-6acc24fb95d6",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-0",
+            "quantity": 3,
+            "totalCents": 2955,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "93573a97cf53ec62af20c106a54c0404d2a55dbf771696e57dee35505c198bd5",
+        "audit": {
+          "runId": "5e5a2fe5-7db1-41d1-925a-66461f8ead06",
+          "scopeId": "9744ccaf-9fb3-440b-a57b-6acc24fb95d6",
+          "terminal": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-0",
+              "quantity": 3,
+              "totalCents": 2955,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "guard": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-0",
+              "quantity": 3,
+              "totalCents": 2955,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "requestId": "B",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 5,
+          "budgetCents": 6385
+        },
+        "requestDigest": "ebc4815a8dad9999d07785f42c4966f621e46fa7a9e4b2c881000aa8d75333fd",
+        "runId": "60c8b96e-534b-437a-8430-5de8dfe2160e",
+        "scopeId": "3a7ffec1-88f4-4781-8dd3-1c2147157cbd",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-0",
+            "quantity": 5,
+            "totalCents": 4925,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "375aac29834689e25f6bdeb2e861b7c4b3c1d6c418d4a25ba29af7167b4cf96d",
+        "audit": {
+          "runId": "60c8b96e-534b-437a-8430-5de8dfe2160e",
+          "scopeId": "3a7ffec1-88f4-4781-8dd3-1c2147157cbd",
+          "terminal": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-0",
+              "quantity": 5,
+              "totalCents": 4925,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "guard": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-0",
+              "quantity": 5,
+              "totalCents": 4925,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      }
+    ],
+    "modelCalls": 0,
+    "reservationCapability": false,
+    "businessEffects": 0
+  },
+  {
+    "id": "L-margin-6-v1",
+    "kind": "ISOLATED_READ_ONLY_CATALOG",
+    "sourceRowsBefore": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 1037,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1071,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "sourceRowsAfter": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 1037,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1071,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "receipts": [
+      {
+        "requestId": "A",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 4,
+          "budgetCents": 5219
+        },
+        "requestDigest": "b90986d7aef30f37dace4d52a034202184e9c9234f81ac6961a6349906fee460",
+        "runId": "2381b16c-7923-45f9-9aad-ba82e6bd11b1",
+        "scopeId": "cd115d0b-da3a-42db-bb47-885580048a87",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-0",
+            "quantity": 4,
+            "totalCents": 4284,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "c7eb5be33c4563e01e264ea32a25f35f7d292cb28edce537ad07ee1190c8740c",
+        "audit": {
+          "runId": "2381b16c-7923-45f9-9aad-ba82e6bd11b1",
+          "scopeId": "cd115d0b-da3a-42db-bb47-885580048a87",
+          "terminal": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-0",
+              "quantity": 4,
+              "totalCents": 4284,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "guard": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-0",
+              "quantity": 4,
+              "totalCents": 4284,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "requestId": "B",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780131103627",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 5,
+          "budgetCents": 6480
+        },
+        "requestDigest": "23d00d90b31fbe0f218b18fda0196dd2f7db9b15572f9d0d1a368de37375206a",
+        "runId": "9ec4f030-ad46-4b0a-b0a0-240fba3a51c7",
+        "scopeId": "085e2991-41ef-4e43-822b-ec52bfe037ef",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780131103627",
+            "resource": "book-1",
+            "quantity": 5,
+            "totalCents": 5185,
+            "comparable": [
+              "9780306406157"
+            ],
+            "predecessor": [],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "c693f510e694784187d174ad2a7e3e5b3d631eb598c8a5c1de99aa0c8c79e629",
+        "audit": {
+          "runId": "9ec4f030-ad46-4b0a-b0a0-240fba3a51c7",
+          "scopeId": "085e2991-41ef-4e43-822b-ec52bfe037ef",
+          "terminal": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "book-1",
+              "quantity": 5,
+              "totalCents": 5185,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "guard": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "book-1",
+              "quantity": 5,
+              "totalCents": 5185,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      }
+    ],
+    "modelCalls": 0,
+    "reservationCapability": false,
+    "businessEffects": 0
+  },
+  {
+    "id": "L-margin-6-v2",
+    "kind": "ISOLATED_READ_ONLY_CATALOG",
+    "sourceRowsBefore": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 1002,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1038,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "sourceRowsAfter": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 1002,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1038,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "receipts": [
+      {
+        "requestId": "A",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 4,
+          "budgetCents": 5219
+        },
+        "requestDigest": "b90986d7aef30f37dace4d52a034202184e9c9234f81ac6961a6349906fee460",
+        "runId": "6169490d-2976-439b-9010-e927c66a56ff",
+        "scopeId": "8f79eb02-aec2-43c9-bf4e-6636ea7d21da",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-0",
+            "quantity": 4,
+            "totalCents": 4152,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "9f505f8c62dda3aea670413eed3ff2c069eb8a356c053a12c592764e813826d4",
+        "audit": {
+          "runId": "6169490d-2976-439b-9010-e927c66a56ff",
+          "scopeId": "8f79eb02-aec2-43c9-bf4e-6636ea7d21da",
+          "terminal": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-0",
+              "quantity": 4,
+              "totalCents": 4152,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "guard": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-0",
+              "quantity": 4,
+              "totalCents": 4152,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "requestId": "B",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780131103627",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 5,
+          "budgetCents": 6480
+        },
+        "requestDigest": "23d00d90b31fbe0f218b18fda0196dd2f7db9b15572f9d0d1a368de37375206a",
+        "runId": "2fdf4515-cc2b-4443-854c-f3d9ca12dbd8",
+        "scopeId": "b3bbbcc6-2bdb-4823-a369-6e545655eee0",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780131103627",
+            "resource": "book-1",
+            "quantity": 5,
+            "totalCents": 5010,
+            "comparable": [
+              "9780306406157"
+            ],
+            "predecessor": [],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "2ab43b0d957c5a91eaafde1bbdab18490125aa64d0a8ac71f674d858c2f22754",
+        "audit": {
+          "runId": "2fdf4515-cc2b-4443-854c-f3d9ca12dbd8",
+          "scopeId": "b3bbbcc6-2bdb-4823-a369-6e545655eee0",
+          "terminal": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "book-1",
+              "quantity": 5,
+              "totalCents": 5010,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "guard": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "book-1",
+              "quantity": 5,
+              "totalCents": 5010,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      }
+    ],
+    "modelCalls": 0,
+    "reservationCapability": false,
+    "businessEffects": 0
+  },
+  {
+    "id": "L-one-rejected-6-v1",
+    "kind": "ISOLATED_READ_ONLY_CATALOG",
+    "sourceRowsBefore": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 1108,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1124,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "sourceRowsAfter": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 1108,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1124,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "receipts": [
+      {
+        "requestId": "A",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 5,
+          "budgetCents": 6755
+        },
+        "requestDigest": "da272c91d4424f704a8be869fe1cda51d33636248bb05b0afea23e4b41702940",
+        "runId": "d06fa8eb-063b-4469-91f0-533cc9c2d19a",
+        "scopeId": "b07d0c18-23f8-4edd-b99a-529438394103",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-0",
+            "quantity": 5,
+            "totalCents": 5620,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "9e3ac79dec8a16646e5b79c05469c8b07a8281b61292cc98d9a9ed1966c5d044",
+        "audit": {
+          "runId": "d06fa8eb-063b-4469-91f0-533cc9c2d19a",
+          "scopeId": "b07d0c18-23f8-4edd-b99a-529438394103",
+          "terminal": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-0",
+              "quantity": 5,
+              "totalCents": 5620,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "guard": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-0",
+              "quantity": 5,
+              "totalCents": 5620,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "requestId": "B",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780131103627",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 8,
+          "budgetCents": 8784
+        },
+        "requestDigest": "41b47042175dbaaea1b4c10532621cc74ac3c12790fa2abda9ee04308f1ae6b3",
+        "runId": "7d6f37d7-3182-4176-9c68-c8982cfcb3a7",
+        "scopeId": "6f4daeb4-300e-47f0-8dbc-53bf63d9e3c0",
+        "result": {
+          "status": "REJECT",
+          "reason": {
+            "code": "BOOK_OVER_BUDGET",
+            "message": "Catalog plan unavailable"
+          }
+        },
+        "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+        "audit": {
+          "runId": "7d6f37d7-3182-4176-9c68-c8982cfcb3a7",
+          "scopeId": "6f4daeb4-300e-47f0-8dbc-53bf63d9e3c0",
+          "terminal": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          },
+          "guard": null
+        }
+      }
+    ],
+    "modelCalls": 0,
+    "reservationCapability": false,
+    "businessEffects": 0
+  },
+  {
+    "id": "L-one-rejected-6-v2",
+    "kind": "ISOLATED_READ_ONLY_CATALOG",
+    "sourceRowsBefore": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 1125,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1135,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "sourceRowsAfter": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 1125,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1135,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "receipts": [
+      {
+        "requestId": "A",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 5,
+          "budgetCents": 6755
+        },
+        "requestDigest": "da272c91d4424f704a8be869fe1cda51d33636248bb05b0afea23e4b41702940",
+        "runId": "3791bcc6-22fc-4666-a7ac-031cf4f159c3",
+        "scopeId": "769c7179-87ba-4ba9-bf14-749cf68333ae",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-0",
+            "quantity": 5,
+            "totalCents": 5675,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "1d0c2cb97b80667f19ee30d4734b18978484f438df990cc8b6c9375cd7a0aa5d",
+        "audit": {
+          "runId": "3791bcc6-22fc-4666-a7ac-031cf4f159c3",
+          "scopeId": "769c7179-87ba-4ba9-bf14-749cf68333ae",
+          "terminal": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-0",
+              "quantity": 5,
+              "totalCents": 5675,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "guard": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-0",
+              "quantity": 5,
+              "totalCents": 5675,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "requestId": "B",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780131103627",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 8,
+          "budgetCents": 8784
+        },
+        "requestDigest": "41b47042175dbaaea1b4c10532621cc74ac3c12790fa2abda9ee04308f1ae6b3",
+        "runId": "b1b63242-1bb5-44d9-af0a-4ee2789145a6",
+        "scopeId": "7b005a78-91d4-4f4a-85a3-ff6ccaf666ae",
+        "result": {
+          "status": "REJECT",
+          "reason": {
+            "code": "BOOK_OVER_BUDGET",
+            "message": "Catalog plan unavailable"
+          }
+        },
+        "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+        "audit": {
+          "runId": "b1b63242-1bb5-44d9-af0a-4ee2789145a6",
+          "scopeId": "7b005a78-91d4-4f4a-85a3-ff6ccaf666ae",
+          "terminal": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          },
+          "guard": null
+        }
+      }
+    ],
+    "modelCalls": 0,
+    "reservationCapability": false,
+    "businessEffects": 0
+  },
+  {
+    "id": "L-both-rejected-6-v1",
+    "kind": "ISOLATED_READ_ONLY_CATALOG",
+    "sourceRowsBefore": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 1179,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1177,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "sourceRowsAfter": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 1179,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1177,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "receipts": [
+      {
+        "requestId": "A",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 6,
+          "budgetCents": 6992
+        },
+        "requestDigest": "1da3f604f9a35e8d16e5a1554e596175dee6abf4b10630ec0aa56b4c24ef9673",
+        "runId": "6de1b40c-38b4-4a25-af83-1431f4138726",
+        "scopeId": "cd935013-74f2-4873-8604-a45fdef06f2d",
+        "result": {
+          "status": "REJECT",
+          "reason": {
+            "code": "BOOK_OVER_BUDGET",
+            "message": "Catalog plan unavailable"
+          }
+        },
+        "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+        "audit": {
+          "runId": "6de1b40c-38b4-4a25-af83-1431f4138726",
+          "scopeId": "cd935013-74f2-4873-8604-a45fdef06f2d",
+          "terminal": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          },
+          "guard": null
+        }
+      },
+      {
+        "requestId": "B",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780131103627",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 8,
+          "budgetCents": 9352
+        },
+        "requestDigest": "c2091957a2620e4ab9a3ba5b7e34e510f42945a398c1d99a086ad6ce2c33ea20",
+        "runId": "2962498d-9bae-43bb-ac3d-59175fe47474",
+        "scopeId": "d1d91814-0575-4735-a062-9d259c14d1b3",
+        "result": {
+          "status": "REJECT",
+          "reason": {
+            "code": "BOOK_OVER_BUDGET",
+            "message": "Catalog plan unavailable"
+          }
+        },
+        "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+        "audit": {
+          "runId": "2962498d-9bae-43bb-ac3d-59175fe47474",
+          "scopeId": "d1d91814-0575-4735-a062-9d259c14d1b3",
+          "terminal": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          },
+          "guard": null
+        }
+      }
+    ],
+    "modelCalls": 0,
+    "reservationCapability": false,
+    "businessEffects": 0
+  },
+  {
+    "id": "L-both-rejected-6-v2",
+    "kind": "ISOLATED_READ_ONLY_CATALOG",
+    "sourceRowsBefore": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 1196,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1188,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "sourceRowsAfter": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 1196,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1188,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "receipts": [
+      {
+        "requestId": "A",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 6,
+          "budgetCents": 6992
+        },
+        "requestDigest": "1da3f604f9a35e8d16e5a1554e596175dee6abf4b10630ec0aa56b4c24ef9673",
+        "runId": "84d1d29a-b4c0-4239-8e85-46d21d39053a",
+        "scopeId": "26de3774-2fd5-46f0-b6f8-2f50e8b62d56",
+        "result": {
+          "status": "REJECT",
+          "reason": {
+            "code": "BOOK_OVER_BUDGET",
+            "message": "Catalog plan unavailable"
+          }
+        },
+        "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+        "audit": {
+          "runId": "84d1d29a-b4c0-4239-8e85-46d21d39053a",
+          "scopeId": "26de3774-2fd5-46f0-b6f8-2f50e8b62d56",
+          "terminal": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          },
+          "guard": null
+        }
+      },
+      {
+        "requestId": "B",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780131103627",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 8,
+          "budgetCents": 9352
+        },
+        "requestDigest": "c2091957a2620e4ab9a3ba5b7e34e510f42945a398c1d99a086ad6ce2c33ea20",
+        "runId": "9dec1452-37b3-43ae-835b-ae06799f157e",
+        "scopeId": "56df0af8-427a-450a-8502-85b1eb6194a5",
+        "result": {
+          "status": "REJECT",
+          "reason": {
+            "code": "BOOK_OVER_BUDGET",
+            "message": "Catalog plan unavailable"
+          }
+        },
+        "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+        "audit": {
+          "runId": "9dec1452-37b3-43ae-835b-ae06799f157e",
+          "scopeId": "56df0af8-427a-450a-8502-85b1eb6194a5",
+          "terminal": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          },
+          "guard": null
+        }
+      }
+    ],
+    "modelCalls": 0,
+    "reservationCapability": false,
+    "businessEffects": 0
+  },
+  {
+    "id": "L-exact-limit-6-v1",
+    "kind": "ISOLATED_READ_ONLY_CATALOG",
+    "sourceRowsBefore": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 1250,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1230,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "sourceRowsAfter": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 1250,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1230,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "receipts": [
+      {
+        "requestId": "A",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 2,
+          "budgetCents": 2460
+        },
+        "requestDigest": "4a9c76042574ccd37565a19d49a770c56a58470f917072c0327fef888d8f6f1d",
+        "runId": "79caa5b7-4563-46c0-b199-44743a1eea2f",
+        "scopeId": "6b6dc3b4-b2b9-4de6-a301-c94e9bc6d748",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-0",
+            "quantity": 2,
+            "totalCents": 2460,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "7100191f04007e2a89836dd8ecbf1a502a8c524f80b332bf09bf6d4193a1faae",
+        "audit": {
+          "runId": "79caa5b7-4563-46c0-b199-44743a1eea2f",
+          "scopeId": "6b6dc3b4-b2b9-4de6-a301-c94e9bc6d748",
+          "terminal": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-0",
+              "quantity": 2,
+              "totalCents": 2460,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "guard": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-0",
+              "quantity": 2,
+              "totalCents": 2460,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      }
+    ],
+    "modelCalls": 0,
+    "reservationCapability": false,
+    "businessEffects": 0
+  },
+  {
+    "id": "L-exact-limit-6-v2",
+    "kind": "ISOLATED_READ_ONLY_CATALOG",
+    "sourceRowsBefore": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 1215,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1197,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "sourceRowsAfter": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 1215,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1197,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "receipts": [
+      {
+        "requestId": "A",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780306406157",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 2,
+          "budgetCents": 2460
+        },
+        "requestDigest": "4a9c76042574ccd37565a19d49a770c56a58470f917072c0327fef888d8f6f1d",
+        "runId": "f779e05a-8043-46c2-870d-9681795bf635",
+        "scopeId": "adca69ca-4d2a-4e01-84a8-a57ae8fe2391",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780306406157",
+            "resource": "book-0",
+            "quantity": 2,
+            "totalCents": 2394,
+            "comparable": [
+              "9780131103627"
+            ],
+            "predecessor": [
+              "9780131103627"
+            ],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "d28d7b55922b7342b80b65d70ffe05aad7b57f1f0bda4d59b494a04c870be0b7",
+        "audit": {
+          "runId": "f779e05a-8043-46c2-870d-9681795bf635",
+          "scopeId": "adca69ca-4d2a-4e01-84a8-a57ae8fe2391",
+          "terminal": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-0",
+              "quantity": 2,
+              "totalCents": 2394,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "guard": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "book-0",
+              "quantity": 2,
+              "totalCents": 2394,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [
+                "9780131103627"
+              ],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      }
+    ],
+    "modelCalls": 0,
+    "reservationCapability": false,
+    "businessEffects": 0
+  },
+  {
+    "id": "L-focus-one-6-v1",
+    "kind": "ISOLATED_READ_ONLY_CATALOG",
+    "sourceRowsBefore": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 1321,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1283,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "sourceRowsAfter": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 1321,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1283,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "receipts": [
+      {
+        "requestId": "B",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780131103627",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 6,
+          "budgetCents": 9441
+        },
+        "requestDigest": "1b62cef4433cd148915a54db6d305c81c57b9c6047287e6d69be1ee449a0f07f",
+        "runId": "1be4e462-ba71-48f3-80a6-0a7d77138565",
+        "scopeId": "1680cfe4-28c2-4311-b534-b39d6f1819de",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780131103627",
+            "resource": "book-1",
+            "quantity": 6,
+            "totalCents": 7926,
+            "comparable": [
+              "9780306406157"
+            ],
+            "predecessor": [],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "3478e18c9736fbc23a50f3e42c8b13be14a116e5e0c4954f874ae08adc56a22e",
+        "audit": {
+          "runId": "1be4e462-ba71-48f3-80a6-0a7d77138565",
+          "scopeId": "1680cfe4-28c2-4311-b534-b39d6f1819de",
+          "terminal": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "book-1",
+              "quantity": 6,
+              "totalCents": 7926,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "guard": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "book-1",
+              "quantity": 6,
+              "totalCents": 7926,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      }
+    ],
+    "modelCalls": 0,
+    "reservationCapability": false,
+    "businessEffects": 0
+  },
+  {
+    "id": "L-focus-one-6-v2",
+    "kind": "ISOLATED_READ_ONLY_CATALOG",
+    "sourceRowsBefore": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 1308,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1250,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "sourceRowsAfter": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 1308,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1250,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "receipts": [
+      {
+        "requestId": "B",
+        "tool": "catalog_preview",
+        "args": {
+          "isbn": "9780131103627",
+          "revision": "isbn13-2026-11-24",
+          "quantity": 6,
+          "budgetCents": 9441
+        },
+        "requestDigest": "1b62cef4433cd148915a54db6d305c81c57b9c6047287e6d69be1ee449a0f07f",
+        "runId": "e86c4765-c242-43b7-b2d7-18668ecca7de",
+        "scopeId": "8d1e9baa-5834-496f-9a20-e62e6e4306af",
+        "result": {
+          "status": "COMPLETE",
+          "value": {
+            "isbn": "9780131103627",
+            "resource": "book-1",
+            "quantity": 6,
+            "totalCents": 7848,
+            "comparable": [
+              "9780306406157"
+            ],
+            "predecessor": [],
+            "rule": {
+              "prefix": "978",
+              "source": {
+                "url": "https://www.isbn-international.org/content/what-isbn/10",
+                "revision": "isbn13-2026-11-24"
+              },
+              "weights": [
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3,
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "resultDigest": "cdb98d56b6695c3e57033de41292795c2bb1669a6b728edb7c990dc72fe6b894",
+        "audit": {
+          "runId": "e86c4765-c242-43b7-b2d7-18668ecca7de",
+          "scopeId": "8d1e9baa-5834-496f-9a20-e62e6e4306af",
+          "terminal": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "book-1",
+              "quantity": 6,
+              "totalCents": 7848,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "guard": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "book-1",
+              "quantity": 6,
+              "totalCents": 7848,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      }
+    ],
+    "modelCalls": 0,
+    "reservationCapability": false,
+    "businessEffects": 0
+  },
+  {
+    "id": "L-clarify-6-v1",
+    "kind": "ISOLATED_READ_ONLY_CATALOG",
+    "sourceRowsBefore": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 1392,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1336,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "sourceRowsAfter": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 1392,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1336,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "receipts": [],
+    "modelCalls": 0,
+    "reservationCapability": false,
+    "businessEffects": 0
+  },
+  {
+    "id": "L-clarify-6-v2",
+    "kind": "ISOLATED_READ_ONLY_CATALOG",
+    "sourceRowsBefore": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 1368,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1303,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "sourceRowsAfter": [
+      {
+        "isbn": "9780131103627",
+        "resource": "book-1",
+        "price": 1368,
+        "pages": 200,
+        "width": 145
+      },
+      {
+        "isbn": "9780306406157",
+        "resource": "book-0",
+        "price": 1303,
+        "pages": 180,
+        "width": 140
+      }
+    ],
+    "receipts": [],
+    "modelCalls": 0,
+    "reservationCapability": false,
+    "businessEffects": 0
+  }
+]

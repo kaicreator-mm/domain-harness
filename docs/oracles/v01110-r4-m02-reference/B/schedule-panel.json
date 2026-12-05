@@ -1,0 +1,8114 @@
+[
+  {
+    "closed": {
+      "repair": [
+        3
+      ]
+    },
+    "horizon": 12,
+    "id": "1efe459f08d98c09e893d1f88c54f69c88b03203629b4630ebfc7965ecbf2c00",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 6,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "f10891793d7f0f87402f6e9ed377561cce39391a11edd559dd0143a195e6c8f2",
+    "makespan": 6,
+    "starts": {
+      "a-inspection": 1,
+      "a-qc": 5,
+      "a-repair": 3,
+      "b-inspection": 0,
+      "b-qc": 3,
+      "b-repair": 1
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "f09f8472455902a17f6d9d07af0aa1df12780af2f0a7b2f736de73363ea979cb",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 5,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        3
+      ]
+    },
+    "horizon": 12,
+    "id": "d070732fa33892e1fd42ae20cbea6c226f734b5dabfc6780d85b2a995b1552e3",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 6,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "19a4faad1660751f953528b3f4340f9a1a24e7c29aa36fa05da6254823fdeca0",
+    "makespan": 6,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 5,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "ed56af413c002e4ecf347f59f3f50f603ca788e6bd011322dc1f39735fcfa352",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 6,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "135a8d985fb7689b8d1b47338a05db902dedc2f61c0f5e63bd4035f9fab5f1be",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 2,
+      "b-inspection": 2,
+      "b-qc": 6,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "1c792ef835a30b45c4926d7dcb2d7d0f9aa123f478c26250dac1297a19eb09a8",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 2,
+      "b-inspection": 2,
+      "b-qc": 7,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        3
+      ]
+    },
+    "horizon": 12,
+    "id": "30f2696f2c81613663be125f54352ba32f8248eac9075f905bb6f7a7c18d9c0d",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 6,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        3
+      ]
+    },
+    "horizon": 12,
+    "id": "aa321531ead6fe09e3480d8f34d5ceb8eba293ec8399edec8aaa37f301f69d93",
+    "makespan": 10,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 7,
+      "a-repair": 4,
+      "b-inspection": 1,
+      "b-qc": 9,
+      "b-repair": 7
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "eb5ea24dc46ca7117df5ad1c0c381012ed048e880321eb636837bde9a5c23407",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 2,
+      "b-inspection": 2,
+      "b-qc": 6,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "1a39b6b6041a72b7694a62b3506d33b4d33bc7c0b750c8a8a827764fad1810ce",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 2,
+      "b-inspection": 2,
+      "b-qc": 7,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "1dafa56ccb9fbc6aae2a396da8e7703064802245644269ee3c3f60ea0d08a41c",
+    "makespan": 6,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 4,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 1,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "769bb2bdb0f998c9920370720b24ad612ee66b67e3d462ac45f1a7792626b588",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 5,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "d6686097a213c743c01932f1d4f7995a5ca28d18a53cd4da3dbac8d35c8fb86a",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 6,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        2
+      ]
+    },
+    "horizon": 12,
+    "id": "7ca36606cb358f1a2689c07b748db92913fd184c133766474856f2c4dd1361fe",
+    "makespan": 6,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 2,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 5,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 1,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        2
+      ]
+    },
+    "horizon": 12,
+    "id": "6b7b52c4e7b986abeabeb2fa1708d4fcfc38c7d248be08999545dd0f54c7ab4c",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 5,
+      "a-repair": 3,
+      "b-inspection": 1,
+      "b-qc": 7,
+      "b-repair": 5
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        2
+      ]
+    },
+    "horizon": 12,
+    "id": "eecbf94a8958194c138c5572cdf9dcab9db816a1508297afb4fc6265f5a56070",
+    "makespan": 9,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 6,
+      "a-repair": 3,
+      "b-inspection": 1,
+      "b-qc": 8,
+      "b-repair": 6
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "29b597ccb03fe6fd8afdb544c76856a34cde21f0fe7b881eb68036fd7ca3407a",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 2,
+      "b-inspection": 2,
+      "b-qc": 6,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "5f62f03d0f4443408e64fcf507a734d32ccd166b3202d4bb147942bc4f3d9e6b",
+    "makespan": 9,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 5,
+      "a-repair": 2,
+      "b-inspection": 2,
+      "b-qc": 7,
+      "b-repair": 5
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        1
+      ]
+    },
+    "horizon": 12,
+    "id": "bdc4030f285049563a6aa5160570a2f378936ba5bba326bee96ab5902605c5f4",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 2,
+      "b-inspection": 1,
+      "b-qc": 5,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 1,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        1
+      ]
+    },
+    "horizon": 12,
+    "id": "91e56c4584f7b7d647671466d74fc65dbe3495ef21b8f7dcc4ea002d2cc9f8d8",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 2,
+      "b-inspection": 1,
+      "b-qc": 6,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        1
+      ]
+    },
+    "horizon": 12,
+    "id": "02054b9c4fe08605e51e74c4d7462c9bcfb6fb0afc11c12c08511482b2673bcf",
+    "makespan": 9,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 5,
+      "a-repair": 2,
+      "b-inspection": 1,
+      "b-qc": 7,
+      "b-repair": 5
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "d4681a7f3b460c0111900a174bd577267d13409c5a3602ac6a29f880f7438941",
+    "makespan": 6,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 2,
+      "b-inspection": 2,
+      "b-qc": 5,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 1,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "65039ccc49479335484aab9d947f2ff2daa86d6637074ab0a63a48fbf48825f4",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 1,
+      "a-qc": 6,
+      "a-repair": 4,
+      "b-inspection": 0,
+      "b-qc": 4,
+      "b-repair": 1
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "a1d25de675dcd7747d64e587654f1604057ad4064f2c88de07d3598f0d6f1678",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 5,
+      "a-repair": 2,
+      "b-inspection": 2,
+      "b-qc": 7,
+      "b-repair": 5
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        3
+      ]
+    },
+    "horizon": 12,
+    "id": "47e73f982c381c14c2afef2a96774d5489d3db3df526e488428cea37e33966a1",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 1,
+      "a-qc": 6,
+      "a-repair": 4,
+      "b-inspection": 0,
+      "b-qc": 3,
+      "b-repair": 1
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        3
+      ]
+    },
+    "horizon": 12,
+    "id": "7345f501b0f239717c3fecdb9bb7f9d5cf1adfd9553b293bdf2ace5bf676d012",
+    "makespan": 10,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 6,
+      "a-repair": 4,
+      "b-inspection": 2,
+      "b-qc": 9,
+      "b-repair": 6
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "91ad96583dd37cdbb4c699cf74d43064677a95c85b484aaf26b9a462fb6407f3",
+    "makespan": 9,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 2,
+      "b-inspection": 2,
+      "b-qc": 7,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "5ecef19314b0b771b1564b156d83115aceb2037431e952bd0f3fe9b7ddbf25c5",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 2,
+      "b-inspection": 2,
+      "b-qc": 6,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "cc47071ad1d81af391e241345124b56820392ee3c7f4b36efabf81c7b5e09188",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 5,
+      "a-repair": 2,
+      "b-inspection": 2,
+      "b-qc": 7,
+      "b-repair": 5
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        0
+      ]
+    },
+    "horizon": 12,
+    "id": "141151909deaec4c3ae620eedd464ee4c00ce04cbd1bdd6f8066439ff1923272",
+    "makespan": 6,
+    "starts": {
+      "a-inspection": 1,
+      "a-qc": 5,
+      "a-repair": 3,
+      "b-inspection": 0,
+      "b-qc": 3,
+      "b-repair": 1
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        0
+      ]
+    },
+    "horizon": 12,
+    "id": "bc0970662f7f4567fc77a6a486585f819cd11bcf8701d7f0a20ebf5bc253340e",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 1,
+      "a-qc": 6,
+      "a-repair": 4,
+      "b-inspection": 0,
+      "b-qc": 4,
+      "b-repair": 1
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "c37426d0cc7aa59913c084701dca76c94993c15d4696a34a5437a6822caed7f6",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 2,
+      "a-qc": 6,
+      "a-repair": 4,
+      "b-inspection": 0,
+      "b-qc": 4,
+      "b-repair": 2
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "b507580ec1615528619551892492ab62dcaa1ceebd8705aefeb235b69fd128c1",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 2,
+      "a-qc": 7,
+      "a-repair": 5,
+      "b-inspection": 0,
+      "b-qc": 5,
+      "b-repair": 2
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "28000df0fceac769117a28d2ec3756ea26f369f23a032b851857bf89dc3c514e",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 2,
+      "a-qc": 7,
+      "a-repair": 4,
+      "b-inspection": 0,
+      "b-qc": 4,
+      "b-repair": 2
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "2d318a55965a26dec4997faa4d75b3e07b807a7b7872efe24c897c241f9f8175",
+    "makespan": 9,
+    "starts": {
+      "a-inspection": 2,
+      "a-qc": 8,
+      "a-repair": 5,
+      "b-inspection": 0,
+      "b-qc": 5,
+      "b-repair": 2
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        1
+      ]
+    },
+    "horizon": 12,
+    "id": "8a5be02fe639d84d772dc5508375aea98ceab4fc0e3399c8287147a17ee4c47c",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 2,
+      "b-inspection": 2,
+      "b-qc": 6,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        1
+      ]
+    },
+    "horizon": 12,
+    "id": "d75d98827a9a637dd0aa160ee5ab5db64235f604a3bf2ca1c9d23a73ad6374bd",
+    "makespan": 9,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 2,
+      "b-inspection": 2,
+      "b-qc": 7,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        1
+      ]
+    },
+    "horizon": 12,
+    "id": "208ade0dbf1150f326b0a341ccee9711c5ac00f2b6301cf5aed09e1d7d536628",
+    "makespan": 9,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 5,
+      "a-repair": 2,
+      "b-inspection": 2,
+      "b-qc": 7,
+      "b-repair": 5
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        1
+      ]
+    },
+    "horizon": 12,
+    "id": "2e1893dffe7524cfd5d2c83bbdfca192abea3ff280f37e8ef9775a79d1f7122b",
+    "makespan": 10,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 5,
+      "a-repair": 2,
+      "b-inspection": 2,
+      "b-qc": 8,
+      "b-repair": 5
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "fdb411dda17b5f8f01ee11b9828cb83fa44858259792f8aabfca725c56528893",
+    "makespan": 6,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 5,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 1,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "831834262492fbf6d8910254e7150b048aed0658b9b0c9cc0adacc6e42155903",
+    "makespan": 6,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 5,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "b6d736805324a7d9c48fd0e9418afa642a2db12a66712efd5ce28d04b85e9331",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 6,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "3ce38f2e6e7a51ba716d4f7ad227d91f058fff7a28431fed8c4fb63ba8399167",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 6,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 1,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "039a102f4c743d878fa2b833036ec8ee2d15e74f33883137d5945324058c628f",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 6,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "25d6f877b1177e7d889636544ff6e0be5df90a02282607429ef40ad77835dace",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 7,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "eb5f412218fd411e9dc4e9368b22babec0ec3b7f586e50f54ca1c62e696104ac",
+    "makespan": 6,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 2,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 4,
+      "b-repair": 2
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 1,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "6ce28df853cb478e8edd3c88f9943fdf423e53ba68d30289679be6aadfe110bf",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 2,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 5,
+      "b-repair": 2
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 1,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "0bbb9334b3222455db763076b6ce62f5863c0760f9a49a62d6bb6d7470f2fef4",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 6,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "45170bc40036afa0f4e1259778858634f5cb68324464b9f6e8838849d5d7067a",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 6,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "42b9375461f2eea5d8c75b2e895a6271e0a717c6ecf1c32e4aef02a7f7b03577",
+    "makespan": 9,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 7,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        0
+      ]
+    },
+    "horizon": 12,
+    "id": "3706e013fb1c3c5db86f4802f2aad2daea644401391ad6aacd52989392d1ae3d",
+    "makespan": 5,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 4,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 1,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        0
+      ]
+    },
+    "horizon": 12,
+    "id": "250a6e11f54a92fe5020b32f14ba3327c6cf3301b899e7f32df1c94593803898",
+    "makespan": 6,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 5,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        0
+      ]
+    },
+    "horizon": 12,
+    "id": "796b94085014fb858b9feffe238abcdb60aabff6348b7940ae70e7b59bf264d7",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 6,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        0
+      ]
+    },
+    "horizon": 12,
+    "id": "ece2baf468c1c6a57b5ad0118a03c9967446fdb01f03269937e1ef56ad8b80d2",
+    "makespan": 6,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 5,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 1,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        0
+      ]
+    },
+    "horizon": 12,
+    "id": "8d530b07f77c3cafd6e1a5c6612790c036f790fbed826340c45788bf954e815c",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 6,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        0
+      ]
+    },
+    "horizon": 12,
+    "id": "e8b9ef6f7fdb17d809bbb594bfed9e049ebffb9ae9f2cfee11bcf1b365629295",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 7,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "09fe0923a15dcb31f2d4edf9768ea39a32883fe4b4c090807ac38812b20c7db3",
+    "makespan": 5,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 2,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 4,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 1,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 1,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "c595df4cb4601e922f7f1663340a292eeee10e529ca0457bf970d77ca1b8941f",
+    "makespan": 6,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 2,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 5,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 1,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "fdac1e8c517a771459ff3ef25f6034f2ce7cc1999abe1f5bd11c93333086e5fe",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 2,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 6,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 1,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "2d4679d70df4b769c7a2928862b9fdea3428e7db5aacd768d654416fb41fe23a",
+    "makespan": 5,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 4,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 1,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "69d72d7bfb505350180d08c504b646e982f58560dec7b0b99f18ae86aba798d5",
+    "makespan": 6,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 5,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "35098e75917e8e700568590d99c8ea3cdbba6bb359bd5a0abe9c1f78cbc604b8",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 6,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "6cc5878dc9a3ecb83ab9c62c0ad36ffb639ecd80e817a3fe30b075f44c5d0471",
+    "makespan": 6,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 5,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 1,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "0064b803a3e4067304f1839e1bf7c0e7033e80979b41aa080ee77c48cef6f5ba",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 6,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "560a92d18fb9183538ffd83f98ff287dcc5fb341f2938ab6f7abee21e100805d",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 7,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "5333af3b7f1203507c3a8d08985088029f76417c6afd00540c7237200da4d5e7",
+    "makespan": 10,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 5,
+      "a-repair": 2,
+      "b-inspection": 2,
+      "b-qc": 8,
+      "b-repair": 5
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        0
+      ]
+    },
+    "horizon": 12,
+    "id": "988d9e0e636bd5815db41c7ab421f35c44bd6947c32504612a538128f0f4282b",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 2,
+      "a-qc": 6,
+      "a-repair": 4,
+      "b-inspection": 0,
+      "b-qc": 4,
+      "b-repair": 2
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 1,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        0
+      ]
+    },
+    "horizon": 12,
+    "id": "1ad2fe0b87bcae0aa197b58815442338de2ad853f4d5814a05d33f2f1671974e",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 2,
+      "a-qc": 7,
+      "a-repair": 5,
+      "b-inspection": 0,
+      "b-qc": 5,
+      "b-repair": 2
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 1,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        0
+      ]
+    },
+    "horizon": 12,
+    "id": "c02e856450b86389b430bdd792b23a1a77206c544f65211d3da4dd131186f44f",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 2,
+      "a-qc": 6,
+      "a-repair": 4,
+      "b-inspection": 0,
+      "b-qc": 4,
+      "b-repair": 2
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        0
+      ]
+    },
+    "horizon": 12,
+    "id": "00f205ddfba3c40e7b5848ea109698fcd68af00f74d63529e62796eeac067c15",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 2,
+      "a-qc": 7,
+      "a-repair": 5,
+      "b-inspection": 0,
+      "b-qc": 5,
+      "b-repair": 2
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        0
+      ]
+    },
+    "horizon": 12,
+    "id": "169d48fb68932b446f7f96a510139054438e03b6f3fea4f00a0316b80ebd8f8b",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 2,
+      "a-qc": 7,
+      "a-repair": 4,
+      "b-inspection": 0,
+      "b-qc": 4,
+      "b-repair": 2
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        0
+      ]
+    },
+    "horizon": 12,
+    "id": "54a27823adcde6f72d6b4afd216b2d6b0cd78d5d4790c0521555c2c83d59951f",
+    "makespan": 9,
+    "starts": {
+      "a-inspection": 2,
+      "a-qc": 8,
+      "a-repair": 5,
+      "b-inspection": 0,
+      "b-qc": 5,
+      "b-repair": 2
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "b64ad04121a9f219e6c60f3e4635a286fa6608ce4ee0b05855fcc76cf3d0e35d",
+    "makespan": 6,
+    "starts": {
+      "a-inspection": 1,
+      "a-qc": 5,
+      "a-repair": 3,
+      "b-inspection": 0,
+      "b-qc": 3,
+      "b-repair": 1
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "dbfb7e335d59053d652f4926e64522322b7ac351db5d21a735a2dd9736efcc0b",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 1,
+      "a-qc": 6,
+      "a-repair": 3,
+      "b-inspection": 0,
+      "b-qc": 3,
+      "b-repair": 1
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "95c67569383e7c1729e5b6fbe5b832a368a956d7d0a642337543fdcedcb7901c",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 2,
+      "b-inspection": 2,
+      "b-qc": 7,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "cce7cec8cbb0bea025fa4dc72d38d7d34059f4ead635237df4d3fbff1a6234b9",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 1,
+      "a-qc": 6,
+      "a-repair": 4,
+      "b-inspection": 0,
+      "b-qc": 4,
+      "b-repair": 1
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        0
+      ]
+    },
+    "horizon": 12,
+    "id": "c4984c8893d04afadb014c61f962d3677598083b5e4d1047a93bfc508447b6bb",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 2,
+      "b-inspection": 2,
+      "b-qc": 6,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "fec1c9d0acf7799c799eff09f01edf4f512fa70d54b05d45365b4b01a1c9229f",
+    "makespan": 5,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 2,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 4,
+      "b-repair": 2
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 1,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "125b71989620cbfc9a6f0305c1b742e68f5a7c719da4ad3d94f48a05e530ef58",
+    "makespan": 6,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 5,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "8e757a2f1724ed1b4faee758cd1388fad052c1fd763476a2d91865e621e38a13",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 6,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "f54cb4132615c9211c2fbe23fef53266a44ac61c7389730148b88ebce3318413",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 1,
+      "a-qc": 5,
+      "a-repair": 3,
+      "b-inspection": 0,
+      "b-qc": 3,
+      "b-repair": 1
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "22174e950331d7525215e83bd248941109a92b7c4acdc3a36086532c9407113d",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 1,
+      "a-qc": 6,
+      "a-repair": 4,
+      "b-inspection": 0,
+      "b-qc": 4,
+      "b-repair": 1
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "d1544dbfad21352722dc6f6c9e01c652e8551931ef6c3baf37b903fe41049cdb",
+    "makespan": 5,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 4,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 1,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "821f00f1c01a7d591ef61e504499b22b7aedaf2ae42e5d37220eb3ff1699f6d6",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 6,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "4bb0798bcbca2b092557b86fd6d70e44f020025c287398b1046e202f23d7ef75",
+    "makespan": 6,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 5,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 1,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "bcf4a70e6b39a1054ad1e892de77759b4dc73d3d7fc6461b4e54e200bfd8ab15",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 4,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 7,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        1
+      ]
+    },
+    "horizon": 12,
+    "id": "7a9dd181fa74ddb213f7e968eea313170d0d1910034fed26ccd768d0fe397430",
+    "makespan": 6,
+    "starts": {
+      "a-inspection": 1,
+      "a-qc": 5,
+      "a-repair": 3,
+      "b-inspection": 0,
+      "b-qc": 3,
+      "b-repair": 2
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 1,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        1
+      ]
+    },
+    "horizon": 12,
+    "id": "a84c12fe3f2472239131d838293a1cf78a582dab726dd6034c8074aad02abf34",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 1,
+      "a-qc": 6,
+      "a-repair": 4,
+      "b-inspection": 0,
+      "b-qc": 4,
+      "b-repair": 2
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        1
+      ]
+    },
+    "horizon": 12,
+    "id": "574ea56484a6c830dbfb22a4aca22f9d12d9324136d55d75d5f37d7c06e22268",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 1,
+      "a-qc": 7,
+      "a-repair": 5,
+      "b-inspection": 0,
+      "b-qc": 5,
+      "b-repair": 2
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        1
+      ]
+    },
+    "horizon": 12,
+    "id": "e5a9c2d5b021ca20b6f658a5974bc963cfb290d29020cb9ea5b3d95d5f0d9bc2",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 1,
+      "a-qc": 6,
+      "a-repair": 3,
+      "b-inspection": 0,
+      "b-qc": 3,
+      "b-repair": 2
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 1,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        1
+      ]
+    },
+    "horizon": 12,
+    "id": "03db3c550eb9c515f2932910861a8202be5c67939cb2d318e87b6188952fd0f3",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 1,
+      "a-qc": 7,
+      "a-repair": 4,
+      "b-inspection": 0,
+      "b-qc": 4,
+      "b-repair": 2
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        1
+      ]
+    },
+    "horizon": 12,
+    "id": "bc0af3ff3b18c01afc1488033c8dca25a997c87b88ad3cf36ca71c7386340127",
+    "makespan": 9,
+    "starts": {
+      "a-inspection": 1,
+      "a-qc": 8,
+      "a-repair": 5,
+      "b-inspection": 0,
+      "b-qc": 5,
+      "b-repair": 2
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "8066516c3aa9b4838de64614c9d64a6319590098b854dea2a7e9b25ccd55fb1b",
+    "makespan": 6,
+    "starts": {
+      "a-inspection": 1,
+      "a-qc": 5,
+      "a-repair": 3,
+      "b-inspection": 0,
+      "b-qc": 3,
+      "b-repair": 1
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "c872af8e78c29b0dae4d44aa4abcd2b50437f93c35d8b3532973c5cdcc1a7499",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 1,
+      "a-qc": 6,
+      "a-repair": 3,
+      "b-inspection": 0,
+      "b-qc": 3,
+      "b-repair": 1
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        0
+      ]
+    },
+    "horizon": 12,
+    "id": "af9089118b5f9aa94028ad0e602c535ec857ff204731d212dc4511ac8c099505",
+    "makespan": 6,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 5,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        3
+      ]
+    },
+    "horizon": 12,
+    "id": "e54bf7f2985557f4fe81eab905d3afb1837e54bcc197800719c8f5e4d9f40dee",
+    "makespan": 9,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 6,
+      "a-repair": 4,
+      "b-inspection": 2,
+      "b-qc": 8,
+      "b-repair": 6
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        3
+      ]
+    },
+    "horizon": 12,
+    "id": "34692792460cbb3e854a35130463c4f351b78011bc73950063ab2d16d6db2e43",
+    "makespan": 10,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 7,
+      "a-repair": 4,
+      "b-inspection": 2,
+      "b-qc": 9,
+      "b-repair": 7
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "bb56085fb97527213019264e77f6b47e350026ffdd9978a2edfeba61cd2fceae",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 1,
+      "a-qc": 5,
+      "a-repair": 3,
+      "b-inspection": 0,
+      "b-qc": 2,
+      "b-repair": 1
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 1,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "65e1b97bede83066861dc3fd963af45f8ab60fd53a4887ed450d2d60c6c26fb1",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 1,
+      "a-qc": 6,
+      "a-repair": 3,
+      "b-inspection": 0,
+      "b-qc": 2,
+      "b-repair": 1
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 1,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "6a039692b8e39fca4c3157bcb2d7bb7e2a8f6c334fb1f4043ef7cbd00f9718e7",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 1,
+      "a-qc": 6,
+      "a-repair": 3,
+      "b-inspection": 0,
+      "b-qc": 3,
+      "b-repair": 1
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "80750c9dc01f45c5ef9ff439a4a4d7ec718635a42dfdd3b0c2c7998600987d9b",
+    "makespan": 9,
+    "starts": {
+      "a-inspection": 1,
+      "a-qc": 7,
+      "a-repair": 4,
+      "b-inspection": 0,
+      "b-qc": 4,
+      "b-repair": 1
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        2
+      ]
+    },
+    "horizon": 12,
+    "id": "bbad9a6feb2827ed47674b74a6a2ad0b4bbd85174c415abb7ff3e4606e295099",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 5,
+      "a-repair": 3,
+      "b-inspection": 2,
+      "b-qc": 7,
+      "b-repair": 5
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 1,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        2
+      ]
+    },
+    "horizon": 12,
+    "id": "ae3c4153eb9243b7fddca4cc5ead3ae929bac0950c7b3401aadeeccd10b0be61",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 5,
+      "a-repair": 3,
+      "b-inspection": 2,
+      "b-qc": 7,
+      "b-repair": 5
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        2
+      ]
+    },
+    "horizon": 12,
+    "id": "60aea1e2f85db25d7857dd76d4fb95ea7db9d8beba4c50ef34ad4fc5da252345",
+    "makespan": 9,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 5,
+      "a-repair": 3,
+      "b-inspection": 2,
+      "b-qc": 8,
+      "b-repair": 5
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        2
+      ]
+    },
+    "horizon": 12,
+    "id": "3575cb4e294fdb78732e12c178aae169fabd40903d146cbb86cbef0617a4e566",
+    "makespan": 9,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 6,
+      "a-repair": 3,
+      "b-inspection": 2,
+      "b-qc": 8,
+      "b-repair": 6
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 1,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        2
+      ]
+    },
+    "horizon": 12,
+    "id": "6e6aca940df9d233d1b1ebf9e0e76b4cdb29ee1adc3b4511754f578a778c15bc",
+    "makespan": 9,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 6,
+      "a-repair": 3,
+      "b-inspection": 2,
+      "b-qc": 8,
+      "b-repair": 6
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        2
+      ]
+    },
+    "horizon": 12,
+    "id": "2008d6cf660d4f23ca5ccc4ee09f4ce03052c4e5032ce9af7031e821517d1b76",
+    "makespan": 10,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 6,
+      "a-repair": 3,
+      "b-inspection": 2,
+      "b-qc": 9,
+      "b-repair": 6
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        2
+      ]
+    },
+    "horizon": 12,
+    "id": "7d15164ac49ad32e20d86e1a7313d69a46e7198249d51dc67b7727dbe4986eca",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 7,
+      "a-repair": 5,
+      "b-inspection": 1,
+      "b-qc": 5,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        0
+      ]
+    },
+    "horizon": 12,
+    "id": "734ca8dde2ec34d68b566c590aff0d586d9e58d97f44a40e0be6fe3987587b67",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 2,
+      "b-inspection": 2,
+      "b-qc": 5,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 1,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        0
+      ]
+    },
+    "horizon": 12,
+    "id": "2955d9c8ba9a4bc122476728b8693de8846568f56653e90713ee19bcc795af35",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 1,
+      "a-qc": 5,
+      "a-repair": 3,
+      "b-inspection": 0,
+      "b-qc": 3,
+      "b-repair": 1
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        0
+      ]
+    },
+    "horizon": 12,
+    "id": "e2275373d18745ca9cb864701f28dfb8365ca6075872c1837110f45b3c254810",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 1,
+      "a-qc": 6,
+      "a-repair": 3,
+      "b-inspection": 0,
+      "b-qc": 3,
+      "b-repair": 1
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        2
+      ]
+    },
+    "horizon": 12,
+    "id": "f381b5333405fe4cca8adda13b42dc3e63b283f6b439e12f0c07a7bcbef6baf2",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 5,
+      "a-repair": 3,
+      "b-inspection": 1,
+      "b-qc": 7,
+      "b-repair": 5
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        2
+      ]
+    },
+    "horizon": 12,
+    "id": "0bc8b2aa94f7d2d78878105fe1c628cc06719240ca91825fd58749751853985f",
+    "makespan": 9,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 6,
+      "a-repair": 3,
+      "b-inspection": 1,
+      "b-qc": 8,
+      "b-repair": 6
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "275bdd704c8c016b14fa4912c9e0af1cdf4d13b609cb438ecc5e68a2bf0825e9",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 5,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "753aaae30d192670678bcad2d91d8b805c17c9e9dafbb8dc75be797f5ed7ca9d",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 6,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        3
+      ]
+    },
+    "horizon": 12,
+    "id": "9a0ff3fda818d40f003663f8d387fefb480088e84e82b50ed46cc3555f9a24c1",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 1,
+      "a-qc": 5,
+      "a-repair": 4,
+      "b-inspection": 0,
+      "b-qc": 3,
+      "b-repair": 1
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 1,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        3
+      ]
+    },
+    "horizon": 12,
+    "id": "502b85f68c11fa61f18779273d678e563f0c6c80e5eb9d8de3e78dd991f6bc6e",
+    "makespan": 9,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 2,
+      "b-inspection": 2,
+      "b-qc": 7,
+      "b-repair": 4
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 1,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        3
+      ]
+    },
+    "horizon": 12,
+    "id": "ebd4531165d6e453d240f039e7b658df1bc692406882ce1b9e5dff56ac514329",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 1,
+      "a-qc": 6,
+      "a-repair": 4,
+      "b-inspection": 0,
+      "b-qc": 3,
+      "b-repair": 1
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        3
+      ]
+    },
+    "horizon": 12,
+    "id": "a57e4e832c0f108e4607fa746468ba92c6e736c41ccd5f9d966fc01dab1ea77e",
+    "makespan": 11,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 6,
+      "a-repair": 4,
+      "b-inspection": 2,
+      "b-qc": 9,
+      "b-repair": 6
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        3
+      ]
+    },
+    "horizon": 12,
+    "id": "335cf3d54a7544a2c297c672e1608a2c5499d442661dde303bcabc8c331d867b",
+    "makespan": 9,
+    "starts": {
+      "a-inspection": 1,
+      "a-qc": 7,
+      "a-repair": 4,
+      "b-inspection": 0,
+      "b-qc": 3,
+      "b-repair": 1
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        3
+      ]
+    },
+    "horizon": 12,
+    "id": "4a1fdd1127d83b5bc06a16179707aa054886b182f2fb9b95d9d2987b33495294",
+    "makespan": 12,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 7,
+      "a-repair": 4,
+      "b-inspection": 2,
+      "b-qc": 10,
+      "b-repair": 7
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        2
+      ]
+    },
+    "horizon": 12,
+    "id": "c04cb8ab56133406ff060ebf6e43deedaa16e3f557986ce269a8c77107fbf10d",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 2,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 5,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 1,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        2
+      ]
+    },
+    "horizon": 12,
+    "id": "88b6fe06550dae205ab34eb4ae293768f74cd2c6dd37f6c224051019f3c866d1",
+    "makespan": 8,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 2,
+      "a-repair": 1,
+      "b-inspection": 1,
+      "b-qc": 6,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 1,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        2
+      ]
+    },
+    "horizon": 12,
+    "id": "e7e2b314af902ebf35ab810113b61784fa2253f61d27b747d5b827e5adeb9d94",
+    "makespan": 9,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 8,
+      "a-repair": 6,
+      "b-inspection": 1,
+      "b-qc": 6,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 2,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        2
+      ]
+    },
+    "horizon": 12,
+    "id": "67ec7582ceb4797ed8589d8e1f2d72e9985aa67dfe9cf74471ab2685e30faf1e",
+    "makespan": 9,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 8,
+      "a-repair": 5,
+      "b-inspection": 1,
+      "b-qc": 5,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {
+      "repair": [
+        2
+      ]
+    },
+    "horizon": 12,
+    "id": "4a15ae6e007dccb3de0d026a40c7d62673295ecd44fd57f71eacc2e27d92db63",
+    "makespan": 10,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 9,
+      "a-repair": 6,
+      "b-inspection": 1,
+      "b-qc": 6,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 1,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 1,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 2,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 2,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "6fd73540be5401cc7fc9c4591fbc59b622f3ef90932a56d551952d33d9925014",
+    "makespan": 6,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 2,
+      "b-inspection": 2,
+      "b-qc": 5,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 1,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 2,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "cd6ffbf7c63d7d05632981d2768edd6498d9647dda267eb8bf857538aad9207d",
+    "makespan": 7,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 3,
+      "a-repair": 2,
+      "b-inspection": 2,
+      "b-qc": 6,
+      "b-repair": 3
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 1,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  },
+  {
+    "closed": {},
+    "horizon": 12,
+    "id": "7811caaced6e1e90e5f3b67201df53573c05f00655a6f7d33d4b6f41eb10f79f",
+    "makespan": 9,
+    "starts": {
+      "a-inspection": 0,
+      "a-qc": 5,
+      "a-repair": 2,
+      "b-inspection": 2,
+      "b-qc": 8,
+      "b-repair": 5
+    },
+    "tasks": [
+      {
+        "after": [],
+        "duration": 2,
+        "id": "a-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "a-inspection"
+        ],
+        "duration": 3,
+        "id": "a-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "a-repair"
+        ],
+        "duration": 2,
+        "id": "a-qc",
+        "machine": "qc"
+      },
+      {
+        "after": [],
+        "duration": 1,
+        "id": "b-inspection",
+        "machine": "inspection"
+      },
+      {
+        "after": [
+          "b-inspection"
+        ],
+        "duration": 3,
+        "id": "b-repair",
+        "machine": "repair"
+      },
+      {
+        "after": [
+          "b-repair"
+        ],
+        "duration": 1,
+        "id": "b-qc",
+        "machine": "qc"
+      }
+    ]
+  }
+]

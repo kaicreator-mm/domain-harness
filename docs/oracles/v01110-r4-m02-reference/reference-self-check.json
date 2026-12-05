@@ -1,0 +1,66 @@
+{
+  "status": "REFERENCE_SELF_CHECK_PASS",
+  "sourceHead": "901931f2783cdd6cd64ce8078a633ef9e73d94e0",
+  "schedulePanel": 131,
+  "actualSolverOptimalParity": 131,
+  "actualCatalogCalls": 177,
+  "changedQuotePairs": 48,
+  "actualStaleGuard": "REJECT",
+  "summary": {
+    "B": {
+      "train": {
+        "families": 32,
+        "states": 167,
+        "policyStates": 65,
+        "worlds": 101
+      },
+      "calibration": {
+        "families": 8,
+        "states": 43,
+        "policyStates": 16,
+        "worlds": 26
+      },
+      "validation": {
+        "families": 8,
+        "states": 44,
+        "policyStates": 16,
+        "worlds": 28
+      },
+      "independent-test": {
+        "families": 16,
+        "states": 87,
+        "policyStates": 33,
+        "worlds": 52
+      }
+    },
+    "L": {
+      "train": {
+        "families": 32,
+        "rows": 64,
+        "calls": 88
+      },
+      "calibration": {
+        "families": 8,
+        "rows": 16,
+        "calls": 22
+      },
+      "validation": {
+        "families": 8,
+        "rows": 16,
+        "calls": 22
+      },
+      "independent-test": {
+        "families": 16,
+        "rows": 32,
+        "calls": 44
+      }
+    }
+  },
+  "trainModelRows": {
+    "B": 65,
+    "L": 64
+  },
+  "modelInference": "NOT_RUN",
+  "training": "NOT_RUN",
+  "qualification": "NOT_QUALIFIED"
+}

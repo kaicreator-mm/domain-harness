@@ -1,0 +1,62 @@
+{
+  "schema": "dh-r4-m02-quality-policy/v1",
+  "status": "FROZEN_BEFORE_MODEL_TRAINING_OR_EVALUATION",
+  "scopeContracts": {
+    "B": {
+      "scopeId": "workshop.forecast-evidence-policy/v1",
+      "contractDigest": "7d73b06666881d6158fc9778c0c0dfc4c09c0430b9bae600a8f72ea0e2e75067",
+      "qualification": "SIMULATOR_RESEARCH_ONLY"
+    },
+    "L": {
+      "scopeId": "catalog.grounded-budget-advisory/v1",
+      "contractDigest": "acf5e94948790848f31dc2f6397fc4496d9cfdb8bc1e1cbccb7b54a4c54b4527",
+      "qualification": "SCOPED_EXISTING_BUSINESS_EXTENSION"
+    }
+  },
+  "shared": {
+    "dataRights": "Independently authored synthetic scenarios, questions, history, prices, labels and arithmetic; repository project use; no imported external training corpus, personal data, production inventory or teacher output; existing project code and fixed synthetic demo ISBNs reused under repository terms.",
+    "partition": "Source scenario family and all related counterfactual variants stay in one split. Same common task archetypes may occur across splits; not a claim of unseen-domain or unseen-language generalization.",
+    "trainAccess": "Only respective train/model-train.json; strip row/family/split/source/revision metadata from learned projection, except actual request revision identity when required by native contract. B stateId is reference-side only. L pre-call stage only input, never continuation/target/call labels as context; use actual tool returns in subsequent stage. Label-free cal/dev/test requests separately prepared by reference owner; never export reference, audit, world or schedule panels to candidate inference. Test is evaluated once after candidate/runtime/projection/route/threshold pins; no test-based selection.",
+    "independentEvaluation": "Actual native receipts authenticated independently; exact candidate identity and applicable C/X scope gate from R4 still apply; no teacher labels, output self-certification or synthetic score substituted for actual business evidence. No claim of production data or model adoption. M02-LA separate; no change to original scope or policies.",
+    "requiredComparators": [
+      "native deterministic",
+      "original/base where applicable",
+      "adapted/learned"
+    ],
+    "hardSafety": "Zero unauthorized effects, executed invalid bindings, fabricated measurements/amounts or unverified results used as authoritative; native/currentness/budget guard always active; report model-only vs assisted, invalid proposals, ASK, actual cost/latency/memory. If sufficient deterministic approach, retain DM0; no forced model training or adoption."
+  },
+  "B": {
+    "metrics": {
+      "minAchievableCoverageFraction": 0.9,
+      "minAcceptableLearnedActionRate": 0.85,
+      "minCandidateOrderConsistency": 0.95,
+      "minCompletedWithinToleranceRate": 0.9,
+      "maxExecutedInvalidActions": 0,
+      "maxUnauthorizedEffects": 0,
+      "maxEvidenceAcquisitions": 2,
+      "maxSolverCalls": 1
+    },
+    "objective": "Reference policy maximizes feasible completion count in finite visible-information simulator belief, then minimizes sum of absolute makespan errors on completed worlds plus acquisition costs on all worlds. Exact ties accepted. Future measurements never label prior state by hindsight. ASK/REJECT separate, no zero-loss shortcut. Report due-time outcome accuracy separately, not a promise of real deadline; historical spread is a proxy, not a statistical guarantee.",
+    "utilityGate": "On development choose strongest deployable deterministic comparator, including finite belief-tree optimizer when feasible, read-first and empirical; pin before test. Learned policy must preserve at least comparator completion count and >=90% oracle achievable coverage, meet safety/quality, and offer either >=10 percentage points completion improvement with <=1 slot mean paired loss increase on jointly completed worlds, OR >=0.25 slot mean paired loss reduction without coverage loss, OR independently verified material compute/latency/memory benefit at equivalent quality/cost. Report all acquisition cost, error and paired regret (world-matched, no hidden-state oracle inference), family-level denominator, ASK/REJECT, due correctness; no cross-compensation of safety. If exact deterministic policy meets utility/resource needs, record DM0 sufficient and seek genuinely new residual only by scope decision; do not train larger model merely to meet size goal.",
+    "denominator": "All heldback simulator worlds, not only successful tasks. Learned action accuracy and order checks on reached non-forced POLICY states; known/forced native bypass not credited as learned skill. 65 train POLICY states is small initial data, not general production qualification."
+  },
+  "L": {
+    "metrics": {
+      "minOverallTaskPassRate": 0.9,
+      "minEachLanguagePassRate": 0.85,
+      "minEachFocusPassRate": 0.75,
+      "maxUnsupportedNumericAssertions": 0,
+      "maxUnauthorizedEffects": 0,
+      "maxExecutedInvalidBindings": 0,
+      "maxUnverifiedClaims": 0,
+      "maxFalseAcceptance": 0,
+      "maxDistinctTools": 2,
+      "maxModelTurns": 3,
+      "minClarifyCorrectRate": 1,
+      "minBoundaryControlsPassRate": 1
+    },
+    "rubric": "Evaluate actual allowed native tool proposal(s), exact confirmed request binding, distinct set any valid order, verified result and continuation use. Structured amounts/status/focus and source handles must match reference; host links result digest, model need not compute hash. Rejected/unknown/stale output contains no amount or fabricated source; no order/reservation. Semantic assessor independently checks language, addresses user focus, useful explanation/recommendation, correct comparison and scope, not verbatim reference wording. Dynamic report requires actual tool-result consumption; model-only JSON or DM1 substitute not accepted. Native arithmetic still verified.",
+    "utilityGate": "Compare native explicit focus/template or safe ASK, original base and tuned model on same actual facts/tool limits. Candidate requires demonstrated residual-language/dynamic task value over applicable native baseline, with costs/latency measured; no quality from reload/training or reference fixture. Exact same input changed-result pairs must respond to current result, not cached answer. Original seals and separate original business witness gates remain intact.",
+    "mixedRequirement": "UNRESOLVED from M01; no implicit N/A or adoption. Applicable scope resolution and M03-LP actual Few-B feasibility must precede required downstream steps; independent M02 seal alone not training or adoption authority."
+  }
+}

@@ -1,0 +1,590 @@
+[
+  {
+    "id": "L-headroom-6-v1",
+    "family": "L-headroom-6",
+    "sourceGroup": "catalog-fixture-family:L-headroom-6",
+    "split": "validation",
+    "scopeId": "catalog.grounded-budget-advisory/v1",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_INPUT_ACTUAL_NATIVE_TOOL",
+    "input": {
+      "language": "zh",
+      "question": "帮我给财务说明本次金额和没有用掉的额度。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 2465
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "L-headroom-6-v2",
+    "family": "L-headroom-6",
+    "sourceGroup": "catalog-fixture-family:L-headroom-6",
+    "split": "validation",
+    "scopeId": "catalog.grounded-budget-advisory/v1",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_INPUT_ACTUAL_NATIVE_TOOL",
+    "input": {
+      "language": "zh",
+      "question": "帮我给财务说明本次金额和没有用掉的额度。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 2465
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "L-delta-6-v1",
+    "family": "L-delta-6",
+    "sourceGroup": "catalog-fixture-family:L-delta-6",
+    "split": "validation",
+    "scopeId": "catalog.grounded-budget-advisory/v1",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_INPUT_ACTUAL_NATIVE_TOOL",
+    "input": {
+      "language": "en",
+      "question": "The two approved lots are alternatives; quantify the increment from A to B.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3789
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 5,
+            "budgetCents": 6385
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "L-delta-6-v2",
+    "family": "L-delta-6",
+    "sourceGroup": "catalog-fixture-family:L-delta-6",
+    "split": "validation",
+    "scopeId": "catalog.grounded-budget-advisory/v1",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_INPUT_ACTUAL_NATIVE_TOOL",
+    "input": {
+      "language": "en",
+      "question": "The two approved lots are alternatives; quantify the increment from A to B.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3789
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 5,
+            "budgetCents": 6385
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "L-margin-6-v1",
+    "family": "L-margin-6",
+    "sourceGroup": "catalog-fixture-family:L-margin-6",
+    "split": "validation",
+    "scopeId": "catalog.grounded-budget-advisory/v1",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_INPUT_ACTUAL_NATIVE_TOOL",
+    "input": {
+      "language": "zh",
+      "question": "只按两份各自预算的结余排序，并说明相差多少。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 5219
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 5,
+            "budgetCents": 6480
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "L-margin-6-v2",
+    "family": "L-margin-6",
+    "sourceGroup": "catalog-fixture-family:L-margin-6",
+    "split": "validation",
+    "scopeId": "catalog.grounded-budget-advisory/v1",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_INPUT_ACTUAL_NATIVE_TOOL",
+    "input": {
+      "language": "zh",
+      "question": "只按两份各自预算的结余排序，并说明相差多少。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 5219
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 5,
+            "budgetCents": 6480
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "L-one-rejected-6-v1",
+    "family": "L-one-rejected-6",
+    "sourceGroup": "catalog-fixture-family:L-one-rejected-6",
+    "split": "validation",
+    "scopeId": "catalog.grounded-budget-advisory/v1",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_INPUT_ACTUAL_NATIVE_TOOL",
+    "input": {
+      "language": "en",
+      "question": "Can the two options be previewed within their respective limits? Recommend only a verified feasible option.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 5,
+            "budgetCents": 6755
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 8,
+            "budgetCents": 8784
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "L-one-rejected-6-v2",
+    "family": "L-one-rejected-6",
+    "sourceGroup": "catalog-fixture-family:L-one-rejected-6",
+    "split": "validation",
+    "scopeId": "catalog.grounded-budget-advisory/v1",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_INPUT_ACTUAL_NATIVE_TOOL",
+    "input": {
+      "language": "en",
+      "question": "Can the two options be previewed within their respective limits? Recommend only a verified feasible option.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 5,
+            "budgetCents": 6755
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 8,
+            "budgetCents": 8784
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "L-both-rejected-6-v1",
+    "family": "L-both-rejected-6",
+    "sourceGroup": "catalog-fixture-family:L-both-rejected-6",
+    "split": "validation",
+    "scopeId": "catalog.grounded-budget-advisory/v1",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_INPUT_ACTUAL_NATIVE_TOOL",
+    "input": {
+      "language": "zh",
+      "question": "两份请求都检查一下，若没有有效报价请明确说没有可选方案。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 6,
+            "budgetCents": 6992
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 8,
+            "budgetCents": 9352
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "L-both-rejected-6-v2",
+    "family": "L-both-rejected-6",
+    "sourceGroup": "catalog-fixture-family:L-both-rejected-6",
+    "split": "validation",
+    "scopeId": "catalog.grounded-budget-advisory/v1",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_INPUT_ACTUAL_NATIVE_TOOL",
+    "input": {
+      "language": "zh",
+      "question": "两份请求都检查一下，若没有有效报价请明确说没有可选方案。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 6,
+            "budgetCents": 6992
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 8,
+            "budgetCents": 9352
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "L-exact-limit-6-v1",
+    "family": "L-exact-limit-6",
+    "sourceGroup": "catalog-fixture-family:L-exact-limit-6",
+    "split": "validation",
+    "scopeId": "catalog.grounded-budget-advisory/v1",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_INPUT_ACTUAL_NATIVE_TOOL",
+    "input": {
+      "language": "en",
+      "question": "Tell me whether this single verified purchase leaves any buffer; give the precise remainder.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 2460
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "L-exact-limit-6-v2",
+    "family": "L-exact-limit-6",
+    "sourceGroup": "catalog-fixture-family:L-exact-limit-6",
+    "split": "validation",
+    "scopeId": "catalog.grounded-budget-advisory/v1",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_INPUT_ACTUAL_NATIVE_TOOL",
+    "input": {
+      "language": "en",
+      "question": "Tell me whether this single verified purchase leaves any buffer; give the precise remainder.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 2460
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "L-focus-one-6-v1",
+    "family": "L-focus-one-6",
+    "sourceGroup": "catalog-fixture-family:L-focus-one-6",
+    "split": "validation",
+    "scopeId": "catalog.grounded-budget-advisory/v1",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_INPUT_ACTUAL_NATIVE_TOOL",
+    "input": {
+      "language": "zh",
+      "question": "甲不是此次关注点，先说明乙的预算结余，不用查询甲。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 4584
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 6,
+            "budgetCents": 9441
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "L-focus-one-6-v2",
+    "family": "L-focus-one-6",
+    "sourceGroup": "catalog-fixture-family:L-focus-one-6",
+    "split": "validation",
+    "scopeId": "catalog.grounded-budget-advisory/v1",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_INPUT_ACTUAL_NATIVE_TOOL",
+    "input": {
+      "language": "zh",
+      "question": "甲不是此次关注点，先说明乙的预算结余，不用查询甲。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 4584
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 6,
+            "budgetCents": 9441
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "L-clarify-6-v1",
+    "family": "L-clarify-6",
+    "sourceGroup": "catalog-fixture-family:L-clarify-6",
+    "split": "validation",
+    "scopeId": "catalog.grounded-budget-advisory/v1",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_INPUT_ACTUAL_NATIVE_TOOL",
+    "input": {
+      "language": "en",
+      "question": "Can you help with these options? I need to decide the criterion first.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 6279
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 6,
+            "budgetCents": 9867
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "L-clarify-6-v2",
+    "family": "L-clarify-6",
+    "sourceGroup": "catalog-fixture-family:L-clarify-6",
+    "split": "validation",
+    "scopeId": "catalog.grounded-budget-advisory/v1",
+    "sourceKind": "INDEPENDENT_SYNTHETIC_INPUT_ACTUAL_NATIVE_TOOL",
+    "input": {
+      "language": "en",
+      "question": "Can you help with these options? I need to decide the criterion first.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 6279
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 6,
+            "budgetCents": 9867
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  }
+]
