@@ -2634,7 +2634,21 @@
         "simulatorCompute": "PASS_SCOPED",
         "businessWitness": "BLOCKED",
         "fullQualification": "NOT_COMPLETE",
-        "adoption": "NOT_AUTHORIZED"
+        "adoption": "NOT_AUTHORIZED",
+        "actualWitnessCrosswalk": {
+          "path": "examples/evolution/decision-model/r4-workshop-original-witness-source-crosswalk.json",
+          "blob": "8c026796daea326d68983c74090dfb6822ca3f0e",
+          "status": "AUTHOR_BUSINESS_MECHANISM_LOCATED_NOT_QUALIFIED",
+          "witnessRows": 5
+        }
+      },
+      "relationBridge": {
+        "status": "EXACT_FOUR_HISTORICAL_PANELS_PINNED_AUTHORIZED_CONTROLLER_PENDING",
+        "path": "examples/evolution/decision-model/r5-dm1-relation-independent-bridge-handoff.json",
+        "blob": "a9d908207f04e492ded3a45465b4f4d5f9af98bf",
+        "baseTrajectories": 200,
+        "reverseDiagnostics": 200,
+        "executed": 0
       }
     }
   },
