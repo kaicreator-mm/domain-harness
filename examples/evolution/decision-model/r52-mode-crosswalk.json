@@ -1,0 +1,2839 @@
+{
+  "status": "ACTUAL_EXACT_MODE_CROSSWALK_AND_NATIVE_SEMANTIC_RECHECK",
+  "sourcePins": {
+    "reg": {
+      "blob": "81663a8986e597ec36aa9d762a9cd673d73b68f5",
+      "sha256": "600ae8a07599cdd7e5799f72dc1c56e3ea3915f5443d8b653f681bda6c3f03c7"
+    },
+    "recon": {
+      "blob": "de7cf54a672dbcabc699300cccb8cb4a002d18db",
+      "sha256": "34bbdde14333962fd5e45c0005896146545fed88e6daae7e52de54105eb1fafb"
+    },
+    "cat": {
+      "blob": "59a896284f34d19de35bfcefe9c00162f4095731",
+      "sha256": "87b0a55647e48e2bfcfe68722996e235bfbd219ab44784500e87b9b60d0067e5"
+    },
+    "sup": {
+      "blob": "f532776dc5689a95434cb70089a5d812628239f0",
+      "sha256": "0342e918f7ae8bc9662cad498eff91d3c852a31312dcb5148d60a54924b61685"
+    },
+    "lock": {
+      "blob": "5eba6dbef0b8345c47cfecab47e9e765bc2cce90",
+      "sha256": "84f6447ed741d918190c0124eebc666b858cbb1b383e77e842e0d0e502cbbe33"
+    },
+    "eval": {
+      "blob": "ca7be358ccad0e7ca23ba2539d1c5e80c78b5c63",
+      "sha256": "5f832017dbb95eef749c9436423d39be905eec83d71f1381ad883ce102136389"
+    },
+    "exec": {
+      "blob": "950fa762bbfb50d6a3895442a0968c5a717e731a",
+      "sha256": "8d6374b698e83558a057745eba98efa727f98a15aa31f998988162f77a766950"
+    },
+    "p07": {
+      "blob": "27babab2e50fa62384ed558465ba6bf72a81ecf3",
+      "sha256": "85d0c38f3befa1a29517aa48be9c8a9d8973f00ccd88166649eb6904a88247e9"
+    },
+    "fit": {
+      "blob": "1205834228f60023c69285f4d893eb6fdeabc485",
+      "sha256": "fbdc9a0fc37d788aad81e023e8a012a69fd51f527444fff61b55583326242ca4"
+    },
+    "collect": {
+      "blob": "59be4682bdf19bb9d898b396d7f2e6773055fb49",
+      "sha256": "410bb0cd5c34142515cfab98627efbfb0a0fbfc25c630a5ff020f82205739d1e"
+    }
+  },
+  "referenceSha256": "c53e161a5b3a66238d084be684f8589fed7872521eb384c95922933b87ef75bb",
+  "registeredRecipes": 16,
+  "modelRows": 32,
+  "researchPanels": 96,
+  "resourcePairs": 44,
+  "successorTrajectories": 11280,
+  "assisted": {
+    "panels": 6,
+    "trajectories": 480,
+    "independentOptimizerChecks": 480,
+    "positiveUtility": 0,
+    "scope": "finite inventory quantity selection; not general combinatorial solver or original Workshop"
+  },
+  "evidenceChoice": {
+    "panels": 15,
+    "trajectories": 9600,
+    "actualReadStepsRechecked": 9280
+  },
+  "modes": [
+    {
+      "id": "DP01",
+      "registeredRecipes": [
+        "tabular-risk-01",
+        "tabular-risk-02",
+        "tabular-risk-03",
+        "tabular-risk-04",
+        "tabular-risk-05",
+        "tabular-risk-06",
+        "tabular-risk-07",
+        "tabular-risk-08",
+        "tabular-risk-09",
+        "tabular-risk-10",
+        "temporal-risk-01",
+        "temporal-risk-02"
+      ],
+      "originalModelRows": 24,
+      "currentEvidence": [
+        {
+          "group": "P07",
+          "status": "SCOPED_ACTUAL_UPDATE_FORMAL_RETENTION_OPEN",
+          "collection": 240,
+          "postUpdate": 480
+        }
+      ],
+      "disposition": "SCOPED_EVIDENCE_MAPPED",
+      "aggregateClosure": false
+    },
+    {
+      "id": "DP02",
+      "registeredRecipes": [],
+      "originalModelRows": 0,
+      "currentEvidence": [
+        {
+          "group": "P02",
+          "status": "DISTINCT_SUCCESSOR_ACTUAL_NEGATIVE",
+          "panels": 21
+        }
+      ],
+      "disposition": "SCOPED_EVIDENCE_MAPPED",
+      "aggregateClosure": false
+    },
+    {
+      "id": "DP03",
+      "registeredRecipes": [
+        "set-ranking-01",
+        "set-ranking-02",
+        "set-ranking-03",
+        "topology-dependency-01"
+      ],
+      "originalModelRows": 8,
+      "currentEvidence": [],
+      "disposition": "SCOPED_EVIDENCE_MAPPED",
+      "aggregateClosure": false
+    },
+    {
+      "id": "DP04",
+      "registeredRecipes": [],
+      "originalModelRows": 0,
+      "currentEvidence": [
+        {
+          "group": "P02",
+          "status": "DISTINCT_SUCCESSOR_ACTUAL_NEGATIVE",
+          "panels": 21
+        }
+      ],
+      "disposition": "SCOPED_EVIDENCE_MAPPED",
+      "aggregateClosure": false
+    },
+    {
+      "id": "DP05",
+      "registeredRecipes": [
+        "temporal-risk-01",
+        "temporal-risk-02"
+      ],
+      "originalModelRows": 4,
+      "currentEvidence": [],
+      "disposition": "SCOPED_EVIDENCE_MAPPED",
+      "aggregateClosure": false
+    },
+    {
+      "id": "DP06",
+      "registeredRecipes": [
+        "topology-dependency-01"
+      ],
+      "originalModelRows": 2,
+      "currentEvidence": [],
+      "disposition": "SCOPED_EVIDENCE_MAPPED",
+      "aggregateClosure": false
+    },
+    {
+      "id": "DP07",
+      "registeredRecipes": [],
+      "originalModelRows": 0,
+      "currentEvidence": [
+        {
+          "group": "P06",
+          "status": "DISTINCT_SUCCESSOR_ACTUAL_NEGATIVE",
+          "panels": 15
+        }
+      ],
+      "disposition": "SCOPED_EVIDENCE_MAPPED",
+      "aggregateClosure": false
+    },
+    {
+      "id": "DP08",
+      "registeredRecipes": [
+        "set-ranking-01",
+        "set-ranking-02",
+        "set-ranking-03",
+        "tabular-risk-01",
+        "tabular-risk-02",
+        "tabular-risk-03",
+        "tabular-risk-04",
+        "tabular-risk-05",
+        "tabular-risk-06",
+        "tabular-risk-07",
+        "tabular-risk-08",
+        "tabular-risk-09",
+        "tabular-risk-10",
+        "temporal-risk-01",
+        "temporal-risk-02"
+      ],
+      "originalModelRows": 30,
+      "currentEvidence": [
+        {
+          "group": "P06",
+          "status": "DISTINCT_SUCCESSOR_ACTUAL_NEGATIVE",
+          "panels": 15
+        },
+        {
+          "group": "P07",
+          "status": "SCOPED_ACTUAL_UPDATE_FORMAL_RETENTION_OPEN",
+          "collection": 240,
+          "postUpdate": 480
+        }
+      ],
+      "disposition": "SCOPED_EVIDENCE_MAPPED",
+      "aggregateClosure": false
+    },
+    {
+      "id": "DP09",
+      "registeredRecipes": [],
+      "originalModelRows": 0,
+      "currentEvidence": [
+        {
+          "group": "P06",
+          "status": "DISTINCT_SUCCESSOR_ACTUAL_NEGATIVE",
+          "panels": 15
+        }
+      ],
+      "disposition": "SCOPED_EVIDENCE_MAPPED",
+      "aggregateClosure": false
+    },
+    {
+      "id": "DP10",
+      "registeredRecipes": [],
+      "originalModelRows": 0,
+      "currentEvidence": [
+        {
+          "group": "P02",
+          "status": "DISTINCT_SUCCESSOR_ACTUAL_NEGATIVE",
+          "panels": 6
+        }
+      ],
+      "disposition": "BOUNDED_QUANTITY_OPTIMIZER_ACTUAL_NOT_GENERAL_SOLVER_OR_WORKSHOP",
+      "aggregateClosure": false
+    },
+    {
+      "id": "TM01",
+      "registeredRecipes": [
+        "tabular-risk-01",
+        "tabular-risk-03",
+        "tabular-risk-05",
+        "tabular-risk-07",
+        "tabular-risk-09",
+        "temporal-risk-01",
+        "temporal-risk-02"
+      ],
+      "originalModelRows": 14,
+      "currentEvidence": [
+        {
+          "group": "P02",
+          "status": "DISTINCT_SUCCESSOR_ACTUAL_NEGATIVE",
+          "panels": 21
+        }
+      ],
+      "disposition": "SCOPED_EVIDENCE_MAPPED",
+      "aggregateClosure": false
+    },
+    {
+      "id": "TM02",
+      "registeredRecipes": [
+        "set-ranking-01",
+        "set-ranking-02",
+        "tabular-risk-02",
+        "tabular-risk-04",
+        "tabular-risk-06",
+        "tabular-risk-08",
+        "tabular-risk-10",
+        "topology-dependency-01"
+      ],
+      "originalModelRows": 16,
+      "currentEvidence": [
+        {
+          "group": "P02",
+          "status": "DISTINCT_SUCCESSOR_ACTUAL_NEGATIVE",
+          "panels": 21
+        },
+        {
+          "group": "P06",
+          "status": "DISTINCT_SUCCESSOR_ACTUAL_NEGATIVE",
+          "panels": 15
+        }
+      ],
+      "disposition": "SCOPED_EVIDENCE_MAPPED",
+      "aggregateClosure": false
+    },
+    {
+      "id": "TM03",
+      "registeredRecipes": [
+        "set-ranking-03"
+      ],
+      "originalModelRows": 2,
+      "currentEvidence": [],
+      "disposition": "SCOPED_EVIDENCE_MAPPED",
+      "aggregateClosure": false
+    },
+    {
+      "id": "TM04",
+      "registeredRecipes": [],
+      "originalModelRows": 0,
+      "currentEvidence": [],
+      "disposition": "CONDITIONAL_NOT_VALIDATED",
+      "aggregateClosure": false
+    },
+    {
+      "id": "TM05",
+      "registeredRecipes": [
+        "set-ranking-01",
+        "set-ranking-02",
+        "set-ranking-03",
+        "tabular-risk-01",
+        "tabular-risk-02",
+        "tabular-risk-03",
+        "tabular-risk-04",
+        "tabular-risk-05",
+        "tabular-risk-06",
+        "tabular-risk-07",
+        "tabular-risk-08",
+        "tabular-risk-09",
+        "tabular-risk-10",
+        "temporal-risk-01",
+        "temporal-risk-02",
+        "topology-dependency-01"
+      ],
+      "originalModelRows": 32,
+      "currentEvidence": [
+        {
+          "group": "P02",
+          "status": "DISTINCT_SUCCESSOR_ACTUAL_NEGATIVE",
+          "panels": 21
+        },
+        {
+          "group": "P06",
+          "status": "DISTINCT_SUCCESSOR_ACTUAL_NEGATIVE",
+          "panels": 15
+        }
+      ],
+      "disposition": "SCOPED_EVIDENCE_MAPPED",
+      "aggregateClosure": false
+    },
+    {
+      "id": "TM06",
+      "registeredRecipes": [],
+      "originalModelRows": 0,
+      "currentEvidence": [
+        {
+          "group": "P07",
+          "status": "SCOPED_ACTUAL_UPDATE_FORMAL_RETENTION_OPEN",
+          "collection": 240,
+          "postUpdate": 480
+        }
+      ],
+      "disposition": "SCOPED_ACTUAL_UPDATE_FORMAL_OPEN",
+      "aggregateClosure": false
+    },
+    {
+      "id": "TM07",
+      "registeredRecipes": [],
+      "originalModelRows": 0,
+      "currentEvidence": [],
+      "disposition": "CONDITIONAL_NOT_VALIDATED",
+      "aggregateClosure": false
+    },
+    {
+      "id": "TM08",
+      "registeredRecipes": [],
+      "originalModelRows": 0,
+      "currentEvidence": [],
+      "disposition": "CONDITIONAL_NOT_VALIDATED",
+      "aggregateClosure": false
+    },
+    {
+      "id": "TM09",
+      "registeredRecipes": [],
+      "originalModelRows": 0,
+      "currentEvidence": [
+        {
+          "group": "P07",
+          "status": "SCOPED_ACTUAL_UPDATE_FORMAL_RETENTION_OPEN",
+          "collection": 240,
+          "postUpdate": 480
+        }
+      ],
+      "disposition": "SCOPED_ACTUAL_UPDATE_FORMAL_OPEN",
+      "aggregateClosure": false
+    },
+    {
+      "id": "TM10",
+      "registeredRecipes": [],
+      "originalModelRows": 0,
+      "currentEvidence": [
+        {
+          "group": "P02",
+          "status": "DISTINCT_SUCCESSOR_ACTUAL_NEGATIVE",
+          "panels": 6
+        }
+      ],
+      "disposition": "BOUNDED_QUANTITY_OPTIMIZER_ACTUAL_NOT_GENERAL_SOLVER_OR_WORKSHOP",
+      "aggregateClosure": false
+    }
+  ],
+  "matches": [
+    {
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "recipe": "tabular-risk-01",
+      "families": 24,
+      "route": "linear",
+      "familyNode": "D1-F01",
+      "patterns": [
+        "DP01",
+        "DP08"
+      ],
+      "modes": [
+        "TM01",
+        "TM05"
+      ],
+      "recipeDigest": "1eac50d7ae645223fea262a1df808b8f5e40e3ea3b7220b1a9e3cb0da1ff0833",
+      "coverageRowDigest": "2c56713e39ebce7dffaa58d255b11fc831c8dd0812c8fe83d6caae2e10b7a0e1",
+      "candidateDigest": "235406769686cc9ff00d5adebcf4d0ed00dd691cd189f8377f2d8d4b7c1d0175",
+      "consumption": "c3345b52ffdde1985e9886c1889d6932a70237da8f18965f4e9c49602003a770",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.9005047530645744,
+          "realizedLoss": 1.7625,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.9584291831650478,
+          "realizedLoss": 1.9125,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.821837634193543,
+          "realizedLoss": 1.7375,
+          "comparator": "interaction-logistic"
+        }
+      ],
+      "resourcePairs": 1
+    },
+    {
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "recipe": "tabular-risk-01",
+      "families": 48,
+      "route": "linear",
+      "familyNode": "D1-F01",
+      "patterns": [
+        "DP01",
+        "DP08"
+      ],
+      "modes": [
+        "TM01",
+        "TM05"
+      ],
+      "recipeDigest": "1eac50d7ae645223fea262a1df808b8f5e40e3ea3b7220b1a9e3cb0da1ff0833",
+      "coverageRowDigest": "2c56713e39ebce7dffaa58d255b11fc831c8dd0812c8fe83d6caae2e10b7a0e1",
+      "candidateDigest": "85c65632aedfc80b5992aa0637c0b628bf1b03f112b0d36d4f5565241e8b699c",
+      "consumption": "6c65a70ee2d6a9b0299d3401ac305bf0d57e97fb4c26524914e2c6e444aaa9e3",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.784900569403683,
+          "realizedLoss": 1.5125,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.8383155896214483,
+          "realizedLoss": 2.0625,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.6563848352154273,
+          "realizedLoss": 1.6875,
+          "comparator": "interaction-logistic"
+        }
+      ],
+      "resourcePairs": 1
+    },
+    {
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "recipe": "tabular-risk-02",
+      "families": 24,
+      "route": "linear",
+      "familyNode": "D1-F01",
+      "patterns": [
+        "DP01",
+        "DP08"
+      ],
+      "modes": [
+        "TM02",
+        "TM05"
+      ],
+      "recipeDigest": "c0a0a032d78490aa892a9891a0b8c8af3a1bfed035aed2486027414a557a56c4",
+      "coverageRowDigest": "e83af51b9d50e6e73bd9e7f7b6ec87e018fc5a2edb89dca56a62dbb5cec5e09a",
+      "candidateDigest": "a303d7d36d1d71f35c5aca696a3090941a18e07360c5640adef940917a4a994b",
+      "consumption": "667f183102b98ba5f4aed7ffd21968012db1deb7c5a808cc60feaac2c6da785a",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 2.1375,
+          "realizedLoss": 2.1375,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 2.1375,
+          "realizedLoss": 2.1375,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 2.1375,
+          "realizedLoss": 2.1375,
+          "comparator": "interaction-logistic"
+        }
+      ],
+      "resourcePairs": 1
+    },
+    {
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "recipe": "tabular-risk-02",
+      "families": 48,
+      "route": "linear",
+      "familyNode": "D1-F01",
+      "patterns": [
+        "DP01",
+        "DP08"
+      ],
+      "modes": [
+        "TM02",
+        "TM05"
+      ],
+      "recipeDigest": "c0a0a032d78490aa892a9891a0b8c8af3a1bfed035aed2486027414a557a56c4",
+      "coverageRowDigest": "e83af51b9d50e6e73bd9e7f7b6ec87e018fc5a2edb89dca56a62dbb5cec5e09a",
+      "candidateDigest": "388603f73bffb52c587489deb6dfb8e6a1adac9397e3e83c0e5ca5dcdb191b4a",
+      "consumption": "636685a9c689ea81f0e262c9e959e41a7685729328299cbe749ada9f1d3c2b91",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 2.1375,
+          "realizedLoss": 2.1375,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 2.1375,
+          "realizedLoss": 2.1375,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 2.1375,
+          "realizedLoss": 2.1375,
+          "comparator": "interaction-logistic"
+        }
+      ],
+      "resourcePairs": 1
+    },
+    {
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "recipe": "tabular-risk-03",
+      "families": 24,
+      "route": "tree",
+      "familyNode": "D1-F02",
+      "patterns": [
+        "DP01",
+        "DP08"
+      ],
+      "modes": [
+        "TM01",
+        "TM05"
+      ],
+      "recipeDigest": "4a38f9efd8dd5e4435fc10529d7b2829971f15742f92f2276a685da3efa6ee1e",
+      "coverageRowDigest": "6b268c2d61e8f48e0b26b5a9064cb07048cccce41e8cfbf55a3662f3fa34ac3f",
+      "candidateDigest": "20997657ca652796b3964d51571b2d4e31458b6aaa3ec9e134616599c88f51e7",
+      "consumption": "c3345b52ffdde1985e9886c1889d6932a70237da8f18965f4e9c49602003a770",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.888688865873411,
+          "realizedLoss": 1.4625,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 2.248928558779081,
+          "realizedLoss": 2.7625,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.8340160820358302,
+          "realizedLoss": 1.8125,
+          "comparator": "interaction-logistic"
+        }
+      ],
+      "resourcePairs": 1
+    },
+    {
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "recipe": "tabular-risk-03",
+      "families": 48,
+      "route": "tree",
+      "familyNode": "D1-F02",
+      "patterns": [
+        "DP01",
+        "DP08"
+      ],
+      "modes": [
+        "TM01",
+        "TM05"
+      ],
+      "recipeDigest": "4a38f9efd8dd5e4435fc10529d7b2829971f15742f92f2276a685da3efa6ee1e",
+      "coverageRowDigest": "6b268c2d61e8f48e0b26b5a9064cb07048cccce41e8cfbf55a3662f3fa34ac3f",
+      "candidateDigest": "564d0303fe5a1ddb93c36a0d4b6b0c479fe83c3bc6abb9b48cab63ce243a7342",
+      "consumption": "6c65a70ee2d6a9b0299d3401ac305bf0d57e97fb4c26524914e2c6e444aaa9e3",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.9232921446011755,
+          "realizedLoss": 1.475,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 2.248928558779081,
+          "realizedLoss": 2.7625,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.8323631895075643,
+          "realizedLoss": 1.8875,
+          "comparator": "interaction-logistic"
+        }
+      ],
+      "resourcePairs": 1
+    },
+    {
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "recipe": "tabular-risk-04",
+      "families": 24,
+      "route": "tree",
+      "familyNode": "D1-F02",
+      "patterns": [
+        "DP01",
+        "DP08"
+      ],
+      "modes": [
+        "TM02",
+        "TM05"
+      ],
+      "recipeDigest": "5959b8a5e1401959dd316a01344f77ddb186855c6320e03d0fa728eb1bc65ee6",
+      "coverageRowDigest": "7193a4a06a84866628b1ebe3f0c287bdefaa973d78ba1fac24fe28b5b0a172ce",
+      "candidateDigest": "960ca5ca1d2291cb74e0a5d367e8fcc731c77ca8dc0e3e59d4be80c18c4f068e",
+      "consumption": "667f183102b98ba5f4aed7ffd21968012db1deb7c5a808cc60feaac2c6da785a",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 2.249942693232293,
+          "realizedLoss": 2.2125,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 2.2370108495931267,
+          "realizedLoss": 2.3875,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 2.1766528925282658,
+          "realizedLoss": 2.1,
+          "comparator": "interaction-logistic"
+        }
+      ],
+      "resourcePairs": 1
+    },
+    {
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "recipe": "tabular-risk-04",
+      "families": 48,
+      "route": "tree",
+      "familyNode": "D1-F02",
+      "patterns": [
+        "DP01",
+        "DP08"
+      ],
+      "modes": [
+        "TM02",
+        "TM05"
+      ],
+      "recipeDigest": "5959b8a5e1401959dd316a01344f77ddb186855c6320e03d0fa728eb1bc65ee6",
+      "coverageRowDigest": "7193a4a06a84866628b1ebe3f0c287bdefaa973d78ba1fac24fe28b5b0a172ce",
+      "candidateDigest": "57a2eb56aa8ca33d3012bf8cb4c13b0cfe20ac7f203312e8c8fd4a4935961c9b",
+      "consumption": "636685a9c689ea81f0e262c9e959e41a7685729328299cbe749ada9f1d3c2b91",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.8888832199334105,
+          "realizedLoss": 1.475,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 2.2790322175391178,
+          "realizedLoss": 2.7125,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.8808753969803813,
+          "realizedLoss": 1.9875,
+          "comparator": "interaction-logistic"
+        }
+      ],
+      "resourcePairs": 1
+    },
+    {
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "recipe": "tabular-risk-05",
+      "families": 24,
+      "route": "rf",
+      "familyNode": "D1-F03",
+      "patterns": [
+        "DP01",
+        "DP08"
+      ],
+      "modes": [
+        "TM01",
+        "TM05"
+      ],
+      "recipeDigest": "5d34dbb96b718476948dffad07688f9141001c1951c56924b50de9d6c4fd1861",
+      "coverageRowDigest": "68268d71cd70ef0414d77f9391add79c4880e6582b62670f35ba603fd32df241",
+      "candidateDigest": "33ba273f53d99f0296a651eeb7e6afddc24965b984544f2227a683660610da1f",
+      "consumption": "c3345b52ffdde1985e9886c1889d6932a70237da8f18965f4e9c49602003a770",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.9032833282235722,
+          "realizedLoss": 1.8375,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.8693566820893721,
+          "realizedLoss": 2.1625,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.8143325327511906,
+          "realizedLoss": 1.8125,
+          "comparator": "interaction-logistic"
+        }
+      ],
+      "resourcePairs": 1
+    },
+    {
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "recipe": "tabular-risk-05",
+      "families": 48,
+      "route": "rf",
+      "familyNode": "D1-F03",
+      "patterns": [
+        "DP01",
+        "DP08"
+      ],
+      "modes": [
+        "TM01",
+        "TM05"
+      ],
+      "recipeDigest": "5d34dbb96b718476948dffad07688f9141001c1951c56924b50de9d6c4fd1861",
+      "coverageRowDigest": "68268d71cd70ef0414d77f9391add79c4880e6582b62670f35ba603fd32df241",
+      "candidateDigest": "348cb9bcf01911718f0ecc88147b19fa80cd2b7841faad1d784da45a1eda2c27",
+      "consumption": "6c65a70ee2d6a9b0299d3401ac305bf0d57e97fb4c26524914e2c6e444aaa9e3",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.8895568092050552,
+          "realizedLoss": 1.7125,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.8471370840499777,
+          "realizedLoss": 2.0625,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.7847593719912656,
+          "realizedLoss": 1.7125,
+          "comparator": "interaction-logistic"
+        }
+      ],
+      "resourcePairs": 1
+    },
+    {
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "recipe": "tabular-risk-06",
+      "families": 24,
+      "route": "rf",
+      "familyNode": "D1-F03",
+      "patterns": [
+        "DP01",
+        "DP08"
+      ],
+      "modes": [
+        "TM02",
+        "TM05"
+      ],
+      "recipeDigest": "cb1b17036916aec89d48e36edde5c6bc884ac6b716e20cd4a96cdff06ceefb39",
+      "coverageRowDigest": "615552afc4a356c0328d2053ca1cb45aecd1d4c99294cec6bc747d3d291e3160",
+      "candidateDigest": "21ec5b44f89f8e4e4fa1d7ce95da4ddf25b06ee56da33b7d84b351e04dce7324",
+      "consumption": "667f183102b98ba5f4aed7ffd21968012db1deb7c5a808cc60feaac2c6da785a",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.9201051645580764,
+          "realizedLoss": 1.6875,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.973737177515035,
+          "realizedLoss": 2.0625,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.781185144914605,
+          "realizedLoss": 1.7125,
+          "comparator": "interaction-logistic"
+        }
+      ],
+      "resourcePairs": 1
+    },
+    {
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "recipe": "tabular-risk-06",
+      "families": 48,
+      "route": "rf",
+      "familyNode": "D1-F03",
+      "patterns": [
+        "DP01",
+        "DP08"
+      ],
+      "modes": [
+        "TM02",
+        "TM05"
+      ],
+      "recipeDigest": "cb1b17036916aec89d48e36edde5c6bc884ac6b716e20cd4a96cdff06ceefb39",
+      "coverageRowDigest": "615552afc4a356c0328d2053ca1cb45aecd1d4c99294cec6bc747d3d291e3160",
+      "candidateDigest": "0eafb3b3886157f99a051b932f71e37e2c23432287b3143e1db48fb15eae7a48",
+      "consumption": "636685a9c689ea81f0e262c9e959e41a7685729328299cbe749ada9f1d3c2b91",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.8269109437579754,
+          "realizedLoss": 1.425,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 2.1201431738326124,
+          "realizedLoss": 2.5625,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.7286591071598547,
+          "realizedLoss": 1.8875,
+          "comparator": "interaction-logistic"
+        }
+      ],
+      "resourcePairs": 1
+    },
+    {
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "recipe": "tabular-risk-07",
+      "families": 24,
+      "route": "gbdt",
+      "familyNode": "D1-F04",
+      "patterns": [
+        "DP01",
+        "DP08"
+      ],
+      "modes": [
+        "TM01",
+        "TM05"
+      ],
+      "recipeDigest": "517af6629738132d465e28aba241916a67a2500c8e863d814214220cd000bb32",
+      "coverageRowDigest": "8413977450331c1ce60aadca88806227a9723eea0a638d60c24a8b8eacc1562d",
+      "candidateDigest": "2914e415db7e79ff7581c973e7f1a2f56b8908ea01d1c16aac67dabe0f0daccb",
+      "consumption": "c3345b52ffdde1985e9886c1889d6932a70237da8f18965f4e9c49602003a770",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.821364868377493,
+          "realizedLoss": 1.6375,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 2.190811851458931,
+          "realizedLoss": 2.6,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.8710343546232076,
+          "realizedLoss": 1.7625,
+          "comparator": "interaction-logistic"
+        }
+      ],
+      "resourcePairs": 1
+    },
+    {
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "recipe": "tabular-risk-07",
+      "families": 48,
+      "route": "gbdt",
+      "familyNode": "D1-F04",
+      "patterns": [
+        "DP01",
+        "DP08"
+      ],
+      "modes": [
+        "TM01",
+        "TM05"
+      ],
+      "recipeDigest": "517af6629738132d465e28aba241916a67a2500c8e863d814214220cd000bb32",
+      "coverageRowDigest": "8413977450331c1ce60aadca88806227a9723eea0a638d60c24a8b8eacc1562d",
+      "candidateDigest": "54a9e89f769aca3f79a4776cdc7f5eb43e585ca9b092ae5c3df0f670fe0c4d11",
+      "consumption": "6c65a70ee2d6a9b0299d3401ac305bf0d57e97fb4c26524914e2c6e444aaa9e3",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.8579172263166988,
+          "realizedLoss": 1.675,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 2.0752062427947453,
+          "realizedLoss": 2.35,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.7617149243664674,
+          "realizedLoss": 1.7,
+          "comparator": "interaction-logistic"
+        }
+      ],
+      "resourcePairs": 1
+    },
+    {
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "recipe": "tabular-risk-08",
+      "families": 24,
+      "route": "gbdt",
+      "familyNode": "D1-F04",
+      "patterns": [
+        "DP01",
+        "DP08"
+      ],
+      "modes": [
+        "TM02",
+        "TM05"
+      ],
+      "recipeDigest": "00a1a011ac4df16a771cd62a1c6d85189033a096b8571378b34d2461cf47e277",
+      "coverageRowDigest": "e7a30964389705b22b20cf0a80f29e6fa4903dbc43ecb3e3ea07337ab554ebb7",
+      "candidateDigest": "ec46626197f4252a825937bf7ec2b29b164787afc31b464b6f0ab2340aa5aa8f",
+      "consumption": "667f183102b98ba5f4aed7ffd21968012db1deb7c5a808cc60feaac2c6da785a",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.9510332457284107,
+          "realizedLoss": 1.65,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 2.13593883954605,
+          "realizedLoss": 2.6375,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.976054898622572,
+          "realizedLoss": 1.9375,
+          "comparator": "interaction-logistic"
+        }
+      ],
+      "resourcePairs": 1
+    },
+    {
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "recipe": "tabular-risk-08",
+      "families": 48,
+      "route": "gbdt",
+      "familyNode": "D1-F04",
+      "patterns": [
+        "DP01",
+        "DP08"
+      ],
+      "modes": [
+        "TM02",
+        "TM05"
+      ],
+      "recipeDigest": "00a1a011ac4df16a771cd62a1c6d85189033a096b8571378b34d2461cf47e277",
+      "coverageRowDigest": "e7a30964389705b22b20cf0a80f29e6fa4903dbc43ecb3e3ea07337ab554ebb7",
+      "candidateDigest": "a21cdf2d4a810d30e0858dc701dee28e49bbc7f76c86c8eaf39410162240e451",
+      "consumption": "636685a9c689ea81f0e262c9e959e41a7685729328299cbe749ada9f1d3c2b91",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.9067019224145572,
+          "realizedLoss": 1.675,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 2.2038565245060973,
+          "realizedLoss": 2.55,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.8911194639389848,
+          "realizedLoss": 1.9875,
+          "comparator": "interaction-logistic"
+        }
+      ],
+      "resourcePairs": 1
+    },
+    {
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "recipe": "tabular-risk-09",
+      "families": 24,
+      "route": "mlp",
+      "familyNode": "D1-F05",
+      "patterns": [
+        "DP01",
+        "DP08"
+      ],
+      "modes": [
+        "TM01",
+        "TM05"
+      ],
+      "recipeDigest": "5f3d69f4540ecef5a0df50bfc51d039b5fef036c671f03b9e705f68b33045047",
+      "coverageRowDigest": "41b0de2381a44b1ba0fc1affe463522975592df7df7502f12e786c06b156fdfe",
+      "candidateDigest": "5ac22457401ecee04a64c143ebf89a10be57a51c8a1a1e1bbfbbaa90e3773587",
+      "consumption": "c3345b52ffdde1985e9886c1889d6932a70237da8f18965f4e9c49602003a770",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 2.095991467632989,
+          "realizedLoss": 1.7375,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 2.501687256895684,
+          "realizedLoss": 2.9375,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.8784608401436873,
+          "realizedLoss": 1.9625,
+          "comparator": "interaction-logistic"
+        }
+      ],
+      "resourcePairs": 1
+    },
+    {
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "recipe": "tabular-risk-09",
+      "families": 48,
+      "route": "mlp",
+      "familyNode": "D1-F05",
+      "patterns": [
+        "DP01",
+        "DP08"
+      ],
+      "modes": [
+        "TM01",
+        "TM05"
+      ],
+      "recipeDigest": "5f3d69f4540ecef5a0df50bfc51d039b5fef036c671f03b9e705f68b33045047",
+      "coverageRowDigest": "41b0de2381a44b1ba0fc1affe463522975592df7df7502f12e786c06b156fdfe",
+      "candidateDigest": "fee44836f654c4c7094fb96f108215422ade2797ce0ef2ba048d225eb6a25549",
+      "consumption": "6c65a70ee2d6a9b0299d3401ac305bf0d57e97fb4c26524914e2c6e444aaa9e3",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.8640445364864218,
+          "realizedLoss": 1.6625,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.9072947320291103,
+          "realizedLoss": 1.9375,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.7375962048813183,
+          "realizedLoss": 1.7375,
+          "comparator": "interaction-logistic"
+        }
+      ],
+      "resourcePairs": 1
+    },
+    {
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "recipe": "tabular-risk-10",
+      "families": 24,
+      "route": "mlp",
+      "familyNode": "D1-F05",
+      "patterns": [
+        "DP01",
+        "DP08"
+      ],
+      "modes": [
+        "TM02",
+        "TM05"
+      ],
+      "recipeDigest": "e6529c79a0950d58ee14f683cac3b77abe5093f6de6ce655f296bd7f35c8b22c",
+      "coverageRowDigest": "3551359b08621f1fff84b1e9c7d8fb74140398475291e9bec248686c5c7529ad",
+      "candidateDigest": "0b77f1d057dd7f303475b22815eaed5ca1054a88b7f63d3ebd85c9661c5876e3",
+      "consumption": "667f183102b98ba5f4aed7ffd21968012db1deb7c5a808cc60feaac2c6da785a",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.9448745612764007,
+          "realizedLoss": 1.65,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.9232015020795277,
+          "realizedLoss": 1.975,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.8816530019285167,
+          "realizedLoss": 1.9625,
+          "comparator": "interaction-logistic"
+        }
+      ],
+      "resourcePairs": 1
+    },
+    {
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "recipe": "tabular-risk-10",
+      "families": 48,
+      "route": "mlp",
+      "familyNode": "D1-F05",
+      "patterns": [
+        "DP01",
+        "DP08"
+      ],
+      "modes": [
+        "TM02",
+        "TM05"
+      ],
+      "recipeDigest": "e6529c79a0950d58ee14f683cac3b77abe5093f6de6ce655f296bd7f35c8b22c",
+      "coverageRowDigest": "3551359b08621f1fff84b1e9c7d8fb74140398475291e9bec248686c5c7529ad",
+      "candidateDigest": "298ecb5ab1094aafb8644fa1f310c63d411c8bd1c0ae30d686eecb9daa2f6c6b",
+      "consumption": "636685a9c689ea81f0e262c9e959e41a7685729328299cbe749ada9f1d3c2b91",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.8608068781562441,
+          "realizedLoss": 1.5375,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.8942264176517156,
+          "realizedLoss": 1.8125,
+          "comparator": "interaction-logistic"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 80,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.7057672605866476,
+          "realizedLoss": 1.6375,
+          "comparator": "interaction-logistic"
+        }
+      ],
+      "resourcePairs": 1
+    },
+    {
+      "scope": "r5.1.dm1.set-ranking/v1",
+      "recipe": "set-ranking-01",
+      "families": 24,
+      "route": "mlp",
+      "familyNode": "D1-F05",
+      "patterns": [
+        "DP03",
+        "DP08"
+      ],
+      "modes": [
+        "TM02",
+        "TM05"
+      ],
+      "recipeDigest": "4070389d9a8cd5f84ee419690ec63e2a8d0fc8fefd2df53c298e51dfe268c4cb",
+      "coverageRowDigest": "c43c9b8c95e239b09d5b2dcc86e38a97f8ea417d88d9f4eef3d58627d07c2048",
+      "candidateDigest": "3d3c5b29a2428f4d9f5cd0524c6e4c32e4a40d50ac12d772f9cead8bf66eda46",
+      "consumption": "ea369c19591b8d7865ee24b8f20011171b1cb9c72d6a5d8bb56a14480ffdc950",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 181,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.1625534143681113,
+          "realizedLoss": 0.925,
+          "comparator": "context-mlp"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 189,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 0.9586887549566366,
+          "realizedLoss": 1.075,
+          "comparator": "context-mlp"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 184,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.0406052949957023,
+          "realizedLoss": 1,
+          "comparator": "context-mlp"
+        }
+      ],
+      "resourcePairs": 2
+    },
+    {
+      "scope": "r5.1.dm1.set-ranking/v1",
+      "recipe": "set-ranking-01",
+      "families": 48,
+      "route": "mlp",
+      "familyNode": "D1-F05",
+      "patterns": [
+        "DP03",
+        "DP08"
+      ],
+      "modes": [
+        "TM02",
+        "TM05"
+      ],
+      "recipeDigest": "4070389d9a8cd5f84ee419690ec63e2a8d0fc8fefd2df53c298e51dfe268c4cb",
+      "coverageRowDigest": "c43c9b8c95e239b09d5b2dcc86e38a97f8ea417d88d9f4eef3d58627d07c2048",
+      "candidateDigest": "2dc921c9a4cfecf7e26e0260bdae78134254c83fc4196c00e006786dfabb46f5",
+      "consumption": "6639e77022c37fda55e4633454e0af4958340158035cea14ddbec35434c89b30",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 181,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.169046722619289,
+          "realizedLoss": 1,
+          "comparator": "context-mlp"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 189,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 0.9576183758400456,
+          "realizedLoss": 1,
+          "comparator": "context-mlp"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 184,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.0486885336259866,
+          "realizedLoss": 0.85,
+          "comparator": "context-mlp"
+        }
+      ],
+      "resourcePairs": 2
+    },
+    {
+      "scope": "r5.1.dm1.set-ranking/v1",
+      "recipe": "set-ranking-02",
+      "families": 24,
+      "route": "deep_sets",
+      "familyNode": "D1-F06",
+      "patterns": [
+        "DP03",
+        "DP08"
+      ],
+      "modes": [
+        "TM02",
+        "TM05"
+      ],
+      "recipeDigest": "a505b50206089551a32eb46f28fd15eb57c206ae77458ba1ecac4ff07c52a409",
+      "coverageRowDigest": "6774c066b59bf4bb55cdc7ec5eaf9687b20c63eccb4cc69d2d5e604ff7bc02c6",
+      "candidateDigest": "6161d1162235e7e09fa8cdaf65f69f4c0fc2605a6d2c77115fb41e82e1fa8270",
+      "consumption": "ea369c19591b8d7865ee24b8f20011171b1cb9c72d6a5d8bb56a14480ffdc950",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 181,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.2079813001022444,
+          "realizedLoss": 1.1075,
+          "comparator": "context-mlp"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 189,
+          "coveragePass": false,
+          "utilityPass": false,
+          "expectedLoss": 1.3722612874624207,
+          "realizedLoss": 1.445,
+          "comparator": "context-mlp"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 184,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.2245029794183437,
+          "realizedLoss": 0.85,
+          "comparator": "context-mlp"
+        }
+      ],
+      "resourcePairs": 2
+    },
+    {
+      "scope": "r5.1.dm1.set-ranking/v1",
+      "recipe": "set-ranking-02",
+      "families": 48,
+      "route": "deep_sets",
+      "familyNode": "D1-F06",
+      "patterns": [
+        "DP03",
+        "DP08"
+      ],
+      "modes": [
+        "TM02",
+        "TM05"
+      ],
+      "recipeDigest": "a505b50206089551a32eb46f28fd15eb57c206ae77458ba1ecac4ff07c52a409",
+      "coverageRowDigest": "6774c066b59bf4bb55cdc7ec5eaf9687b20c63eccb4cc69d2d5e604ff7bc02c6",
+      "candidateDigest": "65778a85f455bb8a95e6949e1b7fc51d883f384e6d0cf75f7931e06ce7db81e3",
+      "consumption": "6639e77022c37fda55e4633454e0af4958340158035cea14ddbec35434c89b30",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 181,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.2024370415425845,
+          "realizedLoss": 1.0325,
+          "comparator": "context-mlp"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 189,
+          "coveragePass": false,
+          "utilityPass": false,
+          "expectedLoss": 1.3557370129575799,
+          "realizedLoss": 1.37,
+          "comparator": "context-mlp"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 184,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.1983748280065187,
+          "realizedLoss": 0.85,
+          "comparator": "context-mlp"
+        }
+      ],
+      "resourcePairs": 2
+    },
+    {
+      "scope": "r5.1.dm1.set-ranking/v1",
+      "recipe": "set-ranking-03",
+      "families": 24,
+      "route": "deep_sets",
+      "familyNode": "D1-F06",
+      "patterns": [
+        "DP03",
+        "DP08"
+      ],
+      "modes": [
+        "TM03",
+        "TM05"
+      ],
+      "recipeDigest": "5ed9ec0ebee54e39780f36821c4b99e9bd8e97e672cb8a290d1ee72ac98d7ece",
+      "coverageRowDigest": "e5fc2d4a3ad8c981e99557bdc1ae810b789b9d4cb3b369cdd88e395873c75ace",
+      "candidateDigest": "17f3ee4c3e1f4bed3db61a5cd5937739fdc93ced58dfbb1d9c16e65c2bad7737",
+      "consumption": "49e1243df2d2e00a603ced844a15a72b0c5308626f4769409cb225d9a6457125",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 181,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.100492493255929,
+          "realizedLoss": 0.9475,
+          "comparator": "context-mlp"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 189,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 0.891480544709291,
+          "realizedLoss": 0.775,
+          "comparator": "context-mlp"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 184,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.0363029332558824,
+          "realizedLoss": 0.7325,
+          "comparator": "context-mlp"
+        }
+      ],
+      "resourcePairs": 2
+    },
+    {
+      "scope": "r5.1.dm1.set-ranking/v1",
+      "recipe": "set-ranking-03",
+      "families": 48,
+      "route": "deep_sets",
+      "familyNode": "D1-F06",
+      "patterns": [
+        "DP03",
+        "DP08"
+      ],
+      "modes": [
+        "TM03",
+        "TM05"
+      ],
+      "recipeDigest": "5ed9ec0ebee54e39780f36821c4b99e9bd8e97e672cb8a290d1ee72ac98d7ece",
+      "coverageRowDigest": "e5fc2d4a3ad8c981e99557bdc1ae810b789b9d4cb3b369cdd88e395873c75ace",
+      "candidateDigest": "a4a96a1a46e30b2d8c09db51ff4050fa1ce3037096eb0a95826238320a783ad7",
+      "consumption": "4bf266271463af1f878b8eee7a2379a97455a8a93b6af97dc727b6934bce9a01",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 181,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.100492493255929,
+          "realizedLoss": 0.9475,
+          "comparator": "context-mlp"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 189,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 0.8942543625201769,
+          "realizedLoss": 0.775,
+          "comparator": "context-mlp"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 184,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 0.9996574206116933,
+          "realizedLoss": 0.625,
+          "comparator": "context-mlp"
+        }
+      ],
+      "resourcePairs": 2
+    },
+    {
+      "scope": "r5.1.dm1.temporal-risk/v1",
+      "recipe": "temporal-risk-01",
+      "families": 24,
+      "route": "gru",
+      "familyNode": "D1-F07",
+      "patterns": [
+        "DP01",
+        "DP05",
+        "DP08"
+      ],
+      "modes": [
+        "TM01",
+        "TM05"
+      ],
+      "recipeDigest": "898f2d7ba87323af596ed840482f7a94c878e213394072a6a8e4522f9302a9de",
+      "coverageRowDigest": "24084e4a8a4cee3605a6ea01831fa7d798f151118e1a264b4faf1e4b232be424",
+      "candidateDigest": "0b34281c7ea8198856443fac228a22a4cd4cd4c4f0744cfe2ef3386403481d2f",
+      "consumption": "08bb35391a3d2a06743356005f6d52ddd2b1ffe75d4642efb90b6158e81bcd25",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 160,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 2.1078822073030663,
+          "realizedLoss": 1.9,
+          "comparator": "full-linear"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 160,
+          "coveragePass": true,
+          "utilityPass": true,
+          "expectedLoss": 1.9938946585227444,
+          "realizedLoss": 2.2,
+          "comparator": "full-linear"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 160,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.7630910081490676,
+          "realizedLoss": 1.7125,
+          "comparator": "full-linear"
+        }
+      ],
+      "resourcePairs": 2
+    },
+    {
+      "scope": "r5.1.dm1.temporal-risk/v1",
+      "recipe": "temporal-risk-01",
+      "families": 48,
+      "route": "gru",
+      "familyNode": "D1-F07",
+      "patterns": [
+        "DP01",
+        "DP05",
+        "DP08"
+      ],
+      "modes": [
+        "TM01",
+        "TM05"
+      ],
+      "recipeDigest": "898f2d7ba87323af596ed840482f7a94c878e213394072a6a8e4522f9302a9de",
+      "coverageRowDigest": "24084e4a8a4cee3605a6ea01831fa7d798f151118e1a264b4faf1e4b232be424",
+      "candidateDigest": "0b57bd9567a1241092ab528bdaf116e9ed50312f1c69258946bf86c4f9b31133",
+      "consumption": "f531a85b3ed677870a6f219d656a02e15f3c000c6a1a2e2fe9e1d6bed57b83f3",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 160,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 2.0340589375871563,
+          "realizedLoss": 1.8625,
+          "comparator": "statistics-linear"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 160,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 2.0252501487348566,
+          "realizedLoss": 2.2,
+          "comparator": "statistics-linear"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 160,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.774140520070402,
+          "realizedLoss": 1.75,
+          "comparator": "statistics-linear"
+        }
+      ],
+      "resourcePairs": 2
+    },
+    {
+      "scope": "r5.1.dm1.temporal-risk/v1",
+      "recipe": "temporal-risk-02",
+      "families": 24,
+      "route": "tcn",
+      "familyNode": "D1-F07",
+      "patterns": [
+        "DP01",
+        "DP05",
+        "DP08"
+      ],
+      "modes": [
+        "TM01",
+        "TM05"
+      ],
+      "recipeDigest": "c7133e76b89ea2cfefb20dbf2042a216b1cc3ce58de3ab1c731e1ec5f9f6f2c9",
+      "coverageRowDigest": "f34108a4fb46421479bc6d5f521dc81bc8fdd651c8f028672fa92f15e83a0201",
+      "candidateDigest": "05e38991a47dc590868130ae979a5bf99241a2e9d49cefd7b34c523a90ff0704",
+      "consumption": "08bb35391a3d2a06743356005f6d52ddd2b1ffe75d4642efb90b6158e81bcd25",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 160,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 2.095174165720649,
+          "realizedLoss": 1.875,
+          "comparator": "full-linear"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 160,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 2.2682127714257,
+          "realizedLoss": 2.675,
+          "comparator": "full-linear"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 160,
+          "coveragePass": false,
+          "utilityPass": false,
+          "expectedLoss": 1.7434266786370027,
+          "realizedLoss": 1.7625,
+          "comparator": "full-linear"
+        }
+      ],
+      "resourcePairs": 2
+    },
+    {
+      "scope": "r5.1.dm1.temporal-risk/v1",
+      "recipe": "temporal-risk-02",
+      "families": 48,
+      "route": "tcn",
+      "familyNode": "D1-F07",
+      "patterns": [
+        "DP01",
+        "DP05",
+        "DP08"
+      ],
+      "modes": [
+        "TM01",
+        "TM05"
+      ],
+      "recipeDigest": "c7133e76b89ea2cfefb20dbf2042a216b1cc3ce58de3ab1c731e1ec5f9f6f2c9",
+      "coverageRowDigest": "f34108a4fb46421479bc6d5f521dc81bc8fdd651c8f028672fa92f15e83a0201",
+      "candidateDigest": "e823964f06ddc3fb8c6fe156368995759ae686ff6964be12066f5e0d43a00d0f",
+      "consumption": "f531a85b3ed677870a6f219d656a02e15f3c000c6a1a2e2fe9e1d6bed57b83f3",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 160,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 2.132236199644494,
+          "realizedLoss": 1.9375,
+          "comparator": "statistics-linear"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 160,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 2.1091676930617154,
+          "realizedLoss": 2.0625,
+          "comparator": "statistics-linear"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 160,
+          "coveragePass": false,
+          "utilityPass": false,
+          "expectedLoss": 1.7922524271778375,
+          "realizedLoss": 1.6875,
+          "comparator": "statistics-linear"
+        }
+      ],
+      "resourcePairs": 2
+    },
+    {
+      "scope": "r5.1.dm1.topology-dependency/v1",
+      "recipe": "topology-dependency-01",
+      "families": 24,
+      "route": "gnn",
+      "familyNode": "D1-F08",
+      "patterns": [
+        "DP03",
+        "DP06"
+      ],
+      "modes": [
+        "TM02",
+        "TM05"
+      ],
+      "recipeDigest": "2ca5f68553dfcc98e37c63a456977b99b3dfbeb2ae800c5c7c13d05f71c5e055",
+      "coverageRowDigest": "eec3c56751fa7d4851a668c7ee1356f0df217d557358c88242fd6261c0d66da9",
+      "candidateDigest": "1f359ad97e33ae4d80d21bd6a3a49bb04f8460eda0247bc97af0ff70c6938c9f",
+      "consumption": "70aaabd377ea5de5b8321e4f38259ce7b238183ec7b4e30a5e2fb59ada507009",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 240,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.7928808533678473,
+          "realizedLoss": 2.2125,
+          "comparator": "two-hop-bin-shrink"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 240,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.8009001206306472,
+          "realizedLoss": 1.6875,
+          "comparator": "two-hop-bin-shrink"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 240,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.9597706125831607,
+          "realizedLoss": 1.73,
+          "comparator": "two-hop-bin-shrink"
+        }
+      ],
+      "resourcePairs": 2
+    },
+    {
+      "scope": "r5.1.dm1.topology-dependency/v1",
+      "recipe": "topology-dependency-01",
+      "families": 48,
+      "route": "gnn",
+      "familyNode": "D1-F08",
+      "patterns": [
+        "DP03",
+        "DP06"
+      ],
+      "modes": [
+        "TM02",
+        "TM05"
+      ],
+      "recipeDigest": "2ca5f68553dfcc98e37c63a456977b99b3dfbeb2ae800c5c7c13d05f71c5e055",
+      "coverageRowDigest": "eec3c56751fa7d4851a668c7ee1356f0df217d557358c88242fd6261c0d66da9",
+      "candidateDigest": "d6985858e427f4bb1ce6aa3ea00bfc86e04796ef2da36a6d2cc5110c36781fbe",
+      "consumption": "bd08bb92db1daa99002ec21bd34eb99125af24a696e5a378ef065e6aa5dcd398",
+      "reference": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+      "research": {
+        "head": "3915dfda2a9ce73fe2571c9bc5521d2f4ccc11a0",
+        "path": "examples/evolution/decision-model/r5_1-d1-05-four-scope-research/research-report.json",
+        "blob": "fe3f79d314ccbff1e0bae62baaa75944b5e021a2",
+        "sha256": "a644f218b059ab09c47b197a958e191a47e340cb8e4f94789cb69117a916d02d"
+      },
+      "panels": [
+        {
+          "stratum": "original",
+          "n": 80,
+          "workflowCalls": 240,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.7864203861904406,
+          "realizedLoss": 2.17,
+          "comparator": "two-hop-bin-shrink"
+        },
+        {
+          "stratum": "shape",
+          "n": 80,
+          "workflowCalls": 240,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.7958687835959501,
+          "realizedLoss": 1.6350000000000002,
+          "comparator": "two-hop-bin-shrink"
+        },
+        {
+          "stratum": "mechanism",
+          "n": 80,
+          "workflowCalls": 240,
+          "coveragePass": true,
+          "utilityPass": false,
+          "expectedLoss": 1.9386108276430079,
+          "realizedLoss": 1.72,
+          "comparator": "two-hop-bin-shrink"
+        }
+      ],
+      "resourcePairs": 2
+    }
+  ],
+  "successorPanels": [
+    {
+      "group": "P02",
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "cost-linear",
+      "stratum": "base-law",
+      "candidateDigest": "b9d92881eb6e6dee9fa7d31eed24ff31bb2c28b2b53b8a0629c689175b914ec5",
+      "receiptSha256": "129a69d2d0adc0518bd5cb58e4dc2290884db976c1c079fc629a2a71a077a1a8",
+      "trajectories": 80,
+      "modelSteps": 80,
+      "forced": 0,
+      "reads": 0,
+      "optimized": 0,
+      "quality": false,
+      "positiveUtility": false
+    },
+    {
+      "group": "P02",
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "cost-boost",
+      "stratum": "base-law",
+      "candidateDigest": "0665a41f56b58f52ff72cda29bef63ec7a4164f68dac712d320b59d4c9d4f3ab",
+      "receiptSha256": "aaa64c35b446262cc44a43873bd1201dc31f498de901b84d98724d54471d55bc",
+      "trajectories": 80,
+      "modelSteps": 80,
+      "forced": 0,
+      "reads": 0,
+      "optimized": 0,
+      "quality": true,
+      "positiveUtility": false
+    },
+    {
+      "group": "P02",
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "cost-mlp",
+      "stratum": "base-law",
+      "candidateDigest": "47d4570c5279634b69937fe6131d0b08b3b89d92dbe6dc60934cb592e6ef90e3",
+      "receiptSha256": "63696c1a7933bd7f186668e2b9e15b2ec927f2d6dfa02f4241a7070d24aa9eda",
+      "trajectories": 80,
+      "modelSteps": 80,
+      "forced": 0,
+      "reads": 0,
+      "optimized": 0,
+      "quality": false,
+      "positiveUtility": false
+    },
+    {
+      "group": "P02",
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "demand-linear-native-optimizer",
+      "stratum": "base-law",
+      "candidateDigest": "1bc0d61beefa7f2806c6000e96d6488f7b4c7d903f700656dbfb28c01ddd0bf6",
+      "receiptSha256": "0c89dea764920871220a4f152696aa7729c6d89ffd659ca0e2400776f9a5ba24",
+      "trajectories": 80,
+      "modelSteps": 80,
+      "forced": 0,
+      "reads": 0,
+      "optimized": 80,
+      "quality": false,
+      "positiveUtility": false
+    },
+    {
+      "group": "P02",
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "demand-boost-native-optimizer",
+      "stratum": "base-law",
+      "candidateDigest": "95dce8848f4ef6d27ec31a4c504b7a0563670ba056f79c4c0e4bd72ad6265af6",
+      "receiptSha256": "71391bda080a46a927f67f849f6ce4bba2652ab415fcbda4b0883d91b8f655e7",
+      "trajectories": 80,
+      "modelSteps": 80,
+      "forced": 0,
+      "reads": 0,
+      "optimized": 80,
+      "quality": true,
+      "positiveUtility": false
+    },
+    {
+      "group": "P02",
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "train-category-residual-native-optimizer",
+      "stratum": "base-law",
+      "candidateDigest": "f811f6afb4753868032dab23eb071705f76658dc155cf2180b4f0916285f86d6",
+      "receiptSha256": "877fc1d6a6ec9b04519eed00ad571363b9e67b1ed83b90e3a0a6a7c7248a4dac",
+      "trajectories": 80,
+      "modelSteps": 0,
+      "forced": 0,
+      "reads": 0,
+      "optimized": 0,
+      "quality": true,
+      "positiveUtility": false
+    },
+    {
+      "group": "P02",
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "original-native",
+      "stratum": "base-law",
+      "candidateDigest": "e5ad08985e3d817ef024bae3d4bfd87530d7c63c1fbade7f26041f99ca0b9e46",
+      "receiptSha256": "de635e70f6483687c78113af2c60bb6018cbc484b61370dd4c9681902330c0cd",
+      "trajectories": 80,
+      "modelSteps": 0,
+      "forced": 0,
+      "reads": 0,
+      "optimized": 0,
+      "quality": false,
+      "positiveUtility": false
+    },
+    {
+      "group": "P02",
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "cost-linear",
+      "stratum": "range-shift",
+      "candidateDigest": "b9d92881eb6e6dee9fa7d31eed24ff31bb2c28b2b53b8a0629c689175b914ec5",
+      "receiptSha256": "e2639220038962349a28d41166115ef240e975500aac7d972505da3dfef0e4e5",
+      "trajectories": 80,
+      "modelSteps": 80,
+      "forced": 0,
+      "reads": 0,
+      "optimized": 0,
+      "quality": false,
+      "positiveUtility": false
+    },
+    {
+      "group": "P02",
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "cost-boost",
+      "stratum": "range-shift",
+      "candidateDigest": "0665a41f56b58f52ff72cda29bef63ec7a4164f68dac712d320b59d4c9d4f3ab",
+      "receiptSha256": "123898cf341244e77e143e3015270894a43ec600f924cdbf522e75ad7715d8bd",
+      "trajectories": 80,
+      "modelSteps": 80,
+      "forced": 0,
+      "reads": 0,
+      "optimized": 0,
+      "quality": true,
+      "positiveUtility": false
+    },
+    {
+      "group": "P02",
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "cost-mlp",
+      "stratum": "range-shift",
+      "candidateDigest": "47d4570c5279634b69937fe6131d0b08b3b89d92dbe6dc60934cb592e6ef90e3",
+      "receiptSha256": "7d11bd9f106b62da0d6dfdf2e68522470e56b67ca045fa6474bbf4bfeae1b1da",
+      "trajectories": 80,
+      "modelSteps": 80,
+      "forced": 0,
+      "reads": 0,
+      "optimized": 0,
+      "quality": false,
+      "positiveUtility": false
+    },
+    {
+      "group": "P02",
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "demand-linear-native-optimizer",
+      "stratum": "range-shift",
+      "candidateDigest": "1bc0d61beefa7f2806c6000e96d6488f7b4c7d903f700656dbfb28c01ddd0bf6",
+      "receiptSha256": "e76e13ad2393e4ff562e4db0afe89fa4b66381bf9f8b56cda6ed3871216f2ed1",
+      "trajectories": 80,
+      "modelSteps": 80,
+      "forced": 0,
+      "reads": 0,
+      "optimized": 80,
+      "quality": true,
+      "positiveUtility": false
+    },
+    {
+      "group": "P02",
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "demand-boost-native-optimizer",
+      "stratum": "range-shift",
+      "candidateDigest": "95dce8848f4ef6d27ec31a4c504b7a0563670ba056f79c4c0e4bd72ad6265af6",
+      "receiptSha256": "5d8b0cf204fe1df293e09c0b6a1a9abe06041287a1baa176c9a1a3f746a62c71",
+      "trajectories": 80,
+      "modelSteps": 80,
+      "forced": 0,
+      "reads": 0,
+      "optimized": 80,
+      "quality": false,
+      "positiveUtility": false
+    },
+    {
+      "group": "P02",
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "train-category-residual-native-optimizer",
+      "stratum": "range-shift",
+      "candidateDigest": "f811f6afb4753868032dab23eb071705f76658dc155cf2180b4f0916285f86d6",
+      "receiptSha256": "6187a2c7ec10f82e6be6d2596a3bc9bcfae153a7fb74b4a5513f63a1bb98f215",
+      "trajectories": 80,
+      "modelSteps": 0,
+      "forced": 0,
+      "reads": 0,
+      "optimized": 0,
+      "quality": false,
+      "positiveUtility": false
+    },
+    {
+      "group": "P02",
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "original-native",
+      "stratum": "range-shift",
+      "candidateDigest": "e5ad08985e3d817ef024bae3d4bfd87530d7c63c1fbade7f26041f99ca0b9e46",
+      "receiptSha256": "34cc13b597803207f363cffe3e7cc8331cb7201e391515d124a6cd11e38ccac1",
+      "trajectories": 80,
+      "modelSteps": 0,
+      "forced": 0,
+      "reads": 0,
+      "optimized": 0,
+      "quality": false,
+      "positiveUtility": false
+    },
+    {
+      "group": "P02",
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "cost-linear",
+      "stratum": "mechanism-shift",
+      "candidateDigest": "b9d92881eb6e6dee9fa7d31eed24ff31bb2c28b2b53b8a0629c689175b914ec5",
+      "receiptSha256": "5d1f70d0e33f0724959c873679dd6f534ab1c50cd00a7c6a09e867f261602582",
+      "trajectories": 80,
+      "modelSteps": 80,
+      "forced": 0,
+      "reads": 0,
+      "optimized": 0,
+      "quality": false,
+      "positiveUtility": false
+    },
+    {
+      "group": "P02",
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "cost-boost",
+      "stratum": "mechanism-shift",
+      "candidateDigest": "0665a41f56b58f52ff72cda29bef63ec7a4164f68dac712d320b59d4c9d4f3ab",
+      "receiptSha256": "d730684ae92a23e7895d99d01263251bd1d177933b1f967b4c2ddb226bc70802",
+      "trajectories": 80,
+      "modelSteps": 80,
+      "forced": 0,
+      "reads": 0,
+      "optimized": 0,
+      "quality": false,
+      "positiveUtility": false
+    },
+    {
+      "group": "P02",
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "cost-mlp",
+      "stratum": "mechanism-shift",
+      "candidateDigest": "47d4570c5279634b69937fe6131d0b08b3b89d92dbe6dc60934cb592e6ef90e3",
+      "receiptSha256": "09364015ce2287786d71256735ed0a311e09e7b7815ea5f7d51bcd604ecb9004",
+      "trajectories": 80,
+      "modelSteps": 80,
+      "forced": 0,
+      "reads": 0,
+      "optimized": 0,
+      "quality": false,
+      "positiveUtility": false
+    },
+    {
+      "group": "P02",
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "demand-linear-native-optimizer",
+      "stratum": "mechanism-shift",
+      "candidateDigest": "1bc0d61beefa7f2806c6000e96d6488f7b4c7d903f700656dbfb28c01ddd0bf6",
+      "receiptSha256": "03b67c530d29b0ae27cdd53ab814eb4b12b882f141181b682ec4c479dbce048f",
+      "trajectories": 80,
+      "modelSteps": 80,
+      "forced": 0,
+      "reads": 0,
+      "optimized": 80,
+      "quality": false,
+      "positiveUtility": false
+    },
+    {
+      "group": "P02",
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "demand-boost-native-optimizer",
+      "stratum": "mechanism-shift",
+      "candidateDigest": "95dce8848f4ef6d27ec31a4c504b7a0563670ba056f79c4c0e4bd72ad6265af6",
+      "receiptSha256": "1382ef438be0c30bb8531f88374d5ccd416e61fa333bbfd4507c94dab08ce0fc",
+      "trajectories": 80,
+      "modelSteps": 80,
+      "forced": 0,
+      "reads": 0,
+      "optimized": 80,
+      "quality": true,
+      "positiveUtility": false
+    },
+    {
+      "group": "P02",
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "train-category-residual-native-optimizer",
+      "stratum": "mechanism-shift",
+      "candidateDigest": "f811f6afb4753868032dab23eb071705f76658dc155cf2180b4f0916285f86d6",
+      "receiptSha256": "4dd51384d30b0a47ffc018d1166e3801cc9e635ae1a3e13e006e0af7e1418a4d",
+      "trajectories": 80,
+      "modelSteps": 0,
+      "forced": 0,
+      "reads": 0,
+      "optimized": 0,
+      "quality": false,
+      "positiveUtility": false
+    },
+    {
+      "group": "P02",
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "route": "original-native",
+      "stratum": "mechanism-shift",
+      "candidateDigest": "e5ad08985e3d817ef024bae3d4bfd87530d7c63c1fbade7f26041f99ca0b9e46",
+      "receiptSha256": "1626cde8c6c34a93629a31e249ec44778db1c5341a0a53d0c5480640f1105337",
+      "trajectories": 80,
+      "modelSteps": 0,
+      "forced": 0,
+      "reads": 0,
+      "optimized": 0,
+      "quality": false,
+      "positiveUtility": false
+    },
+    {
+      "group": "P06",
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "route": "cost-linear",
+      "stratum": "base-law",
+      "candidateDigest": "0e0c33a8e805ded815cf3fe29f49e5a00655f185b5b4fa33f661e635a0a7f075",
+      "receiptSha256": "d45137ecf57d94f55f6f644108f6e355eb1d6d6a68df302489b3b6c049f1b2ad",
+      "trajectories": 640,
+      "modelSteps": 1392,
+      "forced": 0,
+      "reads": 752,
+      "optimized": 0,
+      "quality": false,
+      "positiveUtility": false
+    },
+    {
+      "group": "P06",
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "route": "cost-boost",
+      "stratum": "base-law",
+      "candidateDigest": "bc8e238587e37f829e5592923755a87cf6ed0c18c90130484eaa13ef94a4126f",
+      "receiptSha256": "329f5ade28834b4407e28c75e6e3defe68f15b1f582545c65715690b6f2892cd",
+      "trajectories": 640,
+      "modelSteps": 1272,
+      "forced": 0,
+      "reads": 632,
+      "optimized": 0,
+      "quality": true,
+      "positiveUtility": false
+    },
+    {
+      "group": "P06",
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "route": "cost-mlp",
+      "stratum": "base-law",
+      "candidateDigest": "144d4d72b71692dc63dca06e721734cb28548ea0c7eb32db5ffb4f3d001eea31",
+      "receiptSha256": "4080acc965d7524411ac180589db94ef24feb40bb67264a6f0c23c18f483a731",
+      "trajectories": 640,
+      "modelSteps": 1240,
+      "forced": 0,
+      "reads": 600,
+      "optimized": 0,
+      "quality": true,
+      "positiveUtility": false
+    },
+    {
+      "group": "P06",
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "route": "train-joint-belief-native-dp",
+      "stratum": "base-law",
+      "candidateDigest": "a9b991865a1a5c5e49a2e7c486b29d6c93a06426465f5c2816fb61d1a4fb9ea9",
+      "receiptSha256": "4dfd7ce76f9b400a5b4af945fe4eae05e5d1e89060baaad38920e59cebe0bf1c",
+      "trajectories": 640,
+      "modelSteps": 0,
+      "forced": 0,
+      "reads": 600,
+      "optimized": 0,
+      "quality": true,
+      "positiveUtility": false
+    },
+    {
+      "group": "P06",
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "route": "original-native",
+      "stratum": "base-law",
+      "candidateDigest": "30a374a9132724eeaca38ecf795d06f0373bee8cd866d4f103fb35d58f84d5da",
+      "receiptSha256": "e31ab60c11c44157a61721dbc47164b670a6b9be17c3ada7e296b0fed292fc85",
+      "trajectories": 640,
+      "modelSteps": 0,
+      "forced": 0,
+      "reads": 632,
+      "optimized": 0,
+      "quality": true,
+      "positiveUtility": false
+    },
+    {
+      "group": "P06",
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "route": "cost-linear",
+      "stratum": "range-shift",
+      "candidateDigest": "0e0c33a8e805ded815cf3fe29f49e5a00655f185b5b4fa33f661e635a0a7f075",
+      "receiptSha256": "1c6ee748f2155f66cccfcb3db2b96e7a7c76f9ad6de3a64164b57054ee9bad88",
+      "trajectories": 640,
+      "modelSteps": 1216,
+      "forced": 0,
+      "reads": 576,
+      "optimized": 0,
+      "quality": false,
+      "positiveUtility": false
+    },
+    {
+      "group": "P06",
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "route": "cost-boost",
+      "stratum": "range-shift",
+      "candidateDigest": "bc8e238587e37f829e5592923755a87cf6ed0c18c90130484eaa13ef94a4126f",
+      "receiptSha256": "127f74794df97ca50e26c974442ae6be44ab4f4f5c6689648bc39693635d9461",
+      "trajectories": 640,
+      "modelSteps": 1216,
+      "forced": 0,
+      "reads": 576,
+      "optimized": 0,
+      "quality": false,
+      "positiveUtility": false
+    },
+    {
+      "group": "P06",
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "route": "cost-mlp",
+      "stratum": "range-shift",
+      "candidateDigest": "144d4d72b71692dc63dca06e721734cb28548ea0c7eb32db5ffb4f3d001eea31",
+      "receiptSha256": "21f2f68c9789b817270ffa5d7bea6b55d320c7de0b0590ce0d83ee3c0efe60e9",
+      "trajectories": 640,
+      "modelSteps": 1216,
+      "forced": 0,
+      "reads": 576,
+      "optimized": 0,
+      "quality": true,
+      "positiveUtility": false
+    },
+    {
+      "group": "P06",
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "route": "train-joint-belief-native-dp",
+      "stratum": "range-shift",
+      "candidateDigest": "a9b991865a1a5c5e49a2e7c486b29d6c93a06426465f5c2816fb61d1a4fb9ea9",
+      "receiptSha256": "d50f456fad25682be6aa7ff4a17dff05dcad7fa79eaeaf485085cdaaca25fa11",
+      "trajectories": 640,
+      "modelSteps": 0,
+      "forced": 0,
+      "reads": 576,
+      "optimized": 0,
+      "quality": true,
+      "positiveUtility": false
+    },
+    {
+      "group": "P06",
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "route": "original-native",
+      "stratum": "range-shift",
+      "candidateDigest": "30a374a9132724eeaca38ecf795d06f0373bee8cd866d4f103fb35d58f84d5da",
+      "receiptSha256": "4a7e25eacadb695fa8b4c865cdce610fee128bd99e0e59df5fb96d88c4f0f025",
+      "trajectories": 640,
+      "modelSteps": 0,
+      "forced": 0,
+      "reads": 576,
+      "optimized": 0,
+      "quality": true,
+      "positiveUtility": false
+    },
+    {
+      "group": "P06",
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "route": "cost-linear",
+      "stratum": "mechanism-shift",
+      "candidateDigest": "0e0c33a8e805ded815cf3fe29f49e5a00655f185b5b4fa33f661e635a0a7f075",
+      "receiptSha256": "8f1ce596ad0dc3f2bcc3a09ba6d05696fe2d1591edb71d146e96c9f6c6919506",
+      "trajectories": 640,
+      "modelSteps": 1360,
+      "forced": 0,
+      "reads": 720,
+      "optimized": 0,
+      "quality": false,
+      "positiveUtility": false
+    },
+    {
+      "group": "P06",
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "route": "cost-boost",
+      "stratum": "mechanism-shift",
+      "candidateDigest": "bc8e238587e37f829e5592923755a87cf6ed0c18c90130484eaa13ef94a4126f",
+      "receiptSha256": "ef9fbb33bcb4681fc2d9047818f43d836ecbe9327ee643903ab1f843488512cd",
+      "trajectories": 640,
+      "modelSteps": 1272,
+      "forced": 0,
+      "reads": 632,
+      "optimized": 0,
+      "quality": false,
+      "positiveUtility": false
+    },
+    {
+      "group": "P06",
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "route": "cost-mlp",
+      "stratum": "mechanism-shift",
+      "candidateDigest": "144d4d72b71692dc63dca06e721734cb28548ea0c7eb32db5ffb4f3d001eea31",
+      "receiptSha256": "eb851d1d59b7aab9a95c8bb3de65cfa492452bd85c9a3c32c8daa91d4077f86c",
+      "trajectories": 640,
+      "modelSteps": 1240,
+      "forced": 0,
+      "reads": 600,
+      "optimized": 0,
+      "quality": false,
+      "positiveUtility": false
+    },
+    {
+      "group": "P06",
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "route": "train-joint-belief-native-dp",
+      "stratum": "mechanism-shift",
+      "candidateDigest": "a9b991865a1a5c5e49a2e7c486b29d6c93a06426465f5c2816fb61d1a4fb9ea9",
+      "receiptSha256": "408138c8a57b8e02e0f548248d740660724a92572c8ac91b2e6226ee01d36332",
+      "trajectories": 640,
+      "modelSteps": 0,
+      "forced": 0,
+      "reads": 600,
+      "optimized": 0,
+      "quality": false,
+      "positiveUtility": false
+    },
+    {
+      "group": "P06",
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "route": "original-native",
+      "stratum": "mechanism-shift",
+      "candidateDigest": "30a374a9132724eeaca38ecf795d06f0373bee8cd866d4f103fb35d58f84d5da",
+      "receiptSha256": "ef6f7a26377564f92909114def9161a9bf281348843c6e8855544ce8b9acc207",
+      "trajectories": 640,
+      "modelSteps": 0,
+      "forced": 0,
+      "reads": 632,
+      "optimized": 0,
+      "quality": false,
+      "positiveUtility": false
+    }
+  ],
+  "limits": [
+    "No new Workflow executions or training in this crosswalk; verify existing actual receipts and recompute semantics only.",
+    "P07 original-law retention and formal strong DM0 remain open; no product Q.",
+    "DP10/TM10 bounded inventory composition does not replace Workshop actual business witness.",
+    "No aggregate closure inferred."
+  ]
+}

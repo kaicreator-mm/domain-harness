@@ -3849,6 +3849,34 @@
         "rawArchive": "examples/evolution/decision-model/r5_1-generation-transfer/r52-node22-results/node22-execution-and-resource-receipts.tar.gz",
         "limits": "Retrospective frozen reference replay, Node22 source-built SDK not original exact package, shared-host separate-process resource diagnostic; no original-law retention or product Q; no formal D1-11 closure"
       }
+    },
+    "exactModeCrosswalk": {
+      "status": "ACTUAL_EXACT_MODE_CROSSWALK_AND_NATIVE_SEMANTIC_RECHECK",
+      "entry": "examples/evolution/decision-model/r52-mode-crosswalk.mjs",
+      "report": "examples/evolution/decision-model/r52-mode-crosswalk.json",
+      "reportSha256": "6f3ca686115f66551260b0b76a5b1043cd2a26569e9c132eb29665542f915c77",
+      "registeredRecipes": 16,
+      "modelRows": 32,
+      "researchPanels": 96,
+      "resourcePairs": 44,
+      "modeRows": 20,
+      "successorTrajectoriesRechecked": 11280,
+      "assistedOptimizerChecks": 480,
+      "actualReadStepsRechecked": 9280,
+      "newWorkflowCalls": 0,
+      "limits": "Finite legal quantity optimizer not general solver or original Workshop business witness; P07 original-law retention and formal comparator open; no aggregate closure"
+    },
+    "relationNode22": {
+      "status": "ACTUAL_NODE22_RELATION_CAL_DEV_SOURCE_BUILD_PARITY",
+      "actualCalls": 400,
+      "semanticParity": 400,
+      "metricPanels": 4,
+      "exactHistoricalNodeBinaryMatched": true,
+      "exactHistoricalSDKPackageRepresentationVerified": false,
+      "originalRawReceiptBytesVerified": 0,
+      "report": "examples/evolution/decision-model/r52-relation-node22/parity.json",
+      "reportSha256": "907caf510e3134d8cbdd861b6eb1a41ebf54765844569b38965bee0cd1dca3d9",
+      "qualification": "NOT_QUALIFIED"
     }
   }
 }
