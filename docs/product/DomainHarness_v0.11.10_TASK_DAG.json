@@ -1220,9 +1220,10 @@
       ],
       "resources": "CPU first; guarded GPU only for measured need",
       "technicalReceipt": "examples/evolution/decision-model/r5_1-training/receipt.json",
-      "limitations": "Five existing trainers and 16 recipe rows integrated through actual registered batch entry; all 32 prior assets verified, extended 8 exact fits through entry. Historical actual workflow/research and resource evidence retained. Four remaining batch routes plan/verify only through new entry; general new-domain scope registration and P07 original-law reference remain, D1-03 aggregate not closed.",
+      "limitations": "All 16 registered recipes integrated via five training dispatch routes and one research-only historical Workflow entry; 32 assets verified, 20 actual exact reproductions via new training entry, 128 actual SDK technical fixture calls and 160 negative requests. Set/temporal/graph new training dispatch not yet executed. Historical fit/research evidence retained. General novel-domain entry scope and formal aggregate prerequisites remain.",
       "implementationReceipt": "examples/evolution/decision-model/r5_1-training/implementation-receipt.json",
-      "registeredEntry": "examples/evolution/decision-model/r5_1-generation-core/registered_entry.py"
+      "registeredEntry": "examples/evolution/decision-model/r5_1-generation-core/registered_entry.py",
+      "registeredWorkflowEntry": "examples/evolution/decision-model/r5_1-generation-core/registered_workflow.mjs"
     },
     {
       "id": "D1-05",
@@ -3929,7 +3930,41 @@
       "node": "v22.12.0",
       "maxReloadDelta": 8.881784197001252e-15,
       "negativeRejected": 9,
-      "limits": "Registered historical train-only batches; actual new entry fit verified on extended batch only, remaining four plan/verify. Not a universal new-domain generator. Existing historical assets exact, no new independent research/Workflow/qualification. D1-04 scoped implementation for 16 recipes integrated; aggregate prerequisites remain."
+      "limits": "Registered historical train-only batches; actual new entry fit verified on extended batch only, remaining four plan/verify. Not a universal new-domain generator. Existing historical assets exact, no new independent research/Workflow/qualification. D1-04 scoped implementation for 16 recipes integrated; aggregate prerequisites remain.",
+      "tabularSupplement": {
+        "status": "ACTUAL_12_EXACT_HISTORICAL_REPRODUCTIONS",
+        "fits": 12,
+        "exact": 12,
+        "maxReloadDelta": 8.881784197001252e-16,
+        "node": "v22.12.0",
+        "execution": "examples/evolution/decision-model/r5_1-generation-core/registered-results/tabular-execution.json",
+        "receipt": "examples/evolution/decision-model/r5_1-generation-core/registered-results/tabular-training-receipt.json",
+        "remainingNewEntryTraining": [
+          "set",
+          "temporal",
+          "graph"
+        ],
+        "blockers": [
+          "set train-export download timeout, incomplete bytes not used",
+          "PyTorch unavailable in temporary aliyun-sg environment; temporal/graph training not attempted"
+        ],
+        "cumulativeEntryFits": 20
+      }
+    },
+    "registeredWorkflowEntry": {
+      "status": "ACTUAL_ALL_32_REGISTERED_ASSETS_SDK_TECHNICAL_FIXTURE_PASS",
+      "entry": "examples/evolution/decision-model/r5_1-generation-core/registered_workflow.mjs",
+      "test": "examples/evolution/decision-model/r5_1-generation-core/registered_workflow_test.mjs",
+      "summary": "examples/evolution/decision-model/r5_1-generation-core/registered-results/workflow-summary.json",
+      "raw": "examples/evolution/decision-model/r5_1-generation-core/registered-results/workflow-raw.json.gz",
+      "rawSha256": "4390c4fa67f482f159e23755c4fe9ffebc8124d008812595dbd706059dba688d",
+      "models": 32,
+      "recipes": 16,
+      "calls": 128,
+      "forced": 56,
+      "rejections": 160,
+      "node": "v22.12.0",
+      "limits": "Historical asset-only consumer, original calibrated offsets, technical synthetic fixture not independent research/Q/adoption. Native guard and executor remain in specialized Workflow. No claim for arbitrary novel model."
     }
   }
 }
