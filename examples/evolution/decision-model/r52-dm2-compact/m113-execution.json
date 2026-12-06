@@ -1,0 +1,110 @@
+{
+  "schema": "dh-r52-m113-dm2-compact-replay-execution/v1",
+  "status": "ACTUAL_NATIVE_TECHNICAL_REPLAY_AND_TRAIN_EXPORT_PASS_NO_MODEL",
+  "sourceHead": "ea0b18d7f16251feb7a93d210750bb44a5497015",
+  "originalOracleHead": "e070670ffb19f4e25d17eeb7b49d1df002054c30",
+  "actualJob": "job_01M96HF62W00GQMS3JYVCZK6XA",
+  "exitCode": 0,
+  "node": "v22.12.0",
+  "sourceBlobs": {
+    "adapter": "6466d606418c4b54daa55cdea97ac0a8519b16b6",
+    "unit": "e4709f26328e2ec53cc2ed8e46636b7f049d52c7",
+    "runner": "46e873f646f7e714b053af790b484e5fdec0be0d",
+    "catalog": "db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7",
+    "manifest": "2104649de1ea1032cf9cde16d3a272ecc2494bee",
+    "train": "ce3f5424900dde60489421e0c3d75e26bbbf34a9",
+    "audit": "a2c830193d62b6b628065263e998f51004e69ec6"
+  },
+  "unit": {
+    "normalPass": 9,
+    "negativeRejected": 19
+  },
+  "actualReplay": {
+    "schema": "dh-r52-dm2-compact-train-only-replay/v1",
+    "status": "ACTUAL_NATIVE_TECHNICAL_REPLAY_PASS_NO_MODEL",
+    "node": "v22.12.0",
+    "sourceRows": 64,
+    "families": 32,
+    "stages": {
+      "PROPOSE": 64,
+      "ADVISE": 56
+    },
+    "languages": {
+      "en": 32,
+      "zh": 32
+    },
+    "focusCounts": {
+      "remaining": 16,
+      "increment": 8,
+      "largerRemaining": 8,
+      "feasibility": 16,
+      "budgetBoundary": 8,
+      "clarifyCriterion": 8
+    },
+    "counts": {
+      "asks": 8,
+      "calls": 88,
+      "complete": 64,
+      "reject": 24,
+      "effects": 0,
+      "parity": 88
+    },
+    "negativeRejected": [
+      "confirmed",
+      "current",
+      "readOnly",
+      "invented-id",
+      "duplicate-id",
+      "raw-args",
+      "wrong-ask",
+      "unknown-focus",
+      "extra-call",
+      "early-result",
+      "wrong-result-digest",
+      "missing-receipt",
+      "wrong-request-id"
+    ],
+    "trainSha256": "a061f7bd81b3d52cf0ea693e19506882afc1acd561f8f75d7ad3435fbcaa4d38",
+    "auditSha256": "027e12a1c60a4937ef632f83db1d66cc3cea170cf1f8c6d28dfa75ef0cd5d01d",
+    "manifestSha256": "a24cbe031d4910ed3e5e014f5190348a4a880bfa408121b66c6b1ab49dd3a97e",
+    "sampleSha256": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254",
+    "receiptSha256": "e8d93a18a75cabff3ed290d656192f494facc84bf103585154646b6456ae4291",
+    "independentTest": "NOT_READ_NOT_RUN",
+    "modelInference": 0,
+    "modelTraining": 0,
+    "qualification": "NOT_QUALIFIED",
+    "limits": [
+      "Teacher-forced reference proposals from train only; actual existing SDK and isolated SQLite Catalog; not model decision performance.",
+      "New compact projection technical candidate; formal affected scope authorization/reference and model evaluation remain.",
+      "Semantic relevance of future model outputs requires evaluation; native verified facts are not model intelligence."
+    ]
+  },
+  "archive": "examples/evolution/decision-model/r52-dm2-compact/m113-replay.tar.gz",
+  "archiveSha256": "fb9770e858dff844969b842ef263055189aa69a1b7d45e86829883ef5ac989fc",
+  "summary": "examples/evolution/decision-model/r52-dm2-compact/m113-replay-summary.json",
+  "summarySha256": "d68b73e7edfba3a41ed8d95c3650690860655f3aeaa3616c270195bb22ed0683",
+  "trainExport": "examples/evolution/decision-model/r52-dm2-compact/m113-compact-train.json",
+  "trainExportSha256": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254",
+  "rawReceiptsSha256": "e8d93a18a75cabff3ed290d656192f494facc84bf103585154646b6456ae4291",
+  "publishCrosscheck": {
+    "cases": 64,
+    "actualResults": 88,
+    "uniqueRunIds": 88,
+    "proposalStages": 64,
+    "adviceStages": 56,
+    "effects": 0
+  },
+  "formalScopeRegistration": "NOT_RELEASED",
+  "affectedReference": "PENDING",
+  "mixedRequirement": "UNRESOLVED",
+  "modelInference": 0,
+  "modelTraining": 0,
+  "independentTest": "NOT_READ_NOT_RUN",
+  "qualification": "NOT_QUALIFIED",
+  "limits": [
+    "Teacher-forced reference actions, actual original SDK and isolated synthetic Catalog data, not real model decision performance.",
+    "Only original train partition read; 120 staged examples are technical training export, not authorized formal affected-scope training.",
+    "No change to original business contract or witness; LR02 scope classification/mixed applicability and independently sealed affected reference remain.",
+    "D1-12 targeted independent acceptance still pending; no change to DM1 or formal node counts."
+  ]
+}

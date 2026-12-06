@@ -51,7 +51,7 @@ Owner approved #1847/7463935550 (proposal #1847/7462915635). D1-03/04/05, F01–
 | BR04B | DM1 | BR03D, BR03I | COMPLETE_SCOPED_MEDIATED_DEVELOPMENT_EVIDENCE | 集合/关系/优化/序贯策略及组合对比 |
 | BR05 | DM1 | BR04A, BR04B | COMPLETE_SCOPED_PORTFOLIO_AND_EXECUTABLE_WORKFLOW_TEMPLATE | 结构化方案库、选择规则、可执行自主训练/部署模板 |
 | LR01 | DM2 | M01-R | COMPLETE_SCOPED_PINNED_OPTION_MATRIX | 基模/知识/适配/部署技术选项 |
-| LR02 | DM2 | LR01, M01-L2 | IN_PROGRESS_COMPACT_ADAPTER_UNIT_PASS_HISTORICAL_SOURCE_CROSSWALK_ACTUAL_SDK_REPLAY_PENDING | 领域能力及多方案评价合同 |
+| LR02 | DM2 | LR01, M01-L2 | IN_PROGRESS_COMPACT_ACTUAL_NATIVE_REPLAY_PASS_SCOPE_REGISTRATION_PENDING | 领域能力及多方案评价合同 |
 | LR03D | DM2 | LR02 | PENDING_DEPENDENCIES | 领域、流程、知识、工具轨迹与新范围独立参考 |
 | LR03I | DM2 | LR02 | PENDING_DEPENDENCIES | 候选基模及必要知识/训练/工具适配实现 |
 | LR04A | DM2 | LR03D, LR03I | PENDING_DEPENDENCIES | 多路线同任务低成本实际基线及失败归因 |
@@ -164,3 +164,6 @@ No D1-12 independent verdict yet. Original M110 exact review head/tree remains p
 
 ## M112 — sole independent consumer P1 remediation
 D1-12 verdict #1856/7464359357 accepted actual cumulative research and approved scope compatibility; P0=0 P1=1 P2=0. Current query/planner overlay synchronized with M110, M109, M103 and M106. Node22.12.0 actual six suites PASS, 36 exact Git blobs and 25 source pins, 225 existing query regression/20 rejects, 14 directed checks, 8 planner profiles/25 options/56 stop checks/8 rejects. No model fit or Workflow run. [M112 receipt](../../examples/evolution/decision-model/r5_1-boundary-catalog/r52-m112-current-consumer-execution.json). D1-12 pending targeted independent delta; 38/68, DM1 32/36, all original gates retained.
+
+## M113 — DM2 actual native train-only replay
+Node22.12.0 actual Catalog/SQLite 88/88 parity, 64 source scenarios, 8 ASK, 120 staged examples; no model inference/fit or independent-test access. LR02 scope/mixed registration pending. D1-12 targeted acceptance pending, 38/68 unchanged. [M113 receipt](../../examples/evolution/decision-model/r52-dm2-compact/m113-execution.json).

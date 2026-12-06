@@ -1,6 +1,6 @@
 {
   "schema": "dh-r5-lr02-contract-draft/v1",
-  "status": "IN_PROGRESS_COMPACT_RESIDUAL_PROJECTION_AND_ORIGINAL_WITNESS_CROSSWALK",
+  "status": "IN_PROGRESS_COMPACT_NATIVE_REPLAY_PASS_AFFECTED_SCOPE_AND_MIXED_APPLICABILITY_PENDING",
   "originalScope": "catalog.grounded-budget-advisory/v1",
   "originalContractDigest": "acf5e94948790848f31dc2f6397fc4496d9cfdb8bc1e1cbccb7b54a4c54b4527",
   "originalWitnessCrosswalk": [
@@ -30,6 +30,16 @@
       "requiredAsk": 2,
       "postSchemaAndFocus": 2,
       "receipt": "examples/evolution/decision-model/r4-dm2-domain/dev/diagnostics.json"
+    },
+    "compactTechnicalReplay": {
+      "receipt": "examples/evolution/decision-model/r52-dm2-compact/m113-execution.json",
+      "actualToolCalls": 88,
+      "actualParity": 88,
+      "asks": 8,
+      "stagedTrainExamples": 120,
+      "sourceRows": 64,
+      "noModelInference": true,
+      "noFormalFit": true
     }
   },
   "candidatePins": [

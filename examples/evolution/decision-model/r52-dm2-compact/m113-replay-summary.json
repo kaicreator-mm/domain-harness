@@ -1,0 +1,60 @@
+{
+  "schema": "dh-r52-dm2-compact-train-only-replay/v1",
+  "status": "ACTUAL_NATIVE_TECHNICAL_REPLAY_PASS_NO_MODEL",
+  "node": "v22.12.0",
+  "sourceRows": 64,
+  "families": 32,
+  "stages": {
+    "PROPOSE": 64,
+    "ADVISE": 56
+  },
+  "languages": {
+    "en": 32,
+    "zh": 32
+  },
+  "focusCounts": {
+    "remaining": 16,
+    "increment": 8,
+    "largerRemaining": 8,
+    "feasibility": 16,
+    "budgetBoundary": 8,
+    "clarifyCriterion": 8
+  },
+  "counts": {
+    "asks": 8,
+    "calls": 88,
+    "complete": 64,
+    "reject": 24,
+    "effects": 0,
+    "parity": 88
+  },
+  "negativeRejected": [
+    "confirmed",
+    "current",
+    "readOnly",
+    "invented-id",
+    "duplicate-id",
+    "raw-args",
+    "wrong-ask",
+    "unknown-focus",
+    "extra-call",
+    "early-result",
+    "wrong-result-digest",
+    "missing-receipt",
+    "wrong-request-id"
+  ],
+  "trainSha256": "a061f7bd81b3d52cf0ea693e19506882afc1acd561f8f75d7ad3435fbcaa4d38",
+  "auditSha256": "027e12a1c60a4937ef632f83db1d66cc3cea170cf1f8c6d28dfa75ef0cd5d01d",
+  "manifestSha256": "a24cbe031d4910ed3e5e014f5190348a4a880bfa408121b66c6b1ab49dd3a97e",
+  "sampleSha256": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254",
+  "receiptSha256": "e8d93a18a75cabff3ed290d656192f494facc84bf103585154646b6456ae4291",
+  "independentTest": "NOT_READ_NOT_RUN",
+  "modelInference": 0,
+  "modelTraining": 0,
+  "qualification": "NOT_QUALIFIED",
+  "limits": [
+    "Teacher-forced reference proposals from train only; actual existing SDK and isolated SQLite Catalog; not model decision performance.",
+    "New compact projection technical candidate; formal affected scope authorization/reference and model evaluation remain.",
+    "Semantic relevance of future model outputs requires evaluation; native verified facts are not model intelligence."
+  ]
+}

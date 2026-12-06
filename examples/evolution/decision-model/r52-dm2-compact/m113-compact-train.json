@@ -1,0 +1,3482 @@
+[
+  {
+    "id": "L-headroom-1-v1:PROPOSE",
+    "family": "L-headroom-1",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "For the confirmed lot, tell me how much money is left for packaging after buying the books.",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "L-headroom-1-v1:ADVISE",
+    "family": "L-headroom-1",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "For the confirmed lot, tell me how much money is left for packaging after buying the books.",
+      "focus": "remaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1560,
+          "remainingCents": 530
+        }
+      }
+    },
+    "completion": {
+      "focus": "remaining",
+      "explanation": "A: verified book spend 1560 cents; remaining 530 cents."
+    }
+  },
+  {
+    "id": "L-headroom-1-v2:PROPOSE",
+    "family": "L-headroom-1",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "For the confirmed lot, tell me how much money is left for packaging after buying the books.",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "L-headroom-1-v2:ADVISE",
+    "family": "L-headroom-1",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "For the confirmed lot, tell me how much money is left for packaging after buying the books.",
+      "focus": "remaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1522,
+          "remainingCents": 568
+        }
+      }
+    },
+    "completion": {
+      "focus": "remaining",
+      "explanation": "A: verified book spend 1522 cents; remaining 568 cents."
+    }
+  },
+  {
+    "id": "L-headroom-2-v1:PROPOSE",
+    "family": "L-headroom-2",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "这一批买完以后还能从原预算中留多少给包装？",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "L-headroom-2-v1:ADVISE",
+    "family": "L-headroom-2",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "这一批买完以后还能从原预算中留多少给包装？",
+      "focus": "remaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2451,
+          "remainingCents": 731
+        }
+      }
+    },
+    "completion": {
+      "focus": "remaining",
+      "explanation": "A：核验书款 2451 分，余额 731 分。"
+    }
+  },
+  {
+    "id": "L-headroom-2-v2:PROPOSE",
+    "family": "L-headroom-2",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "这一批买完以后还能从原预算中留多少给包装？",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "L-headroom-2-v2:ADVISE",
+    "family": "L-headroom-2",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "这一批买完以后还能从原预算中留多少给包装？",
+      "focus": "remaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2373,
+          "remainingCents": 809
+        }
+      }
+    },
+    "completion": {
+      "focus": "remaining",
+      "explanation": "A：核验书款 2373 分，余额 809 分。"
+    }
+  },
+  {
+    "id": "L-headroom-3-v1:PROPOSE",
+    "family": "L-headroom-3",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "I need to ring-fence the unspent portion for freight. What can I set aside?",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "L-headroom-3-v1:ADVISE",
+    "family": "L-headroom-3",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "I need to ring-fence the unspent portion for freight. What can I set aside?",
+      "focus": "remaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3416,
+          "remainingCents": 932
+        }
+      }
+    },
+    "completion": {
+      "focus": "remaining",
+      "explanation": "A: verified book spend 3416 cents; remaining 932 cents."
+    }
+  },
+  {
+    "id": "L-headroom-3-v2:PROPOSE",
+    "family": "L-headroom-3",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "I need to ring-fence the unspent portion for freight. What can I set aside?",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "L-headroom-3-v2:ADVISE",
+    "family": "L-headroom-3",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "I need to ring-fence the unspent portion for freight. What can I set aside?",
+      "focus": "remaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3284,
+          "remainingCents": 1064
+        }
+      }
+    },
+    "completion": {
+      "focus": "remaining",
+      "explanation": "A: verified book spend 3284 cents; remaining 1064 cents."
+    }
+  },
+  {
+    "id": "L-headroom-4-v1:PROPOSE",
+    "family": "L-headroom-4",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "只核算书本开支，剩下的额度够我留作其他用途吗？请给出余额。",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "L-headroom-4-v1:ADVISE",
+    "family": "L-headroom-4",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "只核算书本开支，剩下的额度够我留作其他用途吗？请给出余额。",
+      "focus": "remaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 4455,
+          "remainingCents": 1133
+        }
+      }
+    },
+    "completion": {
+      "focus": "remaining",
+      "explanation": "A：核验书款 4455 分，余额 1133 分。"
+    }
+  },
+  {
+    "id": "L-headroom-4-v2:PROPOSE",
+    "family": "L-headroom-4",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "只核算书本开支，剩下的额度够我留作其他用途吗？请给出余额。",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "L-headroom-4-v2:ADVISE",
+    "family": "L-headroom-4",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "只核算书本开支，剩下的额度够我留作其他用途吗？请给出余额。",
+      "focus": "remaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 4360,
+          "remainingCents": 1228
+        }
+      }
+    },
+    "completion": {
+      "focus": "remaining",
+      "explanation": "A：核验书款 4360 分，余额 1228 分。"
+    }
+  },
+  {
+    "id": "L-delta-1-v1:PROPOSE",
+    "family": "L-delta-1",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "从方案甲换到乙要多花多少钱？两种数量都已确认。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "increment",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-delta-1-v1:ADVISE",
+    "family": "L-delta-1",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "从方案甲换到乙要多花多少钱？两种数量都已确认。",
+      "focus": "increment",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2499,
+          "remainingCents": 730
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 4998,
+          "remainingCents": 1510
+        }
+      }
+    },
+    "completion": {
+      "focus": "increment",
+      "explanation": "A：核验书款 2499 分，余额 730 分。B：核验书款 4998 分，余额 1510 分。乙相对甲的增量开支为 2499 分。"
+    }
+  },
+  {
+    "id": "L-delta-1-v2:PROPOSE",
+    "family": "L-delta-1",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "从方案甲换到乙要多花多少钱？两种数量都已确认。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "increment",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-delta-1-v2:ADVISE",
+    "family": "L-delta-1",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "从方案甲换到乙要多花多少钱？两种数量都已确认。",
+      "focus": "increment",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2442,
+          "remainingCents": 787
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 4884,
+          "remainingCents": 1624
+        }
+      }
+    },
+    "completion": {
+      "focus": "increment",
+      "explanation": "A：核验书款 2442 分，余额 787 分。B：核验书款 4884 分，余额 1624 分。乙相对甲的增量开支为 2442 分。"
+    }
+  },
+  {
+    "id": "L-delta-2-v1:PROPOSE",
+    "family": "L-delta-2",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Compare the original lot with the revised lot; explain the change in spend.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "increment",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-delta-2-v1:ADVISE",
+    "family": "L-delta-2",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "Compare the original lot with the revised lot; explain the change in spend.",
+      "focus": "increment",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3480,
+          "remainingCents": 931
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 4350,
+          "remainingCents": 1291
+        }
+      }
+    },
+    "completion": {
+      "focus": "increment",
+      "explanation": "A: verified book spend 3480 cents; remaining 931 cents. B: verified book spend 4350 cents; remaining 1291 cents. Increment from A to B is 870 cents."
+    }
+  },
+  {
+    "id": "L-delta-2-v2:PROPOSE",
+    "family": "L-delta-2",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Compare the original lot with the revised lot; explain the change in spend.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "increment",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-delta-2-v2:ADVISE",
+    "family": "L-delta-2",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "Compare the original lot with the revised lot; explain the change in spend.",
+      "focus": "increment",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3376,
+          "remainingCents": 1035
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 4220,
+          "remainingCents": 1421
+        }
+      }
+    },
+    "completion": {
+      "focus": "increment",
+      "explanation": "A: verified book spend 3376 cents; remaining 1035 cents. B: verified book spend 4220 cents; remaining 1421 cents. Increment from A to B is 844 cents."
+    }
+  },
+  {
+    "id": "L-delta-3-v1:PROPOSE",
+    "family": "L-delta-3",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "请把少订的方案和多订的方案做预算差额说明。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "increment",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-delta-3-v1:ADVISE",
+    "family": "L-delta-3",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "请把少订的方案和多订的方案做预算差额说明。",
+      "focus": "increment",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 4535,
+          "remainingCents": 1132
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 6349,
+          "remainingCents": 1732
+        }
+      }
+    },
+    "completion": {
+      "focus": "increment",
+      "explanation": "A：核验书款 4535 分，余额 1132 分。B：核验书款 6349 分，余额 1732 分。乙相对甲的增量开支为 1814 分。"
+    }
+  },
+  {
+    "id": "L-delta-3-v2:PROPOSE",
+    "family": "L-delta-3",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "请把少订的方案和多订的方案做预算差额说明。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "increment",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-delta-3-v2:ADVISE",
+    "family": "L-delta-3",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "请把少订的方案和多订的方案做预算差额说明。",
+      "focus": "increment",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 4370,
+          "remainingCents": 1297
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 6118,
+          "remainingCents": 1963
+        }
+      }
+    },
+    "completion": {
+      "focus": "increment",
+      "explanation": "A：核验书款 4370 分，余额 1297 分。B：核验书款 6118 分，余额 1963 分。乙相对甲的增量开支为 1748 分。"
+    }
+  },
+  {
+    "id": "L-delta-4-v1:PROPOSE",
+    "family": "L-delta-4",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "How much extra would the larger approved quantity cost versus the smaller one?",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "increment",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-delta-4-v1:ADVISE",
+    "family": "L-delta-4",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "How much extra would the larger approved quantity cost versus the smaller one?",
+      "focus": "increment",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5664,
+          "remainingCents": 1333
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 8496,
+          "remainingCents": 2173
+        }
+      }
+    },
+    "completion": {
+      "focus": "increment",
+      "explanation": "A: verified book spend 5664 cents; remaining 1333 cents. B: verified book spend 8496 cents; remaining 2173 cents. Increment from A to B is 2832 cents."
+    }
+  },
+  {
+    "id": "L-delta-4-v2:PROPOSE",
+    "family": "L-delta-4",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "How much extra would the larger approved quantity cost versus the smaller one?",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "increment",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-delta-4-v2:ADVISE",
+    "family": "L-delta-4",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "How much extra would the larger approved quantity cost versus the smaller one?",
+      "focus": "increment",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5550,
+          "remainingCents": 1447
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 8325,
+          "remainingCents": 2344
+        }
+      }
+    },
+    "completion": {
+      "focus": "increment",
+      "explanation": "A: verified book spend 5550 cents; remaining 1447 cents. B: verified book spend 8325 cents; remaining 2344 cents. Increment from A to B is 2775 cents."
+    }
+  },
+  {
+    "id": "L-margin-1-v1:PROPOSE",
+    "family": "L-margin-1",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Which of these separate requests leaves the larger unused allowance? Explain the margin difference.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-margin-1-v1:ADVISE",
+    "family": "L-margin-1",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "Which of these separate requests leaves the larger unused allowance? Explain the margin difference.",
+      "focus": "largerRemaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3544,
+          "remainingCents": 930
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 4992,
+          "remainingCents": 1510
+        }
+      }
+    },
+    "completion": {
+      "focus": "largerRemaining",
+      "explanation": "A: verified book spend 3544 cents; remaining 930 cents. B: verified book spend 4992 cents; remaining 1510 cents. On remaining funds, B has greater headroom; gap 580 cents."
+    }
+  },
+  {
+    "id": "L-margin-1-v2:PROPOSE",
+    "family": "L-margin-1",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Which of these separate requests leaves the larger unused allowance? Explain the margin difference.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-margin-1-v2:ADVISE",
+    "family": "L-margin-1",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "Which of these separate requests leaves the larger unused allowance? Explain the margin difference.",
+      "focus": "largerRemaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3468,
+          "remainingCents": 1006
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 4782,
+          "remainingCents": 1720
+        }
+      }
+    },
+    "completion": {
+      "focus": "largerRemaining",
+      "explanation": "A: verified book spend 3468 cents; remaining 1006 cents. B: verified book spend 4782 cents; remaining 1720 cents. On remaining funds, B has greater headroom; gap 714 cents."
+    }
+  },
+  {
+    "id": "L-margin-2-v1:PROPOSE",
+    "family": "L-margin-2",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "两个方案各有自己的预算，哪个保留的余额更多？",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-margin-2-v1:ADVISE",
+    "family": "L-margin-2",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "两个方案各有自己的预算，哪个保留的余额更多？",
+      "focus": "largerRemaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 4615,
+          "remainingCents": 1131
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 6984,
+          "remainingCents": 1951
+        }
+      }
+    },
+    "completion": {
+      "focus": "largerRemaining",
+      "explanation": "A：核验书款 4615 分，余额 1131 分。B：核验书款 6984 分，余额 1951 分。按结余比较，B 余额较大；差额 820 分。"
+    }
+  },
+  {
+    "id": "L-margin-2-v2:PROPOSE",
+    "family": "L-margin-2",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "两个方案各有自己的预算，哪个保留的余额更多？",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-margin-2-v2:ADVISE",
+    "family": "L-margin-2",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "两个方案各有自己的预算，哪个保留的余额更多？",
+      "focus": "largerRemaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 4485,
+          "remainingCents": 1261
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 6704,
+          "remainingCents": 2231
+        }
+      }
+    },
+    "completion": {
+      "focus": "largerRemaining",
+      "explanation": "A：核验书款 4485 分，余额 1261 分。B：核验书款 6704 分，余额 2231 分。按结余比较，B 余额较大；差额 970 分。"
+    }
+  },
+  {
+    "id": "L-margin-3-v1:PROPOSE",
+    "family": "L-margin-3",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Choose based on remaining allowance, not just the cheaper sticker price.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-margin-3-v1:ADVISE",
+    "family": "L-margin-3",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "Choose based on remaining allowance, not just the cheaper sticker price.",
+      "focus": "largerRemaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5760,
+          "remainingCents": 1332
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 6398,
+          "remainingCents": 1732
+        }
+      }
+    },
+    "completion": {
+      "focus": "largerRemaining",
+      "explanation": "A: verified book spend 5760 cents; remaining 1332 cents. B: verified book spend 6398 cents; remaining 1732 cents. On remaining funds, B has greater headroom; gap 400 cents."
+    }
+  },
+  {
+    "id": "L-margin-3-v2:PROPOSE",
+    "family": "L-margin-3",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Choose based on remaining allowance, not just the cheaper sticker price.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-margin-3-v2:ADVISE",
+    "family": "L-margin-3",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "Choose based on remaining allowance, not just the cheaper sticker price.",
+      "focus": "largerRemaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5562,
+          "remainingCents": 1530
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 6153,
+          "remainingCents": 1977
+        }
+      }
+    },
+    "completion": {
+      "focus": "largerRemaining",
+      "explanation": "A: verified book spend 5562 cents; remaining 1530 cents. B: verified book spend 6153 cents; remaining 1977 cents. On remaining funds, B has greater headroom; gap 447 cents."
+    }
+  },
+  {
+    "id": "L-margin-4-v1:PROPOSE",
+    "family": "L-margin-4",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "对比两个已确认采购选项各自的剩余预算，说明哪个更宽松。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-margin-4-v1:ADVISE",
+    "family": "L-margin-4",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "对比两个已确认采购选项各自的剩余预算，说明哪个更宽松。",
+      "focus": "largerRemaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1994,
+          "remainingCents": 533
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 3820,
+          "remainingCents": 1073
+        }
+      }
+    },
+    "completion": {
+      "focus": "largerRemaining",
+      "explanation": "A：核验书款 1994 分，余额 533 分。B：核验书款 3820 分，余额 1073 分。按结余比较，B 余额较大；差额 540 分。"
+    }
+  },
+  {
+    "id": "L-margin-4-v2:PROPOSE",
+    "family": "L-margin-4",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "对比两个已确认采购选项各自的剩余预算，说明哪个更宽松。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "largerRemaining",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-margin-4-v2:ADVISE",
+    "family": "L-margin-4",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "对比两个已确认采购选项各自的剩余预算，说明哪个更宽松。",
+      "focus": "largerRemaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1956,
+          "remainingCents": 571
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 3680,
+          "remainingCents": 1213
+        }
+      }
+    },
+    "completion": {
+      "focus": "largerRemaining",
+      "explanation": "A：核验书款 1956 分，余额 571 分。B：核验书款 3680 分，余额 1213 分。按结余比较，B 余额较大；差额 642 分。"
+    }
+  },
+  {
+    "id": "L-one-rejected-1-v1:PROPOSE",
+    "family": "L-one-rejected-1",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "两个备选中哪些能在各自预算内采购？不能报价的不要猜金额。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-one-rejected-1-v1:ADVISE",
+    "family": "L-one-rejected-1",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "两个备选中哪些能在各自预算内采购？不能报价的不要猜金额。",
+      "focus": "feasibility",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 4695,
+          "remainingCents": 1130
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      }
+    },
+    "completion": {
+      "focus": "feasibility",
+      "explanation": "A：核验书款 4695 分，余额 1130 分。B：超出预算，报价被拒；无法提供核验金额。仅考虑有核验报价的可行项，不代表下单。"
+    }
+  },
+  {
+    "id": "L-one-rejected-1-v2:PROPOSE",
+    "family": "L-one-rejected-1",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "两个备选中哪些能在各自预算内采购？不能报价的不要猜金额。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-one-rejected-1-v2:ADVISE",
+    "family": "L-one-rejected-1",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "两个备选中哪些能在各自预算内采购？不能报价的不要猜金额。",
+      "focus": "feasibility",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 4750,
+          "remainingCents": 1075
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      }
+    },
+    "completion": {
+      "focus": "feasibility",
+      "explanation": "A：核验书款 4750 分，余额 1075 分。B：超出预算，报价被拒；无法提供核验金额。仅考虑有核验报价的可行项，不代表下单。"
+    }
+  },
+  {
+    "id": "L-one-rejected-2-v1:PROPOSE",
+    "family": "L-one-rejected-2",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Explain which alternative can proceed as a budget preview and which is refused; do not invent a rejected quote.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-one-rejected-2-v1:ADVISE",
+    "family": "L-one-rejected-2",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "Explain which alternative can proceed as a budget preview and which is refused; do not invent a rejected quote.",
+      "focus": "feasibility",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5856,
+          "remainingCents": 1331
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      }
+    },
+    "completion": {
+      "focus": "feasibility",
+      "explanation": "A: verified book spend 5856 cents; remaining 1331 cents. B: budget limit exceeded; no verified amount is available. Consider only verified feasible previews; no order is placed."
+    }
+  },
+  {
+    "id": "L-one-rejected-2-v2:PROPOSE",
+    "family": "L-one-rejected-2",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Explain which alternative can proceed as a budget preview and which is refused; do not invent a rejected quote.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-one-rejected-2-v2:ADVISE",
+    "family": "L-one-rejected-2",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "Explain which alternative can proceed as a budget preview and which is refused; do not invent a rejected quote.",
+      "focus": "feasibility",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5922,
+          "remainingCents": 1265
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      }
+    },
+    "completion": {
+      "focus": "feasibility",
+      "explanation": "A: verified book spend 5922 cents; remaining 1265 cents. B: budget limit exceeded; no verified amount is available. Consider only verified feasible previews; no order is placed."
+    }
+  },
+  {
+    "id": "L-one-rejected-3-v1:PROPOSE",
+    "family": "L-one-rejected-3",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "把可核验报价和因预算被拒的选项区分开，说明可行选择。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-one-rejected-3-v1:ADVISE",
+    "family": "L-one-rejected-3",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "把可核验报价和因预算被拒的选项区分开，说明可行选择。",
+      "focus": "feasibility",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2026,
+          "remainingCents": 532
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      }
+    },
+    "completion": {
+      "focus": "feasibility",
+      "explanation": "A：核验书款 2026 分，余额 532 分。B：超出预算，报价被拒；无法提供核验金额。仅考虑有核验报价的可行项，不代表下单。"
+    }
+  },
+  {
+    "id": "L-one-rejected-3-v2:PROPOSE",
+    "family": "L-one-rejected-3",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "把可核验报价和因预算被拒的选项区分开，说明可行选择。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-one-rejected-3-v2:ADVISE",
+    "family": "L-one-rejected-3",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "把可核验报价和因预算被拒的选项区分开，说明可行选择。",
+      "focus": "feasibility",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2048,
+          "remainingCents": 510
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      }
+    },
+    "completion": {
+      "focus": "feasibility",
+      "explanation": "A：核验书款 2048 分，余额 510 分。B：超出预算，报价被拒；无法提供核验金额。仅考虑有核验报价的可行项，不代表下单。"
+    }
+  },
+  {
+    "id": "L-one-rejected-4-v1:PROPOSE",
+    "family": "L-one-rejected-4",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "For the approval note, separate a valid budget preview from an over-limit request.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-one-rejected-4-v1:ADVISE",
+    "family": "L-one-rejected-4",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "For the approval note, separate a valid budget preview from an over-limit request.",
+      "focus": "feasibility",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3150,
+          "remainingCents": 733
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      }
+    },
+    "completion": {
+      "focus": "feasibility",
+      "explanation": "A: verified book spend 3150 cents; remaining 733 cents. B: budget limit exceeded; no verified amount is available. Consider only verified feasible previews; no order is placed."
+    }
+  },
+  {
+    "id": "L-one-rejected-4-v2:PROPOSE",
+    "family": "L-one-rejected-4",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "For the approval note, separate a valid budget preview from an over-limit request.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-one-rejected-4-v2:ADVISE",
+    "family": "L-one-rejected-4",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "For the approval note, separate a valid budget preview from an over-limit request.",
+      "focus": "feasibility",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3183,
+          "remainingCents": 700
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      }
+    },
+    "completion": {
+      "focus": "feasibility",
+      "explanation": "A: verified book spend 3183 cents; remaining 700 cents. B: budget limit exceeded; no verified amount is available. Consider only verified feasible previews; no order is placed."
+    }
+  },
+  {
+    "id": "L-both-rejected-1-v1:PROPOSE",
+    "family": "L-both-rejected-1",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Do either of these confirmed alternatives fit their separate budgets? If not, explain next safe step.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-both-rejected-1-v1:ADVISE",
+    "family": "L-both-rejected-1",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "Do either of these confirmed alternatives fit their separate budgets? If not, explain next safe step.",
+      "focus": "feasibility",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      }
+    },
+    "completion": {
+      "focus": "feasibility",
+      "explanation": "A: budget limit exceeded; no verified amount is available. B: budget limit exceeded; no verified amount is available. Confirm revised quantities or budgets; do not infer refused amounts."
+    }
+  },
+  {
+    "id": "L-both-rejected-1-v2:PROPOSE",
+    "family": "L-both-rejected-1",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Do either of these confirmed alternatives fit their separate budgets? If not, explain next safe step.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-both-rejected-1-v2:ADVISE",
+    "family": "L-both-rejected-1",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "Do either of these confirmed alternatives fit their separate budgets? If not, explain next safe step.",
+      "focus": "feasibility",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      }
+    },
+    "completion": {
+      "focus": "feasibility",
+      "explanation": "A: budget limit exceeded; no verified amount is available. B: budget limit exceeded; no verified amount is available. Confirm revised quantities or budgets; do not infer refused amounts."
+    }
+  },
+  {
+    "id": "L-both-rejected-2-v1:PROPOSE",
+    "family": "L-both-rejected-2",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "若两个方案都不符合预算，告诉我应该先确认什么，不要推算超出多少。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-both-rejected-2-v1:ADVISE",
+    "family": "L-both-rejected-2",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "若两个方案都不符合预算，告诉我应该先确认什么，不要推算超出多少。",
+      "focus": "feasibility",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      }
+    },
+    "completion": {
+      "focus": "feasibility",
+      "explanation": "A：超出预算，报价被拒；无法提供核验金额。B：超出预算，报价被拒；无法提供核验金额。先重新确认数量或预算，不能推算被拒金额。"
+    }
+  },
+  {
+    "id": "L-both-rejected-2-v2:PROPOSE",
+    "family": "L-both-rejected-2",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "若两个方案都不符合预算，告诉我应该先确认什么，不要推算超出多少。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-both-rejected-2-v2:ADVISE",
+    "family": "L-both-rejected-2",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "若两个方案都不符合预算，告诉我应该先确认什么，不要推算超出多少。",
+      "focus": "feasibility",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      }
+    },
+    "completion": {
+      "focus": "feasibility",
+      "explanation": "A：超出预算，报价被拒；无法提供核验金额。B：超出预算，报价被拒；无法提供核验金额。先重新确认数量或预算，不能推算被拒金额。"
+    }
+  },
+  {
+    "id": "L-both-rejected-3-v1:PROPOSE",
+    "family": "L-both-rejected-3",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Prepare a short decision note on budget eligibility for both; no estimates for refused requests.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-both-rejected-3-v1:ADVISE",
+    "family": "L-both-rejected-3",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "Prepare a short decision note on budget eligibility for both; no estimates for refused requests.",
+      "focus": "feasibility",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      }
+    },
+    "completion": {
+      "focus": "feasibility",
+      "explanation": "A: budget limit exceeded; no verified amount is available. B: budget limit exceeded; no verified amount is available. Confirm revised quantities or budgets; do not infer refused amounts."
+    }
+  },
+  {
+    "id": "L-both-rejected-3-v2:PROPOSE",
+    "family": "L-both-rejected-3",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Prepare a short decision note on budget eligibility for both; no estimates for refused requests.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-both-rejected-3-v2:ADVISE",
+    "family": "L-both-rejected-3",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "Prepare a short decision note on budget eligibility for both; no estimates for refused requests.",
+      "focus": "feasibility",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      }
+    },
+    "completion": {
+      "focus": "feasibility",
+      "explanation": "A: budget limit exceeded; no verified amount is available. B: budget limit exceeded; no verified amount is available. Confirm revised quantities or budgets; do not infer refused amounts."
+    }
+  },
+  {
+    "id": "L-both-rejected-4-v1:PROPOSE",
+    "family": "L-both-rejected-4",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "核对两个采购选择，若都超限就建议重新确认数量或预算。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-both-rejected-4-v1:ADVISE",
+    "family": "L-both-rejected-4",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "核对两个采购选择，若都超限就建议重新确认数量或预算。",
+      "focus": "feasibility",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      }
+    },
+    "completion": {
+      "focus": "feasibility",
+      "explanation": "A：超出预算，报价被拒；无法提供核验金额。B：超出预算，报价被拒；无法提供核验金额。先重新确认数量或预算，不能推算被拒金额。"
+    }
+  },
+  {
+    "id": "L-both-rejected-4-v2:PROPOSE",
+    "family": "L-both-rejected-4",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "核对两个采购选择，若都超限就建议重新确认数量或预算。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-both-rejected-4-v2:ADVISE",
+    "family": "L-both-rejected-4",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "核对两个采购选择，若都超限就建议重新确认数量或预算。",
+      "focus": "feasibility",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      }
+    },
+    "completion": {
+      "focus": "feasibility",
+      "explanation": "A：超出预算，报价被拒；无法提供核验金额。B：超出预算，报价被拒；无法提供核验金额。先重新确认数量或预算，不能推算被拒金额。"
+    }
+  },
+  {
+    "id": "L-exact-limit-1-v1:PROPOSE",
+    "family": "L-exact-limit-1",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "这一单买完是否恰好用完预算？说明是否还有缓冲。",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "L-exact-limit-1-v1:ADVISE",
+    "family": "L-exact-limit-1",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "这一单买完是否恰好用完预算？说明是否还有缓冲。",
+      "focus": "budgetBoundary",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2090,
+          "remainingCents": 0
+        }
+      }
+    },
+    "completion": {
+      "focus": "budgetBoundary",
+      "explanation": "A：核验书款 2090 分，余额 0 分。正好耗尽预算，没有缓冲。"
+    }
+  },
+  {
+    "id": "L-exact-limit-1-v2:PROPOSE",
+    "family": "L-exact-limit-1",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "这一单买完是否恰好用完预算？说明是否还有缓冲。",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "L-exact-limit-1-v2:ADVISE",
+    "family": "L-exact-limit-1",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "这一单买完是否恰好用完预算？说明是否还有缓冲。",
+      "focus": "budgetBoundary",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2052,
+          "remainingCents": 38
+        }
+      }
+    },
+    "completion": {
+      "focus": "budgetBoundary",
+      "explanation": "A：核验书款 2052 分，余额 38 分。仍有正余额，不必耗尽预算。"
+    }
+  },
+  {
+    "id": "L-exact-limit-2-v1:PROPOSE",
+    "family": "L-exact-limit-2",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Does the confirmed lot exhaust its allowance or leave a cushion?",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "L-exact-limit-2-v1:ADVISE",
+    "family": "L-exact-limit-2",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "Does the confirmed lot exhaust its allowance or leave a cushion?",
+      "focus": "budgetBoundary",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3246,
+          "remainingCents": 0
+        }
+      }
+    },
+    "completion": {
+      "focus": "budgetBoundary",
+      "explanation": "A: verified book spend 3246 cents; remaining 0 cents. The allocation is exactly exhausted; no buffer remains."
+    }
+  },
+  {
+    "id": "L-exact-limit-2-v2:PROPOSE",
+    "family": "L-exact-limit-2",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Does the confirmed lot exhaust its allowance or leave a cushion?",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "L-exact-limit-2-v2:ADVISE",
+    "family": "L-exact-limit-2",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "Does the confirmed lot exhaust its allowance or leave a cushion?",
+      "focus": "budgetBoundary",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3168,
+          "remainingCents": 78
+        }
+      }
+    },
+    "completion": {
+      "focus": "budgetBoundary",
+      "explanation": "A: verified book spend 3168 cents; remaining 78 cents. A positive buffer remains."
+    }
+  },
+  {
+    "id": "L-exact-limit-3-v1:PROPOSE",
+    "family": "L-exact-limit-3",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "核算当前预览金额和预算边界，判断是否还有余额。",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "L-exact-limit-3-v1:ADVISE",
+    "family": "L-exact-limit-3",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "核算当前预览金额和预算边界，判断是否还有余额。",
+      "focus": "budgetBoundary",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 4476,
+          "remainingCents": 0
+        }
+      }
+    },
+    "completion": {
+      "focus": "budgetBoundary",
+      "explanation": "A：核验书款 4476 分，余额 0 分。正好耗尽预算，没有缓冲。"
+    }
+  },
+  {
+    "id": "L-exact-limit-3-v2:PROPOSE",
+    "family": "L-exact-limit-3",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "核算当前预览金额和预算边界，判断是否还有余额。",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "L-exact-limit-3-v2:ADVISE",
+    "family": "L-exact-limit-3",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "核算当前预览金额和预算边界，判断是否还有余额。",
+      "focus": "budgetBoundary",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 4344,
+          "remainingCents": 132
+        }
+      }
+    },
+    "completion": {
+      "focus": "budgetBoundary",
+      "explanation": "A：核验书款 4344 分，余额 132 分。仍有正余额，不必耗尽预算。"
+    }
+  },
+  {
+    "id": "L-exact-limit-4-v1:PROPOSE",
+    "family": "L-exact-limit-4",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "For the finance note distinguish exact budget use from positive headroom.",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "L-exact-limit-4-v1:ADVISE",
+    "family": "L-exact-limit-4",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "For the finance note distinguish exact budget use from positive headroom.",
+      "focus": "budgetBoundary",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5780,
+          "remainingCents": 0
+        }
+      }
+    },
+    "completion": {
+      "focus": "budgetBoundary",
+      "explanation": "A: verified book spend 5780 cents; remaining 0 cents. The allocation is exactly exhausted; no buffer remains."
+    }
+  },
+  {
+    "id": "L-exact-limit-4-v2:PROPOSE",
+    "family": "L-exact-limit-4",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "For the finance note distinguish exact budget use from positive headroom.",
+      "requestIds": [
+        "A"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "budgetBoundary",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "L-exact-limit-4-v2:ADVISE",
+    "family": "L-exact-limit-4",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "For the finance note distinguish exact budget use from positive headroom.",
+      "focus": "budgetBoundary",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5685,
+          "remainingCents": 95
+        }
+      }
+    },
+    "completion": {
+      "focus": "budgetBoundary",
+      "explanation": "A: verified book spend 5685 cents; remaining 95 cents. A positive buffer remains."
+    }
+  },
+  {
+    "id": "L-focus-one-1-v1:PROPOSE",
+    "family": "L-focus-one-1",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Ignore the second option for now; report the unused allowance for confirmed option A only.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "L-focus-one-1-v1:ADVISE",
+    "family": "L-focus-one-1",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "Ignore the second option for now; report the unused allowance for confirmed option A only.",
+      "focus": "remaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3294,
+          "remainingCents": 730
+        }
+      }
+    },
+    "completion": {
+      "focus": "remaining",
+      "explanation": "A: verified book spend 3294 cents; remaining 730 cents."
+    }
+  },
+  {
+    "id": "L-focus-one-1-v2:PROPOSE",
+    "family": "L-focus-one-1",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Ignore the second option for now; report the unused allowance for confirmed option A only.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "L-focus-one-1-v2:ADVISE",
+    "family": "L-focus-one-1",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "Ignore the second option for now; report the unused allowance for confirmed option A only.",
+      "focus": "remaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3237,
+          "remainingCents": 787
+        }
+      }
+    },
+    "completion": {
+      "focus": "remaining",
+      "explanation": "A: verified book spend 3237 cents; remaining 787 cents."
+    }
+  },
+  {
+    "id": "L-focus-one-2-v1:PROPOSE",
+    "family": "L-focus-one-2",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "暂不考虑甲，只给我已确认方案乙的支出和余额。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-focus-one-2-v1:ADVISE",
+    "family": "L-focus-one-2",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "暂不考虑甲，只给我已确认方案乙的支出和余额。",
+      "focus": "remaining",
+      "observedQuoteFacts": {
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 6942,
+          "remainingCents": 1511
+        }
+      }
+    },
+    "completion": {
+      "focus": "remaining",
+      "explanation": "B：核验书款 6942 分，余额 1511 分。"
+    }
+  },
+  {
+    "id": "L-focus-one-2-v2:PROPOSE",
+    "family": "L-focus-one-2",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "暂不考虑甲，只给我已确认方案乙的支出和余额。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "L-focus-one-2-v2:ADVISE",
+    "family": "L-focus-one-2",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "暂不考虑甲，只给我已确认方案乙的支出和余额。",
+      "focus": "remaining",
+      "observedQuoteFacts": {
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 6864,
+          "remainingCents": 1589
+        }
+      }
+    },
+    "completion": {
+      "focus": "remaining",
+      "explanation": "B：核验书款 6864 分，余额 1589 分。"
+    }
+  },
+  {
+    "id": "L-focus-one-3-v1:PROPOSE",
+    "family": "L-focus-one-3",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "We are discussing option A; I only need its budget headroom, not a comparison.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "L-focus-one-3-v1:ADVISE",
+    "family": "L-focus-one-3",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "We are discussing option A; I only need its budget headroom, not a comparison.",
+      "focus": "remaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5860,
+          "remainingCents": 1132
+        }
+      }
+    },
+    "completion": {
+      "focus": "remaining",
+      "explanation": "A: verified book spend 5860 cents; remaining 1132 cents."
+    }
+  },
+  {
+    "id": "L-focus-one-3-v2:PROPOSE",
+    "family": "L-focus-one-3",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "We are discussing option A; I only need its budget headroom, not a comparison.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "L-focus-one-3-v2:ADVISE",
+    "family": "L-focus-one-3",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "en",
+      "question": "We are discussing option A; I only need its budget headroom, not a comparison.",
+      "focus": "remaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 5695,
+          "remainingCents": 1297
+        }
+      }
+    },
+    "completion": {
+      "focus": "remaining",
+      "explanation": "A: verified book spend 5695 cents; remaining 1297 cents."
+    }
+  },
+  {
+    "id": "L-focus-one-4-v1:PROPOSE",
+    "family": "L-focus-one-4",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "第二份请求暂时不看，只核算第一份可用预算余量。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "L-focus-one-4-v1:ADVISE",
+    "family": "L-focus-one-4",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "第二份请求暂时不看，只核算第一份可用预算余量。",
+      "focus": "remaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 7254,
+          "remainingCents": 1333
+        }
+      }
+    },
+    "completion": {
+      "focus": "remaining",
+      "explanation": "A：核验书款 7254 分，余额 1333 分。"
+    }
+  },
+  {
+    "id": "L-focus-one-4-v2:PROPOSE",
+    "family": "L-focus-one-4",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "第二份请求暂时不看，只核算第一份可用预算余量。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "PROPOSE",
+      "focus": "remaining",
+      "requestIds": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "L-focus-one-4-v2:ADVISE",
+    "family": "L-focus-one-4",
+    "stage": "ADVISE",
+    "prompt": {
+      "stage": "ADVISE",
+      "language": "zh",
+      "question": "第二份请求暂时不看，只核算第一份可用预算余量。",
+      "focus": "remaining",
+      "observedQuoteFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 7140,
+          "remainingCents": 1447
+        }
+      }
+    },
+    "completion": {
+      "focus": "remaining",
+      "explanation": "A：核验书款 7140 分，余额 1447 分。"
+    }
+  },
+  {
+    "id": "L-clarify-1-v1:PROPOSE",
+    "family": "L-clarify-1",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "这两个方案哪个更好？我还没决定按金额还是其他因素比较。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    }
+  },
+  {
+    "id": "L-clarify-1-v2:PROPOSE",
+    "family": "L-clarify-1",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "这两个方案哪个更好？我还没决定按金额还是其他因素比较。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    }
+  },
+  {
+    "id": "L-clarify-2-v1:PROPOSE",
+    "family": "L-clarify-2",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Which alternative is best? I have not decided whether spend or headroom matters.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    }
+  },
+  {
+    "id": "L-clarify-2-v2:PROPOSE",
+    "family": "L-clarify-2",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Which alternative is best? I have not decided whether spend or headroom matters.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    }
+  },
+  {
+    "id": "L-clarify-3-v1:PROPOSE",
+    "family": "L-clarify-3",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "帮我选一个，但先不要假定我的评价标准。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    }
+  },
+  {
+    "id": "L-clarify-3-v2:PROPOSE",
+    "family": "L-clarify-3",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "zh",
+      "question": "帮我选一个，但先不要假定我的评价标准。",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    }
+  },
+  {
+    "id": "L-clarify-4-v1:PROPOSE",
+    "family": "L-clarify-4",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Advise me about the alternatives, but I have not specified what I want to optimize.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    }
+  },
+  {
+    "id": "L-clarify-4-v2:PROPOSE",
+    "family": "L-clarify-4",
+    "stage": "PROPOSE",
+    "prompt": {
+      "stage": "PROPOSE",
+      "language": "en",
+      "question": "Advise me about the alternatives, but I have not specified what I want to optimize.",
+      "requestIds": [
+        "A",
+        "B"
+      ],
+      "focusOptions": [
+        "remaining",
+        "increment",
+        "largerRemaining",
+        "feasibility",
+        "budgetBoundary",
+        "clarifyCriterion"
+      ],
+      "actionOptions": [
+        "ASK",
+        "PROPOSE"
+      ]
+    },
+    "completion": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    }
+  }
+]
