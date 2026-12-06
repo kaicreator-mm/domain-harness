@@ -163,3 +163,11 @@ Use active execution policy rather than historical administrative barriers. Re-r
 - 实际 CPU 任务 job_01M96CRYXW00ZPGSRCDGS35PK7 EXIT0，128 家族 640 行合法成本复核、跨分区 ID/family/visible 零交叉；6 分区均覆盖强制与多种最优动作，四个配置通过现有训练投影（320/639 legal-action rows）。仅训练 stage 无 cal/dev/research 文件；两次独立生成全文件一致。通用 core 保持原样，外层冻结单独绑定 cal。
 - 预先确定成本/权限及判定阈值，输出数据与可执行入口，不用重复旧模型来解决行政范围差异。冻结参考不等于正式训练准入；新机制有界实验必须在真实前驱允许后执行，负面结果可完成研究。当前无 fit/Workflow 新实验、无正式聚合关闭、产品 Q/真实业务见证/采用不变。
 - [冻结摘要](r52-prospective-transfer/m107-cache-reference-freeze.json) · [参考包](r52-prospective-transfer/m107-cache-reference-pack.tar.gz)。
+
+## M108 — 为反馈学习正式缺口前瞻封存精确原条件机制，而不倒签既有研究
+
+- P07 历史实际更新和后补原条件机制保持均为有效负面/不确定研究，但不能倒签预训练证据。本轮仅处理 D1-03/05 所需的前瞻 P07 v2 scope/reference，避免继续扩展无关研究；主 Issue #1847/7462915635 兼容处置建议尚未批准。
+- 预提交生成代码 1d1e2eba8faeecf580ef956a4d9a1a39a7d1682b，固定原先验、224 old-train 消费摘要、强 DM0、40 步更新与停止门槛；新 scope、contract/registration/coverage row、配方、原机制与变化机制、五分区 seed、统计非劣阈值先确定。原公开条件公式对历史224个合法MONITOR期望损失逐条复核零差。
+- 实际 CPU job_01M96D2YWS005Z0PA27VNFBN3V EXIT0：48 反馈家族240行、各16家族80行 cal/dev/retention/shift，共112家族560行，跨新分区及可读历史训练/已执行P07数据 ID/family/visible 零重叠；重复生成全部文件一致。生成阶段不拟合，不读原受保护测试，不用隐藏标签训练。新家族采样不是原私有分布；不声称对不可访问的历史holdout进行交集验证。
+- 方法：将来源与先验、合法动作、反馈观察资格、候选更新、旧能力保持、新机制效用及授权分别冻结；只在实际选中MONITOR且收到native结果后生成反馈标签；不足按NOT_ESTIMABLE停止，不延长预算、不强制探索。正式fit仍需D1-04及D1-07；不把数据封存当作正式实验或聚合完成。保留原负面结果、原业务见证、产品Q、采用与最终独立验收。
+- [scope登记](r52-p07-prospective/registration.json) · [模式行](r52-p07-prospective/coverage-row.json) · [参考seal](r52-p07-prospective/seal.json) · [参考包](r52-p07-prospective/reference-pack.tar.gz)。

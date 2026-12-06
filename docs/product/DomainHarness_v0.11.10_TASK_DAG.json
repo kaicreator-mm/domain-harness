@@ -1199,8 +1199,9 @@
       ],
       "resources": "CPU first; guarded GPU only for measured need",
       "preparation": "examples/evolution/decision-model/r5_1-d1-03-candidate-contracts.json",
-      "limitations": "Four additive contracts independently sealed; P02/P06 exact historical crosswalks and P07 feedback contract remain. Scope release does not complete aggregate.",
-      "scopeRegistration": "examples/evolution/decision-model/r5_1-d1-03-scope-registration.json"
+      "limitations": "Four additive contracts independently sealed; P02/P06 exact historical crosswalks and P07 feedback contract remain. Scope release does not complete aggregate. M108: prospective P07 v2 registered scope and fresh exact-conditional-law reference frozen before any fit; actual selected-action collection, D1-04 implementation receipt and D1-07 formal prerequisite remain. Historical scoped result unchanged.",
+      "scopeRegistration": "examples/evolution/decision-model/r5_1-d1-03-scope-registration.json",
+      "prospectiveP07Reference": "examples/evolution/decision-model/r52-p07-prospective/seal.json"
     },
     {
       "id": "D1-04",
@@ -1245,7 +1246,7 @@
       ],
       "resources": "CPU first; guarded GPU only for measured need",
       "preparation": "examples/evolution/decision-model/r5_1-preparation/r5_1-candidate-generator-receipt.json",
-      "limitations": "Four new exact scope reference receipts accepted. Remaining historical/feedback scope crosswalks not complete. Controller custody; no cal/dev/research/product Q access by builder.",
+      "limitations": "Four new exact scope reference receipts accepted. Remaining historical/feedback scope crosswalks not complete. Controller custody; no cal/dev/research/product Q access by builder. M108: prospective P07 v2 registered scope and fresh exact-conditional-law reference frozen before any fit; actual selected-action collection, D1-04 implementation receipt and D1-07 formal prerequisite remain. Historical scoped result unchanged.",
       "technicalReceipt": "examples/evolution/decision-model/r5_1-preparation/r5_1-candidate-cli-receipt.json",
       "reference": {
         "comment": 7447778092,
@@ -1261,7 +1262,8 @@
         "devScenarios": 320,
         "independentResearchScenarios": 960,
         "status": "SEALED_FOUR_ADDITIVE_SCOPES_ONLY"
-      }
+      },
+      "prospectiveP07Reference": "examples/evolution/decision-model/r52-p07-prospective/seal.json"
     },
     {
       "id": "D1-F01",
@@ -1503,7 +1505,8 @@
         "BR04B"
       ],
       "resources": "CPU first; guarded GPU only for measured need",
-      "limitations": "Actual P07 selected-action update, matched replay, strong DM0, distinct shift and fresh exact original conditional law retention. Point gate passes, statistical retention not demonstrated; negative actual result retained. Original private family distribution not established; formal D1-07 prerequisite and scope reconciliation remain. No further proxy sweep or model update."
+      "limitations": "Actual P07 selected-action update, matched replay, strong DM0, distinct shift and fresh exact original conditional law retention. Point gate passes, statistical retention not demonstrated; negative actual result retained. Original private family distribution not established; formal D1-07 prerequisite and scope reconciliation remain. No further proxy sweep or model update. M108: prospective P07 v2 registered scope and fresh exact-conditional-law reference frozen before any fit; actual selected-action collection, D1-04 implementation receipt and D1-07 formal prerequisite remain. Historical scoped result unchanged.",
+      "prospectiveP07Reference": "examples/evolution/decision-model/r52-p07-prospective/seal.json"
     },
     {
       "id": "D1-10",
@@ -3820,6 +3823,28 @@
         "originalPrivateFamilyDistribution": "NOT_ESTABLISHED",
         "formalD1_09": "NOT_COMPLETE",
         "limits": "Exact public original conditional law checked against all readable train labels; new family sampler, fresh frozen supplemental reference after prior update, not original private generator/distribution or heldout. No model change or tuning; negative result retained."
+      },
+      "prospectiveV2": {
+        "status": "ACTUAL_PROSPECTIVE_REGISTRATION_AND_REFERENCE_SEAL_PREPARED_FORMAL_FIT_BLOCKED",
+        "scopeId": "r5.2.dm1.feedback-risk/v2",
+        "registration": "examples/evolution/decision-model/r52-p07-prospective/registration.json",
+        "coverageRow": "examples/evolution/decision-model/r52-p07-prospective/coverage-row.json",
+        "seal": "examples/evolution/decision-model/r52-p07-prospective/seal.json",
+        "archive": "examples/evolution/decision-model/r52-p07-prospective/reference-pack.tar.gz",
+        "archiveSha256": "f6a1ef5c2528e56b4a4b6af86cb1835532f1df1dc074c9118a10f689efa6ebf8",
+        "registrationDigest": "e62b12b98eba3dcb28f4ea028d3da51efde412662a5e3334b3a32e53c70ffc72",
+        "referenceSealDigest": "69798648d811714158b8bb133c900d195701ff6577fcfb652a3989e75df0af90",
+        "generatorPrecommit": "1d1e2eba8faeecf580ef956a4d9a1a39a7d1682b",
+        "job": "job_01M96D2YWS005Z0PA27VNFBN3V",
+        "families": 112,
+        "rows": 560,
+        "lawChecks": 224,
+        "maxDelta": 0,
+        "crossSplitOverlap": 0,
+        "repeatIdentical": true,
+        "formalFit": "BLOCKED_PENDING_D1_04_AND_D1_07",
+        "historicalResults": "UNCHANGED",
+        "qualification": "NOT_QUALIFIED"
       }
     },
     "currentEvidenceCatalog": {
