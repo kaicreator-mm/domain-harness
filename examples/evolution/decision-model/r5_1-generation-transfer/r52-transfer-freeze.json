@@ -1,0 +1,10 @@
+{
+  "schema": "r52-transfer-freeze/v1",
+  "queueManifestSha256": "ad2dbe55ad84e2f0be8804ac14516df49875bd1b3aeb6cc96723809bf0238bdb",
+  "oldConfigSha256": "03b44fa4960005c6f2d8891d2abd42a56136cf0dd292fa248c7575c82a74828e",
+  "oldProxySha256": "4050c144ce6c4d8389be93ccda163c8ce8f3147d546b2d0d50aa68626fc79328",
+  "oldProxySeed": 521106,
+  "scope": "scoped synthetic; not original law or formal D1-11",
+  "controls": "native pressure exact deterministic costs; train-only linear direct action cost; select strongest feasible on dev prior to heldout; old scope native proxy threshold baseline",
+  "fixed": "24/48 family tree-cost queue; 48 family linear-binary historical risk; no tuning; 90% necessary nonDEFER; >=.05 absolute and 5% relative expected gain, paired family CI lower>0"
+}
