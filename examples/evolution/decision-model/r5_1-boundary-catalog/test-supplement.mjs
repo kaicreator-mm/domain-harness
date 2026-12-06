@@ -1,0 +1,7 @@
+import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {lookup} from './lookup.mjs';
+const c=JSON.parse(readFileSync(new URL('./catalog.json',import.meta.url))),s=JSON.parse(readFileSync(new URL('./supplement.json',import.meta.url)));let pairs=0,history=0,rejects=0;
+for(const m of s.resources)for(const sh of m.shapes){const q=lookup(c,s,{scope:m.scope,recipe:m.recipe,families:m.families,shape:sh.shape});assert.equal(q.models.length,1);assert.deepEqual(q.models[0].resource.shapes,[sh]);assert.equal(q.models[0].adoption,'NOT_AUTHORIZED');pairs++}
+for(const h of c.historical){const q=lookup(c,s,{scope:h.group,recipe:h.route});assert.equal(q.models[0].research,'NOT_RUN');assert.equal(q.blockers[0].verified,0);history++}
+assert.equal(lookup(c,s,{scope:'P07'}).status,'TECHNICAL_ONLY_FORMAL_NOT_ADMITTED');assert.equal(lookup(c,s,{scope:'generation'}).status,'TECHNICAL_ONLY_FORMAL_SCOPE_NOT_ADMITTED');
+for(const f of [()=>lookup(c,s,{scope:'temporal-risk',shape:200}),()=>lookup(c,s,{scope:'P07',recipe:'formal'}),()=>lookup(c,s,{scope:'P02',shape:4}),()=>lookup(c,s,{scope:'generation',families:48}),()=>lookup(c,s,{scope:'all'})]){assert.throws(f);rejects++}
+assert.equal(pairs,44);assert.equal(history,12);assert.equal(s.modeCoverage.length,20);assert(s.modeCoverage.every(x=>!x.aggregateClosure));assert.equal(s.p1.length,5);console.log(JSON.stringify({status:'PASS',resourcePairs:pairs,historical:history,technicalQueries:2,invalidRejected:rejects,modeRows:20}));
