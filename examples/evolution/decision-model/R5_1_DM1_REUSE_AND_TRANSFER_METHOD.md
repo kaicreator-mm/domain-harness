@@ -187,3 +187,12 @@ Use active execution policy rather than historical administrative barriers. Re-r
 - P02/P06后继11280轨迹，P07真实47反馈更新及负面保持、M109不足即停，两域3 fits/1016 reloads及80实际语义一致消费，保留原身份和边界。研究负面是实际交付，缺证不是负面。已有证据满足实质目标时不为形式重复训练；范围不兼容须Owner明示限定处置，逐项核定和拓扑释放。
 - D1-03至D1-11共16节点限定完成，D1-12仅准备最终独立累计验收。原Workshop业务见证、Relation/原scope产品资格、M05-B/QB/M06-B/M07、跨角色和生产权限不变，无新训练/Workflow、无采用/发布。上次跳板机网络重置未写入，本次分批GitHub精确blob接口核定，原子提交。
 - [M110收据](r5_1-boundary-catalog/r52-m110-owner-approved-research-closure.json)。
+
+## M112 — 研究交付必须同步可执行消费视图，而非只更新证据和DAG
+
+- 独立裁决 #1856/7464359357：既有实际研究和Owner限定兼容均ACCEPT_SCOPED，唯一P1为现行查询/选型工具仍展示历史未完成状态。只修正消费端，不重训或重复独立研究。
+- 保留原查询实现精确blob 245fe954… 为历史接口。当前查询/计划加载M110总收据与三分收据、M109反馈不足停止、M103共同核心旧条件法则实际消费、M106精确目标cal/dev；25 source pins。区分17实际/负面完成与3可选未验证，负面统计保持与私有分布未建立，历史阶段与当前研究完成，目标桥接与产品资格。
+- 可执行计划必须消费最新证据，保留DM0优先、未授权阻断、无自动采用；P07 v2不足停止不复跑，只有新来源/观察机制确有价值才另立合同。旧Relation面板保持兼容，exactTarget单列当前精确运行证据；不声称真实收益或资格。
+- 实际Node22.12.0六套测试通过（job_01M96H6D69004PDW2ZCKF12T0R EXIT0），36 exact Git blobs，225既有查询/20拒绝，14定向检查，8 profiles/25 options/56 stop/8 invalid；下载阶段首次漏间接依赖query.mjs，修复递归依赖收集后验证通过。无新模型拟合或Workflow。
+- 原68节点116边、16限定研究完成、原业务/产品门保持；D1-12只等待定向独立整改验收。交付验收以真正消费者行为为准，不能以文档、状态标记或历史实验完成代替可执行交付。
+- [M112收据](r5_1-boundary-catalog/r52-m112-current-consumer-execution.json)。

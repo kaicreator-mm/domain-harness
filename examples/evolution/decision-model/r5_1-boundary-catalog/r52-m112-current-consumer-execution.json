@@ -1,0 +1,128 @@
+{
+  "schema": "dh-r52-m112-current-consumer-execution/v1",
+  "status": "ACTUAL_NODE22_TARGETED_CONSUMER_P1_REMEDIATION_PASS_PENDING_INDEPENDENT_ACCEPTANCE",
+  "reviewComment": 7464359357,
+  "reviewHead": "c4525932bc667d448b57f3f7561ab0b628fe4cec",
+  "ownerApprovalComment": 7463935550,
+  "sourceHead": "dda1dbceb2cf6f4c0d6473abc8b0ade069228394",
+  "sourceTree": "e6a68ac52d1bc538fe58ac6e5cdd93f8c58986bc",
+  "actualJob": "job_01M96H6D69004PDW2ZCKF12T0R",
+  "actualExit": 0,
+  "actualNode": "v22.12.0",
+  "verifiedGitBlobs": 36,
+  "sourcePins": 25,
+  "priorFailedJob": {
+    "id": "job_01M96H53KP00454C98K8TJ45M1",
+    "exit": 1,
+    "reason": "Downloader did not collect transitive query.mjs before reading it; no test execution. Fixed dependency staging, not evidence."
+  },
+  "implementation": {
+    "historicalEntryBlob": "245fe95491061a34096a398223e955e499f6277d",
+    "currentEntryBlob": "4a4d43afafea1960e4215fbf3c24b84e9aa745a3",
+    "plannerBlob": "7a6ec166c05d8c6793f33dfe5ff9ad4c6064e274",
+    "directedTestBlob": "3cde6b76cb2c5a6394a4e33284a44dfc07d849ba",
+    "approvedClosureBlob": "1acf56a67b5408530ef7b416f40d1d8b0c38deb9"
+  },
+  "tests": [
+    {
+      "id": "r52-test",
+      "status": "PASS",
+      "sourcePins": 25,
+      "originalResearchQueries": 96,
+      "resourceQueries": 44,
+      "successorQueries": 36,
+      "relationQueries": 4,
+      "feedbackQueries": 6,
+      "otherScopeQueries": 3,
+      "negativeQueries": 12,
+      "modeRows": 20,
+      "gapGroups": 19
+    },
+    {
+      "id": "r52-transfer-test",
+      "status": "PASS",
+      "sourcePins": 25,
+      "queuePanels": 15,
+      "resourceQueries": 4,
+      "generationQueries": 1,
+      "invalidRejected": 5
+    },
+    {
+      "id": "r52-context-test",
+      "status": "PASS",
+      "sourcePins": 25,
+      "queries": 10,
+      "scopedResearchClosure": true,
+      "D1_12": "PENDING_TARGETED_INDEPENDENT_ACCEPTANCE"
+    },
+    {
+      "id": "r52-original-law-test",
+      "status": "PASS",
+      "sourcePins": 25,
+      "newQueries": 6,
+      "newRejected": 3
+    },
+    {
+      "id": "r52-current-closure-test",
+      "status": "PASS_M112_CURRENT_CONSUMER",
+      "node": "v22.12.0",
+      "checks": 14,
+      "sourcePins": 25,
+      "actualModeDispositions": 17,
+      "optionalNotValidated": 3,
+      "D1_12": "HOLD_ONE_P1_PENDING_TARGETED_INDEPENDENT_ACCEPTANCE",
+      "adoption": "NOT_AUTHORIZED",
+      "newFits": 0,
+      "newWorkflows": 0
+    },
+    {
+      "id": "domain_plan_test",
+      "status": "PASS_DOMAIN_PLAN",
+      "node": "v22.12.0",
+      "profiles": 8,
+      "registeredRecipes": 16,
+      "options": 25,
+      "stopChecks": 56,
+      "invalidRejected": 8,
+      "positiveEvidence": [
+        {
+          "recipe": "temporal-risk-01",
+          "families": 24,
+          "stratum": "shape"
+        }
+      ],
+      "exampleSha256": "2d088c7e118641bb7e6518410de0569ed02098e7133c090506ab305b5a2a8674",
+      "sourcePins": 25,
+      "newFits": 0,
+      "newWorkflows": 0
+    }
+  ],
+  "summary": {
+    "suites": 6,
+    "queryRegression": 225,
+    "queryInvalidRejected": 20,
+    "directedChecks": 14,
+    "plannerProfiles": 8,
+    "plannerOptions": 25,
+    "plannerStopChecks": 56,
+    "plannerInvalidRejected": 8,
+    "completedScopedNodes": 16,
+    "overall": 38,
+    "dm1": 32,
+    "newFits": 0,
+    "newWorkflows": 0
+  },
+  "boundaries": {
+    "D1_12": "HOLD_ONE_P1_PENDING_TARGETED_INDEPENDENT_ACCEPTANCE",
+    "originalProductQ": "NOT_AUTHORIZED",
+    "actualWorkshopWitness": "BLOCKED_UNCHANGED",
+    "relationProductQ": "PENDING",
+    "adoption": "NOT_AUTHORIZED",
+    "release": "NO"
+  },
+  "limits": [
+    "Current overlay exact-pins M110 closure/parts, M109 source stop, M103 original-law common-core and M106 target evidence. Historical APIs and bytes retained; old Relation panel shape is retained for compatibility and exactTarget is the explicit newer evidence.",
+    "Independent reviewer accepted cumulative actual research; only current consumer delivery remediation pending independent delta; do not repeat training or sealed research.",
+    "No new model/Workflow runs, no product Q, adoption or release. DM2 M111 untouched."
+  ]
+}

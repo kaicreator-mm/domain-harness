@@ -85,7 +85,7 @@ Owner approved #1847/7463935550 (proposal #1847/7462915635). D1-03/04/05, F01–
 | D1-09 | DM1 | D1-07 | COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY | 反馈、模仿与增量训练能力验证 |
 | D1-10 | DM1 | D1-07, D1-08, D1-09 | COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY | 模型能力目录、适用矩阵和可执行方案库 |
 | D1-11 | DM1 | D1-10 | COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY | 新领域从零到模型的可复用生成验证 |
-| D1-12 | DM1 | D1-11 | READY_SUBJECT_TO_CUMULATIVE_INDEPENDENT_ACCEPTANCE | DM1研究交付与累计能力验收 |
+| D1-12 | DM1 | D1-11 | IN_PROGRESS_ONE_P1_REMEDIATED_PENDING_TARGETED_INDEPENDENT_ACCEPTANCE | DM1研究交付与累计能力验收 |
 
 ## Accepted R5.1 contract
 The exact candidate [human contract](DomainHarness_v0.11.10_TASK_DAG_R5_1_DM1_REVIEW.md) and active machine JSON govern execution. R5.1 scope overlay, actual DP/TM coverage, generation transfer and all original gatePolicy mandatory. No broad review or rerun of matching evidence. Scoped research completion is not product Q/adoption. Previous R5 active Markdown remains in Git at e8f7958109100e52d1bbede628f2b62b9d0724f0.
@@ -161,3 +161,6 @@ Historical sections retain their historical statuses, not current frontier. All 
 
 ## M111 — DM2 compact projection technical preparation during pinned D1-12 review
 No D1-12 independent verdict yet. Original M110 exact review head/tree remains pinned. LR02 is independently ready for preparation; no formal release. Exact compact adapter local 9 positive / 19 negative fixtures pass; 64 original train rows and 88 historical tool receipts crosswalk matched; new remote SDK replay EXIT1 without valid receipt. No fit or independent test read. See [M111](../../examples/evolution/decision-model/r52-dm2-compact/m111-execution.json). 38/68 overall and DM1 32/36 remain unchanged.
+
+## M112 — sole independent consumer P1 remediation
+D1-12 verdict #1856/7464359357 accepted actual cumulative research and approved scope compatibility; P0=0 P1=1 P2=0. Current query/planner overlay synchronized with M110, M109, M103 and M106. Node22.12.0 actual six suites PASS, 36 exact Git blobs and 25 source pins, 225 existing query regression/20 rejects, 14 directed checks, 8 planner profiles/25 options/56 stop checks/8 rejects. No model fit or Workflow run. [M112 receipt](../../examples/evolution/decision-model/r5_1-boundary-catalog/r52-m112-current-consumer-execution.json). D1-12 pending targeted independent delta; 38/68, DM1 32/36, all original gates retained.
