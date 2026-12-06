@@ -568,7 +568,7 @@
       ],
       "priority": "P0",
       "kind": "REQUIRED",
-      "status": "PENDING_DEPENDENCIES",
+      "status": "IN_PROGRESS_ORIGINAL_SIMULATOR_PASS_ACTUAL_BUSINESS_WITNESS_BLOCKED",
       "deliverable": "DM1 精确模型/运行形态独立资格",
       "exitEvidence": "冻结开发候选、运行表示及已封存任务门槛后，由独立参考/资格方执行新独立 test、真实业务 shadow、原生 guard 与该角色路由；未通过不得采用。模型-only/assisted 分开；拒答与效用/成本。量化另证；不读 test 调参。独立失败明确阻塞该角色。；独立裁决绑定 scopeId 与 M05 全部 exact identity、适用 C/X 收据及实际原生路由；任何不匹配、资格不覆盖的投影/适配器/运行形态/路由拒绝该范围，变化部分须按新候选重新独立核定（不调旧 test）；按scopedReadiness逐scope核验精确冻结身份及对应前驱收据；开发/影子或不使用处置不得代替实际资格、授权采用；不等待其他scope聚合完成。",
       "reuseFrom": "M04a/b/t,M06b; verify-product-qualification; original seal boundaries",
@@ -2440,7 +2440,8 @@
       ],
       "preparedNext": [
         "P07_REFERENCE_PREPARATION",
-        "ORIGINAL_WORKSHOP_SCOPED_Q_CONTROLLER"
+        "ORIGINAL_WORKSHOP_ACTUAL_BUSINESS_WITNESS_HANDOFF",
+        "RELATION_INDEPENDENT_CAL_DEV_BRIDGE"
       ],
       "independentAdmission": 7447244591,
       "training": "ACTUAL_32_FROZEN_CANDIDATES_INDEPENDENT_RESEARCH_EXECUTED",
@@ -2620,7 +2621,20 @@
           "P07": "INDEPENDENT_SOURCE_REFERENCE_PENDING",
           "D1_11": "FORMAL_SCOPE_DEPENDENCIES_OPEN"
         },
-        "originalWorkshop": "EXACT_SCOPE_Q_HANDOFF_READY_NOT_QUALIFIED"
+        "originalWorkshop": "SIMULATOR_QUALITY_AND_COMPUTE_PASS_ACTUAL_BUSINESS_WITNESS_BLOCKED"
+      },
+      "originalWorkshopQualification": {
+        "reconciliation": "examples/evolution/decision-model/r4-original-workshop-qualification-reconciliation.json",
+        "blob": "4908bca57f2468cc7520627614864871ddf36bba",
+        "evidenceHead": "db3bde76fb34c7b88307cc407183dd52d589aaae",
+        "comment": 7457117090,
+        "worlds": 52,
+        "actualWorkflows": 104,
+        "simulatorQuality": "PASS_SCOPED",
+        "simulatorCompute": "PASS_SCOPED",
+        "businessWitness": "BLOCKED",
+        "fullQualification": "NOT_COMPLETE",
+        "adoption": "NOT_AUTHORIZED"
       }
     }
   },

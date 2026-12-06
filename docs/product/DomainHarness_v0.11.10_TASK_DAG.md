@@ -8,7 +8,7 @@ PR=#1855
 68 nodes / 116 static edges; 22 scoped completions, DM1 16/36 (14 historical + D1-01/02). Original 49 nodes, 74 edges, original gates, reference seals, qualification, witnesses and DM2/DM3 preserved. Exact reviewed candidate remains in _R5_1_DM1_REVIEW.md/json at accepted head. No release.
 
 ## Current execution
-DM1 first. Four additive scopes, 16 recipes, 32 actual models, 96 independent candidate research panels (92 coverage passes, 1 scoped utility pass), 44 matched resource pairs reconciled from exact prior receipts. Eight family scope substeps have actual independent research evidence; no aggregate closure yet. P02/P06 reference sealed, 4700 historical replays pass, original receipt authority 0/24, new research 0/11280. P07 actual technical SDK update complete, formal independent source pending. Original Workshop exact-scope M05-B independent Q handoff is available under unchanged original gates; no Q access by implementer. See [scoped reconciliation](../../examples/evolution/decision-model/r5_1-scoped-family-evidence-reconciliation.json). 22/68 overall, 16/36 DM1 remain unchanged.
+DM1 first. Four additive scopes, 16 recipes, 32 actual models, 96 independent candidate research panels (92 coverage passes, 1 scoped utility pass), 44 matched resource pairs reconciled from exact prior receipts. Eight family scope substeps have actual independent research evidence; no aggregate closure yet. P02/P06 reference sealed, 4700 historical replays pass, original receipt authority 0/24, new research 0/11280. P07 actual technical SDK update complete, formal independent source pending. Original Workshop independent simulator quality and compute passed (52 worlds, 104 actual SDK runs); original actual business witness remains blocked. No full qualification or adoption. See [scoped reconciliation](../../examples/evolution/decision-model/r5_1-scoped-family-evidence-reconciliation.json). 22/68 overall, 16/36 DM1 remain unchanged.
 
 ## Complete active node register
 | Node | Role | Depends (aggregate) | Status | Deliverable |
@@ -33,7 +33,7 @@ DM1 first. Four additive scopes, 16 recipes, 32 actual models, 96 independent ca
 | M04-T | INTEGRATION | M04-B2, M04-L2, M03-LA | PENDING_DEPENDENCIES | 可执行模型建设方法、模板、跨领域迁移见证 |
 | M05-B | DM1 | M04-B2 | IN_PROGRESS_ORIGINAL_SCOPE_TARGET_PINNED_RELATION_BRIDGE_PENDING | DM1 候选资产及目标运行形态 |
 | M05-L | DM2 | M04-L2, M03-LA | PENDING_DEPENDENCIES | DM2 候选资产及目标运行形态 |
-| M04-QB | DM1 | M05-B | PENDING_DEPENDENCIES | DM1 精确模型/运行形态独立资格 |
+| M04-QB | DM1 | M05-B | IN_PROGRESS_ORIGINAL_SIMULATOR_PASS_ACTUAL_BUSINESS_WITNESS_BLOCKED | DM1 精确模型/运行形态独立资格 |
 | M04-QL | DM2 | M05-L | PENDING_DEPENDENCIES | DM2 精确模型/运行形态独立资格 |
 | M06-B | DM1 | M04-QB | PENDING_DEPENDENCIES | DM1 独立 Evolution Workflow 授权采用/拒绝及回滚 |
 | M06-L | DM2 | M04-QL | PENDING_DEPENDENCIES | DM2 独立 Evolution Workflow 授权采用/拒绝及回滚 |
@@ -96,3 +96,6 @@ Independent D1-05 receipt #1856/7447778092 accepted for four exact new scopes, 1
 
 ## Cumulative scoped evidence synchronization
 Actual exact source comparison of 32 train receipt entries, 16 registered recipes and four sealed scope contracts; 96 independent panels and 44 resource pairs retained. No new training or independent testing. Aggregate dependencies and original Q/adoption gates unchanged; unresolved rows remain open. Original Workshop Q controller can execute original scoped qualification without waiting for D1 aggregate, preserving the original business witness.
+
+## Original Workshop scoped qualification disposition
+Independent #1856/7457117090: original forecast-evidence-policy simulator only, exact candidate/target/reference identity verified, 52/52 worlds x 2 actual SDK workflows, 43/43 achievable coverage, 42/43 within tolerance, 68/68 acceptable/order, no invalid actions/effects; 52/52 status/cost/makespan parity, total time reduced 67.68% (shared-process single-pass), no loss/coverage gain. Independent controller records actual business witness blocked. Original workshop.schedule-goal is a distinct exact semantic contract; preserve five original witness IDs and separate original reference. [Reconciliation and authorized handoff requirements](../../examples/evolution/decision-model/r4-original-workshop-qualification-reconciliation.json). M04-QB aggregate open; M06-B not authorized. No repeated simulator evaluation, no changes to original gates or completed counts.
