@@ -15,7 +15,8 @@
   "source": [
     "EXISTING_SEALED_TABULAR",
     "TECHNICAL_COST_FIXTURE",
-    "TECHNICAL_LEGAL_QUEUE_FIXTURE"
+    "TECHNICAL_LEGAL_QUEUE_FIXTURE",
+    "R52_SCOPED_QUEUE_REFERENCE"
   ],
   "families": [
     24,
@@ -36,5 +37,5 @@
     "intervene": "nonnegative",
     "ask": "nonnegative"
   },
-  "authority": "RESEARCH_TECHNICAL_ONLY; new scope training requires independent registration and seal; this entry only accepts existing sealed scope or explicit implementer-authored fixture; formal queue source not accepted"
+  "authority": "RESEARCH_ONLY: existing sealed scope, historical technical fixtures, or R5.2 frozen scoped synthetic queue reference; no product qualification or formal D1-11 closure."
 }
