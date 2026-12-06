@@ -2442,7 +2442,7 @@
       "preparedNext": [
         "P07_REFERENCE_PREPARATION",
         "ORIGINAL_WORKSHOP_ACTUAL_BUSINESS_WITNESS_HANDOFF",
-        "RELATION_CAL_DEV_BRIDGE"
+        "RELATION_EXACT_TARGET_NODE22_BRIDGE_AND_PRODUCT_QUALIFICATION"
       ],
       "p02p06ReceiptHandoff": {
         "ownerAuthorization": {
@@ -2696,12 +2696,33 @@
         }
       },
       "relationBridge": {
-        "status": "EXACT_FOUR_HISTORICAL_PANELS_PINNED_AUTHORIZED_CONTROLLER_PENDING",
+        "status": "ACTUAL_SOURCE_BUILD_CAL_DEV_REPLAY_METRIC_PARITY_TARGET_RUNTIME_STILL_PENDING",
         "path": "examples/evolution/decision-model/r5-dm1-relation-independent-bridge-handoff.json",
         "blob": "a9d908207f04e492ded3a45465b4f4d5f9af98bf",
         "baseTrajectories": 200,
         "reverseDiagnostics": 200,
-        "executed": 0
+        "executed": 400,
+        "sourceLockBlob": "a9d908207f04e492ded3a45465b4f4d5f9af98bf",
+        "reverseTrajectories": 200,
+        "historicalPanelsMatched": 4,
+        "originalRawReceiptBytesVerified": 0,
+        "targetRuntimeMatched": false,
+        "runtime": "Node24.21.0 Linux x64 actual SDK0.11.9 source build",
+        "execution": "examples/evolution/decision-model/r5_2-relation-development/execution.json",
+        "evaluation": "examples/evolution/decision-model/r5_2-relation-development/evaluation-summary.json",
+        "rawReceipt": "examples/evolution/decision-model/r5_2-relation-development/receipts.tar.gz",
+        "evaluationSha256": "d1961b465d358087411cf5563f553bfa50aab311d3f6c607cddc2833666e3c55",
+        "calGain": 0.05286141116984593,
+        "devGain": 0.05211952744961796,
+        "calRealizedLoss": {
+          "model": 1.4,
+          "dm0": 1.36
+        },
+        "devRealizedLoss": {
+          "model": 1.2,
+          "dm0": 1.2
+        },
+        "qualification": "NOT_QUALIFIED"
       }
     }
   },
@@ -3684,6 +3705,32 @@
         "qualification": "RESEARCH_ONLY_NO_ADOPTION"
       }
     },
-    "frontier": "DM1 first; parallel P02/P06, Relation ordinary cal/dev, P07 source/retention preparation under actual technical dependencies. Preserve actual business witness gap. Finish D1-07/08/09/10/11/12 by evidence, not admin approvals."
+    "frontier": "DM1 first; parallel P02/P06, Relation ordinary cal/dev, P07 source/retention preparation under actual technical dependencies. Preserve actual business witness gap. Finish D1-07/08/09/10/11/12 by evidence, not admin approvals.",
+    "relationDevelopmentReplay": {
+      "status": "ACTUAL_SOURCE_BUILD_CAL_DEV_REPLAY_METRIC_PARITY_TARGET_RUNTIME_STILL_PENDING",
+      "sourceLockBlob": "a9d908207f04e492ded3a45465b4f4d5f9af98bf",
+      "baseTrajectories": 200,
+      "reverseTrajectories": 200,
+      "executed": 400,
+      "historicalPanelsMatched": 4,
+      "originalRawReceiptBytesVerified": 0,
+      "targetRuntimeMatched": false,
+      "runtime": "Node24.21.0 Linux x64 actual SDK0.11.9 source build",
+      "execution": "examples/evolution/decision-model/r5_2-relation-development/execution.json",
+      "evaluation": "examples/evolution/decision-model/r5_2-relation-development/evaluation-summary.json",
+      "rawReceipt": "examples/evolution/decision-model/r5_2-relation-development/receipts.tar.gz",
+      "evaluationSha256": "d1961b465d358087411cf5563f553bfa50aab311d3f6c607cddc2833666e3c55",
+      "calGain": 0.05286141116984593,
+      "devGain": 0.05211952744961796,
+      "calRealizedLoss": {
+        "model": 1.4,
+        "dm0": 1.36
+      },
+      "devRealizedLoss": {
+        "model": 1.2,
+        "dm0": 1.2
+      },
+      "qualification": "NOT_QUALIFIED"
+    }
   }
 }
