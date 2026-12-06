@@ -147,3 +147,11 @@ Use active execution policy rather than historical administrative barriers. Re-r
 - **方法**：先恢复原执行命令/持久路径及不可变来源；用相同算法核对包 manifest、传递依赖文件及 Node binary，而非仅用版本或 SDK 入口 hash 推断等价；先做最低成本、无参考数据的只读探测，成功后才交给有资格控制者做受影响的精确运行桥接。临时脚本独立目录、清理 trap、CPU 单线程/低优先级、CUDA 屏蔽；不修改共享环境。
 - **边界**：目标环境身份恢复不等于 Relation cal/dev 桥接完成；原 source-build 400 次结果仍是原范围。独立控制者使用同环境 target-preparation 报告及原 bridge driver，限定 cal/dev 400 calls；不读独立产品 test、不重训、不声称 Q/采用。当前核对非整机镜像与未来环境证明。原 Workshop witness、P07/D1-11 正式处置保持。
 - **收据**：[M105 exact target recovery](r52-relation-node22/m105-exact-target-recovery.json)；若后续清单不匹配，fail closed，恢复原表示或显式冻结新表示，不倒签历史身份。
+
+## M106 — 在精确恢复的目标环境中完成受影响的实际开发桥接
+
+- 原目标 Node22.12.0 / SDK0.11.9 安装形态及八个候选/适配文件固定；复用同环境完整 target preparation 与原桥接驱动、原冻结 cal/dev 参考、原 Python 评价器。只读取两个允许分区，不读取 product heldout；同一执行者按 R5.2 分离准备、运行、评价阶段。
+- 实际任务 job_01M96C690D00C27CYX3YDH56HY EXIT0；模型和强 DM0 两路线各两个分区各 50 原序/50 反序，共 400 次普通 Workflow 调用；200/200 原反序 action/status/loss 一致，无效果；4/4 指标文件 SHA256 与原冻结评价完全一致。目标模型 representation b081e8e4b1865287bbdf6738fcff0a0e5842aee96f3e7e28c543bd1208786105。
+- 预期损失 cal 1.6484 vs 1.7404（5.286%）、dev 1.6368 vs 1.7268（5.212%）；实际抽样 cal 1.40 vs 1.36、dev 1.20 vs 1.20。保留负面/不确定边界，不因期望改善选择产品采用；不继续重复同分区桥接或为收益调参。
+- 方法：先在真实目标验证完整表示，再运行原冻结参考和评价器；对同一评价输出比较精确指标字节、对非确定性执行 ID 比较语义，原始收据与独立资格分离。仅受影响路线桥接，其他既有证据复用。原产品 Q、Workshop 业务见证和正式研究范围不变。原历史受保护 raw 字节未核验。
+- [实际摘要](r52-relation-node22/m106-exact-target-summary.json) · [原始收据](r52-relation-node22/m106-exact-target-receipts.tar.gz)。

@@ -1,0 +1,85 @@
+{
+  "status": "ACTUAL_EXACT_TARGET_CAL_DEV_BRIDGE_METRIC_PARITY",
+  "targetMatch": true,
+  "runtimeRepresentationDigest": "b081e8e4b1865287bbdf6738fcff0a0e5842aee96f3e7e28c543bd1208786105",
+  "calls": 400,
+  "panels": [
+    {
+      "split": "cal",
+      "route": "cost-mlp",
+      "count": 50,
+      "reverse": 50,
+      "metricsMatched": true,
+      "expectedMean": 1.6484,
+      "realizedMean": 1.4,
+      "runtimeRepresentationDigest": "b081e8e4b1865287bbdf6738fcff0a0e5842aee96f3e7e28c543bd1208786105",
+      "receiptSha256": "dc2e065fbdea898532e8310369ca1fd4ed9b0803e6c6f987462d8dc965669916",
+      "metricsSha256": "a5402a191569204295e1b4c5a9357c04857918b281646420e48efa7e63730bed"
+    },
+    {
+      "split": "cal",
+      "route": "train-relation-frequency-native-cost",
+      "count": 50,
+      "reverse": 50,
+      "metricsMatched": true,
+      "expectedMean": 1.7404,
+      "realizedMean": 1.36,
+      "runtimeRepresentationDigest": "b5d2fc9be3e8a51e4725694893d3a195ff05b2a6987f8a3d3ef44ae9cf4d338c",
+      "receiptSha256": "6aa5cc260a5fc9d0b21ac03913edb5e78622d49606036cfa2d7cd1dd33e7be32",
+      "metricsSha256": "021f0eb10ef35ca30e98b55378740f836d1572ebaa693272e31786ae8c3ccc3c"
+    },
+    {
+      "split": "dev",
+      "route": "cost-mlp",
+      "count": 50,
+      "reverse": 50,
+      "metricsMatched": true,
+      "expectedMean": 1.6367999999999998,
+      "realizedMean": 1.2,
+      "runtimeRepresentationDigest": "b081e8e4b1865287bbdf6738fcff0a0e5842aee96f3e7e28c543bd1208786105",
+      "receiptSha256": "ce2a6e0c28301740000c991e5db57c1180da1344957957efd0dba0266122581d",
+      "metricsSha256": "0d1b7ba3a86c0813afeba37057026a62611663c082f1dd9a7fac0339d07a0e7f"
+    },
+    {
+      "split": "dev",
+      "route": "train-relation-frequency-native-cost",
+      "count": 50,
+      "reverse": 50,
+      "metricsMatched": true,
+      "expectedMean": 1.7268000000000001,
+      "realizedMean": 1.2,
+      "runtimeRepresentationDigest": "b5d2fc9be3e8a51e4725694893d3a195ff05b2a6987f8a3d3ef44ae9cf4d338c",
+      "receiptSha256": "d8e7141a39bfcc895cd9778863fa30c37eb543805bac478d3197d280cc9062b8",
+      "metricsSha256": "6eb7a294ce4f202ee426ffcdb5d2f5c07bbd791fc7658d419cac650afcbcd8f2"
+    }
+  ],
+  "comparisons": [
+    {
+      "split": "cal",
+      "gain": 0.05286141116984593,
+      "realizedLossModel": 1.4,
+      "realizedLossDM0": 1.36
+    },
+    {
+      "split": "dev",
+      "gain": 0.05211952744961796,
+      "realizedLossModel": 1.2,
+      "realizedLossDM0": 1.2
+    }
+  ],
+  "heldoutAccess": false,
+  "qualification": "NOT_QUALIFIED",
+  "sourceHead": "b932d44c0463c9e6f277133d299f81599c677676",
+  "referenceHead": "0cb2522246bb2180198848acc6c2a76edbf3af1f",
+  "targetReportSha256": "a214370b988f5fa6809650913863fe0c7cfca1bb321a57639e112c495a2efdde",
+  "job": "job_01M96C690D00C27CYX3YDH56HY",
+  "exitCode": 0,
+  "archiveSha256": "bc11a41f4f0f5600f9b9ea278f90b41c38395d740f5fbdb11dbdfd3224be6eb9",
+  "archive": "examples/evolution/decision-model/r52-relation-node22/m106-exact-target-receipts.tar.gz",
+  "limits": [
+    "Retrospective actual cal/dev, not new blind research or product Q.",
+    "Four metrics SHA256 values exactly match original frozen evaluation; original protected raw receipt bytes not verified.",
+    "Expected loss reduction does not establish realized benefit; cal worse, dev tied.",
+    "No model tuning, fit, protected test access, adoption or release."
+  ]
+}

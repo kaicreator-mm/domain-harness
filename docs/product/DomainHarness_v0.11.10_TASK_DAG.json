@@ -536,7 +536,7 @@
       ],
       "priority": "P0",
       "kind": "REQUIRED",
-      "status": "IN_PROGRESS_ORIGINAL_SCOPE_TARGET_PINNED_RELATION_BRIDGE_PENDING",
+      "status": "IN_PROGRESS_ORIGINAL_SCOPE_TARGET_PINNED_RELATION_EXACT_CAL_DEV_BRIDGE_PASS_PRODUCT_Q_PENDING",
       "deliverable": "DM1 候选资产及目标运行形态",
       "exitEvidence": "绑定精确 checkpoint/typed schema/encoder/calibration/lineage/limits；实际 CPU/目标平台导出重载/性能，必要 Q8/Q4 另资格；未达 dev 不选作部署候选，明确阻塞；逐 scope 执行 gatePolicy.scopeArtifactDependencies：冻结候选与 runtime representation、projection/schema/adapter、route manifest、contract/reference/threshold pins。必要 mixed scope 须有匹配 M04-C receipt，新增/变化且需跨角色路由证据的 scope 须有匹配 M04-X receipt；不适用需有依据，不得按未知/待定放行。Standalone 不依赖其他角色研究，仅冻结自身已验证范围；仅新增/变化的R5 portfolio scope 必须匹配 BR05 的方案证据与独立新增参考。原不变scope不等待整个portfolio；多候选分别冻结/核定，不能借用另一候选资格。；按scopedReadiness区分原scope硬前驱和新增scope实际等价开发证据；受影响原witness后继须Owner批准及独立封存；实际部署形态于本节点冻结，语言/保持证据在适用时必须存在；任何未知、未匹配、变化范围不得沿用资格。",
       "reuseFrom": "M05; prior asset/reload/quant tooling; R14 export",
@@ -545,7 +545,8 @@
       "preparation": "examples/evolution/decision-model/r5-dm1-m05b-scope-preparation.json",
       "actualTargetReceipt": "examples/evolution/decision-model/r5-dm1-target-preparation-receipt.json",
       "referenceSideBridge": "examples/evolution/decision-model/r5-dm1-relation-bridge.mjs",
-      "limitations": "Original unchanged simulator scope target representation pinned from actual Node22 run; release scoped Q only with exact authenticated evidence. New relation ordinary adapter actual technical prepared, independent cal/dev bridge mandatory before Q; other scopes negative learned utility/no learning selection; aggregate not complete. Original actual business witness separate; no production authorization."
+      "limitations": "Original unchanged simulator scope target representation pinned from actual Node22 run; release scoped Q only with exact authenticated evidence. New relation ordinary adapter actual technical prepared, independent cal/dev bridge mandatory before Q; other scopes negative learned utility/no learning selection; aggregate not complete. Original actual business witness separate; no production authorization. R5.2 M106 exact target actual cal/dev bridge passed with historical metric SHA parity; no realized benefit or product Q established.",
+      "exactTargetBridge": "examples/evolution/decision-model/r52-relation-node22/m106-exact-target-summary.json"
     },
     {
       "id": "M05-L",
@@ -3765,7 +3766,7 @@
       "actualPostUpdate": 480,
       "modelProbabilityParity": 480,
       "coverage": 1,
-      "shiftRelativeGain": 0.000011829738587402289,
+      "shiftRelativeGain": 1.1829738587402289e-05,
       "shiftPositiveUtility": false,
       "retentionProxyPass": true,
       "retentionProxyExpectedLossIncrease": 0.02601207408553341,
@@ -3980,7 +3981,22 @@
       "originalRawReceiptBytesVerified": 0,
       "report": "examples/evolution/decision-model/r52-relation-node22/parity.json",
       "reportSha256": "907caf510e3134d8cbdd861b6eb1a41ebf54765844569b38965bee0cd1dca3d9",
-      "qualification": "NOT_QUALIFIED"
+      "qualification": "NOT_QUALIFIED",
+      "exactTargetSupplement": {
+        "status": "ACTUAL_EXACT_TARGET_CAL_DEV_BRIDGE_METRIC_PARITY",
+        "actualCalls": 400,
+        "reverseParity": 200,
+        "metricPanels": 4,
+        "exactMetricSha256Matches": 4,
+        "targetRepresentationDigest": "b081e8e4b1865287bbdf6738fcff0a0e5842aee96f3e7e28c543bd1208786105",
+        "exactHistoricalSDKPackageRepresentationVerified": true,
+        "job": "job_01M96C690D00C27CYX3YDH56HY",
+        "report": "examples/evolution/decision-model/r52-relation-node22/m106-exact-target-summary.json",
+        "archive": "examples/evolution/decision-model/r52-relation-node22/m106-exact-target-receipts.tar.gz",
+        "archiveSha256": "bc11a41f4f0f5600f9b9ea278f90b41c38395d740f5fbdb11dbdfd3224be6eb9",
+        "qualification": "NOT_QUALIFIED",
+        "limits": "Exact historical target cal/dev replay; original protected raw bytes not verified; expected gain but no observed realized improvement. No new blind test or adoption."
+      }
     },
     "registeredTrainingEntry": {
       "status": "ACTUAL_REGISTERED_BATCH_ENTRY_VERIFIED_EXTENDED_TRAIN_REPRODUCED",
@@ -4162,8 +4178,8 @@
             "M06-B",
             "M07"
           ],
-          "evidence": "Actual Node22 binary matched and cal/dev parity, full historical SDK package identity unverified",
-          "next": "Exact target representation and separate product Q only if selected/required by original contract; no promotion from research."
+          "evidence": "Exact historical Node22 installed SDK target recovered and actual cal/dev 400 calls; all four historical metric SHA256 identical, 200 reverse pairs exact. Expected gain 5.29/5.21%, realized cal worse and dev tied.",
+          "next": "No repeated cal/dev replay; separate exact product Q only if selected/required by original contract; no promotion from research."
         }
       ],
       "scopeWaiver": false,
