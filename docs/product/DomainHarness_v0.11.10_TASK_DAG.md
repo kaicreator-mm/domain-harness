@@ -51,7 +51,7 @@ Owner approved #1847/7463935550 (proposal #1847/7462915635). D1-03/04/05, F01–
 | BR04B | DM1 | BR03D, BR03I | COMPLETE_SCOPED_MEDIATED_DEVELOPMENT_EVIDENCE | 集合/关系/优化/序贯策略及组合对比 |
 | BR05 | DM1 | BR04A, BR04B | COMPLETE_SCOPED_PORTFOLIO_AND_EXECUTABLE_WORKFLOW_TEMPLATE | 结构化方案库、选择规则、可执行自主训练/部署模板 |
 | LR01 | DM2 | M01-R | COMPLETE_SCOPED_PINNED_OPTION_MATRIX | 基模/知识/适配/部署技术选项 |
-| LR02 | DM2 | LR01, M01-L2 | IN_PROGRESS_COMPACT_RESIDUAL_CONTRACT | 领域能力及多方案评价合同 |
+| LR02 | DM2 | LR01, M01-L2 | IN_PROGRESS_COMPACT_ADAPTER_UNIT_PASS_HISTORICAL_SOURCE_CROSSWALK_ACTUAL_SDK_REPLAY_PENDING | 领域能力及多方案评价合同 |
 | LR03D | DM2 | LR02 | PENDING_DEPENDENCIES | 领域、流程、知识、工具轨迹与新范围独立参考 |
 | LR03I | DM2 | LR02 | PENDING_DEPENDENCIES | 候选基模及必要知识/训练/工具适配实现 |
 | LR04A | DM2 | LR03D, LR03I | PENDING_DEPENDENCIES | 多路线同任务低成本实际基线及失败归因 |
@@ -158,3 +158,6 @@ Actual old generated candidate through exact historical common consumer on M102 
 
 ## M110 Owner-approved scoped research closure
 Historical sections retain their historical statuses, not current frontier. All 68 nodes/116 static edges and original gatePolicy unchanged. D1-12 remains independent; no adoption or release.
+
+## M111 — DM2 compact projection technical preparation during pinned D1-12 review
+No D1-12 independent verdict yet. Original M110 exact review head/tree remains pinned. LR02 is independently ready for preparation; no formal release. Exact compact adapter local 9 positive / 19 negative fixtures pass; 64 original train rows and 88 historical tool receipts crosswalk matched; new remote SDK replay EXIT1 without valid receipt. No fit or independent test read. See [M111](../../examples/evolution/decision-model/r52-dm2-compact/m111-execution.json). 38/68 overall and DM1 32/36 remain unchanged.

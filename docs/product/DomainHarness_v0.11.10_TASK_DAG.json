@@ -867,7 +867,7 @@
       ],
       "priority": "P0",
       "kind": "contract",
-      "status": "IN_PROGRESS_COMPACT_RESIDUAL_CONTRACT",
+      "status": "IN_PROGRESS_COMPACT_ADAPTER_UNIT_PASS_HISTORICAL_SOURCE_CROSSWALK_ACTUAL_SDK_REPLAY_PENDING",
       "deliverable": "领域能力及多方案评价合同",
       "exitEvidence": "保留Catalog真实工具任务和原业务合同，按领域知识/流程/残余意图/动态内容/ASK/实际工具反馈划分必要范围；固定相同合法工具、预算、native/base/tuned对照、事实/算术/语言/保持及独立参考，区分可确定性绑定与残余语义。新语义需受影响独立封存，不以新任务代替原必需witness。；按 gatePolicy.r5Portfolio.scopedReadiness 注册各scope适用前驱、原witness crosswalk、语言/混合/路由/授权及必要范围；未知阻塞。",
       "reuseFrom": [
@@ -876,7 +876,18 @@
         "M02-LA"
       ],
       "resources": "ChatGPT/CPU",
-      "evidence": "examples/evolution/decision-model/r5-lr02-contract-draft.json"
+      "evidence": "examples/evolution/decision-model/r5-lr02-contract-draft.json",
+      "compactTechnicalPreparation": {
+        "receipt": "examples/evolution/decision-model/r52-dm2-compact/m111-execution.json",
+        "blob": "2907b7a27ee1afca3d1d6802a290bb809e99f1ae",
+        "adapter": "examples/evolution/decision-model/r52-dm2-compact/compact.mjs",
+        "unitPass": 9,
+        "negativeRejected": 19,
+        "trainSourceRows": 64,
+        "historicalActualReceipts": 88,
+        "newActualSDKCallsVerified": 0,
+        "formalScopeRegistration": "NOT_RELEASED"
+      }
     },
     {
       "id": "LR03D",
@@ -4349,6 +4360,24 @@
       "D1-12": "READY_INDEPENDENT_REVIEW",
       "newFits": 0,
       "newWorkflows": 0
+    },
+    "dm2CompactPreparation": {
+      "status": "ACTUAL_UNIT_FIXTURE_PASS_HISTORICAL_TRAIN_CROSSWALK_PASS_NEW_SDK_REPLAY_PENDING",
+      "receipt": "examples/evolution/decision-model/r52-dm2-compact/m111-execution.json",
+      "blob": "2907b7a27ee1afca3d1d6802a290bb809e99f1ae",
+      "dm1IndependentReviewHead": "c4525932bc667d448b57f3f7561ab0b628fe4cec",
+      "lr02": "TECHNICAL_PREPARATION_ONLY",
+      "historicalNegative": "R4_RANK16_NECESSARY_GATE_0_16",
+      "newFit": 0,
+      "newActualSDKCallsVerified": 0,
+      "method": "examples/evolution/decision-model/R5_2_DM2_REUSE_AND_ADAPTATION_METHOD.md",
+      "limits": [
+        "Local exact compact.mjs fixture with representative historical amount example, not full actual SDK execution.",
+        "64-row exact historical source crosswalk checked separately; no claim compact.mjs executed on all 64 or that new train export exists.",
+        "Remote job EXIT1 without valid receipt; no new native tool calls verified. Historical 88 receipts are not new runs.",
+        "No formal successor scope approval, no independent-test access, no model inference, training, adoption, or qualification.",
+        "Original D1-12 exact review remains pinned to M110; new DM2 preparation does not alter D1 nodes."
+      ]
     }
   }
 }
