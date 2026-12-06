@@ -2440,7 +2440,6 @@
         "D1-03"
       ],
       "preparedNext": [
-        "P02_P06_FROZEN_RESEARCH_FROM_VERIFIED_REPLAY_BASELINE",
         "P07_REFERENCE_PREPARATION",
         "ORIGINAL_WORKSHOP_ACTUAL_BUSINESS_WITNESS_HANDOFF",
         "RELATION_CAL_DEV_BRIDGE"
@@ -2457,7 +2456,7 @@
         "originalTaskComment": 7453482392,
         "partialExecutionComment": 7453644747,
         "priorEvidenceHead": "a81c7c0d805b59c4e577ed69df478c534781ed5f",
-        "status": "SUPERSEDED_BY_R5_2_RESEARCH_ONLY_REPLAY_BASELINE",
+        "status": "R5_2_SUCCESSOR_RESEARCH_EXECUTED_ORIGINAL_HISTORY_UNCHANGED",
         "historicalSDKTrajectoriesVerified": 4700,
         "historicalMetricPanelsMatched": 24,
         "originalRawReceiptVerification": {
@@ -2480,11 +2479,22 @@
             "planned": 9600
           }
         },
-        "scopeAdmission": "REPLAY_BASELINE_ADMITTED_FOR_RESEARCH_ONLY_FROZEN_INPUT_CHECK_REQUIRED",
+        "scopeAdmission": "SUCCESSOR_RESEARCH_COMPLETE_SCOPED",
         "contractChange": "R5_2_RESEARCH_ONLY_EVIDENCE_SUCCESSOR_NO_PRODUCT_Q_CHANGE",
         "unrecoverableDisposition": "KEEP_ORIGINAL_STATUS_OPTIONAL_RECOVERY_NO_RESEARCH_GATE",
         "productQ": "NOT_AUTHORIZED_BY_THIS_HANDOFF",
-        "release": "NO"
+        "release": "NO",
+        "successorResearch": {
+          "P02": {
+            "executed": 1680,
+            "planned": 1680
+          },
+          "P06": {
+            "executed": 9600,
+            "planned": 9600
+          },
+          "referenceSha256": "c53e161a5b3a66238d084be684f8589fed7872521eb384c95922933b87ef75bb"
+        }
       },
       "independentAdmission": 7447244591,
       "training": "ACTUAL_32_FROZEN_CANDIDATES_INDEPENDENT_RESEARCH_EXECUTED",
@@ -2660,7 +2670,7 @@
         "formalTraining": "ACTUAL_32_FROZEN_CANDIDATES",
         "scopeRelease": "FOUR_SCOPES_ACTUAL_INDEPENDENT_RESEARCH_SIX_SCOPES_REFERENCE_SEALED",
         "blocked": {
-          "P02_P06": "RESEARCH_BASELINE_ADMITTED_FROZEN_INPUT_AVAILABILITY_AND_ACTUAL_EXECUTION_PENDING",
+          "P02_P06": "CLEARED_FOR_SUCCESSOR_RESEARCH_ACTUAL_NEGATIVE_BOUNDARY_RECORDED_ORIGINAL_RAW_OPTIONAL",
           "P07": "INDEPENDENT_SOURCE_REFERENCE_PENDING",
           "D1_11": "FORMAL_SCOPE_DEPENDENCIES_OPEN"
         },
@@ -3632,7 +3642,47 @@
       "originalRawReceiptStatus": "NOT_VERIFIED_OPTIONAL_RECOVERY",
       "admission": "RESEARCH_ONLY_BASELINE_ACCEPTED; use existing frozen research inputs if available through ordinary authorized access; if unavailable explicitly record it and preregister fresh versioned synthetic research reference using original public law/constraints, independently held out from training/tuning, distinct from old frozen set and product Q. Preserve original frozen test unexecuted status until actual run; never label successor data as original.",
       "execution": "Use existing frozen routes/models/strong DM0/evaluator and actual SDK Workflow. Freeze new reference and seed before running if needed. Report strata, weighted worlds vs family, original vs successor identity, coverage/utility/negative results. No refit or comparator reselection on holdout; no product Q, adoption or release.",
-      "oldContract": "Original raw-byte bridge NOT_COMPLETE, no retroactive alteration of historical report or product qualification."
+      "oldContract": "Original raw-byte bridge NOT_COMPLETE, no retroactive alteration of historical report or product qualification.",
+      "actualResult": {
+        "status": "COMPLETE_SCOPED_DISTINCT_SYNTHETIC_SUCCESSOR_NEGATIVE_LOSS_UTILITY",
+        "referenceManifest": "examples/evolution/decision-model/r5_2-p02-p06-successor-manifest.json",
+        "referenceSha256": "c53e161a5b3a66238d084be684f8589fed7872521eb384c95922933b87ef75bb",
+        "freezeCommit": "a457bf87252a7f7b958f200882916c52da68d2d5",
+        "execution": "examples/evolution/decision-model/r5_2-p02-p06-successor/execution.json",
+        "evaluation": "examples/evolution/decision-model/r5_2-p02-p06-successor/evaluation-summary.json",
+        "evaluationSha256": "5f832017dbb95eef749c9436423d39be905eec83d71f1381ad883ce102136389",
+        "fullEvaluation": "examples/evolution/decision-model/r5_2-p02-p06-successor/evaluation-full.json",
+        "P02": {
+          "executed": 1680,
+          "planned": 1680,
+          "panels": 21,
+          "modelPanelsPassed": 5,
+          "modelPanels": 15,
+          "positiveLossUtility": 0,
+          "receiptArchive": "examples/evolution/decision-model/r5_2-p02-p06-successor/inventory-quantity-receipts.tar.gz"
+        },
+        "P06": {
+          "executed": 9600,
+          "planned": 9600,
+          "panels": 15,
+          "modelPanelsPassed": 3,
+          "modelPanels": 9,
+          "positiveLossUtility": 0,
+          "receiptArchive": "examples/evolution/decision-model/r5_2-p02-p06-successor/evidence-choice-receipts.tar.gz"
+        },
+        "actualTrajectories": 11280,
+        "modelCalls": 12624,
+        "nativeCalls": 20560,
+        "actualReads": 9280,
+        "families": 96,
+        "starts": 480,
+        "weightedWorldsP06": 1920,
+        "originalFrozenResearchExecuted": 0,
+        "originalRawReceiptBytesVerified": 0,
+        "training": "NONE",
+        "runtime": "Node24.21.0 targeted actual SDK0.11.9 source build, Linux x64; no isolated resource gain or Node22 qualification claim",
+        "qualification": "RESEARCH_ONLY_NO_ADOPTION"
+      }
     },
     "frontier": "DM1 first; parallel P02/P06, Relation ordinary cal/dev, P07 source/retention preparation under actual technical dependencies. Preserve actual business witness gap. Finish D1-07/08/09/10/11/12 by evidence, not admin approvals."
   }
