@@ -1,0 +1,189 @@
+{
+  "schema": "dh-v01110-r5-1-role-execution-ownership/v1",
+  "status": "ACTIVE_R5_1_ROLE_EXECUTION",
+  "parentIssue": 1847,
+  "pr": 1855,
+  "baseHead": "e8f7958109100e52d1bbede628f2b62b9d0724f0",
+  "baseTree": "6e0607741700e2fb9f2d535e09d450bf0f14dbfc",
+  "dagPath": "docs/product/DomainHarness_v0.11.10_TASK_DAG.json",
+  "graph": {
+    "nodes": 68,
+    "edges": 116,
+    "priorNodes": 49,
+    "priorEdges": 74,
+    "originalEdgesPreserved": true
+  },
+  "groups": {
+    "DM1": {
+      "issue": 1856,
+      "nodes": [
+        "M01-B0",
+        "M02-B",
+        "M03-B0",
+        "M03-B1",
+        "M04-B1",
+        "M03-B2",
+        "M04-B2",
+        "M05-B",
+        "M04-QB",
+        "M06-B",
+        "BR01",
+        "BR02",
+        "BR03D",
+        "BR03I",
+        "BR04A",
+        "BR04B",
+        "BR05",
+        "D1-01",
+        "D1-02",
+        "D1-03",
+        "D1-04",
+        "D1-05",
+        "D1-F01",
+        "D1-F02",
+        "D1-F03",
+        "D1-F04",
+        "D1-F05",
+        "D1-F06",
+        "D1-F07",
+        "D1-F08",
+        "D1-07",
+        "D1-08",
+        "D1-09",
+        "D1-10",
+        "D1-11",
+        "D1-12"
+      ],
+      "completedAtActivation": [
+        "M01-B0",
+        "M02-B",
+        "M03-B0",
+        "M03-B1",
+        "M04-B1",
+        "M03-B2",
+        "M04-B2",
+        "BR01",
+        "BR02",
+        "BR03D",
+        "BR03I",
+        "BR04A",
+        "BR04B",
+        "BR05",
+        "D1-01"
+      ],
+      "readyAtActivation": [
+        "M05-B",
+        "D1-02"
+      ]
+    },
+    "DM2": {
+      "issue": 1857,
+      "nodes": [
+        "M01-L2",
+        "M02-L2",
+        "M02-LA",
+        "M03-LP",
+        "M03-L2",
+        "M04-L2",
+        "M03-LA",
+        "M05-L",
+        "M04-QL",
+        "M06-L",
+        "LR01",
+        "LR02",
+        "LR03D",
+        "LR03I",
+        "LR04A",
+        "LR04B",
+        "LR05"
+      ],
+      "completedAtActivation": [
+        "M01-L2",
+        "M02-L2",
+        "M03-LP",
+        "M03-L2",
+        "LR01"
+      ],
+      "readyAtActivation": [
+        "M02-LA",
+        "M04-L2",
+        "LR02"
+      ]
+    },
+    "DM3": {
+      "issue": 1858,
+      "nodes": [
+        "ER01",
+        "ER02",
+        "ER03D",
+        "ER03I",
+        "ER04T",
+        "ER04D",
+        "ER04F",
+        "ER05",
+        "ER06Q",
+        "ER06V"
+      ],
+      "completedAtActivation": [],
+      "readyAtActivation": [
+        "ER01"
+      ]
+    },
+    "SHARED": {
+      "issue": 1847,
+      "nodes": [
+        "M01-R"
+      ],
+      "completedAtActivation": [
+        "M01-R"
+      ],
+      "readyAtActivation": []
+    },
+    "INTEGRATION": {
+      "issue": 1847,
+      "nodes": [
+        "M04-C",
+        "M04-X",
+        "M04-T",
+        "M07"
+      ],
+      "completedAtActivation": [],
+      "readyAtActivation": []
+    }
+  },
+  "policy": {
+    "separateExecution": "Each role executes, researches, records results, prepares data, implements and validates independently. Role issues own detailed progress/receipts. Master owns shared M01-R, M04-C/X/T and M07, only cumulative rollup and cross-role coordination.",
+    "noDuplicateTruth": "Formal R5 DAG remains source for dependencies and gates; role register is ownership projection and split-time snapshot, not another DAG or live status source. Role issue receipts are input to master cumulative frontier; master maintainer integrates exact changes.",
+    "sharedRepository": "One monorepo and integration PR1855 retained. Work on role-local files; if simultaneously modifying, use separate worktree/branch and exact-head lease/atomic commits. No concurrent edits to formal DAG/shared ledger without coordinated integration; no extra PR required by this adjustment.",
+    "conditionalDependencies": "No global phase or role completion prerequisites. Only existing R5 exact scope conditional consumption links. Do not waive original business/language witnesses, independent references, native guard, teacher benefit closure or M07.",
+    "references": "Already issued BR03D independent contract #1847/7445008449 remains valid; independent author writes formal receipt to original location, role issue records exact link. New role-specific reference contracts may live in role issue. No new design review or approval gate.",
+    "resources": "CPU-first DM1; DM2 V100 only under existing resource coordination; DM3 external service call requires actual need, rights, budget and authorization. Resource conflict is not global task dependency.",
+    "methods": "Local role experience in its own receipt/document. Promote cross-role transferable principles to common ledger with master coordination. Distinguish observed evidence from proposals.",
+    "executionPriority": {
+      "order": [
+        "DM1",
+        "DM2",
+        "DM3",
+        "INTEGRATION"
+      ],
+      "current": "DM1",
+      "rule": "Concentrate role mainline until core delivery; if all executable DM1 work blocked or genuine early asset/resource preparation necessary, permit limited work on another role separately; no new DAG edge or blanket wait. This is scheduling priority not readiness/qualification change."
+    }
+  },
+  "nonChanges": [
+    "R5 accepted DAG bytes unchanged",
+    "No branch/PR split now",
+    "No model/provider qualification/adoption",
+    "No training or external call in this management adjustment",
+    "No release"
+  ],
+  "admission": {
+    "acceptedHead": "e8f7958109100e52d1bbede628f2b62b9d0724f0",
+    "acceptedTree": "6e0607741700e2fb9f2d535e09d450bf0f14dbfc",
+    "independentAcceptanceComment": 7447244591,
+    "ownerDirection": "Owner requested start R5.1 then continue",
+    "preparationHead": "7b4281b643f4899f5268d082a996fd6cb25c3a57",
+    "priorActive": "R5",
+    "noRelease": true
+  }
+}

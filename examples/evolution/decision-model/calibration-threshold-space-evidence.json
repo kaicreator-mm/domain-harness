@@ -1,0 +1,193 @@
+{
+  "schema": "dh-threshold-audit-evidence/v1",
+  "job": "job_01M92PJ3YV007PJKB51X9P3HCV",
+  "scope": "original/R1/R2 actual calibration probability panels only, 12 contract/mode combinations, no independent-test",
+  "reports": {
+    "original-conditioned": {
+      "sha256": "c785d3414da82e3d325fa33ac78eca093f325f12ff2b67777860e8786c79db09",
+      "report": {
+        "schema": "dh-calibration-threshold-space-audit/v1",
+        "status": "DEVELOPMENT_DIAGNOSIS_ONLY",
+        "modelSha256": "c0181a6d2a1c99e7e6f55954f4bbd11d38ab9dad15d65374e86537fd08b410f2",
+        "mode": "conditioned",
+        "results": {
+          "catalog.preview-intent": {
+            "fixedGridStatus": "NO_FEASIBLE_POLICY",
+            "distinctDecisionPatterns": 54,
+            "feasiblePatterns": 0,
+            "status": "NO_FEASIBLE_CONFIDENCE_MARGIN_PATTERN",
+            "best": null
+          },
+          "workshop.schedule-goal": {
+            "fixedGridStatus": "NO_FEASIBLE_POLICY",
+            "distinctDecisionPatterns": 48,
+            "feasiblePatterns": 0,
+            "status": "NO_FEASIBLE_CONFIDENCE_MARGIN_PATTERN",
+            "best": null
+          }
+        },
+        "quality": "NOT_QUALIFIED",
+        "profileSha256": "00e1a495f48b285d3c240aeffe58d25cd88f42fc2830633a1f2a7c32cee2d57f",
+        "calibrationInputSha256": "be98a75c317a21c8e8213c845fa09261b71ffe6a0c8e061ce70c7bc0065891ef",
+        "calibrationReferenceSha256": "31e310f57546c6c954e32ae91010bdb3d3e812972a1ea6908dd27f1ffd7d57fc",
+        "probabilityPanelSha256": "cd9bb53b0aa15e0b2794356af1d24d0e495e8de524058eaff7d56750744be212",
+        "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931"
+      }
+    },
+    "original-unconditioned": {
+      "sha256": "97054e8643affc0190b197146b1cda074bd50072a1804136634c4171060387e2",
+      "report": {
+        "schema": "dh-calibration-threshold-space-audit/v1",
+        "status": "DEVELOPMENT_DIAGNOSIS_ONLY",
+        "modelSha256": "c0181a6d2a1c99e7e6f55954f4bbd11d38ab9dad15d65374e86537fd08b410f2",
+        "mode": "unconditioned",
+        "results": {
+          "catalog.preview-intent": {
+            "fixedGridStatus": "NO_FEASIBLE_POLICY",
+            "distinctDecisionPatterns": 24,
+            "feasiblePatterns": 0,
+            "status": "NO_FEASIBLE_CONFIDENCE_MARGIN_PATTERN",
+            "best": null
+          },
+          "workshop.schedule-goal": {
+            "fixedGridStatus": "NO_FEASIBLE_POLICY",
+            "distinctDecisionPatterns": 27,
+            "feasiblePatterns": 0,
+            "status": "NO_FEASIBLE_CONFIDENCE_MARGIN_PATTERN",
+            "best": null
+          }
+        },
+        "quality": "NOT_QUALIFIED",
+        "profileSha256": "00e1a495f48b285d3c240aeffe58d25cd88f42fc2830633a1f2a7c32cee2d57f",
+        "calibrationInputSha256": "be98a75c317a21c8e8213c845fa09261b71ffe6a0c8e061ce70c7bc0065891ef",
+        "calibrationReferenceSha256": "31e310f57546c6c954e32ae91010bdb3d3e812972a1ea6908dd27f1ffd7d57fc",
+        "probabilityPanelSha256": "584e204d4dfbdff6fdb8fea77eb94c95ecab86459200e9e1c3ac477e8d5358a4",
+        "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931"
+      }
+    },
+    "r2-conditioned": {
+      "sha256": "650c94bd72c2c61e4301dcb5070295088b04b50e4674f1e111e37d4a3340aefc",
+      "report": {
+        "schema": "dh-calibration-threshold-space-audit/v1",
+        "status": "DEVELOPMENT_DIAGNOSIS_ONLY",
+        "modelSha256": "f413c4e9c3c7830c889285ced5ee596d45d4ef1a4fbf570acd1fb5884d3a03da",
+        "mode": "conditioned",
+        "results": {
+          "catalog.preview-intent": {
+            "fixedGridStatus": "NO_FEASIBLE_POLICY",
+            "distinctDecisionPatterns": 6,
+            "feasiblePatterns": 0,
+            "status": "NO_FEASIBLE_CONFIDENCE_MARGIN_PATTERN",
+            "best": null
+          },
+          "workshop.schedule-goal": {
+            "fixedGridStatus": "NO_FEASIBLE_POLICY",
+            "distinctDecisionPatterns": 5,
+            "feasiblePatterns": 0,
+            "status": "NO_FEASIBLE_CONFIDENCE_MARGIN_PATTERN",
+            "best": null
+          }
+        },
+        "quality": "NOT_QUALIFIED",
+        "profileSha256": "b7df93774ac6427227eac60a1067e0eb15122fcd8ee297ae15718eb48aec6980",
+        "calibrationInputSha256": "be98a75c317a21c8e8213c845fa09261b71ffe6a0c8e061ce70c7bc0065891ef",
+        "calibrationReferenceSha256": "31e310f57546c6c954e32ae91010bdb3d3e812972a1ea6908dd27f1ffd7d57fc",
+        "probabilityPanelSha256": "d5dc04512f8066a3c43c69ef053d8da77915229d3c4834062e699027dfc2d5ca",
+        "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931"
+      }
+    },
+    "r2-unconditioned": {
+      "sha256": "84c4e225225cf9cae8f5be3eb99de001a69832da9c0ffc7c53e0b5e30bd767b1",
+      "report": {
+        "schema": "dh-calibration-threshold-space-audit/v1",
+        "status": "DEVELOPMENT_DIAGNOSIS_ONLY",
+        "modelSha256": "f413c4e9c3c7830c889285ced5ee596d45d4ef1a4fbf570acd1fb5884d3a03da",
+        "mode": "unconditioned",
+        "results": {
+          "catalog.preview-intent": {
+            "fixedGridStatus": "NO_FEASIBLE_POLICY",
+            "distinctDecisionPatterns": 6,
+            "feasiblePatterns": 0,
+            "status": "NO_FEASIBLE_CONFIDENCE_MARGIN_PATTERN",
+            "best": null
+          },
+          "workshop.schedule-goal": {
+            "fixedGridStatus": "NO_FEASIBLE_POLICY",
+            "distinctDecisionPatterns": 4,
+            "feasiblePatterns": 0,
+            "status": "NO_FEASIBLE_CONFIDENCE_MARGIN_PATTERN",
+            "best": null
+          }
+        },
+        "quality": "NOT_QUALIFIED",
+        "profileSha256": "b7df93774ac6427227eac60a1067e0eb15122fcd8ee297ae15718eb48aec6980",
+        "calibrationInputSha256": "be98a75c317a21c8e8213c845fa09261b71ffe6a0c8e061ce70c7bc0065891ef",
+        "calibrationReferenceSha256": "31e310f57546c6c954e32ae91010bdb3d3e812972a1ea6908dd27f1ffd7d57fc",
+        "probabilityPanelSha256": "6d34f169c43f57670762d9ac295c6f461dc1d45592b07a454d4d39c41592e755",
+        "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931"
+      }
+    },
+    "tuned-conditioned": {
+      "sha256": "9733a2df6264df0b252926d072a9a7c426c6da6138fb69b247e83c829c74e5ec",
+      "report": {
+        "schema": "dh-calibration-threshold-space-audit/v1",
+        "status": "DEVELOPMENT_DIAGNOSIS_ONLY",
+        "modelSha256": "02687332f0a4c9cebbd214e5c594eeee7f1cc196cf0f0c0ba66919201403d654",
+        "mode": "conditioned",
+        "results": {
+          "catalog.preview-intent": {
+            "fixedGridStatus": "NO_FEASIBLE_POLICY",
+            "distinctDecisionPatterns": 16,
+            "feasiblePatterns": 0,
+            "status": "NO_FEASIBLE_CONFIDENCE_MARGIN_PATTERN",
+            "best": null
+          },
+          "workshop.schedule-goal": {
+            "fixedGridStatus": "NO_FEASIBLE_POLICY",
+            "distinctDecisionPatterns": 29,
+            "feasiblePatterns": 0,
+            "status": "NO_FEASIBLE_CONFIDENCE_MARGIN_PATTERN",
+            "best": null
+          }
+        },
+        "quality": "NOT_QUALIFIED",
+        "profileSha256": "00e1a495f48b285d3c240aeffe58d25cd88f42fc2830633a1f2a7c32cee2d57f",
+        "calibrationInputSha256": "be98a75c317a21c8e8213c845fa09261b71ffe6a0c8e061ce70c7bc0065891ef",
+        "calibrationReferenceSha256": "31e310f57546c6c954e32ae91010bdb3d3e812972a1ea6908dd27f1ffd7d57fc",
+        "probabilityPanelSha256": "91afb1d64dfb3dda4655970e8da6f5578b579775ff0519309c1878cea3a51ab3",
+        "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931"
+      }
+    },
+    "tuned-unconditioned": {
+      "sha256": "de736177b193ff7a4ecdc81927faa2eba56ed2058cec653f9f371893e0fe2cd0",
+      "report": {
+        "schema": "dh-calibration-threshold-space-audit/v1",
+        "status": "DEVELOPMENT_DIAGNOSIS_ONLY",
+        "modelSha256": "02687332f0a4c9cebbd214e5c594eeee7f1cc196cf0f0c0ba66919201403d654",
+        "mode": "unconditioned",
+        "results": {
+          "catalog.preview-intent": {
+            "fixedGridStatus": "NO_FEASIBLE_POLICY",
+            "distinctDecisionPatterns": 14,
+            "feasiblePatterns": 0,
+            "status": "NO_FEASIBLE_CONFIDENCE_MARGIN_PATTERN",
+            "best": null
+          },
+          "workshop.schedule-goal": {
+            "fixedGridStatus": "NO_FEASIBLE_POLICY",
+            "distinctDecisionPatterns": 21,
+            "feasiblePatterns": 0,
+            "status": "NO_FEASIBLE_CONFIDENCE_MARGIN_PATTERN",
+            "best": null
+          }
+        },
+        "quality": "NOT_QUALIFIED",
+        "profileSha256": "00e1a495f48b285d3c240aeffe58d25cd88f42fc2830633a1f2a7c32cee2d57f",
+        "calibrationInputSha256": "be98a75c317a21c8e8213c845fa09261b71ffe6a0c8e061ce70c7bc0065891ef",
+        "calibrationReferenceSha256": "31e310f57546c6c954e32ae91010bdb3d3e812972a1ea6908dd27f1ffd7d57fc",
+        "probabilityPanelSha256": "fd1714a00cf69b0e754c92b8f94252e24b12bed9e81fc21b8c6ccb8b399f7a6f",
+        "policySha256": "8568a2d12a7db7141daac0276cc20ebeee1dfa0fcfd29bbf9d0d6d623cbdf931"
+      }
+    }
+  }
+}

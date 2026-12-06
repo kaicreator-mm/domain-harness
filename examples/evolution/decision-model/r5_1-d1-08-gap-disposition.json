@@ -1,0 +1,61 @@
+{
+  "schema": "dm1-d1-08-gap-disposition/v1",
+  "status": "PREPARED_PENDING_D1_07_DEPENDENCY",
+  "evidence": {
+    "catalog": {
+      "head": "1f8e7ed13fc1846207178c7c6e61b0352e23f238",
+      "path": "examples/evolution/decision-model/r5_1-boundary-catalog/catalog.json",
+      "blob": "59a896284f34d19de35bfcefe9c00162f4095731"
+    },
+    "resource": {
+      "head": "1f8e7ed13fc1846207178c7c6e61b0352e23f238",
+      "path": "examples/evolution/decision-model/r5_1-resource-profile/matched-report.json",
+      "blob": "12162389d5c3209332fd8233e053a639706beca6"
+    },
+    "historicalBridgeComment": 7453644747,
+    "feedbackComment": 7453842537
+  },
+  "options": [
+    {
+      "name": "Transformer",
+      "hypothesis": "long dependency beyond recurrent/causal window",
+      "evidence": "GRU24 sole scoped positive 6.72% long-history shape, TCN and explicit statistics evaluated; current 8–20 step runtime sub-ms, no demonstrated task demanding longer context/attention",
+      "disposition": "OPTIONAL_NOT_VALIDATED",
+      "trigger": "registered real scope with long-range interaction failure not resolved by GRU or explicit statistics"
+    },
+    {
+      "name": "Bayesian",
+      "hypothesis": "uncertainty under sparse outcomes",
+      "evidence": "beta shrinkage and logistic calibration controls; finite joint-belief DP historical P06; uncertainty/ASK covered, no new independent evidence yet for P06",
+      "disposition": "OPTIONAL_NOT_VALIDATED",
+      "trigger": "independent calibration or utility gap where posterior uncertainty changes actual decision beyond existing controls"
+    },
+    {
+      "name": "Policy/Value",
+      "hypothesis": "multi-step planning with delayed consequence",
+      "evidence": "P06 finite evidence DP and direct cost routes historical reproduction, research pending; no optimal two-read in sealed scope",
+      "disposition": "OPTIONAL_NOT_VALIDATED",
+      "trigger": "actual delayed-reward scope beyond bounded exact DP with adequate trajectories and frozen reference"
+    },
+    {
+      "name": "Bandit",
+      "hypothesis": "feedback-guided allocation/exploration",
+      "evidence": "P07 technical observation 29/600 and 27/60; selection bias, no authorized exploration or formal feedback",
+      "disposition": "OPTIONAL_NOT_VALIDATED",
+      "trigger": "authorized action-conditioned logged feedback with sufficient support and benefit beyond supervised update"
+    },
+    {
+      "name": "Neural+Solver/Search",
+      "hypothesis": "learned proposals combined with deterministic bounded solver",
+      "evidence": "P02 demand predictors+native optimizer, Workshop original witness, exact historical crosswalk pending independent research and original qualification",
+      "disposition": "EXACT_REUSE_PENDING_REQUIRED_ANCHOR",
+      "trigger": "complete existing DP10/TM10 mandatory evidence; new generalized learned solver only on a real unresolved scope"
+    }
+  ],
+  "limits": [
+    "No claim optional models effective; not removal of DP/TM mandatory anchors",
+    "TM04/TM07/TM08 conditional only; authorized source and concrete hypothesis required",
+    "D1-08 aggregate remains open while D1-07 and mandatory DP10/TM10 evidence unresolved",
+    "No new P1 fit justified by current evidence; reassess only on concrete gap, not technology list"
+  ]
+}

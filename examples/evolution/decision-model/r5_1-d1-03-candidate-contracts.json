@@ -1,0 +1,142 @@
+{
+  "schema": "dh-r5-1-d1-03-candidate-contracts/v1",
+  "status": "CANDIDATE_NOT_IMMUTABLY_REGISTERED_OR_SEALED",
+  "sourceHead": "a3d85a3bdab3ea406a4dc8545adfa0f34a2185af",
+  "generator": "examples/evolution/decision-model/r5_1-preparation/r5_1-candidate-generator.mjs",
+  "generatorReceipt": "examples/evolution/decision-model/r5_1-preparation/r5_1-candidate-generator-receipt.json",
+  "scopeClass": "new R5_1_ADDITIVE research only",
+  "scopeDrafts": [
+    {
+      "scopeId": "r5.1.dm1.tabular-risk/v1",
+      "patterns": [
+        "DP01",
+        "DP08"
+      ],
+      "modes": [
+        "TM01",
+        "TM02",
+        "TM05"
+      ],
+      "routes": [
+        "linear",
+        "tree",
+        "rf",
+        "gbdt",
+        "mlp"
+      ],
+      "visible": "temperature,vibration,load,age; unsafe and inspectAvailable native",
+      "objective": "observed failure probability vs direct expected action cost; no hidden outcome input",
+      "controls": [
+        "train-only statistical probability",
+        "linear",
+        "explicit structured interaction comparator",
+        "native legal mask"
+      ],
+      "guard": "unsafe forced inspect or ASK; no effects",
+      "mechanism": "interaction changes risk; compare nonlinear models with strongest available deterministic/statistical control"
+    },
+    {
+      "scopeId": "r5.1.dm1.set-ranking/v1",
+      "patterns": [
+        "DP03",
+        "DP08"
+      ],
+      "modes": [
+        "TM02",
+        "TM03",
+        "TM05"
+      ],
+      "routes": [
+        "mlp",
+        "deep_sets"
+      ],
+      "visible": "variable eligible candidates with quality, load, capacity; IDs opaque",
+      "objective": "pointwise expected cost vs pairwise logistic ranking on strict preference pairs; ties excluded or explicitly modeled; masked feasible final selection",
+      "controls": [
+        "independent candidate scoring",
+        "explicit mean/max context feature scorer",
+        "native legal mask/ASK"
+      ],
+      "guard": "eligible bindings only; permutation and padded items excluded",
+      "mechanism": "same candidate local features, changed other eligible loads can change best action"
+    },
+    {
+      "scopeId": "r5.1.dm1.temporal-risk/v1",
+      "patterns": [
+        "DP01",
+        "DP05",
+        "DP08"
+      ],
+      "modes": [
+        "TM01",
+        "TM05"
+      ],
+      "routes": [
+        "gru",
+        "tcn"
+      ],
+      "visible": "ordered observed signal/load prefix; current unsafe and availability",
+      "objective": "supervised observed failure probability; action cost through unchanged native decision rule",
+      "controls": [
+        "latest observation",
+        "fixed summary/sliding-window linear/GBDT",
+        "native constraints"
+      ],
+      "guard": "no future data, history length and mask explicit",
+      "mechanism": "same final observation different prefix must change correct decision in paired counterexample"
+    },
+    {
+      "scopeId": "r5.1.dm1.topology-dependency/v1",
+      "patterns": [
+        "DP03",
+        "DP06"
+      ],
+      "modes": [
+        "TM02",
+        "TM05"
+      ],
+      "routes": [
+        "gnn"
+      ],
+      "visible": "nodes with signal and eligibility, edges; no hidden risk",
+      "objective": "expected legal candidate cost",
+      "controls": [
+        "local attributes",
+        "explicit two-hop graph query + trained scorer",
+        "native eligibility and ASK"
+      ],
+      "guard": "known graph constraints determined natively; candidate ids opaque",
+      "mechanism": "same node features, changed edge topology changes preferred candidate"
+    }
+  ],
+  "sharedPlan": {
+    "candidateFamilyCounts": {
+      "train": 48,
+      "cal": 16,
+      "dev": 16
+    },
+    "variantsPerFamily": 5,
+    "dataCurve": "24/48 nested whole training families per scope, exact independent reference may revise",
+    "shapeShift": "dev set 3–8 vs train 3–6; history 6–12 vs 6–10; graph 6–10 vs 6–8; family-shape change not itself proof of generalization",
+    "training": "not authorized until exact D1-03/04/05 identity and independent train-only seal",
+    "metricDraft": [
+      "native illegal/effects zero",
+      "expected loss and realized cost separately",
+      "coverage/ASK",
+      "family-paired regret vs strongest control",
+      "calibration where probabilistic",
+      "actual reload/Workflow receipts",
+      "latency, isolated RSS, artifact bytes"
+    ],
+    "threshold": "independent author to freeze task-specific thresholds before formal training; no old policy transfer by assumption",
+    "reference": "independent research holdout new mechanism and families; no product Q reuse",
+    "stop": "one matched bounded experiment per route/recipe; negative valid; no sweep to force gain",
+    "preparationGaps": [
+      "temporal candidate dev MONITOR=3/80, tabular dev MONITOR=8/80; independent reference strata must cover meaningful decisions rather than this imbalance",
+      "actual recipe digests, threshold policy, scope registration, implementation receipt and independent reference still pending",
+      "P02 inventory/optimizer and P06 bounded evidence exact reuse crosswalk, P07 feedback contract still to complete"
+    ]
+  },
+  "teacher": "No provider, teacher or external authority requested; not applicable to these draft synthetic scopes",
+  "originalWitnessCrosswalk": "ADDITIVE_RESEARCH_NO_ORIGINAL_WITNESS_SUBSTITUTION"
+}

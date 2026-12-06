@@ -1,0 +1,101 @@
+{
+  "schema": "p02-p06-bridge-technical-receipt/v1",
+  "status": "ACTUAL_TRAIN_SIDE_TECHNICAL_BRIDGE_PASS",
+  "sourceHead": "f85a8c5e1814ed95bc40c86808c9e2955cd49f9c",
+  "sourceTree": "35328fe9206e01bf7c96030e58180c6989d1694b",
+  "jobId": "job_01M952VXVA00Z55B1917Y61PWM",
+  "exitCode": 0,
+  "referenceSeal": {
+    "head": "ab83170df55930ecdfb2df960d64bc863e1ec212",
+    "blob": "20cbae11c29bf9200e4385108065c482dc527a0f",
+    "sha256": "6b11bc49ab6e54bd4ccfbc512a75df73327add292df9bacd3659dea909590c0d",
+    "comment": 7453327484
+  },
+  "sourceWorkflowBlob": "1f1c2ca1a90d292f19551ef58dfd714bf061099a",
+  "lockBlob": "5eba6dbef0b8345c47cfecab47e9e765bc2cce90",
+  "results": {
+    "status": "TRAIN_SIDE_TECHNICAL_BRIDGE_PASS",
+    "runs": 360,
+    "native": 507,
+    "reads": 147,
+    "rejected": 48,
+    "routes": [
+      {
+        "scope": "inventory-quantity",
+        "route": "cost-linear",
+        "runs": 30
+      },
+      {
+        "scope": "inventory-quantity",
+        "route": "cost-boost",
+        "runs": 30
+      },
+      {
+        "scope": "inventory-quantity",
+        "route": "cost-mlp",
+        "runs": 30
+      },
+      {
+        "scope": "inventory-quantity",
+        "route": "demand-linear-native-optimizer",
+        "runs": 30
+      },
+      {
+        "scope": "inventory-quantity",
+        "route": "demand-boost-native-optimizer",
+        "runs": 30
+      },
+      {
+        "scope": "inventory-quantity",
+        "route": "train-category-residual-native-optimizer",
+        "runs": 30
+      },
+      {
+        "scope": "inventory-quantity",
+        "route": "original-native",
+        "runs": 30
+      },
+      {
+        "scope": "evidence-choice",
+        "route": "cost-linear",
+        "runs": 30
+      },
+      {
+        "scope": "evidence-choice",
+        "route": "cost-boost",
+        "runs": 30
+      },
+      {
+        "scope": "evidence-choice",
+        "route": "cost-mlp",
+        "runs": 30
+      },
+      {
+        "scope": "evidence-choice",
+        "route": "train-joint-belief-native-dp",
+        "runs": 30
+      },
+      {
+        "scope": "evidence-choice",
+        "route": "original-native",
+        "runs": 30
+      }
+    ],
+    "referenceResearch": "NOT_RUN",
+    "matchedCalDev": "NOT_RUN"
+  },
+  "sdk": {
+    "version": "0.11.9",
+    "node": "22.12.0",
+    "entrySha256": "2cef5467f734349a7f7d7a8f3cf12793fd25458efa8705bdedbb43c4a091299e",
+    "packageSha256": "a1d4ac4be49d12d165e14d51f2bb1177aafe73e526365990aefe78ab2d9d286f",
+    "provenance": "existing cache"
+  },
+  "limits": [
+    "public simulator train-side generated fixtures only, not independent cal/dev bridge",
+    "direct and SDK share same model and simulator code; parity is technical execution not independent accuracy",
+    "research data and old product Q not accessed",
+    "all 12 frozen routes allowed only in scoped research entry; historical DEV_ONLY workflow unchanged",
+    "no refit, no product qualification"
+  ]
+}

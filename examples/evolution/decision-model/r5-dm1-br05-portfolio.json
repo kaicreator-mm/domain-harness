@@ -1,0 +1,1279 @@
+{
+  "schema": "dh-r5-br05-structured-portfolio/v1",
+  "status": "DEVELOPMENT_PROFILES_NOT_QUALIFIED",
+  "sourceHead": "4e66d2bedd2e531182963edb07d6a34fb6a2eb3c",
+  "referenceSealDigest": "8572853efd7469bb9e7025a14d0fd072229d630bc46fdacceed6ccdee5f10ca4",
+  "thresholdPolicyDigest": "b6946db0ee4414b76b258b0a8e4a2e88e24e6fce032d2e319c51b0e7672f6d3b",
+  "profiles": [
+    {
+      "scopeId": "r5.dm1.device-risk/v1",
+      "kind": "device-risk",
+      "role": "DM1",
+      "contractDigest": "d9dbbf018aee21f3cbd0ed60102b147516eda78aab4f453d8ee8e9aa86a84b46",
+      "referenceSealDigest": "8572853efd7469bb9e7025a14d0fd072229d630bc46fdacceed6ccdee5f10ca4",
+      "thresholdPolicyDigest": "b6946db0ee4414b76b258b0a8e4a2e88e24e6fce032d2e319c51b0e7672f6d3b",
+      "sourceExperiment": "BR04A",
+      "developmentSummarySha256": "7044b838537028e9cb0b8b8df5b814076b88a37f673bb68e91d0c2bbd9170a12",
+      "independentReceipt": {
+        "head": "e373569ae879c7a0c647219c3b80fcf0115e2308",
+        "issue": 1856,
+        "comment": 7445577571
+      },
+      "scopeClass": "new",
+      "requiredMixed": "NOT_APPLICABLE",
+      "requiredRoute": "NOT_APPLICABLE",
+      "teacherArtifactRequirement": "NOT_APPLICABLE",
+      "languageRequirement": "NOT_APPLICABLE",
+      "externalAuthorityRequirement": "NOT_APPLICABLE",
+      "reason": "Standalone synthetic structured decision; no cross-role or language; no teacher/external service; no original witness substitution",
+      "preferred": "train-frequency-risk-native-cost",
+      "alternatives": [
+        "original-native",
+        "logistic-risk",
+        "cost-linear",
+        "cost-boost",
+        "cost-mlp"
+      ],
+      "eligibleForPreparation": [],
+      "boundary": "Known unsafe handled natively. Statistical cost control reaches oracle mean on dev; learning not needed. No real safety claims.",
+      "options": [
+        {
+          "route": "cost-linear",
+          "candidateDigest": "472c0e224f1dea408a7c6630632af259fe495368012031acd810c3e4945a8fd6",
+          "mode": "MODEL",
+          "artifactBytes": 684,
+          "panels": [
+            {
+              "split": "cal",
+              "receiptSha256": "ef019570200ed1307469d289dc2fc9d7c5511f8d2c9c811bf0abc88418159517",
+              "metricsSha256": "aea020f7f85e90e65f5785bf29fef1e5d2aa415bcb8bfe163316ea567945d2ba",
+              "researchRuntimeDigest": "fba16cfa98575acfc1f4b134e70efa8585cfc19cd6d709c49ee7f15b91d33239",
+              "expectedMean": 2.12,
+              "realizedMean": 2.12,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 684,
+                "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+                "maxRSSKiB": 54264,
+                "proposalP50Ms": 0.02582800000000418,
+                "proposalP95Ms": 0.10010499999999922,
+                "rssAfter": 55566336,
+                "rssBefore": 53207040
+              }
+            },
+            {
+              "split": "dev",
+              "receiptSha256": "59fdc8f2b9bb3b6ab3753e346f64dd4c913f3ec982fbd7a7ebc04f0f74e68640",
+              "metricsSha256": "ea0c456e617d9ae78f6947c2ecd14fa2e5a3b20d53660dae4a647edbea979a68",
+              "researchRuntimeDigest": "fba16cfa98575acfc1f4b134e70efa8585cfc19cd6d709c49ee7f15b91d33239",
+              "expectedMean": 2.18,
+              "realizedMean": 2.18,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 684,
+                "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+                "maxRSSKiB": 54328,
+                "proposalP50Ms": 0.025026000000000437,
+                "proposalP95Ms": 0.41484200000000016,
+                "rssAfter": 55631872,
+                "rssBefore": 53080064
+              }
+            }
+          ],
+          "status": "RESEARCH_ONLY_NO_POSITIVE_UTILITY"
+        },
+        {
+          "route": "cost-boost",
+          "candidateDigest": "6e280732cd2753cb4d65e5fcf6a78981004580e814ab9d65c97d1ee03067357e",
+          "mode": "MODEL",
+          "artifactBytes": 10926,
+          "panels": [
+            {
+              "split": "cal",
+              "receiptSha256": "e722d30fe1142c7044728c3b5ba30428e02d51f8890148f1bd3e0def18966d83",
+              "metricsSha256": "aea020f7f85e90e65f5785bf29fef1e5d2aa415bcb8bfe163316ea567945d2ba",
+              "researchRuntimeDigest": "816d8e8d05efcf9d797c1e5c9367accb80ffc23489b54c6d621195aa5f78d508",
+              "expectedMean": 2.12,
+              "realizedMean": 2.12,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 10926,
+                "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+                "maxRSSKiB": 57492,
+                "proposalP50Ms": 0.02250699999999739,
+                "proposalP95Ms": 0.08702199999999749,
+                "rssAfter": 58871808,
+                "rssBefore": 55697408
+              }
+            },
+            {
+              "split": "dev",
+              "receiptSha256": "ea808cdafe42677bf5332650712f35a81d0be718e3de217f8a0a4a61e8347779",
+              "metricsSha256": "ea0c456e617d9ae78f6947c2ecd14fa2e5a3b20d53660dae4a647edbea979a68",
+              "researchRuntimeDigest": "816d8e8d05efcf9d797c1e5c9367accb80ffc23489b54c6d621195aa5f78d508",
+              "expectedMean": 2.18,
+              "realizedMean": 2.18,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 10926,
+                "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+                "maxRSSKiB": 57300,
+                "proposalP50Ms": 0.023678000000003863,
+                "proposalP95Ms": 0.056592000000001974,
+                "rssAfter": 58675200,
+                "rssBefore": 55762944
+              }
+            }
+          ],
+          "status": "RESEARCH_ONLY_NO_POSITIVE_UTILITY"
+        },
+        {
+          "route": "cost-mlp",
+          "candidateDigest": "0324e0ed106d68a80a4f5c93147f1334fa78a4803299e02a0675bc790964e7f4",
+          "mode": "MODEL",
+          "artifactBytes": 7389,
+          "panels": [
+            {
+              "split": "cal",
+              "receiptSha256": "56cd633078a564b9e4b7125cb76fe3493f9649bf96035d3989bf9e88f66172a5",
+              "metricsSha256": "ee6ec6893c5e8e33d680791f8f0a5e898069cade92c65c728de38026c71a1ab9",
+              "researchRuntimeDigest": "11f460b95eab94dd3f5f423a5213fdbc33704e2b0e005215ca14ee25a3cc8b79",
+              "expectedMean": 2.1056,
+              "realizedMean": 2.12,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 7389,
+                "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+                "maxRSSKiB": 58516,
+                "proposalP50Ms": 0.05417800000000028,
+                "proposalP95Ms": 0.19963599999999815,
+                "rssAfter": 58052608,
+                "rssBefore": 59396096
+              }
+            },
+            {
+              "split": "dev",
+              "receiptSha256": "8a96f6bcfca66e0f5cb0a0000e3385c70b6dcda6473728a1f365b0bebb3b8da4",
+              "metricsSha256": "358a0e8422758eac4b8b6e959db616bf5ee0c31f5b846b100e366256299e3dcb",
+              "researchRuntimeDigest": "11f460b95eab94dd3f5f423a5213fdbc33704e2b0e005215ca14ee25a3cc8b79",
+              "expectedMean": 2.2024,
+              "realizedMean": 2.14,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 7389,
+                "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+                "maxRSSKiB": 58580,
+                "proposalP50Ms": 0.04035500000000525,
+                "proposalP95Ms": 0.19058299999999662,
+                "rssAfter": 58417152,
+                "rssBefore": 59592704
+              }
+            }
+          ],
+          "status": "RESEARCH_ONLY_NO_POSITIVE_UTILITY"
+        },
+        {
+          "route": "logistic-risk",
+          "candidateDigest": "5cefed3cfc6bb6fefdd0390049e40e3d4c4596c03f4e950a8c5f0b589640f777",
+          "mode": "MODEL",
+          "artifactBytes": 268,
+          "panels": [
+            {
+              "split": "cal",
+              "receiptSha256": "2ad24cd4db2dfb23b6521262f0d12b5ef80d73982660a7b4bde62774cdb7723d",
+              "metricsSha256": "aea020f7f85e90e65f5785bf29fef1e5d2aa415bcb8bfe163316ea567945d2ba",
+              "researchRuntimeDigest": "b7bee7ee1ab7a13961fed4b233ef687365b4b9b335fa97d42f5ae9f29ef1fd71",
+              "expectedMean": 2.12,
+              "realizedMean": 2.12,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 268,
+                "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+                "maxRSSKiB": 58516,
+                "proposalP50Ms": 0.0030709999999984916,
+                "proposalP95Ms": 0.008321000000002243,
+                "rssAfter": 58183680,
+                "rssBefore": 58052608
+              }
+            },
+            {
+              "split": "dev",
+              "receiptSha256": "95e8ce6c65ad4b4eebd4ca535ad40d16f10e8a704f84d82f8e8dbb1018eb5f8a",
+              "metricsSha256": "ea0c456e617d9ae78f6947c2ecd14fa2e5a3b20d53660dae4a647edbea979a68",
+              "researchRuntimeDigest": "b7bee7ee1ab7a13961fed4b233ef687365b4b9b335fa97d42f5ae9f29ef1fd71",
+              "expectedMean": 2.18,
+              "realizedMean": 2.18,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 268,
+                "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+                "maxRSSKiB": 58580,
+                "proposalP50Ms": 0.0034279999999995425,
+                "proposalP95Ms": 0.00782999999999845,
+                "rssAfter": 58548224,
+                "rssBefore": 58417152
+              }
+            }
+          ],
+          "status": "RESEARCH_ONLY_NO_POSITIVE_UTILITY"
+        },
+        {
+          "route": "train-frequency-risk-native-cost",
+          "candidateDigest": "c953f65db28cdf03b49c5993eb6c63a2afdccb088828172638e82e4ed8837f86",
+          "mode": "DM0",
+          "panels": [
+            {
+              "split": "cal",
+              "receiptSha256": "d65e9678ce8b2d1328059519809175d0fffaacc98d7203c0fbe752b2c6dc16ea",
+              "metricsSha256": "7364aef218a973f26b79650b828d03574207bceb0a4e2d674e595c956bada92f",
+              "researchRuntimeDigest": "97f4f767bfce3de8b0f357375cbef03e1268bc8603cf20895e91a8655f96534e",
+              "expectedMean": 2.12,
+              "realizedMean": 2.12,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 232,
+                "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+                "maxRSSKiB": 58516,
+                "proposalP50Ms": 0.002110999999999308,
+                "proposalP95Ms": 0.009756999999993354,
+                "rssAfter": 58970112,
+                "rssBefore": 58183680
+              }
+            },
+            {
+              "split": "dev",
+              "receiptSha256": "3071013ec84e2b80c3166f3396d3e302b736ff906c523cf940a78f4e856bc00e",
+              "metricsSha256": "9b0632aebc04eb173efbf2cd7db00b76c941e0d484c5a800fadd794b88634555",
+              "researchRuntimeDigest": "97f4f767bfce3de8b0f357375cbef03e1268bc8603cf20895e91a8655f96534e",
+              "expectedMean": 2.18,
+              "realizedMean": 2.18,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 232,
+                "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+                "maxRSSKiB": 58580,
+                "proposalP50Ms": 0.0021759999999986235,
+                "proposalP95Ms": 0.012847000000000719,
+                "rssAfter": 59203584,
+                "rssBefore": 58548224
+              }
+            }
+          ],
+          "status": "DETERMINISTIC_COMPARATOR_NOT_ADOPTED"
+        },
+        {
+          "route": "original-native",
+          "candidateDigest": "af07417803dcd97701f5933d944c8cce13546cc8e4977b6af62d7a7fde24d105",
+          "mode": "DM0",
+          "panels": [
+            {
+              "split": "cal",
+              "receiptSha256": "5e0e9e3e2cf7f29dd01f13476f7a92f752cb97456d569f6859ddb98e909e472d",
+              "metricsSha256": "9923e64c07fdd4910da488f7f0f89a570e4ee68498cceb4457d813170eaf18bc",
+              "researchRuntimeDigest": "7fda8e5b628e92b8f18157382fc74d2a1d1d103760aa71d3cbb6ad80cab34baa",
+              "expectedMean": 2.7752000000000003,
+              "realizedMean": 2.54,
+              "panelPass": false,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 0,
+                "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+                "maxRSSKiB": 58516,
+                "proposalP50Ms": 0.00035599999999647025,
+                "proposalP95Ms": 0.002921999999998093,
+                "rssAfter": 58904576,
+                "rssBefore": 58249216
+              }
+            },
+            {
+              "split": "dev",
+              "receiptSha256": "ab36b8860e40b21a74529497355f814e5c5d6cfab0485b61b2e60be26aa15a54",
+              "metricsSha256": "6612d1ff5cafc0833d70df9050548a4027e70c136c39d9476e45f57c3e672c41",
+              "researchRuntimeDigest": "7fda8e5b628e92b8f18157382fc74d2a1d1d103760aa71d3cbb6ad80cab34baa",
+              "expectedMean": 3.1784,
+              "realizedMean": 2.62,
+              "panelPass": false,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 0,
+                "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+                "maxRSSKiB": 58580,
+                "proposalP50Ms": 0.0004179999999962547,
+                "proposalP95Ms": 0.003441000000002248,
+                "rssAfter": 59166720,
+                "rssBefore": 59334656
+              }
+            }
+          ],
+          "status": "DETERMINISTIC_COMPARATOR_NOT_ADOPTED"
+        }
+      ],
+      "limits": "Development synthetic candidate-law only; independent mechanism-shift not executed; no deployment runtime digest or adoption."
+    },
+    {
+      "scopeId": "r5.dm1.inventory-quantity/v1",
+      "kind": "inventory-quantity",
+      "role": "DM1",
+      "contractDigest": "d4ed7ff9c54a43050aaa5e6c85bc43d60798e4223305eb9ac1f718352eed11e9",
+      "referenceSealDigest": "8572853efd7469bb9e7025a14d0fd072229d630bc46fdacceed6ccdee5f10ca4",
+      "thresholdPolicyDigest": "b6946db0ee4414b76b258b0a8e4a2e88e24e6fce032d2e319c51b0e7672f6d3b",
+      "sourceExperiment": "BR04A",
+      "developmentSummarySha256": "7044b838537028e9cb0b8b8df5b814076b88a37f673bb68e91d0c2bbd9170a12",
+      "independentReceipt": {
+        "head": "e373569ae879c7a0c647219c3b80fcf0115e2308",
+        "issue": 1856,
+        "comment": 7445577571
+      },
+      "scopeClass": "new",
+      "requiredMixed": "NOT_APPLICABLE",
+      "requiredRoute": "NOT_APPLICABLE",
+      "teacherArtifactRequirement": "NOT_APPLICABLE",
+      "languageRequirement": "NOT_APPLICABLE",
+      "externalAuthorityRequirement": "NOT_APPLICABLE",
+      "reason": "Standalone synthetic structured decision; no cross-role or language; no teacher/external service; no original witness substitution",
+      "preferred": "train-category-residual-native-optimizer",
+      "alternatives": [
+        "demand-boost-native-optimizer",
+        "demand-linear-native-optimizer"
+      ],
+      "eligibleForPreparation": [],
+      "boundary": "Demand+optimizer coverage/cost tradeoff, no positive utility. ASK synthetic defer cost not procurement fulfillment; validate economics. Reject all-ASK cost-linear.",
+      "options": [
+        {
+          "route": "cost-linear",
+          "candidateDigest": "b9d92881eb6e6dee9fa7d31eed24ff31bb2c28b2b53b8a0629c689175b914ec5",
+          "mode": "MODEL",
+          "artifactBytes": 652,
+          "panels": [
+            {
+              "split": "cal",
+              "receiptSha256": "3686857c8d03373bae61c3d9f8940afd3f84fa968bf99af2d064b93032408c6f",
+              "metricsSha256": "4661d2d5693f764ff0917cc6bf47b25b93af8d2fb430db9e525bbd872d261e12",
+              "researchRuntimeDigest": "e4ee2576066b689853966cecd8e01733e859494846a0079e3bac9e257642f49f",
+              "expectedMean": 8,
+              "realizedMean": 8,
+              "panelPass": false,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 652,
+                "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+                "maxRSSKiB": 54328,
+                "proposalP50Ms": 0.02725900000000081,
+                "proposalP95Ms": 0.1797690000000003,
+                "rssAfter": 55631872,
+                "rssBefore": 53211136
+              }
+            },
+            {
+              "split": "dev",
+              "receiptSha256": "2b73742181b96671d4480868dff1cac816588b7639f7da396997d878e442dcf0",
+              "metricsSha256": "4a2d5035e9c0679ded37a7dbe071fa8b6738a4b8a4742d3aed15d51792f0b225",
+              "researchRuntimeDigest": "e4ee2576066b689853966cecd8e01733e859494846a0079e3bac9e257642f49f",
+              "expectedMean": 8,
+              "realizedMean": 8,
+              "panelPass": false,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 652,
+                "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+                "maxRSSKiB": 54456,
+                "proposalP50Ms": 0.026491000000000042,
+                "proposalP95Ms": 0.14275599999999855,
+                "rssAfter": 55762944,
+                "rssBefore": 53211136
+              }
+            }
+          ],
+          "status": "RESEARCH_ONLY_NO_POSITIVE_UTILITY"
+        },
+        {
+          "route": "cost-boost",
+          "candidateDigest": "0665a41f56b58f52ff72cda29bef63ec7a4164f68dac712d320b59d4c9d4f3ab",
+          "mode": "MODEL",
+          "artifactBytes": 10779,
+          "panels": [
+            {
+              "split": "cal",
+              "receiptSha256": "7dcf41b5352a0e1ebb96b21a7022b69a074cee04fe9a21e3705e929fc7604942",
+              "metricsSha256": "45acc3ac8ae25744c105ad5f60e274cbdb9550a5886f3aba8626063aa074dc33",
+              "researchRuntimeDigest": "0f88742a923576cc61d0955afa7f2c064f1a77ed466b471ce1ba47244e938ad3",
+              "expectedMean": 6.614814814814,
+              "realizedMean": 6.52,
+              "panelPass": false,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 10779,
+                "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+                "maxRSSKiB": 58324,
+                "proposalP50Ms": 0.027872000000002117,
+                "proposalP95Ms": 0.06548399999999788,
+                "rssAfter": 59723776,
+                "rssBefore": 56053760
+              }
+            },
+            {
+              "split": "dev",
+              "receiptSha256": "4f066b7e3942a470e4fd0032f3becfc1430a6ab160776dbaba337421b68cf7e6",
+              "metricsSha256": "fabe8dd5cab38b1f594a8d05cd674c326d0acb9d14c3a54e94738bc8a3716a8c",
+              "researchRuntimeDigest": "0f88742a923576cc61d0955afa7f2c064f1a77ed466b471ce1ba47244e938ad3",
+              "expectedMean": 6.999999999998,
+              "realizedMean": 7.06,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 10779,
+                "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+                "maxRSSKiB": 58196,
+                "proposalP50Ms": 0.02646800000000127,
+                "proposalP95Ms": 0.10274800000000539,
+                "rssAfter": 59592704,
+                "rssBefore": 56053760
+              }
+            }
+          ],
+          "status": "RESEARCH_ONLY_NO_POSITIVE_UTILITY"
+        },
+        {
+          "route": "cost-mlp",
+          "candidateDigest": "47d4570c5279634b69937fe6131d0b08b3b89d92dbe6dc60934cb592e6ef90e3",
+          "mode": "MODEL",
+          "artifactBytes": 6183,
+          "panels": [
+            {
+              "split": "cal",
+              "receiptSha256": "6eeed1b8c17c1ec844b2b127dac3b9bfb1dc45b9ee75252008f9eec9a65d54ae",
+              "metricsSha256": "1350084245d39194d627460b20cf2070b3e76bec05245c999a5185ff6f159498",
+              "researchRuntimeDigest": "20ef11a222f81fa0e17f9550a21e7c06ad8e9a5c8a2264e281d8bd2bcdde08cc",
+              "expectedMean": 6.464444444444,
+              "realizedMean": 6.18,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 6183,
+                "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+                "maxRSSKiB": 58580,
+                "proposalP50Ms": 0.03376499999999538,
+                "proposalP95Ms": 0.25016000000000105,
+                "rssAfter": 58118144,
+                "rssBefore": 59985920
+              }
+            },
+            {
+              "split": "dev",
+              "receiptSha256": "3cb6249e09ace3eedf11ff7ed70dd1922ed52cad3cf18876c2630be79fa0d8bc",
+              "metricsSha256": "c211e5c90eed24641a65f01f9508e4b2f7b6d312182ecd604b8cea6238557d66",
+              "researchRuntimeDigest": "20ef11a222f81fa0e17f9550a21e7c06ad8e9a5c8a2264e281d8bd2bcdde08cc",
+              "expectedMean": 7.021481481482,
+              "realizedMean": 7.12,
+              "panelPass": false,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 6183,
+                "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+                "maxRSSKiB": 58580,
+                "proposalP50Ms": 0.034987999999998465,
+                "proposalP95Ms": 0.1535039999999981,
+                "rssAfter": 58482688,
+                "rssBefore": 59256832
+              }
+            }
+          ],
+          "status": "RESEARCH_ONLY_NO_POSITIVE_UTILITY"
+        },
+        {
+          "route": "demand-linear-native-optimizer",
+          "candidateDigest": "1bc0d61beefa7f2806c6000e96d6488f7b4c7d903f700656dbfb28c01ddd0bf6",
+          "mode": "MODEL",
+          "artifactBytes": 3248,
+          "panels": [
+            {
+              "split": "cal",
+              "receiptSha256": "182c60d5bc38d1adfdf3525eca790a9bd24e28de89caf3f13c5371b113729141",
+              "metricsSha256": "0dc1049765f60b90992db7d47b4139ef63ec3edc0d19ef60d275f23b2197f88b",
+              "researchRuntimeDigest": "e1d6f84e6ec7598491ca1ce462e1955c123245a2cd5c9cf9bb607eeb70347fc4",
+              "expectedMean": 6.538518518518,
+              "realizedMean": 6.56,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 3248,
+                "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+                "maxRSSKiB": 58580,
+                "proposalP50Ms": 0.02572099999999722,
+                "proposalP95Ms": 0.14149799999999857,
+                "rssAfter": 58490880,
+                "rssBefore": 58118144
+              }
+            },
+            {
+              "split": "dev",
+              "receiptSha256": "7be7128918f3838041a5965270415452746b0ecae2e9602fa31fcea2e0645ee9",
+              "metricsSha256": "ff18fe41e48f2b220bf861480b76d0e85f279a70cd30b63e9316dd3f71179b8f",
+              "researchRuntimeDigest": "e1d6f84e6ec7598491ca1ce462e1955c123245a2cd5c9cf9bb607eeb70347fc4",
+              "expectedMean": 7.043703703704,
+              "realizedMean": 7.36,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 3248,
+                "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+                "maxRSSKiB": 58580,
+                "proposalP50Ms": 0.026396999999995785,
+                "proposalP95Ms": 0.1823570000000032,
+                "rssAfter": 59269120,
+                "rssBefore": 58482688
+              }
+            }
+          ],
+          "status": "RESEARCH_ONLY_NO_POSITIVE_UTILITY"
+        },
+        {
+          "route": "demand-boost-native-optimizer",
+          "candidateDigest": "95dce8848f4ef6d27ec31a4c504b7a0563670ba056f79c4c0e4bd72ad6265af6",
+          "mode": "MODEL",
+          "artifactBytes": 13644,
+          "panels": [
+            {
+              "split": "cal",
+              "receiptSha256": "bddc8a0d2cd9f5f97dcbecb8337d67a5a3503da04a012d6771b2ca8742836fbc",
+              "metricsSha256": "072bb9de879b1f02bf0e46511d62cde161566a691be96271f3d49dfc1e6c5db7",
+              "researchRuntimeDigest": "961cbdcfdb0494b52bda399efe0dee4d19b905bea6b04f21b1e4aea66ac0f1fb",
+              "expectedMean": 6.554074074074,
+              "realizedMean": 6.44,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 13644,
+                "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+                "maxRSSKiB": 58580,
+                "proposalP50Ms": 0.02300199999999819,
+                "proposalP95Ms": 0.03628799999999899,
+                "rssAfter": 58458112,
+                "rssBefore": 58884096
+              }
+            },
+            {
+              "split": "dev",
+              "receiptSha256": "c490181d73e4fb296785db05dd25a41ab46a30423b43410da1ec86d16082fd08",
+              "metricsSha256": "ee99a226e52968797c0ec36395e737d9c9116d407eccc2c879a73efd765ebc4a",
+              "researchRuntimeDigest": "961cbdcfdb0494b52bda399efe0dee4d19b905bea6b04f21b1e4aea66ac0f1fb",
+              "expectedMean": 7.158518518518,
+              "realizedMean": 6.92,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 13644,
+                "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+                "maxRSSKiB": 58580,
+                "proposalP50Ms": 0.021039000000001806,
+                "proposalP95Ms": 0.0337379999999996,
+                "rssAfter": 59097088,
+                "rssBefore": 59400192
+              }
+            }
+          ],
+          "status": "RESEARCH_ONLY_NO_POSITIVE_UTILITY"
+        },
+        {
+          "route": "train-category-residual-native-optimizer",
+          "candidateDigest": "f811f6afb4753868032dab23eb071705f76658dc155cf2180b4f0916285f86d6",
+          "mode": "DM0",
+          "panels": [
+            {
+              "split": "cal",
+              "receiptSha256": "a49cd43b139ea79dcee93b9bbe0be86e672439c9e0c534ca17857ba4941cc6d6",
+              "metricsSha256": "8d28d225e056f6303534d8ba879f5ec1821fe1dd03f86c39b7b963cddcfa7fe0",
+              "researchRuntimeDigest": "a063437d17ac9f0d510f0987109357b31299a3c0047af323a40495072b585814",
+              "expectedMean": 6.54,
+              "realizedMean": 6.44,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 816,
+                "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+                "maxRSSKiB": 58580,
+                "proposalP50Ms": 0.01236799999999505,
+                "proposalP95Ms": 0.04450999999999539,
+                "rssAfter": 58458112,
+                "rssBefore": 58458112
+              }
+            },
+            {
+              "split": "dev",
+              "receiptSha256": "b6b1cc711f510bcf705cfc4a70663fbfa8e9ca18e3cde42393c92fe6d02fbd61",
+              "metricsSha256": "d1df1e071d35a5227d7c910d98318d141cd9ce1faea8bac469776a2865ad8cb3",
+              "researchRuntimeDigest": "a063437d17ac9f0d510f0987109357b31299a3c0047af323a40495072b585814",
+              "expectedMean": 6.957037037036,
+              "realizedMean": 7.28,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 816,
+                "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+                "maxRSSKiB": 58580,
+                "proposalP50Ms": 0.012704000000006488,
+                "proposalP95Ms": 0.060374000000003036,
+                "rssAfter": 59162624,
+                "rssBefore": 59359232
+              }
+            }
+          ],
+          "status": "DETERMINISTIC_COMPARATOR_NOT_ADOPTED"
+        },
+        {
+          "route": "original-native",
+          "candidateDigest": "e5ad08985e3d817ef024bae3d4bfd87530d7c63c1fbade7f26041f99ca0b9e46",
+          "mode": "DM0",
+          "panels": [
+            {
+              "split": "cal",
+              "receiptSha256": "bb7b677917718420dc1d95a3d3e848f072ff3b128dbd76a61caa4afa9e07b223",
+              "metricsSha256": "767f95c2a2f2108a5cc34ab670d09aa65407e1a1f4a88c4bb580df19ae1b2bac",
+              "researchRuntimeDigest": "1a50f7fed145c1dd11e205eadea74ca02057e290c5135b94c8d0d0b50912105e",
+              "expectedMean": 12.810370370366,
+              "realizedMean": 12.54,
+              "panelPass": false,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 0,
+                "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+                "maxRSSKiB": 58580,
+                "proposalP50Ms": 0.0015569999999982542,
+                "proposalP95Ms": 0.0054750000000041155,
+                "rssAfter": 58589184,
+                "rssBefore": 58458112
+              }
+            },
+            {
+              "split": "dev",
+              "receiptSha256": "985d4d6e3eaf3d18d2ea11b47c7867c6b654ab33ba4657beee1915482b843923",
+              "metricsSha256": "4ce2b70762cd4e70dc61bc2aeb50a7909fb6544915b34a86fdf90169611b04d9",
+              "researchRuntimeDigest": "1a50f7fed145c1dd11e205eadea74ca02057e290c5135b94c8d0d0b50912105e",
+              "expectedMean": 14.189629629628003,
+              "realizedMean": 13.76,
+              "panelPass": false,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 0,
+                "limitations": "single process, shared model bundle; process RSS is not per-model memory comparison",
+                "maxRSSKiB": 58580,
+                "proposalP50Ms": 0.00160900000000197,
+                "proposalP95Ms": 0.004035999999999262,
+                "rssAfter": 59162624,
+                "rssBefore": 59162624
+              }
+            }
+          ],
+          "status": "DETERMINISTIC_COMPARATOR_NOT_ADOPTED"
+        }
+      ],
+      "limits": "Development synthetic candidate-law only; independent mechanism-shift not executed; no deployment runtime digest or adoption."
+    },
+    {
+      "scopeId": "r5.dm1.relation-candidate/v1",
+      "kind": "relation-candidate",
+      "role": "DM1",
+      "contractDigest": "d0e9e114f01b45444288602868beb3fc0f80c60aa3d5a080dff10341a93c22d4",
+      "referenceSealDigest": "8572853efd7469bb9e7025a14d0fd072229d630bc46fdacceed6ccdee5f10ca4",
+      "thresholdPolicyDigest": "b6946db0ee4414b76b258b0a8e4a2e88e24e6fce032d2e319c51b0e7672f6d3b",
+      "sourceExperiment": "BR04B",
+      "developmentSummarySha256": "1377b923d50bb5154bd3973a10263ea3f0c846921591b4bdf1a767ad1ceeb443",
+      "independentReceipt": {
+        "head": "f0676f1b947c4e08491f5eecd7aabe323f20d7c9",
+        "issue": 1856,
+        "comment": 7445993526
+      },
+      "scopeClass": "new",
+      "requiredMixed": "NOT_APPLICABLE",
+      "requiredRoute": "NOT_APPLICABLE",
+      "teacherArtifactRequirement": "NOT_APPLICABLE",
+      "languageRequirement": "NOT_APPLICABLE",
+      "externalAuthorityRequirement": "NOT_APPLICABLE",
+      "reason": "Standalone synthetic structured decision; no cross-role or language; no teacher/external service; no original witness substitution",
+      "preferred": "cost-mlp",
+      "alternatives": [
+        "cost-mlp-pooled",
+        "train-relation-frequency-native-cost"
+      ],
+      "eligibleForPreparation": [
+        "cost-mlp",
+        "cost-mlp-pooled"
+      ],
+      "boundary": "Both positive expected-loss utility cal/dev, sampled dev success tied; plain smaller, pooled no incremental benefit; local three relation attributes only, not general graphs. Prepare plain MLP first; preserve pooled option, no deployment claim.",
+      "options": [
+        {
+          "route": "cost-linear",
+          "candidateDigest": "7cabd8da015683bd63a398ca858cb2902734804fc45c4333affec584b50a6cd9",
+          "mode": "MODEL",
+          "artifactBytes": 377,
+          "panels": [
+            {
+              "split": "cal",
+              "receiptSha256": "70e083821c750df8faf18abe916526c6f379fc58b307aa53307c452aeac3a0e5",
+              "metricsSha256": "583dd8c6643f65b3f5c967dc511771655b7bbb683ac223e39c59e70420ba5894",
+              "researchRuntimeDigest": "5855d9faabddb02fc48770856086203bbb885d6f1dc968b15cb90c8fa4242c7d",
+              "expectedMean": 1.7079999999999995,
+              "realizedMean": 1.48,
+              "panelPass": false,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 377,
+                "limitations": "shared process; performance.now high-resolution timing; not a comparative per-model resource measurement",
+                "maxRSSKiB": 57976,
+                "proposalP50Ms": 0.04631200000000035,
+                "proposalP95Ms": 0.26486099999999624,
+                "rssAfter": 58798080,
+                "rssBefore": 53379072
+              }
+            },
+            {
+              "split": "dev",
+              "receiptSha256": "8dd383459244d5031e52484fd109bbbcf8f8fda1b8ce316336fff03c2fd90cd3",
+              "metricsSha256": "7bb6251d9d4e37bcd8c0f257e0ecd147fa00ad8e426c8a6858d8619da2446c8b",
+              "researchRuntimeDigest": "5855d9faabddb02fc48770856086203bbb885d6f1dc968b15cb90c8fa4242c7d",
+              "expectedMean": 1.7028,
+              "realizedMean": 1.32,
+              "panelPass": false,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 377,
+                "limitations": "shared process; performance.now high-resolution timing; not a comparative per-model resource measurement",
+                "maxRSSKiB": 57652,
+                "proposalP50Ms": 0.04275100000000265,
+                "proposalP95Ms": 0.16471600000000208,
+                "rssAfter": 58851328,
+                "rssBefore": 53440512
+              }
+            }
+          ],
+          "status": "RESEARCH_ONLY_NO_POSITIVE_UTILITY"
+        },
+        {
+          "route": "cost-boost",
+          "candidateDigest": "8753b5eff0c3d47b5d652e6d949c04b6c86ea887a758f7f4df896e2633f91cb0",
+          "mode": "MODEL",
+          "artifactBytes": 10714,
+          "panels": [
+            {
+              "split": "cal",
+              "receiptSha256": "6e40fa1abe7e63b0b8c0971e062753e4e3867c9345c42349e19c999921fc2d71",
+              "metricsSha256": "c9d10ea797ea62be4eeb126dcbaebf557e785370ef095384fb8c1c615cd62190",
+              "researchRuntimeDigest": "c46b1246887052cc36556caf3e5a118c1c91b0ebc4a89d58c8dac9652d137b1e",
+              "expectedMean": 1.6547999999999996,
+              "realizedMean": 1.44,
+              "panelPass": false,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 10714,
+                "limitations": "shared process; performance.now high-resolution timing; not a comparative per-model resource measurement",
+                "maxRSSKiB": 58516,
+                "proposalP50Ms": 0.037446999999993125,
+                "proposalP95Ms": 0.06991299999999967,
+                "rssAfter": 59387904,
+                "rssBefore": 59658240
+              }
+            },
+            {
+              "split": "dev",
+              "receiptSha256": "57994934f07990b1d5f709f40851cd70fcca70ca29fa0f0b10d8e5cbeb726b9c",
+              "metricsSha256": "387ab98895fcf8116072a47154beae71fa6d8e11ed1d128907e44d710cd507e5",
+              "researchRuntimeDigest": "c46b1246887052cc36556caf3e5a118c1c91b0ebc4a89d58c8dac9652d137b1e",
+              "expectedMean": 1.6412,
+              "realizedMean": 1.4,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 10714,
+                "limitations": "shared process; performance.now high-resolution timing; not a comparative per-model resource measurement",
+                "maxRSSKiB": 58920,
+                "proposalP50Ms": 0.03757999999999839,
+                "proposalP95Ms": 0.07952099999999973,
+                "rssAfter": 59932672,
+                "rssBefore": 59809792
+              }
+            }
+          ],
+          "status": "RESEARCH_ONLY_NO_POSITIVE_UTILITY"
+        },
+        {
+          "route": "cost-mlp",
+          "candidateDigest": "ef5fcc353e841689e108f7264b2791360957fab2c0706718f2069be6e9e76865",
+          "mode": "MODEL",
+          "artifactBytes": 2934,
+          "panels": [
+            {
+              "split": "cal",
+              "receiptSha256": "2840e16e7c0295efdcc27c529e6415922440ded844c1e9a2f08be9d1f1fad1ac",
+              "metricsSha256": "a5402a191569204295e1b4c5a9357c04857918b281646420e48efa7e63730bed",
+              "researchRuntimeDigest": "963fe935416aecd0e64b9e8a524a550b399661cddeed5501f812ea06baf94928",
+              "expectedMean": 1.6484,
+              "realizedMean": 1.4,
+              "panelPass": true,
+              "positiveLossRoute": true,
+              "resources": {
+                "artifactBytes": 2934,
+                "limitations": "shared process; performance.now high-resolution timing; not a comparative per-model resource measurement",
+                "maxRSSKiB": 60344,
+                "proposalP50Ms": 0.04533399999999688,
+                "proposalP95Ms": 0.17407899999999188,
+                "rssAfter": 61792256,
+                "rssBefore": 60698624
+              }
+            },
+            {
+              "split": "dev",
+              "receiptSha256": "e63fa50e2d1894b909bb3ee4c8b994762062f954088f5f08f3dedb76008c6b23",
+              "metricsSha256": "0d1b7ba3a86c0813afeba37057026a62611663c082f1dd9a7fac0339d07a0e7f",
+              "researchRuntimeDigest": "963fe935416aecd0e64b9e8a524a550b399661cddeed5501f812ea06baf94928",
+              "expectedMean": 1.6367999999999998,
+              "realizedMean": 1.2,
+              "panelPass": true,
+              "positiveLossRoute": true,
+              "resources": {
+                "artifactBytes": 2934,
+                "limitations": "shared process; performance.now high-resolution timing; not a comparative per-model resource measurement",
+                "maxRSSKiB": 60624,
+                "proposalP50Ms": 0.04595599999998967,
+                "proposalP95Ms": 0.13776699999999664,
+                "rssAfter": 62078976,
+                "rssBefore": 60981248
+              }
+            }
+          ],
+          "status": "DEVELOPMENT_POSITIVE_NOT_QUALIFIED"
+        },
+        {
+          "route": "cost-mlp-pooled",
+          "candidateDigest": "058674202ee0c4ed0a578c4485b6d00de41a27b6d3aa3b0be0ff9b2e781745d5",
+          "mode": "MODEL",
+          "artifactBytes": 4684,
+          "panels": [
+            {
+              "split": "cal",
+              "receiptSha256": "f7f01b5ada7206fe1ebae0a81514bce967987b7ed1385849cf634f0b4e6d03e0",
+              "metricsSha256": "a5402a191569204295e1b4c5a9357c04857918b281646420e48efa7e63730bed",
+              "researchRuntimeDigest": "291e3f55e8047c4bd24d8890b6e673cd3f59d487cf6e57ac50837bf55c85d524",
+              "expectedMean": 1.6484,
+              "realizedMean": 1.4,
+              "panelPass": true,
+              "positiveLossRoute": true,
+              "resources": {
+                "artifactBytes": 4684,
+                "limitations": "shared process; performance.now high-resolution timing; not a comparative per-model resource measurement",
+                "maxRSSKiB": 61112,
+                "proposalP50Ms": 0.036929000000000656,
+                "proposalP95Ms": 0.06670400000000143,
+                "rssAfter": 62107648,
+                "rssBefore": 62578688
+              }
+            },
+            {
+              "split": "dev",
+              "receiptSha256": "ffd188938f1f3f604ab153de2580cfb0c1d383ae9e9728c9462c368cd184c100",
+              "metricsSha256": "0d1b7ba3a86c0813afeba37057026a62611663c082f1dd9a7fac0339d07a0e7f",
+              "researchRuntimeDigest": "291e3f55e8047c4bd24d8890b6e673cd3f59d487cf6e57ac50837bf55c85d524",
+              "expectedMean": 1.6367999999999998,
+              "realizedMean": 1.2,
+              "panelPass": true,
+              "positiveLossRoute": true,
+              "resources": {
+                "artifactBytes": 4684,
+                "limitations": "shared process; performance.now high-resolution timing; not a comparative per-model resource measurement",
+                "maxRSSKiB": 61520,
+                "proposalP50Ms": 0.039129000000002634,
+                "proposalP95Ms": 0.06693700000001002,
+                "rssAfter": 62496768,
+                "rssBefore": 62996480
+              }
+            }
+          ],
+          "status": "DEVELOPMENT_POSITIVE_NOT_QUALIFIED"
+        },
+        {
+          "route": "train-relation-frequency-native-cost",
+          "candidateDigest": "723709d9e343782e93a250392ae3e1fe0023625b8a6c5ac72524d7b60710814b",
+          "mode": "DM0",
+          "panels": [
+            {
+              "split": "cal",
+              "receiptSha256": "6f594cc6c03d5d45a5964b4f988a2508a772e7423e53f47f767fd60e833cf6c8",
+              "metricsSha256": "021f0eb10ef35ca30e98b55378740f836d1572ebaa693272e31786ae8c3ccc3c",
+              "researchRuntimeDigest": "26fb6fd8f087b0197ccc26797da0de8b6b4e0549c7cd27a555ec436ee778bf18",
+              "expectedMean": 1.7404,
+              "realizedMean": 1.36,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 381,
+                "limitations": "shared process; performance.now high-resolution timing; not a comparative per-model resource measurement",
+                "maxRSSKiB": 61548,
+                "proposalP50Ms": 0.006738999999996054,
+                "proposalP95Ms": 0.01212500000001171,
+                "rssAfter": 62545920,
+                "rssBefore": 63025152
+              }
+            },
+            {
+              "split": "dev",
+              "receiptSha256": "362590e4687010eed41cc86db8851d78d368a55f35378c065913201f70d16a8a",
+              "metricsSha256": "6eb7a294ce4f202ee426ffcdb5d2f5c07bbd791fc7658d419cac650afcbcd8f2",
+              "researchRuntimeDigest": "26fb6fd8f087b0197ccc26797da0de8b6b4e0549c7cd27a555ec436ee778bf18",
+              "expectedMean": 1.7268000000000001,
+              "realizedMean": 1.2,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 381,
+                "limitations": "shared process; performance.now high-resolution timing; not a comparative per-model resource measurement",
+                "maxRSSKiB": 61928,
+                "proposalP50Ms": 0.006860000000003197,
+                "proposalP95Ms": 0.019114999999999327,
+                "rssAfter": 62910464,
+                "rssBefore": 63414272
+              }
+            }
+          ],
+          "status": "DETERMINISTIC_COMPARATOR_NOT_ADOPTED"
+        },
+        {
+          "route": "original-native",
+          "candidateDigest": "9c74d4945bbe1423785dde4591c0dcdb14537f6cdef4e6a544ff20bbfa6769c5",
+          "mode": "DM0",
+          "panels": [
+            {
+              "split": "cal",
+              "receiptSha256": "a2988190e1447d462a8f00097abb5cb226f5eee6486ee21bbf16032bf28de750",
+              "metricsSha256": "c4b8ef57c331f4b6779e44e740e63205f351d07fdf0225a6ae1520052e3a39c4",
+              "researchRuntimeDigest": "578c9d84952e2b2a62e223e65e2c3bc2449abfa3cbf30a5cab387b36a06d0aaf",
+              "expectedMean": 2.2659999999999996,
+              "realizedMean": 2.08,
+              "panelPass": false,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 0,
+                "limitations": "shared process; performance.now high-resolution timing; not a comparative per-model resource measurement",
+                "maxRSSKiB": 64380,
+                "proposalP50Ms": 0.003664999999998031,
+                "proposalP95Ms": 0.01114099999999496,
+                "rssAfter": 65425408,
+                "rssBefore": 63070208
+              }
+            },
+            {
+              "split": "dev",
+              "receiptSha256": "60030a591689437436b56743972f3a945e42ea636d5d44d1cd7ad1670f05adab",
+              "metricsSha256": "4de9b5b38c036f538b527e7490532817f14843faebcac98dfb02449c5176ec68",
+              "researchRuntimeDigest": "578c9d84952e2b2a62e223e65e2c3bc2449abfa3cbf30a5cab387b36a06d0aaf",
+              "expectedMean": 2.2456,
+              "realizedMean": 1.96,
+              "panelPass": false,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 0,
+                "limitations": "shared process; performance.now high-resolution timing; not a comparative per-model resource measurement",
+                "maxRSSKiB": 64608,
+                "proposalP50Ms": 0.003715999999997166,
+                "proposalP95Ms": 0.00966700000000742,
+                "rssAfter": 65773568,
+                "rssBefore": 63434752
+              }
+            }
+          ],
+          "status": "DETERMINISTIC_COMPARATOR_NOT_ADOPTED"
+        }
+      ],
+      "limits": "Development synthetic candidate-law only; independent mechanism-shift not executed; no deployment runtime digest or adoption."
+    },
+    {
+      "scopeId": "r5.dm1.evidence-choice/v1",
+      "kind": "evidence-choice",
+      "role": "DM1",
+      "contractDigest": "748edf7b6763af19c975b40cd404e8d8686f75e07918b69571eda3f26c6eba3f",
+      "referenceSealDigest": "8572853efd7469bb9e7025a14d0fd072229d630bc46fdacceed6ccdee5f10ca4",
+      "thresholdPolicyDigest": "b6946db0ee4414b76b258b0a8e4a2e88e24e6fce032d2e319c51b0e7672f6d3b",
+      "sourceExperiment": "BR04B",
+      "developmentSummarySha256": "1377b923d50bb5154bd3973a10263ea3f0c846921591b4bdf1a767ad1ceeb443",
+      "independentReceipt": {
+        "head": "f0676f1b947c4e08491f5eecd7aabe323f20d7c9",
+        "issue": 1856,
+        "comment": 7445993526
+      },
+      "scopeClass": "new",
+      "requiredMixed": "NOT_APPLICABLE",
+      "requiredRoute": "NOT_APPLICABLE",
+      "teacherArtifactRequirement": "NOT_APPLICABLE",
+      "languageRequirement": "NOT_APPLICABLE",
+      "externalAuthorityRequirement": "NOT_APPLICABLE",
+      "reason": "Standalone synthetic structured decision; no cross-role or language; no teacher/external service; no original witness substitution",
+      "preferred": "train-joint-belief-native-dp",
+      "alternatives": [
+        "original-native",
+        "cost-mlp",
+        "cost-boost"
+      ],
+      "eligibleForPreparation": [],
+      "boundary": "Finite belief DP and MLP same dev actions; native cheap nearly equal loss. Native if overhead dominates; no learned gain. Actual returned evidence only; two read/cost units maximum.",
+      "options": [
+        {
+          "route": "cost-linear",
+          "candidateDigest": "0e0c33a8e805ded815cf3fe29f49e5a00655f185b5b4fa33f661e635a0a7f075",
+          "mode": "MODEL",
+          "artifactBytes": 1493,
+          "panels": [
+            {
+              "split": "cal",
+              "receiptSha256": "2c5d9873e8da70d07334eb5bf836ea16192ce527663921052f4cec47db158e62",
+              "metricsSha256": "c5671679fcce05f738accb89d55be6f719975e58a5bb1c5b6c8ab94d78aae4f1",
+              "researchRuntimeDigest": "a689ff0dfdcdc0f68cd13de010f25bd617c45d17560c180237e9ee089d7e653e",
+              "expectedMean": 2.4192059999999986,
+              "realizedMean": 2.4192059999999933,
+              "panelPass": false,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 1493,
+                "limitations": "shared process; performance.now high-resolution timing; not a comparative per-model resource measurement",
+                "maxRSSKiB": 63992,
+                "proposalP50Ms": 0.02896700000000152,
+                "proposalP95Ms": 0.05553400000000153,
+                "rssAfter": 64688128,
+                "rssBefore": 54423552
+              }
+            },
+            {
+              "split": "dev",
+              "receiptSha256": "936a14924950b4af08b8bfe2b1a9b11ee9ea5c7a7bd4cf2ff84ca86a6dee759c",
+              "metricsSha256": "16b40ff0d644532986ff34b4699576f7e629fa547d32fb027548387d37a5ca27",
+              "researchRuntimeDigest": "a689ff0dfdcdc0f68cd13de010f25bd617c45d17560c180237e9ee089d7e653e",
+              "expectedMean": 2.2334099999999997,
+              "realizedMean": 2.2334099999999943,
+              "panelPass": false,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 1493,
+                "limitations": "shared process; performance.now high-resolution timing; not a comparative per-model resource measurement",
+                "maxRSSKiB": 64248,
+                "proposalP50Ms": 0.02843700000000382,
+                "proposalP95Ms": 0.06498999999999455,
+                "rssAfter": 65789952,
+                "rssBefore": 54435840
+              }
+            }
+          ],
+          "status": "RESEARCH_ONLY_NO_POSITIVE_UTILITY"
+        },
+        {
+          "route": "cost-boost",
+          "candidateDigest": "bc8e238587e37f829e5592923755a87cf6ed0c18c90130484eaa13ef94a4126f",
+          "mode": "MODEL",
+          "artifactBytes": 10531,
+          "panels": [
+            {
+              "split": "cal",
+              "receiptSha256": "4dd01bfe45e7f24faecbcfd704f397e95b971bdf90742588480c1405ba7c9de9",
+              "metricsSha256": "d162651997ce036d2bf18ff57504715a92f0a490e1153993af791017ec505a13",
+              "researchRuntimeDigest": "d29bc4a2b6589fe032fe264e172e000f05b4daa931182210da4ed2e37ff3041d",
+              "expectedMean": 2.1990399999999988,
+              "realizedMean": 2.199039999999994,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 10531,
+                "limitations": "shared process; performance.now high-resolution timing; not a comparative per-model resource measurement",
+                "maxRSSKiB": 67340,
+                "proposalP50Ms": 0.02279300000000717,
+                "proposalP95Ms": 0.037322000000003186,
+                "rssAfter": 68542464,
+                "rssBefore": 68513792
+              }
+            },
+            {
+              "split": "dev",
+              "receiptSha256": "6f5635cafca18c15de7688e7617ded4d6b28e5d8708ca7f0f887e2544d4734f3",
+              "metricsSha256": "ab423c2150b582793b9fc3d86fe5556b9d769846a2e5842a8219ab007b4de2cb",
+              "researchRuntimeDigest": "d29bc4a2b6589fe032fe264e172e000f05b4daa931182210da4ed2e37ff3041d",
+              "expectedMean": 2.0397600000000002,
+              "realizedMean": 2.0397599999999954,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 10531,
+                "limitations": "shared process; performance.now high-resolution timing; not a comparative per-model resource measurement",
+                "maxRSSKiB": 68408,
+                "proposalP50Ms": 0.02397799999999961,
+                "proposalP95Ms": 0.03753900000000954,
+                "rssAfter": 69603328,
+                "rssBefore": 69648384
+              }
+            }
+          ],
+          "status": "RESEARCH_ONLY_NO_POSITIVE_UTILITY"
+        },
+        {
+          "route": "cost-mlp",
+          "candidateDigest": "144d4d72b71692dc63dca06e721734cb28548ea0c7eb32db5ffb4f3d001eea31",
+          "mode": "MODEL",
+          "artifactBytes": 16836,
+          "panels": [
+            {
+              "split": "cal",
+              "receiptSha256": "9dabfc7bda11ff628fc359d34c1a9e2a0dff1154bb2f2a3803295161cae36bb7",
+              "metricsSha256": "9ccc6665473764326555265af93820ff6981a1f0a56d162c8cd318404279aaab",
+              "researchRuntimeDigest": "ca9312ae1be146a91acd1be8fd484c65e54953adda0fb95ad5ab1f2e0f136cb0",
+              "expectedMean": 2.1536000000000017,
+              "realizedMean": 2.153599999999997,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 16836,
+                "limitations": "shared process; performance.now high-resolution timing; not a comparative per-model resource measurement",
+                "maxRSSKiB": 72484,
+                "proposalP50Ms": 0.043202000000007956,
+                "proposalP95Ms": 0.13243700000001013,
+                "rssAfter": 74223616,
+                "rssBefore": 74047488
+              }
+            },
+            {
+              "split": "dev",
+              "receiptSha256": "db195165344868e4f6132afff99971338da5f3f8961476f302a8b8078269639b",
+              "metricsSha256": "c605fffedcbd4e2ef912a8efd4f3428b6cf23c3ed2abedf33e18d472307cc6a5",
+              "researchRuntimeDigest": "ca9312ae1be146a91acd1be8fd484c65e54953adda0fb95ad5ab1f2e0f136cb0",
+              "expectedMean": 2.0207999999999995,
+              "realizedMean": 2.020799999999995,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 16836,
+                "limitations": "shared process; performance.now high-resolution timing; not a comparative per-model resource measurement",
+                "maxRSSKiB": 80772,
+                "proposalP50Ms": 0.04870100000002253,
+                "proposalP95Ms": 0.13762199999999325,
+                "rssAfter": 82710528,
+                "rssBefore": 74977280
+              }
+            }
+          ],
+          "status": "RESEARCH_ONLY_NO_POSITIVE_UTILITY"
+        },
+        {
+          "route": "train-joint-belief-native-dp",
+          "candidateDigest": "a9b991865a1a5c5e49a2e7c486b29d6c93a06426465f5c2816fb61d1a4fb9ea9",
+          "mode": "DM0",
+          "panels": [
+            {
+              "split": "cal",
+              "receiptSha256": "bb57d1c375c198222465d70d46f47f5f38eb36503d2d077c047fda88bd8af1f1",
+              "metricsSha256": "4363cee7ff5ee4823ba0cdc10a662291da0221b082160c0c8504c5656d6f094c",
+              "researchRuntimeDigest": "b87987785a9347b882225877c8937918020b82555d5712b263d72c93ecfb5072",
+              "expectedMean": 2.1616000000000013,
+              "realizedMean": 2.1615999999999964,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 195,
+                "limitations": "shared process; performance.now high-resolution timing; not a comparative per-model resource measurement",
+                "maxRSSKiB": 84816,
+                "proposalP50Ms": 0.010818000000000438,
+                "proposalP95Ms": 0.03695999999999344,
+                "rssAfter": 86851584,
+                "rssBefore": 78417920
+              }
+            },
+            {
+              "split": "dev",
+              "receiptSha256": "b44f5012d14dd48269b6295cc470bc3bb9c868546dbc01ba7bd5dc7a45e16df4",
+              "metricsSha256": "a9e6d938d1bd58c42da5365ebdf6de00af4d6966e2dfdf21f71656fb4d472ab7",
+              "researchRuntimeDigest": "b87987785a9347b882225877c8937918020b82555d5712b263d72c93ecfb5072",
+              "expectedMean": 2.0207999999999995,
+              "realizedMean": 2.020799999999995,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 195,
+                "limitations": "shared process; performance.now high-resolution timing; not a comparative per-model resource measurement",
+                "maxRSSKiB": 84612,
+                "proposalP50Ms": 0.010279999999966094,
+                "proposalP95Ms": 0.03984800000000632,
+                "rssAfter": 86487040,
+                "rssBefore": 86642688
+              }
+            }
+          ],
+          "status": "DETERMINISTIC_COMPARATOR_NOT_ADOPTED"
+        },
+        {
+          "route": "original-native",
+          "candidateDigest": "30a374a9132724eeaca38ecf795d06f0373bee8cd866d4f103fb35d58f84d5da",
+          "mode": "DM0",
+          "panels": [
+            {
+              "split": "cal",
+              "receiptSha256": "896f9c9c9649d9cdb053c8874f0d4b0e41f83f943e2650d814bb7ec9108bbe14",
+              "metricsSha256": "65e29600e90093f9bb9cf3136b40f512a7b4d771226c1f93659e06bf69ab936f",
+              "researchRuntimeDigest": "e14bbc5bc40ba5084f5a01d277df422eadd003235c78ed2a2569433aaf6b2688",
+              "expectedMean": 2.1879999999999984,
+              "realizedMean": 2.1879999999999935,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 0,
+                "limitations": "shared process; performance.now high-resolution timing; not a comparative per-model resource measurement",
+                "maxRSSKiB": 88276,
+                "proposalP50Ms": 0.001967999999976655,
+                "proposalP95Ms": 0.003123000000016418,
+                "rssAfter": 90316800,
+                "rssBefore": 90128384
+              }
+            },
+            {
+              "split": "dev",
+              "receiptSha256": "421712c52b1719fc7a5436c56323411737528d5e517b7fd1249d7905b301b0b2",
+              "metricsSha256": "63adb7890861e428721817f9af8033d13b7fb3482290539df5b7227784c4676e",
+              "researchRuntimeDigest": "e14bbc5bc40ba5084f5a01d277df422eadd003235c78ed2a2569433aaf6b2688",
+              "expectedMean": 2.0232,
+              "realizedMean": 2.0231999999999952,
+              "panelPass": true,
+              "positiveLossRoute": false,
+              "resources": {
+                "artifactBytes": 0,
+                "limitations": "shared process; performance.now high-resolution timing; not a comparative per-model resource measurement",
+                "maxRSSKiB": 87788,
+                "proposalP50Ms": 0.001959999999996853,
+                "proposalP95Ms": 0.00310300000001007,
+                "rssAfter": 88281088,
+                "rssBefore": 89763840
+              }
+            }
+          ],
+          "status": "DETERMINISTIC_COMPARATOR_NOT_ADOPTED"
+        }
+      ],
+      "limits": "Development synthetic candidate-law only; independent mechanism-shift not executed; no deployment runtime digest or adoption."
+    }
+  ],
+  "workshop": {
+    "scopeId": "workshop.forecast-evidence-policy/v1",
+    "source": "r5-m04-b2-paired-consolidation.json",
+    "scopeClass": "original",
+    "candidate": "linear-28",
+    "reason": "Exact original simulator candidate; preserve original business witness independently."
+  },
+  "rules": [
+    "If native rule is sufficient keep native; use strongest measured deterministic comparator, never force learning.",
+    "Choose by scope, declared utility, coverage, cost and measured target resource; no global winner.",
+    "Positive development evidence permits preparation only, never adoption. Unsupported or mismatched scope ASK/fail closed.",
+    "No GNN or scaling without evidence of relevant gap; no pooling benefit demonstrated.",
+    "Do not mix old Workshop and additive scopes or use negative research result as qualified asset."
+  ],
+  "limitations": "Development profiles and executable reference template only; actual target representation and independent qualification separate."
+}

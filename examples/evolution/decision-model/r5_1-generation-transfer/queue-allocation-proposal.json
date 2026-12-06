@@ -1,0 +1,148 @@
+{
+  "schema": "dm1-generation-transfer-scope-proposal/v1",
+  "status": "PREPARED_NOT_REGISTERED_NOT_SEALED",
+  "scopeId": "r5.1.dm1.queue-allocation/v1",
+  "origin": "new synthetic structured resource allocation; not the prior implementer technical fixture",
+  "role": "DM1",
+  "prerequisites": [
+    "D1-10",
+    "D1-03/04/05 novel scope registration and independent reference"
+  ],
+  "priorScope": "r5.1.dm1.tabular-risk/v1",
+  "commonCorePins": {
+    "r5_1-generation-core/generate.py": {
+      "head": "322a1fd32195fe0dfc68ce9d36f8cccac9dac253",
+      "path": "examples/evolution/decision-model/r5_1-generation-core/generate.py",
+      "blob": "adadc7e1bc445f282400b9cfbde8033426545954"
+    },
+    "r5_1-generation-core/registry.json": {
+      "head": "322a1fd32195fe0dfc68ce9d36f8cccac9dac253",
+      "path": "examples/evolution/decision-model/r5_1-generation-core/registry.json",
+      "blob": "8c0ecacc8419e5b955e4628fc1993bca8f8ba163"
+    },
+    "r5_1-generation-core/config-schema.json": {
+      "head": "322a1fd32195fe0dfc68ce9d36f8cccac9dac253",
+      "path": "examples/evolution/decision-model/r5_1-generation-core/config-schema.json",
+      "blob": "4f0213320f51b08c1586bc3969db1da0c2cc23d9"
+    },
+    "r5_1-generation-core/workflow.mjs": {
+      "head": "322a1fd32195fe0dfc68ce9d36f8cccac9dac253",
+      "path": "examples/evolution/decision-model/r5_1-generation-core/workflow.mjs",
+      "blob": "8c940044c87f5bc92191647150580c6e22a49887"
+    },
+    "r5_1-training/tabular_train.py": {
+      "head": "322a1fd32195fe0dfc68ce9d36f8cccac9dac253",
+      "path": "examples/evolution/decision-model/r5_1-training/tabular_train.py",
+      "blob": "585ac3b7712ea2eca443f9dd41cca08da5e39948"
+    },
+    "r5_1-training/tabular_runtime.mjs": {
+      "head": "322a1fd32195fe0dfc68ce9d36f8cccac9dac253",
+      "path": "examples/evolution/decision-model/r5_1-training/tabular_runtime.mjs",
+      "blob": "10fa2b8680c8b6b23f40f9042fe21f52859d8d28"
+    },
+    "r5_1-generation-core/technical-execution-receipt.json": {
+      "head": "322a1fd32195fe0dfc68ce9d36f8cccac9dac253",
+      "path": "examples/evolution/decision-model/r5_1-generation-core/technical-execution-receipt.json",
+      "blob": "8bfa2970e54b282219011d0dfb2ab2036ffb77ad"
+    }
+  },
+  "decisionPatterns": [
+    "DP02",
+    "DP04",
+    "DP08"
+  ],
+  "trainingModes": [
+    "TM02",
+    "TM05"
+  ],
+  "hypothesis": "Predict continuous expected action loss for bounded capacity allocation, not binary failure classification. Compare learned direct cost against fixed native threshold and explicit train-fitted structured cost rule; retain native constraints.",
+  "features": [
+    "backlog",
+    "arrivalRate",
+    "serviceCapacity",
+    "retryPressure"
+  ],
+  "nativeFlags": {
+    "force": "overload",
+    "available": "workerAvailable"
+  },
+  "actions": {
+    "continue": "HOLD",
+    "intervene": "ADD_WORKER",
+    "ask": "DEFER"
+  },
+  "legal": "overload: ADD_WORKER if workerAvailable else DEFER; otherwise HOLD/DEFER and ADD_WORKER only if available",
+  "referenceLoss": {
+    "status": "PROPOSED_INDEPENDENT_AUTHOR_TO_CONFIRM_BEFORE_SEAL",
+    "formula": "p=max(0,backlog+arrivalRate+0.5*retryPressure-serviceCapacity); HOLD=5*p; ADD_WORKER=1.5+5*max(0,p-0.55); DEFER=3.2; independent sampled uncertain arrival/service perturbation, conditional expected loss vs actual realized loss separate",
+    "units": "synthetic normalized operating loss",
+    "limits": "deterministic technical law not independent reference; independent reference author must freeze perturbation, conditional law, numeric bounds, and exact native outcome semantics; preserve legal guard"
+  },
+  "recipe": {
+    "registryId": "tree-cost",
+    "route": "tree",
+    "objective": "cost-regression",
+    "seed": 123,
+    "estimator": "DecisionTreeRegressor",
+    "parameters": {
+      "max_depth": 4,
+      "min_samples_leaf": 3
+    },
+    "features": [
+      "backlog",
+      "arrivalRate",
+      "serviceCapacity",
+      "retryPressure",
+      "action_HOLD",
+      "action_ADD_WORKER",
+      "action_DEFER"
+    ],
+    "families": [
+      24,
+      48
+    ]
+  },
+  "referencePlan": {
+    "nestedTrainFamilies": [
+      24,
+      48
+    ],
+    "calFamilies": 16,
+    "devFamilies": 16,
+    "variantsPerFamily": 5,
+    "researchStrata": [
+      "original",
+      "range",
+      "mechanism"
+    ],
+    "researchFamiliesPerStratum": 16,
+    "independentAuthorRequired": true,
+    "presealCoverage": [
+      "all legal action optima represented",
+      "worker availability-only pairs with changed legal mask",
+      "force branch coverage",
+      "non-defer required cases",
+      "mechanism perturbation changes optimum on matched visible inputs"
+    ],
+    "trainExport": "only legal action rows and train-only authorized reference costs, no hidden family/seed/law in model features",
+    "newFamilyIsolation": "no reuse of prior technical synthetic fixture IDs or prior heldout; explicit family disjointness"
+  },
+  "controls": [
+    "fixed native capacity heuristic",
+    "train-only structured pressure + fitted residual/cost regression with native action scoring",
+    "simple linear direct cost; fit only train data, freeze strongest feasible comparator on dev"
+  ],
+  "thresholdProposal": "original scoped research policy: zero illegal/effects; >=90% necessary non-DEFER; >=5% and >=0.05 expected loss improvement with paired family CI lower >0; controller freezes before formal training or requests explicit successor",
+  "implementationGap": [
+    "existing shared core recognizes only existing sealed tabular and unsealed technical queue sources",
+    "formal queue train adapter must enforce legal rows (not assume all three actions present), bind exact registration/reference/data/recipe digest and retain native legality",
+    "same final core/registry/schema/flow rerun original sealed scope and novel sealed scope; preserve old candidate and consumed hashes",
+    "ordinary SDK actual returned loss and matched independent evaluation required"
+  ],
+  "limits": [
+    "preparation only; no new independent rows or fit",
+    "not a replacement for original Workshop or P02/P06 obligations",
+    "no product adoption",
+    "do not reuse technical fixture as formal source"
+  ]
+}

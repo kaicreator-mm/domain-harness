@@ -1,0 +1,1 @@
+{"config":{"features":["temperature","vibration","load","age"],"objective":"binary-outcome","route":"linear","seed":123},"params":{"bias":-2.5874731813933702,"coef":[3.1215274327459364,1.1170273373174715,0.7152195308744408,-0.16910493222697418]},"schema":"dm1-tabular-model/v1"}

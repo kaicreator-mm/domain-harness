@@ -1,0 +1,21 @@
+{
+  "schema": "dh-model-construction-profile/v1",
+  "status": "TEMPLATE_NOT_EXECUTABLE",
+  "scopeId": null,
+  "role": null,
+  "contractRef": null,
+  "contractDigest": null,
+  "originalWitnessCrosswalk": [],
+  "mixedRequirement": "UNRESOLVED",
+  "routeRequirement": "UNRESOLVED",
+  "reason": null,
+  "nativeBoundaryRef": null,
+  "referenceSeal": null,
+  "thresholdPolicyDigest": null,
+  "backendProfileRef": null,
+  "modelOrBaseIdentity": null,
+  "executionPlanRef": null,
+  "targetRuntime": null,
+  "limits": null,
+  "notes": "Thin envelope around existing domain-profile and adapter compiler. Null or unknown never authorizes execution or adoption; no new SDK runtime/generic gate."
+}

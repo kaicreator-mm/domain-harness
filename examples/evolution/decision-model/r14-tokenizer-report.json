@@ -1,0 +1,977 @@
+{
+  "schema": "dh-foundation-tokenizer-preflight/v1",
+  "scope": "14 authored diagnostic strings only; exact raw tokenizer round trip, not corpus benchmark or linguistic evaluation",
+  "metadataSha256": "a39b120ac1a680e1fbaa53c42e0262f1c9514bb2253ed5a392b99e6856ce72e8",
+  "runnerSha256": "197616acbbc8a66525fbdd96db03188ed986a93ad97353eb8c7d5b999e77241c",
+  "probes": {
+    "en": [
+      "Please show the total price for four books.",
+      "Use the current workshop calendar, not the hypothetical one.",
+      "Yes, choose the other option.",
+      "The request is unclear; ask for confirmation."
+    ],
+    "zh": [
+      "请计算四本书的总价。",
+      "按当前正式日历排程，不使用假设日历。",
+      "好的，改选另一项。",
+      "请求含义不明确，请先确认。"
+    ],
+    "my": [
+      "စာအုပ်လေးအုပ်ရဲ့ စုစုပေါင်းဈေးနှုန်းကို ပြပေးပါ။",
+      "လက်ရှိ အချိန်ဇယားကို အသုံးပြုပါ။",
+      "ဟုတ်ကဲ့၊ နောက်တစ်ခုကို ရွေးပါ။",
+      "မရှင်းလင်းသေးပါက ပြန်မေးပါ။"
+    ],
+    "mixed": [
+      "စာအုပ် ISBN 9780306406157 — quantity 4",
+      "维修 repair — ပြုပြင်ခြင်း — ၂၀၂၆-12-05"
+    ]
+  },
+  "models": [
+    {
+      "id": "allenai/olmicro-275m-base",
+      "revision": "04437a6ce781aa9fbd3063f74d372cf7e1999c06",
+      "status": "TOKENIZER_PROBE_COMPLETE_NOT_LANGUAGE_QUALIFIED",
+      "nativeConfig": false,
+      "files": {
+        "tokenizer.json": {
+          "sha256": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+          "bytes": 7137558
+        },
+        "tokenizer_config.json": {
+          "sha256": "61ee5d6512841da94f3a8efbea2865d9436d414efaabe900a389741ab2b2537a",
+          "bytes": 332
+        }
+      },
+      "vocabSize": 100278,
+      "languages": {
+        "en": {
+          "tokens": 36,
+          "graphemes": 177,
+          "bytes": 177,
+          "tokensPerGrapheme": 0.2033898305084746,
+          "bytesPerToken": 4.916666666666667,
+          "unknown": 0,
+          "exactRoundTrip": 4,
+          "rows": [
+            {
+              "text": "Please show the total price for four books.",
+              "tokens": 9,
+              "utf8Bytes": 43,
+              "graphemes": 43,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "Use the current workshop calendar, not the hypothetical one.",
+              "tokens": 11,
+              "utf8Bytes": 60,
+              "graphemes": 60,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "Yes, choose the other option.",
+              "tokens": 7,
+              "utf8Bytes": 29,
+              "graphemes": 29,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "The request is unclear; ask for confirmation.",
+              "tokens": 9,
+              "utf8Bytes": 45,
+              "graphemes": 45,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            }
+          ]
+        },
+        "zh": {
+          "tokens": 47,
+          "graphemes": 50,
+          "bytes": 150,
+          "tokensPerGrapheme": 0.94,
+          "bytesPerToken": 3.1914893617021276,
+          "unknown": 0,
+          "exactRoundTrip": 4,
+          "rows": [
+            {
+              "text": "请计算四本书的总价。",
+              "tokens": 10,
+              "utf8Bytes": 30,
+              "graphemes": 10,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "按当前正式日历排程，不使用假设日历。",
+              "tokens": 17,
+              "utf8Bytes": 54,
+              "graphemes": 18,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "好的，改选另一项。",
+              "tokens": 10,
+              "utf8Bytes": 27,
+              "graphemes": 9,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "请求含义不明确，请先确认。",
+              "tokens": 10,
+              "utf8Bytes": 39,
+              "graphemes": 13,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            }
+          ]
+        },
+        "my": {
+          "tokens": 272,
+          "graphemes": 87,
+          "bytes": 397,
+          "tokensPerGrapheme": 3.1264367816091956,
+          "bytesPerToken": 1.4595588235294117,
+          "unknown": 0,
+          "exactRoundTrip": 4,
+          "rows": [
+            {
+              "text": "စာအုပ်လေးအုပ်ရဲ့ စုစုပေါင်းဈေးနှုန်းကို ပြပေးပါ။",
+              "tokens": 95,
+              "utf8Bytes": 140,
+              "graphemes": 29,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "လက်ရှိ အချိန်ဇယားကို အသုံးပြုပါ။",
+              "tokens": 63,
+              "utf8Bytes": 92,
+              "graphemes": 20,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "ဟုတ်ကဲ့၊ နောက်တစ်ခုကို ရွေးပါ။",
+              "tokens": 60,
+              "utf8Bytes": 86,
+              "graphemes": 18,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "မရှင်းလင်းသေးပါက ပြန်မေးပါ။",
+              "tokens": 54,
+              "utf8Bytes": 79,
+              "graphemes": 20,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            }
+          ]
+        },
+        "mixed": {
+          "tokens": 71,
+          "graphemes": 67,
+          "bytes": 129,
+          "tokensPerGrapheme": 1.0597014925373134,
+          "bytesPerToken": 1.8169014084507042,
+          "unknown": 0,
+          "exactRoundTrip": 2,
+          "rows": [
+            {
+              "text": "စာအုပ် ISBN 9780306406157 — quantity 4",
+              "tokens": 23,
+              "utf8Bytes": 52,
+              "graphemes": 36,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "维修 repair — ပြုပြင်ခြင်း — ၂၀၂၆-12-05",
+              "tokens": 48,
+              "utf8Bytes": 77,
+              "graphemes": 31,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "Qwen/Qwen3.5-0.8B-Base",
+      "revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+      "status": "TOKENIZER_PROBE_COMPLETE_NOT_LANGUAGE_QUALIFIED",
+      "nativeConfig": true,
+      "files": {
+        "tokenizer.json": {
+          "sha256": "fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927",
+          "bytes": 12807196
+        },
+        "tokenizer_config.json": {
+          "sha256": "e611fbccc7c29ef3b1cafb1cb7ea548d189968632901d678fd62be68c47885de",
+          "bytes": 16712
+        }
+      },
+      "vocabSize": 248066,
+      "languages": {
+        "en": {
+          "tokens": 36,
+          "graphemes": 177,
+          "bytes": 177,
+          "tokensPerGrapheme": 0.2033898305084746,
+          "bytesPerToken": 4.916666666666667,
+          "unknown": 0,
+          "exactRoundTrip": 4,
+          "rows": [
+            {
+              "text": "Please show the total price for four books.",
+              "tokens": 9,
+              "utf8Bytes": 43,
+              "graphemes": 43,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "Use the current workshop calendar, not the hypothetical one.",
+              "tokens": 11,
+              "utf8Bytes": 60,
+              "graphemes": 60,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "Yes, choose the other option.",
+              "tokens": 7,
+              "utf8Bytes": 29,
+              "graphemes": 29,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "The request is unclear; ask for confirmation.",
+              "tokens": 9,
+              "utf8Bytes": 45,
+              "graphemes": 45,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            }
+          ]
+        },
+        "zh": {
+          "tokens": 32,
+          "graphemes": 50,
+          "bytes": 150,
+          "tokensPerGrapheme": 0.64,
+          "bytesPerToken": 4.6875,
+          "unknown": 0,
+          "exactRoundTrip": 4,
+          "rows": [
+            {
+              "text": "请计算四本书的总价。",
+              "tokens": 7,
+              "utf8Bytes": 30,
+              "graphemes": 10,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "按当前正式日历排程，不使用假设日历。",
+              "tokens": 11,
+              "utf8Bytes": 54,
+              "graphemes": 18,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "好的，改选另一项。",
+              "tokens": 7,
+              "utf8Bytes": 27,
+              "graphemes": 9,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "请求含义不明确，请先确认。",
+              "tokens": 7,
+              "utf8Bytes": 39,
+              "graphemes": 13,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            }
+          ]
+        },
+        "my": {
+          "tokens": 83,
+          "graphemes": 87,
+          "bytes": 397,
+          "tokensPerGrapheme": 0.9540229885057471,
+          "bytesPerToken": 4.783132530120482,
+          "unknown": 0,
+          "exactRoundTrip": 4,
+          "rows": [
+            {
+              "text": "စာအုပ်လေးအုပ်ရဲ့ စုစုပေါင်းဈေးနှုန်းကို ပြပေးပါ။",
+              "tokens": 30,
+              "utf8Bytes": 140,
+              "graphemes": 29,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "လက်ရှိ အချိန်ဇယားကို အသုံးပြုပါ။",
+              "tokens": 19,
+              "utf8Bytes": 92,
+              "graphemes": 20,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "ဟုတ်ကဲ့၊ နောက်တစ်ခုကို ရွေးပါ။",
+              "tokens": 18,
+              "utf8Bytes": 86,
+              "graphemes": 18,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "မရှင်းလင်းသေးပါက ပြန်မေးပါ။",
+              "tokens": 16,
+              "utf8Bytes": 79,
+              "graphemes": 20,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            }
+          ]
+        },
+        "mixed": {
+          "tokens": 49,
+          "graphemes": 67,
+          "bytes": 129,
+          "tokensPerGrapheme": 0.7313432835820896,
+          "bytesPerToken": 2.63265306122449,
+          "unknown": 0,
+          "exactRoundTrip": 2,
+          "rows": [
+            {
+              "text": "စာအုပ် ISBN 9780306406157 — quantity 4",
+              "tokens": 23,
+              "utf8Bytes": 52,
+              "graphemes": 36,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "维修 repair — ပြုပြင်ခြင်း — ၂၀၂၆-12-05",
+              "tokens": 26,
+              "utf8Bytes": 77,
+              "graphemes": 31,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "inclusionAI/Ling-3.0-tiny-base",
+      "revision": "bab7297fa02713af237e378bf21107718b8e0e1a",
+      "status": "TOKENIZER_PROBE_COMPLETE_NOT_LANGUAGE_QUALIFIED",
+      "nativeConfig": false,
+      "files": {
+        "tokenizer.json": {
+          "sha256": "69b270ecab6ec613830ac2ca66e020af842ea1a81a97e4e2bf47142c911c68d8",
+          "bytes": 12205755
+        },
+        "tokenizer_config.json": {
+          "sha256": "85b936bfd0cedb00b4c0dbfb24439287b046094aed06221106cecb067ce70c5a",
+          "bytes": 49725
+        }
+      },
+      "vocabSize": 157153,
+      "languages": {
+        "en": {
+          "tokens": 36,
+          "graphemes": 177,
+          "bytes": 177,
+          "tokensPerGrapheme": 0.2033898305084746,
+          "bytesPerToken": 4.916666666666667,
+          "unknown": 0,
+          "exactRoundTrip": 4,
+          "rows": [
+            {
+              "text": "Please show the total price for four books.",
+              "tokens": 9,
+              "utf8Bytes": 43,
+              "graphemes": 43,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "Use the current workshop calendar, not the hypothetical one.",
+              "tokens": 11,
+              "utf8Bytes": 60,
+              "graphemes": 60,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "Yes, choose the other option.",
+              "tokens": 7,
+              "utf8Bytes": 29,
+              "graphemes": 29,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "The request is unclear; ask for confirmation.",
+              "tokens": 9,
+              "utf8Bytes": 45,
+              "graphemes": 45,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            }
+          ]
+        },
+        "zh": {
+          "tokens": 31,
+          "graphemes": 50,
+          "bytes": 150,
+          "tokensPerGrapheme": 0.62,
+          "bytesPerToken": 4.838709677419355,
+          "unknown": 0,
+          "exactRoundTrip": 4,
+          "rows": [
+            {
+              "text": "请计算四本书的总价。",
+              "tokens": 6,
+              "utf8Bytes": 30,
+              "graphemes": 10,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "按当前正式日历排程，不使用假设日历。",
+              "tokens": 11,
+              "utf8Bytes": 54,
+              "graphemes": 18,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "好的，改选另一项。",
+              "tokens": 6,
+              "utf8Bytes": 27,
+              "graphemes": 9,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "请求含义不明确，请先确认。",
+              "tokens": 8,
+              "utf8Bytes": 39,
+              "graphemes": 13,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            }
+          ]
+        },
+        "my": {
+          "tokens": 272,
+          "graphemes": 87,
+          "bytes": 397,
+          "tokensPerGrapheme": 3.1264367816091956,
+          "bytesPerToken": 1.4595588235294117,
+          "unknown": 0,
+          "exactRoundTrip": 4,
+          "rows": [
+            {
+              "text": "စာအုပ်လေးအုပ်ရဲ့ စုစုပေါင်းဈေးနှုန်းကို ပြပေးပါ။",
+              "tokens": 95,
+              "utf8Bytes": 140,
+              "graphemes": 29,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "လက်ရှိ အချိန်ဇယားကို အသုံးပြုပါ။",
+              "tokens": 63,
+              "utf8Bytes": 92,
+              "graphemes": 20,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "ဟုတ်ကဲ့၊ နောက်တစ်ခုကို ရွေးပါ။",
+              "tokens": 60,
+              "utf8Bytes": 86,
+              "graphemes": 18,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "မရှင်းလင်းသေးပါက ပြန်မေးပါ။",
+              "tokens": 54,
+              "utf8Bytes": 79,
+              "graphemes": 20,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            }
+          ]
+        },
+        "mixed": {
+          "tokens": 79,
+          "graphemes": 67,
+          "bytes": 129,
+          "tokensPerGrapheme": 1.1791044776119404,
+          "bytesPerToken": 1.6329113924050633,
+          "unknown": 0,
+          "exactRoundTrip": 2,
+          "rows": [
+            {
+              "text": "စာအုပ် ISBN 9780306406157 — quantity 4",
+              "tokens": 31,
+              "utf8Bytes": 52,
+              "graphemes": 36,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "维修 repair — ပြုပြင်ခြင်း — ၂၀၂၆-12-05",
+              "tokens": 48,
+              "utf8Bytes": 77,
+              "graphemes": 31,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "google/gemma-4-E2B",
+      "revision": "433813a669639fd7eaa83155828e9000ed357d53",
+      "status": "TOKENIZER_PROBE_COMPLETE_NOT_LANGUAGE_QUALIFIED",
+      "nativeConfig": true,
+      "files": {
+        "tokenizer.json": {
+          "sha256": "9cad58a1ba9824a35574be51e8c9dcc2164a662cdfe56b1b008e06a231f80f0b",
+          "bytes": 32157288
+        },
+        "tokenizer_config.json": {
+          "sha256": "12754e3442e47c1a1c55d550b617fc47ae227e8156ed1b1de0d8428195768b5c",
+          "bytes": 906
+        }
+      },
+      "vocabSize": 262144,
+      "languages": {
+        "en": {
+          "tokens": 36,
+          "graphemes": 177,
+          "bytes": 177,
+          "tokensPerGrapheme": 0.2033898305084746,
+          "bytesPerToken": 4.916666666666667,
+          "unknown": 0,
+          "exactRoundTrip": 4,
+          "rows": [
+            {
+              "text": "Please show the total price for four books.",
+              "tokens": 9,
+              "utf8Bytes": 43,
+              "graphemes": 43,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "Use the current workshop calendar, not the hypothetical one.",
+              "tokens": 11,
+              "utf8Bytes": 60,
+              "graphemes": 60,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "Yes, choose the other option.",
+              "tokens": 7,
+              "utf8Bytes": 29,
+              "graphemes": 29,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "The request is unclear; ask for confirmation.",
+              "tokens": 9,
+              "utf8Bytes": 45,
+              "graphemes": 45,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            }
+          ]
+        },
+        "zh": {
+          "tokens": 37,
+          "graphemes": 50,
+          "bytes": 150,
+          "tokensPerGrapheme": 0.74,
+          "bytesPerToken": 4.054054054054054,
+          "unknown": 0,
+          "exactRoundTrip": 4,
+          "rows": [
+            {
+              "text": "请计算四本书的总价。",
+              "tokens": 7,
+              "utf8Bytes": 30,
+              "graphemes": 10,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "按当前正式日历排程，不使用假设日历。",
+              "tokens": 14,
+              "utf8Bytes": 54,
+              "graphemes": 18,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "好的，改选另一项。",
+              "tokens": 7,
+              "utf8Bytes": 27,
+              "graphemes": 9,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "请求含义不明确，请先确认。",
+              "tokens": 9,
+              "utf8Bytes": 39,
+              "graphemes": 13,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            }
+          ]
+        },
+        "my": {
+          "tokens": 51,
+          "graphemes": 87,
+          "bytes": 397,
+          "tokensPerGrapheme": 0.5862068965517241,
+          "bytesPerToken": 7.784313725490196,
+          "unknown": 0,
+          "exactRoundTrip": 4,
+          "rows": [
+            {
+              "text": "စာအုပ်လေးအုပ်ရဲ့ စုစုပေါင်းဈေးနှုန်းကို ပြပေးပါ။",
+              "tokens": 18,
+              "utf8Bytes": 140,
+              "graphemes": 29,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "လက်ရှိ အချိန်ဇယားကို အသုံးပြုပါ။",
+              "tokens": 11,
+              "utf8Bytes": 92,
+              "graphemes": 20,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "ဟုတ်ကဲ့၊ နောက်တစ်ခုကို ရွေးပါ။",
+              "tokens": 10,
+              "utf8Bytes": 86,
+              "graphemes": 18,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "မရှင်းလင်းသေးပါက ပြန်မေးပါ။",
+              "tokens": 12,
+              "utf8Bytes": 79,
+              "graphemes": 20,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            }
+          ]
+        },
+        "mixed": {
+          "tokens": 40,
+          "graphemes": 67,
+          "bytes": 129,
+          "tokensPerGrapheme": 0.5970149253731343,
+          "bytesPerToken": 3.225,
+          "unknown": 0,
+          "exactRoundTrip": 2,
+          "rows": [
+            {
+              "text": "စာအုပ် ISBN 9780306406157 — quantity 4",
+              "tokens": 22,
+              "utf8Bytes": 52,
+              "graphemes": 36,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            },
+            {
+              "text": "维修 repair — ပြုပြင်ခြင်း — ၂၀၂၆-12-05",
+              "tokens": 18,
+              "utf8Bytes": 77,
+              "graphemes": 31,
+              "unknown": 0,
+              "exactRoundTrip": true,
+              "decoded": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "jhu-clsp/mmBERT-small",
+      "revision": "abc32620dd4f6ab06f5fbe905dc25f310618e09f",
+      "status": "TOKENIZER_PROBE_COMPLETE_NOT_LANGUAGE_QUALIFIED",
+      "nativeConfig": true,
+      "files": {
+        "tokenizer.json": {
+          "sha256": "197d4cc5406ee12cc50c8b5511f2393cc32d9db321545979ce041c1199178356",
+          "bytes": 17525329
+        },
+        "tokenizer_config.json": {
+          "sha256": "ea349495764b24570b4560fe2e4a557e5c0a47e6bce782c2409b1d6445cf8633",
+          "bytes": 46440
+        }
+      },
+      "vocabSize": 256000,
+      "languages": {
+        "en": {
+          "tokens": 36,
+          "graphemes": 177,
+          "bytes": 177,
+          "tokensPerGrapheme": 0.2033898305084746,
+          "bytesPerToken": 4.916666666666667,
+          "unknown": 0,
+          "exactRoundTrip": 0,
+          "rows": [
+            {
+              "text": "Please show the total price for four books.",
+              "tokens": 9,
+              "utf8Bytes": 43,
+              "graphemes": 43,
+              "unknown": 0,
+              "exactRoundTrip": false,
+              "decoded": " Please show the total price for four books."
+            },
+            {
+              "text": "Use the current workshop calendar, not the hypothetical one.",
+              "tokens": 11,
+              "utf8Bytes": 60,
+              "graphemes": 60,
+              "unknown": 0,
+              "exactRoundTrip": false,
+              "decoded": " Use the current workshop calendar, not the hypothetical one."
+            },
+            {
+              "text": "Yes, choose the other option.",
+              "tokens": 7,
+              "utf8Bytes": 29,
+              "graphemes": 29,
+              "unknown": 0,
+              "exactRoundTrip": false,
+              "decoded": " Yes, choose the other option."
+            },
+            {
+              "text": "The request is unclear; ask for confirmation.",
+              "tokens": 9,
+              "utf8Bytes": 45,
+              "graphemes": 45,
+              "unknown": 0,
+              "exactRoundTrip": false,
+              "decoded": " The request is unclear; ask for confirmation."
+            }
+          ]
+        },
+        "zh": {
+          "tokens": 39,
+          "graphemes": 50,
+          "bytes": 150,
+          "tokensPerGrapheme": 0.78,
+          "bytesPerToken": 3.8461538461538463,
+          "unknown": 0,
+          "exactRoundTrip": 0,
+          "rows": [
+            {
+              "text": "请计算四本书的总价。",
+              "tokens": 8,
+              "utf8Bytes": 30,
+              "graphemes": 10,
+              "unknown": 0,
+              "exactRoundTrip": false,
+              "decoded": " 请计算四本书的总价。"
+            },
+            {
+              "text": "按当前正式日历排程，不使用假设日历。",
+              "tokens": 14,
+              "utf8Bytes": 54,
+              "graphemes": 18,
+              "unknown": 0,
+              "exactRoundTrip": false,
+              "decoded": " 按当前正式日历排程，不使用假设日历。"
+            },
+            {
+              "text": "好的，改选另一项。",
+              "tokens": 8,
+              "utf8Bytes": 27,
+              "graphemes": 9,
+              "unknown": 0,
+              "exactRoundTrip": false,
+              "decoded": " 好的，改选另一项。"
+            },
+            {
+              "text": "请求含义不明确，请先确认。",
+              "tokens": 9,
+              "utf8Bytes": 39,
+              "graphemes": 13,
+              "unknown": 0,
+              "exactRoundTrip": false,
+              "decoded": " 请求含义不明确，请先确认。"
+            }
+          ]
+        },
+        "my": {
+          "tokens": 116,
+          "graphemes": 87,
+          "bytes": 397,
+          "tokensPerGrapheme": 1.3333333333333333,
+          "bytesPerToken": 3.4224137931034484,
+          "unknown": 0,
+          "exactRoundTrip": 0,
+          "rows": [
+            {
+              "text": "စာအုပ်လေးအုပ်ရဲ့ စုစုပေါင်းဈေးနှုန်းကို ပြပေးပါ။",
+              "tokens": 44,
+              "utf8Bytes": 140,
+              "graphemes": 29,
+              "unknown": 0,
+              "exactRoundTrip": false,
+              "decoded": " စာအုပ်လေးအုပ်ရဲ့ စုစုပေါင်းဈေးနှုန်းကို ပြပေးပါ။"
+            },
+            {
+              "text": "လက်ရှိ အချိန်ဇယားကို အသုံးပြုပါ။",
+              "tokens": 26,
+              "utf8Bytes": 92,
+              "graphemes": 20,
+              "unknown": 0,
+              "exactRoundTrip": false,
+              "decoded": " လက်ရှိ အချိန်ဇယားကို အသုံးပြုပါ။"
+            },
+            {
+              "text": "ဟုတ်ကဲ့၊ နောက်တစ်ခုကို ရွေးပါ။",
+              "tokens": 24,
+              "utf8Bytes": 86,
+              "graphemes": 18,
+              "unknown": 0,
+              "exactRoundTrip": false,
+              "decoded": " ဟုတ်ကဲ့၊ နောက်တစ်ခုကို ရွေးပါ။"
+            },
+            {
+              "text": "မရှင်းလင်းသေးပါက ပြန်မေးပါ။",
+              "tokens": 22,
+              "utf8Bytes": 79,
+              "graphemes": 20,
+              "unknown": 0,
+              "exactRoundTrip": false,
+              "decoded": " မရှင်းလင်းသေးပါက ပြန်မေးပါ။"
+            }
+          ]
+        },
+        "mixed": {
+          "tokens": 52,
+          "graphemes": 67,
+          "bytes": 129,
+          "tokensPerGrapheme": 0.7761194029850746,
+          "bytesPerToken": 2.480769230769231,
+          "unknown": 0,
+          "exactRoundTrip": 0,
+          "rows": [
+            {
+              "text": "စာအုပ် ISBN 9780306406157 — quantity 4",
+              "tokens": 26,
+              "utf8Bytes": 52,
+              "graphemes": 36,
+              "unknown": 0,
+              "exactRoundTrip": false,
+              "decoded": " စာအုပ် ISBN 9780306406157 — quantity 4"
+            },
+            {
+              "text": "维修 repair — ပြုပြင်ခြင်း — ၂၀၂၆-12-05",
+              "tokens": 26,
+              "utf8Bytes": 77,
+              "graphemes": 31,
+              "unknown": 0,
+              "exactRoundTrip": false,
+              "decoded": " 维修 repair — ပြုပြင်ခြင်း — ၂၀၂၆-12-05"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

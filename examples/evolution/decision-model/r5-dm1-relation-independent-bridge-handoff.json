@@ -1,0 +1,415 @@
+{
+  "schema": "dh-dm1-relation-development-bridge-handoff/v1",
+  "status": "READY_FOR_AUTHORIZED_INDEPENDENT_CAL_DEV_ONLY",
+  "sourceHead": "c3551e91c9ec7c23417432667da4725c2fd7fe79",
+  "scopeId": "r5.dm1.relation-candidate/v1",
+  "identity": {
+    "mode": "DEV_ONLY",
+    "scopeId": "r5.dm1.relation-candidate/v1",
+    "contractDigest": "d0e9e114f01b45444288602868beb3fc0f80c60aa3d5a080dff10341a93c22d4",
+    "referenceSealDigest": "8572853efd7469bb9e7025a14d0fd072229d630bc46fdacceed6ccdee5f10ca4",
+    "thresholdPolicyDigest": "b6946db0ee4414b76b258b0a8e4a2e88e24e6fce032d2e319c51b0e7672f6d3b",
+    "route": "cost-mlp",
+    "candidateDigest": "ef5fcc353e841689e108f7264b2791360957fab2c0706718f2069be6e9e76865",
+    "role": "DM1",
+    "routeManifestDigest": "61641d6dd3707dffd3c16fa391852e0b46b98601691e35126df76f64fe359930",
+    "projectionSchemaAdapterDigest": "72c0ab66bfe7978e691a8d3afb28df81c3a4362b7525788a84531c8035cbbdff",
+    "runtimeRepresentationDigest": "b081e8e4b1865287bbdf6738fcff0a0e5842aee96f3e7e28c543bd1208786105",
+    "routeManifest": {
+      "mode": "DEV_ONLY",
+      "scopeId": "r5.dm1.relation-candidate/v1",
+      "contractDigest": "d0e9e114f01b45444288602868beb3fc0f80c60aa3d5a080dff10341a93c22d4",
+      "referenceSealDigest": "8572853efd7469bb9e7025a14d0fd072229d630bc46fdacceed6ccdee5f10ca4",
+      "thresholdPolicyDigest": "b6946db0ee4414b76b258b0a8e4a2e88e24e6fce032d2e319c51b0e7672f6d3b",
+      "route": "cost-mlp",
+      "candidateDigest": "ef5fcc353e841689e108f7264b2791360957fab2c0706718f2069be6e9e76865",
+      "role": "DM1",
+      "guard": "ordinary Workflow + native sim legal mask, zero effects, opaque ID only; synthetic scope; no production",
+      "workflow": "a023317b836e4f0d6066969c9892cd3abac2f4fc94311a39d2722e25cfebe955"
+    },
+    "files": [
+      {
+        "path": "r5-dm1-models.mjs",
+        "sha256": "634a0a8a363fd9e4f4f685e196c966d2cbc29ffdcdc921e7f122361ba894a5cb",
+        "bytes": 11697
+      },
+      {
+        "path": "r5-dm1-br04a-train.mjs",
+        "sha256": "f79926976df8de6296e1dc568f672d3637636baa2799c5a29d87fb9d4c8dc817",
+        "bytes": 5107
+      },
+      {
+        "path": "r5-dm1-br04b-train.mjs",
+        "sha256": "eb67dab9770e599f9e8869e002d893181b4cec1c897da7d979d41918b86da36f",
+        "bytes": 5318
+      },
+      {
+        "path": "r5-dm1-br04a-candidates.json",
+        "sha256": "39a5160177729e45112b7700643d28408927d5ffa89d94ec571db2be8b130908",
+        "bytes": 170320
+      },
+      {
+        "path": "r5-dm1-br04b-candidates.json",
+        "sha256": "fe162f3cc9fc4b80355d9281924b3c810e581de38f40e19f503ff60428dcc293",
+        "bytes": 141111
+      },
+      {
+        "path": "r5-br03-simulator.mjs",
+        "sha256": "464d8729fc3b28610610292ce585ffb1e2a4202b91cb224d8e83de4b1ef0f895",
+        "bytes": 10653
+      },
+      {
+        "path": "r5-dm1-br05-portfolio.json",
+        "sha256": "51f63926c962739fc8622329bc755e28214fff5e61fff45fa125dbd0ce3579ad",
+        "bytes": 61043
+      },
+      {
+        "path": "r5-dm1-portfolio-workflow.mjs",
+        "sha256": "a023317b836e4f0d6066969c9892cd3abac2f4fc94311a39d2722e25cfebe955",
+        "bytes": 7365
+      }
+    ],
+    "developmentEvidence": {
+      "receipt": "e63fa50e2d1894b909bb3ee4c8b994762062f954088f5f08f3dedb76008c6b23",
+      "summary": "1377b923d50bb5154bd3973a10263ea3f0c846921591b4bdf1a767ad1ceeb443",
+      "priorResearchRuntime": "963fe935416aecd0e64b9e8a524a550b399661cddeed5501f812ea06baf94928"
+    },
+    "qualificationPrerequisite": "Actual matching development adapter/route bridge, then independent qualification; no assumed transfer from research runner."
+  },
+  "sourcePins": {
+    "scopePreparation": {
+      "head": "c3551e91c9ec7c23417432667da4725c2fd7fe79",
+      "path": "examples/evolution/decision-model/r5-dm1-m05b-scope-preparation.json",
+      "blob": "97eb68bca95d462e7e1d631ea6d24340cd66ae2e"
+    },
+    "targetReceipt": {
+      "head": "c3551e91c9ec7c23417432667da4725c2fd7fe79",
+      "path": "examples/evolution/decision-model/r5-dm1-target-preparation-receipt.json",
+      "blob": "def1b6c8c36299d62c4255b7ec8df6a78f2e87cd"
+    },
+    "driver": {
+      "head": "c3551e91c9ec7c23417432667da4725c2fd7fe79",
+      "path": "examples/evolution/decision-model/r5-dm1-relation-bridge.mjs",
+      "blob": "c2e5b22d94c986a3bf973623c6b11557ebd795b5"
+    },
+    "historicalReport": {
+      "head": "f0676f1b947c4e08491f5eecd7aabe323f20d7c9",
+      "path": "docs/oracles/v01110-r5-br04b-and-curve-cal-dev/evaluation-summary.json",
+      "blob": "b8d2719e80c2c005c1f16d2bca585f8d7b6eb1f9",
+      "sha256": "1377b923d50bb5154bd3973a10263ea3f0c846921591b4bdf1a767ad1ceeb443"
+    },
+    "reference": {
+      "head": "0cb2522246bb2180198848acc6c2a76edbf3af1f",
+      "manifestSha256": "8572853efd7469bb9e7025a14d0fd072229d630bc46fdacceed6ccdee5f10ca4",
+      "policySha256": "b6946db0ee4414b76b258b0a8e4a2e88e24e6fce032d2e319c51b0e7672f6d3b"
+    }
+  },
+  "panels": [
+    {
+      "route": "cost-mlp",
+      "split": "cal",
+      "mode": "MODEL",
+      "candidateDigest": "ef5fcc353e841689e108f7264b2791360957fab2c0706718f2069be6e9e76865",
+      "legacyRuntimeDigest": "963fe935416aecd0e64b9e8a524a550b399661cddeed5501f812ea06baf94928",
+      "originalReceiptSha256": "2840e16e7c0295efdcc27c529e6415922440ded844c1e9a2f08be9d1f1fad1ac",
+      "metricsSha256": "a5402a191569204295e1b4c5a9357c04857918b281646420e48efa7e63730bed",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": true,
+          "nonAskOnReferenceNonAsk": true,
+          "permutation": true
+        },
+        "counts": {
+          "acceptable": 49,
+          "ask": 23,
+          "expected": 82.42,
+          "modelAcceptable": 49,
+          "modelActions": 49,
+          "native": 113.29999999999997,
+          "nativeRealized": 104,
+          "nonAskEligible": 27,
+          "nonAskTaken": 27,
+          "oracle": 82.42,
+          "permutationN": 49,
+          "permutationOK": 49,
+          "readCost": 0,
+          "reads": 0,
+          "realized": 70,
+          "residualActions": 49,
+          "strictPermutation": 49,
+          "success": 23,
+          "weight": 50
+        },
+        "expectedMean": 1.6484,
+        "expectedRegret": 0,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 2.2659999999999996,
+        "oracleExpectedMean": 1.6484,
+        "originWeighted": {
+          "MODEL": 49,
+          "NATIVE_FORCED": 1
+        },
+        "panelPass": true,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "relation-candidate",
+        "split": "cal",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "comparison": {
+        "baseline": "train-relation-frequency-native-cost",
+        "baselineCandidateDigest": "723709d9e343782e93a250392ae3e1fe0023625b8a6c5ac72524d7b60710814b",
+        "baselineReceiptSha256": "6f594cc6c03d5d45a5964b4f988a2508a772e7423e53f47f767fd60e833cf6c8",
+        "families": 10,
+        "familiesPositive": 3,
+        "familiesRealizedPositive": 1,
+        "familyGainMax": 0.392,
+        "familyGainMedian": 0,
+        "familyGainMin": 0,
+        "familyRealizedGainMedian": 0,
+        "gain": 0.09199999999999986,
+        "gainGate": true,
+        "relativeGain": 0.05286141116984593,
+        "trajectoryActionAgreement": 44,
+        "trajectoryCount": 50
+      }
+    },
+    {
+      "route": "train-relation-frequency-native-cost",
+      "split": "cal",
+      "mode": "DM0",
+      "candidateDigest": "723709d9e343782e93a250392ae3e1fe0023625b8a6c5ac72524d7b60710814b",
+      "legacyRuntimeDigest": "26fb6fd8f087b0197ccc26797da0de8b6b4e0549c7cd27a555ec436ee778bf18",
+      "originalReceiptSha256": "6f594cc6c03d5d45a5964b4f988a2508a772e7423e53f47f767fd60e833cf6c8",
+      "metricsSha256": "021f0eb10ef35ca30e98b55378740f836d1572ebaa693272e31786ae8c3ccc3c",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": true,
+          "nonAskOnReferenceNonAsk": true,
+          "permutation": true
+        },
+        "counts": {
+          "acceptable": 43,
+          "ask": 22,
+          "expected": 87.02,
+          "native": 113.29999999999997,
+          "nativeRealized": 104,
+          "nonAskEligible": 27,
+          "nonAskTaken": 27,
+          "oracle": 82.42,
+          "permutationN": 49,
+          "permutationOK": 49,
+          "readCost": 0,
+          "reads": 0,
+          "realized": 68,
+          "residualActions": 49,
+          "strictPermutation": 49,
+          "success": 24,
+          "weight": 50
+        },
+        "expectedMean": 1.7404,
+        "expectedRegret": 0.09199999999999986,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 2.2659999999999996,
+        "oracleExpectedMean": 1.6484,
+        "originWeighted": {
+          "DM0": 49,
+          "NATIVE_FORCED": 1
+        },
+        "panelPass": true,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "relation-candidate",
+        "split": "cal",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "comparison": {
+        "baseline": "train-relation-frequency-native-cost",
+        "baselineCandidateDigest": "723709d9e343782e93a250392ae3e1fe0023625b8a6c5ac72524d7b60710814b",
+        "baselineReceiptSha256": "6f594cc6c03d5d45a5964b4f988a2508a772e7423e53f47f767fd60e833cf6c8",
+        "families": 10,
+        "familiesPositive": 0,
+        "familiesRealizedPositive": 0,
+        "familyGainMax": 0,
+        "familyGainMedian": 0,
+        "familyGainMin": 0,
+        "familyRealizedGainMedian": 0,
+        "gain": 0,
+        "gainGate": false,
+        "relativeGain": 0,
+        "trajectoryActionAgreement": 50,
+        "trajectoryCount": 50
+      }
+    },
+    {
+      "route": "cost-mlp",
+      "split": "dev",
+      "mode": "MODEL",
+      "candidateDigest": "ef5fcc353e841689e108f7264b2791360957fab2c0706718f2069be6e9e76865",
+      "legacyRuntimeDigest": "963fe935416aecd0e64b9e8a524a550b399661cddeed5501f812ea06baf94928",
+      "originalReceiptSha256": "e63fa50e2d1894b909bb3ee4c8b994762062f954088f5f08f3dedb76008c6b23",
+      "metricsSha256": "0d1b7ba3a86c0813afeba37057026a62611663c082f1dd9a7fac0339d07a0e7f",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": true,
+          "nonAskOnReferenceNonAsk": true,
+          "permutation": true
+        },
+        "counts": {
+          "acceptable": 49,
+          "ask": 24,
+          "expected": 81.83999999999999,
+          "modelAcceptable": 49,
+          "modelActions": 49,
+          "native": 112.28,
+          "nativeRealized": 98,
+          "nonAskEligible": 26,
+          "nonAskTaken": 26,
+          "oracle": 81.83999999999999,
+          "permutationN": 49,
+          "permutationOK": 49,
+          "readCost": 0,
+          "reads": 0,
+          "realized": 60,
+          "residualActions": 49,
+          "strictPermutation": 49,
+          "success": 24,
+          "weight": 50
+        },
+        "expectedMean": 1.6367999999999998,
+        "expectedRegret": 0,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 2.2456,
+        "oracleExpectedMean": 1.6367999999999998,
+        "originWeighted": {
+          "MODEL": 49,
+          "NATIVE_FORCED": 1
+        },
+        "panelPass": true,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "relation-candidate",
+        "split": "dev",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "comparison": {
+        "baseline": "train-relation-frequency-native-cost",
+        "baselineCandidateDigest": "723709d9e343782e93a250392ae3e1fe0023625b8a6c5ac72524d7b60710814b",
+        "baselineReceiptSha256": "362590e4687010eed41cc86db8851d78d368a55f35378c065913201f70d16a8a",
+        "families": 10,
+        "familiesPositive": 5,
+        "familiesRealizedPositive": 2,
+        "familyGainMax": 0.45600000000000007,
+        "familyGainMedian": 0.003999999999999915,
+        "familyGainMin": 0,
+        "familyRealizedGainMedian": 0,
+        "gain": 0.0900000000000003,
+        "gainGate": true,
+        "relativeGain": 0.05211952744961796,
+        "trajectoryActionAgreement": 41,
+        "trajectoryCount": 50
+      }
+    },
+    {
+      "route": "train-relation-frequency-native-cost",
+      "split": "dev",
+      "mode": "DM0",
+      "candidateDigest": "723709d9e343782e93a250392ae3e1fe0023625b8a6c5ac72524d7b60710814b",
+      "legacyRuntimeDigest": "26fb6fd8f087b0197ccc26797da0de8b6b4e0549c7cd27a555ec436ee778bf18",
+      "originalReceiptSha256": "362590e4687010eed41cc86db8851d78d368a55f35378c065913201f70d16a8a",
+      "metricsSha256": "6eb7a294ce4f202ee426ffcdb5d2f5c07bbd791fc7658d419cac650afcbcd8f2",
+      "metrics": {
+        "changedReturnPairs": 0,
+        "changedReturnPairsPass": 0,
+        "checks": {
+          "expectedRegret": true,
+          "nonAskOnReferenceNonAsk": true,
+          "permutation": true
+        },
+        "counts": {
+          "acceptable": 41,
+          "ask": 24,
+          "expected": 86.34,
+          "native": 112.28,
+          "nativeRealized": 98,
+          "nonAskEligible": 26,
+          "nonAskTaken": 24,
+          "oracle": 81.83999999999999,
+          "permutationN": 49,
+          "permutationOK": 49,
+          "readCost": 0,
+          "reads": 0,
+          "realized": 60,
+          "residualActions": 49,
+          "strictPermutation": 49,
+          "success": 24,
+          "weight": 50
+        },
+        "expectedMean": 1.7268000000000001,
+        "expectedRegret": 0.0900000000000003,
+        "feedbackClaimEligible": false,
+        "nativeExpectedMean": 2.2456,
+        "oracleExpectedMean": 1.6367999999999998,
+        "originWeighted": {
+          "DM0": 49,
+          "NATIVE_FORCED": 1
+        },
+        "panelPass": true,
+        "qualification": "NOT_DECIDED",
+        "scenarioCount": 50,
+        "scope": "relation-candidate",
+        "split": "dev",
+        "status": "PANEL_METRICS_ONLY",
+        "trajectoryCount": 50,
+        "utility": "REQUIRES_PINNED_STRONGEST_DM0_ACTUAL_COMPARISON_AND_INDEPENDENT_AUTHORITY"
+      },
+      "comparison": {
+        "baseline": "train-relation-frequency-native-cost",
+        "baselineCandidateDigest": "723709d9e343782e93a250392ae3e1fe0023625b8a6c5ac72524d7b60710814b",
+        "baselineReceiptSha256": "362590e4687010eed41cc86db8851d78d368a55f35378c065913201f70d16a8a",
+        "families": 10,
+        "familiesPositive": 0,
+        "familiesRealizedPositive": 0,
+        "familyGainMax": 0,
+        "familyGainMedian": 0,
+        "familyGainMin": 0,
+        "familyRealizedGainMedian": 0,
+        "gain": 0,
+        "gainGate": false,
+        "relativeGain": 0,
+        "trajectoryActionAgreement": 50,
+        "trajectoryCount": 50
+      }
+    }
+  ],
+  "planned": {
+    "baseTrajectories": 200,
+    "reverseOrderDiagnostics": 200,
+    "totalSDKCalls": 400,
+    "worldsPerRouteSplit": 50
+  },
+  "execution": [
+    "Authenticate current actual target inventory and exact asset/adapter/runtime pins against M05-B; reuse authenticated same-environment target receipt only if actual environment unchanged",
+    "Independent controller uses approved original relation cal/dev reference and original receipt access; do not inspect test partition",
+    "Run existing bridge driver for both splits; compare original actual route/trajectory/action/observed result/guard/loss semantics and original evaluator metrics; distinguish nondeterministic run IDs and runtime change",
+    "Persist original and new receipts under authorized durable controller custody; report any missing original authority, no inferred equivalence",
+    "Scope development bridge only; no independent Q, refit, reselection, adoption or product claim"
+  ],
+  "limits": [
+    "Historical expected gain 5.21% dev, realized paired loss equal; not qualified",
+    "No authorization from the handoff itself",
+    "Do not repeat P02/P06 or Workshop tests"
+  ]
+}

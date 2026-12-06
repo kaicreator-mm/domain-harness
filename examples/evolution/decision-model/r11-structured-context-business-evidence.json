@@ -1,0 +1,46 @@
+{
+  "schema": "dh-structured-context-business-evidence/v1",
+  "status": "STRUCTURED_CONTEXT_BUSINESS_MECHANISM_PASS",
+  "scope": "author-controlled authenticated structured offer/reply fixtures on actual existing Business workflows, not a production interaction log, model qualification, or full UI issuance lifecycle",
+  "exactSourceHead": "35c8f97d5e7fb7399c1ef1ac476605846ff9688c",
+  "sourceHashes": {
+    "examples/native-domain-app/combined/decision-context.ts": "d5012970eb941ea77cbb70d92f6012f5ed348b2b7bf22b8f322bfc87c83f979c",
+    "examples/native-domain-app/combined/catalog-reasoning.ts": "fbfe93c761fee126fe44cef99896ae5afc12e7e1f6aff69e5fd8db0096dec95c",
+    "examples/evolution/decision-model/workshop-decision.ts": "a57f0f8eb58ef708078615275cb1bfcc1a30fea9df4a9e76431896ebd946e987",
+    "examples/evolution/decision-model/verify-structured-context.ts": "9c3d18fb952eec78bef957a20aead87612f5aa37771ef5bc7ab12bd77033bfe0",
+    "examples/evolution/decision-model/package.json": "609158e6c5fbc237939fa3ddf7faab80ab690bdc0c8d584414a885130103c4e8"
+  },
+  "jobs": {
+    "firstRuntime": "job_01M932189P00B6ZVV5K1YVV0P6",
+    "strictTypecheckAndRuntime": "job_01M9325F7P00723FW2FW57H2DN",
+    "regression": "job_01M9326F9700G8XXPDTDW2ZS1D"
+  },
+  "runtime": "V100 CPU, Node22.12, existing installed accepted .9 SDK, exact ext-solver source compiled in isolated staging, actual SQLite and solver",
+  "resultSha256": "e8e68d281eaa592741cb567b6291a51bf43fb3c5d92a3c89679d545b1010c797",
+  "actual": {
+    "catalogTotalCents": 4800,
+    "workshopMakespans": [
+      10,
+      7
+    ],
+    "actualSolverCalls": 2,
+    "confirmations": 2,
+    "modelFixtureCalls": 2,
+    "structuredModelCalls": 0,
+    "structuredObservations": 8,
+    "wrongEffects": 0
+  },
+  "strictTypecheck": "PASS",
+  "nativeDeclineRegression": {
+    "status": "PASS_CATALOG_RESERVATION_NEGATIVE",
+    "outcome": "REJECT",
+    "effects": 0
+  },
+  "limitations": [
+    "Host must authenticate, issue, retain and invalidate offers/replies; not a new persistent Interaction state engine or text parser.",
+    "Model fallback deliberately uses author abstain fixture; no quality claim for R3 or NLI.",
+    "Actual structured path is not measured against frozen text-only validation, which lacks authenticated structured reply metadata.",
+    "No independent test, no release, exact CI not verified."
+  ],
+  "quality": "NOT_QUALIFIED"
+}

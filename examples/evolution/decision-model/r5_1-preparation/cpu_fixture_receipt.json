@@ -1,0 +1,80 @@
+{
+  "status": "TECHNICAL_FIXTURE_ONLY",
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "sklearn": "1.8.0",
+  "torch": "2.10.0+cpu",
+  "device": "cpu",
+  "seed": 42,
+  "routes": {
+    "linear": {
+      "fit": true,
+      "reload": true,
+      "finite": true,
+      "artifact_bytes": 737
+    },
+    "tree": {
+      "fit": true,
+      "reload": true,
+      "finite": true,
+      "artifact_bytes": 2665
+    },
+    "rf": {
+      "fit": true,
+      "reload": true,
+      "finite": true,
+      "artifact_bytes": 16417
+    },
+    "gbdt": {
+      "fit": true,
+      "reload": true,
+      "finite": true,
+      "artifact_bytes": 14336
+    },
+    "mlp": {
+      "fit": true,
+      "reload": true,
+      "finite": true,
+      "artifact_bytes": 7601
+    },
+    "deep_sets": {
+      "fit": true,
+      "updated": true,
+      "reload": true,
+      "finite": true,
+      "parameters": 53,
+      "artifact_bytes": 2589,
+      "permutation_and_padding": true
+    },
+    "gru": {
+      "fit": true,
+      "updated": true,
+      "reload": true,
+      "finite": true,
+      "parameters": 345,
+      "artifact_bytes": 4117,
+      "prefix_causality": true
+    },
+    "tcn": {
+      "fit": true,
+      "updated": true,
+      "reload": true,
+      "finite": true,
+      "parameters": 113,
+      "artifact_bytes": 2781,
+      "prefix_causality": true
+    },
+    "gnn": {
+      "fit": true,
+      "updated": true,
+      "reload": true,
+      "finite": true,
+      "parameters": 217,
+      "artifact_bytes": 3605,
+      "permutation_equivariance": true
+    }
+  },
+  "domain_training": "NOT_RUN",
+  "workflow": "NOT_RUN",
+  "independent_test": "NOT_ACCESSED_NOT_RUN"
+}
