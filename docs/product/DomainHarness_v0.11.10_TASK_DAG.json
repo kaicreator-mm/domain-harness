@@ -1494,14 +1494,15 @@
       ],
       "priority": "P1",
       "kind": "experiment",
-      "status": "PREPARED_ACTUAL_TECHNICAL_UPDATE_FORMAL_SOURCE_PENDING",
+      "status": "IN_PROGRESS_ACTUAL_FRESH_EXACT_CONDITIONAL_LAW_NEGATIVE_AGGREGATE_DEPENDENCIES_OPEN",
       "deliverable": "反馈、模仿与增量训练能力验证",
       "exitEvidence": "选择真实存在反馈价值的代表性结构化任务，至少一组实际有/无反馈或增量对照，记录反馈来源/授权/数据版本/训练更新/旧能力保持及后续Workflow收益，负结果可完成研究；不强制在线RL或线上自学习。无反馈来源需Owner明确范围调整。教师资产按原gate实际消费闭环。；TM06/TM09必须实际消费授权反馈更新模型，保存更新/无反馈对照/旧能力保持/后续Workflow及独立研究；静态加行、运行时读取不可替代。",
       "reuseFrom": [
         "M03-B2",
         "BR04B"
       ],
-      "resources": "CPU first; guarded GPU only for measured need"
+      "resources": "CPU first; guarded GPU only for measured need",
+      "limitations": "Actual P07 selected-action update, matched replay, strong DM0, distinct shift and fresh exact original conditional law retention. Point gate passes, statistical retention not demonstrated; negative actual result retained. Original private family distribution not established; formal D1-07 prerequisite and scope reconciliation remain. No further proxy sweep or model update."
     },
     {
       "id": "D1-10",
@@ -2445,7 +2446,7 @@
         "D1-03"
       ],
       "preparedNext": [
-        "P07_ORIGINAL_LAW_REFERENCE_AND_FORMAL_RETENTION",
+        "P07_FORMAL_SCOPE_RECONCILIATION_NEGATIVE_RETENTION_NO_MORE_PROXY_SWEEP",
         "ORIGINAL_WORKSHOP_ACTUAL_BUSINESS_WITNESS_HANDOFF",
         "RELATION_EXACT_TARGET_NODE22_BRIDGE_AND_PRODUCT_QUALIFICATION"
       ],
@@ -2676,7 +2677,7 @@
         "scopeRelease": "FOUR_SCOPES_ACTUAL_INDEPENDENT_RESEARCH_SIX_SCOPES_REFERENCE_SEALED",
         "blocked": {
           "P02_P06": "CLEARED_FOR_SUCCESSOR_RESEARCH_ACTUAL_NEGATIVE_BOUNDARY_RECORDED_ORIGINAL_RAW_OPTIONAL",
-          "P07": "SCOPED_ACTUAL_FEEDBACK_AND_EXACT_CONTEXTUAL_DM0_COMPLETE_ORIGINAL_LAW_RETENTION_AND_D1_07_OPEN",
+          "P07": "ACTUAL_FEEDBACK_AND_FRESH_EXACT_CONDITIONAL_LAW_RETENTION_NEGATIVE_FORMAL_AGGREGATE_OPEN",
           "D1_11": "FORMAL_SCOPE_DEPENDENCIES_OPEN"
         },
         "originalWorkshop": "SIMULATOR_QUALITY_AND_COMPUTE_PASS_ACTUAL_BUSINESS_WITNESS_BLOCKED"
@@ -3788,6 +3789,33 @@
         "originalLawRetention": "NOT_ESTABLISHED",
         "formalD1_09": "NOT_COMPLETE",
         "limits": "Retrospective matched comparison on already evaluated synthetic proxy/shift; no refitting or new blind test. Original law generator and readable cal/dev not located in published historical reference tree."
+      },
+      "originalLawSupplement": {
+        "status": "ACTUAL_FRESH_EXACT_CONDITIONAL_LAW_RETENTION_NEGATIVE_STATISTICAL_BOUNDARY",
+        "sourceGeneratorBlob": "5d555fb0a8a7307705c15292e20dbfd3dd0fc24a",
+        "historicalTrainBlob": "48e9266d6e58710127662c79aed438d24a2c3345",
+        "referenceAuthorComment": 7447778092,
+        "lawChecks": 224,
+        "maxDelta": 1.7763568394002505e-15,
+        "freezeCommit": "1e0443f61341ae0141aa9b72b8c87f4372f4208d",
+        "manifestSha256": "8b4e719b046ecec25d75621a95a34041ebb8e7ba4d9f691b1dee24c6466cd1bc",
+        "freshFamilies": 16,
+        "rows": 80,
+        "actualCalls": 320,
+        "job": "job_01M96AEC3D00FBCXWA1ADJZF8M",
+        "pointRetention": true,
+        "statisticalRetention": false,
+        "costIncrease": 0.041663619494714546,
+        "ci95": [
+          0.008856438543318768,
+          0.08137839205303231
+        ],
+        "coverageDrop": 0.026666666666666727,
+        "summary": "examples/evolution/decision-model/r52-p07-original-law/summary.json",
+        "raw": "examples/evolution/decision-model/r52-p07-original-law/receipts.json.gz",
+        "originalPrivateFamilyDistribution": "NOT_ESTABLISHED",
+        "formalD1_09": "NOT_COMPLETE",
+        "limits": "Exact public original conditional law checked against all readable train labels; new family sampler, fresh frozen supplemental reference after prior update, not original private generator/distribution or heldout. No model change or tuning; negative result retained."
       }
     },
     "currentEvidenceCatalog": {
@@ -3835,6 +3863,14 @@
         "entry": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-lookup.mjs",
         "gapReport": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m96-gap-report.json",
         "gapReportSha256": "2d654134a0a630b56055e26d5265d9933fa6e23171c7ed3a86f24c473d866df7"
+      },
+      "originalLawSupplement": {
+        "status": "ACTUAL_NODE22_QUERY_TESTS_PASS",
+        "sourcePins": 18,
+        "queries": 225,
+        "invalidRejected": 20,
+        "receipt": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m102-tests.jsonl",
+        "gapReport": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m102-gaps.json"
       }
     },
     "scopedDomainTransfer": {
@@ -4064,8 +4100,8 @@
             "D1-11",
             "D1-12"
           ],
-          "evidence": "Actual feedback/strong matched control, original-law retention not established",
-          "next": "Recover authorized original mechanism/source and freeze fresh disjoint retention reference; or explicit Owner research-scope adjustment. Do not reuse proxy as old law."
+          "evidence": "Exact original conditional law recovered/224 train labels matched; 320 fresh-family calls, statistical retention negative; original private family distribution not established",
+          "next": "Reconcile fresh conditional-law negative research with formal contract; no new fit or proxy sweep. If original private distribution strictly required, use normal authorized source or explicit Owner disposition."
         },
         {
           "id": "D1_FORMAL_TRANSFER",

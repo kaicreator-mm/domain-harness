@@ -12,3 +12,6 @@ Current `r52-lookup.mjs r5.2.dm1.queue-allocation/v1` exposes exact scoped queue
 
 ## R5.2 M96 contextual evidence
 The current P07 query includes the exact historical strong DM0 contextual comparison on existing proxy/shift. Relation includes Node22 semantic replay without claiming historical full package identity. Gap report reflects the completed exact mode crosswalk. Run r52-test.mjs, r52-transfer-test.mjs and r52-context-test.mjs; 17 source pins, 219 query tests and 17 rejected queries. See r52-m96-gap-report.json; old-law retention and formal qualification remain open.
+
+## R5.2 M102 exact conditional-law retention
+`lookup52(d,{scope:'P07',stratum:'original-law-fresh'})` returns four new matched actual panels and three comparisons (route filter supported). This is fresh-family evaluation of the verified original conditional law, not original private distribution or old heldout; statistical retention negative. Prior proxy/shift queries retain historical identity. Run r52-original-law-test.mjs along with earlier three tests; 18 source pins, 225 queries, 20 invalid rejects. Latest gaps r52-m102-gaps.json. Formal D1-09 aggregate and product qualification remain open.
