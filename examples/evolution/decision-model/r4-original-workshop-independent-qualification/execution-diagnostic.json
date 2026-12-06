@@ -1,0 +1,27 @@
+{
+  "status": "ACTUAL_52_WORLD_SCOPE_EXECUTION",
+  "worlds": 52,
+  "families": 16,
+  "runs": 104,
+  "uniqueRunIds": 104,
+  "counts": {
+    "linear": {
+      "trajectories": 52,
+      "policyCalls": 68,
+      "reverseCalls": 68,
+      "measurementCalls": 28,
+      "nativeSolverCalls": 43,
+      "hypotheticalSolves": 0
+    },
+    "belief": {
+      "trajectories": 52,
+      "policyCalls": 68,
+      "reverseCalls": 68,
+      "measurementCalls": 28,
+      "nativeSolverCalls": 43,
+      "hypotheticalSolves": 194
+    }
+  },
+  "refit": false,
+  "actualBusinessWitness": false
+}
