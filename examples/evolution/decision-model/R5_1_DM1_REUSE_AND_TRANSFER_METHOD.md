@@ -155,3 +155,11 @@ Use active execution policy rather than historical administrative barriers. Re-r
 - 预期损失 cal 1.6484 vs 1.7404（5.286%）、dev 1.6368 vs 1.7268（5.212%）；实际抽样 cal 1.40 vs 1.36、dev 1.20 vs 1.20。保留负面/不确定边界，不因期望改善选择产品采用；不继续重复同分区桥接或为收益调参。
 - 方法：先在真实目标验证完整表示，再运行原冻结参考和评价器；对同一评价输出比较精确指标字节、对非确定性执行 ID 比较语义，原始收据与独立资格分离。仅受影响路线桥接，其他既有证据复用。原产品 Q、Workshop 业务见证和正式研究范围不变。原历史受保护 raw 字节未核验。
 - [实际摘要](r52-relation-node22/m106-exact-target-summary.json) · [原始收据](r52-relation-node22/m106-exact-target-receipts.tar.gz)。
+
+## M107 — 前瞻准备新领域参考，避免倒签研究阶段或重复已有实验
+
+- 现有 P07/queue scoped 结果不倒签为完整正式 D1 阶段；主 Issue 的范围兼容处置建议仍待 Owner 确认。另一条合法路径是事先登记真正新机制，先完成无训练的数据/接口准备，保留 D1-10 和其他静态前驱。
+- 新 cache-freshness scope 与 queue capacity、设备二元风险机制区分：陈旧缓存预期惩罚、刷新资源成本与延期服务损失；强制失效/来源不可用由 native guard 决定。冻结两个配方、24/48 嵌套家族、固定对照候选、阈值和六分区 seed；生成器先提交 ec6e1e68fda0fe8f583d923e12a8294bb230da07。
+- 实际 CPU 任务 job_01M96CRYXW00ZPGSRCDGS35PK7 EXIT0，128 家族 640 行合法成本复核、跨分区 ID/family/visible 零交叉；6 分区均覆盖强制与多种最优动作，四个配置通过现有训练投影（320/639 legal-action rows）。仅训练 stage 无 cal/dev/research 文件；两次独立生成全文件一致。通用 core 保持原样，外层冻结单独绑定 cal。
+- 预先确定成本/权限及判定阈值，输出数据与可执行入口，不用重复旧模型来解决行政范围差异。冻结参考不等于正式训练准入；新机制有界实验必须在真实前驱允许后执行，负面结果可完成研究。当前无 fit/Workflow 新实验、无正式聚合关闭、产品 Q/真实业务见证/采用不变。
+- [冻结摘要](r52-prospective-transfer/m107-cache-reference-freeze.json) · [参考包](r52-prospective-transfer/m107-cache-reference-pack.tar.gz)。
