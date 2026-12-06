@@ -1,0 +1,28 @@
+[
+  {
+    "group": "P02",
+    "scope": "inventory-quantity",
+    "archiveName": "P02.tar.gz.aesgcm",
+    "encryptedBytes": 104568,
+    "encryptedSHA256": "ad76f2df451271bf4f060de07d268cd588e4bac4486df229eb516213a5f78206",
+    "plainArchiveSHA256": "a3749e8e6ff1b8c201a65f65ba657b0a6ef768d51550a55f72d7c3b2edbe9685",
+    "algorithm": "AES-256-GCM",
+    "format": "ASCII DHREF1 (6 bytes), 12-byte nonce, 16-byte tag, ciphertext; AAD ASCII DHREF1:<group>:<scope>",
+    "keyCustody": "separate persistent controller-host file mode 0600; workspace mode 0700",
+    "decryptByteReadback": true,
+    "splitFileReadback": 6
+  },
+  {
+    "group": "P06",
+    "scope": "evidence-choice",
+    "archiveName": "P06.tar.gz.aesgcm",
+    "encryptedBytes": 659888,
+    "encryptedSHA256": "11dbed8675db02751676e58ec66cb45cc5b781e50daa5ea7db32c837a601a3b6",
+    "plainArchiveSHA256": "ea1a5def2a3fdeb6fecc7a0ba8b524e6a28c369d2060a86956832ce53952067d",
+    "algorithm": "AES-256-GCM",
+    "format": "ASCII DHREF1 (6 bytes), 12-byte nonce, 16-byte tag, ciphertext; AAD ASCII DHREF1:<group>:<scope>",
+    "keyCustody": "separate persistent controller-host file mode 0600; workspace mode 0700",
+    "decryptByteReadback": true,
+    "splitFileReadback": 6
+  }
+]
