@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
-import {loadEvidence} from '../r5_1-boundary-catalog/r52-lookup.mjs';
+import {loadEvidence,feedbackEvidence} from '../r5_1-boundary-catalog/r52-lookup.mjs';
 const read=(path,blob)=>{const b=readFileSync(new URL(path,import.meta.url));assert.equal(createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex'),blob);return JSON.parse(b)};
 const profiles={
  'tabular-outcome':{scope:'tabular-risk',objective:'binary-outcome',baseline:'Observed-outcome frequency / interaction logistic plus native expected-cost decision',need:'Decision depends on an observed binary outcome not fixed by native rules',source:'observed-outcome',boundary:'Only observed labels; no fabricated counterfactual failure labels',entry:'Existing registered batch; new outcome contract needs a source adapter'},
@@ -13,7 +13,7 @@ const profiles={
  'graph-choice':{scope:'topology-dependency',baseline:'Exact graph query, explicit two-hop aggregate and local scorer',need:'Multi-hop topology changes candidate action utility',source:'eligible-graph-candidate-cost',boundary:'Graph-family split, relabel/permutation checks; no arbitrary graph solver claim',entry:'Existing registered GNN batch; novel graph adapter required'},
  'bounded-quantity':{group:'P02',baseline:'Native inventory optimizer using matched forecast/statistical cost plus direct cost control',need:'Numeric prediction and legal finite quantity optimization',source:'demand-and-legal-cost',boundary:'Predictor + native finite minimization; not general coupled allocation',entry:'Existing P02 successor implementation; new contract and adapter required'},
  'evidence-choice':{group:'P06',baseline:'Finite belief DP / explicit evidence-cost policy',need:'Bounded sequential observations alter expected terminal cost',source:'authorized-evidence-transition',boundary:'Actual observation result must precede next decision; no hidden truth in projection',entry:'Existing P06 successor implementation; new contract and adapter required'},
- 'feedback-update':{group:'P07',baseline:'Unchanged exact prior + equal-budget old-only replay + frozen strong DM0',need:'Actual selected-action feedback with support and identifiable update gain',source:'selected-action-observed-feedback',boundary:'No unobserved labels, forced exploration or proxy-as-old-law retention',entry:'Existing P07 scoped feedback collector/update; original-law retention remains open'}
+ 'feedback-update':{group:'P07',baseline:'Unchanged exact prior + equal-budget old-only replay + frozen strong DM0',need:'Actual selected-action feedback with support and identifiable update gain',source:'selected-action-observed-feedback',boundary:'No unobserved labels, forced exploration or proxy-as-old-law retention',entry:'Existing P07 scoped feedback collector/update; fresh exact conditional-law retention negative; v2 source insufficient; no repeat of existing scope'}
 };
 export function planDomain(input,evidence=loadEvidence()){
  assert(input&&typeof input==='object'&&!Array.isArray(input));
@@ -45,7 +45,7 @@ export function planDomain(input,evidence=loadEvidence()){
     status:'HYPOTHESIS_FOR_NEW_SCOPE_NOT_QUALIFIED'});
   }
  }else if(p.group==='P07'){
-  options.push({route:'warm-start-logistic',objective:'selected-action-feedback-BCE',modes:['TM06','TM09'],evidence:{collection:evidence.feedback.actualCollection,postUpdate:evidence.feedback.actualPostUpdate,positiveUtility:evidence.feedbackControl.positiveUtilityCount,oldLawRetention:evidence.feedbackControl.originalLawRetention},status:'SCOPED_NEGATIVE_RESEARCH_ORIGINAL_LAW_OPEN'});
+  options.push({route:'warm-start-logistic',objective:'selected-action-feedback-BCE',modes:['TM06','TM09'],evidence:{collection:evidence.feedback.actualCollection,postUpdate:evidence.feedback.actualPostUpdate,positiveUtility:evidence.feedbackControl.positiveUtilityCount,...feedbackEvidence(evidence)},status:'SCOPED_NEGATIVE_RESEARCH_SOURCE_STOP_RETAINED'});
  }else{
   const kind=p.group==='P02'?'inventory-quantity':'evidence-choice';
   for(const route of [...new Set(evidence.successor.results.filter(x=>x.kind===kind&&x.mode==='MODEL').map(x=>x.route))]){
@@ -54,6 +54,7 @@ export function planDomain(input,evidence=loadEvidence()){
   }
  }
  assert(options.length>0);
+ if(p.group==='P07')return {...common,status:'BOUNDED_RESEARCH_PLAN',hypothesis:p.need,baseline:p.baseline,dataContract:p.source,boundary:p.boundary,entry:p.entry,options,next:['Preserve completed negative research and v2 NOT_ESTIMABLE stop','Do not repeat existing fit, proxy, seed or budget','Assess genuinely new authorized observation mechanism only if justified','Freeze new source support and minimum class/family thresholds before collection','Stop NOT_ESTIMABLE if floors fail; no forced exploration','No automatic candidate selection or adoption'],limits:['New scope requires evidence of new source value; no repeat of existing scope.','No product Q or external authority.']};
  return {...common,status:'BOUNDED_RESEARCH_PLAN',hypothesis:p.need,baseline:p.baseline,dataContract:p.source,boundary:p.boundary,entry:p.entry,options,
   next:['Register immutable task, decision-time visibility, native mask, costs, and source authority',
    'Measure strong DM0 and simpler learning control on matched development cases',
