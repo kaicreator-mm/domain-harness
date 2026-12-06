@@ -14,3 +14,9 @@ The two local technical bundles and Drive checksums from #1856/7452691572 and #7
 
 ## Remaining scope
 P02/P06 new research reference (r5_1-p02-p06-reference-handoff.json) and execution, Workshop original witness/qualification, P07 independent feedback source, D1-07 resource/portfolio evidence, D1-08 bounded P1 disposition, common generation and two actual independently referenced domains. No DAG status change or release.
+
+## M63 — discriminate mechanisms before independent reference seal
+P02/P06 independent author #1856/7453105477 actually reconstructed the original law with 300 starts/960 states and zero maximum cost difference. The first P02 draft had positive purchase optimal in only 2/80, 6/80 and 1/80 starts. Do not seal merely because families and sample counts meet a numerical quota. Require sufficient economically feasible positive purchase, zero quantity, budget restriction and defer discrimination before model exposure. P06 possible-return pairs are reference-side potential, not actual model-reached observations; finite state repeats limit novelty claims. Independent author retains custody; the incomplete receipt is not a seal. Keep coverage diagnostics separate from performance thresholds. No old product Q or candidate test.
+
+## M64 — shared generation must reproduce existing artifacts
+Exact prior portable trainer and sealed loader reused; new orchestration regenerated both old logistic assets and consumed-row hashes byte-identically, and exercised a distinct cost-sensitive queue fixture. Four actual fits and 1416 cross-runtime predictions, 16 actual ordinary SDK calls and 12 rejected requests. Technical cost fixture is not a registered independent domain. Distinguish shared-core technical validation from D1-11 independent transfer. Preserve cached SDK identity, source pin and model digest; do not claim fresh SDK qualification.
