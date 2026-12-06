@@ -3763,6 +3763,31 @@
       "originalLawRetention": "NOT_ESTABLISHED",
       "formalD1_09": "NOT_COMPLETE",
       "qualification": "RESEARCH_ONLY_NO_ADOPTION"
+    },
+    "currentEvidenceCatalog": {
+      "status": "ACTUAL_CURRENT_EVIDENCE_QUERY_PASS_AGGREGATES_OPEN",
+      "sourceHead": "a5e94923a0a1a9be79f2dfca267a8a7dc34ec5ae",
+      "entry": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-lookup.mjs",
+      "test": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-test.mjs",
+      "receipt": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-test-receipt.json",
+      "receiptSha256": "60e52c9877a59c6066a04dfbaae19213ed2cfb5aad62587c797cf5150703f9f1",
+      "gapReport": "examples/evolution/decision-model/r5_1-boundary-catalog/gap-report.json",
+      "gapReportSha256": "7591b2ccb0f2a30bb8be14654ff4c12a2a4496b06d0c3c69cd5f07520735bcc2",
+      "sourcePins": 9,
+      "queries": {
+        "original": 96,
+        "resources": 44,
+        "successor": 36,
+        "relation": 4,
+        "feedback": 6,
+        "other": 3,
+        "invalidRejected": 12
+      },
+      "modeRows": 20,
+      "gapGroups": 7,
+      "modelTraining": "NOT_RUN",
+      "qualification": "NO_NEW_QUALIFICATION",
+      "release": "NO"
     }
   }
 }
