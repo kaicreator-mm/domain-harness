@@ -2439,10 +2439,28 @@
         "D1-03"
       ],
       "preparedNext": [
+        "P02_P06_AUTHORIZED_ORIGINAL_RECEIPT_CUSTODY_HANDOFF",
         "P07_REFERENCE_PREPARATION",
         "ORIGINAL_WORKSHOP_ACTUAL_BUSINESS_WITNESS_HANDOFF",
         "RELATION_INDEPENDENT_CAL_DEV_BRIDGE"
       ],
+      "p02p06ReceiptHandoff": {
+        "ownerAuthorization": {"issue": 1847, "comment": 7458068160},
+        "executionTask": {"issue": 1856, "comment": 7458074343},
+        "originalTaskComment": 7453482392,
+        "partialExecutionComment": 7453644747,
+        "priorEvidenceHead": "a81c7c0d805b59c4e577ed69df478c534781ed5f",
+        "status": "OWNER_AUTHORIZED_RECOVERY_PENDING",
+        "historicalSDKTrajectoriesVerified": 4700,
+        "historicalMetricPanelsMatched": 24,
+        "originalRawReceiptVerification": {"P02": {"verified": 0, "required": 14}, "P06": {"verified": 0, "required": 10}},
+        "frozenResearch": {"P02": {"executed": 0, "planned": 1680}, "P06": {"executed": 0, "planned": 9600}},
+        "scopeAdmission": "NOT_GRANTED_PENDING_ORIGINAL_RECEIPT_MATCH",
+        "contractChange": "NONE",
+        "unrecoverableDisposition": "OWNER_SEPARATE_DECISION_REQUIRED",
+        "productQ": "NOT_AUTHORIZED_BY_THIS_HANDOFF",
+        "release": "NO"
+      },
       "independentAdmission": 7447244591,
       "training": "ACTUAL_32_FROZEN_CANDIDATES_INDEPENDENT_RESEARCH_EXECUTED",
       "researchPreparation": {
@@ -2617,7 +2635,7 @@
         "formalTraining": "ACTUAL_32_FROZEN_CANDIDATES",
         "scopeRelease": "FOUR_SCOPES_ACTUAL_INDEPENDENT_RESEARCH_SIX_SCOPES_REFERENCE_SEALED",
         "blocked": {
-          "P02_P06": "ORIGINAL_RAW_RECEIPT_AUTHORITY_PENDING",
+          "P02_P06": "OWNER_AUTHORIZED_ORIGINAL_RAW_RECEIPT_RECOVERY_AND_MATCH_PENDING",
           "P07": "INDEPENDENT_SOURCE_REFERENCE_PENDING",
           "D1_11": "FORMAL_SCOPE_DEPENDENCIES_OPEN"
         },
