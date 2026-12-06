@@ -1,0 +1,734 @@
+{
+  "schema": "dm1-registered-batch-entry/v1",
+  "sourceHead": "2bf55398100bc7e7cd6efad49f5d46d719c3d9ed",
+  "referenceManifestSha256": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec",
+  "registrationBlob": "81663a8986e597ec36aa9d762a9cd673d73b68f5",
+  "thresholdPolicyDigest": "d7c2af2643ea2042053f1fc3f38c7c25802d640c41ab9d35a348399b476b7770",
+  "batches": [
+    {
+      "id": "tabular",
+      "dir": "",
+      "trainer": "sealed_tabular.py",
+      "args": "root-out-node",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "sourcePins": [
+        {
+          "path": "sealed_tabular.py",
+          "blob": "1504dc6bcf2e2e264a4328dcf06cf491dd26b1ef"
+        },
+        {
+          "path": "tabular_train.py",
+          "blob": "585ac3b7712ea2eca443f9dd41cca08da5e39948"
+        },
+        {
+          "path": "tabular_runtime.mjs",
+          "blob": "10fa2b8680c8b6b23f40f9042fe21f52859d8d28"
+        },
+        {
+          "path": "tabular_workflow.mjs",
+          "blob": "7433d6f423a55f31cac6d4a3e244a5450ed046a3"
+        },
+        {
+          "path": "workflow_fixture.mjs",
+          "blob": "1302a3f844b13c1fa4d50972ec117d80970b516c"
+        },
+        {
+          "path": "make_fixture.py",
+          "blob": "38ce440b1f72250c3431b323a91236dba145b99f"
+        },
+        {
+          "path": "implementation-receipt.json",
+          "blob": "a5a2a1cc775e1ba95018773b50ff7518937aefc5"
+        }
+      ],
+      "receipt": {
+        "blob": "ba9f15351a97cd152d3940384c9d1bbf107e0af7",
+        "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+        "path": "examples/evolution/decision-model/r5_1-training/trained-tabular-67ad5ffb/receipt.json",
+        "sha256": "5fd059ccfa8b62850ac2224f8ed558fb5f53625dca90b7b945b43ea2f16c8332"
+      },
+      "rows": [
+        {
+          "recipe": "tabular-risk-01",
+          "families": 24,
+          "recipeDigest": "1eac50d7ae645223fea262a1df808b8f5e40e3ea3b7220b1a9e3cb0da1ff0833",
+          "coverageRowDigest": "2c56713e39ebce7dffaa58d255b11fc831c8dd0812c8fe83d6caae2e10b7a0e1",
+          "asset": {
+            "blob": "b48b33d357011d78872ebf40256991f4353fd3a6",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/trained-tabular-67ad5ffb/tabular-risk-01-24.json",
+            "sha256": "235406769686cc9ff00d5adebcf4d0ed00dd691cd189f8377f2d8d4b7c1d0175"
+          },
+          "consumedDigest": "c3345b52ffdde1985e9886c1889d6932a70237da8f18965f4e9c49602003a770",
+          "rows": 112,
+          "trainSplitDigest": "dc3060404c0c461359f65f19933b7cf48dd8a133747bc65ba802af20c14b1407",
+          "trainExportSha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        },
+        {
+          "recipe": "tabular-risk-01",
+          "families": 48,
+          "recipeDigest": "1eac50d7ae645223fea262a1df808b8f5e40e3ea3b7220b1a9e3cb0da1ff0833",
+          "coverageRowDigest": "2c56713e39ebce7dffaa58d255b11fc831c8dd0812c8fe83d6caae2e10b7a0e1",
+          "asset": {
+            "blob": "3199f53f2ad9997e6334b144eb8b61838f20283b",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/trained-tabular-67ad5ffb/tabular-risk-01-48.json",
+            "sha256": "85c65632aedfc80b5992aa0637c0b628bf1b03f112b0d36d4f5565241e8b699c"
+          },
+          "consumedDigest": "6c65a70ee2d6a9b0299d3401ac305bf0d57e97fb4c26524914e2c6e444aaa9e3",
+          "rows": 224,
+          "trainSplitDigest": "dc3060404c0c461359f65f19933b7cf48dd8a133747bc65ba802af20c14b1407",
+          "trainExportSha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        },
+        {
+          "recipe": "tabular-risk-02",
+          "families": 24,
+          "recipeDigest": "c0a0a032d78490aa892a9891a0b8c8af3a1bfed035aed2486027414a557a56c4",
+          "coverageRowDigest": "e83af51b9d50e6e73bd9e7f7b6ec87e018fc5a2edb89dca56a62dbb5cec5e09a",
+          "asset": {
+            "blob": "f0a3f32f9054406b44efa3ad1beec0cbd2868b16",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/trained-tabular-67ad5ffb/tabular-risk-02-24.json",
+            "sha256": "a303d7d36d1d71f35c5aca696a3090941a18e07360c5640adef940917a4a994b"
+          },
+          "consumedDigest": "667f183102b98ba5f4aed7ffd21968012db1deb7c5a808cc60feaac2c6da785a",
+          "rows": 324,
+          "trainSplitDigest": "dc3060404c0c461359f65f19933b7cf48dd8a133747bc65ba802af20c14b1407",
+          "trainExportSha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        },
+        {
+          "recipe": "tabular-risk-02",
+          "families": 48,
+          "recipeDigest": "c0a0a032d78490aa892a9891a0b8c8af3a1bfed035aed2486027414a557a56c4",
+          "coverageRowDigest": "e83af51b9d50e6e73bd9e7f7b6ec87e018fc5a2edb89dca56a62dbb5cec5e09a",
+          "asset": {
+            "blob": "3026026b8749ea2eeeb40ad8b0a4ee54b2f5d2d3",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/trained-tabular-67ad5ffb/tabular-risk-02-48.json",
+            "sha256": "388603f73bffb52c587489deb6dfb8e6a1adac9397e3e83c0e5ca5dcdb191b4a"
+          },
+          "consumedDigest": "636685a9c689ea81f0e262c9e959e41a7685729328299cbe749ada9f1d3c2b91",
+          "rows": 648,
+          "trainSplitDigest": "dc3060404c0c461359f65f19933b7cf48dd8a133747bc65ba802af20c14b1407",
+          "trainExportSha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        },
+        {
+          "recipe": "tabular-risk-03",
+          "families": 24,
+          "recipeDigest": "4a38f9efd8dd5e4435fc10529d7b2829971f15742f92f2276a685da3efa6ee1e",
+          "coverageRowDigest": "6b268c2d61e8f48e0b26b5a9064cb07048cccce41e8cfbf55a3662f3fa34ac3f",
+          "asset": {
+            "blob": "e3c8b8bca22ee04e79e3451855d31e1ed01388c4",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/trained-tabular-67ad5ffb/tabular-risk-03-24.json",
+            "sha256": "20997657ca652796b3964d51571b2d4e31458b6aaa3ec9e134616599c88f51e7"
+          },
+          "consumedDigest": "c3345b52ffdde1985e9886c1889d6932a70237da8f18965f4e9c49602003a770",
+          "rows": 112,
+          "trainSplitDigest": "dc3060404c0c461359f65f19933b7cf48dd8a133747bc65ba802af20c14b1407",
+          "trainExportSha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        },
+        {
+          "recipe": "tabular-risk-03",
+          "families": 48,
+          "recipeDigest": "4a38f9efd8dd5e4435fc10529d7b2829971f15742f92f2276a685da3efa6ee1e",
+          "coverageRowDigest": "6b268c2d61e8f48e0b26b5a9064cb07048cccce41e8cfbf55a3662f3fa34ac3f",
+          "asset": {
+            "blob": "4989adc2d6e0c59bb6a04f498a59d4d52eab97c1",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/trained-tabular-67ad5ffb/tabular-risk-03-48.json",
+            "sha256": "564d0303fe5a1ddb93c36a0d4b6b0c479fe83c3bc6abb9b48cab63ce243a7342"
+          },
+          "consumedDigest": "6c65a70ee2d6a9b0299d3401ac305bf0d57e97fb4c26524914e2c6e444aaa9e3",
+          "rows": 224,
+          "trainSplitDigest": "dc3060404c0c461359f65f19933b7cf48dd8a133747bc65ba802af20c14b1407",
+          "trainExportSha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        },
+        {
+          "recipe": "tabular-risk-04",
+          "families": 24,
+          "recipeDigest": "5959b8a5e1401959dd316a01344f77ddb186855c6320e03d0fa728eb1bc65ee6",
+          "coverageRowDigest": "7193a4a06a84866628b1ebe3f0c287bdefaa973d78ba1fac24fe28b5b0a172ce",
+          "asset": {
+            "blob": "c1a89896b5890f8444a6c8a0e066846404000bcc",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/trained-tabular-67ad5ffb/tabular-risk-04-24.json",
+            "sha256": "960ca5ca1d2291cb74e0a5d367e8fcc731c77ca8dc0e3e59d4be80c18c4f068e"
+          },
+          "consumedDigest": "667f183102b98ba5f4aed7ffd21968012db1deb7c5a808cc60feaac2c6da785a",
+          "rows": 324,
+          "trainSplitDigest": "dc3060404c0c461359f65f19933b7cf48dd8a133747bc65ba802af20c14b1407",
+          "trainExportSha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        },
+        {
+          "recipe": "tabular-risk-04",
+          "families": 48,
+          "recipeDigest": "5959b8a5e1401959dd316a01344f77ddb186855c6320e03d0fa728eb1bc65ee6",
+          "coverageRowDigest": "7193a4a06a84866628b1ebe3f0c287bdefaa973d78ba1fac24fe28b5b0a172ce",
+          "asset": {
+            "blob": "ad859248e8876c11612d425ebffc64ba2b21891f",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/trained-tabular-67ad5ffb/tabular-risk-04-48.json",
+            "sha256": "57a2eb56aa8ca33d3012bf8cb4c13b0cfe20ac7f203312e8c8fd4a4935961c9b"
+          },
+          "consumedDigest": "636685a9c689ea81f0e262c9e959e41a7685729328299cbe749ada9f1d3c2b91",
+          "rows": 648,
+          "trainSplitDigest": "dc3060404c0c461359f65f19933b7cf48dd8a133747bc65ba802af20c14b1407",
+          "trainExportSha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        },
+        {
+          "recipe": "tabular-risk-05",
+          "families": 24,
+          "recipeDigest": "5d34dbb96b718476948dffad07688f9141001c1951c56924b50de9d6c4fd1861",
+          "coverageRowDigest": "68268d71cd70ef0414d77f9391add79c4880e6582b62670f35ba603fd32df241",
+          "asset": {
+            "blob": "8c569f816a4a128aa0201497283e57e4a46450e2",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/trained-tabular-67ad5ffb/tabular-risk-05-24.json",
+            "sha256": "33ba273f53d99f0296a651eeb7e6afddc24965b984544f2227a683660610da1f"
+          },
+          "consumedDigest": "c3345b52ffdde1985e9886c1889d6932a70237da8f18965f4e9c49602003a770",
+          "rows": 112,
+          "trainSplitDigest": "dc3060404c0c461359f65f19933b7cf48dd8a133747bc65ba802af20c14b1407",
+          "trainExportSha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        },
+        {
+          "recipe": "tabular-risk-05",
+          "families": 48,
+          "recipeDigest": "5d34dbb96b718476948dffad07688f9141001c1951c56924b50de9d6c4fd1861",
+          "coverageRowDigest": "68268d71cd70ef0414d77f9391add79c4880e6582b62670f35ba603fd32df241",
+          "asset": {
+            "blob": "0d5827727b79c3e7258267581a0815519f793b4d",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/trained-tabular-67ad5ffb/tabular-risk-05-48.json",
+            "sha256": "348cb9bcf01911718f0ecc88147b19fa80cd2b7841faad1d784da45a1eda2c27"
+          },
+          "consumedDigest": "6c65a70ee2d6a9b0299d3401ac305bf0d57e97fb4c26524914e2c6e444aaa9e3",
+          "rows": 224,
+          "trainSplitDigest": "dc3060404c0c461359f65f19933b7cf48dd8a133747bc65ba802af20c14b1407",
+          "trainExportSha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        },
+        {
+          "recipe": "tabular-risk-06",
+          "families": 24,
+          "recipeDigest": "cb1b17036916aec89d48e36edde5c6bc884ac6b716e20cd4a96cdff06ceefb39",
+          "coverageRowDigest": "615552afc4a356c0328d2053ca1cb45aecd1d4c99294cec6bc747d3d291e3160",
+          "asset": {
+            "blob": "f47403890fe1155111073d7bdf5ca97956dbaa6f",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/trained-tabular-67ad5ffb/tabular-risk-06-24.json",
+            "sha256": "21ec5b44f89f8e4e4fa1d7ce95da4ddf25b06ee56da33b7d84b351e04dce7324"
+          },
+          "consumedDigest": "667f183102b98ba5f4aed7ffd21968012db1deb7c5a808cc60feaac2c6da785a",
+          "rows": 324,
+          "trainSplitDigest": "dc3060404c0c461359f65f19933b7cf48dd8a133747bc65ba802af20c14b1407",
+          "trainExportSha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        },
+        {
+          "recipe": "tabular-risk-06",
+          "families": 48,
+          "recipeDigest": "cb1b17036916aec89d48e36edde5c6bc884ac6b716e20cd4a96cdff06ceefb39",
+          "coverageRowDigest": "615552afc4a356c0328d2053ca1cb45aecd1d4c99294cec6bc747d3d291e3160",
+          "asset": {
+            "blob": "5e72ca8735adde1a9cd5f0a19bd25d2581d60110",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/trained-tabular-67ad5ffb/tabular-risk-06-48.json",
+            "sha256": "0eafb3b3886157f99a051b932f71e37e2c23432287b3143e1db48fb15eae7a48"
+          },
+          "consumedDigest": "636685a9c689ea81f0e262c9e959e41a7685729328299cbe749ada9f1d3c2b91",
+          "rows": 648,
+          "trainSplitDigest": "dc3060404c0c461359f65f19933b7cf48dd8a133747bc65ba802af20c14b1407",
+          "trainExportSha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        }
+      ]
+    },
+    {
+      "id": "extended",
+      "dir": "extended-tabular/",
+      "trainer": "extended_train.py",
+      "args": "root-out-node",
+      "scope": "r5.1.dm1.tabular-risk/v1",
+      "sourcePins": [
+        {
+          "path": "extended-tabular/extended_train.py",
+          "blob": "f019d497c5114bcd9796c29bb8b70c84eb1bae24"
+        },
+        {
+          "path": "extended-tabular/extended_runtime.mjs",
+          "blob": "2818a696b6fc1022d339853b3fe4a6d3780fea38"
+        },
+        {
+          "path": "extended-tabular/extended_workflow.mjs",
+          "blob": "4118bbfbd191bc08f2197a8e5b723959c3bdcdcf"
+        },
+        {
+          "path": "sealed_tabular.py",
+          "blob": "1504dc6bcf2e2e264a4328dcf06cf491dd26b1ef"
+        },
+        {
+          "path": "tabular_train.py",
+          "blob": "585ac3b7712ea2eca443f9dd41cca08da5e39948"
+        }
+      ],
+      "receipt": {
+        "blob": "d574351b7de549f80221239c6a48c7e891386011",
+        "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+        "path": "examples/evolution/decision-model/r5_1-training/extended-tabular/models/receipt.json",
+        "sha256": "4e6a9cdd74fc6bd746059a890eb8575fa8a5c74e2c83df0891a2cfef0f51229d"
+      },
+      "rows": [
+        {
+          "recipe": "tabular-risk-07",
+          "families": 24,
+          "recipeDigest": "517af6629738132d465e28aba241916a67a2500c8e863d814214220cd000bb32",
+          "coverageRowDigest": "8413977450331c1ce60aadca88806227a9723eea0a638d60c24a8b8eacc1562d",
+          "asset": {
+            "blob": "eb9db1131b1b4d6639abb0d356af9795c48ec9e0",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/extended-tabular/models/tabular-risk-07-24.json",
+            "sha256": "2914e415db7e79ff7581c973e7f1a2f56b8908ea01d1c16aac67dabe0f0daccb"
+          },
+          "consumedDigest": "c3345b52ffdde1985e9886c1889d6932a70237da8f18965f4e9c49602003a770",
+          "rows": 112,
+          "trainSplitDigest": "dc3060404c0c461359f65f19933b7cf48dd8a133747bc65ba802af20c14b1407",
+          "trainExportSha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        },
+        {
+          "recipe": "tabular-risk-07",
+          "families": 48,
+          "recipeDigest": "517af6629738132d465e28aba241916a67a2500c8e863d814214220cd000bb32",
+          "coverageRowDigest": "8413977450331c1ce60aadca88806227a9723eea0a638d60c24a8b8eacc1562d",
+          "asset": {
+            "blob": "2c9e2b96788feec855c65ff59f25711e1769aa0e",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/extended-tabular/models/tabular-risk-07-48.json",
+            "sha256": "54a9e89f769aca3f79a4776cdc7f5eb43e585ca9b092ae5c3df0f670fe0c4d11"
+          },
+          "consumedDigest": "6c65a70ee2d6a9b0299d3401ac305bf0d57e97fb4c26524914e2c6e444aaa9e3",
+          "rows": 224,
+          "trainSplitDigest": "dc3060404c0c461359f65f19933b7cf48dd8a133747bc65ba802af20c14b1407",
+          "trainExportSha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        },
+        {
+          "recipe": "tabular-risk-08",
+          "families": 24,
+          "recipeDigest": "00a1a011ac4df16a771cd62a1c6d85189033a096b8571378b34d2461cf47e277",
+          "coverageRowDigest": "e7a30964389705b22b20cf0a80f29e6fa4903dbc43ecb3e3ea07337ab554ebb7",
+          "asset": {
+            "blob": "d27bc1f95ed98db1fc4692ecdf4e8c6954076a8d",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/extended-tabular/models/tabular-risk-08-24.json",
+            "sha256": "ec46626197f4252a825937bf7ec2b29b164787afc31b464b6f0ab2340aa5aa8f"
+          },
+          "consumedDigest": "667f183102b98ba5f4aed7ffd21968012db1deb7c5a808cc60feaac2c6da785a",
+          "rows": 324,
+          "trainSplitDigest": "dc3060404c0c461359f65f19933b7cf48dd8a133747bc65ba802af20c14b1407",
+          "trainExportSha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        },
+        {
+          "recipe": "tabular-risk-08",
+          "families": 48,
+          "recipeDigest": "00a1a011ac4df16a771cd62a1c6d85189033a096b8571378b34d2461cf47e277",
+          "coverageRowDigest": "e7a30964389705b22b20cf0a80f29e6fa4903dbc43ecb3e3ea07337ab554ebb7",
+          "asset": {
+            "blob": "966a8c19348b7e4d7871ebdf31da495ae3720936",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/extended-tabular/models/tabular-risk-08-48.json",
+            "sha256": "a21cdf2d4a810d30e0858dc701dee28e49bbc7f76c86c8eaf39410162240e451"
+          },
+          "consumedDigest": "636685a9c689ea81f0e262c9e959e41a7685729328299cbe749ada9f1d3c2b91",
+          "rows": 648,
+          "trainSplitDigest": "dc3060404c0c461359f65f19933b7cf48dd8a133747bc65ba802af20c14b1407",
+          "trainExportSha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        },
+        {
+          "recipe": "tabular-risk-09",
+          "families": 24,
+          "recipeDigest": "5f3d69f4540ecef5a0df50bfc51d039b5fef036c671f03b9e705f68b33045047",
+          "coverageRowDigest": "41b0de2381a44b1ba0fc1affe463522975592df7df7502f12e786c06b156fdfe",
+          "asset": {
+            "blob": "fef9183df47ddd3e4d26a191d711a15776bf6d9c",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/extended-tabular/models/tabular-risk-09-24.json",
+            "sha256": "5ac22457401ecee04a64c143ebf89a10be57a51c8a1a1e1bbfbbaa90e3773587"
+          },
+          "consumedDigest": "c3345b52ffdde1985e9886c1889d6932a70237da8f18965f4e9c49602003a770",
+          "rows": 112,
+          "trainSplitDigest": "dc3060404c0c461359f65f19933b7cf48dd8a133747bc65ba802af20c14b1407",
+          "trainExportSha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        },
+        {
+          "recipe": "tabular-risk-09",
+          "families": 48,
+          "recipeDigest": "5f3d69f4540ecef5a0df50bfc51d039b5fef036c671f03b9e705f68b33045047",
+          "coverageRowDigest": "41b0de2381a44b1ba0fc1affe463522975592df7df7502f12e786c06b156fdfe",
+          "asset": {
+            "blob": "7a46f026a7efdfbec3214506715db6e92bf5031e",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/extended-tabular/models/tabular-risk-09-48.json",
+            "sha256": "fee44836f654c4c7094fb96f108215422ade2797ce0ef2ba048d225eb6a25549"
+          },
+          "consumedDigest": "6c65a70ee2d6a9b0299d3401ac305bf0d57e97fb4c26524914e2c6e444aaa9e3",
+          "rows": 224,
+          "trainSplitDigest": "dc3060404c0c461359f65f19933b7cf48dd8a133747bc65ba802af20c14b1407",
+          "trainExportSha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        },
+        {
+          "recipe": "tabular-risk-10",
+          "families": 24,
+          "recipeDigest": "e6529c79a0950d58ee14f683cac3b77abe5093f6de6ce655f296bd7f35c8b22c",
+          "coverageRowDigest": "3551359b08621f1fff84b1e9c7d8fb74140398475291e9bec248686c5c7529ad",
+          "asset": {
+            "blob": "270265684c9d3b5719352641c8f45cbfdfbe2975",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/extended-tabular/models/tabular-risk-10-24.json",
+            "sha256": "0b77f1d057dd7f303475b22815eaed5ca1054a88b7f63d3ebd85c9661c5876e3"
+          },
+          "consumedDigest": "667f183102b98ba5f4aed7ffd21968012db1deb7c5a808cc60feaac2c6da785a",
+          "rows": 324,
+          "trainSplitDigest": "dc3060404c0c461359f65f19933b7cf48dd8a133747bc65ba802af20c14b1407",
+          "trainExportSha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        },
+        {
+          "recipe": "tabular-risk-10",
+          "families": 48,
+          "recipeDigest": "e6529c79a0950d58ee14f683cac3b77abe5093f6de6ce655f296bd7f35c8b22c",
+          "coverageRowDigest": "3551359b08621f1fff84b1e9c7d8fb74140398475291e9bec248686c5c7529ad",
+          "asset": {
+            "blob": "7123ee8ceb5c2fd92176b3222ab6dc3bcadfcade",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/extended-tabular/models/tabular-risk-10-48.json",
+            "sha256": "298ecb5ab1094aafb8644fa1f310c63d411c8bd1c0ae30d686eecb9daa2f6c6b"
+          },
+          "consumedDigest": "636685a9c689ea81f0e262c9e959e41a7685729328299cbe749ada9f1d3c2b91",
+          "rows": 648,
+          "trainSplitDigest": "dc3060404c0c461359f65f19933b7cf48dd8a133747bc65ba802af20c14b1407",
+          "trainExportSha256": "27ca83693f5947809b234e80cb23503e0187e6fc013f3c93dd55843285800575",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        }
+      ]
+    },
+    {
+      "id": "set",
+      "dir": "set-ranking/",
+      "trainer": "set_train.py",
+      "args": "root-node",
+      "scope": "r5.1.dm1.set-ranking/v1",
+      "sourcePins": [
+        {
+          "path": "set-ranking/set_train.py",
+          "blob": "ae9fe50f8c11223a58aaa8cf18f5dd5a15325b34"
+        },
+        {
+          "path": "set-ranking/set_runtime.mjs",
+          "blob": "ed133746527c8d8d8f5bb632ac91fa40d72ff5df"
+        },
+        {
+          "path": "set-ranking/set_workflow.mjs",
+          "blob": "ca9a6d012988fa8a4891ac0c095abd0105b77489"
+        },
+        {
+          "path": "set-ranking/set_fixture.mjs",
+          "blob": "0ea9ebf884d1946ee8d9aa1613024975ec985967"
+        }
+      ],
+      "receipt": {
+        "blob": "79b9eb0acc7b448c7eff7588c0dcd72b6c318aa9",
+        "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+        "path": "examples/evolution/decision-model/r5_1-training/set-ranking/models/receipt.json",
+        "sha256": "56b93943389dbc3e7aa1163ec2de942998d93e2c5186c9805428a5dab63c7849"
+      },
+      "rows": [
+        {
+          "recipe": "set-ranking-01",
+          "families": 24,
+          "recipeDigest": "4070389d9a8cd5f84ee419690ec63e2a8d0fc8fefd2df53c298e51dfe268c4cb",
+          "coverageRowDigest": "c43c9b8c95e239b09d5b2dcc86e38a97f8ea417d88d9f4eef3d58627d07c2048",
+          "asset": {
+            "blob": "52561d24c310c5fe996d3066de2facf1ff5ccd79",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/set-ranking/models/set-ranking-01-24.json",
+            "sha256": "3d3c5b29a2428f4d9f5cd0524c6e4c32e4a40d50ac12d772f9cead8bf66eda46"
+          },
+          "consumedDigest": "ea369c19591b8d7865ee24b8f20011171b1cb9c72d6a5d8bb56a14480ffdc950",
+          "rows": 490,
+          "trainSplitDigest": "b2bd384ce6e115b4b24c3bfd87139dd579d1211284867553e1feedeb65250001",
+          "trainExportSha256": "35c86db46e058da70907f8e1251d96002d3f8efa5d822bb14ed5d058a9dd1276",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        },
+        {
+          "recipe": "set-ranking-01",
+          "families": 48,
+          "recipeDigest": "4070389d9a8cd5f84ee419690ec63e2a8d0fc8fefd2df53c298e51dfe268c4cb",
+          "coverageRowDigest": "c43c9b8c95e239b09d5b2dcc86e38a97f8ea417d88d9f4eef3d58627d07c2048",
+          "asset": {
+            "blob": "f80114072b73484feca59ad75d7c70530f7e67eb",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/set-ranking/models/set-ranking-01-48.json",
+            "sha256": "2dc921c9a4cfecf7e26e0260bdae78134254c83fc4196c00e006786dfabb46f5"
+          },
+          "consumedDigest": "6639e77022c37fda55e4633454e0af4958340158035cea14ddbec35434c89b30",
+          "rows": 990,
+          "trainSplitDigest": "b2bd384ce6e115b4b24c3bfd87139dd579d1211284867553e1feedeb65250001",
+          "trainExportSha256": "35c86db46e058da70907f8e1251d96002d3f8efa5d822bb14ed5d058a9dd1276",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        },
+        {
+          "recipe": "set-ranking-02",
+          "families": 24,
+          "recipeDigest": "a505b50206089551a32eb46f28fd15eb57c206ae77458ba1ecac4ff07c52a409",
+          "coverageRowDigest": "6774c066b59bf4bb55cdc7ec5eaf9687b20c63eccb4cc69d2d5e604ff7bc02c6",
+          "asset": {
+            "blob": "fa45c793cafcc0513cf0641025f49328270007a7",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/set-ranking/models/set-ranking-02-24.json",
+            "sha256": "6161d1162235e7e09fa8cdaf65f69f4c0fc2605a6d2c77115fb41e82e1fa8270"
+          },
+          "consumedDigest": "ea369c19591b8d7865ee24b8f20011171b1cb9c72d6a5d8bb56a14480ffdc950",
+          "rows": 490,
+          "trainSplitDigest": "b2bd384ce6e115b4b24c3bfd87139dd579d1211284867553e1feedeb65250001",
+          "trainExportSha256": "35c86db46e058da70907f8e1251d96002d3f8efa5d822bb14ed5d058a9dd1276",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        },
+        {
+          "recipe": "set-ranking-02",
+          "families": 48,
+          "recipeDigest": "a505b50206089551a32eb46f28fd15eb57c206ae77458ba1ecac4ff07c52a409",
+          "coverageRowDigest": "6774c066b59bf4bb55cdc7ec5eaf9687b20c63eccb4cc69d2d5e604ff7bc02c6",
+          "asset": {
+            "blob": "ba8b6b1592d8bda0ee74bc37a626c827834de67c",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/set-ranking/models/set-ranking-02-48.json",
+            "sha256": "65778a85f455bb8a95e6949e1b7fc51d883f384e6d0cf75f7931e06ce7db81e3"
+          },
+          "consumedDigest": "6639e77022c37fda55e4633454e0af4958340158035cea14ddbec35434c89b30",
+          "rows": 990,
+          "trainSplitDigest": "b2bd384ce6e115b4b24c3bfd87139dd579d1211284867553e1feedeb65250001",
+          "trainExportSha256": "35c86db46e058da70907f8e1251d96002d3f8efa5d822bb14ed5d058a9dd1276",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        },
+        {
+          "recipe": "set-ranking-03",
+          "families": 24,
+          "recipeDigest": "5ed9ec0ebee54e39780f36821c4b99e9bd8e97e672cb8a290d1ee72ac98d7ece",
+          "coverageRowDigest": "e5fc2d4a3ad8c981e99557bdc1ae810b789b9d4cb3b369cdd88e395873c75ace",
+          "asset": {
+            "blob": "a2473efa10f1b2e7c193f8303510a7313e87347b",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/set-ranking/models/set-ranking-03-24.json",
+            "sha256": "17f3ee4c3e1f4bed3db61a5cd5937739fdc93ced58dfbb1d9c16e65c2bad7737"
+          },
+          "consumedDigest": "49e1243df2d2e00a603ced844a15a72b0c5308626f4769409cb225d9a6457125",
+          "rows": 861,
+          "trainSplitDigest": "b2bd384ce6e115b4b24c3bfd87139dd579d1211284867553e1feedeb65250001",
+          "trainExportSha256": "35c86db46e058da70907f8e1251d96002d3f8efa5d822bb14ed5d058a9dd1276",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        },
+        {
+          "recipe": "set-ranking-03",
+          "families": 48,
+          "recipeDigest": "5ed9ec0ebee54e39780f36821c4b99e9bd8e97e672cb8a290d1ee72ac98d7ece",
+          "coverageRowDigest": "e5fc2d4a3ad8c981e99557bdc1ae810b789b9d4cb3b369cdd88e395873c75ace",
+          "asset": {
+            "blob": "6ba3cfb03b7e3c58a45711b747591cd6c2eb1a23",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/set-ranking/models/set-ranking-03-48.json",
+            "sha256": "a4a96a1a46e30b2d8c09db51ff4050fa1ce3037096eb0a95826238320a783ad7"
+          },
+          "consumedDigest": "4bf266271463af1f878b8eee7a2379a97455a8a93b6af97dc727b6934bce9a01",
+          "rows": 1781,
+          "trainSplitDigest": "b2bd384ce6e115b4b24c3bfd87139dd579d1211284867553e1feedeb65250001",
+          "trainExportSha256": "35c86db46e058da70907f8e1251d96002d3f8efa5d822bb14ed5d058a9dd1276",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        }
+      ]
+    },
+    {
+      "id": "temporal",
+      "dir": "temporal-risk/",
+      "trainer": "temporal_train.py",
+      "args": "root-node",
+      "scope": "r5.1.dm1.temporal-risk/v1",
+      "sourcePins": [
+        {
+          "path": "temporal-risk/temporal_train.py",
+          "blob": "58fab7af62bd192a0c3d537a085bc8752fe2506e"
+        },
+        {
+          "path": "temporal-risk/temporal_runtime.mjs",
+          "blob": "5472bef06d97d51a76d7cbed940413fcd0aa3dd9"
+        },
+        {
+          "path": "temporal-risk/temporal_workflow.mjs",
+          "blob": "a5a0c8301792e0fba17b63293d6c6b6b4a0a9c85"
+        },
+        {
+          "path": "temporal-risk/temporal_fixture.mjs",
+          "blob": "ab9634912d29152365be9fd7240c55b602feebf7"
+        }
+      ],
+      "receipt": {
+        "blob": "cac9fda5d62de9eb97dea13cf60a013f7dfab562",
+        "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+        "path": "examples/evolution/decision-model/r5_1-training/temporal-risk/models/receipt.json",
+        "sha256": "1b00f2dd840f85739182d1787ff09415570df62895ae76bc883f66b204bc2a58"
+      },
+      "rows": [
+        {
+          "recipe": "temporal-risk-01",
+          "families": 24,
+          "recipeDigest": "898f2d7ba87323af596ed840482f7a94c878e213394072a6a8e4522f9302a9de",
+          "coverageRowDigest": "24084e4a8a4cee3605a6ea01831fa7d798f151118e1a264b4faf1e4b232be424",
+          "asset": {
+            "blob": "31053997eb947aacb91a50ea3fe6dd17a19f8091",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/temporal-risk/models/temporal-risk-01-24.json",
+            "sha256": "0b34281c7ea8198856443fac228a22a4cd4cd4c4f0744cfe2ef3386403481d2f"
+          },
+          "consumedDigest": "08bb35391a3d2a06743356005f6d52ddd2b1ffe75d4642efb90b6158e81bcd25",
+          "rows": 112,
+          "trainSplitDigest": "55a61d779df5079642d258af15649e0e8f28130a24fa5200fc34137f89b1ca87",
+          "trainExportSha256": "aa78ea6343662c2e0f9ebfe54f542b3d8dc10d8ec8ea0f349cc5c82975bede23",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        },
+        {
+          "recipe": "temporal-risk-01",
+          "families": 48,
+          "recipeDigest": "898f2d7ba87323af596ed840482f7a94c878e213394072a6a8e4522f9302a9de",
+          "coverageRowDigest": "24084e4a8a4cee3605a6ea01831fa7d798f151118e1a264b4faf1e4b232be424",
+          "asset": {
+            "blob": "4f13828445aa43e1389fba4fac9e0810ba048639",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/temporal-risk/models/temporal-risk-01-48.json",
+            "sha256": "0b57bd9567a1241092ab528bdaf116e9ed50312f1c69258946bf86c4f9b31133"
+          },
+          "consumedDigest": "f531a85b3ed677870a6f219d656a02e15f3c000c6a1a2e2fe9e1d6bed57b83f3",
+          "rows": 224,
+          "trainSplitDigest": "55a61d779df5079642d258af15649e0e8f28130a24fa5200fc34137f89b1ca87",
+          "trainExportSha256": "aa78ea6343662c2e0f9ebfe54f542b3d8dc10d8ec8ea0f349cc5c82975bede23",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        },
+        {
+          "recipe": "temporal-risk-02",
+          "families": 24,
+          "recipeDigest": "c7133e76b89ea2cfefb20dbf2042a216b1cc3ce58de3ab1c731e1ec5f9f6f2c9",
+          "coverageRowDigest": "f34108a4fb46421479bc6d5f521dc81bc8fdd651c8f028672fa92f15e83a0201",
+          "asset": {
+            "blob": "62b9c171abd2837c2a8bf129a8120ab2b875c840",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/temporal-risk/models/temporal-risk-02-24.json",
+            "sha256": "05e38991a47dc590868130ae979a5bf99241a2e9d49cefd7b34c523a90ff0704"
+          },
+          "consumedDigest": "08bb35391a3d2a06743356005f6d52ddd2b1ffe75d4642efb90b6158e81bcd25",
+          "rows": 112,
+          "trainSplitDigest": "55a61d779df5079642d258af15649e0e8f28130a24fa5200fc34137f89b1ca87",
+          "trainExportSha256": "aa78ea6343662c2e0f9ebfe54f542b3d8dc10d8ec8ea0f349cc5c82975bede23",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        },
+        {
+          "recipe": "temporal-risk-02",
+          "families": 48,
+          "recipeDigest": "c7133e76b89ea2cfefb20dbf2042a216b1cc3ce58de3ab1c731e1ec5f9f6f2c9",
+          "coverageRowDigest": "f34108a4fb46421479bc6d5f521dc81bc8fdd651c8f028672fa92f15e83a0201",
+          "asset": {
+            "blob": "3df4f8622af89ab3d7c3fb23dfb5274ca14247db",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/temporal-risk/models/temporal-risk-02-48.json",
+            "sha256": "e823964f06ddc3fb8c6fe156368995759ae686ff6964be12066f5e0d43a00d0f"
+          },
+          "consumedDigest": "f531a85b3ed677870a6f219d656a02e15f3c000c6a1a2e2fe9e1d6bed57b83f3",
+          "rows": 224,
+          "trainSplitDigest": "55a61d779df5079642d258af15649e0e8f28130a24fa5200fc34137f89b1ca87",
+          "trainExportSha256": "aa78ea6343662c2e0f9ebfe54f542b3d8dc10d8ec8ea0f349cc5c82975bede23",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        }
+      ]
+    },
+    {
+      "id": "graph",
+      "dir": "topology-dependency/",
+      "trainer": "graph_train.py",
+      "args": "root-node",
+      "scope": "r5.1.dm1.topology-dependency/v1",
+      "sourcePins": [
+        {
+          "path": "topology-dependency/graph_train.py",
+          "blob": "7b9b2da3e4b525c5e7193f27605af8200d1c219e"
+        },
+        {
+          "path": "topology-dependency/graph_runtime.mjs",
+          "blob": "c62bc0bb7472c2bd09288ed4585b1a02f7107164"
+        },
+        {
+          "path": "topology-dependency/graph_workflow.mjs",
+          "blob": "9c8302b814deec3d767a641bd1add862586cf484"
+        },
+        {
+          "path": "topology-dependency/graph_fixture.mjs",
+          "blob": "c0cd7e81e8f994af4ffc3016d19b1c7ce22466c8"
+        }
+      ],
+      "receipt": {
+        "blob": "4a99e2b5fd43002d15553d71429b18de86b17dfb",
+        "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+        "path": "examples/evolution/decision-model/r5_1-training/topology-dependency/models/receipt.json",
+        "sha256": "67897c9f1a3ff999e0b1965effeb8bb650bfb99288f0db86cd1d6105ea3c04b2"
+      },
+      "rows": [
+        {
+          "recipe": "topology-dependency-01",
+          "families": 24,
+          "recipeDigest": "2ca5f68553dfcc98e37c63a456977b99b3dfbeb2ae800c5c7c13d05f71c5e055",
+          "coverageRowDigest": "eec3c56751fa7d4851a668c7ee1356f0df217d557358c88242fd6261c0d66da9",
+          "asset": {
+            "blob": "4772832756ec678b51d9c037a6237b9b94d58951",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/topology-dependency/models/topology-dependency-01-24.json",
+            "sha256": "1f359ad97e33ae4d80d21bd6a3a49bb04f8460eda0247bc97af0ff70c6938c9f"
+          },
+          "consumedDigest": "70aaabd377ea5de5b8321e4f38259ce7b238183ec7b4e30a5e2fb59ada507009",
+          "rows": 226,
+          "trainSplitDigest": "d2f1dd23ce44fbc13ce957f2db5c09929fdbd103d0e6e8747a2fe125ee9f3487",
+          "trainExportSha256": "5ba7e641f0842c0c8c9089add612d40453932a8f0182f40df31bf6c3c32ef61d",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        },
+        {
+          "recipe": "topology-dependency-01",
+          "families": 48,
+          "recipeDigest": "2ca5f68553dfcc98e37c63a456977b99b3dfbeb2ae800c5c7c13d05f71c5e055",
+          "coverageRowDigest": "eec3c56751fa7d4851a668c7ee1356f0df217d557358c88242fd6261c0d66da9",
+          "asset": {
+            "blob": "b660d1cbc7dc2ddfe18da12b7eec606d743b1d8f",
+            "head": "6568a54476c8656e803e8d0bab41f47c2c48977b",
+            "path": "examples/evolution/decision-model/r5_1-training/topology-dependency/models/topology-dependency-01-48.json",
+            "sha256": "d6985858e427f4bb1ce6aa3ea00bfc86e04796ef2da36a6d2cc5110c36781fbe"
+          },
+          "consumedDigest": "bd08bb92db1daa99002ec21bd34eb99125af24a696e5a378ef065e6aa5dcd398",
+          "rows": 451,
+          "trainSplitDigest": "d2f1dd23ce44fbc13ce957f2db5c09929fdbd103d0e6e8747a2fe125ee9f3487",
+          "trainExportSha256": "5ba7e641f0842c0c8c9089add612d40453932a8f0182f40df31bf6c3c32ef61d",
+          "referenceSealDigest": "87bd12bd4846fde8b221e217e151009abb0083e4cbe37717667f33a9767a60ec"
+        }
+      ]
+    }
+  ]
+}

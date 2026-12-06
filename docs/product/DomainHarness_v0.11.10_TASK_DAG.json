@@ -1210,7 +1210,7 @@
       ],
       "priority": "P0",
       "kind": "implementation",
-      "status": "IN_PROGRESS_16_RECIPE_SCOPED_ACTUAL_IMPLEMENTATION_COMMON_CORE_TECHNICAL",
+      "status": "IN_PROGRESS_ALL_16_REGISTERED_RECIPE_IMPLEMENTATIONS_INTEGRATED_FORMAL_DEPENDENCIES_OPEN",
       "deliverable": "共用训练、评估及普通Workflow执行框架",
       "exitEvidence": "复用现有脚本/SDK；独立模型模块、recipe、typed dataset、seed、权重更新/导出/重载、校准、评价、资源测量与结果收据；训练器专业依赖在Ext或研究，Node22普通Workflow+native guard；对照相同起点、观测、预算、原生执行。技术fixture可先于正式数据seal；fixture不算能力。；逐scope/路线出具D1_IMPLEMENTATION，建设可复用训练导出评价入口、recipe registry/config schema及领域adapter。",
       "reuseFrom": [
@@ -1220,8 +1220,9 @@
       ],
       "resources": "CPU first; guarded GPU only for measured need",
       "technicalReceipt": "examples/evolution/decision-model/r5_1-training/receipt.json",
-      "limitations": "Actual ordinary SDK Node22.12 technical fixture 24 runs, 12 forced, 18 rejection checks; first six tabular recipe scope implementation released. Other ten recipes, reusable full entry, controls/evaluation and isolated resource evidence remain.",
-      "implementationReceipt": "examples/evolution/decision-model/r5_1-training/implementation-receipt.json"
+      "limitations": "Five existing trainers and 16 recipe rows integrated through actual registered batch entry; all 32 prior assets verified, extended 8 exact fits through entry. Historical actual workflow/research and resource evidence retained. Four remaining batch routes plan/verify only through new entry; general new-domain scope registration and P07 original-law reference remain, D1-03 aggregate not closed.",
+      "implementationReceipt": "examples/evolution/decision-model/r5_1-training/implementation-receipt.json",
+      "registeredEntry": "examples/evolution/decision-model/r5_1-generation-core/registered_entry.py"
     },
     {
       "id": "D1-05",
@@ -3908,6 +3909,27 @@
       "report": "examples/evolution/decision-model/r52-relation-node22/parity.json",
       "reportSha256": "907caf510e3134d8cbdd861b6eb1a41ebf54765844569b38965bee0cd1dca3d9",
       "qualification": "NOT_QUALIFIED"
+    },
+    "registeredTrainingEntry": {
+      "status": "ACTUAL_REGISTERED_BATCH_ENTRY_VERIFIED_EXTENDED_TRAIN_REPRODUCED",
+      "entry": "examples/evolution/decision-model/r5_1-generation-core/registered_entry.py",
+      "registry": "examples/evolution/decision-model/r5_1-generation-core/registered-batches.json",
+      "test": "examples/evolution/decision-model/r5_1-generation-core/registered_entry_test.py",
+      "verify": "examples/evolution/decision-model/r5_1-generation-core/registered-results/verify.json",
+      "execution": "examples/evolution/decision-model/r5_1-generation-core/registered-results/extended-execution.json",
+      "trainingReceipt": "examples/evolution/decision-model/r5_1-generation-core/registered-results/extended-training-receipt.json",
+      "testReceipt": "examples/evolution/decision-model/r5_1-generation-core/registered-results/test-receipt.json",
+      "batches": 5,
+      "recipes": 16,
+      "verifiedFiles": 59,
+      "historicalModelsVerified": 32,
+      "newFits": 8,
+      "exactHistoricalReproductions": 8,
+      "executedBatch": "extended",
+      "node": "v22.12.0",
+      "maxReloadDelta": 8.881784197001252e-15,
+      "negativeRejected": 9,
+      "limits": "Registered historical train-only batches; actual new entry fit verified on extended batch only, remaining four plan/verify. Not a universal new-domain generator. Existing historical assets exact, no new independent research/Workflow/qualification. D1-04 scoped implementation for 16 recipes integrated; aggregate prerequisites remain."
     }
   }
 }
