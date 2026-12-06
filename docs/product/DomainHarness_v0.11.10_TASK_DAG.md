@@ -5,15 +5,15 @@ ACCEPTED_TREE=6e0607741700e2fb9f2d535e09d450bf0f14dbfc
 INDEPENDENT_ACCEPTANCE=#1856/7447244591 (ACCEPT, P0/P1/P2=0)
 OWNER_DIRECTION=CONTINUE_ACCEPTED_R5_1
 PR=#1855
-68 nodes / 116 static edges; 22 scoped completions, DM1 16/36 (14 historical + D1-01/02). Original 49 nodes, 74 edges, original gates, reference seals, qualification, witnesses and DM2/DM3 preserved. Exact reviewed candidate remains in _R5_1_DM1_REVIEW.md/json at accepted head. No release.
+68 nodes / 116 static edges; 38 scoped completions, DM1 32/36 (D1-12 independent acceptance pending). Original 49 nodes, 74 edges, original gates, reference seals, qualification, witnesses and DM2/DM3 preserved. Exact reviewed candidate remains in _R5_1_DM1_REVIEW.md/json at accepted head. No release.
 
 # R5.2 single-owner execution policy (active)
 Owner direction: simplify and continue (2026-12-06). R5.2 supersedes R5.1 administrative custody/role/mediation constraints across the version, not scientific or business gates. Same executor may prepare frozen references, implement, train, evaluate, and record ordinary nonsensitive internal research; no separate custodian, cross-conversation authorization or mandatory encryption. Retain family/split isolation, frozen candidates/thresholds before heldout, actual results, model and data versioning, original product qualification and actual witness requirements. One cumulative independent final review; targeted review only for material changes. Existing protected archives use ordinary authorized access only. Do not search for secrets or circumvent protection.
 
 P02/P06: exact source lock/report crosscheck: 7/5 routes, 14/10 metric panels, 700/4000 actual historical SDK trajectories, 8620 native steps, 24/24 full metric and runtime identity matches. Original raw receipt verification remains 0/24, historical report unchanged. Owner-approved successor accepts reproduced baseline for research only; original archive recovery optional, not a research prerequisite. Use existing frozen reference if ordinarily accessible; otherwise preregister a fresh distinct versioned synthetic holdout, freeze seed/contract/model/comparator/evaluator before evaluation, record unavailable original reference and separate successor results. Do not pretend new inputs are original. Actual study 0/11280 at activation. No product Q/adoption/release. Relation and P07 may proceed without separate chat custody; actual technical prerequisites remain. 68 nodes/116 edges; 22/68 overall and 16/36 DM1 unchanged.
 
-## Current execution
-DM1 first. Four additive scopes, 16 recipes, 32 actual models, 96 independent candidate research panels (92 coverage passes, 1 scoped utility pass), 44 matched resource pairs reconciled from exact prior receipts. Eight family scope substeps have actual independent research evidence; no aggregate closure yet. P02/P06 reference sealed, 4700 historical replays pass, R5.2 reproduced baseline accepted for research only; original raw receipt verification 0/24, new research 0/11280. P07 actual technical SDK update complete, formal independent source pending. Original Workshop independent simulator quality and compute passed (52 worlds, 104 actual SDK runs); original actual business witness remains blocked. No full qualification or adoption. See [scoped reconciliation](../../examples/evolution/decision-model/r5_1-scoped-family-evidence-reconciliation.json). 22/68 overall, 16/36 DM1 remain unchanged.
+## Current execution — M110 (2026-12-07)
+Owner approved #1847/7463935550 (proposal #1847/7462915635). D1-03/04/05, F01–F08, D1-07/08/09/10/11 scoped research complete. 32 actual models / 16 recipes / 8 families / 9 routes; 96 panels (92 coverage, 1 utility), 44 resource pairs. P02/P06 distinct successor 11280; original raw 0/24 and original frozen research unexecuted. P07 47 actual feedback rows and negative retention; v2 NOT_ESTIMABLE. Two-domain shared historical core 3 actual fits/1016 reloads, negative utility. No new fit or blind test. D1-12 ready for independent cumulative acceptance. Workshop original business witness, Relation and all product Q/adoption gates remain. [M110 closure receipt](../../examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-owner-approved-research-closure.json). 38/68 overall, DM1 32/36.
 
 ## Complete active node register
 | Node | Role | Depends (aggregate) | Status | Deliverable |
@@ -69,23 +69,23 @@ DM1 first. Four additive scopes, 16 recipes, 32 actual models, 96 independent ca
 | ER06V | DM3 | ER06Q | PENDING_DEPENDENCIES | 实际授权消费或条件性未消费处置 |
 | D1-01 | DM1 | BR01, BR02, M01-B0 | COMPLETE_SCOPED_PATTERN_AND_ASSET_MAP | 决策模式与历史资产映射 |
 | D1-02 | DM1 | BR01 | COMPLETE_SCOPED_TECHNOLOGY_REGISTER | 模型/训练技术选项及实现版本登记 |
-| D1-03 | DM1 | D1-01, D1-02 | IN_PROGRESS_16_REGISTERED_RECIPES_HISTORICAL_AND_FEEDBACK_REMAIN | 按决策模式×模型×训练配方预注册实验矩阵 |
-| D1-04 | DM1 | D1-03, BR03I | IN_PROGRESS_16_RECIPE_SCOPED_ACTUAL_IMPLEMENTATION_COMMON_CORE_TECHNICAL | 共用训练、评估及普通Workflow执行框架 |
-| D1-05 | DM1 | D1-03, BR03D | IN_PROGRESS_SIX_SCOPES_SEALED_FEEDBACK_REFERENCE_PENDING | 按scope补齐模拟器、训练数据及独立参考 |
-| D1-F01 | DM1 | D1-04, D1-05 | IN_PROGRESS_SCOPED_ACTUAL_INDEPENDENT_RESEARCH_RECONCILED | Linear/Logistic 独立模型研究与实际训练/执行 |
-| D1-F02 | DM1 | D1-04, D1-05 | IN_PROGRESS_SCOPED_ACTUAL_INDEPENDENT_RESEARCH_RECONCILED | Decision Tree 独立模型研究与实际训练/执行 |
-| D1-F03 | DM1 | D1-04, D1-05 | IN_PROGRESS_SCOPED_ACTUAL_INDEPENDENT_RESEARCH_RECONCILED | Random Forest 独立模型研究与实际训练/执行 |
-| D1-F04 | DM1 | D1-04, D1-05 | IN_PROGRESS_SCOPED_ACTUAL_INDEPENDENT_RESEARCH_RECONCILED | GBDT 独立模型研究与实际训练/执行 |
-| D1-F05 | DM1 | D1-04, D1-05 | IN_PROGRESS_SCOPED_ACTUAL_INDEPENDENT_RESEARCH_RECONCILED | MLP 独立模型研究与实际训练/执行 |
-| D1-F06 | DM1 | D1-04, D1-05 | IN_PROGRESS_SCOPED_ACTUAL_INDEPENDENT_RESEARCH_RECONCILED | Deep Sets 独立模型研究与实际训练/执行 |
-| D1-F07 | DM1 | D1-04, D1-05 | IN_PROGRESS_SCOPED_ACTUAL_INDEPENDENT_RESEARCH_RECONCILED | GRU/TCN 独立模型研究与实际训练/执行 |
-| D1-F08 | DM1 | D1-04, D1-05 | IN_PROGRESS_SCOPED_ACTUAL_INDEPENDENT_RESEARCH_RECONCILED | GNN 独立模型研究与实际训练/执行 |
-| D1-07 | DM1 | D1-F01, D1-F02, D1-F03, D1-F04, D1-F05, D1-F06, D1-F07, D1-F08 | IN_PROGRESS_SCOPED_CATALOG_RESOURCE_COMPLETE_AGGREGATE_DEPENDENCIES_OPEN | 跨模型数据效率、泛化与资源适用边界 |
-| D1-08 | DM1 | D1-07 | PREPARED_OPTIONAL_DISPOSITIONS_REQUIRED_ANCHOR_OPEN | 缺口驱动P1有界扩展 |
-| D1-09 | DM1 | D1-07 | PREPARED_ACTUAL_TECHNICAL_UPDATE_FORMAL_SOURCE_PENDING | 反馈、模仿与增量训练能力验证 |
-| D1-10 | DM1 | D1-07, D1-08, D1-09 | PREPARED_CATALOG_AND_COMMON_CORE_FORMAL_DEPENDENCIES_OPEN | 模型能力目录、适用矩阵和可执行方案库 |
-| D1-11 | DM1 | D1-10 | PREPARED_LEGAL_ACTION_ADAPTER_FORMAL_SCOPE_PENDING | 新领域从零到模型的可复用生成验证 |
-| D1-12 | DM1 | D1-11 | PENDING_DEPENDENCIES | DM1研究交付与累计能力验收 |
+| D1-03 | DM1 | D1-01, D1-02 | COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY | 按决策模式×模型×训练配方预注册实验矩阵 |
+| D1-04 | DM1 | D1-03, BR03I | COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY | 共用训练、评估及普通Workflow执行框架 |
+| D1-05 | DM1 | D1-03, BR03D | COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY | 按scope补齐模拟器、训练数据及独立参考 |
+| D1-F01 | DM1 | D1-04, D1-05 | COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY | Linear/Logistic 独立模型研究与实际训练/执行 |
+| D1-F02 | DM1 | D1-04, D1-05 | COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY | Decision Tree 独立模型研究与实际训练/执行 |
+| D1-F03 | DM1 | D1-04, D1-05 | COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY | Random Forest 独立模型研究与实际训练/执行 |
+| D1-F04 | DM1 | D1-04, D1-05 | COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY | GBDT 独立模型研究与实际训练/执行 |
+| D1-F05 | DM1 | D1-04, D1-05 | COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY | MLP 独立模型研究与实际训练/执行 |
+| D1-F06 | DM1 | D1-04, D1-05 | COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY | Deep Sets 独立模型研究与实际训练/执行 |
+| D1-F07 | DM1 | D1-04, D1-05 | COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY | GRU/TCN 独立模型研究与实际训练/执行 |
+| D1-F08 | DM1 | D1-04, D1-05 | COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY | GNN 独立模型研究与实际训练/执行 |
+| D1-07 | DM1 | D1-F01, D1-F02, D1-F03, D1-F04, D1-F05, D1-F06, D1-F07, D1-F08 | COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY | 跨模型数据效率、泛化与资源适用边界 |
+| D1-08 | DM1 | D1-07 | COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY | 缺口驱动P1有界扩展 |
+| D1-09 | DM1 | D1-07 | COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY | 反馈、模仿与增量训练能力验证 |
+| D1-10 | DM1 | D1-07, D1-08, D1-09 | COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY | 模型能力目录、适用矩阵和可执行方案库 |
+| D1-11 | DM1 | D1-10 | COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY | 新领域从零到模型的可复用生成验证 |
+| D1-12 | DM1 | D1-11 | READY_SUBJECT_TO_CUMULATIVE_INDEPENDENT_ACCEPTANCE | DM1研究交付与累计能力验收 |
 
 ## Accepted R5.1 contract
 The exact candidate [human contract](DomainHarness_v0.11.10_TASK_DAG_R5_1_DM1_REVIEW.md) and active machine JSON govern execution. R5.1 scope overlay, actual DP/TM coverage, generation transfer and all original gatePolicy mandatory. No broad review or rerun of matching evidence. Scoped research completion is not product Q/adoption. Previous R5 active Markdown remains in Git at e8f7958109100e52d1bbede628f2b62b9d0724f0.
@@ -155,3 +155,6 @@ Recovered original public conditional risk function from pinned candidate genera
 
 ## R5.2 M103 two-domain common-core original-law bridge
 Actual old generated candidate through exact historical common consumer on M102 frozen previously evaluated conditional-law reference: Node22 80 new calls, 80/80 action/guard/native semantic parity, 80 prior model and 80 actual strong DM0 records reused. No fit/new blind test. Three prior fit receipts share nine-file historical core; 1016 reload rows, current M99 generalization not mislabeled same training core. Queue reference 560 legal-cost rows/112 families, all five partitions exact identity and zero cross-partition ID/family/visible collisions. Old expected loss 1.953766 vs strong DM0 1.918737, relative gain -1.826%, family CI [-.0736133,0], coverage 93.33%; queue remains negative. [Reconciliation](../../examples/evolution/decision-model/r5_1-generation-transfer/r52-original-law-results/reconciliation.json). D1-11 actual scoped evidence ready; prior queue explicitly scoped rather than formal prefit full stage registration. Do not backdate certificates. One research-only scope disposition or genuinely prospective registered scope needed, not repeated unchanged experiments. Formal aggregate counts unchanged. Original business/qualification separate.
+
+## M110 Owner-approved scoped research closure
+Historical sections retain their historical statuses, not current frontier. All 68 nodes/116 static edges and original gatePolicy unchanged. D1-12 remains independent; no adoption or release.
