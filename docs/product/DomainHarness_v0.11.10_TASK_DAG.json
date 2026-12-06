@@ -1222,11 +1222,12 @@
       ],
       "resources": "CPU first; guarded GPU only for measured need",
       "technicalReceipt": "examples/evolution/decision-model/r5_1-training/receipt.json",
-      "limitations": "All 16 registered recipe rows, five trainer dispatch batches, 32/32 exact historical reproductions through new entry, 128 actual registered Workflow fixtures and 160 invalid requests, bounded generic cost pack 160 matched calls. No remaining existing batch reproduction. Formal D1-03/05 and scope obligations remain; no new independent research or product Q.",
+      "limitations": "All 16 registered recipe rows, five trainer dispatch batches, 32/32 exact historical reproductions through new entry, 128 actual registered Workflow fixtures and 160 invalid requests, bounded generic cost pack 160 matched calls. No remaining existing batch reproduction. Formal D1-03/05 and scope obligations remain; no new independent research or product Q. M109: v2 actual source collection 240/240, 23 observed/14 families/20 negative and 3 positive; all three predeclared floors fail. Stop without fit, no holdout access, preserve historical update evidence and formal dependencies.",
       "implementationReceipt": "examples/evolution/decision-model/r5_1-training/implementation-receipt.json",
       "registeredEntry": "examples/evolution/decision-model/r5_1-generation-core/registered_entry.py",
       "registeredWorkflowEntry": "examples/evolution/decision-model/r5_1-generation-core/registered_workflow.mjs",
-      "registeredDomainPack": "examples/evolution/decision-model/r5_1-generation-core/domain_pack.py"
+      "registeredDomainPack": "examples/evolution/decision-model/r5_1-generation-core/domain_pack.py",
+      "prospectiveP07Collection": "examples/evolution/decision-model/r52-p07-prospective/collection-execution.json"
     },
     {
       "id": "D1-05",
@@ -1505,8 +1506,9 @@
         "BR04B"
       ],
       "resources": "CPU first; guarded GPU only for measured need",
-      "limitations": "Actual P07 selected-action update, matched replay, strong DM0, distinct shift and fresh exact original conditional law retention. Point gate passes, statistical retention not demonstrated; negative actual result retained. Original private family distribution not established; formal D1-07 prerequisite and scope reconciliation remain. No further proxy sweep or model update. M108: prospective P07 v2 registered scope and fresh exact-conditional-law reference frozen before any fit; actual selected-action collection, D1-04 implementation receipt and D1-07 formal prerequisite remain. Historical scoped result unchanged.",
-      "prospectiveP07Reference": "examples/evolution/decision-model/r52-p07-prospective/seal.json"
+      "limitations": "Actual P07 selected-action update, matched replay, strong DM0, distinct shift and fresh exact original conditional law retention. Point gate passes, statistical retention not demonstrated; negative actual result retained. Original private family distribution not established; formal D1-07 prerequisite and scope reconciliation remain. No further proxy sweep or model update. M108: prospective P07 v2 registered scope and fresh exact-conditional-law reference frozen before any fit; actual selected-action collection, D1-04 implementation receipt and D1-07 formal prerequisite remain. Historical scoped result unchanged. M109: v2 actual source collection 240/240, 23 observed/14 families/20 negative and 3 positive; all three predeclared floors fail. Stop without fit, no holdout access, preserve historical update evidence and formal dependencies.",
+      "prospectiveP07Reference": "examples/evolution/decision-model/r52-p07-prospective/seal.json",
+      "prospectiveP07Collection": "examples/evolution/decision-model/r52-p07-prospective/collection-execution.json"
     },
     {
       "id": "D1-10",
@@ -3825,7 +3827,7 @@
         "limits": "Exact public original conditional law checked against all readable train labels; new family sampler, fresh frozen supplemental reference after prior update, not original private generator/distribution or heldout. No model change or tuning; negative result retained."
       },
       "prospectiveV2": {
-        "status": "ACTUAL_PROSPECTIVE_REGISTRATION_AND_REFERENCE_SEAL_PREPARED_FORMAL_FIT_BLOCKED",
+        "status": "ACTUAL_COLLECTION_NOT_ESTIMABLE_STOPPED_AS_REGISTERED",
         "scopeId": "r5.2.dm1.feedback-risk/v2",
         "registration": "examples/evolution/decision-model/r52-p07-prospective/registration.json",
         "coverageRow": "examples/evolution/decision-model/r52-p07-prospective/coverage-row.json",
@@ -3842,9 +3844,20 @@
         "maxDelta": 0,
         "crossSplitOverlap": 0,
         "repeatIdentical": true,
-        "formalFit": "BLOCKED_PENDING_D1_04_AND_D1_07",
+        "formalFit": "STOP_NOT_ESTIMABLE_AND_FORMAL_PREREQUISITES_OPEN",
         "historicalResults": "UNCHANGED",
-        "qualification": "NOT_QUALIFIED"
+        "qualification": "NOT_QUALIFIED",
+        "actualCollection": 240,
+        "observedFeedbackRows": 23,
+        "contributingFamilies": 14,
+        "labels": [
+          20,
+          3
+        ],
+        "collectionExecution": "examples/evolution/decision-model/r52-p07-prospective/collection-execution.json",
+        "collectionReceiptSha256": "f4d0de8ca5aeaad777a52a603c6ce7c07f6f7960bacf75e550b3c25c215f0f1a",
+        "collectionArchiveSha256": "d1a3d428c249751868389bc92d2360a640902f6c8d633c6c8e71aa1b9d722045",
+        "next": "Do not repeat v2 or extend budget; retain prior actual negative update; explicit research-only compatibility decision or independently justified new feedback-source contract."
       }
     },
     "currentEvidenceCatalog": {

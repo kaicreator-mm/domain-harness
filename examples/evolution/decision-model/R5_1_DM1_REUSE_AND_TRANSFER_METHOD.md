@@ -171,3 +171,11 @@ Use active execution policy rather than historical administrative barriers. Re-r
 - 实际 CPU job_01M96D2YWS005Z0PA27VNFBN3V EXIT0：48 反馈家族240行、各16家族80行 cal/dev/retention/shift，共112家族560行，跨新分区及可读历史训练/已执行P07数据 ID/family/visible 零重叠；重复生成全部文件一致。生成阶段不拟合，不读原受保护测试，不用隐藏标签训练。新家族采样不是原私有分布；不声称对不可访问的历史holdout进行交集验证。
 - 方法：将来源与先验、合法动作、反馈观察资格、候选更新、旧能力保持、新机制效用及授权分别冻结；只在实际选中MONITOR且收到native结果后生成反馈标签；不足按NOT_ESTIMABLE停止，不延长预算、不强制探索。正式fit仍需D1-04及D1-07；不把数据封存当作正式实验或聚合完成。保留原负面结果、原业务见证、产品Q、采用与最终独立验收。
 - [scope登记](r52-p07-prospective/registration.json) · [模式行](r52-p07-prospective/coverage-row.json) · [参考seal](r52-p07-prospective/seal.json) · [参考包](r52-p07-prospective/reference-pack.tar.gz)。
+
+## M109 — 先验证真实可观察反馈供给，再决定是否训练；不足即停
+
+- M108 v2 冻结源通过独立可执行 collector 绑定原先验模型、原推理scope/recipe、v2 source registration/seal、Node22.12.0及原Workflow/runtime。只将 feedback 分区提供给实际运行进程，不提供 cal/dev/retention/shift。原生动作与实际返回唯一决定标签，模型不得读取真值或强制探索。
+- 实际 CPU job_01M96DWSDW00QGCNV6CDF6FC09 EXIT0，240次普通SDK调用、240/240 独立算术重算动作/guard/native结果一致；0非法、0效果；错误seal、改动数据、覆盖输出3/3拒绝。23有效MONITOR反馈、217不具备标签，14贡献家族、20负/3正；预冻结下限32/16/每类8均未满足，按NOT_ESTIMABLE停止。
+- 反馈预算不等于可训练样本数。必须区分观察机制、选择偏差、家族覆盖和少数标签支持；即使原模型可稳定执行，也可能无法产生足够信息。此结果定位为来源/观察可估计性失败，不是增量更新算法效果失败。不换seed、不扩预算、不降低floor、不训练、不评价已冻结参考。
+- 原47行实际反馈更新及负面保持结果继续有效，不倒签成新scope。v2不再循环采集；若正式P07需完成，优先对原证据执行明确研究限定兼容处置；仅有真实新来源/观察机制价值时才另立前瞻合同。D1-04采集实现已实测，完整fit/eval证书和D1-07仍未释放；不得以采集成功关闭聚合、产品Q或业务见证。
+- [执行收据](r52-p07-prospective/collection-execution.json) · [实际采集原始收据](r52-p07-prospective/collection.tar.gz)。
