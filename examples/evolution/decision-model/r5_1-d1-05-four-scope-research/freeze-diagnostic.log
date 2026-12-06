@@ -1,0 +1,5 @@
+REPORT_VERIFIED tabular-risk 20 10
+REPORT_VERIFIED set-ranking 6 8
+REPORT_VERIFIED temporal-risk 4 22
+REPORT_VERIFIED topology-dependency 2 8
+{"status": "PRETEST_INPUTS_LOCKED_NOT_EXECUTED", "scopes": 4, "candidatePanels": 32, "controlPanels": 48, "baseResearchRuns": 19200, "selftests": 6, "sha256": "745682aca94a66a44a6e69ec67d4928fe1804aa84ea02c00bfc095ad3911785c"}

@@ -1,0 +1,9 @@
+CONTROL_SERIALIZATION_DISTINCT temporal-risk latest-gbdt 24
+CONTROL_SERIALIZATION_DISTINCT temporal-risk latest-gbdt 48
+CONTROL_SERIALIZATION_DISTINCT temporal-risk statistics-gbdt 48
+CONTROL_SERIALIZATION_DISTINCT temporal-risk sliding-gbdt 48
+CONTROL_SERIALIZATION_DISTINCT temporal-risk full-gbdt 48
+CONTROL_SERIALIZATION_DISTINCT temporal-risk statistics-gbdt 24
+CONTROL_SERIALIZATION_DISTINCT temporal-risk sliding-gbdt 24
+CONTROL_SERIALIZATION_DISTINCT temporal-risk full-gbdt 24
+{"blobs": 75, "panels": 80, "adaptedRunners": 5, "adaptationSHA256": "315f1b5d45b42970f19ec10647646c0d94534a1433fd47522361d28460d08b2a"}
