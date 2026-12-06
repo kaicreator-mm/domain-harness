@@ -3788,6 +3788,35 @@
       "modelTraining": "NOT_RUN",
       "qualification": "NO_NEW_QUALIFICATION",
       "release": "NO"
+    },
+    "scopedDomainTransfer": {
+      "status": "ACTUAL_SCOPED_TWO_DOMAIN_TRANSFER_NEGATIVE_QUEUE_UTILITY",
+      "freezeCommit": "f0251f505787963c68dd3da893b8c21bf4723bed",
+      "referenceManifestSha256": "ad2dbe55ad84e2f0be8804ac14516df49875bd1b3aeb6cc96723809bf0238bdb",
+      "generatedFits": 3,
+      "comparatorFits": 1,
+      "reloadRows": 1016,
+      "actualSDKCalls": 1040,
+      "queueHoldoutCalls": 720,
+      "queueDevControlCalls": 160,
+      "oldProxyCalls": 160,
+      "commonCoreFiles": 9,
+      "oldCandidateExact": true,
+      "oldConsumptionExact": true,
+      "positiveQueueUtility": 0,
+      "queueComparisons": 6,
+      "selectedControl": "native-pressure",
+      "summary": "examples/evolution/decision-model/r5_1-generation-transfer/r52-results/summary.json",
+      "summarySha256": "fea419061a0572ccbcf4d1cccc360a6bfccfbe7cc3774fabc08bbb06f9a4b1fd",
+      "statistics": "examples/evolution/decision-model/r5_1-generation-transfer/r52-results/paired-statistics.json",
+      "rawArchive": "examples/evolution/decision-model/r5_1-generation-transfer/r52-results/scoped-transfer-data-and-receipts.tar.gz",
+      "limitations": [
+        "Old-domain new synthetic proxy not original law",
+        "One proposed fitted pressure-cost comparator not executed",
+        "Node24 source build; no target or isolated resource claim",
+        "D1-10/D1-11 formal prerequisites and actual product qualification unchanged"
+      ],
+      "formalD1_11": "NOT_COMPLETE"
     }
   }
 }
