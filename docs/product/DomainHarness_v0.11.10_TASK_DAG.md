@@ -5,7 +5,7 @@ ACCEPTED_TREE=6e0607741700e2fb9f2d535e09d450bf0f14dbfc
 INDEPENDENT_ACCEPTANCE=#1856/7447244591 (ACCEPT, P0/P1/P2=0)
 OWNER_DIRECTION=CONTINUE_ACCEPTED_R5_1
 PR=#1855
-68 nodes / 116 static edges; 38 scoped completions, DM1 32/36 (D1-12 independent acceptance pending). Original 49 nodes, 74 edges, original gates, reference seals, qualification, witnesses and DM2/DM3 preserved. Exact reviewed candidate remains in _R5_1_DM1_REVIEW.md/json at accepted head. No release.
+68 nodes / 116 static edges; 39 scoped completions, DM1 33/36 (D1-12 independently accepted). Original 49 nodes, 74 edges, original gates, reference seals, qualification, witnesses and DM2/DM3 preserved. Exact reviewed candidate remains in _R5_1_DM1_REVIEW.md/json at accepted head. No release.
 
 # R5.2 single-owner execution policy (active)
 Owner direction: simplify and continue (2026-12-06). R5.2 supersedes R5.1 administrative custody/role/mediation constraints across the version, not scientific or business gates. Same executor may prepare frozen references, implement, train, evaluate, and record ordinary nonsensitive internal research; no separate custodian, cross-conversation authorization or mandatory encryption. Retain family/split isolation, frozen candidates/thresholds before heldout, actual results, model and data versioning, original product qualification and actual witness requirements. One cumulative independent final review; targeted review only for material changes. Existing protected archives use ordinary authorized access only. Do not search for secrets or circumvent protection.
@@ -85,7 +85,7 @@ Owner approved #1847/7463935550 (proposal #1847/7462915635). D1-03/04/05, F01–
 | D1-09 | DM1 | D1-07 | COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY | 反馈、模仿与增量训练能力验证 |
 | D1-10 | DM1 | D1-07, D1-08, D1-09 | COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY | 模型能力目录、适用矩阵和可执行方案库 |
 | D1-11 | DM1 | D1-10 | COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY | 新领域从零到模型的可复用生成验证 |
-| D1-12 | DM1 | D1-11 | IN_PROGRESS_ONE_P1_REMEDIATED_PENDING_TARGETED_INDEPENDENT_ACCEPTANCE | DM1研究交付与累计能力验收 |
+| D1-12 | DM1 | D1-11 | COMPLETE_SCOPED_INDEPENDENT_RESEARCH_ACCEPTANCE | DM1研究交付与累计能力验收 |
 
 ## Accepted R5.1 contract
 The exact candidate [human contract](DomainHarness_v0.11.10_TASK_DAG_R5_1_DM1_REVIEW.md) and active machine JSON govern execution. R5.1 scope overlay, actual DP/TM coverage, generation transfer and all original gatePolicy mandatory. No broad review or rerun of matching evidence. Scoped research completion is not product Q/adoption. Previous R5 active Markdown remains in Git at e8f7958109100e52d1bbede628f2b62b9d0724f0.
@@ -167,3 +167,6 @@ D1-12 verdict #1856/7464359357 accepted actual cumulative research and approved 
 
 ## M113 — DM2 actual native train-only replay
 Node22.12.0 actual Catalog/SQLite 88/88 parity, 64 source scenarios, 8 ASK, 120 staged examples; no model inference/fit or independent-test access. LR02 scope/mixed registration pending. D1-12 targeted acceptance pending, 38/68 unchanged. [M113 receipt](../../examples/evolution/decision-model/r52-dm2-compact/m113-execution.json).
+
+## M114 — D1-12 final independent scoped acceptance
+#1856/7464705180 ACCEPT_SCOPED, P0/P1/P2=0; 39/68, DM1 33/36. Current query pins the acceptance receipt; historical M110/M112 remain immutable. DM2 LR02 next. Original product Q/business witness/adoption/release unchanged.

@@ -196,3 +196,9 @@ Use active execution policy rather than historical administrative barriers. Re-r
 - 实际Node22.12.0六套测试通过（job_01M96H6D69004PDW2ZCKF12T0R EXIT0），36 exact Git blobs，225既有查询/20拒绝，14定向检查，8 profiles/25 options/56 stop/8 invalid；下载阶段首次漏间接依赖query.mjs，修复递归依赖收集后验证通过。无新模型拟合或Workflow。
 - 原68节点116边、16限定研究完成、原业务/产品门保持；D1-12只等待定向独立整改验收。交付验收以真正消费者行为为准，不能以文档、状态标记或历史实验完成代替可执行交付。
 - [M112收据](r5_1-boundary-catalog/r52-m112-current-consumer-execution.json)。
+
+## M114 — 独立裁决必须进入实际消费者与DAG同一闭环
+
+- #1856/7464705180 定向独立裁决 ACCEPT_SCOPED，P0/P1/P2均为0，原唯一P1关闭；只记录正式D1-12研究验收，不重新执行模型训练或历史独立研究。当前查询精确绑定新裁决收据，历史M110/M112保持不可变。
+- 研究节点正式39/68、DM1 33/36；原68节点116依赖、产品资格、Workshop实际业务见证、Relation产品Q、M07和生产采用不降级。DM2 LR02作为研究后续主线，原DM1产品义务单列。
+- [M114正式裁决收据](r5_1-boundary-catalog/r52-m114-d1-12-acceptance.json)。

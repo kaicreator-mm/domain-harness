@@ -7,6 +7,7 @@ import {loadEvidence as loadHistoricalEvidence,lookup52 as lookupHistorical52,co
 export {loadHistoricalEvidence,lookupHistorical52,coverageHistorical52,gapHistoricalReport};
 const here=new URL('./',import.meta.url);
 const pins={
+ acceptance:['r52-m114-d1-12-acceptance.json','d01e770c6dd62f3332bc5be23c9501de4ffc0bd7'],
  closure:['r52-m110-owner-approved-research-closure.json','1acf56a67b5408530ef7b416f40d1d8b0c38deb9'],
  families:['r52-m110-family-reconciliation.json','6c8946c37081e76b0f04fe0609bd403c59d3e4a1'],
  modes:['r52-m110-mode-feedback-reconciliation.json','d202f594301b719562d968d3d26d47590afb6fa6'],
@@ -16,7 +17,7 @@ const pins={
  transferLaw:['../r5_1-generation-transfer/r52-original-law-results/reconciliation.json','cae9af72f3e116babee94bf21319670b619add5f']
 };
 const COMPLETE='COMPLETE_SCOPED_RESEARCH_OWNER_APPROVED_COMPATIBILITY';
-const D1_12='HOLD_ONE_P1_PENDING_TARGETED_INDEPENDENT_ACCEPTANCE';
+const D1_12='COMPLETE_SCOPED_INDEPENDENT_RESEARCH_ACCEPTANCE';
 const hash=(algo,b)=>createHash(algo).update(b).digest('hex');
 const blob=b=>hash('sha1',Buffer.concat([Buffer.from('blob '+b.length+'\0'),b]));
 const approvedNodes=['D1-03','D1-04','D1-05',...Array.from({length:8},(_,i)=>'D1-F0'+(i+1)),'D1-07','D1-08','D1-09','D1-10','D1-11'];
@@ -41,10 +42,11 @@ export function loadEvidence(base=here){
  assert.deepEqual(t.transfer.fits,l.fits);assert.deepEqual(t.transfer.commonCore,l.sharedHistoricalCore);assert.deepEqual(l.sharedHistoricalCore,h.transferOriginal.commonIdentity);
  assert.equal(l.reusedActualFits,3);assert.equal(l.reusedReloadRows,1016);assert.equal(l.oldReference.newCommonSDKCalls,80);assert.equal(l.oldReference.semanticParity,80);assert.equal(l.oldReference.positiveUtility,false);assert(t.transfer.queueComparisons.every(x=>x.positiveUtility===false));
  assert.equal(r.targetMatch,true);assert.equal(r.calls,400);assert.equal(r.panels.length,4);assert(r.panels.every(x=>x.metricsMatched));assert.equal(r.qualification,'NOT_QUALIFIED');assert.equal(r.heldoutAccess,false);
+ const a=current.acceptance;assert.equal(a.status,D1_12);assert.equal(a.independentAcceptance.comment,7464705180);assert.equal(a.independentAcceptance.verdict,'ACCEPT_SCOPED');assert.deepEqual([a.independentAcceptance.P0,a.independentAcceptance.P1,a.independentAcceptance.P2],[0,0,0]);assert.equal(a.closureBlob,sourcePins.closure.blob);assert.equal(a.ownerApprovalComment,c.ownerAuthorization.approvalComment);assert.equal(a.completion.overall,c.completion.overall+1);assert.equal(a.completion.dm1,c.completion.dm1+1);assert.equal(a.boundaries.adoption,'NOT_AUTHORIZED');assert.equal(a.boundaries.release,'NO');
  return {...h,current,sourcePins};
 }
 const boundary={qualification:'NOT_QUALIFIED',adoption:'NOT_AUTHORIZED',release:'NO',originalBusinessWitness:'BLOCKED_UNCHANGED',D1_12};
-const closureView=d=>({status:COMPLETE,ownerApprovalComment:d.current.closure.ownerAuthorization.approvalComment,closureBlob:d.sourcePins.closure.blob,independentReviewComment:7464359357,D1_12});
+const closureView=d=>({status:COMPLETE,ownerApprovalComment:d.current.closure.ownerAuthorization.approvalComment,closureBlob:d.sourcePins.closure.blob,independentReviewComment:d.current.acceptance.independentAcceptance.comment,acceptanceBlob:d.sourcePins.acceptance.blob,D1_12});
 export function feedbackEvidence(d){
  const o=d.originalLawRetention,v=d.current.feedbackV2;
  return {formalD1_09:COMPLETE,closure:closureView(d),originalLawRetention:'FRESH_EXACT_CONDITIONAL_LAW_STATISTICAL_RETENTION_NEGATIVE',originalPrivateFamilyDistribution:o.originalPrivateFamilyDistribution,pointRetentionAgainstBoth:o.pointRetentionAgainstBoth,statisticalCostRetentionAgainstBoth:o.statisticalCostRetentionAgainstBoth,actualRetentionCalls:o.actualCalls,prospectiveV2:{status:'NOT_ESTIMABLE',decision:v.decision,actualEvents:v.actualEvents,observed:v.observed,contributingFamilies:v.contributingFamilies,labels:v.labels,minimum:v.minimum,formalFit:v.formalFit,evaluationCalls:v.evaluationCalls},...boundary};
@@ -74,9 +76,9 @@ export function coverage52(d){
 }
 export function gapReport(d){
  const h=gapHistoricalReport(d),c=d.current.closure;
- return {...h,status:'SCOPED_RESEARCH_DELIVERY_RECONCILED_D1_12_TARGETED_REVIEW_PENDING',closure:closureView(d),completion:c.completion,counts:{...h.counts,feedbackV2Collection:d.current.feedbackV2.actualEvents,feedbackV2Observed:d.current.feedbackV2.observed,oldLawCommonConsumerCalls:d.current.transferLaw.oldReference.newCommonSDKCalls,relationExactTargetCalls:d.current.relationTarget.calls},modeCoverage:coverage52(d),historicalFrontier:h.frontier,frontier:[
+ return {...h,status:'SCOPED_DM1_RESEARCH_INDEPENDENTLY_ACCEPTED',closure:closureView(d),completion:d.current.acceptance.completion,historicalCompletion:c.completion,counts:{...h.counts,feedbackV2Collection:d.current.feedbackV2.actualEvents,feedbackV2Observed:d.current.feedbackV2.observed,oldLawCommonConsumerCalls:d.current.transferLaw.oldReference.newCommonSDKCalls,relationExactTargetCalls:d.current.relationTarget.calls},modeCoverage:coverage52(d),historicalFrontier:h.frontier,frontier:[
  ...c.nodeReconciliation.map(n=>({id:n.id,status:n.status,closedEvidence:n.boundary,remaining:null})),
- {id:'D1-12',status:D1_12,remaining:'One targeted independent consumer-delivery check; no repeated research.'},
+ {id:'D1-12',status:D1_12,closedEvidence:'Independent scoped acceptance #1856/7464705180; P0/P1/P2=0.',remaining:null},
  {id:'Relation/M05-B',status:'EXACT_TARGET_CAL_DEV_BRIDGE_PASS_PRODUCT_Q_PENDING',remaining:'Separate product qualification; realized cal worse and dev tied.'},
  {id:'Workshop/M04-QB',status:'ORIGINAL_BUSINESS_WITNESS_BLOCKED',remaining:'Actual authorized business witness or explicit Owner disposition; no simulator substitution.'}
  ],...boundary};

@@ -1674,7 +1674,7 @@
       ],
       "priority": "P0",
       "kind": "acceptance",
-      "status": "IN_PROGRESS_ONE_P1_REMEDIATED_PENDING_TARGETED_INDEPENDENT_ACCEPTANCE",
+      "status": "COMPLETE_SCOPED_INDEPENDENT_RESEARCH_ACCEPTANCE",
       "deliverable": "DM1研究交付与累计能力验收",
       "exitEvidence": "检查8系列/9具体路线及实际证据、必要P1与反馈实验、选型矩阵、复用代码与训练工具、新领域可重复执行、限制与方法论；核对历史14项限定完成和原17节点/所有原资格义务未降级。仅研究完成，不授权产品采用。M07需同时满足原所有依赖及本节点。；对账全部必要DP/TM实际行和负面/可选处置，核验两个精确域收据、共用可执行生成入口、真实消费及独立研究结果、复现说明及迁移经验更新模板。",
       "reuseFrom": [
@@ -1696,6 +1696,26 @@
         "P2": 0,
         "remediationReceipt": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m112-current-consumer-execution.json",
         "remediationBlob": "b2d34d96bc572eea04a5e805af56fc5eb094c8fd"
+      },
+      "finalIndependentAcceptance": {
+        "receipt": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m114-d1-12-acceptance.json",
+        "blob": "d01e770c6dd62f3332bc5be23c9501de4ffc0bd7",
+        "issue": 1856,
+        "comment": 7464705180,
+        "outputLabel": "DH_V01110_R5_2_DM1_CURRENT_CONSUMER_P1_INDEPENDENT_DELTA_ACCEPTANCE",
+        "reviewHead": "ea0b18d7f16251feb7a93d210750bb44a5497015",
+        "reviewTree": "a03137be9d57a8248b312b740e6c16f6fa84df43",
+        "executionBlob": "b2d34d96bc572eea04a5e805af56fc5eb094c8fd",
+        "verdict": "ACCEPT_SCOPED",
+        "P0": 0,
+        "P1": 0,
+        "P2": 0,
+        "previousP1": "CLOSED",
+        "authorization": "ACCEPTED_AUTHORIZED_TO_CLOSE_SCOPED_RESEARCH",
+        "reviewJobs": [
+          "job_01M96HVY4V00Q45KB7WPCBF8BS",
+          "job_01M96HXBQM00NAJA1H80XGR4X9"
+        ]
       }
     }
   ],
@@ -2416,15 +2436,15 @@
       "D1-08",
       "D1-09",
       "D1-10",
-      "D1-11"
+      "D1-11",
+      "D1-12"
     ],
     "ready": [
       "M02-LA",
       "M04-L2",
       "M05-B",
       "LR02",
-      "ER01",
-      "D1-12"
+      "ER01"
     ],
     "formalTraining": "DM1_SMALL_MODEL_AND_DM2_FROZEN_BODY_DOMAIN_ADAPTATION_COMPLETE_SCOPED",
     "modelQuality": "NOT_QUALIFIED",
@@ -2593,14 +2613,14 @@
     },
     "r5_1": {
       "status": "ACTIVE_R5_2_EXECUTION_OVERLAY",
-      "rolePriority": "DM1_FIRST",
-      "completed": 38,
-      "dm1Completed": 32,
+      "rolePriority": "DM2_RESEARCH_NEXT_ORIGINAL_DM1_PRODUCT_GATES_SEPARATE",
+      "completed": 39,
+      "dm1Completed": 33,
       "readyResearch": [
-        "D1-12"
+        "LR02"
       ],
       "preparedNext": [
-        "D1_12_CUMULATIVE_INDEPENDENT_RESEARCH_ACCEPTANCE",
+        "LR02_COMPACT_SCOPE_CONTRACT",
         "ORIGINAL_WORKSHOP_ACTUAL_BUSINESS_WITNESS_HANDOFF",
         "RELATION_ORIGINAL_PRODUCT_QUALIFICATION"
       ],
@@ -3848,7 +3868,7 @@
         "qualification": "RESEARCH_ONLY_NO_ADOPTION"
       }
     },
-    "frontier": "DM1 D1-03 through D1-11 scoped research complete. Independent actual research accepted; sole current consumer P1 remediated on Node22, targeted D1-12 independent delta pending. DM2 preparation and original business/product obligations remain separate.",
+    "frontier": "DM1 research accepted and D1-12 closed; DM2 LR02 research next; original Workshop business witness and Relation product Q remain separately required.",
     "relationDevelopmentReplay": {
       "status": "ACTUAL_SOURCE_BUILD_CAL_DEV_REPLAY_METRIC_PARITY_TARGET_RUNTIME_STILL_PENDING",
       "sourceLockBlob": "a9d908207f04e492ded3a45465b4f4d5f9af98bf",
@@ -4300,7 +4320,7 @@
       "limits": "Research plan only; scope-specific historical evidence does not select a model or authorize production. Existing registered trainer coverage complete, novel adapters bounded. Formal dependencies unchanged."
     },
     "deliveryBoundary": {
-      "status": "RESEARCH_COMPATIBILITY_APPROVED_DELIVERY_READY_D1_12_PENDING_PRODUCT_BLOCKERS_RETAINED",
+      "status": "SCOPED_DM1_RESEARCH_ACCEPTED_ORIGINAL_PRODUCT_BLOCKERS_RETAINED",
       "noFurtherEntryReproduction": true,
       "noFurtherProxySweep": true,
       "requirements": [
@@ -4315,7 +4335,7 @@
             "D1-12"
           ],
           "evidence": "Exact original conditional law recovered/224 train labels matched; 320 fresh-family calls, statistical retention negative; original private family distribution not established",
-          "next": "D1-12 cumulative independent acceptance; preserve historical restrictions and negative results.",
+          "next": "Research accepted at D1-12; retain negative results and original restrictions; no repeat.",
           "disposition": "OWNER_APPROVED_SCOPED_RESEARCH_COMPATIBILITY_RECONCILED"
         },
         {
@@ -4325,7 +4345,7 @@
             "D1-12"
           ],
           "evidence": "Two actual domains, 3 exact historical common-core fit receipts, 1016 reload rows; Node22 old conditional law common consumer 80/80 parity, queue 560 reference rows/112 families rechecked; negative utility; historical queue explicitly scoped not formal D1-11",
-          "next": "D1-12 cumulative independent acceptance; preserve historical restrictions and negative results.",
+          "next": "Research accepted at D1-12; retain negative results and original restrictions; no repeat.",
           "disposition": "OWNER_APPROVED_SCOPED_RESEARCH_COMPATIBILITY_RECONCILED"
         },
         {
@@ -4351,11 +4371,11 @@
         }
       ],
       "scopeWaiver": false,
-      "aggregateClosure": "D1_03_THROUGH_D1_11_SCOPED_ONLY_D1_12_PENDING",
+      "aggregateClosure": "D1_03_THROUGH_D1_12_SCOPED_RESEARCH_COMPLETE",
       "researchCompatibilityApproval": 7463935550
     },
     "ownerApprovedResearchCompatibility": {
-      "status": "IMPLEMENTER_SCOPED_RESEARCH_DELIVERY_READY_INDEPENDENT_D1_12_PENDING",
+      "status": "COMPLETE_SCOPED_INDEPENDENT_RESEARCH_ACCEPTANCE",
       "approvalComment": 7463935550,
       "proposalComment": 7462915635,
       "receipt": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-owner-approved-research-closure.json",
@@ -4379,9 +4399,11 @@
         "D1-10",
         "D1-11"
       ],
-      "D1-12": "IN_PROGRESS_ONE_P1_REMEDIATED_PENDING_TARGETED_INDEPENDENT_ACCEPTANCE",
+      "D1-12": "COMPLETE_SCOPED_INDEPENDENT_RESEARCH_ACCEPTANCE",
       "newFits": 0,
-      "newWorkflows": 0
+      "newWorkflows": 0,
+      "finalAcceptance": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m114-d1-12-acceptance.json",
+      "finalAcceptanceBlob": "d01e770c6dd62f3332bc5be23c9501de4ffc0bd7"
     },
     "dm2CompactPreparation": {
       "status": "ACTUAL_NATIVE_TECHNICAL_REPLAY_AND_TRAIN_EXPORT_PASS_NO_MODEL",
@@ -4423,6 +4445,11 @@
         "dm1": 32,
         "newFits": 0,
         "newWorkflows": 0
+      },
+      "independentAcceptance": {
+        "comment": 7464705180,
+        "verdict": "ACCEPT_SCOPED",
+        "P1": "CLOSED"
       }
     }
   }
