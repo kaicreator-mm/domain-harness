@@ -1513,13 +1513,15 @@
       ],
       "priority": "P0",
       "kind": "deliverable",
-      "status": "PREPARED_CATALOG_AND_COMMON_CORE_FORMAL_DEPENDENCIES_OPEN",
+      "status": "PREPARED_EXECUTABLE_SCOPED_DOMAIN_PLAN_AND_CATALOG_FORMAL_DEPENDENCIES_OPEN",
       "deliverable": "模型能力目录、适用矩阵和可执行方案库",
       "exitEvidence": "每P0及实际P1路线交付实现/recipe/模型或可重训资产/数据与评估收据、正负边界、适用/不适用条件、资源区间、选择/组合建议。分开技术可运行、开发能力、独立研究能力、产品Q、采用；不要求每个研究模型有收益或产品Q。新选用scope须由BR05追加scope验证步骤按原producer/schema输出不可变portfolio receipt及exact identity，不覆盖原BR05记录；只在原M05-B/QB/M06-B通过后声称采用。；modeCoverage对账20个ID及必要实际行；交付generationTransfer实际可执行共用入口、registry/schema/flow及复现说明；BR05按overlay逐scope释放。",
       "reuseFrom": [
         "BR05"
       ],
-      "resources": "CPU first; guarded GPU only for measured need"
+      "resources": "CPU first; guarded GPU only for measured need",
+      "domainPlan": "examples/evolution/decision-model/r5_1-generation-core/domain_plan.mjs",
+      "limitations": "Actual eight-profile planning tool with 16 registered recipes and 25 bounded options, DM0-first stop and authority guards; 56 stop and eight invalid checks. 32/32 exact historical fits and existing scoped research/transfer retained. Not automatic selection or adoption; formal upstream original-law/required reference and aggregate obligations remain."
     },
     {
       "id": "D1-11",
@@ -4027,6 +4029,77 @@
       "semanticParity": 160,
       "negativeRejected": 14,
       "limits": "Bounded normalized tabular legal-action cost regression, 48 train and 16 families per dev/research split, five scenarios per family, three semantic actions. Uses existing queue data migrated to a new pack identity, not new independent research or new domain evidence. Pinned comparator fixture; no automatic comparator selection, product Q or adoption."
+    },
+    "domainPlanDelivery": {
+      "status": "ACTUAL_EVIDENCE_BOUND_DOMAIN_PLAN_ENGINEERING_PASS",
+      "entry": "examples/evolution/decision-model/r5_1-generation-core/domain_plan.mjs",
+      "test": "examples/evolution/decision-model/r5_1-generation-core/domain_plan_test.mjs",
+      "examples": "examples/evolution/decision-model/r5_1-generation-core/domain-plan-results/examples.json",
+      "examplesSha256": "8bcb5a86f633c2a53b55d7d0ed3c9df9150f3b1cdacbaed2f0d4553db0dd5f3d",
+      "receipt": "examples/evolution/decision-model/r5_1-generation-core/domain-plan-results/test-receipt.json",
+      "actualJob": "job_01M9693V8700YR1ZK32Z7W50H4",
+      "profiles": 8,
+      "registeredRecipes": 16,
+      "options": 25,
+      "stopChecks": 56,
+      "invalidRejected": 8,
+      "sourcePins": 17,
+      "node": "v22.12.0",
+      "newFits": 0,
+      "newWorkflows": 0,
+      "limits": "Research plan only; scope-specific historical evidence does not select a model or authorize production. Existing registered trainer coverage complete, novel adapters bounded. Formal dependencies unchanged."
+    },
+    "deliveryBoundary": {
+      "status": "ENGINEERING_DELIVERY_READY_SCOPED_FORMAL_RESEARCH_AND_PRODUCT_BLOCKERS_DISTINCT",
+      "noFurtherEntryReproduction": true,
+      "noFurtherProxySweep": true,
+      "requirements": [
+        {
+          "id": "P07_ORIGINAL_LAW_RETENTION",
+          "affects": [
+            "D1-03",
+            "D1-05",
+            "D1-09",
+            "D1-10",
+            "D1-11",
+            "D1-12"
+          ],
+          "evidence": "Actual feedback/strong matched control, original-law retention not established",
+          "next": "Recover authorized original mechanism/source and freeze fresh disjoint retention reference; or explicit Owner research-scope adjustment. Do not reuse proxy as old law."
+        },
+        {
+          "id": "D1_FORMAL_TRANSFER",
+          "affects": [
+            "D1-11",
+            "D1-12"
+          ],
+          "evidence": "Two actual scoped generation chains, old domain proxy only, queue successor negative, same-core bounded adapter regression",
+          "next": "Reconcile registered domain-stage receipts and original-law retention; new distinct formal domain reference only if needed, not repeat unchanged fits."
+        },
+        {
+          "id": "ORIGINAL_WORKSHOP_BUSINESS_WITNESS",
+          "affects": [
+            "M04-QB",
+            "M06-B",
+            "M07"
+          ],
+          "evidence": "Scoped simulator quality/compute PASS, author fixture not actual authorized witness",
+          "next": "Obtain actual approved business witness or explicit Owner affected-original scope disposition; no simulator substitution."
+        },
+        {
+          "id": "RELATION_TARGET_PRODUCT_QUALIFICATION",
+          "affects": [
+            "M05-B",
+            "M04-QB",
+            "M06-B",
+            "M07"
+          ],
+          "evidence": "Actual Node22 binary matched and cal/dev parity, full historical SDK package identity unverified",
+          "next": "Exact target representation and separate product Q only if selected/required by original contract; no promotion from research."
+        }
+      ],
+      "scopeWaiver": false,
+      "aggregateClosure": false
     }
   }
 }

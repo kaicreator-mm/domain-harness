@@ -1,0 +1,1558 @@
+{
+  "schema": "r52-domain-plan-example/v1",
+  "plans": [
+    {
+      "scopeId": "test.domain/v1",
+      "profile": "tabular-outcome",
+      "purpose": "RESEARCH_PLAN_ONLY",
+      "adoption": "NOT_AUTHORIZED",
+      "qualification": "NOT_QUALIFIED",
+      "selectedCandidate": null,
+      "modelChoice": "NO_AUTOMATIC_SELECTION",
+      "status": "BOUNDED_RESEARCH_PLAN",
+      "hypothesis": "Decision depends on an observed binary outcome not fixed by native rules",
+      "baseline": "Observed-outcome frequency / interaction logistic plus native expected-cost decision",
+      "dataContract": "observed-outcome",
+      "boundary": "Only observed labels; no fabricated counterfactual failure labels",
+      "entry": "Existing registered batch; new outcome contract needs a source adapter",
+      "options": [
+        {
+          "recipe": "tabular-risk-01",
+          "route": "linear",
+          "objective": "binary-outcome",
+          "patterns": [
+            "DP01",
+            "DP08"
+          ],
+          "modes": [
+            "TM01",
+            "TM05"
+          ],
+          "referenceScope": "r5.1.dm1.tabular-risk/v1",
+          "evidence": [
+            {
+              "families": 24,
+              "candidateDigest": "235406769686cc9ff00d5adebcf4d0ed00dd691cd189f8377f2d8d4b7c1d0175",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.029803909389450232
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.012730092171178526
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.04246856353859877
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            },
+            {
+              "families": 48,
+              "candidateDigest": "85c65632aedfc80b5992aa0637c0b628bf1b03f112b0d36d4f5565241e8b699c",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": 0
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": 0
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": 0
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            }
+          ],
+          "status": "HYPOTHESIS_FOR_NEW_SCOPE_NOT_QUALIFIED"
+        },
+        {
+          "recipe": "tabular-risk-03",
+          "route": "tree",
+          "objective": "binary-outcome",
+          "patterns": [
+            "DP01",
+            "DP08"
+          ],
+          "modes": [
+            "TM01",
+            "TM05"
+          ],
+          "referenceScope": "r5.1.dm1.tabular-risk/v1",
+          "evidence": [
+            {
+              "families": 24,
+              "candidateDigest": "20997657ca652796b3964d51571b2d4e31458b6aaa3ec9e134616599c88f51e7",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.023401375113888127
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.1629512295859164
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.0494371587580618
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            },
+            {
+              "families": 48,
+              "candidateDigest": "564d0303fe5a1ddb93c36a0d4b6b0c479fe83c3bc6abb9b48cab63ce243a7342",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.0775346131710449
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.22336369852696925
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.10624243264654712
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            }
+          ],
+          "status": "HYPOTHESIS_FOR_NEW_SCOPE_NOT_QUALIFIED"
+        },
+        {
+          "recipe": "tabular-risk-05",
+          "route": "rf",
+          "objective": "binary-outcome",
+          "patterns": [
+            "DP01",
+            "DP08"
+          ],
+          "modes": [
+            "TM01",
+            "TM05"
+          ],
+          "referenceScope": "r5.1.dm1.tabular-risk/v1",
+          "evidence": [
+            {
+              "families": 24,
+              "candidateDigest": "33ba273f53d99f0296a651eeb7e6afddc24965b984544f2227a683660610da1f",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.031309502867527185
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": 0.03333049710093535
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.03817409065420047
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            },
+            {
+              "families": 48,
+              "candidateDigest": "348cb9bcf01911718f0ecc88147b19fa80cd2b7841faad1d784da45a1eda2c27",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.05863421279334155
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.004798683359012375
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.07750284477770042
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            }
+          ],
+          "status": "HYPOTHESIS_FOR_NEW_SCOPE_NOT_QUALIFIED"
+        },
+        {
+          "recipe": "tabular-risk-07",
+          "route": "gbdt",
+          "objective": "binary-outcome",
+          "patterns": [
+            "DP01",
+            "DP08"
+          ],
+          "modes": [
+            "TM01",
+            "TM05"
+          ],
+          "referenceScope": "r5.1.dm1.tabular-risk/v1",
+          "evidence": [
+            {
+              "families": 24,
+              "candidateDigest": "2914e415db7e79ff7581c973e7f1a2f56b8908ea01d1c16aac67dabe0f0daccb",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": 0.013078678779808154
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.13289829794715166
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.07061927988924913
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            },
+            {
+              "families": 48,
+              "candidateDigest": "54a9e89f769aca3f79a4776cdc7f5eb43e585ca9b092ae5c3df0f670fe0c4d11",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.04090796886092644
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.12886288649822003
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.06359034863860058
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            }
+          ],
+          "status": "HYPOTHESIS_FOR_NEW_SCOPE_NOT_QUALIFIED"
+        },
+        {
+          "recipe": "tabular-risk-09",
+          "route": "mlp",
+          "objective": "binary-outcome",
+          "patterns": [
+            "DP01",
+            "DP08"
+          ],
+          "modes": [
+            "TM01",
+            "TM05"
+          ],
+          "referenceScope": "r5.1.dm1.tabular-risk/v1",
+          "evidence": [
+            {
+              "families": 24,
+              "candidateDigest": "5ac22457401ecee04a64c143ebf89a10be57a51c8a1a1e1bbfbbaa90e3773587",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.1357299706485102
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.2936561546560212
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.07486876817918774
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            },
+            {
+              "families": 48,
+              "candidateDigest": "fee44836f654c4c7094fb96f108215422ade2797ce0ef2ba048d225eb6a25549",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.044340826844589794
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.03752301443620277
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.04902928832678471
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            }
+          ],
+          "status": "HYPOTHESIS_FOR_NEW_SCOPE_NOT_QUALIFIED"
+        }
+      ],
+      "next": [
+        "Register immutable task, decision-time visibility, native mask, costs, and source authority",
+        "Measure strong DM0 and simpler learning control on matched development cases",
+        "Freeze family partitions, recipe, budget, metrics and comparator before heldout; separate product Q",
+        "Fit only justified recipes; export/reload and ordinary SDK Workflow with native executor",
+        "Compare expected and realized loss, coverage/ASK, hard constraints, calibration, family intervals and resource bounds",
+        "Stop on negative result or adequate DM0; document limitations; no heldout tuning or automatic promotion"
+      ],
+      "limits": [
+        "Prior study outcomes are scope-specific; cannot justify candidate selection on new heldout.",
+        "Existing registered training dispatcher accepts pinned historical sources; novel structures need explicit scope adapter.",
+        "No external provider, teacher, adoption or product Q authority."
+      ]
+    },
+    {
+      "scopeId": "test.domain/v1",
+      "profile": "tabular-cost",
+      "purpose": "RESEARCH_PLAN_ONLY",
+      "adoption": "NOT_AUTHORIZED",
+      "qualification": "NOT_QUALIFIED",
+      "selectedCandidate": null,
+      "modelChoice": "NO_AUTOMATIC_SELECTION",
+      "status": "BOUNDED_RESEARCH_PLAN",
+      "hypothesis": "Action-dependent expected costs on legal residual states",
+      "baseline": "Native action costs / interaction model plus native optimizer",
+      "dataContract": "legal-action-cost",
+      "boundary": "Explicit legal costs; no unavailable-action labels",
+      "entry": "domain_pack.py + generate.py + domain_fixture_evaluate.mjs (bounded normalized three-action cost only)",
+      "options": [
+        {
+          "recipe": "tabular-risk-02",
+          "route": "linear",
+          "objective": "cost-regression",
+          "patterns": [
+            "DP01",
+            "DP08"
+          ],
+          "modes": [
+            "TM02",
+            "TM05"
+          ],
+          "referenceScope": "r5.1.dm1.tabular-risk/v1",
+          "evidence": [
+            {
+              "families": 24,
+              "candidateDigest": "a303d7d36d1d71f35c5aca696a3090941a18e07360c5640adef940917a4a994b",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.15822170545508685
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.10533002195028135
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.22309283370915034
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            },
+            {
+              "families": 48,
+              "candidateDigest": "388603f73bffb52c587489deb6dfb8e6a1adac9397e3e83c0e5ca5dcdb191b4a",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.19754569898205407
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.16274921023770506
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.2904609813829885
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            }
+          ],
+          "status": "HYPOTHESIS_FOR_NEW_SCOPE_NOT_QUALIFIED"
+        },
+        {
+          "recipe": "tabular-risk-04",
+          "route": "tree",
+          "objective": "cost-regression",
+          "patterns": [
+            "DP01",
+            "DP08"
+          ],
+          "modes": [
+            "TM02",
+            "TM05"
+          ],
+          "referenceScope": "r5.1.dm1.tabular-risk/v1",
+          "evidence": [
+            {
+              "families": 24,
+              "candidateDigest": "960ca5ca1d2291cb74e0a5d367e8fcc731c77ca8dc0e3e59d4be80c18c4f068e",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.21914969044758692
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.1567884217468014
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.24549639968356274
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            },
+            {
+              "families": 48,
+              "candidateDigest": "57a2eb56aa8ca33d3012bf8cb4c13b0cfe20ac7f203312e8c8fd4a4935961c9b",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.058256830835381974
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.23973937359059405
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.1355304377293197
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            }
+          ],
+          "status": "HYPOTHESIS_FOR_NEW_SCOPE_NOT_QUALIFIED"
+        },
+        {
+          "recipe": "tabular-risk-06",
+          "route": "rf",
+          "objective": "cost-regression",
+          "patterns": [
+            "DP01",
+            "DP08"
+          ],
+          "modes": [
+            "TM02",
+            "TM05"
+          ],
+          "referenceScope": "r5.1.dm1.tabular-risk/v1",
+          "evidence": [
+            {
+              "families": 24,
+              "candidateDigest": "21ec5b44f89f8e4e4fa1d7ce95da4ddf25b06ee56da33b7d84b351e04dce7324",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.040424551273719606
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.020646062103756677
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.019206917545846938
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            },
+            {
+              "families": 48,
+              "candidateDigest": "0eafb3b3886157f99a051b932f71e37e2c23432287b3143e1db48fb15eae7a48",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.023536534793267307
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.15330750922326616
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.043633744047788005
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            }
+          ],
+          "status": "HYPOTHESIS_FOR_NEW_SCOPE_NOT_QUALIFIED"
+        },
+        {
+          "recipe": "tabular-risk-08",
+          "route": "gbdt",
+          "objective": "cost-regression",
+          "patterns": [
+            "DP01",
+            "DP08"
+          ],
+          "modes": [
+            "TM02",
+            "TM05"
+          ],
+          "referenceScope": "r5.1.dm1.tabular-risk/v1",
+          "evidence": [
+            {
+              "families": 24,
+              "candidateDigest": "ec46626197f4252a825937bf7ec2b29b164787afc31b464b6f0ab2340aa5aa8f",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.057183182815033234
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.10452272486544745
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.13071278854789692
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            },
+            {
+              "families": 48,
+              "candidateDigest": "a21cdf2d4a810d30e0858dc701dee28e49bbc7f76c86c8eaf39410162240e451",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.0682398532998208
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.19884558285224713
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.14171503127353133
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            }
+          ],
+          "status": "HYPOTHESIS_FOR_NEW_SCOPE_NOT_QUALIFIED"
+        },
+        {
+          "recipe": "tabular-risk-10",
+          "route": "mlp",
+          "objective": "cost-regression",
+          "patterns": [
+            "DP01",
+            "DP08"
+          ],
+          "modes": [
+            "TM02",
+            "TM05"
+          ],
+          "referenceScope": "r5.1.dm1.tabular-risk/v1",
+          "evidence": [
+            {
+              "families": 24,
+              "candidateDigest": "0b77f1d057dd7f303475b22815eaed5ca1054a88b7f63d3ebd85c9661c5876e3",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.05384604971123595
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": 0.005486615902512986
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.07669534605196673
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            },
+            {
+              "families": 48,
+              "candidateDigest": "298ecb5ab1094aafb8644fa1f310c63d411c8bd1c0ae30d686eecb9daa2f6c6b",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.0425269116127407
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.03041416193493785
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.02981337689245237
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            }
+          ],
+          "status": "HYPOTHESIS_FOR_NEW_SCOPE_NOT_QUALIFIED"
+        }
+      ],
+      "next": [
+        "Register immutable task, decision-time visibility, native mask, costs, and source authority",
+        "Measure strong DM0 and simpler learning control on matched development cases",
+        "Freeze family partitions, recipe, budget, metrics and comparator before heldout; separate product Q",
+        "Fit only justified recipes; export/reload and ordinary SDK Workflow with native executor",
+        "Compare expected and realized loss, coverage/ASK, hard constraints, calibration, family intervals and resource bounds",
+        "Stop on negative result or adequate DM0; document limitations; no heldout tuning or automatic promotion"
+      ],
+      "limits": [
+        "Prior study outcomes are scope-specific; cannot justify candidate selection on new heldout.",
+        "Existing registered training dispatcher accepts pinned historical sources; novel structures need explicit scope adapter.",
+        "No external provider, teacher, adoption or product Q authority."
+      ]
+    },
+    {
+      "scopeId": "test.domain/v1",
+      "profile": "set-choice",
+      "purpose": "RESEARCH_PLAN_ONLY",
+      "adoption": "NOT_AUTHORIZED",
+      "qualification": "NOT_QUALIFIED",
+      "selectedCandidate": null,
+      "modelChoice": "NO_AUTOMATIC_SELECTION",
+      "status": "BOUNDED_RESEARCH_PLAN",
+      "hypothesis": "Candidate context or relative order affects choice",
+      "baseline": "Independent local scorer and explicit set aggregate; compare pointwise and ranking objectives",
+      "dataContract": "legal-candidate-cost",
+      "boundary": "Variable unordered set, eligibility guard; pairwise labels need a declared ranking objective",
+      "entry": "Existing registered set batch; novel set requires registered adapter",
+      "options": [
+        {
+          "recipe": "set-ranking-01",
+          "route": "mlp",
+          "objective": "pointwise-expected-cost",
+          "patterns": [
+            "DP03",
+            "DP08"
+          ],
+          "modes": [
+            "TM02",
+            "TM05"
+          ],
+          "referenceScope": "r5.1.dm1.set-ranking/v1",
+          "evidence": [
+            {
+              "families": 24,
+              "candidateDigest": "3d3c5b29a2428f4d9f5cd0524c6e4c32e4a40d50ac12d772f9cead8bf66eda46",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.07887183463210096
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.09057746817630967
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.11748722242459858
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            },
+            {
+              "families": 48,
+              "candidateDigest": "2dc921c9a4cfecf7e26e0260bdae78134254c83fc4196c00e006786dfabb46f5",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.08536978318609137
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.08934539526843373
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.09516110157712607
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            }
+          ],
+          "status": "HYPOTHESIS_FOR_NEW_SCOPE_NOT_QUALIFIED"
+        },
+        {
+          "recipe": "set-ranking-02",
+          "route": "deep_sets",
+          "objective": "pointwise-expected-cost",
+          "patterns": [
+            "DP03",
+            "DP08"
+          ],
+          "modes": [
+            "TM02",
+            "TM05"
+          ],
+          "referenceScope": "r5.1.dm1.set-ranking/v1",
+          "evidence": [
+            {
+              "families": 24,
+              "candidateDigest": "6161d1162235e7e09fa8cdaf65f69f4c0fc2605a6d2c77115fb41e82e1fa8270",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.12102978266245513
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": false,
+                  "positiveUtility": false,
+                  "relativeGain": -0.5610459941452239
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.3149716226713048
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            },
+            {
+              "families": 48,
+              "candidateDigest": "65778a85f455bb8a95e6949e1b7fc51d883f384e6d0cf75f7931e06ce7db81e3",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.1163701209049232
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": false,
+                  "positiveUtility": false,
+                  "relativeGain": -0.54222799971312
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.25148073489853634
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            }
+          ],
+          "status": "HYPOTHESIS_FOR_NEW_SCOPE_NOT_QUALIFIED"
+        },
+        {
+          "recipe": "set-ranking-03",
+          "route": "deep_sets",
+          "objective": "pairwise-ranking",
+          "patterns": [
+            "DP03",
+            "DP08"
+          ],
+          "modes": [
+            "TM03",
+            "TM05"
+          ],
+          "referenceScope": "r5.1.dm1.set-ranking/v1",
+          "evidence": [
+            {
+              "families": 24,
+              "candidateDigest": "17f3ee4c3e1f4bed3db61a5cd5937739fdc93ced58dfbb1d9c16e65c2bad7737",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.021278111202497438
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.014123291162909146
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.1128669938964352
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            },
+            {
+              "families": 48,
+              "candidateDigest": "a4a96a1a46e30b2d8c09db51ff4050fa1ce3037096eb0a95826238320a783ad7",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.02172246471631364
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.017265224422530544
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.04395717780137801
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            }
+          ],
+          "status": "HYPOTHESIS_FOR_NEW_SCOPE_NOT_QUALIFIED"
+        }
+      ],
+      "next": [
+        "Register immutable task, decision-time visibility, native mask, costs, and source authority",
+        "Measure strong DM0 and simpler learning control on matched development cases",
+        "Freeze family partitions, recipe, budget, metrics and comparator before heldout; separate product Q",
+        "Fit only justified recipes; export/reload and ordinary SDK Workflow with native executor",
+        "Compare expected and realized loss, coverage/ASK, hard constraints, calibration, family intervals and resource bounds",
+        "Stop on negative result or adequate DM0; document limitations; no heldout tuning or automatic promotion"
+      ],
+      "limits": [
+        "Prior study outcomes are scope-specific; cannot justify candidate selection on new heldout.",
+        "Existing registered training dispatcher accepts pinned historical sources; novel structures need explicit scope adapter.",
+        "No external provider, teacher, adoption or product Q authority."
+      ]
+    },
+    {
+      "scopeId": "test.domain/v1",
+      "profile": "temporal-risk",
+      "purpose": "RESEARCH_PLAN_ONLY",
+      "adoption": "NOT_AUTHORIZED",
+      "qualification": "NOT_QUALIFIED",
+      "selectedCandidate": null,
+      "modelChoice": "NO_AUTOMATIC_SELECTION",
+      "status": "BOUNDED_RESEARCH_PLAN",
+      "hypothesis": "Identical latest state but different causal history changes decision",
+      "baseline": "Latest observation, fixed causal summary, sliding-window predictor + native cost",
+      "dataContract": "causal-prefix-outcome",
+      "boundary": "No future observations; partition by trajectory/time family",
+      "entry": "Existing registered GRU/TCN batch; novel temporal adapter required",
+      "options": [
+        {
+          "recipe": "temporal-risk-01",
+          "route": "gru",
+          "objective": "binary-outcome",
+          "patterns": [
+            "DP01",
+            "DP05",
+            "DP08"
+          ],
+          "modes": [
+            "TM01",
+            "TM05"
+          ],
+          "referenceScope": "r5.1.dm1.temporal-risk/v1",
+          "evidence": [
+            {
+              "families": 24,
+              "candidateDigest": "0b34281c7ea8198856443fac228a22a4cd4cd4c4f0744cfe2ef3386403481d2f",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.06216067209673355
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": true,
+                  "relativeGain": 0.06718378548643539
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": 0.024551505285852347
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            },
+            {
+              "families": 48,
+              "candidateDigest": "0b57bd9567a1241092ab528bdaf116e9ed50312f1c69258946bf86c4f9b31133",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.031033487555518754
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": 0.021983138284208774
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": 0.028803940720292562
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            }
+          ],
+          "status": "HYPOTHESIS_FOR_NEW_SCOPE_NOT_QUALIFIED"
+        },
+        {
+          "recipe": "temporal-risk-02",
+          "route": "tcn",
+          "objective": "binary-outcome",
+          "patterns": [
+            "DP01",
+            "DP05",
+            "DP08"
+          ],
+          "modes": [
+            "TM01",
+            "TM05"
+          ],
+          "referenceScope": "r5.1.dm1.temporal-risk/v1",
+          "evidence": [
+            {
+              "families": 24,
+              "candidateDigest": "05e38991a47dc590868130ae979a5bf99241a2e9d49cefd7b34c523a90ff0704",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.0557570970101143
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.06115217376640936
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": false,
+                  "positiveUtility": false,
+                  "relativeGain": 0.03543100074777049
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            },
+            {
+              "families": 48,
+              "candidateDigest": "e823964f06ddc3fb8c6fe156368995759ae686ff6964be12066f5e0d43a00d0f",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.0807980460091214
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.018541620297697743
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": false,
+                  "positiveUtility": false,
+                  "relativeGain": 0.01888916079740148
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            }
+          ],
+          "status": "HYPOTHESIS_FOR_NEW_SCOPE_NOT_QUALIFIED"
+        }
+      ],
+      "next": [
+        "Register immutable task, decision-time visibility, native mask, costs, and source authority",
+        "Measure strong DM0 and simpler learning control on matched development cases",
+        "Freeze family partitions, recipe, budget, metrics and comparator before heldout; separate product Q",
+        "Fit only justified recipes; export/reload and ordinary SDK Workflow with native executor",
+        "Compare expected and realized loss, coverage/ASK, hard constraints, calibration, family intervals and resource bounds",
+        "Stop on negative result or adequate DM0; document limitations; no heldout tuning or automatic promotion"
+      ],
+      "limits": [
+        "Prior study outcomes are scope-specific; cannot justify candidate selection on new heldout.",
+        "Existing registered training dispatcher accepts pinned historical sources; novel structures need explicit scope adapter.",
+        "No external provider, teacher, adoption or product Q authority."
+      ]
+    },
+    {
+      "scopeId": "test.domain/v1",
+      "profile": "graph-choice",
+      "purpose": "RESEARCH_PLAN_ONLY",
+      "adoption": "NOT_AUTHORIZED",
+      "qualification": "NOT_QUALIFIED",
+      "selectedCandidate": null,
+      "modelChoice": "NO_AUTOMATIC_SELECTION",
+      "status": "BOUNDED_RESEARCH_PLAN",
+      "hypothesis": "Multi-hop topology changes candidate action utility",
+      "baseline": "Exact graph query, explicit two-hop aggregate and local scorer",
+      "dataContract": "eligible-graph-candidate-cost",
+      "boundary": "Graph-family split, relabel/permutation checks; no arbitrary graph solver claim",
+      "entry": "Existing registered GNN batch; novel graph adapter required",
+      "options": [
+        {
+          "recipe": "topology-dependency-01",
+          "route": "gnn",
+          "objective": "expected-candidate-cost",
+          "patterns": [
+            "DP03",
+            "DP06"
+          ],
+          "modes": [
+            "TM02",
+            "TM05"
+          ],
+          "referenceScope": "r5.1.dm1.topology-dependency/v1",
+          "evidence": [
+            {
+              "families": 24,
+              "candidateDigest": "1f359ad97e33ae4d80d21bd6a3a49bb04f8460eda0247bc97af0ff70c6938c9f",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": 0.00043451431794073883
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": 0.02225518540430619
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": 0.015370768752472518
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            },
+            {
+              "families": 48,
+              "candidateDigest": "d6985858e427f4bb1ce6aa3ea00bfc86e04796ef2da36a6d2cc5110c36781fbe",
+              "panels": [
+                {
+                  "stratum": "original",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": -0.002369219243372697
+                },
+                {
+                  "stratum": "shape",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": 0.019138745093623233
+                },
+                {
+                  "stratum": "mechanism",
+                  "coveragePass": true,
+                  "positiveUtility": false,
+                  "relativeGain": 0.02707092339100556
+                }
+              ],
+              "resourceStatus": "MATCHED_WARM_SCORING_DESCRIPTIVE_ONLY"
+            }
+          ],
+          "status": "HYPOTHESIS_FOR_NEW_SCOPE_NOT_QUALIFIED"
+        }
+      ],
+      "next": [
+        "Register immutable task, decision-time visibility, native mask, costs, and source authority",
+        "Measure strong DM0 and simpler learning control on matched development cases",
+        "Freeze family partitions, recipe, budget, metrics and comparator before heldout; separate product Q",
+        "Fit only justified recipes; export/reload and ordinary SDK Workflow with native executor",
+        "Compare expected and realized loss, coverage/ASK, hard constraints, calibration, family intervals and resource bounds",
+        "Stop on negative result or adequate DM0; document limitations; no heldout tuning or automatic promotion"
+      ],
+      "limits": [
+        "Prior study outcomes are scope-specific; cannot justify candidate selection on new heldout.",
+        "Existing registered training dispatcher accepts pinned historical sources; novel structures need explicit scope adapter.",
+        "No external provider, teacher, adoption or product Q authority."
+      ]
+    },
+    {
+      "scopeId": "test.domain/v1",
+      "profile": "bounded-quantity",
+      "purpose": "RESEARCH_PLAN_ONLY",
+      "adoption": "NOT_AUTHORIZED",
+      "qualification": "NOT_QUALIFIED",
+      "selectedCandidate": null,
+      "modelChoice": "NO_AUTOMATIC_SELECTION",
+      "status": "BOUNDED_RESEARCH_PLAN",
+      "hypothesis": "Numeric prediction and legal finite quantity optimization",
+      "baseline": "Native inventory optimizer using matched forecast/statistical cost plus direct cost control",
+      "dataContract": "demand-and-legal-cost",
+      "boundary": "Predictor + native finite minimization; not general coupled allocation",
+      "entry": "Existing P02 successor implementation; new contract and adapter required",
+      "options": [
+        {
+          "route": "cost-linear",
+          "referenceScope": "inventory-quantity",
+          "evidence": [
+            {
+              "stratum": "base-law",
+              "candidateDigest": "b9d92881eb6e6dee9fa7d31eed24ff31bb2c28b2b53b8a0629c689175b914ec5",
+              "coveragePass": false,
+              "positiveUtility": false,
+              "expectedGain": -1.3319444444444413
+            },
+            {
+              "stratum": "range-shift",
+              "candidateDigest": "b9d92881eb6e6dee9fa7d31eed24ff31bb2c28b2b53b8a0629c689175b914ec5",
+              "coveragePass": false,
+              "positiveUtility": false,
+              "expectedGain": -0.6083333333333307
+            },
+            {
+              "stratum": "mechanism-shift",
+              "candidateDigest": "b9d92881eb6e6dee9fa7d31eed24ff31bb2c28b2b53b8a0629c689175b914ec5",
+              "coveragePass": false,
+              "positiveUtility": false,
+              "expectedGain": -0.35555555555555074
+            }
+          ],
+          "status": "HYPOTHESIS_FROM_DISTINCT_SYNTHETIC_SUCCESSOR"
+        },
+        {
+          "route": "cost-boost",
+          "referenceScope": "inventory-quantity",
+          "evidence": [
+            {
+              "stratum": "base-law",
+              "candidateDigest": "0665a41f56b58f52ff72cda29bef63ec7a4164f68dac712d320b59d4c9d4f3ab",
+              "coveragePass": true,
+              "positiveUtility": false,
+              "expectedGain": 0.026388888888888573
+            },
+            {
+              "stratum": "range-shift",
+              "candidateDigest": "0665a41f56b58f52ff72cda29bef63ec7a4164f68dac712d320b59d4c9d4f3ab",
+              "coveragePass": true,
+              "positiveUtility": false,
+              "expectedGain": -0.23888888888888804
+            },
+            {
+              "stratum": "mechanism-shift",
+              "candidateDigest": "0665a41f56b58f52ff72cda29bef63ec7a4164f68dac712d320b59d4c9d4f3ab",
+              "coveragePass": false,
+              "positiveUtility": false,
+              "expectedGain": 0.3111111111111118
+            }
+          ],
+          "status": "HYPOTHESIS_FROM_DISTINCT_SYNTHETIC_SUCCESSOR"
+        },
+        {
+          "route": "cost-mlp",
+          "referenceScope": "inventory-quantity",
+          "evidence": [
+            {
+              "stratum": "base-law",
+              "candidateDigest": "47d4570c5279634b69937fe6131d0b08b3b89d92dbe6dc60934cb592e6ef90e3",
+              "coveragePass": false,
+              "positiveUtility": false,
+              "expectedGain": -0.008333333333334636
+            },
+            {
+              "stratum": "range-shift",
+              "candidateDigest": "47d4570c5279634b69937fe6131d0b08b3b89d92dbe6dc60934cb592e6ef90e3",
+              "coveragePass": false,
+              "positiveUtility": false,
+              "expectedGain": -0.3736111111111109
+            },
+            {
+              "stratum": "mechanism-shift",
+              "candidateDigest": "47d4570c5279634b69937fe6131d0b08b3b89d92dbe6dc60934cb592e6ef90e3",
+              "coveragePass": false,
+              "positiveUtility": false,
+              "expectedGain": 0.3180555555555573
+            }
+          ],
+          "status": "HYPOTHESIS_FROM_DISTINCT_SYNTHETIC_SUCCESSOR"
+        },
+        {
+          "route": "demand-linear-native-optimizer",
+          "referenceScope": "inventory-quantity",
+          "evidence": [
+            {
+              "stratum": "base-law",
+              "candidateDigest": "1bc0d61beefa7f2806c6000e96d6488f7b4c7d903f700656dbfb28c01ddd0bf6",
+              "coveragePass": false,
+              "positiveUtility": false,
+              "expectedGain": -0.05416666666666714
+            },
+            {
+              "stratum": "range-shift",
+              "candidateDigest": "1bc0d61beefa7f2806c6000e96d6488f7b4c7d903f700656dbfb28c01ddd0bf6",
+              "coveragePass": true,
+              "positiveUtility": false,
+              "expectedGain": -0.04444444444444429
+            },
+            {
+              "stratum": "mechanism-shift",
+              "candidateDigest": "1bc0d61beefa7f2806c6000e96d6488f7b4c7d903f700656dbfb28c01ddd0bf6",
+              "coveragePass": false,
+              "positiveUtility": false,
+              "expectedGain": -0.026388888888888573
+            }
+          ],
+          "status": "HYPOTHESIS_FROM_DISTINCT_SYNTHETIC_SUCCESSOR"
+        },
+        {
+          "route": "demand-boost-native-optimizer",
+          "referenceScope": "inventory-quantity",
+          "evidence": [
+            {
+              "stratum": "base-law",
+              "candidateDigest": "95dce8848f4ef6d27ec31a4c504b7a0563670ba056f79c4c0e4bd72ad6265af6",
+              "coveragePass": true,
+              "positiveUtility": false,
+              "expectedGain": -0.44861111111111285
+            },
+            {
+              "stratum": "range-shift",
+              "candidateDigest": "95dce8848f4ef6d27ec31a4c504b7a0563670ba056f79c4c0e4bd72ad6265af6",
+              "coveragePass": false,
+              "positiveUtility": false,
+              "expectedGain": -1.9402777777777764
+            },
+            {
+              "stratum": "mechanism-shift",
+              "candidateDigest": "95dce8848f4ef6d27ec31a4c504b7a0563670ba056f79c4c0e4bd72ad6265af6",
+              "coveragePass": true,
+              "positiveUtility": false,
+              "expectedGain": -0.10694444444444429
+            }
+          ],
+          "status": "HYPOTHESIS_FROM_DISTINCT_SYNTHETIC_SUCCESSOR"
+        }
+      ],
+      "next": [
+        "Register immutable task, decision-time visibility, native mask, costs, and source authority",
+        "Measure strong DM0 and simpler learning control on matched development cases",
+        "Freeze family partitions, recipe, budget, metrics and comparator before heldout; separate product Q",
+        "Fit only justified recipes; export/reload and ordinary SDK Workflow with native executor",
+        "Compare expected and realized loss, coverage/ASK, hard constraints, calibration, family intervals and resource bounds",
+        "Stop on negative result or adequate DM0; document limitations; no heldout tuning or automatic promotion"
+      ],
+      "limits": [
+        "Prior study outcomes are scope-specific; cannot justify candidate selection on new heldout.",
+        "Existing registered training dispatcher accepts pinned historical sources; novel structures need explicit scope adapter.",
+        "No external provider, teacher, adoption or product Q authority."
+      ]
+    },
+    {
+      "scopeId": "test.domain/v1",
+      "profile": "evidence-choice",
+      "purpose": "RESEARCH_PLAN_ONLY",
+      "adoption": "NOT_AUTHORIZED",
+      "qualification": "NOT_QUALIFIED",
+      "selectedCandidate": null,
+      "modelChoice": "NO_AUTOMATIC_SELECTION",
+      "status": "BOUNDED_RESEARCH_PLAN",
+      "hypothesis": "Bounded sequential observations alter expected terminal cost",
+      "baseline": "Finite belief DP / explicit evidence-cost policy",
+      "dataContract": "authorized-evidence-transition",
+      "boundary": "Actual observation result must precede next decision; no hidden truth in projection",
+      "entry": "Existing P06 successor implementation; new contract and adapter required",
+      "options": [
+        {
+          "route": "cost-linear",
+          "referenceScope": "evidence-choice",
+          "evidence": [
+            {
+              "stratum": "base-law",
+              "candidateDigest": "0e0c33a8e805ded815cf3fe29f49e5a00655f185b5b4fa33f661e635a0a7f075",
+              "coveragePass": false,
+              "positiveUtility": false,
+              "expectedGain": -0.2848875000000004
+            },
+            {
+              "stratum": "range-shift",
+              "candidateDigest": "0e0c33a8e805ded815cf3fe29f49e5a00655f185b5b4fa33f661e635a0a7f075",
+              "coveragePass": false,
+              "positiveUtility": false,
+              "expectedGain": -0.06894999999999962
+            },
+            {
+              "stratum": "mechanism-shift",
+              "candidateDigest": "0e0c33a8e805ded815cf3fe29f49e5a00655f185b5b4fa33f661e635a0a7f075",
+              "coveragePass": false,
+              "positiveUtility": false,
+              "expectedGain": -0.44244199999998823
+            }
+          ],
+          "status": "HYPOTHESIS_FROM_DISTINCT_SYNTHETIC_SUCCESSOR"
+        },
+        {
+          "route": "cost-boost",
+          "referenceScope": "evidence-choice",
+          "evidence": [
+            {
+              "stratum": "base-law",
+              "candidateDigest": "bc8e238587e37f829e5592923755a87cf6ed0c18c90130484eaa13ef94a4126f",
+              "coveragePass": true,
+              "positiveUtility": false,
+              "expectedGain": -0.028687500000000643
+            },
+            {
+              "stratum": "range-shift",
+              "candidateDigest": "bc8e238587e37f829e5592923755a87cf6ed0c18c90130484eaa13ef94a4126f",
+              "coveragePass": false,
+              "positiveUtility": false,
+              "expectedGain": -0.06894999999999962
+            },
+            {
+              "stratum": "mechanism-shift",
+              "candidateDigest": "bc8e238587e37f829e5592923755a87cf6ed0c18c90130484eaa13ef94a4126f",
+              "coveragePass": false,
+              "positiveUtility": false,
+              "expectedGain": -0.4625199999999938
+            }
+          ],
+          "status": "HYPOTHESIS_FROM_DISTINCT_SYNTHETIC_SUCCESSOR"
+        },
+        {
+          "route": "cost-mlp",
+          "referenceScope": "evidence-choice",
+          "evidence": [
+            {
+              "stratum": "base-law",
+              "candidateDigest": "144d4d72b71692dc63dca06e721734cb28548ea0c7eb32db5ffb4f3d001eea31",
+              "coveragePass": true,
+              "positiveUtility": false,
+              "expectedGain": 0.0050000000000003375
+            },
+            {
+              "stratum": "range-shift",
+              "candidateDigest": "144d4d72b71692dc63dca06e721734cb28548ea0c7eb32db5ffb4f3d001eea31",
+              "coveragePass": true,
+              "positiveUtility": false,
+              "expectedGain": 0.012500000000000622
+            },
+            {
+              "stratum": "mechanism-shift",
+              "candidateDigest": "144d4d72b71692dc63dca06e721734cb28548ea0c7eb32db5ffb4f3d001eea31",
+              "coveragePass": false,
+              "positiveUtility": false,
+              "expectedGain": -0.022499999999999076
+            }
+          ],
+          "status": "HYPOTHESIS_FROM_DISTINCT_SYNTHETIC_SUCCESSOR"
+        }
+      ],
+      "next": [
+        "Register immutable task, decision-time visibility, native mask, costs, and source authority",
+        "Measure strong DM0 and simpler learning control on matched development cases",
+        "Freeze family partitions, recipe, budget, metrics and comparator before heldout; separate product Q",
+        "Fit only justified recipes; export/reload and ordinary SDK Workflow with native executor",
+        "Compare expected and realized loss, coverage/ASK, hard constraints, calibration, family intervals and resource bounds",
+        "Stop on negative result or adequate DM0; document limitations; no heldout tuning or automatic promotion"
+      ],
+      "limits": [
+        "Prior study outcomes are scope-specific; cannot justify candidate selection on new heldout.",
+        "Existing registered training dispatcher accepts pinned historical sources; novel structures need explicit scope adapter.",
+        "No external provider, teacher, adoption or product Q authority."
+      ]
+    },
+    {
+      "scopeId": "test.domain/v1",
+      "profile": "feedback-update",
+      "purpose": "RESEARCH_PLAN_ONLY",
+      "adoption": "NOT_AUTHORIZED",
+      "qualification": "NOT_QUALIFIED",
+      "selectedCandidate": null,
+      "modelChoice": "NO_AUTOMATIC_SELECTION",
+      "status": "BOUNDED_RESEARCH_PLAN",
+      "hypothesis": "Actual selected-action feedback with support and identifiable update gain",
+      "baseline": "Unchanged exact prior + equal-budget old-only replay + frozen strong DM0",
+      "dataContract": "selected-action-observed-feedback",
+      "boundary": "No unobserved labels, forced exploration or proxy-as-old-law retention",
+      "entry": "Existing P07 scoped feedback collector/update; original-law retention remains open",
+      "options": [
+        {
+          "route": "warm-start-logistic",
+          "objective": "selected-action-feedback-BCE",
+          "modes": [
+            "TM06",
+            "TM09"
+          ],
+          "evidence": {
+            "collection": 240,
+            "postUpdate": 480,
+            "positiveUtility": 0,
+            "oldLawRetention": "NOT_ESTABLISHED"
+          },
+          "status": "SCOPED_NEGATIVE_RESEARCH_ORIGINAL_LAW_OPEN"
+        }
+      ],
+      "next": [
+        "Register immutable task, decision-time visibility, native mask, costs, and source authority",
+        "Measure strong DM0 and simpler learning control on matched development cases",
+        "Freeze family partitions, recipe, budget, metrics and comparator before heldout; separate product Q",
+        "Fit only justified recipes; export/reload and ordinary SDK Workflow with native executor",
+        "Compare expected and realized loss, coverage/ASK, hard constraints, calibration, family intervals and resource bounds",
+        "Stop on negative result or adequate DM0; document limitations; no heldout tuning or automatic promotion"
+      ],
+      "limits": [
+        "Prior study outcomes are scope-specific; cannot justify candidate selection on new heldout.",
+        "Existing registered training dispatcher accepts pinned historical sources; novel structures need explicit scope adapter.",
+        "No external provider, teacher, adoption or product Q authority."
+      ]
+    }
+  ]
+}
