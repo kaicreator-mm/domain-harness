@@ -1532,14 +1532,16 @@
       ],
       "priority": "P0",
       "kind": "integration",
-      "status": "PREPARED_LEGAL_ACTION_ADAPTER_FORMAL_SCOPE_PENDING",
+      "status": "IN_PROGRESS_ACTUAL_TWO_DOMAIN_COMMON_CORE_EVIDENCE_RECONCILED_FORMAL_SCOPE_DISPOSITION_PENDING",
       "deliverable": "新领域从零到模型的可复用生成验证",
       "exitEvidence": "至少两个具有不同决策特征的领域/Workflow配置实际走完模式识别→模型/recipe选择→数据生成/独立参考→训练→导出→普通Workflow验证→评价；至少一个非既有配置，清楚标真实业务数据/模拟；可选择DM0作为对照或业务方案，不强制两者都有learned正收益，但两次实际训练链和模型执行须存在。新领域研究不得替代原Catalog/Workshop/第三配置等硬witness；生产采用另走原资格链。；新scope训练前必须执行D1-03/04/05逐scope合同、实现与独立参考封存，不能以目录完成代替数据门。；按generationTransfer两不同决策特征领域消费同一冻结可执行核心/入口/registry/schema/flow，至少一新领域通过合同/配置/数据/recipe/adapter扩展；实际训练导出重载、普通Workflow结果消费、强对照及独立研究收据；通用修复后固定同一身份，两套手工脚本不可替代。",
       "reuseFrom": [
         "BR05",
         "M04-B2"
       ],
-      "resources": "CPU first; guarded GPU only for measured need"
+      "resources": "CPU first; guarded GPU only for measured need",
+      "limitations": "Three existing actual fits, 1016 reloads, scoped synthetic queue and original tabular exact candidate/consumption, Node22 ordinary common-core replay on M102 fresh original conditional law 80/80 semantic parity, reused strong DM0 80 actual calls. Queue 560 rows 112 families no cross-split ID/family/visible overlap. Negative gains valid. Historical scoped prefit registration explicitly not formal D1-11; no retroactive stage attestation. Formal upstream prerequisites and explicit scope reconciliation remain; product Q and original witness separate.",
+      "transferReconciliation": "examples/evolution/decision-model/r5_1-generation-transfer/r52-original-law-results/reconciliation.json"
     },
     {
       "id": "D1-12",
@@ -2448,7 +2450,8 @@
       "preparedNext": [
         "P07_FORMAL_SCOPE_RECONCILIATION_NEGATIVE_RETENTION_NO_MORE_PROXY_SWEEP",
         "ORIGINAL_WORKSHOP_ACTUAL_BUSINESS_WITNESS_HANDOFF",
-        "RELATION_EXACT_TARGET_NODE22_BRIDGE_AND_PRODUCT_QUALIFICATION"
+        "RELATION_EXACT_TARGET_NODE22_BRIDGE_AND_PRODUCT_QUALIFICATION",
+        "DM1_RESEARCH_ONLY_FORMAL_SCOPE_DISPOSITION_AND_CUMULATIVE_ACCEPTANCE"
       ],
       "p02p06ReceiptHandoff": {
         "ownerAuthorization": {
@@ -2678,7 +2681,7 @@
         "blocked": {
           "P02_P06": "CLEARED_FOR_SUCCESSOR_RESEARCH_ACTUAL_NEGATIVE_BOUNDARY_RECORDED_ORIGINAL_RAW_OPTIONAL",
           "P07": "ACTUAL_FEEDBACK_AND_FRESH_EXACT_CONDITIONAL_LAW_RETENTION_NEGATIVE_FORMAL_AGGREGATE_OPEN",
-          "D1_11": "FORMAL_SCOPE_DEPENDENCIES_OPEN"
+          "D1_11": "ACTUAL_TWO_DOMAIN_COMMON_CORE_CHAIN_RECONCILED_FORMAL_SCOPE_AND_PREDECESSORS_OPEN"
         },
         "originalWorkshop": "SIMULATOR_QUALITY_AND_COMPUTE_PASS_ACTUAL_BUSINESS_WITNESS_BLOCKED"
       },
@@ -3920,6 +3923,35 @@
         "resources": "examples/evolution/decision-model/r5_1-generation-transfer/r52-node22-results/resource-summary.json",
         "rawArchive": "examples/evolution/decision-model/r5_1-generation-transfer/r52-node22-results/node22-execution-and-resource-receipts.tar.gz",
         "limits": "Retrospective frozen reference replay, Node22 source-built SDK not original exact package, shared-host separate-process resource diagnostic; no original-law retention or product Q; no formal D1-11 closure"
+      },
+      "originalLawBridge": {
+        "status": "ACTUAL_TWO_DOMAIN_COMMON_CORE_EVIDENCE_RECONCILED_SCOPE_LIMITS_RETAINED",
+        "entry": "examples/evolution/decision-model/r5_1-generation-transfer/r52_original_law_bridge.mjs",
+        "reconciliationEntry": "examples/evolution/decision-model/r5_1-generation-transfer/r52_transfer_reconcile.py",
+        "summary": "examples/evolution/decision-model/r5_1-generation-transfer/r52-original-law-results/bridge-summary.json",
+        "raw": "examples/evolution/decision-model/r5_1-generation-transfer/r52-original-law-results/bridge-raw.json.gz",
+        "reconciliation": "examples/evolution/decision-model/r5_1-generation-transfer/r52-original-law-results/reconciliation.json",
+        "reconciliationSha256": "cac6637661b4cedd288e19a55d0da86b4fe1149e2db07d448256f8fa8ee7c078",
+        "actualNewCalls": 80,
+        "semanticParity": 80,
+        "reusedPriorModelCalls": 80,
+        "reusedControlCalls": 80,
+        "reusedFits": 3,
+        "reusedReloadRows": 1016,
+        "queueRowsRechecked": 560,
+        "queueFamilies": 112,
+        "partitionOverlap": 0,
+        "oldRelativeGain": -0.01825608370223398,
+        "oldCI95": [
+          -0.07361333930529944,
+          0
+        ],
+        "newFits": 0,
+        "actualJobs": [
+          "job_01M96B2B3400QT4R9FBR1GQF95",
+          "job_01M96B795Q00RN73RY3176S0CF"
+        ],
+        "limits": "Existing M102 reference replay through historical common consumer; actual prior fits share nine-file historical core, later M99 changes not relabeled. No new independent research. Queue prefit scope explicitly limited, not formal D1-11. No retroactive pretraining stage certificate, original private distribution or product Q."
       }
     },
     "exactModeCrosswalk": {
@@ -4109,8 +4141,8 @@
             "D1-11",
             "D1-12"
           ],
-          "evidence": "Two actual scoped generation chains, old domain proxy only, queue successor negative, same-core bounded adapter regression",
-          "next": "Reconcile registered domain-stage receipts and original-law retention; new distinct formal domain reference only if needed, not repeat unchanged fits."
+          "evidence": "Two actual domains, 3 exact historical common-core fit receipts, 1016 reload rows; Node22 old conditional law common consumer 80/80 parity, queue 560 reference rows/112 families rechecked; negative utility; historical queue explicitly scoped not formal D1-11",
+          "next": "Resolve one explicit research-only scope disposition: accept already frozen scoped R5.2 contracts and actual evidence via exact compatibility crosswalk, without pretending full prefit formal certificates, or require a prospective fully registered scope with fresh reference. No further unchanged fits/proxy experiments."
         },
         {
           "id": "ORIGINAL_WORKSHOP_BUSINESS_WITNESS",
