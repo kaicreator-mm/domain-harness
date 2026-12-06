@@ -16,7 +16,7 @@ export function createTechnicalCollector({mode,registration,recipeRow,modelPath,
   need(typeof episodeId==='string'&&episodeId&&typeof family==='string'&&family&&!used.has(episodeId),'episode identity');used.add(episodeId);
   const v=project(visible),mask=legal(v);let calls=0,returned,executed;
   const request={mode:'RESEARCH_ONLY',scopeId:cfg.originalScopeId,contractDigest:p.contractDigest,registrationDigest:p.registrationDigest,experimentRowId:p.name,recipeDigest:p.recipeDigest,candidateDigest:p.candidate.sha256};
-  const r=await runTabular({request,registration,recipeRow,modelPath,visible:v,askOffset:p.selectedOffset,executeNative:async(s,a)=>{need(++calls===1&&mask.includes(a)&&canon(s)===canon(v),'native binding');executed=a;returned=structuredClone(await executeNative(s,a,episodeId));return structuredClone(returned)}});
+  const r=await runTabular({request,registration,recipeRow,modelPath,visible:v,askOffset:p.selectedOffset,executeNative:async(s,a)=>{need(++calls===1&&mask.includes(a)&&canon(s)===canon(v),'native binding');executed=a;returned=structuredClone(await executeNative(s,a,episodeId));need(returned&&Object.keys(returned).sort().join('|')==='action|effects|loss','native result schema');return structuredClone(returned)}});
   need(calls===1&&r.action===executed&&mask.includes(r.action)&&r.runId&&r.workflowScopeId&&!runs.has(r.runId)&&r.effects===0&&r.nativeResult.effects===0&&r.resultDigest===hash(canon(returned))&&canon(r.nativeResult)===canon(returned),'workflow binding');runs.add(r.runId);
   const observed=r.action==='MONITOR';if(observed)need([0,8].includes(returned.loss),'observed cost');
   else need(returned.loss===(r.action==='INSPECT'?2:3),'native action cost');
