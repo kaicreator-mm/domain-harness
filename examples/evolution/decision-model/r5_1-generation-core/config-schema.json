@@ -1,0 +1,39 @@
+{
+  "schema": "dm1-generation-config/v1",
+  "required": [
+    "schema",
+    "scopeId",
+    "source",
+    "recipe",
+    "families",
+    "dataSha256",
+    "fields",
+    "flags",
+    "actions",
+    "costs"
+  ],
+  "source": [
+    "EXISTING_SEALED_TABULAR",
+    "TECHNICAL_COST_FIXTURE"
+  ],
+  "families": [
+    24,
+    48
+  ],
+  "fields": "ordered unique finite normalized values",
+  "flags": {
+    "force": "boolean feature binding",
+    "available": "boolean feature binding"
+  },
+  "actions": {
+    "continue": "native binding",
+    "intervene": "native binding",
+    "ask": "native binding"
+  },
+  "costs": {
+    "adverse": "nonnegative",
+    "intervene": "nonnegative",
+    "ask": "nonnegative"
+  },
+  "authority": "RESEARCH_TECHNICAL_ONLY; new scope training requires independent registration and seal; this entry only accepts existing sealed scope or explicit implementer-authored fixture"
+}
