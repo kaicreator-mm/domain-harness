@@ -37,6 +37,9 @@ def project(c,root,recipe,fields):
         need(row["recipe"]["features"]==fields and row["recipe"]["config"]=={"seed":recipe["seed"],"estimator":recipe["estimator"],**recipe["parameters"]},"registered recipe")
         x,used=project(data,row,c["families"])
         return x,used,{"contractDigest":reg["contractDigest"],"registrationDigest":reg["registrationDigest"],"recipeDigest":row["recipeDigest"],"referenceManifestSha256":sha(root/"manifest.json"),"trainSplitDigest":seal["splits"]["train"]["sha256"]}
+    if c["source"]=="TECHNICAL_LEGAL_QUEUE_FIXTURE":
+        from legal_queue_adapter import project_legal
+        return project_legal(c,read(p),fields,digest)
     need(c["scopeId"]=="dm1.technical.queue-allocation/v1" and recipe["objective"]=="cost-regression","technical-only adapter")
     d=read(p);need(set(d)=={"schema","scopeId","familyOrder","rows"} and d["schema"]=="dm1-technical-cost-fixture/v1" and d["scopeId"]==c["scopeId"],"fixture identity")
     fam=d["familyOrder"];need(len(fam)==len(set(fam))==48,"families");rows=d["rows"];need(len(rows)==720,"rows")
@@ -60,7 +63,7 @@ def generate(config,root,out,node):
     out=Path(out);out.mkdir(parents=True,exist_ok=False);model=out/"model.json";h=export(a,model)
     q=out/"reload.json";write(q,[z["x"] for z in x]);vals=json.loads(subprocess.check_output([node,str(OLD/"tabular_runtime.mjs"),str(model),h,str(q)],text=True));q.unlink()
     ref=expected(m,cfg,[z["x"] for z in x]);need(len(vals)==len(ref),"reload count");delta=max(abs(a-b) for a,b in zip(vals,ref));need(delta<1e-9,"reload parity")
-    files=[ROOT/"generate.py",ROOT/"registry.json",ROOT/"config-schema.json",ROOT/"workflow.mjs",OLD/"tabular_train.py",OLD/"tabular_runtime.mjs",OLD/"sealed_tabular.py"]
+    files=[ROOT/"generate.py",ROOT/"registry.json",ROOT/"config-schema.json",ROOT/"workflow.mjs",ROOT/"legal_queue_adapter.py",OLD/"tabular_train.py",OLD/"tabular_runtime.mjs",OLD/"sealed_tabular.py"]
     rec={"schema":"dm1-generation-core-receipt/v1","status":"ACTUAL_TECHNICAL_ONLY","scopeId":c["scopeId"],"configSha256":sha(config),"dataSha256":c["dataSha256"],"source":c["source"],"families":c["families"],"recipe":c["recipe"],"recipeDigest":digest(r),"seal":seal,"candidateDigest":h,"consumedDigest":used,"rows":len(x),"reloadCount":len(ref),"maxDelta":delta,"fitSeconds":elapsed,"commonIdentity":{p.name:sha(p) for p in files},"environment":{"python":platform.python_version(),"node":subprocess.check_output([node,"--version"],text=True).strip()},"independentResearch":"NOT_RUN","qualification":"NOT_QUALIFIED"}
     write(out/"receipt.json",rec);return rec
 if __name__=="__main__":
