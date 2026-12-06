@@ -2440,7 +2440,7 @@
         "D1-03"
       ],
       "preparedNext": [
-        "P07_ORIGINAL_LAW_RETENTION_AND_STRONG_DM0_FORMAL_PREREQUISITES",
+        "P07_ORIGINAL_LAW_REFERENCE_AND_FORMAL_RETENTION",
         "ORIGINAL_WORKSHOP_ACTUAL_BUSINESS_WITNESS_HANDOFF",
         "RELATION_EXACT_TARGET_NODE22_BRIDGE_AND_PRODUCT_QUALIFICATION"
       ],
@@ -2671,7 +2671,7 @@
         "scopeRelease": "FOUR_SCOPES_ACTUAL_INDEPENDENT_RESEARCH_SIX_SCOPES_REFERENCE_SEALED",
         "blocked": {
           "P02_P06": "CLEARED_FOR_SUCCESSOR_RESEARCH_ACTUAL_NEGATIVE_BOUNDARY_RECORDED_ORIGINAL_RAW_OPTIONAL",
-          "P07": "SCOPED_ACTUAL_FEEDBACK_STUDY_COMPLETE_ORIGINAL_LAW_RETENTION_STRONG_DM0_AND_D1_07_AGGREGATE_OPEN",
+          "P07": "SCOPED_ACTUAL_FEEDBACK_AND_EXACT_CONTEXTUAL_DM0_COMPLETE_ORIGINAL_LAW_RETENTION_AND_D1_07_OPEN",
           "D1_11": "FORMAL_SCOPE_DEPENDENCIES_OPEN"
         },
         "originalWorkshop": "SIMULATOR_QUALITY_AND_COMPUTE_PASS_ACTUAL_BUSINESS_WITNESS_BLOCKED"
@@ -3762,7 +3762,28 @@
       "retentionProxyExpectedLossIncrease": 0.02601207408553341,
       "originalLawRetention": "NOT_ESTABLISHED",
       "formalD1_09": "NOT_COMPLETE",
-      "qualification": "RESEARCH_ONLY_NO_ADOPTION"
+      "qualification": "RESEARCH_ONLY_NO_ADOPTION",
+      "contextualStrongDM0": {
+        "status": "ACTUAL_EXACT_HISTORICAL_DM0_CONTEXTUAL_SUPPLEMENT",
+        "asset": "interaction-logistic",
+        "families": 48,
+        "trainRows": 224,
+        "selectedOffset": 0,
+        "sourceHead": "73e952ebc0705fdb3d1472095900bd8700a57981",
+        "sourceBlob": "ac9d613f8250b6a00b891652b8315669408d5718",
+        "canonicalSha256": "eec12114944b2b56ae2382ed033f8c224acd3af4f8997b609aa1dd4ab2e8b81c",
+        "actualNewCalls": 160,
+        "reusedCalls": 480,
+        "independentPolicyChecks": 160,
+        "pairedComparisons": 6,
+        "positiveUtility": 0,
+        "report": "examples/evolution/decision-model/r52-p07-control/frozen-control-summary.json",
+        "reportSha256": "d6d759b0819a576e8f35b9771ab51b65af03bc89d5fde88011e9856ab9498005",
+        "rawArchive": "examples/evolution/decision-model/r52-p07-control/frozen-control-receipts.tar.gz",
+        "originalLawRetention": "NOT_ESTABLISHED",
+        "formalD1_09": "NOT_COMPLETE",
+        "limits": "Retrospective matched comparison on already evaluated synthetic proxy/shift; no refitting or new blind test. Original law generator and readable cal/dev not located in published historical reference tree."
+      }
     },
     "currentEvidenceCatalog": {
       "status": "ACTUAL_CURRENT_EVIDENCE_QUERY_PASS_AGGREGATES_OPEN",
@@ -3799,6 +3820,16 @@
         "transferReceipt": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-transfer-test-receipt.json",
         "gapReport": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-current-gap-report.json",
         "gapReportSha256": "338872c06bfa6715614d135f9a1f6d7387337587e75ec9426f5c9386ca173e17"
+      },
+      "contextSupplement": {
+        "status": "ACTUAL_NODE22_CONTEXT_QUERY_TESTS_PASS",
+        "sourcePins": 17,
+        "queries": 219,
+        "invalidRejected": 17,
+        "contextQueries": 10,
+        "entry": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-lookup.mjs",
+        "gapReport": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m96-gap-report.json",
+        "gapReportSha256": "2d654134a0a630b56055e26d5265d9933fa6e23171c7ed3a86f24c473d866df7"
       }
     },
     "scopedDomainTransfer": {

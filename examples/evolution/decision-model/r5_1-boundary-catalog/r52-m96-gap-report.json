@@ -1,0 +1,514 @@
+{
+  "schema": "dh-r52-dm1-current-evidence-gap/v1",
+  "status": "SCOPED_RESEARCH_CATALOG_READY_AGGREGATES_OPEN",
+  "sourcePins": {
+    "feedbackControl": {
+      "path": "../r52-p07-control/frozen-control-summary.json",
+      "blob": "acfa6222e26f2b223cdae746d7ab7fbb7b3dba64",
+      "sha256": "d6d759b0819a576e8f35b9771ab51b65af03bc89d5fde88011e9856ab9498005"
+    },
+    "relationNode22": {
+      "path": "../r52-relation-node22/parity.json",
+      "blob": "4297de40c5c904ead4de6c0ab5420f132d649f09",
+      "sha256": "907caf510e3134d8cbdd861b6eb1a41ebf54765844569b38965bee0cd1dca3d9"
+    },
+    "crosswalk": {
+      "path": "../r52-mode-crosswalk.json",
+      "blob": "1e2af0d4cc3fb708338609591946053c9b4045cc",
+      "sha256": "6f3ca686115f66551260b0b76a5b1043cd2a26569e9c132eb29665542f915c77"
+    },
+    "transferOriginal": {
+      "path": "../r5_1-generation-transfer/r52-results/summary.json",
+      "blob": "c36b1e5b122ba2f72002a23dbc3849eeabffaee8",
+      "sha256": "fea419061a0572ccbcf4d1cccc360a6bfccfbe7cc3774fabc08bbb06f9a4b1fd"
+    },
+    "transferNode22": {
+      "path": "../r5_1-generation-transfer/r52-node22-results/summary.json",
+      "blob": "2bffc68abd6bbb70356960f1d823bf8949d14b90",
+      "sha256": "6d2a40a49c435b66a791c150638a6d9ce948ef099b45ead8e491881b9cfd3c57"
+    },
+    "transferParity": {
+      "path": "../r5_1-generation-transfer/r52-node22-results/parity-statistics.json",
+      "blob": "1be886eec952219d3462b544be4373df24b92840",
+      "sha256": "b77e22d011e4d30fa2fcba7fddd54b9fe79c63782cf8f08d1da8ff8a72aa790c"
+    },
+    "transferResources": {
+      "path": "../r5_1-generation-transfer/r52-node22-results/resource-summary.json",
+      "blob": "fe1e4ce381d5f0109d5133b2eee19b145111c41e",
+      "sha256": "310ac871fe42d64c3f98a0745e3f818be7db18cd214efbcad92ee456cff6cb9f"
+    },
+    "transferControl": {
+      "path": "../r5_1-generation-transfer/r52-node22-results/fitted-pressure-control.json",
+      "blob": "91d193d1a0530359e187416d0bda2226e957dd67",
+      "sha256": "78bdd81e39a8c84a2d492324b7d3ec43c0c65064a8f35cc783188b19614b1306"
+    },
+    "catalog": {
+      "path": "catalog.json",
+      "blob": "59a896284f34d19de35bfcefe9c00162f4095731",
+      "sha256": "87b0a55647e48e2bfcfe68722996e235bfbd219ab44784500e87b9b60d0067e5"
+    },
+    "supplement": {
+      "path": "supplement.json",
+      "blob": "f532776dc5689a95434cb70089a5d812628239f0",
+      "sha256": "0342e918f7ae8bc9662cad498eff91d3c852a31312dcb5148d60a54924b61685"
+    },
+    "successor": {
+      "path": "../r5_2-p02-p06-successor/evaluation-summary.json",
+      "blob": "ca7be358ccad0e7ca23ba2539d1c5e80c78b5c63",
+      "sha256": "5f832017dbb95eef749c9436423d39be905eec83d71f1381ad883ce102136389"
+    },
+    "execution": {
+      "path": "../r5_2-p02-p06-successor/execution.json",
+      "blob": "950fa762bbfb50d6a3895442a0968c5a717e731a",
+      "sha256": "8d6374b698e83558a057745eba98efa727f98a15aa31f998988162f77a766950"
+    },
+    "relation": {
+      "path": "../r5_2-relation-development/evaluation-summary.json",
+      "blob": "8aa769793916617b2c1ac337c1ba27a4f113d6c3",
+      "sha256": "d1961b465d358087411cf5563f553bfa50aab311d3f6c607cddc2833666e3c55"
+    },
+    "feedback": {
+      "path": "../r5_2-p07-feedback/summary.json",
+      "blob": "27babab2e50fa62384ed558465ba6bf72a81ecf3",
+      "sha256": "85d0c38f3befa1a29517aa48be9c8a9d8973f00ccd88166649eb6904a88247e9"
+    },
+    "collection": {
+      "path": "../r5_2-p07-feedback/collection-receipt.json",
+      "blob": "59be4682bdf19bb9d898b396d7f2e6773055fb49",
+      "sha256": "410bb0cd5c34142515cfab98627efbfb0a0fbfc25c630a5ff020f82205739d1e"
+    },
+    "fit": {
+      "path": "../r5_2-p07-feedback/fit-receipt.json",
+      "blob": "1205834228f60023c69285f4d893eb6fdeabc485",
+      "sha256": "fbdc9a0fc37d788aad81e023e8a012a69fd51f527444fff61b55583326242ca4"
+    },
+    "p1": {
+      "path": "../r5_1-d1-08-gap-disposition.json",
+      "blob": "8aef0dd8cb7772b2a9767332bfc713442cac6aaf",
+      "sha256": "1663281a6bf9607777445d172251d43d41a539ec8e7ea1569e1cd960f096f489"
+    }
+  },
+  "counts": {
+    "originalModels": 32,
+    "originalResearchPanels": 96,
+    "resourcePairs": 44,
+    "successorPanels": 36,
+    "successorSDKTrajectories": 11280,
+    "relationSDKCalls": 400,
+    "feedbackCollection": 240,
+    "feedbackPostUpdate": 480,
+    "feedbackUpdates": 2,
+    "feedbackContextualControlCalls": 160,
+    "relationNode22Calls": 400,
+    "exactModeRows": 20,
+    "scopedTransferGeneratedFits": 3,
+    "transferNode22Calls": 1360,
+    "transferResourceCalls": 1560
+  },
+  "modeCoverage": [
+    {
+      "id": "DP01",
+      "independentRecipeRows": [
+        "tabular-risk-01",
+        "tabular-risk-02",
+        "tabular-risk-03",
+        "tabular-risk-04",
+        "tabular-risk-05",
+        "tabular-risk-06",
+        "tabular-risk-07",
+        "tabular-risk-08",
+        "tabular-risk-09",
+        "tabular-risk-10",
+        "temporal-risk-01",
+        "temporal-risk-02"
+      ],
+      "historicalOrPendingGroups": [
+        "P07"
+      ],
+      "status": "SCOPED_RESEARCH_EVIDENCE",
+      "aggregateClosure": false,
+      "technicalEvidence": [],
+      "actualR52Evidence": [
+        {
+          "group": "P07",
+          "status": "SCOPED_ACTUAL_UPDATE_NEGATIVE_FORMAL_RETENTION_OPEN"
+        }
+      ]
+    },
+    {
+      "id": "DP02",
+      "independentRecipeRows": [],
+      "historicalOrPendingGroups": [
+        "P02"
+      ],
+      "status": "HISTORICAL_REPRODUCTION_RESEARCH_PENDING",
+      "aggregateClosure": false,
+      "technicalEvidence": [],
+      "actualR52Evidence": [
+        {
+          "group": "P02",
+          "status": "SUCCESSOR_RESEARCH_COMPLETE_NEGATIVE"
+        }
+      ]
+    },
+    {
+      "id": "DP03",
+      "independentRecipeRows": [
+        "set-ranking-01",
+        "set-ranking-02",
+        "set-ranking-03",
+        "topology-dependency-01"
+      ],
+      "historicalOrPendingGroups": [],
+      "status": "SCOPED_RESEARCH_EVIDENCE",
+      "aggregateClosure": false,
+      "technicalEvidence": [],
+      "actualR52Evidence": []
+    },
+    {
+      "id": "DP04",
+      "independentRecipeRows": [],
+      "historicalOrPendingGroups": [
+        "P02"
+      ],
+      "status": "HISTORICAL_REPRODUCTION_RESEARCH_PENDING",
+      "aggregateClosure": false,
+      "technicalEvidence": [],
+      "actualR52Evidence": [
+        {
+          "group": "P02",
+          "status": "SUCCESSOR_RESEARCH_COMPLETE_NEGATIVE"
+        }
+      ]
+    },
+    {
+      "id": "DP05",
+      "independentRecipeRows": [
+        "temporal-risk-01",
+        "temporal-risk-02"
+      ],
+      "historicalOrPendingGroups": [],
+      "status": "SCOPED_RESEARCH_EVIDENCE",
+      "aggregateClosure": false,
+      "technicalEvidence": [],
+      "actualR52Evidence": []
+    },
+    {
+      "id": "DP06",
+      "independentRecipeRows": [
+        "topology-dependency-01"
+      ],
+      "historicalOrPendingGroups": [],
+      "status": "SCOPED_RESEARCH_EVIDENCE",
+      "aggregateClosure": false,
+      "technicalEvidence": [],
+      "actualR52Evidence": []
+    },
+    {
+      "id": "DP07",
+      "independentRecipeRows": [],
+      "historicalOrPendingGroups": [
+        "P06"
+      ],
+      "status": "HISTORICAL_REPRODUCTION_RESEARCH_PENDING",
+      "aggregateClosure": false,
+      "technicalEvidence": [],
+      "actualR52Evidence": [
+        {
+          "group": "P06",
+          "status": "SUCCESSOR_RESEARCH_COMPLETE_NEGATIVE"
+        }
+      ]
+    },
+    {
+      "id": "DP08",
+      "independentRecipeRows": [
+        "tabular-risk-01",
+        "tabular-risk-02",
+        "tabular-risk-03",
+        "tabular-risk-04",
+        "tabular-risk-05",
+        "tabular-risk-06",
+        "tabular-risk-07",
+        "tabular-risk-08",
+        "tabular-risk-09",
+        "tabular-risk-10",
+        "set-ranking-01",
+        "set-ranking-02",
+        "set-ranking-03",
+        "temporal-risk-01",
+        "temporal-risk-02"
+      ],
+      "historicalOrPendingGroups": [
+        "P06",
+        "P07"
+      ],
+      "status": "SCOPED_RESEARCH_EVIDENCE",
+      "aggregateClosure": false,
+      "technicalEvidence": [],
+      "actualR52Evidence": [
+        {
+          "group": "P06",
+          "status": "SUCCESSOR_RESEARCH_COMPLETE_NEGATIVE"
+        },
+        {
+          "group": "P07",
+          "status": "SCOPED_ACTUAL_UPDATE_NEGATIVE_FORMAL_RETENTION_OPEN"
+        }
+      ]
+    },
+    {
+      "id": "DP09",
+      "independentRecipeRows": [],
+      "historicalOrPendingGroups": [
+        "P06"
+      ],
+      "status": "HISTORICAL_REPRODUCTION_RESEARCH_PENDING",
+      "aggregateClosure": false,
+      "technicalEvidence": [],
+      "actualR52Evidence": [
+        {
+          "group": "P06",
+          "status": "SUCCESSOR_RESEARCH_COMPLETE_NEGATIVE"
+        }
+      ]
+    },
+    {
+      "id": "DP10",
+      "independentRecipeRows": [],
+      "historicalOrPendingGroups": [
+        "P02"
+      ],
+      "status": "HISTORICAL_REPRODUCTION_RESEARCH_PENDING",
+      "aggregateClosure": false,
+      "technicalEvidence": [],
+      "actualR52Evidence": [
+        {
+          "group": "P02",
+          "status": "SUCCESSOR_RESEARCH_COMPLETE_NEGATIVE"
+        }
+      ]
+    },
+    {
+      "id": "TM01",
+      "independentRecipeRows": [
+        "tabular-risk-01",
+        "tabular-risk-03",
+        "tabular-risk-05",
+        "tabular-risk-07",
+        "tabular-risk-09",
+        "temporal-risk-01",
+        "temporal-risk-02"
+      ],
+      "historicalOrPendingGroups": [
+        "P02"
+      ],
+      "status": "SCOPED_RESEARCH_EVIDENCE",
+      "aggregateClosure": false,
+      "technicalEvidence": [],
+      "actualR52Evidence": [
+        {
+          "group": "P02",
+          "status": "SUCCESSOR_RESEARCH_COMPLETE_NEGATIVE"
+        }
+      ]
+    },
+    {
+      "id": "TM02",
+      "independentRecipeRows": [
+        "tabular-risk-02",
+        "tabular-risk-04",
+        "tabular-risk-06",
+        "tabular-risk-08",
+        "tabular-risk-10",
+        "set-ranking-01",
+        "set-ranking-02",
+        "topology-dependency-01"
+      ],
+      "historicalOrPendingGroups": [
+        "P02",
+        "P06"
+      ],
+      "status": "SCOPED_RESEARCH_EVIDENCE",
+      "aggregateClosure": false,
+      "technicalEvidence": [],
+      "actualR52Evidence": [
+        {
+          "group": "P02",
+          "status": "SUCCESSOR_RESEARCH_COMPLETE_NEGATIVE"
+        },
+        {
+          "group": "P06",
+          "status": "SUCCESSOR_RESEARCH_COMPLETE_NEGATIVE"
+        }
+      ]
+    },
+    {
+      "id": "TM03",
+      "independentRecipeRows": [
+        "set-ranking-03"
+      ],
+      "historicalOrPendingGroups": [],
+      "status": "SCOPED_RESEARCH_EVIDENCE",
+      "aggregateClosure": false,
+      "technicalEvidence": [],
+      "actualR52Evidence": []
+    },
+    {
+      "id": "TM04",
+      "independentRecipeRows": [],
+      "historicalOrPendingGroups": [],
+      "status": "CONDITIONAL_NOT_VALIDATED",
+      "aggregateClosure": false,
+      "technicalEvidence": [],
+      "actualR52Evidence": []
+    },
+    {
+      "id": "TM05",
+      "independentRecipeRows": [
+        "tabular-risk-01",
+        "tabular-risk-02",
+        "tabular-risk-03",
+        "tabular-risk-04",
+        "tabular-risk-05",
+        "tabular-risk-06",
+        "tabular-risk-07",
+        "tabular-risk-08",
+        "tabular-risk-09",
+        "tabular-risk-10",
+        "set-ranking-01",
+        "set-ranking-02",
+        "set-ranking-03",
+        "temporal-risk-01",
+        "temporal-risk-02",
+        "topology-dependency-01"
+      ],
+      "historicalOrPendingGroups": [
+        "P02",
+        "P06"
+      ],
+      "status": "SCOPED_RESEARCH_EVIDENCE",
+      "aggregateClosure": false,
+      "technicalEvidence": [],
+      "actualR52Evidence": [
+        {
+          "group": "P02",
+          "status": "SUCCESSOR_RESEARCH_COMPLETE_NEGATIVE"
+        },
+        {
+          "group": "P06",
+          "status": "SUCCESSOR_RESEARCH_COMPLETE_NEGATIVE"
+        }
+      ]
+    },
+    {
+      "id": "TM06",
+      "independentRecipeRows": [],
+      "historicalOrPendingGroups": [
+        "P07"
+      ],
+      "status": "FORMAL_FEEDBACK_UPDATE_PENDING",
+      "aggregateClosure": false,
+      "technicalEvidence": [
+        "P07_SDK_TECHNICAL_UPDATE_NOT_FORMAL"
+      ],
+      "actualR52Evidence": [
+        {
+          "group": "P07",
+          "status": "SCOPED_ACTUAL_UPDATE_NEGATIVE_FORMAL_RETENTION_OPEN"
+        }
+      ]
+    },
+    {
+      "id": "TM07",
+      "independentRecipeRows": [],
+      "historicalOrPendingGroups": [],
+      "status": "CONDITIONAL_NOT_VALIDATED",
+      "aggregateClosure": false,
+      "technicalEvidence": [],
+      "actualR52Evidence": []
+    },
+    {
+      "id": "TM08",
+      "independentRecipeRows": [],
+      "historicalOrPendingGroups": [],
+      "status": "CONDITIONAL_NOT_VALIDATED",
+      "aggregateClosure": false,
+      "technicalEvidence": [],
+      "actualR52Evidence": []
+    },
+    {
+      "id": "TM09",
+      "independentRecipeRows": [],
+      "historicalOrPendingGroups": [
+        "P07"
+      ],
+      "status": "FORMAL_FEEDBACK_UPDATE_PENDING",
+      "aggregateClosure": false,
+      "technicalEvidence": [
+        "P07_SDK_TECHNICAL_UPDATE_NOT_FORMAL"
+      ],
+      "actualR52Evidence": [
+        {
+          "group": "P07",
+          "status": "SCOPED_ACTUAL_UPDATE_NEGATIVE_FORMAL_RETENTION_OPEN"
+        }
+      ]
+    },
+    {
+      "id": "TM10",
+      "independentRecipeRows": [],
+      "historicalOrPendingGroups": [
+        "P02"
+      ],
+      "status": "HISTORICAL_REPRODUCTION_RESEARCH_PENDING",
+      "aggregateClosure": false,
+      "technicalEvidence": [],
+      "actualR52Evidence": [
+        {
+          "group": "P02",
+          "status": "SUCCESSOR_RESEARCH_COMPLETE_NEGATIVE"
+        }
+      ]
+    }
+  ],
+  "frontier": [
+    {
+      "id": "D1-03/04/05",
+      "closedEvidence": "16 recipe rows, 32 assets, original four-scope references and R5.2 successor/feedback receipts; no administrative custody gate",
+      "remaining": "Exact historical mode crosswalk completed; P07 original-law formal reference still open; do not count proxy as original."
+    },
+    {
+      "id": "D1-F01..F08/D1-07",
+      "closedEvidence": "32 frozen assets, 96 research panels, 44 paired resource comparisons; successor 36 panels; actual negative outcomes",
+      "remaining": "Exact mode and recipe rows mapped; reconcile formal reference requirements and actual evidence scope; no aggregate completion inferred from counts."
+    },
+    {
+      "id": "D1-08",
+      "closedEvidence": "Four optional routes reasoned NOT_VALIDATED; P02 native optimizer and Workshop simulator evidence available",
+      "remaining": "Bounded inventory assisted crosswalk complete; general solver capability not inferred; keep original actual business witness separate."
+    },
+    {
+      "id": "D1-09",
+      "closedEvidence": "Actual feedback update, matched replay, no update, 480 actual SDK heldout proxy/shift runs",
+      "remaining": "Original-law retention on fresh families; historical strong DM0 contextual comparison complete on existing proxy/shift; formal predecessor D1-07."
+    },
+    {
+      "id": "D1-10/11",
+      "closedEvidence": "Actual two-domain common-core transfer, 3 generated fits, 1040 exact Node24/22 semantic matches, 320 new comparator calls, six process resource profiles",
+      "remaining": "Formal scope reconciliation and original-law retention remain; scoped queue reference already executed, do not repeat. No product Q or historical exact SDK qualification."
+    },
+    {
+      "id": "Relation/M05-B",
+      "closedEvidence": "400 Node24 and 400 Node22 cal/dev SDK source-build executions; 400 semantic matches and 4 historical metric panels",
+      "remaining": "Exact historical full SDK package representation and distinct product qualification."
+    },
+    {
+      "id": "Workshop/M04-QB",
+      "closedEvidence": "Scoped simulator quality/compute PASS",
+      "remaining": "Actual authorized business witness or explicit Owner disposition; never substitute simulator."
+    }
+  ],
+  "adoption": "NOT_AUTHORIZED",
+  "release": "NO"
+}

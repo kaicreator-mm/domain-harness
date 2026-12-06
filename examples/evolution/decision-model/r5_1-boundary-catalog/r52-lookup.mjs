@@ -6,6 +6,9 @@ import {pathToFileURL} from 'node:url';
 import {lookup as historicalLookup} from './lookup.mjs';
 const here=new URL('./',import.meta.url);
 const pins={
+ feedbackControl:['../r52-p07-control/frozen-control-summary.json','acfa6222e26f2b223cdae746d7ab7fbb7b3dba64'],
+ relationNode22:['../r52-relation-node22/parity.json','4297de40c5c904ead4de6c0ab5420f132d649f09'],
+ crosswalk:['../r52-mode-crosswalk.json','1e2af0d4cc3fb708338609591946053c9b4045cc'],
  transferOriginal:['../r5_1-generation-transfer/r52-results/summary.json','c36b1e5b122ba2f72002a23dbc3849eeabffaee8'],
  transferNode22:['../r5_1-generation-transfer/r52-node22-results/summary.json','2bffc68abd6bbb70356960f1d823bf8949d14b90'],
  transferParity:['../r5_1-generation-transfer/r52-node22-results/parity-statistics.json','1be886eec952219d3462b544be4373df24b92840'],
@@ -61,6 +64,11 @@ export function loadEvidence(base=here){
  assert.equal(b.selection.fittedPressureSha256,sourcePins.transferControl.sha256);assert.equal(fc.trainSha256,b.fitReceipts[2].dataSha256);assert(t0.controlParity.every(x=>x.sameAction===80&&x.meanExpectedDifference===0));
  assert.equal(res.routes.length,6);assert.equal(res.actualCalls,1560);assert.equal(res.measuredCalls,1440);
  for(const v of res.routes){assert.equal(v.actionParity,260);assert.equal(v.nodeBinarySha256,b.runtime.nodeBinarySha256);assert(v.p95Ms>=v.p50Ms&&v.p50Ms>=0&&v.peakRssKiB>0);if(v.modelCandidate)assert(b.fitReceipts.some(f=>f.candidateDigest===v.modelCandidate&&f.configSha256===v.configSha256));}
+ const fc0=data.feedbackControl,rc=data.relationNode22,cw=data.crosswalk;
+ assert.equal(fc0.referenceManifestSha256,f.manifestSha256);assert.equal(fc0.priorSummarySha256,sourcePins.feedback.sha256);assert.equal(fc0.actualNewWorkflowCalls,160);assert.equal(fc0.reusedModelWorkflowCalls,480);assert.equal(fc0.independentPolicyChecks,160);assert.equal(fc0.positiveUtilityCount,0);assert.equal(fc0.comparisons.length,6);assert.equal(fc0.originalLawRetention,'NOT_ESTABLISHED');assert.equal(fc0.formalD1_09,'NOT_COMPLETE');
+ for(const v of fc0.comparisons){const m=f.panels.find(x=>x.route===v.route&&x.split===v.split),p=fc0.panels.find(x=>x.split===v.split);assert(m&&p);assert.equal(v.modelExpectedLoss,m.expectedLoss);assert.equal(v.controlExpectedLoss,p.expectedLoss);}
+ assert.equal(rc.oldEvaluationSha256,sourcePins.relation.sha256);assert.equal(rc.actualSDKCalls,400);assert.equal(rc.semanticParity,400);assert.equal(rc.exactHistoricalNodeBinaryMatched,true);assert.equal(rc.exactHistoricalSDKPackageRepresentationVerified,false);
+ assert.equal(cw.referenceSha256,r.referenceSha256);assert.equal(cw.registeredRecipes,16);assert.equal(cw.modelRows,32);assert.equal(cw.successorTrajectories,11280);assert.equal(cw.assisted.independentOptimizerChecks,480);assert.equal(cw.evidenceChoice.actualReadStepsRechecked,9280);
  return {...data,sourcePins};
 }
 const noAdopt='NOT_AUTHORIZED';
@@ -87,13 +95,13 @@ export function lookup52(d,q){
  if(scope==='r5.dm1.relation-candidate/v1'){
   assert(families===undefined&&shape===undefined&&[undefined,'cal','dev'].includes(stratum),'cal/dev only');
   const panels=d.relation.panels.filter(x=>(recipe===undefined||x.route===recipe)&&(stratum===undefined||x.split===stratum));assert(panels.length,'no exact relation panel');
-  return {scope,status:'ACTUAL_SOURCE_BUILD_CAL_DEV_REPLAY_METRIC_PARITY',panels,comparisons:d.relation.comparisons.filter(x=>stratum===undefined||x.split===stratum),targetRuntimeMatched:false,originalRawReceiptBytesVerified:0,qualification:'NOT_QUALIFIED',adoption:noAdopt,limits:['Node24 source build, not exact Node22 target; not product Q.']};
+  return {scope,status:'ACTUAL_SOURCE_BUILD_CAL_DEV_REPLAY_METRIC_PARITY',panels,comparisons:d.relation.comparisons.filter(x=>stratum===undefined||x.split===stratum),targetRuntimeMatched:false,originalRawReceiptBytesVerified:0,node22Replay:d.relationNode22,qualification:'NOT_QUALIFIED',adoption:noAdopt,limits:['Node22 binary matched; full historical SDK package identity unverified; not product Q.']};
  }
  if(scope==='P07'){
   assert(families===undefined&&shape===undefined&&[undefined,'retention-proxy','shift'].includes(stratum),'proxy/shift only');
   const panels=d.feedback.panels.filter(x=>(recipe===undefined||x.route===recipe)&&(stratum===undefined||x.split===stratum));assert(panels.length,'no exact feedback panel');
   const assets=d.fit.assets.filter(a=>recipe===undefined||a.route===recipe).map(({reloadReference,...x})=>x);
-  return {scope,status:'ACTUAL_SCOPED_FEEDBACK_UPDATE_EVALUATED_NEGATIVE_DECISION_UTILITY',collection:d.collection,assets,panels,comparisons:d.feedback.comparisons.filter(x=>stratum===undefined||x.split===stratum),originalLawRetention:'NOT_ESTABLISHED',formalD1_09:'NOT_COMPLETE',adoption:noAdopt,limits:['Synthetic feedback; retention proxy only; original mechanism and strong DM0 contextual control open.']};
+  return {scope,status:'ACTUAL_SCOPED_FEEDBACK_UPDATE_EVALUATED_NEGATIVE_DECISION_UTILITY',collection:d.collection,assets,panels,comparisons:d.feedback.comparisons.filter(x=>stratum===undefined||x.split===stratum),originalLawRetention:'NOT_ESTABLISHED',formalD1_09:'NOT_COMPLETE',adoption:noAdopt,contextualStrongDM0:{status:d.feedbackControl.status,panels:d.feedbackControl.panels.filter(x=>stratum===undefined||x.split===stratum),comparisons:d.feedbackControl.comparisons.filter(x=>(recipe===undefined||x.route===recipe)&&(stratum===undefined||x.split===stratum)),actualNewWorkflowCalls:160},limits:['Synthetic feedback; historical strong DM0 evaluated on same proxy/shift; original mechanism retention open.']};
  }
  return historicalLookup(d.catalog,d.supplement,q);
 }
@@ -103,13 +111,13 @@ export function coverage52(d){
 }
 export function gapReport(d){
  const modes=coverage52(d);
- return {schema:'dh-r52-dm1-current-evidence-gap/v1',status:'SCOPED_RESEARCH_CATALOG_READY_AGGREGATES_OPEN',sourcePins:d.sourcePins,counts:{originalModels:d.catalog.models.length,originalResearchPanels:96,resourcePairs:44,successorPanels:d.successor.panelCount,successorSDKTrajectories:d.successor.actualTrajectories,relationSDKCalls:d.relation.actualSDKCalls,feedbackCollection:d.collection.events,feedbackPostUpdate:d.feedback.actualPostUpdate,feedbackUpdates:2,scopedTransferGeneratedFits:3,transferNode22Calls:1360,transferResourceCalls:1560},modeCoverage:modes,frontier:[
- {id:'D1-03/04/05',closedEvidence:'16 recipe rows, 32 assets, original four-scope references and R5.2 successor/feedback receipts; no administrative custody gate',remaining:'Exact historical registered DP/TM and implementation/reference crosswalks; P07 original-law formal reference, same-scope strong DM0; do not count proxy as original.'},
- {id:'D1-F01..F08/D1-07',closedEvidence:'32 frozen assets, 96 research panels, 44 paired resource comparisons; successor 36 panels; actual negative outcomes',remaining:'Reconcile mandatory experiment rows and formal reference requirements; no aggregate completion inferred from counts.'},
- {id:'D1-08',closedEvidence:'Four optional routes reasoned NOT_VALIDATED; P02 native optimizer and Workshop simulator evidence available',remaining:'DP10/TM10 exact assisted route crosswalk; keep actual business witness separate.'},
- {id:'D1-09',closedEvidence:'Actual feedback update, matched replay, no update, 480 actual SDK heldout proxy/shift runs',remaining:'Original-law retention and frozen strong DM0 contextual comparator; formal predecessor D1-07.'},
+ return {schema:'dh-r52-dm1-current-evidence-gap/v1',status:'SCOPED_RESEARCH_CATALOG_READY_AGGREGATES_OPEN',sourcePins:d.sourcePins,counts:{originalModels:d.catalog.models.length,originalResearchPanels:96,resourcePairs:44,successorPanels:d.successor.panelCount,successorSDKTrajectories:d.successor.actualTrajectories,relationSDKCalls:d.relation.actualSDKCalls,feedbackCollection:d.collection.events,feedbackPostUpdate:d.feedback.actualPostUpdate,feedbackUpdates:2,feedbackContextualControlCalls:160,relationNode22Calls:400,exactModeRows:20,scopedTransferGeneratedFits:3,transferNode22Calls:1360,transferResourceCalls:1560},modeCoverage:modes,frontier:[
+ {id:'D1-03/04/05',closedEvidence:'16 recipe rows, 32 assets, original four-scope references and R5.2 successor/feedback receipts; no administrative custody gate',remaining:'Exact historical mode crosswalk completed; P07 original-law formal reference still open; do not count proxy as original.'},
+ {id:'D1-F01..F08/D1-07',closedEvidence:'32 frozen assets, 96 research panels, 44 paired resource comparisons; successor 36 panels; actual negative outcomes',remaining:'Exact mode and recipe rows mapped; reconcile formal reference requirements and actual evidence scope; no aggregate completion inferred from counts.'},
+ {id:'D1-08',closedEvidence:'Four optional routes reasoned NOT_VALIDATED; P02 native optimizer and Workshop simulator evidence available',remaining:'Bounded inventory assisted crosswalk complete; general solver capability not inferred; keep original actual business witness separate.'},
+ {id:'D1-09',closedEvidence:'Actual feedback update, matched replay, no update, 480 actual SDK heldout proxy/shift runs',remaining:'Original-law retention on fresh families; historical strong DM0 contextual comparison complete on existing proxy/shift; formal predecessor D1-07.'},
  {id:'D1-10/11',closedEvidence:'Actual two-domain common-core transfer, 3 generated fits, 1040 exact Node24/22 semantic matches, 320 new comparator calls, six process resource profiles',remaining:'Formal scope reconciliation and original-law retention remain; scoped queue reference already executed, do not repeat. No product Q or historical exact SDK qualification.'},
- {id:'Relation/M05-B',closedEvidence:'400 cal/dev SDK source-build replay, 4 metric panels match',remaining:'Exact target runtime verification; distinct product qualification.'},
+ {id:'Relation/M05-B',closedEvidence:'400 Node24 and 400 Node22 cal/dev SDK source-build executions; 400 semantic matches and 4 historical metric panels',remaining:'Exact historical full SDK package representation and distinct product qualification.'},
  {id:'Workshop/M04-QB',closedEvidence:'Scoped simulator quality/compute PASS',remaining:'Actual authorized business witness or explicit Owner disposition; never substitute simulator.'}
  ],adoption:noAdopt,release:'NO'};
 }

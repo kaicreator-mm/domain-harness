@@ -9,3 +9,6 @@ Use `node r52-lookup.mjs --gaps` for remaining technical requirements, `--covera
 
 ## R5.2 transfer supplement
 Current `r52-lookup.mjs r5.2.dm1.queue-allocation/v1` exposes exact scoped queue panels, paired statistics and process resource evidence; route and split filters supported. `generation` adds actual common-core transfer and Node22 replay evidence. `r52-test.mjs` and `r52-transfer-test.mjs` passed on Node22 with 14 exact source blobs; current gap report is r52-current-gap-report.json. Previous receipts remain historical. No automatic adoption or formal qualification.
+
+## R5.2 M96 contextual evidence
+The current P07 query includes the exact historical strong DM0 contextual comparison on existing proxy/shift. Relation includes Node22 semantic replay without claiming historical full package identity. Gap report reflects the completed exact mode crosswalk. Run r52-test.mjs, r52-transfer-test.mjs and r52-context-test.mjs; 17 source pins, 219 query tests and 17 rejected queries. See r52-m96-gap-report.json; old-law retention and formal qualification remain open.
