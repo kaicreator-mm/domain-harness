@@ -1,0 +1,204 @@
+{
+  "schema": "dh-r52-m105-exact-target-recovery/v1",
+  "status": "ACTUAL_ORIGINAL_TARGET_INVENTORY_RECOVERED_EXACT_CONTROLLER_BRIDGE_PENDING",
+  "sourceHead": "fae42b377623f30dff59371d0a8243e0a0b1a565",
+  "scope": "r5.dm1.relation-candidate/v1",
+  "originalJob": "job_01M943NCKZ00M2HQZZ6VNGBC2Q",
+  "discoveryJob": "job_01M96BYQDN006295QRY7KPDCT3",
+  "actualInventoryJob": "job_01M96C01RG00X6CWHBDZ0GGQWR",
+  "exitCode": 0,
+  "inventoryAlgorithm": {
+    "head": "49ed94faac7af80ae0e6fbd66850f140523cf47d",
+    "path": "examples/evolution/decision-model/r5-dm1-target-prepare.mjs",
+    "blob": "d272aea24014ca0a6f0061ab6500de770e25e7b6",
+    "method": "Reuse original target inventory functions only, no fixture or reference data; temporary script and node_modules symlink, CPU only."
+  },
+  "historicalTarget": {
+    "path": "examples/evolution/decision-model/r5-dm1-target-preparation-receipt.json",
+    "blob": "def1b6c8c36299d62c4255b7ec8df6a78f2e87cd"
+  },
+  "checks": [
+    {
+      "key": "node",
+      "match": true
+    },
+    {
+      "key": "nodeBinarySha256",
+      "match": true
+    },
+    {
+      "key": "platform",
+      "match": true
+    },
+    {
+      "key": "arch",
+      "match": true
+    },
+    {
+      "key": "versions",
+      "match": true
+    },
+    {
+      "key": "packages",
+      "match": true
+    },
+    {
+      "key": "optionalMissing",
+      "match": true
+    },
+    {
+      "key": "sdkEntrySha256",
+      "match": true
+    },
+    {
+      "key": "solverSha256",
+      "match": true
+    }
+  ],
+  "packages": [
+    {
+      "name": "@kaicreator/domain-harness",
+      "files": 51,
+      "match": true
+    },
+    {
+      "name": "@photostructure/sqlite",
+      "files": 14,
+      "match": true
+    },
+    {
+      "name": "node-addon-api",
+      "files": 6,
+      "match": true
+    },
+    {
+      "name": "node-gyp-build",
+      "files": 6,
+      "match": true
+    },
+    {
+      "name": "xstate",
+      "files": 65,
+      "match": true
+    },
+    {
+      "name": "yaml",
+      "files": 153,
+      "match": true
+    }
+  ],
+  "actualTarget": {
+    "node": "v22.12.0",
+    "nodeBinarySha256": "177208bfc4a9403121a40c72d038c670f4fd937fa16ca7df0a720e90be0fe2d9",
+    "platform": "linux",
+    "arch": "x64",
+    "versions": {
+      "node": "22.12.0",
+      "acorn": "8.14.0",
+      "ada": "2.9.2",
+      "amaro": "0.2.0",
+      "ares": "1.34.3",
+      "brotli": "1.1.0",
+      "cjs_module_lexer": "1.4.1",
+      "cldr": "46.0",
+      "icu": "76.1",
+      "llhttp": "9.2.1",
+      "modules": "127",
+      "napi": "9",
+      "nbytes": "0.1.1",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.64.0",
+      "nghttp3": "0.7.0",
+      "ngtcp2": "1.3.0",
+      "openssl": "3.0.15+quic",
+      "simdjson": "3.10.0",
+      "simdutf": "5.6.1",
+      "sqlite": "3.47.0",
+      "tz": "2024b",
+      "undici": "6.21.0",
+      "unicode": "16.0",
+      "uv": "1.49.1",
+      "uvwasi": "0.0.21",
+      "v8": "12.4.254.21-node.21",
+      "zlib": "1.3.0.1-motley-71660e1"
+    },
+    "packages": [
+      {
+        "name": "@kaicreator/domain-harness",
+        "version": "0.11.9",
+        "manifestSha256": "a1d4ac4be49d12d165e14d51f2bb1177aafe73e526365990aefe78ab2d9d286f",
+        "runtime": {
+          "files": 51,
+          "digest": "51279fbe17f150c87ea0668d7001b43b40ae4527f4088ffa7feede1a40fccf42"
+        }
+      },
+      {
+        "name": "@photostructure/sqlite",
+        "version": "2.5.0",
+        "manifestSha256": "fff94646b1f448172e90b47778280fad57cee9e534c4cb5518f763fc9413cc87",
+        "runtime": {
+          "files": 14,
+          "digest": "4e98319e44c84177290e7d0f2308be3adadc9f1a499d97d731e0f0454311c4dd"
+        }
+      },
+      {
+        "name": "node-addon-api",
+        "version": "8.9.2",
+        "manifestSha256": "f26c85879016dd0cd6c2599d4cc79d579383051a82fc2684837cff2e1b6a0d29",
+        "runtime": {
+          "files": 6,
+          "digest": "a64784cf76f82e98cdc13ca5afcd4cb5fa2e6df9dd2f4e5010e87b2f66a2137a"
+        }
+      },
+      {
+        "name": "node-gyp-build",
+        "version": "4.8.4",
+        "manifestSha256": "9e8def3fbf123e28aa1ca4b6aa557fba4e66eecf6e86d170b61ec1c7ed51305d",
+        "runtime": {
+          "files": 6,
+          "digest": "4bcaf1427dd417efc68c0ba185a35e2306af2e29bfc3dc3d6236c261ec142ab1"
+        }
+      },
+      {
+        "name": "xstate",
+        "version": "5.33.2-dh.1",
+        "manifestSha256": "851769582d1f74346ddb0d08822c5e54d0ad395e13e05cff76b8a890d1bae521",
+        "runtime": {
+          "files": 65,
+          "digest": "4b90882bfb83c88a6b9467bd288e95589c9194480b03e697b4029c0815219e08"
+        }
+      },
+      {
+        "name": "yaml",
+        "version": "2.9.1",
+        "manifestSha256": "1c6441703d8204a23ded0d37ddf57c3b69d821dc392f20852d1f605bb9b8861c",
+        "runtime": {
+          "files": 153,
+          "digest": "adaf30e2ede102059618448cce8d6b8482111d8fb3290e26b6d47bd72550a28a"
+        }
+      }
+    ],
+    "optionalMissing": [],
+    "sdkEntrySha256": "2cef5467f734349a7f7d7a8f3cf12793fd25458efa8705bdedbb43c4a091299e",
+    "solverSha256": "11044f45abec3adc0bb40e5891b5875841c34ddde1f2f5e2f2db08a4757cc4a5"
+  },
+  "expectedRelationRuntimeRepresentationDigest": "b081e8e4b1865287bbdf6738fcff0a0e5842aee96f3e7e28c543bd1208786105",
+  "next": {
+    "role": "AUTHORIZED_INDEPENDENT_REFERENCE_CONTROLLER",
+    "driver": "examples/evolution/decision-model/r5-dm1-relation-bridge.mjs",
+    "driverBlob": "c2e5b22d94c986a3bf973623c6b11557ebd795b5",
+    "handoff": "examples/evolution/decision-model/r5-dm1-relation-independent-bridge-handoff.json",
+    "plannedCalls": 400,
+    "require": "Reauthenticate same target and eight pinned files, generate same-environment full target-preparation report, run only frozen cal/dev original driver and authenticate metrics against prior evidence. No test partition, model changes or qualification by implementer."
+  },
+  "limits": [
+    "Exact inventoried package/runtime files and Node binary, not whole OS or future environment.",
+    "Historical source-build parity is not relabeled as actual frozen-package cal/dev.",
+    "No new model fit, cal/dev, independent test, business witness, adoption or release. D1 formal scope decisions unchanged."
+  ],
+  "methodology": {
+    "id": "M105",
+    "principle": "Recover actual durable execution context from original successful job before rebuilding; compare the complete historical target inventory with the identical inventory algorithm, not only SDK version or entry hash. Distinguish target recovery from route evidence and independent qualification.",
+    "reuse": "If all pins match, give controller exact same-environment bridge path; if any mismatch, fail closed and explicitly freeze a new representation or recover original. Do not repeat unrelated fits, proxy or product test."
+  }
+}
