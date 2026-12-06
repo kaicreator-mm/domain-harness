@@ -140,3 +140,10 @@ Reuse exact historical fit/consumption/reload receipts when assets unchanged. Th
 
 ## M104 — reconcile frozen stage identity before aggregate completion
 Use active execution policy rather than historical administrative barriers. Re-read exact Git blobs at freeze and current head; reconcile manifest, consumption, candidate, scope and control identities. M104 checks 40 predicates over 14 sources, including three original freeze blob matches. P02/P06 authorized distinct successor research is valid bounded negative evidence. P07 actual feedback update and retrospective conditional-law retention, and actual two-domain transfer, are bounded negative results; missing prefit formal identity and explicit scope exclusions cannot be cured by backdating. Prefer explicit research-only compatibility disposition or prospective genuinely new scope, not repeated unchanged fits to relabel evidence. Resource diagnostics do not establish production advantage. No new model fits, Workflow execution, independent acceptance, scope waiver or graph/completion-count change. See `r5_1-boundary-catalog/r52-m104-formal-stage-reconciliation.json`.
+
+## M105 — 从历史成功执行恢复精确目标运行表示，而不是重建后假定相同
+
+- **实际证据**：由历史成功任务 `job_01M943NCKZ00M2HQZZ6VNGBC2Q` 恢复 V100 宿主机持久工作区，发现任务 `job_01M96BYQDN006295QRY7KPDCT3` 和完整清单任务 `job_01M96C01RG00X6CWHBDZ0GGQWR` 均 EXIT0。复用原 inventory 算法；Node22.12.0、完整 target 9/9 字段、6/6 包、295 个纳入清单的运行文件摘要、SDK entry 与 solver 均精确一致。
+- **方法**：先恢复原执行命令/持久路径及不可变来源；用相同算法核对包 manifest、传递依赖文件及 Node binary，而非仅用版本或 SDK 入口 hash 推断等价；先做最低成本、无参考数据的只读探测，成功后才交给有资格控制者做受影响的精确运行桥接。临时脚本独立目录、清理 trap、CPU 单线程/低优先级、CUDA 屏蔽；不修改共享环境。
+- **边界**：目标环境身份恢复不等于 Relation cal/dev 桥接完成；原 source-build 400 次结果仍是原范围。独立控制者使用同环境 target-preparation 报告及原 bridge driver，限定 cal/dev 400 calls；不读独立产品 test、不重训、不声称 Q/采用。当前核对非整机镜像与未来环境证明。原 Workshop witness、P07/D1-11 正式处置保持。
+- **收据**：[M105 exact target recovery](r52-relation-node22/m105-exact-target-recovery.json)；若后续清单不匹配，fail closed，恢复原表示或显式冻结新表示，不倒签历史身份。
