@@ -16,3 +16,10 @@
 - 方法：教师强制回放解决原生路径、数据格式和实际工具结果来源问题，不验证模型能否正确选择或消费。后续同信息native/base/tuned对照必须实际模型生成与真实工具反馈；不把教师正确行为当模型收益。技术出口不自动成为正式训练授权。
 - 保留原Catalog合同和业务见证，LR02受影响scope登记、混合适用性及独立参考仍须处理；未读独立test，无模型推理/训练、无产品资格。D1-12仍等待独立定向裁决。
 - [M113收据](r52-dm2-compact/m113-execution.json) · [训练出口](r52-dm2-compact/m113-compact-train.json) · [原始回放](r52-dm2-compact/m113-replay.tar.gz)。
+
+## M115 — 先注册研究范围与公平对照，再进入模型实验
+
+- 将紧凑投影定义为既有Catalog扩展任务的附加研究scope，不替代原业务见证；原合同、原独立参考和原legacy mixed UNRESOLVED保留。当前仅文本/JSON、原生结构化状态外置、单一原生guarded route，C/X NOT_APPLICABLE限本研究范围；新增混合表示或跨角色路由须重入受影响门。en/zh必要，缅语原M02-LA/M03-LA义务不变。
+- 保持原独立质量门槛；同可见信息的DM0基线与已知金标焦点的诊断上限明确分开。先复用Olmicro基模，比较紧凑零样本与train-only上下文，适配/其他Few-B按实际失败决定。不能把正确原生绑定、教师强制或格式正确当成模型语义收益。
+- M113实际88工具收据和120技术训练样本精确绑定，逐样本阶段、语言、调用ID、拒绝无金额核对；未读独立测试，未新增模型推理、拟合或调用。LR02完成合同登记；LR03D独立受影响参考、LR03I实际实现并行，均未完成前正式训练blocked。
+- [范围登记](r52-dm2-compact/lr02-scope-registration.json) · [M115收据](r52-dm2-compact/m115-lr02-registration-execution.json)。

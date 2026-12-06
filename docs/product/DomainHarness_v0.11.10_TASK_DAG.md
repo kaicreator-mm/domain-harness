@@ -5,7 +5,7 @@ ACCEPTED_TREE=6e0607741700e2fb9f2d535e09d450bf0f14dbfc
 INDEPENDENT_ACCEPTANCE=#1856/7447244591 (ACCEPT, P0/P1/P2=0)
 OWNER_DIRECTION=CONTINUE_ACCEPTED_R5_1
 PR=#1855
-68 nodes / 116 static edges; 39 scoped completions, DM1 33/36 (D1-12 independently accepted). Original 49 nodes, 74 edges, original gates, reference seals, qualification, witnesses and DM2/DM3 preserved. Exact reviewed candidate remains in _R5_1_DM1_REVIEW.md/json at accepted head. No release.
+68 nodes / 116 static edges; 40 scoped completions, DM1 33/36, DM2 6/17. Original 49 nodes, 74 edges, original gates, reference seals, qualification, witnesses and DM2/DM3 preserved. Exact reviewed candidate remains in _R5_1_DM1_REVIEW.md/json at accepted head. No release.
 
 # R5.2 single-owner execution policy (active)
 Owner direction: simplify and continue (2026-12-06). R5.2 supersedes R5.1 administrative custody/role/mediation constraints across the version, not scientific or business gates. Same executor may prepare frozen references, implement, train, evaluate, and record ordinary nonsensitive internal research; no separate custodian, cross-conversation authorization or mandatory encryption. Retain family/split isolation, frozen candidates/thresholds before heldout, actual results, model and data versioning, original product qualification and actual witness requirements. One cumulative independent final review; targeted review only for material changes. Existing protected archives use ordinary authorized access only. Do not search for secrets or circumvent protection.
@@ -51,7 +51,7 @@ Owner approved #1847/7463935550 (proposal #1847/7462915635). D1-03/04/05, F01–
 | BR04B | DM1 | BR03D, BR03I | COMPLETE_SCOPED_MEDIATED_DEVELOPMENT_EVIDENCE | 集合/关系/优化/序贯策略及组合对比 |
 | BR05 | DM1 | BR04A, BR04B | COMPLETE_SCOPED_PORTFOLIO_AND_EXECUTABLE_WORKFLOW_TEMPLATE | 结构化方案库、选择规则、可执行自主训练/部署模板 |
 | LR01 | DM2 | M01-R | COMPLETE_SCOPED_PINNED_OPTION_MATRIX | 基模/知识/适配/部署技术选项 |
-| LR02 | DM2 | LR01, M01-L2 | IN_PROGRESS_COMPACT_ACTUAL_NATIVE_REPLAY_PASS_SCOPE_REGISTRATION_PENDING | 领域能力及多方案评价合同 |
+| LR02 | DM2 | LR01, M01-L2 | COMPLETE_SCOPED_CONTRACT_REGISTERED_REFERENCE_AND_IMPLEMENTATION_PENDING | 领域能力及多方案评价合同 |
 | LR03D | DM2 | LR02 | PENDING_DEPENDENCIES | 领域、流程、知识、工具轨迹与新范围独立参考 |
 | LR03I | DM2 | LR02 | PENDING_DEPENDENCIES | 候选基模及必要知识/训练/工具适配实现 |
 | LR04A | DM2 | LR03D, LR03I | PENDING_DEPENDENCIES | 多路线同任务低成本实际基线及失败归因 |
@@ -170,3 +170,6 @@ Node22.12.0 actual Catalog/SQLite 88/88 parity, 64 source scenarios, 8 ASK, 120 
 
 ## M114 — D1-12 final independent scoped acceptance
 #1856/7464705180 ACCEPT_SCOPED, P0/P1/P2=0; 39/68, DM1 33/36. Current query pins the acceptance receipt; historical M110/M112 remain immutable. DM2 LR02 next. Original product Q/business witness/adoption/release unchanged.
+
+## M115 — LR02 compact research scope registered
+Additive research-only compact projection, parent and original witness unchanged. Original quality floors preserved. Standalone text projection C/X N/A with explicit reasons; Burmese original obligation remains. Independent affected reference LR03D and actual implementation LR03I ready; formal training blocked until both. 40/68, DM1 33/36, DM2 6/17. [Registration](../../examples/evolution/decision-model/r52-dm2-compact/lr02-scope-registration.json).

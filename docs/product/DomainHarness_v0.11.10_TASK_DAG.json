@@ -867,7 +867,7 @@
       ],
       "priority": "P0",
       "kind": "contract",
-      "status": "IN_PROGRESS_COMPACT_ACTUAL_NATIVE_REPLAY_PASS_SCOPE_REGISTRATION_PENDING",
+      "status": "COMPLETE_SCOPED_CONTRACT_REGISTERED_REFERENCE_AND_IMPLEMENTATION_PENDING",
       "deliverable": "领域能力及多方案评价合同",
       "exitEvidence": "保留Catalog真实工具任务和原业务合同，按领域知识/流程/残余意图/动态内容/ASK/实际工具反馈划分必要范围；固定相同合法工具、预算、native/base/tuned对照、事实/算术/语言/保持及独立参考，区分可确定性绑定与残余语义。新语义需受影响独立封存，不以新任务代替原必需witness。；按 gatePolicy.r5Portfolio.scopedReadiness 注册各scope适用前驱、原witness crosswalk、语言/混合/路由/授权及必要范围；未知阻塞。",
       "reuseFrom": [
@@ -886,10 +886,19 @@
         "trainSourceRows": 64,
         "historicalActualReceipts": 88,
         "newActualSDKCallsVerified": 88,
-        "formalScopeRegistration": "NOT_RELEASED",
+        "formalScopeRegistration": "REGISTERED_RESEARCH_ONLY",
         "actualReplay": "examples/evolution/decision-model/r52-dm2-compact/m113-execution.json",
         "trainExport": "examples/evolution/decision-model/r52-dm2-compact/m113-compact-train.json",
         "trainExportRows": 120
+      },
+      "scopeRegistration": {
+        "path": "examples/evolution/decision-model/r52-dm2-compact/lr02-scope-registration.json",
+        "blob": "662fff1c176a291bca3f1623a885186537525000",
+        "scopeId": "r5.2.dm2.catalog-compact-advisory/v1",
+        "contractDigest": "a9de44aeb674857fd72d0d059c26332d2532bcf67db5dd7a9b052557388bca7e",
+        "formalTraining": "BLOCKED_PENDING_LR03D_LR03I",
+        "originalScopePreserved": true,
+        "execution": "examples/evolution/decision-model/r52-dm2-compact/m115-lr02-registration-execution.json"
       }
     },
     {
@@ -2437,13 +2446,15 @@
       "D1-09",
       "D1-10",
       "D1-11",
-      "D1-12"
+      "D1-12",
+      "LR02"
     ],
     "ready": [
       "M02-LA",
       "M04-L2",
       "M05-B",
-      "LR02",
+      "LR03D",
+      "LR03I",
       "ER01"
     ],
     "formalTraining": "DM1_SMALL_MODEL_AND_DM2_FROZEN_BODY_DOMAIN_ADAPTATION_COMPLETE_SCOPED",
@@ -2531,7 +2542,7 @@
       "BR03D": "CANDIDATE_1000_REVISED_DISTRIBUTION_39_CHECKS_NO_INDEPENDENT_TEST",
       "BR03I": "NATIVE_SIMULATOR_ONLY",
       "LR01": "COMPLETE_SCOPED_PINNED",
-      "LR02": "IN_PROGRESS_COMPACT_RESIDUAL_CONTRACT",
+      "LR02": "COMPLETE_SCOPED_CONTRACT_REGISTERED",
       "ER01": "IN_PROGRESS_PUBLIC_VERSION_PRICE",
       "ER02": "PREPARATION_DRAFT_NOT_READY",
       "M04_B2": "RECOMPUTED_EXISTING_DEV_RECEIPT"
@@ -2614,13 +2625,15 @@
     "r5_1": {
       "status": "ACTIVE_R5_2_EXECUTION_OVERLAY",
       "rolePriority": "DM2_RESEARCH_NEXT_ORIGINAL_DM1_PRODUCT_GATES_SEPARATE",
-      "completed": 39,
+      "completed": 40,
       "dm1Completed": 33,
       "readyResearch": [
-        "LR02"
+        "LR03D",
+        "LR03I"
       ],
       "preparedNext": [
-        "LR02_COMPACT_SCOPE_CONTRACT",
+        "LR03D_INDEPENDENT_AFFECTED_REFERENCE",
+        "LR03I_ACTUAL_COMPACT_MODEL_IMPLEMENTATION",
         "ORIGINAL_WORKSHOP_ACTUAL_BUSINESS_WITNESS_HANDOFF",
         "RELATION_ORIGINAL_PRODUCT_QUALIFICATION"
       ],
@@ -4410,7 +4423,7 @@
       "receipt": "examples/evolution/decision-model/r52-dm2-compact/m111-execution.json",
       "blob": "2907b7a27ee1afca3d1d6802a290bb809e99f1ae",
       "dm1IndependentReviewHead": "c4525932bc667d448b57f3f7561ab0b628fe4cec",
-      "lr02": "TECHNICAL_REPLAY_COMPLETE_SCOPE_REGISTRATION_PENDING",
+      "lr02": "COMPLETE_SCOPED_CONTRACT_REGISTERED_REFERENCE_AND_IMPLEMENTATION_PENDING",
       "historicalNegative": "R4_RANK16_NECESSARY_GATE_0_16",
       "newFit": 0,
       "newActualSDKCallsVerified": 88,
@@ -4423,7 +4436,11 @@
         "Original D1-12 exact review remains pinned to M110; new DM2 preparation does not alter D1 nodes."
       ],
       "actualReplay": "examples/evolution/decision-model/r52-dm2-compact/m113-execution.json",
-      "trainExportRows": 120
+      "trainExportRows": 120,
+      "scopeRegistration": "examples/evolution/decision-model/r52-dm2-compact/lr02-scope-registration.json",
+      "scopeRegistrationBlob": "662fff1c176a291bca3f1623a885186537525000",
+      "contractDigest": "a9de44aeb674857fd72d0d059c26332d2532bcf67db5dd7a9b052557388bca7e",
+      "formalTraining": "BLOCKED_PENDING_LR03D_LR03I"
     },
     "currentConsumerRemediation": {
       "receipt": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m112-current-consumer-execution.json",

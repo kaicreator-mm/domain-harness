@@ -1,6 +1,6 @@
 {
   "schema": "dh-r5-lr02-contract-draft/v1",
-  "status": "IN_PROGRESS_COMPACT_NATIVE_REPLAY_PASS_AFFECTED_SCOPE_AND_MIXED_APPLICABILITY_PENDING",
+  "status": "SUPERSEDED_FOR_COMPACT_RESEARCH_BY_LR02_SCOPE_REGISTRATION",
   "originalScope": "catalog.grounded-budget-advisory/v1",
   "originalContractDigest": "acf5e94948790848f31dc2f6397fc4496d9cfdb8bc1e1cbccb7b54a4c54b4527",
   "originalWitnessCrosswalk": [
@@ -140,5 +140,11 @@
   "mixedRequirement": "UNRESOLVED, fail closed until scope registration and applicable C receipt",
   "languageRequirement": "original English/Chinese retained and separate Burmese M02-LA/M03-LA witness retained; new scope language applicability required",
   "teacherBenefitRequirement": "none assumed; any future teacher use follows M22",
-  "limits": "Draft only. No changes to original independent test or existing labels. New semantic/projection contract requires affected independent reference before formal training; LR02 not complete."
+  "limits": "Draft only. No changes to original independent test or existing labels. New semantic/projection contract requires affected independent reference before formal training; LR02 not complete. Original legacy contract and unresolved mixed requirement retained as historical; compact research alone has explicit scoped disposition. No formal training before LR03D/I.",
+  "activeResearchRegistration": {
+    "path": "examples/evolution/decision-model/r52-dm2-compact/lr02-scope-registration.json",
+    "blob": "662fff1c176a291bca3f1623a885186537525000",
+    "scopeId": "r5.2.dm2.catalog-compact-advisory/v1",
+    "contractDigest": "a9de44aeb674857fd72d0d059c26332d2532bcf67db5dd7a9b052557388bca7e"
+  }
 }
