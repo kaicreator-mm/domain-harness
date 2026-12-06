@@ -3787,7 +3787,19 @@
       "gapGroups": 7,
       "modelTraining": "NOT_RUN",
       "qualification": "NO_NEW_QUALIFICATION",
-      "release": "NO"
+      "release": "NO",
+      "transferSupplement": {
+        "status": "ACTUAL_NODE22_QUERY_TESTS_PASS",
+        "entry": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-lookup.mjs",
+        "sourcePins": 14,
+        "existingQueries": 189,
+        "newQueries": 20,
+        "invalidRejected": 17,
+        "receipt": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-current-test-receipt.json",
+        "transferReceipt": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-transfer-test-receipt.json",
+        "gapReport": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-current-gap-report.json",
+        "gapReportSha256": "338872c06bfa6715614d135f9a1f6d7387337587e75ec9426f5c9386ca173e17"
+      }
     },
     "scopedDomainTransfer": {
       "status": "ACTUAL_SCOPED_TWO_DOMAIN_TRANSFER_NEGATIVE_QUEUE_UTILITY",
@@ -3816,7 +3828,27 @@
         "Node24 source build; no target or isolated resource claim",
         "D1-10/D1-11 formal prerequisites and actual product qualification unchanged"
       ],
-      "formalD1_11": "NOT_COMPLETE"
+      "formalD1_11": "NOT_COMPLETE",
+      "node22Supplement": {
+        "status": "ACTUAL_NODE22_SOURCE_BUILD_REPLAY_COMPARATOR_AND_PROCESS_RESOURCE_EVIDENCE",
+        "node": "v22.12.0",
+        "nodeBinarySha256": "177208bfc4a9403121a40c72d038c670f4fd937fa16ca7df0a720e90be0fe2d9",
+        "actualSDKCalls": 1360,
+        "exactSemanticOverlap": 1040,
+        "newComparatorCalls": 320,
+        "newComparatorFit": 1,
+        "selectedControl": "fitted-pressure-cost",
+        "nativeControlActionParity": 320,
+        "positiveUtility": 0,
+        "resourceCalls": 1560,
+        "resourceMeasuredCalls": 1440,
+        "resourceRoutes": 6,
+        "summary": "examples/evolution/decision-model/r5_1-generation-transfer/r52-node22-results/summary.json",
+        "parity": "examples/evolution/decision-model/r5_1-generation-transfer/r52-node22-results/parity-statistics.json",
+        "resources": "examples/evolution/decision-model/r5_1-generation-transfer/r52-node22-results/resource-summary.json",
+        "rawArchive": "examples/evolution/decision-model/r5_1-generation-transfer/r52-node22-results/node22-execution-and-resource-receipts.tar.gz",
+        "limits": "Retrospective frozen reference replay, Node22 source-built SDK not original exact package, shared-host separate-process resource diagnostic; no original-law retention or product Q; no formal D1-11 closure"
+      }
     }
   }
 }

@@ -6,6 +6,11 @@ import {pathToFileURL} from 'node:url';
 import {lookup as historicalLookup} from './lookup.mjs';
 const here=new URL('./',import.meta.url);
 const pins={
+ transferOriginal:['../r5_1-generation-transfer/r52-results/summary.json','c36b1e5b122ba2f72002a23dbc3849eeabffaee8'],
+ transferNode22:['../r5_1-generation-transfer/r52-node22-results/summary.json','2bffc68abd6bbb70356960f1d823bf8949d14b90'],
+ transferParity:['../r5_1-generation-transfer/r52-node22-results/parity-statistics.json','1be886eec952219d3462b544be4373df24b92840'],
+ transferResources:['../r5_1-generation-transfer/r52-node22-results/resource-summary.json','fe1e4ce381d5f0109d5133b2eee19b145111c41e'],
+ transferControl:['../r5_1-generation-transfer/r52-node22-results/fitted-pressure-control.json','91d193d1a0530359e187416d0bda2226e957dd67'],
  catalog:['catalog.json','59a896284f34d19de35bfcefe9c00162f4095731'],
  supplement:['supplement.json','f532776dc5689a95434cb70089a5d812628239f0'],
  successor:['../r5_2-p02-p06-successor/evaluation-summary.json','ca7be358ccad0e7ca23ba2539d1c5e80c78b5c63'],
@@ -48,11 +53,29 @@ export function loadEvidence(base=here){
  assert.equal(o.events,240);assert.equal(o.observed,47);assert.equal(o.excluded,193);assert.equal(o.contributingFamilies,25);assert.equal(t.oldRows,224);assert.equal(t.feedbackRows,47);assert.equal(t.priorActionReplay,240);
  assert.equal(t.assets.length,3);assert(unique(t.assets,x=>x.sha256));assert.equal(t.assets.find(x=>x.route==='unchanged').sha256,o.priorCandidateDigest);
  assert.equal(f.actualCollection,240);assert.equal(f.actualPostUpdate,480);assert.equal(f.originalLawRetention,'NOT_ESTABLISHED');assert.equal(f.formalD1_09,'NOT_COMPLETE');assert.equal(f.panels.length,6);assert(unique(f.panels,x=>key(x.split,x.route)));assert(f.panels.every(x=>x.coverage===1&&x.runs===80));assert(f.comparisons.filter(x=>x.split==='shift').every(x=>x.positiveUtility===false));
+ const a=data.transferOriginal,b=data.transferNode22,t0=data.transferParity,res=data.transferResources,fc=data.transferControl;
+ assert.equal(t0.oldSummarySha256,sourcePins.transferOriginal.sha256);assert.equal(t0.newSummarySha256,sourcePins.transferNode22.sha256);
+ assert.deepEqual(a.commonIdentity,b.commonIdentity);assert.deepEqual(a.fitReceipts,b.fitReceipts);
+ assert.equal(a.actualSDKCalls,1040);assert.equal(b.actualSDKCalls,1360);assert.equal(t0.exactSemanticOverlap,1040);assert.equal(t0.newComparatorCalls,320);
+ assert.equal(b.runtime.node,'v22.12.0');assert.equal(t0.pairedBootstrap.positiveUtilityCount,0);assert.equal(t0.pairedBootstrap.comparisons.length,6);
+ assert.equal(b.selection.fittedPressureSha256,sourcePins.transferControl.sha256);assert.equal(fc.trainSha256,b.fitReceipts[2].dataSha256);assert(t0.controlParity.every(x=>x.sameAction===80&&x.meanExpectedDifference===0));
+ assert.equal(res.routes.length,6);assert.equal(res.actualCalls,1560);assert.equal(res.measuredCalls,1440);
+ for(const v of res.routes){assert.equal(v.actionParity,260);assert.equal(v.nodeBinarySha256,b.runtime.nodeBinarySha256);assert(v.p95Ms>=v.p50Ms&&v.p50Ms>=0&&v.peakRssKiB>0);if(v.modelCandidate)assert(b.fitReceipts.some(f=>f.candidateDigest===v.modelCandidate&&f.configSha256===v.configSha256));}
  return {...data,sourcePins};
 }
 const noAdopt='NOT_AUTHORIZED';
 export function lookup52(d,q){
  const {scope,recipe,families,stratum,shape}=q;
+ if(scope==='r5.2.dm1.queue-allocation/v1'){
+  assert(families===undefined&&shape===undefined&&[undefined,'dev','original','range','mechanism'].includes(stratum),'exact queue split only; family size encoded in route');
+  const b=d.transferNode22,panels=b.summary.filter(x=>x.scope===scope&&(recipe===undefined||x.route===recipe)&&(stratum===undefined||x.split===stratum));assert(panels.length,'no exact queue route/panel');
+  const resources=d.transferResources.routes.filter(x=>x.scope===scope&&(recipe===undefined||x.route===recipe)&&(stratum===undefined||x.split===stratum));
+  return {scope,status:'ACTUAL_SCOPED_QUEUE_TRANSFER_NODE22_NEGATIVE_UTILITY',panels,resources,comparisons:d.transferParity.pairedBootstrap.comparisons.filter(x=>(recipe===undefined||x.route===recipe)&&(stratum===undefined||x.split===stratum)),fitReceipts:b.fitReceipts.filter(x=>x.scopeId===scope&&(recipe===undefined||recipe==='queue'+x.families)),adoption:noAdopt,qualification:'NOT_QUALIFIED',formalD1_11:'NOT_COMPLETE',limits:d.transferParity.limits};
+ }
+ if(scope==='generation'){
+  const q=historicalLookup(d.catalog,d.supplement,{scope,recipe,families,stratum,shape});
+  return {...q,r52Transfer:{status:'ACTUAL_SCOPED_TWO_DOMAIN_TRANSFER_NODE22_REPLAY',generatedFits:3,commonIdentity:d.transferNode22.commonIdentity,fitReceipts:d.transferNode22.fitReceipts,actualNode22Calls:1360,exactSemanticOverlap:1040,resourceCalls:1560,formalD1_11:'NOT_COMPLETE',oldLawRetention:'NOT_ESTABLISHED',qualification:'NOT_QUALIFIED',adoption:noAdopt,limits:d.transferParity.limits}};
+ }
  if(scope==='P02'||scope==='P06'){
   assert(families===undefined&&shape===undefined,'no measured family-size/shape filter for successor');
   assert([undefined,'base-law','range-shift','mechanism-shift'].includes(stratum),'invalid successor stratum');
@@ -80,12 +103,12 @@ export function coverage52(d){
 }
 export function gapReport(d){
  const modes=coverage52(d);
- return {schema:'dh-r52-dm1-current-evidence-gap/v1',status:'SCOPED_RESEARCH_CATALOG_READY_AGGREGATES_OPEN',sourcePins:d.sourcePins,counts:{originalModels:d.catalog.models.length,originalResearchPanels:96,resourcePairs:44,successorPanels:d.successor.panelCount,successorSDKTrajectories:d.successor.actualTrajectories,relationSDKCalls:d.relation.actualSDKCalls,feedbackCollection:d.collection.events,feedbackPostUpdate:d.feedback.actualPostUpdate,feedbackUpdates:2},modeCoverage:modes,frontier:[
+ return {schema:'dh-r52-dm1-current-evidence-gap/v1',status:'SCOPED_RESEARCH_CATALOG_READY_AGGREGATES_OPEN',sourcePins:d.sourcePins,counts:{originalModels:d.catalog.models.length,originalResearchPanels:96,resourcePairs:44,successorPanels:d.successor.panelCount,successorSDKTrajectories:d.successor.actualTrajectories,relationSDKCalls:d.relation.actualSDKCalls,feedbackCollection:d.collection.events,feedbackPostUpdate:d.feedback.actualPostUpdate,feedbackUpdates:2,scopedTransferGeneratedFits:3,transferNode22Calls:1360,transferResourceCalls:1560},modeCoverage:modes,frontier:[
  {id:'D1-03/04/05',closedEvidence:'16 recipe rows, 32 assets, original four-scope references and R5.2 successor/feedback receipts; no administrative custody gate',remaining:'Exact historical registered DP/TM and implementation/reference crosswalks; P07 original-law formal reference, same-scope strong DM0; do not count proxy as original.'},
  {id:'D1-F01..F08/D1-07',closedEvidence:'32 frozen assets, 96 research panels, 44 paired resource comparisons; successor 36 panels; actual negative outcomes',remaining:'Reconcile mandatory experiment rows and formal reference requirements; no aggregate completion inferred from counts.'},
  {id:'D1-08',closedEvidence:'Four optional routes reasoned NOT_VALIDATED; P02 native optimizer and Workshop simulator evidence available',remaining:'DP10/TM10 exact assisted route crosswalk; keep actual business witness separate.'},
  {id:'D1-09',closedEvidence:'Actual feedback update, matched replay, no update, 480 actual SDK heldout proxy/shift runs',remaining:'Original-law retention and frozen strong DM0 contextual comparator; formal predecessor D1-07.'},
- {id:'D1-10/11',closedEvidence:'Verified common core and existing technical domain transfer',remaining:'Complete actual novel-domain registered/frozen train/export/reload/workflow/heldout comparison through same pinned entry; no duplicate generator.'},
+ {id:'D1-10/11',closedEvidence:'Actual two-domain common-core transfer, 3 generated fits, 1040 exact Node24/22 semantic matches, 320 new comparator calls, six process resource profiles',remaining:'Formal scope reconciliation and original-law retention remain; scoped queue reference already executed, do not repeat. No product Q or historical exact SDK qualification.'},
  {id:'Relation/M05-B',closedEvidence:'400 cal/dev SDK source-build replay, 4 metric panels match',remaining:'Exact target runtime verification; distinct product qualification.'},
  {id:'Workshop/M04-QB',closedEvidence:'Scoped simulator quality/compute PASS',remaining:'Actual authorized business witness or explicit Owner disposition; never substitute simulator.'}
  ],adoption:noAdopt,release:'NO'};
