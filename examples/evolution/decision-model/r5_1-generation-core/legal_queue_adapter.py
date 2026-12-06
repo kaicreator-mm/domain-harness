@@ -9,6 +9,9 @@ def project_legal(c,d,fields,digest):
     need(c["source"]=="TECHNICAL_LEGAL_QUEUE_FIXTURE" and c["scopeId"]=="dm1.technical.queue-legal-allocation/v1","technical authority")
     need(c["recipe"]=="tree-cost" and c["fields"]==["backlog","arrivalRate","serviceCapacity","retryPressure"] and c["flags"]=={"force":"overload","available":"workerAvailable"} and c["actions"]=={"continue":"HOLD","intervene":"ADD_WORKER","ask":"DEFER"} and c["costs"]=={"adverse":8,"intervene":1.5,"ask":3.2},"queue contract")
     need(set(d)=={"schema","scopeId","familyOrder","states"} and d["schema"]=="dm1-technical-legal-queue/v1" and d["scopeId"]==c["scopeId"],"source schema")
+    return project_legal_states(c,d,fields,digest,12.5)
+
+def project_legal_states(c,d,fields,digest,loss_cap):
     fam=d["familyOrder"];need(isinstance(fam,list) and all(isinstance(f,str) and f for f in fam) and len(fam)==len(set(fam))==48,"families")
     states=d["states"];need(isinstance(states,list) and len(states)==240,"state count")
     ids=set();counts={f:0 for f in fam};used=[];forced=0;excluded=0
@@ -20,7 +23,7 @@ def project_legal(c,d,fields,digest):
         need(all(type(v[k]) in (int,float) and math.isfinite(v[k]) and 0<=v[k]<=1 for k in c["fields"]),"feature range")
         mask=legal(v,c["flags"],c["actions"]);cost=z["costs"]
         need(set(cost)==set(mask),"legal cost rows exact")
-        need(all(type(x) in (int,float) and math.isfinite(x) and 0<=x<=12.5 for x in cost.values()),"cost bounds")
+        need(all(type(x) in (int,float) and math.isfinite(x) and 0<=x<=loss_cap for x in cost.values()),"cost bounds")
         if z["family"] not in fam[:c["families"]]:continue
         if len(mask)==1:
             forced+=1;excluded+=len(cost);continue

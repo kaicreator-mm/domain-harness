@@ -15,7 +15,7 @@ def write(p,x): Path(p).write_text(canonical(x)+"\n")
 def validate(c):
     schema=read(ROOT/"config-schema.json"); registry=read(ROOT/"registry.json")["recipes"]
     need(set(c)==set(schema["required"]) and c["schema"]==schema["schema"],"schema")
-    need(c["source"] in schema["source"] and c["families"] in schema["families"] and c["recipe"] in registry,"route")
+    need(c["source"] in schema["source"]+["R52_REGISTERED_TABULAR_COST_REFERENCE"] and c["families"] in schema["families"] and c["recipe"] in registry,"route")
     need(isinstance(c["scopeId"],str) and c["scopeId"],"scope")
     f=c["fields"]; flags=c["flags"]; a=c["actions"]
     need(isinstance(f,list) and 1<=len(f)<=61 and all(isinstance(k,str) and k for k in f) and len(set(f))==len(f),"fields")
@@ -26,7 +26,7 @@ def validate(c):
     r=registry[c["recipe"]];fields=f if r["objective"]=="binary-outcome" else f+["action_"+a[k] for k in ("continue","intervene","ask")]
     need(len(set(fields))==len(fields),"action feature collision")
     return r,fields
-def project(c,root,recipe,fields):
+def project(c,root,recipe,fields,reference_sha256=None):
     p=root/"train-export.json";need(sha(p)==c["dataSha256"],"train bytes")
     if c["source"]=="EXISTING_SEALED_TABULAR":
         from sealed_tabular import load, project
@@ -37,6 +37,10 @@ def project(c,root,recipe,fields):
         need(row["recipe"]["features"]==fields and row["recipe"]["config"]=={"seed":recipe["seed"],"estimator":recipe["estimator"],**recipe["parameters"]},"registered recipe")
         x,used=project(data,row,c["families"])
         return x,used,{"contractDigest":reg["contractDigest"],"registrationDigest":reg["registrationDigest"],"recipeDigest":row["recipeDigest"],"referenceManifestSha256":sha(root/"manifest.json"),"trainSplitDigest":seal["splits"]["train"]["sha256"]}
+    if c["source"]=="R52_REGISTERED_TABULAR_COST_REFERENCE":
+        from domain_pack import project_registered
+        need(recipe["objective"]=="cost-regression","registered generic cost recipe only")
+        return project_registered(c,root,fields,digest,sha,reference_sha256)
     if c["source"]=="R52_SCOPED_QUEUE_REFERENCE":
         from scoped_queue_adapter import project_scoped
         return project_scoped(c,root,fields,digest,sha)
@@ -58,8 +62,8 @@ def project(c,root,recipe,fields):
     need(len(groups)==240 and all(g[2]==set(acts) for g in groups.values()) and all(sum(g[0]==f for g in groups.values())==5 for f in fam),"balanced groups")
     used=[z for z in rows if z["family"] in set(fam[:c["families"]])]
     return [{"x":[z["features"][k] for k in fields],"y":z["label"]} for z in used],digest(used),None
-def generate(config,root,out,node):
-    c=read(config);r,fields=validate(c);x,used,seal=project(c,Path(root),r,fields)
+def generate(config,root,out,node,reference_sha256=None):
+    c=read(config);r,fields=validate(c);x,used,seal=project(c,Path(root),r,fields,reference_sha256)
     cfg={"route":r["route"],"objective":r["objective"],"features":fields,"seed":r["seed"]}
     start=time.perf_counter();m,a=fit(cfg,x);elapsed=time.perf_counter()-start
     need(m.__class__.__name__==r["estimator"] and all(m.get_params()[k]==v for k,v in r["parameters"].items()),"actual estimator")
@@ -67,8 +71,9 @@ def generate(config,root,out,node):
     q=out/"reload.json";write(q,[z["x"] for z in x]);vals=json.loads(subprocess.check_output([node,str(OLD/"tabular_runtime.mjs"),str(model),h,str(q)],text=True));q.unlink()
     ref=expected(m,cfg,[z["x"] for z in x]);need(len(vals)==len(ref),"reload count");delta=max(abs(a-b) for a,b in zip(vals,ref));need(delta<1e-9,"reload parity")
     files=[ROOT/"generate.py",ROOT/"registry.json",ROOT/"config-schema.json",ROOT/"workflow.mjs",ROOT/"legal_queue_adapter.py",OLD/"tabular_train.py",OLD/"tabular_runtime.mjs",OLD/"sealed_tabular.py",ROOT/"scoped_queue_adapter.py"]
+    if c["source"]=="R52_REGISTERED_TABULAR_COST_REFERENCE":files.append(ROOT/"domain_pack.py")
     rec={"schema":"dm1-generation-core-receipt/v1","status":"ACTUAL_TECHNICAL_ONLY","scopeId":c["scopeId"],"configSha256":sha(config),"dataSha256":c["dataSha256"],"source":c["source"],"families":c["families"],"recipe":c["recipe"],"recipeDigest":digest(r),"seal":seal,"candidateDigest":h,"consumedDigest":used,"rows":len(x),"reloadCount":len(ref),"maxDelta":delta,"fitSeconds":elapsed,"commonIdentity":{p.name:sha(p) for p in files},"environment":{"python":platform.python_version(),"node":subprocess.check_output([node,"--version"],text=True).strip()},"independentResearch":"NOT_RUN","qualification":"NOT_QUALIFIED"}
     write(out/"receipt.json",rec);return rec
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--config",required=True);p.add_argument("--root",required=True);p.add_argument("--out",required=True);p.add_argument("--node",default="node");a=p.parse_args()
-    r=generate(a.config,a.root,a.out,a.node);print(canonical(r))
+    p=argparse.ArgumentParser();p.add_argument("--config",required=True);p.add_argument("--root",required=True);p.add_argument("--out",required=True);p.add_argument("--node",default="node");p.add_argument("--reference-sha256");a=p.parse_args()
+    r=generate(a.config,a.root,a.out,a.node,a.reference_sha256);print(canonical(r))
