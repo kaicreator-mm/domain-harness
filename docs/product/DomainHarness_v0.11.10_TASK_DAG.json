@@ -2440,7 +2440,7 @@
         "D1-03"
       ],
       "preparedNext": [
-        "P07_REFERENCE_PREPARATION",
+        "P07_ORIGINAL_LAW_RETENTION_AND_STRONG_DM0_FORMAL_PREREQUISITES",
         "ORIGINAL_WORKSHOP_ACTUAL_BUSINESS_WITNESS_HANDOFF",
         "RELATION_EXACT_TARGET_NODE22_BRIDGE_AND_PRODUCT_QUALIFICATION"
       ],
@@ -2671,7 +2671,7 @@
         "scopeRelease": "FOUR_SCOPES_ACTUAL_INDEPENDENT_RESEARCH_SIX_SCOPES_REFERENCE_SEALED",
         "blocked": {
           "P02_P06": "CLEARED_FOR_SUCCESSOR_RESEARCH_ACTUAL_NEGATIVE_BOUNDARY_RECORDED_ORIGINAL_RAW_OPTIONAL",
-          "P07": "INDEPENDENT_SOURCE_REFERENCE_PENDING",
+          "P07": "SCOPED_ACTUAL_FEEDBACK_STUDY_COMPLETE_ORIGINAL_LAW_RETENTION_STRONG_DM0_AND_D1_07_AGGREGATE_OPEN",
           "D1_11": "FORMAL_SCOPE_DEPENDENCIES_OPEN"
         },
         "originalWorkshop": "SIMULATOR_QUALITY_AND_COMPUTE_PASS_ACTUAL_BUSINESS_WITNESS_BLOCKED"
@@ -3731,6 +3731,38 @@
         "dm0": 1.2
       },
       "qualification": "NOT_QUALIFIED"
+    },
+    "p07ScopedFeedback": {
+      "status": "ACTUAL_SCOPED_FEEDBACK_UPDATE_EVALUATED_NEGATIVE_DECISION_UTILITY",
+      "manifest": "examples/evolution/decision-model/r5_2-p07-feedback/manifest.json",
+      "manifestSha256": "dc052bda3383cbd1eb7aee95af21f5ba19a3bf5565e6921639ea7f52083cbd42",
+      "freezeCommit": "82a66ad8dea355187a7333644aef3d911a797748",
+      "collectionReceipt": "examples/evolution/decision-model/r5_2-p07-feedback/collection-receipt.json",
+      "fitReceipt": "examples/evolution/decision-model/r5_2-p07-feedback/fit-receipt.json",
+      "evaluation": "examples/evolution/decision-model/r5_2-p07-feedback/summary.json",
+      "evaluationSha256": "85d0c38f3befa1a29517aa48be9c8a9d8973f00ccd88166649eb6904a88247e9",
+      "rawDataAndReceipts": "examples/evolution/decision-model/r5_2-p07-feedback/study-data-and-receipts.tar.gz",
+      "actualCollection": 240,
+      "observed": 47,
+      "excluded": 193,
+      "contributingFamilies": 25,
+      "labels": [
+        32,
+        15
+      ],
+      "oldTrainRows": 224,
+      "actualUpdates": 2,
+      "steps": 40,
+      "actualPostUpdate": 480,
+      "modelProbabilityParity": 480,
+      "coverage": 1,
+      "shiftRelativeGain": 0.000011829738587402289,
+      "shiftPositiveUtility": false,
+      "retentionProxyPass": true,
+      "retentionProxyExpectedLossIncrease": 0.02601207408553341,
+      "originalLawRetention": "NOT_ESTABLISHED",
+      "formalD1_09": "NOT_COMPLETE",
+      "qualification": "RESEARCH_ONLY_NO_ADOPTION"
     }
   }
 }
