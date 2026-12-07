@@ -926,7 +926,7 @@
       ],
       "priority": "P0",
       "kind": "implementation",
-      "status": "IN_PROGRESS_ACTUAL_TECHNICAL_MODEL_HOST_MECHANISM_PASS_AUTONOMOUS_PROPOSALS_NEGATIVE",
+      "status": "IN_PROGRESS_TECHNICAL_ROUTES_AND_TRAIN_PRIMITIVES_PASS_MODEL_INTEGRATION_PENDING",
       "deliverable": "候选基模及必要知识/训练/工具适配实现",
       "exitEvidence": "复用已有Few-B权重与运行证据；实际代表基模/适配器可行性（load/finite gradient/actual update/reload/generation），原生知识检索、精确绑定和权威计算、grounded结果校验；技术fixture与正式业务训练明确区分；不强制全部模型下载或内部层适配。",
       "reuseFrom": [
@@ -943,6 +943,27 @@
         "literalUpdates": 1,
         "exactReload": true,
         "formalTraining": "BLOCKED_PENDING_LR03D_LR03I"
+      },
+      "routeImplementation": {
+        "receipt": "examples/evolution/decision-model/r52-dm2-compact/m117-routes-execution.json",
+        "blob": "4d8ceaefe60b60818616cfbe34c236dc2332fc05",
+        "checks": 28,
+        "balancedSelections": 3,
+        "examplesPerProposal": 6,
+        "actualCases": 6,
+        "nativeRuleMatches": 2,
+        "nativeAbstentions": 1,
+        "actualNativeCalls": 6,
+        "uniqueRunIds": 6,
+        "effects": 0,
+        "historicalPostScreenReviewRequired": 56,
+        "technicalTokenizedRows": 120,
+        "promptTokens": 9739,
+        "targetTokens": 3645,
+        "maxSequence": 173,
+        "formalFit": 0,
+        "newPretrainedInference": 0,
+        "formalTraining": "BLOCKED_PENDING_LR03D_LR03I_LR04A_FROZEN_RECIPE"
       }
     },
     {
@@ -4452,9 +4473,11 @@
       "contractDigest": "a9de44aeb674857fd72d0d059c26332d2532bcf67db5dd7a9b052557388bca7e",
       "formalTraining": "BLOCKED_PENDING_LR03D_LR03I",
       "lr03i": {
-        "status": "IN_PROGRESS_ACTUAL_TECHNICAL_MODEL_HOST_MECHANISM_PASS_AUTONOMOUS_PROPOSALS_NEGATIVE",
+        "status": "IN_PROGRESS_TECHNICAL_ROUTES_AND_TRAIN_PRIMITIVES_PASS_MODEL_INTEGRATION_PENDING",
         "receipt": "examples/evolution/decision-model/r52-dm2-compact/m116-technical-execution.json",
-        "blob": "5e22c394293300012f6dbb6f37256bf1a5fddf0e"
+        "blob": "5e22c394293300012f6dbb6f37256bf1a5fddf0e",
+        "routeReceipt": "examples/evolution/decision-model/r52-dm2-compact/m117-routes-execution.json",
+        "routeBlob": "4d8ceaefe60b60818616cfbe34c236dc2332fc05"
       }
     },
     "currentConsumerRemediation": {

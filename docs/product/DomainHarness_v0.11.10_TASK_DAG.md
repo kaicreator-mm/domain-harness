@@ -53,7 +53,7 @@ Owner approved #1847/7463935550 (proposal #1847/7462915635). D1-03/04/05, F01–
 | LR01 | DM2 | M01-R | COMPLETE_SCOPED_PINNED_OPTION_MATRIX | 基模/知识/适配/部署技术选项 |
 | LR02 | DM2 | LR01, M01-L2 | COMPLETE_SCOPED_CONTRACT_REGISTERED_REFERENCE_AND_IMPLEMENTATION_PENDING | 领域能力及多方案评价合同 |
 | LR03D | DM2 | LR02 | PENDING_DEPENDENCIES | 领域、流程、知识、工具轨迹与新范围独立参考 |
-| LR03I | DM2 | LR02 | IN_PROGRESS_ACTUAL_TECHNICAL_MODEL_HOST_MECHANISM_PASS_AUTONOMOUS_PROPOSALS_NEGATIVE | 候选基模及必要知识/训练/工具适配实现 |
+| LR03I | DM2 | LR02 | IN_PROGRESS_TECHNICAL_ROUTES_AND_TRAIN_PRIMITIVES_PASS_MODEL_INTEGRATION_PENDING | 候选基模及必要知识/训练/工具适配实现 |
 | LR04A | DM2 | LR03D, LR03I | PENDING_DEPENDENCIES | 多路线同任务低成本实际基线及失败归因 |
 | LR04B | DM2 | LR04A | PENDING_DEPENDENCIES | 针对性训练、知识/流程/语言及实际业务对比 |
 | LR05 | DM2 | LR04B | PENDING_DEPENDENCIES | Few-B多方案适用边界、可执行建设/部署模板 |
@@ -176,3 +176,6 @@ Additive research-only compact projection, parent and original witness unchanged
 
 ## M116 — LR03I actual compact model technical mechanism
 Exact Olmicro 2.7B V100, four actual proposals: two REJECT, two ASK, zero autonomous tool calls. Two teacher-forced actual native results and two actual post generations, no effects. One literal rank-2 update/reload exact; not domain fit. LR03I in progress; LR03D pending. [Receipt](../../examples/evolution/decision-model/r52-dm2-compact/m116-technical-execution.json). 40/68 unchanged.
+
+## M117 — LR03I route and training primitives
+Node22.12.0 28 checks, 6 actual native calls across six technical cases, 3 balanced context selections; 56 original technical advice rows numeric screen review-required, 120 exact tokenizer encodings, causal masks and fail-closed formal training. No pretrained inference or fit. LR03I integration pending, LR03D pending, 40/68 unchanged. [Receipt](../../examples/evolution/decision-model/r52-dm2-compact/m117-routes-execution.json).
