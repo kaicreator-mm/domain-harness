@@ -1,0 +1,15 @@
+{
+  "schema": "dh-m153-frozen-dev-panel/v1",
+  "scopeBlob": "23204a8e9aee22cbd8b7a70989c4fe429ad5361e",
+  "sourceHead": "2c210d77f423a5c29705d7b9ccb752a075a53588",
+  "split": {
+    "train": 0,
+    "cal": 0,
+    "dev": 8,
+    "families": 4,
+    "heldout": "NOT_READ"
+  },
+  "historicalVisibleChecks": 176,
+  "exactFamilyOrNormalizedQuestionOverlap": 0,
+  "limits": "Same author synthetic contextual mechanisms, common Catalog fixture reused; no guarantee semantic independence beyond checked visible inputs. No heldout access. Reference not supplied to executor or model. D0 diagnostic then conditional model research; not qualification."
+}
