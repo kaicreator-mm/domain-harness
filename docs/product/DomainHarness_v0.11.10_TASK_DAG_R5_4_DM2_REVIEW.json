@@ -1,0 +1,881 @@
+{
+  "schema": "dh-v01110-r5.4-dm2-amendment-candidate/v1",
+  "status": "CANDIDATE_TARGETED_REVIEW_REQUIRED_NOT_ACTIVE",
+  "sourceHead": "e435608e2728e364ef17cc60b2050fdbe01d1e2d",
+  "sourceDagBlob": "a3cf0b2400339a431298c43aa4f932a7ca1b6872",
+  "ownerDirection": "更新，同时要求模型的处理必须经验化，为后续替换或者添加新的模型做准备",
+  "authority": {
+    "parent": 1847,
+    "implementationIssue": 1857,
+    "pr": 1855,
+    "ads": {
+      "version": "4.18.0",
+      "revision": "2c395c55569fe2edf3f4135f12d3d069e526d0b7",
+      "governanceBlob": "d1ce81f9b66b6b9d9b7005928609a55a0f3d8b94",
+      "workflowBlob": "8d14b25dff70991b07d6ea2d963c86bf0e5a6286"
+    },
+    "materiality": "PRESENT: acquisition/technical dispatch dependency semantics and reusable experience acceptance contract change; no SDK public API, release or native topology mutation proposed by this candidate. Affected Product/L2 risk trace and exact targeted independent review then Owner freeze; do not treat prior R5.3 independent acceptance as R5.4 approval.",
+    "currentActive": "R5.3; narrow acquisition-only Owner #1847/7495230756 continues, no new GPU or technical-fit authority before candidate activation."
+  },
+  "sourcePins": {
+    "examples/evolution/decision-model/r53-modern-dm2/THREE_MODEL_PORTFOLIO.json": "c3ce1943e9cf1cdbc996b85e4ea0226e35e5c5a4",
+    "examples/evolution/decision-model/r53-modern-dm2/tm02-2b-parity-preparation.json": "c3fc3aa9b3874f8b3002f91cc811861b60f85b50",
+    "examples/evolution/decision-model/r53-modern-dm2/tm02-gemma4-12b-parity-preparation.json": "17e81608546a2d746da8327ed9094f4d95783f2e",
+    "examples/evolution/decision-model/r53-modern-dm2/tm02-dense-acquisition-progress.json": "98936672f5ad48f3e6a9b9f8a98a1961889c3cd2",
+    "examples/evolution/decision-model/r53-modern-dm2/m158-terminal.json": "a021e94683db4b30272b37b06c2f2cd14058de6f",
+    "examples/evolution/decision-model/r53-modern-dm2/m165-terminal.json": "5f4f14921839921949a75bd8067394510fddc213",
+    "examples/evolution/decision-model/r53-modern-dm2/m172-terminal.json": "4ba3c772950c8e9ca620dcaa076295b51bf456f7",
+    "examples/evolution/decision-model/r53-modern-dm2/m175-terminal.json": "836547628c6217bc83de147f11ba1f695990d506",
+    "examples/evolution/decision-model/r53-modern-dm2/m179-terminal.json": "71c274dd82e293979252ddfa2c7a5f7bf0d2802d",
+    "examples/evolution/decision-model/r53-modern-dm2/m180-terminal.json": "eaa1d61b4f456ab6a9a2651f2e0912444b70238e"
+  },
+  "canonical": {
+    "nodes": 68,
+    "staticEdges": 114,
+    "conditionalLanguageEdges": 2,
+    "completed": 44,
+    "unchanged": [
+      "DM1",
+      "DM3",
+      "original M04-L2",
+      "M05-L",
+      "M04-QL",
+      "M06-L",
+      "M04-T",
+      "M07",
+      "scope identity and heldout",
+      "Q4 single 16GB target",
+      "#1859 paused"
+    ],
+    "nativeTopology": "No native Issue Dependency mutation proposed; this is a research execution overlay under existing #1857. If new separately materialized Issues, follow existing ADS Task Pack/Claim and native dependency write/readback before dispatch. No second live dependency authority."
+  },
+  "lanes": [
+    "COMMON",
+    "CPM2",
+    "G12",
+    "CPM15",
+    "DOMAIN",
+    "COMPARE",
+    "DEPLOY"
+  ],
+  "models": [
+    {
+      "prefix": "CPM2",
+      "id": "minicpm5-2b",
+      "role": "LIGHT_DENSE",
+      "state": "ACQUISITION_RUNNING",
+      "profile": "llama dense; untied head; 42 layers; FP16 LoRA and Q4 native comparator"
+    },
+    {
+      "prefix": "G12",
+      "id": "gemma-4-12b",
+      "role": "CAPACITY_DENSE",
+      "state": "QUEUED_IN_EXISTING_DOWNLOAD_JOB",
+      "profile": "Gemma4 unified; 40 SWA/8 global; tied output, softcap, QAT bridge"
+    },
+    {
+      "prefix": "CPM15",
+      "id": "minicpm5-15b-a2.5b",
+      "role": "SPARSE_MOE",
+      "state": "HISTORICAL_ACTUAL_REUSE",
+      "profile": "MiniCPM5 MoE; pinned historical Q4 runtime, internal adapter and recipe; no duplicate fit"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "C01",
+      "lane": "COMMON",
+      "depends": [],
+      "resource": "CPU",
+      "priority": "P0",
+      "exitEvidence": "Model profile registry and versioned adapter contract: acquisition, tensor/quant inventory, tokenizer/template, runtime, training/export/reload, evaluation; executable interface and unknown-architecture fail-closed.",
+      "state": "PARTIAL_EXISTING"
+    },
+    {
+      "id": "C02",
+      "lane": "COMMON",
+      "depends": [
+        "C01"
+      ],
+      "resource": "CPU",
+      "priority": "P0",
+      "exitEvidence": "Reusable exact acquisition/trace validators, isolated runtime builder, tokenizer compiler, data split guard; tests and known negative fixtures, no model-specific constants in shared logic.",
+      "state": "PARTIAL_EXISTING_60_CHECKS"
+    },
+    {
+      "id": "C03",
+      "lane": "COMMON",
+      "depends": [
+        "C01"
+      ],
+      "resource": "CPU",
+      "priority": "P0",
+      "exitEvidence": "Versioned experience records, capability/recipe registry and lookup by architecture/operator/quant/device/task; executable regression suite and migration diff tool.",
+      "state": "READY_AFTER_ACTIVATION"
+    },
+    {
+      "id": "D01",
+      "lane": "DOMAIN",
+      "depends": [],
+      "resource": "CPU",
+      "priority": "P0",
+      "exitEvidence": "Source-linked actual domain problem and existing native capability; freeze original 14 MC02 fields, source and family split before new data or actual D0; explicit scope and budget.",
+      "state": "OPEN"
+    },
+    {
+      "id": "D02",
+      "lane": "DOMAIN",
+      "depends": [
+        "D01"
+      ],
+      "resource": "CPU_NATIVE_READ_ONLY",
+      "priority": "P0",
+      "exitEvidence": "Actual strong D0 and source-bound outcome; RESIDUAL_ADMITTED, D0_SUFFICIENT or BLOCKED/UNKNOWN; no fabricated residual."
+    },
+    {
+      "id": "D03",
+      "lane": "DOMAIN",
+      "depends": [
+        "D01"
+      ],
+      "resource": "CPU",
+      "priority": "P0",
+      "exitEvidence": "Common business evaluation and compiler contract; train/cal/dev family isolation, independent heldout untouched; real model proposal→guard→tool→consumption, ASK, outcome, retention, metric/cost threshold frozen."
+    },
+    {
+      "id": "CPM2-A01",
+      "lane": "CPM2",
+      "depends": [],
+      "resource": "IO",
+      "priority": "P0",
+      "exitEvidence": "Exact official revision, license, byte count, full file SHA256 and durable receipt; finite per-model budget and shared lock; fail/partial not success.",
+      "model": "minicpm5-2b",
+      "state": "ACQUISITION_RUNNING",
+      "admission": "TECHNICAL_CONTRACT_ONLY"
+    },
+    {
+      "id": "CPM2-A02",
+      "lane": "CPM2",
+      "depends": [],
+      "resource": "CPU",
+      "priority": "P0",
+      "exitEvidence": "Architecture/config/operator and source map; actual tensor inventory only after A01, static part may proceed earlier; profile includes dtype/quant/layout/tokenizer risks.",
+      "model": "minicpm5-2b",
+      "state": "STATIC_PRECHECK_OR_HISTORY"
+    },
+    {
+      "id": "CPM2-A03",
+      "lane": "CPM2",
+      "depends": [
+        "CPM2-A01",
+        "CPM2-A02",
+        "C02"
+      ],
+      "resource": "GPU_LEASE",
+      "priority": "P0",
+      "exitEvidence": "Rehash exact weight, runtime/toolchain, actual native load/generate/reload and full GPU weights+KV, 4K representative probe, peak/headroom and clean unload; TECH_PASS/TECH_NO_GO/BLOCKED.",
+      "model": "minicpm5-2b",
+      "admission": "TECHNICAL_CONTRACT_ONLY",
+      "reuse": "NEW_ACTUAL"
+    },
+    {
+      "id": "CPM2-A04",
+      "lane": "CPM2",
+      "depends": [
+        "CPM2-A03"
+      ],
+      "resource": "GPU_LEASE",
+      "priority": "P0",
+      "exitEvidence": "Actual short/long prompt native template/token/EOG, throughput, latency and resource profile; technical fixture only, not business qualification.",
+      "model": "minicpm5-2b",
+      "when": "A03 TECH_PASS"
+    },
+    {
+      "id": "CPM2-A05",
+      "lane": "CPM2",
+      "depends": [
+        "CPM2-A02",
+        "C02"
+      ],
+      "resource": "CPU",
+      "priority": "P0",
+      "exitEvidence": "Model-specific tokenizer/compiler and assistant/EOG masks, split leakage tests; actual tokenizer-dependent rows require exact tokenizer assets. Neutral fixtures allowed under technical contract.",
+      "model": "minicpm5-2b"
+    },
+    {
+      "id": "CPM2-A06",
+      "lane": "CPM2",
+      "depends": [
+        "CPM2-A03",
+        "CPM2-A05"
+      ],
+      "resource": "CPU_OR_GPU_LEASE",
+      "priority": "P0",
+      "exitEvidence": "Small technical fit or explicit unsupported route: real gradient/update/reload with frozen base and native forward/zero-scale parity; technical neutral data only, bounded trainability contract before fit.",
+      "model": "minicpm5-2b",
+      "when": "A03 TECH_PASS; TECH_TRAIN_CONTRACT; no domain fit"
+    },
+    {
+      "id": "CPM2-A07",
+      "lane": "CPM2",
+      "depends": [
+        "CPM2-A06"
+      ],
+      "resource": "CPU_OR_GPU_LEASE",
+      "priority": "P0",
+      "exitEvidence": "Selective evidence-driven mechanisms: CE head baseline, architecture-specific internal LoRA, optional conditional semantic objective; technical neutral probes only; domain training moved to B02, no forced repeat or combinatorial sweep.",
+      "model": "minicpm5-2b",
+      "when": "A06 actual pass + distinct technical gap; otherwise explicit scoped skip/negative"
+    },
+    {
+      "id": "CPM2-A08",
+      "lane": "CPM2",
+      "depends": [
+        "CPM2-A06"
+      ],
+      "resource": "CPU_OR_GPU_LEASE",
+      "priority": "P0",
+      "exitEvidence": "Adapter serialization, zero-scale/actual reload, same exact Q4 representation and parity; QAT vs trainable source distinguished; if no fit asset, scoped N/A or negative with evidence.",
+      "model": "minicpm5-2b"
+    },
+    {
+      "id": "CPM2-A09",
+      "lane": "CPM2",
+      "depends": [
+        "CPM2-A03",
+        "CPM2-A05",
+        "D02",
+        "D03"
+      ],
+      "resource": "GPU_LEASE",
+      "priority": "P0",
+      "exitEvidence": "Actual matched D1/D2 versus D0 on same fresh admitted scope, tool witness and actual business outcomes; no requirement to finish technical training first.",
+      "model": "minicpm5-2b",
+      "admission": "BUSINESS_RESIDUAL_ADMITTED",
+      "when": "A03 TECH_PASS; D02 RESIDUAL_ADMITTED"
+    },
+    {
+      "id": "CPM2-B02",
+      "lane": "CPM2",
+      "depends": [
+        "CPM2-A09"
+      ],
+      "resource": "CPU_OR_GPU_LEASE",
+      "priority": "P0",
+      "exitEvidence": "Conditional business fit only on evidenced trainable gap, frozen train-only data and separate budget; D3 exact export/reload versus D0/D1/D2; actual retention and zero unauthorized effects; no fit if native/context sufficient.",
+      "model": "minicpm5-2b",
+      "admission": "BUSINESS_FIT_CONTRACT",
+      "when": "A09 BASELINE_TERMINAL and causal gap; appropriate A06/A08 technical evidence or actual proof under this exact fit contract; no-fit/negative allowed"
+    },
+    {
+      "id": "CPM2-A10",
+      "lane": "CPM2",
+      "depends": [
+        "CPM2-A04",
+        "CPM2-A07",
+        "CPM2-A08",
+        "CPM2-A09",
+        "CPM2-B02",
+        "C03"
+      ],
+      "resource": "CPU",
+      "priority": "P0",
+      "exitEvidence": "Model capability boundary, reusable recipe, experience registry, exact positive/negative evidence and regression fixtures; terminal not all-pass, explicit skips only per route conditions; incomplete business branch stays open, reusable technical assets can publish earlier.",
+      "model": "minicpm5-2b"
+    },
+    {
+      "id": "G12-A01",
+      "lane": "G12",
+      "depends": [],
+      "resource": "IO",
+      "priority": "P0",
+      "exitEvidence": "Exact official revision, license, byte count, full file SHA256 and durable receipt; finite per-model budget and shared lock; fail/partial not success.",
+      "model": "gemma-4-12b",
+      "state": "QUEUED_IN_EXISTING_DOWNLOAD_JOB",
+      "admission": "TECHNICAL_CONTRACT_ONLY"
+    },
+    {
+      "id": "G12-A02",
+      "lane": "G12",
+      "depends": [],
+      "resource": "CPU",
+      "priority": "P0",
+      "exitEvidence": "Architecture/config/operator and source map; actual tensor inventory only after A01, static part may proceed earlier; profile includes dtype/quant/layout/tokenizer risks.",
+      "model": "gemma-4-12b",
+      "state": "STATIC_PRECHECK_OR_HISTORY"
+    },
+    {
+      "id": "G12-A03",
+      "lane": "G12",
+      "depends": [
+        "G12-A01",
+        "G12-A02",
+        "C02"
+      ],
+      "resource": "GPU_LEASE",
+      "priority": "P0",
+      "exitEvidence": "Rehash exact weight, runtime/toolchain, actual native load/generate/reload and full GPU weights+KV, 4K representative probe, peak/headroom and clean unload; TECH_PASS/TECH_NO_GO/BLOCKED.",
+      "model": "gemma-4-12b",
+      "admission": "TECHNICAL_CONTRACT_ONLY",
+      "reuse": "NEW_ACTUAL"
+    },
+    {
+      "id": "G12-A04",
+      "lane": "G12",
+      "depends": [
+        "G12-A03"
+      ],
+      "resource": "GPU_LEASE",
+      "priority": "P0",
+      "exitEvidence": "Actual short/long prompt native template/token/EOG, throughput, latency and resource profile; technical fixture only, not business qualification.",
+      "model": "gemma-4-12b",
+      "when": "A03 TECH_PASS"
+    },
+    {
+      "id": "G12-A05",
+      "lane": "G12",
+      "depends": [
+        "G12-A02",
+        "C02"
+      ],
+      "resource": "CPU",
+      "priority": "P0",
+      "exitEvidence": "Model-specific tokenizer/compiler and assistant/EOG masks, split leakage tests; actual tokenizer-dependent rows require exact tokenizer assets. Neutral fixtures allowed under technical contract.",
+      "model": "gemma-4-12b"
+    },
+    {
+      "id": "G12-A06",
+      "lane": "G12",
+      "depends": [
+        "G12-A03",
+        "G12-A05"
+      ],
+      "resource": "CPU_OR_GPU_LEASE",
+      "priority": "P0",
+      "exitEvidence": "Small technical fit or explicit unsupported route: real gradient/update/reload with frozen base and native forward/zero-scale parity; technical neutral data only, bounded trainability contract before fit.",
+      "model": "gemma-4-12b",
+      "when": "A03 TECH_PASS; TECH_TRAIN_CONTRACT; no domain fit"
+    },
+    {
+      "id": "G12-A07",
+      "lane": "G12",
+      "depends": [
+        "G12-A06"
+      ],
+      "resource": "CPU_OR_GPU_LEASE",
+      "priority": "P0",
+      "exitEvidence": "Selective evidence-driven mechanisms: CE head baseline, architecture-specific internal LoRA, optional conditional semantic objective; technical neutral probes only; domain training moved to B02, no forced repeat or combinatorial sweep.",
+      "model": "gemma-4-12b",
+      "when": "A06 actual pass + distinct technical gap; otherwise explicit scoped skip/negative"
+    },
+    {
+      "id": "G12-A08",
+      "lane": "G12",
+      "depends": [
+        "G12-A06"
+      ],
+      "resource": "CPU_OR_GPU_LEASE",
+      "priority": "P0",
+      "exitEvidence": "Adapter serialization, zero-scale/actual reload, same exact Q4 representation and parity; QAT vs trainable source distinguished; if no fit asset, scoped N/A or negative with evidence.",
+      "model": "gemma-4-12b"
+    },
+    {
+      "id": "G12-A09",
+      "lane": "G12",
+      "depends": [
+        "G12-A03",
+        "G12-A05",
+        "D02",
+        "D03"
+      ],
+      "resource": "GPU_LEASE",
+      "priority": "P0",
+      "exitEvidence": "Actual matched D1/D2 versus D0 on same fresh admitted scope, tool witness and actual business outcomes; no requirement to finish technical training first.",
+      "model": "gemma-4-12b",
+      "admission": "BUSINESS_RESIDUAL_ADMITTED",
+      "when": "A03 TECH_PASS; D02 RESIDUAL_ADMITTED"
+    },
+    {
+      "id": "G12-B02",
+      "lane": "G12",
+      "depends": [
+        "G12-A09"
+      ],
+      "resource": "CPU_OR_GPU_LEASE",
+      "priority": "P0",
+      "exitEvidence": "Conditional business fit only on evidenced trainable gap, frozen train-only data and separate budget; D3 exact export/reload versus D0/D1/D2; actual retention and zero unauthorized effects; no fit if native/context sufficient.",
+      "model": "gemma-4-12b",
+      "admission": "BUSINESS_FIT_CONTRACT",
+      "when": "A09 BASELINE_TERMINAL and causal gap; appropriate A06/A08 technical evidence or actual proof under this exact fit contract; no-fit/negative allowed"
+    },
+    {
+      "id": "G12-A10",
+      "lane": "G12",
+      "depends": [
+        "G12-A04",
+        "G12-A07",
+        "G12-A08",
+        "G12-A09",
+        "G12-B02",
+        "C03"
+      ],
+      "resource": "CPU",
+      "priority": "P0",
+      "exitEvidence": "Model capability boundary, reusable recipe, experience registry, exact positive/negative evidence and regression fixtures; terminal not all-pass, explicit skips only per route conditions; incomplete business branch stays open, reusable technical assets can publish earlier.",
+      "model": "gemma-4-12b"
+    },
+    {
+      "id": "CPM15-A01",
+      "lane": "CPM15",
+      "depends": [],
+      "resource": "IO",
+      "priority": "P0",
+      "exitEvidence": "Exact official revision, license, byte count, full file SHA256 and durable receipt; finite per-model budget and shared lock; fail/partial not success.",
+      "model": "minicpm5-15b-a2.5b",
+      "state": "HISTORICAL_ACTUAL_REUSE",
+      "admission": "TECHNICAL_CONTRACT_ONLY"
+    },
+    {
+      "id": "CPM15-A02",
+      "lane": "CPM15",
+      "depends": [],
+      "resource": "CPU",
+      "priority": "P0",
+      "exitEvidence": "Architecture/config/operator and source map; actual tensor inventory only after A01, static part may proceed earlier; profile includes dtype/quant/layout/tokenizer risks.",
+      "model": "minicpm5-15b-a2.5b",
+      "state": "STATIC_PRECHECK_OR_HISTORY"
+    },
+    {
+      "id": "CPM15-A03",
+      "lane": "CPM15",
+      "depends": [
+        "CPM15-A01",
+        "CPM15-A02",
+        "C02"
+      ],
+      "resource": "GPU_LEASE",
+      "priority": "P0",
+      "exitEvidence": "Rehash exact weight, runtime/toolchain, actual native load/generate/reload and full GPU weights+KV, 4K representative probe, peak/headroom and clean unload; TECH_PASS/TECH_NO_GO/BLOCKED.",
+      "model": "minicpm5-15b-a2.5b",
+      "admission": "TECHNICAL_CONTRACT_ONLY",
+      "reuse": "M158 exact scoped technical pass; rehash/currentness at new use; no duplicate run unless drift"
+    },
+    {
+      "id": "CPM15-A04",
+      "lane": "CPM15",
+      "depends": [
+        "CPM15-A03"
+      ],
+      "resource": "GPU_LEASE",
+      "priority": "P0",
+      "exitEvidence": "Actual short/long prompt native template/token/EOG, throughput, latency and resource profile; technical fixture only, not business qualification.",
+      "model": "minicpm5-15b-a2.5b",
+      "when": "A03 TECH_PASS"
+    },
+    {
+      "id": "CPM15-A05",
+      "lane": "CPM15",
+      "depends": [
+        "CPM15-A02",
+        "C02"
+      ],
+      "resource": "CPU",
+      "priority": "P0",
+      "exitEvidence": "Model-specific tokenizer/compiler and assistant/EOG masks, split leakage tests; actual tokenizer-dependent rows require exact tokenizer assets. Neutral fixtures allowed under technical contract.",
+      "model": "minicpm5-15b-a2.5b"
+    },
+    {
+      "id": "CPM15-A06",
+      "lane": "CPM15",
+      "depends": [
+        "CPM15-A03",
+        "CPM15-A05"
+      ],
+      "resource": "CPU_OR_GPU_LEASE",
+      "priority": "P0",
+      "exitEvidence": "Small technical fit or explicit unsupported route: real gradient/update/reload with frozen base and native forward/zero-scale parity; technical neutral data only, bounded trainability contract before fit.",
+      "model": "minicpm5-15b-a2.5b",
+      "when": "A03 TECH_PASS; TECH_TRAIN_CONTRACT; no domain fit"
+    },
+    {
+      "id": "CPM15-A07",
+      "lane": "CPM15",
+      "depends": [
+        "CPM15-A06"
+      ],
+      "resource": "CPU_OR_GPU_LEASE",
+      "priority": "P0",
+      "exitEvidence": "Selective evidence-driven mechanisms: CE head baseline, architecture-specific internal LoRA, optional conditional semantic objective; technical neutral probes only; domain training moved to B02, no forced repeat or combinatorial sweep.",
+      "model": "minicpm5-15b-a2.5b",
+      "when": "A06 actual pass + distinct technical gap; otherwise explicit scoped skip/negative"
+    },
+    {
+      "id": "CPM15-A08",
+      "lane": "CPM15",
+      "depends": [
+        "CPM15-A06"
+      ],
+      "resource": "CPU_OR_GPU_LEASE",
+      "priority": "P0",
+      "exitEvidence": "Adapter serialization, zero-scale/actual reload, same exact Q4 representation and parity; QAT vs trainable source distinguished; if no fit asset, scoped N/A or negative with evidence.",
+      "model": "minicpm5-15b-a2.5b"
+    },
+    {
+      "id": "CPM15-A09",
+      "lane": "CPM15",
+      "depends": [
+        "CPM15-A03",
+        "CPM15-A05",
+        "D02",
+        "D03"
+      ],
+      "resource": "GPU_LEASE",
+      "priority": "P0",
+      "exitEvidence": "Actual matched D1/D2 versus D0 on same fresh admitted scope, tool witness and actual business outcomes; no requirement to finish technical training first.",
+      "model": "minicpm5-15b-a2.5b",
+      "admission": "BUSINESS_RESIDUAL_ADMITTED",
+      "when": "A03 TECH_PASS; D02 RESIDUAL_ADMITTED"
+    },
+    {
+      "id": "CPM15-B02",
+      "lane": "CPM15",
+      "depends": [
+        "CPM15-A09"
+      ],
+      "resource": "CPU_OR_GPU_LEASE",
+      "priority": "P0",
+      "exitEvidence": "Conditional business fit only on evidenced trainable gap, frozen train-only data and separate budget; D3 exact export/reload versus D0/D1/D2; actual retention and zero unauthorized effects; no fit if native/context sufficient.",
+      "model": "minicpm5-15b-a2.5b",
+      "admission": "BUSINESS_FIT_CONTRACT",
+      "when": "A09 BASELINE_TERMINAL and causal gap; appropriate A06/A08 technical evidence or actual proof under this exact fit contract; no-fit/negative allowed"
+    },
+    {
+      "id": "CPM15-A10",
+      "lane": "CPM15",
+      "depends": [
+        "CPM15-A04",
+        "CPM15-A07",
+        "CPM15-A08",
+        "CPM15-A09",
+        "CPM15-B02",
+        "C03"
+      ],
+      "resource": "CPU",
+      "priority": "P0",
+      "exitEvidence": "Model capability boundary, reusable recipe, experience registry, exact positive/negative evidence and regression fixtures; terminal not all-pass, explicit skips only per route conditions; incomplete business branch stays open, reusable technical assets can publish earlier.",
+      "model": "minicpm5-15b-a2.5b"
+    },
+    {
+      "id": "X01",
+      "lane": "COMPARE",
+      "depends": [
+        "D03"
+      ],
+      "resource": "CPU",
+      "priority": "P0",
+      "exitEvidence": "Matched comparison protocol, same scope/raw semantics/tool evidence/guard and rubric, resource configuration, separate tokenizer/quant differences; no raw cross-token CE ranking."
+    },
+    {
+      "id": "X02",
+      "lane": "COMPARE",
+      "depends": [
+        "X01",
+        "D02",
+        "CPM2-A09",
+        "G12-A09",
+        "CPM15-A09"
+      ],
+      "resource": "CPU",
+      "priority": "P0",
+      "exitEvidence": "Actual available admitted model baseline and conditional fit comparisons; per-model missing/negative separate; partial report can release without implying all three completed.",
+      "when": "D02 RESIDUAL_ADMITTED or D0_SUFFICIENT native-only; explicit per-model terminal/skip; no wait for unrelated fit"
+    },
+    {
+      "id": "X03",
+      "lane": "COMPARE",
+      "depends": [
+        "X02",
+        "C03",
+        "CPM2-A10",
+        "G12-A10",
+        "CPM15-A10"
+      ],
+      "resource": "CPU",
+      "priority": "P0",
+      "exitEvidence": "Capability/cost/latency/quality catalog, evidence-supported domain selection and exclusions; no forced winner; original aggregate completion only after actual required witnesses."
+    },
+    {
+      "id": "L01",
+      "lane": "DEPLOY",
+      "depends": [
+        "X01",
+        "D03"
+      ],
+      "resource": "CPU",
+      "priority": "P0",
+      "exitEvidence": "Candidate-specific export/rollback/selection rules; prepare independent of model readiness."
+    },
+    {
+      "id": "L02",
+      "lane": "DEPLOY",
+      "depends": [
+        "L01",
+        "X02"
+      ],
+      "resource": "CPU",
+      "priority": "P0",
+      "exitEvidence": "Release scoped selected candidate to existing M05-L→M04-QL→M06-L only after exact original gates; native-only and no-go are not adoption.",
+      "when": "per-scope actual matching evidence, not all-model barrier"
+    },
+    {
+      "id": "L03",
+      "lane": "DEPLOY",
+      "depends": [
+        "C03",
+        "X03"
+      ],
+      "resource": "CPU",
+      "priority": "P0",
+      "exitEvidence": "Replacement/addition rehearsal: register new fixture backend/profile, run shared contract and old architecture regressions, pin changed assets; verify no hard-coded model list in generic API, invalidate only affected receipts; mock is not real model qualification."
+    }
+  ],
+  "topologicalOrder": [
+    "C01",
+    "D01",
+    "CPM2-A01",
+    "CPM2-A02",
+    "G12-A01",
+    "G12-A02",
+    "CPM15-A01",
+    "CPM15-A02",
+    "C02",
+    "C03",
+    "D02",
+    "D03",
+    "CPM2-A03",
+    "CPM2-A05",
+    "G12-A03",
+    "G12-A05",
+    "CPM15-A03",
+    "CPM15-A05",
+    "X01",
+    "CPM2-A04",
+    "CPM2-A06",
+    "CPM2-A09",
+    "G12-A04",
+    "G12-A06",
+    "G12-A09",
+    "CPM15-A04",
+    "CPM15-A06",
+    "CPM15-A09",
+    "L01",
+    "CPM2-A07",
+    "CPM2-A08",
+    "CPM2-B02",
+    "G12-A07",
+    "G12-A08",
+    "G12-B02",
+    "CPM15-A07",
+    "CPM15-A08",
+    "CPM15-B02",
+    "X02",
+    "CPM2-A10",
+    "G12-A10",
+    "CPM15-A10",
+    "L02",
+    "X03",
+    "L03"
+  ],
+  "dependencySemantics": {
+    "default": "all required positive prerequisites, except explicit terminal evidence edges below; UNKNOWN/BLOCKED remains blocked only for affected scope; CPU partial assets can publish separately, never mark aggregate complete.",
+    "terminalEdges": "A07/A08/A09/B02→A10 and model branches→X02/X03 accept explicit scoped negative/no-go/skip where documented, not false positive; D0_SUFFICIENT routes A09/B02 skipped no-model without requiring A03 and X02 native-only. A03 TECH_NO_GO routes A04/A06/A07/A08/A09/B02 skipped-tech as applicable, no quality score. Technical failures do not become business negatives. For A06 fit not applicable, record exact reason; A07/A08 skip conditional. A10 partial tech evidence may publish while domain branch blocked; X02/L02 release per scope/model on eligible actual evidence without waiting for other candidates. Aggregate remains open for mandatory original witnesses.",
+    "resourceEdges": "No cross-model hard wait; single transfer lock (2B then Gemma existing job), one GPU lease with priority 2B→Gemma→needed MoE, CPU work concurrent; no GPU jobs interrupted. Existing #1859 remains paused."
+  },
+  "policyDelta": {
+    "supersedesOnlyAfterActivation": [
+      "r5_3DomainFirst.scopeAdmission.rule download prerequisite",
+      "minicpm5PriorityDelta.stages MC01/MC02 technical dependency and dispatchBudget.freezeAt",
+      "threeModelPortfolio TM01–TM05 overlay and old primary priority for new scope"
+    ],
+    "technicalAdmission": {
+      "required": [
+        "exact model/asset revision, license and hash/size",
+        "architecture/target precheck and source/runtime pins",
+        "technical question and neutral fixture",
+        "finite cumulative transfer/build/GPU/fit attempts/bytes/time and stop",
+        "durable receipts and explicit Owner/Controller current dispatch",
+        "shared GPU lease before GPU, separate trainability budget before fit"
+      ],
+      "permits": "Download, source analysis, isolated compile, native smoke and bounded neutral technical adaptation independent of domain MC02. Only after lawful activation/current dispatch. No real domain data, business inference, provider calls or product acceptance."
+    },
+    "businessAdmission": {
+      "inherits": "MC02 14 fields, actual SDK/Workflow source and strong D0, original witness, family separation and all original gates",
+      "requires": "D02 RESIDUAL_ADMITTED for real model business baseline, TECH_PASS and exact current model/representation; separate causal-gap train contract for domain fit; if no residual, native-only."
+    },
+    "precedence": "R5.4 overlay only replaces specified technical dispatch coupling after exact targeted review and freeze; all other R5.3 accepted facts/gates preserved. Historical policy and evidence never retroactively rewritten."
+  },
+  "experience": {
+    "policy": "Every model processing task produces or updates an experience record, including negative/partial/blocked results; actual model closure requires executable recipe, regression and migration impact, not prose alone. No repetition just to populate a record.",
+    "requiredFields": [
+      "experienceId",
+      "schemaVersion",
+      "modelAndRevision",
+      "runtimeAndHardwareIdentity",
+      "architectureAndTensorFingerprint",
+      "operatorAndQuantization",
+      "problemAndTrigger",
+      "hypothesisAndAlternatives",
+      "decisionAndReason",
+      "reusableAlgorithmOrRecipe",
+      "implementationRef",
+      "testAndEvidenceRefs",
+      "actualOutcomeAndResourceCost",
+      "failureSignatureAndRecovery",
+      "applicabilityAndContraindications",
+      "confidenceAndScope",
+      "dependenciesAndInvalidationRules",
+      "migrationRecipeAndRegressionFixtures"
+    ],
+    "types": [
+      "ARCHITECTURE_PROFILE",
+      "OPERATOR_CAPABILITY",
+      "RUNTIME_RECIPE",
+      "DATA_COMPILER",
+      "TRAINING_RECIPE",
+      "EXPORT_RECIPE",
+      "EVALUATION_RECIPE",
+      "FAILURE_RECOVERY",
+      "MODEL_SELECTION_BOUNDARY"
+    ],
+    "evidenceLevels": [
+      "STATIC",
+      "FIXTURE_TEST",
+      "NATIVE_TECH_ACTUAL",
+      "BUSINESS_ACTUAL",
+      "INDEPENDENT_QUALIFIED"
+    ],
+    "reuseRules": [
+      "Check registry before experiments; same pinned subject and compatible scope may reuse exact evidence; new architecture, tokenizer, tensor layout, quant scheme, device/runtime or domain change triggers targeted affected revalidation.",
+      "Separate neutral tech fixtures from real train/cal/dev and independent heldout; no passing synthetic fixture counted as actual model/business.",
+      "Generic shared logic must be architecture independent; architecture plugin exposes supported/unsupported capabilities, exact versions, tests and safe fallback; unknown fails closed.",
+      "New model onboarding: profile→compatibility diff→artifact acquisition→native parity→bounded technical training as applicable→common business evaluation→original qualification; existing candidates unaffected unless shared contract changes."
+    ],
+    "acceptance": [
+      "Machine-readable entries and index, source-linked exact blobs and stable identifiers",
+      "Executable recipe/module with unit tests and actual runtime evidence when claimed; negative evidence includes reproduction or explicit non-reproducibility reason",
+      "Replacement/addition rehearsal using a synthetic fourth backend, regression of all existing supported adapters; later real new architecture requires actual native evidence",
+      "Track resource/time, actual reused vs new steps and why; no arbitrary success or experience count quota"
+    ]
+  },
+  "actualDownload": {
+    "job": "job_01M9938BJ600NE57V3D7QHMK71",
+    "authorizationComment": 7495230756,
+    "receipt": "examples/evolution/decision-model/r53-modern-dm2/tm02-dense-acquisition-progress.json",
+    "instruction": "Do not duplicate; use live job terminal and file hash, not this snapshot."
+  },
+  "review": {
+    "required": true,
+    "scope": [
+      "tech vs business authority separation",
+      "terminal/readiness paths and no hidden all-model barrier",
+      "reusable experience/migration acceptance and evidence taxonomy",
+      "preserved original gates, resource leases, exact source and acquisition exception"
+    ],
+    "selfAdversarial": [
+      {
+        "risk": "technical fit becomes real business training",
+        "repair": "neutral fixtures only + distinct technical contract; B02 retains MC02 and causal gap"
+      },
+      {
+        "risk": "skip or no-go becomes positive quality",
+        "repair": "typed terminal routes; original mandatory witness not discharged"
+      },
+      {
+        "risk": "all-model dependency blocks scoped adoption",
+        "repair": "partial outputs and L02 scoped evidence release; aggregate X03 separately"
+      },
+      {
+        "risk": "experience prose or over-generalizing old adapters",
+        "repair": "versioned registry, executable recipe, negative fixtures, migration test, evidence levels and invalidation"
+      },
+      {
+        "risk": "new overlay misread as live native graph",
+        "repair": "candidate not active, retain canonical graph; actual materialized task changes use ADS native write/readback"
+      },
+      {
+        "risk": "new model addition implicitly authorized",
+        "repair": "future registration template only; exact separate current model acquisition/dispatch authority"
+      }
+    ],
+    "selfChecks": [
+      {
+        "name": "canonical 68",
+        "pass": true
+      },
+      {
+        "name": "canonical 114 edges",
+        "pass": true
+      },
+      {
+        "name": "44 completed",
+        "pass": true
+      },
+      {
+        "name": "unique child ids",
+        "pass": true
+      },
+      {
+        "name": "dependency ids",
+        "pass": true
+      },
+      {
+        "name": "acyclic",
+        "pass": true
+      },
+      {
+        "name": "three model lanes",
+        "pass": true
+      },
+      {
+        "name": "acquisition independent",
+        "pass": true
+      },
+      {
+        "name": "tech path no domain prerequisite",
+        "pass": true
+      },
+      {
+        "name": "business baseline requires D0 and eval",
+        "pass": true
+      },
+      {
+        "name": "conditional business fit after baseline",
+        "pass": true
+      },
+      {
+        "name": "shared experience is closure input",
+        "pass": true
+      },
+      {
+        "name": "deployment candidate scoped",
+        "pass": true
+      },
+      {
+        "name": "replacement rehearsal",
+        "pass": true
+      },
+      {
+        "name": "paused retained",
+        "pass": true
+      },
+      {
+        "name": "no main status change",
+        "pass": true
+      }
+    ],
+    "independent": "NOT_RUN"
+  },
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "release": false
+}
