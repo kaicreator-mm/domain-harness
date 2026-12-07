@@ -8830,6 +8830,18 @@
       "completeModelNativeConsumptionWitness": 1,
       "fullArtifactPass": 3,
       "originalGates": "UNCHANGED"
+    },
+    "m169": {
+      "status": "TURN_SCOPE_GUARD_SCOPED_PASS_RELATIONAL_ADVICE_REMAINS_OPEN",
+      "receipt": "examples/evolution/decision-model/r53-modern-dm2/m169-terminal.json",
+      "actualModelCalls": 14,
+      "actualNativeCalls": 8,
+      "exactProposal": 8,
+      "correctAsk": 2,
+      "excludedScopeCalls": 0,
+      "fullArtifactPass": 7,
+      "completeModelNativeConsumptionWitness": 5,
+      "originalGates": "UNCHANGED"
     }
   }
 }

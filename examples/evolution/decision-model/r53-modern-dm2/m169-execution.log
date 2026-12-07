@@ -1,0 +1,75 @@
+examples/evolution/decision-model/r53-modern-dm2/m169-scope.json 13123a0a0e313cd7373b4509495fe2ca516c9e48 a585a097c385ca5a12ce3dfeefe7d2709be3b1b00dc96af63e771f6cc437319d
+examples/evolution/decision-model/r53-modern-dm2/m169-inputs.json 7e2eacedcf282f76feb1510ce39388bb2a17fa59 aa5fa268d8d776a96f3771905bcb749d5e5a55befff8dc01f1118eed27573949
+examples/evolution/decision-model/r53-modern-dm2/m169-scope.mjs 62c6f43910ebd371bb0e476a311806305449d919 1d47f1306ed4dba5ab58868e44add294c0a97f27255279c225accb442f3b7c56
+examples/evolution/decision-model/r53-modern-dm2/m169-host.mjs e3247e46791b359d74bea3b9c595b1ee7fb58ff4 0266655938b6d3b3f662d6a49c229fdbfd8c85d08ee46d3dfdd0dbf59c48a7ed
+examples/evolution/decision-model/r53-modern-dm2/m169-scope.test.mjs afa1229fa49f9d4a74cd4b38211455fdd92f8edb e926a92b923d85f782e9d7e3a776ba5d0910b417bfd7561e3ce87939494fe255
+examples/evolution/decision-model/r53-modern-dm2/m169_run.py 1b8a760d1823cd92a7e7df486ae9f936ef7b9ce3 a5541c2fb72c6c640a3c74282fd08791d025844bfb3598b139b09fe23b8976a4
+examples/evolution/decision-model/r53-modern-dm2/m168-proposal.mjs 689656943a6fdc7018a5d6aad098a8ed4a6a3a70 ccefbe0fb40edd4b0ee951cbc06e372c8e4131e5090ade4725d5749d4cac97ed
+examples/evolution/decision-model/r53-modern-dm2/m164_model_run.py 4ecd48d86894a4912cfe182d15a43030737388b1 ab82ac81f3a53fe977da88ad3ecc83b876ad74f304fe774a68995ebc84b0b0e6
+examples/evolution/decision-model/r53-modern-dm2/m154_mc03.py 47195a2708ff9a23e400fe775bb3fc2c3335b3c2 d4140e0eb1adf31a7e1a7fbc3f613260e962caa6ba953f0bdbf3edd0932e447f
+examples/evolution/decision-model/r53-modern-dm2/m154_runtime.py 5a5fbd79a65d70635229d491b56721aca1538056 f4c1fd52c8eafe22b562751f1ac252347979162489039589a75218a85d368d19
+examples/evolution/decision-model/r53-modern-dm2/m156-sdk-manifest.json dd7ad9c891559bbc02442e1bacebd8f23acb95cf 0cb41fa59a34aa6875739356d344d4a93e1e93d8be8eee610d8d344d552771ed
+examples/evolution/decision-model/r53-modern-dm2/m158-attempt2-technical-receipt.json 8e80fe09ef2526b68f77c647bfd153f0cfef0d11 cbdb82b98ed9f082253a448b6573b03413f494e7fda1f8160198f2d154b7c8d3
+examples/evolution/decision-model/r52-dm2-compact/compact.mjs 6466d606418c4b54daa55cdea97ac0a8519b16b6 0aa0b3c1a2c8366809564525b1fc60a8cf97d6ca67196e1f63a9b17ec36991e7
+examples/evolution/decision-model/r52-dm2-compact/compact-host.mjs c75bc9bd604241512130af62213a993261f11fc1 20d0a82004c1fab6ad1ad2904a9bd9ca76262af19aac17d12bd2f36418e6b51e
+examples/native-domain-app/combined/book-catalog.ts db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7 3ba50c19cb6e0e8bf200f3951525a2c5960653512044fe17f5e07f33d3517865
+ARTIFACT_DIR=/home/cc/.cache/domain-harness/v01110/m169-eval/bundle.spimc1
+v22.12.0
+SDK_HASHES=99/99
+TAP version 13
+# Subtest: A-only excludes B and pair; B-only retains original choice identity
+ok 1 - A-only excludes B and pair; B-only retains original choice identity
+  ---
+  duration_ms: 4.756521
+  ...
+# Subtest: unresolved is ASK-only
+ok 2 - unresolved is ASK-only
+  ---
+  duration_ms: 0.906339
+  ...
+# Subtest: missing/malformed/unknown or duplicate scope fails closed
+ok 3 - missing/malformed/unknown or duplicate scope fails closed
+  ---
+  duration_ms: 0.579378
+  ...
+# Subtest: extra fields and excluded code never dispatch
+ok 4 - extra fields and excluded code never dispatch
+  ---
+  duration_ms: 1.54568
+  ...
+# Subtest: scope digest changes with task or turn
+ok 5 - scope digest changes with task or turn
+  ---
+  duration_ms: 1.619883
+  ...
+# Subtest: ASK zero calls
+ok 6 - ASK zero calls
+  ---
+  duration_ms: 0.561716
+  ...
+# Subtest: post-execution projection fault preserves actual completed count
+ok 7 - post-execution projection fault preserves actual completed count
+  ---
+  duration_ms: 0.80568
+  ...
+# Subtest: second child failure preserves first receipt and marks uncertainty
+ok 8 - second child failure preserves first receipt and marks uncertainty
+  ---
+  duration_ms: 0.783943
+  ...
+# Subtest: first child failure cannot claim zero attempted calls or effects
+ok 9 - first child failure cannot claim zero attempted calls or effects
+  ---
+  duration_ms: 0.85424
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 69.673571
+{"schema": "dh-m169-actual/v1", "status": "ACTUAL_COMPLETE_PENDING_SEMANTIC_REVIEW", "attempt": 1, "gpuWallSeconds": 8.857996178994654, "initial": {"name": "Tesla V100-SXM2-16GB", "totalMiB": 16384, "usedMiB": 0, "freeMiB": 16145}, "peakMiB": 9513, "headroomMiB": 6632, "gpuSamples": 88, "cleanUnload": true, "residency": {"offloadedLayers": [["29", "29"]], "modelBuffersMiB": [["CUDA0", 8688.67]], "kvBuffersMiB": [["CUDA0", 112.0]], "gpuModelMiB": 8688.67, "fullGpuWeights": true}, "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523", "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1", "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147", "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b", "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47", "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b", "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b", "actualModelCalls": 14, "actualNativeCalls": 8, "effects": 0, "rowsSha256": "453acd4503c3540d5d09d31a51a1fe575011d108545b691fea886e6daebaa6da", "error": null, "heldout": "NOT_READ", "qualification": "NOT_EVALUATED"}
+453acd4503c3540d5d09d31a51a1fe575011d108545b691fea886e6daebaa6da  /home/cc/.cache/domain-harness/v01110/m169-eval/attempt-1/actual-rows.json

@@ -361,3 +361,7 @@ Initial text BOS verifier failed before generation; bounded M167B token-level co
 
 ### M168 — legal model-selected menu actual witness
 Node22 tests6/6, model legal6/6 exact4/6, ASK2/2, actual10 model calls/8 native receipts/zero effects. One full model-proposal→native→actual consumption witness, two extra B read-only calls despite explicit only A, one correct high advice length screen reject. Per-turn trusted allowed scope guard next, not qualified; original gates/44 of68 unchanged.
+
+
+### M169 — trusted turn scope and receipt-preserving guard
+Node22 tests9/9; actual14 model calls/8 unique native receipts, exact8/8, ASK2/2, excluded calls0, effects0; status/screen6/6, five full model/native witnesses, full7/8 including ASK. High pair misses revise step. Trusted scope fixture only; runner uncertain-row persistence remains open. M170 factorized relation representation and matched actual evaluation next. Original gates/44 of68 unchanged.
