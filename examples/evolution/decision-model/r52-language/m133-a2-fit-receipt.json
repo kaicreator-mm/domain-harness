@@ -1,0 +1,819 @@
+{
+  "schema": "dh-r52-m133-language-fit/v1",
+  "route": "A2",
+  "status": "ACTUAL_FIT_RELOAD_PASS_NOT_QUALIFIED",
+  "recipeSha256": "6f59f17a573d500474431214340858913274712be3e5dc3d73211bd5b89f84a3",
+  "referenceSha256": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
+  "policySha256": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a",
+  "basePins": {
+    "config.json": "5945b9c4e4ce239790f21ca05e4479ad1407caf9383274c501fa1a40ced47d67",
+    "configuration_olmicro.py": "c02d1b5b3c9981464e3e35fe146f297cbf43be3c5406fa7858d645e648bac966",
+    "modeling_olmicro.py": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1",
+    "model.safetensors": "fea6c5fff8fa33771978cdc47eab87f0e2b8f28c284734dde29f5dbdb65ad64a",
+    "tokenizer.json": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+    "tokenizer_config.json": "61ee5d6512841da94f3a8efbea2865d9436d414efaabe900a389741ab2b2537a"
+  },
+  "sourcePins": {
+    "wiki": "21bdf9138f8c5faa015f56c37dd1036216c50c983a50bdb77a1e8895e4ba2edc",
+    "myDomain": "902ffe72d28ed6c2d10356a26dc5afe81553faa09adf00b15fbb22aac967d298",
+    "replay": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254",
+    "originalTokenizer": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+    "extendedTokenizer": "820020880586d23d3984159db28922fe7f3ee18242ca952bd970face9d1d6598"
+  },
+  "trainableParameters": 331776,
+  "actualUpdates": 69,
+  "phases": {
+    "CPT": {
+      "rows": 96,
+      "updates": 24,
+      "lossBefore": 0.8319308617695546,
+      "lossAfter": 0.7452628657984962,
+      "lossUnit": "weighted per-row NLL/UTF8 bytes",
+      "trace": [
+        {
+          "step": 1,
+          "ids": [
+            "100600:3",
+            "replay:L-focus-one-3-v1:ADVISE",
+            "5438:2",
+            "replay:L-exact-limit-1-v1:PROPOSE"
+          ],
+          "loss": 0.8497009550531704,
+          "gradientNorm": 0.01141991838812828
+        },
+        {
+          "step": 2,
+          "ids": [
+            "52919:0",
+            "replay:L-headroom-4-v2:PROPOSE",
+            "replay:L-margin-3-v1:PROPOSE",
+            "176011:0"
+          ],
+          "loss": 0.8104409923156102,
+          "gradientNorm": 0.014949848875403404
+        },
+        {
+          "step": 3,
+          "ids": [
+            "1606:6",
+            "replay:L-one-rejected-4-v1:ADVISE",
+            "replay:L-one-rejected-1-v1:ADVISE",
+            "replay:L-both-rejected-2-v1:PROPOSE"
+          ],
+          "loss": 0.9931631088256836,
+          "gradientNorm": 0.0178721621632576
+        },
+        {
+          "step": 4,
+          "ids": [
+            "replay:L-margin-2-v2:ADVISE",
+            "9821:2",
+            "167334:0",
+            "215376:0"
+          ],
+          "loss": 0.6547804151972134,
+          "gradientNorm": 0.01068433839827776
+        },
+        {
+          "step": 5,
+          "ids": [
+            "replay:L-exact-limit-4-v1:ADVISE",
+            "replay:L-focus-one-4-v1:PROPOSE",
+            "replay:L-headroom-2-v2:ADVISE",
+            "5438:4"
+          ],
+          "loss": 1.0637584403157234,
+          "gradientNorm": 0.03280195593833923
+        },
+        {
+          "step": 6,
+          "ids": [
+            "replay:L-delta-3-v1:ADVISE",
+            "replay:L-both-rejected-1-v1:ADVISE",
+            "replay:L-delta-4-v2:PROPOSE",
+            "replay:L-focus-one-1-v2:PROPOSE"
+          ],
+          "loss": 1.0907053351402283,
+          "gradientNorm": 0.04749458283185959
+        },
+        {
+          "step": 7,
+          "ids": [
+            "139216:0",
+            "replay:L-one-rejected-1-v2:PROPOSE",
+            "replay:L-exact-limit-1-v2:ADVISE",
+            "replay:L-headroom-4-v1:ADVISE"
+          ],
+          "loss": 1.0904728000362713,
+          "gradientNorm": 0.047068703919649124
+        },
+        {
+          "step": 8,
+          "ids": [
+            "166609:0",
+            "21556:0",
+            "replay:L-margin-1-v1:ADVISE",
+            "240960:6"
+          ],
+          "loss": 0.6388117220873634,
+          "gradientNorm": 0.018399089574813843
+        },
+        {
+          "step": 9,
+          "ids": [
+            "replay:L-delta-3-v1:PROPOSE",
+            "replay:L-one-rejected-3-v1:PROPOSE",
+            "15472:4",
+            "replay:L-both-rejected-3-v1:PROPOSE"
+          ],
+          "loss": 0.9791820993026097,
+          "gradientNorm": 0.07565715909004211
+        },
+        {
+          "step": 10,
+          "ids": [
+            "23683:0",
+            "60350:0",
+            "174510:0",
+            "replay:L-margin-4-v1:ADVISE"
+          ],
+          "loss": 0.6149033090720574,
+          "gradientNorm": 0.02351384237408638
+        },
+        {
+          "step": 11,
+          "ids": [
+            "96565:0",
+            "231447:0",
+            "162058:0",
+            "replay:L-exact-limit-2-v2:PROPOSE"
+          ],
+          "loss": 0.6812891627972324,
+          "gradientNorm": 0.036627452820539474
+        },
+        {
+          "step": 12,
+          "ids": [
+            "replay:L-delta-2-v2:ADVISE",
+            "replay:L-exact-limit-3-v2:PROPOSE",
+            "178262:0",
+            "replay:L-delta-2-v1:PROPOSE"
+          ],
+          "loss": 0.9151521461705365,
+          "gradientNorm": 0.08423718065023422
+        },
+        {
+          "step": 13,
+          "ids": [
+            "replay:L-one-rejected-4-v1:PROPOSE",
+            "178612:0",
+            "178446:0",
+            "195860:0"
+          ],
+          "loss": 0.64409031594793,
+          "gradientNorm": 0.04200739040970802
+        },
+        {
+          "step": 14,
+          "ids": [
+            "4198:0",
+            "replay:L-delta-1-v1:PROPOSE",
+            "90495:6",
+            "163791:0"
+          ],
+          "loss": 0.6864873164643843,
+          "gradientNorm": 0.04600854590535164
+        },
+        {
+          "step": 15,
+          "ids": [
+            "21025:0",
+            "replay:L-both-rejected-4-v1:ADVISE",
+            "replay:L-exact-limit-2-v2:ADVISE",
+            "91289:8"
+          ],
+          "loss": 0.8443353176116943,
+          "gradientNorm": 0.06364032626152039
+        },
+        {
+          "step": 16,
+          "ids": [
+            "154713:0",
+            "106323:0",
+            "replay:L-exact-limit-3-v2:ADVISE",
+            "189131:0"
+          ],
+          "loss": 0.7247140531738598,
+          "gradientNorm": 0.048219311982393265
+        },
+        {
+          "step": 17,
+          "ids": [
+            "replay:L-one-rejected-3-v2:ADVISE",
+            "replay:L-focus-one-4-v2:ADVISE",
+            "164967:0",
+            "replay:L-both-rejected-1-v1:PROPOSE"
+          ],
+          "loss": 1.0051080249249935,
+          "gradientNorm": 0.11089065670967102
+        },
+        {
+          "step": 18,
+          "ids": [
+            "52919:3",
+            "144128:0",
+            "replay:L-clarify-4-v1:PROPOSE",
+            "100600:0"
+          ],
+          "loss": 0.5860439155561228,
+          "gradientNorm": 0.055524811148643494
+        },
+        {
+          "step": 19,
+          "ids": [
+            "replay:L-headroom-1-v2:ADVISE",
+            "replay:L-margin-2-v1:PROPOSE",
+            "184018:0",
+            "replay:L-delta-4-v2:ADVISE"
+          ],
+          "loss": 0.8571732342243195,
+          "gradientNorm": 0.1200374960899353
+        },
+        {
+          "step": 20,
+          "ids": [
+            "replay:L-clarify-1-v2:PROPOSE",
+            "175584:0",
+            "replay:L-margin-1-v2:PROPOSE",
+            "replay:L-focus-one-3-v2:PROPOSE"
+          ],
+          "loss": 0.8970607022444407,
+          "gradientNorm": 0.1542358100414276
+        },
+        {
+          "step": 21,
+          "ids": [
+            "replay:L-margin-3-v1:ADVISE",
+            "175490:0",
+            "90495:3",
+            "133731:3"
+          ],
+          "loss": 0.5870087385798494,
+          "gradientNorm": 0.045990005135536194
+        },
+        {
+          "step": 22,
+          "ids": [
+            "replay:L-focus-one-2-v2:PROPOSE",
+            "replay:L-clarify-3-v2:PROPOSE",
+            "21025:2",
+            "177644:0"
+          ],
+          "loss": 0.7677395716309547,
+          "gradientNorm": 0.11999459564685822
+        },
+        {
+          "step": 23,
+          "ids": [
+            "replay:L-exact-limit-4-v2:PROPOSE",
+            "13642:2",
+            "15330:0",
+            "replay:L-focus-one-1-v1:ADVISE"
+          ],
+          "loss": 0.7496750541031361,
+          "gradientNorm": 0.10293187946081161
+        },
+        {
+          "step": 24,
+          "ids": [
+            "250476:4",
+            "replay:L-one-rejected-2-v2:PROPOSE",
+            "1606:2",
+            "60499:2"
+          ],
+          "loss": 0.5977560845203698,
+          "gradientNorm": 0.057493891566991806
+        }
+      ],
+      "groups": 3,
+      "targetTokens": 32568
+    },
+    "SFT": {
+      "rows": 180,
+      "updates": 45,
+      "lossBefore": 1.0533852990378032,
+      "lossAfter": 0.6215269501800793,
+      "lossUnit": "weighted per-row target token CE",
+      "trace": [
+        {
+          "step": 1,
+          "ids": [
+            "L-one-rejected-3-v1:ADVISE",
+            "my:L-one-rejected-4-v1:PROPOSE",
+            "L-headroom-4-v1:PROPOSE",
+            "my:L-headroom-3-v1:PROPOSE"
+          ],
+          "loss": 0.5829927138984202,
+          "gradientNorm": 0.44392648339271545
+        },
+        {
+          "step": 2,
+          "ids": [
+            "L-delta-3-v2:ADVISE",
+            "L-one-rejected-1-v1:PROPOSE",
+            "L-margin-1-v2:ADVISE",
+            "L-exact-limit-1-v1:PROPOSE"
+          ],
+          "loss": 1.6861266185614194,
+          "gradientNorm": 0.5917714834213257
+        },
+        {
+          "step": 3,
+          "ids": [
+            "L-headroom-2-v2:ADVISE",
+            "L-focus-one-2-v1:ADVISE",
+            "my:L-margin-3-v2:PROPOSE",
+            "L-headroom-2-v1:ADVISE"
+          ],
+          "loss": 1.4247705110094762,
+          "gradientNorm": 0.6813324689865112
+        },
+        {
+          "step": 4,
+          "ids": [
+            "L-exact-limit-2-v2:PROPOSE",
+            "L-headroom-3-v2:ADVISE",
+            "L-clarify-2-v1:PROPOSE",
+            "my:L-clarify-2-v2:PROPOSE"
+          ],
+          "loss": 1.0659122704104942,
+          "gradientNorm": 1.3800421953201294
+        },
+        {
+          "step": 5,
+          "ids": [
+            "L-delta-1-v2:PROPOSE",
+            "L-one-rejected-2-v2:ADVISE",
+            "L-both-rejected-3-v2:PROPOSE",
+            "L-headroom-1-v1:PROPOSE"
+          ],
+          "loss": 0.7125199704684994,
+          "gradientNorm": 0.4890752136707306
+        },
+        {
+          "step": 6,
+          "ids": [
+            "L-margin-3-v1:PROPOSE",
+            "L-both-rejected-3-v2:ADVISE",
+            "L-exact-limit-2-v2:ADVISE",
+            "L-delta-4-v1:ADVISE"
+          ],
+          "loss": 1.9117852723733946,
+          "gradientNorm": 0.84376460313797
+        },
+        {
+          "step": 7,
+          "ids": [
+            "L-focus-one-4-v1:PROPOSE",
+            "L-exact-limit-4-v1:ADVISE",
+            "L-clarify-1-v2:PROPOSE",
+            "L-margin-2-v1:PROPOSE"
+          ],
+          "loss": 1.2529573149301787,
+          "gradientNorm": 0.7680092453956604
+        },
+        {
+          "step": 8,
+          "ids": [
+            "my:L-exact-limit-2-v2:PROPOSE",
+            "L-delta-2-v2:PROPOSE",
+            "L-margin-4-v1:PROPOSE",
+            "L-focus-one-4-v2:PROPOSE"
+          ],
+          "loss": 0.32664755189960654,
+          "gradientNorm": 0.7260950207710266
+        },
+        {
+          "step": 9,
+          "ids": [
+            "my:L-one-rejected-2-v1:ADVISE",
+            "my:L-headroom-1-v1:PROPOSE",
+            "L-both-rejected-2-v2:ADVISE",
+            "my:L-exact-limit-4-v2:ADVISE"
+          ],
+          "loss": 0.8112101798707788,
+          "gradientNorm": 0.2700074017047882
+        },
+        {
+          "step": 10,
+          "ids": [
+            "L-one-rejected-3-v1:PROPOSE",
+            "my:L-delta-4-v1:PROPOSE",
+            "L-one-rejected-2-v2:PROPOSE",
+            "my:L-headroom-3-v1:ADVISE"
+          ],
+          "loss": 0.33571142449297686,
+          "gradientNorm": 0.49183332920074463
+        },
+        {
+          "step": 11,
+          "ids": [
+            "L-focus-one-2-v2:ADVISE",
+            "L-both-rejected-1-v1:PROPOSE",
+            "my:L-exact-limit-4-v1:PROPOSE",
+            "L-both-rejected-4-v1:ADVISE"
+          ],
+          "loss": 0.7994777988642454,
+          "gradientNorm": 0.49563783407211304
+        },
+        {
+          "step": 12,
+          "ids": [
+            "my:L-headroom-1-v1:ADVISE",
+            "L-delta-3-v1:ADVISE",
+            "L-delta-2-v1:PROPOSE",
+            "L-headroom-3-v1:PROPOSE"
+          ],
+          "loss": 0.9621664018116214,
+          "gradientNorm": 0.49533793330192566
+        },
+        {
+          "step": 13,
+          "ids": [
+            "L-margin-3-v1:ADVISE",
+            "L-margin-3-v2:PROPOSE",
+            "my:L-both-rejected-1-v1:ADVISE",
+            "L-exact-limit-3-v1:ADVISE"
+          ],
+          "loss": 1.5754403969780963,
+          "gradientNorm": 0.6404598355293274
+        },
+        {
+          "step": 14,
+          "ids": [
+            "my:L-focus-one-1-v2:PROPOSE",
+            "L-headroom-1-v2:ADVISE",
+            "L-one-rejected-2-v1:PROPOSE",
+            "L-margin-4-v1:ADVISE"
+          ],
+          "loss": 0.9303606301546097,
+          "gradientNorm": 0.49751490354537964
+        },
+        {
+          "step": 15,
+          "ids": [
+            "my:L-clarify-4-v1:PROPOSE",
+            "L-headroom-2-v1:PROPOSE",
+            "my:L-delta-4-v1:ADVISE",
+            "L-both-rejected-1-v2:ADVISE"
+          ],
+          "loss": 0.7998636305670845,
+          "gradientNorm": 0.7481836080551147
+        },
+        {
+          "step": 16,
+          "ids": [
+            "L-focus-one-3-v2:ADVISE",
+            "L-clarify-1-v1:PROPOSE",
+            "L-clarify-4-v2:PROPOSE",
+            "L-delta-3-v1:PROPOSE"
+          ],
+          "loss": 0.7524178651246157,
+          "gradientNorm": 1.5036019086837769
+        },
+        {
+          "step": 17,
+          "ids": [
+            "my:L-focus-one-3-v1:PROPOSE",
+            "L-margin-2-v1:ADVISE",
+            "L-focus-one-3-v2:PROPOSE",
+            "L-both-rejected-2-v1:PROPOSE"
+          ],
+          "loss": 0.6411864324896172,
+          "gradientNorm": 0.5175356864929199
+        },
+        {
+          "step": 18,
+          "ids": [
+            "L-delta-2-v1:ADVISE",
+            "L-margin-4-v2:ADVISE",
+            "L-exact-limit-4-v2:PROPOSE",
+            "my:L-both-rejected-3-v2:ADVISE"
+          ],
+          "loss": 1.0577747327360238,
+          "gradientNorm": 0.5194547772407532
+        },
+        {
+          "step": 19,
+          "ids": [
+            "my:L-margin-3-v1:ADVISE",
+            "L-focus-one-4-v1:ADVISE",
+            "L-one-rejected-4-v1:ADVISE",
+            "my:L-exact-limit-2-v1:ADVISE"
+          ],
+          "loss": 1.3216613774949852,
+          "gradientNorm": 0.42376258969306946
+        },
+        {
+          "step": 20,
+          "ids": [
+            "L-headroom-3-v1:ADVISE",
+            "my:L-exact-limit-4-v1:ADVISE",
+            "L-both-rejected-3-v1:PROPOSE",
+            "L-exact-limit-4-v1:PROPOSE"
+          ],
+          "loss": 0.7126846748658202,
+          "gradientNorm": 0.4695066809654236
+        },
+        {
+          "step": 21,
+          "ids": [
+            "L-one-rejected-4-v2:PROPOSE",
+            "L-clarify-3-v2:PROPOSE",
+            "L-headroom-4-v2:PROPOSE",
+            "L-delta-4-v1:PROPOSE"
+          ],
+          "loss": 0.2728711483492093,
+          "gradientNorm": 0.8782141804695129
+        },
+        {
+          "step": 22,
+          "ids": [
+            "L-headroom-1-v2:PROPOSE",
+            "my:L-one-rejected-4-v2:ADVISE",
+            "my:L-delta-2-v2:ADVISE",
+            "L-both-rejected-2-v1:ADVISE"
+          ],
+          "loss": 0.6410972071303562,
+          "gradientNorm": 0.2795451879501343
+        },
+        {
+          "step": 23,
+          "ids": [
+            "L-one-rejected-3-v2:PROPOSE",
+            "my:L-focus-one-1-v2:ADVISE",
+            "my:L-focus-one-3-v1:ADVISE",
+            "my:L-one-rejected-2-v2:PROPOSE"
+          ],
+          "loss": 0.4020428852262822,
+          "gradientNorm": 0.539993166923523
+        },
+        {
+          "step": 24,
+          "ids": [
+            "L-one-rejected-1-v1:ADVISE",
+            "L-both-rejected-2-v2:PROPOSE",
+            "L-exact-limit-1-v2:PROPOSE",
+            "my:L-both-rejected-3-v1:PROPOSE"
+          ],
+          "loss": 0.4431563895195722,
+          "gradientNorm": 0.60682213306427
+        },
+        {
+          "step": 25,
+          "ids": [
+            "L-clarify-4-v1:PROPOSE",
+            "L-focus-one-1-v1:PROPOSE",
+            "L-headroom-1-v1:ADVISE",
+            "L-focus-one-1-v2:PROPOSE"
+          ],
+          "loss": 0.45556869019161567,
+          "gradientNorm": 0.9124667644500732
+        },
+        {
+          "step": 26,
+          "ids": [
+            "L-delta-4-v2:PROPOSE",
+            "L-both-rejected-4-v2:ADVISE",
+            "L-one-rejected-2-v1:ADVISE",
+            "L-headroom-4-v1:ADVISE"
+          ],
+          "loss": 1.061839031224901,
+          "gradientNorm": 0.6527198553085327
+        },
+        {
+          "step": 27,
+          "ids": [
+            "my:L-headroom-1-v2:PROPOSE",
+            "my:L-delta-2-v1:PROPOSE",
+            "L-focus-one-4-v2:ADVISE",
+            "L-focus-one-2-v1:PROPOSE"
+          ],
+          "loss": 0.4629862858829173,
+          "gradientNorm": 0.8382019400596619
+        },
+        {
+          "step": 28,
+          "ids": [
+            "my:L-delta-4-v2:PROPOSE",
+            "my:L-exact-limit-2-v2:ADVISE",
+            "my:L-clarify-4-v2:PROPOSE",
+            "my:L-exact-limit-2-v1:PROPOSE"
+          ],
+          "loss": 0.4826595955951647,
+          "gradientNorm": 0.6348645091056824
+        },
+        {
+          "step": 29,
+          "ids": [
+            "my:L-margin-1-v1:ADVISE",
+            "L-exact-limit-1-v2:ADVISE",
+            "my:L-delta-2-v2:PROPOSE",
+            "my:L-exact-limit-4-v2:PROPOSE"
+          ],
+          "loss": 0.952276802537116,
+          "gradientNorm": 0.7374564409255981
+        },
+        {
+          "step": 30,
+          "ids": [
+            "my:L-both-rejected-3-v1:ADVISE",
+            "L-focus-one-1-v2:ADVISE",
+            "L-one-rejected-4-v1:PROPOSE",
+            "L-margin-1-v2:PROPOSE"
+          ],
+          "loss": 0.42448045008561824,
+          "gradientNorm": 0.611852765083313
+        },
+        {
+          "step": 31,
+          "ids": [
+            "my:L-headroom-3-v2:PROPOSE",
+            "my:L-delta-2-v1:ADVISE",
+            "L-both-rejected-4-v1:PROPOSE",
+            "L-exact-limit-2-v1:PROPOSE"
+          ],
+          "loss": 0.29305885799906467,
+          "gradientNorm": 0.5371227860450745
+        },
+        {
+          "step": 32,
+          "ids": [
+            "L-margin-4-v2:PROPOSE",
+            "my:L-both-rejected-1-v2:PROPOSE",
+            "my:L-margin-1-v2:PROPOSE",
+            "L-delta-1-v2:ADVISE"
+          ],
+          "loss": 0.6457797395573421,
+          "gradientNorm": 0.8659305572509766
+        },
+        {
+          "step": 33,
+          "ids": [
+            "my:L-both-rejected-1-v2:ADVISE",
+            "L-exact-limit-3-v1:PROPOSE",
+            "L-exact-limit-1-v1:ADVISE",
+            "my:L-clarify-2-v1:PROPOSE"
+          ],
+          "loss": 0.7256676612252538,
+          "gradientNorm": 0.8622143864631653
+        },
+        {
+          "step": 34,
+          "ids": [
+            "my:L-both-rejected-1-v1:PROPOSE",
+            "L-margin-1-v1:PROPOSE",
+            "L-clarify-3-v1:PROPOSE",
+            "L-delta-3-v2:PROPOSE"
+          ],
+          "loss": 0.23007141341539944,
+          "gradientNorm": 0.7873659133911133
+        },
+        {
+          "step": 35,
+          "ids": [
+            "L-one-rejected-3-v2:ADVISE",
+            "my:L-headroom-1-v2:ADVISE",
+            "my:L-one-rejected-4-v1:ADVISE",
+            "L-margin-1-v1:ADVISE"
+          ],
+          "loss": 1.1625404960729857,
+          "gradientNorm": 0.4947279989719391
+        },
+        {
+          "step": 36,
+          "ids": [
+            "my:L-one-rejected-2-v1:PROPOSE",
+            "L-both-rejected-1-v1:ADVISE",
+            "L-both-rejected-3-v1:ADVISE",
+            "L-delta-1-v1:ADVISE"
+          ],
+          "loss": 1.2725117209960113,
+          "gradientNorm": 0.8382064700126648
+        },
+        {
+          "step": 37,
+          "ids": [
+            "L-exact-limit-3-v2:ADVISE",
+            "L-margin-2-v2:PROPOSE",
+            "L-delta-2-v2:ADVISE",
+            "my:L-delta-4-v2:ADVISE"
+          ],
+          "loss": 1.1728967616165225,
+          "gradientNorm": 0.7163320779800415
+        },
+        {
+          "step": 38,
+          "ids": [
+            "L-exact-limit-3-v2:PROPOSE",
+            "my:L-focus-one-3-v2:PROPOSE",
+            "my:L-margin-3-v1:PROPOSE",
+            "L-delta-1-v1:PROPOSE"
+          ],
+          "loss": 0.22067789835008708,
+          "gradientNorm": 0.8456169366836548
+        },
+        {
+          "step": 39,
+          "ids": [
+            "L-one-rejected-1-v2:PROPOSE",
+            "L-exact-limit-2-v1:ADVISE",
+            "my:L-one-rejected-4-v2:PROPOSE",
+            "L-focus-one-1-v1:ADVISE"
+          ],
+          "loss": 0.8771284889768469,
+          "gradientNorm": 0.8863081932067871
+        },
+        {
+          "step": 40,
+          "ids": [
+            "L-exact-limit-4-v2:ADVISE",
+            "my:L-margin-3-v2:ADVISE",
+            "my:L-margin-1-v1:PROPOSE",
+            "my:L-both-rejected-3-v2:PROPOSE"
+          ],
+          "loss": 0.9232075139880179,
+          "gradientNorm": 0.8038665056228638
+        },
+        {
+          "step": 41,
+          "ids": [
+            "my:L-headroom-3-v2:ADVISE",
+            "my:L-focus-one-1-v1:ADVISE",
+            "L-focus-one-2-v2:PROPOSE",
+            "my:L-one-rejected-2-v2:ADVISE"
+          ],
+          "loss": 0.4748978922990235,
+          "gradientNorm": 0.4242485463619232
+        },
+        {
+          "step": 42,
+          "ids": [
+            "my:L-focus-one-3-v2:ADVISE",
+            "my:L-focus-one-1-v1:PROPOSE",
+            "L-one-rejected-1-v2:ADVISE",
+            "L-both-rejected-1-v2:PROPOSE"
+          ],
+          "loss": 0.5298041167076338,
+          "gradientNorm": 0.4772569537162781
+        },
+        {
+          "step": 43,
+          "ids": [
+            "L-clarify-2-v2:PROPOSE",
+            "L-one-rejected-4-v2:ADVISE",
+            "L-headroom-2-v2:PROPOSE",
+            "my:L-margin-1-v2:ADVISE"
+          ],
+          "loss": 0.7649030604145743,
+          "gradientNorm": 0.8661085367202759
+        },
+        {
+          "step": 44,
+          "ids": [
+            "L-delta-4-v2:ADVISE",
+            "L-both-rejected-4-v2:PROPOSE",
+            "L-headroom-3-v2:PROPOSE",
+            "L-margin-3-v2:ADVISE"
+          ],
+          "loss": 0.9569975221529603,
+          "gradientNorm": 0.6526347994804382
+        },
+        {
+          "step": 45,
+          "ids": [
+            "L-headroom-4-v2:ADVISE",
+            "L-focus-one-3-v1:PROPOSE",
+            "L-margin-2-v2:ADVISE",
+            "L-focus-one-3-v1:ADVISE"
+          ],
+          "loss": 0.8368700810454107,
+          "gradientNorm": 0.7848590612411499
+        }
+      ],
+      "groups": 33,
+      "targetTokens": 10768
+    }
+  },
+  "cptWindows": 175,
+  "adapterSha256": "6c3d1dab559b1b28e6eb3156e8408f389b715c534f4e97ce35235fa552639bb9",
+  "runnerSha256": "b5322f451afed39732a5f7f1865f06438247b9c965ede1cf1b07239f4a691e6a",
+  "loraSha256": "5445ab9922629f22d0b52c280c60c6a43ea4db157c7a08b8435b37543d1ff115",
+  "baseUnchanged": true,
+  "reloadMaxAbs": 0.0,
+  "generationReloadParity": true,
+  "peakAllocatedBytes": 11379222528,
+  "seconds": 234.02678643199033,
+  "heldout": "NOT_READ",
+  "calDevTraining": 0
+}

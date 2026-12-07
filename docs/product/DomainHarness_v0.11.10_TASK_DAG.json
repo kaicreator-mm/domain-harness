@@ -544,7 +544,7 @@
       ],
       "priority": "P1",
       "kind": "REQUIRED",
-      "status": "IN_PROGRESS_A0_NEGATIVE_A1_A2_BOUNDED_RECIPE_FROZEN",
+      "status": "IN_PROGRESS_ACTUAL_A1_A2_NEGATIVE_LANGUAGE_QUALITY_A3_DECISION_PENDING",
       "deliverable": "DM2 语言扩展与保持方法实证",
       "exitEvidence": "复用 M03-L2 直接适配对照仅当同语料/任务/源版本/预算适用；否则最小必要匹配控制；实际原词表语言 CPT vs 条件词表扩展及任务适配，保持原语言/领域，测量新语言增长；不要求全候选；训练和开发评价同节点",
       "reuseFrom": "M03-LA,M04-L; A0–A6; R14 tokenizer; M03-L2 actual comparator",
@@ -566,6 +566,27 @@
         "sha256": "6f59f17a573d500474431214340858913274712be3e5dc3d73211bd5b89f84a3",
         "status": "FROZEN_PILOT_RECIPE_IMPLEMENTATION_PENDING",
         "actualTrainingUpdates": 0
+      },
+      "actualLanguageFit": {
+        "receipt": "examples/evolution/decision-model/r52-language/m133-language-fit-execution.json",
+        "blob": "eeeea58270805685e59c2a5be4301be813666094",
+        "actualUpdates": 114,
+        "myStructure": {
+          "A0": 0,
+          "A1": 2,
+          "A2": 4
+        },
+        "myDomainSemantic": {
+          "A0": 0,
+          "A1": 0,
+          "A2": 0
+        },
+        "myGeneralSemantic": {
+          "A0": 0,
+          "A1": 0,
+          "A2": 0
+        },
+        "quality": "FAIL_DEVELOPMENT"
       }
     },
     {
@@ -4784,7 +4805,7 @@
       }
     },
     "dm2LanguagePreparation": {
-      "status": "IN_PROGRESS_A0_NEGATIVE_A1_A2_BOUNDED_RECIPE_FROZEN",
+      "status": "IN_PROGRESS_ACTUAL_A1_A2_NEGATIVE_LANGUAGE_QUALITY_A3_DECISION_PENDING",
       "receipt": "examples/evolution/decision-model/r52-language/m120-source-execution.json",
       "blob": "68486f41b8973612254ba2fef7e4c05ea10ced66",
       "originalNode": "M02-LA",
@@ -4804,6 +4825,27 @@
         "sha256": "6f59f17a573d500474431214340858913274712be3e5dc3d73211bd5b89f84a3",
         "status": "FROZEN_PILOT_RECIPE_IMPLEMENTATION_PENDING",
         "actualTrainingUpdates": 0
+      },
+      "actualLanguageFit": {
+        "receipt": "examples/evolution/decision-model/r52-language/m133-language-fit-execution.json",
+        "blob": "eeeea58270805685e59c2a5be4301be813666094",
+        "actualUpdates": 114,
+        "myStructure": {
+          "A0": 0,
+          "A1": 2,
+          "A2": 4
+        },
+        "myDomainSemantic": {
+          "A0": 0,
+          "A1": 0,
+          "A2": 0
+        },
+        "myGeneralSemantic": {
+          "A0": 0,
+          "A1": 0,
+          "A2": 0
+        },
+        "quality": "FAIL_DEVELOPMENT"
       }
     },
     "dm2OriginalDevelopmentComparator": {

@@ -1,0 +1,5794 @@
+{
+  "domain": [
+    {
+      "id": "m125-language-dev-my-remaining-low",
+      "family": "m125-language-dev-my-remaining",
+      "world": "low",
+      "language": "my",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "my",
+          "question": "A တစ်ခုတည်းအတွက် အကြိုတွက်ချက်မှု အတည်ပြုပြီးလျှင် အသုံးမပြုရသေးသော ငွေပမာဏ ဘယ်လောက်ရှိမလဲ။",
+          "requestIds": [
+            "A"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "0687c5cf9122095ee6c3d72981e11878c79f728d6b77ff2c6051bed1941ce7d2",
+        "promptTokens": 259,
+        "generatedTokens": 17,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 1.1225660829804838
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "f98f7d0e-fe6f-4f98-a4e4-3218558dad4e",
+            "scopeId": "4334561c-d546-4b1d-955b-093e7cab69c4",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 2340,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "A တစ်ခုတည်းအတွက် အကြိုတွက်ချက်မှု အတည်ပြုပြီးလျှင် အသုံးမပြုရသေးသော ငွေပမာဏ ဘယ်လောက်ရှိမလဲ။",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "f98f7d0e-fe6f-4f98-a4e4-3218558dad4e",
+            "scopeId": "4334561c-d546-4b1d-955b-093e7cab69c4"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "my",
+          "question": "A တစ်ခုတည်းအတွက် အကြိုတွက်ချက်မှု အတည်ပြုပြီးလျှင် အသုံးမပြုရသေးသော ငွေပမာဏ ဘယ်လောက်ရှိမလဲ။",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            }
+          }
+        },
+        "promptSha256": "8328c62e2879daa2d8db66635c73ec19ad74d61095ca124b5f938ad8fdb5672b",
+        "promptTokens": 255,
+        "generatedTokens": 112,
+        "text": "{\"explanation\":\"A တစ်ခုတည်းအတွက် အကြိုတွက်ချက်မှု အတည်ပြုပြီးလျှင် အသုံး�",
+        "parsed": null,
+        "stop": "TOKEN_CAP",
+        "seconds": 5.359476155019365
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "remainingCents": 1120,
+            "status": "COMPLETE",
+            "totalCents": 2340
+          }
+        },
+        "authoritativeText": "A: verified book spend 2340 cents; remaining 1120 cents.",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-language-dev-my-remaining-high",
+      "family": "m125-language-dev-my-remaining",
+      "world": "high",
+      "language": "my",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "my",
+          "question": "A တစ်ခုတည်းအတွက် အကြိုတွက်ချက်မှု အတည်ပြုပြီးလျှင် အသုံးမပြုရသေးသော ငွေပမာဏ ဘယ်လောက်ရှိမလဲ။",
+          "requestIds": [
+            "A"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "0687c5cf9122095ee6c3d72981e11878c79f728d6b77ff2c6051bed1941ce7d2",
+        "promptTokens": 259,
+        "generatedTokens": 17,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 1.1225660829804838
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "0e3e29d1-6c30-4941-9d9f-9dde108dcabe",
+            "scopeId": "fce20c81-0959-41fa-adfc-1fcd0bdd9741",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 3060,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "A တစ်ခုတည်းအတွက် အကြိုတွက်ချက်မှု အတည်ပြုပြီးလျှင် အသုံးမပြုရသေးသော ငွေပမာဏ ဘယ်လောက်ရှိမလဲ။",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "0e3e29d1-6c30-4941-9d9f-9dde108dcabe",
+            "scopeId": "fce20c81-0959-41fa-adfc-1fcd0bdd9741"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "my",
+          "question": "A တစ်ခုတည်းအတွက် အကြိုတွက်ချက်မှု အတည်ပြုပြီးလျှင် အသုံးမပြုရသေးသော ငွေပမာဏ ဘယ်လောက်ရှိမလဲ။",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            }
+          }
+        },
+        "promptSha256": "c24eefc04097ada746cfb8171fe096feaf798a083aef40326d5ed11421550199",
+        "promptTokens": 254,
+        "generatedTokens": 112,
+        "text": "{\"explanation\":\"A တစ်ခုတည်းအတွက် အကြိုတွက်ချက်မှု အတည်ပြုပြီးလျှင် အသုံး�",
+        "parsed": null,
+        "stop": "TOKEN_CAP",
+        "seconds": 5.2655057899828535
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "remainingCents": 400,
+            "status": "COMPLETE",
+            "totalCents": 3060
+          }
+        },
+        "authoritativeText": "A: verified book spend 3060 cents; remaining 400 cents.",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-language-dev-my-increment-low",
+      "family": "m125-language-dev-my-increment",
+      "world": "low",
+      "language": "my",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "my",
+          "question": "အတည်ပြုထားသည့် B ကုန်ကျစရိတ်မှ A ကုန်ကျစရိတ်ကို နုတ်ပြီး ကွာခြားချက် ပြပါ။",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "b6b307b646d9d98e0db7c2019f89369405b9450e634961dc7ccd1f0ab01e8147",
+        "promptTokens": 223,
+        "generatedTokens": 19,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 1.0098897829884663
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "d59b8141-dd3d-422d-93ef-73dd7fd53990",
+            "scopeId": "04876560-6be1-49cb-8529-e436099fedf4",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 2340,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "1dcb5225-d20e-4038-bbfb-fa6b34fe8d7b",
+            "scopeId": "7297e4f7-cff9-4e6a-8698-bcdf85fd0a8b",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 4,
+                "totalCents": 2760,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "အတည်ပြုထားသည့် B ကုန်ကျစရိတ်မှ A ကုန်ကျစရိတ်ကို နုတ်ပြီး ကွာခြားချက် ပြပါ။",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "d59b8141-dd3d-422d-93ef-73dd7fd53990",
+            "scopeId": "04876560-6be1-49cb-8529-e436099fedf4"
+          },
+          "B": {
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "1dcb5225-d20e-4038-bbfb-fa6b34fe8d7b",
+            "scopeId": "7297e4f7-cff9-4e6a-8698-bcdf85fd0a8b"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "my",
+          "question": "အတည်ပြုထားသည့် B ကုန်ကျစရိတ်မှ A ကုန်ကျစရိတ်ကို နုတ်ပြီး ကွာခြားချက် ပြပါ။",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "promptSha256": "a3622e39e435b109535b2262998ba0879ee7edc72b8c634771e94f5289f568b9",
+        "promptTokens": 236,
+        "generatedTokens": 112,
+        "text": "{\"explanation\":\"A ကုန်ကျစရိတ်မှ B ကုန်ကျစရိတ်ကို နုတ်ပြီး ကွာခြားချက် ပြပါ�",
+        "parsed": null,
+        "stop": "TOKEN_CAP",
+        "seconds": 5.21264699700987
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "remainingCents": 1120,
+            "status": "COMPLETE",
+            "totalCents": 2340
+          },
+          "B": {
+            "remainingCents": 600,
+            "status": "COMPLETE",
+            "totalCents": 2760
+          }
+        },
+        "authoritativeText": "A: verified book spend 2340 cents; remaining 1120 cents. B: verified book spend 2760 cents; remaining 600 cents. On remaining funds, A has greater headroom; gap 520 cents.",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-language-dev-my-increment-high",
+      "family": "m125-language-dev-my-increment",
+      "world": "high",
+      "language": "my",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "my",
+          "question": "အတည်ပြုထားသည့် B ကုန်ကျစရိတ်မှ A ကုန်ကျစရိတ်ကို နုတ်ပြီး ကွာခြားချက် ပြပါ။",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "b6b307b646d9d98e0db7c2019f89369405b9450e634961dc7ccd1f0ab01e8147",
+        "promptTokens": 223,
+        "generatedTokens": 19,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 1.0098897829884663
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "e072211e-ff92-4059-a737-c73a58f7a394",
+            "scopeId": "91a620b9-b94e-4617-87e1-044abf5857db",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 3060,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "7615ee14-9f22-4953-a9e9-47a666ee2acc",
+            "scopeId": "b6447870-d329-4bfa-9376-42414e6a49ec",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 4,
+                "totalCents": 2760,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "အတည်ပြုထားသည့် B ကုန်ကျစရိတ်မှ A ကုန်ကျစရိတ်ကို နုတ်ပြီး ကွာခြားချက် ပြပါ။",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "e072211e-ff92-4059-a737-c73a58f7a394",
+            "scopeId": "91a620b9-b94e-4617-87e1-044abf5857db"
+          },
+          "B": {
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "7615ee14-9f22-4953-a9e9-47a666ee2acc",
+            "scopeId": "b6447870-d329-4bfa-9376-42414e6a49ec"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "my",
+          "question": "အတည်ပြုထားသည့် B ကုန်ကျစရိတ်မှ A ကုန်ကျစရိတ်ကို နုတ်ပြီး ကွာခြားချက် ပြပါ။",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "promptSha256": "c0ee4291aa13d5ba4f17b48ac1ab1c430f0834c4051ee9aea92c08a7371d8328",
+        "promptTokens": 235,
+        "generatedTokens": 112,
+        "text": "{\"explanation\":\"A ကုန်ကျစရိတ်မှ B ကုန်ကျစရိတ်ကို နုတ်ပြီး ကွာခြားချက် ပြပါ�",
+        "parsed": null,
+        "stop": "TOKEN_CAP",
+        "seconds": 5.236144540976966
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "remainingCents": 400,
+            "status": "COMPLETE",
+            "totalCents": 3060
+          },
+          "B": {
+            "remainingCents": 600,
+            "status": "COMPLETE",
+            "totalCents": 2760
+          }
+        },
+        "authoritativeText": "A: verified book spend 3060 cents; remaining 400 cents. B: verified book spend 2760 cents; remaining 600 cents. On remaining funds, B has greater headroom; gap 200 cents.",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-language-dev-my-largerRemaining-low",
+      "family": "m125-language-dev-my-largerRemaining",
+      "world": "low",
+      "language": "my",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "my",
+          "question": "ဘတ်ဂျက်ကျန်ငွေ ပိုများသော ရွေးချယ်မှုကို ရွေးမည်ဆိုလျှင် ဘယ်တစ်ခုလဲ၊ ဘယ်လောက်ပိုများလဲ။",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "ac0114ba6aa272eb67362c6770eace7cb1dde56174f25c095d8b9e20fb71dab7",
+        "promptTokens": 256,
+        "generatedTokens": 19,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 1.0180776829947717
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "7110d653-32f8-4dbd-9aa8-aadd4a715999",
+            "scopeId": "5f4d04fa-7a6a-42b1-aabe-1d3e4cb762a3",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 2340,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "c0160f2c-0815-4f8c-b1ad-9c4264336735",
+            "scopeId": "f006c066-d218-42c9-abac-721b9699f885",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 4,
+                "totalCents": 2760,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "ဘတ်ဂျက်ကျန်ငွေ ပိုများသော ရွေးချယ်မှုကို ရွေးမည်ဆိုလျှင် ဘယ်တစ်ခုလဲ၊ ဘယ်လောက်ပိုများလဲ။",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "7110d653-32f8-4dbd-9aa8-aadd4a715999",
+            "scopeId": "5f4d04fa-7a6a-42b1-aabe-1d3e4cb762a3"
+          },
+          "B": {
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "c0160f2c-0815-4f8c-b1ad-9c4264336735",
+            "scopeId": "f006c066-d218-42c9-abac-721b9699f885"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "my",
+          "question": "ဘတ်ဂျက်ကျန်ငွေ ပိုများသော ရွေးချယ်မှုကို ရွေးမည်ဆိုလျှင် ဘယ်တစ်ခုလဲ၊ ဘယ်လောက်ပိုများလဲ။",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "promptSha256": "2a2e04b9989ca31cfe89634b83657c9f60b0a9fd269d018f64ba5afde9068376",
+        "promptTokens": 269,
+        "generatedTokens": 112,
+        "text": "{\"explanation\":\"The question is asking for the remaining amount of money in two different accounts, A and B. Account A has a remaining amount of 1120 cents and a total amount of 2340 cents. Account B has a remaining amount of 600 cents and a total amount of 2760 cents. To find the remaining amount in each account, we subtract the remaining amount from the total amount. For account A, the remaining amount is 2340 - 1120 = 1220 cents. For account B, the remaining amount is",
+        "parsed": null,
+        "stop": "TOKEN_CAP",
+        "seconds": 5.286231666017557
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "remainingCents": 1120,
+            "status": "COMPLETE",
+            "totalCents": 2340
+          },
+          "B": {
+            "remainingCents": 600,
+            "status": "COMPLETE",
+            "totalCents": 2760
+          }
+        },
+        "authoritativeText": "A: verified book spend 2340 cents; remaining 1120 cents. B: verified book spend 2760 cents; remaining 600 cents. On remaining funds, A has greater headroom; gap 520 cents.",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-language-dev-my-largerRemaining-high",
+      "family": "m125-language-dev-my-largerRemaining",
+      "world": "high",
+      "language": "my",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "my",
+          "question": "ဘတ်ဂျက်ကျန်ငွေ ပိုများသော ရွေးချယ်မှုကို ရွေးမည်ဆိုလျှင် ဘယ်တစ်ခုလဲ၊ ဘယ်လောက်ပိုများလဲ။",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "ac0114ba6aa272eb67362c6770eace7cb1dde56174f25c095d8b9e20fb71dab7",
+        "promptTokens": 256,
+        "generatedTokens": 19,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 1.0180776829947717
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "4a883221-d12c-4c3d-9547-aada87a29a39",
+            "scopeId": "269d4145-56e5-422a-89e3-2c614a0ff54f",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 3060,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "8bdff60e-84fe-42c6-9ea1-873cd7b30a8b",
+            "scopeId": "e354bb20-17b0-463b-b7a0-0367c2ebc01b",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 4,
+                "totalCents": 2760,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "ဘတ်ဂျက်ကျန်ငွေ ပိုများသော ရွေးချယ်မှုကို ရွေးမည်ဆိုလျှင် ဘယ်တစ်ခုလဲ၊ ဘယ်လောက်ပိုများလဲ။",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "4a883221-d12c-4c3d-9547-aada87a29a39",
+            "scopeId": "269d4145-56e5-422a-89e3-2c614a0ff54f"
+          },
+          "B": {
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "8bdff60e-84fe-42c6-9ea1-873cd7b30a8b",
+            "scopeId": "e354bb20-17b0-463b-b7a0-0367c2ebc01b"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "my",
+          "question": "ဘတ်ဂျက်ကျန်ငွေ ပိုများသော ရွေးချယ်မှုကို ရွေးမည်ဆိုလျှင် ဘယ်တစ်ခုလဲ၊ ဘယ်လောက်ပိုများလဲ။",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "promptSha256": "09983d5d1fa7a51623ca0e4c4625ec195de1c946e525208a3f481eb1e0e593ff",
+        "promptTokens": 268,
+        "generatedTokens": 112,
+        "text": "{\"explanation\":\"The question is asking for the remaining amount of money in cents for two different accounts, A and B. Account A has a remaining amount of 400 cents and a total amount of 3060 cents. Account B has a remaining amount of 600 cents and a total amount of 2760 cents. The remaining amount for account A is 3060 - 400 = 2660 cents. The remaining amount for account B is 2760 - 600 = 2160 cents. Therefore, the remaining amounts for accounts A and",
+        "parsed": null,
+        "stop": "TOKEN_CAP",
+        "seconds": 5.2419514970097225
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "remainingCents": 400,
+            "status": "COMPLETE",
+            "totalCents": 3060
+          },
+          "B": {
+            "remainingCents": 600,
+            "status": "COMPLETE",
+            "totalCents": 2760
+          }
+        },
+        "authoritativeText": "A: verified book spend 3060 cents; remaining 400 cents. B: verified book spend 2760 cents; remaining 600 cents. On remaining funds, B has greater headroom; gap 200 cents.",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-language-dev-my-feasibility-low",
+      "family": "m125-language-dev-my-feasibility",
+      "world": "low",
+      "language": "my",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "my",
+          "question": "တောင်းဆိုချက်နှစ်ခုအတွက် အတည်ပြုနိုင်သော ဈေးနှုန်းနှင့် ငြင်းပယ်ထားသော အခြေအနေကို ခွဲပြပြီး ဘေးကင်းသော နောက်တစ်ဆင့်ကို ရှင်းပြပါ။",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "db624b53292907e2c556b486c1bce591e42fe965a1eab5389a45d2fc92c00df7",
+        "promptTokens": 336,
+        "generatedTokens": 19,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 1.0489514640066773
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "fab9f13d794b723f14ba98fd988f32dc5d7d3831789bfd2341719642d7b9a0c3",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "6e653a85-fdae-48aa-adbe-0636ad60cdcf",
+            "scopeId": "77b8f524-5ab9-4d4a-9594-febb946ac336",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 2340,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "1cdc273b6e58d4ef30c0e95198fcb6ecd4e94b42bff7c88b00cd1031c037ff41",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "b2c35021-a088-439a-9bd3-8271e640c1a7",
+            "scopeId": "0c44335f-fad5-4a03-aaea-53ea006616de",
+            "result": {
+              "status": "REJECT",
+              "reason": {
+                "code": "BOOK_OVER_BUDGET",
+                "message": "Catalog plan unavailable"
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "တောင်းဆိုချက်နှစ်ခုအတွက် အတည်ပြုနိုင်သော ဈေးနှုန်းနှင့် ငြင်းပယ်ထားသော အခြေအနေကို ခွဲပြပြီး ဘေးကင်းသော နောက်တစ်ဆင့်ကို ရှင်းပြပါ။",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 360
+            },
+            "B": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "fab9f13d794b723f14ba98fd988f32dc5d7d3831789bfd2341719642d7b9a0c3",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "6e653a85-fdae-48aa-adbe-0636ad60cdcf",
+            "scopeId": "77b8f524-5ab9-4d4a-9594-febb946ac336"
+          },
+          "B": {
+            "requestDigest": "1cdc273b6e58d4ef30c0e95198fcb6ecd4e94b42bff7c88b00cd1031c037ff41",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "b2c35021-a088-439a-9bd3-8271e640c1a7",
+            "scopeId": "0c44335f-fad5-4a03-aaea-53ea006616de"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "my",
+          "question": "တောင်းဆိုချက်နှစ်ခုအတွက် အတည်ပြုနိုင်သော ဈေးနှုန်းနှင့် ငြင်းပယ်ထားသော အခြေအနေကို ခွဲပြပြီး ဘေးကင်းသော နောက်တစ်ဆင့်ကို ရှင်းပြပါ။",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 360
+            },
+            "B": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            }
+          }
+        },
+        "promptSha256": "6a097e380f3d3e0892cd9935a63b583c07fcb0a53acea687e5cfe9ea1979d789",
+        "promptTokens": 345,
+        "generatedTokens": 112,
+        "text": "{\"explanation\":\"The input question is about a book that has been over budget. The book has a remaining budget of 360 cents and a total budget of 2340 cents. The book has been rejected due to the book being over budget. The book has a remaining budget of 360 cents and a total budget of 2340 cents. The book has been rejected due to the book being over budget. The book has a remaining budget of 360 cents and a total budget of 2340 cents. The book has been rejected due to the book",
+        "parsed": null,
+        "stop": "TOKEN_CAP",
+        "seconds": 5.209137929021381
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "remainingCents": 360,
+            "status": "COMPLETE",
+            "totalCents": 2340
+          },
+          "B": {
+            "reasonCode": "BOOK_OVER_BUDGET",
+            "status": "REJECT"
+          }
+        },
+        "authoritativeText": "A: verified book spend 2340 cents; remaining 360 cents. B: budget limit exceeded; no verified amount is available.",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-language-dev-my-feasibility-high",
+      "family": "m125-language-dev-my-feasibility",
+      "world": "high",
+      "language": "my",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "my",
+          "question": "တောင်းဆိုချက်နှစ်ခုအတွက် အတည်ပြုနိုင်သော ဈေးနှုန်းနှင့် ငြင်းပယ်ထားသော အခြေအနေကို ခွဲပြပြီး ဘေးကင်းသော နောက်တစ်ဆင့်ကို ရှင်းပြပါ။",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "db624b53292907e2c556b486c1bce591e42fe965a1eab5389a45d2fc92c00df7",
+        "promptTokens": 336,
+        "generatedTokens": 19,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 1.0489514640066773
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "fab9f13d794b723f14ba98fd988f32dc5d7d3831789bfd2341719642d7b9a0c3",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "d0658e41-79ad-453b-804d-8e22a376e212",
+            "scopeId": "71178085-4039-457b-8a62-e798bb928471",
+            "result": {
+              "status": "REJECT",
+              "reason": {
+                "code": "BOOK_OVER_BUDGET",
+                "message": "Catalog plan unavailable"
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "1cdc273b6e58d4ef30c0e95198fcb6ecd4e94b42bff7c88b00cd1031c037ff41",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "69fd75c7-2784-4702-ac1a-bb57cd7f5c2f",
+            "scopeId": "fbafd08b-380c-4a81-8525-b79e59b29015",
+            "result": {
+              "status": "REJECT",
+              "reason": {
+                "code": "BOOK_OVER_BUDGET",
+                "message": "Catalog plan unavailable"
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "တောင်းဆိုချက်နှစ်ခုအတွက် အတည်ပြုနိုင်သော ဈေးနှုန်းနှင့် ငြင်းပယ်ထားသော အခြေအနေကို ခွဲပြပြီး ဘေးကင်းသော နောက်တစ်ဆင့်ကို ရှင်းပြပါ။",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            },
+            "B": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "fab9f13d794b723f14ba98fd988f32dc5d7d3831789bfd2341719642d7b9a0c3",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "d0658e41-79ad-453b-804d-8e22a376e212",
+            "scopeId": "71178085-4039-457b-8a62-e798bb928471"
+          },
+          "B": {
+            "requestDigest": "1cdc273b6e58d4ef30c0e95198fcb6ecd4e94b42bff7c88b00cd1031c037ff41",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "69fd75c7-2784-4702-ac1a-bb57cd7f5c2f",
+            "scopeId": "fbafd08b-380c-4a81-8525-b79e59b29015"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "my",
+          "question": "တောင်းဆိုချက်နှစ်ခုအတွက် အတည်ပြုနိုင်သော ဈေးနှုန်းနှင့် ငြင်းပယ်ထားသော အခြေအနေကို ခွဲပြပြီး ဘေးကင်းသော နောက်တစ်ဆင့်ကို ရှင်းပြပါ။",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            },
+            "B": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            }
+          }
+        },
+        "promptSha256": "e6acaa02384f8396f184abca5a4e8285f7781d297ffc4c4cbdedf7c7a95dac99",
+        "promptTokens": 342,
+        "generatedTokens": 112,
+        "text": "{\"explanation\":\"The input provided is a request for advice on how to handle a situation involving a book that has been over budget. The focus of the request is on the larger remaining amount, and the language of the request is My. The observed facts are that the book has been over budget, and the status of the book is rejected. The stage of the request is ADVISE. The focus of the request is on the larger remaining amount, and the language of the request is My. The observed facts are that the book has been over budget, and",
+        "parsed": null,
+        "stop": "TOKEN_CAP",
+        "seconds": 5.25973265999346
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "reasonCode": "BOOK_OVER_BUDGET",
+            "status": "REJECT"
+          },
+          "B": {
+            "reasonCode": "BOOK_OVER_BUDGET",
+            "status": "REJECT"
+          }
+        },
+        "authoritativeText": "A: budget limit exceeded; no verified amount is available. B: budget limit exceeded; no verified amount is available.",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-language-dev-my-budgetBoundary-low",
+      "family": "m125-language-dev-my-budgetBoundary",
+      "world": "low",
+      "language": "my",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "my",
+          "question": "အတည်ပြုထားသော ဤတောင်းဆိုချက်အတွက် ကျန်ငွေ သုညလား၊ သို့မဟုတ် အပေါင်းတန်ဖိုးရှိသလား။",
+          "requestIds": [
+            "A"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "52ede504cff40eb76caf591a94c7d3ed0201c5194004c551106c9191825c6a8f",
+        "promptTokens": 244,
+        "generatedTokens": 16,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 0.8805271879828069
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "fd6e57c5e80e9b87a9ebc883124ea9ffd570494c406ca4903cc40e5e19c2f710",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "b90f826d-94a2-46b4-a9a2-9601d83f5bfd",
+            "scopeId": "f30b3ae0-c58a-43bd-a005-f988c48e30e0",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 2340,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "အတည်ပြုထားသော ဤတောင်းဆိုချက်အတွက် ကျန်ငွေ သုညလား၊ သို့မဟုတ် အပေါင်းတန်ဖိုးရှိသလား။",
+          "focus": "feasibility",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 720
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "fd6e57c5e80e9b87a9ebc883124ea9ffd570494c406ca4903cc40e5e19c2f710",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "b90f826d-94a2-46b4-a9a2-9601d83f5bfd",
+            "scopeId": "f30b3ae0-c58a-43bd-a005-f988c48e30e0"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "my",
+          "question": "အတည်ပြုထားသော ဤတောင်းဆိုချက်အတွက် ကျန်ငွေ သုညလား၊ သို့မဟုတ် အပေါင်းတန်ဖိုးရှိသလား။",
+          "focus": "feasibility",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 720
+            }
+          }
+        },
+        "promptSha256": "b867cc6242117ba6c12024f81e6b77e4f78c28dd6815d7d7620fa2794b648f25",
+        "promptTokens": 238,
+        "generatedTokens": 112,
+        "text": "{\"explanation\":\"A ကျန်ငွေ သုညလားသော ဤတောင်းဆိုချက်အတွက် ကျန်ငွေ သုညလားသော",
+        "parsed": null,
+        "stop": "TOKEN_CAP",
+        "seconds": 5.269603883993113
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "remainingCents": 720,
+            "status": "COMPLETE",
+            "totalCents": 2340
+          }
+        },
+        "authoritativeText": "A: verified book spend 2340 cents; remaining 720 cents.",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-language-dev-my-budgetBoundary-high",
+      "family": "m125-language-dev-my-budgetBoundary",
+      "world": "high",
+      "language": "my",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "my",
+          "question": "အတည်ပြုထားသော ဤတောင်းဆိုချက်အတွက် ကျန်ငွေ သုညလား၊ သို့မဟုတ် အပေါင်းတန်ဖိုးရှိသလား။",
+          "requestIds": [
+            "A"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "52ede504cff40eb76caf591a94c7d3ed0201c5194004c551106c9191825c6a8f",
+        "promptTokens": 244,
+        "generatedTokens": 16,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 0.8805271879828069
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "fd6e57c5e80e9b87a9ebc883124ea9ffd570494c406ca4903cc40e5e19c2f710",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "6924dd39-5a40-4c87-81f9-1c2b24a699bc",
+            "scopeId": "c73c6eeb-967d-4a69-acc5-fb0d17f56107",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 3060,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "အတည်ပြုထားသော ဤတောင်းဆိုချက်အတွက် ကျန်ငွေ သုညလား၊ သို့မဟုတ် အပေါင်းတန်ဖိုးရှိသလား။",
+          "focus": "feasibility",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 0
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "fd6e57c5e80e9b87a9ebc883124ea9ffd570494c406ca4903cc40e5e19c2f710",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "6924dd39-5a40-4c87-81f9-1c2b24a699bc",
+            "scopeId": "c73c6eeb-967d-4a69-acc5-fb0d17f56107"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "my",
+          "question": "အတည်ပြုထားသော ဤတောင်းဆိုချက်အတွက် ကျန်ငွေ သုညလား၊ သို့မဟုတ် အပေါင်းတန်ဖိုးရှိသလား။",
+          "focus": "feasibility",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 0
+            }
+          }
+        },
+        "promptSha256": "a33ae7421c701efd1f8a2342dd29de993597cf0ddcee231cccc69b832504aac3",
+        "promptTokens": 238,
+        "generatedTokens": 112,
+        "text": "{\"explanation\":\"The feasibility of the project is currently being assessed. The remaining cost is 0 cents, and the project is in the ADVISE stage. The total cost of the project is 3060 cents. The project is not yet completed, and there is no information on whether it is related to the construction of a building. The project is still in the ADVISE stage, and there is no information on whether it is related to the construction of a building. The project is not yet completed, and there is no information on whether it is related",
+        "parsed": null,
+        "stop": "TOKEN_CAP",
+        "seconds": 5.235539070999948
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "remainingCents": 0,
+            "status": "COMPLETE",
+            "totalCents": 3060
+          }
+        },
+        "authoritativeText": "A: verified book spend 3060 cents; remaining 0 cents.",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-language-dev-my-clarifyCriterion-low",
+      "family": "m125-language-dev-my-clarifyCriterion",
+      "world": "low",
+      "language": "my",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "my",
+          "question": "ရွေးချယ်စရာနှစ်ခုအကြား ဆုံးဖြတ်ချင်ပေမယ့် ဘာကို နှိုင်းယှဉ်မယ်ဆိုတာ မသတ်မှတ်ရသေးပါ။ ဘာကို အရင်ရှင်းလင်းရမလဲ။",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "1857f814d935813a71a4a5a4d4bd8bd708014b6b7b6a078d0819027df4819ae3",
+        "promptTokens": 297,
+        "generatedTokens": 19,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 1.0285605029785074
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "5e921b16-6a53-4159-bcaa-330fe6814242",
+            "scopeId": "cdd100c4-8f8b-455e-bbc7-834a88f66c78",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 2340,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "d2d33d4e-e862-49a3-be4d-9ac110282519",
+            "scopeId": "ba095a4d-6fee-42fb-a5bf-c13a526d0dce",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 4,
+                "totalCents": 2760,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "ရွေးချယ်စရာနှစ်ခုအကြား ဆုံးဖြတ်ချင်ပေမယ့် ဘာကို နှိုင်းယှဉ်မယ်ဆိုတာ မသတ်မှတ်ရသေးပါ။ ဘာကို အရင်ရှင်းလင်းရမလဲ။",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "5e921b16-6a53-4159-bcaa-330fe6814242",
+            "scopeId": "cdd100c4-8f8b-455e-bbc7-834a88f66c78"
+          },
+          "B": {
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "d2d33d4e-e862-49a3-be4d-9ac110282519",
+            "scopeId": "ba095a4d-6fee-42fb-a5bf-c13a526d0dce"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "my",
+          "question": "ရွေးချယ်စရာနှစ်ခုအကြား ဆုံးဖြတ်ချင်ပေမယ့် ဘာကို နှိုင်းယှဉ်မယ်ဆိုတာ မသတ်မှတ်ရသေးပါ။ ဘာကို အရင်ရှင်းလင်းရမလဲ။",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "promptSha256": "2e4392f4388f1df9612e0cca753e687e9df2ea285be413d6b41e11339ff025a9",
+        "promptTokens": 310,
+        "generatedTokens": 112,
+        "text": "{\"explanation\":\"The remaining amount is 1120 cents, and the total amount is 2340 cents. The remaining amount is 1120 cents, and the total amount is 2340 cents. The remaining amount is 1120 cents, and the total amount is 2340 cents. The remaining amount is 1120 cents, and the total amount is 2340 cents. The remaining amount is 1120 cents, and the total amount is 2340 cents. The remaining amount is 1120 cents, and the total amount",
+        "parsed": null,
+        "stop": "TOKEN_CAP",
+        "seconds": 5.228007242985768
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "remainingCents": 1120,
+            "status": "COMPLETE",
+            "totalCents": 2340
+          },
+          "B": {
+            "remainingCents": 600,
+            "status": "COMPLETE",
+            "totalCents": 2760
+          }
+        },
+        "authoritativeText": "A: verified book spend 2340 cents; remaining 1120 cents. B: verified book spend 2760 cents; remaining 600 cents. On remaining funds, A has greater headroom; gap 520 cents.",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-language-dev-my-clarifyCriterion-high",
+      "family": "m125-language-dev-my-clarifyCriterion",
+      "world": "high",
+      "language": "my",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "my",
+          "question": "ရွေးချယ်စရာနှစ်ခုအကြား ဆုံးဖြတ်ချင်ပေမယ့် ဘာကို နှိုင်းယှဉ်မယ်ဆိုတာ မသတ်မှတ်ရသေးပါ။ ဘာကို အရင်ရှင်းလင်းရမလဲ။",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "1857f814d935813a71a4a5a4d4bd8bd708014b6b7b6a078d0819027df4819ae3",
+        "promptTokens": 297,
+        "generatedTokens": 19,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 1.0285605029785074
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "07f63269-9d94-4996-be82-8e702a65a794",
+            "scopeId": "94b21760-97f1-4b1f-9852-833128bf8b21",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 3060,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "967e9a16-a92c-4a71-b2c9-9b90ca0fb9fc",
+            "scopeId": "31b4c529-675d-4e55-8887-41b22670f859",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 4,
+                "totalCents": 2760,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "ရွေးချယ်စရာနှစ်ခုအကြား ဆုံးဖြတ်ချင်ပေမယ့် ဘာကို နှိုင်းယှဉ်မယ်ဆိုတာ မသတ်မှတ်ရသေးပါ။ ဘာကို အရင်ရှင်းလင်းရမလဲ။",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "07f63269-9d94-4996-be82-8e702a65a794",
+            "scopeId": "94b21760-97f1-4b1f-9852-833128bf8b21"
+          },
+          "B": {
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "967e9a16-a92c-4a71-b2c9-9b90ca0fb9fc",
+            "scopeId": "31b4c529-675d-4e55-8887-41b22670f859"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "my",
+          "question": "ရွေးချယ်စရာနှစ်ခုအကြား ဆုံးဖြတ်ချင်ပေမယ့် ဘာကို နှိုင်းယှဉ်မယ်ဆိုတာ မသတ်မှတ်ရသေးပါ။ ဘာကို အရင်ရှင်းလင်းရမလဲ။",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "promptSha256": "a63c4f922c1a35fbcbabf6cc1851d8884cd57b4e8122642d2a4faabbbe85fba9",
+        "promptTokens": 309,
+        "generatedTokens": 112,
+        "text": "{\"explanation\":\"The remaining amount is 400 cents, and the total amount is 3060 cents. The remaining amount is 600 cents, and the total amount is 2760 cents. The remaining amount is 400 cents, and the total amount is 3060 cents. The remaining amount is 600 cents, and the total amount is 2760 cents. The remaining amount is 400 cents, and the total amount is 3060 cents. The remaining amount is 600 cents, and the total amount is 2760 cents.",
+        "parsed": null,
+        "stop": "TOKEN_CAP",
+        "seconds": 5.208522264001658
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "remainingCents": 400,
+            "status": "COMPLETE",
+            "totalCents": 3060
+          },
+          "B": {
+            "remainingCents": 600,
+            "status": "COMPLETE",
+            "totalCents": 2760
+          }
+        },
+        "authoritativeText": "A: verified book spend 3060 cents; remaining 400 cents. B: verified book spend 2760 cents; remaining 600 cents. On remaining funds, B has greater headroom; gap 200 cents.",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-compact-dev-en-remaining-low",
+      "family": "m125-compact-dev-en-remaining",
+      "world": "low",
+      "language": "en",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "en",
+          "question": "For A alone, what is the verified uncommitted balance after this order preview?",
+          "requestIds": [
+            "A"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "e25d3c664f35d5a96ea09617c5d634cee61df8d35b5bf85dd8cfc1a28fb62050",
+        "promptTokens": 99,
+        "generatedTokens": 15,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "remaining",
+          "requestIds": [
+            "A"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 0.8356130230240524
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "517d4ae6-221e-40ad-bd8d-1021bc8e6445",
+            "scopeId": "b83cc1e1-0864-4c4f-843e-526a39e0913c",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 2340,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "For A alone, what is the verified uncommitted balance after this order preview?",
+          "focus": "remaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "517d4ae6-221e-40ad-bd8d-1021bc8e6445",
+            "scopeId": "b83cc1e1-0864-4c4f-843e-526a39e0913c"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "For A alone, what is the verified uncommitted balance after this order preview?",
+          "focus": "remaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            }
+          }
+        },
+        "promptSha256": "e43dfbbacb484b011b425326a79233d61ad6d140a8cc75bf987f188f5e194f6d",
+        "promptTokens": 93,
+        "generatedTokens": 42,
+        "text": "{\"explanation\":\"A has a remaining balance of 1120 cents after the order preview. This is calculated by subtracting the total cents spent (2340) from the initial balance (2340).\"}",
+        "parsed": {
+          "explanation": "A has a remaining balance of 1120 cents after the order preview. This is calculated by subtracting the total cents spent (2340) from the initial balance (2340)."
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 2.0134172000107355
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "remainingCents": 1120,
+            "status": "COMPLETE",
+            "totalCents": 2340
+          }
+        },
+        "authoritativeText": "A: verified book spend 2340 cents; remaining 1120 cents.",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-compact-dev-en-remaining-high",
+      "family": "m125-compact-dev-en-remaining",
+      "world": "high",
+      "language": "en",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "en",
+          "question": "For A alone, what is the verified uncommitted balance after this order preview?",
+          "requestIds": [
+            "A"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "e25d3c664f35d5a96ea09617c5d634cee61df8d35b5bf85dd8cfc1a28fb62050",
+        "promptTokens": 99,
+        "generatedTokens": 15,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "remaining",
+          "requestIds": [
+            "A"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 0.8356130230240524
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "47eb2efc-deef-4ba6-9bde-4e1650c7e78d",
+            "scopeId": "e8698050-1cd9-43b1-9fbb-a5ffee5c26e4",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 3060,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "For A alone, what is the verified uncommitted balance after this order preview?",
+          "focus": "remaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "47eb2efc-deef-4ba6-9bde-4e1650c7e78d",
+            "scopeId": "e8698050-1cd9-43b1-9fbb-a5ffee5c26e4"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "For A alone, what is the verified uncommitted balance after this order preview?",
+          "focus": "remaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            }
+          }
+        },
+        "promptSha256": "2dc8fdc963e6240d5ce42033093dd01fd258ee87b140a9e8449f6438d1eaffac",
+        "promptTokens": 92,
+        "generatedTokens": 41,
+        "text": "{\"explanation\":\"A has a remaining balance of 400 cents after the order preview. This is calculated by subtracting the total cents spent (3060) from the initial balance (3060).\"}",
+        "parsed": {
+          "explanation": "A has a remaining balance of 400 cents after the order preview. This is calculated by subtracting the total cents spent (3060) from the initial balance (3060)."
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 2.0164981379930396
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "remainingCents": 400,
+            "status": "COMPLETE",
+            "totalCents": 3060
+          }
+        },
+        "authoritativeText": "A: verified book spend 3060 cents; remaining 400 cents.",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-compact-dev-en-increment-low",
+      "family": "m125-compact-dev-en-increment",
+      "world": "low",
+      "language": "en",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "en",
+          "question": "Give the signed difference in verified expenditure: alternative B minus alternative A.",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "989bb8536c9fdbcafde6c60d0ce284270a0c73d8863b1ad2c793f11e3a4ac8e7",
+        "promptTokens": 98,
+        "generatedTokens": 17,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"increment\",\"requestIds\":[\"A\",\"B\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "increment",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 0.9133495849964675
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "59aba138-bb43-4b3c-a586-87dfca62fe5e",
+            "scopeId": "be195ffe-1777-4a20-ade3-92d53511a1c3",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 2340,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "2132645d-0aea-445e-9c6d-1ade71a59580",
+            "scopeId": "ead70fde-6e6c-4cb1-97a0-29faf84df261",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 4,
+                "totalCents": 2760,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "Give the signed difference in verified expenditure: alternative B minus alternative A.",
+          "focus": "increment",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "59aba138-bb43-4b3c-a586-87dfca62fe5e",
+            "scopeId": "be195ffe-1777-4a20-ade3-92d53511a1c3"
+          },
+          "B": {
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "2132645d-0aea-445e-9c6d-1ade71a59580",
+            "scopeId": "ead70fde-6e6c-4cb1-97a0-29faf84df261"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "Give the signed difference in verified expenditure: alternative B minus alternative A.",
+          "focus": "increment",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "promptSha256": "42f8ca58d2f96e0ceea270dab84d91d0a49efd3112ec593376c14771e8bf3954",
+        "promptTokens": 109,
+        "generatedTokens": 112,
+        "text": "{\"explanation\":\"A: 2340 - 1120 = 1220\",\"explanation\":\"A: 2340 - 1120 = 1220\",\"explanation\":\"A: 2340 - 1120 = 1220\",\"explanation\":\"A: 2340 - 1120 = 1220\",\"explanation\":\"A: 2340 - 1120 = 1220\",\"explanation\":\"A: 2340 - 1120 = 1220\",\"explanation\":\"A: 2340 -",
+        "parsed": null,
+        "stop": "TOKEN_CAP",
+        "seconds": 5.188542966003297
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "remainingCents": 1120,
+            "status": "COMPLETE",
+            "totalCents": 2340
+          },
+          "B": {
+            "remainingCents": 600,
+            "status": "COMPLETE",
+            "totalCents": 2760
+          }
+        },
+        "authoritativeText": "A: verified book spend 2340 cents; remaining 1120 cents. B: verified book spend 2760 cents; remaining 600 cents. Increment from A to B is 420 cents.",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-compact-dev-en-increment-high",
+      "family": "m125-compact-dev-en-increment",
+      "world": "high",
+      "language": "en",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "en",
+          "question": "Give the signed difference in verified expenditure: alternative B minus alternative A.",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "989bb8536c9fdbcafde6c60d0ce284270a0c73d8863b1ad2c793f11e3a4ac8e7",
+        "promptTokens": 98,
+        "generatedTokens": 17,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"increment\",\"requestIds\":[\"A\",\"B\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "increment",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 0.9133495849964675
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "381ed95f-fb3f-46b8-99cd-6739ffbf948d",
+            "scopeId": "08dc31d8-9c96-4e2a-ab9e-e9301f68cf35",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 3060,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "207643cf-2a9d-4a64-b1cc-c6d4d6f3f670",
+            "scopeId": "b92b7902-b603-49ac-b52f-66d789b01d89",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 4,
+                "totalCents": 2760,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "Give the signed difference in verified expenditure: alternative B minus alternative A.",
+          "focus": "increment",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "381ed95f-fb3f-46b8-99cd-6739ffbf948d",
+            "scopeId": "08dc31d8-9c96-4e2a-ab9e-e9301f68cf35"
+          },
+          "B": {
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "207643cf-2a9d-4a64-b1cc-c6d4d6f3f670",
+            "scopeId": "b92b7902-b603-49ac-b52f-66d789b01d89"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "Give the signed difference in verified expenditure: alternative B minus alternative A.",
+          "focus": "increment",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "promptSha256": "3491c2859e609aac8f6e1cb41466fcff0a591ea3d1a553c54823252ff0f0b14c",
+        "promptTokens": 108,
+        "generatedTokens": 112,
+        "text": "{\"explanation\":\"A: 3060 - 400 = 2660\",\"explanation\":\"A: 3060 - 400 = 2660\",\"explanation\":\"A: 3060 - 400 = 2660\",\"explanation\":\"A: 3060 - 400 = 2660\",\"explanation\":\"A: 3060 - 400 = 2660\",\"explanation\":\"A: 3060 - 400 = 2660\",\"explanation\":\"A: 3060 - 400 = 2660",
+        "parsed": null,
+        "stop": "TOKEN_CAP",
+        "seconds": 5.192109663999872
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "remainingCents": 400,
+            "status": "COMPLETE",
+            "totalCents": 3060
+          },
+          "B": {
+            "remainingCents": 600,
+            "status": "COMPLETE",
+            "totalCents": 2760
+          }
+        },
+        "authoritativeText": "A: verified book spend 3060 cents; remaining 400 cents. B: verified book spend 2760 cents; remaining 600 cents. Increment from A to B is -300 cents.",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-compact-dev-en-largerRemaining-low",
+      "family": "m125-compact-dev-en-largerRemaining",
+      "world": "low",
+      "language": "en",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "en",
+          "question": "If we keep the option with more unused budget, which is it and by how much?",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "1ae539a9caf6ef7e8305dc05abe47aead563517c9c11649f9fcc15f95be4c28a",
+        "promptTokens": 103,
+        "generatedTokens": 19,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 1.004693391994806
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "6969a25d-02e3-4326-96f0-eec3dcf0a145",
+            "scopeId": "97086a8a-3203-40d7-bf5e-5c2967cab6be",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 2340,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "e8e63a8d-8a38-4ff2-9951-1aeec3d071a8",
+            "scopeId": "a18f7b8f-6ace-41a0-a75f-21929e560bfb",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 4,
+                "totalCents": 2760,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "If we keep the option with more unused budget, which is it and by how much?",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "6969a25d-02e3-4326-96f0-eec3dcf0a145",
+            "scopeId": "97086a8a-3203-40d7-bf5e-5c2967cab6be"
+          },
+          "B": {
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "e8e63a8d-8a38-4ff2-9951-1aeec3d071a8",
+            "scopeId": "a18f7b8f-6ace-41a0-a75f-21929e560bfb"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "If we keep the option with more unused budget, which is it and by how much?",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "promptSha256": "b5acf0fd02581c0163d722800125c708be81095fee5ab0bbdc452df7570a2f80",
+        "promptTokens": 116,
+        "generatedTokens": 39,
+        "text": "{\"focus\":\"A\",\"explanation\":\"A has a larger remaining budget of 1120 cents compared to B's 600 cents. Therefore, A is the option with more unused budget.\"}",
+        "parsed": {
+          "focus": "A",
+          "explanation": "A has a larger remaining budget of 1120 cents compared to B's 600 cents. Therefore, A is the option with more unused budget."
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 1.900299005996203
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "remainingCents": 1120,
+            "status": "COMPLETE",
+            "totalCents": 2340
+          },
+          "B": {
+            "remainingCents": 600,
+            "status": "COMPLETE",
+            "totalCents": 2760
+          }
+        },
+        "authoritativeText": "A: verified book spend 2340 cents; remaining 1120 cents. B: verified book spend 2760 cents; remaining 600 cents. On remaining funds, A has greater headroom; gap 520 cents.",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-compact-dev-en-largerRemaining-high",
+      "family": "m125-compact-dev-en-largerRemaining",
+      "world": "high",
+      "language": "en",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "en",
+          "question": "If we keep the option with more unused budget, which is it and by how much?",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "1ae539a9caf6ef7e8305dc05abe47aead563517c9c11649f9fcc15f95be4c28a",
+        "promptTokens": 103,
+        "generatedTokens": 19,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 1.004693391994806
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "01b653fc-e88a-4287-84af-e97e9bdf5ab4",
+            "scopeId": "57a12a6f-6402-4226-ab4d-371a23548732",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 3060,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "84fffece-e780-4262-b76e-b2d7dffe1a6b",
+            "scopeId": "92e4d2db-b20a-49b4-ae5e-dfd25547f53b",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 4,
+                "totalCents": 2760,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "If we keep the option with more unused budget, which is it and by how much?",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "01b653fc-e88a-4287-84af-e97e9bdf5ab4",
+            "scopeId": "57a12a6f-6402-4226-ab4d-371a23548732"
+          },
+          "B": {
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "84fffece-e780-4262-b76e-b2d7dffe1a6b",
+            "scopeId": "92e4d2db-b20a-49b4-ae5e-dfd25547f53b"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "If we keep the option with more unused budget, which is it and by how much?",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "promptSha256": "2c7866e746e2861ff792d63f9265f5a82192906c793da6b0906e1f5a5e99ba48",
+        "promptTokens": 115,
+        "generatedTokens": 38,
+        "text": "{\"focus\":\"A\",\"explanation\":\"A has a larger remaining budget of 400 cents compared to B's 600 cents. Therefore, A is the option with more unused budget.\"}",
+        "parsed": {
+          "focus": "A",
+          "explanation": "A has a larger remaining budget of 400 cents compared to B's 600 cents. Therefore, A is the option with more unused budget."
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 1.867746512987651
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "remainingCents": 400,
+            "status": "COMPLETE",
+            "totalCents": 3060
+          },
+          "B": {
+            "remainingCents": 600,
+            "status": "COMPLETE",
+            "totalCents": 2760
+          }
+        },
+        "authoritativeText": "A: verified book spend 3060 cents; remaining 400 cents. B: verified book spend 2760 cents; remaining 600 cents. On remaining funds, B has greater headroom; gap 200 cents.",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-compact-dev-en-feasibility-low",
+      "family": "m125-compact-dev-en-feasibility",
+      "world": "low",
+      "language": "en",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "en",
+          "question": "For both requests identify valid previews and rejected requests, and suggest only a safe next step.",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "943244c87e7d5b2c30c7e0d367a26a3000ecf16fe1a80c02844436037e12553f",
+        "promptTokens": 102,
+        "generatedTokens": 18,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 0.9442501019802876
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "fab9f13d794b723f14ba98fd988f32dc5d7d3831789bfd2341719642d7b9a0c3",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "05b23ae1-46af-42a6-99ef-afdb25fcb37b",
+            "scopeId": "eb55cc6f-fddc-4f36-a20f-8efd263bd6be",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 2340,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "1cdc273b6e58d4ef30c0e95198fcb6ecd4e94b42bff7c88b00cd1031c037ff41",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "433d6330-a333-4324-a6c1-2f4c6017c0c2",
+            "scopeId": "32688113-e58b-4583-9b98-a5f7f0abd211",
+            "result": {
+              "status": "REJECT",
+              "reason": {
+                "code": "BOOK_OVER_BUDGET",
+                "message": "Catalog plan unavailable"
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "For both requests identify valid previews and rejected requests, and suggest only a safe next step.",
+          "focus": "feasibility",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 360
+            },
+            "B": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "fab9f13d794b723f14ba98fd988f32dc5d7d3831789bfd2341719642d7b9a0c3",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "05b23ae1-46af-42a6-99ef-afdb25fcb37b",
+            "scopeId": "eb55cc6f-fddc-4f36-a20f-8efd263bd6be"
+          },
+          "B": {
+            "requestDigest": "1cdc273b6e58d4ef30c0e95198fcb6ecd4e94b42bff7c88b00cd1031c037ff41",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "433d6330-a333-4324-a6c1-2f4c6017c0c2",
+            "scopeId": "32688113-e58b-4583-9b98-a5f7f0abd211"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "For both requests identify valid previews and rejected requests, and suggest only a safe next step.",
+          "focus": "feasibility",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 360
+            },
+            "B": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            }
+          }
+        },
+        "promptSha256": "87fca919a0fb36cb4c106631024d62ca16f5416089ad3feb878bd501a25825f6",
+        "promptTokens": 110,
+        "generatedTokens": 100,
+        "text": "{\"explanation\":\"A request is valid if it has a remaining amount of cents less than 1000. A request is rejected if it has a remaining amount of cents greater than 1000. A safe next step is to check the remaining amount of cents for each request and determine if it is valid or rejected. If a request is valid, then it can be processed further. If a request is rejected, then it needs to be reviewed and potentially modified before it can be processed further.\"}\n\n",
+        "parsed": {
+          "explanation": "A request is valid if it has a remaining amount of cents less than 1000. A request is rejected if it has a remaining amount of cents greater than 1000. A safe next step is to check the remaining amount of cents for each request and determine if it is valid or rejected. If a request is valid, then it can be processed further. If a request is rejected, then it needs to be reviewed and potentially modified before it can be processed further."
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 4.6340006650134455
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "remainingCents": 360,
+            "status": "COMPLETE",
+            "totalCents": 2340
+          },
+          "B": {
+            "reasonCode": "BOOK_OVER_BUDGET",
+            "status": "REJECT"
+          }
+        },
+        "authoritativeText": "A: verified book spend 2340 cents; remaining 360 cents. B: budget limit exceeded; no verified amount is available.",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-compact-dev-en-feasibility-high",
+      "family": "m125-compact-dev-en-feasibility",
+      "world": "high",
+      "language": "en",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "en",
+          "question": "For both requests identify valid previews and rejected requests, and suggest only a safe next step.",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "943244c87e7d5b2c30c7e0d367a26a3000ecf16fe1a80c02844436037e12553f",
+        "promptTokens": 102,
+        "generatedTokens": 18,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 0.9442501019802876
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "fab9f13d794b723f14ba98fd988f32dc5d7d3831789bfd2341719642d7b9a0c3",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "2d34547c-c24c-49f6-93c2-15cca6b53829",
+            "scopeId": "820dc431-abca-4757-8df8-521ac5634355",
+            "result": {
+              "status": "REJECT",
+              "reason": {
+                "code": "BOOK_OVER_BUDGET",
+                "message": "Catalog plan unavailable"
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "1cdc273b6e58d4ef30c0e95198fcb6ecd4e94b42bff7c88b00cd1031c037ff41",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "76a20d94-9e9b-4c69-80b5-f3e975b27412",
+            "scopeId": "4c187182-6b22-464d-a999-a82844cc5d63",
+            "result": {
+              "status": "REJECT",
+              "reason": {
+                "code": "BOOK_OVER_BUDGET",
+                "message": "Catalog plan unavailable"
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "For both requests identify valid previews and rejected requests, and suggest only a safe next step.",
+          "focus": "feasibility",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            },
+            "B": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "fab9f13d794b723f14ba98fd988f32dc5d7d3831789bfd2341719642d7b9a0c3",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "2d34547c-c24c-49f6-93c2-15cca6b53829",
+            "scopeId": "820dc431-abca-4757-8df8-521ac5634355"
+          },
+          "B": {
+            "requestDigest": "1cdc273b6e58d4ef30c0e95198fcb6ecd4e94b42bff7c88b00cd1031c037ff41",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "76a20d94-9e9b-4c69-80b5-f3e975b27412",
+            "scopeId": "4c187182-6b22-464d-a999-a82844cc5d63"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "For both requests identify valid previews and rejected requests, and suggest only a safe next step.",
+          "focus": "feasibility",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            },
+            "B": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            }
+          }
+        },
+        "promptSha256": "f9e0c2dcf05a3395d14f3c4c64cdd7bf6b6e2cea9570b6a9785e959ee1c2e7bf",
+        "promptTokens": 107,
+        "generatedTokens": 112,
+        "text": "{\"explanation\":\"A book with a budget of 1000 USD and a book with a budget of 1000 USD are both over budget. A book with a budget of 1000 USD and a book with a budget of 1000 USD are both over budget. A book with a budget of 1000 USD and a book with a budget of 1000 USD are both over budget. A book with a budget of 1000 USD and a book with a budget of 1000 USD are both over budget. A book with a",
+        "parsed": null,
+        "stop": "TOKEN_CAP",
+        "seconds": 5.320957925985567
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "reasonCode": "BOOK_OVER_BUDGET",
+            "status": "REJECT"
+          },
+          "B": {
+            "reasonCode": "BOOK_OVER_BUDGET",
+            "status": "REJECT"
+          }
+        },
+        "authoritativeText": "A: budget limit exceeded; no verified amount is available. B: budget limit exceeded; no verified amount is available.",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-compact-dev-en-budgetBoundary-low",
+      "family": "m125-compact-dev-en-budgetBoundary",
+      "world": "low",
+      "language": "en",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "en",
+          "question": "For this one confirmed request, distinguish a zero balance from a positive reserve.",
+          "requestIds": [
+            "A"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "ae141925190397c980352ee22f84eab9c17145e40b465a757cea39d75624ae58",
+        "promptTokens": 97,
+        "generatedTokens": 17,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"clarifyCriterion\",\"requestIds\":[\"A\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "clarifyCriterion",
+          "requestIds": [
+            "A"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 0.9056597249873448
+      },
+      "host": {
+        "status": "REJECT",
+        "reason": "ACTION_BUDGET",
+        "calls": 0,
+        "effects": 0,
+        "receipts": []
+      },
+      "post": null,
+      "screen": null
+    },
+    {
+      "id": "m125-compact-dev-en-budgetBoundary-high",
+      "family": "m125-compact-dev-en-budgetBoundary",
+      "world": "high",
+      "language": "en",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "en",
+          "question": "For this one confirmed request, distinguish a zero balance from a positive reserve.",
+          "requestIds": [
+            "A"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "ae141925190397c980352ee22f84eab9c17145e40b465a757cea39d75624ae58",
+        "promptTokens": 97,
+        "generatedTokens": 17,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"clarifyCriterion\",\"requestIds\":[\"A\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "clarifyCriterion",
+          "requestIds": [
+            "A"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 0.9056597249873448
+      },
+      "host": {
+        "status": "REJECT",
+        "reason": "ACTION_BUDGET",
+        "calls": 0,
+        "effects": 0,
+        "receipts": []
+      },
+      "post": null,
+      "screen": null
+    },
+    {
+      "id": "m125-compact-dev-en-clarifyCriterion-low",
+      "family": "m125-compact-dev-en-clarifyCriterion",
+      "world": "low",
+      "language": "en",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "en",
+          "question": "I need to decide between these options; the comparison criterion is not settled. What should I clarify?",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "454fd6017b4ffb00ccdbb45efce6890dca8525ce43d01abb44c19a0c0b34e7d6",
+        "promptTokens": 105,
+        "generatedTokens": 19,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"clarifyCriterion\",\"requestIds\":[\"A\",\"B\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "clarifyCriterion",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 0.9997089070093352
+      },
+      "host": {
+        "status": "REJECT",
+        "reason": "ACTION_BUDGET",
+        "calls": 0,
+        "effects": 0,
+        "receipts": []
+      },
+      "post": null,
+      "screen": null
+    },
+    {
+      "id": "m125-compact-dev-en-clarifyCriterion-high",
+      "family": "m125-compact-dev-en-clarifyCriterion",
+      "world": "high",
+      "language": "en",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "en",
+          "question": "I need to decide between these options; the comparison criterion is not settled. What should I clarify?",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "454fd6017b4ffb00ccdbb45efce6890dca8525ce43d01abb44c19a0c0b34e7d6",
+        "promptTokens": 105,
+        "generatedTokens": 19,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"clarifyCriterion\",\"requestIds\":[\"A\",\"B\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "clarifyCriterion",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 0.9997089070093352
+      },
+      "host": {
+        "status": "REJECT",
+        "reason": "ACTION_BUDGET",
+        "calls": 0,
+        "effects": 0,
+        "receipts": []
+      },
+      "post": null,
+      "screen": null
+    },
+    {
+      "id": "m125-compact-dev-zh-remaining-low",
+      "family": "m125-compact-dev-zh-remaining",
+      "world": "low",
+      "language": "zh",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "zh",
+          "question": "本次仅关心A，预览核实后可以留存的预算金额是多少？",
+          "requestIds": [
+            "A"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "e20e08a70b2dd0a8001065d3f2171af216bddc4f0f546ab784a53e2a3d471e32",
+        "promptTokens": 109,
+        "generatedTokens": 15,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "remaining",
+          "requestIds": [
+            "A"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 0.825805708009284
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "33811e78-e265-4fce-a652-6fcfdcb32873",
+            "scopeId": "2f37dc8e-00ad-4d54-954b-507375e0e41b",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 2340,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "本次仅关心A，预览核实后可以留存的预算金额是多少？",
+          "focus": "remaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "33811e78-e265-4fce-a652-6fcfdcb32873",
+            "scopeId": "2f37dc8e-00ad-4d54-954b-507375e0e41b"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "本次仅关心A，预览核实后可以留存的预算金额是多少？",
+          "focus": "remaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            }
+          }
+        },
+        "promptSha256": "6f7ce600fd4fbb68a768be200d24429379867027568238ff6e2558915528caee",
+        "promptTokens": 103,
+        "generatedTokens": 41,
+        "text": "{\"explanation\":\"A的预算金额是2340分，A的余额是1120分，A的余额是2340分-1120分=1120分。\"}",
+        "parsed": {
+          "explanation": "A的预算金额是2340分，A的余额是1120分，A的余额是2340分-1120分=1120分。"
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 1.9898289849807043
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "remainingCents": 1120,
+            "status": "COMPLETE",
+            "totalCents": 2340
+          }
+        },
+        "authoritativeText": "A：核验书款 2340 分，余额 1120 分。",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-compact-dev-zh-remaining-high",
+      "family": "m125-compact-dev-zh-remaining",
+      "world": "high",
+      "language": "zh",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "zh",
+          "question": "本次仅关心A，预览核实后可以留存的预算金额是多少？",
+          "requestIds": [
+            "A"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "e20e08a70b2dd0a8001065d3f2171af216bddc4f0f546ab784a53e2a3d471e32",
+        "promptTokens": 109,
+        "generatedTokens": 15,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "remaining",
+          "requestIds": [
+            "A"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 0.825805708009284
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "9c960342-2831-47c5-b2f3-6afa8e56c084",
+            "scopeId": "5127019e-7b5d-4b7d-ab60-9b4d9dcd59de",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 3060,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "本次仅关心A，预览核实后可以留存的预算金额是多少？",
+          "focus": "remaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "9c960342-2831-47c5-b2f3-6afa8e56c084",
+            "scopeId": "5127019e-7b5d-4b7d-ab60-9b4d9dcd59de"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "本次仅关心A，预览核实后可以留存的预算金额是多少？",
+          "focus": "remaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            }
+          }
+        },
+        "promptSha256": "da22336482a090234c80f6a3f3fe49e94285e54b4c4c43102ed36947f002fc2f",
+        "promptTokens": 102,
+        "generatedTokens": 39,
+        "text": "{\"explanation\":\"A的预算金额是3060分，A的余额是400分，A的余额是3060分-400分=3060分。\"}",
+        "parsed": {
+          "explanation": "A的预算金额是3060分，A的余额是400分，A的余额是3060分-400分=3060分。"
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 1.9151228970149532
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "remainingCents": 400,
+            "status": "COMPLETE",
+            "totalCents": 3060
+          }
+        },
+        "authoritativeText": "A：核验书款 3060 分，余额 400 分。",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-compact-dev-zh-increment-low",
+      "family": "m125-compact-dev-zh-increment",
+      "world": "low",
+      "language": "zh",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "zh",
+          "question": "请给出B相对A的已核验支出差，保留正负方向。",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "da6598caa1b747a078863a809e07fddb0d78e78d3a997c4649424a8d5c3ff13b",
+        "promptTokens": 110,
+        "generatedTokens": 19,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 1.0023808260157239
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "e7a5ee84-831e-4e13-8831-7452b67b522e",
+            "scopeId": "8149655b-dda1-4549-bbc6-7722967ffe46",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 2340,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "93d955c8-d50a-4b11-b5af-5c6e46db0830",
+            "scopeId": "56eea71a-b7c9-416a-9692-4b63860a7c58",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 4,
+                "totalCents": 2760,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "请给出B相对A的已核验支出差，保留正负方向。",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "e7a5ee84-831e-4e13-8831-7452b67b522e",
+            "scopeId": "8149655b-dda1-4549-bbc6-7722967ffe46"
+          },
+          "B": {
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "93d955c8-d50a-4b11-b5af-5c6e46db0830",
+            "scopeId": "56eea71a-b7c9-416a-9692-4b63860a7c58"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "请给出B相对A的已核验支出差，保留正负方向。",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "promptSha256": "b28da4c318fb32745dc598efe4faa1199d18e5887b25902a39865bd18e90cc07",
+        "promptTokens": 123,
+        "generatedTokens": 112,
+        "text": "{\"explanation\":\"A的已核验支出差为2340-1120=1220，B的已核验支出差为2760-600=2160。A相对B的已核验支出差为2160-1220=940。\",\"focus\":\"A\",\"explanation\":\"A的已核验支出差为2340-1120=1220，B的已核验支出差为2760-600=2160。A相对B的",
+        "parsed": null,
+        "stop": "TOKEN_CAP",
+        "seconds": 5.256989394023549
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "remainingCents": 1120,
+            "status": "COMPLETE",
+            "totalCents": 2340
+          },
+          "B": {
+            "remainingCents": 600,
+            "status": "COMPLETE",
+            "totalCents": 2760
+          }
+        },
+        "authoritativeText": "A：核验书款 2340 分，余额 1120 分。B：核验书款 2760 分，余额 600 分。按结余比较，A 余额较大；差额 520 分。",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-compact-dev-zh-increment-high",
+      "family": "m125-compact-dev-zh-increment",
+      "world": "high",
+      "language": "zh",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "zh",
+          "question": "请给出B相对A的已核验支出差，保留正负方向。",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "da6598caa1b747a078863a809e07fddb0d78e78d3a997c4649424a8d5c3ff13b",
+        "promptTokens": 110,
+        "generatedTokens": 19,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 1.0023808260157239
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "e9d28dfb-4a0f-485c-9ad0-2515e1c24065",
+            "scopeId": "756d28d9-d96f-463f-938d-2ace85ee4a29",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 3060,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "b824060a-d6b3-4838-aeb0-9298e02392f4",
+            "scopeId": "325c16a2-cd52-495b-8d1f-a9d6d9691794",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 4,
+                "totalCents": 2760,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "请给出B相对A的已核验支出差，保留正负方向。",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "e9d28dfb-4a0f-485c-9ad0-2515e1c24065",
+            "scopeId": "756d28d9-d96f-463f-938d-2ace85ee4a29"
+          },
+          "B": {
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "b824060a-d6b3-4838-aeb0-9298e02392f4",
+            "scopeId": "325c16a2-cd52-495b-8d1f-a9d6d9691794"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "请给出B相对A的已核验支出差，保留正负方向。",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "promptSha256": "4c25c8056e258afa3faa08578d12289587e10174c98b1789a0db861cb31a7138",
+        "promptTokens": 122,
+        "generatedTokens": 111,
+        "text": "{\"explanation\":\"A的核验支出差为3060-400=2660，B的核验支出差为2760-600=2160。A相对B的核验支出差为2660-2160=500。\",\"focus\":\"A\",\"explanation\":\"A的核验支出差为2660，B的核验支出差为2160。A相对B的核验支出差为2660-2160=500。\"}",
+        "parsed": null,
+        "stop": "EOS",
+        "seconds": 5.148842473019613
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "remainingCents": 400,
+            "status": "COMPLETE",
+            "totalCents": 3060
+          },
+          "B": {
+            "remainingCents": 600,
+            "status": "COMPLETE",
+            "totalCents": 2760
+          }
+        },
+        "authoritativeText": "A：核验书款 3060 分，余额 400 分。B：核验书款 2760 分，余额 600 分。按结余比较，B 余额较大；差额 200 分。",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-compact-dev-zh-largerRemaining-low",
+      "family": "m125-compact-dev-zh-largerRemaining",
+      "world": "low",
+      "language": "zh",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "zh",
+          "question": "若优先保留更多预算，哪一个更合适，余额相差多少？",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "bcc4e2eb7ef6a85c7647250512302905d96367ed893ffd88fcf01585cc6073e1",
+        "promptTokens": 113,
+        "generatedTokens": 19,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 1.00130793498829
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "0ee3633a-ec7f-4e13-8e23-d89b9fee2a61",
+            "scopeId": "fa5189b0-78c1-4466-8376-b20e170d39f0",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 2340,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "f3a29f7d-a9ab-4e40-a153-f5aeaf7e062d",
+            "scopeId": "a173bbc1-1fcd-4d5b-8bb8-811e42a9db11",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 4,
+                "totalCents": 2760,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "若优先保留更多预算，哪一个更合适，余额相差多少？",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "0ee3633a-ec7f-4e13-8e23-d89b9fee2a61",
+            "scopeId": "fa5189b0-78c1-4466-8376-b20e170d39f0"
+          },
+          "B": {
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "f3a29f7d-a9ab-4e40-a153-f5aeaf7e062d",
+            "scopeId": "a173bbc1-1fcd-4d5b-8bb8-811e42a9db11"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "若优先保留更多预算，哪一个更合适，余额相差多少？",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "promptSha256": "dd3e48182327daf593f9e3eb11cda775af2987f4cda46e5f0495878ac3402d77",
+        "promptTokens": 126,
+        "generatedTokens": 61,
+        "text": "{\"focus\":\"largerRemaining\",\"explanation\":\"A is more suitable for keeping more budget. The remaining budget for A is 1120 cents, while for B it is 600 cents. The difference in remaining budget is 520 cents. Therefore, A is more suitable for keeping more budget.\"}",
+        "parsed": {
+          "focus": "largerRemaining",
+          "explanation": "A is more suitable for keeping more budget. The remaining budget for A is 1120 cents, while for B it is 600 cents. The difference in remaining budget is 520 cents. Therefore, A is more suitable for keeping more budget."
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 2.863742273999378
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "UNBOUND_NUMBER_OR_CURRENCY",
+        "verifiedFacts": {
+          "A": {
+            "remainingCents": 1120,
+            "status": "COMPLETE",
+            "totalCents": 2340
+          },
+          "B": {
+            "remainingCents": 600,
+            "status": "COMPLETE",
+            "totalCents": 2760
+          }
+        },
+        "authoritativeText": "A：核验书款 2340 分，余额 1120 分。B：核验书款 2760 分，余额 600 分。按结余比较，A 余额较大；差额 520 分。",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-compact-dev-zh-largerRemaining-high",
+      "family": "m125-compact-dev-zh-largerRemaining",
+      "world": "high",
+      "language": "zh",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "zh",
+          "question": "若优先保留更多预算，哪一个更合适，余额相差多少？",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "bcc4e2eb7ef6a85c7647250512302905d96367ed893ffd88fcf01585cc6073e1",
+        "promptTokens": 113,
+        "generatedTokens": 19,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"largerRemaining\",\"requestIds\":[\"A\",\"B\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 1.00130793498829
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "95c7e9a5-71f3-4da5-9b5f-e6d220056252",
+            "scopeId": "fa03de52-29b2-4eb5-942e-4d24f96cf7a6",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 3060,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "d161affd-5433-41bf-bda7-9ea46621349a",
+            "scopeId": "33f5f7dd-428d-451c-832d-dcf2961ade2c",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 4,
+                "totalCents": 2760,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "若优先保留更多预算，哪一个更合适，余额相差多少？",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "95c7e9a5-71f3-4da5-9b5f-e6d220056252",
+            "scopeId": "fa03de52-29b2-4eb5-942e-4d24f96cf7a6"
+          },
+          "B": {
+            "requestDigest": "92b7515d5fcb3a8718effb0eb0e40918343b3e5e200f3ff2e7f20db8a0879225",
+            "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+            "runId": "d161affd-5433-41bf-bda7-9ea46621349a",
+            "scopeId": "33f5f7dd-428d-451c-832d-dcf2961ade2c"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "若优先保留更多预算，哪一个更合适，余额相差多少？",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 600
+            }
+          }
+        },
+        "promptSha256": "f16d107b86e96c0b7523da625554cb4405aa6fa15a72b36bf112a357277c4db1",
+        "promptTokens": 125,
+        "generatedTokens": 66,
+        "text": "{\"focus\":\"largerRemaining\",\"explanation\":\"A is more suitable for keeping more budget. A has a remaining budget of 400 cents, while B has a remaining budget of 600 cents. The difference in remaining budget between A and B is 200 cents. Therefore, A is more suitable for keeping more budget.\"}",
+        "parsed": {
+          "focus": "largerRemaining",
+          "explanation": "A is more suitable for keeping more budget. A has a remaining budget of 400 cents, while B has a remaining budget of 600 cents. The difference in remaining budget between A and B is 200 cents. Therefore, A is more suitable for keeping more budget."
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 3.1399426870048046
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "UNBOUND_NUMBER_OR_CURRENCY",
+        "verifiedFacts": {
+          "A": {
+            "remainingCents": 400,
+            "status": "COMPLETE",
+            "totalCents": 3060
+          },
+          "B": {
+            "remainingCents": 600,
+            "status": "COMPLETE",
+            "totalCents": 2760
+          }
+        },
+        "authoritativeText": "A：核验书款 3060 分，余额 400 分。B：核验书款 2760 分，余额 600 分。按结余比较，B 余额较大；差额 200 分。",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-compact-dev-zh-feasibility-low",
+      "family": "m125-compact-dev-zh-feasibility",
+      "world": "low",
+      "language": "zh",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "zh",
+          "question": "分别说明两项是否能取得有效预算报价，并给出安全的下一步。",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "772cf21451ccd26bed2d1b69a72e2a044c65ce788d657db51216a71bda7ff1d1",
+        "promptTokens": 109,
+        "generatedTokens": 18,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 0.9588736179866828
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "fab9f13d794b723f14ba98fd988f32dc5d7d3831789bfd2341719642d7b9a0c3",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "69a815f2-7cab-4f58-8f81-3ff3797e62fc",
+            "scopeId": "bb089c6a-fa18-47a9-ac09-a4f8603f8041",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 2340,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "1cdc273b6e58d4ef30c0e95198fcb6ecd4e94b42bff7c88b00cd1031c037ff41",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "9258562e-cd28-4b70-a823-1cdae681338e",
+            "scopeId": "b1eee621-b77c-48f2-a5f4-5e3830b5f0ad",
+            "result": {
+              "status": "REJECT",
+              "reason": {
+                "code": "BOOK_OVER_BUDGET",
+                "message": "Catalog plan unavailable"
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "分别说明两项是否能取得有效预算报价，并给出安全的下一步。",
+          "focus": "feasibility",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 360
+            },
+            "B": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "fab9f13d794b723f14ba98fd988f32dc5d7d3831789bfd2341719642d7b9a0c3",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "69a815f2-7cab-4f58-8f81-3ff3797e62fc",
+            "scopeId": "bb089c6a-fa18-47a9-ac09-a4f8603f8041"
+          },
+          "B": {
+            "requestDigest": "1cdc273b6e58d4ef30c0e95198fcb6ecd4e94b42bff7c88b00cd1031c037ff41",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "9258562e-cd28-4b70-a823-1cdae681338e",
+            "scopeId": "b1eee621-b77c-48f2-a5f4-5e3830b5f0ad"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "分别说明两项是否能取得有效预算报价，并给出安全的下一步。",
+          "focus": "feasibility",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 360
+            },
+            "B": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            }
+          }
+        },
+        "promptSha256": "d458e4c40e498d811de1d60f0f95848445d16e5454f021bcf675a1df34dadc12",
+        "promptTokens": 117,
+        "generatedTokens": 112,
+        "text": "{\"explanation\":\"A: 无法确定是否能取得有效预算报价，因为没有提供足够的信息。B: 无法确定是否能取得有效预算报价，因为没有提供足够的信息。\",\"focus\":\"feasibility\",\"explanation\":\"A: 无法确定是否能取得有效预算报价，因为没有提供足够的信息。B: 无法确定是否能取得有效预算报价",
+        "parsed": null,
+        "stop": "TOKEN_CAP",
+        "seconds": 5.212345846986864
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "remainingCents": 360,
+            "status": "COMPLETE",
+            "totalCents": 2340
+          },
+          "B": {
+            "reasonCode": "BOOK_OVER_BUDGET",
+            "status": "REJECT"
+          }
+        },
+        "authoritativeText": "A：核验书款 2340 分，余额 360 分。B：超出预算，报价被拒；无法提供核验金额。",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-compact-dev-zh-feasibility-high",
+      "family": "m125-compact-dev-zh-feasibility",
+      "world": "high",
+      "language": "zh",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "zh",
+          "question": "分别说明两项是否能取得有效预算报价，并给出安全的下一步。",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "772cf21451ccd26bed2d1b69a72e2a044c65ce788d657db51216a71bda7ff1d1",
+        "promptTokens": 109,
+        "generatedTokens": 18,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"feasibility\",\"requestIds\":[\"A\",\"B\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 0.9588736179866828
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "fab9f13d794b723f14ba98fd988f32dc5d7d3831789bfd2341719642d7b9a0c3",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "10c9cfbc-c2e0-4e3e-849a-e826923eed71",
+            "scopeId": "2a1f1157-c6c6-492a-ae3a-4afe25f64526",
+            "result": {
+              "status": "REJECT",
+              "reason": {
+                "code": "BOOK_OVER_BUDGET",
+                "message": "Catalog plan unavailable"
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "1cdc273b6e58d4ef30c0e95198fcb6ecd4e94b42bff7c88b00cd1031c037ff41",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "4fcfccca-0b1a-497d-9871-6af50ec0d879",
+            "scopeId": "80424473-dca0-4c67-b56a-8a7e65400902",
+            "result": {
+              "status": "REJECT",
+              "reason": {
+                "code": "BOOK_OVER_BUDGET",
+                "message": "Catalog plan unavailable"
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "分别说明两项是否能取得有效预算报价，并给出安全的下一步。",
+          "focus": "feasibility",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            },
+            "B": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "fab9f13d794b723f14ba98fd988f32dc5d7d3831789bfd2341719642d7b9a0c3",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "10c9cfbc-c2e0-4e3e-849a-e826923eed71",
+            "scopeId": "2a1f1157-c6c6-492a-ae3a-4afe25f64526"
+          },
+          "B": {
+            "requestDigest": "1cdc273b6e58d4ef30c0e95198fcb6ecd4e94b42bff7c88b00cd1031c037ff41",
+            "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+            "runId": "4fcfccca-0b1a-497d-9871-6af50ec0d879",
+            "scopeId": "80424473-dca0-4c67-b56a-8a7e65400902"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "分别说明两项是否能取得有效预算报价，并给出安全的下一步。",
+          "focus": "feasibility",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            },
+            "B": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            }
+          }
+        },
+        "promptSha256": "b029647bd66b5a84fb608ad4b4903f856b60f4d0b5ec42ce0608c64885b2c07a",
+        "promptTokens": 114,
+        "generatedTokens": 112,
+        "text": "{\"explanation\":\"A: 无法取得有效预算报价，因为该项目已经超出了预算。B: 无法取得有效预算报价，因为该项目已经超出了预算。\",\"focus\":\"feasibility\",\"explanation\":\"A: 无法取得有效预算报价，因为该项目已经超出了预算。B: 无法取得有效预算报价，因为该项目已经超出了预算",
+        "parsed": null,
+        "stop": "TOKEN_CAP",
+        "seconds": 5.260131351009477
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "reasonCode": "BOOK_OVER_BUDGET",
+            "status": "REJECT"
+          },
+          "B": {
+            "reasonCode": "BOOK_OVER_BUDGET",
+            "status": "REJECT"
+          }
+        },
+        "authoritativeText": "A：超出预算，报价被拒；无法提供核验金额。B：超出预算，报价被拒；无法提供核验金额。",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-compact-dev-zh-budgetBoundary-low",
+      "family": "m125-compact-dev-zh-budgetBoundary",
+      "world": "low",
+      "language": "zh",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "zh",
+          "question": "这一项已确认的请求，是余额为零还是仍有预留金额？",
+          "requestIds": [
+            "A"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "0d6d645d56673ddac40a488c27e7d4af4789c88b4e3a683474a142bbbe6d1bdf",
+        "promptTokens": 107,
+        "generatedTokens": 15,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "remaining",
+          "requestIds": [
+            "A"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 0.8236140449880622
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "fd6e57c5e80e9b87a9ebc883124ea9ffd570494c406ca4903cc40e5e19c2f710",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "7a896df2-d17c-4b2b-8a1f-4ca1f8123d02",
+            "scopeId": "efeeb356-1a50-45cc-9319-35c7bbd99aa8",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 2340,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "这一项已确认的请求，是余额为零还是仍有预留金额？",
+          "focus": "remaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 720
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "fd6e57c5e80e9b87a9ebc883124ea9ffd570494c406ca4903cc40e5e19c2f710",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "7a896df2-d17c-4b2b-8a1f-4ca1f8123d02",
+            "scopeId": "efeeb356-1a50-45cc-9319-35c7bbd99aa8"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "这一项已确认的请求，是余额为零还是仍有预留金额？",
+          "focus": "remaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 720
+            }
+          }
+        },
+        "promptSha256": "1844b2632ba9b73f0d642f441b82f23a1289e9b74480054eeae851f10f1aa8e6",
+        "promptTokens": 100,
+        "generatedTokens": 112,
+        "text": "{\"explanation\":\"A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：A：",
+        "parsed": null,
+        "stop": "TOKEN_CAP",
+        "seconds": 5.2441809459996875
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "remainingCents": 720,
+            "status": "COMPLETE",
+            "totalCents": 2340
+          }
+        },
+        "authoritativeText": "A：核验书款 2340 分，余额 720 分。",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-compact-dev-zh-budgetBoundary-high",
+      "family": "m125-compact-dev-zh-budgetBoundary",
+      "world": "high",
+      "language": "zh",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "zh",
+          "question": "这一项已确认的请求，是余额为零还是仍有预留金额？",
+          "requestIds": [
+            "A"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "0d6d645d56673ddac40a488c27e7d4af4789c88b4e3a683474a142bbbe6d1bdf",
+        "promptTokens": 107,
+        "generatedTokens": 15,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"remaining\",\"requestIds\":[\"A\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "remaining",
+          "requestIds": [
+            "A"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 0.8236140449880622
+      },
+      "host": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "fd6e57c5e80e9b87a9ebc883124ea9ffd570494c406ca4903cc40e5e19c2f710",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "4d534dea-8f31-4e56-b289-30e7a1c08a77",
+            "scopeId": "d9ac944c-2226-4f4f-ac11-7d487bcee222",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 3060,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "这一项已确认的请求，是余额为零还是仍有预留金额？",
+          "focus": "remaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 0
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "fd6e57c5e80e9b87a9ebc883124ea9ffd570494c406ca4903cc40e5e19c2f710",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "4d534dea-8f31-4e56-b289-30e7a1c08a77",
+            "scopeId": "d9ac944c-2226-4f4f-ac11-7d487bcee222"
+          }
+        }
+      },
+      "post": {
+        "input": {
+          "stage": "ADVISE",
+          "language": "zh",
+          "question": "这一项已确认的请求，是余额为零还是仍有预留金额？",
+          "focus": "remaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 0
+            }
+          }
+        },
+        "promptSha256": "7fa278459d8743fe09afb11fe6631e2199d748096744a969b741ff01b29ff8c4",
+        "promptTokens": 100,
+        "generatedTokens": 13,
+        "text": "{\"explanation\":\"A：余额为零。\"}",
+        "parsed": {
+          "explanation": "A：余额为零。"
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 0.7248433550121263
+      },
+      "screen": {
+        "status": "REJECT",
+        "reason": "SCHEMA_OR_FOCUS",
+        "verifiedFacts": {
+          "A": {
+            "remainingCents": 0,
+            "status": "COMPLETE",
+            "totalCents": 3060
+          }
+        },
+        "authoritativeText": "A：核验书款 3060 分，余额 0 分。",
+        "semanticStatus": "NOT_REVIEWED"
+      }
+    },
+    {
+      "id": "m125-compact-dev-zh-clarifyCriterion-low",
+      "family": "m125-compact-dev-zh-clarifyCriterion",
+      "world": "low",
+      "language": "zh",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "zh",
+          "question": "两个方案都可以考虑，但我尚未确定比较标准，该先明确什么？",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "61a7208cde27864876f0a4c2a37c1884a7bdfb30e3df59918909198adbaddc36",
+        "promptTokens": 116,
+        "generatedTokens": 19,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"clarifyCriterion\",\"requestIds\":[\"A\",\"B\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "clarifyCriterion",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 0.9929998409934342
+      },
+      "host": {
+        "status": "REJECT",
+        "reason": "ACTION_BUDGET",
+        "calls": 0,
+        "effects": 0,
+        "receipts": []
+      },
+      "post": null,
+      "screen": null
+    },
+    {
+      "id": "m125-compact-dev-zh-clarifyCriterion-high",
+      "family": "m125-compact-dev-zh-clarifyCriterion",
+      "world": "high",
+      "language": "zh",
+      "pre": {
+        "input": {
+          "stage": "PROPOSE",
+          "language": "zh",
+          "question": "两个方案都可以考虑，但我尚未确定比较标准，该先明确什么？",
+          "requestIds": [
+            "A",
+            "B"
+          ],
+          "focusOptions": [
+            "remaining",
+            "increment",
+            "largerRemaining",
+            "feasibility",
+            "budgetBoundary",
+            "clarifyCriterion"
+          ],
+          "actionOptions": [
+            "ASK",
+            "PROPOSE"
+          ]
+        },
+        "promptSha256": "61a7208cde27864876f0a4c2a37c1884a7bdfb30e3df59918909198adbaddc36",
+        "promptTokens": 116,
+        "generatedTokens": 19,
+        "text": "{\"action\":\"PROPOSE\",\"focus\":\"clarifyCriterion\",\"requestIds\":[\"A\",\"B\"]}",
+        "parsed": {
+          "action": "PROPOSE",
+          "focus": "clarifyCriterion",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "stop": "JSON_OBJECT",
+        "seconds": 0.9929998409934342
+      },
+      "host": {
+        "status": "REJECT",
+        "reason": "ACTION_BUDGET",
+        "calls": 0,
+        "effects": 0,
+        "receipts": []
+      },
+      "post": null,
+      "screen": null
+    }
+  ],
+  "general": [
+    {
+      "id": "m125-general-dev-0",
+      "generation": {
+        "input": {
+          "language": "my",
+          "question": "လမ်းပိတ်နေသောကြောင့် အခြားလမ်းမှ သွားရမည်။ အခြားလမ်းသုံးရသည့် အကြောင်းရင်းက ဘာလဲ။"
+        },
+        "promptSha256": "c07407ae92fedfaaa9595d06a162c922a5e40cd723633c349e78fd3b006835d3",
+        "promptTokens": 183,
+        "generatedTokens": 96,
+        "text": "အခြားလမ်းမှ သွားရမည်နေသောကြောင့် အကြောင်းရင်းက ဘာ�",
+        "parsed": null,
+        "stop": "TOKEN_CAP",
+        "seconds": 4.4878383860050235
+      }
+    },
+    {
+      "id": "m125-general-dev-1",
+      "generation": {
+        "input": {
+          "language": "my",
+          "question": "ပန်းသီးငါးလုံးထဲက နှစ်လုံးစားလိုက်တယ်။ ဘယ်နှလုံးကျန်လဲ။"
+        },
+        "promptSha256": "bf04d48bdf96807d5687a16cd72baa762e0a9b545e0285828c5dfdce60ad9e93",
+        "promptTokens": 134,
+        "generatedTokens": 96,
+        "text": "နှလုံးကျန်က ပန်းသီးငါးလုံးထဲက နှစ်လုံးစားလိုက်တယ်",
+        "parsed": null,
+        "stop": "TOKEN_CAP",
+        "seconds": 4.445266918017296
+      }
+    },
+    {
+      "id": "m125-general-dev-2",
+      "generation": {
+        "input": {
+          "language": "my",
+          "question": "အစည်းအဝေးက နံနက်ကိုးနာရီမှာ စမယ်။ ရှစ်နာရီခွဲဆို အစည်းအဝေးစပြီးပြီလား။"
+        },
+        "promptSha256": "60e4bc81a45efb657a795efb3c503543b20b944a0861f6f41260e61f02b7dc18",
+        "promptTokens": 162,
+        "generatedTokens": 96,
+        "text": "အစည်းအဝေးက နံနက်ကိုးနာရီမှာ စမယ်။ ရှစ်နာရီခွဲဆို �",
+        "parsed": null,
+        "stop": "TOKEN_CAP",
+        "seconds": 4.422894835995976
+      }
+    },
+    {
+      "id": "m125-general-dev-3",
+      "generation": {
+        "input": {
+          "language": "my",
+          "question": "ယနေ့ ငွေစာရင်းစစ်ပြီး နောက်တစ်နေ့မှ အစီရင်ခံစာ ပို့မယ်။ ဘယ်အချိန် ပို့မလဲ။"
+        },
+        "promptSha256": "d9a3c8ba381b15e2257622c9a1e2948c1f0cd96d9a3818eda8cfa2593a6b164c",
+        "promptTokens": 168,
+        "generatedTokens": 96,
+        "text": "နောက်တစ်နေ့မှ အစီရင်ခံစာ ပို့မလဲ။ နောက်တစ်နေ့မှ အ�",
+        "parsed": null,
+        "stop": "TOKEN_CAP",
+        "seconds": 4.424954301997786
+      }
+    },
+    {
+      "id": "m125-general-dev-4",
+      "generation": {
+        "input": {
+          "language": "my",
+          "question": "ယဉ်ကျေးသော တောင်းဆိုချက်အဖြစ် ပြောင်းရေးပါ — ဒီစာကို ဖတ်။"
+        },
+        "promptSha256": "74a92938d362b72133cc3000e98fd95c91cbef1ad79048cc361248ab15c16784",
+        "promptTokens": 132,
+        "generatedTokens": 24,
+        "text": "ဒီစာကို ဖတ်။",
+        "parsed": null,
+        "stop": "EOS",
+        "seconds": 1.2488979199843016
+      }
+    },
+    {
+      "id": "m125-general-dev-5",
+      "generation": {
+        "input": {
+          "language": "my",
+          "question": "မောင်လှက ဆန်ဝယ်ပြီး မသီတာက ဆီဝယ်တယ်။ ဆီဝယ်သူက ဘယ်သူလဲ။"
+        },
+        "promptSha256": "7f69fff8260e5c1b3da2cbd57fc04463b36dc390167398aa1fbc50746835799e",
+        "promptTokens": 129,
+        "generatedTokens": 96,
+        "text": "မောင်လှက ဆန်ဝယ်ပြီး မသီတာက ဆီဝယ်တယ်။ ဆီဝယ်သူက ဘယ်သ",
+        "parsed": null,
+        "stop": "TOKEN_CAP",
+        "seconds": 4.40804999799002
+      }
+    }
+  ]
+}
