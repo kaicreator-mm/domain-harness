@@ -1,0 +1,124 @@
+{
+  "schema": "dh-r53-m173-terminal/v1",
+  "status": "ACTUAL_INTERNAL_SUBSPACE_FIT_PASS_MERGED_RELOAD_FAIL_EVAL_NOT_RUN",
+  "sourceHead": "a9a60dbfe02d74810125208d20c516b2d852f324",
+  "evalFreezeHead": "58640a5cdee906aed84c13bc11d1c349d4805e5a",
+  "build": {
+    "initialJob": "job_01M98QPHYT00DHZMPSCSDPHM6V",
+    "initialExit": 1,
+    "repairJob": "job_01M98QRAC300QB22RG0E5XGJ5J",
+    "repairExit": 0,
+    "sdkHashes": "99/99",
+    "rows": 36,
+    "train": 18,
+    "cal": 6,
+    "dev": 12,
+    "uniqueNativeCalls": 12,
+    "effects": 0,
+    "fitBinarySHA256": "6aed5474c5eb70d0a0270813006d16301dedd4d40fe75d70613200b4afdb3aa6",
+    "reloadBinarySHA256": "9a0efb85692ad6f72e913160ddaba40796aca76170c14cb644d647254145231f"
+  },
+  "fit": {
+    "job": "job_01M98QSDW500M6MJFXHKNS4M5G",
+    "exit": 0,
+    "steps": 6,
+    "accepted": 6,
+    "coordinates": 16,
+    "nonzero": 11,
+    "trainCE": [
+      0.344035120362,
+      0.297982901393
+    ],
+    "calCE": [
+      0.426012435644,
+      0.388994152378
+    ],
+    "peakMiB": 9669,
+    "headroomMiB": 6476,
+    "wallSeconds": 48.59114238299662,
+    "cleanUnload": true,
+    "adapterSHA256": "715164e15a646cec1bee47c0e834d94e496413fc4e5fe788393e532cfdf4decd"
+  },
+  "reload": {
+    "job": "job_01M98QVZ2900TB6FJ8Z2BKW0MS",
+    "exit": 1,
+    "status": "RELOAD_PARITY_FAIL",
+    "zeroLogitError": 0,
+    "trainMergedLogitError": 0.142434120178,
+    "calMergedLogitError": 0.0614671707153,
+    "threshold": 0.1,
+    "trainSeparateCE": 0.29798287891,
+    "trainMergedCE": 0.297982884434,
+    "calSeparateCE": 0.388994175728,
+    "calMergedCE": 0.389167672373,
+    "cleanUnload": true
+  },
+  "publication": {
+    "job": "job_01M98QZ1DS00BZDHG9419K6TDB",
+    "artifacts": {
+      "m173-compiled-train.json": {
+        "blob": "096d78bb0d7b8c3644718da6e3fa81f114002fd7",
+        "sha256": "dd563d53e61cc1b37b799f4f463ede22830c991716edecd5779541eefd5d639d",
+        "bytes": 124661
+      },
+      "m173-compiled-cal.json": {
+        "blob": "633c7fd07e1ed45735663d9aa2d2284135a3c915",
+        "sha256": "c46fc9a35b798578cdfb45ee1a068e6b4d358d90e9b01ac0a233eb50a4d01494",
+        "bytes": 40951
+      },
+      "m173-compiled-dev.json": {
+        "blob": "8849f4dd0641ede655a15544611d90182c47ce90",
+        "sha256": "57ba86c8692dd9d0074dce89f1c0e7a4054eaff5b17c6fb3470b408a611c83b0",
+        "bytes": 81912
+      },
+      "m173-internal-adapter.gguf": {
+        "blob": "28420068cdd279a02aaca9a27d93af5039763cf4",
+        "sha256": "715164e15a646cec1bee47c0e834d94e496413fc4e5fe788393e532cfdf4decd",
+        "bytes": 393568
+      },
+      "m173-directions.npz": {
+        "blob": "60b79901016c9d20cd37e44fa404855587bfb0a4",
+        "sha256": "687efac4fc011761d6914179deb03d297d71ab9c4e8d37046202031f60bdb1d7",
+        "bytes": 393706
+      },
+      "m173-fit-receipt.json": {
+        "blob": "d680ace806c7de998302030cdaea4aeacbfe7486",
+        "sha256": "6ae2429b6429464d3aa472cd6a783390d9644c872ec5c7fd3b2b00667e165d47",
+        "bytes": 2612
+      },
+      "m173-fit-result.json": {
+        "blob": "e6a711eddd0a7b6b0925cfc87d040e6f3823d761",
+        "sha256": "0fd7ef7fa32f710424ffe3a2403e732d48b3818c8bf5cf9e60ab52d95c653976",
+        "bytes": 808
+      },
+      "m173-reload-receipt.json": {
+        "blob": "d2e03c3ff58b1225b8914b1acdb3b2066db8eee6",
+        "sha256": "180d60f58c304124fdb9f12e22de31af871372af1021ac83eb73fa95afe99670",
+        "bytes": 1807
+      },
+      "m173-reload-result.json": {
+        "blob": "13b65cb54f9a8deef30371040b084fd7d420dc0e",
+        "sha256": "4cd68424ce6b24cd3ea277fe57f2b4a5b04212b3f80999b429e02ef1369e1156",
+        "bytes": 515
+      },
+      "m173-stack-basis.tar": {
+        "blob": "ad04c379522787e884346333a074c921f7f2476b",
+        "sha256": "126b4a64f3cb357c26d35b26ba291e1558fdbb9acf53748edf0028176116e0fd",
+        "bytes": 430080
+      },
+      "m173-stack-manifest.json": {
+        "blob": "40596a344ee946ee0691469f9a92c4f7b0af8c76",
+        "sha256": "f421c6a699330f615c3cb44bbce9000fd32358e39e850f961b6c5fffc0489ea8",
+        "bytes": 2457
+      }
+    }
+  },
+  "evaluation": "NOT_RUN_MERGED_PARITY_GATE_FAIL",
+  "actualModelGenerations": 0,
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "progress": "44/68",
+  "originalGates": "UNCHANGED",
+  "pausedIssue": 1859,
+  "next": "M173B separate unmerged-stack representation with independent reload and matched dev evaluation; no new fit or relaxation of failed merged gate."
+}

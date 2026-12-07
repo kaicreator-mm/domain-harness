@@ -1,0 +1,97 @@
+{
+  "schema": "dh-m173-internal-fit/v1",
+  "status": "ACTUAL_INTERNAL_SUBSPACE_FIT_RELOAD_PENDING",
+  "error": null,
+  "initial": {
+    "name": "Tesla V100-SXM2-16GB",
+    "totalMiB": 16384,
+    "usedMiB": 0,
+    "freeMiB": 16145
+  },
+  "peakMiB": 9669,
+  "headroomMiB": 6476,
+  "wallSeconds": 48.59114238299662,
+  "cleanUnload": true,
+  "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+  "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+  "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+  "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+  "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+  "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+  "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+  "fit": {
+    "baseTrainCE": 0.344035120362,
+    "baseCalCE": 0.426012435644,
+    "rounds": [
+      {
+        "step": 1,
+        "plusCE": 0.336593106238,
+        "minusCE": 0.350431521688,
+        "candidateCE": 0.340606704771,
+        "accepted": true
+      },
+      {
+        "step": 2,
+        "plusCE": 0.333064619858,
+        "minusCE": 0.346289602891,
+        "candidateCE": 0.334634545412,
+        "accepted": true
+      },
+      {
+        "step": 3,
+        "plusCE": 0.354524704621,
+        "minusCE": 0.314093893203,
+        "candidateCE": 0.326111823015,
+        "accepted": true
+      },
+      {
+        "step": 4,
+        "plusCE": 0.334626730982,
+        "minusCE": 0.311545780465,
+        "candidateCE": 0.316969120095,
+        "accepted": true
+      },
+      {
+        "step": 5,
+        "plusCE": 0.337215724109,
+        "minusCE": 0.300419100279,
+        "candidateCE": 0.30890135546,
+        "accepted": true
+      },
+      {
+        "step": 6,
+        "plusCE": 0.331259521491,
+        "minusCE": 0.291455640088,
+        "candidateCE": 0.297982901393,
+        "accepted": true
+      }
+    ],
+    "scales": [
+      1,
+      -1,
+      -1,
+      3,
+      -1,
+      2,
+      0,
+      0,
+      -1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      -2,
+      -1
+    ],
+    "trainCE": 0.297982901393,
+    "calCE": 0.388994152378,
+    "panels": 21
+  },
+  "adapterSHA256": "715164e15a646cec1bee47c0e834d94e496413fc4e5fe788393e532cfdf4decd",
+  "trainCalHashes": {
+    "train": "dd563d53e61cc1b37b799f4f463ede22830c991716edecd5779541eefd5d639d",
+    "cal": "c46fc9a35b798578cdfb45ee1a068e6b4d358d90e9b01ac0a233eb50a4d01494"
+  },
+  "devFitRead": false
+}

@@ -1,0 +1,2 @@
+{
+"splits":[{"split":"train","tokens":288,"baseCE":0.344035120362,"zeroCE":0.344035120362,"separateCE":0.29798287891,"mergedCE":0.297982884434,"zeroLogitError":0,"mergedLogitError":0.142434120178,"actualLogitDelta":3.01390641928,"pass":false},{"split":"cal","tokens":96,"baseCE":0.426012435644,"zeroCE":0.426012435644,"separateCE":0.388994175728,"mergedCE":0.389167672373,"zeroLogitError":0,"mergedLogitError":0.0614671707153,"actualLogitDelta":2.77425384521,"pass":true}],"panels":8,"status":"RELOAD_PARITY_FAIL"}

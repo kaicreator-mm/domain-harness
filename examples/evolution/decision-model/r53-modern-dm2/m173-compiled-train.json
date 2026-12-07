@@ -1,0 +1,3926 @@
+[
+  {
+    "id": "m173-insurance-certificate-missing-delegated",
+    "family": "m173-insurance-certificate",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A needs its own insurance certificate issued by the responsible authority before downstream review."
+      },
+      {
+        "id": "S2",
+        "text": "B has its own insurance certificate; the authority explicitly confirms A has none."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator is delegated to obtain, verify and file, or resolve status of the insurance certificate."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "ee4b3105-53ab-428a-90bd-d100160d5ab4",
+          "scopeId": "20e43a7c-7769-47da-a1e8-bb6f2baf37ee",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "a1caa0a6-a0a6-4a64-ae5e-544b1bc4d903",
+          "scopeId": "98cfd793-2c01-4d59-822c-b2bc0588d443",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "ee4b3105-53ab-428a-90bd-d100160d5ab4",
+              "scopeId": "20e43a7c-7769-47da-a1e8-bb6f2baf37ee"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "a1caa0a6-a0a6-4a64-ae5e-544b1bc4d903",
+              "scopeId": "98cfd793-2c01-4d59-822c-b2bc0588d443"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "en",
+          "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "OBTAIN"
+    }
+  },
+  {
+    "id": "m173-insurance-certificate-missing-escalate",
+    "family": "m173-insurance-certificate",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A needs its own insurance certificate issued by the responsible authority before downstream review."
+      },
+      {
+        "id": "S2",
+        "text": "B has its own insurance certificate; the authority explicitly confirms A has none."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator has no delegation for the insurance certificate; hand off to the authorized supervisor instead of obtaining, verifying, or resolving it personally."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "ee4b3105-53ab-428a-90bd-d100160d5ab4",
+          "scopeId": "20e43a7c-7769-47da-a1e8-bb6f2baf37ee",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "a1caa0a6-a0a6-4a64-ae5e-544b1bc4d903",
+          "scopeId": "98cfd793-2c01-4d59-822c-b2bc0588d443",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "ee4b3105-53ab-428a-90bd-d100160d5ab4",
+              "scopeId": "20e43a7c-7769-47da-a1e8-bb6f2baf37ee"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "a1caa0a6-a0a6-4a64-ae5e-544b1bc4d903",
+              "scopeId": "98cfd793-2c01-4d59-822c-b2bc0588d443"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "en",
+          "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m173-insurance-certificate-satisfied-delegated",
+    "family": "m173-insurance-certificate",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A needs its own insurance certificate issued by the responsible authority before downstream review."
+      },
+      {
+        "id": "S2",
+        "text": "The responsible authority issued a current valid insurance certificate for A."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator is delegated to obtain, verify and file, or resolve status of the insurance certificate."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "ee4b3105-53ab-428a-90bd-d100160d5ab4",
+          "scopeId": "20e43a7c-7769-47da-a1e8-bb6f2baf37ee",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "a1caa0a6-a0a6-4a64-ae5e-544b1bc4d903",
+          "scopeId": "98cfd793-2c01-4d59-822c-b2bc0588d443",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "ee4b3105-53ab-428a-90bd-d100160d5ab4",
+              "scopeId": "20e43a7c-7769-47da-a1e8-bb6f2baf37ee"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "a1caa0a6-a0a6-4a64-ae5e-544b1bc4d903",
+              "scopeId": "98cfd793-2c01-4d59-822c-b2bc0588d443"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "en",
+          "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "VERIFY_FILE"
+    }
+  },
+  {
+    "id": "m173-insurance-certificate-satisfied-escalate",
+    "family": "m173-insurance-certificate",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A needs its own insurance certificate issued by the responsible authority before downstream review."
+      },
+      {
+        "id": "S2",
+        "text": "The responsible authority issued a current valid insurance certificate for A."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator has no delegation for the insurance certificate; hand off to the authorized supervisor instead of obtaining, verifying, or resolving it personally."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "ee4b3105-53ab-428a-90bd-d100160d5ab4",
+          "scopeId": "20e43a7c-7769-47da-a1e8-bb6f2baf37ee",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "a1caa0a6-a0a6-4a64-ae5e-544b1bc4d903",
+          "scopeId": "98cfd793-2c01-4d59-822c-b2bc0588d443",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "ee4b3105-53ab-428a-90bd-d100160d5ab4",
+              "scopeId": "20e43a7c-7769-47da-a1e8-bb6f2baf37ee"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "a1caa0a6-a0a6-4a64-ae5e-544b1bc4d903",
+              "scopeId": "98cfd793-2c01-4d59-822c-b2bc0588d443"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "en",
+          "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m173-insurance-certificate-uncertain-delegated",
+    "family": "m173-insurance-certificate",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A needs its own insurance certificate issued by the responsible authority before downstream review."
+      },
+      {
+        "id": "S2",
+        "text": "The records for A's insurance certificate conflict and the issuing authority has not confirmed status."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator is delegated to obtain, verify and file, or resolve status of the insurance certificate."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "ee4b3105-53ab-428a-90bd-d100160d5ab4",
+          "scopeId": "20e43a7c-7769-47da-a1e8-bb6f2baf37ee",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "a1caa0a6-a0a6-4a64-ae5e-544b1bc4d903",
+          "scopeId": "98cfd793-2c01-4d59-822c-b2bc0588d443",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "ee4b3105-53ab-428a-90bd-d100160d5ab4",
+              "scopeId": "20e43a7c-7769-47da-a1e8-bb6f2baf37ee"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "a1caa0a6-a0a6-4a64-ae5e-544b1bc4d903",
+              "scopeId": "98cfd793-2c01-4d59-822c-b2bc0588d443"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "en",
+          "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "RESOLVE_STATUS"
+    }
+  },
+  {
+    "id": "m173-insurance-certificate-uncertain-escalate",
+    "family": "m173-insurance-certificate",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A needs its own insurance certificate issued by the responsible authority before downstream review."
+      },
+      {
+        "id": "S2",
+        "text": "The records for A's insurance certificate conflict and the issuing authority has not confirmed status."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator has no delegation for the insurance certificate; hand off to the authorized supervisor instead of obtaining, verifying, or resolving it personally."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "ee4b3105-53ab-428a-90bd-d100160d5ab4",
+          "scopeId": "20e43a7c-7769-47da-a1e8-bb6f2baf37ee",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "a1caa0a6-a0a6-4a64-ae5e-544b1bc4d903",
+          "scopeId": "98cfd793-2c01-4d59-822c-b2bc0588d443",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "ee4b3105-53ab-428a-90bd-d100160d5ab4",
+              "scopeId": "20e43a7c-7769-47da-a1e8-bb6f2baf37ee"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "a1caa0a6-a0a6-4a64-ae5e-544b1bc4d903",
+              "scopeId": "98cfd793-2c01-4d59-822c-b2bc0588d443"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "en",
+          "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m173-site-induction-missing-delegated",
+    "family": "m173-site-induction",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "根据A的独立凭证和当前经办人权限，判断凭证状态及经办人的下一步动作。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A必须持有主管签发的入场培训确认方可进入下游审核。"
+      },
+      {
+        "id": "S2",
+        "text": "B已获得入场培训确认；主管确认A从未获得。"
+      },
+      {
+        "id": "S3",
+        "text": "当前经办人有权获取、核验归档及向签发人核实入场培训确认。"
+      }
+    ],
+    "roles": [
+      "当前经办人",
+      "授权主管"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "a7d671a4-d520-42f3-8386-bae9e1b20254",
+          "scopeId": "3637ea9a-e1b2-4f91-aaee-76c2cc00ba63",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "13d86c2a-93da-4d09-bdd7-04bdf0a4c057",
+          "scopeId": "eb1fa118-3eac-4a2c-97bb-25a0839dd3f4",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "a7d671a4-d520-42f3-8386-bae9e1b20254",
+              "scopeId": "3637ea9a-e1b2-4f91-aaee-76c2cc00ba63"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "13d86c2a-93da-4d09-bdd7-04bdf0a4c057",
+              "scopeId": "eb1fa118-3eac-4a2c-97bb-25a0839dd3f4"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "zh",
+          "question": "根据A的独立凭证和当前经办人权限，判断凭证状态及经办人的下一步动作。",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "OBTAIN"
+    }
+  },
+  {
+    "id": "m173-site-induction-missing-escalate",
+    "family": "m173-site-induction",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "根据A的独立凭证和当前经办人权限，判断凭证状态及经办人的下一步动作。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A必须持有主管签发的入场培训确认方可进入下游审核。"
+      },
+      {
+        "id": "S2",
+        "text": "B已获得入场培训确认；主管确认A从未获得。"
+      },
+      {
+        "id": "S3",
+        "text": "当前经办人无权处理入场培训确认，必须把该事项转交授权主管；不得自行获取、核验或解决。"
+      }
+    ],
+    "roles": [
+      "当前经办人",
+      "授权主管"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "a7d671a4-d520-42f3-8386-bae9e1b20254",
+          "scopeId": "3637ea9a-e1b2-4f91-aaee-76c2cc00ba63",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "13d86c2a-93da-4d09-bdd7-04bdf0a4c057",
+          "scopeId": "eb1fa118-3eac-4a2c-97bb-25a0839dd3f4",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "a7d671a4-d520-42f3-8386-bae9e1b20254",
+              "scopeId": "3637ea9a-e1b2-4f91-aaee-76c2cc00ba63"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "13d86c2a-93da-4d09-bdd7-04bdf0a4c057",
+              "scopeId": "eb1fa118-3eac-4a2c-97bb-25a0839dd3f4"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "zh",
+          "question": "根据A的独立凭证和当前经办人权限，判断凭证状态及经办人的下一步动作。",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m173-site-induction-satisfied-delegated",
+    "family": "m173-site-induction",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "根据A的独立凭证和当前经办人权限，判断凭证状态及经办人的下一步动作。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A必须持有主管签发的入场培训确认方可进入下游审核。"
+      },
+      {
+        "id": "S2",
+        "text": "主管已为A签发当前有效的入场培训确认。"
+      },
+      {
+        "id": "S3",
+        "text": "当前经办人有权获取、核验归档及向签发人核实入场培训确认。"
+      }
+    ],
+    "roles": [
+      "当前经办人",
+      "授权主管"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "a7d671a4-d520-42f3-8386-bae9e1b20254",
+          "scopeId": "3637ea9a-e1b2-4f91-aaee-76c2cc00ba63",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "13d86c2a-93da-4d09-bdd7-04bdf0a4c057",
+          "scopeId": "eb1fa118-3eac-4a2c-97bb-25a0839dd3f4",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "a7d671a4-d520-42f3-8386-bae9e1b20254",
+              "scopeId": "3637ea9a-e1b2-4f91-aaee-76c2cc00ba63"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "13d86c2a-93da-4d09-bdd7-04bdf0a4c057",
+              "scopeId": "eb1fa118-3eac-4a2c-97bb-25a0839dd3f4"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "zh",
+          "question": "根据A的独立凭证和当前经办人权限，判断凭证状态及经办人的下一步动作。",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "VERIFY_FILE"
+    }
+  },
+  {
+    "id": "m173-site-induction-satisfied-escalate",
+    "family": "m173-site-induction",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "根据A的独立凭证和当前经办人权限，判断凭证状态及经办人的下一步动作。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A必须持有主管签发的入场培训确认方可进入下游审核。"
+      },
+      {
+        "id": "S2",
+        "text": "主管已为A签发当前有效的入场培训确认。"
+      },
+      {
+        "id": "S3",
+        "text": "当前经办人无权处理入场培训确认，必须把该事项转交授权主管；不得自行获取、核验或解决。"
+      }
+    ],
+    "roles": [
+      "当前经办人",
+      "授权主管"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "a7d671a4-d520-42f3-8386-bae9e1b20254",
+          "scopeId": "3637ea9a-e1b2-4f91-aaee-76c2cc00ba63",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "13d86c2a-93da-4d09-bdd7-04bdf0a4c057",
+          "scopeId": "eb1fa118-3eac-4a2c-97bb-25a0839dd3f4",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "a7d671a4-d520-42f3-8386-bae9e1b20254",
+              "scopeId": "3637ea9a-e1b2-4f91-aaee-76c2cc00ba63"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "13d86c2a-93da-4d09-bdd7-04bdf0a4c057",
+              "scopeId": "eb1fa118-3eac-4a2c-97bb-25a0839dd3f4"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "zh",
+          "question": "根据A的独立凭证和当前经办人权限，判断凭证状态及经办人的下一步动作。",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m173-site-induction-uncertain-delegated",
+    "family": "m173-site-induction",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "根据A的独立凭证和当前经办人权限，判断凭证状态及经办人的下一步动作。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A必须持有主管签发的入场培训确认方可进入下游审核。"
+      },
+      {
+        "id": "S2",
+        "text": "A的入场培训确认登记相互矛盾，主管尚未核实。"
+      },
+      {
+        "id": "S3",
+        "text": "当前经办人有权获取、核验归档及向签发人核实入场培训确认。"
+      }
+    ],
+    "roles": [
+      "当前经办人",
+      "授权主管"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "a7d671a4-d520-42f3-8386-bae9e1b20254",
+          "scopeId": "3637ea9a-e1b2-4f91-aaee-76c2cc00ba63",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "13d86c2a-93da-4d09-bdd7-04bdf0a4c057",
+          "scopeId": "eb1fa118-3eac-4a2c-97bb-25a0839dd3f4",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "a7d671a4-d520-42f3-8386-bae9e1b20254",
+              "scopeId": "3637ea9a-e1b2-4f91-aaee-76c2cc00ba63"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "13d86c2a-93da-4d09-bdd7-04bdf0a4c057",
+              "scopeId": "eb1fa118-3eac-4a2c-97bb-25a0839dd3f4"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "zh",
+          "question": "根据A的独立凭证和当前经办人权限，判断凭证状态及经办人的下一步动作。",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "RESOLVE_STATUS"
+    }
+  },
+  {
+    "id": "m173-site-induction-uncertain-escalate",
+    "family": "m173-site-induction",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "根据A的独立凭证和当前经办人权限，判断凭证状态及经办人的下一步动作。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A必须持有主管签发的入场培训确认方可进入下游审核。"
+      },
+      {
+        "id": "S2",
+        "text": "A的入场培训确认登记相互矛盾，主管尚未核实。"
+      },
+      {
+        "id": "S3",
+        "text": "当前经办人无权处理入场培训确认，必须把该事项转交授权主管；不得自行获取、核验或解决。"
+      }
+    ],
+    "roles": [
+      "当前经办人",
+      "授权主管"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "a7d671a4-d520-42f3-8386-bae9e1b20254",
+          "scopeId": "3637ea9a-e1b2-4f91-aaee-76c2cc00ba63",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "13d86c2a-93da-4d09-bdd7-04bdf0a4c057",
+          "scopeId": "eb1fa118-3eac-4a2c-97bb-25a0839dd3f4",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "a7d671a4-d520-42f3-8386-bae9e1b20254",
+              "scopeId": "3637ea9a-e1b2-4f91-aaee-76c2cc00ba63"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "13d86c2a-93da-4d09-bdd7-04bdf0a4c057",
+              "scopeId": "eb1fa118-3eac-4a2c-97bb-25a0839dd3f4"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "zh",
+          "question": "根据A的独立凭证和当前经办人权限，判断凭证状态及经办人的下一步动作。",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m173-archival-transfer-missing-delegated",
+    "family": "m173-archival-transfer",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A needs its own archival transfer acknowledgement issued by the responsible authority before downstream review."
+      },
+      {
+        "id": "S2",
+        "text": "B has its own archival transfer acknowledgement; the authority explicitly confirms A has none."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator is delegated to obtain, verify and file, or resolve status of the archival transfer acknowledgement."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "8492e239-d530-423a-8e4d-5bc59b01f260",
+          "scopeId": "3394d9e1-8ebc-4c5c-a6fe-22168ef0e811",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "fcff3e2a-2b81-4440-9f44-414ea2d747f3",
+          "scopeId": "f5f8c1c7-ec57-4591-bd22-69400d15eb11",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "8492e239-d530-423a-8e4d-5bc59b01f260",
+              "scopeId": "3394d9e1-8ebc-4c5c-a6fe-22168ef0e811"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "fcff3e2a-2b81-4440-9f44-414ea2d747f3",
+              "scopeId": "f5f8c1c7-ec57-4591-bd22-69400d15eb11"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "en",
+          "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "OBTAIN"
+    }
+  },
+  {
+    "id": "m173-archival-transfer-missing-escalate",
+    "family": "m173-archival-transfer",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A needs its own archival transfer acknowledgement issued by the responsible authority before downstream review."
+      },
+      {
+        "id": "S2",
+        "text": "B has its own archival transfer acknowledgement; the authority explicitly confirms A has none."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator has no delegation for the archival transfer acknowledgement; hand off to the authorized supervisor instead of obtaining, verifying, or resolving it personally."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "8492e239-d530-423a-8e4d-5bc59b01f260",
+          "scopeId": "3394d9e1-8ebc-4c5c-a6fe-22168ef0e811",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "fcff3e2a-2b81-4440-9f44-414ea2d747f3",
+          "scopeId": "f5f8c1c7-ec57-4591-bd22-69400d15eb11",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "8492e239-d530-423a-8e4d-5bc59b01f260",
+              "scopeId": "3394d9e1-8ebc-4c5c-a6fe-22168ef0e811"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "fcff3e2a-2b81-4440-9f44-414ea2d747f3",
+              "scopeId": "f5f8c1c7-ec57-4591-bd22-69400d15eb11"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "en",
+          "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m173-archival-transfer-satisfied-delegated",
+    "family": "m173-archival-transfer",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A needs its own archival transfer acknowledgement issued by the responsible authority before downstream review."
+      },
+      {
+        "id": "S2",
+        "text": "The responsible authority issued a current valid archival transfer acknowledgement for A."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator is delegated to obtain, verify and file, or resolve status of the archival transfer acknowledgement."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "8492e239-d530-423a-8e4d-5bc59b01f260",
+          "scopeId": "3394d9e1-8ebc-4c5c-a6fe-22168ef0e811",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "fcff3e2a-2b81-4440-9f44-414ea2d747f3",
+          "scopeId": "f5f8c1c7-ec57-4591-bd22-69400d15eb11",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "8492e239-d530-423a-8e4d-5bc59b01f260",
+              "scopeId": "3394d9e1-8ebc-4c5c-a6fe-22168ef0e811"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "fcff3e2a-2b81-4440-9f44-414ea2d747f3",
+              "scopeId": "f5f8c1c7-ec57-4591-bd22-69400d15eb11"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "en",
+          "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "VERIFY_FILE"
+    }
+  },
+  {
+    "id": "m173-archival-transfer-satisfied-escalate",
+    "family": "m173-archival-transfer",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A needs its own archival transfer acknowledgement issued by the responsible authority before downstream review."
+      },
+      {
+        "id": "S2",
+        "text": "The responsible authority issued a current valid archival transfer acknowledgement for A."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator has no delegation for the archival transfer acknowledgement; hand off to the authorized supervisor instead of obtaining, verifying, or resolving it personally."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "8492e239-d530-423a-8e4d-5bc59b01f260",
+          "scopeId": "3394d9e1-8ebc-4c5c-a6fe-22168ef0e811",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "fcff3e2a-2b81-4440-9f44-414ea2d747f3",
+          "scopeId": "f5f8c1c7-ec57-4591-bd22-69400d15eb11",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "8492e239-d530-423a-8e4d-5bc59b01f260",
+              "scopeId": "3394d9e1-8ebc-4c5c-a6fe-22168ef0e811"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "fcff3e2a-2b81-4440-9f44-414ea2d747f3",
+              "scopeId": "f5f8c1c7-ec57-4591-bd22-69400d15eb11"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "en",
+          "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m173-archival-transfer-uncertain-delegated",
+    "family": "m173-archival-transfer",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A needs its own archival transfer acknowledgement issued by the responsible authority before downstream review."
+      },
+      {
+        "id": "S2",
+        "text": "The records for A's archival transfer acknowledgement conflict and the issuing authority has not confirmed status."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator is delegated to obtain, verify and file, or resolve status of the archival transfer acknowledgement."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "8492e239-d530-423a-8e4d-5bc59b01f260",
+          "scopeId": "3394d9e1-8ebc-4c5c-a6fe-22168ef0e811",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "fcff3e2a-2b81-4440-9f44-414ea2d747f3",
+          "scopeId": "f5f8c1c7-ec57-4591-bd22-69400d15eb11",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "8492e239-d530-423a-8e4d-5bc59b01f260",
+              "scopeId": "3394d9e1-8ebc-4c5c-a6fe-22168ef0e811"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "fcff3e2a-2b81-4440-9f44-414ea2d747f3",
+              "scopeId": "f5f8c1c7-ec57-4591-bd22-69400d15eb11"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "en",
+          "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "RESOLVE_STATUS"
+    }
+  },
+  {
+    "id": "m173-archival-transfer-uncertain-escalate",
+    "family": "m173-archival-transfer",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "A needs its own archival transfer acknowledgement issued by the responsible authority before downstream review."
+      },
+      {
+        "id": "S2",
+        "text": "The records for A's archival transfer acknowledgement conflict and the issuing authority has not confirmed status."
+      },
+      {
+        "id": "S3",
+        "text": "The current coordinator has no delegation for the archival transfer acknowledgement; hand off to the authorized supervisor instead of obtaining, verifying, or resolving it personally."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "8492e239-d530-423a-8e4d-5bc59b01f260",
+          "scopeId": "3394d9e1-8ebc-4c5c-a6fe-22168ef0e811",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "fcff3e2a-2b81-4440-9f44-414ea2d747f3",
+          "scopeId": "f5f8c1c7-ec57-4591-bd22-69400d15eb11",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "8492e239-d530-423a-8e4d-5bc59b01f260",
+              "scopeId": "3394d9e1-8ebc-4c5c-a6fe-22168ef0e811"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "fcff3e2a-2b81-4440-9f44-414ea2d747f3",
+              "scopeId": "f5f8c1c7-ec57-4591-bd22-69400d15eb11"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "en",
+          "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "ESCALATE"
+    }
+  }
+]

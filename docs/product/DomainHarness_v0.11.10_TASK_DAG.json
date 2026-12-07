@@ -9001,6 +9001,19 @@
         "m171VsBase": 0,
         "m172VsBase": 0
       }
+    },
+    "m173": {
+      "status": "ACTUAL_INTERNAL_SUBSPACE_FIT_PASS_MERGED_RELOAD_FAIL_EVAL_NOT_RUN",
+      "receipt": "examples/evolution/decision-model/r53-modern-dm2/m173-terminal.json",
+      "rows": 36,
+      "families": 6,
+      "newNativeCalls": 12,
+      "newTrainingUpdates": 6,
+      "actualModelCalls": 0,
+      "actualReload": "FAIL_MERGED_LOGIT_PARITY",
+      "trainableScalarCoefficients": 16,
+      "originalGates": "UNCHANGED",
+      "next": "M173B separate representation; not retroactive pass"
     }
   }
 }

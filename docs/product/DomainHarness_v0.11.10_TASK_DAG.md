@@ -385,3 +385,7 @@ Node22 tests9/9; actual14 model calls/8 unique native receipts, exact8/8, ASK2/2
 
 ### M172 — 实际内部 Attention 适配及同输入业务对照
 用户授权后执行通道可用，原scope编译/原生数据/训练/重载/评价完整完成。Node22 SDK99/99，15条5族 train6/cal3/dev6，10唯一实际原生收据，零效果。真实 Q4 last block27 attn_output 四固定低秩方向4标量、21面板两轮接受更新，系数[-1,1,-1,-1]，trainCE0.501087→0.477922、cal0.515964→0.498188，96/48 assistant target tokens，峰9669MiB余6476MiB、17.26s。合并GGUF 98656bytes，实际重载8面板6.94s零scale全logit精确，合并train最大差.093424（冻结.1以内但接近）、cal5.72e-6，实际logit变化2.000887/1.921502，CE重载一致，非位级相等。实际base/M171/M172三server各10次生成，30/30 token parity、10/10请求一致、29/29+KV GPU、峰9515MiB、11.96s、清洁卸载；状态4/6、动作3/6、joint3/6、结构一致5/6、保留4/4三路线完全相同，零输出变化。明确技术可行而业务增益未证实；状态到动作固定映射，非完整Workflow产物。不能继续将四标量随机方向下降当作模型质量收益，后继M173应优先实测可微末层/冻结prefix、低资源内部LoRA或更大训练子空间，使用新族、真实独立行动选择、同训练/评价对照，不拟合M172 dev。原质量门/44 of68/#1859不变。
+
+
+### M173 actual scoped result
+16-coordinate internal training executed; merged rank16 reload parity failed (0.142434 > 0.1); no merged business evaluation or qualification. [Receipt](../../examples/evolution/decision-model/r53-modern-dm2/m173-terminal.json). M173B unmerged stack is separate alternate representation; original gates and 44/68 unchanged.

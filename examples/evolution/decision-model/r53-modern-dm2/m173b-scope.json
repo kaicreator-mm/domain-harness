@@ -27,6 +27,6 @@
   "status": "FROZEN_ALTERNATE_REPRESENTATION_NO_NEW_FIT",
   "priorMergedGate": "FAILED; train max absolute logit error 0.142434120178 > original 0.1, do not relax or use merged adapter",
   "method": "Reuse exact learned coefficients and rank-one factors as unmerged native adapter stack. In a separate process load two independently instantiated stacks, compare actual full-vocabulary logits and assistant-only CE, plus original fitted CE. Zero-scale and stack-to-stack max logit error <=0.02 and CE <=0.005, actual logit delta >1e-4. No new fit; evaluate only after technical stack pass. In business inference use nonzero scales only, preserve exact scale identity and no model effects. New representation only; not retroactive M173 pass.",
-  "stackManifestSHA256": "PENDING_PUBLISHED_MANIFEST",
+  "stackManifestSHA256": "f421c6a699330f615c3cb44bbce9000fd32358e39e850f961b6c5fffc0489ea8",
   "limits": "One new stack reload attempt and one matched eval attempt. Reference not loaded by model."
 }
