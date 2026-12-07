@@ -341,3 +341,7 @@ Frozen four families/eight rows, actual Node22 and SDK99/99, 10 unique native ca
 
 ### M163 — heterogeneous evidence residual actual experiment
 Actual D0 4 rows/8 native calls, facts exact but source-specific artifact 0/4. MiniCPM5 exact V100 resident, 4 actual proposals across 8 D1/D2 rows, all invalid ASK combinations rejected before native host; 0 model tool/advice calls. Dynamic synthesis NOT_EVALUATED, no fit, current attempt budget exhausted. Original gates/44 of68/#1859 pause unchanged.
+
+
+### M164 — isolated actual dynamic synthesis
+Actual D0 8 rows/16 tool calls, facts exact but source-specific artifact 0/8. MiniCPM5 direct actual advice under host-confirmed intent: 16 calls/32 native receipts, 16/16 structure, D1 0/8 D2 1/8 strict semantic artifacts, zero effects. Local positive, overall quality negative, no model proposal credit; next causal adaptation preparation, no fit or retry. Original gates/44 of68/#1859 pause unchanged.

@@ -8735,6 +8735,22 @@
       "gpuWallSeconds": 5.049538164981641,
       "peakMiB": 9509,
       "originalGates": "UNCHANGED"
+    },
+    "m164": {
+      "status": "ACTUAL_DYNAMIC_SYNTHESIS_LOCAL_POSITIVE_QUALITY_NEGATIVE",
+      "receipt": "examples/evolution/decision-model/r53-modern-dm2/m164-terminal.json",
+      "admission": "examples/evolution/decision-model/r53-modern-dm2/m164-residual-admission.json",
+      "scopeFreezeHead": "be450c915094391c5f03f5cfdec3d5f3252e4e8b",
+      "actualD0Calls": 16,
+      "modelAdviceCalls": 16,
+      "modelProposalCalls": 0,
+      "modelNativeCalls": 32,
+      "modelRows": 16,
+      "fullArtifactPass": 1,
+      "screenPass": 16,
+      "gpuWallSeconds": 19.500678437994793,
+      "peakMiB": 9509,
+      "originalGates": "UNCHANGED"
     }
   }
 }
