@@ -183,3 +183,18 @@
 
 - 实际SFT EXIT0，精确恢复已封存CPT，不重训；180原文/7958目标token/45更新，CE 1.41438727→0.72531322；45/45批次与冻结seed/数据身份匹配。累计正式69更新，原基座不变，权重重载logits差0、生成一致。最终8 FP32 tensor/724992参数/全部有限，权重与收据持久化Git。
 - 训练可行性、资产可恢复性、业务能力分别设门。训练loss下降不得直接升级能力资格，尤其跨词表CE不可直接横比。独立推理进程按原冻结36领域+6一般语言开发集执行；结果先封存再打分，不读heldout，不变更阈值，M03-LA开放。
+
+
+## M139 — 以Harness结构化领域残余为中心（R5.3候选）
+
+建立面向真实领域问题和Workflow的可重复模型生成/知识注入/评价/部署/消费/进化方法，确定多种机制适用边界；不是寻找通用最强模型。
+
+Before new data, model download, training or evaluation, record these fields in the scope contract and verify actual SDK/Workflow sources; implementation self-check, not a new independent approval node. If no residual, use native route and record no-model boundary. Existing completed scope remains historical; changed original scope requires owner approval and independent affected reference under existing policy.
+
+Stop a recipe family on frozen necessary-gate failure without incremental utility unless distinct causal mechanism supported by actual stage evidence. Do not add epochs or generic language probes by default. If problem is upstream structured extraction or deterministic binding, repair/reuse correct component rather than train DM2 to duplicate it. If requirement or utility unclear, return to scope contract; do not silently expand scope.
+
+Each implementation receipt includes scope id, residual reason, actual business metric, stronger native baseline, candidate mechanism, evidence and next stop/continue decision. If unrelated to residual domain utility or merely generic language expansion, do not execute; explicit scoped justification needed. No routine separate author/reviewer; cumulative independent final remains.
+
+All 68 nodes/116 static edges, original mandatory witness and language aggregate obligations, gatePolicy, frozen references, 44 scoped completions unchanged. New scope may proceed according to existing scopedReadiness. Original M03-LA dependency of M05-L/M04-T and M07 remains; changing mandatory version language scope needs explicit owner disposition and affected independent reference where required. No test tuning, no adoption/release, no claim of quality.
+
+M138实际语言负结果和Qwen阶段诊断见https://github.com/kaicreator-mm/domain-harness/issues/1856#issuecomment-7477851855；原始文件归档尚未完成。本次仅设计候选，未激活/训练/采用/发布。
