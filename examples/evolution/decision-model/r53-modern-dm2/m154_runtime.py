@@ -26,7 +26,15 @@ def verified_assets(acq,build):
  require(b.get("status")=="BUILD_PASS_STATIC_ONLY" and b.get("exitCode")==0 and b.get("sourceCommit")==UPSTREAM and b.get("arch")=="70","BUILD_RECEIPT")
  require(b.get("sourceArchiveSha256")==ARCHIVE_SHA and file_sha(R/"source.tar.gz")==ARCHIVE_SHA,"SOURCE_PIN")
  binary_sha=file_sha(SERVER);require(binary_sha==b["artifacts"]["build-sm70/bin/llama-server"],"BINARY_PIN")
- return {"modelSha256":MODEL_SHA,"runtimeCommit":UPSTREAM,"serverSha256":binary_sha,"sourceArchiveSha256":ARCHIVE_SHA,"acquisitionReceiptSha256":file_sha(acq),"buildReceiptSha256":file_sha(build)}
+ linkage=R/"linkage-01.json";l=read(linkage)
+ require(file_sha(linkage)=="e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b","LINKAGE_RECEIPT_PIN")
+ require(l["status"]=="STATIC_RUNTIME_PRECHECK_PASS" and l["serverSha256"]==binary_sha and l["buildReceiptSha256"]==file_sha(build),"LINKAGE_BUILD_PIN")
+ libs=l["librarySha256"];require(len(libs)==22,"LINKAGE_COUNT")
+ env={**os.environ,"LD_LIBRARY_PATH":str(TOOLCHAIN/"lib")+":"+str(TOOLCHAIN/"lib64")}
+ actual=subprocess.check_output(["ldd",str(SERVER)],env=env,text=True,timeout=30)
+ paths=set(re.findall(r"=>\s+(/\S+)\s+\(",actual));require("not found" not in actual and paths==set(libs),"LINKAGE_PATH_DRIFT")
+ require(all(file_sha(pathlib.Path(path))==expected for path,expected in libs.items()),"LINKAGE_CONTENT_DRIFT")
+ return {"modelSha256":MODEL_SHA,"runtimeCommit":UPSTREAM,"serverSha256":binary_sha,"sourceArchiveSha256":ARCHIVE_SHA,"acquisitionReceiptSha256":file_sha(acq),"buildReceiptSha256":file_sha(build),"linkageReceiptSha256":file_sha(linkage)}
 def args_for(port):
  return [str(SERVER),"-m",str(MODEL),"--host","127.0.0.1","--port",str(port),"--alias","m154-minicpm5-q4","--no-ui",
   "--device","CUDA0","--split-mode","none","--gpu-layers","all","--fit","off","--load-mode","none","--lazy-mode","off",
@@ -50,6 +58,9 @@ def memory():
  name,total,used,free=[x.strip() for x in s[0].split(",")]
  require("V100" in name,"V100_REQUIRED")
  return {"name":name,"totalMiB":int(total),"usedMiB":int(used),"freeMiB":int(free)}
+def headroom(initial,peak):
+ # Respect driver-reserved capacity and actual pre-load available memory.
+ return min(initial["totalMiB"]-peak,initial["freeMiB"]-max(0,peak-initial["usedMiB"]))
 def idle():
  p=subprocess.check_output(["nvidia-smi","--query-compute-apps=pid","--format=csv,noheader,nounits"],text=True,timeout=10)
  require(not any(x.strip().isdigit() for x in p.splitlines()),"GPU_BUSY")
@@ -116,9 +127,9 @@ def validate(acq,build,out,attempt,remaining_seconds):
    finally:
     signal.alarm(0);signal.signal(signal.SIGALRM,old);stop(monitor)
   samples=[int(x.strip()) for x in csv.read_text().splitlines() if x.strip().isdigit()]
-  peak=max(samples,default=initial["usedMiB"]);headroom=initial["totalMiB"]-peak
-  passed=not error and len(probes)==2 and len(samples)>5 and headroom>=1024 and memory()["usedMiB"]<100
-  rec={**pins,"schema":"dh-m154-mc01-technical/v1","status":"TECH_PASS" if passed else "TECH_NOT_PASS_REVIEW_BUDGET","attempt":attempt,"gpuWallSeconds":time.monotonic()-start,"initial":initial,"peakMiB":peak,"headroomMiB":headroom,"gpuSamples":len(samples),"gpuCsvSha256":file_sha(csv),"context":4096,"parallel":1,"fullGpuWeights":passed and all(x["residency"]["fullGpuWeights"] for x in probes),"reloadPass":len(probes)==2,"probes":probes,"error":error,"qualification":"NOT_EVALUATED","businessEvaluation":"NOT_RUN"}
+  peak=max(samples,default=initial["usedMiB"]);margin=headroom(initial,peak);wall=time.monotonic()-start
+  passed=not error and len(probes)==2 and len(samples)>5 and margin>=1024 and wall<=remaining_seconds and memory()["usedMiB"]<100
+  rec={**pins,"schema":"dh-m154-mc01-technical/v1","status":"TECH_PASS" if passed else "TECH_NOT_PASS_REVIEW_BUDGET","attempt":attempt,"gpuWallSeconds":wall,"initial":initial,"peakMiB":peak,"headroomMiB":margin,"gpuSamples":len(samples),"gpuCsvSha256":file_sha(csv),"context":4096,"parallel":1,"fullGpuWeights":passed and all(x["residency"]["fullGpuWeights"] for x in probes),"reloadPass":len(probes)==2,"probes":probes,"error":error,"qualification":"NOT_EVALUATED","businessEvaluation":"NOT_RUN"}
   atomic(out/"technical-receipt.json",rec);print(json.dumps(rec),flush=True)
   return 0 if passed else 1
 if __name__=="__main__":

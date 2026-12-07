@@ -13,6 +13,9 @@ class Test(unittest.TestCase):
   with self.assertRaises(ValueError):m.analyze_log(self.valid().replace("8700.00","50.00"))
  def test_host_kv(self):
   with self.assertRaises(ValueError):m.analyze_log(self.valid().replace("CUDA0 KV","CPU KV"))
+ def test_driver_reserved_headroom(self):
+  self.assertEqual(m.headroom({"totalMiB":16384,"freeMiB":15833,"usedMiB":0},15000),833)
+  self.assertEqual(m.headroom({"totalMiB":16384,"freeMiB":15800,"usedMiB":50},14000),1850)
  def test_flags(self):
   a=m.args_for(9999)
   for k,v in [("--fit","off"),("--gpu-layers","all"),("--device","CUDA0"),("--ctx-size","4096"),("--parallel","1"),("--load-mode","none"),("--lazy-mode","off"),("--host","127.0.0.1")]:

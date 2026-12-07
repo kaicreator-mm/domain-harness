@@ -46,7 +46,7 @@ def run(acq,build,prior_paths,node,panel,out,attempt,remaining):
     if server is not None:rt.stop(server)
     if monitor is not None:rt.stop(monitor)
   samples=[int(x.strip()) for x in (out/"gpu.csv").read_text().splitlines() if x.strip().isdigit()]
-  peak=max(samples,default=initial["usedMiB"]);headroom=initial["totalMiB"]-peak;clean=rt.memory()["usedMiB"]<100;wall=time.monotonic()-start
+  peak=max(samples,default=initial["usedMiB"]);headroom=rt.headroom(initial,peak);clean=rt.memory()["usedMiB"]<100;wall=time.monotonic()-start
   ok=not error and rec is not None and rec["cases"]==16 and rec["modelCalls"]<=24 and rec["actualNativeCalls"]<=32 and rec["effects"]==0 and len(samples)>5 and headroom>=1024 and clean and used+wall<=3600
   result={"schema":"dh-m155-mc03-run/v1","status":"ACTUAL_DEV_COMPLETE_PENDING_SEMANTIC_REVIEW" if ok else "BLOCKED_OR_RESOURCE_FAIL_NO_QUALITY_CREDIT","attempt":attempt,"gpuWallSeconds":wall,"cumulativeGpuWallSeconds":used+wall,"priorReceiptSha256":[rt.file_sha(p) for p in prior_paths],**pins,"initial":initial,"peakMiB":peak,"headroomMiB":headroom,"gpuSamples":len(samples),"gpuCsvSha256":rt.file_sha(out/"gpu.csv"),"serverLogSha256":rt.file_sha(out/"server.log"),"residency":residency,"cleanUnload":clean,"evaluation":rec,"error":error,"heldout":"NOT_READ","qualification":"NOT_EVALUATED"}
   mc.atomic(out/"mc03-run-receipt.json",result);print(json.dumps(result),flush=True);return 0 if ok else 1
