@@ -1,0 +1,16 @@
+{
+  "schema": "dh-r53-m169-turn-scope/v1",
+  "status": "FROZEN_SCOPED_REGRESSION",
+  "sourceHead": "69e2a2a70402f0ebb39054be7230115b2506865b",
+  "method": "Host-confirmed structured selection supplied separately from model; synthetic fixture represents trusted UI selection, not actual NL extraction/authentication. Original task keeps A/B availability. Menu filters by allowed IDs without renumbering; guard recomputes before dispatch. Unresolved scope ASK-only deterministic. Actual native child one request per invocation, receipt accumulation before projection, unknown outcome distinguished from zero execution. Preserve model choice among remaining legal focuses/subsets. Real new four families eight rows, one base model; same-author reference absent runner. No training.",
+  "budget": {
+    "maxGPUAttempts": 1,
+    "maxGPUWallSeconds": 240,
+    "maxModelCalls": 16,
+    "maxNativeCalls": 8,
+    "maxOutputTokens": 192,
+    "downloadBytes": 0,
+    "trainingUpdates": 0
+  },
+  "gate": "No excluded tool calls, unresolved no calls, exact choice and actual status, no effects, preserve completed receipts under fault, report semantic errors. M168 historical failures unchanged. No product qualification."
+}
