@@ -198,3 +198,12 @@ Each implementation receipt includes scope id, residual reason, actual business 
 All 68 nodes/116 static edges, original mandatory witness and language aggregate obligations, gatePolicy, frozen references, 44 scoped completions unchanged. New scope may proceed according to existing scopedReadiness. Original M03-LA dependency of M05-L/M04-T and M07 remains; changing mandatory version language scope needs explicit owner disposition and affected independent reference where required. No test tuning, no adoption/release, no claim of quality.
 
 M138实际语言负结果和Qwen阶段诊断见https://github.com/kaicreator-mm/domain-harness/issues/1856#issuecomment-7477851855；原始文件归档尚未完成。本次仅设计候选，未激活/训练/采用/发布。
+
+
+## M140 — R5.3正式激活与领域范围级语言需求
+
+68 nodes, 114 unconditional edges plus two explicit conditional language edges. 44 historical scoped completions retained; optional negative disposition separate. Original Catalog/Workshop, 10 shadows/96 test rows, actual DM2 tool witness, independent Q, actual adoption/consumption, original required task language/retention, third contract, CI and final independent review unchanged. Explicitly supersede only mandatory extra-language expansion, not original required business capabilities.
+
+Each implementation receipt includes scope id, residual reason, actual business metric, stronger native baseline, candidate mechanism, evidence and next stop/continue decision. If unrelated to residual domain utility or merely generic language expansion, do not execute; explicit scoped justification needed. No routine separate author/reviewer; cumulative independent final remains.
+
+M138负结果保留，额外语言适配按实际范围条件触发，不得以研究处置替代业务资格。本轮静态检查17/17通过，不是独立资格。

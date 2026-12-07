@@ -1,6 +1,6 @@
 {
   "schema": "dh-v01110-task-dag/r5-candidate",
-  "status": "ACTIVE_R5_2",
+  "status": "ACTIVE_R5_3",
   "versionMaster": 1847,
   "pr": 1855,
   "previousActiveHead": "815c765865400153149657a70165986d751cf46d",
@@ -31,11 +31,11 @@
       ]
     },
     "DM2": {
-      "role": "domain dynamic content and residual semantic intent workhorse",
+      "role": "Harness-native residual domain understanding, reasoning and dynamic content generation",
       "researchMaxParametersExclusive": 10000000000,
-      "training": "pretrained base + domain/language adaptation",
+      "training": "Pretrained base plus evidence-selected domain adaptation or knowledge/context injection; no mandatory tuning or language expansion",
       "branch": "L and conditional C",
-      "languageAdaptationScope": "DM2 only for application model language expansion; DM3 external capabilities conditional",
+      "languageAdaptationScope": "Additional language expansion only where registered scope requires it; original task language/retention preserved.",
       "portfolio": [
         "LR01",
         "LR02",
@@ -44,7 +44,9 @@
         "LR04A",
         "LR04B",
         "LR05"
-      ]
+      ],
+      "input": "Structured intent and typed domain state, eligible knowledge/tool descriptors and observed results; optional irreducible text",
+      "output": "Typed/validated dynamic artifact or residual semantic analysis; natural-language output only where task requires it"
     },
     "DM3": {
       "role": "approved external strong model for evolution, gray data candidates, teacher and exceptional fallback",
@@ -96,7 +98,8 @@
       "ER01"
     ],
     "dm1StructuredOnly": "DM1 accepts structured decision-time state, typed numeric/categorical/relational knowledge and eligible candidate/tool/binding descriptors only; natural-language parsing/generation, tokenizers, vocabulary/CPT and language adaptation/retention are outside DM1. Text labels/IDs are opaque binding identifiers, not linguistic features; use structured projection before DM1 when originating in language. DM2 owns application natural-language/language expansion; DM3 may assist subject to policy. Historical text-intent evidence retained in its original scope, not DM1 qualification; preserve original required witnesses and references, no silent reassignment or cancellation.",
-    "executionPolicy": "R5.2 single-owner: actual implementation and verification in one workflow; no mandatory cross-conversation custody or authorization for ordinary internal research. Keep technical gates, frozen test separation, actual scope qualification, actual business witnesses, external-call/adoption authority and one cumulative independent final review."
+    "executionPolicy": "R5.2 single-owner: actual implementation and verification in one workflow; no mandatory cross-conversation custody or authorization for ordinary internal research. Keep technical gates, frozen test separation, actual scope qualification, actual business witnesses, external-call/adoption authority and one cumulative independent final review. R5.3 domain-first and conditional extra-language expansion active.",
+    "dm2DomainFirst": "建立面向真实领域问题和Workflow的可重复模型生成/知识注入/评价/部署/消费/进化方法，确定多种机制适用边界；不是寻找通用最强模型。 Each implementation receipt includes scope id, residual reason, actual business metric, stronger native baseline, candidate mechanism, evidence and next stop/continue decision. If unrelated to residual domain utility or merely generic language expansion, do not execute; explicit scoped justification needed. No routine separate author/reviewer; cumulative independent final remains."
   },
   "historicalEvidence": [
     {
@@ -263,7 +266,8 @@
       "reuseFrom": "M01-L2,M01-L; candidate matrix, S0, D0–D4",
       "resources": "CPU/PREP",
       "receiptRef": "examples/evolution/decision-model/r4-m01-task-scopes.json",
-      "role": "DM2"
+      "role": "DM2",
+      "r5_3ExecutionClause": "先核对Interaction/Intent、Workflow实际结构化接口与可确定化边界，登记真实领域残余。"
     },
     {
       "id": "M02-B",
@@ -534,7 +538,8 @@
         "actualNativeCalls": 0,
         "necessaryBusinessGate": "NOT_ESTIMABLE",
         "historicalBaseTunedNegativeRetained": true
-      }
+      },
+      "r5_3ExecutionClause": "实际领域产物与工具结果消费是质量中心；原工具witness和native/base/tuned对照严格保留。"
     },
     {
       "id": "M03-LA",
@@ -542,9 +547,9 @@
         "M02-LA",
         "M03-L2"
       ],
-      "priority": "P1",
+      "priority": "P2",
       "kind": "REQUIRED",
-      "status": "IN_PROGRESS_A3_ACTUAL_FULL_FIT_RELOAD_PASS_DEV_RUNNING",
+      "status": "DONE_DISPOSITION_SCOPED_OPTIONAL_EXTRA_LANGUAGE_NEGATIVE",
       "deliverable": "DM2 语言扩展与保持方法实证",
       "exitEvidence": "复用 M03-L2 直接适配对照仅当同语料/任务/源版本/预算适用；否则最小必要匹配控制；实际原词表语言 CPT vs 条件词表扩展及任务适配，保持原语言/领域，测量新语言增长；不要求全候选；训练和开发评价同节点",
       "reuseFrom": "M03-LA,M04-L; A0–A6; R14 tokenizer; M03-L2 actual comparator",
@@ -624,6 +629,16 @@
         "actualUpdates": 69,
         "adapterSha256": "4f4c7d85aab29b11129109a61536d6418591f14705c3ce545529369aec020177",
         "devJob": "job_01M97X9EFZ00S5946FADP878VY"
+      },
+      "r5_3ExecutionClause": "语言扩展仅按注册实际必要范围实施；现有A0-A3负结果封存，停止同配方族；原版本必需语言义务未解决，不自动豁免。",
+      "r5_3Disposition": {
+        "issueComment": 7477851855,
+        "quality": "FAIL_DEVELOPMENT",
+        "actualCases": 42,
+        "domainSemantic": 0,
+        "myGeneral": 0,
+        "qualified": false,
+        "reopen": "Actual required scope plus distinct mechanism"
       }
     },
     {
@@ -660,8 +675,7 @@
       "id": "M04-T",
       "depends": [
         "M04-B2",
-        "M04-L2",
-        "M03-LA"
+        "M04-L2"
       ],
       "priority": "P0",
       "kind": "REQUIRED",
@@ -670,7 +684,15 @@
       "exitEvidence": "从实际两类训练抽取通用/专业差异；复用配置、编译、训练、评价、资产接口；原两个真实业务模型 train/eval/deploy/consume 仍由最终链兑现；第三不同契约配置可执行且不改通用编译器（不强制第三 GPU 训练）；以独立任务参考测量复用，不把配置测试冒充业务采用；准备阶段以当前可执行模板和适用 adapter 做第三不同契约配置扩展（不改通用编译器）；旧 fixture 仅在契约不变且适用时复用，不能代替新方法验证；待各角色采用后以实际部署/反馈/rollback 收据在 M07 完成方法收束",
       "reuseFrom": "M04-T,M01t–M07t; DOMAIN_TRAINING_TEMPLATE; existing third-contract fixture",
       "resources": "CPU/PREP",
-      "role": "INTEGRATION"
+      "role": "INTEGRATION",
+      "r5_3ConditionalDepends": [
+        {
+          "from": "M03-LA",
+          "to": "M04-T",
+          "when": "registered version-required scope requires extra language expansion"
+        }
+      ],
+      "r5_3ExecutionClause": "Only registered required extra-language scope requires M03-LA; unknown blocks, explicit N/A reason necessary. Original required business task language/retention and actual evidence remain."
     },
     {
       "id": "M05-B",
@@ -694,8 +716,7 @@
     {
       "id": "M05-L",
       "depends": [
-        "M04-L2",
-        "M03-LA"
+        "M04-L2"
       ],
       "priority": "P0",
       "kind": "REQUIRED",
@@ -704,7 +725,15 @@
       "exitEvidence": "语言与领域证据联合选择目标候选（非强制采用词表改造）；精确 base/adapter/tokenizer/plan/receipt/quality，实际目标运行资源/重载/必要量化；DM1资产无需等此节点；可在 L 研究前准备非采用资产工具；逐 scope 执行 gatePolicy.scopeArtifactDependencies：冻结候选与 runtime representation、projection/schema/adapter、route manifest、contract/reference/threshold pins。必要 mixed scope 须有匹配 M04-C receipt，新增/变化且需跨角色路由证据的 scope 须有匹配 M04-X receipt；不适用需有依据，不得按未知/待定放行。Standalone 不依赖其他角色研究，仅冻结自身已验证范围；仅新增/变化的R5 portfolio scope 必须匹配 LR05 的方案证据与独立新增参考。原不变scope不等待整个portfolio；多候选分别冻结/核定，不能借用另一候选资格。；按scopedReadiness区分原scope硬前驱和新增scope实际等价开发证据；受影响原witness后继须Owner批准及独立封存；实际部署形态于本节点冻结，语言/保持证据在适用时必须存在；任何未知、未匹配、变化范围不得沿用资格。",
       "reuseFrom": "M05; prior asset/reload/quant tooling; R14 source/decision export",
       "resources": "V100_CPU_GPU_GUARDED",
-      "role": "DM2"
+      "role": "DM2",
+      "r5_3ConditionalDepends": [
+        {
+          "from": "M03-LA",
+          "to": "M05-L",
+          "when": "registered scope.languageExpansionRequirement == REQUIRED"
+        }
+      ],
+      "r5_3ExecutionClause": "Only registered required extra-language scope requires M03-LA; unknown blocks, explicit N/A reason necessary. Original required business task language/retention and actual evidence remain."
     },
     {
       "id": "M04-QB",
@@ -782,7 +811,8 @@
       "exitEvidence": "实际合格资产在两真实业务见证中的后续任务消费（各角色授权后可独立采集，累计验收时完整）；实际路由/反馈/rollback、跨契约模板与语言建设方法复用、受影响累计回归、exact Woodpecker CI、独立最终验收。角色独立失败/拒绝不能释放采用成功依赖；未完成明确阻塞，Owner 决定范围调整而非伪造完成；不发布；逐实际业务 witness 校验 contract/reference/candidate/representation/projection/route/qualification/adoption/consumed result 全链 crosswalk（原 Catalog/Workshop、十项 shadow/96条测试适用性或经 Owner 明确批准的后继范围）；核实 DM2 独立工具 witness 及实际合格消费；C/X 所需范围与实际采用资产和结果严格匹配，不能以两个不同资产的证据拼接，未覆盖的变化需重新核定。汇总本角色采用后即采集的 future-task、feedback/rollback 实际收据并更新可执行模板和经验/限制/下一次复用步骤，不能只引用采用前 M04-T。；累计提交三角色方案资产与实际差异化实验、适用边界、方法模板及负证据；E条件性未调用须有明确理由且不宣称provider质量；实际必需DM3范围未核定/未授权阻塞该scope与必需交付，Owner决定变化。新增被选用scope必须有精确资格和真实消费，不要求每研究候选合格。；E 依赖以实际任务处置收据为准，未授权可选范围的 DONE_DISPOSITION_SCOPED 不等同 provider QUALIFIED/ADOPTED；版本必需范围缺精确实际资格/消费不放行。；按scopedReadiness保留所有aggregate静态依赖及原必需witness，逐scope核对实际收据；按teacherBenefitClosure对账全部已消费教师资产，必需收益缺失阻塞或Owner明确调整范围，未测/负结果不得当正证据。；R5.1另核定D1-12 DM1模型系列、训练模式、边界目录和可重复新领域研究交付；不得替代原独立资格、采用或业务witness。",
       "reuseFrom": "M07a/b/c/t; prior demos/CI and evolution principles",
       "resources": "V100_CPU_GPU_GUARDED",
-      "role": "INTEGRATION"
+      "role": "INTEGRATION",
+      "r5_3ExecutionClause": "Keep original actual business/tool witnesses, independent qualification, adoption, consumption, third contract, CI and final review. Optional extra-language negative disposition is not quality; all required language/retention evidence remains necessary."
     },
     {
       "id": "BR01",
@@ -1042,7 +1072,8 @@
         "formalTraining": "BLOCKED_PENDING_LR03D_LR03I",
         "originalScopePreserved": true,
         "execution": "examples/evolution/decision-model/r52-dm2-compact/m115-lr02-registration-execution.json"
-      }
+      },
+      "r5_3ExecutionClause": "按R5.3 scopeAdmission注册实际残余合同、强native对照、业务产物及语言适用性；既有完成范围不重审。"
     },
     {
       "id": "LR03D",
@@ -1076,7 +1107,8 @@
         "authority": "SELF_AUTHORED_RESEARCH_ONLY",
         "finalIndependentHeldout": "PENDING_AFTER_CANDIDATE_FREEZE",
         "formalDevelopmentReady": true
-      }
+      },
+      "r5_3ExecutionClause": "新/受影响范围用真实结构化输入及领域状态、知识、工具结果构建split；避免原始语言文本任务替代领域问题。"
     },
     {
       "id": "LR03I",
@@ -1153,7 +1185,8 @@
         "newCatalogCalls": 0,
         "formalReference": "PENDING_LR03D",
         "formalTraining": "BLOCKED_PENDING_LR03D_LR04A_RECIPE"
-      }
+      },
+      "r5_3ExecutionClause": "优先现有SDK/Ext/formal-tools实际接口及确定性绑定，不新增专用执行框架。"
     },
     {
       "id": "LR04A",
@@ -1207,7 +1240,8 @@
         "recipe": "examples/evolution/decision-model/r52-dm2-compact/m127-lr04b-recipe.json",
         "recipeBlob": "ded2db2a6171b780088998b45463bb204becff13",
         "formalFit": 0
-      }
+      },
+      "r5_3ExecutionClause": "优先D0/D1/D2同任务同输入真实对照；历史直接文本路线只在可比时复用。"
     },
     {
       "id": "LR04B",
@@ -1217,7 +1251,7 @@
       ],
       "priority": "P0",
       "kind": "experiment",
-      "status": "IN_PROGRESS_ACTUAL_QWEN_INTERNAL_LORA_NEGATIVE_INCREMENTAL_QUALITY",
+      "status": "IN_PROGRESS_R53_HARNESS_STRUCTURED_RESIDUAL_CONTRACT_AUDIT",
       "deliverable": "针对性训练、知识/流程/语言及实际业务对比",
       "exitEvidence": "按实际缺口选择紧凑语义SFT、LoRA/内部层适配、检索、CPT、蒸馏或组合；实际更新/重载并与低成本基线同scope对比；保留原M04-L2必须的真实DM2提议→原生绑定→实际工具→DM2消费→可验证内容，零未授权效果。新语言/保持仍由M03-LA与对应独立参考证明；无法达标记阻塞，不能以loss/JSON代替业务质量。；实际使用教师数据时按teacherBenefitClosure记录独立数据seal、授权、实际训练split/recipe与候选，预声明适用对照，保存实际消费、增益/负结果及独立效用核定；未使用不新增实验。",
       "reuseFrom": [
@@ -1278,7 +1312,8 @@
           "context": 9
         },
         "quality": "FAIL_DEVELOPMENT"
-      }
+      },
+      "r5_3ExecutionClause": "围绕业务残余缺口进行有界机制干预，先结构化输入/知识/流程消费对照，再按收益需要训练；不得用oracle代替DM2实际工具witness。"
     },
     {
       "id": "LR05",
@@ -1296,7 +1331,8 @@
         "M04-T",
         "M03-LA"
       ],
-      "resources": "ChatGPT/CPU"
+      "resources": "ChatGPT/CPU",
+      "r5_3ExecutionClause": "输出多基模/知识注入/训练机制及范围级可执行领域模型生成、评价和部署模板；记录不需要模型的范围及负面边界。"
     },
     {
       "id": "ER01",
@@ -2108,8 +2144,8 @@
     "D1-12",
     "M07"
   ],
-  "conditionalResolution": "R4 C/X exact scope conditional artifacts unchanged. E role independent, actual external provider use remains conditional and must be authorized; explicit not-applicable vs blocked-not-validated. New portfolio/teacher/role dependencies conditional by consumed immutable scope asset, not static cross-role barriers.",
-  "completionPolicy": "Task actual work, negative result, development selection, independent qualification, authorized adoption and real consumption are distinct. Role-specific M04-QB/QL and M06-B/L are hard dependencies for their own role only; refusal/blocked is not success. M07 cumulative requires both role adoptions, cross-role witness, conditional C resolution and method transfer including language witness. Subsequent real consumption may be collected per role after its adoption, no need to wait for M07 cumulative. Explicit Owner change required if core role or witness cannot qualify. No new independent test tuning, no release. Scope-bound conditional artifact dependencies in gatePolicy apply before affected M05/Q/M06; no unresolved requirement can release affected scope. M07 checks identity and witness crosswalk and finalizes methods from per-role post-adoption receipts. Independent findings closed by #1847/7441866777; R4 activated on Owner continuation. R5 adds three role-specific portfolios and actual comparisons, conditional asset dependencies, final version join only. New role research cannot waive independent qualification or actual required business witnesses. R5 activated after #1847/7444620722 and Owner continuation; no model candidate promotion without exact independent model qualification. Scope substep readiness and teacher benefit closure are defined in gatePolicy.r5Portfolio; aggregate closure remains unchanged, no activation before targeted delta and Owner confirmation.",
+  "conditionalResolution": "R4 C/X exact scope conditional artifacts unchanged. E role independent, actual external provider use remains conditional and must be authorized; explicit not-applicable vs blocked-not-validated. New portfolio/teacher/role dependencies conditional by consumed immutable scope asset, not static cross-role barriers. R5.3 conditional language edges and registered requirement apply; unknown blocks, negative optional disposition is not qualification.",
+  "completionPolicy": "Task actual work, negative result, development selection, independent qualification, authorized adoption and real consumption are distinct. Role-specific M04-QB/QL and M06-B/L are hard dependencies for their own role only; refusal/blocked is not success. M07 cumulative requires both role adoptions, cross-role witness, conditional C resolution and method transfer including language witness. Subsequent real consumption may be collected per role after its adoption, no need to wait for M07 cumulative. Explicit Owner change required if core role or witness cannot qualify. No new independent test tuning, no release. Scope-bound conditional artifact dependencies in gatePolicy apply before affected M05/Q/M06; no unresolved requirement can release affected scope. M07 checks identity and witness crosswalk and finalizes methods from per-role post-adoption receipts. Independent findings closed by #1847/7441866777; R4 activated on Owner continuation. R5 adds three role-specific portfolios and actual comparisons, conditional asset dependencies, final version join only. New role research cannot waive independent qualification or actual required business witnesses. R5 activated after #1847/7444620722 and Owner continuation; no model candidate promotion without exact independent model qualification. Scope substep readiness and teacher benefit closure are defined in gatePolicy.r5Portfolio; aggregate closure remains unchanged, no activation before targeted delta and Owner confirmation. Owner-approved R5.3 defers additional language expansion only. M04-T/M07 retain actual method transfer, negative language evidence, applicable required language/retention, original actual business and qualification gates.",
   "resourcePolicy": "ChatGPT-side preparation/GitHub; specialist execution V100 durable workspace; aliyun-sg transport only; CPU small models, GPU occupancy check+lease; no interruption of other jobs, prepare independent work in parallel.",
   "gatePolicy": {
     "beforeFormalTraining": [
@@ -2328,7 +2364,9 @@
           "applicablePredecessorReceipts",
           "languageRequirement",
           "versionRequired",
-          "teacherBenefitRequirement"
+          "teacherBenefitRequirement",
+          "languageExpansionRequirement",
+          "languageExpansionReason"
         ],
         "unknownBlocksAffectedScope": true,
         "scopeChange": "new immutable identity; affected scope only; preserve original seals"
@@ -2342,7 +2380,7 @@
           "LR03D",
           "LR03I"
         ],
-        "rules": "new scope independent reference sealed before actual formal train; fixture only before seal; existing M02-B/M02-L2/M02-LA still required for original contracts"
+        "rules": "new scope independent reference sealed before actual formal train; fixture only before seal; existing M02-B/M02-L2/M02-LA still required for original contracts M02-LA applies when extra-language adaptation is registered as required; original business language requirements retained."
       },
       "portfolioArtifact": {
         "when": "new/changed R5 portfolio scope selected for qualification",
@@ -2448,12 +2486,12 @@
           "m07": "Evaluate E receipt at purpose/scope granularity: applicable actual required consumption must match qualification/authority/actual outcome; unchanged original conditional external use may close with explicit optional/no-need nonqualification disposition. Unknown need or missing actual required consumption blocks version delivery. No completed optional disposition is counted as provider quality/adoption."
         }
       },
-      "finalJoin": "M07 preserves all R4 required witnesses/adoptions and adds BR05/LR05/ER06V disposition and actual selected scope evidence; negative research outcome != adoption; necessary DM3 blocked scope cannot pass. Template finalizes from real consumption receipts; no release. Apply scopedReadiness.aggregateJoin and teacherBenefitClosure.finalReconciliation; partial portfolio releases do not close aggregate or original obligations.",
+      "finalJoin": "M07 preserves all R4 required witnesses/adoptions and adds BR05/LR05/ER06V disposition and actual selected scope evidence; negative research outcome != adoption; necessary DM3 blocked scope cannot pass. Template finalizes from real consumption receipts; no release. Apply scopedReadiness.aggregateJoin and teacherBenefitClosure.finalReconciliation; partial portfolio releases do not close aggregate or original obligations. R5.3 explicit additional-language exception only.",
       "scopedReadiness": {
         "version": 1,
         "sourceReview": "#1847/7444278735 R5-P1-01",
         "semantics": {
-          "staticEdges": "All existing static depends edges govern aggregate node closure. They are never deleted or bypassed at version join. Scope substeps may run on validated exact applicable predecessor receipts without marking unrelated scope or aggregate node complete. M07 itself is aggregate only.",
+          "staticEdges": "All existing static depends edges govern aggregate node closure. They are never deleted or bypassed at version join. Scope substeps may run on validated exact applicable predecessor receipts without marking unrelated scope or aggregate node complete. M07 itself is aggregate only. R5.3 explicitly conditionalizes two extra-language edges; other static edges remain.",
           "registration": "BR02/LR02/ER02 register immutable scope contract, original/new/affected-successor classification, candidate options, applicable predecessor per stage, mandatory witness crosswalk and evidence type, required/NOT_APPLICABLE with explicit reason, language/mixed/route/authority requirements. UNRESOLVED, absent or unregistered scope/predicate blocks affected scope. Actual candidate and development/representation pins are appended as immutable successor records at the stage where produced; never mutate a previously qualified identity.",
           "receiptValidation": "For each stage validate producer node, scopeId, contractDigest, referenceSealDigest when required, candidateDigest once selected, development evidence digest at development/portfolio, relevant artifact digests and status. Receipt is immutable and content-addressed; validate predecessor chain and applicable independent reference, actual evidence, authority, typed guard and crosswalk, not merely status or presence. A shared historical receipt must have exact scope compatibility with explicit crosswalk; an affected original witness requires Owner-approved successor contract and independently sealed affected reference, not unrelated evidence. Failure/unknown/stale/mismatch blocks affected scope. Aggregate COMPLETE is never by itself scope evidence.",
           "identityStages": {
@@ -2493,7 +2531,7 @@
             ]
           },
           "representation": "BR05/LR05/ER05 may publish a development receipt with representation requirement but no invented runtime digest; M05-B/L or ER05 deployment/service preparation pins actual runtimeRepresentationDigest before independent Q. If representation/projection/route differs from development or prior Q, record affected evidence and independent affected reference where needed, freeze new identity, requalify. Deployment and qualification/adoption must match all deployment identity fields and applicable C/X/authority artifact pins. No carryover from different candidate.",
-          "default": "For nodes not explicitly mapped below, resolve existing depends per same scope using applicable predecessor evidence (including actual reusable baseline evidence with exact crosswalk); all required predecessors must be present, unknown or optional-unrelated requires registered reason. Formal train still requires actual independently sealed reference and both implementation/data receipts; no implicit skip. Original M03-LA, M04-L2, M04-B2 obligations remain required for their original scope and cumulative join."
+          "default": "For nodes not explicitly mapped below, resolve existing depends per same scope using applicable predecessor evidence (including actual reusable baseline evidence with exact crosswalk); all required predecessors must be present, unknown or optional-unrelated requires registered reason. Formal train still requires actual independently sealed reference and both implementation/data receipts; no implicit skip. Original M03-LA, M04-L2, M04-B2 obligations remain required for their original scope and cumulative join. R5.3 supersedes only unconditional extra-language expansion; original required business language/retention remains."
         },
         "stageRules": {
           "BR05": {
@@ -2534,8 +2572,7 @@
           },
           "M05-L": {
             "original": [
-              "M04-L2",
-              "M03-LA"
+              "M04-L2"
             ],
             "new": [
               "LR05"
@@ -2543,7 +2580,8 @@
             "languageRequired": [
               "M03-LA"
             ],
-            "newEvidence": "actual equivalent M04-L2 development, native real tool feedback and target deployment as applicable; scope-specific language/retention evidence whenever applicable; original witness successor requires approved crosswalk and exact affected independent reference"
+            "newEvidence": "actual equivalent M04-L2 development, native real tool feedback and target deployment as applicable; scope-specific language/retention evidence whenever applicable; original witness successor requires approved crosswalk and exact affected independent reference",
+            "languagePredicate": "Exact affected language and retention evidence, normal independent Q; negative disposition is not pass. Applies when scope.languageExpansionRequirement == REQUIRED; unknown blocks."
           },
           "M04-QB": {
             "all": [
@@ -2610,7 +2648,7 @@
           "adoptedConsumption": "requires matching independent Q and authorized adoption/actual service use exact identity and route; dev-only, shadow, disposition or other-scope receipts never satisfy actual adoption. Record actual consumer result and authority.",
           "conditionalArtifacts": "R4 gatePolicy.scopeArtifactDependencies unchanged; C/X applicable exact shadow receipts must precede affected M05/Q/adoption; never require production adoption to produce its own prequalification shadow."
         },
-        "aggregateJoin": "M07 retains all original 25-node/36-edge obligations and actual original required witnesses, language retention, C/X, post-adoption results, independent Q and exact CI. Require all registered version-required scope chains or explicit Owner-approved affected successor/scope decision. Aggregate closure checks applicable experiment coverage and actual portfolio deliverables; partial receipt does not change node status. A blocked unrelated scope may coexist with another independently qualified/adopted scope but any version-required blocked scope blocks final M07."
+        "aggregateJoin": "M07 retains all original 25-node/36-edge obligations and actual original required witnesses, language retention, C/X, post-adoption results, independent Q and exact CI. Require all registered version-required scope chains or explicit Owner-approved affected successor/scope decision. Aggregate closure checks applicable experiment coverage and actual portfolio deliverables; partial receipt does not change node status. A blocked unrelated scope may coexist with another independently qualified/adopted scope but any version-required blocked scope blocks final M07. R5.3 additional language expansion is scope conditional; optional disposition does not qualify. All required language/retention and original business witnesses preserved."
       },
       "teacherBenefitClosure": {
         "version": 1,
@@ -2665,6 +2703,31 @@
         ],
         "finalReconciliation": "ER05 and M07 reconcile every actually consumed teacher asset against actual B/L training receipts, exact declared usage and split/recipe, applicable independent comparator utility evidence and negative results. Unconsumed or optional no-call requires no student experiment and no benefit claim. Consumed without attributable comparison is CONSUMED_NOT_MEASURED; actual no gain or non-attributable difference NO_DEMONSTRATED_BENEFIT; never list teacher-assisted route as demonstrated useful on that basis. Claimed DEMONSTRATED_BENEFIT requires matching actual training/consumption and independently reviewed meaningful attributable comparison. Required teacher-benefit witness without evidence or gain blocks M07 absent explicit Owner scope decision; nonrequired negative/unmeasured consumption may close as documented non-benefit, never qualifies teacher usefulness. Data seal may remain valid. No backward dependency to ER04T; no new provider authorization or forced teacher call."
       }
+    },
+    "r5_3LanguageExpansion": {
+      "scope": "Additional native language expansion only; no waiver of original business task language, retention, interaction or witness quality.",
+      "requirementStates": [
+        "REQUIRED",
+        "NOT_APPLICABLE",
+        "UNRESOLVED"
+      ],
+      "conditionalEdges": [
+        {
+          "from": "M03-LA",
+          "to": "M05-L",
+          "when": "registered scope.languageExpansionRequirement == REQUIRED"
+        },
+        {
+          "from": "M03-LA",
+          "to": "M04-T",
+          "when": "registered version-required scope requires extra language expansion"
+        }
+      ],
+      "required": "Exact affected language and retention evidence, normal independent Q; negative disposition is not pass.",
+      "notApplicable": "Explicit registered reason and evidence of adequate actual structured input or language adapter; no new native-language claim.",
+      "unresolved": "Block affected scope.",
+      "historical": "Owner-approved deferral of additional Burmese expansion; A0-A3 negative M138, 42 actual cases, zero semantic; no automatic new fit. Original sealed references immutable; if selected scope requires native language, reopen and prove it.",
+      "disposition": "DONE_DISPOSITION_SCOPED_OPTIONAL_EXTRA_LANGUAGE_NEGATIVE"
     }
   },
   "structuralChecks": {
@@ -2765,7 +2828,6 @@
     ],
     "ready": [
       "M04-L2",
-      "M03-LA",
       "M05-B",
       "LR04B",
       "ER01"
@@ -3213,7 +3275,14 @@
         },
         "qualification": "NOT_QUALIFIED"
       }
-    }
+    },
+    "optionalDispositions": [
+      {
+        "id": "M03-LA",
+        "status": "DONE_DISPOSITION_SCOPED_OPTIONAL_EXTRA_LANGUAGE_NEGATIVE",
+        "quality": "FAIL_DEVELOPMENT"
+      }
+    ]
   },
   "r4Inheritance": {
     "head": "815c765865400153149657a70165986d751cf46d",
@@ -4245,7 +4314,7 @@
       "actualPostUpdate": 480,
       "modelProbabilityParity": 480,
       "coverage": 1,
-      "shiftRelativeGain": 1.1829738587402289e-05,
+      "shiftRelativeGain": 0.000011829738587402289,
       "shiftPositiveUtility": false,
       "retentionProxyPass": true,
       "retentionProxyExpectedLossIncrease": 0.02601207408553341,
@@ -4935,6 +5004,190 @@
       "referenceManifest": "examples/evolution/decision-model/r52-dm2-reference/m125-reference-manifest.json",
       "referenceBlob": "40ba486318c09914eb33ab0a7e8076d2208a0471",
       "referenceSha256": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544"
+    }
+  },
+  "r5_3DomainFirst": {
+    "version": "R5.3",
+    "status": "ACTIVE_OWNER_DIRECTED",
+    "sourceHead": "90cbcdfa9b1eef65af5906de0ff122ceaf15ba36",
+    "objective": "建立面向真实领域问题和Workflow的可重复模型生成/知识注入/评价/部署/消费/进化方法，确定多种机制适用边界；不是寻找通用最强模型。",
+    "ownership": {
+      "DM0": "现有确定性规则、状态机、知识查询、计算和工具绑定优先",
+      "InteractionIntent": "复用实际结构化意图、参数、上下文；只有无法可靠结构化的残余才交给DM2；语言转换属于相应交互/语言能力组件",
+      "DM1": "结构化残余决策；原合同不变",
+      "DM2": "领域知识理解、动态问题分析、Workflow上下文及真实工具结果消费、动态领域内容生成；不重复上游处理",
+      "DM3": "获授权的进化/教师/灰度/复杂诊断和最后兜底；原合同不变"
+    },
+    "dm2NonGoals": [
+      "通用多语言能力、原始用户文本解析作为默认任务",
+      "为指定模型找用途、以训练loss/JSON/tokenizer效率代替业务价值",
+      "把已有确定性Workflow/工具/绑定改为模型生成",
+      "无新机制证据的重复训练、盲目扩模型、稀有语言适配"
+    ],
+    "scopeAdmission": {
+      "requiredFields": [
+        "domainProblem",
+        "actualWorkflowPath",
+        "existingHarnessCapabilityEvidence",
+        "structuredInputContract",
+        "residualNotDeterministicReason",
+        "expectedBusinessArtifact",
+        "nativeStrongControl",
+        "candidateMechanismAndHypothesis",
+        "matchedMetricsAndBudget",
+        "trainCalDevFamilySplit",
+        "originalWitnessCrosswalk",
+        "languageRequirementAndReason",
+        "stopCondition",
+        "reuseAndMethodRef"
+      ],
+      "language": [
+        "NOT_APPLICABLE with evidence: already structured or available adapter, no direct native-language claim",
+        "REQUIRED: named domain artifact cannot be adequately delivered via existing interaction/adapter; evidence and bounded cost needed",
+        "UNRESOLVED blocks only affected scope; no implicit bypass"
+      ],
+      "rule": "Before new data, model download, training or evaluation, record these fields in the scope contract and verify actual SDK/Workflow sources; implementation self-check, not a new independent approval node. If no residual, use native route and record no-model boundary. Existing completed scope remains historical; changed original scope requires owner approval and independent affected reference under existing policy."
+    },
+    "experimentMatrix": [
+      {
+        "id": "D0",
+        "route": "actual Harness deterministic Workflow/knowledge/tools",
+        "purpose": "strong native baseline, residual and utility"
+      },
+      {
+        "id": "D1",
+        "route": "same structured input + pretrained base without domain adaptation",
+        "purpose": "base residual ability"
+      },
+      {
+        "id": "D2",
+        "route": "same structured input + actual knowledge/context/Workflow/observed results",
+        "purpose": "incremental knowledge and workflow consumption"
+      },
+      {
+        "id": "D3",
+        "route": "D2 + selected SFT/LoRA/CPT/distillation/other justified mechanism",
+        "purpose": "incremental actual business utility; only if gap warrants"
+      },
+      {
+        "id": "D4",
+        "route": "same task raw-text legacy baseline",
+        "purpose": "reuse exact historical comparator if compatible; no obligatory rerun, distinguish input contract change"
+      }
+    ],
+    "scopeFamilies": [
+      {
+        "id": "K",
+        "purpose": "领域知识密集：知识检索、关联、依据解释；实际来源证据"
+      },
+      {
+        "id": "W",
+        "purpose": "流程密集：已结构化目标、状态/约束、异常分析或下一步方案；不重复固定流程"
+      },
+      {
+        "id": "T",
+        "purpose": "工具结果密集：保留原Catalog真实DM2工具链，验证实际结果消费、事实与合法边界"
+      },
+      {
+        "id": "G",
+        "purpose": "生成密集：按结构化需求与领域规范生成可核定计划/报告/产物"
+      }
+    ],
+    "scopeFamilyRule": "Families are proposed research coverage, not registered scope or claimed execution. Choose representative common workflows with actual source crosswalk, reuse original evidence; cover material distinct residual classes, combine where valid; no forced Cartesian model x scope x method matrix. At least two genuinely different feasible model/knowledge/adaptation solutions across the portfolio, with actual evidence or recorded bounded negative disposition.",
+    "metrics": [
+      "actual business task and artifact correctness",
+      "residual value over strong deterministic baseline",
+      "knowledge and workflow constraint fidelity",
+      "actual tool result use, typed guard, ASK/abstention when required",
+      "unsupported claims, invalid bindings, unauthorized effects",
+      "latency, memory, model/training cost",
+      "reuse/transfer with executable template; language/retention only when required by scope"
+    ],
+    "stopPolicy": "Stop a recipe family on frozen necessary-gate failure without incremental utility unless distinct causal mechanism supported by actual stage evidence. Do not add epochs or generic language probes by default. If problem is upstream structured extraction or deterministic binding, repair/reuse correct component rather than train DM2 to duplicate it. If requirement or utility unclear, return to scope contract; do not silently expand scope.",
+    "executionOrder": [
+      "LR02/M01-L2: actual Harness capability audit and scope crosswalk, freeze residual contract and native comparator",
+      "LR03D/LR03I: affected scope train/cal/dev reference and actual SDK/native implementation; preserve prior completed scope",
+      "LR04A: actual matched D0/D1/D2 baseline or exact reuse",
+      "LR04B: targeted domain mechanism with matched actual evaluation; fit only if needed",
+      "M04-L2: real original common tool witness, dynamic domain task; native/base/tuned and zero effects",
+      "LR05: multi-solution boundary catalog, repeatable executable domain generation template",
+      "M05-L -> M04-QL -> M06-L: exact deployment, independent Q, adoption if qualified; M04-T/M07 retain original cumulative gate"
+    ],
+    "currentDisposition": {
+      "M03-LA": "M138 actual A0-A3 negative; extra language research deferred, no new fit by default. Reopen only registered REQUIRED scope and distinct evidence.",
+      "LR04B": "Actual Harness structured interface and residual contract audit, not immediate PROPOSE language training.",
+      "M138Issue": "https://github.com/kaicreator-mm/domain-harness/issues/1856#issuecomment-7477851855",
+      "M138RawPublication": "PENDING; raw actual output on durable V100, issue receipt available; not falsely claim Git archival"
+    },
+    "originalGates": "68 nodes, 114 unconditional edges plus two explicit conditional language edges. 44 historical scoped completions retained; optional negative disposition separate. Original Catalog/Workshop, 10 shadows/96 test rows, actual DM2 tool witness, independent Q, actual adoption/consumption, original required task language/retention, third contract, CI and final independent review unchanged. Explicitly supersede only mandatory extra-language expansion, not original required business capabilities.",
+    "driftCheck": "Each implementation receipt includes scope id, residual reason, actual business metric, stronger native baseline, candidate mechanism, evidence and next stop/continue decision. If unrelated to residual domain utility or merely generic language expansion, do not execute; explicit scoped justification needed. No routine separate author/reviewer; cumulative independent final remains.",
+    "activation": {
+      "sourceCandidateHead": "a632ec3ab80cd3cf1395ca25654356d356b17a13",
+      "ownerDirection": "固化 R5.3，按 R5.3 继续推进，同步记录经验和方法论相关内容",
+      "decision": "Accept preceding R5.3 and its explicit recommendation that additional language expansion is scope-conditional.",
+      "review": "Owner-directed activation; implementer static delta verification, not independent qualification.",
+      "checks": {
+        "nodes": true,
+        "edges": true,
+        "delta": true,
+        "completed": true,
+        "topological": true,
+        "originalExits": true,
+        "nonAffected": true,
+        "historic": true,
+        "witness": true,
+        "qualification": true,
+        "unknown": true,
+        "missing": true,
+        "wrongScope": true,
+        "requiredPass": true,
+        "naNoReason": true,
+        "naReason": true,
+        "noPromotion": true
+      }
+    },
+    "languageResolution": {
+      "scope": "Additional native language expansion only; no waiver of original business task language, retention, interaction or witness quality.",
+      "requirementStates": [
+        "REQUIRED",
+        "NOT_APPLICABLE",
+        "UNRESOLVED"
+      ],
+      "conditionalEdges": [
+        {
+          "from": "M03-LA",
+          "to": "M05-L",
+          "when": "registered scope.languageExpansionRequirement == REQUIRED"
+        },
+        {
+          "from": "M03-LA",
+          "to": "M04-T",
+          "when": "registered version-required scope requires extra language expansion"
+        }
+      ],
+      "required": "Exact affected language and retention evidence, normal independent Q; negative disposition is not pass.",
+      "notApplicable": "Explicit registered reason and evidence of adequate actual structured input or language adapter; no new native-language claim.",
+      "unresolved": "Block affected scope.",
+      "historical": "Owner-approved deferral of additional Burmese expansion; A0-A3 negative M138, 42 actual cases, zero semantic; no automatic new fit. Original sealed references immutable; if selected scope requires native language, reopen and prove it.",
+      "disposition": "DONE_DISPOSITION_SCOPED_OPTIONAL_EXTRA_LANGUAGE_NEGATIVE"
+    },
+    "historicalCandidateChecks": {
+      "nodes68": true,
+      "edges116": true,
+      "graphExact": true,
+      "unique": true,
+      "topologyExact": true,
+      "completionExact": true,
+      "gateExact": true,
+      "originalExitExact": true,
+      "nonDM2Exact": true,
+      "historicalOverlayExact": true,
+      "originalLanguageEdges": true,
+      "noActivation": true,
+      "allPrioritiesExact": true,
+      "newScopeExplicit": true,
+      "sourceStatesExact": true,
+      "rolePolicyOtherExact": true
     }
   }
 }

@@ -1,5 +1,5 @@
-# DomainHarness 0.11.10 — Task DAG R5.2（正式执行）
-STATUS=ACTIVE_R5_2
+# DomainHarness 0.11.10 — Task DAG R5.3（正式执行）
+STATUS=ACTIVE_R5_3
 ACCEPTED_HEAD=e8f7958109100e52d1bbede628f2b62b9d0724f0
 ACCEPTED_TREE=6e0607741700e2fb9f2d535e09d450bf0f14dbfc
 INDEPENDENT_ACCEPTANCE=#1856/7447244591 (ACCEPT, P0/P1/P2=0)
@@ -14,6 +14,17 @@ P02/P06: exact source lock/report crosscheck: 7/5 routes, 14/10 metric panels, 7
 
 ## Current execution — M110 (2026-12-07)
 Owner approved #1847/7463935550 (proposal #1847/7462915635). D1-03/04/05, F01–F08, D1-07/08/09/10/11 scoped research complete. 32 actual models / 16 recipes / 8 families / 9 routes; 96 panels (92 coverage, 1 utility), 44 resource pairs. P02/P06 distinct successor 11280; original raw 0/24 and original frozen research unexecuted. P07 47 actual feedback rows and negative retention; v2 NOT_ESTIMABLE. Two-domain shared historical core 3 actual fits/1016 reloads, negative utility. No new fit or blind test. D1-12 ready for independent cumulative acceptance. Workshop original business witness, Relation and all product Q/adoption gates remain. [M110 closure receipt](../../examples/evolution/decision-model/r5_1-boundary-catalog/r52-m110-owner-approved-research-closure.json). 38/68 overall, DM1 32/36.
+
+## R5.3 active — M140
+建立面向真实领域问题和Workflow的可重复模型生成/知识注入/评价/部署/消费/进化方法，确定多种机制适用边界；不是寻找通用最强模型。
+
+68 nodes, 114 unconditional edges plus two explicit conditional language edges. 44 historical scoped completions retained; optional negative disposition separate. Original Catalog/Workshop, 10 shadows/96 test rows, actual DM2 tool witness, independent Q, actual adoption/consumption, original required task language/retention, third contract, CI and final independent review unchanged. Explicitly supersede only mandatory extra-language expansion, not original required business capabilities.
+
+Each implementation receipt includes scope id, residual reason, actual business metric, stronger native baseline, candidate mechanism, evidence and next stop/continue decision. If unrelated to residual domain utility or merely generic language expansion, do not execute; explicit scoped justification needed. No routine separate author/reviewer; cumulative independent final remains.
+
+Stop a recipe family on frozen necessary-gate failure without incremental utility unless distinct causal mechanism supported by actual stage evidence. Do not add epochs or generic language probes by default. If problem is upstream structured extraction or deterministic binding, repair/reuse correct component rather than train DM2 to duplicate it. If requirement or utility unclear, return to scope contract; do not silently expand scope.
+
+See [R5.3 full design](DomainHarness_v0.11.10_TASK_DAG_R5_3_REVIEW.md) and active machine DAG r5_3DomainFirst. Prior entries are historical; current M138 raw file archival pending.
 
 ## Complete active node register
 | Node | Role | Depends (aggregate) | Status | Deliverable |
@@ -32,12 +43,12 @@ Owner approved #1847/7463935550 (proposal #1847/7462915635). D1-03/04/05, F01–
 | M03-B2 | DM1 | M04-B1 | COMPLETE_SCOPED_ACTUAL_SDK_WORKFLOW_SIMULATOR | DM1 真实多步工具调用 Workflow 与结果反馈 |
 | M04-B2 | DM1 | M03-B2 | COMPLETE_SCOPED_MATCHED_DEVELOPMENT_AND_RESOURCE_EVIDENCE | DM1 多步开发闭环及候选选择 |
 | M04-L2 | DM2 | M03-L2 | IN_PROGRESS_NEGATIVE_DEVELOPMENT_RESULT_TARGETED_REWORK | DM2 动态内容和残余意图开发评价 |
-| M03-LA | DM2 | M02-LA, M03-L2 | IN_PROGRESS_A3_ACTUAL_FULL_FIT_RELOAD_PASS_DEV_RUNNING | DM2 语言扩展与保持方法实证 |
+| M03-LA | DM2 | M02-LA, M03-L2 | DONE_DISPOSITION_SCOPED_OPTIONAL_EXTRA_LANGUAGE_NEGATIVE | DM2 语言扩展与保持方法实证 |
 | M04-C | INTEGRATION | M04-B2, M04-L2 | PENDING_DEPENDENCIES | 按真实混合输入需求的适配与评价或不适用 |
 | M04-X | INTEGRATION | M04-B2, M04-L2 | PENDING_DEPENDENCIES | 多角色分流与 DM3 条件协同的真实 shadow 路径 |
-| M04-T | INTEGRATION | M04-B2, M04-L2, M03-LA | PENDING_DEPENDENCIES | 可执行模型建设方法、模板、跨领域迁移见证 |
+| M04-T | INTEGRATION | M04-B2, M04-L2 (+conditional M03-LA) | PENDING_DEPENDENCIES | 可执行模型建设方法、模板、跨领域迁移见证 |
 | M05-B | DM1 | M04-B2 | IN_PROGRESS_ORIGINAL_SCOPE_TARGET_PINNED_RELATION_BRIDGE_PENDING | DM1 候选资产及目标运行形态 |
-| M05-L | DM2 | M04-L2, M03-LA | PENDING_DEPENDENCIES | DM2 候选资产及目标运行形态 |
+| M05-L | DM2 | M04-L2 (+conditional M03-LA) | PENDING_DEPENDENCIES | DM2 候选资产及目标运行形态 |
 | M04-QB | DM1 | M05-B | IN_PROGRESS_ORIGINAL_SIMULATOR_PASS_ACTUAL_BUSINESS_WITNESS_BLOCKED | DM1 精确模型/运行形态独立资格 |
 | M04-QL | DM2 | M05-L | PENDING_DEPENDENCIES | DM2 精确模型/运行形态独立资格 |
 | M06-B | DM1 | M04-QB | PENDING_DEPENDENCIES | DM1 独立 Evolution Workflow 授权采用/拒绝及回滚 |
@@ -55,7 +66,7 @@ Owner approved #1847/7463935550 (proposal #1847/7462915635). D1-03/04/05, F01–
 | LR03D | DM2 | LR02 | COMPLETE_SCOPED_OWNER_AUTHORIZED_FROZEN_RESEARCH_REFERENCE | 领域、流程、知识、工具轨迹与冻结研究参考 |
 | LR03I | DM2 | LR02 | COMPLETE_SCOPED_TECHNICAL_IMPLEMENTATION_FORMAL_REFERENCE_PENDING | 候选基模及必要知识/训练/工具适配实现 |
 | LR04A | DM2 | LR03D, LR03I | COMPLETE_SCOPED_ACTUAL_MATCHED_DEV_NEGATIVE_QUALITY_CAUSAL_RECIPE_READY | 多路线同任务低成本实际基线及失败归因 |
-| LR04B | DM2 | LR04A | IN_PROGRESS_ACTUAL_QWEN_INTERNAL_LORA_NEGATIVE_INCREMENTAL_QUALITY | 针对性训练、知识/流程/语言及实际业务对比 |
+| LR04B | DM2 | LR04A | IN_PROGRESS_R53_HARNESS_STRUCTURED_RESIDUAL_CONTRACT_AUDIT | 针对性训练、知识/流程/语言及实际业务对比 |
 | LR05 | DM2 | LR04B | PENDING_DEPENDENCIES | Few-B多方案适用边界、可执行建设/部署模板 |
 | ER01 | DM3 | M01-R | IN_PROGRESS_PUBLIC_VERSION_PRICE_METADATA | 教师/诊断/灰度/兜底技术与服务选项 |
 | ER02 | DM3 | ER01 | PENDING_DEPENDENCIES | 四类用途独立任务合同和授权边界 |
