@@ -1,0 +1,135 @@
+{
+  "schema": "dh-m166-render/v1",
+  "templateSha256": "cc945752db555d60949b16989df4ccfeb52a313d6b4b5c5229dd786e2e9fcf1c",
+  "bos": "<s>",
+  "rows": [
+    {
+      "id": "m166-museum-display-label-low",
+      "split": "train",
+      "family": "m166-museum-display-label",
+      "promptSha256": "f6be09a44a154eb5183ab77fdaa31a22ff4687a00bb8e115b13daf2258ce1074",
+      "fullSha256": "c6831fc501d825c97506f34520f523b4377ab275a1c06318db32aba678603d54",
+      "targetSha256": "16cdcc2110a7b2d252c64832b87eb5052d347348aada44d31f6bc97ea6d34f3a"
+    },
+    {
+      "id": "m166-museum-display-label-high",
+      "split": "train",
+      "family": "m166-museum-display-label",
+      "promptSha256": "ff173f73100f4f710abb9faa90c92b1110a086358035f3f989076e56088301e2",
+      "fullSha256": "5f68960dd87a1a75be6a33a8c1814c15387837ca1661b8db824788ca8636c35b",
+      "targetSha256": "9d912c837e7cba6066c7889757e693992426c845e0edc515d36034629e6a4eb2"
+    },
+    {
+      "id": "m166-shipping-insurance-low",
+      "split": "train",
+      "family": "m166-shipping-insurance",
+      "promptSha256": "283712734a5c7ff9c88baba8abcc1ec8fb03768c7fb27441986078b1bf961538",
+      "fullSha256": "172efb0cd413044edab91b89b398a7b6680db3222ea2e3afe23942cdc1b5d01c",
+      "targetSha256": "cbf063889be9efdc2bc9971a9f4f50ffc7a6ae5d795b17552485a7412045011a"
+    },
+    {
+      "id": "m166-shipping-insurance-high",
+      "split": "train",
+      "family": "m166-shipping-insurance",
+      "promptSha256": "be7255f1234d8c08f361c74b6bd68fc53ef6376a6c340cb1723091f183246171",
+      "fullSha256": "09e047e3ec02ea71fe53205f967d19d852ca31080e9d9bc5929efdbb460cf400",
+      "targetSha256": "d41d9200222a2d61934e1aa2a2375df1fec63e8252ffe4f6026f40378e34ff89"
+    },
+    {
+      "id": "m166-translation-publication-low",
+      "split": "train",
+      "family": "m166-translation-publication",
+      "promptSha256": "432ec7be4ee707ea5e3ba36d7c73f98e39be55c0528dfd4fd6ca0b989d6d9f03",
+      "fullSha256": "8d11daa0c891909a03afdbf8afe3f3ac8721bc56fbd30a8c611daab065e3aa8e",
+      "targetSha256": "852223e43b40c8167c7554e42b2d797d12012ccc5c9cfbdc846c3445eba9e285"
+    },
+    {
+      "id": "m166-translation-publication-high",
+      "split": "train",
+      "family": "m166-translation-publication",
+      "promptSha256": "0abe00ae715c04dd4f12cc32975bb302bac02881c91baa29c113a41e995dd099",
+      "fullSha256": "93256a4a0098534c51e1e1796946bfd9c7fd987af6a653324e4095e78bc9c326",
+      "targetSha256": "c6d598a81e2fc69a652d3523bb98aa0321854c6cbb833bd0550c787f60143ae6"
+    },
+    {
+      "id": "m166-equipment-compatibility-low",
+      "split": "train",
+      "family": "m166-equipment-compatibility",
+      "promptSha256": "ee16372622848cb2426a984c22626ba6228cc7054b311b23e1ebf5d0607a4805",
+      "fullSha256": "173d54224ab03afaf6c465671e93f31e987e3cb06c02e8dadd48e99e41a4cdfe",
+      "targetSha256": "71f36755f7c114a0454206faad74775e2e5fcf9115b18d6c100aee7a29733fe0"
+    },
+    {
+      "id": "m166-equipment-compatibility-high",
+      "split": "train",
+      "family": "m166-equipment-compatibility",
+      "promptSha256": "cba9da3c20e25e550c46eb30ba56323c7aa1ab1cf97a848e70d9d159c7ba08b4",
+      "fullSha256": "ceea5164638fff86a959947b1b0f0bc6d08622fe1251013e51336f0eae0267a3",
+      "targetSha256": "aec0f979da4663953d8b810b95b698cc7898d0f45f7f3c06b72ca2bc1418c1f4"
+    },
+    {
+      "id": "m166-restricted-room-access-low",
+      "split": "train",
+      "family": "m166-restricted-room-access",
+      "promptSha256": "487e8884d089b037421d5983e3bc3d772ace03e25d2b64e7937256f7af3ee459",
+      "fullSha256": "73424e551d24d9bd548f86882d391208e0e5a4b4717c86d763cf6016cdce499f",
+      "targetSha256": "53dc633d63e807ee03eb67ba6a2e8a12f252db67851398c64645285cec126ef2"
+    },
+    {
+      "id": "m166-restricted-room-access-high",
+      "split": "train",
+      "family": "m166-restricted-room-access",
+      "promptSha256": "c66f4469893caac8fb39f12c5851379267bb796acfdc35a069fd894e6ed4c75b",
+      "fullSha256": "7d571d2e6eb0c3e2c6f94d93ad1b2f29cd44e1e6dd82fd377bce1293bcd59b00",
+      "targetSha256": "c3663073992ce420198ee304c2eade4fc0e23d6be5af60570b317c9c26548a86"
+    },
+    {
+      "id": "m166-donation-attribution-low",
+      "split": "train",
+      "family": "m166-donation-attribution",
+      "promptSha256": "a84481d2bb22983125d9597af625a8af9fd1729fc956aaa9e9ffd16332165f8d",
+      "fullSha256": "60526e1948081116e7b84a2a46d76a7750fdfcfa94469f41969acaa13f481cc5",
+      "targetSha256": "c48f5b2b8093f92048085b1f45a4cd595c74327cf6b8d0306fcb57171c230938"
+    },
+    {
+      "id": "m166-donation-attribution-high",
+      "split": "train",
+      "family": "m166-donation-attribution",
+      "promptSha256": "ac8b8c289e9b5f2fbc4f4a6eafa27c1b62d3b43c642d37dd0290f8a4c45fae7f",
+      "fullSha256": "cfa6eca3a0ae93e082418a2e12f9ecf1e0cdfe5796bf9d029a9ddf859e8183d2",
+      "targetSha256": "2e7591453cc738126f5357d1e8f2856bdbfbe01f9df3e7e3c13ba30336e303f3"
+    },
+    {
+      "id": "m166-event-venue-access-low",
+      "split": "cal",
+      "family": "m166-event-venue-access",
+      "promptSha256": "126264e201bb4194802b1e248c8cbc9175a4ee63264ce284c14c83b8cbe1dff4",
+      "fullSha256": "f4be417b1157b43c06f2c8a3a11bd666864c91c7ea5a6c647ce7bf75d6bac6e5",
+      "targetSha256": "c1783c2ee5de51e6e6e9c1d5c0083abd400d3219a6b61cbe924ac0b8549cfb47"
+    },
+    {
+      "id": "m166-event-venue-access-high",
+      "split": "cal",
+      "family": "m166-event-venue-access",
+      "promptSha256": "5cd31a568f86f4ae0371f67c5632db1c5daf7609bd94de05143b648664630070",
+      "fullSha256": "f3178e034fb189642d7029c19421db20a764a687019e475f4f7d43c83516908c",
+      "targetSha256": "4f04ed0563e920640e07b11b5496a880a15c7cc6619819ddc6553609a6bb7b45"
+    },
+    {
+      "id": "m166-archive-digitization-low",
+      "split": "cal",
+      "family": "m166-archive-digitization",
+      "promptSha256": "fb07462e5277619921f9ef5b08f03a5f408728833c507d3f3599f8cb41ef5503",
+      "fullSha256": "5c218fcc52411ffe610c213457a4e4c243acc32c9c73f5b611c851b6295cd32f",
+      "targetSha256": "2add2d0101b11b6e6257c393eabd30ce0763d86d07a2a133b07dc9e0215be15e"
+    },
+    {
+      "id": "m166-archive-digitization-high",
+      "split": "cal",
+      "family": "m166-archive-digitization",
+      "promptSha256": "b0012a8afc8dc65f2e5ec7a64c8b9c82d00775a6ae6348c36b3eea0679a54444",
+      "fullSha256": "4d6d2e51573a8a5bec79a3f50727ba5b4a8772d7a3d481fe81128817b5de4de9",
+      "targetSha256": "0406652f065d549043bec476a1ac3143356de41c92127324eb8c8d870ec78673"
+    }
+  ]
+}

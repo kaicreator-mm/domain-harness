@@ -8773,6 +8773,33 @@
         "disposition": "TECHNICAL_ONLY_NOT_PRODUCT_ADOPTED"
       },
       "originalGates": "UNCHANGED"
+    },
+    "m166": {
+      "status": "ACTUAL_DOMAIN_MULTITOKEN_HEAD_FIT_PASS_SEMANTIC_EVAL_PENDING",
+      "receipt": "examples/evolution/decision-model/r53-modern-dm2/m166-terminal.json",
+      "scopeFreezeHead": "c9d116cb288bbfb4e99a161908a17b1fe142469b",
+      "actualNativeCalls": 40,
+      "trainRows": 12,
+      "calRows": 4,
+      "devRows": 4,
+      "domainUpdates": 96,
+      "trainTokens": 767,
+      "calTokens": 245,
+      "promptSupervisedTokens": 0,
+      "trainBaseCE": 2.4380108846990196,
+      "trainReloadCE": 1.016321296564448,
+      "calBaseCE": 2.6238034112112865,
+      "calReloadCE": 1.633597418726707,
+      "peakMiB": 10657,
+      "adapter": {
+        "path": "examples/evolution/decision-model/r53-modern-dm2/m166-domain-adapter.gguf",
+        "blob": "e95cb59f6392d4f67fbef616d00b928c29a6b828",
+        "sha256": "bbf194c471a23bd8b15c3f3d3b5bc3b149f77f2c198853caa822ecac9684dde6",
+        "bytes": 2122048,
+        "publishJob": "job_01M98JKQEV0098RFJ6A96E1DFJ",
+        "disposition": "DOMAIN_TRAINED_DEVELOPMENT_ONLY_NOT_PRODUCT_ADOPTED"
+      },
+      "originalGates": "UNCHANGED"
     }
   }
 }

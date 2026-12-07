@@ -349,3 +349,7 @@ Actual D0 8 rows/16 tool calls, facts exact but source-specific artifact 0/8. Mi
 
 ### M165 — actual frozen-Q4 output-head LoRA technical pass
 Actual pinned MiniCPM5 Q4 final normalized states and logits, rank4 output head, 530432 parameters/12 CPU SGD updates, V100 capture/reload peak9355 MiB, parity 1.91e-6, hidden unchanged, base SHA unchanged. Technical neutral rows only, no domain fit or proposal protocol claim. Adapter GGUF durable Git blob. Original gates/44 of68/#1859 pause unchanged.
+
+
+### M166 — actual receipt-derived multi-token domain head fit
+10 disjoint families/20 rows, actual40 native receipts, train12/cal4/dev4; 767 train assistant tokens/245 cal/0 prompt labels, actual96 rank4 head updates, train CE2.438→1.016/cal2.624→1.634, reload parity3.81e-6, base unchanged. Peak10657MiB, GGUF adapter durable. Teacher-forced fit only, semantic autoregressive dev and proposal protocol pending; original gates/44 of68/#1859 pause unchanged.

@@ -340,3 +340,7 @@ M156执行包实际重新核对15执行+6评价文件、99 SDK文件和Node二�
 
 ## M165 — 实际冻结Q4主体的输出头低秩适配技术可行性
 复用M164因果缺口，但不使用任何旧dev训练。官方常规LoRA约40GiB、QLoRA约20GiB，仅作硬件参考；本机V100 16GB、现有GGUF，选择受限输出头适配，而非声称全层QLoRA。固定MiniCPM5 Q4及llama.cpp运行时，源实现归一化最终隐藏状态2048维与130560词表全量logits；GPU捕获实际状态/原始logits，CPU全词表交叉熵训练rank4输出头A/B（530432参数）12次SGD，4技术训练行、2技术检查行，导出原生GGUF LoRA，实际重新加载并对照独立计算。实际训练CE 0.216402709→0.064892337，重载隐藏状态最大差0、logits误差1.9073486e-6，技术检查CE 0.121992655→0.025805961；全29层驻留、峰9355MiB、余6790MiB、共享lease4.84s、正常卸载，原GGUF完整SHA256不变。技术adapter持久化Git blob，2.12MB，技术限定PASS，未进行领域训练、原始M04-L2/独立质量/发布均未通过。下一步新业务训练族/校准族/开发族隔离、实际工具收据、assistant-only多token训练编译与对照；先判断输出头能否提升真实语义，再决定更深层适配。未实施的合法提议协议单独推进。历史预算不重置，原门/#1859/44 of68不变。
+
+
+## M166 — 实际工具收据驱动的多Token领域适配训练
+复用M164真实缺口和M165冻结Q4输出头机制；新10业务族20样本，train6族12条/cal2族4条/dev2族4条，按族及规范化问题检查历史M153/M161–164，未穷尽语义去重。先冻结同作者参考与输入，实际Node22 SDK99/99、40唯一Catalog工具收据、零效果；训练/校准参考状态绑定及schema检查，dev无target、不进入fit。实际GGUF chat template thinking off渲染、完整token前缀及EOG检查，teacher forcing只监督assistant JSON+结束token，767 train+245 cal、0 prompt监督。GPU真实Q4隐藏状态及全词表logits，CPU rank4输出头530432参数96次SGD，cal不参与梯度/选模。训练CE 2.43801→1.01632、cal 2.62380→1.63360；实际重载隐藏差0、logit误差3.8147e-6，29层/KV全GPU，峰10657MiB、余5488MiB、lease16.46s、清洁卸载、原基座完整SHA不变。GGUF adapter独立Git blob2.12MB。结论实际领域多Token拟合技术通过，不把teacher-forced loss当业务准确率；M167固定dev实际自回归Base/guidance/adapted同信息同预算对照并核定server模板/adapter；不使用dev训练。合法提议协议仍单独实施，原质量门/#1859/44 of68不变。
