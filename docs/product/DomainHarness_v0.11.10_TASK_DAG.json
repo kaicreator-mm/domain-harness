@@ -544,7 +544,7 @@
       ],
       "priority": "P1",
       "kind": "REQUIRED",
-      "status": "IN_PROGRESS_A3_FROZEN_ACTUAL_TRAIN_PREFLIGHT_PASS_GPU_FIT_PENDING",
+      "status": "IN_PROGRESS_A3_OOM_RECOVERY_IMPLEMENTED_GPU_PREFLIGHT_PENDING",
       "deliverable": "DM2 语言扩展与保持方法实证",
       "exitEvidence": "复用 M03-L2 直接适配对照仅当同语料/任务/源版本/预算适用；否则最小必要匹配控制；实际原词表语言 CPT vs 条件词表扩展及任务适配，保持原语言/领域，测量新语言增长；不要求全候选；训练和开发评价同节点",
       "reuseFrom": "M03-LA,M04-L; A0–A6; R14 tokenizer; M03-L2 actual comparator",
@@ -596,6 +596,11 @@
         "newTokenTargetCoverage": 128,
         "plannedUpdates": 69,
         "actualUpdates": 0
+      },
+      "a3MemoryRecovery": {
+        "receipt": "examples/evolution/decision-model/r52-language/m135-a3-memory-recovery.json",
+        "blob": "11dbe98aa9c3ac1172c6c611e69bb06e67ee267c",
+        "actualFitUpdatesCredited": 0
       }
     },
     {
@@ -4814,7 +4819,7 @@
       }
     },
     "dm2LanguagePreparation": {
-      "status": "IN_PROGRESS_A3_FROZEN_ACTUAL_TRAIN_PREFLIGHT_PASS_GPU_FIT_PENDING",
+      "status": "IN_PROGRESS_A3_OOM_RECOVERY_IMPLEMENTED_GPU_PREFLIGHT_PENDING",
       "receipt": "examples/evolution/decision-model/r52-language/m120-source-execution.json",
       "blob": "68486f41b8973612254ba2fef7e4c05ea10ced66",
       "originalNode": "M02-LA",
@@ -4864,6 +4869,11 @@
         "newTokenTargetCoverage": 128,
         "plannedUpdates": 69,
         "actualUpdates": 0
+      },
+      "a3MemoryRecovery": {
+        "receipt": "examples/evolution/decision-model/r52-language/m135-a3-memory-recovery.json",
+        "blob": "11dbe98aa9c3ac1172c6c611e69bb06e67ee267c",
+        "actualFitUpdatesCredited": 0
       }
     },
     "dm2OriginalDevelopmentComparator": {

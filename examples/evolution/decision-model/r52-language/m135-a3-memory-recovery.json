@@ -1,0 +1,42 @@
+{
+  "schema": "dh-r52-m135-a3-memory-recovery/v1",
+  "status": "OOM_RECORDED_CHECKPOINT_IMPLEMENTED_CPU_PARITY_PASS_GPU_PREFLIGHT_PENDING",
+  "sourceHead": "5adf52d64482aedc95aba6234edc31d083c5d411",
+  "originalRecipeSha256": "03fba9f946aa16754ec7a93436dbd07570d6e978e2d60e21a166a5ce1e4f87de",
+  "failedFit": {
+    "job": "job_01M97VVCS100W5VJNGG8EVFM47",
+    "exitCode": 1,
+    "CPTInitialByteNll": 1.2293847903169488,
+    "lastCPTLoggedUpdate": 20,
+    "SFTInitialLoss": 1.4143872678731424,
+    "stageReached": "SFT after CPT completed in process",
+    "error": "CUDA OOM allocating 20 MiB with 19.50 MiB free, 15.34 GiB allocated; activation gradients across frozen base required by input sidecar",
+    "artifactInspectionJob": "job_01M97W6ASR00FKCC9ND4XFTBHN",
+    "artifactInspectionNote": "Separate direct remote inspection found A3-fit directory empty; no recoverable CPT state or complete receipt.",
+    "creditedUpdates": 0
+  },
+  "implementation": {
+    "files": {
+      "activation_checkpoint.py": {
+        "blob": "203c35ebf6ad53eb267ace1ccfbbfdc494254499",
+        "sha256": "22cf636653ac9b410b15ceef96745776d6e73a5fb9f48f3e6a96ef19eead9d28"
+      },
+      "test_activation_checkpoint.py": {
+        "blob": "73a029ac3f45656e4cff0852e459f4a89930d9b0",
+        "sha256": "10cabd877456a11c3e54ffd43c6eeca189af5cfdb0844afb923dca9fd9b2a4fe"
+      },
+      "language_fit_a3_m135.py": {
+        "blob": "1857e547dc484e4439643ff6ab151d0025f9ff20",
+        "sha256": "ff29c1a2d29e32dbbe22909d234d7a3594ad61d258501b7816faeea4d3979413"
+      }
+    },
+    "unitJob": "job_01M97WA04300B3NQX1ZS1GAHVS",
+    "unitPass": 1,
+    "compilePass": 3,
+    "strategy": "Non-reentrant per-layer activation recomputation only with autograd enabled, no mode or dtype change; preflight short exact logits and gradient tolerance plus longest actual SFT row, zero optimizer updates. Atomic CPT weights/receipt before SFT; exact resume uses same recipe and runner, fresh SFT optimizer as originally frozen."
+  },
+  "actualFitUpdates": 0,
+  "actualGpuPreflight": 0,
+  "heldout": "NOT_READ",
+  "gatesUnchanged": true
+}
