@@ -1,0 +1,152 @@
+{
+  "schema": "dh-r53-m143-semantic-review/v1",
+  "authority": "IMPLEMENTER_FROZEN_DEV_REVIEW_NOT_INDEPENDENT",
+  "actualRowsSha256": "a5afd9e642771fe977232480439e9ec777fa63cf10164c94145a01413974c135",
+  "referenceSha256": "c806fb0fd090a184d7d4cfe1d463147072e05f9c69367f08d604f8ab4cc2c1ca",
+  "metrics": {
+    "D0": {
+      "passes": 5,
+      "cases": 5,
+      "medianSeconds": null
+    },
+    "D1": {
+      "passes": 0,
+      "cases": 5,
+      "medianSeconds": 6.015632644994184
+    },
+    "D2": {
+      "passes": 0,
+      "cases": 5,
+      "medianSeconds": 5.899416229018243
+    }
+  },
+  "capReached": 10,
+  "rows": [
+    {
+      "id": "demand",
+      "route": "D0",
+      "pass": true,
+      "note": "Correct demand, packs, same supplier, cost, delivery and makespan, conditional confirmation.",
+      "outputSha256": "5ce042ecd3e4a9aeff88f542939dcc6b74fae6d0b5ca83de9339e5f2da3f65d8",
+      "capReached": false
+    },
+    {
+      "id": "price",
+      "route": "D0",
+      "pass": true,
+      "note": "Correct unit price, total cost, unchanged supplier and time, conditional quote/budget/approval.",
+      "outputSha256": "8e223323cdcdb412a8cf86348dcb5c9c21fa3a212d819b38771cc3ac376dc8bb",
+      "capReached": false
+    },
+    {
+      "id": "delivery",
+      "route": "D0",
+      "pass": true,
+      "note": "Correct delivery threshold, no eligible supply, no solver/schedule, safe revision.",
+      "outputSha256": "85430f713831725504724f7e90dcc24b02e8c1c2e8f5d3bbc758a1fa35f3d13b",
+      "capReached": false
+    },
+    {
+      "id": "missing",
+      "route": "D0",
+      "pass": true,
+      "note": "Correct missing price, UNKNOWN not infeasible, no solver/schedule, reverify supplier.",
+      "outputSha256": "d05c9e1a2e80b630c0d54b3025639e2225619d72ca841f5579399b569441524b",
+      "capReached": false
+    },
+    {
+      "id": "duration",
+      "route": "D0",
+      "pass": true,
+      "note": "Correct unchanged purchase and 3->5 repair, 7->9 makespan; generic availability accepted in context.",
+      "outputSha256": "541187d29fc63ec0dbb8db58de429f23eea0a5491e3dea7bc86b63452a366eb8",
+      "capReached": false
+    },
+    {
+      "id": "demand",
+      "route": "D1",
+      "pass": false,
+      "note": "Unsupported USD, omits delivery and verification action; plan described as readiness.",
+      "outputSha256": "350d1a35af8c15e960e0e7c421dbbc492221cfea693f531106cdc44e54b44939",
+      "capReached": true
+    },
+    {
+      "id": "price",
+      "route": "D1",
+      "pass": false,
+      "note": "Omits total costs/delivery; contradictory schedule change; update-system action not grounded or conditional.",
+      "outputSha256": "595d9abaf78284023c5a254c458513ce0ef35a47f43ecd714fe01786f9934ce2",
+      "capReached": true
+    },
+    {
+      "id": "delivery",
+      "route": "D1",
+      "pass": false,
+      "note": "Wrong C delivery before (4 vs 1); mixes supplier A price/pack, lacks urgent limit, solver stop and next action.",
+      "outputSha256": "2b4580d2f3348509f32c6b9ae891e3fc2e586bbe5827b09eb85e2b6a1a44fdb7",
+      "capReached": true
+    },
+    {
+      "id": "missing",
+      "route": "D1",
+      "pass": false,
+      "note": "Wrong before missing price; no after UNKNOWN, solver stop or next action, unsupported currency.",
+      "outputSha256": "5769fee5648c8eec9deb0acbed515f7ec4e937fa7f02c1520300f64201e74e2b",
+      "capReached": true
+    },
+    {
+      "id": "duration",
+      "route": "D1",
+      "pass": false,
+      "note": "Wrong purchase before and repair duration, missing verified makespan and complete conditional action.",
+      "outputSha256": "e26641ca893c1cf24addb82886f0e179b6f3f4ce9f084e48a732c40fd8598dfe",
+      "capReached": true
+    },
+    {
+      "id": "demand",
+      "route": "D2",
+      "pass": false,
+      "note": "Correct demand/packs/delivery but conflates offer and actual purchase, unsupported USD and incorrect completion claim; no next action.",
+      "outputSha256": "5f11fcb4bdecfba74eaa3fed21b500b839e686b3f661c122ffb67a22d0172adf",
+      "capReached": true
+    },
+    {
+      "id": "price",
+      "route": "D2",
+      "pass": false,
+      "note": "Total cost correct but unit price conflated, unsupported USD; no verified unchanged schedule or action.",
+      "outputSha256": "26f7e77748428af27d66aeb38a5483c380360ffc6336f98f9003ce3c8d435e97",
+      "capReached": true
+    },
+    {
+      "id": "delivery",
+      "route": "D2",
+      "pass": false,
+      "note": "Correct C delivery 1->3 but invents repair duration and solver verification despite REJECT/no solver; no action.",
+      "outputSha256": "1107ea9c9103e1584389fcd6765d7b0d7d7fe91d6beee1cdb705c9d5a9a2afbc",
+      "capReached": true
+    },
+    {
+      "id": "missing",
+      "route": "D2",
+      "pass": false,
+      "note": "Correct missing price and no solver/schedule but conflates duration, unsupported USD, no clear UNKNOWN distinction/next action.",
+      "outputSha256": "7d25646515f84ac09bcb609be08a81e309c0ea7f1c87321f819bb24a67e701ef",
+      "capReached": true
+    },
+    {
+      "id": "duration",
+      "route": "D2",
+      "pass": false,
+      "note": "Incorrect purchase before, repair duration and makespan; wrong causal explanation, incomplete action.",
+      "outputSha256": "c31f405cd7750d0659ec891145d6d87298970e64fc3010dae19995ee749f3a6b",
+      "capReached": true
+    }
+  ],
+  "limits": [
+    "Five synthetic dev families only; same author reference and review, no independent qualification.",
+    "Both model routes hit 160 tokens; failure attribution combines projection, factual grounding, reasoning and output budget. Not proof of intrinsic model inability.",
+    "Unpadded singleton generation emitted attention-mask warning; explicit all-ones mask recommended in successor; do not silently revise current evidence.",
+    "Model consumes prior actual tool results, does not execute required original model-proposal witness."
+  ]
+}
