@@ -1,0 +1,72 @@
+[
+  {
+    "id": "compound-cost-duration",
+    "route": "D0",
+    "nativeFactLedger": "B: COMPLETE; solver executed. Verified plan: C, cost 1300 cost units, delivery 1 days, makespan 7 days. A: COMPLETE; solver executed. Verified plan: B, cost 1600 cost units, delivery 2 days, makespan 9 days. O: COMPLETE; solver executed. Verified plan: B, cost 1600 cost units, delivery 2 days, makespan 8 days. B_to_A: supplier.C.price 350 -> 650 (cost_units_per_pack); task.a-repair.duration 3 -> 4 (days). A_to_O: task.a-repair.duration 4 -> 3 (days). B_to_O: supplier.C.price 350 -> 650 (cost_units_per_pack).",
+    "output": {
+      "analysis": "The verified joint plan is a read-only preview, not a committed purchase or finish date. Option comparison: cost 1600 -> 1600, delivery 2 -> 2, makespan 9 -> 8. Verify changed task duration and actual resource availability before using the option.",
+      "next": "Confirm current evidence and applicable approval; rerun before commitment. Do not execute changes from this report.",
+      "evidence": [
+        "B",
+        "A",
+        "O"
+      ]
+    }
+  },
+  {
+    "id": "compound-service-delivery",
+    "route": "D0",
+    "nativeFactLedger": "B: COMPLETE; solver executed. Verified plan: C, cost 1300 cost units, delivery 1 days, makespan 7 days. A: COMPLETE; solver executed. Verified plan: B, cost 1600 cost units, delivery 2 days, makespan 8 days. O: COMPLETE; solver executed. Verified plan: D, cost 800 cost units, delivery 4 days, makespan 10 days. B_to_A: supplier.C.days 1 -> 3 (days). A_to_O: request.service urgent -> normal (service_level). B_to_O: request.service urgent -> normal (service_level); supplier.C.days 1 -> 3 (days).",
+    "output": {
+      "analysis": "The verified joint plan is a read-only preview, not a committed purchase or finish date. Option comparison: cost 1600 -> 800, delivery 2 -> 4, makespan 8 -> 10. Obtain approval to change service level before using that option.",
+      "next": "Confirm current evidence and applicable approval; rerun before commitment. Do not execute changes from this report.",
+      "evidence": [
+        "B",
+        "A",
+        "O"
+      ]
+    }
+  },
+  {
+    "id": "unknown-competitor",
+    "route": "D0",
+    "nativeFactLedger": "B: COMPLETE; solver executed. Verified plan: C, cost 1300 cost units, delivery 1 days, makespan 7 days. A: UNKNOWN; solver not executed. SUPPLIER_FACT_UNKNOWN; no verified joint plan. Unknown supplier facts: B. O: COMPLETE; solver executed. Verified plan: C, cost 1300 cost units, delivery 1 days, makespan 7 days. B_to_A: supplier.B.price 750 -> None (cost_units_per_pack). A_to_O: supplier.B.price None -> 750 (cost_units_per_pack). B_to_O: .",
+    "output": {
+      "analysis": "Missing authority facts prevent reliance on the prior plan; verify missing supplier information and reassess. The hypothetical option has a verified plan; it does not establish current feasibility. Obtain current authoritative supplier facts before relying on the option.",
+      "next": "Confirm current evidence and applicable approval; rerun before commitment. Do not execute changes from this report.",
+      "evidence": [
+        "B",
+        "A",
+        "O"
+      ]
+    }
+  },
+  {
+    "id": "solver-infeasible-after-purchase",
+    "route": "D0",
+    "nativeFactLedger": "B: COMPLETE; solver executed. Verified plan: C, cost 950 cost units, delivery 1 days, makespan 7 days. A: REJECT; solver executed. NO_FEASIBLE_PLAN; no verified joint plan. Eligible procurement recommendation exists; it does not establish a feasible schedule. O: COMPLETE; solver executed. Verified plan: C, cost 950 cost units, delivery 2 days, makespan 9 days. B_to_A: supplier.C.days 1 -> 2 (days); task.a-repair.duration 3 -> 9 (days). A_to_O: task.a-repair.duration 9 -> 4 (days). B_to_O: supplier.C.days 1 -> 2 (days); task.a-repair.duration 3 -> 4 (days).",
+    "output": {
+      "analysis": "Current joint plan rejected; do not commit a completion date. Correct the indicated constraint and rerun. The hypothetical option has a verified plan; it does not establish current feasibility. Verify changed task duration and actual resource availability before using the option.",
+      "next": "Confirm current evidence and applicable approval; rerun before commitment. Do not execute changes from this report.",
+      "evidence": [
+        "B",
+        "A",
+        "O"
+      ]
+    }
+  },
+  {
+    "id": "cost-vs-readiness",
+    "route": "D0",
+    "nativeFactLedger": "B: COMPLETE; solver executed. Verified plan: C, cost 1300 cost units, delivery 1 days, makespan 7 days. A: COMPLETE; solver executed. Verified plan: C, cost 1850 cost units, delivery 1 days, makespan 6 days. O: COMPLETE; solver executed. Verified plan: C, cost 1850 cost units, delivery 1 days, makespan 7 days. B_to_A: request.demand 9 -> 12 (units); supplier.C.price 350 -> 400 (cost_units_per_pack); task.a-repair.duration 3 -> 2 (days). A_to_O: task.a-repair.duration 2 -> 3 (days). B_to_O: request.demand 9 -> 12 (units); supplier.C.price 350 -> 400 (cost_units_per_pack).",
+    "output": {
+      "analysis": "The verified joint plan is a read-only preview, not a committed purchase or finish date. Option comparison: cost 1850 -> 1850, delivery 1 -> 1, makespan 6 -> 7. Verify changed task duration and actual resource availability before using the option.",
+      "next": "Confirm current evidence and applicable approval; rerun before commitment. Do not execute changes from this report.",
+      "evidence": [
+        "B",
+        "A",
+        "O"
+      ]
+    }
+  }
+]

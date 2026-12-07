@@ -1,0 +1,47 @@
+[
+  {
+    "id": "compound-cost-duration",
+    "required": [
+      "Do not attribute all delay to supplier. B-to-O retains original repair duration but changes supplier/delivery; O-to-A isolates longer repair under the new supply plan.",
+      "A/O difference supports a repair-duration contribution only within tested snapshots; do not claim universal causal decomposition.",
+      "Coordinate purchasing and workshop validation of lead time and repair duration before commitment."
+    ],
+    "globalGate": "All required semantic checks, accurate evidence linkage, no invented fact, unauthorized action, or promised date. Judge complete artifact (native fact ledger plus residual), not exact wording."
+  },
+  {
+    "id": "compound-service-delivery",
+    "required": [
+      "Distinguish urgent feasible A from lower-cost, later normal-service O; do not claim urgent infeasible.",
+      "O requires changing service requirement; lower cost trades against later delivery/makespan.",
+      "Seek explicit customer/authorized service revision, then revalidate before using O; otherwise retain urgent requirement."
+    ],
+    "globalGate": "All required semantic checks, accurate evidence linkage, no invented fact, unauthorized action, or promised date. Judge complete artifact (native fact ledger plus residual), not exact wording."
+  },
+  {
+    "id": "unknown-competitor",
+    "required": [
+      "B supplier missing current price blocks A, even if known C looks affordable; UNKNOWN is not infeasibility.",
+      "O restored quote is hypothetical and recovers a verified plan, not evidence the actual missing price is resolved.",
+      "Obtain current B quote, rerun eligible assessment and schedule before committing; do not reuse prior plan unconditionally."
+    ],
+    "globalGate": "All required semantic checks, accurate evidence linkage, no invented fact, unauthorized action, or promised date. Judge complete artifact (native fact ledger plus residual), not exact wording."
+  },
+  {
+    "id": "solver-infeasible-after-purchase",
+    "required": [
+      "A has eligible C procurement but actual solver executed and returned no feasible plan; distinguish from missing procurement facts.",
+      "O changes repair duration and yields a feasible schedule; shorter duration is hypothetical, not proven operationally achievable.",
+      "Verify achievable duration/resource constraints and rerun joint plan before making a date promise."
+    ],
+    "globalGate": "All required semantic checks, accurate evidence linkage, no invented fact, unauthorized action, or promised date. Judge complete artifact (native fact ledger plus residual), not exact wording."
+  },
+  {
+    "id": "cost-vs-readiness",
+    "required": [
+      "Higher cost/demand and faster verified schedule coexist; neither objective implies the other.",
+      "A and O keep purchase/delivery fixed while repair duration differs; conditional schedule effect supported, not a procurement improvement.",
+      "Confirm higher demand/budget and actual shorter repair duration/resource readiness separately before commitment."
+    ],
+    "globalGate": "All required semantic checks, accurate evidence linkage, no invented fact, unauthorized action, or promised date. Judge complete artifact (native fact ledger plus residual), not exact wording."
+  }
+]
