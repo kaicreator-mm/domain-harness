@@ -66,7 +66,7 @@ See [R5.3 full design](DomainHarness_v0.11.10_TASK_DAG_R5_3_REVIEW.md) and activ
 | LR03D | DM2 | LR02 | COMPLETE_SCOPED_OWNER_AUTHORIZED_FROZEN_RESEARCH_REFERENCE | 领域、流程、知识、工具轨迹与冻结研究参考 |
 | LR03I | DM2 | LR02 | COMPLETE_SCOPED_TECHNICAL_IMPLEMENTATION_FORMAL_REFERENCE_PENDING | 候选基模及必要知识/训练/工具适配实现 |
 | LR04A | DM2 | LR03D, LR03I | COMPLETE_SCOPED_ACTUAL_MATCHED_DEV_NEGATIVE_QUALITY_CAUSAL_RECIPE_READY | 多路线同任务低成本实际基线及失败归因 |
-| LR04B | DM2 | LR04A | IN_PROGRESS_R53_NATIVE_SUFFICIENCY_SCOPED_NEXT_DOMAIN_RESIDUAL | 针对性训练、知识/流程/语言及实际业务对比 |
+| LR04B | DM2 | LR04A | IN_PROGRESS_R53_ACTUAL_MAINTENANCE_DEV_D1_D2_RUNNING | 针对性训练、知识/流程/语言及实际业务对比 |
 | LR05 | DM2 | LR04B | PENDING_DEPENDENCIES | Few-B多方案适用边界、可执行建设/部署模板 |
 | ER01 | DM3 | M01-R | IN_PROGRESS_PUBLIC_VERSION_PRICE_METADATA | 教师/诊断/灰度/兜底技术与服务选项 |
 | ER02 | DM3 | ER01 | PENDING_DEPENDENCIES | 四类用途独立任务合同和授权边界 |
@@ -258,3 +258,6 @@ Node22.12 CPU 25/25 (7 offer, 6 repair, 12 Catalog), 16 real read-only native to
 
 ## M142 — frozen explicit-criterion Catalog D0 actual sufficiency
 20 families/40 cases frozen, train12/cal8/dev20; actual dev20/20, 40 native tool calls, zero model/effects. 10 recommend, 3 clarify preference, 7 revise constraints. The bounded explicit-criterion subset is native sufficient under predeclared rule; no D1/D2/D3 for it. Not product Q, no original model witness substitution, no claim of broader residual or tie branch coverage. Next cross-workflow dynamic diagnosis/artifact candidate. 44/68 unchanged.
+
+## M143 — actual cross-workflow maintenance evidence and frozen brief pilot
+5 before/after families, 10 actual Node22.12 nested workflow runs, 8 actual SciPy solver calls. Demand increases cost without makespan change; price increases cost but same supplier and makespan; delivery breach REJECT and missing price UNKNOWN both block solver; repair duration change increases verified makespan. 5 D0 reports implementer rubric reviewed; frozen 5 dev only, D1/D2 model job started (10 calls planned), reference not sent. Actual model outputs not yet terminal/qualified. 44/68 unchanged.
