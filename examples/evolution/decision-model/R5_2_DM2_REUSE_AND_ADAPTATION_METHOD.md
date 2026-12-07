@@ -293,3 +293,6 @@ M144 两项 D0 缺口不等于模型必需。以实际历史收据及源码 pin 
 
 
 M153-MC01：实际范围下载后先验证官方固定revision和全文件元数据，再验证HTTP206区间/实际部分SHA；从已获取文件解析真实GGUF结构而非模型卡猜测，独立记录完整SHA未验证。累计资源账本保留续传次数及耗时，避免重新下载或占用GPU等待网络；结构可行性不等于部署通过。
+
+## M154 — 网络/构建/验证准备并行而不混淆证据
+续传不持GPU租约，实际持久checkpoint 1,856 MiB，attempt2运行；隔离SM70源码构建并行，固定PR32644 exact commit/源archive hash，现有CUDA12.4工具链只读复用。M153 8样本不重跑/不增数据，MC03实际模型提议→原typed guard→实际Catalog→模型消费核心实现，D1/D2仅新增通用领域指导差异、同proposal配对、独立语义评价；9单测+4实际非法提议拦截，MC01 6单测。源码显示llama.cpp默认input embedding在CPU，即使全层GPU；显式embedding override、禁lazy/fit、实际权重/KV buffer检查、实测峰值与重载才可TECH_PASS。CPU单测不等于实际推理。最后managed MC03 launcher连接中断未提交，待补；下载/构建尚未终态，保持账本与原门，不重复任务，不占MT-Pruning GPU。

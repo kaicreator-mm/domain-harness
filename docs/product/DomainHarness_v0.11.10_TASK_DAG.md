@@ -301,3 +301,7 @@ Freeze 14-field contract, then fresh 4 synthetic contextual families/8 paired de
 
 
 M153 MC01 actual first 64MiB range HTTP206, exact official revision/size/SHA metadata and partial SHA, actual header parsed minicpm5_moe 28 layers/160 experts/top16/shared1, 418 tensors, 2 KV heads. 1 of3 download attempts consumed, 28.06s of7200s. Full 9115883936 bytes pending, no GPU/fit; durable V100 cache. Continue remaining range and exact full hash, isolated SM70 runtime before actual inference. Original gates/44 of68/#1859 unchanged.
+
+
+## M154 — parallel acquisition, isolated SM70 build and MC03 preparation
+Actual resume job job_01M98BDAE80016KF76SQD1E418 running; durable 1946157056/9115883936 bytes (21.35%), attempt2, checkpoint 557.59s; full SHA pending. Independent llama.cpp PR32644 exact e18d1b2 source archive verified, CUDA12.4/SM70 configure PASS, build job job_01M98BF9M200M3YE8AJ0KC22QS running log48%, no terminal. MC03 exact M153 matched D1/D2 runner/real Host adapter/guard and frozen policy prepared; 9 CPU unit +4 actual invalid guard checks pass. MC01 actual residency/reload script 6 CPU tests pass; input embedding explicit GPU override, no CPU model/KV weights or automatic offload. Managed MC03 launcher not committed (connector disconnected), pending. No actual GPU inference/fit/qualification; #1859 paused, 44/68. Do not duplicate running jobs; check terminal first. [Receipt](../../examples/evolution/decision-model/r53-modern-dm2/m154-parallel-preparation.json).
