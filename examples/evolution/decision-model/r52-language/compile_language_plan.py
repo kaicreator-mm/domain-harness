@@ -32,7 +32,7 @@ def main():
     n=sum(map(len,ids));g=groups[r["language"]];g["rows"]+=1;g["bytes"]+=sum(len(s.encode()) for s in pieces);g["tokens"]+=n;g["maxTokens"]=max(g["maxTokens"],n)
     if phase=="sft":g["targetTokens"]+=len(ids[-1]);assert n<=2048
     # Count bounded CLM windows with one-token overlap; no cross-row concatenation.
-    else:g["causalWindows256"]+=max(1,(n-2+254)//255)
+    else:g["causalWindows256"]+=max(1,(n-1+254)//255)
     audits.append({"phase":phase,"route":name,"id":r["id"],"language":r["language"],"pieceSha256":[sha(s.encode()) for s in pieces],"tokenCounts":list(map(len,ids)),"exactRoundTrip":True})
    metrics[phase][name]={k:dict(v) for k,v in groups.items()}
   for lang,v in metrics[phase]["original"].items():
