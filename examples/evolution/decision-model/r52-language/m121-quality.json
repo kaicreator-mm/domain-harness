@@ -1,0 +1,1118 @@
+[
+  {
+    "id": "60350:0",
+    "textSha256": "c555a5975f368cb8a13be0e2e35d1b536cd932e3a5507b2547e430f37c3b0d94",
+    "zawgyiProbability": 3.884740813551494e-110,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "181018:0",
+    "textSha256": "a3535099a8635fd161b9d4f85d921aabf9d41ff71b300e8cc4acea71ce886460",
+    "zawgyiProbability": 3.7798831450071957e-116,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "198447:0",
+    "textSha256": "9c89d38537a871036b0fae3a0c9d1ca279ea626cd184c68581db857ebb46e772",
+    "zawgyiProbability": 4.372636509972522e-95,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "21422:0",
+    "textSha256": "de8552f9829c1a3d64dd5e939db779e1b2fa2ff24ba2c2c5ad5722505e7aa7e1",
+    "zawgyiProbability": 8.151695449977852e-144,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "21422:7",
+    "textSha256": "b1ba00cde42952b6856294546c4a23c3c40a3785c960a1e118e2e237c441e1c5",
+    "zawgyiProbability": 1.2134479744755716e-110,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "100600:0",
+    "textSha256": "683fe0df4a424f952a04a280cbdd86c482a1f6a9346c5b5da51ccab56226e29e",
+    "zawgyiProbability": 4.387863196687737e-256,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "100600:3",
+    "textSha256": "ae079027b9563e6e8d8a595dbb296cf601061c77055525bba6feeadb9e5c442f",
+    "zawgyiProbability": 9.944561628254245e-167,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "100600:5",
+    "textSha256": "d7dcc1de713612fb155fd6befe05e2c846c23972a46b40dc1eb8e0a2c4b1be80",
+    "zawgyiProbability": 5.049071009527283e-144,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "145811:0",
+    "textSha256": "15c8818c1576cdaceeb6ac5dc42fd81ca1a85eed21e5050d3651d4c84e7111eb",
+    "zawgyiProbability": 1.0199556530793819e-82,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "168233:0",
+    "textSha256": "149d41100a78b85fcf7f8ff13495b95f086e9d5357a6153a0deeabf20cd57006",
+    "zawgyiProbability": 7.66744410886926e-181,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "191040:0",
+    "textSha256": "9b1551e9bd876c0c83c95b6de24b3cbe2c350cf4ecafb525eb76c41ac581d196",
+    "zawgyiProbability": 4.775606409759002e-191,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "87737:0",
+    "textSha256": "036c148487a274263bdb8a96cd522261707ce10c584a8d90c3af975d35a8c10b",
+    "zawgyiProbability": 1.2365685835818996e-134,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "151568:0",
+    "textSha256": "5e4fe913e840f8953e6f5bdc83bba84d5db4d082acec4def061e5979ae47a178",
+    "zawgyiProbability": 7.366847314465795e-98,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "60499:0",
+    "textSha256": "2459ecb78f807bfd363e59931653a87a592eaf30ba54cf8d7705a6018cd092f4",
+    "zawgyiProbability": 3.22115004581333e-204,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "60499:2",
+    "textSha256": "2c8e7bdb21707364deddb652c55e8f2c5f36d8a2589b14c3416a67c8be083b01",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "60499:4",
+    "textSha256": "b49466cc60998ba70805657c20b84303a58e02efd42a878c2bf0258fe295857e",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "187365:0",
+    "textSha256": "8d99abcb81fd083fb629b2122b82c8058ff540262bc4669bbccb9e24672baa7c",
+    "zawgyiProbability": 2.58069786467738e-98,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "150078:0",
+    "textSha256": "504802c4cd3c26f7cfc57fd4ab97971cc1501197f5d1bb65c2fc3eb1fe9d0fe4",
+    "zawgyiProbability": 1.2941113138033928e-218,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "186094:0",
+    "textSha256": "5274488255cb1bfd0620e5250276a812cdabfb37da1d53080dcbb30f18def7a3",
+    "zawgyiProbability": 1.0210726160535173e-114,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "90495:0",
+    "textSha256": "a089f103973c7f81d96c6e29ffaabb38c4096c451a68b71421eb192b6b5bc478",
+    "zawgyiProbability": 6.853734416307215e-107,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "90495:3",
+    "textSha256": "39cc99a1f262afeb31349a7586740a78571f3735651baa390f4966b5539a6dea",
+    "zawgyiProbability": 1.3066584888444825e-200,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "90495:6",
+    "textSha256": "60f6a6b9e4f83e5e1ea6e11134b36a9cd3ffd9389efa59b3d60db4162d888ad2",
+    "zawgyiProbability": 2.4026037362133646e-74,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "164967:0",
+    "textSha256": "94ed4f25ab680cfc04f5d724b7da4a655fcc5121bb91f6902d8ead22a895af9e",
+    "zawgyiProbability": 9.87548914027851e-229,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "152185:0",
+    "textSha256": "6b151f47f13b768e568a117d36c3f41d236a96b7560c0501a1e3f1342b246858",
+    "zawgyiProbability": 5.892917605956905e-112,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "150108:0",
+    "textSha256": "748278c9162b9a0b6e56d8fc96b75f4d612902b38236ae53ecf0822a9ffc3742",
+    "zawgyiProbability": 2.6831100009093326e-179,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "216962:0",
+    "textSha256": "7b17fa9720c24e0515cb2eb2785e3c8a93cfcf901277b43b134ff841eeb6df7e",
+    "zawgyiProbability": 2.8471680411582983e-276,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "166609:0",
+    "textSha256": "c559536bc0ae1731507508c14fd571e2d5a99f8ca42d41459c0200dad0eb05cc",
+    "zawgyiProbability": 1.5116993491597802e-215,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "199935:0",
+    "textSha256": "32b859d007a7dd92bb9c1734bae2d274c008ee3821c87803298a643d17634ecc",
+    "zawgyiProbability": 2.972100198739463e-199,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "178637:0",
+    "textSha256": "dd8bad56d86ed3ae26ec0467a9375ed7a76e40d211ed84c4ff730ebf41f10a8d",
+    "zawgyiProbability": 4.194433412098546e-198,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "177644:0",
+    "textSha256": "2fab043dc2bdcbce7f071685f42d422d3f75c40ff316c960ad1df593936c65c3",
+    "zawgyiProbability": 3.023899338754979e-147,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "195451:0",
+    "textSha256": "9cf968768294ebfba7c41e532f79cb7d2da30e7e1cd12b81fc939cf7eda1077d",
+    "zawgyiProbability": 3.0750079568642332e-192,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "178262:0",
+    "textSha256": "6a1bf2bddae8eb9560e00aff031b64770a4906b8ad44470db0dcb6ae7a7c8b4a",
+    "zawgyiProbability": 7.967509580813491e-221,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "200374:0",
+    "textSha256": "7e0f74433e9ddc9dd9daa122fe079269ed610a8245742fd201d65e1293e30025",
+    "zawgyiProbability": 4.0143952233568716e-175,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "198913:0",
+    "textSha256": "1500e79a8c34c6719356599969de2453fe6c7c2410f8da1a408c61ef6fcfac61",
+    "zawgyiProbability": 2.6580731806936234e-164,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "198326:0",
+    "textSha256": "142f949230846fca1165497112b6810451ff58a7eb9f82bb8fa1b2de291d7d9c",
+    "zawgyiProbability": 1.510363090717017e-179,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "123524:2",
+    "textSha256": "8d70627d84dc9dc77d016aaa7c35710796b784bc5a4ed6c11e1626784fb0b7c4",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "123524:6",
+    "textSha256": "08b373f2cfa06c0751f7a8b20257785af0eef9e27349f15ae8015bc631ba1a21",
+    "zawgyiProbability": 1.6681227727477847e-238,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "194270:2",
+    "textSha256": "66046884b47f33244ded36cf6bc545a9c8fffdbd76421f052eb653cf22d1034b",
+    "zawgyiProbability": 1.017109418749468e-39,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "163791:0",
+    "textSha256": "12901cbc2bdec3034b43e67323f63f8367691c6788294dfd2c7f83839aabccfd",
+    "zawgyiProbability": 2.402713870372382e-210,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "174118:0",
+    "textSha256": "876ba7b7d5242d9649fbc745b716a94d0c5f1f87838b6eb5f9d93d270aed6b75",
+    "zawgyiProbability": 5.828712554992795e-156,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "169607:0",
+    "textSha256": "8e6cf5345fb07a7924c8cd935a5b938839c1d03153dc782c05b74c6ecc200f20",
+    "zawgyiProbability": 2.786686210096595e-197,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "13464:0",
+    "textSha256": "4c6c67aa9d039862b62eb53128179c67b5529c08bd19ca8926a9f94b946bad32",
+    "zawgyiProbability": 5.782447338047024e-185,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "13464:1",
+    "textSha256": "af7f1e95a099b26b0d00ec24ad362ef769dc80da2e388a937ef176eb4aa0ce86",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "13464:3",
+    "textSha256": "6773cb895cd6d90d2cadd4438f940bab1bfda38b82c61d80d33139fcbc66fb3d",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "174051:0",
+    "textSha256": "b06709067c608159d82f9b40474aa15743757cfc84ed79b00424030768ede461",
+    "zawgyiProbability": 4.5345505756564416e-209,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "163276:0",
+    "textSha256": "1f79b9efe22011033f9bb4ae5036f53e8fa4a0c9c908a0b4d1f3d697ef7d443c",
+    "zawgyiProbability": 2.789071024267366e-194,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "15330:0",
+    "textSha256": "0e932ca907347cc9fe5374ae04f712833d5072f80e62f62c1188818bbeab5de8",
+    "zawgyiProbability": 1.467685155412782e-303,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "196789:0",
+    "textSha256": "df4851abffc98fa02d2a7dab712f26cce6d512e01c10fdd71b270b1190ea55e8",
+    "zawgyiProbability": 8.361787813169086e-170,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "238059:0",
+    "textSha256": "5050096ca63b04c5fc59f9ea24cf14caaa3a0e2a459783799fdfec8b0b38593a",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "148109:0",
+    "textSha256": "ee0c39c4bb482e26b437be13fe5f951fecae4dfd1d6b6d511b512e3efefb60fb",
+    "zawgyiProbability": 1.52838986028835e-127,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "148109:1",
+    "textSha256": "b580ec5ee2ed96535dae9ed64b616faea375dce640a108896439b50c5e3cbbfd",
+    "zawgyiProbability": 1.4302160015252224e-88,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "189131:0",
+    "textSha256": "dd40d8351859d9af950dbbb6104ba0fff9fd60cfa67d60f665c8786ca270ba0b",
+    "zawgyiProbability": 2.6824538280624218e-158,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "140867:0",
+    "textSha256": "005ebe4bea74bfffb8c9076fc99e44d7bb46f6dfc2b403ef6d57bdcf30fd7a0b",
+    "zawgyiProbability": 2.7826340981133994e-86,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "231447:0",
+    "textSha256": "728f2deb28a1ae20df2220a757ffa24d2c316314099ae492de85e9eab0a87901",
+    "zawgyiProbability": 3.5384793999545504e-189,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "187479:0",
+    "textSha256": "768383fce0d8aabf72c5470c84c7d827ffd7c543ec5a3c8c797c09be9ebd5dbe",
+    "zawgyiProbability": 1.4823005273451879e-90,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "106323:0",
+    "textSha256": "294636d577f13c670e0e4530c717a51c4fda46f9f23951384bdb26687ad6932c",
+    "zawgyiProbability": 1.1896416172067176e-71,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "150721:0",
+    "textSha256": "e90cd6c9acf742b38ff5079162c93e1b89a78e3c6fb42c7dfe7fcb1868836673",
+    "zawgyiProbability": 1.692926879322013e-178,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "167334:0",
+    "textSha256": "4f45539e05e1712410cd77966b8d920611c8196af2cb6251ab8e410edc9f0d21",
+    "zawgyiProbability": 7.928024021961335e-193,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "18612:0",
+    "textSha256": "7eb6d43ca772f742b348090499e0d777364c22716fb0e5d527318d8ceb13e301",
+    "zawgyiProbability": 8.095631552009956e-125,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "18612:1",
+    "textSha256": "5a742fa97c4a257ec46859060699967aba2746760464fb5d2a52025fb94684e2",
+    "zawgyiProbability": 2.7868316400063267e-220,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "18612:2",
+    "textSha256": "901da217d0a99c0d8c6893951eb2ff4bb826dad27405023e4fe016b24b4e8ff5",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "240790:1",
+    "textSha256": "a7f1936f7a47797c2649db64a55d505d6e874b7d0606c99bc8ad10e5e0fd0b36",
+    "zawgyiProbability": 7.985360318259959e-75,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "240790:6",
+    "textSha256": "0bfac6499dbe19363d57f727908bd2819092c2bb19186d35127acd28423a45d9",
+    "zawgyiProbability": 2.6164057567940865e-107,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "240790:8",
+    "textSha256": "9dcde3dde190482b7a854a7112e20e7367742d44263fabbfab883b84fa8ec76e",
+    "zawgyiProbability": 6.25085779e-315,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "165923:0",
+    "textSha256": "c4edf59d51db1c406420e0ce967a5e9fe822bcaf1e8cfb0d3a65fbd33267196e",
+    "zawgyiProbability": 6.316011211918627e-207,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "179646:0",
+    "textSha256": "f63e232d282ea88114672bd170a093efa4fef3ede2f56628ce9a1135831f3a78",
+    "zawgyiProbability": 2.725415666595689e-166,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "170633:0",
+    "textSha256": "71ff5fe33df19ab29fd354a8a033f92e0ab0b3b9a035286e8bcb0eb04a3fef10",
+    "zawgyiProbability": 5.5852774271725655e-146,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "247866:2",
+    "textSha256": "7c2051d6a13255061d1d1af7a59b56e6eef6aed9e5cb77722c637cb974564a74",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "247866:4",
+    "textSha256": "f10c6a0fcef36bc30c78cd910f50bb1acf2f60b5ae4bc81bad3b6a765ac43451",
+    "zawgyiProbability": 1.131424529555943e-266,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "168256:0",
+    "textSha256": "cfe11055bd6d6663331e23d0e4cc5c61614160de1be02c8430222ef655542248",
+    "zawgyiProbability": 6.072083467660755e-162,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "23683:0",
+    "textSha256": "0027276be99be797ff4a6a50438a150b3fe61ea7ff3dae4cce18d8a4bc6d101b",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "23683:1",
+    "textSha256": "7ac14135e35dcb980745b602356ac50cf465d0259a910227d7fbd2c137ae0fad",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "23683:2",
+    "textSha256": "0ac5297c53a6c4ed9072f0993eba4be078ccd27727c5fd5f39cac922b691cf27",
+    "zawgyiProbability": 1.2390472823760116e-162,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "76282:0",
+    "textSha256": "b520f2a543732dabcf1ef867d3b7a6ab46017dfb1f09a2626f17ce0f355375f7",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "139216:0",
+    "textSha256": "07d5acf6008c5a3d1059cb652d312c15de82a48af2b2f8c3346b842c43c69a76",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "139216:2",
+    "textSha256": "b9b7948b4cad6b5c197b1ffd28eef185e6e93b451d0fa74b6dc33740878a9d25",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "154713:0",
+    "textSha256": "284a07e7c44d156b37f5889c941108593ef2f3d77d8c63e491706853402b3ddd",
+    "zawgyiProbability": 3.7074492593818715e-133,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "9821:2",
+    "textSha256": "0d1f489e6dc734ed27c61eef4665b1d07985197d3b79012e7e2f8cd44af99fec",
+    "zawgyiProbability": 6.27303982612405e-181,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "9821:4",
+    "textSha256": "0e823f5b3df6fa629e95cb0c5d862b1088d7cc48647646946de4633efe155674",
+    "zawgyiProbability": 5.1823788923e-314,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "9821:6",
+    "textSha256": "6a23cc45f68d13c57453a77db0f6bd6c98317f389711b4110de74544da65b36d",
+    "zawgyiProbability": 3.2795543714996066e-192,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "175584:0",
+    "textSha256": "b6c96187d657031f768aefa1d68feab3084b6af3ea76489acb6e8d0319c8222a",
+    "zawgyiProbability": 5.791057721516503e-192,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "159378:0",
+    "textSha256": "1859adf6a9c514388a783bb382be85a1441021d48ceee787c7f4b67f2a593f5d",
+    "zawgyiProbability": 1.0116273628512982e-99,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "91289:5",
+    "textSha256": "b52447ea2f0815eddc6fe7953a6a58b9fa95cf890d5b7d63de04f956eb7b6ae0",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "91289:8",
+    "textSha256": "0d43c7dc4c0e63df24b200f8c7be976ec620ecf2e246a077a89bcac2b4cdabed",
+    "zawgyiProbability": 2.839982639757971e-62,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "91289:11",
+    "textSha256": "26520f5f2b117d9147058886b7ecc248700ff2419d3dd1c362074a2af17b55e6",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "15472:0",
+    "textSha256": "76e3bc6f020085924f6fb2de98de334fd31fc74d176880d44b02ba2f083af174",
+    "zawgyiProbability": 7.187951542456881e-125,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "15472:2",
+    "textSha256": "a90d1cd858b3e16f95df1cd857f8375e1ed5886adcf2e7c53ddd237a84c40b52",
+    "zawgyiProbability": 4.796290529990263e-181,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "15472:4",
+    "textSha256": "57fd8c891ae0dc731c807b99c2bcda72ce2763d892fac7525a10ae7cebadaa9c",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "178612:0",
+    "textSha256": "498a1b5f50ea297e767866f0c9a7df0a0139747e6a4a97b4876bb5cfe6b0d09e",
+    "zawgyiProbability": 1.5887215653451826e-119,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "121130:0",
+    "textSha256": "8b1c61665ebc5ba7ec8a67a7af833105c67880bb83c8124fb6c6175e294126e1",
+    "zawgyiProbability": 9.383549033921626e-288,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "191343:0",
+    "textSha256": "3ca8d61894d38b13038939f99e39ed2ac2c37d61a0153ecba630c47cb978f777",
+    "zawgyiProbability": 9.073718781549608e-179,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "250476:0",
+    "textSha256": "d88e513f95954d9dc93d44541120daaefc9874606d60591371183df072ce4bb3",
+    "zawgyiProbability": 1.6950634074708851e-177,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "250476:2",
+    "textSha256": "5898537d8af14167eb4ddcd4c325316ce9682fc2ffc5e30089808acbafb89779",
+    "zawgyiProbability": 2.21828928987064e-188,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "250476:4",
+    "textSha256": "00c7df4dff05987e6b9d26c4d221ec7b211e3e4b93c34f146833099cb98723da",
+    "zawgyiProbability": 5.3963756443979596e-79,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "104293:0",
+    "textSha256": "600093e5149ec5b2ec7a418bc69098c8ae7421158960eefbb92f940404454a87",
+    "zawgyiProbability": 1.9744630190023621e-69,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "192067:0",
+    "textSha256": "a2c35dc4046555c7eb6a36d7d9e991e6728d0dfbb030d1717294184530b64c09",
+    "zawgyiProbability": 1.4149099088362622e-150,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "194974:0",
+    "textSha256": "37eeb4f4459fa98a27fbdaad8885c047cd3d61606ef7b761bc82c514e39e788d",
+    "zawgyiProbability": 1.6039371998512657e-196,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "99933:0",
+    "textSha256": "1ad0f29bc55272f65cab9b8a4cf50927fb11e5108ffd9ac45ac606568685fc14",
+    "zawgyiProbability": 4.808845263711592e-84,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "192847:0",
+    "textSha256": "216f40ee550ad32efefa3121f60ca9820dd6d7a5cc2a47e270163266e58591b7",
+    "zawgyiProbability": 9.743249753305006e-156,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "170714:0",
+    "textSha256": "e720e9f387a7c8deb4b4f14a92b7303239bfe085f94fcd008fcb677a9caa289d",
+    "zawgyiProbability": 3.8596190623588403e-150,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "196908:0",
+    "textSha256": "d291e3064b3d4ff3d6a74b4eff27d56dadaa0469961441c8e54201f87134b076",
+    "zawgyiProbability": 1.7941501842089322e-180,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "163961:0",
+    "textSha256": "7dc1cfc1ad8cf21b643b09743a8e4ee5ea5d4fd3355f3dd933a5f3539c6f5391",
+    "zawgyiProbability": 3.5017681568569064e-177,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "240960:1",
+    "textSha256": "e087cec0564a1dcaee18b772725dafa7bffefabf2bd5dc68caafaf950acb2e64",
+    "zawgyiProbability": 8.680821318733279e-82,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "240960:6",
+    "textSha256": "179ff1634063a2d2cd3c72b0b806e25efa3b3cb8379e765ff0c707eb7addd283",
+    "zawgyiProbability": 1.8027649368877029e-236,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "240960:8",
+    "textSha256": "a13b7d10effb9de7ed91ce3bff3d4c4cdb39c744d031018c865ad9c9b7e3676e",
+    "zawgyiProbability": 1.9473161027625469e-174,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "5438:0",
+    "textSha256": "1e35acad942986f2c80ffe4fe88a023e42d0b6bf7cc2f6f0bb3e7b65fb3095af",
+    "zawgyiProbability": 9.966828644481047e-222,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "5438:2",
+    "textSha256": "3aed7e4470ff5cf21425f009db9459c42464088f2ca0a648d45a1783bf36d36b",
+    "zawgyiProbability": 1.8974486103830516e-289,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "5438:4",
+    "textSha256": "570dc83a0fdb8d4beba11ca9de8c36fa615ccd9120add83f47f51d4e3782ecc0",
+    "zawgyiProbability": 1.023863014591779e-140,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "184018:0",
+    "textSha256": "14845234815d8516f5a0ef5041a4c3e2e626db81f501eb8e13931ec46981e466",
+    "zawgyiProbability": 1.2287967226092162e-91,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "199297:0",
+    "textSha256": "44abab9e500a4948194dc47ab518d7f7536cfc9980530078171abb6e2e9db297",
+    "zawgyiProbability": 4.236285932756806e-164,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "193661:0",
+    "textSha256": "d538137660137a9e80ae7f4da4b6d90abaea76f6cfd037bdbddf815c6c4843ab",
+    "zawgyiProbability": 2.7018104672014116e-199,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "69147:0",
+    "textSha256": "9b3bb334f72d05366ca5cb147720f10bac9cf0c4179621160d00e7d52bce5719",
+    "zawgyiProbability": 8.213239639289772e-139,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "177594:0",
+    "textSha256": "a24a3e5a1ac9b835b8476c9523f71fb81c8836b39ad024f9413fdfecae75f940",
+    "zawgyiProbability": 2.750185137844871e-159,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "80334:4",
+    "textSha256": "70a40642ae259a222ba1f1e87e89efb77aaf30cb9e6b002fc20bc3d656ecdb7a",
+    "zawgyiProbability": 9.068321660261574e-270,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "80334:7",
+    "textSha256": "5db00de5178e6db36600c7c8d7ddc3e6ec3fb5158147fe3ee64586a9f50f1766",
+    "zawgyiProbability": 1.072754201828947e-249,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "80334:12",
+    "textSha256": "5e6e9b64b770cedf9b5c501b1f00d4cc604ac04197eaeb0881bf378768df1997",
+    "zawgyiProbability": 8.222951550661599e-308,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "133731:3",
+    "textSha256": "80f5c5a2fcc6958b32edd92e98f474f5ed5f3f15eddfe70ce05b2bd354e025ea",
+    "zawgyiProbability": 6.300075762199643e-147,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "173752:0",
+    "textSha256": "23ecae5f4ef73a1d02a2013be4f8553b29e912e15687bd3b0c26b75b60674bce",
+    "zawgyiProbability": 3.4020046534862347e-192,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "96565:0",
+    "textSha256": "74ce045911b6fc0ad553351c690445d0afcc9fd73b9d489dc32f04446d30c64f",
+    "zawgyiProbability": 4.2729009102485414e-57,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "96565:7",
+    "textSha256": "3835ff9419544aaea754abe96d7ba6d9e98ff2c8efa6dbe10bb9ec69faaa4b82",
+    "zawgyiProbability": 2.205538877076173e-96,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "188842:0",
+    "textSha256": "e0cf96b9922d8f0e4c1c8c419da64eef880ddba364bbeb859f4cb2304cded976",
+    "zawgyiProbability": 1.6804045712346906e-116,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "51214:3",
+    "textSha256": "7dbcae61246e34f61635879f33e130ecb9e19ce67ee999c2612aae4de3e3338a",
+    "zawgyiProbability": 3.210273948720542e-297,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "162534:0",
+    "textSha256": "f115965f87284b7efb39d4dffa76e59963b303c7d260dd8609c1675d2b30b5ac",
+    "zawgyiProbability": 6.347778091345313e-105,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "195860:0",
+    "textSha256": "26b604ccc068bc368a25125d93c292bf0d43e74fa8e6c1ff6f507d2728e1bccb",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "68380:1",
+    "textSha256": "d447164cc78424b314d641d0f072ae9cd62549535c699a110f8dc6fd4983531a",
+    "zawgyiProbability": 6.549517951022131e-56,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "68380:2",
+    "textSha256": "5aa98cd8c561ca065157ad5747e7127f88c50756156f61adb227996d01e1695f",
+    "zawgyiProbability": 2.1255068286194613e-69,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "4537:0",
+    "textSha256": "f1210c1d5f4edffb4f0b67579d9a5a07e022e40edb447fd25dcc651a5adeb254",
+    "zawgyiProbability": 1.5668721887475518e-63,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "4537:1",
+    "textSha256": "fbef2ead6c31e0f06c4064160afacd53ddad979a114cba37e0561c51fbfcc3d6",
+    "zawgyiProbability": 1.3312225945838352e-69,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "4537:2",
+    "textSha256": "cb3c9a63711d8eea3c949dfdf74502c71546b3cb9b7d9e64fb49e1f83a50ea89",
+    "zawgyiProbability": 1.7546005664886708e-127,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "176911:0",
+    "textSha256": "32154222c207cecea999c163c053990500c5210a5abe7e7ee73dece4ed433427",
+    "zawgyiProbability": 1.8057255934859372e-160,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "24586:2",
+    "textSha256": "d2779ac911e61379730184fd26c383be04dafe3a5fd7121e61a2ad63b13d27f5",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "21025:0",
+    "textSha256": "5d3e733286f9a93e51befdd7a81ad7a0bad1fd273b60c3ac367a706d5b096020",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "21025:2",
+    "textSha256": "a541a1b43f75e816f62c9b6ea0f4336142780e3241371c240833ad2f57cfe719",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "21025:4",
+    "textSha256": "b9d3d884d9e7d6d17cc39b474e1f8f0c89473bc18e55ba5f74a858cbcb76ed36",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "144128:0",
+    "textSha256": "404d0f5a6adb380baea83be8d65bf3bc8cdc604bc09f93e3b2f243518c8c599d",
+    "zawgyiProbability": 1.1165746236505767e-103,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "65714:0",
+    "textSha256": "3a035b33383e97ab7e6c026f5fbb1ab6cce962f1708a1cd3b302915a670e0a78",
+    "zawgyiProbability": 2.408993156077864e-56,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "65714:3",
+    "textSha256": "17b77dc9e7bbd1b51c619a133452c719e5998efd4e23c78cc0587ab26f3c3470",
+    "zawgyiProbability": 4.222958925379779e-296,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "166116:0",
+    "textSha256": "c51ee19fd5fcaf375c33877082297eefdfd701e2630d141a1dc84d0373dc90a1",
+    "zawgyiProbability": 2.5357426657523807e-189,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "50850:3",
+    "textSha256": "ad8785c433c06fa24c58e61aac4d4ff7b0bfc36f626f703e094d07c15adb9806",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "50850:7",
+    "textSha256": "09ed1c12b5cd97c85b1358c2bd42f8e16fbc304801ef6c38e9e4c02f0f26cb3c",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "50850:11",
+    "textSha256": "9fb19a8b0af7346318fd074b50efb1f4c78b07dc60384cda809680ad6c889c54",
+    "zawgyiProbability": 2.6071909221911787e-82,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "176548:0",
+    "textSha256": "be952201ffb2863922b638078bd4909b661334fd40a398c6f092902e537d2f90",
+    "zawgyiProbability": 3.5341053569478096e-124,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "173528:0",
+    "textSha256": "cc3779cd7670d391548cdbaefb36d45fe3c7ce4a52f8bb9c43ac94422aa85a87",
+    "zawgyiProbability": 1.329063075770387e-123,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "176462:0",
+    "textSha256": "fbc8c0eb2d9d2189608316fe118789923a2e4222dab4030e47a6dc4e70439a83",
+    "zawgyiProbability": 2.21625035610637e-135,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "21556:0",
+    "textSha256": "a9d84924371129433c537917f7acb31a11d6fa8c25df677042dfd0a60ca950b8",
+    "zawgyiProbability": 7.27499233844356e-142,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "52919:0",
+    "textSha256": "1b1f417fdd281031f9e337e6958ec3070c6dc635e5ddba67c381c1f2af26aadc",
+    "zawgyiProbability": 3.0985042892007897e-93,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "52919:3",
+    "textSha256": "75289c7898f9baa9965c0f6573d8240149054bc6b7ed0b29625e1606de1afd88",
+    "zawgyiProbability": 1.559847328259145e-77,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "52919:10",
+    "textSha256": "0ce56653f066911239e874b38eab785c8de2962d851dc57e7dce3a39c6a29641",
+    "zawgyiProbability": 6.429865425241278e-287,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "15211:0",
+    "textSha256": "ccc40dbe601b70e4676fa36950a9ccdc7c0d082532f6ee6fb7044628ce795e4b",
+    "zawgyiProbability": 1.2484708501494846e-234,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "15211:2",
+    "textSha256": "59a18a00302d6dfb11a68c06a2322f63fd6413de8c991c5a9d45559a7bece3ef",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "15211:4",
+    "textSha256": "f8dd8080663a136c4fad40dc59ca4d2d2c5f208a33d3a80f71c87dd63e6a57d4",
+    "zawgyiProbability": 8.14087e-319,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "162058:0",
+    "textSha256": "aafc222743fd7f6f4120c1215fa4a00552625482751812f8e11e2698cb6252a2",
+    "zawgyiProbability": 2.646622588905608e-203,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "149186:0",
+    "textSha256": "d5fd89957c809f3de4bb6879ac38a4760ce1dcef4aaed7a4cb0a4d6c00a538d1",
+    "zawgyiProbability": 2.047875368400434e-103,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "1606:0",
+    "textSha256": "16442f17e86ce0646f58a75cb909008f1db77c385f28d8045888202f7446bd3d",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "1606:2",
+    "textSha256": "e405998f42bb769a3c8558992aa91ae5adcd9df46dd7d98b9586b3f9f4c044a1",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "1606:6",
+    "textSha256": "835016a57defe8c0872a4722b430919493ed9f6161c2b646b77dbfe2d561d48e",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "173376:0",
+    "textSha256": "72ce2087225908d6104715c84f2bb10e76aa2a16c95d00036aaeb3acfbddf23a",
+    "zawgyiProbability": 2.5163559258078444e-136,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "181467:0",
+    "textSha256": "17ec52371e6532e9f8639f268f6c2ebc33e0aad20f25bdf212c056979ad97a8a",
+    "zawgyiProbability": 6.649065658527056e-218,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "83194:0",
+    "textSha256": "dcdb37415a8c22ad9f6178d3cb26503659038b3a554d182c4d09d5054fdadda2",
+    "zawgyiProbability": 9.963187426878646e-65,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "83194:3",
+    "textSha256": "5dee1fa160968560003979a4fb2d3c7057b01a8b970c56707544bcc3d0b23c3e",
+    "zawgyiProbability": 2.619727765171233e-227,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "83194:5",
+    "textSha256": "7277422b6cfe1c01ff57b3efed34ed74acbcbbdd9acf82202df228c1ea01eade",
+    "zawgyiProbability": 2.271195309022175e-118,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "189666:0",
+    "textSha256": "da512a4b3663fcfccea1bfdc4bf82e8ed13eaf8ef7c8858c1da47b1b42af9cd7",
+    "zawgyiProbability": 2.4081868515817027e-176,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "179603:0",
+    "textSha256": "73a4bbdc792d99e19ff2d16f2fb89314db4b1fbb1eb9f102fb3df36a7743fa30",
+    "zawgyiProbability": 1.4226844921248438e-168,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "13642:0",
+    "textSha256": "ab3761a3bab2f0cd45e1cf2943e0c6605322af13069f837624cf06fef98f6bc0",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "13642:2",
+    "textSha256": "2a199416ddf195e91f2bab86d90ee682b7992f03a8f466ddd69a0d3899a48374",
+    "zawgyiProbability": 1.513801162779223e-71,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "50503:0",
+    "textSha256": "b0a4a2deed13377d76fc1c38994a5e5d3806ebc61ed3fbe638bbe11e13606dea",
+    "zawgyiProbability": 8.061988636107552e-266,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "50503:3",
+    "textSha256": "d428bd9b4a85923b64de072547b5aaac8e8fd9b3e758d366c656cf147920f99c",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "50503:6",
+    "textSha256": "adcc156eed374d3f96a4d54a3ce6aaaa12ebb321fc3d946cc8a6faaab633a149",
+    "zawgyiProbability": 1.6912610489224847e-118,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "205117:0",
+    "textSha256": "a7d57dcd81c7a4d6641948c01a81aaa18d9d5a1eb857374572960d9209eb6580",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "205117:6",
+    "textSha256": "0c6bc77842eac2e7cfc204b93783815bf04a809a33c62b1da997ef94748003ed",
+    "zawgyiProbability": 2.1490662116220012e-228,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "80496:0",
+    "textSha256": "34380b5ef2beadfed45e09d99dcc3a35f0f710f9445c372db0c8b33d7b54f3bb",
+    "zawgyiProbability": 6.755457307535378e-225,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "158343:0",
+    "textSha256": "b25a73178683971603b1471de3e28de2c50eca5605f23976500ece02e4a41691",
+    "zawgyiProbability": 2.5776360828777403e-179,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "176011:0",
+    "textSha256": "3aa9994eb66a6724689ab9452631d253de3f730635922d51ea9c633c37609974",
+    "zawgyiProbability": 9.301550678835223e-162,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "250461:0",
+    "textSha256": "df4ab950508c0c3c5be8e46764336c15270cbabd0dc7ddebf4158830052e2db3",
+    "zawgyiProbability": 3.9399799214591165e-129,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "178446:0",
+    "textSha256": "b44149803d9e21c5626e58115ae589ed8401dc057c4fba7e8fac9a8ddf8a7701",
+    "zawgyiProbability": 3.154595387227501e-190,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "139752:0",
+    "textSha256": "6cb38030eae824e43e5c5c1b92661509e66227fc370b13e44473169ef3df9921",
+    "zawgyiProbability": 2.3826607947713346e-43,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "139752:3",
+    "textSha256": "3ae62ad553a59abb0042d1b1272b451cbef8ac38105158899ad38c9cef4c1e0a",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "139752:5",
+    "textSha256": "4f9f0cdb83cb50876be683d9296149f2ea7dae47937d54540155d3a136752cc2",
+    "zawgyiProbability": 2.4326076977514083e-200,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "174510:0",
+    "textSha256": "26b2bbf106a3a3a95d81ff45cd4e22960cbfbaba6d4f22bf3ae96e82ff43748b",
+    "zawgyiProbability": 1.9691088571840856e-142,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "4198:0",
+    "textSha256": "938a17e4fd45f1d590af524eb5b2f72fc672acaf8f1c5f6d6af32c381e5d40c8",
+    "zawgyiProbability": 2.307787809284917e-253,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "4198:1",
+    "textSha256": "70d5fa8e9087b9fcacb6d66fa81cfe78b2a82016721d19f5f45c655c27694226",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "4198:7",
+    "textSha256": "b540688f5fd64b9a6109d818998dc4fc597c191fbfda8e04c8335663be545657",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "79396:3",
+    "textSha256": "2a6b65124022ce881ec09098bfc147f924751ae9f3c39427d2c1d2cd8e42c876",
+    "zawgyiProbability": 4.792365223912414e-124,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "215376:0",
+    "textSha256": "9eb16d5b6e1f032c8c4d67de0008763c4c2b903dff7305d1ca192d2ed39a2aab",
+    "zawgyiProbability": 0.0,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "185849:0",
+    "textSha256": "3eb2898830b915cf3234ab1f9c02dededfebe8fe5ea57fb7ef9c1ba4d5548ff5",
+    "zawgyiProbability": 2.1113987209606582e-98,
+    "decision": "RETAIN_CANDIDATE"
+  },
+  {
+    "id": "175490:0",
+    "textSha256": "1d1741a37d2b9f8d3fd11f443ee8ee4f1abcb9fb3b7bf7974e99371d3ca7bf54",
+    "zawgyiProbability": 1.1949801988631796e-174,
+    "decision": "RETAIN_CANDIDATE"
+  }
+]

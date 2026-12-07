@@ -320,7 +320,7 @@
       ],
       "priority": "P1",
       "kind": "REQUIRED",
-      "status": "IN_PROGRESS_ACTUAL_BURMESE_TRAIN_SOURCE_AND_TOKENIZER_EVIDENCE_REFERENCE_PENDING",
+      "status": "IN_PROGRESS_LANGUAGE_CANDIDATES_PREPARED_NATIVE_REFERENCE_PENDING",
       "deliverable": "新增语言适配语料与独立语言参考",
       "exitEvidence": "缅语为首个新增语言适配 witness，已有语言保持；许可/来源/Unicode/词表训练语料与评估隔离；另一语言按实际需求验证，若需延期由 Owner 明确裁决，不默认为完成",
       "reuseFrom": "M02-LA; LANGUAGE_EXTENSION_RESEARCH A0–A6, R14 tokenizer",
@@ -333,6 +333,29 @@
         "candidateFamilies": 128,
         "paragraphs": 186,
         "tokenizers": 3,
+        "independentReference": "PENDING",
+        "formalTraining": "NOT_AUTHORIZED"
+      },
+      "languageCandidatePreparation": {
+        "receipt": "examples/evolution/decision-model/r52-language/m121-preparation-execution.json",
+        "blob": "950263d82c5c26f07acaace5234fc679b9f7004f",
+        "screened": 186,
+        "quarantined": 0,
+        "addedTokens": 128,
+        "oldIdsPreserved": 100278,
+        "originalTokens": 101347,
+        "extendedTokens": 54495,
+        "tokenReduction": 0.46229291444246,
+        "originalTrainReplayRows": 120,
+        "sourceTrainEncodingUnchanged": 120,
+        "myDraftRows": 60,
+        "myDraftFamilies": 16,
+        "myDraftStages": {
+          "PROPOSE": 32,
+          "ADVISE": 28
+        },
+        "newToolCalls": 0,
+        "formalFit": 0,
         "independentReference": "PENDING",
         "formalTraining": "NOT_AUTHORIZED"
       }
@@ -4550,11 +4573,13 @@
       }
     },
     "dm2LanguagePreparation": {
-      "status": "IN_PROGRESS_ACTUAL_BURMESE_TRAIN_SOURCE_AND_TOKENIZER_EVIDENCE_REFERENCE_PENDING",
+      "status": "IN_PROGRESS_LANGUAGE_CANDIDATES_PREPARED_NATIVE_REFERENCE_PENDING",
       "receipt": "examples/evolution/decision-model/r52-language/m120-source-execution.json",
       "blob": "68486f41b8973612254ba2fef7e4c05ea10ced66",
       "originalNode": "M02-LA",
-      "compactScopeSeparate": true
+      "compactScopeSeparate": true,
+      "candidateReceipt": "examples/evolution/decision-model/r52-language/m121-preparation-execution.json",
+      "candidateBlob": "950263d82c5c26f07acaace5234fc679b9f7004f"
     }
   }
 }
