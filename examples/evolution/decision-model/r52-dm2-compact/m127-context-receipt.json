@@ -1,0 +1,70 @@
+{
+  "schema": "dh-r52-m126-actual-development/v1",
+  "scopeId": "r5.2.dm2.catalog-compact-advisory/v1",
+  "manifestSha256": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
+  "policySha256": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a",
+  "route": "context",
+  "split": "dev",
+  "counts": {
+    "action": 8,
+    "focus": 8,
+    "callSet": 8,
+    "facts": 8,
+    "structural": 8,
+    "expectedAsk": 4,
+    "explicitCorrectAsk": 0,
+    "abstain": 0,
+    "cases": 24,
+    "families": 12,
+    "actualModelProposals": 12,
+    "nativeCalls": 16,
+    "effects": 0,
+    "postGenerations": 8,
+    "screenRejected": 2,
+    "semanticGate": "NOT_ESTIMABLE"
+  },
+  "byLanguage": {
+    "en": {
+      "action": 4,
+      "focus": 4,
+      "callSet": 4,
+      "facts": 4,
+      "structural": 4,
+      "abstain": 0
+    },
+    "zh": {
+      "action": 4,
+      "focus": 4,
+      "callSet": 4,
+      "facts": 4,
+      "structural": 4,
+      "abstain": 0
+    }
+  },
+  "runnerSha256": "e847d1099badd129f81f4ceba45a0a06035fed5fbb396149742e32dc5cd3528c",
+  "preScoreSha256": "9d445719070a53453c937dc77ddea14ebc442f36b2b452c67bb2f43dee576081",
+  "rowsSha256": "ad7873e499aac69074eb127a0818b36d059f927ee4152114bc5a9e18d3762411",
+  "resource": {
+    "gpu": "Tesla V100-SXM2-16GB",
+    "torch": "2.5.1+cu121",
+    "basePins": {
+      "config.json": "5945b9c4e4ce239790f21ca05e4479ad1407caf9383274c501fa1a40ced47d67",
+      "configuration_olmicro.py": "c02d1b5b3c9981464e3e35fe146f297cbf43be3c5406fa7858d645e648bac966",
+      "modeling_olmicro.py": "52ca5783cbb2e2d0889dc0b09ab3629d83df81fb70b0f0da3d207f28112a06b1",
+      "model.safetensors": "fea6c5fff8fa33771978cdc47eab87f0e2b8f28c284734dde29f5dbdb65ad64a",
+      "tokenizer.json": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+      "tokenizer_config.json": "61ee5d6512841da94f3a8efbea2865d9436d414efaabe900a389741ab2b2537a"
+    },
+    "baseRevision": "7a7826f1f95306b8e8f11da69a4ae6905dceab89",
+    "peakAllocatedBytes": 11015019520
+  },
+  "seconds": 52.92509757500375,
+  "formalFit": 0,
+  "heldout": "NOT_READ",
+  "qualification": "NOT_QUALIFIED",
+  "limits": [
+    "Frozen self-authored development reference, no independent quality claim.",
+    "Raw model output never repaired; pre proposal shared across paired worlds. Structural and numeric screen not full semantic pass.",
+    "Native abstention not explicit correct ASK. Complete LR04A needs actual model routes and semantic assessment."
+  ]
+}

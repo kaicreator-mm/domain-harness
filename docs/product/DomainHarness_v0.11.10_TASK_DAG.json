@@ -1090,7 +1090,7 @@
       ],
       "priority": "P0",
       "kind": "experiment",
-      "status": "IN_PROGRESS_ACTUAL_FROZEN_DEV_NATIVE_BASELINE_MODEL_ROUTES_PENDING",
+      "status": "COMPLETE_SCOPED_ACTUAL_MATCHED_DEV_NEGATIVE_QUALITY_CAUSAL_RECIPE_READY",
       "deliverable": "多路线同任务低成本实际基线及失败归因",
       "exitEvidence": "用实际生成、原生guard与真实工具执行，比较native-only、至少两个适用基模/上下文/适配路线；复用rank16 0/16必要门槛负证据，不重跑原失败配方。分意图、完整调用、结果消费、事实/语言与资源；开发选择有因果依据的下一适配，不看独立test。；实际使用教师数据时按teacherBenefitClosure记录独立数据seal、授权、实际训练split/recipe与候选，预声明适用对照，保存实际消费、增益/负结果及独立效用核定；未使用不新增实验。",
       "reuseFrom": [
@@ -1120,6 +1120,19 @@
         },
         "referenceSealDigest": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
         "thresholdPolicyDigest": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a"
+      },
+      "actualDevelopmentClosure": {
+        "receipt": "examples/evolution/decision-model/r52-dm2-compact/m127-development-reconciliation.json",
+        "blob": "b94ff467cd0a4706c91d0110402b43a9ed3a7242",
+        "semanticReview": "examples/evolution/decision-model/r52-dm2-compact/m127-semantic-review.json",
+        "passes": {
+          "native": 4,
+          "zero": 0,
+          "context": 6
+        },
+        "recipe": "examples/evolution/decision-model/r52-dm2-compact/m127-lr04b-recipe.json",
+        "recipeBlob": "ded2db2a6171b780088998b45463bb204becff13",
+        "formalFit": 0
       }
     },
     {
@@ -2620,13 +2633,14 @@
       "LR02",
       "LR03I",
       "M02-LA",
-      "LR03D"
+      "LR03D",
+      "LR04A"
     ],
     "ready": [
       "M04-L2",
       "M03-LA",
       "M05-B",
-      "LR04A",
+      "LR04B",
       "ER01"
     ],
     "formalTraining": "DM1_SMALL_MODEL_AND_DM2_FROZEN_BODY_DOMAIN_ADAPTATION_COMPLETE_SCOPED",
@@ -2799,16 +2813,15 @@
     "r5_1": {
       "status": "ACTIVE_R5_2_EXECUTION_OVERLAY",
       "rolePriority": "DM2_RESEARCH_NEXT_ORIGINAL_DM1_PRODUCT_GATES_SEPARATE",
-      "completed": 43,
+      "completed": 44,
       "dm1Completed": 33,
       "readyResearch": [
-        "LR04A",
+        "LR04B",
         "M03-LA"
       ],
       "preparedNext": [
-        "LR04A_ACTUAL_MATCHED_COMPACT_DEV",
-        "M03_LA_MATCHED_LANGUAGE_ADAPTATION",
-        "LR04B_AFTER_LR04A_CAUSAL_RECIPE"
+        "LR04B_FROZEN_M127_COMPACT_FIT_AND_ACTUAL_DEV",
+        "M03_LA_MATCHED_LANGUAGE_ADAPTATION"
       ],
       "p02p06ReceiptHandoff": {
         "ownerAuthorization": {
@@ -4613,7 +4626,7 @@
       "scopeRegistration": "examples/evolution/decision-model/r52-dm2-compact/lr02-scope-registration.json",
       "scopeRegistrationBlob": "662fff1c176a291bca3f1623a885186537525000",
       "contractDigest": "a9de44aeb674857fd72d0d059c26332d2532bcf67db5dd7a9b052557388bca7e",
-      "formalTraining": "LR04B_PENDING_LR04A_CAUSAL_RECIPE",
+      "formalTraining": "READY_LR04B_EXACT_RECIPE_IMPLEMENTATION_PENDING",
       "lr03i": {
         "status": "COMPLETE_SCOPED_TECHNICAL_IMPLEMENTATION_FORMAL_REFERENCE_PENDING",
         "receipt": "examples/evolution/decision-model/r52-dm2-compact/m116-technical-execution.json",
@@ -4628,9 +4641,13 @@
       "referenceSealDigest": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
       "thresholdPolicyDigest": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a",
       "formalDevelopment": "READY_LR04A",
-      "lr04aStatus": "IN_PROGRESS_ACTUAL_FROZEN_DEV_NATIVE_BASELINE_MODEL_ROUTES_PENDING",
+      "lr04aStatus": "COMPLETE_SCOPED_ACTUAL_MATCHED_DEV_NEGATIVE_QUALITY_CAUSAL_RECIPE_READY",
       "nativeDevReceipt": "examples/evolution/decision-model/r52-dm2-compact/m126-native-development-execution.json",
-      "nativeDevBlob": "beb63264e723f6906c3b18a32138947abac29a45"
+      "nativeDevBlob": "beb63264e723f6906c3b18a32138947abac29a45",
+      "lr04aReceipt": "examples/evolution/decision-model/r52-dm2-compact/m127-development-reconciliation.json",
+      "lr04aBlob": "b94ff467cd0a4706c91d0110402b43a9ed3a7242",
+      "recipe": "examples/evolution/decision-model/r52-dm2-compact/m127-lr04b-recipe.json",
+      "recipeBlob": "ded2db2a6171b780088998b45463bb204becff13"
     },
     "currentConsumerRemediation": {
       "receipt": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m112-current-consumer-execution.json",
