@@ -926,14 +926,24 @@
       ],
       "priority": "P0",
       "kind": "implementation",
-      "status": "PENDING_DEPENDENCIES",
+      "status": "IN_PROGRESS_ACTUAL_TECHNICAL_MODEL_HOST_MECHANISM_PASS_AUTONOMOUS_PROPOSALS_NEGATIVE",
       "deliverable": "候选基模及必要知识/训练/工具适配实现",
       "exitEvidence": "复用已有Few-B权重与运行证据；实际代表基模/适配器可行性（load/finite gradient/actual update/reload/generation），原生知识检索、精确绑定和权威计算、grounded结果校验；技术fixture与正式业务训练明确区分；不强制全部模型下载或内部层适配。",
       "reuseFrom": [
         "M03-LP",
         "M03-L2"
       ],
-      "resources": "V100 lease or CPU for prep"
+      "resources": "V100 lease or CPU for prep",
+      "technicalImplementation": {
+        "receipt": "examples/evolution/decision-model/r52-dm2-compact/m116-technical-execution.json",
+        "blob": "5e22c394293300012f6dbb6f37256bf1a5fddf0e",
+        "actualModelProposalCases": 4,
+        "autonomousNativeCalls": 0,
+        "teacherForcedNativeCalls": 2,
+        "literalUpdates": 1,
+        "exactReload": true,
+        "formalTraining": "BLOCKED_PENDING_LR03D_LR03I"
+      }
     },
     {
       "id": "LR04A",
@@ -4440,7 +4450,12 @@
       "scopeRegistration": "examples/evolution/decision-model/r52-dm2-compact/lr02-scope-registration.json",
       "scopeRegistrationBlob": "662fff1c176a291bca3f1623a885186537525000",
       "contractDigest": "a9de44aeb674857fd72d0d059c26332d2532bcf67db5dd7a9b052557388bca7e",
-      "formalTraining": "BLOCKED_PENDING_LR03D_LR03I"
+      "formalTraining": "BLOCKED_PENDING_LR03D_LR03I",
+      "lr03i": {
+        "status": "IN_PROGRESS_ACTUAL_TECHNICAL_MODEL_HOST_MECHANISM_PASS_AUTONOMOUS_PROPOSALS_NEGATIVE",
+        "receipt": "examples/evolution/decision-model/r52-dm2-compact/m116-technical-execution.json",
+        "blob": "5e22c394293300012f6dbb6f37256bf1a5fddf0e"
+      }
     },
     "currentConsumerRemediation": {
       "receipt": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m112-current-consumer-execution.json",

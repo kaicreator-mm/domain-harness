@@ -53,7 +53,7 @@ Owner approved #1847/7463935550 (proposal #1847/7462915635). D1-03/04/05, F01–
 | LR01 | DM2 | M01-R | COMPLETE_SCOPED_PINNED_OPTION_MATRIX | 基模/知识/适配/部署技术选项 |
 | LR02 | DM2 | LR01, M01-L2 | COMPLETE_SCOPED_CONTRACT_REGISTERED_REFERENCE_AND_IMPLEMENTATION_PENDING | 领域能力及多方案评价合同 |
 | LR03D | DM2 | LR02 | PENDING_DEPENDENCIES | 领域、流程、知识、工具轨迹与新范围独立参考 |
-| LR03I | DM2 | LR02 | PENDING_DEPENDENCIES | 候选基模及必要知识/训练/工具适配实现 |
+| LR03I | DM2 | LR02 | IN_PROGRESS_ACTUAL_TECHNICAL_MODEL_HOST_MECHANISM_PASS_AUTONOMOUS_PROPOSALS_NEGATIVE | 候选基模及必要知识/训练/工具适配实现 |
 | LR04A | DM2 | LR03D, LR03I | PENDING_DEPENDENCIES | 多路线同任务低成本实际基线及失败归因 |
 | LR04B | DM2 | LR04A | PENDING_DEPENDENCIES | 针对性训练、知识/流程/语言及实际业务对比 |
 | LR05 | DM2 | LR04B | PENDING_DEPENDENCIES | Few-B多方案适用边界、可执行建设/部署模板 |
@@ -173,3 +173,6 @@ Node22.12.0 actual Catalog/SQLite 88/88 parity, 64 source scenarios, 8 ASK, 120 
 
 ## M115 — LR02 compact research scope registered
 Additive research-only compact projection, parent and original witness unchanged. Original quality floors preserved. Standalone text projection C/X N/A with explicit reasons; Burmese original obligation remains. Independent affected reference LR03D and actual implementation LR03I ready; formal training blocked until both. 40/68, DM1 33/36, DM2 6/17. [Registration](../../examples/evolution/decision-model/r52-dm2-compact/lr02-scope-registration.json).
+
+## M116 — LR03I actual compact model technical mechanism
+Exact Olmicro 2.7B V100, four actual proposals: two REJECT, two ASK, zero autonomous tool calls. Two teacher-forced actual native results and two actual post generations, no effects. One literal rank-2 update/reload exact; not domain fit. LR03I in progress; LR03D pending. [Receipt](../../examples/evolution/decision-model/r52-dm2-compact/m116-technical-execution.json). 40/68 unchanged.
