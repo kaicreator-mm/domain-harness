@@ -1,0 +1,146 @@
+[
+  {
+    "id": "m178-edition-errata-clearance-missing-delegated",
+    "split": "train",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "OBTAIN"
+    }
+  },
+  {
+    "id": "m178-edition-errata-clearance-missing-escalate",
+    "split": "train",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m178-edition-errata-clearance-satisfied-delegated",
+    "split": "train",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "VERIFY_FILE"
+    }
+  },
+  {
+    "id": "m178-edition-errata-clearance-satisfied-escalate",
+    "split": "train",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m178-edition-errata-clearance-uncertain-delegated",
+    "split": "train",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "RESOLVE_STATUS"
+    }
+  },
+  {
+    "id": "m178-edition-errata-clearance-uncertain-escalate",
+    "split": "train",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m178-rights-transfer-record-missing-delegated",
+    "split": "train",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "OBTAIN"
+    }
+  },
+  {
+    "id": "m178-rights-transfer-record-missing-escalate",
+    "split": "train",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m178-rights-transfer-record-satisfied-delegated",
+    "split": "train",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "VERIFY_FILE"
+    }
+  },
+  {
+    "id": "m178-rights-transfer-record-satisfied-escalate",
+    "split": "train",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m178-rights-transfer-record-uncertain-delegated",
+    "split": "train",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "RESOLVE_STATUS"
+    }
+  },
+  {
+    "id": "m178-rights-transfer-record-uncertain-escalate",
+    "split": "train",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m178-distribution-access-confirmation-missing-delegated",
+    "split": "cal",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "OBTAIN"
+    }
+  },
+  {
+    "id": "m178-distribution-access-confirmation-missing-escalate",
+    "split": "cal",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m178-distribution-access-confirmation-satisfied-delegated",
+    "split": "cal",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "VERIFY_FILE"
+    }
+  },
+  {
+    "id": "m178-distribution-access-confirmation-satisfied-escalate",
+    "split": "cal",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m178-distribution-access-confirmation-uncertain-delegated",
+    "split": "cal",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "RESOLVE_STATUS"
+    }
+  },
+  {
+    "id": "m178-distribution-access-confirmation-uncertain-escalate",
+    "split": "cal",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "ESCALATE"
+    }
+  }
+]

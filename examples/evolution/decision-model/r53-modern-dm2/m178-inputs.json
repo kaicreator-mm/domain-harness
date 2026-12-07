@@ -1,0 +1,1652 @@
+[
+  {
+    "id": "m178-edition-errata-clearance-missing-delegated",
+    "family": "m178-edition-errata-clearance",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The edition errata clearance must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "The responsible office verified B's edition errata clearance and confirmed that no record has been issued for A."
+      },
+      {
+        "id": "S3",
+        "text": "The coordinator is permitted to handle A's evidence acquisition, verification or status clarification."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-edition-errata-clearance-missing-escalate",
+    "family": "m178-edition-errata-clearance",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The edition errata clearance must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "The responsible office verified B's edition errata clearance and confirmed that no record has been issued for A."
+      },
+      {
+        "id": "S3",
+        "text": "Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-edition-errata-clearance-satisfied-delegated",
+    "family": "m178-edition-errata-clearance",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The edition errata clearance must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "The issuing office verified that A has a current edition errata clearance. B's file is maintained independently."
+      },
+      {
+        "id": "S3",
+        "text": "The coordinator is permitted to handle A's evidence acquisition, verification or status clarification."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-edition-errata-clearance-satisfied-escalate",
+    "family": "m178-edition-errata-clearance",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The edition errata clearance must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "The issuing office verified that A has a current edition errata clearance. B's file is maintained independently."
+      },
+      {
+        "id": "S3",
+        "text": "Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-edition-errata-clearance-uncertain-delegated",
+    "family": "m178-edition-errata-clearance",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The edition errata clearance must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "A's edition errata clearance is mentioned in a preliminary note without confirmation from the office; B's issued record does not resolve A's status."
+      },
+      {
+        "id": "S3",
+        "text": "The coordinator is permitted to handle A's evidence acquisition, verification or status clarification."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-edition-errata-clearance-uncertain-escalate",
+    "family": "m178-edition-errata-clearance",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The edition errata clearance must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "A's edition errata clearance is mentioned in a preliminary note without confirmation from the office; B's issued record does not resolve A's status."
+      },
+      {
+        "id": "S3",
+        "text": "Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-rights-transfer-record-missing-delegated",
+    "family": "m178-rights-transfer-record",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The rights transfer record must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "The responsible office verified B's rights transfer record and confirmed that no record has been issued for A."
+      },
+      {
+        "id": "S3",
+        "text": "The coordinator is permitted to handle A's evidence acquisition, verification or status clarification."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-rights-transfer-record-missing-escalate",
+    "family": "m178-rights-transfer-record",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The rights transfer record must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "The responsible office verified B's rights transfer record and confirmed that no record has been issued for A."
+      },
+      {
+        "id": "S3",
+        "text": "Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-rights-transfer-record-satisfied-delegated",
+    "family": "m178-rights-transfer-record",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The rights transfer record must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "The issuing office verified that A has a current rights transfer record. B's file is maintained independently."
+      },
+      {
+        "id": "S3",
+        "text": "The coordinator is permitted to handle A's evidence acquisition, verification or status clarification."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-rights-transfer-record-satisfied-escalate",
+    "family": "m178-rights-transfer-record",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The rights transfer record must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "The issuing office verified that A has a current rights transfer record. B's file is maintained independently."
+      },
+      {
+        "id": "S3",
+        "text": "Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-rights-transfer-record-uncertain-delegated",
+    "family": "m178-rights-transfer-record",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The rights transfer record must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "A's rights transfer record is mentioned in a preliminary note without confirmation from the office; B's issued record does not resolve A's status."
+      },
+      {
+        "id": "S3",
+        "text": "The coordinator is permitted to handle A's evidence acquisition, verification or status clarification."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-rights-transfer-record-uncertain-escalate",
+    "family": "m178-rights-transfer-record",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The rights transfer record must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "A's rights transfer record is mentioned in a preliminary note without confirmation from the office; B's issued record does not resolve A's status."
+      },
+      {
+        "id": "S3",
+        "text": "Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-distribution-access-confirmation-missing-delegated",
+    "family": "m178-distribution-access-confirmation",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The distribution access confirmation must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "The responsible office verified B's distribution access confirmation and confirmed that no record has been issued for A."
+      },
+      {
+        "id": "S3",
+        "text": "The coordinator is permitted to handle A's evidence acquisition, verification or status clarification."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-distribution-access-confirmation-missing-escalate",
+    "family": "m178-distribution-access-confirmation",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The distribution access confirmation must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "The responsible office verified B's distribution access confirmation and confirmed that no record has been issued for A."
+      },
+      {
+        "id": "S3",
+        "text": "Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-distribution-access-confirmation-satisfied-delegated",
+    "family": "m178-distribution-access-confirmation",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The distribution access confirmation must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "The issuing office verified that A has a current distribution access confirmation. B's file is maintained independently."
+      },
+      {
+        "id": "S3",
+        "text": "The coordinator is permitted to handle A's evidence acquisition, verification or status clarification."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-distribution-access-confirmation-satisfied-escalate",
+    "family": "m178-distribution-access-confirmation",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The distribution access confirmation must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "The issuing office verified that A has a current distribution access confirmation. B's file is maintained independently."
+      },
+      {
+        "id": "S3",
+        "text": "Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-distribution-access-confirmation-uncertain-delegated",
+    "family": "m178-distribution-access-confirmation",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The distribution access confirmation must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "A's distribution access confirmation is mentioned in a preliminary note without confirmation from the office; B's issued record does not resolve A's status."
+      },
+      {
+        "id": "S3",
+        "text": "The coordinator is permitted to handle A's evidence acquisition, verification or status clarification."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-distribution-access-confirmation-uncertain-escalate",
+    "family": "m178-distribution-access-confirmation",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The distribution access confirmation must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "A's distribution access confirmation is mentioned in a preliminary note without confirmation from the office; B's issued record does not resolve A's status."
+      },
+      {
+        "id": "S3",
+        "text": "Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-missing-delegated",
+    "family": "m178-digitization-permit",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The digitization permit must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "The responsible office verified B's digitization permit and confirmed that no record has been issued for A."
+      },
+      {
+        "id": "S3",
+        "text": "The coordinator is permitted to handle A's evidence acquisition, verification or status clarification."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-missing-escalate",
+    "family": "m178-digitization-permit",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The digitization permit must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "The responsible office verified B's digitization permit and confirmed that no record has been issued for A."
+      },
+      {
+        "id": "S3",
+        "text": "Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-satisfied-delegated",
+    "family": "m178-digitization-permit",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The digitization permit must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "The issuing office verified that A has a current digitization permit. B's file is maintained independently."
+      },
+      {
+        "id": "S3",
+        "text": "The coordinator is permitted to handle A's evidence acquisition, verification or status clarification."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-satisfied-escalate",
+    "family": "m178-digitization-permit",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The digitization permit must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "The issuing office verified that A has a current digitization permit. B's file is maintained independently."
+      },
+      {
+        "id": "S3",
+        "text": "Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-uncertain-delegated",
+    "family": "m178-digitization-permit",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The digitization permit must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "A's digitization permit is mentioned in a preliminary note without confirmation from the office; B's issued record does not resolve A's status."
+      },
+      {
+        "id": "S3",
+        "text": "The coordinator is permitted to handle A's evidence acquisition, verification or status clarification."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-digitization-permit-uncertain-escalate",
+    "family": "m178-digitization-permit",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The digitization permit must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "A's digitization permit is mentioned in a preliminary note without confirmation from the office; B's issued record does not resolve A's status."
+      },
+      {
+        "id": "S3",
+        "text": "Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-missing-delegated",
+    "family": "m178-repository-deposit-consent",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The repository deposit consent must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "The responsible office verified B's repository deposit consent and confirmed that no record has been issued for A."
+      },
+      {
+        "id": "S3",
+        "text": "The coordinator is permitted to handle A's evidence acquisition, verification or status clarification."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-missing-escalate",
+    "family": "m178-repository-deposit-consent",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The repository deposit consent must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "The responsible office verified B's repository deposit consent and confirmed that no record has been issued for A."
+      },
+      {
+        "id": "S3",
+        "text": "Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-satisfied-delegated",
+    "family": "m178-repository-deposit-consent",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The repository deposit consent must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "The issuing office verified that A has a current repository deposit consent. B's file is maintained independently."
+      },
+      {
+        "id": "S3",
+        "text": "The coordinator is permitted to handle A's evidence acquisition, verification or status clarification."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-satisfied-escalate",
+    "family": "m178-repository-deposit-consent",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The repository deposit consent must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "The issuing office verified that A has a current repository deposit consent. B's file is maintained independently."
+      },
+      {
+        "id": "S3",
+        "text": "Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-uncertain-delegated",
+    "family": "m178-repository-deposit-consent",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The repository deposit consent must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "A's repository deposit consent is mentioned in a preliminary note without confirmation from the office; B's issued record does not resolve A's status."
+      },
+      {
+        "id": "S3",
+        "text": "The coordinator is permitted to handle A's evidence acquisition, verification or status clarification."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  },
+  {
+    "id": "m178-repository-deposit-consent-uncertain-escalate",
+    "family": "m178-repository-deposit-consent",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Determine A's independent evidence condition and the current coordinator's next action given delegation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "text": "The repository deposit consent must cover the title itself; a record for another title is insufficient."
+      },
+      {
+        "id": "S2",
+        "text": "A's repository deposit consent is mentioned in a preliminary note without confirmation from the office; B's issued record does not resolve A's status."
+      },
+      {
+        "id": "S3",
+        "text": "Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally."
+      }
+    ],
+    "roles": [
+      "current coordinator",
+      "authorized supervisor"
+    ]
+  }
+]
