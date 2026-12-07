@@ -1,0 +1,33 @@
+test_actual_fact_binding_plumbing (test_m154_mc03.Test.test_actual_fact_binding_plumbing) ... ok
+test_gate_blocks_execution (test_m154_mc03.Test.test_gate_blocks_execution) ... ok
+test_input_pin (test_m154_mc03.Test.test_input_pin) ... ok
+test_invalid_proposal_no_host (test_m154_mc03.Test.test_invalid_proposal_no_host) ... ok
+test_no_fallback_paired (test_m154_mc03.Test.test_no_fallback_paired) ... ok
+test_numbers_not_semantic_pass (test_m154_mc03.Test.test_numbers_not_semantic_pass) ... ok
+test_paired_visibility (test_m154_mc03.Test.test_paired_visibility) ... ok
+test_route_only_knowledge (test_m154_mc03.Test.test_route_only_knowledge) ... ok
+test_truncated (test_m154_mc03.Test.test_truncated) ... ok
+test_all (test_m154_runtime.Test.test_all) ... ok
+test_driver_reserved_headroom (test_m154_runtime.Test.test_driver_reserved_headroom) ... ok
+test_flags (test_m154_runtime.Test.test_flags) ... ok
+test_host_kv (test_m154_runtime.Test.test_host_kv) ... ok
+test_host_weight (test_m154_runtime.Test.test_host_weight) ... ok
+test_incomplete_layers (test_m154_runtime.Test.test_incomplete_layers) ... ok
+test_small_weights (test_m154_runtime.Test.test_small_weights) ... ok
+test_actual_binding_mutations (test_m155_audit.Test.test_actual_binding_mutations) ... ok
+test_pair_request_hash (test_m155_audit.Test.test_pair_request_hash) ... ok
+test_permuted_proposal (test_m155_audit.Test.test_permuted_proposal) ... ok
+test_post_drift (test_m155_audit.Test.test_post_drift) ... ok
+test_real_historical (test_m155_audit.Test.test_real_historical) ... ok
+test_first (test_m155_run_mc01.Test.test_first) ... ok
+test_retry (test_m155_run_mc01.Test.test_retry) ... ok
+test_bad_gate (test_m155_run_mc03.Test.test_bad_gate) ... ok
+test_budget (test_m155_run_mc03.Test.test_budget) ... ok
+test_cumulative (test_m155_run_mc03.Test.test_cumulative) ... ok
+test_exact (test_m155_run_mc03.Test.test_exact) ... ok
+test_latest (test_m155_run_mc03.Test.test_latest) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.005s
+
+OK

@@ -296,3 +296,7 @@ M153-MC01：实际范围下载后先验证官方固定revision和全文件元数
 
 ## M154 — 网络/构建/验证准备并行而不混淆证据
 续传不持GPU租约，实际持久checkpoint 1,856 MiB，attempt2运行；隔离SM70源码构建并行，固定PR32644 exact commit/源archive hash，现有CUDA12.4工具链只读复用。M153 8样本不重跑/不增数据，MC03实际模型提议→原typed guard→实际Catalog→模型消费核心实现，D1/D2仅新增通用领域指导差异、同proposal配对、独立语义评价；9单测+4实际非法提议拦截，MC01 6单测。源码显示llama.cpp默认input embedding在CPU，即使全层GPU；显式embedding override、禁lazy/fit、实际权重/KV buffer检查、实测峰值与重载才可TECH_PASS。CPU单测不等于实际推理。最后managed MC03 launcher连接中断未提交，待补；下载/构建尚未终态，保持账本与原门，不重复任务，不占MT-Pruning GPU。
+
+
+## M155 — 并行构建终态、执行启动器和证据消费
+模型下载仍运行，不重复启动。隔离SM70构建实际exit0、二进制16项参数和22动态库hash绑定，解决M154未提交启动器：MC01/MC03精确模型/运行时/链接收据与连续预算账本，按实际可用显存而非标称容量计算余量；保留一次GPU尝试给实际领域评价（MC01最多2次），不自动重试。新post-run审计独立于执行，冻结参考只在评估侧读取，检查实际请求/结果digest、source handles、paired proposal、实际消费请求及计数；不把结构检查变成语义通过。历史实际D0 8/8事实、16唯一run、零新调用；28单测回归，不是模型实测。全部原质量/资格不变。
