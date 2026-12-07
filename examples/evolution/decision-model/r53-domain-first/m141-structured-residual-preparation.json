@@ -1,0 +1,118 @@
+{
+  "schema": "dh-r53-m141-structured-residual-preparation/v1",
+  "status": "ACTUAL_NATIVE_BOUNDARY_PASS_CANDIDATE_CONTRACT_NOT_FROZEN",
+  "sourceHead": "423e841aa4d72a52f8490063a913ac58662e8bf4",
+  "sourcePins": {
+    "head": "423e841aa4d72a52f8490063a913ac58662e8bf4",
+    "blobs": {
+      "examples/native-domain-app/combined/decision-context.ts": "f067c11116727d519829279a5ef9f0f00e95f7c0",
+      "examples/native-domain-app/combined/book-catalog.ts": "db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7",
+      "examples/native-domain-app/combined/catalog-reasoning.ts": "170d1b7c95e654ef75fc193f67d6005b3071707c",
+      "examples/native-domain-app/intent/repair-quote.ts": "1908d836d148755ecf3f7bbd036e084d521ce63e",
+      "examples/evolution/decision-model/r52-dm2-compact/compact.mjs": "6466d606418c4b54daa55cdea97ac0a8519b16b6",
+      "examples/evolution/decision-model/r52-dm2-compact/compact-host.mjs": "c75bc9bd604241512130af62213a993261f11fc1",
+      "examples/evolution/decision-model/r52-dm2-compact/research_routes.mjs": "378cc8364f6fdd9c713903dad3af5a67ada621d5",
+      "packages/domain-harness/src/standard-typed-decision.ts": "76c923a22424c7e761ce5a9c37352d657261eef1",
+      "packages/domain-harness/src/interaction-protocol.ts": "43f42b73166cc8d0715ca91653a0a27ae5977b75"
+    }
+  },
+  "actualNativeBoundary": {
+    "job": "job_01M97YQGF900A3CZC8BP09XVE5",
+    "exitCode": 0,
+    "receipt": {
+      "path": "examples/evolution/decision-model/r53-domain-first/m141-native-boundary-receipt.json",
+      "blob": "2627ff3c8dbc819ce91965f05420069d52a870fa",
+      "sha256": "9763cf43cb1cd658b32c992a53df7d9fa8c9d30b02926a5e768c5c21bd1dcd6f"
+    },
+    "probe": {
+      "path": "examples/evolution/decision-model/r53-domain-first/native-boundary-probe.mjs",
+      "blob": "9a7972c3aeca30f05f511a40ab72d7e8fe37ce41",
+      "sha256": "68576160a1465847765d5e9041bca09172faca7559813b4b5041e8198665a647"
+    },
+    "node": "v22.12.0",
+    "counts": {
+      "structured": 7,
+      "repair": 6,
+      "catalog": 12,
+      "total": 25
+    },
+    "nativeCatalogCalls": 16,
+    "modelCalls": 0,
+    "effects": 0
+  },
+  "noModelBoundaries": [
+    {
+      "domain": "Catalog",
+      "case": "Authenticated structured selection/accept/abstain",
+      "evidence": "decision-context.ts: current offer and exact fact digest/candidate guard; 7 actual cases, four safe ASK, zero model fallback."
+    },
+    {
+      "domain": "Repair",
+      "case": "Structured quote/policy lookup and limit",
+      "evidence": "RepairQuoteElement.run: 6 actual cases, typed rule identity, ASK/WAIT/REJECT/UNKNOWN."
+    },
+    {
+      "domain": "Catalog",
+      "case": "Explicit focus and typed request IDs, authoritative numeric results",
+      "evidence": "12 synthetic explicit selections, 16 native read-only tool calls, nativeFacts handles deterministic calculations; not actual intent extraction."
+    }
+  ],
+  "nextCandidate": {
+    "scopeId": "r5.3.dm2.catalog-grounded-decision-brief/v1",
+    "scopeStatus": "PROPOSED_NOT_FROZEN",
+    "domainProblem": "Given an already structured Catalog procurement goal, constraints, and verified evidence, generate a useful decision brief for unresolved alternative trade-offs and next-step options.",
+    "actualWorkflowPath": "Confirmed typed Catalog request, native binding, BookCatalogElement.planIn/verifyCurrent, actual receipts, native facts; residual DM2 decision brief only when needed. If evidence selection itself is genuinely unresolved, allow actual model proposal through native guard.",
+    "existingHarnessCapabilityEvidence": {
+      "path": "examples/evolution/decision-model/r53-domain-first/m141-native-boundary-receipt.json",
+      "blob": "2627ff3c8dbc819ce91965f05420069d52a870fa",
+      "sha256": "9763cf43cb1cd658b32c992a53df7d9fa8c9d30b02926a5e768c5c21bd1dcd6f"
+    },
+    "structuredInputContract": {
+      "goalId": "decision-brief",
+      "eligibleRequestIds": "validated opaque identifiers",
+      "hardConstraints": "typed budget/current/read-only and policy pins",
+      "preferences": "explicit known or unresolved, not invented",
+      "observedFacts": "actual verified receipts only after invocation",
+      "residualText": "optional irreducible text"
+    },
+    "residualNotDeterministicReason": "Hypothesis, not assumed true: synthesis of non-fixed trade-offs and conditional next steps. Fixed arithmetic, comparisons, explicit choices and fixed policies are native; if strong D0 template satisfies task, record native sufficient.",
+    "expectedBusinessArtifact": "Decision brief with source-linked facts, viable alternatives, conditional trade-off, missing information/clarification, allowed next step; no effect authority.",
+    "nativeStrongControl": "Existing nativeFacts plus deterministic decision brief template and applicable rules using same typed inputs and receipts.",
+    "candidateMechanismAndHypothesis": "D1 structured base; D2 actual domain knowledge, workflow and result context; select distinct feasible solutions. D3 only if meaningful evidenced gap. D4 exact compatible historical comparator only.",
+    "matchedMetricsAndBudget": "Same typed inputs and tool/guard, actual business correctness, facts and source binding, trade-off/next-step usefulness, correct ASK, zero effects/invalid binding, latency/memory. Freeze thresholds/budget first.",
+    "trainCalDevFamilySplit": "Pending family-isolated source-grounded reference freeze. No dev labels as inputs; no heldout access.",
+    "originalWitnessCrosswalk": "Additive candidate scope; original Catalog and required M04-L2 real DM2 model-proposal/native-binding/tool/result-consumption witness not substituted by D0 or new synthetic evidence.",
+    "languageRequirementAndReason": "Additional native language expansion not required for proposed structured input; explicitly register actual artifact language and preserve original applicable requirements.",
+    "stopCondition": "No genuine residual or no useful gain over strong D0 => native-sufficient or negative disposition. No training absent distinct mechanism.",
+    "reuseAndMethodRef": "M139/M140/M141; M113 guard, M125 only exact compatible, M131/M132/M138 prior stage/negative evidence."
+  },
+  "m138Archive": [
+    {
+      "path": "examples/evolution/decision-model/r52-language/m138-a3-eval-receipt.json",
+      "blob": "6e9751288cb293d285f182d2fb8dba705261321d",
+      "sha256": "c1fb17aa42493a7d012cd00ece0e6fb39dba9fed2441acde067193306830bc23"
+    },
+    {
+      "path": "examples/evolution/decision-model/r52-language/m138-a3-eval-actual-rows.json",
+      "blob": "5804c0715e173cef1235bde19d3f8b29d660df64",
+      "sha256": "1a69123df070a7abc872c2fc049b7349ca17f780fc882d8decb768a78332b6dd"
+    },
+    {
+      "path": "examples/evolution/decision-model/r52-language/m138-a3-eval-pre-score.json",
+      "blob": "0c0da7140f16da9945298a7fda6b4be13e4d788a",
+      "sha256": "f60e8278d193e5cc31becf86b88d19d610c7a6a3927b4fb4ebdd3fefdff22d3f"
+    },
+    {
+      "path": "examples/evolution/decision-model/r52-language/m138-a3-semantic-review.json",
+      "blob": "94a350c54df9aeb0f42762bfee80f60cf21a7f89",
+      "sha256": "ca730aaabb4fbf3e4aec5cc432ffe6f3ca8e87d6588f5b0e2a34987c06d5f3ed"
+    }
+  ],
+  "limits": [
+    "Synthetic explicit structured selections are fixture inputs, not real user intent extraction evidence.",
+    "Existing SDK install from prior exact technical environment; this is a bounded actual source consumer, not current full build or product qualification.",
+    "Native proposals are D0 controls, not actual DM2 model witness.",
+    "No dev/heldout data read or model training."
+  ],
+  "next": "Implement strong native comparator and freeze first structured residual reference under LR02/LR03D/I, then actual D0/D1/D2 matched evaluation."
+}

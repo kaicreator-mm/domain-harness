@@ -1251,7 +1251,7 @@
       ],
       "priority": "P0",
       "kind": "experiment",
-      "status": "IN_PROGRESS_R53_HARNESS_STRUCTURED_RESIDUAL_CONTRACT_AUDIT",
+      "status": "IN_PROGRESS_R53_ACTUAL_NATIVE_BOUNDARY_PASS_RESIDUAL_CONTRACT_PREPARATION",
       "deliverable": "针对性训练、知识/流程/语言及实际业务对比",
       "exitEvidence": "按实际缺口选择紧凑语义SFT、LoRA/内部层适配、检索、CPT、蒸馏或组合；实际更新/重载并与低成本基线同scope对比；保留原M04-L2必须的真实DM2提议→原生绑定→实际工具→DM2消费→可验证内容，零未授权效果。新语言/保持仍由M03-LA与对应独立参考证明；无法达标记阻塞，不能以loss/JSON代替业务质量。；实际使用教师数据时按teacherBenefitClosure记录独立数据seal、授权、实际训练split/recipe与候选，预声明适用对照，保存实际消费、增益/负结果及独立效用核定；未使用不新增实验。",
       "reuseFrom": [
@@ -1313,7 +1313,46 @@
         },
         "quality": "FAIL_DEVELOPMENT"
       },
-      "r5_3ExecutionClause": "围绕业务残余缺口进行有界机制干预，先结构化输入/知识/流程消费对照，再按收益需要训练；不得用oracle代替DM2实际工具witness。"
+      "r5_3ExecutionClause": "围绕业务残余缺口进行有界机制干预，先结构化输入/知识/流程消费对照，再按收益需要训练；不得用oracle代替DM2实际工具witness。",
+      "r5_3NativeBoundary": {
+        "receipt": {
+          "path": "examples/evolution/decision-model/r53-domain-first/m141-native-boundary-receipt.json",
+          "blob": "2627ff3c8dbc819ce91965f05420069d52a870fa",
+          "sha256": "9763cf43cb1cd658b32c992a53df7d9fa8c9d30b02926a5e768c5c21bd1dcd6f"
+        },
+        "probe": {
+          "path": "examples/evolution/decision-model/r53-domain-first/native-boundary-probe.mjs",
+          "blob": "9a7972c3aeca30f05f511a40ab72d7e8fe37ce41",
+          "sha256": "68576160a1465847765d5e9041bca09172faca7559813b4b5041e8198665a647"
+        },
+        "scopePreparation": "examples/evolution/decision-model/r53-domain-first/m141-structured-residual-preparation.json",
+        "actualCases": 25,
+        "nativeCalls": 16,
+        "modelCalls": 0,
+        "quality": "NOT_EVALUATED",
+        "m138Archive": [
+          {
+            "path": "examples/evolution/decision-model/r52-language/m138-a3-eval-receipt.json",
+            "blob": "6e9751288cb293d285f182d2fb8dba705261321d",
+            "sha256": "c1fb17aa42493a7d012cd00ece0e6fb39dba9fed2441acde067193306830bc23"
+          },
+          {
+            "path": "examples/evolution/decision-model/r52-language/m138-a3-eval-actual-rows.json",
+            "blob": "5804c0715e173cef1235bde19d3f8b29d660df64",
+            "sha256": "1a69123df070a7abc872c2fc049b7349ca17f780fc882d8decb768a78332b6dd"
+          },
+          {
+            "path": "examples/evolution/decision-model/r52-language/m138-a3-eval-pre-score.json",
+            "blob": "0c0da7140f16da9945298a7fda6b4be13e4d788a",
+            "sha256": "f60e8278d193e5cc31becf86b88d19d610c7a6a3927b4fb4ebdd3fefdff22d3f"
+          },
+          {
+            "path": "examples/evolution/decision-model/r52-language/m138-a3-semantic-review.json",
+            "blob": "94a350c54df9aeb0f42762bfee80f60cf21a7f89",
+            "sha256": "ca730aaabb4fbf3e4aec5cc432ffe6f3ca8e87d6588f5b0e2a34987c06d5f3ed"
+          }
+        ]
+      }
     },
     {
       "id": "LR05",
@@ -5117,7 +5156,7 @@
       "M03-LA": "M138 actual A0-A3 negative; extra language research deferred, no new fit by default. Reopen only registered REQUIRED scope and distinct evidence.",
       "LR04B": "Actual Harness structured interface and residual contract audit, not immediate PROPOSE language training.",
       "M138Issue": "https://github.com/kaicreator-mm/domain-harness/issues/1856#issuecomment-7477851855",
-      "M138RawPublication": "PENDING; raw actual output on durable V100, issue receipt available; not falsely claim Git archival"
+      "M138RawPublication": "Archived actual raw/pre-score/receipt and implementer semantic review, verified exact SHA and Git blob. Negative unchanged."
     },
     "originalGates": "68 nodes, 114 unconditional edges plus two explicit conditional language edges. 44 historical scoped completions retained; optional negative disposition separate. Original Catalog/Workshop, 10 shadows/96 test rows, actual DM2 tool witness, independent Q, actual adoption/consumption, original required task language/retention, third contract, CI and final independent review unchanged. Explicitly supersede only mandatory extra-language expansion, not original required business capabilities.",
     "driftCheck": "Each implementation receipt includes scope id, residual reason, actual business metric, stronger native baseline, candidate mechanism, evidence and next stop/continue decision. If unrelated to residual domain utility or merely generic language expansion, do not execute; explicit scoped justification needed. No routine separate author/reviewer; cumulative independent final remains.",
@@ -5188,6 +5227,45 @@
       "newScopeExplicit": true,
       "sourceStatesExact": true,
       "rolePolicyOtherExact": true
+    },
+    "m141": {
+      "receipt": {
+        "path": "examples/evolution/decision-model/r53-domain-first/m141-native-boundary-receipt.json",
+        "blob": "2627ff3c8dbc819ce91965f05420069d52a870fa",
+        "sha256": "9763cf43cb1cd658b32c992a53df7d9fa8c9d30b02926a5e768c5c21bd1dcd6f"
+      },
+      "probe": {
+        "path": "examples/evolution/decision-model/r53-domain-first/native-boundary-probe.mjs",
+        "blob": "9a7972c3aeca30f05f511a40ab72d7e8fe37ce41",
+        "sha256": "68576160a1465847765d5e9041bca09172faca7559813b4b5041e8198665a647"
+      },
+      "scopePreparation": "examples/evolution/decision-model/r53-domain-first/m141-structured-residual-preparation.json",
+      "actualCases": 25,
+      "nativeCalls": 16,
+      "modelCalls": 0,
+      "quality": "NOT_EVALUATED",
+      "m138Archive": [
+        {
+          "path": "examples/evolution/decision-model/r52-language/m138-a3-eval-receipt.json",
+          "blob": "6e9751288cb293d285f182d2fb8dba705261321d",
+          "sha256": "c1fb17aa42493a7d012cd00ece0e6fb39dba9fed2441acde067193306830bc23"
+        },
+        {
+          "path": "examples/evolution/decision-model/r52-language/m138-a3-eval-actual-rows.json",
+          "blob": "5804c0715e173cef1235bde19d3f8b29d660df64",
+          "sha256": "1a69123df070a7abc872c2fc049b7349ca17f780fc882d8decb768a78332b6dd"
+        },
+        {
+          "path": "examples/evolution/decision-model/r52-language/m138-a3-eval-pre-score.json",
+          "blob": "0c0da7140f16da9945298a7fda6b4be13e4d788a",
+          "sha256": "f60e8278d193e5cc31becf86b88d19d610c7a6a3927b4fb4ebdd3fefdff22d3f"
+        },
+        {
+          "path": "examples/evolution/decision-model/r52-language/m138-a3-semantic-review.json",
+          "blob": "94a350c54df9aeb0f42762bfee80f60cf21a7f89",
+          "sha256": "ca730aaabb4fbf3e4aec5cc432ffe6f3ca8e87d6588f5b0e2a34987c06d5f3ed"
+        }
+      ]
     }
   }
 }

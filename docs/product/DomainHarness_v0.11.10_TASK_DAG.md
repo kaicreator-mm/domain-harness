@@ -66,7 +66,7 @@ See [R5.3 full design](DomainHarness_v0.11.10_TASK_DAG_R5_3_REVIEW.md) and activ
 | LR03D | DM2 | LR02 | COMPLETE_SCOPED_OWNER_AUTHORIZED_FROZEN_RESEARCH_REFERENCE | 领域、流程、知识、工具轨迹与冻结研究参考 |
 | LR03I | DM2 | LR02 | COMPLETE_SCOPED_TECHNICAL_IMPLEMENTATION_FORMAL_REFERENCE_PENDING | 候选基模及必要知识/训练/工具适配实现 |
 | LR04A | DM2 | LR03D, LR03I | COMPLETE_SCOPED_ACTUAL_MATCHED_DEV_NEGATIVE_QUALITY_CAUSAL_RECIPE_READY | 多路线同任务低成本实际基线及失败归因 |
-| LR04B | DM2 | LR04A | IN_PROGRESS_R53_HARNESS_STRUCTURED_RESIDUAL_CONTRACT_AUDIT | 针对性训练、知识/流程/语言及实际业务对比 |
+| LR04B | DM2 | LR04A | IN_PROGRESS_R53_ACTUAL_NATIVE_BOUNDARY_PASS_RESIDUAL_CONTRACT_PREPARATION | 针对性训练、知识/流程/语言及实际业务对比 |
 | LR05 | DM2 | LR04B | PENDING_DEPENDENCIES | Few-B多方案适用边界、可执行建设/部署模板 |
 | ER01 | DM3 | M01-R | IN_PROGRESS_PUBLIC_VERSION_PRICE_METADATA | 教师/诊断/灰度/兜底技术与服务选项 |
 | ER02 | DM3 | ER01 | PENDING_DEPENDENCIES | 四类用途独立任务合同和授权边界 |
@@ -252,3 +252,6 @@ CPT EXIT0, 24 actual updates, 96 rows/20539 target tokens, byte NLL 1.22938479�
 
 ## M137 — A3 actual full fit/reload
 SFT EXIT0, exact CPT resume, 45 actual updates/180 rows/7958 targets, SFT CE 1.41438727→0.72531322, 45/45 exact trace order. Full 69 updates, reload delta0, generation parity, frozen base unchanged. Final 8 FP32 tensors/724992 parameters persisted. Frozen 42-case dev execution started; no quality qualification, 44/68.
+
+## M141 — actual structured native boundary
+Node22.12 CPU 25/25 (7 offer, 6 repair, 12 Catalog), 16 real read-only native tool calls, zero model/effects. Explicit fixture selections, no actual natural-language extraction coverage or DM2 witness claim. M138 raw archive now complete. Candidate structured residual brief not frozen; strong D0 comparator and matched reference next. 44/68 unchanged.

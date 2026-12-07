@@ -207,3 +207,8 @@ M138实际语言负结果和Qwen阶段诊断见https://github.com/kaicreator-mm/
 Each implementation receipt includes scope id, residual reason, actual business metric, stronger native baseline, candidate mechanism, evidence and next stop/continue decision. If unrelated to residual domain utility or merely generic language expansion, do not execute; explicit scoped justification needed. No routine separate author/reviewer; cumulative independent final remains.
 
 M138负结果保留，额外语言适配按实际范围条件触发，不得以研究处置替代业务资格。本轮静态检查17/17通过，不是独立资格。
+
+
+## M141 — 先验证确定性边界，再建设领域残余合同
+
+实际Node22.12 CPU 25/25：7结构化offer、6维修结构化规则、12 Catalog显式结构化选择；16实际原生调用，零模型、零业务效果。已知focus、typed绑定、权威数值和固定规则由Harness处理；fixture不证明真实语言抽取覆盖率，不替代原DM2工具witness。候选领域决策brief以真实约束、知识及工具结果与强D0模板对照，若无真正剩余价值则不训练。M138负结果原始收据已归档，不重复语言配方。
