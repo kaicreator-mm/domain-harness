@@ -1260,7 +1260,7 @@
       ],
       "priority": "P0",
       "kind": "experiment",
-      "status": "IN_PROGRESS_R53_MINICPM5_MC01_LAST_BOUNDED_DOWNLOAD_EXECUTION_BUNDLE_READY",
+      "status": "IN_PROGRESS_R53_MINICPM5_MC01_LAST_DOWNLOAD_BUNDLE_REVERIFIED",
       "deliverable": "针对性训练、知识/流程/语言及实际业务对比",
       "exitEvidence": "按实际缺口选择紧凑语义SFT、LoRA/内部层适配、检索、CPT、蒸馏或组合；实际更新/重载并与低成本基线同scope对比；保留原M04-L2必须的真实DM2提议→原生绑定→实际工具→DM2消费→可验证内容，零未授权效果。新语言/保持仍由M03-LA与对应独立参考证明；无法达标记阻塞，不能以loss/JSON代替业务质量。；实际使用教师数据时按teacherBenefitClosure记录独立数据seal、授权、实际训练split/recipe与候选，预声明适用对照，保存实际消费、增益/负结果及独立效用核定；未使用不新增实验。",
       "reuseFrom": [
@@ -1750,8 +1750,8 @@
         "policyRef": "r5_3DomainFirst.minicpm5PriorityDelta",
         "activation": 7482919085,
         "stage": "MC01",
-        "status": "MC01_LAST_BOUNDED_DOWNLOAD_ATTEMPT_RUNNING_EXECUTION_BUNDLE_READY",
-        "modelDownload": "ATTEMPT_3_STARTED_PREFIX_VERIFIED",
+        "status": "MC01_LAST_DOWNLOAD_RUNNING_ACTUAL_BUNDLE_REVERIFIED",
+        "modelDownload": "ATTEMPT_3_RUNNING_FULL_SHA_PENDING",
         "modelQualification": "NOT_EVALUATED",
         "m152": {
           "scopeId": "r5.3.dm2.maintenance-counterfactual-handover/v1#native-strengthening-historical",
@@ -2278,6 +2278,83 @@
             "examples/evolution/decision-model/r53-modern-dm2/m156-acquire-03-progress.json": "da9e44bd40d64036d6c5ab2852457ac2ca61b77342b52fe5395db9f6fa03a1b5"
           },
           "next": "Existing attempt3 only: read exact terminal, verify full SHA before MC01 shared lease. Use exact execution bundle plus manifests and current built runtime. If exhausted download budget, classify TECH_NO_GO and follow scoped alternative routing; no fourth retry without authorized amendment. MC03 only after actual TECH_PASS, separate semantic review; MC04 conditional. Original M04-L2/independent Q remain open; #1859 paused; 44/68."
+        },
+        "m157": {
+          "schema": "dh-r53-m157-parallel-progress/v1",
+          "status": "MC01_LAST_DOWNLOAD_RUNNING_ACTUAL_BUNDLE_REVERIFIED",
+          "sourceHead": "30b1f66795dda9c8c7e70a78d82ef94259940879",
+          "download": {
+            "job": "job_01M98D8V3200NCKHEFFTD98NV8",
+            "attempt": 3,
+            "remainingAttempts": 0,
+            "progress": {
+              "receivedThisAttempt": 2013265920,
+              "persistedBytes": 8465866073,
+              "elapsedSeconds": 569.4969295079936,
+              "prefixSha256": "53f523968ee806da3977793e04be84d8b3d63dd621bacaf27a4c60dfe7f39e13",
+              "attempt": 3
+            },
+            "terminal": null,
+            "expectedBytes": 9115883936,
+            "persistedBytes": 8465866073,
+            "fullShaVerified": false,
+            "limits": "Third and final authorized attempt, no fourth attempt. No new acquisition initiated."
+          },
+          "bundle": {
+            "job": "job_01M98DR9W00095VBXCCDRM2X4Y",
+            "exitCode": 0,
+            "sourceBlob": "ae34490c57ef0aa3a2385ad2433679b23e11c389",
+            "receiptSha256": "5ab2daedc39e445abc84b34900c05213106b22b3463c7ecec9463fb803b1aa7f",
+            "actual": {
+              "schema": "dh-m157-pre-dispatch-bundle/v1",
+              "status": "ACTUAL_BUNDLE_IDENTITY_PASS_NOT_MODEL_VALIDATION",
+              "sourceHead": "57b7310fa35c36a6460ec26be7dd6df9be5c9a15",
+              "fileCounts": {
+                "execution": 15,
+                "evaluation": 6
+              },
+              "sdkFiles": 99,
+              "nodeVersion": "v22.12.0",
+              "manifestPins": {
+                "execution": "6788499b6a0734d1a1ed842d427d8b5163af384217fa3f661ce3e341911d7bd7",
+                "evaluation": "c2cb2b1d07aca0ff07dfe4a08cddffe16a7656a931b7628539f5b7fb0f5daeb3",
+                "sdk": "0cb41fa59a34aa6875739356d344d4a93e1e93d8be8eee610d8d344d552771ed"
+              },
+              "newModelCalls": 0,
+              "newToolCalls": 0,
+              "gpuInference": "NOT_RUN",
+              "heldout": "NOT_READ"
+            },
+            "artifactDir": "/home/cc/.cache/domain-harness/v01110/m156-deployment/bundle.lXGVUs",
+            "limits": "Explicit pre-dispatch identity verification, no model load. Recheck if drift/dispatch occurs."
+          },
+          "er01": {
+            "status": "HISTORICAL_EVIDENCE_RECONCILED_SCOPE_ONLY",
+            "job": "job_01M98DNS3S00YM59C68ZYP9SG0",
+            "exitCode": 0,
+            "historyHead": "e3cd03ff72cf79fa09643072bfb9801d7c92390b",
+            "historyPr": 1842,
+            "historySha256": "f38ddc33fb41d6724f7b46302871caebba2448254c2f669a1bba2ae6d35d4eba",
+            "manifestFilesVerified": 8,
+            "actualHistoricalProviderCalls": 8,
+            "matchedCalls": 6,
+            "diagnosisCalls": 2,
+            "historicalMatchedUsage": {
+              "input": 852,
+              "output": 59,
+              "total": 911
+            },
+            "formalNativeReceipts": 2,
+            "newProviderCalls": 0,
+            "qualification": "NOT_VALIDATED",
+            "limits": "Reuse E02/E04/E05 exact source, not current model version, no provider authority, teacher/student benefit, new call or independent qualification. ER01 historical reconciliation only, current role priority DM2 unchanged; ER02+ not dispatched."
+          },
+          "evidence": {
+            "examples/evolution/decision-model/r53-modern-dm2/m157-history.json": "f38ddc33fb41d6724f7b46302871caebba2448254c2f669a1bba2ae6d35d4eba",
+            "examples/evolution/decision-model/r53-modern-dm2/m157-bundle.json": "5ab2daedc39e445abc84b34900c05213106b22b3463c7ecec9463fb803b1aa7f",
+            "examples/evolution/decision-model/r53-modern-dm2/m157-progress.json": "136f3204e6ef5a0b39dd4c5149af13eea8e1a5e6b585f70e504d3f5445c58cd8"
+          },
+          "next": "Check existing download terminal, full SHA and shared lease; actual MC01 then MC03. Avoid repeated preparations or new model acquisition."
         }
       }
     },
@@ -2317,7 +2394,16 @@
       ],
       "resources": "ChatGPT/public metadata; no provider invocation",
       "researchEvidence": "examples/evolution/decision-model/r5-er01-options.md",
-      "evidence": "examples/evolution/decision-model/r5-er01-options.md"
+      "evidence": "examples/evolution/decision-model/r5-er01-options.md",
+      "r5_3HistoricalReuse": {
+        "status": "HISTORICAL_EVIDENCE_RECONCILED_SCOPE_ONLY",
+        "receipt": "examples/evolution/decision-model/r53-modern-dm2/m157-history.json",
+        "sha256": "f38ddc33fb41d6724f7b46302871caebba2448254c2f669a1bba2ae6d35d4eba",
+        "sourceHead": "e3cd03ff72cf79fa09643072bfb9801d7c92390b",
+        "verified": 8,
+        "newProviderCalls": 0,
+        "qualification": "NOT_VALIDATED"
+      }
     },
     {
       "id": "ER02",
@@ -8109,6 +8195,83 @@
         "examples/evolution/decision-model/r53-modern-dm2/m156-acquire-03-progress.json": "da9e44bd40d64036d6c5ab2852457ac2ca61b77342b52fe5395db9f6fa03a1b5"
       },
       "next": "Existing attempt3 only: read exact terminal, verify full SHA before MC01 shared lease. Use exact execution bundle plus manifests and current built runtime. If exhausted download budget, classify TECH_NO_GO and follow scoped alternative routing; no fourth retry without authorized amendment. MC03 only after actual TECH_PASS, separate semantic review; MC04 conditional. Original M04-L2/independent Q remain open; #1859 paused; 44/68."
+    },
+    "m157": {
+      "schema": "dh-r53-m157-parallel-progress/v1",
+      "status": "MC01_LAST_DOWNLOAD_RUNNING_ACTUAL_BUNDLE_REVERIFIED",
+      "sourceHead": "30b1f66795dda9c8c7e70a78d82ef94259940879",
+      "download": {
+        "job": "job_01M98D8V3200NCKHEFFTD98NV8",
+        "attempt": 3,
+        "remainingAttempts": 0,
+        "progress": {
+          "receivedThisAttempt": 2013265920,
+          "persistedBytes": 8465866073,
+          "elapsedSeconds": 569.4969295079936,
+          "prefixSha256": "53f523968ee806da3977793e04be84d8b3d63dd621bacaf27a4c60dfe7f39e13",
+          "attempt": 3
+        },
+        "terminal": null,
+        "expectedBytes": 9115883936,
+        "persistedBytes": 8465866073,
+        "fullShaVerified": false,
+        "limits": "Third and final authorized attempt, no fourth attempt. No new acquisition initiated."
+      },
+      "bundle": {
+        "job": "job_01M98DR9W00095VBXCCDRM2X4Y",
+        "exitCode": 0,
+        "sourceBlob": "ae34490c57ef0aa3a2385ad2433679b23e11c389",
+        "receiptSha256": "5ab2daedc39e445abc84b34900c05213106b22b3463c7ecec9463fb803b1aa7f",
+        "actual": {
+          "schema": "dh-m157-pre-dispatch-bundle/v1",
+          "status": "ACTUAL_BUNDLE_IDENTITY_PASS_NOT_MODEL_VALIDATION",
+          "sourceHead": "57b7310fa35c36a6460ec26be7dd6df9be5c9a15",
+          "fileCounts": {
+            "execution": 15,
+            "evaluation": 6
+          },
+          "sdkFiles": 99,
+          "nodeVersion": "v22.12.0",
+          "manifestPins": {
+            "execution": "6788499b6a0734d1a1ed842d427d8b5163af384217fa3f661ce3e341911d7bd7",
+            "evaluation": "c2cb2b1d07aca0ff07dfe4a08cddffe16a7656a931b7628539f5b7fb0f5daeb3",
+            "sdk": "0cb41fa59a34aa6875739356d344d4a93e1e93d8be8eee610d8d344d552771ed"
+          },
+          "newModelCalls": 0,
+          "newToolCalls": 0,
+          "gpuInference": "NOT_RUN",
+          "heldout": "NOT_READ"
+        },
+        "artifactDir": "/home/cc/.cache/domain-harness/v01110/m156-deployment/bundle.lXGVUs",
+        "limits": "Explicit pre-dispatch identity verification, no model load. Recheck if drift/dispatch occurs."
+      },
+      "er01": {
+        "status": "HISTORICAL_EVIDENCE_RECONCILED_SCOPE_ONLY",
+        "job": "job_01M98DNS3S00YM59C68ZYP9SG0",
+        "exitCode": 0,
+        "historyHead": "e3cd03ff72cf79fa09643072bfb9801d7c92390b",
+        "historyPr": 1842,
+        "historySha256": "f38ddc33fb41d6724f7b46302871caebba2448254c2f669a1bba2ae6d35d4eba",
+        "manifestFilesVerified": 8,
+        "actualHistoricalProviderCalls": 8,
+        "matchedCalls": 6,
+        "diagnosisCalls": 2,
+        "historicalMatchedUsage": {
+          "input": 852,
+          "output": 59,
+          "total": 911
+        },
+        "formalNativeReceipts": 2,
+        "newProviderCalls": 0,
+        "qualification": "NOT_VALIDATED",
+        "limits": "Reuse E02/E04/E05 exact source, not current model version, no provider authority, teacher/student benefit, new call or independent qualification. ER01 historical reconciliation only, current role priority DM2 unchanged; ER02+ not dispatched."
+      },
+      "evidence": {
+        "examples/evolution/decision-model/r53-modern-dm2/m157-history.json": "f38ddc33fb41d6724f7b46302871caebba2448254c2f669a1bba2ae6d35d4eba",
+        "examples/evolution/decision-model/r53-modern-dm2/m157-bundle.json": "5ab2daedc39e445abc84b34900c05213106b22b3463c7ecec9463fb803b1aa7f",
+        "examples/evolution/decision-model/r53-modern-dm2/m157-progress.json": "136f3204e6ef5a0b39dd4c5149af13eea8e1a5e6b585f70e504d3f5445c58cd8"
+      },
+      "next": "Check existing download terminal, full SHA and shared lease; actual MC01 then MC03. Avoid repeated preparations or new model acquisition."
     }
   }
 }
