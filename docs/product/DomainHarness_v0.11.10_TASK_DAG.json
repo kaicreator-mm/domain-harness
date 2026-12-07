@@ -9117,6 +9117,22 @@
       "decisionGain": "NONE_JOINT_3_OF_6_ALL",
       "experience": "examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md",
       "originalGates": "UNCHANGED"
+    },
+    "m177": {
+      "status": "ACTUAL_SCOPED_CANDIDATE_RANKING_GAIN_BOTH_ROUTES_NOT_QUALIFIED",
+      "receipt": "examples/evolution/decision-model/r53-modern-dm2/m177-terminal.json",
+      "nativeBusinessData": "30_ROWS_10_NATIVE_CALLS_0_EFFECTS",
+      "objective": "CANDIDATE_ONLY_CE",
+      "acceptedTrainingUpdates": 4,
+      "rejectedUpdates": 1,
+      "headSteps": 1,
+      "internalSteps": 3,
+      "zeroScale": "BOTH_EXACT",
+      "actualCandidateScoringCalls": 72,
+      "decisionGain": "SCOPED_JOINT_2_4_5_OF_12",
+      "calibrationCaveat": "INTERNAL_ACCURACY_8_TO_7",
+      "experience": "examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md",
+      "originalGates": "UNCHANGED"
     }
   }
 }

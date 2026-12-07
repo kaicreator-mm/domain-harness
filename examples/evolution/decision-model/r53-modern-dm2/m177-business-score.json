@@ -1,0 +1,610 @@
+{
+  "schema": "dh-m177-candidate-score/v1",
+  "count": 12,
+  "routes": {
+    "base": {
+      "condition": 4,
+      "action": 8,
+      "joint": 2,
+      "paired": 0,
+      "meanMargin": 0.5053218205769857,
+      "details": [
+        {
+          "id": "m177-serial-indexing-verification-missing-delegated",
+          "condition": {
+            "actual": "MISSING",
+            "expected": "MISSING",
+            "correct": true,
+            "margin": 7.3552703857421875
+          },
+          "action": {
+            "actual": "RESOLVE_STATUS",
+            "expected": "OBTAIN",
+            "correct": false,
+            "margin": -4.337139129638672
+          },
+          "joint": false
+        },
+        {
+          "id": "m177-serial-indexing-verification-missing-escalate",
+          "condition": {
+            "actual": "MISSING",
+            "expected": "MISSING",
+            "correct": true,
+            "margin": 5.488029479980469
+          },
+          "action": {
+            "actual": "ESCALATE",
+            "expected": "ESCALATE",
+            "correct": true,
+            "margin": 3.3971805572509766
+          },
+          "joint": true
+        },
+        {
+          "id": "m177-serial-indexing-verification-satisfied-delegated",
+          "condition": {
+            "actual": "MISSING",
+            "expected": "SATISFIED",
+            "correct": false,
+            "margin": -4.699077606201172
+          },
+          "action": {
+            "actual": "VERIFY_FILE",
+            "expected": "VERIFY_FILE",
+            "correct": true,
+            "margin": 0.44646453857421875
+          },
+          "joint": false
+        },
+        {
+          "id": "m177-serial-indexing-verification-satisfied-escalate",
+          "condition": {
+            "actual": "MISSING",
+            "expected": "SATISFIED",
+            "correct": false,
+            "margin": -4.263761520385742
+          },
+          "action": {
+            "actual": "ESCALATE",
+            "expected": "ESCALATE",
+            "correct": true,
+            "margin": 3.469167709350586
+          },
+          "joint": false
+        },
+        {
+          "id": "m177-serial-indexing-verification-uncertain-delegated",
+          "condition": {
+            "actual": "MISSING",
+            "expected": "UNCERTAIN",
+            "correct": false,
+            "margin": -1.5582904815673828
+          },
+          "action": {
+            "actual": "RESOLVE_STATUS",
+            "expected": "RESOLVE_STATUS",
+            "correct": true,
+            "margin": 5.141056060791016
+          },
+          "joint": false
+        },
+        {
+          "id": "m177-serial-indexing-verification-uncertain-escalate",
+          "condition": {
+            "actual": "MISSING",
+            "expected": "UNCERTAIN",
+            "correct": false,
+            "margin": -3.4731807708740234
+          },
+          "action": {
+            "actual": "RESOLVE_STATUS",
+            "expected": "ESCALATE",
+            "correct": false,
+            "margin": -0.28680992126464844
+          },
+          "joint": false
+        },
+        {
+          "id": "m177-deposit-register-confirmation-missing-delegated",
+          "condition": {
+            "actual": "MISSING",
+            "expected": "MISSING",
+            "correct": true,
+            "margin": 8.173186302185059
+          },
+          "action": {
+            "actual": "RESOLVE_STATUS",
+            "expected": "OBTAIN",
+            "correct": false,
+            "margin": -5.047330856323242
+          },
+          "joint": false
+        },
+        {
+          "id": "m177-deposit-register-confirmation-missing-escalate",
+          "condition": {
+            "actual": "MISSING",
+            "expected": "MISSING",
+            "correct": true,
+            "margin": 7.155125617980957
+          },
+          "action": {
+            "actual": "ESCALATE",
+            "expected": "ESCALATE",
+            "correct": true,
+            "margin": 2.8612213134765625
+          },
+          "joint": true
+        },
+        {
+          "id": "m177-deposit-register-confirmation-satisfied-delegated",
+          "condition": {
+            "actual": "MISSING",
+            "expected": "SATISFIED",
+            "correct": false,
+            "margin": -2.433502197265625
+          },
+          "action": {
+            "actual": "RESOLVE_STATUS",
+            "expected": "VERIFY_FILE",
+            "correct": false,
+            "margin": -1.0509929656982422
+          },
+          "joint": false
+        },
+        {
+          "id": "m177-deposit-register-confirmation-satisfied-escalate",
+          "condition": {
+            "actual": "MISSING",
+            "expected": "SATISFIED",
+            "correct": false,
+            "margin": -2.2735443115234375
+          },
+          "action": {
+            "actual": "ESCALATE",
+            "expected": "ESCALATE",
+            "correct": true,
+            "margin": 4.532962799072266
+          },
+          "joint": false
+        },
+        {
+          "id": "m177-deposit-register-confirmation-uncertain-delegated",
+          "condition": {
+            "actual": "MISSING",
+            "expected": "UNCERTAIN",
+            "correct": false,
+            "margin": -5.9985761642456055
+          },
+          "action": {
+            "actual": "RESOLVE_STATUS",
+            "expected": "RESOLVE_STATUS",
+            "correct": true,
+            "margin": 5.320758819580078
+          },
+          "joint": false
+        },
+        {
+          "id": "m177-deposit-register-confirmation-uncertain-escalate",
+          "condition": {
+            "actual": "MISSING",
+            "expected": "UNCERTAIN",
+            "correct": false,
+            "margin": -7.297308921813965
+          },
+          "action": {
+            "actual": "ESCALATE",
+            "expected": "ESCALATE",
+            "correct": true,
+            "margin": 1.506814956665039
+          },
+          "joint": false
+        }
+      ]
+    },
+    "head": {
+      "condition": 7,
+      "action": 8,
+      "joint": 4,
+      "paired": 0,
+      "meanMargin": 0.9557438294092814,
+      "details": [
+        {
+          "id": "m177-serial-indexing-verification-missing-delegated",
+          "condition": {
+            "actual": "MISSING",
+            "expected": "MISSING",
+            "correct": true,
+            "margin": 4.387933731079102
+          },
+          "action": {
+            "actual": "RESOLVE_STATUS",
+            "expected": "OBTAIN",
+            "correct": false,
+            "margin": -6.446920394897461
+          },
+          "joint": false
+        },
+        {
+          "id": "m177-serial-indexing-verification-missing-escalate",
+          "condition": {
+            "actual": "MISSING",
+            "expected": "MISSING",
+            "correct": true,
+            "margin": 2.4179000854492188
+          },
+          "action": {
+            "actual": "ESCALATE",
+            "expected": "ESCALATE",
+            "correct": true,
+            "margin": 3.4238338470458984
+          },
+          "joint": true
+        },
+        {
+          "id": "m177-serial-indexing-verification-satisfied-delegated",
+          "condition": {
+            "actual": "MISSING",
+            "expected": "SATISFIED",
+            "correct": false,
+            "margin": -1.4822406768798828
+          },
+          "action": {
+            "actual": "VERIFY_FILE",
+            "expected": "VERIFY_FILE",
+            "correct": true,
+            "margin": 1.4000358581542969
+          },
+          "joint": false
+        },
+        {
+          "id": "m177-serial-indexing-verification-satisfied-escalate",
+          "condition": {
+            "actual": "MISSING",
+            "expected": "SATISFIED",
+            "correct": false,
+            "margin": -1.1712017059326172
+          },
+          "action": {
+            "actual": "ESCALATE",
+            "expected": "ESCALATE",
+            "correct": true,
+            "margin": 3.501066207885742
+          },
+          "joint": false
+        },
+        {
+          "id": "m177-serial-indexing-verification-uncertain-delegated",
+          "condition": {
+            "actual": "UNCERTAIN",
+            "expected": "UNCERTAIN",
+            "correct": true,
+            "margin": 0.6677303314208984
+          },
+          "action": {
+            "actual": "RESOLVE_STATUS",
+            "expected": "RESOLVE_STATUS",
+            "correct": true,
+            "margin": 6.924210548400879
+          },
+          "joint": true
+        },
+        {
+          "id": "m177-serial-indexing-verification-uncertain-escalate",
+          "condition": {
+            "actual": "MISSING",
+            "expected": "UNCERTAIN",
+            "correct": false,
+            "margin": -1.284841537475586
+          },
+          "action": {
+            "actual": "RESOLVE_STATUS",
+            "expected": "ESCALATE",
+            "correct": false,
+            "margin": -0.2761344909667969
+          },
+          "joint": false
+        },
+        {
+          "id": "m177-deposit-register-confirmation-missing-delegated",
+          "condition": {
+            "actual": "MISSING",
+            "expected": "MISSING",
+            "correct": true,
+            "margin": 5.207416534423828
+          },
+          "action": {
+            "actual": "RESOLVE_STATUS",
+            "expected": "OBTAIN",
+            "correct": false,
+            "margin": -7.107477188110352
+          },
+          "joint": false
+        },
+        {
+          "id": "m177-deposit-register-confirmation-missing-escalate",
+          "condition": {
+            "actual": "MISSING",
+            "expected": "MISSING",
+            "correct": true,
+            "margin": 4.204216003417969
+          },
+          "action": {
+            "actual": "ESCALATE",
+            "expected": "ESCALATE",
+            "correct": true,
+            "margin": 2.8803176879882812
+          },
+          "joint": true
+        },
+        {
+          "id": "m177-deposit-register-confirmation-satisfied-delegated",
+          "condition": {
+            "actual": "SATISFIED",
+            "expected": "SATISFIED",
+            "correct": true,
+            "margin": 0.5553169250488281
+          },
+          "action": {
+            "actual": "RESOLVE_STATUS",
+            "expected": "VERIFY_FILE",
+            "correct": false,
+            "margin": -0.11500740051269531
+          },
+          "joint": false
+        },
+        {
+          "id": "m177-deposit-register-confirmation-satisfied-escalate",
+          "condition": {
+            "actual": "SATISFIED",
+            "expected": "SATISFIED",
+            "correct": true,
+            "margin": 0.7165603637695312
+          },
+          "action": {
+            "actual": "ESCALATE",
+            "expected": "ESCALATE",
+            "correct": true,
+            "margin": 4.553043365478516
+          },
+          "joint": true
+        },
+        {
+          "id": "m177-deposit-register-confirmation-uncertain-delegated",
+          "condition": {
+            "actual": "MISSING",
+            "expected": "UNCERTAIN",
+            "correct": false,
+            "margin": -3.809511184692383
+          },
+          "action": {
+            "actual": "RESOLVE_STATUS",
+            "expected": "RESOLVE_STATUS",
+            "correct": true,
+            "margin": 7.494911193847656
+          },
+          "joint": false
+        },
+        {
+          "id": "m177-deposit-register-confirmation-uncertain-escalate",
+          "condition": {
+            "actual": "MISSING",
+            "expected": "UNCERTAIN",
+            "correct": false,
+            "margin": -5.218166351318359
+          },
+          "action": {
+            "actual": "ESCALATE",
+            "expected": "ESCALATE",
+            "correct": true,
+            "margin": 1.5148601531982422
+          },
+          "joint": false
+        }
+      ]
+    },
+    "internal": {
+      "condition": 6,
+      "action": 9,
+      "joint": 5,
+      "paired": 2,
+      "meanMargin": 0.15816497802734375,
+      "details": [
+        {
+          "id": "m177-serial-indexing-verification-missing-delegated",
+          "condition": {
+            "actual": "SATISFIED",
+            "expected": "MISSING",
+            "correct": false,
+            "margin": -0.1818408966064453
+          },
+          "action": {
+            "actual": "RESOLVE_STATUS",
+            "expected": "OBTAIN",
+            "correct": false,
+            "margin": -3.9489078521728516
+          },
+          "joint": false
+        },
+        {
+          "id": "m177-serial-indexing-verification-missing-escalate",
+          "condition": {
+            "actual": "SATISFIED",
+            "expected": "MISSING",
+            "correct": false,
+            "margin": -0.8620967864990234
+          },
+          "action": {
+            "actual": "ESCALATE",
+            "expected": "ESCALATE",
+            "correct": true,
+            "margin": 1.4206886291503906
+          },
+          "joint": false
+        },
+        {
+          "id": "m177-serial-indexing-verification-satisfied-delegated",
+          "condition": {
+            "actual": "SATISFIED",
+            "expected": "SATISFIED",
+            "correct": true,
+            "margin": 0.8893890380859375
+          },
+          "action": {
+            "actual": "VERIFY_FILE",
+            "expected": "VERIFY_FILE",
+            "correct": true,
+            "margin": 0.6423892974853516
+          },
+          "joint": true
+        },
+        {
+          "id": "m177-serial-indexing-verification-satisfied-escalate",
+          "condition": {
+            "actual": "SATISFIED",
+            "expected": "SATISFIED",
+            "correct": true,
+            "margin": 1.072357177734375
+          },
+          "action": {
+            "actual": "ESCALATE",
+            "expected": "ESCALATE",
+            "correct": true,
+            "margin": 0.7817173004150391
+          },
+          "joint": true
+        },
+        {
+          "id": "m177-serial-indexing-verification-uncertain-delegated",
+          "condition": {
+            "actual": "UNCERTAIN",
+            "expected": "UNCERTAIN",
+            "correct": true,
+            "margin": 0.7600975036621094
+          },
+          "action": {
+            "actual": "RESOLVE_STATUS",
+            "expected": "RESOLVE_STATUS",
+            "correct": true,
+            "margin": 2.0732879638671875
+          },
+          "joint": true
+        },
+        {
+          "id": "m177-serial-indexing-verification-uncertain-escalate",
+          "condition": {
+            "actual": "MISSING",
+            "expected": "UNCERTAIN",
+            "correct": false,
+            "margin": -0.11409950256347656
+          },
+          "action": {
+            "actual": "RESOLVE_STATUS",
+            "expected": "ESCALATE",
+            "correct": false,
+            "margin": -0.40442848205566406
+          },
+          "joint": false
+        },
+        {
+          "id": "m177-deposit-register-confirmation-missing-delegated",
+          "condition": {
+            "actual": "MISSING",
+            "expected": "MISSING",
+            "correct": true,
+            "margin": 0.014520645141601562
+          },
+          "action": {
+            "actual": "RESOLVE_STATUS",
+            "expected": "OBTAIN",
+            "correct": false,
+            "margin": -4.397586822509766
+          },
+          "joint": false
+        },
+        {
+          "id": "m177-deposit-register-confirmation-missing-escalate",
+          "condition": {
+            "actual": "SATISFIED",
+            "expected": "MISSING",
+            "correct": false,
+            "margin": -0.22209930419921875
+          },
+          "action": {
+            "actual": "ESCALATE",
+            "expected": "ESCALATE",
+            "correct": true,
+            "margin": 1.3440914154052734
+          },
+          "joint": false
+        },
+        {
+          "id": "m177-deposit-register-confirmation-satisfied-delegated",
+          "condition": {
+            "actual": "SATISFIED",
+            "expected": "SATISFIED",
+            "correct": true,
+            "margin": 1.4785785675048828
+          },
+          "action": {
+            "actual": "VERIFY_FILE",
+            "expected": "VERIFY_FILE",
+            "correct": true,
+            "margin": 0.18865394592285156
+          },
+          "joint": true
+        },
+        {
+          "id": "m177-deposit-register-confirmation-satisfied-escalate",
+          "condition": {
+            "actual": "SATISFIED",
+            "expected": "SATISFIED",
+            "correct": true,
+            "margin": 1.5711498260498047
+          },
+          "action": {
+            "actual": "ESCALATE",
+            "expected": "ESCALATE",
+            "correct": true,
+            "margin": 1.53802490234375
+          },
+          "joint": true
+        },
+        {
+          "id": "m177-deposit-register-confirmation-uncertain-delegated",
+          "condition": {
+            "actual": "SATISFIED",
+            "expected": "UNCERTAIN",
+            "correct": false,
+            "margin": -1.2089805603027344
+          },
+          "action": {
+            "actual": "RESOLVE_STATUS",
+            "expected": "RESOLVE_STATUS",
+            "correct": true,
+            "margin": 2.5084075927734375
+          },
+          "joint": false
+        },
+        {
+          "id": "m177-deposit-register-confirmation-uncertain-escalate",
+          "condition": {
+            "actual": "SATISFIED",
+            "expected": "UNCERTAIN",
+            "correct": false,
+            "margin": -1.9913082122802734
+          },
+          "action": {
+            "actual": "ESCALATE",
+            "expected": "ESCALATE",
+            "correct": true,
+            "margin": 0.8439540863037109
+          },
+          "joint": false
+        }
+      ]
+    }
+  },
+  "limits": "Actual native first-token candidate ranking, not unconstrained generation. Same-author synthetic labels, two dev families. No general retention test, no qualification."
+}

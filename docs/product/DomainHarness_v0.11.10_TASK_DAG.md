@@ -405,3 +405,7 @@ Native repeat exact; FP32 absolute/delta 0/2,0/4; Q8 STE absolute/delta 2/2,4/4.
 
 ### M176 actual matched head/internal STE training
 24 rows/8 native calls, 288 train/cal assistant tokens; both actual rank4 B updates, independent reload 18/18 each, 30 matched generations, joint3/6 all routes; no decision gain. [Receipt](../../examples/evolution/decision-model/r53-modern-dm2/m176-terminal.json). [Experience E08](../../examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md). Original gates and 44/68 unchanged.
+
+
+### M177 actual scoped candidate ranking
+30 rows/10 actual read-only calls; candidate CE head 1 accepted/1 rejected, internal 3 accepted with A/B updates, both zero scale exact; 72 native candidate scores, joint 2/4/5 of12. Internal cal accuracy declined 8→7; no full autoregressive/retention qualification. [Receipt](../../examples/evolution/decision-model/r53-modern-dm2/m177-terminal.json). [Experience E09](../../examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md). Original gates and 44/68 unchanged.
