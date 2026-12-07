@@ -365,3 +365,7 @@ Node22 tests6/6, model legal6/6 exact4/6, ASK2/2, actual10 model calls/8 native 
 
 ### M169 — trusted turn scope and receipt-preserving guard
 Node22 tests9/9; actual14 model calls/8 unique native receipts, exact8/8, ASK2/2, excluded calls0, effects0; status/screen6/6, five full model/native witnesses, full7/8 including ASK. High pair misses revise step. Trusted scope fixture only; runner uncertain-row persistence remains open. M170 factorized relation representation and matched actual evaluation next. Original gates/44 of68 unchanged.
+
+
+## M170 — 领域关系表达实际对照
+四个新业务族8条dev，同一真实16唯一原生收据，模型16次同信息同预算D直接/F分解式；原生F渲染确定状态及拒绝后调整，模型决定对象、规则/观察来源、授权条件、责任人与行动。Node22 SDK99/99，6/6单测，V100峰9509MiB余6636MiB lease20.67s清洁卸载。D完整0/8、F完整2/8；F对象8/8、责任人8/8、来源对4/8、条件4/8、已满足0/4、全部关系槽2/8。两个F完整均免税缺失族，四个已有授权条件全部误判MISSING；重复来源、过长/带编号行动被阻断。原生预算整改不计模型能力。M169未知分支持久化已补并语法验证，未注入实际子进程故障。下一步M171新族隔离训练，授权状态反事实平衡、记录与预算独立、短结构化目标、实际自回归与保留能力评价；不训练现有dev。原质量门/44 of68/#1859不变。

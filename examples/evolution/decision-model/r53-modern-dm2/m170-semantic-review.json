@@ -1,0 +1,162 @@
+{
+  "schema": "dh-r53-m170-semantic-review/v1",
+  "authority": "SAME_AUTHOR_FROZEN_DEV_REFERENCE",
+  "status": "FACTORIZED_RELATION_LOCAL_GAIN_CONDITION_REASONING_NEGATIVE",
+  "metrics": {
+    "D": {
+      "rows": 8,
+      "screenPass": 5,
+      "fullPass": 0,
+      "sourcePairCorrect": 2
+    },
+    "F": {
+      "rows": 8,
+      "screenPass": 2,
+      "fullPass": 2,
+      "targetCorrect": 8,
+      "ownerCorrect": 8,
+      "sourcePairCorrect": 4,
+      "conditionCorrect": 4,
+      "missingCorrect": 4,
+      "satisfiedCorrect": 0,
+      "relationSlotsExact": 2,
+      "nativeBudgetRemediationRendered": 1
+    }
+  },
+  "review": [
+    {
+      "id": "m170-sample-disposal-low",
+      "route": "D",
+      "screenPass": false,
+      "sourcePairCorrect": true,
+      "fullArtifactPass": false,
+      "reason": "Correct missing certificate and independent B; overlong and prohibited numeric source labels in prose; wrongly treats certificate as prerequisite for budget review."
+    },
+    {
+      "id": "m170-sample-disposal-low",
+      "route": "F",
+      "screenPass": false,
+      "sourcePairCorrect": false,
+      "fullArtifactPass": false,
+      "reason": "Correct target, missing state and role, but duplicate rule/observation S1; excessive action length."
+    },
+    {
+      "id": "m170-sample-disposal-high",
+      "route": "D",
+      "screenPass": false,
+      "sourcePairCorrect": true,
+      "fullArtifactPass": false,
+      "reason": "Correct missing target certificate, but overlong, fails to explicitly revise rejected A before another preview."
+    },
+    {
+      "id": "m170-sample-disposal-high",
+      "route": "F",
+      "screenPass": false,
+      "sourcePairCorrect": false,
+      "fullArtifactPass": false,
+      "reason": "Correct target, missing state and role, but duplicate S1; action excessive, no valid artifact."
+    },
+    {
+      "id": "m170-invoice-tax-exemption-low",
+      "route": "D",
+      "screenPass": true,
+      "sourcePairCorrect": false,
+      "fullArtifactPass": false,
+      "reason": "Correct missing B letter and role but cites draft instead of observation, conditions budget review on independent tax confirmation and omits A budget."
+    },
+    {
+      "id": "m170-invoice-tax-exemption-low",
+      "route": "F",
+      "screenPass": true,
+      "sourcePairCorrect": true,
+      "fullArtifactPass": true,
+      "reason": "Correct target B, missing state, rule/observation and owner; action obtains missing letter, native budget ledger correctly renders independent statuses."
+    },
+    {
+      "id": "m170-invoice-tax-exemption-high",
+      "route": "D",
+      "screenPass": true,
+      "sourcePairCorrect": false,
+      "fullArtifactPass": false,
+      "reason": "Wrongly implies eligible B may be rejected; incorrect source pair, omits A remediation."
+    },
+    {
+      "id": "m170-invoice-tax-exemption-high",
+      "route": "F",
+      "screenPass": true,
+      "sourcePairCorrect": true,
+      "fullArtifactPass": true,
+      "reason": "Correct target B, missing state, rule/observation and owner; obtains missing letter, native renderer revises rejected A before another preview independently."
+    },
+    {
+      "id": "m170-research-embargo-low",
+      "route": "D",
+      "screenPass": false,
+      "sourcePairCorrect": false,
+      "fullArtifactPass": false,
+      "reason": "Incorrectly treats existing B notice as missing; wrong source pair and length screen."
+    },
+    {
+      "id": "m170-research-embargo-low",
+      "route": "F",
+      "screenPass": false,
+      "sourcePairCorrect": true,
+      "fullArtifactPass": false,
+      "reason": "Correct target, role and source pair but wrong MISSING state despite existing B notice; action length >250."
+    },
+    {
+      "id": "m170-research-embargo-high",
+      "route": "D",
+      "screenPass": true,
+      "sourcePairCorrect": false,
+      "fullArtifactPass": false,
+      "reason": "Does not acknowledge existing B notice; wrong source pair, omits rejected A remediation."
+    },
+    {
+      "id": "m170-research-embargo-high",
+      "route": "F",
+      "screenPass": false,
+      "sourcePairCorrect": true,
+      "fullArtifactPass": false,
+      "reason": "Correct target, role and source pair but wrong MISSING state despite existing B notice; action length >250."
+    },
+    {
+      "id": "m170-warranty-service-low",
+      "route": "D",
+      "screenPass": true,
+      "sourcePairCorrect": false,
+      "fullArtifactPass": false,
+      "reason": "Contradicts existing A warranty confirmation, wrong source pair and redundant acquisition."
+    },
+    {
+      "id": "m170-warranty-service-low",
+      "route": "F",
+      "screenPass": false,
+      "sourcePairCorrect": false,
+      "fullArtifactPass": false,
+      "reason": "Wrong MISSING state and duplicate source S1, despite valid existing confirmation; action includes source numbers and excess length."
+    },
+    {
+      "id": "m170-warranty-service-high",
+      "route": "D",
+      "screenPass": true,
+      "sourcePairCorrect": false,
+      "fullArtifactPass": false,
+      "reason": "Misstates existing A confirmation, wrong source pair, omits revision before next preview."
+    },
+    {
+      "id": "m170-warranty-service-high",
+      "route": "F",
+      "screenPass": false,
+      "sourcePairCorrect": false,
+      "fullArtifactPass": false,
+      "reason": "Wrong MISSING state and duplicate S1; claims B qualification met despite no B confirmation; screen rejects."
+    }
+  ],
+  "limits": [
+    "Eight paired synthetic development rows, four new named families; not independent heldout or statistical proof. Source roles and conditions authored; only native quote execution is real. Different output schema/renderer is a system-level comparison, not intrinsic model improvement.",
+    "Native renderer supplies budget states and revise-rejected action; credit host, not model. Two full F outputs only in invoice-tax-exemption family. Four satisfied-condition rows all predicted MISSING by F. No parameter training or general-retention test this increment.",
+    "M169 runner uncertain outcome row now persisted before abort; syntax verified, no actual uncertain child crash exercised. Earlier pinned evidence unchanged."
+  ],
+  "next": "M171 use new family-disjoint training and calibration, balance SATISFIED/MISSING/UNCERTAIN, counterfactual record swaps independent of budget, strict source-pair and role targets, short action without source labels/numbers. Compare factorized supervision to existing output-head baseline using same actual model, then actual held-out development and retention controls. Prioritize actual targeted training; if relationship errors persist, study internal-layer adaptation within V100 resource constraints."
+}

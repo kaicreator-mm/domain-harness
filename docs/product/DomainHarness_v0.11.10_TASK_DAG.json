@@ -8842,6 +8842,32 @@
       "fullArtifactPass": 7,
       "completeModelNativeConsumptionWitness": 5,
       "originalGates": "UNCHANGED"
+    },
+    "m170": {
+      "status": "FACTORIZED_RELATION_LOCAL_GAIN_CONDITION_REASONING_NEGATIVE",
+      "receipt": "examples/evolution/decision-model/r53-modern-dm2/m170-terminal.json",
+      "actualModelCalls": 16,
+      "actualNativeCalls": 16,
+      "D": {
+        "rows": 8,
+        "screenPass": 5,
+        "fullPass": 0,
+        "sourcePairCorrect": 2
+      },
+      "F": {
+        "rows": 8,
+        "screenPass": 2,
+        "fullPass": 2,
+        "targetCorrect": 8,
+        "ownerCorrect": 8,
+        "sourcePairCorrect": 4,
+        "conditionCorrect": 4,
+        "missingCorrect": 4,
+        "satisfiedCorrect": 0,
+        "relationSlotsExact": 2,
+        "nativeBudgetRemediationRendered": 1
+      },
+      "originalGates": "UNCHANGED"
     }
   }
 }
