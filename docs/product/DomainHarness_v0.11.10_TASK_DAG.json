@@ -9210,6 +9210,69 @@
       "newScopeAdmission": "NONE",
       "experience": "examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md",
       "originalGates": "UNCHANGED"
+    },
+    "threeModelPortfolio": {
+      "status": "OWNER_SELECTED_RESEARCH_PORTFOLIO_METADATA_PINNED_NO_COST_DISPATCH",
+      "ref": "examples/evolution/decision-model/r53-modern-dm2/THREE_MODEL_PORTFOLIO.json",
+      "models": [
+        {
+          "id": "minicpm5-2b",
+          "role": "LIGHT_DENSE",
+          "priority": "P0",
+          "state": "METADATA_PINNED_NOT_DOWNLOADED"
+        },
+        {
+          "id": "gemma-4-12b",
+          "role": "CAPACITY_DENSE",
+          "priority": "P0",
+          "state": "METADATA_PINNED_NOT_DOWNLOADED"
+        },
+        {
+          "id": "minicpm5-15b-a2.5b",
+          "role": "SPARSE_MOE",
+          "priority": "P0",
+          "state": "EXISTING_ACTUAL_NATIVE_RUNTIME_AND_ADAPTATION_REUSE_NOT_QUALIFIED"
+        }
+      ],
+      "stages": [
+        {
+          "id": "TM01",
+          "depends": [],
+          "state": "METADATA_ACTUAL_PASS_SCOPE_PENDING"
+        },
+        {
+          "id": "TM02",
+          "depends": [
+            "TM01"
+          ],
+          "state": "PENDING_SCOPE_ADMISSION"
+        },
+        {
+          "id": "TM03",
+          "depends": [
+            "TM02"
+          ],
+          "state": "PENDING"
+        },
+        {
+          "id": "TM04",
+          "depends": [
+            "TM03"
+          ],
+          "state": "PENDING"
+        },
+        {
+          "id": "TM05",
+          "depends": [
+            "TM03",
+            "TM04"
+          ],
+          "state": "PENDING"
+        }
+      ],
+      "existingPolicy": "minicpm5PriorityDelta.effectiveModelAdmission + scopeAdmission + dispatchBudget + terminalRouting unchanged",
+      "originalGates": "UNCHANGED",
+      "next": "TM01 common M04-L2 scope and bounded dispatch, no costly work yet"
     }
   }
 }

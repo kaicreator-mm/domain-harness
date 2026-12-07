@@ -96,3 +96,9 @@ M176：新业务族/实际 native 收据、相同 train/cal 的 head 与 interna
 - **先建设可执行强原生对照**：不是只对比弱检索或固定提示，而是把确定性原生结果、请求字段、状态、规则、来源和待核实事项直接组装为报告。evidence_report.mjs对19份实际M180 SDK收据重放生成报告，verified facts绑定精确receipt digest与field path；REQUEST和UNVERIFIED分开；维修报价批准不等于施工许可，水质分类/相似/可达不等于因果或饮用安全。6份合成note及8项负例/幂等测试，33/33实际通过。摘要hash必须从可信登记获取，不等于身份认证或权限；原生收据源自合成业务fixture，非生产数据。
 - **将证据消费和业务授权从模型分离**：未核实note不能覆盖已验证原生状态或变成事实；模型需要的是真正有价值的残余语义关系，不是重复数字、状态或生成固定格式。报告基线可执行但没有真实独立技师/分析师记录证明残余价值，两个新scope保持UNPROVEN，不进行微调或制造标签。不把原生控制成功当模型增益。
 - **原始业务witness与局部指标不可互换**：重新聚合M145、M158、M179真实历史开发行并核对exact blobs，M145两模型call set/facts8/8但full0/8和1/8，M158提议/事实均6/8但完整0/8和1/8；M179结构化联合9→10/12不含原始model→tool→consume完整witness。既有同作者评分不做独立裁决、不合并跨panel准确率。下一投入应围绕ASK、真正语义关系、来源与权限闭环，保留强原生事实组装，模型选择/消费必须真实执行，不用宿主oracle冒充模型效果。原M04-L2/LR04B及独立资格保持开放；LR05已有可复用证据但不标聚合完成。参见[M181 terminal](r53-modern-dm2/m181-terminal.json)、[native renderer](r53-modern-dm2/evidence_report.mjs)、[frontier crosswalk](r53-modern-dm2/m181-original-frontier-crosswalk.json)。
+
+
+## E14 多架构候选组合与共享方法边界（选型与元数据实证）
+- Owner确定MiniCPM5-2B、Gemma 4 12B、MiniCPM5-15B-A2.5B作为DM2主线，分别代表轻量Dense、容量Dense、稀疏MoE。不要求一个冠军或每条路线都训练。先复用原模型证据，再做相同真实业务配对；模型名称与激活参数不能替代完整权重参数和目标运行资源。
+- 实际读取6个官方HF repo元数据，冻结revision、license、LFS文件字节和预期SHA256；MiniCPM5-2B实为约2.52B，Gemma完整checkpoint约11.96B（文本GGUF约11.91B张量参数），Q4文件分别1.56GB、6.98GB，MoE已验证9.12GB。文件体积只用于预筛，实际驻留、KV、上下文、reload和训练峰值单独实测。官方QAT GGUF不等同可训练checkpoint，V100 FP16/SM70支持必须实际核验。
+- 共享领域数据/语义目标/证据链/评价/生命周期，不复用架构特有Token ID、template、attention、norm、tensor shape、MoE路由或GGUF adapter写法。Gemma滑动/全局注意力及softcap、tied embedding独立验证；2B先作低成本移植，12B作容量与业务质量对照；没有实际新权重下载、训练或评价。本次只选型/固定元数据，不改变MC02 scope-first和原始资格门。参见[三模型组合](r53-modern-dm2/THREE_MODEL_PORTFOLIO.json)。

@@ -61,5 +61,27 @@
     "contract": "recipe_contract.py",
     "historicalReproduction": "m180_reproduce.py"
   },
-  "limits": "Engine is research-only; adapter training execution still pinned MiniCPM5 model/runtime and final-layer implementation; no general architecture portability claim. Fresh workflow-specific schema and verified evidence required. Mechanical admission is not authorization. Replay-only mode validates historical assets and may not enter the fitting entry point. Scope, input, family/pair identity and finite bounded config are checked mechanically; no independent qualification or authorization."
+  "limits": "Engine is research-only; adapter training execution still pinned MiniCPM5 model/runtime and final-layer implementation; no general architecture portability claim. Fresh workflow-specific schema and verified evidence required. Mechanical admission is not authorization. Replay-only mode validates historical assets and may not enter the fitting entry point. Scope, input, family/pair identity and finite bounded config are checked mechanically; no independent qualification or authorization.",
+  "researchPortfolio": {
+    "ref": "THREE_MODEL_PORTFOLIO.json",
+    "status": "OWNER_SELECTED_RESEARCH_PORTFOLIO_METADATA_PINNED_NO_COST_DISPATCH",
+    "models": [
+      {
+        "id": "minicpm5-2b",
+        "role": "LIGHT_DENSE",
+        "state": "METADATA_PINNED_NOT_DOWNLOADED"
+      },
+      {
+        "id": "gemma-4-12b",
+        "role": "CAPACITY_DENSE",
+        "state": "METADATA_PINNED_NOT_DOWNLOADED"
+      },
+      {
+        "id": "minicpm5-15b-a2.5b",
+        "role": "SPARSE_MOE",
+        "state": "EXISTING_ACTUAL_NATIVE_RUNTIME_AND_ADAPTATION_REUSE_NOT_QUALIFIED"
+      }
+    ],
+    "warning": "Existing top-level model and engine remain scoped MiniCPM5 MoE evidence, not architecture-general training support."
+  }
 }

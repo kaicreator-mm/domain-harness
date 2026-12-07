@@ -429,3 +429,7 @@ Core unit tests 8/8, archived token layout 108 branches/648 positions verified; 
 
 ### M181 actual stronger native report comparator and original frontier
 19 archived actual native receipt reports, 6 synthetic unverified notes, 33/33 tests, zero new model/SDK calls or effects; residual not admitted. Historical M145/M158/M179 scores reconciled; original M04-L2/LR04B open. [Terminal](../../examples/evolution/decision-model/r53-modern-dm2/m181-terminal.json), [E13](../../examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md). 44/68 original gates unchanged.
+
+
+### DM2 three-model research portfolio (Owner selected)
+MiniCPM5-2B, Gemma 4 12B, MiniCPM5-15B-A2.5B. [Portfolio](../../examples/evolution/decision-model/r53-modern-dm2/THREE_MODEL_PORTFOLIO.json). Metadata pinned only; existing MC02→MC01→MC03→conditional MC04→MC05 authorization and all canonical nodes/gates unchanged. TM01–TM05 are execution batches, not new mandatory nodes.

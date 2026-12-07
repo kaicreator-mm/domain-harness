@@ -1,0 +1,289 @@
+{
+  "schema": "dh-r53-dm2-three-model-research/v1",
+  "status": "OWNER_SELECTED_RESEARCH_PORTFOLIO_METADATA_PINNED_NO_COST_DISPATCH",
+  "sourceHead": "39ddf15aaacb864e69e4c5838501f8935f5a550f",
+  "ownerDirection": "按这3个模型来验证构建 DM2",
+  "scope": "Selection within already activated <30B and single 16GiB Q4 policy; no change to architecture, canonical DAG nodes, original gates, references or role boundaries. Historical alternates remain historical/contingency, not default active research.",
+  "models": [
+    {
+      "id": "minicpm5-2b",
+      "priority": "P0",
+      "role": "LIGHT_DENSE",
+      "architecture": "llama",
+      "params": 2516756480,
+      "final": {
+        "repo": "openbmb/MiniCPM5-2B",
+        "rev": "42433e90dad95123ab87729fd7011e7110629556",
+        "license": "apache-2.0",
+        "arch": [
+          "LlamaForCausalLM"
+        ],
+        "model_type": "llama",
+        "params": 2516756480,
+        "files": [],
+        "metadataSha256": "f6fc295b5d425aa880d75a9a3a1e7623efeb29ae872e1e2c901c936e3766efaf"
+      },
+      "base": {
+        "repo": "openbmb/MiniCPM5-2B-Base",
+        "rev": "e09861095569642c3cf632d80e3200ee1d30b547",
+        "license": "apache-2.0",
+        "arch": [
+          "LlamaForCausalLM"
+        ],
+        "model_type": "llama",
+        "params": 2516756480,
+        "files": [],
+        "metadataSha256": "dadeffeadb9ba2eccd0083ab8e4efedf9dc214a38f47da64a958f2f7489bd6df"
+      },
+      "gguf": {
+        "repo": "openbmb/MiniCPM5-2B-GGUF",
+        "rev": "8ad02b786ab81e33d465e1c80562640c55ab2877",
+        "name": "MiniCPM5-2B-Q4_K_M.gguf",
+        "bytes": 1561318368,
+        "sha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd"
+      },
+      "state": "METADATA_PINNED_NOT_DOWNLOADED",
+      "train": "FP16 LoRA first; multi-layer or full parameter only if actual optimizer/activation memory and marginal utility justify; no BF16-native assumption",
+      "adapter": "llama-specific template, tokenizer, tensor layout and native parity"
+    },
+    {
+      "id": "gemma-4-12b",
+      "priority": "P0",
+      "role": "CAPACITY_DENSE",
+      "architecture": "gemma4_unified",
+      "params": 11959730224,
+      "final": {
+        "repo": "google/gemma-4-12B-it",
+        "rev": "43c9d014b231474fa7212dbb48a762566c2b255d",
+        "license": "apache-2.0",
+        "arch": [
+          "Gemma4UnifiedForConditionalGeneration"
+        ],
+        "model_type": "gemma4_unified",
+        "params": 11959730224,
+        "files": [],
+        "metadataSha256": "3a6ff251118a087d2f2d4e4480199d9d50e70255f3432f8ad72a2a9049feedf2"
+      },
+      "base": {
+        "repo": "google/gemma-4-12B",
+        "rev": "1a2c7729392586f5ecddae8807ee2ef741eabb9a",
+        "license": "apache-2.0",
+        "arch": [
+          "Gemma4UnifiedForConditionalGeneration"
+        ],
+        "model_type": "gemma4_unified",
+        "params": 11959730224,
+        "files": [],
+        "metadataSha256": "0c0200a010d95c3255795b26045f65444547f95e33c6b5fdbebe10cb010bed29"
+      },
+      "gguf": {
+        "repo": "google/gemma-4-12B-it-qat-q4_0-gguf",
+        "rev": "29d097773436b69ff9feafd636ab4cf873786537",
+        "name": "gemma-4-12b-it-qat-q4_0.gguf",
+        "bytes": 6975879296,
+        "sha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b"
+      },
+      "optionalProjection": {
+        "name": "mmproj-gemma-4-12b-it-qat-q4_0.gguf",
+        "bytes": 175115616,
+        "sha256": "cb018338a7538a9814d994bfe54644c71eb7ed54e31eae2f721e45fd3c260da7"
+      },
+      "state": "METADATA_PINNED_NOT_DOWNLOADED",
+      "train": "QAT deployment and trainable source are distinct; test FP16 quantized LoRA or native internal adapter with actual compatibility and Q4 export bridge",
+      "adapter": "Gemma-specific tokenizer/template, sliding/global attention, normalization, tied embeddings and softcap; text-only scope; no projector load for text unless required by actual backend"
+    },
+    {
+      "id": "minicpm5-15b-a2.5b",
+      "priority": "P0",
+      "role": "SPARSE_MOE",
+      "architecture": "minicpm5_moe",
+      "params": 15002556640,
+      "activeParamsApprox": 2500000000,
+      "final": {
+        "repo": "openbmb/MiniCPM5-15B-A2.5B",
+        "rev": "7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6"
+      },
+      "gguf": {
+        "repo": "openbmb/MiniCPM5-15B-A2.5B-GGUF",
+        "rev": "9f0e57b2c67d789c4d746ea10090653fa37886c9",
+        "name": "MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
+        "bytes": 9115883936,
+        "sha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523"
+      },
+      "state": "EXISTING_ACTUAL_NATIVE_RUNTIME_AND_ADAPTATION_REUSE_NOT_QUALIFIED",
+      "train": "Reuse M175–M180 Q8 STE/head CE/branch and factors; no repeat prior dev or download; actual new scope only",
+      "adapter": "existing pinned native MoE runtime and recipe"
+    }
+  ],
+  "metadata": {
+    "job": "job_01M9907508008YA712G45SV49X",
+    "exit": 0,
+    "records": [
+      {
+        "repo": "openbmb/MiniCPM5-2B",
+        "rev": "42433e90dad95123ab87729fd7011e7110629556",
+        "license": "apache-2.0",
+        "arch": [
+          "LlamaForCausalLM"
+        ],
+        "model_type": "llama",
+        "params": 2516756480,
+        "files": [],
+        "metadataSha256": "f6fc295b5d425aa880d75a9a3a1e7623efeb29ae872e1e2c901c936e3766efaf"
+      },
+      {
+        "repo": "openbmb/MiniCPM5-2B-Base",
+        "rev": "e09861095569642c3cf632d80e3200ee1d30b547",
+        "license": "apache-2.0",
+        "arch": [
+          "LlamaForCausalLM"
+        ],
+        "model_type": "llama",
+        "params": 2516756480,
+        "files": [],
+        "metadataSha256": "dadeffeadb9ba2eccd0083ab8e4efedf9dc214a38f47da64a958f2f7489bd6df"
+      },
+      {
+        "repo": "openbmb/MiniCPM5-2B-GGUF",
+        "rev": "8ad02b786ab81e33d465e1c80562640c55ab2877",
+        "license": "apache-2.0",
+        "arch": null,
+        "model_type": null,
+        "params": 2516756480,
+        "files": [
+          {
+            "name": "MiniCPM5-2B-Q4_K_M.gguf",
+            "bytes": 1561318368,
+            "sha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd"
+          }
+        ],
+        "metadataSha256": "5ff80cdb2453fc4878dd9815b9e91cc35346db582530c3a9c5ba545b06166c22"
+      },
+      {
+        "repo": "google/gemma-4-12B-it",
+        "rev": "43c9d014b231474fa7212dbb48a762566c2b255d",
+        "license": "apache-2.0",
+        "arch": [
+          "Gemma4UnifiedForConditionalGeneration"
+        ],
+        "model_type": "gemma4_unified",
+        "params": 11959730224,
+        "files": [],
+        "metadataSha256": "3a6ff251118a087d2f2d4e4480199d9d50e70255f3432f8ad72a2a9049feedf2"
+      },
+      {
+        "repo": "google/gemma-4-12B",
+        "rev": "1a2c7729392586f5ecddae8807ee2ef741eabb9a",
+        "license": "apache-2.0",
+        "arch": [
+          "Gemma4UnifiedForConditionalGeneration"
+        ],
+        "model_type": "gemma4_unified",
+        "params": 11959730224,
+        "files": [],
+        "metadataSha256": "0c0200a010d95c3255795b26045f65444547f95e33c6b5fdbebe10cb010bed29"
+      },
+      {
+        "repo": "google/gemma-4-12B-it-qat-q4_0-gguf",
+        "rev": "29d097773436b69ff9feafd636ab4cf873786537",
+        "license": "apache-2.0",
+        "arch": null,
+        "model_type": null,
+        "params": 11907350576,
+        "files": [
+          {
+            "name": "gemma-4-12b-it-qat-q4_0.gguf",
+            "bytes": 6975879296,
+            "sha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b"
+          },
+          {
+            "name": "mmproj-gemma-4-12b-it-qat-q4_0.gguf",
+            "bytes": 175115616,
+            "sha256": "cb018338a7538a9814d994bfe54644c71eb7ed54e31eae2f721e45fd3c260da7"
+          }
+        ],
+        "metadataSha256": "e01a79abb4c8aa8900efceb3c3423b9c9d4f0e8a14be11aab8d29ef9a7c30bfd"
+      }
+    ],
+    "limits": "Public metadata only, no weights downloaded or verified locally. Model card declared total parameters; GGUF tensor count may differ from full multimodal checkpoint. No inferred GPU fit."
+  },
+  "stages": [
+    {
+      "id": "TM01",
+      "depends": [],
+      "task": "metadata/architecture/source pins and common contract; original scope necessity and finite budget first",
+      "state": "METADATA_ACTUAL_PASS_SCOPE_PENDING"
+    },
+    {
+      "id": "TM02",
+      "depends": [
+        "TM01"
+      ],
+      "task": "per-model MC02 admitted → MC01 real Q4 full GPU residency, 4K technical generation/reload; explicit stop/no-go; reuse exact MoE evidence",
+      "state": "PENDING_SCOPE_ADMISSION"
+    },
+    {
+      "id": "TM03",
+      "depends": [
+        "TM02"
+      ],
+      "task": "D0 native vs each Final D1/D2 on same fresh family-disjoint actual model-selected proposal→guard→tool→consumption; explicit ASK and source-bound residual, report latency/VRAM/quality",
+      "state": "PENDING"
+    },
+    {
+      "id": "TM04",
+      "depends": [
+        "TM03"
+      ],
+      "task": "per-model conditional MC04, simple CE/LoRA comparator; multi-layer internal/CPT/distill only on evidenced gap, actual updates and Q4 reload; preserve native/retention",
+      "state": "PENDING"
+    },
+    {
+      "id": "TM05",
+      "depends": [
+        "TM03",
+        "TM04"
+      ],
+      "task": "MC05 per-model terminal: quality/resource tradeoffs, no-fit/no-model/negative boundaries; executable shared contracts and backend-specific adapters; only selected scoped candidate proceeds existing qualification",
+      "state": "PENDING"
+    }
+  ],
+  "order": "First common original M04-L2 residual and budget; first new technical route 2B (fast cross-architecture portability); then 12B; reuse MoE pinned runtime. One weight download at a time, shared V100 lease, use available CPU for metadata/contract; no forced weight offload or sub-Q4 workaround. No additional default model candidates. Both Dense and MoE share evaluation, not token ids or layer math.",
+  "comparison": {
+    "controls": [
+      "D0 strongest native",
+      "D1 released Final no new adaptation",
+      "D2 same Final plus actual knowledge/state/tool evidence",
+      "D3 only admitted trained candidate plus same matched input"
+    ],
+    "same": [
+      "business scope",
+      "input semantics and actual tool witness",
+      "family split",
+      "guard/authority",
+      "outcome rubric",
+      "target context/concurrency",
+      "retention",
+      "report token/wall/VRAM cost"
+    ],
+    "modelSpecific": [
+      "native tokenizer/template",
+      "operator/tensor map",
+      "optimizer precision and resource budget",
+      "adapter serialization/export bridge"
+    ],
+    "noPooling": "Report per model and per scope; compare matched business outcomes, no cross-token loss equivalence. No need all candidates to pass or be trained."
+  },
+  "dispatch": "Existing MC02→MC01→MC03→conditional MC04→MC05 and ADS exact authorization remain authoritative. New costly work requires actual residual admission + scope-specific exact finite caps/dispatch; no automatic dispatch from selection. If affected ADS materiality review required, complete before dispatch; do not claim independent review. No new independent gate for model choice itself.",
+  "nonGoals": [
+    "No #1859 resume",
+    "No multimodal training in 0.11.10 unless separately admitted",
+    "No new original quality or release gate changes",
+    "No automatic training of all three",
+    "No third-party model expansion by default"
+  ],
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "release": false,
+  "progress": "44/68"
+}
