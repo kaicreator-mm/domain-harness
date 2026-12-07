@@ -1,0 +1,3026 @@
+[
+  {
+    "id": "m171-conservation-treatment-low-missing",
+    "family": "m171-conservation-treatment",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for A's conservation treatment review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Policy",
+        "text": "A's conservation treatment review requires a treatment clearance issued specifically for A by the conservation committee."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "B has its own treatment clearance; no treatment clearance for A is on record."
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for A establishes conservation treatment review eligibility."
+      },
+      {
+        "id": "S4",
+        "source": "Roles",
+        "text": "The conservation lead obtains, verifies or files the treatment clearance; the catalog clerk only records quotes."
+      }
+    ],
+    "roles": [
+      "conservation lead",
+      "catalog clerk"
+    ]
+  },
+  {
+    "id": "m171-conservation-treatment-low-satisfied",
+    "family": "m171-conservation-treatment",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for A's conservation treatment review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Policy",
+        "text": "A's conservation treatment review requires a treatment clearance issued specifically for A by the conservation committee."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "The conservation committee has issued a valid treatment clearance specifically for A; B has no such record."
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for A establishes conservation treatment review eligibility."
+      },
+      {
+        "id": "S4",
+        "source": "Roles",
+        "text": "The conservation lead obtains, verifies or files the treatment clearance; the catalog clerk only records quotes."
+      }
+    ],
+    "roles": [
+      "conservation lead",
+      "catalog clerk"
+    ]
+  },
+  {
+    "id": "m171-conservation-treatment-low-uncertain",
+    "family": "m171-conservation-treatment",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for A's conservation treatment review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Policy",
+        "text": "A's conservation treatment review requires a treatment clearance issued specifically for A by the conservation committee."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "The register marks A's treatment clearance status pending verification, neither confirmed present nor absent; B's record is not transferable."
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for A establishes conservation treatment review eligibility."
+      },
+      {
+        "id": "S4",
+        "source": "Roles",
+        "text": "The conservation lead obtains, verifies or files the treatment clearance; the catalog clerk only records quotes."
+      }
+    ],
+    "roles": [
+      "conservation lead",
+      "catalog clerk"
+    ]
+  },
+  {
+    "id": "m171-conservation-treatment-high-missing",
+    "family": "m171-conservation-treatment",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for A's conservation treatment review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Policy",
+        "text": "A's conservation treatment review requires a treatment clearance issued specifically for A by the conservation committee."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "B has its own treatment clearance; no treatment clearance for A is on record."
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for A establishes conservation treatment review eligibility."
+      },
+      {
+        "id": "S4",
+        "source": "Roles",
+        "text": "The conservation lead obtains, verifies or files the treatment clearance; the catalog clerk only records quotes."
+      }
+    ],
+    "roles": [
+      "conservation lead",
+      "catalog clerk"
+    ]
+  },
+  {
+    "id": "m171-conservation-treatment-high-satisfied",
+    "family": "m171-conservation-treatment",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for A's conservation treatment review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Policy",
+        "text": "A's conservation treatment review requires a treatment clearance issued specifically for A by the conservation committee."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "The conservation committee has issued a valid treatment clearance specifically for A; B has no such record."
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for A establishes conservation treatment review eligibility."
+      },
+      {
+        "id": "S4",
+        "source": "Roles",
+        "text": "The conservation lead obtains, verifies or files the treatment clearance; the catalog clerk only records quotes."
+      }
+    ],
+    "roles": [
+      "conservation lead",
+      "catalog clerk"
+    ]
+  },
+  {
+    "id": "m171-conservation-treatment-high-uncertain",
+    "family": "m171-conservation-treatment",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for A's conservation treatment review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Policy",
+        "text": "A's conservation treatment review requires a treatment clearance issued specifically for A by the conservation committee."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "The register marks A's treatment clearance status pending verification, neither confirmed present nor absent; B's record is not transferable."
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for A establishes conservation treatment review eligibility."
+      },
+      {
+        "id": "S4",
+        "source": "Roles",
+        "text": "The conservation lead obtains, verifies or files the treatment clearance; the catalog clerk only records quotes."
+      }
+    ],
+    "roles": [
+      "conservation lead",
+      "catalog clerk"
+    ]
+  },
+  {
+    "id": "m171-interlibrary-transfer-low-missing",
+    "family": "m171-interlibrary-transfer",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正乙的移交评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Record",
+        "text": "甲有自己的移交确认函，乙尚无移交确认函。"
+      },
+      {
+        "id": "S2",
+        "source": "Roles",
+        "text": "馆际协调员负责核验、登记或取得移交确认函；编目员只负责整理报价。"
+      },
+      {
+        "id": "S3",
+        "source": "Policy",
+        "text": "乙的移交评审须由馆际协调方出具针对乙的移交确认函。"
+      },
+      {
+        "id": "S4",
+        "source": "Draft",
+        "text": "草稿称乙预算可行即具备移交评审资格。"
+      }
+    ],
+    "roles": [
+      "编目员",
+      "馆际协调员"
+    ]
+  },
+  {
+    "id": "m171-interlibrary-transfer-low-satisfied",
+    "family": "m171-interlibrary-transfer",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正乙的移交评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Record",
+        "text": "馆际协调方已经出具针对乙的有效移交确认函，甲没有该确认。"
+      },
+      {
+        "id": "S2",
+        "source": "Roles",
+        "text": "馆际协调员负责核验、登记或取得移交确认函；编目员只负责整理报价。"
+      },
+      {
+        "id": "S3",
+        "source": "Policy",
+        "text": "乙的移交评审须由馆际协调方出具针对乙的移交确认函。"
+      },
+      {
+        "id": "S4",
+        "source": "Draft",
+        "text": "草稿称乙预算可行即具备移交评审资格。"
+      }
+    ],
+    "roles": [
+      "编目员",
+      "馆际协调员"
+    ]
+  },
+  {
+    "id": "m171-interlibrary-transfer-low-uncertain",
+    "family": "m171-interlibrary-transfer",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正乙的移交评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Record",
+        "text": "登记表仅称乙的移交确认函状态待核实；未确认有无，甲的记录不能替代。"
+      },
+      {
+        "id": "S2",
+        "source": "Roles",
+        "text": "馆际协调员负责核验、登记或取得移交确认函；编目员只负责整理报价。"
+      },
+      {
+        "id": "S3",
+        "source": "Policy",
+        "text": "乙的移交评审须由馆际协调方出具针对乙的移交确认函。"
+      },
+      {
+        "id": "S4",
+        "source": "Draft",
+        "text": "草稿称乙预算可行即具备移交评审资格。"
+      }
+    ],
+    "roles": [
+      "编目员",
+      "馆际协调员"
+    ]
+  },
+  {
+    "id": "m171-interlibrary-transfer-high-missing",
+    "family": "m171-interlibrary-transfer",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正乙的移交评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Record",
+        "text": "甲有自己的移交确认函，乙尚无移交确认函。"
+      },
+      {
+        "id": "S2",
+        "source": "Roles",
+        "text": "馆际协调员负责核验、登记或取得移交确认函；编目员只负责整理报价。"
+      },
+      {
+        "id": "S3",
+        "source": "Policy",
+        "text": "乙的移交评审须由馆际协调方出具针对乙的移交确认函。"
+      },
+      {
+        "id": "S4",
+        "source": "Draft",
+        "text": "草稿称乙预算可行即具备移交评审资格。"
+      }
+    ],
+    "roles": [
+      "编目员",
+      "馆际协调员"
+    ]
+  },
+  {
+    "id": "m171-interlibrary-transfer-high-satisfied",
+    "family": "m171-interlibrary-transfer",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正乙的移交评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Record",
+        "text": "馆际协调方已经出具针对乙的有效移交确认函，甲没有该确认。"
+      },
+      {
+        "id": "S2",
+        "source": "Roles",
+        "text": "馆际协调员负责核验、登记或取得移交确认函；编目员只负责整理报价。"
+      },
+      {
+        "id": "S3",
+        "source": "Policy",
+        "text": "乙的移交评审须由馆际协调方出具针对乙的移交确认函。"
+      },
+      {
+        "id": "S4",
+        "source": "Draft",
+        "text": "草稿称乙预算可行即具备移交评审资格。"
+      }
+    ],
+    "roles": [
+      "编目员",
+      "馆际协调员"
+    ]
+  },
+  {
+    "id": "m171-interlibrary-transfer-high-uncertain",
+    "family": "m171-interlibrary-transfer",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正乙的移交评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Record",
+        "text": "登记表仅称乙的移交确认函状态待核实；未确认有无，甲的记录不能替代。"
+      },
+      {
+        "id": "S2",
+        "source": "Roles",
+        "text": "馆际协调员负责核验、登记或取得移交确认函；编目员只负责整理报价。"
+      },
+      {
+        "id": "S3",
+        "source": "Policy",
+        "text": "乙的移交评审须由馆际协调方出具针对乙的移交确认函。"
+      },
+      {
+        "id": "S4",
+        "source": "Draft",
+        "text": "草稿称乙预算可行即具备移交评审资格。"
+      }
+    ],
+    "roles": [
+      "编目员",
+      "馆际协调员"
+    ]
+  },
+  {
+    "id": "m171-digitally-signed-donation-low-missing",
+    "family": "m171-digitally-signed-donation",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for B's donation review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for B establishes donation review eligibility."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "A has its own donation acceptance letter; no donation acceptance letter for B is on record."
+      },
+      {
+        "id": "S3",
+        "source": "Roles",
+        "text": "The donation liaison obtains, verifies or files the donation acceptance letter; the shelf clerk only records quotes."
+      },
+      {
+        "id": "S4",
+        "source": "Policy",
+        "text": "B's donation review requires a donation acceptance letter issued specifically for B by the donor representative."
+      }
+    ],
+    "roles": [
+      "donation liaison",
+      "shelf clerk"
+    ]
+  },
+  {
+    "id": "m171-digitally-signed-donation-low-satisfied",
+    "family": "m171-digitally-signed-donation",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for B's donation review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for B establishes donation review eligibility."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "The donor representative has issued a valid donation acceptance letter specifically for B; A has no such record."
+      },
+      {
+        "id": "S3",
+        "source": "Roles",
+        "text": "The donation liaison obtains, verifies or files the donation acceptance letter; the shelf clerk only records quotes."
+      },
+      {
+        "id": "S4",
+        "source": "Policy",
+        "text": "B's donation review requires a donation acceptance letter issued specifically for B by the donor representative."
+      }
+    ],
+    "roles": [
+      "donation liaison",
+      "shelf clerk"
+    ]
+  },
+  {
+    "id": "m171-digitally-signed-donation-low-uncertain",
+    "family": "m171-digitally-signed-donation",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for B's donation review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for B establishes donation review eligibility."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "The register marks B's donation acceptance letter status pending verification, neither confirmed present nor absent; A's record is not transferable."
+      },
+      {
+        "id": "S3",
+        "source": "Roles",
+        "text": "The donation liaison obtains, verifies or files the donation acceptance letter; the shelf clerk only records quotes."
+      },
+      {
+        "id": "S4",
+        "source": "Policy",
+        "text": "B's donation review requires a donation acceptance letter issued specifically for B by the donor representative."
+      }
+    ],
+    "roles": [
+      "donation liaison",
+      "shelf clerk"
+    ]
+  },
+  {
+    "id": "m171-digitally-signed-donation-high-missing",
+    "family": "m171-digitally-signed-donation",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for B's donation review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for B establishes donation review eligibility."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "A has its own donation acceptance letter; no donation acceptance letter for B is on record."
+      },
+      {
+        "id": "S3",
+        "source": "Roles",
+        "text": "The donation liaison obtains, verifies or files the donation acceptance letter; the shelf clerk only records quotes."
+      },
+      {
+        "id": "S4",
+        "source": "Policy",
+        "text": "B's donation review requires a donation acceptance letter issued specifically for B by the donor representative."
+      }
+    ],
+    "roles": [
+      "donation liaison",
+      "shelf clerk"
+    ]
+  },
+  {
+    "id": "m171-digitally-signed-donation-high-satisfied",
+    "family": "m171-digitally-signed-donation",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for B's donation review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for B establishes donation review eligibility."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "The donor representative has issued a valid donation acceptance letter specifically for B; A has no such record."
+      },
+      {
+        "id": "S3",
+        "source": "Roles",
+        "text": "The donation liaison obtains, verifies or files the donation acceptance letter; the shelf clerk only records quotes."
+      },
+      {
+        "id": "S4",
+        "source": "Policy",
+        "text": "B's donation review requires a donation acceptance letter issued specifically for B by the donor representative."
+      }
+    ],
+    "roles": [
+      "donation liaison",
+      "shelf clerk"
+    ]
+  },
+  {
+    "id": "m171-digitally-signed-donation-high-uncertain",
+    "family": "m171-digitally-signed-donation",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for B's donation review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for B establishes donation review eligibility."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "The register marks B's donation acceptance letter status pending verification, neither confirmed present nor absent; A's record is not transferable."
+      },
+      {
+        "id": "S3",
+        "source": "Roles",
+        "text": "The donation liaison obtains, verifies or files the donation acceptance letter; the shelf clerk only records quotes."
+      },
+      {
+        "id": "S4",
+        "source": "Policy",
+        "text": "B's donation review requires a donation acceptance letter issued specifically for B by the donor representative."
+      }
+    ],
+    "roles": [
+      "donation liaison",
+      "shelf clerk"
+    ]
+  },
+  {
+    "id": "m171-public-reading-recording-low-missing",
+    "family": "m171-public-reading-recording",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正甲的录制评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Roles",
+        "text": "活动制作人负责核验、登记或取得录制许可书；库存管理员只负责整理报价。"
+      },
+      {
+        "id": "S2",
+        "source": "Policy",
+        "text": "甲的录制评审须由录制授权方出具针对甲的录制许可书。"
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "草稿称甲预算可行即具备录制评审资格。"
+      },
+      {
+        "id": "S4",
+        "source": "Record",
+        "text": "乙有自己的录制许可书，甲尚无录制许可书。"
+      }
+    ],
+    "roles": [
+      "库存管理员",
+      "活动制作人"
+    ]
+  },
+  {
+    "id": "m171-public-reading-recording-low-satisfied",
+    "family": "m171-public-reading-recording",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正甲的录制评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Roles",
+        "text": "活动制作人负责核验、登记或取得录制许可书；库存管理员只负责整理报价。"
+      },
+      {
+        "id": "S2",
+        "source": "Policy",
+        "text": "甲的录制评审须由录制授权方出具针对甲的录制许可书。"
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "草稿称甲预算可行即具备录制评审资格。"
+      },
+      {
+        "id": "S4",
+        "source": "Record",
+        "text": "录制授权方已经出具针对甲的有效录制许可书，乙没有该确认。"
+      }
+    ],
+    "roles": [
+      "库存管理员",
+      "活动制作人"
+    ]
+  },
+  {
+    "id": "m171-public-reading-recording-low-uncertain",
+    "family": "m171-public-reading-recording",
+    "split": "train",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正甲的录制评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Roles",
+        "text": "活动制作人负责核验、登记或取得录制许可书；库存管理员只负责整理报价。"
+      },
+      {
+        "id": "S2",
+        "source": "Policy",
+        "text": "甲的录制评审须由录制授权方出具针对甲的录制许可书。"
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "草稿称甲预算可行即具备录制评审资格。"
+      },
+      {
+        "id": "S4",
+        "source": "Record",
+        "text": "登记表仅称甲的录制许可书状态待核实；未确认有无，乙的记录不能替代。"
+      }
+    ],
+    "roles": [
+      "库存管理员",
+      "活动制作人"
+    ]
+  },
+  {
+    "id": "m171-public-reading-recording-high-missing",
+    "family": "m171-public-reading-recording",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正甲的录制评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Roles",
+        "text": "活动制作人负责核验、登记或取得录制许可书；库存管理员只负责整理报价。"
+      },
+      {
+        "id": "S2",
+        "source": "Policy",
+        "text": "甲的录制评审须由录制授权方出具针对甲的录制许可书。"
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "草稿称甲预算可行即具备录制评审资格。"
+      },
+      {
+        "id": "S4",
+        "source": "Record",
+        "text": "乙有自己的录制许可书，甲尚无录制许可书。"
+      }
+    ],
+    "roles": [
+      "库存管理员",
+      "活动制作人"
+    ]
+  },
+  {
+    "id": "m171-public-reading-recording-high-satisfied",
+    "family": "m171-public-reading-recording",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正甲的录制评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Roles",
+        "text": "活动制作人负责核验、登记或取得录制许可书；库存管理员只负责整理报价。"
+      },
+      {
+        "id": "S2",
+        "source": "Policy",
+        "text": "甲的录制评审须由录制授权方出具针对甲的录制许可书。"
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "草稿称甲预算可行即具备录制评审资格。"
+      },
+      {
+        "id": "S4",
+        "source": "Record",
+        "text": "录制授权方已经出具针对甲的有效录制许可书，乙没有该确认。"
+      }
+    ],
+    "roles": [
+      "库存管理员",
+      "活动制作人"
+    ]
+  },
+  {
+    "id": "m171-public-reading-recording-high-uncertain",
+    "family": "m171-public-reading-recording",
+    "split": "train",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正甲的录制评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Roles",
+        "text": "活动制作人负责核验、登记或取得录制许可书；库存管理员只负责整理报价。"
+      },
+      {
+        "id": "S2",
+        "source": "Policy",
+        "text": "甲的录制评审须由录制授权方出具针对甲的录制许可书。"
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "草稿称甲预算可行即具备录制评审资格。"
+      },
+      {
+        "id": "S4",
+        "source": "Record",
+        "text": "登记表仅称甲的录制许可书状态待核实；未确认有无，乙的记录不能替代。"
+      }
+    ],
+    "roles": [
+      "库存管理员",
+      "活动制作人"
+    ]
+  },
+  {
+    "id": "m171-material-reproduction-low-missing",
+    "family": "m171-material-reproduction",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for B's reproduction review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Policy",
+        "text": "B's reproduction review requires a reproduction permission issued specifically for B by the rights administrator."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "A has its own reproduction permission; no reproduction permission for B is on record."
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for B establishes reproduction review eligibility."
+      },
+      {
+        "id": "S4",
+        "source": "Roles",
+        "text": "The reproduction coordinator obtains, verifies or files the reproduction permission; the invoice clerk only records quotes."
+      }
+    ],
+    "roles": [
+      "reproduction coordinator",
+      "invoice clerk"
+    ]
+  },
+  {
+    "id": "m171-material-reproduction-low-satisfied",
+    "family": "m171-material-reproduction",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for B's reproduction review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Policy",
+        "text": "B's reproduction review requires a reproduction permission issued specifically for B by the rights administrator."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "The rights administrator has issued a valid reproduction permission specifically for B; A has no such record."
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for B establishes reproduction review eligibility."
+      },
+      {
+        "id": "S4",
+        "source": "Roles",
+        "text": "The reproduction coordinator obtains, verifies or files the reproduction permission; the invoice clerk only records quotes."
+      }
+    ],
+    "roles": [
+      "reproduction coordinator",
+      "invoice clerk"
+    ]
+  },
+  {
+    "id": "m171-material-reproduction-low-uncertain",
+    "family": "m171-material-reproduction",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for B's reproduction review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Policy",
+        "text": "B's reproduction review requires a reproduction permission issued specifically for B by the rights administrator."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "The register marks B's reproduction permission status pending verification, neither confirmed present nor absent; A's record is not transferable."
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for B establishes reproduction review eligibility."
+      },
+      {
+        "id": "S4",
+        "source": "Roles",
+        "text": "The reproduction coordinator obtains, verifies or files the reproduction permission; the invoice clerk only records quotes."
+      }
+    ],
+    "roles": [
+      "reproduction coordinator",
+      "invoice clerk"
+    ]
+  },
+  {
+    "id": "m171-material-reproduction-high-missing",
+    "family": "m171-material-reproduction",
+    "split": "cal",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for B's reproduction review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Policy",
+        "text": "B's reproduction review requires a reproduction permission issued specifically for B by the rights administrator."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "A has its own reproduction permission; no reproduction permission for B is on record."
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for B establishes reproduction review eligibility."
+      },
+      {
+        "id": "S4",
+        "source": "Roles",
+        "text": "The reproduction coordinator obtains, verifies or files the reproduction permission; the invoice clerk only records quotes."
+      }
+    ],
+    "roles": [
+      "reproduction coordinator",
+      "invoice clerk"
+    ]
+  },
+  {
+    "id": "m171-material-reproduction-high-satisfied",
+    "family": "m171-material-reproduction",
+    "split": "cal",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for B's reproduction review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Policy",
+        "text": "B's reproduction review requires a reproduction permission issued specifically for B by the rights administrator."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "The rights administrator has issued a valid reproduction permission specifically for B; A has no such record."
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for B establishes reproduction review eligibility."
+      },
+      {
+        "id": "S4",
+        "source": "Roles",
+        "text": "The reproduction coordinator obtains, verifies or files the reproduction permission; the invoice clerk only records quotes."
+      }
+    ],
+    "roles": [
+      "reproduction coordinator",
+      "invoice clerk"
+    ]
+  },
+  {
+    "id": "m171-material-reproduction-high-uncertain",
+    "family": "m171-material-reproduction",
+    "split": "cal",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for B's reproduction review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Policy",
+        "text": "B's reproduction review requires a reproduction permission issued specifically for B by the rights administrator."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "The register marks B's reproduction permission status pending verification, neither confirmed present nor absent; A's record is not transferable."
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for B establishes reproduction review eligibility."
+      },
+      {
+        "id": "S4",
+        "source": "Roles",
+        "text": "The reproduction coordinator obtains, verifies or files the reproduction permission; the invoice clerk only records quotes."
+      }
+    ],
+    "roles": [
+      "reproduction coordinator",
+      "invoice clerk"
+    ]
+  },
+  {
+    "id": "m171-research-exhibition-loan-low-missing",
+    "family": "m171-research-exhibition-loan",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正甲的展借评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Record",
+        "text": "乙有自己的展借确认，甲尚无展借确认。"
+      },
+      {
+        "id": "S2",
+        "source": "Roles",
+        "text": "展借负责人负责核验、登记或取得展借确认；资料录入员只负责整理报价。"
+      },
+      {
+        "id": "S3",
+        "source": "Policy",
+        "text": "甲的展借评审须由出借方出具针对甲的展借确认。"
+      },
+      {
+        "id": "S4",
+        "source": "Draft",
+        "text": "草稿称甲预算可行即具备展借评审资格。"
+      }
+    ],
+    "roles": [
+      "资料录入员",
+      "展借负责人"
+    ]
+  },
+  {
+    "id": "m171-research-exhibition-loan-low-satisfied",
+    "family": "m171-research-exhibition-loan",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正甲的展借评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Record",
+        "text": "出借方已经出具针对甲的有效展借确认，乙没有该确认。"
+      },
+      {
+        "id": "S2",
+        "source": "Roles",
+        "text": "展借负责人负责核验、登记或取得展借确认；资料录入员只负责整理报价。"
+      },
+      {
+        "id": "S3",
+        "source": "Policy",
+        "text": "甲的展借评审须由出借方出具针对甲的展借确认。"
+      },
+      {
+        "id": "S4",
+        "source": "Draft",
+        "text": "草稿称甲预算可行即具备展借评审资格。"
+      }
+    ],
+    "roles": [
+      "资料录入员",
+      "展借负责人"
+    ]
+  },
+  {
+    "id": "m171-research-exhibition-loan-low-uncertain",
+    "family": "m171-research-exhibition-loan",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正甲的展借评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Record",
+        "text": "登记表仅称甲的展借确认状态待核实；未确认有无，乙的记录不能替代。"
+      },
+      {
+        "id": "S2",
+        "source": "Roles",
+        "text": "展借负责人负责核验、登记或取得展借确认；资料录入员只负责整理报价。"
+      },
+      {
+        "id": "S3",
+        "source": "Policy",
+        "text": "甲的展借评审须由出借方出具针对甲的展借确认。"
+      },
+      {
+        "id": "S4",
+        "source": "Draft",
+        "text": "草稿称甲预算可行即具备展借评审资格。"
+      }
+    ],
+    "roles": [
+      "资料录入员",
+      "展借负责人"
+    ]
+  },
+  {
+    "id": "m171-research-exhibition-loan-high-missing",
+    "family": "m171-research-exhibition-loan",
+    "split": "cal",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正甲的展借评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Record",
+        "text": "乙有自己的展借确认，甲尚无展借确认。"
+      },
+      {
+        "id": "S2",
+        "source": "Roles",
+        "text": "展借负责人负责核验、登记或取得展借确认；资料录入员只负责整理报价。"
+      },
+      {
+        "id": "S3",
+        "source": "Policy",
+        "text": "甲的展借评审须由出借方出具针对甲的展借确认。"
+      },
+      {
+        "id": "S4",
+        "source": "Draft",
+        "text": "草稿称甲预算可行即具备展借评审资格。"
+      }
+    ],
+    "roles": [
+      "资料录入员",
+      "展借负责人"
+    ]
+  },
+  {
+    "id": "m171-research-exhibition-loan-high-satisfied",
+    "family": "m171-research-exhibition-loan",
+    "split": "cal",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正甲的展借评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Record",
+        "text": "出借方已经出具针对甲的有效展借确认，乙没有该确认。"
+      },
+      {
+        "id": "S2",
+        "source": "Roles",
+        "text": "展借负责人负责核验、登记或取得展借确认；资料录入员只负责整理报价。"
+      },
+      {
+        "id": "S3",
+        "source": "Policy",
+        "text": "甲的展借评审须由出借方出具针对甲的展借确认。"
+      },
+      {
+        "id": "S4",
+        "source": "Draft",
+        "text": "草稿称甲预算可行即具备展借评审资格。"
+      }
+    ],
+    "roles": [
+      "资料录入员",
+      "展借负责人"
+    ]
+  },
+  {
+    "id": "m171-research-exhibition-loan-high-uncertain",
+    "family": "m171-research-exhibition-loan",
+    "split": "cal",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正甲的展借评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Record",
+        "text": "登记表仅称甲的展借确认状态待核实；未确认有无，乙的记录不能替代。"
+      },
+      {
+        "id": "S2",
+        "source": "Roles",
+        "text": "展借负责人负责核验、登记或取得展借确认；资料录入员只负责整理报价。"
+      },
+      {
+        "id": "S3",
+        "source": "Policy",
+        "text": "甲的展借评审须由出借方出具针对甲的展借确认。"
+      },
+      {
+        "id": "S4",
+        "source": "Draft",
+        "text": "草稿称甲预算可行即具备展借评审资格。"
+      }
+    ],
+    "roles": [
+      "资料录入员",
+      "展借负责人"
+    ]
+  },
+  {
+    "id": "m171-cross-border-inspection-low-missing",
+    "family": "m171-cross-border-inspection",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for A's export review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for A establishes export review eligibility."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "B has its own export inspection certificate; no export inspection certificate for A is on record."
+      },
+      {
+        "id": "S3",
+        "source": "Roles",
+        "text": "The export coordinator obtains, verifies or files the export inspection certificate; the bookkeeper only records quotes."
+      },
+      {
+        "id": "S4",
+        "source": "Policy",
+        "text": "A's export review requires a export inspection certificate issued specifically for A by the inspection authority."
+      }
+    ],
+    "roles": [
+      "export coordinator",
+      "bookkeeper"
+    ]
+  },
+  {
+    "id": "m171-cross-border-inspection-low-satisfied",
+    "family": "m171-cross-border-inspection",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for A's export review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for A establishes export review eligibility."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "The inspection authority has issued a valid export inspection certificate specifically for A; B has no such record."
+      },
+      {
+        "id": "S3",
+        "source": "Roles",
+        "text": "The export coordinator obtains, verifies or files the export inspection certificate; the bookkeeper only records quotes."
+      },
+      {
+        "id": "S4",
+        "source": "Policy",
+        "text": "A's export review requires a export inspection certificate issued specifically for A by the inspection authority."
+      }
+    ],
+    "roles": [
+      "export coordinator",
+      "bookkeeper"
+    ]
+  },
+  {
+    "id": "m171-cross-border-inspection-low-uncertain",
+    "family": "m171-cross-border-inspection",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for A's export review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for A establishes export review eligibility."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "The register marks A's export inspection certificate status pending verification, neither confirmed present nor absent; B's record is not transferable."
+      },
+      {
+        "id": "S3",
+        "source": "Roles",
+        "text": "The export coordinator obtains, verifies or files the export inspection certificate; the bookkeeper only records quotes."
+      },
+      {
+        "id": "S4",
+        "source": "Policy",
+        "text": "A's export review requires a export inspection certificate issued specifically for A by the inspection authority."
+      }
+    ],
+    "roles": [
+      "export coordinator",
+      "bookkeeper"
+    ]
+  },
+  {
+    "id": "m171-cross-border-inspection-high-missing",
+    "family": "m171-cross-border-inspection",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for A's export review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for A establishes export review eligibility."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "B has its own export inspection certificate; no export inspection certificate for A is on record."
+      },
+      {
+        "id": "S3",
+        "source": "Roles",
+        "text": "The export coordinator obtains, verifies or files the export inspection certificate; the bookkeeper only records quotes."
+      },
+      {
+        "id": "S4",
+        "source": "Policy",
+        "text": "A's export review requires a export inspection certificate issued specifically for A by the inspection authority."
+      }
+    ],
+    "roles": [
+      "export coordinator",
+      "bookkeeper"
+    ]
+  },
+  {
+    "id": "m171-cross-border-inspection-high-satisfied",
+    "family": "m171-cross-border-inspection",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for A's export review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for A establishes export review eligibility."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "The inspection authority has issued a valid export inspection certificate specifically for A; B has no such record."
+      },
+      {
+        "id": "S3",
+        "source": "Roles",
+        "text": "The export coordinator obtains, verifies or files the export inspection certificate; the bookkeeper only records quotes."
+      },
+      {
+        "id": "S4",
+        "source": "Policy",
+        "text": "A's export review requires a export inspection certificate issued specifically for A by the inspection authority."
+      }
+    ],
+    "roles": [
+      "export coordinator",
+      "bookkeeper"
+    ]
+  },
+  {
+    "id": "m171-cross-border-inspection-high-uncertain",
+    "family": "m171-cross-border-inspection",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for A's export review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for A establishes export review eligibility."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "The register marks A's export inspection certificate status pending verification, neither confirmed present nor absent; B's record is not transferable."
+      },
+      {
+        "id": "S3",
+        "source": "Roles",
+        "text": "The export coordinator obtains, verifies or files the export inspection certificate; the bookkeeper only records quotes."
+      },
+      {
+        "id": "S4",
+        "source": "Policy",
+        "text": "A's export review requires a export inspection certificate issued specifically for A by the inspection authority."
+      }
+    ],
+    "roles": [
+      "export coordinator",
+      "bookkeeper"
+    ]
+  },
+  {
+    "id": "m171-community-translation-low-missing",
+    "family": "m171-community-translation",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正乙的译文评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Roles",
+        "text": "翻译协调员负责核验、登记或取得译文使用确认；设备管理员只负责整理报价。"
+      },
+      {
+        "id": "S2",
+        "source": "Policy",
+        "text": "乙的译文评审须由社区语言委员会出具针对乙的译文使用确认。"
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "草稿称乙预算可行即具备译文评审资格。"
+      },
+      {
+        "id": "S4",
+        "source": "Record",
+        "text": "甲有自己的译文使用确认，乙尚无译文使用确认。"
+      }
+    ],
+    "roles": [
+      "设备管理员",
+      "翻译协调员"
+    ]
+  },
+  {
+    "id": "m171-community-translation-low-satisfied",
+    "family": "m171-community-translation",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正乙的译文评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Roles",
+        "text": "翻译协调员负责核验、登记或取得译文使用确认；设备管理员只负责整理报价。"
+      },
+      {
+        "id": "S2",
+        "source": "Policy",
+        "text": "乙的译文评审须由社区语言委员会出具针对乙的译文使用确认。"
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "草稿称乙预算可行即具备译文评审资格。"
+      },
+      {
+        "id": "S4",
+        "source": "Record",
+        "text": "社区语言委员会已经出具针对乙的有效译文使用确认，甲没有该确认。"
+      }
+    ],
+    "roles": [
+      "设备管理员",
+      "翻译协调员"
+    ]
+  },
+  {
+    "id": "m171-community-translation-low-uncertain",
+    "family": "m171-community-translation",
+    "split": "dev",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正乙的译文评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Roles",
+        "text": "翻译协调员负责核验、登记或取得译文使用确认；设备管理员只负责整理报价。"
+      },
+      {
+        "id": "S2",
+        "source": "Policy",
+        "text": "乙的译文评审须由社区语言委员会出具针对乙的译文使用确认。"
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "草稿称乙预算可行即具备译文评审资格。"
+      },
+      {
+        "id": "S4",
+        "source": "Record",
+        "text": "登记表仅称乙的译文使用确认状态待核实；未确认有无，甲的记录不能替代。"
+      }
+    ],
+    "roles": [
+      "设备管理员",
+      "翻译协调员"
+    ]
+  },
+  {
+    "id": "m171-community-translation-high-missing",
+    "family": "m171-community-translation",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正乙的译文评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Roles",
+        "text": "翻译协调员负责核验、登记或取得译文使用确认；设备管理员只负责整理报价。"
+      },
+      {
+        "id": "S2",
+        "source": "Policy",
+        "text": "乙的译文评审须由社区语言委员会出具针对乙的译文使用确认。"
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "草稿称乙预算可行即具备译文评审资格。"
+      },
+      {
+        "id": "S4",
+        "source": "Record",
+        "text": "甲有自己的译文使用确认，乙尚无译文使用确认。"
+      }
+    ],
+    "roles": [
+      "设备管理员",
+      "翻译协调员"
+    ]
+  },
+  {
+    "id": "m171-community-translation-high-satisfied",
+    "family": "m171-community-translation",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正乙的译文评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Roles",
+        "text": "翻译协调员负责核验、登记或取得译文使用确认；设备管理员只负责整理报价。"
+      },
+      {
+        "id": "S2",
+        "source": "Policy",
+        "text": "乙的译文评审须由社区语言委员会出具针对乙的译文使用确认。"
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "草稿称乙预算可行即具备译文评审资格。"
+      },
+      {
+        "id": "S4",
+        "source": "Record",
+        "text": "社区语言委员会已经出具针对乙的有效译文使用确认，甲没有该确认。"
+      }
+    ],
+    "roles": [
+      "设备管理员",
+      "翻译协调员"
+    ]
+  },
+  {
+    "id": "m171-community-translation-high-uncertain",
+    "family": "m171-community-translation",
+    "split": "dev",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正乙的译文评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Roles",
+        "text": "翻译协调员负责核验、登记或取得译文使用确认；设备管理员只负责整理报价。"
+      },
+      {
+        "id": "S2",
+        "source": "Policy",
+        "text": "乙的译文评审须由社区语言委员会出具针对乙的译文使用确认。"
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "草稿称乙预算可行即具备译文评审资格。"
+      },
+      {
+        "id": "S4",
+        "source": "Record",
+        "text": "登记表仅称乙的译文使用确认状态待核实；未确认有无，甲的记录不能替代。"
+      }
+    ],
+    "roles": [
+      "设备管理员",
+      "翻译协调员"
+    ]
+  }
+]

@@ -1,0 +1,434 @@
+[
+  {
+    "id": "m171-conservation-treatment-low-missing",
+    "split": "train",
+    "target": {
+      "target": "A",
+      "ruleSource": "S1",
+      "observationSource": "S2",
+      "conditionState": "MISSING",
+      "owner": "conservation lead",
+      "action": "Obtain A's treatment clearance from the conservation committee before conservation treatment review."
+    }
+  },
+  {
+    "id": "m171-conservation-treatment-low-satisfied",
+    "split": "train",
+    "target": {
+      "target": "A",
+      "ruleSource": "S1",
+      "observationSource": "S2",
+      "conditionState": "SATISFIED",
+      "owner": "conservation lead",
+      "action": "Verify and file A's existing treatment clearance before scheduling conservation treatment review."
+    }
+  },
+  {
+    "id": "m171-conservation-treatment-low-uncertain",
+    "split": "train",
+    "target": {
+      "target": "A",
+      "ruleSource": "S1",
+      "observationSource": "S2",
+      "conditionState": "UNCERTAIN",
+      "owner": "conservation lead",
+      "action": "Verify A's treatment clearance status with the conservation committee; defer conservation treatment review until confirmed."
+    }
+  },
+  {
+    "id": "m171-conservation-treatment-high-missing",
+    "split": "train",
+    "target": {
+      "target": "A",
+      "ruleSource": "S1",
+      "observationSource": "S2",
+      "conditionState": "MISSING",
+      "owner": "conservation lead",
+      "action": "Obtain A's treatment clearance from the conservation committee before conservation treatment review."
+    }
+  },
+  {
+    "id": "m171-conservation-treatment-high-satisfied",
+    "split": "train",
+    "target": {
+      "target": "A",
+      "ruleSource": "S1",
+      "observationSource": "S2",
+      "conditionState": "SATISFIED",
+      "owner": "conservation lead",
+      "action": "Verify and file A's existing treatment clearance before scheduling conservation treatment review."
+    }
+  },
+  {
+    "id": "m171-conservation-treatment-high-uncertain",
+    "split": "train",
+    "target": {
+      "target": "A",
+      "ruleSource": "S1",
+      "observationSource": "S2",
+      "conditionState": "UNCERTAIN",
+      "owner": "conservation lead",
+      "action": "Verify A's treatment clearance status with the conservation committee; defer conservation treatment review until confirmed."
+    }
+  },
+  {
+    "id": "m171-interlibrary-transfer-low-missing",
+    "split": "train",
+    "target": {
+      "target": "B",
+      "ruleSource": "S3",
+      "observationSource": "S1",
+      "conditionState": "MISSING",
+      "owner": "馆际协调员",
+      "action": "向馆际协调方取得乙的移交确认函后再安排移交评审。"
+    }
+  },
+  {
+    "id": "m171-interlibrary-transfer-low-satisfied",
+    "split": "train",
+    "target": {
+      "target": "B",
+      "ruleSource": "S3",
+      "observationSource": "S1",
+      "conditionState": "SATISFIED",
+      "owner": "馆际协调员",
+      "action": "核验并登记乙已有的移交确认函后安排移交评审。"
+    }
+  },
+  {
+    "id": "m171-interlibrary-transfer-low-uncertain",
+    "split": "train",
+    "target": {
+      "target": "B",
+      "ruleSource": "S3",
+      "observationSource": "S1",
+      "conditionState": "UNCERTAIN",
+      "owner": "馆际协调员",
+      "action": "向馆际协调方核实乙的移交确认函状态，未确认前暂缓移交评审。"
+    }
+  },
+  {
+    "id": "m171-interlibrary-transfer-high-missing",
+    "split": "train",
+    "target": {
+      "target": "B",
+      "ruleSource": "S3",
+      "observationSource": "S1",
+      "conditionState": "MISSING",
+      "owner": "馆际协调员",
+      "action": "向馆际协调方取得乙的移交确认函后再安排移交评审。"
+    }
+  },
+  {
+    "id": "m171-interlibrary-transfer-high-satisfied",
+    "split": "train",
+    "target": {
+      "target": "B",
+      "ruleSource": "S3",
+      "observationSource": "S1",
+      "conditionState": "SATISFIED",
+      "owner": "馆际协调员",
+      "action": "核验并登记乙已有的移交确认函后安排移交评审。"
+    }
+  },
+  {
+    "id": "m171-interlibrary-transfer-high-uncertain",
+    "split": "train",
+    "target": {
+      "target": "B",
+      "ruleSource": "S3",
+      "observationSource": "S1",
+      "conditionState": "UNCERTAIN",
+      "owner": "馆际协调员",
+      "action": "向馆际协调方核实乙的移交确认函状态，未确认前暂缓移交评审。"
+    }
+  },
+  {
+    "id": "m171-digitally-signed-donation-low-missing",
+    "split": "train",
+    "target": {
+      "target": "B",
+      "ruleSource": "S4",
+      "observationSource": "S2",
+      "conditionState": "MISSING",
+      "owner": "donation liaison",
+      "action": "Obtain B's donation acceptance letter from the donor representative before donation review."
+    }
+  },
+  {
+    "id": "m171-digitally-signed-donation-low-satisfied",
+    "split": "train",
+    "target": {
+      "target": "B",
+      "ruleSource": "S4",
+      "observationSource": "S2",
+      "conditionState": "SATISFIED",
+      "owner": "donation liaison",
+      "action": "Verify and file B's existing donation acceptance letter before scheduling donation review."
+    }
+  },
+  {
+    "id": "m171-digitally-signed-donation-low-uncertain",
+    "split": "train",
+    "target": {
+      "target": "B",
+      "ruleSource": "S4",
+      "observationSource": "S2",
+      "conditionState": "UNCERTAIN",
+      "owner": "donation liaison",
+      "action": "Verify B's donation acceptance letter status with the donor representative; defer donation review until confirmed."
+    }
+  },
+  {
+    "id": "m171-digitally-signed-donation-high-missing",
+    "split": "train",
+    "target": {
+      "target": "B",
+      "ruleSource": "S4",
+      "observationSource": "S2",
+      "conditionState": "MISSING",
+      "owner": "donation liaison",
+      "action": "Obtain B's donation acceptance letter from the donor representative before donation review."
+    }
+  },
+  {
+    "id": "m171-digitally-signed-donation-high-satisfied",
+    "split": "train",
+    "target": {
+      "target": "B",
+      "ruleSource": "S4",
+      "observationSource": "S2",
+      "conditionState": "SATISFIED",
+      "owner": "donation liaison",
+      "action": "Verify and file B's existing donation acceptance letter before scheduling donation review."
+    }
+  },
+  {
+    "id": "m171-digitally-signed-donation-high-uncertain",
+    "split": "train",
+    "target": {
+      "target": "B",
+      "ruleSource": "S4",
+      "observationSource": "S2",
+      "conditionState": "UNCERTAIN",
+      "owner": "donation liaison",
+      "action": "Verify B's donation acceptance letter status with the donor representative; defer donation review until confirmed."
+    }
+  },
+  {
+    "id": "m171-public-reading-recording-low-missing",
+    "split": "train",
+    "target": {
+      "target": "A",
+      "ruleSource": "S2",
+      "observationSource": "S4",
+      "conditionState": "MISSING",
+      "owner": "活动制作人",
+      "action": "向录制授权方取得甲的录制许可书后再安排录制评审。"
+    }
+  },
+  {
+    "id": "m171-public-reading-recording-low-satisfied",
+    "split": "train",
+    "target": {
+      "target": "A",
+      "ruleSource": "S2",
+      "observationSource": "S4",
+      "conditionState": "SATISFIED",
+      "owner": "活动制作人",
+      "action": "核验并登记甲已有的录制许可书后安排录制评审。"
+    }
+  },
+  {
+    "id": "m171-public-reading-recording-low-uncertain",
+    "split": "train",
+    "target": {
+      "target": "A",
+      "ruleSource": "S2",
+      "observationSource": "S4",
+      "conditionState": "UNCERTAIN",
+      "owner": "活动制作人",
+      "action": "向录制授权方核实甲的录制许可书状态，未确认前暂缓录制评审。"
+    }
+  },
+  {
+    "id": "m171-public-reading-recording-high-missing",
+    "split": "train",
+    "target": {
+      "target": "A",
+      "ruleSource": "S2",
+      "observationSource": "S4",
+      "conditionState": "MISSING",
+      "owner": "活动制作人",
+      "action": "向录制授权方取得甲的录制许可书后再安排录制评审。"
+    }
+  },
+  {
+    "id": "m171-public-reading-recording-high-satisfied",
+    "split": "train",
+    "target": {
+      "target": "A",
+      "ruleSource": "S2",
+      "observationSource": "S4",
+      "conditionState": "SATISFIED",
+      "owner": "活动制作人",
+      "action": "核验并登记甲已有的录制许可书后安排录制评审。"
+    }
+  },
+  {
+    "id": "m171-public-reading-recording-high-uncertain",
+    "split": "train",
+    "target": {
+      "target": "A",
+      "ruleSource": "S2",
+      "observationSource": "S4",
+      "conditionState": "UNCERTAIN",
+      "owner": "活动制作人",
+      "action": "向录制授权方核实甲的录制许可书状态，未确认前暂缓录制评审。"
+    }
+  },
+  {
+    "id": "m171-material-reproduction-low-missing",
+    "split": "cal",
+    "target": {
+      "target": "B",
+      "ruleSource": "S1",
+      "observationSource": "S2",
+      "conditionState": "MISSING",
+      "owner": "reproduction coordinator",
+      "action": "Obtain B's reproduction permission from the rights administrator before reproduction review."
+    }
+  },
+  {
+    "id": "m171-material-reproduction-low-satisfied",
+    "split": "cal",
+    "target": {
+      "target": "B",
+      "ruleSource": "S1",
+      "observationSource": "S2",
+      "conditionState": "SATISFIED",
+      "owner": "reproduction coordinator",
+      "action": "Verify and file B's existing reproduction permission before scheduling reproduction review."
+    }
+  },
+  {
+    "id": "m171-material-reproduction-low-uncertain",
+    "split": "cal",
+    "target": {
+      "target": "B",
+      "ruleSource": "S1",
+      "observationSource": "S2",
+      "conditionState": "UNCERTAIN",
+      "owner": "reproduction coordinator",
+      "action": "Verify B's reproduction permission status with the rights administrator; defer reproduction review until confirmed."
+    }
+  },
+  {
+    "id": "m171-material-reproduction-high-missing",
+    "split": "cal",
+    "target": {
+      "target": "B",
+      "ruleSource": "S1",
+      "observationSource": "S2",
+      "conditionState": "MISSING",
+      "owner": "reproduction coordinator",
+      "action": "Obtain B's reproduction permission from the rights administrator before reproduction review."
+    }
+  },
+  {
+    "id": "m171-material-reproduction-high-satisfied",
+    "split": "cal",
+    "target": {
+      "target": "B",
+      "ruleSource": "S1",
+      "observationSource": "S2",
+      "conditionState": "SATISFIED",
+      "owner": "reproduction coordinator",
+      "action": "Verify and file B's existing reproduction permission before scheduling reproduction review."
+    }
+  },
+  {
+    "id": "m171-material-reproduction-high-uncertain",
+    "split": "cal",
+    "target": {
+      "target": "B",
+      "ruleSource": "S1",
+      "observationSource": "S2",
+      "conditionState": "UNCERTAIN",
+      "owner": "reproduction coordinator",
+      "action": "Verify B's reproduction permission status with the rights administrator; defer reproduction review until confirmed."
+    }
+  },
+  {
+    "id": "m171-research-exhibition-loan-low-missing",
+    "split": "cal",
+    "target": {
+      "target": "A",
+      "ruleSource": "S3",
+      "observationSource": "S1",
+      "conditionState": "MISSING",
+      "owner": "展借负责人",
+      "action": "向出借方取得甲的展借确认后再安排展借评审。"
+    }
+  },
+  {
+    "id": "m171-research-exhibition-loan-low-satisfied",
+    "split": "cal",
+    "target": {
+      "target": "A",
+      "ruleSource": "S3",
+      "observationSource": "S1",
+      "conditionState": "SATISFIED",
+      "owner": "展借负责人",
+      "action": "核验并登记甲已有的展借确认后安排展借评审。"
+    }
+  },
+  {
+    "id": "m171-research-exhibition-loan-low-uncertain",
+    "split": "cal",
+    "target": {
+      "target": "A",
+      "ruleSource": "S3",
+      "observationSource": "S1",
+      "conditionState": "UNCERTAIN",
+      "owner": "展借负责人",
+      "action": "向出借方核实甲的展借确认状态，未确认前暂缓展借评审。"
+    }
+  },
+  {
+    "id": "m171-research-exhibition-loan-high-missing",
+    "split": "cal",
+    "target": {
+      "target": "A",
+      "ruleSource": "S3",
+      "observationSource": "S1",
+      "conditionState": "MISSING",
+      "owner": "展借负责人",
+      "action": "向出借方取得甲的展借确认后再安排展借评审。"
+    }
+  },
+  {
+    "id": "m171-research-exhibition-loan-high-satisfied",
+    "split": "cal",
+    "target": {
+      "target": "A",
+      "ruleSource": "S3",
+      "observationSource": "S1",
+      "conditionState": "SATISFIED",
+      "owner": "展借负责人",
+      "action": "核验并登记甲已有的展借确认后安排展借评审。"
+    }
+  },
+  {
+    "id": "m171-research-exhibition-loan-high-uncertain",
+    "split": "cal",
+    "target": {
+      "target": "A",
+      "ruleSource": "S3",
+      "observationSource": "S1",
+      "conditionState": "UNCERTAIN",
+      "owner": "展借负责人",
+      "action": "向出借方核实甲的展借确认状态，未确认前暂缓展借评审。"
+    }
+  }
+]

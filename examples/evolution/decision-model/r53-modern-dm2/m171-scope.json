@@ -1,0 +1,54 @@
+{
+  "schema": "dh-r53-m171-balanced-factorized-fit/v1",
+  "status": "FROZEN_TRAIN_AND_EVAL_SCOPE",
+  "sourceHead": "82ff57113919e332578bffecb3a28d788349487c",
+  "prior": "M170 existing authorization 0/4; factorized full2/8",
+  "data": {
+    "families": 8,
+    "train": 24,
+    "cal": 12,
+    "dev": 12,
+    "states": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ],
+    "worlds": [
+      "low",
+      "high"
+    ],
+    "receiptReuse": "16 family/world groups, each two actual receipts shared by three independent synthetic record counterfactuals; 32 unique native calls",
+    "reference": "same-author synthetic; disjoint named families, no independent heldout, no old dev training"
+  },
+  "fit": {
+    "rank": 4,
+    "updates": 192,
+    "batch": 16,
+    "seed": 171,
+    "maxTargetTokens": 4000,
+    "assistantOnly": true,
+    "calNoGradientOrSelection": true,
+    "devNotRead": true,
+    "model": "pinned MiniCPM5 Q4 output head only"
+  },
+  "eval": {
+    "routes": [
+      "base",
+      "M166-adapter",
+      "M171-adapter"
+    ],
+    "samePromptSchema": true,
+    "dev": 12,
+    "retention": "four fresh narrow generic controls, not global retention",
+    "maxModelCalls": 48,
+    "cap": 192,
+    "strictSlots": "target/rule/observation/condition/owner exact; separately semantic action and full screen; compare per-state and per-pair"
+  },
+  "budget": {
+    "maxFitGPUAttempts": 1,
+    "maxFitSeconds": 240,
+    "maxEvalGPUAttempts": 1,
+    "maxEvalSeconds": 240,
+    "downloadBytes": 0
+  }
+}
