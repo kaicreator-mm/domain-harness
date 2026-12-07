@@ -1,0 +1,443 @@
+{
+  "schema": "dh-r53-m172-terminal/v1",
+  "status": "ACTUAL_INTERNAL_SUBSPACE_TECH_PASS_NO_TYPED_ACTION_GAIN",
+  "sourceHead": "edd4cfc3726949f73e5f47a42d2f8545759834d0",
+  "evalFreezeHead": "c8bb6143deaaccf25a9df36953306f9e8902261a",
+  "pins": {
+    "examples/evolution/decision-model/r53-modern-dm2/m172-scope.json": "6db09206bff4bdba1bf2a6ed067f4ac6393acbd1",
+    "examples/evolution/decision-model/r53-modern-dm2/m172-inputs.json": "8807c8eedbabf6b554a4f361c2cc665d455e95dc",
+    "examples/evolution/decision-model/r53-modern-dm2/m172-dev-reference.json": "cabfc04c1986e6d1e24758b6d6ac4e3658aa344b",
+    "examples/evolution/decision-model/r53-modern-dm2/m171-retention-reference.json": "6be02894e0543d32b59f5af3bae51a607b64e70c",
+    "examples/evolution/decision-model/r53-modern-dm2/m172-eval-scope.json": "d0b7ab0716e92b919e907cc073f0f61b6512b4d0",
+    "examples/evolution/decision-model/r53-modern-dm2/m172_eval.py": "967c33668e4eb6a802f6b7f7439e37a0484b385a",
+    "examples/evolution/decision-model/r53-modern-dm2/m172-local-tests.json": "0dd1eafd9a3370249389ebd817b9d1f76dbb8369"
+  },
+  "build": {
+    "job": "job_01M98Q14R2000WBVFM6AJNDK65",
+    "exitCode": 0,
+    "artifactDir": "/home/cc/.cache/domain-harness/v01110/m172-fit/bundle.pBJXCT",
+    "sdkHashes": "99/99",
+    "compiledRows": 15,
+    "train": 6,
+    "cal": 3,
+    "dev": 6,
+    "uniqueNativeCalls": 10,
+    "effects": 0,
+    "fitBinarySHA256": "3e0ea976800aad3c6bf28eb3e0843e13c732d51d2ac489f3211ccb6b307cc973",
+    "reloadBinarySHA256": "28d834d36c0247ab66d470c7bf37e53e4e28c4c8e77bbc28aac57dfe16546767"
+  },
+  "fit": {
+    "job": "job_01M98Q2HTQ00AEF7EPFAKXX56T",
+    "exitCode": 0,
+    "receipt": {
+      "schema": "dh-m172-internal-fit/v1",
+      "status": "ACTUAL_INTERNAL_SUBSPACE_FIT_RELOAD_PENDING",
+      "error": null,
+      "initial": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "peakMiB": 9669,
+      "headroomMiB": 6476,
+      "wallSeconds": 17.262163919978775,
+      "cleanUnload": true,
+      "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+      "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+      "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "fit": {
+        "baseTrainCE": 0.501086691136,
+        "baseCalCE": 0.515963934381,
+        "rounds": [
+          {
+            "step": 1,
+            "plus": [
+              0.504641252064,
+              0.4955369014,
+              0.500686060783,
+              0.516459830002
+            ],
+            "minus": [
+              0.499451528191,
+              0.507386509391,
+              0.499980731478,
+              0.485881355449
+            ],
+            "gradient": [
+              0.00259486190043,
+              -0.00592480413616,
+              0.000352664646925,
+              0.0152892377228
+            ],
+            "candidateCE": 0.488835168803,
+            "accepted": true
+          },
+          {
+            "step": 2,
+            "plus": [
+              0.490268799771,
+              0.485030112138,
+              0.491316595082,
+              0.506016038513
+            ],
+            "minus": [
+              0.486988530732,
+              0.490816651087,
+              0.485142571582,
+              0.477792356917
+            ],
+            "gradient": [
+              0.00164013449103,
+              -0.0028932695277,
+              0.00308701186441,
+              0.0141118410975
+            ],
+            "candidateCE": 0.47792187906,
+            "accepted": true
+          }
+        ],
+        "scales": [
+          -1,
+          1,
+          -1,
+          -1
+        ],
+        "trainCE": 0.47792187906,
+        "calCE": 0.498188482019,
+        "panels": 21
+      },
+      "adapterSHA256": "78c281a43f7fa62929267f83e08e7d908a009edc4ea0ebe3f87cf540cbcc0046",
+      "trainCalHashes": {
+        "train": "2ac5349d91ddd72ea70504ec750070e8be0522785121d0f18b4fd72eadcbff6d",
+        "cal": "c45a9f037f9b114d7bdaceabd55435cc69050bb8c912bb5911a343917f1b4007"
+      },
+      "sourceHashes": {
+        "basis1.gguf": "44ffabc2fb89bce6d0c2f7bacd67432e1f973f019e2e91305ab3e1ed68db1863",
+        "cal.txt": "b2da171205c96bfa320cac5df7eb1bb79d557311f5f27ca924d64623b9af08b7",
+        "basis3.gguf": "ccabae3dfdc62742b9093f41ab2deabdde585ebae1b0b7c00e80aec670347c3a",
+        "basis2.gguf": "3ed049878340e3769858fbb746175b1f08a78262eed63a6b0cf33948796e91d3",
+        "adapter.gguf": "78c281a43f7fa62929267f83e08e7d908a009edc4ea0ebe3f87cf540cbcc0046",
+        "train.txt": "2588d8404122c0927c82909762cea1cac31df5fa71e158524c3ae467876e635f",
+        "basis0.gguf": "ac2ece302f50250e2d05d97d29da4c19eeb1f947d0153d602be3f488b483561e",
+        "directions.npz": "17f2903ef68130c57658b664ce7cdda6ac8a42be1ba52842b687c8397180150e"
+      },
+      "devFitRead": false
+    }
+  },
+  "reload": {
+    "job": "job_01M98Q45XE00TFQPF9TASJKV5E",
+    "exitCode": 0,
+    "receipt": {
+      "schema": "dh-m172-reload/v1",
+      "status": "ACTUAL_RELOAD_PARITY_PASS",
+      "error": null,
+      "initial": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "peakMiB": 9669,
+      "headroomMiB": 6476,
+      "wallSeconds": 6.9356886420282535,
+      "cleanUnload": true,
+      "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+      "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+      "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "adapterSHA256": "78c281a43f7fa62929267f83e08e7d908a009edc4ea0ebe3f87cf540cbcc0046",
+      "reload": {
+        "splits": [
+          {
+            "split": "train",
+            "tokens": 96,
+            "baseCE": 0.501086691136,
+            "zeroCE": 0.501086691136,
+            "separateCE": 0.47792187906,
+            "mergedCE": 0.477921594492,
+            "zeroLogitError": 0,
+            "mergedLogitError": 0.0934240818024,
+            "actualLogitDelta": 2.00088715553,
+            "pass": true
+          },
+          {
+            "split": "cal",
+            "tokens": 48,
+            "baseCE": 0.515963934381,
+            "zeroCE": 0.515963934381,
+            "separateCE": 0.498188482019,
+            "mergedCE": 0.498188453295,
+            "zeroLogitError": 0,
+            "mergedLogitError": 0.00000572204589844,
+            "actualLogitDelta": 1.92150187492,
+            "pass": true
+          }
+        ],
+        "panels": 8,
+        "status": "RELOAD_PARITY_PASS"
+      }
+    }
+  },
+  "evaluation": {
+    "job": "job_01M98Q6RF700D2WTBKTH5Z243E",
+    "exitCode": 0,
+    "receipt": {
+      "schema": "dh-m172-eval/v1",
+      "status": "ACTUAL_MATCHED_COMPLETE",
+      "gpuWallSeconds": 11.963142132997746,
+      "initial": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "peakMiB": 9515,
+      "headroomMiB": 6630,
+      "gpuSamples": 119,
+      "cleanUnload": true,
+      "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+      "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+      "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "servers": [
+        {
+          "route": "base",
+          "adapters": [],
+          "residency": {
+            "offloadedLayers": [
+              [
+                "29",
+                "29"
+              ]
+            ],
+            "modelBuffersMiB": [
+              [
+                "CUDA0",
+                8688.67
+              ]
+            ],
+            "kvBuffersMiB": [
+              [
+                "CUDA0",
+                112
+              ]
+            ],
+            "gpuModelMiB": 8688.67,
+            "fullGpuWeights": true
+          },
+          "logSHA256": "fafc887a772d1f8e9c89ca3b867d0200546d82fd97d87553bc53f6949cd4ddd7"
+        },
+        {
+          "route": "m171",
+          "adapters": [
+            {
+              "id": 0,
+              "path": "/home/cc/.cache/domain-harness/v01110/m171-fit/attempt-1/adapter.gguf",
+              "scale": 1,
+              "task_name": "",
+              "prompt_prefix": ""
+            }
+          ],
+          "residency": {
+            "offloadedLayers": [
+              [
+                "29",
+                "29"
+              ]
+            ],
+            "modelBuffersMiB": [
+              [
+                "CUDA0",
+                8688.67
+              ]
+            ],
+            "kvBuffersMiB": [
+              [
+                "CUDA0",
+                112
+              ]
+            ],
+            "gpuModelMiB": 8688.67,
+            "fullGpuWeights": true
+          },
+          "logSHA256": "cb8c2ca218cd90e318f291f33e9488b6811450f386dfb8a1aac6b43b1023eaf7"
+        },
+        {
+          "route": "m172",
+          "adapters": [
+            {
+              "id": 0,
+              "path": "/home/cc/.cache/domain-harness/v01110/m172-fit/bundle.pBJXCT/fit-input/adapter.gguf",
+              "scale": 1,
+              "task_name": "",
+              "prompt_prefix": ""
+            }
+          ],
+          "residency": {
+            "offloadedLayers": [
+              [
+                "29",
+                "29"
+              ]
+            ],
+            "modelBuffersMiB": [
+              [
+                "CUDA0",
+                8688.67
+              ]
+            ],
+            "kvBuffersMiB": [
+              [
+                "CUDA0",
+                112
+              ]
+            ],
+            "gpuModelMiB": 8688.67,
+            "fullGpuWeights": true
+          },
+          "logSHA256": "812e1ceb6c95f0dff9706864447a4eed8811e1c1cf96c5a3258f4bb841eec54f"
+        }
+      ],
+      "actualModelCalls": 30,
+      "newNativeCalls": 0,
+      "reusedDevNativeCalls": 4,
+      "effects": 0,
+      "rowsSha256": "23a666bef19d37599e1dcc32ac26fa113ad924fe139d3052e15a691ecb0529f7",
+      "error": null,
+      "heldout": "NOT_READ",
+      "qualification": "NOT_EVALUATED"
+    }
+  },
+  "published": {
+    "job": "job_01M98Q7P1C00FB33E0TPTEJWB2",
+    "files": {
+      "m172-compiled-train.json": {
+        "blob": "99cb2e6db5be4e6bf1a514810a7862f2d7153ca7",
+        "sha256": "2ac5349d91ddd72ea70504ec750070e8be0522785121d0f18b4fd72eadcbff6d",
+        "bytes": 38873
+      },
+      "m172-compiled-cal.json": {
+        "blob": "0aea10df8e3cec142a3d131663a882612bf12ee2",
+        "sha256": "c45a9f037f9b114d7bdaceabd55435cc69050bb8c912bb5911a343917f1b4007",
+        "bytes": 20514
+      },
+      "m172-compiled-dev.json": {
+        "blob": "71aa977b3a9c45934619fda4971e05762fd57d88",
+        "sha256": "5e8756262c5db8f367ac44761955fa090a4849ce1414f5f89eaec288b659dd62",
+        "bytes": 38361
+      },
+      "m172-internal-adapter.gguf": {
+        "blob": "ba07625c90f35311c494926ad6ecbee476dcd7f2",
+        "sha256": "78c281a43f7fa62929267f83e08e7d908a009edc4ea0ebe3f87cf540cbcc0046",
+        "bytes": 98656
+      },
+      "m172-directions.npz": {
+        "blob": "98c3f08370aca4ec94b817a0313d593b2ddc9da7",
+        "sha256": "17f2903ef68130c57658b664ce7cdda6ac8a42be1ba52842b687c8397180150e",
+        "bytes": 98794
+      },
+      "m172-fit-receipt.json": {
+        "blob": "4db4a0cba7f214c79d51300e1c2fc530fd52a02a",
+        "sha256": "9b8d04121d72141526749cf7ec4079a4f66e2d898830650649bda18a56e69253",
+        "bytes": 3221
+      },
+      "m172-fit-result.json": {
+        "blob": "7659bfd0d691cae462b5363ca53c6bd1abbb7e61",
+        "sha256": "328114a15e8ddc1d0e5b78bf619c288db9fd5ce1d4c352d4d367d0fdd41b88ce",
+        "bytes": 700
+      },
+      "m172-reload-receipt.json": {
+        "blob": "83809d4011167d8b45a5541715c309a90e3cc262",
+        "sha256": "cf12993a648bb6704a2072dd463d8bef2f6057d1519d99e49019e149ee7b16f5",
+        "bytes": 1794
+      },
+      "m172-reload-result.json": {
+        "blob": "7d4fde58d9f4302e0883d065b495d3b6d51e72c2",
+        "sha256": "f0d32e10d4724e38a6e9d1064cf725db62e3145aa75211807dd7888f8964d74b",
+        "bytes": 516
+      }
+    }
+  },
+  "metrics": {
+    "base": {
+      "domainRows": 6,
+      "conditionCorrect": 4,
+      "actionCorrect": 3,
+      "jointCorrect": 3,
+      "consistent": 5,
+      "missingJointCorrect": 2,
+      "satisfiedJointCorrect": 1,
+      "uncertainJointCorrect": 0,
+      "retentionCorrect": 4,
+      "retentionTotal": 4,
+      "domainCompletionTokens": 89,
+      "meanDomainCompletionTokens": 14.833333333333334
+    },
+    "m171": {
+      "domainRows": 6,
+      "conditionCorrect": 4,
+      "actionCorrect": 3,
+      "jointCorrect": 3,
+      "consistent": 5,
+      "missingJointCorrect": 2,
+      "satisfiedJointCorrect": 1,
+      "uncertainJointCorrect": 0,
+      "retentionCorrect": 4,
+      "retentionTotal": 4,
+      "domainCompletionTokens": 89,
+      "meanDomainCompletionTokens": 14.833333333333334
+    },
+    "m172": {
+      "domainRows": 6,
+      "conditionCorrect": 4,
+      "actionCorrect": 3,
+      "jointCorrect": 3,
+      "consistent": 5,
+      "missingJointCorrect": 2,
+      "satisfiedJointCorrect": 1,
+      "uncertainJointCorrect": 0,
+      "retentionCorrect": 4,
+      "retentionTotal": 4,
+      "domainCompletionTokens": 89,
+      "meanDomainCompletionTokens": 14.833333333333334
+    }
+  },
+  "changes": {
+    "m171VsBase": 0,
+    "m172VsBase": 0
+  },
+  "limits": [
+    "Five synthetic named families, six train/three cal/six dev rows. Three states share native receipts within each family. Only 10 unique native calls. Six dev rows in two families, one en and one zh. No independent heldout.",
+    "Typed action is determined by state in this narrow fixture; correct output is not full business completion or authorization. Guard rejects state/action contradictions. No business effects.",
+    "Actual internal training optimizes four scalar coefficients on fixed random rank-one directions with full-model finite differences, not full LoRA gradient training or QLoRA. Only 96 train and 48 cal assistant target tokens. No dev fit.",
+    "Zero-scale parity exact, merged train maximum logit error .093424 within frozen .1 but near threshold; cal 5.72e-6. Preserve sensitivity; no bit-exact merged claim.",
+    "All three routes output identical typed decisions/retention responses, loss decline does not prove business quality improvement. Four reused narrow retention controls do not prove general capability retention."
+  ],
+  "budget": {
+    "fitAttempts": "1/1",
+    "reloadAttempts": "1/1",
+    "evalAttempts": "1/1",
+    "downloadBytes": 0,
+    "fitPanels": 21,
+    "reloadPanels": 8
+  },
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "originalM04L2": "SCOPED_WITNESS_PRESENT_FULL_QUALITY_GATE_OPEN",
+  "originalLR04B": "OPEN",
+  "originalGates": "UNCHANGED",
+  "pausedIssue": 1859,
+  "progress": "44/68",
+  "next": "M173 prioritize actual gradient-based internal-layer adaptation or larger structured trainable subspace rather than repeating four scalar search; investigate frozen-prefix/last-block differentiable replay and memory-bounded true attention LoRA with quantized weights and actual forward parity. Compare to matched output-head training and strongest base under fresh family-disjoint data with independent action choices, balanced uncertain and bilingual examples, retention. Do not tune M172 dev. If internal gradient infeasible, document measured constraint and choose actionable architecture/data alternative. Original full workflow qualification remains open."
+}

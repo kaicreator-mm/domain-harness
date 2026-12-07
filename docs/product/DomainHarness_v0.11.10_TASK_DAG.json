@@ -8941,17 +8941,66 @@
       "originalGates": "UNCHANGED"
     },
     "m172": {
-      "status": "LOCAL_CORE_TESTS_PASS_ACTUAL_MODEL_EXECUTION_BLOCKED",
-      "receipt": "examples/evolution/decision-model/r53-modern-dm2/m172-preexecution.json",
+      "status": "ACTUAL_INTERNAL_SUBSPACE_TECH_PASS_NO_TYPED_ACTION_GAIN",
+      "receipt": "examples/evolution/decision-model/r53-modern-dm2/m172-terminal.json",
       "rows": 15,
       "families": 5,
-      "newTrainingUpdates": 0,
-      "newNativeCalls": 0,
-      "actualModelCalls": 0,
+      "newTrainingUpdates": 2,
+      "newNativeCalls": 10,
+      "actualModelCalls": 30,
       "originalGates": "UNCHANGED",
       "localReceipt": "examples/evolution/decision-model/r53-modern-dm2/m172-local-tests.json",
       "localCoreTests": "13/13",
-      "actualReload": "NOT_RUN"
+      "actualReload": "PASS",
+      "trainableScalarCoefficients": 4,
+      "metrics": {
+        "base": {
+          "domainRows": 6,
+          "conditionCorrect": 4,
+          "actionCorrect": 3,
+          "jointCorrect": 3,
+          "consistent": 5,
+          "missingJointCorrect": 2,
+          "satisfiedJointCorrect": 1,
+          "uncertainJointCorrect": 0,
+          "retentionCorrect": 4,
+          "retentionTotal": 4,
+          "domainCompletionTokens": 89,
+          "meanDomainCompletionTokens": 14.833333333333334
+        },
+        "m171": {
+          "domainRows": 6,
+          "conditionCorrect": 4,
+          "actionCorrect": 3,
+          "jointCorrect": 3,
+          "consistent": 5,
+          "missingJointCorrect": 2,
+          "satisfiedJointCorrect": 1,
+          "uncertainJointCorrect": 0,
+          "retentionCorrect": 4,
+          "retentionTotal": 4,
+          "domainCompletionTokens": 89,
+          "meanDomainCompletionTokens": 14.833333333333334
+        },
+        "m172": {
+          "domainRows": 6,
+          "conditionCorrect": 4,
+          "actionCorrect": 3,
+          "jointCorrect": 3,
+          "consistent": 5,
+          "missingJointCorrect": 2,
+          "satisfiedJointCorrect": 1,
+          "uncertainJointCorrect": 0,
+          "retentionCorrect": 4,
+          "retentionTotal": 4,
+          "domainCompletionTokens": 89,
+          "meanDomainCompletionTokens": 14.833333333333334
+        }
+      },
+      "changes": {
+        "m171VsBase": 0,
+        "m172VsBase": 0
+      }
     }
   }
 }
