@@ -1,0 +1,1336 @@
+[
+  {
+    "id": "compound-cost-duration",
+    "sourceRuns": [
+      "103e8f7e-c87a-4615-8462-a9c3a97fba3c",
+      "823c8867-f7b2-47a7-ad97-bbe7f2d9122f",
+      "07c2f7a0-7fe7-47fb-a2dc-f12bedae7bc3"
+    ],
+    "nativeStates": {
+      "B": {
+        "runId": "103e8f7e-c87a-4615-8462-a9c3a97fba3c",
+        "revision": "m144-compound-cost-duration-before",
+        "status": "COMPLETE",
+        "reason": null,
+        "solverExecuted": true,
+        "unknown": [],
+        "eligible": [
+          {
+            "id": "C",
+            "packs": 3,
+            "units": 9,
+            "cost": 1300,
+            "days": 1
+          },
+          {
+            "id": "B",
+            "packs": 2,
+            "units": 10,
+            "cost": 1600,
+            "days": 2
+          },
+          {
+            "id": "C",
+            "packs": 4,
+            "units": 12,
+            "cost": 1650,
+            "days": 1
+          }
+        ],
+        "recommended": [
+          {
+            "id": "C",
+            "packs": 3,
+            "units": 9,
+            "cost": 1300,
+            "days": 1
+          }
+        ],
+        "purchase": {
+          "id": "C",
+          "packs": 3,
+          "units": 9,
+          "cost": 1300,
+          "days": 1
+        },
+        "schedule": {
+          "starts": {
+            "a-inspection": 1,
+            "a-repair": 3,
+            "a-qc": 6,
+            "b-inspection": 0,
+            "b-repair": 1,
+            "b-qc": 4
+          },
+          "makespan": 7,
+          "solver": "1.15.3",
+          "revision": "m144-compound-cost-duration-before-C-1",
+          "impact": [
+            "a-repair",
+            "a-qc"
+          ]
+        }
+      },
+      "A": {
+        "runId": "823c8867-f7b2-47a7-ad97-bbe7f2d9122f",
+        "revision": "m144-compound-cost-duration-after",
+        "status": "COMPLETE",
+        "reason": null,
+        "solverExecuted": true,
+        "unknown": [],
+        "eligible": [
+          {
+            "id": "B",
+            "packs": 2,
+            "units": 10,
+            "cost": 1600,
+            "days": 2
+          }
+        ],
+        "recommended": [
+          {
+            "id": "B",
+            "packs": 2,
+            "units": 10,
+            "cost": 1600,
+            "days": 2
+          }
+        ],
+        "purchase": {
+          "id": "B",
+          "packs": 2,
+          "units": 10,
+          "cost": 1600,
+          "days": 2
+        },
+        "schedule": {
+          "starts": {
+            "a-inspection": 2,
+            "a-repair": 4,
+            "a-qc": 8,
+            "b-inspection": 0,
+            "b-repair": 2,
+            "b-qc": 6
+          },
+          "makespan": 9,
+          "solver": "1.15.3",
+          "revision": "m144-compound-cost-duration-after-B-2",
+          "impact": [
+            "a-repair",
+            "a-qc"
+          ]
+        }
+      },
+      "O": {
+        "runId": "07c2f7a0-7fe7-47fb-a2dc-f12bedae7bc3",
+        "revision": "m144-compound-cost-duration-option",
+        "status": "COMPLETE",
+        "reason": null,
+        "solverExecuted": true,
+        "unknown": [],
+        "eligible": [
+          {
+            "id": "B",
+            "packs": 2,
+            "units": 10,
+            "cost": 1600,
+            "days": 2
+          }
+        ],
+        "recommended": [
+          {
+            "id": "B",
+            "packs": 2,
+            "units": 10,
+            "cost": 1600,
+            "days": 2
+          }
+        ],
+        "purchase": {
+          "id": "B",
+          "packs": 2,
+          "units": 10,
+          "cost": 1600,
+          "days": 2
+        },
+        "schedule": {
+          "starts": {
+            "a-inspection": 2,
+            "a-repair": 4,
+            "a-qc": 7,
+            "b-inspection": 0,
+            "b-repair": 2,
+            "b-qc": 5
+          },
+          "makespan": 8,
+          "solver": "1.15.3",
+          "revision": "m144-compound-cost-duration-option-B-2",
+          "impact": [
+            "a-repair",
+            "a-qc"
+          ]
+        }
+      }
+    },
+    "comparisons": {
+      "ba": {
+        "fromRun": "103e8f7e-c87a-4615-8462-a9c3a97fba3c",
+        "toRun": "823c8867-f7b2-47a7-ad97-bbe7f2d9122f",
+        "changed": [
+          {
+            "field": "supplier:C.price",
+            "owner": "purchasing",
+            "before": 350,
+            "after": 650
+          },
+          {
+            "field": "task:a-repair.duration",
+            "owner": "workshop",
+            "before": 3,
+            "after": 4
+          }
+        ],
+        "metrics": {
+          "supplier": [
+            "C",
+            "B"
+          ],
+          "cost": [
+            1300,
+            1600
+          ],
+          "deliveryDays": [
+            1,
+            2
+          ],
+          "makespanDays": [
+            7,
+            9
+          ],
+          "purchaseUnchanged": false
+        }
+      },
+      "bo": {
+        "fromRun": "103e8f7e-c87a-4615-8462-a9c3a97fba3c",
+        "toRun": "07c2f7a0-7fe7-47fb-a2dc-f12bedae7bc3",
+        "changed": [
+          {
+            "field": "supplier:C.price",
+            "owner": "purchasing",
+            "before": 350,
+            "after": 650
+          }
+        ],
+        "metrics": {
+          "supplier": [
+            "C",
+            "B"
+          ],
+          "cost": [
+            1300,
+            1600
+          ],
+          "deliveryDays": [
+            1,
+            2
+          ],
+          "makespanDays": [
+            7,
+            8
+          ],
+          "purchaseUnchanged": false
+        }
+      },
+      "oa": {
+        "fromRun": "07c2f7a0-7fe7-47fb-a2dc-f12bedae7bc3",
+        "toRun": "823c8867-f7b2-47a7-ad97-bbe7f2d9122f",
+        "changed": [
+          {
+            "field": "task:a-repair.duration",
+            "owner": "workshop",
+            "before": 3,
+            "after": 4
+          }
+        ],
+        "metrics": {
+          "supplier": [
+            "B",
+            "B"
+          ],
+          "cost": [
+            1600,
+            1600
+          ],
+          "deliveryDays": [
+            2,
+            2
+          ],
+          "makespanDays": [
+            8,
+            9
+          ],
+          "purchaseUnchanged": true
+        }
+      }
+    },
+    "analysis": "Prior → current: supplier:C.price 350 → 650; task:a-repair.duration 3 → 4. Verified supplier C → B, cost 1300 → 1600, delivery days 1 → 2, makespan days 7 → 9. Prior → hypothetical: supplier:C.price 350 → 650. Verified supplier C → B, cost 1300 → 1600, delivery days 1 → 2, makespan days 7 → 8. Hypothetical → current: task:a-repair.duration 3 → 4. Verified supplier B → B, cost 1600 → 1600, delivery days 2 → 2, makespan days 8 → 9. With identical purchase and only this task input changed, the schedule difference supports a conditional task-duration contribution within these tested snapshots, not a general causal law or procurement gain. Supplier-only attribution is not established; the procurement and workshop changes require separate investigation and coordination. Current urgent plan is verified as a read-only feasible preview.",
+    "next": [
+      "Purchasing: confirm current supplier facts and lead times.",
+      "Workshop: confirm achievable task durations and resource readiness.",
+      "Revalidate and rerun the joint plan before commitment; no purchase, service change or finish date is authorized by this brief."
+    ],
+    "effects": 0,
+    "modelCalls": 0
+  },
+  {
+    "id": "compound-service-delivery",
+    "sourceRuns": [
+      "342f836f-a624-400e-a626-aee12c4767e3",
+      "2cc959d5-9776-4b3b-924a-078ac36c401b",
+      "4f0fb8a8-d1b6-4e0f-a431-cf825bb0088c"
+    ],
+    "nativeStates": {
+      "B": {
+        "runId": "342f836f-a624-400e-a626-aee12c4767e3",
+        "revision": "m144-compound-service-delivery-before",
+        "status": "COMPLETE",
+        "reason": null,
+        "solverExecuted": true,
+        "unknown": [],
+        "eligible": [
+          {
+            "id": "C",
+            "packs": 3,
+            "units": 9,
+            "cost": 1300,
+            "days": 1
+          },
+          {
+            "id": "B",
+            "packs": 2,
+            "units": 10,
+            "cost": 1600,
+            "days": 2
+          }
+        ],
+        "recommended": [
+          {
+            "id": "C",
+            "packs": 3,
+            "units": 9,
+            "cost": 1300,
+            "days": 1
+          }
+        ],
+        "purchase": {
+          "id": "C",
+          "packs": 3,
+          "units": 9,
+          "cost": 1300,
+          "days": 1
+        },
+        "schedule": {
+          "starts": {
+            "a-inspection": 1,
+            "a-repair": 3,
+            "a-qc": 6,
+            "b-inspection": 0,
+            "b-repair": 1,
+            "b-qc": 4
+          },
+          "makespan": 7,
+          "solver": "1.15.3",
+          "revision": "m144-compound-service-delivery-before-C-1",
+          "impact": [
+            "a-repair",
+            "a-qc"
+          ]
+        }
+      },
+      "A": {
+        "runId": "2cc959d5-9776-4b3b-924a-078ac36c401b",
+        "revision": "m144-compound-service-delivery-after",
+        "status": "COMPLETE",
+        "reason": null,
+        "solverExecuted": true,
+        "unknown": [],
+        "eligible": [
+          {
+            "id": "B",
+            "packs": 2,
+            "units": 10,
+            "cost": 1600,
+            "days": 2
+          }
+        ],
+        "recommended": [
+          {
+            "id": "B",
+            "packs": 2,
+            "units": 10,
+            "cost": 1600,
+            "days": 2
+          }
+        ],
+        "purchase": {
+          "id": "B",
+          "packs": 2,
+          "units": 10,
+          "cost": 1600,
+          "days": 2
+        },
+        "schedule": {
+          "starts": {
+            "a-inspection": 2,
+            "a-repair": 4,
+            "a-qc": 7,
+            "b-inspection": 0,
+            "b-repair": 2,
+            "b-qc": 5
+          },
+          "makespan": 8,
+          "solver": "1.15.3",
+          "revision": "m144-compound-service-delivery-after-B-2",
+          "impact": [
+            "a-repair",
+            "a-qc"
+          ]
+        }
+      },
+      "O": {
+        "runId": "4f0fb8a8-d1b6-4e0f-a431-cf825bb0088c",
+        "revision": "m144-compound-service-delivery-option",
+        "status": "COMPLETE",
+        "reason": null,
+        "solverExecuted": true,
+        "unknown": [],
+        "eligible": [
+          {
+            "id": "D",
+            "packs": 1,
+            "units": 8,
+            "cost": 800,
+            "days": 4
+          },
+          {
+            "id": "C",
+            "packs": 3,
+            "units": 9,
+            "cost": 1300,
+            "days": 3
+          },
+          {
+            "id": "B",
+            "packs": 2,
+            "units": 10,
+            "cost": 1600,
+            "days": 2
+          }
+        ],
+        "recommended": [
+          {
+            "id": "D",
+            "packs": 1,
+            "units": 8,
+            "cost": 800,
+            "days": 4
+          }
+        ],
+        "purchase": {
+          "id": "D",
+          "packs": 1,
+          "units": 8,
+          "cost": 800,
+          "days": 4
+        },
+        "schedule": {
+          "starts": {
+            "a-inspection": 1,
+            "a-repair": 6,
+            "a-qc": 9,
+            "b-inspection": 0,
+            "b-repair": 4,
+            "b-qc": 6
+          },
+          "makespan": 10,
+          "solver": "1.15.3",
+          "revision": "m144-compound-service-delivery-option-D-4",
+          "impact": [
+            "a-repair",
+            "a-qc"
+          ]
+        }
+      }
+    },
+    "comparisons": {
+      "ba": {
+        "fromRun": "342f836f-a624-400e-a626-aee12c4767e3",
+        "toRun": "2cc959d5-9776-4b3b-924a-078ac36c401b",
+        "changed": [
+          {
+            "field": "supplier:C.days",
+            "owner": "purchasing",
+            "before": 1,
+            "after": 3
+          }
+        ],
+        "metrics": {
+          "supplier": [
+            "C",
+            "B"
+          ],
+          "cost": [
+            1300,
+            1600
+          ],
+          "deliveryDays": [
+            1,
+            2
+          ],
+          "makespanDays": [
+            7,
+            8
+          ],
+          "purchaseUnchanged": false
+        }
+      },
+      "bo": {
+        "fromRun": "342f836f-a624-400e-a626-aee12c4767e3",
+        "toRun": "4f0fb8a8-d1b6-4e0f-a431-cf825bb0088c",
+        "changed": [
+          {
+            "field": "service",
+            "owner": "service authority",
+            "before": "urgent",
+            "after": "normal"
+          },
+          {
+            "field": "supplier:C.days",
+            "owner": "purchasing",
+            "before": 1,
+            "after": 3
+          }
+        ],
+        "metrics": {
+          "supplier": [
+            "C",
+            "D"
+          ],
+          "cost": [
+            1300,
+            800
+          ],
+          "deliveryDays": [
+            1,
+            4
+          ],
+          "makespanDays": [
+            7,
+            10
+          ],
+          "purchaseUnchanged": false
+        }
+      },
+      "oa": {
+        "fromRun": "4f0fb8a8-d1b6-4e0f-a431-cf825bb0088c",
+        "toRun": "2cc959d5-9776-4b3b-924a-078ac36c401b",
+        "changed": [
+          {
+            "field": "service",
+            "owner": "service authority",
+            "before": "normal",
+            "after": "urgent"
+          }
+        ],
+        "metrics": {
+          "supplier": [
+            "D",
+            "B"
+          ],
+          "cost": [
+            800,
+            1600
+          ],
+          "deliveryDays": [
+            4,
+            2
+          ],
+          "makespanDays": [
+            10,
+            8
+          ],
+          "purchaseUnchanged": false
+        }
+      }
+    },
+    "analysis": "Prior → current: supplier:C.days 1 → 3. Verified supplier C → B, cost 1300 → 1600, delivery days 1 → 2, makespan days 7 → 8. Prior → hypothetical: service \"urgent\" → \"normal\"; supplier:C.days 1 → 3. Verified supplier C → D, cost 1300 → 800, delivery days 1 → 4, makespan days 7 → 10. Cost and readiness are distinct objectives: the observed movements do not imply each other. Hypothetical → current: service \"normal\" → \"urgent\". Verified supplier D → B, cost 800 → 1600, delivery days 4 → 2, makespan days 10 → 8. Cost and readiness are distinct objectives: the observed movements do not imply each other. Current urgent plan is verified as a read-only feasible preview.",
+    "next": [
+      "Purchasing: confirm current supplier facts and lead times.",
+      "Obtain explicit customer/authorized service revision before considering changed service; otherwise retain current requirement.",
+      "Revalidate and rerun the joint plan before commitment; no purchase, service change or finish date is authorized by this brief."
+    ],
+    "effects": 0,
+    "modelCalls": 0
+  },
+  {
+    "id": "unknown-competitor",
+    "sourceRuns": [
+      "6dffb4f4-60a6-4675-9d1a-2cf5299fcd8b",
+      "02afd912-0311-4012-8170-7fdc85e9ee15",
+      "0200c578-2a0a-42d0-aef0-b48b7dac8a88"
+    ],
+    "nativeStates": {
+      "B": {
+        "runId": "6dffb4f4-60a6-4675-9d1a-2cf5299fcd8b",
+        "revision": "m144-unknown-competitor-before",
+        "status": "COMPLETE",
+        "reason": null,
+        "solverExecuted": true,
+        "unknown": [],
+        "eligible": [
+          {
+            "id": "C",
+            "packs": 3,
+            "units": 9,
+            "cost": 1300,
+            "days": 1
+          },
+          {
+            "id": "B",
+            "packs": 2,
+            "units": 10,
+            "cost": 1600,
+            "days": 2
+          },
+          {
+            "id": "C",
+            "packs": 4,
+            "units": 12,
+            "cost": 1650,
+            "days": 1
+          }
+        ],
+        "recommended": [
+          {
+            "id": "C",
+            "packs": 3,
+            "units": 9,
+            "cost": 1300,
+            "days": 1
+          }
+        ],
+        "purchase": {
+          "id": "C",
+          "packs": 3,
+          "units": 9,
+          "cost": 1300,
+          "days": 1
+        },
+        "schedule": {
+          "starts": {
+            "a-inspection": 1,
+            "a-repair": 3,
+            "a-qc": 6,
+            "b-inspection": 0,
+            "b-repair": 1,
+            "b-qc": 4
+          },
+          "makespan": 7,
+          "solver": "1.15.3",
+          "revision": "m144-unknown-competitor-before-C-1",
+          "impact": [
+            "a-repair",
+            "a-qc"
+          ]
+        }
+      },
+      "A": {
+        "runId": "02afd912-0311-4012-8170-7fdc85e9ee15",
+        "revision": "m144-unknown-competitor-after",
+        "status": "UNKNOWN",
+        "reason": "SUPPLIER_FACT_UNKNOWN",
+        "solverExecuted": false,
+        "unknown": [
+          "B"
+        ],
+        "eligible": [
+          {
+            "id": "C",
+            "packs": 3,
+            "units": 9,
+            "cost": 1300,
+            "days": 1
+          },
+          {
+            "id": "C",
+            "packs": 4,
+            "units": 12,
+            "cost": 1650,
+            "days": 1
+          }
+        ],
+        "recommended": [],
+        "purchase": null,
+        "schedule": null
+      },
+      "O": {
+        "runId": "0200c578-2a0a-42d0-aef0-b48b7dac8a88",
+        "revision": "m144-unknown-competitor-option",
+        "status": "COMPLETE",
+        "reason": null,
+        "solverExecuted": true,
+        "unknown": [],
+        "eligible": [
+          {
+            "id": "C",
+            "packs": 3,
+            "units": 9,
+            "cost": 1300,
+            "days": 1
+          },
+          {
+            "id": "B",
+            "packs": 2,
+            "units": 10,
+            "cost": 1600,
+            "days": 2
+          },
+          {
+            "id": "C",
+            "packs": 4,
+            "units": 12,
+            "cost": 1650,
+            "days": 1
+          }
+        ],
+        "recommended": [
+          {
+            "id": "C",
+            "packs": 3,
+            "units": 9,
+            "cost": 1300,
+            "days": 1
+          }
+        ],
+        "purchase": {
+          "id": "C",
+          "packs": 3,
+          "units": 9,
+          "cost": 1300,
+          "days": 1
+        },
+        "schedule": {
+          "starts": {
+            "a-inspection": 1,
+            "a-repair": 3,
+            "a-qc": 6,
+            "b-inspection": 0,
+            "b-repair": 1,
+            "b-qc": 4
+          },
+          "makespan": 7,
+          "solver": "1.15.3",
+          "revision": "m144-unknown-competitor-option-C-1",
+          "impact": [
+            "a-repair",
+            "a-qc"
+          ]
+        }
+      }
+    },
+    "comparisons": {
+      "ba": {
+        "fromRun": "6dffb4f4-60a6-4675-9d1a-2cf5299fcd8b",
+        "toRun": "02afd912-0311-4012-8170-7fdc85e9ee15",
+        "changed": [
+          {
+            "field": "supplier:B.price",
+            "owner": "purchasing",
+            "before": 750,
+            "after": null
+          }
+        ],
+        "metrics": null
+      },
+      "bo": {
+        "fromRun": "6dffb4f4-60a6-4675-9d1a-2cf5299fcd8b",
+        "toRun": "0200c578-2a0a-42d0-aef0-b48b7dac8a88",
+        "changed": [],
+        "metrics": {
+          "supplier": [
+            "C",
+            "C"
+          ],
+          "cost": [
+            1300,
+            1300
+          ],
+          "deliveryDays": [
+            1,
+            1
+          ],
+          "makespanDays": [
+            7,
+            7
+          ],
+          "purchaseUnchanged": true
+        }
+      },
+      "oa": {
+        "fromRun": "0200c578-2a0a-42d0-aef0-b48b7dac8a88",
+        "toRun": "02afd912-0311-4012-8170-7fdc85e9ee15",
+        "changed": [
+          {
+            "field": "supplier:B.price",
+            "owner": "purchasing",
+            "before": 750,
+            "after": null
+          }
+        ],
+        "metrics": null
+      }
+    },
+    "analysis": "Prior → current: supplier:B.price 750 → null. Prior → hypothetical: no changed input. Verified supplier C → C, cost 1300 → 1300, delivery days 1 → 1, makespan days 7 → 7. Hypothetical → current: supplier:B.price 750 → null. Current UNKNOWN (SUPPLIER_FACT_UNKNOWN); solver not executed. Missing competing supplier evidence [\"B\"] prevents relying on the known eligible or prior plan; the hypothetical does not resolve the actual missing fact. The hypothetical has a verified preview, not proof of current feasibility or achievable changed assumptions.",
+    "next": [
+      "Obtain current authoritative missing supplier quote and rerun procurement and scheduling.",
+      "Purchasing: confirm current supplier facts and lead times.",
+      "Revalidate and rerun the joint plan before commitment; no purchase, service change or finish date is authorized by this brief."
+    ],
+    "effects": 0,
+    "modelCalls": 0
+  },
+  {
+    "id": "solver-infeasible-after-purchase",
+    "sourceRuns": [
+      "64490a4e-f9d0-4794-9d0e-9e452cbfbcfc",
+      "cb391bad-00ff-4a8a-926e-11d43a89ccb2",
+      "8c1dd22b-3ca3-46ad-8374-66c136f1c885"
+    ],
+    "nativeStates": {
+      "B": {
+        "runId": "64490a4e-f9d0-4794-9d0e-9e452cbfbcfc",
+        "revision": "m144-solver-infeasible-after-purchase-before",
+        "status": "COMPLETE",
+        "reason": null,
+        "solverExecuted": true,
+        "unknown": [],
+        "eligible": [
+          {
+            "id": "C",
+            "packs": 2,
+            "units": 6,
+            "cost": 950,
+            "days": 1
+          },
+          {
+            "id": "C",
+            "packs": 3,
+            "units": 9,
+            "cost": 1300,
+            "days": 1
+          }
+        ],
+        "recommended": [
+          {
+            "id": "C",
+            "packs": 2,
+            "units": 6,
+            "cost": 950,
+            "days": 1
+          }
+        ],
+        "purchase": {
+          "id": "C",
+          "packs": 2,
+          "units": 6,
+          "cost": 950,
+          "days": 1
+        },
+        "schedule": {
+          "starts": {
+            "a-inspection": 1,
+            "a-repair": 3,
+            "a-qc": 6,
+            "b-inspection": 0,
+            "b-repair": 1,
+            "b-qc": 4
+          },
+          "makespan": 7,
+          "solver": "1.15.3",
+          "revision": "m144-solver-infeasible-after-purchase-before-C-1",
+          "impact": [
+            "a-repair",
+            "a-qc"
+          ]
+        }
+      },
+      "A": {
+        "runId": "cb391bad-00ff-4a8a-926e-11d43a89ccb2",
+        "revision": "m144-solver-infeasible-after-purchase-after",
+        "status": "REJECT",
+        "reason": "NO_FEASIBLE_PLAN",
+        "solverExecuted": true,
+        "unknown": [],
+        "eligible": [
+          {
+            "id": "C",
+            "packs": 2,
+            "units": 6,
+            "cost": 950,
+            "days": 2
+          },
+          {
+            "id": "C",
+            "packs": 3,
+            "units": 9,
+            "cost": 1300,
+            "days": 2
+          }
+        ],
+        "recommended": [
+          {
+            "id": "C",
+            "packs": 2,
+            "units": 6,
+            "cost": 950,
+            "days": 2
+          }
+        ],
+        "purchase": null,
+        "schedule": null
+      },
+      "O": {
+        "runId": "8c1dd22b-3ca3-46ad-8374-66c136f1c885",
+        "revision": "m144-solver-infeasible-after-purchase-option",
+        "status": "COMPLETE",
+        "reason": null,
+        "solverExecuted": true,
+        "unknown": [],
+        "eligible": [
+          {
+            "id": "C",
+            "packs": 2,
+            "units": 6,
+            "cost": 950,
+            "days": 2
+          },
+          {
+            "id": "C",
+            "packs": 3,
+            "units": 9,
+            "cost": 1300,
+            "days": 2
+          }
+        ],
+        "recommended": [
+          {
+            "id": "C",
+            "packs": 2,
+            "units": 6,
+            "cost": 950,
+            "days": 2
+          }
+        ],
+        "purchase": {
+          "id": "C",
+          "packs": 2,
+          "units": 6,
+          "cost": 950,
+          "days": 2
+        },
+        "schedule": {
+          "starts": {
+            "a-inspection": 2,
+            "a-repair": 4,
+            "a-qc": 8,
+            "b-inspection": 0,
+            "b-repair": 2,
+            "b-qc": 6
+          },
+          "makespan": 9,
+          "solver": "1.15.3",
+          "revision": "m144-solver-infeasible-after-purchase-option-C-2",
+          "impact": [
+            "a-repair",
+            "a-qc"
+          ]
+        }
+      }
+    },
+    "comparisons": {
+      "ba": {
+        "fromRun": "64490a4e-f9d0-4794-9d0e-9e452cbfbcfc",
+        "toRun": "cb391bad-00ff-4a8a-926e-11d43a89ccb2",
+        "changed": [
+          {
+            "field": "supplier:C.days",
+            "owner": "purchasing",
+            "before": 1,
+            "after": 2
+          },
+          {
+            "field": "task:a-repair.duration",
+            "owner": "workshop",
+            "before": 3,
+            "after": 9
+          }
+        ],
+        "metrics": null
+      },
+      "bo": {
+        "fromRun": "64490a4e-f9d0-4794-9d0e-9e452cbfbcfc",
+        "toRun": "8c1dd22b-3ca3-46ad-8374-66c136f1c885",
+        "changed": [
+          {
+            "field": "supplier:C.days",
+            "owner": "purchasing",
+            "before": 1,
+            "after": 2
+          },
+          {
+            "field": "task:a-repair.duration",
+            "owner": "workshop",
+            "before": 3,
+            "after": 4
+          }
+        ],
+        "metrics": {
+          "supplier": [
+            "C",
+            "C"
+          ],
+          "cost": [
+            950,
+            950
+          ],
+          "deliveryDays": [
+            1,
+            2
+          ],
+          "makespanDays": [
+            7,
+            9
+          ],
+          "purchaseUnchanged": false
+        }
+      },
+      "oa": {
+        "fromRun": "8c1dd22b-3ca3-46ad-8374-66c136f1c885",
+        "toRun": "cb391bad-00ff-4a8a-926e-11d43a89ccb2",
+        "changed": [
+          {
+            "field": "task:a-repair.duration",
+            "owner": "workshop",
+            "before": 4,
+            "after": 9
+          }
+        ],
+        "metrics": null
+      }
+    },
+    "analysis": "Prior → current: supplier:C.days 1 → 2; task:a-repair.duration 3 → 9. Prior → hypothetical: supplier:C.days 1 → 2; task:a-repair.duration 3 → 4. Verified supplier C → C, cost 950 → 950, delivery days 1 → 2, makespan days 7 → 9. Hypothetical → current: task:a-repair.duration 4 → 9. Supplier-only attribution is not established; the procurement and workshop changes require separate investigation and coordination. Current REJECT (NO_FEASIBLE_PLAN); solver executed. Eligible procurement exists but does not establish a feasible schedule. The hypothetical has a verified preview, not proof of current feasibility or achievable changed assumptions.",
+    "next": [
+      "Purchasing: confirm current supplier facts and lead times.",
+      "Workshop: confirm achievable task durations and resource readiness.",
+      "Revalidate and rerun the joint plan before commitment; no purchase, service change or finish date is authorized by this brief."
+    ],
+    "effects": 0,
+    "modelCalls": 0
+  },
+  {
+    "id": "cost-vs-readiness",
+    "sourceRuns": [
+      "37a89ee7-ffc0-41af-b555-c75cd053ca16",
+      "034b739b-07e3-4822-abad-93f7ae9b623a",
+      "65265f46-63f8-458a-a0f2-c4c21902bcf5"
+    ],
+    "nativeStates": {
+      "B": {
+        "runId": "37a89ee7-ffc0-41af-b555-c75cd053ca16",
+        "revision": "m144-cost-vs-readiness-before",
+        "status": "COMPLETE",
+        "reason": null,
+        "solverExecuted": true,
+        "unknown": [],
+        "eligible": [
+          {
+            "id": "C",
+            "packs": 3,
+            "units": 9,
+            "cost": 1300,
+            "days": 1
+          },
+          {
+            "id": "B",
+            "packs": 2,
+            "units": 10,
+            "cost": 1600,
+            "days": 2
+          },
+          {
+            "id": "C",
+            "packs": 4,
+            "units": 12,
+            "cost": 1650,
+            "days": 1
+          }
+        ],
+        "recommended": [
+          {
+            "id": "C",
+            "packs": 3,
+            "units": 9,
+            "cost": 1300,
+            "days": 1
+          }
+        ],
+        "purchase": {
+          "id": "C",
+          "packs": 3,
+          "units": 9,
+          "cost": 1300,
+          "days": 1
+        },
+        "schedule": {
+          "starts": {
+            "a-inspection": 1,
+            "a-repair": 3,
+            "a-qc": 6,
+            "b-inspection": 0,
+            "b-repair": 1,
+            "b-qc": 4
+          },
+          "makespan": 7,
+          "solver": "1.15.3",
+          "revision": "m144-cost-vs-readiness-before-C-1",
+          "impact": [
+            "a-repair",
+            "a-qc"
+          ]
+        }
+      },
+      "A": {
+        "runId": "034b739b-07e3-4822-abad-93f7ae9b623a",
+        "revision": "m144-cost-vs-readiness-after",
+        "status": "COMPLETE",
+        "reason": null,
+        "solverExecuted": true,
+        "unknown": [],
+        "eligible": [
+          {
+            "id": "C",
+            "packs": 4,
+            "units": 12,
+            "cost": 1850,
+            "days": 1
+          }
+        ],
+        "recommended": [
+          {
+            "id": "C",
+            "packs": 4,
+            "units": 12,
+            "cost": 1850,
+            "days": 1
+          }
+        ],
+        "purchase": {
+          "id": "C",
+          "packs": 4,
+          "units": 12,
+          "cost": 1850,
+          "days": 1
+        },
+        "schedule": {
+          "starts": {
+            "a-inspection": 1,
+            "a-repair": 3,
+            "a-qc": 5,
+            "b-inspection": 0,
+            "b-repair": 1,
+            "b-qc": 3
+          },
+          "makespan": 6,
+          "solver": "1.15.3",
+          "revision": "m144-cost-vs-readiness-after-C-1",
+          "impact": [
+            "a-repair",
+            "a-qc"
+          ]
+        }
+      },
+      "O": {
+        "runId": "65265f46-63f8-458a-a0f2-c4c21902bcf5",
+        "revision": "m144-cost-vs-readiness-option",
+        "status": "COMPLETE",
+        "reason": null,
+        "solverExecuted": true,
+        "unknown": [],
+        "eligible": [
+          {
+            "id": "C",
+            "packs": 4,
+            "units": 12,
+            "cost": 1850,
+            "days": 1
+          }
+        ],
+        "recommended": [
+          {
+            "id": "C",
+            "packs": 4,
+            "units": 12,
+            "cost": 1850,
+            "days": 1
+          }
+        ],
+        "purchase": {
+          "id": "C",
+          "packs": 4,
+          "units": 12,
+          "cost": 1850,
+          "days": 1
+        },
+        "schedule": {
+          "starts": {
+            "a-inspection": 1,
+            "a-repair": 3,
+            "a-qc": 6,
+            "b-inspection": 0,
+            "b-repair": 1,
+            "b-qc": 4
+          },
+          "makespan": 7,
+          "solver": "1.15.3",
+          "revision": "m144-cost-vs-readiness-option-C-1",
+          "impact": [
+            "a-repair",
+            "a-qc"
+          ]
+        }
+      }
+    },
+    "comparisons": {
+      "ba": {
+        "fromRun": "37a89ee7-ffc0-41af-b555-c75cd053ca16",
+        "toRun": "034b739b-07e3-4822-abad-93f7ae9b623a",
+        "changed": [
+          {
+            "field": "demand",
+            "owner": "budget/request owner",
+            "before": 9,
+            "after": 12
+          },
+          {
+            "field": "supplier:C.price",
+            "owner": "purchasing",
+            "before": 350,
+            "after": 400
+          },
+          {
+            "field": "task:a-repair.duration",
+            "owner": "workshop",
+            "before": 3,
+            "after": 2
+          }
+        ],
+        "metrics": {
+          "supplier": [
+            "C",
+            "C"
+          ],
+          "cost": [
+            1300,
+            1850
+          ],
+          "deliveryDays": [
+            1,
+            1
+          ],
+          "makespanDays": [
+            7,
+            6
+          ],
+          "purchaseUnchanged": false
+        }
+      },
+      "bo": {
+        "fromRun": "37a89ee7-ffc0-41af-b555-c75cd053ca16",
+        "toRun": "65265f46-63f8-458a-a0f2-c4c21902bcf5",
+        "changed": [
+          {
+            "field": "demand",
+            "owner": "budget/request owner",
+            "before": 9,
+            "after": 12
+          },
+          {
+            "field": "supplier:C.price",
+            "owner": "purchasing",
+            "before": 350,
+            "after": 400
+          }
+        ],
+        "metrics": {
+          "supplier": [
+            "C",
+            "C"
+          ],
+          "cost": [
+            1300,
+            1850
+          ],
+          "deliveryDays": [
+            1,
+            1
+          ],
+          "makespanDays": [
+            7,
+            7
+          ],
+          "purchaseUnchanged": false
+        }
+      },
+      "oa": {
+        "fromRun": "65265f46-63f8-458a-a0f2-c4c21902bcf5",
+        "toRun": "034b739b-07e3-4822-abad-93f7ae9b623a",
+        "changed": [
+          {
+            "field": "task:a-repair.duration",
+            "owner": "workshop",
+            "before": 3,
+            "after": 2
+          }
+        ],
+        "metrics": {
+          "supplier": [
+            "C",
+            "C"
+          ],
+          "cost": [
+            1850,
+            1850
+          ],
+          "deliveryDays": [
+            1,
+            1
+          ],
+          "makespanDays": [
+            7,
+            6
+          ],
+          "purchaseUnchanged": true
+        }
+      }
+    },
+    "analysis": "Prior → current: demand 9 → 12; supplier:C.price 350 → 400; task:a-repair.duration 3 → 2. Verified supplier C → C, cost 1300 → 1850, delivery days 1 → 1, makespan days 7 → 6. Cost and readiness are distinct objectives: the observed movements do not imply each other. Prior → hypothetical: demand 9 → 12; supplier:C.price 350 → 400. Verified supplier C → C, cost 1300 → 1850, delivery days 1 → 1, makespan days 7 → 7. Hypothetical → current: task:a-repair.duration 3 → 2. Verified supplier C → C, cost 1850 → 1850, delivery days 1 → 1, makespan days 7 → 6. With identical purchase and only this task input changed, the schedule difference supports a conditional task-duration contribution within these tested snapshots, not a general causal law or procurement gain. Supplier-only attribution is not established; the procurement and workshop changes require separate investigation and coordination. Current urgent plan is verified as a read-only feasible preview.",
+    "next": [
+      "Purchasing: confirm current supplier facts and lead times.",
+      "Workshop: confirm achievable task durations and resource readiness.",
+      "Request/budget owner: confirm changed demand and budget separately.",
+      "Revalidate and rerun the joint plan before commitment; no purchase, service change or finish date is authorized by this brief."
+    ],
+    "effects": 0,
+    "modelCalls": 0
+  }
+]
