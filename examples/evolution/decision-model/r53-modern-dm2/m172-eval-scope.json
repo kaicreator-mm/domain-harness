@@ -1,0 +1,28 @@
+{
+  "schema": "dh-r53-m172-matched-eval/v1",
+  "status": "FROZEN_BEFORE_AUTOREGRESSIVE_EVAL",
+  "sourceHead": "edd4cfc3726949f73e5f47a42d2f8545759834d0",
+  "devSha256": "5e8756262c5db8f367ac44761955fa090a4849ce1414f5f89eaec288b659dd62",
+  "sha256": {
+    "dev": "5e8756262c5db8f367ac44761955fa090a4849ce1414f5f89eaec288b659dd62"
+  },
+  "adapterPins": {
+    "m171": "41effa140d35e7bb6302bde886fdb9de2d20b9872c71434db4a647bcfff14fb7",
+    "m172": "78c281a43f7fa62929267f83e08e7d908a009edc4ea0ebe3f87cf540cbcc0046"
+  },
+  "routes": [
+    "base",
+    "m171",
+    "m172"
+  ],
+  "method": "Same frozen dev rows6, typed condition and action intent schema, same prompt and generation settings per triple; reuse 4 actual dev native receipts. Strict score both fields exact, independent counts for state/action, consistency check; no model-generated authorization or execution. Four existing M171 narrow retention controls, not fresh general benchmark. Actual token parity and adapter loading verified. No train/cal/dev labels in runner. The action is deliberately determined by state in this fixture, so this is a typed business decision witness, not full dynamic workflow qualification. Compare M172 against base with same input; M171 is prior different training scope reference.",
+  "budget": {
+    "maxAttempts": 1,
+    "maxGPUWallSeconds": 240,
+    "maxModelCalls": 30,
+    "maxTokens": 192,
+    "newNativeCalls": 0,
+    "downloadBytes": 0
+  },
+  "gate": "Actual reload pass required before eval; report exact metrics without post hoc adjustment."
+}
