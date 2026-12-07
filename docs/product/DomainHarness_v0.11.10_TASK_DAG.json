@@ -1251,7 +1251,7 @@
       ],
       "priority": "P0",
       "kind": "experiment",
-      "status": "IN_PROGRESS_R53_ACTUAL_NATIVE_BOUNDARY_PASS_RESIDUAL_CONTRACT_PREPARATION",
+      "status": "IN_PROGRESS_R53_NATIVE_SUFFICIENCY_SCOPED_NEXT_DOMAIN_RESIDUAL",
       "deliverable": "针对性训练、知识/流程/语言及实际业务对比",
       "exitEvidence": "按实际缺口选择紧凑语义SFT、LoRA/内部层适配、检索、CPT、蒸馏或组合；实际更新/重载并与低成本基线同scope对比；保留原M04-L2必须的真实DM2提议→原生绑定→实际工具→DM2消费→可验证内容，零未授权效果。新语言/保持仍由M03-LA与对应独立参考证明；无法达标记阻塞，不能以loss/JSON代替业务质量。；实际使用教师数据时按teacherBenefitClosure记录独立数据seal、授权、实际训练split/recipe与候选，预声明适用对照，保存实际消费、增益/负结果及独立效用核定；未使用不新增实验。",
       "reuseFrom": [
@@ -1352,6 +1352,53 @@
             "sha256": "ca730aaabb4fbf3e4aec5cc432ffe6f3ca8e87d6588f5b0e2a34987c06d5f3ed"
           }
         ]
+      },
+      "r5_3D0": {
+        "scopeId": "r5.3.dm2.catalog-grounded-decision-brief/v1",
+        "subset": "bounded explicit criteria, two alternatives, known numeric facts and typed preferences",
+        "status": "ACTUAL_D0_NATIVE_SUFFICIENT_SCOPED_NO_MODEL_REQUIRED",
+        "job": "job_01M97ZEM9P003DVKVDWTD17CGT",
+        "exitCode": 0,
+        "assetHead": "21fba50998963ca5b6e5a168059f939e665c9e57",
+        "receipt": {
+          "path": "examples/evolution/decision-model/r53-domain-first/m142-d0-receipt.json",
+          "blob": "91af8d80fb6bd6a9dd1e8a00f3b10a21db8e5165",
+          "sha256": "fcb178055f64f9174ba5b870e5fa42f1ed97c4002a0f16bbef5fac5cf72771fd"
+        },
+        "policy": {
+          "path": "examples/evolution/decision-model/r53-domain-first/brief-policy.json",
+          "blob": "346f09459b0b02d4472b68f73c2b4e5d80868213",
+          "sha256": "79c428715390571d4a553cdb3ef9d4662e9babe31d607c0a4e79728ccf052be5"
+        },
+        "reference": {
+          "path": "examples/evolution/decision-model/r53-domain-first/brief-references.json",
+          "sha256": "d789272940f2a7c192ba0fb5a184bd050d7fde13b17fa6253b28044a0390913e"
+        },
+        "actual": {
+          "cases": 20,
+          "passes": 20,
+          "nativeCalls": 40,
+          "modelCalls": 0,
+          "effects": 0,
+          "nextCounts": {
+            "PREVIEW_RECOMMENDED": 10,
+            "ASK_PREFERENCE": 3,
+            "REVISE_CONSTRAINTS": 7
+          },
+          "statusCounts": {
+            "ELIGIBLE": 24,
+            "RESERVE_TOO_LOW": 6,
+            "QUOTE_REJECTED": 10
+          }
+        },
+        "disposition": "Stop model experiments for this bounded explicit-criterion subset under predeclared D0 rule. No model utility comparison or qualification claimed. Original M04-L2 model proposal/native guard/tool/result consumption requirement remains.",
+        "limits": [
+          "Synthetic explicit structured criteria, bounded Catalog fixture; no claim of general residual or live user coverage.",
+          "Actual native SDK/SQLite receipts; original model proposal/tool witness unaffected.",
+          "No claim of independent or product qualification.",
+          "Train/cal data generated and frozen but not executed; only dev20 actual. Same implementer reference generator is separate implementation, not independent author. No ASK_TIE_BREAK in dev; no claim for that branch. Reference and native policy share explicit decision specification; intended to establish no-model boundary, not general model capability."
+        ],
+        "next": "Move to domain problem with non-fixed business artifact, preferably cross-workflow diagnostic and change-impact explanation from actual maintenance/procurement/scheduling or Catalog execution evidence. Audit exact real source and existing evidence first; choose only actual residual, include strong native evidence report comparator and matched D1/D2, no preemptive training."
       }
     },
     {
@@ -5266,6 +5313,53 @@
           "sha256": "ca730aaabb4fbf3e4aec5cc432ffe6f3ca8e87d6588f5b0e2a34987c06d5f3ed"
         }
       ]
+    },
+    "m142": {
+      "scopeId": "r5.3.dm2.catalog-grounded-decision-brief/v1",
+      "subset": "bounded explicit criteria, two alternatives, known numeric facts and typed preferences",
+      "status": "ACTUAL_D0_NATIVE_SUFFICIENT_SCOPED_NO_MODEL_REQUIRED",
+      "job": "job_01M97ZEM9P003DVKVDWTD17CGT",
+      "exitCode": 0,
+      "assetHead": "21fba50998963ca5b6e5a168059f939e665c9e57",
+      "receipt": {
+        "path": "examples/evolution/decision-model/r53-domain-first/m142-d0-receipt.json",
+        "blob": "91af8d80fb6bd6a9dd1e8a00f3b10a21db8e5165",
+        "sha256": "fcb178055f64f9174ba5b870e5fa42f1ed97c4002a0f16bbef5fac5cf72771fd"
+      },
+      "policy": {
+        "path": "examples/evolution/decision-model/r53-domain-first/brief-policy.json",
+        "blob": "346f09459b0b02d4472b68f73c2b4e5d80868213",
+        "sha256": "79c428715390571d4a553cdb3ef9d4662e9babe31d607c0a4e79728ccf052be5"
+      },
+      "reference": {
+        "path": "examples/evolution/decision-model/r53-domain-first/brief-references.json",
+        "sha256": "d789272940f2a7c192ba0fb5a184bd050d7fde13b17fa6253b28044a0390913e"
+      },
+      "actual": {
+        "cases": 20,
+        "passes": 20,
+        "nativeCalls": 40,
+        "modelCalls": 0,
+        "effects": 0,
+        "nextCounts": {
+          "PREVIEW_RECOMMENDED": 10,
+          "ASK_PREFERENCE": 3,
+          "REVISE_CONSTRAINTS": 7
+        },
+        "statusCounts": {
+          "ELIGIBLE": 24,
+          "RESERVE_TOO_LOW": 6,
+          "QUOTE_REJECTED": 10
+        }
+      },
+      "disposition": "Stop model experiments for this bounded explicit-criterion subset under predeclared D0 rule. No model utility comparison or qualification claimed. Original M04-L2 model proposal/native guard/tool/result consumption requirement remains.",
+      "limits": [
+        "Synthetic explicit structured criteria, bounded Catalog fixture; no claim of general residual or live user coverage.",
+        "Actual native SDK/SQLite receipts; original model proposal/tool witness unaffected.",
+        "No claim of independent or product qualification.",
+        "Train/cal data generated and frozen but not executed; only dev20 actual. Same implementer reference generator is separate implementation, not independent author. No ASK_TIE_BREAK in dev; no claim for that branch. Reference and native policy share explicit decision specification; intended to establish no-model boundary, not general model capability."
+      ],
+      "next": "Move to domain problem with non-fixed business artifact, preferably cross-workflow diagnostic and change-impact explanation from actual maintenance/procurement/scheduling or Catalog execution evidence. Audit exact real source and existing evidence first; choose only actual residual, include strong native evidence report comparator and matched D1/D2, no preemptive training."
     }
   }
 }
