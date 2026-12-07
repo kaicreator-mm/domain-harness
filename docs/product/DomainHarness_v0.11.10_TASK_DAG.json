@@ -9091,6 +9091,19 @@
       "newTrainingUpdates": 0,
       "actualBusinessModelCalls": 0,
       "originalGates": "UNCHANGED"
+    },
+    "m175": {
+      "status": "SCOPED_QUANTIZATION_AWARE_NATIVE_FORWARD_AND_DELTA_ADMISSION_PASS",
+      "receipt": "examples/evolution/decision-model/r53-modern-dm2/m175-terminal.json",
+      "nativeRepeat": "PASS_EXACT",
+      "fp32Parity": "FAIL_0_OF_2",
+      "q8STEParity": "PASS_2_OF_2",
+      "fp32Delta": "FAIL_0_OF_4",
+      "q8STEDelta": "PASS_4_OF_4",
+      "experience": "examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md",
+      "trainingUpdates": 0,
+      "actualBusinessModelCalls": 0,
+      "originalGates": "UNCHANGED"
     }
   }
 }

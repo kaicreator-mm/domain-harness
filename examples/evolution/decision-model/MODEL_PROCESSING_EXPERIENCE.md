@@ -1,0 +1,46 @@
+# 模型处理经验与可复用方法（Domain Harness 0.11.10）
+ 
+状态：研究证据驱动的工程方法，非产品资格结论。适用于 DM2 及后续领域模型处理；DM1 结构化模型不强制使用 LLM 流程。版本/收据由 Git 精确绑定。引用 [M175](r53-modern-dm2/m175-terminal.json)、[M174](r53-modern-dm2/m174-terminal.json)、[M173B](r53-modern-dm2/m173b-terminal.json) 与 [累计方法](R5_2_DM2_REUSE_AND_ADAPTATION_METHOD.md)。
+
+## E01 先定义领域能力，再选择模型与参数改造路线
+- 先证明确定性 workflow/state machine/SDK 无法覆盖的剩余决策是什么；候选模型以适用边界、效果、成本、设备约束衡量，不以参数量或单一榜单排序。
+- 先做原生基模真实业务回放，抽取实际失败的关系、条件、动作与保留能力；把可由可信原生数据决定的状态、授权和范围留给宿主，模型不得自报可信授权。对照同一新面板的 head/内部适配，不以旧 head 或不同面板证明训练方式优劣。
+- 证据：M171 head SGD 192 次、训练 CE 1.849316→.162982，但严格完整产物仍 3/12；M173B base/旧head/内部栈 joint 8/7/7 of12。训练损失下降不等于业务收益。
+
+## E02 模型结构与运行时指纹是一份工程合同
+- 记录原始模型 SHA256、GGUF 张量类型/形状、层数、tokenizer/chat template、MoE gate/专家选择/归一化、runtime commit、构建/链接、硬件 compute capability、KV 与 batch/ubatch、输出 token 数、精度与实际 kernel 路径。
+- 对 MiniCPM5 15B-A2.5B：28 层，末层 160 选 16 专家+共享专家，2048 hidden，4096 注意力投影输入，130560 vocab。GGUF output.weight Q6_K、若干 FFN Q4_K/Q6_K，动态 sigmoid 路由；以固定原生源码和真实张量验证，不从模型名称猜测。
+- 当前 V100 16GB 可完整 Q4 GPU 推理；CPU PyTorch 不是 CUDA PyTorch。冻结前缀+末层 CPU 计算是可复用混合处理方案，不能标作 GPU backward/全量微调。
+- 资源方法：GPU 共享 lease、真实空闲检查、显存 headroom、超时、过程日志、清洁卸载；持久产物在实际工作节点/Git，跳板 /tmp 只作传输。
+
+## E03 不要把反量化权重当成原生计算
+- 原生 CUDA quantize_q8_1 对激活按 32 个元素 max(abs)/127 动态缩放，round-away，FP16 scale；MMVQ 对 Q4_K/Q6_K 的整数点积/scale 恢复可近似为反量化权重乘 Q8_1 反量化激活。不同 batch/架构可改走 MMQ/cuBLAS；MMQ 的 scale/min/sum 累加布局不能直接套用 MMVQ 近似。
+- M174 未模拟激活量化：absolute 0/2、anchored nonzero 0/4，梯度有限差分通过不意味着原生预测准确。M175 在两个新技术序列中将单独 LM Head RMS 从 .024576/.030914 降至 8.78e-7/9.46e-7，完整 suffix RMS 从 .033281/.031537 降至 8.78e-7/.000462768，absolute 2/2，非零扰动 4/4；同一面板 FP32 0/4。
+- 结论限定：此批小输出位置 native 路径。不能推断其他模型、量化格式、GPU 或多目标 token batch。源代码是候选假设，实际边界和非零扰动才是证据。正式训练应覆盖实际 batch/ubatch 形态，必要时分块输出或单独实现 MMQ。
+- 可复用实现：[m175_q8_ste.py](r53-modern-dm2/m175_q8_ste.py)，[m175-capture.cpp](r53-modern-dm2/m175-capture.cpp)。STE 是近似梯度，不是离散量化函数的真导数；对 STE 不声称有限差分相等。
+
+## E04 分层定位与训练准入
+1. 原生无适配器重复独立加载，确认 logits、FFN、norm、路由是否稳定；M175 20/20 原始张量 SHA 相同。
+2. 截取真实 frozen prefix/目标投影输入/残差/专家路由/FFN/最终 norm/logits。检查 token 索引、张量 stride、输出 mask、量化类型、维度与词表。
+3. 以实际中间边界单独替换验证 head、norm、FFN，先定位误差，再改实现；边界替换是诊断，不算可部署预测。
+4. 同输入、相同正负非零扰动，比较完整词表变化 RMS/relative error/cosine、CE 变化及 expert set。零扰动或锚定基线相等不足以准入。阈值执行前冻结；若失败保留原始收据，修复另做增量验证，不事后改门槛。
+5. 通过上述技术门后，才进入 fresh business train/cal/dev 和实际更新；每轮有限步、native train CE 对照，拒绝不符合门槛的更新；cal 只选/门控，不用 dev 选参数。保留未适配、同面板 head、内部适配三条线路。
+6. 技术验证与训练、部署与业务资格分别记录。当前 M175 未更新业务参数、未训练业务模型，不允许发布采用。
+
+## E05 适配器表示及部署
+- 冻结基模；分别记录训练 A/B、scale/alpha、dtype、目标 tensor、adapter 文件 SHA、加载配置。实际重新加载后检查无适配器、零 scale、非零效果、完整 logits/CE、一致的 tokenization 与业务生成。
+- M173 merged rank16 train 最大 logit error .142434 > .1，不可被平均 CE 相近掩盖；M173B unmerged stack 独立重新加载通过，且实际业务没有提升。表示变换必须独立核验，不修改失败记录。
+- 对 quantized adapter runtime 验证 FP32/FP16 与量化装载差别；不要仅凭数学上的等价认定浮点实现等价。
+
+## E06 数据与真实业务效果
+- 用实际 native tool/SDK 收据生成可信事实；来源、时间、任务、可用候选、权限与状态分别记录。成功执行不等于标签正确。新族 train/cal/dev/test 隔离；同 family/world 共享收据不是独立样本；合成数据与独立真实参考分开。
+- 在同一原生事实、提示、schema、token budget、随机种子和部署路线下比较原始/同数据输出头/内部适配，并评价状态、动作、joint、完整业务产物、拒答/回退、保留能力与资源。决策收益不足时保留基模，不以训练 loss 或技术门替代收益。
+- 不重复用失败 dev 调参。先分辨错误来自数据、关系表达、目标函数、可学习参数空间还是宿主合同；选择最小有实际收益的改变，定向验证。
+
+## E07 失败恢复、证据和可迁移边界
+- M175 原生 base/repeat/plus/minus 完成后，CPU 评分全局变量名覆盖触发 TypeError。只修改 scorer 命名，核对 80/80 原生证据哈希后重跑评分；不重复 GPU、不改变阈值、不删除原失败。保留首次 exit1 和修复 exit0。
+- 每个实验记录 scope/freeze SHA、实际执行/退出、资源、数据来源、输出、失败、收据、方法抽取及下一步；区分未执行/部分成功/技术通过/业务通过。可复用代码和方法独立维护，原始数据、运行收据、模型 adapter 与资格结果关联。
+- M175 仅 2 条技术序列、4 个 target token、4 个正负扰动；seq0 生成方向，seq1 不同但非独立作者；不是统计泛化或真实业务质量。记录模型适用条件而不是“成功/失败”二元冠军。
+ 
+## 后续直接可执行工作
+M176：新业务族/实际 native 收据、相同 train/cal 的 head 与 internal STE；先验证真实监督 token 形态下的 kernel/输出 mask/前向一致性，再进行有限步 actual gradient update/native loss 检查、独立重载、真实自回归业务比较。原正式质量门、#1859 pause 及 44/68 保持。

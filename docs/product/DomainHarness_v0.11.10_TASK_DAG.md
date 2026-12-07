@@ -397,3 +397,7 @@ Unmerged stack independent reload passed; 48 actual matched generations. Base/M1
 
 ### M174 actual technical result
 V100 native final-layer capture and CPU differentiable suffix gradient probe passed; absolute dequant replay 0/2 and anchored nonzero perturbation 0/4 failed. No business fit/eval or qualification. [Receipt](../../examples/evolution/decision-model/r53-modern-dm2/m174-terminal.json). Original gates and 44/68 unchanged.
+
+
+### M175 actual scoped quantization-aware technical admission
+Native repeat exact; FP32 absolute/delta 0/2,0/4; Q8 STE absolute/delta 2/2,4/4. No business training or qualification. [Receipt](../../examples/evolution/decision-model/r53-modern-dm2/m175-terminal.json). [Model processing experience](../../examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md). Original gates and 44/68 unchanged.
