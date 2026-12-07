@@ -258,3 +258,8 @@ DM2 当前目标：Q4 量化后单张16GB GPU完整实际推理可运行。显�
 ## M147 — 最新模型筛选与训练起点分离
 
 按Owner<30B总参数、Q4单16GiB实际驻留，先核定官方Base/Midtrain/SFT/Final与实际量化字节，区分新模型发布日和仓库创建时间。MiniCPM5-15B多阶段权重优先研究，当前架构未获本机Transformers映射；Granite4.2-8B先做真实运行，Gemma4 Base/IT不可混用，Qwen3.5-9B代际对照，LFM先license，Prelude无已pin Q4暂候，Qwen3.8-27B现有Q4_K_M容量不留实际运行空间。实际HF API/config/device检查及Granite部分GGUF头解析不等于模型加载、质量或微调；权重完整SHA及实际显存/端到端工具合同后才推进。下载受网络限制，不占GPU租约；未取得终态，不虚报。优先复用已冻结dev/原业务witness，单独train，独立Q不变。#1859保持暂停，不重跑Qwen3-1.7B失败配方。
+
+
+## M148-DESIGN-CANDIDATE — MiniCPM5 优先研究、对抗整改、待独立审核
+
+Owner指定MiniCPM5-15B-A2.5B第一优先研究，非预定采用；先实际Final Q4与D0/D1/D2领域验证，再以真实缺口决定一个训练起点和有界训练；官方支持与本机SM70实证分开，GGUF推理与训练checkpoint分开。Granite job超时/部分文件保留、未推理，不自动续传。对抗8 P1/2 P2在候选内整改，15项静态自核；正式R5.3节点/门/#1859暂停不变。按Owner顺序fresh独立增量审核→项目绑定ADS 4.18.0受影响流程→Owner最终冻结/授权。独立、ADS激活、模型资格均未完成。
