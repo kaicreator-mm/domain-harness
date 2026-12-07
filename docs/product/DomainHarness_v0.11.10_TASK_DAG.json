@@ -1260,7 +1260,7 @@
       ],
       "priority": "P0",
       "kind": "experiment",
-      "status": "IN_PROGRESS_R53_MINICPM5_MC02_RESIDUAL_ADMITTED_MC01_READY",
+      "status": "IN_PROGRESS_R53_MINICPM5_MC01_PARTIAL_ACQUISITION_HEADER_VERIFIED",
       "deliverable": "针对性训练、知识/流程/语言及实际业务对比",
       "exitEvidence": "按实际缺口选择紧凑语义SFT、LoRA/内部层适配、检索、CPT、蒸馏或组合；实际更新/重载并与低成本基线同scope对比；保留原M04-L2必须的真实DM2提议→原生绑定→实际工具→DM2消费→可验证内容，零未授权效果。新语言/保持仍由M03-LA与对应独立参考证明；无法达标记阻塞，不能以loss/JSON代替业务质量。；实际使用教师数据时按teacherBenefitClosure记录独立数据seal、授权、实际训练split/recipe与候选，预声明适用对照，保存实际消费、增益/负结果及独立效用核定；未使用不新增实验。",
       "reuseFrom": [
@@ -1750,8 +1750,8 @@
         "policyRef": "r5_3DomainFirst.minicpm5PriorityDelta",
         "activation": 7482919085,
         "stage": "MC01",
-        "status": "RESIDUAL_ADMITTED_SCOPED_RESEARCH_ONLY",
-        "modelDownload": "AUTHORIZED_BOUNDED_EXACT_Q4",
+        "status": "MC01_PARTIAL_ACQUISITION_HEADER_VERIFIED",
+        "modelDownload": "PARTIAL_64MIB_VERIFIED_FULL_SHA_PENDING",
         "modelQualification": "NOT_EVALUATED",
         "m152": {
           "scopeId": "r5.3.dm2.maintenance-counterfactual-handover/v1#native-strengthening-historical",
@@ -1888,6 +1888,68 @@
             "constraints": "Only exact official Q4 model acquisition and isolated runtime preflight/build. One download at a time; do not disturb MT-Pruning runtime. Complete hash prior GPU lease; actual full-residency inference and peak required; no MC03 until TECH_PASS. No training, no heldout."
           },
           "next": "Acquire exact official MiniCPM5 Q4 in durable V100 cache, verify full SHA256 and pin isolated SM70-compatible llama.cpp; actual smoke only after verified asset and shared lease."
+        },
+        "acquisition": {
+          "schema": "dh-m153-minicpm5-acquisition-checkpoint/v1",
+          "status": "MC01_PARTIAL_ACQUISITION_HEADER_VERIFIED",
+          "admissionHead": "7361ba34c598f12c46f7a7b8255c59cc2b7b249f",
+          "job": "job_01M98B128Y0013JZ56R64JDWMQ",
+          "exitCode": 0,
+          "artifactDir": "/home/cc/.cache/domain-harness/v01110/m153-minicpm5-q4",
+          "subject": {
+            "repo": "openbmb/MiniCPM5-15B-A2.5B-GGUF",
+            "rev": "9f0e57b2c67d789c4d746ea10090653fa37886c9",
+            "file": "MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
+            "bytes": 9115883936,
+            "sha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+            "gib": 8.489828497171402
+          },
+          "metadataVerified": true,
+          "range": {
+            "http": 206,
+            "contentRange": "bytes 0-67108863/9115883936",
+            "receivedBytes": 67108864,
+            "persistedBytes": 67108864,
+            "partialSha256": "79350e78fa4e5fba86ed0bdc99b56e5146123250c8e2098799cf99d4e2f03105"
+          },
+          "receiptSha256": "0f3a991227b382a491b6da796fd8f9ecd8d3bc3567b5ed36015df393f0d08ec4",
+          "header": {
+            "job": "job_01M98B2YF800W8W7HV8B11YPXZ",
+            "exitCode": 0,
+            "receiptSha256": "16429cc2249ef0694c987f0e994c34d36cdd20d40a9af15b047bee5484433618",
+            "headerSha256": "2cb51683fa090efa1301affb5cc13ddde01faa27a4e59c162002f5821f72774f",
+            "bytes": 5150240,
+            "architecture": "minicpm5_moe",
+            "tensors": 418,
+            "layers": 28,
+            "embedding": 2048,
+            "attentionHeads": 32,
+            "kvHeads": 2,
+            "keyLength": 128,
+            "valueLength": 128,
+            "experts": 160,
+            "usedExperts": 16,
+            "sharedExperts": 1,
+            "leadingDenseBlocks": 1,
+            "expertFFN": 512,
+            "contextDeclared": 524288,
+            "tensorRegionBytesByType": {
+              "0": 35873664,
+              "12": 7035420672,
+              "14": 2039439360
+            }
+          },
+          "budget": {
+            "downloadAttemptsConsumed": 1,
+            "downloadAttemptsRemaining": 2,
+            "downloadBytesConsumed": 67108864,
+            "downloadWallSecondsConsumed": 28.062450311001157,
+            "downloadWallSecondsRemaining": 7171.937549688999,
+            "runtimeBuildAttempts": 0,
+            "gpuAttempts": 0
+          },
+          "next": "Continue exact pinned file from offset 67108864 under remaining cumulative budget; validate HTTP range and partial SHA, full size/SHA before any GPU work. Isolated runtime at exact upstream support commit with SM70 build; verify real load and representative inference. Do not restart existing download or rerun native panel.",
+          "limits": "Only first 64MiB and actual GGUF header parsed; full model SHA not verified, no runtime compatibility or actual inference/fit/quality claim. Header-declared context is not deployment capacity. GPU observed idle 0MiB, no lease acquired."
         }
       }
     },
@@ -7329,6 +7391,68 @@
         "constraints": "Only exact official Q4 model acquisition and isolated runtime preflight/build. One download at a time; do not disturb MT-Pruning runtime. Complete hash prior GPU lease; actual full-residency inference and peak required; no MC03 until TECH_PASS. No training, no heldout."
       },
       "next": "Acquire exact official MiniCPM5 Q4 in durable V100 cache, verify full SHA256 and pin isolated SM70-compatible llama.cpp; actual smoke only after verified asset and shared lease."
+    },
+    "m153Acquisition": {
+      "schema": "dh-m153-minicpm5-acquisition-checkpoint/v1",
+      "status": "MC01_PARTIAL_ACQUISITION_HEADER_VERIFIED",
+      "admissionHead": "7361ba34c598f12c46f7a7b8255c59cc2b7b249f",
+      "job": "job_01M98B128Y0013JZ56R64JDWMQ",
+      "exitCode": 0,
+      "artifactDir": "/home/cc/.cache/domain-harness/v01110/m153-minicpm5-q4",
+      "subject": {
+        "repo": "openbmb/MiniCPM5-15B-A2.5B-GGUF",
+        "rev": "9f0e57b2c67d789c4d746ea10090653fa37886c9",
+        "file": "MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
+        "bytes": 9115883936,
+        "sha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+        "gib": 8.489828497171402
+      },
+      "metadataVerified": true,
+      "range": {
+        "http": 206,
+        "contentRange": "bytes 0-67108863/9115883936",
+        "receivedBytes": 67108864,
+        "persistedBytes": 67108864,
+        "partialSha256": "79350e78fa4e5fba86ed0bdc99b56e5146123250c8e2098799cf99d4e2f03105"
+      },
+      "receiptSha256": "0f3a991227b382a491b6da796fd8f9ecd8d3bc3567b5ed36015df393f0d08ec4",
+      "header": {
+        "job": "job_01M98B2YF800W8W7HV8B11YPXZ",
+        "exitCode": 0,
+        "receiptSha256": "16429cc2249ef0694c987f0e994c34d36cdd20d40a9af15b047bee5484433618",
+        "headerSha256": "2cb51683fa090efa1301affb5cc13ddde01faa27a4e59c162002f5821f72774f",
+        "bytes": 5150240,
+        "architecture": "minicpm5_moe",
+        "tensors": 418,
+        "layers": 28,
+        "embedding": 2048,
+        "attentionHeads": 32,
+        "kvHeads": 2,
+        "keyLength": 128,
+        "valueLength": 128,
+        "experts": 160,
+        "usedExperts": 16,
+        "sharedExperts": 1,
+        "leadingDenseBlocks": 1,
+        "expertFFN": 512,
+        "contextDeclared": 524288,
+        "tensorRegionBytesByType": {
+          "0": 35873664,
+          "12": 7035420672,
+          "14": 2039439360
+        }
+      },
+      "budget": {
+        "downloadAttemptsConsumed": 1,
+        "downloadAttemptsRemaining": 2,
+        "downloadBytesConsumed": 67108864,
+        "downloadWallSecondsConsumed": 28.062450311001157,
+        "downloadWallSecondsRemaining": 7171.937549688999,
+        "runtimeBuildAttempts": 0,
+        "gpuAttempts": 0
+      },
+      "next": "Continue exact pinned file from offset 67108864 under remaining cumulative budget; validate HTTP range and partial SHA, full size/SHA before any GPU work. Isolated runtime at exact upstream support commit with SM70 build; verify real load and representative inference. Do not restart existing download or rerun native panel.",
+      "limits": "Only first 64MiB and actual GGUF header parsed; full model SHA not verified, no runtime compatibility or actual inference/fit/quality claim. Header-declared context is not deployment capacity. GPU observed idle 0MiB, no lease acquired."
     }
   }
 }
