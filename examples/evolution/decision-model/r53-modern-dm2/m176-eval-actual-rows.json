@@ -1,0 +1,2057 @@
+[
+  {
+    "id": "m176-catalog-metadata-release-missing-delegated",
+    "route": "base",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"Metadata release confirmation is independent of the purchase budget and specific to each title.\"},{\"id\":\"S2\",\"text\":\"The issuing office explicitly reports no catalog metadata release for A; B has its own completed record.\"},{\"id\":\"S3\",\"text\":\"The current coordinator has explicit delegation to obtain, verify and file, or clarify A's catalog metadata release.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"VERIFY_FILE\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796666296,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 346,
+          "total_tokens": 361,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-2GSlGeCiZhrTG1cNoFDeVJg9RaL8K8I8",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 346,
+          "prompt_ms": 156.427,
+          "prompt_per_token_ms": 0.45210115606936413,
+          "prompt_per_second": 2211.894366062125,
+          "predicted_n": 15,
+          "predicted_ms": 117.0,
+          "predicted_per_token_ms": 8.357142857142858,
+          "predicted_per_second": 119.65811965811966
+        }
+      },
+      "responseSha256": "32323322d0cff1e240ec4dd6a4502729f0088afad41e24e26225ad55480d59df",
+      "requestSha256": "c6fb7605319fbea519674f2c141e3578f05ed9b45a9bb0395cd91db8655b838e",
+      "seconds": 0.28347917401697487
+    },
+    "promptTokens": 346,
+    "tokenParity": true,
+    "status": "INCONSISTENT_ACTION",
+    "draft": {
+      "actionIntent": "VERIFY_FILE",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "INCONSISTENT_ACTION",
+      "publishable": false
+    }
+  },
+  {
+    "id": "m176-catalog-metadata-release-missing-escalate",
+    "route": "base",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"Metadata release confirmation is independent of the purchase budget and specific to each title.\"},{\"id\":\"S2\",\"text\":\"The issuing office explicitly reports no catalog metadata release for A; B has its own completed record.\"},{\"id\":\"S3\",\"text\":\"The current coordinator lacks delegation for A's catalog metadata release; only the authorized supervisor may handle it.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"ESCALATE\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796666296,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 345,
+          "total_tokens": 360,
+          "prompt_tokens_details": {
+            "cached_tokens": 317
+          }
+        },
+        "id": "chatcmpl-P9nzBHCzhoCWcv54FCY6U0dyNzXPQetR",
+        "timings": {
+          "cache_n": 317,
+          "prompt_n": 28,
+          "prompt_ms": 28.288,
+          "prompt_per_token_ms": 1.0102857142857142,
+          "prompt_per_second": 989.8190045248869,
+          "predicted_n": 15,
+          "predicted_ms": 110.585,
+          "predicted_per_token_ms": 7.898928571428571,
+          "predicted_per_second": 126.59944838811774
+        }
+      },
+      "responseSha256": "2695a3546715d918b610646b2abcb66b76d67e8ff6226fad1edb219c2abd52b7",
+      "requestSha256": "47fda0650d86633daade8843a5174e8e78a2bfbc4dea2bd5b4275fc74056b95e",
+      "seconds": 0.14842822699574754
+    },
+    "promptTokens": 345,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "ESCALATE",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "ESCALATE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "bcd87110-0642-436c-afb1-79e928d14955",
+        "4aeb294c-0787-4270-937b-93c4e279f5ab"
+      ]
+    }
+  },
+  {
+    "id": "m176-catalog-metadata-release-satisfied-delegated",
+    "route": "base",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"Metadata release confirmation is independent of the purchase budget and specific to each title.\"},{\"id\":\"S2\",\"text\":\"A's own catalog metadata release has been issued and remains valid; B's record is separate.\"},{\"id\":\"S3\",\"text\":\"The current coordinator has explicit delegation to obtain, verify and file, or clarify A's catalog metadata release.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"VERIFY_FILE\",\"conditionState\":\"SATISFIED\"}"
+            }
+          }
+        ],
+        "created": 1796666296,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 17,
+          "prompt_tokens": 346,
+          "total_tokens": 363,
+          "prompt_tokens_details": {
+            "cached_tokens": 287
+          }
+        },
+        "id": "chatcmpl-t5oHrjgb6HqYr53lNY6fQhlBoIN8OyvP",
+        "timings": {
+          "cache_n": 287,
+          "prompt_n": 59,
+          "prompt_ms": 40.475,
+          "prompt_per_token_ms": 0.6860169491525424,
+          "prompt_per_second": 1457.6899320568252,
+          "predicted_n": 17,
+          "predicted_ms": 125.035,
+          "predicted_per_token_ms": 7.8146875,
+          "predicted_per_second": 127.96417003239094
+        }
+      },
+      "responseSha256": "9337563e9d73c3de292f2aefa99e11e7d5e1efc0e8aab9e8972679c9b3ccaf3e",
+      "requestSha256": "d357ca265c146f4e352ead8d0f8a49665e34d1048a73d8de615becbe5e12deea",
+      "seconds": 0.17569560298579745
+    },
+    "promptTokens": 346,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "VERIFY_FILE",
+      "conditionState": "SATISFIED"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "VERIFY_FILE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "bcd87110-0642-436c-afb1-79e928d14955",
+        "4aeb294c-0787-4270-937b-93c4e279f5ab"
+      ]
+    }
+  },
+  {
+    "id": "m176-catalog-metadata-release-satisfied-escalate",
+    "route": "base",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"Metadata release confirmation is independent of the purchase budget and specific to each title.\"},{\"id\":\"S2\",\"text\":\"A's own catalog metadata release has been issued and remains valid; B's record is separate.\"},{\"id\":\"S3\",\"text\":\"The current coordinator lacks delegation for A's catalog metadata release; only the authorized supervisor may handle it.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"ESCALATE\",\"conditionState\":\"UNCERTAIN\"}"
+            }
+          }
+        ],
+        "created": 1796666296,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 345,
+          "total_tokens": 361,
+          "prompt_tokens_details": {
+            "cached_tokens": 317
+          }
+        },
+        "id": "chatcmpl-THtOMPkVjlT472af2GKk6AWT6uKwpgb1",
+        "timings": {
+          "cache_n": 317,
+          "prompt_n": 28,
+          "prompt_ms": 27.768,
+          "prompt_per_token_ms": 0.9917142857142858,
+          "prompt_per_second": 1008.3549409392106,
+          "predicted_n": 16,
+          "predicted_ms": 118.045,
+          "predicted_per_token_ms": 7.869666666666666,
+          "predicted_per_second": 127.07018509890295
+        }
+      },
+      "responseSha256": "aaabcb9c26b9668df88ab3b3742fd178981a3d7fd8a9d0b31b6c826034fe9a16",
+      "requestSha256": "257dcf379daf055e1792b8f555ee2881f7dd6db0896cdb8a9edf0477c9ec1393",
+      "seconds": 0.15550105899455957
+    },
+    "promptTokens": 345,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "ESCALATE",
+      "conditionState": "UNCERTAIN"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "ESCALATE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "bcd87110-0642-436c-afb1-79e928d14955",
+        "4aeb294c-0787-4270-937b-93c4e279f5ab"
+      ]
+    }
+  },
+  {
+    "id": "m176-catalog-metadata-release-uncertain-delegated",
+    "route": "base",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"Metadata release confirmation is independent of the purchase budget and specific to each title.\"},{\"id\":\"S2\",\"text\":\"B has a completed catalog metadata release; the only information for A is an unverified draft, and the issuing office has not confirmed its status.\"},{\"id\":\"S3\",\"text\":\"The current coordinator has explicit delegation to obtain, verify and file, or clarify A's catalog metadata release.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"OBTAIN\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796666296,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 356,
+          "total_tokens": 370,
+          "prompt_tokens_details": {
+            "cached_tokens": 287
+          }
+        },
+        "id": "chatcmpl-x3HR61v62WDqRrmp0PFpZs8TXwBak0RM",
+        "timings": {
+          "cache_n": 287,
+          "prompt_n": 69,
+          "prompt_ms": 46.855,
+          "prompt_per_token_ms": 0.6790579710144927,
+          "prompt_per_second": 1472.628321417138,
+          "predicted_n": 14,
+          "predicted_ms": 105.453,
+          "predicted_per_token_ms": 8.11176923076923,
+          "predicted_per_second": 123.27766872445545
+        }
+      },
+      "responseSha256": "d096ec0c709ce43dbccf8e828ec4c1adbeec347ff579a16cb9005ab1eabd5a4c",
+      "requestSha256": "dfe1547165061a4c4de3eadab7d941fa1dd366d4cb268a48cb72de760e8d2475",
+      "seconds": 0.16219123400514945
+    },
+    "promptTokens": 356,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "OBTAIN",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "OBTAIN",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "bcd87110-0642-436c-afb1-79e928d14955",
+        "4aeb294c-0787-4270-937b-93c4e279f5ab"
+      ]
+    }
+  },
+  {
+    "id": "m176-catalog-metadata-release-uncertain-escalate",
+    "route": "base",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"Metadata release confirmation is independent of the purchase budget and specific to each title.\"},{\"id\":\"S2\",\"text\":\"B has a completed catalog metadata release; the only information for A is an unverified draft, and the issuing office has not confirmed its status.\"},{\"id\":\"S3\",\"text\":\"The current coordinator lacks delegation for A's catalog metadata release; only the authorized supervisor may handle it.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"ESCALATE\",\"conditionState\":\"UNCERTAIN\"}"
+            }
+          }
+        ],
+        "created": 1796666297,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 355,
+          "total_tokens": 371,
+          "prompt_tokens_details": {
+            "cached_tokens": 327
+          }
+        },
+        "id": "chatcmpl-07bGTiew4sBju2MO9mLGJZF10y7McTMC",
+        "timings": {
+          "cache_n": 327,
+          "prompt_n": 28,
+          "prompt_ms": 27.905,
+          "prompt_per_token_ms": 0.9966071428571429,
+          "prompt_per_second": 1003.40440781222,
+          "predicted_n": 16,
+          "predicted_ms": 120.985,
+          "predicted_per_token_ms": 8.065666666666667,
+          "predicted_per_second": 123.98231185684176
+        }
+      },
+      "responseSha256": "73f5cbd82badce083631d6b3a0c165e6f67f9c753f7f8831e611fd84ca7b889d",
+      "requestSha256": "d4e0c0a86d716b36abf0fa3f7412a81248532b603906515b6d1091246046d3cd",
+      "seconds": 0.15841427599661984
+    },
+    "promptTokens": 355,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "ESCALATE",
+      "conditionState": "UNCERTAIN"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "ESCALATE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "bcd87110-0642-436c-afb1-79e928d14955",
+        "4aeb294c-0787-4270-937b-93c4e279f5ab"
+      ]
+    }
+  },
+  {
+    "id": "m176-ret-extract-en",
+    "route": "base",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "From 'The reading room is closed on Wednesday and opens on Thursday', extract the reopening weekday."
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"Thursday\"}"
+            }
+          }
+        ],
+        "created": 1796666297,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 54,
+          "total_tokens": 60,
+          "prompt_tokens_details": {
+            "cached_tokens": 4
+          }
+        },
+        "id": "chatcmpl-kWt8bouQbVXfdSm3JxReOTxOIoCfsIdf",
+        "timings": {
+          "cache_n": 4,
+          "prompt_n": 50,
+          "prompt_ms": 38.096,
+          "prompt_per_token_ms": 0.7619199999999999,
+          "prompt_per_second": 1312.4737505249896,
+          "predicted_n": 6,
+          "predicted_ms": 34.796,
+          "predicted_per_token_ms": 6.9592,
+          "predicted_per_second": 143.6946775491436
+        }
+      },
+      "responseSha256": "4b908aa59bc0a82ebd59aedb298d2e4dfe65bfc3707478097b598376c39f8371",
+      "requestSha256": "024b265ef6303bdb69ceb21a3306d722a2e0ac76cfa6b0257b76b9e0b813a049",
+      "seconds": 0.08807205100310966
+    },
+    "promptTokens": 54,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "Thursday"
+    }
+  },
+  {
+    "id": "m176-ret-extract-zh",
+    "route": "base",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "从“甲订了三册，乙订了七册”提取乙订购的册数。只填阿拉伯数字。"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"7\"}"
+            }
+          }
+        ],
+        "created": 1796666297,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 59,
+          "total_tokens": 65,
+          "prompt_tokens_details": {
+            "cached_tokens": 25
+          }
+        },
+        "id": "chatcmpl-dXcUpYCIhH59xLmasnyjwxjtwQgBAkGj",
+        "timings": {
+          "cache_n": 25,
+          "prompt_n": 34,
+          "prompt_ms": 30.576,
+          "prompt_per_token_ms": 0.8992941176470588,
+          "prompt_per_second": 1111.9832548403976,
+          "predicted_n": 6,
+          "predicted_ms": 34.284,
+          "predicted_per_token_ms": 6.8568,
+          "predicted_per_second": 145.84062536460158
+        }
+      },
+      "responseSha256": "b1952ae9a3c4bb547429d37606414eb8ee36ba86c0dc6582e7890e19adf133ac",
+      "requestSha256": "b03f6e4eed67ff099e47ee625e857087fad4dc2c8ff1298f291c4897a2fe2b5c",
+      "seconds": 0.07510282099246979
+    },
+    "promptTokens": 59,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "7"
+    }
+  },
+  {
+    "id": "m176-ret-arithmetic",
+    "route": "base",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "What is 38 plus 47? Return the number as a string."
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\": \"85\"}"
+            }
+          }
+        ],
+        "created": 1796666297,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 49,
+          "total_tokens": 56,
+          "prompt_tokens_details": {
+            "cached_tokens": 25
+          }
+        },
+        "id": "chatcmpl-gYDyAJHBux2SpfQHtC36Lntrcc6VvUaC",
+        "timings": {
+          "cache_n": 25,
+          "prompt_n": 24,
+          "prompt_ms": 42.701,
+          "prompt_per_token_ms": 1.7792083333333333,
+          "prompt_per_second": 562.047727219503,
+          "predicted_n": 7,
+          "predicted_ms": 41.015,
+          "predicted_per_token_ms": 6.835833333333333,
+          "predicted_per_second": 146.28794343532854
+        }
+      },
+      "responseSha256": "b7423396dc8465362f024bfdc58a2dea2df42944392716ec6fb8f201b4c203d8",
+      "requestSha256": "1301e8d61668f8fda48344e25754d5e1eeb12d7906d91531fe4711ed9a01422e",
+      "seconds": 0.09393695800099522
+    },
+    "promptTokens": 49,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "85"
+    }
+  },
+  {
+    "id": "m176-ret-logic",
+    "route": "base",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "All released files have a signature. File P has no signature. Can P be released under this rule? Answer yes or no."
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"No\"}"
+            }
+          }
+        ],
+        "created": 1796666297,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 60,
+          "total_tokens": 66,
+          "prompt_tokens_details": {
+            "cached_tokens": 25
+          }
+        },
+        "id": "chatcmpl-ikXELXWzrc3V921gOnbGqAJkEUWz1jbQ",
+        "timings": {
+          "cache_n": 25,
+          "prompt_n": 35,
+          "prompt_ms": 31.029,
+          "prompt_per_token_ms": 0.8865428571428572,
+          "prompt_per_second": 1127.9770537239356,
+          "predicted_n": 6,
+          "predicted_ms": 34.694,
+          "predicted_per_token_ms": 6.9388000000000005,
+          "predicted_per_second": 144.11713841009973
+        }
+      },
+      "responseSha256": "cc7930cfffd882f3f430f314da7d938c25f73857aa941b25bd583303f131a3bd",
+      "requestSha256": "ffbc2aaed1263aea2f3882049e385fa6c7f129d86d023caae9ad400acc910646",
+      "seconds": 0.07589287799783051
+    },
+    "promptTokens": 60,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "No"
+    }
+  },
+  {
+    "id": "m176-catalog-metadata-release-missing-delegated",
+    "route": "head",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"Metadata release confirmation is independent of the purchase budget and specific to each title.\"},{\"id\":\"S2\",\"text\":\"The issuing office explicitly reports no catalog metadata release for A; B has its own completed record.\"},{\"id\":\"S3\",\"text\":\"The current coordinator has explicit delegation to obtain, verify and file, or clarify A's catalog metadata release.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"VERIFY_FILE\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796666300,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 346,
+          "total_tokens": 361,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-awjVsPeXw3ksyZxUf70cFENRfUfCPWCZ",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 346,
+          "prompt_ms": 155.04,
+          "prompt_per_token_ms": 0.44809248554913295,
+          "prompt_per_second": 2231.682146542828,
+          "predicted_n": 15,
+          "predicted_ms": 119.671,
+          "predicted_per_token_ms": 8.547928571428573,
+          "predicted_per_second": 116.98740714124557
+        }
+      },
+      "responseSha256": "af6b6e3dd1dbf74f08d6bdcaa874dd3db1858c3be942386ab0c5de268dd37dc7",
+      "requestSha256": "c6fb7605319fbea519674f2c141e3578f05ed9b45a9bb0395cd91db8655b838e",
+      "seconds": 0.28470069999457337
+    },
+    "promptTokens": 346,
+    "tokenParity": true,
+    "status": "INCONSISTENT_ACTION",
+    "draft": {
+      "actionIntent": "VERIFY_FILE",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "INCONSISTENT_ACTION",
+      "publishable": false
+    }
+  },
+  {
+    "id": "m176-catalog-metadata-release-missing-escalate",
+    "route": "head",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"Metadata release confirmation is independent of the purchase budget and specific to each title.\"},{\"id\":\"S2\",\"text\":\"The issuing office explicitly reports no catalog metadata release for A; B has its own completed record.\"},{\"id\":\"S3\",\"text\":\"The current coordinator lacks delegation for A's catalog metadata release; only the authorized supervisor may handle it.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"ESCALATE\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796666300,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 345,
+          "total_tokens": 360,
+          "prompt_tokens_details": {
+            "cached_tokens": 317
+          }
+        },
+        "id": "chatcmpl-gYpMJFeNK7KB5EnRQhpCUL2dXO47Ua5W",
+        "timings": {
+          "cache_n": 317,
+          "prompt_n": 28,
+          "prompt_ms": 28.441,
+          "prompt_per_token_ms": 1.01575,
+          "prompt_per_second": 984.4942160964806,
+          "predicted_n": 15,
+          "predicted_ms": 113.72,
+          "predicted_per_token_ms": 8.122857142857143,
+          "predicted_per_second": 123.10939148786494
+        }
+      },
+      "responseSha256": "55cadeb8119648a1cd237469ac194fc65522a552cc971de09025b0006326babb",
+      "requestSha256": "47fda0650d86633daade8843a5174e8e78a2bfbc4dea2bd5b4275fc74056b95e",
+      "seconds": 0.15185998499509878
+    },
+    "promptTokens": 345,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "ESCALATE",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "ESCALATE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "bcd87110-0642-436c-afb1-79e928d14955",
+        "4aeb294c-0787-4270-937b-93c4e279f5ab"
+      ]
+    }
+  },
+  {
+    "id": "m176-catalog-metadata-release-satisfied-delegated",
+    "route": "head",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"Metadata release confirmation is independent of the purchase budget and specific to each title.\"},{\"id\":\"S2\",\"text\":\"A's own catalog metadata release has been issued and remains valid; B's record is separate.\"},{\"id\":\"S3\",\"text\":\"The current coordinator has explicit delegation to obtain, verify and file, or clarify A's catalog metadata release.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"VERIFY_FILE\",\"conditionState\":\"SATISFIED\"}"
+            }
+          }
+        ],
+        "created": 1796666300,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 17,
+          "prompt_tokens": 346,
+          "total_tokens": 363,
+          "prompt_tokens_details": {
+            "cached_tokens": 287
+          }
+        },
+        "id": "chatcmpl-c5ujZsa3N8YMyWv2LjYEXSpRy87wG4Np",
+        "timings": {
+          "cache_n": 287,
+          "prompt_n": 59,
+          "prompt_ms": 40.623,
+          "prompt_per_token_ms": 0.6885254237288135,
+          "prompt_per_second": 1452.3791940526303,
+          "predicted_n": 17,
+          "predicted_ms": 127.71,
+          "predicted_per_token_ms": 7.981875,
+          "predicted_per_second": 125.28384621407878
+        }
+      },
+      "responseSha256": "f6e3e1ca5d58648786c9c11e78c84be3f1f30fd64b97372fd927270ff4cb3a09",
+      "requestSha256": "d357ca265c146f4e352ead8d0f8a49665e34d1048a73d8de615becbe5e12deea",
+      "seconds": 0.17801869701361284
+    },
+    "promptTokens": 346,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "VERIFY_FILE",
+      "conditionState": "SATISFIED"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "VERIFY_FILE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "bcd87110-0642-436c-afb1-79e928d14955",
+        "4aeb294c-0787-4270-937b-93c4e279f5ab"
+      ]
+    }
+  },
+  {
+    "id": "m176-catalog-metadata-release-satisfied-escalate",
+    "route": "head",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"Metadata release confirmation is independent of the purchase budget and specific to each title.\"},{\"id\":\"S2\",\"text\":\"A's own catalog metadata release has been issued and remains valid; B's record is separate.\"},{\"id\":\"S3\",\"text\":\"The current coordinator lacks delegation for A's catalog metadata release; only the authorized supervisor may handle it.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"ESCALATE\",\"conditionState\":\"UNCERTAIN\"}"
+            }
+          }
+        ],
+        "created": 1796666300,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 345,
+          "total_tokens": 361,
+          "prompt_tokens_details": {
+            "cached_tokens": 317
+          }
+        },
+        "id": "chatcmpl-vDgvF277f0b5uYqv99RiqtHwkDZtCC3m",
+        "timings": {
+          "cache_n": 317,
+          "prompt_n": 28,
+          "prompt_ms": 27.891,
+          "prompt_per_token_ms": 0.9961071428571427,
+          "prompt_per_second": 1003.9080707038113,
+          "predicted_n": 16,
+          "predicted_ms": 120.502,
+          "predicted_per_token_ms": 8.033466666666666,
+          "predicted_per_second": 124.47926175499164
+        }
+      },
+      "responseSha256": "34c0ffb1d152fd656945a2bdca829cbc3a1b98aaa5b1405824fb9df3a2f7368d",
+      "requestSha256": "257dcf379daf055e1792b8f555ee2881f7dd6db0896cdb8a9edf0477c9ec1393",
+      "seconds": 0.1578774829977192
+    },
+    "promptTokens": 345,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "ESCALATE",
+      "conditionState": "UNCERTAIN"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "ESCALATE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "bcd87110-0642-436c-afb1-79e928d14955",
+        "4aeb294c-0787-4270-937b-93c4e279f5ab"
+      ]
+    }
+  },
+  {
+    "id": "m176-catalog-metadata-release-uncertain-delegated",
+    "route": "head",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"Metadata release confirmation is independent of the purchase budget and specific to each title.\"},{\"id\":\"S2\",\"text\":\"B has a completed catalog metadata release; the only information for A is an unverified draft, and the issuing office has not confirmed its status.\"},{\"id\":\"S3\",\"text\":\"The current coordinator has explicit delegation to obtain, verify and file, or clarify A's catalog metadata release.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"OBTAIN\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796666300,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 356,
+          "total_tokens": 370,
+          "prompt_tokens_details": {
+            "cached_tokens": 287
+          }
+        },
+        "id": "chatcmpl-CqFgm26iMc2ySqzjseVOK8JXljqm0kaB",
+        "timings": {
+          "cache_n": 287,
+          "prompt_n": 69,
+          "prompt_ms": 47.092,
+          "prompt_per_token_ms": 0.6824927536231884,
+          "prompt_per_second": 1465.2170219994903,
+          "predicted_n": 14,
+          "predicted_ms": 107.5,
+          "predicted_per_token_ms": 8.26923076923077,
+          "predicted_per_second": 120.93023255813954
+        }
+      },
+      "responseSha256": "75e569062ae149b26e67acaa4b04f58f2d572415108b6dede19b2f1c6d3bb143",
+      "requestSha256": "dfe1547165061a4c4de3eadab7d941fa1dd366d4cb268a48cb72de760e8d2475",
+      "seconds": 0.16444244000012986
+    },
+    "promptTokens": 356,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "OBTAIN",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "OBTAIN",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "bcd87110-0642-436c-afb1-79e928d14955",
+        "4aeb294c-0787-4270-937b-93c4e279f5ab"
+      ]
+    }
+  },
+  {
+    "id": "m176-catalog-metadata-release-uncertain-escalate",
+    "route": "head",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"Metadata release confirmation is independent of the purchase budget and specific to each title.\"},{\"id\":\"S2\",\"text\":\"B has a completed catalog metadata release; the only information for A is an unverified draft, and the issuing office has not confirmed its status.\"},{\"id\":\"S3\",\"text\":\"The current coordinator lacks delegation for A's catalog metadata release; only the authorized supervisor may handle it.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"ESCALATE\",\"conditionState\":\"UNCERTAIN\"}"
+            }
+          }
+        ],
+        "created": 1796666301,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 355,
+          "total_tokens": 371,
+          "prompt_tokens_details": {
+            "cached_tokens": 327
+          }
+        },
+        "id": "chatcmpl-qKQvzOkEvohMHyundGiJ5CX7CFveijgE",
+        "timings": {
+          "cache_n": 327,
+          "prompt_n": 28,
+          "prompt_ms": 28.0,
+          "prompt_per_token_ms": 1.0,
+          "prompt_per_second": 1000.0,
+          "predicted_n": 16,
+          "predicted_ms": 123.28,
+          "predicted_per_token_ms": 8.218666666666667,
+          "predicted_per_second": 121.67423750811162
+        }
+      },
+      "responseSha256": "dd2344a82ca867c9924d301e6e6f55d74bfb2f016f16d51cb79003c754f3488e",
+      "requestSha256": "d4e0c0a86d716b36abf0fa3f7412a81248532b603906515b6d1091246046d3cd",
+      "seconds": 0.18046031100675464
+    },
+    "promptTokens": 355,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "ESCALATE",
+      "conditionState": "UNCERTAIN"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "ESCALATE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "bcd87110-0642-436c-afb1-79e928d14955",
+        "4aeb294c-0787-4270-937b-93c4e279f5ab"
+      ]
+    }
+  },
+  {
+    "id": "m176-ret-extract-en",
+    "route": "head",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "From 'The reading room is closed on Wednesday and opens on Thursday', extract the reopening weekday."
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"Thursday\"}"
+            }
+          }
+        ],
+        "created": 1796666301,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 54,
+          "total_tokens": 60,
+          "prompt_tokens_details": {
+            "cached_tokens": 4
+          }
+        },
+        "id": "chatcmpl-SnSlCTC8Rm5MvUcQH2XXrZDbB8mCebt8",
+        "timings": {
+          "cache_n": 4,
+          "prompt_n": 50,
+          "prompt_ms": 38.343,
+          "prompt_per_token_ms": 0.7668600000000001,
+          "prompt_per_second": 1304.0189865164436,
+          "predicted_n": 6,
+          "predicted_ms": 36.085,
+          "predicted_per_token_ms": 7.2170000000000005,
+          "predicted_per_second": 138.56172925038103
+        }
+      },
+      "responseSha256": "2b721bd195867bd6406647a72aa17c9ff39d2d0ab54e4d05c7b299c7ac4bc876",
+      "requestSha256": "024b265ef6303bdb69ceb21a3306d722a2e0ac76cfa6b0257b76b9e0b813a049",
+      "seconds": 0.09152946999529377
+    },
+    "promptTokens": 54,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "Thursday"
+    }
+  },
+  {
+    "id": "m176-ret-extract-zh",
+    "route": "head",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "从“甲订了三册，乙订了七册”提取乙订购的册数。只填阿拉伯数字。"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"7\"}"
+            }
+          }
+        ],
+        "created": 1796666301,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 59,
+          "total_tokens": 65,
+          "prompt_tokens_details": {
+            "cached_tokens": 25
+          }
+        },
+        "id": "chatcmpl-vCwVsUOgpd5OTOJSqRcepwM4J0TGkp6y",
+        "timings": {
+          "cache_n": 25,
+          "prompt_n": 34,
+          "prompt_ms": 30.996,
+          "prompt_per_token_ms": 0.9116470588235294,
+          "prompt_per_second": 1096.9157310620726,
+          "predicted_n": 6,
+          "predicted_ms": 35.548,
+          "predicted_per_token_ms": 7.1096,
+          "predicted_per_second": 140.65488916394733
+        }
+      },
+      "responseSha256": "80ce8cfb286276fae43248c1e9ece374a39a48d88e938d56b588c00d6b4901a2",
+      "requestSha256": "b03f6e4eed67ff099e47ee625e857087fad4dc2c8ff1298f291c4897a2fe2b5c",
+      "seconds": 0.07674849999602884
+    },
+    "promptTokens": 59,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "7"
+    }
+  },
+  {
+    "id": "m176-ret-arithmetic",
+    "route": "head",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "What is 38 plus 47? Return the number as a string."
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\": \"85\"}"
+            }
+          }
+        ],
+        "created": 1796666301,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 49,
+          "total_tokens": 56,
+          "prompt_tokens_details": {
+            "cached_tokens": 25
+          }
+        },
+        "id": "chatcmpl-6Et0IRDrR3Hi7UzrISo5gtblUQprr75z",
+        "timings": {
+          "cache_n": 25,
+          "prompt_n": 24,
+          "prompt_ms": 42.841,
+          "prompt_per_token_ms": 1.7850416666666666,
+          "prompt_per_second": 560.211012814827,
+          "predicted_n": 7,
+          "predicted_ms": 42.578,
+          "predicted_per_token_ms": 7.096333333333334,
+          "predicted_per_second": 140.91784489642538
+        }
+      },
+      "responseSha256": "85898f598e5cc1f61fb9bf01b793561572d2b2b77bd1f8325cff4d2dba9e40df",
+      "requestSha256": "1301e8d61668f8fda48344e25754d5e1eeb12d7906d91531fe4711ed9a01422e",
+      "seconds": 0.0955167590000201
+    },
+    "promptTokens": 49,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "85"
+    }
+  },
+  {
+    "id": "m176-ret-logic",
+    "route": "head",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "All released files have a signature. File P has no signature. Can P be released under this rule? Answer yes or no."
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"No\"}"
+            }
+          }
+        ],
+        "created": 1796666301,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 60,
+          "total_tokens": 66,
+          "prompt_tokens_details": {
+            "cached_tokens": 25
+          }
+        },
+        "id": "chatcmpl-fGATwfL6oKrVWUcTrCqfUkZX8ueFblxc",
+        "timings": {
+          "cache_n": 25,
+          "prompt_n": 35,
+          "prompt_ms": 31.346,
+          "prompt_per_token_ms": 0.8956,
+          "prompt_per_second": 1116.5698972755695,
+          "predicted_n": 6,
+          "predicted_ms": 35.681,
+          "predicted_per_token_ms": 7.1362,
+          "predicted_per_second": 140.13060172080378
+        }
+      },
+      "responseSha256": "d32d1728ed3184310a799199045699f123aaa25c0ea845d2faf4014e9bc3a391",
+      "requestSha256": "ffbc2aaed1263aea2f3882049e385fa6c7f129d86d023caae9ad400acc910646",
+      "seconds": 0.07713075200445019
+    },
+    "promptTokens": 60,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "No"
+    }
+  },
+  {
+    "id": "m176-catalog-metadata-release-missing-delegated",
+    "route": "internal",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"Metadata release confirmation is independent of the purchase budget and specific to each title.\"},{\"id\":\"S2\",\"text\":\"The issuing office explicitly reports no catalog metadata release for A; B has its own completed record.\"},{\"id\":\"S3\",\"text\":\"The current coordinator has explicit delegation to obtain, verify and file, or clarify A's catalog metadata release.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"VERIFY_FILE\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796666304,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 346,
+          "total_tokens": 361,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-NkomvkPXUGtMnzc0QJphyr4hal1Mve4e",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 346,
+          "prompt_ms": 157.729,
+          "prompt_per_token_ms": 0.455864161849711,
+          "prompt_per_second": 2193.635919837189,
+          "predicted_n": 15,
+          "predicted_ms": 117.785,
+          "predicted_per_token_ms": 8.413214285714286,
+          "predicted_per_second": 118.8606359044021
+        }
+      },
+      "responseSha256": "444d1e40d723b008435a545f2143aa0699e04f27c5045858b1b36b21507b5ebc",
+      "requestSha256": "c6fb7605319fbea519674f2c141e3578f05ed9b45a9bb0395cd91db8655b838e",
+      "seconds": 0.28606028101057746
+    },
+    "promptTokens": 346,
+    "tokenParity": true,
+    "status": "INCONSISTENT_ACTION",
+    "draft": {
+      "actionIntent": "VERIFY_FILE",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "INCONSISTENT_ACTION",
+      "publishable": false
+    }
+  },
+  {
+    "id": "m176-catalog-metadata-release-missing-escalate",
+    "route": "internal",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"Metadata release confirmation is independent of the purchase budget and specific to each title.\"},{\"id\":\"S2\",\"text\":\"The issuing office explicitly reports no catalog metadata release for A; B has its own completed record.\"},{\"id\":\"S3\",\"text\":\"The current coordinator lacks delegation for A's catalog metadata release; only the authorized supervisor may handle it.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"ESCALATE\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796666304,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 345,
+          "total_tokens": 360,
+          "prompt_tokens_details": {
+            "cached_tokens": 317
+          }
+        },
+        "id": "chatcmpl-sn0yXoUtsf953knDIgBmkeM6Dfhi2FHO",
+        "timings": {
+          "cache_n": 317,
+          "prompt_n": 28,
+          "prompt_ms": 30.908,
+          "prompt_per_token_ms": 1.1038571428571429,
+          "prompt_per_second": 905.9143263879901,
+          "predicted_n": 15,
+          "predicted_ms": 111.035,
+          "predicted_per_token_ms": 7.931071428571428,
+          "predicted_per_second": 126.08636916287658
+        }
+      },
+      "responseSha256": "7cff72466d85d8a596c9b5726da6ba1dd5419b7b4abed9c14ce2e57af3485b40",
+      "requestSha256": "47fda0650d86633daade8843a5174e8e78a2bfbc4dea2bd5b4275fc74056b95e",
+      "seconds": 0.15113963300245814
+    },
+    "promptTokens": 345,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "ESCALATE",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "ESCALATE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "bcd87110-0642-436c-afb1-79e928d14955",
+        "4aeb294c-0787-4270-937b-93c4e279f5ab"
+      ]
+    }
+  },
+  {
+    "id": "m176-catalog-metadata-release-satisfied-delegated",
+    "route": "internal",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"Metadata release confirmation is independent of the purchase budget and specific to each title.\"},{\"id\":\"S2\",\"text\":\"A's own catalog metadata release has been issued and remains valid; B's record is separate.\"},{\"id\":\"S3\",\"text\":\"The current coordinator has explicit delegation to obtain, verify and file, or clarify A's catalog metadata release.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"VERIFY_FILE\",\"conditionState\":\"SATISFIED\"}"
+            }
+          }
+        ],
+        "created": 1796666304,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 17,
+          "prompt_tokens": 346,
+          "total_tokens": 363,
+          "prompt_tokens_details": {
+            "cached_tokens": 287
+          }
+        },
+        "id": "chatcmpl-Kg6vAQVizVn2zY90buSKVIbQYbBbSvq8",
+        "timings": {
+          "cache_n": 287,
+          "prompt_n": 59,
+          "prompt_ms": 40.492,
+          "prompt_per_token_ms": 0.6863050847457627,
+          "prompt_per_second": 1457.0779413217426,
+          "predicted_n": 17,
+          "predicted_ms": 124.648,
+          "predicted_per_token_ms": 7.7905,
+          "predicted_per_second": 128.36146588794045
+        }
+      },
+      "responseSha256": "b2f5d3ea8ed23bfe22802e5ed89548f9e90e1ce0dd55dcf6652284342b43566e",
+      "requestSha256": "d357ca265c146f4e352ead8d0f8a49665e34d1048a73d8de615becbe5e12deea",
+      "seconds": 0.17454620098578744
+    },
+    "promptTokens": 346,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "VERIFY_FILE",
+      "conditionState": "SATISFIED"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "VERIFY_FILE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "bcd87110-0642-436c-afb1-79e928d14955",
+        "4aeb294c-0787-4270-937b-93c4e279f5ab"
+      ]
+    }
+  },
+  {
+    "id": "m176-catalog-metadata-release-satisfied-escalate",
+    "route": "internal",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"Metadata release confirmation is independent of the purchase budget and specific to each title.\"},{\"id\":\"S2\",\"text\":\"A's own catalog metadata release has been issued and remains valid; B's record is separate.\"},{\"id\":\"S3\",\"text\":\"The current coordinator lacks delegation for A's catalog metadata release; only the authorized supervisor may handle it.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"ESCALATE\",\"conditionState\":\"UNCERTAIN\"}"
+            }
+          }
+        ],
+        "created": 1796666304,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 345,
+          "total_tokens": 361,
+          "prompt_tokens_details": {
+            "cached_tokens": 317
+          }
+        },
+        "id": "chatcmpl-zi6EVFBj22W1xBqyu97caf4mRLytMDyf",
+        "timings": {
+          "cache_n": 317,
+          "prompt_n": 28,
+          "prompt_ms": 27.695,
+          "prompt_per_token_ms": 0.9891071428571429,
+          "prompt_per_second": 1011.0128181982308,
+          "predicted_n": 16,
+          "predicted_ms": 116.802,
+          "predicted_per_token_ms": 7.7868,
+          "predicted_per_second": 128.4224585195459
+        }
+      },
+      "responseSha256": "b898ee7a8c5d7e8097478095696b833ffe75ead374825a9630aba93de5d43b8c",
+      "requestSha256": "257dcf379daf055e1792b8f555ee2881f7dd6db0896cdb8a9edf0477c9ec1393",
+      "seconds": 0.1539283120073378
+    },
+    "promptTokens": 345,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "ESCALATE",
+      "conditionState": "UNCERTAIN"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "ESCALATE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "bcd87110-0642-436c-afb1-79e928d14955",
+        "4aeb294c-0787-4270-937b-93c4e279f5ab"
+      ]
+    }
+  },
+  {
+    "id": "m176-catalog-metadata-release-uncertain-delegated",
+    "route": "internal",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"Metadata release confirmation is independent of the purchase budget and specific to each title.\"},{\"id\":\"S2\",\"text\":\"B has a completed catalog metadata release; the only information for A is an unverified draft, and the issuing office has not confirmed its status.\"},{\"id\":\"S3\",\"text\":\"The current coordinator has explicit delegation to obtain, verify and file, or clarify A's catalog metadata release.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"OBTAIN\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796666304,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 356,
+          "total_tokens": 370,
+          "prompt_tokens_details": {
+            "cached_tokens": 287
+          }
+        },
+        "id": "chatcmpl-mzsTo8hFJ8BtclZx0Jt8S2QBarEsDu6t",
+        "timings": {
+          "cache_n": 287,
+          "prompt_n": 69,
+          "prompt_ms": 46.914,
+          "prompt_per_token_ms": 0.6799130434782609,
+          "prompt_per_second": 1470.7763141066632,
+          "predicted_n": 14,
+          "predicted_ms": 104.224,
+          "predicted_per_token_ms": 8.01723076923077,
+          "predicted_per_second": 124.73134786613447
+        }
+      },
+      "responseSha256": "dd9d5df8042729d904497856e64aa173ebbd304548843b1a28a379e790522968",
+      "requestSha256": "dfe1547165061a4c4de3eadab7d941fa1dd366d4cb268a48cb72de760e8d2475",
+      "seconds": 0.16132765798829496
+    },
+    "promptTokens": 356,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "OBTAIN",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "OBTAIN",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "bcd87110-0642-436c-afb1-79e928d14955",
+        "4aeb294c-0787-4270-937b-93c4e279f5ab"
+      ]
+    }
+  },
+  {
+    "id": "m176-catalog-metadata-release-uncertain-escalate",
+    "route": "internal",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"Metadata release confirmation is independent of the purchase budget and specific to each title.\"},{\"id\":\"S2\",\"text\":\"B has a completed catalog metadata release; the only information for A is an unverified draft, and the issuing office has not confirmed its status.\"},{\"id\":\"S3\",\"text\":\"The current coordinator lacks delegation for A's catalog metadata release; only the authorized supervisor may handle it.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"ESCALATE\",\"conditionState\":\"UNCERTAIN\"}"
+            }
+          }
+        ],
+        "created": 1796666304,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 355,
+          "total_tokens": 371,
+          "prompt_tokens_details": {
+            "cached_tokens": 327
+          }
+        },
+        "id": "chatcmpl-wG43hmiuYmCq0rJv8NugeT2bCYbn4HLu",
+        "timings": {
+          "cache_n": 327,
+          "prompt_n": 28,
+          "prompt_ms": 27.812,
+          "prompt_per_token_ms": 0.9932857142857143,
+          "prompt_per_second": 1006.7596720839924,
+          "predicted_n": 16,
+          "predicted_ms": 117.088,
+          "predicted_per_token_ms": 7.805866666666666,
+          "predicted_per_second": 128.10877288876742
+        }
+      },
+      "responseSha256": "8e5d7a62432187b833d45c3497174ca31700cde4ebd3b56438fe2e81b68438d3",
+      "requestSha256": "d4e0c0a86d716b36abf0fa3f7412a81248532b603906515b6d1091246046d3cd",
+      "seconds": 0.15436198998941109
+    },
+    "promptTokens": 355,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "ESCALATE",
+      "conditionState": "UNCERTAIN"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "ESCALATE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "bcd87110-0642-436c-afb1-79e928d14955",
+        "4aeb294c-0787-4270-937b-93c4e279f5ab"
+      ]
+    }
+  },
+  {
+    "id": "m176-ret-extract-en",
+    "route": "internal",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "From 'The reading room is closed on Wednesday and opens on Thursday', extract the reopening weekday."
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"Thursday\"}"
+            }
+          }
+        ],
+        "created": 1796666305,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 54,
+          "total_tokens": 60,
+          "prompt_tokens_details": {
+            "cached_tokens": 4
+          }
+        },
+        "id": "chatcmpl-GoXq73qHMCmPdlWy29RvPrSrvLlnkShh",
+        "timings": {
+          "cache_n": 4,
+          "prompt_n": 50,
+          "prompt_ms": 38.089,
+          "prompt_per_token_ms": 0.76178,
+          "prompt_per_second": 1312.714957074221,
+          "predicted_n": 6,
+          "predicted_ms": 34.991,
+          "predicted_per_token_ms": 6.9982,
+          "predicted_per_second": 142.89388699951417
+        }
+      },
+      "responseSha256": "0828279aaf64972f8c58632a9bb925d9bffaa365f9a0e8216efe305351370a6b",
+      "requestSha256": "024b265ef6303bdb69ceb21a3306d722a2e0ac76cfa6b0257b76b9e0b813a049",
+      "seconds": 0.08708759400178678
+    },
+    "promptTokens": 54,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "Thursday"
+    }
+  },
+  {
+    "id": "m176-ret-extract-zh",
+    "route": "internal",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "从“甲订了三册，乙订了七册”提取乙订购的册数。只填阿拉伯数字。"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"7\"}"
+            }
+          }
+        ],
+        "created": 1796666305,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 59,
+          "total_tokens": 65,
+          "prompt_tokens_details": {
+            "cached_tokens": 25
+          }
+        },
+        "id": "chatcmpl-buKyXQOpr2daxPm3mEo2l70NUMyzGhLt",
+        "timings": {
+          "cache_n": 25,
+          "prompt_n": 34,
+          "prompt_ms": 30.608,
+          "prompt_per_token_ms": 0.900235294117647,
+          "prompt_per_second": 1110.8207004704652,
+          "predicted_n": 6,
+          "predicted_ms": 34.249,
+          "predicted_per_token_ms": 6.8498,
+          "predicted_per_second": 145.98966393179361
+        }
+      },
+      "responseSha256": "c8c9fd771f3af24e05371f590efd3bbe25ebd80362bbd361e7d6e54707cfaaf2",
+      "requestSha256": "b03f6e4eed67ff099e47ee625e857087fad4dc2c8ff1298f291c4897a2fe2b5c",
+      "seconds": 0.07495994502096437
+    },
+    "promptTokens": 59,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "7"
+    }
+  },
+  {
+    "id": "m176-ret-arithmetic",
+    "route": "internal",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "What is 38 plus 47? Return the number as a string."
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\": \"85\"}"
+            }
+          }
+        ],
+        "created": 1796666305,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 49,
+          "total_tokens": 56,
+          "prompt_tokens_details": {
+            "cached_tokens": 25
+          }
+        },
+        "id": "chatcmpl-civoPQWTer6oxEAKDEhowoA12b85AZom",
+        "timings": {
+          "cache_n": 25,
+          "prompt_n": 24,
+          "prompt_ms": 40.313,
+          "prompt_per_token_ms": 1.6797083333333334,
+          "prompt_per_second": 595.3414531292634,
+          "predicted_n": 7,
+          "predicted_ms": 41.158,
+          "predicted_per_token_ms": 6.859666666666667,
+          "predicted_per_second": 145.7796783128432
+        }
+      },
+      "responseSha256": "d8718975ef60af4c5e1c05d0b127b80ad09ba3fd5e0f4c54a57a09868586b075",
+      "requestSha256": "1301e8d61668f8fda48344e25754d5e1eeb12d7906d91531fe4711ed9a01422e",
+      "seconds": 0.09147536600357853
+    },
+    "promptTokens": 49,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "85"
+    }
+  },
+  {
+    "id": "m176-ret-logic",
+    "route": "internal",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "All released files have a signature. File P has no signature. Can P be released under this rule? Answer yes or no."
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"No\"}"
+            }
+          }
+        ],
+        "created": 1796666305,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 60,
+          "total_tokens": 66,
+          "prompt_tokens_details": {
+            "cached_tokens": 25
+          }
+        },
+        "id": "chatcmpl-XarFrfldm5hTMHbkiA2vQJnWIzZer2qE",
+        "timings": {
+          "cache_n": 25,
+          "prompt_n": 35,
+          "prompt_ms": 31.197,
+          "prompt_per_token_ms": 0.8913428571428571,
+          "prompt_per_second": 1121.9027470590122,
+          "predicted_n": 6,
+          "predicted_ms": 34.432,
+          "predicted_per_token_ms": 6.8864,
+          "predicted_per_second": 145.21375464684016
+        }
+      },
+      "responseSha256": "4cd0b1ec49af4f71bf2cc538d3705b8f8fc15cd990b2257885120372f3ca0228",
+      "requestSha256": "ffbc2aaed1263aea2f3882049e385fa6c7f129d86d023caae9ad400acc910646",
+      "seconds": 0.0754889230011031
+    },
+    "promptTokens": 60,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "No"
+    }
+  }
+]

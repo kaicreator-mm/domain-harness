@@ -1,0 +1,304 @@
+{
+  "schema": "dh-m176-native-reload/v1",
+  "routes": {
+    "head": {
+      "parts": {
+        "train": {
+          "tokens": 192,
+          "baseCE": 0.35227445761362713,
+          "adaptedCE": 0.25608329971631366,
+          "predictedCE": 0.25608327488104504,
+          "rows": [
+            {
+              "id": "m176-accessibility-format-attestation-missing-delegated",
+              "max": 4.76837158203125e-07,
+              "rms": 6.2136251699485e-10,
+              "ceAbs": 0.0,
+              "routeExact": true
+            },
+            {
+              "id": "m176-accessibility-format-attestation-missing-escalate",
+              "max": 1.9073486328125e-06,
+              "rms": 1.7107054661735788e-09,
+              "ceAbs": 0.0,
+              "routeExact": true
+            },
+            {
+              "id": "m176-accessibility-format-attestation-satisfied-delegated",
+              "max": 4.76837158203125e-07,
+              "rms": 7.48308193188052e-10,
+              "ceAbs": 0.0,
+              "routeExact": true
+            },
+            {
+              "id": "m176-accessibility-format-attestation-satisfied-escalate",
+              "max": 1.9073486328125e-06,
+              "rms": 1.5630430283408714e-09,
+              "ceAbs": 0.0,
+              "routeExact": true
+            },
+            {
+              "id": "m176-accessibility-format-attestation-uncertain-delegated",
+              "max": 1.9073486328125e-06,
+              "rms": 1.5673752296052612e-09,
+              "ceAbs": 8.414773380055148e-08,
+              "routeExact": true
+            },
+            {
+              "id": "m176-accessibility-format-attestation-uncertain-escalate",
+              "max": 1.9073486328125e-06,
+              "rms": 1.5842556155831744e-09,
+              "ceAbs": 1.1920928955078125e-07,
+              "routeExact": true
+            },
+            {
+              "id": "m176-archival-reproduction-consent-missing-delegated",
+              "max": 4.76837158203125e-07,
+              "rms": 7.968715132200543e-10,
+              "ceAbs": 0.0,
+              "routeExact": true
+            },
+            {
+              "id": "m176-archival-reproduction-consent-missing-escalate",
+              "max": 1.9073486328125e-06,
+              "rms": 1.4913431600760418e-09,
+              "ceAbs": 1.2715657552083333e-07,
+              "routeExact": true
+            },
+            {
+              "id": "m176-archival-reproduction-consent-satisfied-delegated",
+              "max": 9.5367431640625e-07,
+              "rms": 1.2002049354364885e-09,
+              "ceAbs": 0.0,
+              "routeExact": true
+            },
+            {
+              "id": "m176-archival-reproduction-consent-satisfied-escalate",
+              "max": 4.76837158203125e-07,
+              "rms": 5.981893314022102e-10,
+              "ceAbs": 0.0,
+              "routeExact": true
+            },
+            {
+              "id": "m176-archival-reproduction-consent-uncertain-delegated",
+              "max": 1.9073486328125e-06,
+              "rms": 1.521694326100942e-09,
+              "ceAbs": 2.8049244600183823e-08,
+              "routeExact": true
+            },
+            {
+              "id": "m176-archival-reproduction-consent-uncertain-escalate",
+              "max": 9.5367431640625e-07,
+              "rms": 1.071440824951253e-09,
+              "ceAbs": 0.0,
+              "routeExact": true
+            }
+          ],
+          "parityPass": true
+        },
+        "cal": {
+          "tokens": 96,
+          "baseCE": 0.40447503825028736,
+          "adaptedCE": 0.2967815001805623,
+          "predictedCE": 0.2967815026640892,
+          "rows": [
+            {
+              "id": "m176-binding-durability-assessment-missing-delegated",
+              "max": 9.5367431640625e-07,
+              "rms": 1.2038721131091279e-09,
+              "ceAbs": 0.0,
+              "routeExact": true
+            },
+            {
+              "id": "m176-binding-durability-assessment-missing-escalate",
+              "max": 9.5367431640625e-07,
+              "rms": 8.180349730935177e-10,
+              "ceAbs": 0.0,
+              "routeExact": true
+            },
+            {
+              "id": "m176-binding-durability-assessment-satisfied-delegated",
+              "max": 4.76837158203125e-07,
+              "rms": 7.918495303904649e-10,
+              "ceAbs": 0.0,
+              "routeExact": true
+            },
+            {
+              "id": "m176-binding-durability-assessment-satisfied-escalate",
+              "max": 9.5367431640625e-07,
+              "rms": 1.1640333141826886e-09,
+              "ceAbs": 0.0,
+              "routeExact": true
+            },
+            {
+              "id": "m176-binding-durability-assessment-uncertain-delegated",
+              "max": 9.5367431640625e-07,
+              "rms": 1.056511766961421e-09,
+              "ceAbs": 0.0,
+              "routeExact": true
+            },
+            {
+              "id": "m176-binding-durability-assessment-uncertain-escalate",
+              "max": 1.9073486328125e-06,
+              "rms": 1.7761145887362773e-09,
+              "ceAbs": 1.4901161193847656e-08,
+              "routeExact": true
+            }
+          ],
+          "parityPass": true
+        }
+      },
+      "accepted": true
+    },
+    "internal": {
+      "parts": {
+        "train": {
+          "tokens": 192,
+          "baseCE": 0.35227445761362713,
+          "adaptedCE": 0.3304149496058623,
+          "predictedCE": 0.3304174331327279,
+          "rows": [
+            {
+              "id": "m176-accessibility-format-attestation-missing-delegated",
+              "max": 0.004853248596191406,
+              "rms": 0.00026203098241239786,
+              "ceAbs": 6.811959402901785e-08,
+              "routeExact": true
+            },
+            {
+              "id": "m176-accessibility-format-attestation-missing-escalate",
+              "max": 0.003271818161010742,
+              "rms": 0.000150359352119267,
+              "ceAbs": 1.2715657552083333e-07,
+              "routeExact": true
+            },
+            {
+              "id": "m176-accessibility-format-attestation-satisfied-delegated",
+              "max": 0.005441725254058838,
+              "rms": 0.000292703858576715,
+              "ceAbs": 5.609848920036765e-07,
+              "routeExact": true
+            },
+            {
+              "id": "m176-accessibility-format-attestation-satisfied-escalate",
+              "max": 0.02614307403564453,
+              "rms": 0.0015298264333978295,
+              "ceAbs": 1.1219697840073529e-07,
+              "routeExact": true
+            },
+            {
+              "id": "m176-accessibility-format-attestation-uncertain-delegated",
+              "max": 0.019614696502685547,
+              "rms": 0.0010696068638935685,
+              "ceAbs": 9.533938239602481e-05,
+              "routeExact": true
+            },
+            {
+              "id": "m176-accessibility-format-attestation-uncertain-escalate",
+              "max": 0.018008947372436523,
+              "rms": 0.000989882624708116,
+              "ceAbs": 3.516674041748047e-06,
+              "routeExact": true
+            },
+            {
+              "id": "m176-archival-reproduction-consent-missing-delegated",
+              "max": 0.01757979393005371,
+              "rms": 0.0010207274463027716,
+              "ceAbs": 5.340576171875e-05,
+              "routeExact": true
+            },
+            {
+              "id": "m176-archival-reproduction-consent-missing-escalate",
+              "max": 0.06733322143554688,
+              "rms": 0.003048107260838151,
+              "ceAbs": 6.386439005533854e-05,
+              "routeExact": true
+            },
+            {
+              "id": "m176-archival-reproduction-consent-satisfied-delegated",
+              "max": 0.04587268829345703,
+              "rms": 0.0021726605482399464,
+              "ceAbs": 1.9634471220128676e-07,
+              "routeExact": true
+            },
+            {
+              "id": "m176-archival-reproduction-consent-satisfied-escalate",
+              "max": 0.014270544052124023,
+              "rms": 0.001000531599856913,
+              "ceAbs": 2.1878410788143383e-05,
+              "routeExact": true
+            },
+            {
+              "id": "m176-archival-reproduction-consent-uncertain-delegated",
+              "max": 0.003833293914794922,
+              "rms": 0.000202909141080454,
+              "ceAbs": 3.365909352022059e-07,
+              "routeExact": true
+            },
+            {
+              "id": "m176-archival-reproduction-consent-uncertain-escalate",
+              "max": 0.00859212875366211,
+              "rms": 0.0006413829396478832,
+              "ceAbs": 1.9371509552001953e-06,
+              "routeExact": true
+            }
+          ],
+          "parityPass": true
+        },
+        "cal": {
+          "tokens": 96,
+          "baseCE": 0.40447503825028736,
+          "adaptedCE": 0.38440220306317013,
+          "predictedCE": 0.3844041774670283,
+          "rows": [
+            {
+              "id": "m176-binding-durability-assessment-missing-delegated",
+              "max": 0.043059587478637695,
+              "rms": 0.0027449920307844877,
+              "ceAbs": 4.30856432233538e-06,
+              "routeExact": true
+            },
+            {
+              "id": "m176-binding-durability-assessment-missing-escalate",
+              "max": 0.012460708618164062,
+              "rms": 0.0010089401621371508,
+              "ceAbs": 1.2715657552083333e-07,
+              "routeExact": true
+            },
+            {
+              "id": "m176-binding-durability-assessment-satisfied-delegated",
+              "max": 0.011245250701904297,
+              "rms": 0.0008099270635284483,
+              "ceAbs": 7.180606617647059e-06,
+              "routeExact": true
+            },
+            {
+              "id": "m176-binding-durability-assessment-satisfied-escalate",
+              "max": 0.03453671932220459,
+              "rms": 0.0017258611042052507,
+              "ceAbs": 1.9634471220128674e-06,
+              "routeExact": true
+            },
+            {
+              "id": "m176-binding-durability-assessment-uncertain-delegated",
+              "max": 0.00475311279296875,
+              "rms": 0.00019875055295415223,
+              "ceAbs": 1.1219697840073529e-07,
+              "routeExact": true
+            },
+            {
+              "id": "m176-binding-durability-assessment-uncertain-escalate",
+              "max": 0.011715888977050781,
+              "rms": 0.0008328135591000319,
+              "ceAbs": 5.900859832763672e-06,
+              "routeExact": true
+            }
+          ],
+          "parityPass": true
+        }
+      },
+      "accepted": true
+    }
+  },
+  "limit": "One normalized B update; A fixed. No qualification."
+}

@@ -44,3 +44,12 @@
  
 ## 后续直接可执行工作
 M176：新业务族/实际 native 收据、相同 train/cal 的 head 与 internal STE；先验证真实监督 token 形态下的 kernel/输出 mask/前向一致性，再进行有限步 actual gradient update/native loss 检查、独立重载、真实自回归业务比较。原正式质量门、#1859 pause 及 44/68 保持。
+
+
+## E08 训练输出几何与低资源实际梯度适配（M176）
+- **输出几何与序列长度分离**：模型的上下文可长，但最后一层被监督的输出 token 数决定后缀计算形态。先整段 prompt 只请求末位输出，再保留 KV，每次 teacher-forced 1–2 个输出位置，避免直接转入未验证的大批 MMQ 路径。只训练 assistant JSON/EOG，不给 prompt token 监督；核定 token prefix、EOG、目标位置、每步 output count 及真实边界，避免漏首 token 或重复。M176 从 4 技术 token 扩展到 288 业务监督 token，18/18 原生一致性通过，max .04597；这是已验证的小输出几何，不是所有 batch/硬件的证明。
+- **冻结前缀复用**：原生 V100 采集 gated attention、残差、route、FFN、norm 和全词表 logits；CPU 对实际选中专家分组重放，缓存解量化权重，STE 反传至适配器；输出头直接使用同样的原生 norm/logit 作为固定基线。分别验证基线和独立加载，不把代理 loss 当真实 loss。M176 原生采集峰9677MiB；重载峰10191MiB；无须重新下载基模。
+- **比较口径**：相同训练/校准和 rank、同一次 B 归一化更新（norm .2），head 522240 和 internal 8192 参数梯度，真实 train/cal 都改善；但一阶等参数范数不代表等函数变化，容量和训练步数不同，不宣称 head 或 internal 最优。初始 B=0 时 A 梯度为零，本次固定 A 非完整多步 LoRA。后续单独记录 A/B 更新、函数空间变化、资源及原生门控。
+- **重载及评价**：两路线真实 train/cal 18/18 parity，内部最大logit误差 .06733；实际 matched 30 generation，原始/输出头/内部的 joint 均3/6，pair 0/3，retention4/4，决策完全相同。损失下降却不跨越决策边界，因此下阶段优先可判别状态/动作 token、候选 margin 或条件目标，而非继续用整段JSON平均CE作为唯一优化目标。新家族训练、校准只门控，不用现有dev调整；独立复载并补 zero-scale 检查。宿主确定性验证与模型收益分开。
+- **证据粒度**：大体积 frozen tensors 持久化在实际工作节点，438份native文件SHA核验；Git保存模型指纹、张量hash manifests、编译样本、adapter及factors、实际输出和评分。不能把仅保存哈希描述为完整原始张量已上传。资源受限时保持可重复生成与验证路径，证据归档不影响业务安全门。
+- 证据：[M176 terminal](r53-modern-dm2/m176-terminal.json)。仍是同作者、单 dev 家族6条、4个窄保留控制；本轮不作正式产品资格或模型采用。

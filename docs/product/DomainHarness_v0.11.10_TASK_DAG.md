@@ -401,3 +401,7 @@ V100 native final-layer capture and CPU differentiable suffix gradient probe pas
 
 ### M175 actual scoped quantization-aware technical admission
 Native repeat exact; FP32 absolute/delta 0/2,0/4; Q8 STE absolute/delta 2/2,4/4. No business training or qualification. [Receipt](../../examples/evolution/decision-model/r53-modern-dm2/m175-terminal.json). [Model processing experience](../../examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md). Original gates and 44/68 unchanged.
+
+
+### M176 actual matched head/internal STE training
+24 rows/8 native calls, 288 train/cal assistant tokens; both actual rank4 B updates, independent reload 18/18 each, 30 matched generations, joint3/6 all routes; no decision gain. [Receipt](../../examples/evolution/decision-model/r53-modern-dm2/m176-terminal.json). [Experience E08](../../examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md). Original gates and 44/68 unchanged.

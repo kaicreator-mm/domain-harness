@@ -9104,6 +9104,19 @@
       "trainingUpdates": 0,
       "actualBusinessModelCalls": 0,
       "originalGates": "UNCHANGED"
+    },
+    "m176": {
+      "status": "ACTUAL_MATCHED_HEAD_AND_INTERNAL_STE_FIT_RELOAD_PASS_NO_BUSINESS_GAIN",
+      "receipt": "examples/evolution/decision-model/r53-modern-dm2/m176-terminal.json",
+      "nativeBusinessData": "24_ROWS_8_NATIVE_CALLS_0_EFFECTS",
+      "geometry": "PASS_18_OF_18_288_TOKENS",
+      "actualTrainingUpdates": 2,
+      "headReload": "PASS_18_OF_18",
+      "internalReload": "PASS_18_OF_18",
+      "actualBusinessModelCalls": 30,
+      "decisionGain": "NONE_JOINT_3_OF_6_ALL",
+      "experience": "examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md",
+      "originalGates": "UNCHANGED"
     }
   }
 }

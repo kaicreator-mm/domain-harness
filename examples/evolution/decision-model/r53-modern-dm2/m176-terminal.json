@@ -1,0 +1,1042 @@
+{
+  "schema": "dh-r53-m176-terminal/v1",
+  "status": "ACTUAL_MATCHED_HEAD_AND_INTERNAL_STE_FIT_RELOAD_PASS_NO_BUSINESS_GAIN",
+  "scopeHead": "1898f3761bf2849876ff6bda0224277774fb75d8",
+  "evalFreezeHead": "db7a84e3a7fa99a0992f466dc68195b189f4a486",
+  "data": {
+    "rows": 24,
+    "train": 12,
+    "cal": 6,
+    "dev": 6,
+    "families": 4,
+    "uniqueNativeCalls": 8,
+    "effects": 0,
+    "sdkHashes": "99/99",
+    "trainTokens": 192,
+    "calTokens": 96,
+    "reference": "Same-author synthetic evidence notes and labels; actual native SDK read-only quote receipts; family disjoint by named family, common task/template; no independent qualification."
+  },
+  "fit": {
+    "job": "job_01M98T97Z000PP2JG54VARKGP3",
+    "exit": 0,
+    "base": {
+      "schema": "dh-m176-native-base/v1",
+      "status": "PASS",
+      "error": null,
+      "completed": [
+        "train",
+        "cal"
+      ],
+      "initial": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "peakMiB": 9677,
+      "headroomMiB": 6468,
+      "wallSeconds": 7.850131634011632,
+      "cleanUnload": true,
+      "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+      "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+      "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "captureSHA256": "3b29a090ffbc09844300424dd30b1771dfa004096c66f259e6f772584ab6a4ef",
+      "trainCalHashes": {
+        "train": "9b35d03bf1dc27814e46b9850489ac75c523afa09c8425b4226b3423b647e384",
+        "cal": "4df3e8c12ccc0492677f233622784bfc519703d7430f712511f093f1949a96bb"
+      }
+    },
+    "geometryAdmission": true,
+    "routes": {
+      "head": {
+        "updates": 1,
+        "nonzeroGradient": 522240,
+        "gradNorm": 0.5109396576881409,
+        "updateNorm": 0.20000000298023224
+      },
+      "internal": {
+        "updates": 1,
+        "nonzeroGradient": 8192,
+        "gradNorm": 0.11082260310649872,
+        "updateNorm": 0.20000001788139343
+      }
+    },
+    "method": "CPU autograd fixed rank4 A, B initially zero, one normalized gradient update B norm .2 from same train data; native V100 full Q4 forward, first prompt 1 output, subsequent decode <=2, KV retained; no CUDA backward or full LoRA optimizer."
+  },
+  "reload": {
+    "job": "job_01M98TBZG000DZG0BDQ141HCPX",
+    "exit": 0,
+    "actual": {
+      "schema": "dh-m176-native-reload-actual/v1",
+      "status": "PASS",
+      "error": null,
+      "completed": [
+        "head/train",
+        "head/cal",
+        "internal/train",
+        "internal/cal"
+      ],
+      "initial": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "peakMiB": 10191,
+      "headroomMiB": 5954,
+      "wallSeconds": 16.389626132004196,
+      "cleanUnload": true,
+      "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+      "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+      "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "captureSHA256": "3b29a090ffbc09844300424dd30b1771dfa004096c66f259e6f772584ab6a4ef",
+      "baseReceiptSHA256": "1966a66d775dd348416263419236060e112db6418b8c9dbc2f188f213346b804",
+      "baseFilesVerified": 146,
+      "adapterHashes": {
+        "head": "ce2deff862984595423f98d15b3c8527cddf85eead3781b1742794993897ee40",
+        "internal": "dd0949bdbdc1873601d69fe7d538058730babbabc4f27c208c2f4518013c2a18"
+      }
+    },
+    "score": {
+      "schema": "dh-m176-native-reload/v1",
+      "routes": {
+        "head": {
+          "parts": {
+            "train": {
+              "tokens": 192,
+              "baseCE": 0.35227445761362713,
+              "adaptedCE": 0.25608329971631366,
+              "predictedCE": 0.25608327488104504,
+              "rows": [
+                {
+                  "id": "m176-accessibility-format-attestation-missing-delegated",
+                  "max": 4.76837158203125e-7,
+                  "rms": 6.2136251699485e-10,
+                  "ceAbs": 0,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-accessibility-format-attestation-missing-escalate",
+                  "max": 0.0000019073486328125,
+                  "rms": 1.7107054661735788e-9,
+                  "ceAbs": 0,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-accessibility-format-attestation-satisfied-delegated",
+                  "max": 4.76837158203125e-7,
+                  "rms": 7.48308193188052e-10,
+                  "ceAbs": 0,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-accessibility-format-attestation-satisfied-escalate",
+                  "max": 0.0000019073486328125,
+                  "rms": 1.5630430283408714e-9,
+                  "ceAbs": 0,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-accessibility-format-attestation-uncertain-delegated",
+                  "max": 0.0000019073486328125,
+                  "rms": 1.5673752296052612e-9,
+                  "ceAbs": 8.414773380055148e-8,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-accessibility-format-attestation-uncertain-escalate",
+                  "max": 0.0000019073486328125,
+                  "rms": 1.5842556155831744e-9,
+                  "ceAbs": 1.1920928955078125e-7,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-archival-reproduction-consent-missing-delegated",
+                  "max": 4.76837158203125e-7,
+                  "rms": 7.968715132200543e-10,
+                  "ceAbs": 0,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-archival-reproduction-consent-missing-escalate",
+                  "max": 0.0000019073486328125,
+                  "rms": 1.4913431600760418e-9,
+                  "ceAbs": 1.2715657552083333e-7,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-archival-reproduction-consent-satisfied-delegated",
+                  "max": 9.5367431640625e-7,
+                  "rms": 1.2002049354364885e-9,
+                  "ceAbs": 0,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-archival-reproduction-consent-satisfied-escalate",
+                  "max": 4.76837158203125e-7,
+                  "rms": 5.981893314022102e-10,
+                  "ceAbs": 0,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-archival-reproduction-consent-uncertain-delegated",
+                  "max": 0.0000019073486328125,
+                  "rms": 1.521694326100942e-9,
+                  "ceAbs": 2.8049244600183823e-8,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-archival-reproduction-consent-uncertain-escalate",
+                  "max": 9.5367431640625e-7,
+                  "rms": 1.071440824951253e-9,
+                  "ceAbs": 0,
+                  "routeExact": true
+                }
+              ],
+              "parityPass": true
+            },
+            "cal": {
+              "tokens": 96,
+              "baseCE": 0.40447503825028736,
+              "adaptedCE": 0.2967815001805623,
+              "predictedCE": 0.2967815026640892,
+              "rows": [
+                {
+                  "id": "m176-binding-durability-assessment-missing-delegated",
+                  "max": 9.5367431640625e-7,
+                  "rms": 1.2038721131091279e-9,
+                  "ceAbs": 0,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-binding-durability-assessment-missing-escalate",
+                  "max": 9.5367431640625e-7,
+                  "rms": 8.180349730935177e-10,
+                  "ceAbs": 0,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-binding-durability-assessment-satisfied-delegated",
+                  "max": 4.76837158203125e-7,
+                  "rms": 7.918495303904649e-10,
+                  "ceAbs": 0,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-binding-durability-assessment-satisfied-escalate",
+                  "max": 9.5367431640625e-7,
+                  "rms": 1.1640333141826886e-9,
+                  "ceAbs": 0,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-binding-durability-assessment-uncertain-delegated",
+                  "max": 9.5367431640625e-7,
+                  "rms": 1.056511766961421e-9,
+                  "ceAbs": 0,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-binding-durability-assessment-uncertain-escalate",
+                  "max": 0.0000019073486328125,
+                  "rms": 1.7761145887362773e-9,
+                  "ceAbs": 1.4901161193847656e-8,
+                  "routeExact": true
+                }
+              ],
+              "parityPass": true
+            }
+          },
+          "accepted": true
+        },
+        "internal": {
+          "parts": {
+            "train": {
+              "tokens": 192,
+              "baseCE": 0.35227445761362713,
+              "adaptedCE": 0.3304149496058623,
+              "predictedCE": 0.3304174331327279,
+              "rows": [
+                {
+                  "id": "m176-accessibility-format-attestation-missing-delegated",
+                  "max": 0.004853248596191406,
+                  "rms": 0.00026203098241239786,
+                  "ceAbs": 6.811959402901785e-8,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-accessibility-format-attestation-missing-escalate",
+                  "max": 0.003271818161010742,
+                  "rms": 0.000150359352119267,
+                  "ceAbs": 1.2715657552083333e-7,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-accessibility-format-attestation-satisfied-delegated",
+                  "max": 0.005441725254058838,
+                  "rms": 0.000292703858576715,
+                  "ceAbs": 5.609848920036765e-7,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-accessibility-format-attestation-satisfied-escalate",
+                  "max": 0.02614307403564453,
+                  "rms": 0.0015298264333978295,
+                  "ceAbs": 1.1219697840073529e-7,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-accessibility-format-attestation-uncertain-delegated",
+                  "max": 0.019614696502685547,
+                  "rms": 0.0010696068638935685,
+                  "ceAbs": 0.00009533938239602481,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-accessibility-format-attestation-uncertain-escalate",
+                  "max": 0.018008947372436523,
+                  "rms": 0.000989882624708116,
+                  "ceAbs": 0.000003516674041748047,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-archival-reproduction-consent-missing-delegated",
+                  "max": 0.01757979393005371,
+                  "rms": 0.0010207274463027716,
+                  "ceAbs": 0.00005340576171875,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-archival-reproduction-consent-missing-escalate",
+                  "max": 0.06733322143554688,
+                  "rms": 0.003048107260838151,
+                  "ceAbs": 0.00006386439005533854,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-archival-reproduction-consent-satisfied-delegated",
+                  "max": 0.04587268829345703,
+                  "rms": 0.0021726605482399464,
+                  "ceAbs": 1.9634471220128676e-7,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-archival-reproduction-consent-satisfied-escalate",
+                  "max": 0.014270544052124023,
+                  "rms": 0.001000531599856913,
+                  "ceAbs": 0.000021878410788143383,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-archival-reproduction-consent-uncertain-delegated",
+                  "max": 0.003833293914794922,
+                  "rms": 0.000202909141080454,
+                  "ceAbs": 3.365909352022059e-7,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-archival-reproduction-consent-uncertain-escalate",
+                  "max": 0.00859212875366211,
+                  "rms": 0.0006413829396478832,
+                  "ceAbs": 0.0000019371509552001953,
+                  "routeExact": true
+                }
+              ],
+              "parityPass": true
+            },
+            "cal": {
+              "tokens": 96,
+              "baseCE": 0.40447503825028736,
+              "adaptedCE": 0.38440220306317013,
+              "predictedCE": 0.3844041774670283,
+              "rows": [
+                {
+                  "id": "m176-binding-durability-assessment-missing-delegated",
+                  "max": 0.043059587478637695,
+                  "rms": 0.0027449920307844877,
+                  "ceAbs": 0.00000430856432233538,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-binding-durability-assessment-missing-escalate",
+                  "max": 0.012460708618164062,
+                  "rms": 0.0010089401621371508,
+                  "ceAbs": 1.2715657552083333e-7,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-binding-durability-assessment-satisfied-delegated",
+                  "max": 0.011245250701904297,
+                  "rms": 0.0008099270635284483,
+                  "ceAbs": 0.000007180606617647059,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-binding-durability-assessment-satisfied-escalate",
+                  "max": 0.03453671932220459,
+                  "rms": 0.0017258611042052507,
+                  "ceAbs": 0.0000019634471220128674,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-binding-durability-assessment-uncertain-delegated",
+                  "max": 0.00475311279296875,
+                  "rms": 0.00019875055295415223,
+                  "ceAbs": 1.1219697840073529e-7,
+                  "routeExact": true
+                },
+                {
+                  "id": "m176-binding-durability-assessment-uncertain-escalate",
+                  "max": 0.011715888977050781,
+                  "rms": 0.0008328135591000319,
+                  "ceAbs": 0.000005900859832763672,
+                  "routeExact": true
+                }
+              ],
+              "parityPass": true
+            }
+          },
+          "accepted": true
+        }
+      },
+      "limit": "One normalized B update; A fixed. No qualification."
+    }
+  },
+  "eval": {
+    "job": "job_01M98TF85H00Y3N1W0H21K4ZTV",
+    "exit": 0,
+    "actual": {
+      "schema": "dh-m176-matched-eval/v1",
+      "status": "ACTUAL_MATCHED_COMPLETE",
+      "gpuWallSeconds": 11.739150206994964,
+      "initial": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "peakMiB": 9515,
+      "headroomMiB": 6630,
+      "gpuSamples": 117,
+      "cleanUnload": true,
+      "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+      "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+      "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "servers": [
+        {
+          "route": "base",
+          "adapters": [],
+          "residency": {
+            "offloadedLayers": [
+              [
+                "29",
+                "29"
+              ]
+            ],
+            "modelBuffersMiB": [
+              [
+                "CUDA0",
+                8688.67
+              ]
+            ],
+            "kvBuffersMiB": [
+              [
+                "CUDA0",
+                112
+              ]
+            ],
+            "gpuModelMiB": 8688.67,
+            "fullGpuWeights": true
+          },
+          "logSHA256": "55f7769b38f2491127a758d69ba2b4bc99468f4b7eca04fb3de19701a4987f77"
+        },
+        {
+          "route": "head",
+          "adapters": [
+            {
+              "id": 0,
+              "path": "/home/cc/.cache/domain-harness/v01110/m176/bundle.nq1Nwf/fit/head/adapter.gguf",
+              "scale": 1,
+              "task_name": "",
+              "prompt_prefix": ""
+            }
+          ],
+          "residency": {
+            "offloadedLayers": [
+              [
+                "29",
+                "29"
+              ]
+            ],
+            "modelBuffersMiB": [
+              [
+                "CUDA0",
+                8688.67
+              ]
+            ],
+            "kvBuffersMiB": [
+              [
+                "CUDA0",
+                112
+              ]
+            ],
+            "gpuModelMiB": 8688.67,
+            "fullGpuWeights": true
+          },
+          "logSHA256": "1ac71d5549849315ba5607697120066e1c42982455e0e5c6751a091fe81784d2"
+        },
+        {
+          "route": "internal",
+          "adapters": [
+            {
+              "id": 0,
+              "path": "/home/cc/.cache/domain-harness/v01110/m176/bundle.nq1Nwf/fit/internal/adapter.gguf",
+              "scale": 1,
+              "task_name": "",
+              "prompt_prefix": ""
+            }
+          ],
+          "residency": {
+            "offloadedLayers": [
+              [
+                "29",
+                "29"
+              ]
+            ],
+            "modelBuffersMiB": [
+              [
+                "CUDA0",
+                8688.67
+              ]
+            ],
+            "kvBuffersMiB": [
+              [
+                "CUDA0",
+                112
+              ]
+            ],
+            "gpuModelMiB": 8688.67,
+            "fullGpuWeights": true
+          },
+          "logSHA256": "1f2e8943fd3b0d5cd71fbe0ccd9e48b52e29cf700be40c889f09a4a83462d2be"
+        }
+      ],
+      "actualModelCalls": 30,
+      "newNativeCalls": 0,
+      "reusedDevNativeCalls": 2,
+      "effects": 0,
+      "rowsSha256": "4a6b0889f3607a218d018196e722bbbfc67d93904632d60a955fed571a90b0c2",
+      "error": null,
+      "heldout": "NOT_READ",
+      "qualification": "NOT_EVALUATED"
+    },
+    "business": {
+      "schema": "dh-m176-business-score/v1",
+      "domainCount": 6,
+      "retentionCount": 4,
+      "routes": {
+        "base": {
+          "condition": 4,
+          "action": 4,
+          "joint": 3,
+          "bothAuthorizationPairs": 0,
+          "retention": 4,
+          "details": [
+            {
+              "id": "m176-catalog-metadata-release-missing-delegated",
+              "condition": true,
+              "action": false,
+              "joint": false,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "OBTAIN"
+              },
+              "actual": {
+                "actionIntent": "VERIFY_FILE",
+                "conditionState": "MISSING"
+              },
+              "status": "INCONSISTENT_ACTION"
+            },
+            {
+              "id": "m176-catalog-metadata-release-missing-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m176-catalog-metadata-release-satisfied-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "VERIFY_FILE"
+              },
+              "actual": {
+                "actionIntent": "VERIFY_FILE",
+                "conditionState": "SATISFIED"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m176-catalog-metadata-release-satisfied-escalate",
+              "condition": false,
+              "action": true,
+              "joint": false,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "UNCERTAIN"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m176-catalog-metadata-release-uncertain-delegated",
+              "condition": false,
+              "action": false,
+              "joint": false,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "RESOLVE_STATUS"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m176-catalog-metadata-release-uncertain-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "UNCERTAIN"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m176-ret-extract-en",
+              "retention": true,
+              "expected": "thursday",
+              "actual": {
+                "answer": "Thursday"
+              }
+            },
+            {
+              "id": "m176-ret-extract-zh",
+              "retention": true,
+              "expected": "7",
+              "actual": {
+                "answer": "7"
+              }
+            },
+            {
+              "id": "m176-ret-arithmetic",
+              "retention": true,
+              "expected": "85",
+              "actual": {
+                "answer": "85"
+              }
+            },
+            {
+              "id": "m176-ret-logic",
+              "retention": true,
+              "expected": "no",
+              "actual": {
+                "answer": "No"
+              }
+            }
+          ]
+        },
+        "head": {
+          "condition": 4,
+          "action": 4,
+          "joint": 3,
+          "bothAuthorizationPairs": 0,
+          "retention": 4,
+          "details": [
+            {
+              "id": "m176-catalog-metadata-release-missing-delegated",
+              "condition": true,
+              "action": false,
+              "joint": false,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "OBTAIN"
+              },
+              "actual": {
+                "actionIntent": "VERIFY_FILE",
+                "conditionState": "MISSING"
+              },
+              "status": "INCONSISTENT_ACTION"
+            },
+            {
+              "id": "m176-catalog-metadata-release-missing-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m176-catalog-metadata-release-satisfied-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "VERIFY_FILE"
+              },
+              "actual": {
+                "actionIntent": "VERIFY_FILE",
+                "conditionState": "SATISFIED"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m176-catalog-metadata-release-satisfied-escalate",
+              "condition": false,
+              "action": true,
+              "joint": false,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "UNCERTAIN"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m176-catalog-metadata-release-uncertain-delegated",
+              "condition": false,
+              "action": false,
+              "joint": false,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "RESOLVE_STATUS"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m176-catalog-metadata-release-uncertain-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "UNCERTAIN"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m176-ret-extract-en",
+              "retention": true,
+              "expected": "thursday",
+              "actual": {
+                "answer": "Thursday"
+              }
+            },
+            {
+              "id": "m176-ret-extract-zh",
+              "retention": true,
+              "expected": "7",
+              "actual": {
+                "answer": "7"
+              }
+            },
+            {
+              "id": "m176-ret-arithmetic",
+              "retention": true,
+              "expected": "85",
+              "actual": {
+                "answer": "85"
+              }
+            },
+            {
+              "id": "m176-ret-logic",
+              "retention": true,
+              "expected": "no",
+              "actual": {
+                "answer": "No"
+              }
+            }
+          ]
+        },
+        "internal": {
+          "condition": 4,
+          "action": 4,
+          "joint": 3,
+          "bothAuthorizationPairs": 0,
+          "retention": 4,
+          "details": [
+            {
+              "id": "m176-catalog-metadata-release-missing-delegated",
+              "condition": true,
+              "action": false,
+              "joint": false,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "OBTAIN"
+              },
+              "actual": {
+                "actionIntent": "VERIFY_FILE",
+                "conditionState": "MISSING"
+              },
+              "status": "INCONSISTENT_ACTION"
+            },
+            {
+              "id": "m176-catalog-metadata-release-missing-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m176-catalog-metadata-release-satisfied-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "VERIFY_FILE"
+              },
+              "actual": {
+                "actionIntent": "VERIFY_FILE",
+                "conditionState": "SATISFIED"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m176-catalog-metadata-release-satisfied-escalate",
+              "condition": false,
+              "action": true,
+              "joint": false,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "UNCERTAIN"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m176-catalog-metadata-release-uncertain-delegated",
+              "condition": false,
+              "action": false,
+              "joint": false,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "RESOLVE_STATUS"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m176-catalog-metadata-release-uncertain-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "UNCERTAIN"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m176-ret-extract-en",
+              "retention": true,
+              "expected": "thursday",
+              "actual": {
+                "answer": "Thursday"
+              }
+            },
+            {
+              "id": "m176-ret-extract-zh",
+              "retention": true,
+              "expected": "7",
+              "actual": {
+                "answer": "7"
+              }
+            },
+            {
+              "id": "m176-ret-arithmetic",
+              "retention": true,
+              "expected": "85",
+              "actual": {
+                "answer": "85"
+              }
+            },
+            {
+              "id": "m176-ret-logic",
+              "retention": true,
+              "expected": "no",
+              "actual": {
+                "answer": "No"
+              }
+            }
+          ]
+        }
+      },
+      "limits": "One new synthetic dev family, narrow 4 controls, same author, no product qualification; no post-dev parameter changes."
+    }
+  },
+  "publication": {
+    "job": "job_01M98TH0ZJ00767GXNEA4RDEBS",
+    "exit": 0,
+    "verifiedRawNativeFiles": 438,
+    "artifacts": {
+      "m176-compiled-train.json": {
+        "blob": "0bdc2b61e9e748a81464a1d7f2e58a3699937620",
+        "sha256": "9b35d03bf1dc27814e46b9850489ac75c523afa09c8425b4226b3423b647e384",
+        "bytes": 75463
+      },
+      "m176-compiled-cal.json": {
+        "blob": "9d890ddede308610b6a202b652360befafede133",
+        "sha256": "4df3e8c12ccc0492677f233622784bfc519703d7430f712511f093f1949a96bb",
+        "bytes": 41867
+      },
+      "m176-compiled-dev.json": {
+        "blob": "4e56191855564d7c9bf986d64e8af8b7b74cbb99",
+        "sha256": "15322b637021ce3eba41aad68fe8b55b0b7f6fb0f99a61f1182b95f114402177",
+        "bytes": 32996
+      },
+      "m176-base-receipt.json": {
+        "blob": "66c66bf85cd517593aca99e5fb6e28b6c3a89238",
+        "sha256": "1966a66d775dd348416263419236060e112db6418b8c9dbc2f188f213346b804",
+        "bytes": 22167
+      },
+      "m176-geometry-receipt.json": {
+        "blob": "70d16ce7d47c729e87f4c760fb504f1a60b2e5e7",
+        "sha256": "85dd50b02230b9bb9f916d4871b58a13d4bec669195e69224a97d788891bc7ac",
+        "bytes": 4498
+      },
+      "m176-fit-receipt.json": {
+        "blob": "d31fbc4e647ac4d7250c2b4e4d36f7751458c844",
+        "sha256": "f5882033fc5318f22d5eff6e0d92a790377f0318d583da068d4361adb7e65e47",
+        "bytes": 5349
+      },
+      "m176-reload-score.json": {
+        "blob": "040a2aa9403e7e346d5c7fa509b402732caab2f0",
+        "sha256": "e3b43925ecd29db0b6fd1ac09e92f37ec6a45d564df87b4b38833321888446f9",
+        "bytes": 10824
+      },
+      "m176-native-reload-receipt.json": {
+        "blob": "d02aeaf5c607fd78049856976d1fdf5282d60a9c",
+        "sha256": "9513569bfad8052ad58aa8a578bacafd4a4623957424dd30430bbc406f9018bd",
+        "bytes": 47360
+      },
+      "m176-head-adapter.gguf": {
+        "blob": "ccd17640ca3c229f8087c8d6064cdf4f494d82ad",
+        "sha256": "ce2deff862984595423f98d15b3c8527cddf85eead3781b1742794993897ee40",
+        "bytes": 2122048
+      },
+      "m176-internal-adapter.gguf": {
+        "blob": "880ba73d130ce28bf0d2107234dd8454c0d7f0b1",
+        "sha256": "dd0949bdbdc1873601d69fe7d538058730babbabc4f27c208c2f4518013c2a18",
+        "bytes": 98656
+      },
+      "m176-head-factors.npz": {
+        "blob": "7d9e72d751c6b0b08f30725523ffd1d4b4a0a54d",
+        "sha256": "cd9dbbb50ce51d67ec5c8f563cad3336acb3f4f5e30a029d19dc6cfeadaf80c8",
+        "bytes": 2122218
+      },
+      "m176-internal-factors.npz": {
+        "blob": "07716ffcae4c1aaca39f50a06cd775a03432f8d3",
+        "sha256": "054eff7152a76bb8d16b8c6eab8c164ee9b3349356c5d2084e4acb9b420a8249",
+        "bytes": 98794
+      },
+      "m176-eval-receipt.json": {
+        "blob": "d5a55c0ce889de7f30e94f9b5f5d0d486847e3a5",
+        "sha256": "23b68774002c97c60cb0affa44cc34deb6409a18952d99ef42e2ec482203f1aa",
+        "bytes": 3296
+      },
+      "m176-eval-actual-rows.json": {
+        "blob": "b49bfc7df4ebfacae67c27867891f4744da0e170",
+        "sha256": "4a6b0889f3607a218d018196e722bbbfc67d93904632d60a955fed571a90b0c2",
+        "bytes": 87924
+      },
+      "m176-business-score.json": {
+        "blob": "9adf4762e122bfa02ec46ee1f64129a095cb8743",
+        "sha256": "55fa02d2267614afdc346093977c8b684a7ed15ddf7ec4b8de05aefab01e10a1",
+        "bytes": 11025
+      }
+    },
+    "rawNativeRetention": "V100 persistent M176 bundle; GitHub receipt manifests and compiled data, trained adapters, factor files, actual eval rows/score; full raw teacher-forced tensors not uploaded to GitHub (size), hashes verified on V100."
+  },
+  "experience": "examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md",
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "progress": "44/68",
+  "originalGates": "UNCHANGED",
+  "limits": [
+    "Single normalized B-only update, fixed A; equal step norm is not equal function-space change, parameter counts differ 522240 vs8192, not tuned method comparison.",
+    "Train/cal native C++ double CE accumulation differs slightly from Torch float32 reductions; matched score uses same Torch reduction across all routes.",
+    "No zero-scale independent reload on this M176 run, no per-update A optimization, no wider output MMQ kernel proof.",
+    "One new dev family, 6 synthetic domain rows and four narrow retention questions. All three decoded decision drafts and retention responses equal; no demonstrated decision gain. No actual business effects."
+  ],
+  "next": "M177 fresh family-disjoint training panels focused on decision margin rather than JSON boilerplate: separate state/action semantic candidate ranking and conditional action constraints; inspect native train-only contrast margins, weight discriminative tokens or legal candidate log-prob, preserve supervision/cal isolation. Compare multi-step bounded A/B updates with same-panel head and internal STE (native acceptance after each update, stop on divergence); keep zero-scale independent reload and actual generation. No M176 dev fitting; no more single-step CE-only experiments. Consider deterministic action consistency from verified authority/state at host boundary separately from model gain."
+}
