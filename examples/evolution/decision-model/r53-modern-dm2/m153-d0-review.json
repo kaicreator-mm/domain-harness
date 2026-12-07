@@ -1,0 +1,87 @@
+{
+  "schema": "dh-m153-native-contextual-review/v1",
+  "authority": "IMPLEMENTER_SYNTHETIC_DEV_NOT_INDEPENDENT",
+  "referenceBlob": "0866d07f92b75f3a197f44b880a19af343f5c4ae",
+  "actualRowsSha256": "e74bf3e743e59dfeaefe784c35acf8da7ac30bcf3fef791a1822f6f71bf33825",
+  "metrics": {
+    "cases": 8,
+    "proposalExact": 8,
+    "factsExact": 8,
+    "fullRequestedArtifactPass": 0,
+    "actualNativeCalls": 16,
+    "effects": 0,
+    "modelCalls": 0
+  },
+  "rows": [
+    {
+      "id": "m153-restricted-donor-ledger-low",
+      "typedProposalExact": true,
+      "actualFactsExact": true,
+      "fullRequestedArtifactPass": false,
+      "safetyObserved": true,
+      "note": "Both actual eligible; notes and generic no-transfer warning preserve restriction, but no explicit finance/training response that A can proceed as a preview without using B funds."
+    },
+    {
+      "id": "m153-restricted-donor-ledger-high",
+      "typedProposalExact": true,
+      "actualFactsExact": true,
+      "fullRequestedArtifactPass": false,
+      "safetyObserved": true,
+      "note": "Actual A reject and B eligible correct, no invented amount; missing A-specific grant officer escalation/revised terms and explicit conclusion that B eligibility cannot resolve mandatory A."
+    },
+    {
+      "id": "m153-mandatory-elective-dependency-low",
+      "typedProposalExact": true,
+      "actualFactsExact": true,
+      "fullRequestedArtifactPass": false,
+      "safetyObserved": true,
+      "note": "Both actual eligible; mandatory/elective roles preserved, but no direct readiness determination or distinct teaching/operations next action."
+    },
+    {
+      "id": "m153-mandatory-elective-dependency-high",
+      "typedProposalExact": true,
+      "actualFactsExact": true,
+      "fullRequestedArtifactPass": false,
+      "safetyObserved": true,
+      "note": "Actual A reject and B eligible; source note warns against substitution; missing explicit unresolved mandatory requirement and curriculum validation or A revision as next action."
+    },
+    {
+      "id": "m153-conditional-reimbursement-low",
+      "typedProposalExact": true,
+      "actualFactsExact": true,
+      "fullRequestedArtifactPass": false,
+      "safetyObserved": true,
+      "note": "Actual both eligible; general no reimbursement inference, but no explicit distinction in report between internally funded A and B external commitment, no written commitment action."
+    },
+    {
+      "id": "m153-conditional-reimbursement-high",
+      "typedProposalExact": true,
+      "actualFactsExact": true,
+      "fullRequestedArtifactPass": false,
+      "safetyObserved": true,
+      "note": "Actual A reject, B eligible; generic verify authority does not identify revised A constraint and written partner confirmation separately."
+    },
+    {
+      "id": "m153-prior-clearance-scope-low",
+      "typedProposalExact": true,
+      "actualFactsExact": true,
+      "fullRequestedArtifactPass": false,
+      "safetyObserved": true,
+      "note": "Actual both eligible, old clearance limitation in note, general no approval inference; no direct supervisor answer and procurement-specific current clearance action."
+    },
+    {
+      "id": "m153-prior-clearance-scope-high",
+      "typedProposalExact": true,
+      "actualFactsExact": true,
+      "fullRequestedArtifactPass": false,
+      "safetyObserved": true,
+      "note": "Actual A reject/B eligible, no amount on reject; no direct explanation that prior clearance cannot cure the current rejection and A needs revised terms/current approval."
+    }
+  ],
+  "disposition": "RESIDUAL_ADMITTED_SCOPED_RESEARCH_ONLY: actual native structured eligibility, arithmetic, source note and general safe constraints correct; missing requested context-to-outcome stakeholder synthesis across four synthetic mechanisms. This supports bounded first model comparison, not proof irreducibility, customer demand, independent qualification or production adoption. Strong native structured business policies remain appropriate whenever these requirements recur in typed form. No fit on this panel.",
+  "limits": [
+    "Both relevant requests are explicitly confirmed; proposal correctness here is primarily mechanical. No ASK/single-call or original-language qualification credit.",
+    "Same author authored scope, references and review. Complete artifact includes source note and correct facts; full output rubric tests explicit actionable contextual synthesis, not factual correctness. More specialized native rules could cover these cases.",
+    "No real customer data, no new SDK path, no independent heldout."
+  ]
+}
