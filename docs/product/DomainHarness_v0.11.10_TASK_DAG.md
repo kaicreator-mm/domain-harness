@@ -66,7 +66,7 @@ See [R5.3 full design](DomainHarness_v0.11.10_TASK_DAG_R5_3_REVIEW.md) and activ
 | LR03D | DM2 | LR02 | COMPLETE_SCOPED_OWNER_AUTHORIZED_FROZEN_RESEARCH_REFERENCE | 领域、流程、知识、工具轨迹与冻结研究参考 |
 | LR03I | DM2 | LR02 | COMPLETE_SCOPED_TECHNICAL_IMPLEMENTATION_FORMAL_REFERENCE_PENDING | 候选基模及必要知识/训练/工具适配实现 |
 | LR04A | DM2 | LR03D, LR03I | COMPLETE_SCOPED_ACTUAL_MATCHED_DEV_NEGATIVE_QUALITY_CAUSAL_RECIPE_READY | 多路线同任务低成本实际基线及失败归因 |
-| LR04B | DM2 | LR04A | IN_PROGRESS_R53_MAINTENANCE_MATCHED_DEV_NEGATIVE_NEXT_BOUNDED_RESIDUAL | 针对性训练、知识/流程/语言及实际业务对比 |
+| LR04B | DM2 | LR04A | IN_PROGRESS_R53_PROJECTION_EFFICIENCY_POSITIVE_QUALITY_NEGATIVE_TOOL_WITNESS_NEXT | 针对性训练、知识/流程/语言及实际业务对比 |
 | LR05 | DM2 | LR04B | PENDING_DEPENDENCIES | Few-B多方案适用边界、可执行建设/部署模板 |
 | ER01 | DM3 | M01-R | IN_PROGRESS_PUBLIC_VERSION_PRICE_METADATA | 教师/诊断/灰度/兜底技术与服务选项 |
 | ER02 | DM3 | ER01 | PENDING_DEPENDENCIES | 四类用途独立任务合同和授权边界 |
@@ -264,3 +264,6 @@ Node22.12 CPU 25/25 (7 offer, 6 repair, 12 Catalog), 16 real read-only native to
 
 ## M143 terminal — actual D0/D1/D2 matched development
 V100 Qwen3-1.7B FP16 exact pinned base, 10 actual calls, EXIT0. Implementer frozen rubric D0 5/5, D1 0/5, D2 0/5. Both model routes reached 160 generated tokens on all 10 responses; incorrect entity/time/unit and plan/actual semantics, unsupported currency, incomplete action. D2 partial factual improvement not full task gain. Native sufficient for bounded report; no fit. Review and raw outputs sealed; no independent qualification, no heldout. Next residual-only typed evidence contract on fresh families if genuine business need; original required model tool witness remains.
+
+## M144 — matched typed projection on compound counterfactuals
+Five new compound dev families, 15 actual nested Workflow runs, 14 professional solver calls; option is an actual read-only counterfactual, not authority. D0 3/5 by implementer frozen rubric; P0/P1 same pinned Qwen base, same native ledger/rules/output contract, 10 actual calls EXIT0. P0/P1 both 0/5 strict schema and full task; ten valid JSON objects violate evidence enum, substantive state/authority errors, zero reached 224 token cap. Prompt tokens 10917 -> 5866 (-46.27%); median wall time 5.37s -> 6.19s, no latency improvement. Preserve projection efficiency only; no fit/adoption/heldout, no independent Q. Next actual required M04-L2 proposal/native guard/tool/consumption witness with host-resolved namespaced IDs and bounded output, original gates retained. 44/68 unchanged.

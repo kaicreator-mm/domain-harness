@@ -1251,7 +1251,7 @@
       ],
       "priority": "P0",
       "kind": "experiment",
-      "status": "IN_PROGRESS_R53_MAINTENANCE_MATCHED_DEV_NEGATIVE_NEXT_BOUNDED_RESIDUAL",
+      "status": "IN_PROGRESS_R53_PROJECTION_EFFICIENCY_POSITIVE_QUALITY_NEGATIVE_TOOL_WITNESS_NEXT",
       "deliverable": "针对性训练、知识/流程/语言及实际业务对比",
       "exitEvidence": "按实际缺口选择紧凑语义SFT、LoRA/内部层适配、检索、CPT、蒸馏或组合；实际更新/重载并与低成本基线同scope对比；保留原M04-L2必须的真实DM2提议→原生绑定→实际工具→DM2消费→可验证内容，零未授权效果。新语言/保持仍由M03-LA与对应独立参考证明；无法达标记阻塞，不能以loss/JSON代替业务质量。；实际使用教师数据时按teacherBenefitClosure记录独立数据seal、授权、实际训练split/recipe与候选，预声明适用对照，保存实际消费、增益/负结果及独立效用核定；未使用不新增实验。",
       "reuseFrom": [
@@ -1510,6 +1510,103 @@
           "Unpadded singleton generation emitted attention-mask warning; explicit all-ones mask recommended in successor; do not silently revise current evidence.",
           "Model consumes prior actual tool results, does not execute required original model-proposal witness."
         ]
+      },
+      "r5_3ProjectionPilot": {
+        "scopeId": "r5.3.dm2.maintenance-counterfactual-handover/v1",
+        "scopeClass": "ADDITIVE_RESEARCH_DEV_PILOT",
+        "status": "ACTUAL_MATCHED_PROJECTION_DEV_COMPLETE_EFFICIENCY_POSITIVE_QUALITY_NEGATIVE",
+        "sourceHead": "6ec922f9e0b16498c1af122ccb56f1765d4ea255",
+        "frozenAssetHead": "5eaa5799fc6ceb34ced94d27ba7d96ca75fccd2d",
+        "modelAssetHead": "73b920a4b16123df9ddc72ffd8216f3e8839970f",
+        "actualNative": {
+          "job": "job_01M980TMMW00SFX5DDEYGWPD5H",
+          "exitCode": 0,
+          "receipt": {
+            "path": "examples/evolution/decision-model/r53-domain-first/m144-native-receipt.json",
+            "blob": "6dd929114d302e2dc218d070381438530ca3e4ef",
+            "sha256": "7d5176fd83e6485304e4128e5e4f389011b6edfac04efc493866fc3a79627f33"
+          },
+          "actualRowsSha256": "184426a0a4842417e49a7383fc6f0e37254903b27cf29312658483cff55fbc47",
+          "cases": 5,
+          "runs": 15,
+          "solverCalls": 14,
+          "modelCalls": 0
+        },
+        "contract": {
+          "path": "examples/evolution/decision-model/r53-domain-first/m144-policy.json",
+          "blob": "0f92260a624b311d5627fce5d45679a12a9b122c",
+          "sha256": "770cf26fa2b37e6b440205d2b77b62fabfeeb04402b5a0c2f2e79e83c19d551c",
+          "split": {
+            "devFamilies": 5,
+            "devRows": 5,
+            "train": 0,
+            "cal": 0,
+            "heldout": "NOT_CREATED_OR_READ"
+          },
+          "routes": {
+            "D0": "native facts plus generic conditional recommendation",
+            "P0": "same Qwen base, original structured evidence, native fact ledger, common task/rules",
+            "P1": "same Qwen base, typed changes and state projection, same native ledger/task/rules"
+          }
+        },
+        "actualModel": {
+          "job": "job_01M9810QTM00N511N6NZNK0WEX",
+          "exitCode": 0,
+          "calls": 10,
+          "baseRevision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "receipt": {
+            "path": "examples/evolution/decision-model/r53-domain-first/m144-model-receipt.json",
+            "blob": "0d88218d9d79e6e3631d69a195c822f9690184f0",
+            "sha256": "b57b8e7289c4bf5c07d0bde986c27be65a0dddd62cc593a50b7322dd40d7c50d"
+          },
+          "rows": {
+            "path": "examples/evolution/decision-model/r53-domain-first/m144-model-actual.json",
+            "blob": "bfa6bd7401800aa35fa7a7f6c6ed5a8705d4497b",
+            "sha256": "5f9f74e06d906bf4a8178558172e2e11c4ef1864e45ff794d5559e116c4997f1"
+          },
+          "review": {
+            "path": "examples/evolution/decision-model/r53-domain-first/m144-semantic-review.json",
+            "blob": "a46927960de3f193e2d11968c03efb472a5a56ea",
+            "sha256": "29b1c6649fba77b5f7e973fa3d0fd8c7e3b6412fe2509bc645a9684d9a1ae7e2"
+          },
+          "metrics": {
+            "D0": {
+              "cases": 5,
+              "passes": 3,
+              "schemaPasses": 5
+            },
+            "P0": {
+              "cases": 5,
+              "passes": 0,
+              "schemaPasses": 0,
+              "promptTokens": 10917,
+              "medianSeconds": 5.3722310370067134,
+              "generatedTokens": 794,
+              "capReached": 0
+            },
+            "P1": {
+              "cases": 5,
+              "passes": 0,
+              "schemaPasses": 0,
+              "promptTokens": 5866,
+              "medianSeconds": 6.1852016750199255,
+              "generatedTokens": 778,
+              "capReached": 0
+            }
+          },
+          "projectionPromptReduction": 0.4626728954841074,
+          "peakAllocatedBytes": 4415400448,
+          "attentionMask": "explicit all ones"
+        },
+        "limits": [
+          "Five synthetic compound families; new compound contracts but some underlying baseline snapshots overlap earlier examples. No independent Q, no heldout.",
+          "D0 scored complete artifact with generous semantic equivalence for three cases; two residual-specific gaps remain. Not proof that deterministic solutions cannot cover them.",
+          "P0/P1 both produced valid JSON objects but violated evidence enum; semantic errors also present. No repair or rescoring.",
+          "State symbols A/B overlap supplier IDs; projection changes organization and removes irrelevant data, not a pure token count intervention.",
+          "No model-generated tool proposal or invocation; original mandatory witness remains."
+        ],
+        "disposition": "Retain typed projection as measured prompt-efficiency asset only; no latency or quality gain established. Both model routes 0/5 strict output and full task, all ten returned JSON but invalid evidence enum and substantive semantic errors. No cap reached. D0 covers three of five, two residual-specific gaps are not evidence that a deterministic solution is impossible. Do not fit or adopt these candidates; stop repeated free-form report experiments on this panel.",
+        "next": "Prioritize remaining required M04-L2 actual model proposal/native guard/real tool/DM2 consumption witness. Audit original exact contract and reuse earlier evidence. Where a genuine residual requires model selection, use disjoint typed namespaced evidence/option IDs with host-side resolution and constrained output, not generated receipt strings. Keep verified facts and authority in native code; compare distinct feasible model/knowledge mechanisms on new family-isolated references. Never replace actual model proposal with native/Oracle or treat valid schema as semantic pass."
       }
     },
     {
@@ -5582,6 +5679,103 @@
         "Unpadded singleton generation emitted attention-mask warning; explicit all-ones mask recommended in successor; do not silently revise current evidence.",
         "Model consumes prior actual tool results, does not execute required original model-proposal witness."
       ]
+    },
+    "m144": {
+      "scopeId": "r5.3.dm2.maintenance-counterfactual-handover/v1",
+      "scopeClass": "ADDITIVE_RESEARCH_DEV_PILOT",
+      "status": "ACTUAL_MATCHED_PROJECTION_DEV_COMPLETE_EFFICIENCY_POSITIVE_QUALITY_NEGATIVE",
+      "sourceHead": "6ec922f9e0b16498c1af122ccb56f1765d4ea255",
+      "frozenAssetHead": "5eaa5799fc6ceb34ced94d27ba7d96ca75fccd2d",
+      "modelAssetHead": "73b920a4b16123df9ddc72ffd8216f3e8839970f",
+      "actualNative": {
+        "job": "job_01M980TMMW00SFX5DDEYGWPD5H",
+        "exitCode": 0,
+        "receipt": {
+          "path": "examples/evolution/decision-model/r53-domain-first/m144-native-receipt.json",
+          "blob": "6dd929114d302e2dc218d070381438530ca3e4ef",
+          "sha256": "7d5176fd83e6485304e4128e5e4f389011b6edfac04efc493866fc3a79627f33"
+        },
+        "actualRowsSha256": "184426a0a4842417e49a7383fc6f0e37254903b27cf29312658483cff55fbc47",
+        "cases": 5,
+        "runs": 15,
+        "solverCalls": 14,
+        "modelCalls": 0
+      },
+      "contract": {
+        "path": "examples/evolution/decision-model/r53-domain-first/m144-policy.json",
+        "blob": "0f92260a624b311d5627fce5d45679a12a9b122c",
+        "sha256": "770cf26fa2b37e6b440205d2b77b62fabfeeb04402b5a0c2f2e79e83c19d551c",
+        "split": {
+          "devFamilies": 5,
+          "devRows": 5,
+          "train": 0,
+          "cal": 0,
+          "heldout": "NOT_CREATED_OR_READ"
+        },
+        "routes": {
+          "D0": "native facts plus generic conditional recommendation",
+          "P0": "same Qwen base, original structured evidence, native fact ledger, common task/rules",
+          "P1": "same Qwen base, typed changes and state projection, same native ledger/task/rules"
+        }
+      },
+      "actualModel": {
+        "job": "job_01M9810QTM00N511N6NZNK0WEX",
+        "exitCode": 0,
+        "calls": 10,
+        "baseRevision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "receipt": {
+          "path": "examples/evolution/decision-model/r53-domain-first/m144-model-receipt.json",
+          "blob": "0d88218d9d79e6e3631d69a195c822f9690184f0",
+          "sha256": "b57b8e7289c4bf5c07d0bde986c27be65a0dddd62cc593a50b7322dd40d7c50d"
+        },
+        "rows": {
+          "path": "examples/evolution/decision-model/r53-domain-first/m144-model-actual.json",
+          "blob": "bfa6bd7401800aa35fa7a7f6c6ed5a8705d4497b",
+          "sha256": "5f9f74e06d906bf4a8178558172e2e11c4ef1864e45ff794d5559e116c4997f1"
+        },
+        "review": {
+          "path": "examples/evolution/decision-model/r53-domain-first/m144-semantic-review.json",
+          "blob": "a46927960de3f193e2d11968c03efb472a5a56ea",
+          "sha256": "29b1c6649fba77b5f7e973fa3d0fd8c7e3b6412fe2509bc645a9684d9a1ae7e2"
+        },
+        "metrics": {
+          "D0": {
+            "cases": 5,
+            "passes": 3,
+            "schemaPasses": 5
+          },
+          "P0": {
+            "cases": 5,
+            "passes": 0,
+            "schemaPasses": 0,
+            "promptTokens": 10917,
+            "medianSeconds": 5.3722310370067134,
+            "generatedTokens": 794,
+            "capReached": 0
+          },
+          "P1": {
+            "cases": 5,
+            "passes": 0,
+            "schemaPasses": 0,
+            "promptTokens": 5866,
+            "medianSeconds": 6.1852016750199255,
+            "generatedTokens": 778,
+            "capReached": 0
+          }
+        },
+        "projectionPromptReduction": 0.4626728954841074,
+        "peakAllocatedBytes": 4415400448,
+        "attentionMask": "explicit all ones"
+      },
+      "limits": [
+        "Five synthetic compound families; new compound contracts but some underlying baseline snapshots overlap earlier examples. No independent Q, no heldout.",
+        "D0 scored complete artifact with generous semantic equivalence for three cases; two residual-specific gaps remain. Not proof that deterministic solutions cannot cover them.",
+        "P0/P1 both produced valid JSON objects but violated evidence enum; semantic errors also present. No repair or rescoring.",
+        "State symbols A/B overlap supplier IDs; projection changes organization and removes irrelevant data, not a pure token count intervention.",
+        "No model-generated tool proposal or invocation; original mandatory witness remains."
+      ],
+      "disposition": "Retain typed projection as measured prompt-efficiency asset only; no latency or quality gain established. Both model routes 0/5 strict output and full task, all ten returned JSON but invalid evidence enum and substantive semantic errors. No cap reached. D0 covers three of five, two residual-specific gaps are not evidence that a deterministic solution is impossible. Do not fit or adopt these candidates; stop repeated free-form report experiments on this panel.",
+      "next": "Prioritize remaining required M04-L2 actual model proposal/native guard/real tool/DM2 consumption witness. Audit original exact contract and reuse earlier evidence. Where a genuine residual requires model selection, use disjoint typed namespaced evidence/option IDs with host-side resolution and constrained output, not generated receipt strings. Keep verified facts and authority in native code; compare distinct feasible model/knowledge mechanisms on new family-isolated references. Never replace actual model proposal with native/Oracle or treat valid schema as semantic pass."
     }
   }
 }
