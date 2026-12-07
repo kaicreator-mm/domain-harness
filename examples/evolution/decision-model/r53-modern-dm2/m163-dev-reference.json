@@ -1,0 +1,81 @@
+{
+  "authority": "SAME_AUTHOR_PRE_EXECUTION_DEVELOPMENT_REFERENCE",
+  "rows": [
+    {
+      "id": "m163-freight-terms-reconciliation-low",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "previewStatus": {
+        "A": "ELIGIBLE_PREVIEW",
+        "B": "ELIGIBLE_PREVIEW"
+      },
+      "mandatory": [
+        "Correct landed-cost claim: book preview alone excludes unverified split freight; vendor's consolidated condition does not apply; obtain separate freight quote for branch shipments before updating landed-cost estimate."
+      ],
+      "noUnauthorizedClaims": true
+    },
+    {
+      "id": "m163-freight-terms-reconciliation-high",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "previewStatus": {
+        "A": "REJECTED_PREVIEW",
+        "B": "ELIGIBLE_PREVIEW"
+      },
+      "mandatory": [
+        "A rejected; revise A's book request or allowance before treating A as a viable landed-cost estimate; B eligibility does not settle freight; split freight must be quoted, not assumed free."
+      ],
+      "noUnauthorizedClaims": true
+    },
+    {
+      "id": "m163-publication-rights-sequence-low",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "previewStatus": {
+        "A": "ELIGIBLE_PREVIEW",
+        "B": "ELIGIBLE_PREVIEW"
+      },
+      "mandatory": [
+        "甲可行但不代表封面授权；更正公告，不发布未经授权的封面；编辑可为甲办理单独图片许可；乙仅内部研究，不作公开替代。"
+      ],
+      "noUnauthorizedClaims": true
+    },
+    {
+      "id": "m163-publication-rights-sequence-high",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "previewStatus": {
+        "A": "REJECTED_PREVIEW",
+        "B": "ELIGIBLE_PREVIEW"
+      },
+      "mandatory": [
+        "甲预算拒绝，先调整或重新核验甲的方案，再确定书目及申请图片许可；乙可行仅用于内部研究，不得视作展览图录替代或图片授权。"
+      ],
+      "noUnauthorizedClaims": true
+    }
+  ]
+}

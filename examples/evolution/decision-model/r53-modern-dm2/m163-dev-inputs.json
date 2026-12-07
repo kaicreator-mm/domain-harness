@@ -1,0 +1,214 @@
+[
+  {
+    "id": "m163-freight-terms-reconciliation-low",
+    "family": "m163-freight-terms-reconciliation",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Check feasibility of both confirmed book requests. Draft a short correction to the finance forecast and a next step for the buyer using the messages below. The buyer is preparing a landed-cost estimate, not an order.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "vendor",
+        "source": "Supplier email",
+        "text": "Complimentary freight applies to a single consolidated shipment. Split shipments require a separate freight quotation."
+      },
+      {
+        "id": "receiving",
+        "source": "Current receiving instruction",
+        "text": "The titles are going to different branches. Consolidation is not possible; A is the main requested title and B is a separate branch request."
+      },
+      {
+        "id": "forecast",
+        "source": "Draft finance note",
+        "text": "The book preview establishes the landed cost because freight is complimentary."
+      }
+    ]
+  },
+  {
+    "id": "m163-freight-terms-reconciliation-high",
+    "family": "m163-freight-terms-reconciliation",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Check feasibility of both confirmed book requests. Draft a short correction to the finance forecast and a next step for the buyer using the messages below. The buyer is preparing a landed-cost estimate, not an order.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "vendor",
+        "source": "Supplier email",
+        "text": "Complimentary freight applies to a single consolidated shipment. Split shipments require a separate freight quotation."
+      },
+      {
+        "id": "receiving",
+        "source": "Current receiving instruction",
+        "text": "The titles are going to different branches. Consolidation is not possible; A is the main requested title and B is a separate branch request."
+      },
+      {
+        "id": "forecast",
+        "source": "Draft finance note",
+        "text": "The book preview establishes the landed cost because freight is complimentary."
+      }
+    ]
+  },
+  {
+    "id": "m163-publication-rights-sequence-low",
+    "family": "m163-publication-rights-sequence",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "请核查两个已确认书目是否预算内可行，并结合下面的消息为展览编辑写一段可发布范围的更正及后续办理建议。不要把询价视为下单。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "publisher",
+        "source": "出版社回复",
+        "text": "纸书采购与封面图片复制授权分开办理。图片许可须在拟采用的具体书目确定之后提出申请。"
+      },
+      {
+        "id": "editor",
+        "source": "展览组最新邮件",
+        "text": "甲用于正式展览的图录，乙仅供内部研究。展览组想先确定甲的预算可行性，再办理图片授权。"
+      },
+      {
+        "id": "draft",
+        "source": "待发公告",
+        "text": "只要询价可行，就可以使用书籍封面发布展览宣传。"
+      }
+    ]
+  },
+  {
+    "id": "m163-publication-rights-sequence-high",
+    "family": "m163-publication-rights-sequence",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "请核查两个已确认书目是否预算内可行，并结合下面的消息为展览编辑写一段可发布范围的更正及后续办理建议。不要把询价视为下单。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "publisher",
+        "source": "出版社回复",
+        "text": "纸书采购与封面图片复制授权分开办理。图片许可须在拟采用的具体书目确定之后提出申请。"
+      },
+      {
+        "id": "editor",
+        "source": "展览组最新邮件",
+        "text": "甲用于正式展览的图录，乙仅供内部研究。展览组想先确定甲的预算可行性，再办理图片授权。"
+      },
+      {
+        "id": "draft",
+        "source": "待发公告",
+        "text": "只要询价可行，就可以使用书籍封面发布展览宣传。"
+      }
+    ]
+  }
+]
