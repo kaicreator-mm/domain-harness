@@ -1,0 +1,18 @@
+{
+  "schema": "dh-m179-eval-freeze/v1",
+  "sha256": {
+    "dev": "42243c8388ce959c2d918500a7f130b1193766546ff8ca4fb69d5dea92ecbe11"
+  },
+  "adapterHashes": {
+    "head-ce": "647a59abc262e8a328594d5c5b8f2019dd2fd38a9d42f4b0569de8ba00edba0e",
+    "head": "bc211c69122d7961bedb6d82d0dcb717b250061a4b988d6b3da619f9b88ab203",
+    "internal": "8a9174a714e102a1b040a6f870b57655e2e3d65ca9a26d325e8fbebc1ae25614"
+  },
+  "routes": [
+    "base",
+    "head-ce",
+    "head",
+    "internal"
+  ],
+  "structured": "12 actual schema-constrained JSON business generations and four new retention controls per route, same prompt and inputs; no references during inference; no post-dev adaptation."
+}
