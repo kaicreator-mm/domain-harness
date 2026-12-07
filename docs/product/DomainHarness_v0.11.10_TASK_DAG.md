@@ -333,3 +333,7 @@ Research adapter implemented and tested on CPU; 15/15 including 24 historical na
 
 ### M161 — typed prerequisite actual D0 boundary
 Frozen eight development cases, actual Node22 and SDK99/99, 16 native calls/8 of 8 typed full artifacts, zero effects; scoped D0 sufficient, no model or fit in this scope. M160 Node22 tests 15/15 and M159 standalone replay EXIT0. Original gates/44 of68/#1859 pause unchanged.
+
+
+### M162 — bilingual residual intent D0 boundary
+Frozen four families/eight rows, actual Node22 and SDK99/99, 10 unique native calls, 8/8 scoped structured artifacts and 2/2 correct ASK, zero effects. All cases resolved by native explicit/ambiguity rules; conditional GPU budget not used. Original M04-L2 model witness and original gates remain open, 44/68 and #1859 pause unchanged.

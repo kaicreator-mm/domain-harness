@@ -8707,6 +8707,19 @@
       "node22Tests": 15,
       "modelCalls": 0,
       "originalGates": "UNCHANGED"
+    },
+    "m162": {
+      "status": "D0_SUFFICIENT_SCOPED_NO_MODEL_REQUIRED",
+      "receipt": "examples/evolution/decision-model/r53-modern-dm2/m162-terminal.json",
+      "actualRows": "examples/evolution/decision-model/r53-modern-dm2/m162-actual-rows.json",
+      "scopeFreezeHead": "887eaff1430555ffea6531b9b1607a40df6637ed",
+      "actualNativeCalls": 10,
+      "proposalExact": 8,
+      "structuredArtifactPass": 8,
+      "devRows": 8,
+      "correctAsk": 2,
+      "modelCalls": 0,
+      "originalGates": "UNCHANGED"
     }
   }
 }
