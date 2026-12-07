@@ -1,0 +1,204 @@
+{
+  "schema": "dh-m156-trainability-metadata/v1",
+  "status": "CONDITIONAL_TRAINING_PREFLIGHT_ONLY",
+  "stages": [
+    {
+      "stage": "Final",
+      "repo": "openbmb/MiniCPM5-15B-A2.5B",
+      "revision": "7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6",
+      "status": "METADATA_VERIFIED",
+      "configSha256": "01f8b06b0f6aef54783a07995f9b9fede3234504096541910ac16d23ad42f5f0",
+      "architecture": [
+        "MiniCPM5MoEForCausalLM"
+      ],
+      "modelType": "minicpm5_moe",
+      "dtype": "bfloat16",
+      "weightBytes": 30006764160,
+      "weights": [
+        {
+          "file": "model-00000-of-00006.safetensors",
+          "bytes": 5369024392,
+          "sha256": "1146f0367586660979095a09b9dad88e2d51e006ea4fb70a42c54bf2e86ef126"
+        },
+        {
+          "file": "model-00001-of-00006.safetensors",
+          "bytes": 5369025600,
+          "sha256": "b1c4e7ac9517f9e586f29aec4bc12cfc5aaca5dd69221c51cd3550ec29063dc1"
+        },
+        {
+          "file": "model-00002-of-00006.safetensors",
+          "bytes": 5369026856,
+          "sha256": "a5547ef8f248011ecf1181eba72d4e11a29df60b65592feffd8d075c140631e6"
+        },
+        {
+          "file": "model-00003-of-00006.safetensors",
+          "bytes": 5369026952,
+          "sha256": "c0fce0a43cc512964d1ba853702e8a370e30107a1c972f4e641358dc07276d3d"
+        },
+        {
+          "file": "model-00004-of-00006.safetensors",
+          "bytes": 5367946600,
+          "sha256": "e728aa7411295c81c8d5258a88ccbe78390a715c7473cd844b9e5315c499ccef"
+        },
+        {
+          "file": "model-00005-of-00006.safetensors",
+          "bytes": 3162713760,
+          "sha256": "4f25733c3bc4376d4dd3434d073a0b53400bece4a4c1f7a0c02ba27e48c1949d"
+        }
+      ]
+    },
+    {
+      "stage": "Base",
+      "repo": "openbmb/MiniCPM5-15B-A2.5B-Base",
+      "revision": "88145055cc2c2a0960b3b4fe646053d1b7a3dc9e",
+      "status": "METADATA_VERIFIED",
+      "configSha256": "01f8b06b0f6aef54783a07995f9b9fede3234504096541910ac16d23ad42f5f0",
+      "architecture": [
+        "MiniCPM5MoEForCausalLM"
+      ],
+      "modelType": "minicpm5_moe",
+      "dtype": "bfloat16",
+      "weightBytes": 30006764032,
+      "weights": [
+        {
+          "file": "model-00001-of-00007.safetensors",
+          "bytes": 4987839048,
+          "sha256": "98b6ec5cf5825b9a052b34fdc26f1ccc5b63855c6c2783da450eb2ec71abf9a7"
+        },
+        {
+          "file": "model-00002-of-00007.safetensors",
+          "bytes": 4998356680,
+          "sha256": "53a05528ae31b0e121b3c8405fd08b6dbdf5779467a993ef5e64558c987ef703"
+        },
+        {
+          "file": "model-00003-of-00007.safetensors",
+          "bytes": 4999021832,
+          "sha256": "04889c0d641feb5b7b06d90f868982f714b7908bd06512ec355f6e9cc196ce99"
+        },
+        {
+          "file": "model-00004-of-00007.safetensors",
+          "bytes": 4999022016,
+          "sha256": "b9f721fd42a9740cfc874b75517d3f825ec1bdffa68d7286d853a0d118708854"
+        },
+        {
+          "file": "model-00005-of-00007.safetensors",
+          "bytes": 4998359920,
+          "sha256": "10784e90668b50ccd153d26d6e38cc37181b861a9e61fd093a6d8fd0379d135b"
+        },
+        {
+          "file": "model-00006-of-00007.safetensors",
+          "bytes": 4489390648,
+          "sha256": "1cdcc0b852f15a8b86b0b4328b8e0335365263cfa543bb4b04d0bc67ad68dacc"
+        },
+        {
+          "file": "model-00007-of-00007.safetensors",
+          "bytes": 534773888,
+          "sha256": "369e006fea38b7245a63fa71ca9a3b0c583e75c5329e62b5789d9ad5c2ceeb70"
+        }
+      ]
+    },
+    {
+      "stage": "Midtrain",
+      "repo": "openbmb/MiniCPM5-15B-A2.5B-Midtrain",
+      "revision": "3f9e7e41385b3ce02d36a9b30519db14f7aaf11a",
+      "status": "METADATA_VERIFIED",
+      "configSha256": "01f8b06b0f6aef54783a07995f9b9fede3234504096541910ac16d23ad42f5f0",
+      "architecture": [
+        "MiniCPM5MoEForCausalLM"
+      ],
+      "modelType": "minicpm5_moe",
+      "dtype": "bfloat16",
+      "weightBytes": 30006764032,
+      "weights": [
+        {
+          "file": "model-00001-of-00007.safetensors",
+          "bytes": 4987839048,
+          "sha256": "e1734b97cbe0016f1e58a749ffc8a900c66b81f90a24fa4dcc4c224ea9d848c2"
+        },
+        {
+          "file": "model-00002-of-00007.safetensors",
+          "bytes": 4998356680,
+          "sha256": "86ea7b1865e0f77fc2b3be12cb99f8708638f3077ed4d12d32f4cc63c48ffa30"
+        },
+        {
+          "file": "model-00003-of-00007.safetensors",
+          "bytes": 4999021832,
+          "sha256": "2febcfba62ff6fe3daab8cc768b1bc915b863c9912d0ee1b527a8003573c7c05"
+        },
+        {
+          "file": "model-00004-of-00007.safetensors",
+          "bytes": 4999022016,
+          "sha256": "20a3c389be065d8527c08ce8b0940622b5be3f3ccec06ab622387550dba48174"
+        },
+        {
+          "file": "model-00005-of-00007.safetensors",
+          "bytes": 4998359920,
+          "sha256": "e945bfec446e4331c2c5e1384dbc704ec607b0bca9fec57c8c4b3bce3da70684"
+        },
+        {
+          "file": "model-00006-of-00007.safetensors",
+          "bytes": 4489390648,
+          "sha256": "2d496ae8e5863c976ff8c273e991a5eba60aebd7b9af0dd7dee7fde64af8702b"
+        },
+        {
+          "file": "model-00007-of-00007.safetensors",
+          "bytes": 534773888,
+          "sha256": "a58b2930270cf42d6f34b1fc66411ee48b1d74ad1ac778fdd7f4474130e99d65"
+        }
+      ]
+    },
+    {
+      "stage": "SFT",
+      "repo": "openbmb/MiniCPM5-15B-A2.5B-SFT",
+      "revision": "599a1ba822f8f35e073e5ae5f2ceec89eba9dfb1",
+      "status": "METADATA_VERIFIED",
+      "configSha256": "01f8b06b0f6aef54783a07995f9b9fede3234504096541910ac16d23ad42f5f0",
+      "architecture": [
+        "MiniCPM5MoEForCausalLM"
+      ],
+      "modelType": "minicpm5_moe",
+      "dtype": "bfloat16",
+      "weightBytes": 30006764032,
+      "weights": [
+        {
+          "file": "model-00001-of-00007.safetensors",
+          "bytes": 4987839048,
+          "sha256": "88f4f6468a6bd72039aa7e7183812869bc77a17ad2d4fca63aae10e5b2aa4d0e"
+        },
+        {
+          "file": "model-00002-of-00007.safetensors",
+          "bytes": 4998356680,
+          "sha256": "9b639a1403a14d00118cd2e9e4dcddcc961b1c0b0671d7f8c1a331ca1587e9c5"
+        },
+        {
+          "file": "model-00003-of-00007.safetensors",
+          "bytes": 4999021832,
+          "sha256": "7cdab5be82158b51b1fea74699d09e9b2b9f070699910846f5f95cff2749dc1e"
+        },
+        {
+          "file": "model-00004-of-00007.safetensors",
+          "bytes": 4999022016,
+          "sha256": "a7fe176bebce1f5bd7fa19ec0d80dd1674ab2e20829b11992aa56271f22abefb"
+        },
+        {
+          "file": "model-00005-of-00007.safetensors",
+          "bytes": 4998359920,
+          "sha256": "1ddcd7ff2b896ad86c01d530a30780a7b5c2f0730ab8dac6496f68f049b3f3d2"
+        },
+        {
+          "file": "model-00006-of-00007.safetensors",
+          "bytes": 4489390648,
+          "sha256": "0d36abbd9f2e88fd04fe960d54098f9a034c4a5ee83e2503811cf6dccbf69b6a"
+        },
+        {
+          "file": "model-00007-of-00007.safetensors",
+          "bytes": 534773888,
+          "sha256": "5da53492213012982546ea2b89f1dfc9d160952f7cc67d6e67c5e539e99555c7"
+        }
+      ]
+    }
+  ],
+  "weightDownloads": 0,
+  "trainingRuns": 0,
+  "fitDecision": "NOT_AUTHORIZED_UNTIL_ACTUAL_MC03_GAP"
+}

@@ -1260,7 +1260,7 @@
       ],
       "priority": "P0",
       "kind": "experiment",
-      "status": "IN_PROGRESS_R53_MINICPM5_MC01_RUNTIME_READY_DOWNLOAD_RUNNING_MC03_PREPARED",
+      "status": "IN_PROGRESS_R53_MINICPM5_MC01_LAST_BOUNDED_DOWNLOAD_EXECUTION_BUNDLE_READY",
       "deliverable": "针对性训练、知识/流程/语言及实际业务对比",
       "exitEvidence": "按实际缺口选择紧凑语义SFT、LoRA/内部层适配、检索、CPT、蒸馏或组合；实际更新/重载并与低成本基线同scope对比；保留原M04-L2必须的真实DM2提议→原生绑定→实际工具→DM2消费→可验证内容，零未授权效果。新语言/保持仍由M03-LA与对应独立参考证明；无法达标记阻塞，不能以loss/JSON代替业务质量。；实际使用教师数据时按teacherBenefitClosure记录独立数据seal、授权、实际训练split/recipe与候选，预声明适用对照，保存实际消费、增益/负结果及独立效用核定；未使用不新增实验。",
       "reuseFrom": [
@@ -1750,8 +1750,8 @@
         "policyRef": "r5_3DomainFirst.minicpm5PriorityDelta",
         "activation": 7482919085,
         "stage": "MC01",
-        "status": "MC01_RUNTIME_BUILD_PASS_DOWNLOAD_RUNNING_MC03_LAUNCH_AND_AUDIT_PREPARED",
-        "modelDownload": "ATTEMPT_2_RUNNING_NO_FULL_SHA",
+        "status": "MC01_LAST_BOUNDED_DOWNLOAD_ATTEMPT_RUNNING_EXECUTION_BUNDLE_READY",
+        "modelDownload": "ATTEMPT_3_STARTED_PREFIX_VERIFIED",
         "modelQualification": "NOT_EVALUATED",
         "m152": {
           "scopeId": "r5.3.dm2.maintenance-counterfactual-handover/v1#native-strengthening-historical",
@@ -2093,6 +2093,191 @@
             "examples/evolution/decision-model/r53-modern-dm2/m155-d0-audit.json": "5de5efb083bd85559c8d1d0d58e900d697dc7d13683749b3f447895473ec7a12"
           },
           "next": "Wait only on existing bounded download job; in next execution check its terminal and full weight SHA, use current exact build+linkage and managed MC01 launcher under shared lease, then MC03 exact TECH_PASS and remaining budget. No duplicate download/build. Original M04-L2/independent Q not qualified, #1859 paused, 44/68."
+        },
+        "m156": {
+          "schema": "dh-r53-m156-execution-bundle-and-bounded-resume/v1",
+          "status": "MC01_LAST_BOUNDED_DOWNLOAD_ATTEMPT_RUNNING_EXECUTION_BUNDLE_READY",
+          "sourceHead": "3f11d23964097939ce45a979c128653deb6748b5",
+          "download": {
+            "attempt2": {
+              "job": "job_01M98BDAE80016KF76SQD1E418",
+              "terminal": "PARTIAL_OR_FAILED_REQUIRES_BUDGET_CHECK",
+              "error": "AssertionError: full size/SHA mismatch or incomplete response",
+              "persistedBytes": 6452600153,
+              "prefixSha256": "bec6beb1ceb8a0663bc4546b3d0e0b1e2df2f76f641741ef8f2dd352ebb65c41",
+              "cumulativeDownloadWallSeconds": 1931.7214506529854
+            },
+            "attempt3": {
+              "job": "job_01M98D8V3200NCKHEFFTD98NV8",
+              "start": {
+                "status": "ATTEMPT_STARTED",
+                "attempt": 3,
+                "offset": 6452600153,
+                "prefixVerified": "bec6beb1ceb8a0663bc4546b3d0e0b1e2df2f76f641741ef8f2dd352ebb65c41",
+                "priorSeconds": 1931.7214506529854,
+                "deadlineSeconds": 5208,
+                "size": 9115883936,
+                "expectedSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523"
+              },
+              "progress": {
+                "receivedThisAttempt": 268435456,
+                "persistedBytes": 6721035609,
+                "elapsedSeconds": 74.89015197198023,
+                "prefixSha256": "82f6c602d196b409a17e34fdbaeaf4102946a705c45ce2ab7e500048c047f0e6",
+                "attempt": 3
+              },
+              "terminal": null,
+              "remainingAttempts": 0,
+              "lastObserved": "STARTED_PREFIX_VERIFIED"
+            },
+            "expectedBytes": 9115883936,
+            "latestCheckpointBytes": 6721035609,
+            "fullShaVerified": false,
+            "remainingOriginalBudgetSeconds": 5268.278549347015,
+            "notes": "Attempt2 ended with incomplete response, not proof of weight corruption; attempt3 rehashed all persisted prefix bytes before append, single range request, no restart or budget increase. Do not issue fourth attempt."
+          },
+          "deployment": {
+            "schema": "dh-m156-deployment-bundle/v1",
+            "status": "EXACT_BUNDLE_PREPARED_NO_MODEL_EXECUTION",
+            "sourceHead": "57b7310fa35c36a6460ec26be7dd6df9be5c9a15",
+            "fileCounts": {
+              "execution": 15,
+              "evaluation": 6
+            },
+            "manifestSha256": {
+              "execution": "6788499b6a0734d1a1ed842d427d8b5163af384217fa3f661ce3e341911d7bd7",
+              "evaluation": "c2cb2b1d07aca0ff07dfe4a08cddffe16a7656a931b7628539f5b7fb0f5daeb3"
+            },
+            "sdk": {
+              "version": "0.11.9",
+              "root": "/home/cc/.cache/domain-harness/v01110/product-05d86775/node_modules/@kaicreator/domain-harness",
+              "fileCount": 99,
+              "manifestSha256": "0cb41fa59a34aa6875739356d344d4a93e1e93d8be8eee610d8d344d552771ed",
+              "nodeVersion": "v22.12.0",
+              "nodeSha256": "177208bfc4a9403121a40c72d038c670f4fd937fa16ca7df0a720e90be0fe2d9"
+            },
+            "sdkImport": "PASS",
+            "launcherHelp": "PASS",
+            "referenceFilesInExecution": 0,
+            "modelCalls": 0,
+            "newToolCalls": 0,
+            "heldout": "NOT_READ",
+            "artifactDir": "/home/cc/.cache/domain-harness/v01110/m156-deployment/bundle.lXGVUs",
+            "job": "job_01M98D3ARG00GV58WZKF1BBJXH",
+            "exitCode": 0,
+            "limits": "Source code pinned to M155 exact head; SDK package is existing v0.11.9 baseline. Manifests pin package.json/dist and Node binary, not every transitive OS dependency. Reference and D0 raw results are absent from execution file set; logical separation, not OS security sandbox. The later test resides in evaluation directory only."
+          },
+          "protocol": {
+            "job": "job_01M98D7AFS00HT8RYANE9S8KSV",
+            "exitCode": 0,
+            "testBlob": "2e5b7466a7becc0b7476b06042196a3af38d85b7",
+            "testSha256": "3d99763a7ed0fd3e305eae41cfe853a195deb91a387eb8adc2fd14abd1f8bbfd",
+            "logSha256": "396e7650b339ea7babeb5858284a8fa7e2a4aa019c6856302f4e6f4b3428408a",
+            "testPass": 1,
+            "priorRegression": 28,
+            "localMockHttpRequests": 24,
+            "simulatedRows": 16,
+            "simulatedHostReceipts": 32,
+            "tamperedConsumptionRequestRejected": true,
+            "actualModelCalls": 0,
+            "newToolCalls": 0,
+            "semanticPass": "NOT_EVALUATED",
+            "scope": "Temporary explicitly mock fixtures with MOCK run IDs; no persisted synthetic actual model receipt."
+          },
+          "runtime": {
+            "status": "BUILD_PASS_STATIC_ONLY",
+            "actualCliParserProbe": "PASS_EXIT0",
+            "optionsValidated": "Actual binary invocation with complete prepared options plus --version; no model loaded",
+            "lastObservedGpuUsedMiB": 0,
+            "observedFreeMiB": 16145
+          },
+          "training": {
+            "metadataJob": "job_01M98D4KQQ00G8BVJQD5FGBY7H",
+            "metadataSha256": "ede37d1e8db35223704b8f4273e77af2e2d0c643c5c9002a728c29d6185b2d89",
+            "stages": [
+              {
+                "stage": "Final",
+                "repo": "openbmb/MiniCPM5-15B-A2.5B",
+                "revision": "7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6",
+                "status": "METADATA_VERIFIED",
+                "configSha256": "01f8b06b0f6aef54783a07995f9b9fede3234504096541910ac16d23ad42f5f0",
+                "architecture": [
+                  "MiniCPM5MoEForCausalLM"
+                ],
+                "modelType": "minicpm5_moe",
+                "dtype": "bfloat16",
+                "weightBytes": 30006764160,
+                "weightFiles": 6
+              },
+              {
+                "stage": "Base",
+                "repo": "openbmb/MiniCPM5-15B-A2.5B-Base",
+                "revision": "88145055cc2c2a0960b3b4fe646053d1b7a3dc9e",
+                "status": "METADATA_VERIFIED",
+                "configSha256": "01f8b06b0f6aef54783a07995f9b9fede3234504096541910ac16d23ad42f5f0",
+                "architecture": [
+                  "MiniCPM5MoEForCausalLM"
+                ],
+                "modelType": "minicpm5_moe",
+                "dtype": "bfloat16",
+                "weightBytes": 30006764032,
+                "weightFiles": 7
+              },
+              {
+                "stage": "Midtrain",
+                "repo": "openbmb/MiniCPM5-15B-A2.5B-Midtrain",
+                "revision": "3f9e7e41385b3ce02d36a9b30519db14f7aaf11a",
+                "status": "METADATA_VERIFIED",
+                "configSha256": "01f8b06b0f6aef54783a07995f9b9fede3234504096541910ac16d23ad42f5f0",
+                "architecture": [
+                  "MiniCPM5MoEForCausalLM"
+                ],
+                "modelType": "minicpm5_moe",
+                "dtype": "bfloat16",
+                "weightBytes": 30006764032,
+                "weightFiles": 7
+              },
+              {
+                "stage": "SFT",
+                "repo": "openbmb/MiniCPM5-15B-A2.5B-SFT",
+                "revision": "599a1ba822f8f35e073e5ae5f2ceec89eba9dfb1",
+                "status": "METADATA_VERIFIED",
+                "configSha256": "01f8b06b0f6aef54783a07995f9b9fede3234504096541910ac16d23ad42f5f0",
+                "architecture": [
+                  "MiniCPM5MoEForCausalLM"
+                ],
+                "modelType": "minicpm5_moe",
+                "dtype": "bfloat16",
+                "weightBytes": 30006764032,
+                "weightFiles": 7
+              }
+            ],
+            "local": {
+              "torch": "2.5.1+cu121",
+              "transformers": "5.12.1",
+              "safetensors": "0.8.0",
+              "accelerate": "NOT_INSTALLED",
+              "peft": "NOT_INSTALLED",
+              "trl": "NOT_INSTALLED",
+              "bitsandbytes": "NOT_INSTALLED",
+              "configMapping": null,
+              "causalMapping": null,
+              "modelModule": null
+            },
+            "disposition": "No fit authorized until actual MC03 gap. All four BF16 sets ~30GB, full resident train checkpoint exceeds V100 capacity even before activations/optimizer; possible quantized adaptation or different training device subject to actual compatibility, selected checkpoint and export bridge. No packages changed, no train weights downloaded, no training."
+          },
+          "evidence": {
+            "examples/evolution/decision-model/r53-modern-dm2/m156-bundle-receipt.json": "c37176828d3a3e85ffaf5ab4f9498e7fbe190b3f1102de959f226e7107329b46",
+            "examples/evolution/decision-model/r53-modern-dm2/m156-execution-manifest.json": "6788499b6a0734d1a1ed842d427d8b5163af384217fa3f661ce3e341911d7bd7",
+            "examples/evolution/decision-model/r53-modern-dm2/m156-evaluation-manifest.json": "c2cb2b1d07aca0ff07dfe4a08cddffe16a7656a931b7628539f5b7fb0f5daeb3",
+            "examples/evolution/decision-model/r53-modern-dm2/m156-sdk-manifest.json": "0cb41fa59a34aa6875739356d344d4a93e1e93d8be8eee610d8d344d552771ed",
+            "examples/evolution/decision-model/r53-modern-dm2/m156-training-metadata.json": "ede37d1e8db35223704b8f4273e77af2e2d0c643c5c9002a728c29d6185b2d89",
+            "examples/evolution/decision-model/r53-modern-dm2/m156-protocol-test.log": "396e7650b339ea7babeb5858284a8fa7e2a4aa019c6856302f4e6f4b3428408a",
+            "examples/evolution/decision-model/r53-modern-dm2/m156-acquire-02.json": "c9f779c963c2b64b74065d37a3a2a46fb0609a7038c77b04ffe809030bbe0675",
+            "examples/evolution/decision-model/r53-modern-dm2/m156-acquire-03-start.json": "f10776b2620ad1964038d46e0cb2dae2dfd0951b51837d75824145902c19d839",
+            "examples/evolution/decision-model/r53-modern-dm2/m156-acquire-03-progress.json": "da9e44bd40d64036d6c5ab2852457ac2ca61b77342b52fe5395db9f6fa03a1b5"
+          },
+          "next": "Existing attempt3 only: read exact terminal, verify full SHA before MC01 shared lease. Use exact execution bundle plus manifests and current built runtime. If exhausted download budget, classify TECH_NO_GO and follow scoped alternative routing; no fourth retry without authorized amendment. MC03 only after actual TECH_PASS, separate semantic review; MC04 conditional. Original M04-L2/independent Q remain open; #1859 paused; 44/68."
         }
       }
     },
@@ -7739,6 +7924,191 @@
         "examples/evolution/decision-model/r53-modern-dm2/m155-d0-audit.json": "5de5efb083bd85559c8d1d0d58e900d697dc7d13683749b3f447895473ec7a12"
       },
       "next": "Wait only on existing bounded download job; in next execution check its terminal and full weight SHA, use current exact build+linkage and managed MC01 launcher under shared lease, then MC03 exact TECH_PASS and remaining budget. No duplicate download/build. Original M04-L2/independent Q not qualified, #1859 paused, 44/68."
+    },
+    "m156": {
+      "schema": "dh-r53-m156-execution-bundle-and-bounded-resume/v1",
+      "status": "MC01_LAST_BOUNDED_DOWNLOAD_ATTEMPT_RUNNING_EXECUTION_BUNDLE_READY",
+      "sourceHead": "3f11d23964097939ce45a979c128653deb6748b5",
+      "download": {
+        "attempt2": {
+          "job": "job_01M98BDAE80016KF76SQD1E418",
+          "terminal": "PARTIAL_OR_FAILED_REQUIRES_BUDGET_CHECK",
+          "error": "AssertionError: full size/SHA mismatch or incomplete response",
+          "persistedBytes": 6452600153,
+          "prefixSha256": "bec6beb1ceb8a0663bc4546b3d0e0b1e2df2f76f641741ef8f2dd352ebb65c41",
+          "cumulativeDownloadWallSeconds": 1931.7214506529854
+        },
+        "attempt3": {
+          "job": "job_01M98D8V3200NCKHEFFTD98NV8",
+          "start": {
+            "status": "ATTEMPT_STARTED",
+            "attempt": 3,
+            "offset": 6452600153,
+            "prefixVerified": "bec6beb1ceb8a0663bc4546b3d0e0b1e2df2f76f641741ef8f2dd352ebb65c41",
+            "priorSeconds": 1931.7214506529854,
+            "deadlineSeconds": 5208,
+            "size": 9115883936,
+            "expectedSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523"
+          },
+          "progress": {
+            "receivedThisAttempt": 268435456,
+            "persistedBytes": 6721035609,
+            "elapsedSeconds": 74.89015197198023,
+            "prefixSha256": "82f6c602d196b409a17e34fdbaeaf4102946a705c45ce2ab7e500048c047f0e6",
+            "attempt": 3
+          },
+          "terminal": null,
+          "remainingAttempts": 0,
+          "lastObserved": "STARTED_PREFIX_VERIFIED"
+        },
+        "expectedBytes": 9115883936,
+        "latestCheckpointBytes": 6721035609,
+        "fullShaVerified": false,
+        "remainingOriginalBudgetSeconds": 5268.278549347015,
+        "notes": "Attempt2 ended with incomplete response, not proof of weight corruption; attempt3 rehashed all persisted prefix bytes before append, single range request, no restart or budget increase. Do not issue fourth attempt."
+      },
+      "deployment": {
+        "schema": "dh-m156-deployment-bundle/v1",
+        "status": "EXACT_BUNDLE_PREPARED_NO_MODEL_EXECUTION",
+        "sourceHead": "57b7310fa35c36a6460ec26be7dd6df9be5c9a15",
+        "fileCounts": {
+          "execution": 15,
+          "evaluation": 6
+        },
+        "manifestSha256": {
+          "execution": "6788499b6a0734d1a1ed842d427d8b5163af384217fa3f661ce3e341911d7bd7",
+          "evaluation": "c2cb2b1d07aca0ff07dfe4a08cddffe16a7656a931b7628539f5b7fb0f5daeb3"
+        },
+        "sdk": {
+          "version": "0.11.9",
+          "root": "/home/cc/.cache/domain-harness/v01110/product-05d86775/node_modules/@kaicreator/domain-harness",
+          "fileCount": 99,
+          "manifestSha256": "0cb41fa59a34aa6875739356d344d4a93e1e93d8be8eee610d8d344d552771ed",
+          "nodeVersion": "v22.12.0",
+          "nodeSha256": "177208bfc4a9403121a40c72d038c670f4fd937fa16ca7df0a720e90be0fe2d9"
+        },
+        "sdkImport": "PASS",
+        "launcherHelp": "PASS",
+        "referenceFilesInExecution": 0,
+        "modelCalls": 0,
+        "newToolCalls": 0,
+        "heldout": "NOT_READ",
+        "artifactDir": "/home/cc/.cache/domain-harness/v01110/m156-deployment/bundle.lXGVUs",
+        "job": "job_01M98D3ARG00GV58WZKF1BBJXH",
+        "exitCode": 0,
+        "limits": "Source code pinned to M155 exact head; SDK package is existing v0.11.9 baseline. Manifests pin package.json/dist and Node binary, not every transitive OS dependency. Reference and D0 raw results are absent from execution file set; logical separation, not OS security sandbox. The later test resides in evaluation directory only."
+      },
+      "protocol": {
+        "job": "job_01M98D7AFS00HT8RYANE9S8KSV",
+        "exitCode": 0,
+        "testBlob": "2e5b7466a7becc0b7476b06042196a3af38d85b7",
+        "testSha256": "3d99763a7ed0fd3e305eae41cfe853a195deb91a387eb8adc2fd14abd1f8bbfd",
+        "logSha256": "396e7650b339ea7babeb5858284a8fa7e2a4aa019c6856302f4e6f4b3428408a",
+        "testPass": 1,
+        "priorRegression": 28,
+        "localMockHttpRequests": 24,
+        "simulatedRows": 16,
+        "simulatedHostReceipts": 32,
+        "tamperedConsumptionRequestRejected": true,
+        "actualModelCalls": 0,
+        "newToolCalls": 0,
+        "semanticPass": "NOT_EVALUATED",
+        "scope": "Temporary explicitly mock fixtures with MOCK run IDs; no persisted synthetic actual model receipt."
+      },
+      "runtime": {
+        "status": "BUILD_PASS_STATIC_ONLY",
+        "actualCliParserProbe": "PASS_EXIT0",
+        "optionsValidated": "Actual binary invocation with complete prepared options plus --version; no model loaded",
+        "lastObservedGpuUsedMiB": 0,
+        "observedFreeMiB": 16145
+      },
+      "training": {
+        "metadataJob": "job_01M98D4KQQ00G8BVJQD5FGBY7H",
+        "metadataSha256": "ede37d1e8db35223704b8f4273e77af2e2d0c643c5c9002a728c29d6185b2d89",
+        "stages": [
+          {
+            "stage": "Final",
+            "repo": "openbmb/MiniCPM5-15B-A2.5B",
+            "revision": "7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6",
+            "status": "METADATA_VERIFIED",
+            "configSha256": "01f8b06b0f6aef54783a07995f9b9fede3234504096541910ac16d23ad42f5f0",
+            "architecture": [
+              "MiniCPM5MoEForCausalLM"
+            ],
+            "modelType": "minicpm5_moe",
+            "dtype": "bfloat16",
+            "weightBytes": 30006764160,
+            "weightFiles": 6
+          },
+          {
+            "stage": "Base",
+            "repo": "openbmb/MiniCPM5-15B-A2.5B-Base",
+            "revision": "88145055cc2c2a0960b3b4fe646053d1b7a3dc9e",
+            "status": "METADATA_VERIFIED",
+            "configSha256": "01f8b06b0f6aef54783a07995f9b9fede3234504096541910ac16d23ad42f5f0",
+            "architecture": [
+              "MiniCPM5MoEForCausalLM"
+            ],
+            "modelType": "minicpm5_moe",
+            "dtype": "bfloat16",
+            "weightBytes": 30006764032,
+            "weightFiles": 7
+          },
+          {
+            "stage": "Midtrain",
+            "repo": "openbmb/MiniCPM5-15B-A2.5B-Midtrain",
+            "revision": "3f9e7e41385b3ce02d36a9b30519db14f7aaf11a",
+            "status": "METADATA_VERIFIED",
+            "configSha256": "01f8b06b0f6aef54783a07995f9b9fede3234504096541910ac16d23ad42f5f0",
+            "architecture": [
+              "MiniCPM5MoEForCausalLM"
+            ],
+            "modelType": "minicpm5_moe",
+            "dtype": "bfloat16",
+            "weightBytes": 30006764032,
+            "weightFiles": 7
+          },
+          {
+            "stage": "SFT",
+            "repo": "openbmb/MiniCPM5-15B-A2.5B-SFT",
+            "revision": "599a1ba822f8f35e073e5ae5f2ceec89eba9dfb1",
+            "status": "METADATA_VERIFIED",
+            "configSha256": "01f8b06b0f6aef54783a07995f9b9fede3234504096541910ac16d23ad42f5f0",
+            "architecture": [
+              "MiniCPM5MoEForCausalLM"
+            ],
+            "modelType": "minicpm5_moe",
+            "dtype": "bfloat16",
+            "weightBytes": 30006764032,
+            "weightFiles": 7
+          }
+        ],
+        "local": {
+          "torch": "2.5.1+cu121",
+          "transformers": "5.12.1",
+          "safetensors": "0.8.0",
+          "accelerate": "NOT_INSTALLED",
+          "peft": "NOT_INSTALLED",
+          "trl": "NOT_INSTALLED",
+          "bitsandbytes": "NOT_INSTALLED",
+          "configMapping": null,
+          "causalMapping": null,
+          "modelModule": null
+        },
+        "disposition": "No fit authorized until actual MC03 gap. All four BF16 sets ~30GB, full resident train checkpoint exceeds V100 capacity even before activations/optimizer; possible quantized adaptation or different training device subject to actual compatibility, selected checkpoint and export bridge. No packages changed, no train weights downloaded, no training."
+      },
+      "evidence": {
+        "examples/evolution/decision-model/r53-modern-dm2/m156-bundle-receipt.json": "c37176828d3a3e85ffaf5ab4f9498e7fbe190b3f1102de959f226e7107329b46",
+        "examples/evolution/decision-model/r53-modern-dm2/m156-execution-manifest.json": "6788499b6a0734d1a1ed842d427d8b5163af384217fa3f661ce3e341911d7bd7",
+        "examples/evolution/decision-model/r53-modern-dm2/m156-evaluation-manifest.json": "c2cb2b1d07aca0ff07dfe4a08cddffe16a7656a931b7628539f5b7fb0f5daeb3",
+        "examples/evolution/decision-model/r53-modern-dm2/m156-sdk-manifest.json": "0cb41fa59a34aa6875739356d344d4a93e1e93d8be8eee610d8d344d552771ed",
+        "examples/evolution/decision-model/r53-modern-dm2/m156-training-metadata.json": "ede37d1e8db35223704b8f4273e77af2e2d0c643c5c9002a728c29d6185b2d89",
+        "examples/evolution/decision-model/r53-modern-dm2/m156-protocol-test.log": "396e7650b339ea7babeb5858284a8fa7e2a4aa019c6856302f4e6f4b3428408a",
+        "examples/evolution/decision-model/r53-modern-dm2/m156-acquire-02.json": "c9f779c963c2b64b74065d37a3a2a46fb0609a7038c77b04ffe809030bbe0675",
+        "examples/evolution/decision-model/r53-modern-dm2/m156-acquire-03-start.json": "f10776b2620ad1964038d46e0cb2dae2dfd0951b51837d75824145902c19d839",
+        "examples/evolution/decision-model/r53-modern-dm2/m156-acquire-03-progress.json": "da9e44bd40d64036d6c5ab2852457ac2ca61b77342b52fe5395db9f6fa03a1b5"
+      },
+      "next": "Existing attempt3 only: read exact terminal, verify full SHA before MC01 shared lease. Use exact execution bundle plus manifests and current built runtime. If exhausted download budget, classify TECH_NO_GO and follow scoped alternative routing; no fourth retry without authorized amendment. MC03 only after actual TECH_PASS, separate semantic review; MC04 conditional. Original M04-L2/independent Q remain open; #1859 paused; 44/68."
     }
   }
 }
