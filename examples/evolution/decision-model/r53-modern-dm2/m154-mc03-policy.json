@@ -1,0 +1,32 @@
+{
+  "schema": "dh-r53-m154-mc03-preparation/v1",
+  "status": "PREPARED_NOT_DISPATCHED",
+  "sourceHead": "3538dfefc5f0460824de25a60393e82056cf6f26",
+  "scope": "M153 exact 8 dev rows, 4 paired families; D1/D2 total 16 rows, no fresh cases",
+  "inputSha256": "99fdb6dd95f59f112b16630b8ba2f04a1d12f5fc678d0e89a6d7e2568fb1a80b",
+  "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+  "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+  "runtimeArgs": {
+    "context": 4096,
+    "parallel": 1,
+    "temperature": 0,
+    "seed": 154,
+    "thinking": false,
+    "proposalMaxTokens": 128,
+    "adviceMaxTokens": 192
+  },
+  "routes": {
+    "D0": "exact M153 existing actual native evidence, no rerun",
+    "D1": "Final Q4 same task+common safety+actual result",
+    "D2": "D1 plus generic domain reasoning guidance; same visible task, grammar and limits"
+  },
+  "budget": {
+    "modelRows": 16,
+    "modelCallsMax": 24,
+    "actualNativeCallsMax": 32,
+    "modelTurnsPerRow": 2,
+    "toolsPerRow": 2
+  },
+  "comparison": "Paired worlds share actual proposal per route/family. No world or reference before proposal. D1/D2 same task and host; actual observed result added only after model proposal and host execution. Model schema constrains syntax not semantics; invalid/incomplete proposal fails closed, no native substitution. Separate actual semantic review against pre-frozen M153 refs, no refs in executor. Synthetic unit mocks not model quality or actual business evaluation.",
+  "gate": "MC01 actual TECH_PASS with exact artifact, reload, measured full GPU weights, representative context and >=1GiB headroom before any MC03. Runtime ownership and shared lease required; runner helper is not standalone dispatch. No training, no independent Q, original M04-L2 not fulfilled."
+}
