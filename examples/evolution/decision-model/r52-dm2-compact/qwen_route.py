@@ -25,7 +25,7 @@ def verify(base):
    for b in iter(lambda:f.read(4*1024*1024),b""):h.update(b)
   assert h.hexdigest()==pin,n;actual[n]={"kind":kind,"digest":pin,"bytes":size}
  return actual
-def build(base):
+def build(base,adapter=None):
  import torch,transformers
  from transformers import AutoTokenizer,AutoModelForCausalLM
  from integrated_technical import prompt_for,strict_json
@@ -37,6 +37,16 @@ def build(base):
  lm=AutoModelForCausalLM.from_pretrained(str(base),local_files_only=True,trust_remote_code=False,torch_dtype=torch.float16,attn_implementation="eager").to("cuda").eval().requires_grad_(False)
  assert lm.config.model_type=="qwen3"
  assert all(p.dtype==torch.float16 and not p.requires_grad for p in lm.parameters())
+ extra={}
+ if adapter is not None:
+  from internal_lora import install,restore
+  from qwen_fit_m132 import recipe
+  from safetensors.torch import load_file
+  r,rs=recipe();fit=json.loads((adapter/"receipt.json").read_bytes())
+  assert fit["recipeSha256"]==rs and fit["basePins"]==pins and fit["actualUpdates"]==r["updates"] and fit["baseUnchanged"] and fit["reloadMaxAbs"]==0
+  assert digest((adapter/"adapter.safetensors").read_bytes())==fit["adapterSha256"]
+  ps=install(lm,r["layer"],r["rank"]);restore(ps,load_file(str(adapter/"adapter.safetensors")));lm.eval()
+  extra={"adapterSha256":fit["adapterSha256"],"fitReceiptSha256":digest((adapter/"receipt.json").read_bytes()),"recipeSha256":rs}
  eos=lm.generation_config.eos_token_id
  stopids=set(eos if isinstance(eos,list) else [eos]);stopids.add(tok.eos_token_id);stopids.discard(None)
  def generate(obj,ctx):
@@ -58,4 +68,4 @@ def build(base):
      if parsed is not None:stop="JSON_OBJECT";break
     res=lm(input_ids=torch.tensor([[t]],device="cuda"),past_key_values=cache,use_cache=True,logits_to_keep=1);cache=res.past_key_values
   return {"input":obj,"contextAudit":ctx["audit"] if ctx else [],"promptSha256":digest(chat.encode()),"taskPromptSha256":digest(text.encode()),"promptTokens":len(ids),"generatedTokens":len(result),"text":tok.decode(result,skip_special_tokens=False,clean_up_tokenization_spaces=False),"parsed":parsed,"stop":stop,"seconds":time.monotonic()-tick}
- return generate,{"gpu":torch.cuda.get_device_name(0),"torch":torch.__version__,"transformers":transformers.__version__,"baseRepo":REPO,"baseRevision":REV,"basePins":pins,"parameters":sum(p.numel() for p in lm.parameters()),"dtype":"float16","chatProtocol":"native apply_chat_template enable_thinking=False","attention":"eager","generation":"greedy; same 64/112 token caps; strict raw JSON; no repair","routeRunnerSha256":digest(pathlib.Path(__file__).read_bytes())}
+ return generate,{"gpu":torch.cuda.get_device_name(0),"torch":torch.__version__,"transformers":transformers.__version__,"baseRepo":REPO,"baseRevision":REV,"basePins":pins,"parameters":sum(p.numel() for p in lm.parameters() if not p.requires_grad),"dtype":"float16","chatProtocol":"native apply_chat_template enable_thinking=False","attention":"eager","generation":"greedy; same 64/112 token caps; strict raw JSON; no repair","routeRunnerSha256":digest(pathlib.Path(__file__).read_bytes()),**extra}

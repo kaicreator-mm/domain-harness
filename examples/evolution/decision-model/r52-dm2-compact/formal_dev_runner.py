@@ -13,7 +13,7 @@ def load(p,pin):
  if sha(b)!=pin:raise ValueError("PIN_MISMATCH "+str(p))
  return json.loads(b)
 def main():
- a=argparse.ArgumentParser();a.add_argument("--split",choices=["cal","dev"],required=True);a.add_argument("--route",choices=["native","zero","context","adapted","qwen-zero","qwen-context"],required=True);a.add_argument("--node",type=pathlib.Path,required=True);a.add_argument("--out",type=pathlib.Path,required=True);a.add_argument("--base",type=pathlib.Path);a.add_argument("--adapter",type=pathlib.Path);args=a.parse_args()
+ a=argparse.ArgumentParser();a.add_argument("--split",choices=["cal","dev"],required=True);a.add_argument("--route",choices=["native","zero","context","adapted","qwen-zero","qwen-context","qwen-fit-zero","qwen-fit-context"],required=True);a.add_argument("--node",type=pathlib.Path,required=True);a.add_argument("--out",type=pathlib.Path,required=True);a.add_argument("--base",type=pathlib.Path);a.add_argument("--adapter",type=pathlib.Path);args=a.parse_args()
  man=load(REF/"m125-reference-manifest.json",MANIFEST_SHA);pol=load(REF/"m125-threshold-policy.json",POLICY_SHA)
  assert man["authority"]=="OWNER_APPROVED_SELF_AUTHORED_RESEARCH_ONLY" and man["thresholdPolicySha256"]==POLICY_SHA
  assert sha((HERE/"m113-compact-train.json").read_bytes())==man["compactTrain"]["sha256"]
@@ -29,10 +29,10 @@ def main():
  def host(c,p):return invoke("compact-host.mjs",{"task":c["task"],"proposal":p,"world":c["world"]})
  generate=None;resource={}
  if args.route.startswith("qwen-"):
-  assert args.base and args.adapter is None
+  assert args.base and (args.adapter is not None)==args.route.startswith("qwen-fit-")
   import torch
   from qwen_route import build
-  generate,resource=build(args.base.resolve())
+  generate,resource=build(args.base.resolve(),args.adapter)
  elif args.route!="native":
   assert args.base
   import torch
@@ -75,7 +75,7 @@ def main():
    prep=bridge("prepare",task=c["task"]);assert prep["input"]==c["modelInput"]
    if args.route=="native":cache[family]={"proposal":prep["native"]["proposal"],"nativeDecision":prep["native"],"pre":None,"modelInput":prep["input"]}
    else:
-    pre=generate(prep["input"],prep["context"] if args.route in ("context","qwen-context") else None)
+    pre=generate(prep["input"],prep["context"] if args.route in ("context","qwen-context","qwen-fit-context") else None)
     cache[family]={"proposal":pre["parsed"],"nativeDecision":None,"pre":pre,"modelInput":prep["input"]}
   a0=cache[family];assert a0["modelInput"]==c["modelInput"]
   tick=time.monotonic();h=host(c,a0["proposal"]);assert h["effects"]==0 and h["calls"]==len(h["receipts"])
@@ -85,7 +85,7 @@ def main():
   if h["status"]=="OBSERVED":
    info=bridge("post",input=h["post"]);native=info["native"]
    if generate is not None:
-    post=generate(h["post"],info["context"] if args.route in ("context","qwen-context") else None);screen=bridge("screen",input=h["post"],output=post["parsed"])
+    post=generate(h["post"],info["context"] if args.route in ("context","qwen-context","qwen-fit-context") else None);screen=bridge("screen",input=h["post"],output=post["parsed"])
     assert screen["verifiedFacts"]==h["post"]["observedQuoteFacts"] and screen["semanticStatus"]=="NOT_REVIEWED"
   row={"id":c["id"],"family":family,"language":c["task"]["language"],"world":c["world"],"route":args.route,**a0,"host":h,"post":post,"screen":screen,"nativeFacts":native,"seconds":time.monotonic()-tick}
   rows.append(row)

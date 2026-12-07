@@ -1,0 +1,30 @@
+{
+  "schema": "dh-r52-m132-qwen-internal-mlp-recipe/v1",
+  "status": "FROZEN_RESEARCH_RECIPE",
+  "prerequisiteBlob": "ead21bccae27e261c66b0eb55a09040147cf69b7",
+  "baseRevision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "referenceSha256": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
+  "policySha256": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a",
+  "trainSha256": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254",
+  "reason": "M131 context yields 12/24 scoped tasks vs zero 0/24. M129 final hidden residual inadequate. Compare same Qwen base with internal last-layer MLP adaptation, matched M129 train exposures, preserve explicit ASK and grounding.",
+  "layer": 27,
+  "modules": [
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "rank": 8,
+  "alpha": 8,
+  "parameters": 196608,
+  "baseDtype": "float16",
+  "adapterDtype": "float32",
+  "seed": 132,
+  "epochs": 2,
+  "batch": 4,
+  "updates": 60,
+  "lr": 0.0003,
+  "optimizer": "AdamW, weight_decay=0, clip norm1; FP32 adapter weights; no dev early stop",
+  "objective": "output-only mean token CE, equal total stage/focus group weight; zero-context native non-thinking chat prompt; exact raw targets; frozen backbone",
+  "evaluation": "Same frozen M125 dev, actual qwen adapted zero and context; same pre/post caps, no repair, paired world native calls; implementer semantic review; no heldout",
+  "limits": "One bounded internal-layer experiment; no architecture superiority claim; no qualification; if negative retain weights, do not retune same dev."
+}
