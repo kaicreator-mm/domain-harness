@@ -8720,6 +8720,21 @@
       "correctAsk": 2,
       "modelCalls": 0,
       "originalGates": "UNCHANGED"
+    },
+    "m163": {
+      "status": "ACTUAL_MODEL_PROPOSAL_NEGATIVE_DYNAMIC_SYNTHESIS_NOT_EVALUATED",
+      "receipt": "examples/evolution/decision-model/r53-modern-dm2/m163-terminal.json",
+      "admission": "examples/evolution/decision-model/r53-modern-dm2/m163-residual-admission.json",
+      "scopeFreezeHead": "2c17e82997ab28dee7ffdb50e7500fb7a1558302",
+      "actualD0Calls": 8,
+      "modelCalls": 4,
+      "modelNativeCalls": 0,
+      "modelAdviceCalls": 0,
+      "modelRows": 8,
+      "modelArtifactPass": 0,
+      "gpuWallSeconds": 5.049538164981641,
+      "peakMiB": 9509,
+      "originalGates": "UNCHANGED"
     }
   }
 }

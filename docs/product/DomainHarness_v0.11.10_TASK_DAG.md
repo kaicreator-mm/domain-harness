@@ -337,3 +337,7 @@ Frozen eight development cases, actual Node22 and SDK99/99, 16 native calls/8 of
 
 ### M162 — bilingual residual intent D0 boundary
 Frozen four families/eight rows, actual Node22 and SDK99/99, 10 unique native calls, 8/8 scoped structured artifacts and 2/2 correct ASK, zero effects. All cases resolved by native explicit/ambiguity rules; conditional GPU budget not used. Original M04-L2 model witness and original gates remain open, 44/68 and #1859 pause unchanged.
+
+
+### M163 — heterogeneous evidence residual actual experiment
+Actual D0 4 rows/8 native calls, facts exact but source-specific artifact 0/4. MiniCPM5 exact V100 resident, 4 actual proposals across 8 D1/D2 rows, all invalid ASK combinations rejected before native host; 0 model tool/advice calls. Dynamic synthesis NOT_EVALUATED, no fit, current attempt budget exhausted. Original gates/44 of68/#1859 pause unchanged.
