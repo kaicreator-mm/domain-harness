@@ -417,3 +417,7 @@ Native repeat exact; FP32 absolute/delta 0/2,0/4; Q8 STE absolute/delta 2/2,4/4.
 
 ### M179 actual JSON conditional semantic branch training
 30 rows/10 native SDK read-only calls; 108 branches/648 tokens; matched full CE head, branch head, branch internal all two accepted steps and exact zero scale. 64 native generations, joint9/12 base→10/12 all adapted; no branch superiority or product qualification. [Receipt](../../examples/evolution/decision-model/r53-modern-dm2/m179-terminal.json). [Experience E11](../../examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md). Original gates and 44/68 unchanged.
+
+
+### M180 partial reusable model recipe extraction
+Core unit tests 8/8, archived token layout 108 branches/648 positions verified; full raw logit replay and native cross-workflow audit not run due environment and blocked retry. No new training, model call, scope admission or independent reference. [Partial receipt](../../examples/evolution/decision-model/r53-modern-dm2/m180-partial.json). [Experience E12](../../examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md). 44/68 and original gates unchanged.
