@@ -1143,7 +1143,7 @@
       ],
       "priority": "P0",
       "kind": "experiment",
-      "status": "PENDING_DEPENDENCIES",
+      "status": "IN_PROGRESS_TRAIN_ONLY_PREFLIGHT_PASS_GPU_LEASE_BLOCKED_RAW_READBACK_PENDING",
       "deliverable": "针对性训练、知识/流程/语言及实际业务对比",
       "exitEvidence": "按实际缺口选择紧凑语义SFT、LoRA/内部层适配、检索、CPT、蒸馏或组合；实际更新/重载并与低成本基线同scope对比；保留原M04-L2必须的真实DM2提议→原生绑定→实际工具→DM2消费→可验证内容，零未授权效果。新语言/保持仍由M03-LA与对应独立参考证明；无法达标记阻塞，不能以loss/JSON代替业务质量。；实际使用教师数据时按teacherBenefitClosure记录独立数据seal、授权、实际训练split/recipe与候选，预声明适用对照，保存实际消费、增益/负结果及独立效用核定；未使用不新增实验。",
       "reuseFrom": [
@@ -1151,7 +1151,16 @@
         "M04-L2",
         "M03-LA"
       ],
-      "resources": "V100 lease; CPU prep"
+      "resources": "V100 lease; CPU prep",
+      "fitImplementationPreparation": {
+        "receipt": "examples/evolution/decision-model/r52-dm2-compact/m128-fit-preflight-execution.json",
+        "blob": "a883d6cb3686cd2866fd04234fb812a68d228bdd",
+        "recipeSha256": "66a81fabe3935d1a6034a506a73c3e3ee9ea702bf5aed3fb3d6d3cd7005eddd8",
+        "actualUpdates": 0,
+        "plannedUpdates": 60,
+        "actualPreflightRows": 120,
+        "rawReadback": "PENDING"
+      }
     },
     {
       "id": "LR05",
@@ -4118,7 +4127,7 @@
       "actualPostUpdate": 480,
       "modelProbabilityParity": 480,
       "coverage": 1,
-      "shiftRelativeGain": 1.1829738587402289e-05,
+      "shiftRelativeGain": 0.000011829738587402289,
       "shiftPositiveUtility": false,
       "retentionProxyPass": true,
       "retentionProxyExpectedLossIncrease": 0.02601207408553341,
@@ -4626,7 +4635,7 @@
       "scopeRegistration": "examples/evolution/decision-model/r52-dm2-compact/lr02-scope-registration.json",
       "scopeRegistrationBlob": "662fff1c176a291bca3f1623a885186537525000",
       "contractDigest": "a9de44aeb674857fd72d0d059c26332d2532bcf67db5dd7a9b052557388bca7e",
-      "formalTraining": "READY_LR04B_EXACT_RECIPE_IMPLEMENTATION_PENDING",
+      "formalTraining": "EXACT_RECIPE_IMPLEMENTED_PREFLIGHT_PASS_GPU_LEASE_BLOCKED",
       "lr03i": {
         "status": "COMPLETE_SCOPED_TECHNICAL_IMPLEMENTATION_FORMAL_REFERENCE_PENDING",
         "receipt": "examples/evolution/decision-model/r52-dm2-compact/m116-technical-execution.json",
@@ -4647,7 +4656,9 @@
       "lr04aReceipt": "examples/evolution/decision-model/r52-dm2-compact/m127-development-reconciliation.json",
       "lr04aBlob": "b94ff467cd0a4706c91d0110402b43a9ed3a7242",
       "recipe": "examples/evolution/decision-model/r52-dm2-compact/m127-lr04b-recipe.json",
-      "recipeBlob": "ded2db2a6171b780088998b45463bb204becff13"
+      "recipeBlob": "ded2db2a6171b780088998b45463bb204becff13",
+      "lr04bPreflightReceipt": "examples/evolution/decision-model/r52-dm2-compact/m128-fit-preflight-execution.json",
+      "lr04bPreflightBlob": "a883d6cb3686cd2866fd04234fb812a68d228bdd"
     },
     "currentConsumerRemediation": {
       "receipt": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m112-current-consumer-execution.json",
