@@ -357,3 +357,7 @@ Actual pinned MiniCPM5 Q4 final normalized states and logits, rank4 output head,
 
 ### M167 — actual matched autoregressive adapter comparison
 Initial text BOS verifier failed before generation; bounded M167B token-level correction with same model/data/messages/reference and reused eight actual receipts. 12/12 exact prompt tokens, actual server adapter scale1, 12 actual generation/zero effects, D2-D3 requests matched4/4 outputs changed4/4. Strict D0/D1/D2/D3 0/4; local scope improvement and regression, no demonstrated full task gain; original quality gates/44 of68 unchanged.
+
+
+### M168 — legal model-selected menu actual witness
+Node22 tests6/6, model legal6/6 exact4/6, ASK2/2, actual10 model calls/8 native receipts/zero effects. One full model-proposal→native→actual consumption witness, two extra B read-only calls despite explicit only A, one correct high advice length screen reject. Per-turn trusted allowed scope guard next, not qualified; original gates/44 of68 unchanged.

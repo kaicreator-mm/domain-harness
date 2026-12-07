@@ -8817,6 +8817,19 @@
       "changedDrafts": 4,
       "adapterServerActive": true,
       "originalGates": "UNCHANGED"
+    },
+    "m168": {
+      "status": "SCOPED_ACTUAL_MODEL_NATIVE_CONSUMPTION_WITNESS_WITH_SCOPE_FAILURES",
+      "receipt": "examples/evolution/decision-model/r53-modern-dm2/m168-terminal.json",
+      "actualModelCalls": 10,
+      "actualNativeCalls": 8,
+      "legalProposal": 6,
+      "exactProposal": 4,
+      "correctAsk": 2,
+      "scopeExtraCalls": 2,
+      "completeModelNativeConsumptionWitness": 1,
+      "fullArtifactPass": 3,
+      "originalGates": "UNCHANGED"
     }
   }
 }
