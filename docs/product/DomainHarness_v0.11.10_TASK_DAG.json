@@ -8674,6 +8674,16 @@
         "disposition": "No further GPU attempt in M153 frozen contract. Scope remains development negative; next scoped CPU diagnosis and representation/authority design. Any new experiment must have separate bounded contract, not reset old budget. No training on dev, no adoption."
       },
       "next": "Complete MC05 scoped negative/technical portfolio boundary and design successor based on causal failure, not same-panel tuning. MC04 requires justified fit gap and trainability. Original M04-L2 actual quality gate remains open, independent Q and adoption not authorized. #1859 paused; 44/68 unchanged."
+    },
+    "m159": {
+      "status": "MC05_SCOPED_NEGATIVE_BOUNDARY",
+      "receipt": "examples/evolution/decision-model/r53-modern-dm2/m159-mc05-boundary.json",
+      "audit": "examples/evolution/decision-model/r53-modern-dm2/m159-replay-audit.mjs",
+      "MC04": "SKIPPED_NO_FIT_CURRENT_CONTRACT",
+      "quality": "NOT_QUALIFIED",
+      "gpuAttemptsRemaining": 0,
+      "successor": "PROPOSED_NOT_DISPATCHED",
+      "originalGates": "UNCHANGED"
     }
   }
 }
