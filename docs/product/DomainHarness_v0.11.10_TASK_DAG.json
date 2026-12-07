@@ -8684,6 +8684,17 @@
       "gpuAttemptsRemaining": 0,
       "successor": "PROPOSED_NOT_DISPATCHED",
       "originalGates": "UNCHANGED"
+    },
+    "m160": {
+      "status": "CPU_HOST_BOUNDARY_IMPLEMENTED_TESTED_RESEARCH_ONLY",
+      "receipt": "examples/evolution/decision-model/r53-modern-dm2/m160-preview-boundary-receipt.json",
+      "module": "examples/evolution/decision-model/r53-modern-dm2/m160-preview-boundary.mjs",
+      "test": "examples/evolution/decision-model/r53-modern-dm2/m160-preview-boundary.test.mjs",
+      "nativeReplay": 24,
+      "newNativeCalls": 0,
+      "newModelCalls": 0,
+      "originalGates": "UNCHANGED",
+      "successor": "FRESH_SCOPE_PENDING"
     }
   }
 }

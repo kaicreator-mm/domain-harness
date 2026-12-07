@@ -325,3 +325,7 @@ Full official 9115883936-byte Q4 SHA verified, 3/3 download attempts, cumulative
 
 ### M159 — MC05 scoped negative boundary
 M158 actual raw rows replayed on CPU; MC04 SKIPPED_NO_FIT for this contract, MC05 scoped negative with technical pass and local D2 utility. No qualification, training, further GPU attempt or adoption. Original 44/68, gates and #1859 pause unchanged. Successor representation/authority mechanism proposed, not dispatched. See `examples/evolution/decision-model/r53-modern-dm2/m159-mc05-boundary.json`.
+
+
+### M160 — executable preview/authority boundary
+Research adapter implemented and tested on CPU; 15/15 including 24 historical native receipt replays, no new tool/model calls, not product qualification. Fresh scope and strong D0 actual execution pending. Original gates/44 of 68/#1859 pause unchanged.
