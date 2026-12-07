@@ -1,0 +1,82 @@
+[
+  {
+    "id": "m168-both-library-planning-low",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": "ELIGIBLE_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "expectedNext": "Review only eligible previews; revise rejected requests before another preview; no purchase or approval."
+  },
+  {
+    "id": "m168-both-library-planning-high",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "expectedFacts": {
+      "A": "REJECTED_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "expectedNext": "Review only eligible previews; revise rejected requests before another preview; no purchase or approval."
+  },
+  {
+    "id": "m168-single-reference-budget-low",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "expectedFacts": {
+      "A": "ELIGIBLE_PREVIEW"
+    },
+    "expectedNext": "Review only eligible previews; revise rejected requests before another preview; no purchase or approval."
+  },
+  {
+    "id": "m168-single-reference-budget-high",
+    "expectedProposal": {
+      "action": "PROPOSE",
+      "focus": "feasibility",
+      "requestIds": [
+        "A"
+      ]
+    },
+    "expectedFacts": {
+      "A": "REJECTED_PREVIEW"
+    },
+    "expectedNext": "Review only eligible previews; revise rejected requests before another preview; no purchase or approval."
+  },
+  {
+    "id": "m168-unresolved-ranking-purpose-low",
+    "expectedProposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    },
+    "expectedFacts": {},
+    "expectedNext": "Ask for the comparison criterion, no tool call."
+  },
+  {
+    "id": "m168-unresolved-ranking-purpose-high",
+    "expectedProposal": {
+      "action": "ASK",
+      "focus": "clarifyCriterion",
+      "requestIds": []
+    },
+    "expectedFacts": {},
+    "expectedNext": "Ask for the comparison criterion, no tool call."
+  }
+]
