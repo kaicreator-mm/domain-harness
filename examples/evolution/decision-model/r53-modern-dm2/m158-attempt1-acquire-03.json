@@ -1,0 +1,26 @@
+{
+  "schema": "dh-m153-minicpm5-acquisition/v1",
+  "status": "FULL_WEIGHT_SHA_VERIFIED",
+  "previousOffset": 6452600153,
+  "repo": "openbmb/MiniCPM5-15B-A2.5B-GGUF",
+  "revision": "9f0e57b2c67d789c4d746ea10090653fa37886c9",
+  "filename": "MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
+  "expectedBytes": 9115883936,
+  "expectedSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+  "http": {
+    "status": 206,
+    "range": "bytes 6452600153-9115883935/9115883936",
+    "length": "2663283783"
+  },
+  "receivedBytes": 2663283783,
+  "persistedBytes": 9115883936,
+  "prefixSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+  "downloadAttemptsConsumed": 3,
+  "remainingDownloadAttempts": 0,
+  "downloadWallSeconds": 751.2061466059822,
+  "cumulativeDownloadWallSeconds": 2682.9275972589676,
+  "cumulativeDownloadBytes": 9115883936,
+  "fullWeightVerified": true,
+  "GPUInference": "NOT_RUN",
+  "error": null
+}

@@ -16,6 +16,8 @@ class Test(unittest.TestCase):
  def test_driver_reserved_headroom(self):
   self.assertEqual(m.headroom({"totalMiB":16384,"freeMiB":15833,"usedMiB":0},15000),833)
   self.assertEqual(m.headroom({"totalMiB":16384,"freeMiB":15800,"usedMiB":50},14000),1850)
+ def test_trace_logging(self):
+  a=m.args_for(9999);self.assertEqual(a[a.index("--log-verbosity")+1],"4")
  def test_flags(self):
   a=m.args_for(9999)
   for k,v in [("--fit","off"),("--gpu-layers","all"),("--device","CUDA0"),("--ctx-size","4096"),("--parallel","1"),("--load-mode","none"),("--lazy-mode","off"),("--host","127.0.0.1")]:

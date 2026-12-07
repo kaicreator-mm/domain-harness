@@ -1,0 +1,84 @@
+{
+  "schema": "dh-m158-mc01-observability-repair/v1",
+  "status": "FIRST_ACTUAL_GENERATION_PASS_RESIDENCY_EVIDENCE_MISSING",
+  "download": "FULL_WEIGHT_SHA_VERIFIED",
+  "job": "job_01M98E4ER100BS5GZA0STEMF96",
+  "attempt1": {
+    "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+    "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+    "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+    "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+    "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+    "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+    "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+    "schema": "dh-m154-mc01-technical/v1",
+    "status": "TECH_NOT_PASS_REVIEW_BUDGET",
+    "attempt": 1,
+    "gpuWallSeconds": 2.4261550480150618,
+    "initial": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "peakMiB": 9473,
+    "headroomMiB": 6672,
+    "gpuSamples": 24,
+    "gpuCsvSha256": "320071afd7aecbcfdc1231aa8cc347381ea72438e6b38d7cd72a1bee7184abb6",
+    "context": 4096,
+    "parallel": 1,
+    "fullGpuWeights": false,
+    "reloadPass": false,
+    "probes": [],
+    "error": "ValueError: NOT_ALL_MODEL_LAYERS_GPU",
+    "qualification": "NOT_EVALUATED",
+    "businessEvaluation": "NOT_RUN"
+  },
+  "observedGeneration": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Confirmed. This is a technical text-generation test."
+        }
+      }
+    ],
+    "created": 1796653347,
+    "model": "m154-minicpm5-q4",
+    "system_fingerprint": "b0-unknown",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 11,
+      "prompt_tokens": 24,
+      "total_tokens": 35,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-fV9XzjDFY4aAFsWalxWnWnMd0rlmARkX",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 24,
+      "prompt_ms": 79.71,
+      "prompt_per_token_ms": 3.3212499999999996,
+      "prompt_per_second": 301.091456529921,
+      "predicted_n": 11,
+      "predicted_ms": 68.225,
+      "predicted_per_token_ms": 6.8225,
+      "predicted_per_second": 146.57383657017223
+    }
+  },
+  "rootCause": "Pinned common/log.cpp maps GGML_LOG_LEVEL_INFO to LOG_LEVEL_TRACE; server default threshold=3 suppresses loader INFO while server INFO remains visible. Model generated actual output; no full residency/long context/reload qualification from first attempt.",
+  "repair": "Only set --log-verbosity 4. Preserve all model/runtime/resource/quality gates and failed attempt, no new runtime build or model download; attempt2 last MC01, one GPU attempt retained for MC03.",
+  "evidence": {
+    "examples/evolution/decision-model/r53-modern-dm2/m158-attempt1-server-1.log": "1e1158eeb3631c056dd62538ea9e5e195e0e48dca7d34783b65865cdcc9297a5",
+    "examples/evolution/decision-model/r53-modern-dm2/m158-attempt1-start.json": "7624776d86fe3c3d1f6f8b8073303c8ee2884dcc3896b6086765f55850b5a929",
+    "examples/evolution/decision-model/r53-modern-dm2/m158-attempt1-gpu.csv": "320071afd7aecbcfdc1231aa8cc347381ea72438e6b38d7cd72a1bee7184abb6",
+    "examples/evolution/decision-model/r53-modern-dm2/m158-attempt1-technical-receipt.json": "1af5f3e56bf3ca0945c7dddef51612bf80213254d77616f0a0b14537a6ab4741",
+    "examples/evolution/decision-model/r53-modern-dm2/m158-attempt1-probe-1.json": "50a931ca318cbace5505eb75268b975dff1043ff797ffbd2dc5c3c1d473f2fe0",
+    "examples/evolution/decision-model/r53-modern-dm2/m158-attempt1-args-1.json": "9a765df891113a80699fee6f68335f1dad1664e9df491ec4514db0e6f133b7ef",
+    "examples/evolution/decision-model/r53-modern-dm2/m158-attempt1-acquire-03.json": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47"
+  }
+}

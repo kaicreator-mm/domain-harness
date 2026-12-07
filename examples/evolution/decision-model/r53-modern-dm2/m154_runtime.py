@@ -39,7 +39,7 @@ def args_for(port):
  return [str(SERVER),"-m",str(MODEL),"--host","127.0.0.1","--port",str(port),"--alias","m154-minicpm5-q4","--no-ui",
   "--device","CUDA0","--split-mode","none","--gpu-layers","all","--fit","off","--load-mode","none","--lazy-mode","off",
   "--override-tensor",r"^token_embd\.weight$=CUDA0","--no-host","--ctx-size","4096","--parallel","1",
-  "--cache-type-k","f16","--cache-type-v","f16","--flash-attn","off","--no-context-shift","--reasoning","off","--threads","4"]
+  "--cache-type-k","f16","--cache-type-v","f16","--flash-attn","off","--no-context-shift","--reasoning","off","--threads","4","--log-verbosity","4"]
 def analyze_log(s):
  layers=re.findall(r"offloaded\s+(\d+)/(\d+)\s+layers to GPU",s)
  weights=[(name,float(size)) for name,size in re.findall(r"(\S+)\s+model buffer size\s*=\s*([\d.]+)\s*MiB",s)]
