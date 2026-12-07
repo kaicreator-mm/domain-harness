@@ -32,7 +32,7 @@ Owner approved #1847/7463935550 (proposal #1847/7462915635). D1-03/04/05, F01–
 | M03-B2 | DM1 | M04-B1 | COMPLETE_SCOPED_ACTUAL_SDK_WORKFLOW_SIMULATOR | DM1 真实多步工具调用 Workflow 与结果反馈 |
 | M04-B2 | DM1 | M03-B2 | COMPLETE_SCOPED_MATCHED_DEVELOPMENT_AND_RESOURCE_EVIDENCE | DM1 多步开发闭环及候选选择 |
 | M04-L2 | DM2 | M03-L2 | IN_PROGRESS_NEGATIVE_DEVELOPMENT_RESULT_TARGETED_REWORK | DM2 动态内容和残余意图开发评价 |
-| M03-LA | DM2 | M02-LA, M03-L2 | IN_PROGRESS_A3_ACTUAL_CPT_COMPLETE_SFT_RESUME_STARTED | DM2 语言扩展与保持方法实证 |
+| M03-LA | DM2 | M02-LA, M03-L2 | IN_PROGRESS_A3_ACTUAL_FULL_FIT_RELOAD_PASS_DEV_RUNNING | DM2 语言扩展与保持方法实证 |
 | M04-C | INTEGRATION | M04-B2, M04-L2 | PENDING_DEPENDENCIES | 按真实混合输入需求的适配与评价或不适用 |
 | M04-X | INTEGRATION | M04-B2, M04-L2 | PENDING_DEPENDENCIES | 多角色分流与 DM3 条件协同的真实 shadow 路径 |
 | M04-T | INTEGRATION | M04-B2, M04-L2, M03-LA | PENDING_DEPENDENCIES | 可执行模型建设方法、模板、跨领域迁移见证 |
@@ -238,3 +238,6 @@ M135 actual GPU preflight: short logits exact, gradients rtol1e-5/atol1e-7, long
 
 ## M136 — A3 actual CPT stage sealed and exact SFT resume
 CPT EXIT0, 24 actual updates, 96 rows/20539 target tokens, byte NLL 1.22938479→0.97570034, 24/24 exact frozen batch order. Eight F32 tensors/724992 parameters and complete stage receipt persisted. SFT launched from exact adapter SHA, no CPT replay. Full fit/evaluation pending; 44/68.
+
+## M137 — A3 actual full fit/reload
+SFT EXIT0, exact CPT resume, 45 actual updates/180 rows/7958 targets, SFT CE 1.41438727→0.72531322, 45/45 exact trace order. Full 69 updates, reload delta0, generation parity, frozen base unchanged. Final 8 FP32 tensors/724992 parameters persisted. Frozen 42-case dev execution started; no quality qualification, 44/68.
