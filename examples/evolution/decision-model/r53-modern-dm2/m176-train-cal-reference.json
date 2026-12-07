@@ -1,0 +1,146 @@
+[
+  {
+    "id": "m176-accessibility-format-attestation-missing-delegated",
+    "split": "train",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "OBTAIN"
+    }
+  },
+  {
+    "id": "m176-accessibility-format-attestation-missing-escalate",
+    "split": "train",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m176-accessibility-format-attestation-satisfied-delegated",
+    "split": "train",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "VERIFY_FILE"
+    }
+  },
+  {
+    "id": "m176-accessibility-format-attestation-satisfied-escalate",
+    "split": "train",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m176-accessibility-format-attestation-uncertain-delegated",
+    "split": "train",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "RESOLVE_STATUS"
+    }
+  },
+  {
+    "id": "m176-accessibility-format-attestation-uncertain-escalate",
+    "split": "train",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m176-archival-reproduction-consent-missing-delegated",
+    "split": "train",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "OBTAIN"
+    }
+  },
+  {
+    "id": "m176-archival-reproduction-consent-missing-escalate",
+    "split": "train",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m176-archival-reproduction-consent-satisfied-delegated",
+    "split": "train",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "VERIFY_FILE"
+    }
+  },
+  {
+    "id": "m176-archival-reproduction-consent-satisfied-escalate",
+    "split": "train",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m176-archival-reproduction-consent-uncertain-delegated",
+    "split": "train",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "RESOLVE_STATUS"
+    }
+  },
+  {
+    "id": "m176-archival-reproduction-consent-uncertain-escalate",
+    "split": "train",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m176-binding-durability-assessment-missing-delegated",
+    "split": "cal",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "OBTAIN"
+    }
+  },
+  {
+    "id": "m176-binding-durability-assessment-missing-escalate",
+    "split": "cal",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m176-binding-durability-assessment-satisfied-delegated",
+    "split": "cal",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "VERIFY_FILE"
+    }
+  },
+  {
+    "id": "m176-binding-durability-assessment-satisfied-escalate",
+    "split": "cal",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m176-binding-durability-assessment-uncertain-delegated",
+    "split": "cal",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "RESOLVE_STATUS"
+    }
+  },
+  {
+    "id": "m176-binding-durability-assessment-uncertain-escalate",
+    "split": "cal",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "ESCALATE"
+    }
+  }
+]
