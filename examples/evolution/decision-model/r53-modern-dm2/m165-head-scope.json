@@ -1,0 +1,26 @@
+{
+  "schema": "dh-r53-m165-head-only-technical/v1",
+  "status": "FROZEN_TECHNICAL_PROBE",
+  "sourceHead": "4c1f967a3b304cb670fc659d6301ec2fee847fcc",
+  "reason": "M164 actual synthesis quality negative, need hardware-feasible adaptation mechanism. Official conventional LoRA ~40 GiB, QLoRA ~20 GiB; local V100 16GB, only GGUF. Do not equate inference residency to trainability.",
+  "references": [
+    "https://openbmb.cn/docs/en/models/minicpm-text/minicpm5-15b-a2.5b/finetune",
+    "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B/tree/main"
+  ],
+  "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+  "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+  "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+  "method": "Actual GGUF body read-only, real final normalized states and full vocab logits, CPU rank4 output-only LoRA SGD, standard GGUF adapter, fresh runtime reload and numerical comparison against frozen logits+BAh. No body backprop or full LoRA claim.",
+  "budget": {
+    "maxTechnicalGPUAttempts": 1,
+    "maxGPUWallSeconds": 240,
+    "maxRows": 6,
+    "trainRows": 4,
+    "technicalProbeRows": 2,
+    "updates": 12,
+    "rank": 4,
+    "maxContext": 512,
+    "downloadBytes": 0
+  },
+  "pass": "Actual finite nonzero updates and train CE lower; actual adapter reload logits agree with expected delta and hidden states unchanged within predeclared tolerance; original weight full SHA unchanged; GPU lease, resident layers and clean unload. Technical only; neutral samples not domain train or quality."
+}
