@@ -8695,6 +8695,18 @@
       "newModelCalls": 0,
       "originalGates": "UNCHANGED",
       "successor": "FRESH_SCOPE_PENDING"
+    },
+    "m161": {
+      "status": "D0_SUFFICIENT_SCOPED_NO_MODEL_REQUIRED",
+      "receipt": "examples/evolution/decision-model/r53-modern-dm2/m161-terminal.json",
+      "actualRows": "examples/evolution/decision-model/r53-modern-dm2/m161-actual-rows.json",
+      "scopeFreezeHead": "7fc0736e2cd2d371c8f8273d108c1cbd45ef8fd1",
+      "nativeCalls": 16,
+      "devPass": 8,
+      "devRows": 8,
+      "node22Tests": 15,
+      "modelCalls": 0,
+      "originalGates": "UNCHANGED"
     }
   }
 }

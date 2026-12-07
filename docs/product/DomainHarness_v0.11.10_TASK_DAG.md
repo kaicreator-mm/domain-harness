@@ -329,3 +329,7 @@ M158 actual raw rows replayed on CPU; MC04 SKIPPED_NO_FIT for this contract, MC0
 
 ### M160 — executable preview/authority boundary
 Research adapter implemented and tested on CPU; 15/15 including 24 historical native receipt replays, no new tool/model calls, not product qualification. Fresh scope and strong D0 actual execution pending. Original gates/44 of 68/#1859 pause unchanged.
+
+
+### M161 — typed prerequisite actual D0 boundary
+Frozen eight development cases, actual Node22 and SDK99/99, 16 native calls/8 of 8 typed full artifacts, zero effects; scoped D0 sufficient, no model or fit in this scope. M160 Node22 tests 15/15 and M159 standalone replay EXIT0. Original gates/44 of68/#1859 pause unchanged.
