@@ -9154,6 +9154,27 @@
       "structuredGain": "NONE_JOINT_8_OF_12_ALL",
       "experience": "examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md",
       "originalGates": "UNCHANGED"
+    },
+    "m179": {
+      "status": "ACTUAL_JSON_BRANCH_ADAPTATION_SCOPED_STRUCTURED_GAIN_NO_BRANCH_SUPERIORITY",
+      "receipt": "examples/evolution/decision-model/r53-modern-dm2/m179-terminal.json",
+      "nativeBusinessData": "30_ROWS_10_NATIVE_CALLS_0_EFFECTS",
+      "objective": "NATIVE_JSON_CONDITIONAL_BRANCH_WITH_MATCHED_FULL_CE_HEAD",
+      "branches": 108,
+      "selectedTokens": 648,
+      "trustRegion": {
+        "attempted": 7,
+        "accepted": 6,
+        "preflightRejected": 1,
+        "nativeRejected": 0
+      },
+      "acceptedTrainingUpdates": 6,
+      "zeroScale": "THREE_EXACT",
+      "actualStructuredAndRetentionCalls": 64,
+      "structuredGain": "SCOPED_JOINT_9_TO_10_OF_12_ALL_ADAPTED",
+      "branchSuperiority": "NOT_DEMONSTRATED",
+      "experience": "examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md",
+      "originalGates": "UNCHANGED"
     }
   }
 }

@@ -413,3 +413,7 @@ Native repeat exact; FP32 absolute/delta 0/2,0/4; Q8 STE absolute/delta 2/2,4/4.
 
 ### M178 actual native trust-region and protocol transfer
 30 rows/10 SDK native read-only calls, two candidate encodings/wordings; 3 head and 1 internal accepted steps, both cal count nonregression and zero scale exact. 144 candidate scores, head limited gain; 48 structured/retention generations, joint8/12 and retention4/4 all routes. No full-output gain or qualification. [Receipt](../../examples/evolution/decision-model/r53-modern-dm2/m178-terminal.json). [Experience E10](../../examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md). Original gates and 44/68 unchanged.
+
+
+### M179 actual JSON conditional semantic branch training
+30 rows/10 native SDK read-only calls; 108 branches/648 tokens; matched full CE head, branch head, branch internal all two accepted steps and exact zero scale. 64 native generations, joint9/12 base→10/12 all adapted; no branch superiority or product qualification. [Receipt](../../examples/evolution/decision-model/r53-modern-dm2/m179-terminal.json). [Experience E11](../../examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md). Original gates and 44/68 unchanged.

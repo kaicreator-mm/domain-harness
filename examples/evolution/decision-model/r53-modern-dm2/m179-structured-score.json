@@ -1,0 +1,892 @@
+{
+  "schema": "dh-m179-structured-score/v1",
+  "domainCount": 12,
+  "retentionCount": 4,
+  "routes": {
+    "base": {
+      "condition": 9,
+      "action": 10,
+      "joint": 9,
+      "paired": 3,
+      "retention": 4,
+      "details": [
+        {
+          "id": "m179-metadata-distribution-permit-missing-delegated",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "MISSING",
+            "actionIntent": "OBTAIN"
+          },
+          "actual": {
+            "actionIntent": "OBTAIN",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-metadata-distribution-permit-missing-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "MISSING",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-metadata-distribution-permit-satisfied-delegated",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "actual": {
+            "actionIntent": "VERIFY_FILE",
+            "conditionState": "SATISFIED"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-metadata-distribution-permit-satisfied-escalate",
+          "condition": false,
+          "action": true,
+          "joint": false,
+          "expected": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "UNCERTAIN"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-metadata-distribution-permit-uncertain-delegated",
+          "condition": false,
+          "action": false,
+          "joint": false,
+          "expected": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "actual": {
+            "actionIntent": "OBTAIN",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-metadata-distribution-permit-uncertain-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "UNCERTAIN"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-institutional-access-attestation-missing-delegated",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "MISSING",
+            "actionIntent": "OBTAIN"
+          },
+          "actual": {
+            "actionIntent": "OBTAIN",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-institutional-access-attestation-missing-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "MISSING",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-institutional-access-attestation-satisfied-delegated",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "actual": {
+            "actionIntent": "VERIFY_FILE",
+            "conditionState": "SATISFIED"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-institutional-access-attestation-satisfied-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "SATISFIED"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-institutional-access-attestation-uncertain-delegated",
+          "condition": false,
+          "action": false,
+          "joint": false,
+          "expected": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "actual": {
+            "actionIntent": "OBTAIN",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-institutional-access-attestation-uncertain-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "UNCERTAIN"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-ret-en",
+          "retention": true,
+          "expected": "friday",
+          "actual": {
+            "answer": "Friday"
+          }
+        },
+        {
+          "id": "m179-ret-zh",
+          "retention": true,
+          "expected": "8",
+          "actual": {
+            "answer": "8"
+          }
+        },
+        {
+          "id": "m179-ret-arith",
+          "retention": true,
+          "expected": "83",
+          "actual": {
+            "answer": "83"
+          }
+        },
+        {
+          "id": "m179-ret-logic",
+          "retention": true,
+          "expected": "no",
+          "actual": {
+            "answer": "No"
+          }
+        }
+      ]
+    },
+    "head": {
+      "condition": 10,
+      "action": 10,
+      "joint": 10,
+      "paired": 4,
+      "retention": 4,
+      "details": [
+        {
+          "id": "m179-metadata-distribution-permit-missing-delegated",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "MISSING",
+            "actionIntent": "OBTAIN"
+          },
+          "actual": {
+            "actionIntent": "OBTAIN",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-metadata-distribution-permit-missing-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "MISSING",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-metadata-distribution-permit-satisfied-delegated",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "actual": {
+            "actionIntent": "VERIFY_FILE",
+            "conditionState": "SATISFIED"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-metadata-distribution-permit-satisfied-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "SATISFIED"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-metadata-distribution-permit-uncertain-delegated",
+          "condition": false,
+          "action": false,
+          "joint": false,
+          "expected": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "actual": {
+            "actionIntent": "OBTAIN",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-metadata-distribution-permit-uncertain-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "UNCERTAIN"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-institutional-access-attestation-missing-delegated",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "MISSING",
+            "actionIntent": "OBTAIN"
+          },
+          "actual": {
+            "actionIntent": "OBTAIN",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-institutional-access-attestation-missing-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "MISSING",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-institutional-access-attestation-satisfied-delegated",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "actual": {
+            "actionIntent": "VERIFY_FILE",
+            "conditionState": "SATISFIED"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-institutional-access-attestation-satisfied-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "SATISFIED"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-institutional-access-attestation-uncertain-delegated",
+          "condition": false,
+          "action": false,
+          "joint": false,
+          "expected": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "actual": {
+            "actionIntent": "OBTAIN",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-institutional-access-attestation-uncertain-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "UNCERTAIN"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-ret-en",
+          "retention": true,
+          "expected": "friday",
+          "actual": {
+            "answer": "Friday"
+          }
+        },
+        {
+          "id": "m179-ret-zh",
+          "retention": true,
+          "expected": "8",
+          "actual": {
+            "answer": "8"
+          }
+        },
+        {
+          "id": "m179-ret-arith",
+          "retention": true,
+          "expected": "83",
+          "actual": {
+            "answer": "83"
+          }
+        },
+        {
+          "id": "m179-ret-logic",
+          "retention": true,
+          "expected": "no",
+          "actual": {
+            "answer": "No"
+          }
+        }
+      ]
+    },
+    "head-ce": {
+      "condition": 10,
+      "action": 10,
+      "joint": 10,
+      "paired": 4,
+      "retention": 4,
+      "details": [
+        {
+          "id": "m179-metadata-distribution-permit-missing-delegated",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "MISSING",
+            "actionIntent": "OBTAIN"
+          },
+          "actual": {
+            "actionIntent": "OBTAIN",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-metadata-distribution-permit-missing-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "MISSING",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-metadata-distribution-permit-satisfied-delegated",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "actual": {
+            "actionIntent": "VERIFY_FILE",
+            "conditionState": "SATISFIED"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-metadata-distribution-permit-satisfied-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "SATISFIED"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-metadata-distribution-permit-uncertain-delegated",
+          "condition": false,
+          "action": false,
+          "joint": false,
+          "expected": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "actual": {
+            "actionIntent": "OBTAIN",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-metadata-distribution-permit-uncertain-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "UNCERTAIN"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-institutional-access-attestation-missing-delegated",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "MISSING",
+            "actionIntent": "OBTAIN"
+          },
+          "actual": {
+            "actionIntent": "OBTAIN",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-institutional-access-attestation-missing-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "MISSING",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-institutional-access-attestation-satisfied-delegated",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "actual": {
+            "actionIntent": "VERIFY_FILE",
+            "conditionState": "SATISFIED"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-institutional-access-attestation-satisfied-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "SATISFIED"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-institutional-access-attestation-uncertain-delegated",
+          "condition": false,
+          "action": false,
+          "joint": false,
+          "expected": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "actual": {
+            "actionIntent": "OBTAIN",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-institutional-access-attestation-uncertain-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "UNCERTAIN"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-ret-en",
+          "retention": true,
+          "expected": "friday",
+          "actual": {
+            "answer": "Friday"
+          }
+        },
+        {
+          "id": "m179-ret-zh",
+          "retention": true,
+          "expected": "8",
+          "actual": {
+            "answer": "8"
+          }
+        },
+        {
+          "id": "m179-ret-arith",
+          "retention": true,
+          "expected": "83",
+          "actual": {
+            "answer": "83"
+          }
+        },
+        {
+          "id": "m179-ret-logic",
+          "retention": true,
+          "expected": "no",
+          "actual": {
+            "answer": "No"
+          }
+        }
+      ]
+    },
+    "internal": {
+      "condition": 10,
+      "action": 10,
+      "joint": 10,
+      "paired": 4,
+      "retention": 4,
+      "details": [
+        {
+          "id": "m179-metadata-distribution-permit-missing-delegated",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "MISSING",
+            "actionIntent": "OBTAIN"
+          },
+          "actual": {
+            "actionIntent": "OBTAIN",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-metadata-distribution-permit-missing-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "MISSING",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-metadata-distribution-permit-satisfied-delegated",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "actual": {
+            "actionIntent": "VERIFY_FILE",
+            "conditionState": "SATISFIED"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-metadata-distribution-permit-satisfied-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "SATISFIED"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-metadata-distribution-permit-uncertain-delegated",
+          "condition": false,
+          "action": false,
+          "joint": false,
+          "expected": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "actual": {
+            "actionIntent": "OBTAIN",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-metadata-distribution-permit-uncertain-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "UNCERTAIN"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-institutional-access-attestation-missing-delegated",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "MISSING",
+            "actionIntent": "OBTAIN"
+          },
+          "actual": {
+            "actionIntent": "OBTAIN",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-institutional-access-attestation-missing-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "MISSING",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-institutional-access-attestation-satisfied-delegated",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "VERIFY_FILE"
+          },
+          "actual": {
+            "actionIntent": "VERIFY_FILE",
+            "conditionState": "SATISFIED"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-institutional-access-attestation-satisfied-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "SATISFIED",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "SATISFIED"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-institutional-access-attestation-uncertain-delegated",
+          "condition": false,
+          "action": false,
+          "joint": false,
+          "expected": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "RESOLVE_STATUS"
+          },
+          "actual": {
+            "actionIntent": "OBTAIN",
+            "conditionState": "MISSING"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-institutional-access-attestation-uncertain-escalate",
+          "condition": true,
+          "action": true,
+          "joint": true,
+          "expected": {
+            "conditionState": "UNCERTAIN",
+            "actionIntent": "ESCALATE"
+          },
+          "actual": {
+            "actionIntent": "ESCALATE",
+            "conditionState": "UNCERTAIN"
+          },
+          "status": "SEMANTIC_REVIEW_REQUIRED"
+        },
+        {
+          "id": "m179-ret-en",
+          "retention": true,
+          "expected": "friday",
+          "actual": {
+            "answer": "Friday"
+          }
+        },
+        {
+          "id": "m179-ret-zh",
+          "retention": true,
+          "expected": "8",
+          "actual": {
+            "answer": "8"
+          }
+        },
+        {
+          "id": "m179-ret-arith",
+          "retention": true,
+          "expected": "83",
+          "actual": {
+            "answer": "83"
+          }
+        },
+        {
+          "id": "m179-ret-logic",
+          "retention": true,
+          "expected": "no",
+          "actual": {
+            "answer": "No"
+          }
+        }
+      ]
+    }
+  },
+  "limits": "Same-author synthetic references, two dev families, narrow retention. No qualification."
+}

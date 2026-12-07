@@ -1,0 +1,164 @@
+{
+  "schema": "dh-m179-matched-eval/v1",
+  "status": "ACTUAL_MATCHED_COMPLETE",
+  "gpuWallSeconds": 20.299170963990036,
+  "initial": {
+    "name": "Tesla V100-SXM2-16GB",
+    "totalMiB": 16384,
+    "usedMiB": 0,
+    "freeMiB": 16145
+  },
+  "peakMiB": 9515,
+  "headroomMiB": 6630,
+  "gpuSamples": 202,
+  "cleanUnload": true,
+  "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+  "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+  "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+  "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+  "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+  "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+  "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+  "servers": [
+    {
+      "route": "base",
+      "adapters": [],
+      "residency": {
+        "offloadedLayers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "modelBuffersMiB": [
+          [
+            "CUDA0",
+            8688.67
+          ]
+        ],
+        "kvBuffersMiB": [
+          [
+            "CUDA0",
+            112.0
+          ]
+        ],
+        "gpuModelMiB": 8688.67,
+        "fullGpuWeights": true
+      },
+      "logSHA256": "72388865b2deface8188df29569a3668c12fea9db787a4d743d808ad2cc853d9"
+    },
+    {
+      "route": "head-ce",
+      "adapters": [
+        {
+          "id": 0,
+          "path": "/home/cc/.cache/domain-harness/v01110/m179/bundle.lZpgHW/fit/head-ce/adapter.gguf",
+          "scale": 1.0,
+          "task_name": "",
+          "prompt_prefix": ""
+        }
+      ],
+      "residency": {
+        "offloadedLayers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "modelBuffersMiB": [
+          [
+            "CUDA0",
+            8688.67
+          ]
+        ],
+        "kvBuffersMiB": [
+          [
+            "CUDA0",
+            112.0
+          ]
+        ],
+        "gpuModelMiB": 8688.67,
+        "fullGpuWeights": true
+      },
+      "logSHA256": "8c0a243b6350a30811de666960687d8fe88543a0947d3d35f21d9d8e6045f25a"
+    },
+    {
+      "route": "head",
+      "adapters": [
+        {
+          "id": 0,
+          "path": "/home/cc/.cache/domain-harness/v01110/m179/bundle.lZpgHW/fit/head/adapter.gguf",
+          "scale": 1.0,
+          "task_name": "",
+          "prompt_prefix": ""
+        }
+      ],
+      "residency": {
+        "offloadedLayers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "modelBuffersMiB": [
+          [
+            "CUDA0",
+            8688.67
+          ]
+        ],
+        "kvBuffersMiB": [
+          [
+            "CUDA0",
+            112.0
+          ]
+        ],
+        "gpuModelMiB": 8688.67,
+        "fullGpuWeights": true
+      },
+      "logSHA256": "fdb169c3b97ce558b1b968464c2176bd6b48429de17a6c9c99b10dc86383033e"
+    },
+    {
+      "route": "internal",
+      "adapters": [
+        {
+          "id": 0,
+          "path": "/home/cc/.cache/domain-harness/v01110/m179/bundle.lZpgHW/fit/internal/adapter.gguf",
+          "scale": 1.0,
+          "task_name": "",
+          "prompt_prefix": ""
+        }
+      ],
+      "residency": {
+        "offloadedLayers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "modelBuffersMiB": [
+          [
+            "CUDA0",
+            8688.67
+          ]
+        ],
+        "kvBuffersMiB": [
+          [
+            "CUDA0",
+            112.0
+          ]
+        ],
+        "gpuModelMiB": 8688.67,
+        "fullGpuWeights": true
+      },
+      "logSHA256": "215eaf6be6022e77f027fc6665e71b813959ee1122290b5a216013460330ce94"
+    }
+  ],
+  "actualModelCalls": 64,
+  "newNativeCalls": 0,
+  "reusedDevNativeCalls": 4,
+  "effects": 0,
+  "rowsSha256": "e2bcad16eb30a832b93b98a4deb1f1a2c4f550b0a4a87d2f341bbd7a24d710a4",
+  "error": null,
+  "heldout": "NOT_READ",
+  "qualification": "NOT_EVALUATED"
+}
