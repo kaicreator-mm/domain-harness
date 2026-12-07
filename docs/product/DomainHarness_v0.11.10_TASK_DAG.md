@@ -32,7 +32,7 @@ Owner approved #1847/7463935550 (proposal #1847/7462915635). D1-03/04/05, F01–
 | M03-B2 | DM1 | M04-B1 | COMPLETE_SCOPED_ACTUAL_SDK_WORKFLOW_SIMULATOR | DM1 真实多步工具调用 Workflow 与结果反馈 |
 | M04-B2 | DM1 | M03-B2 | COMPLETE_SCOPED_MATCHED_DEVELOPMENT_AND_RESOURCE_EVIDENCE | DM1 多步开发闭环及候选选择 |
 | M04-L2 | DM2 | M03-L2 | IN_PROGRESS_NEGATIVE_DEVELOPMENT_RESULT_TARGETED_REWORK | DM2 动态内容和残余意图开发评价 |
-| M03-LA | DM2 | M02-LA, M03-L2 | IN_PROGRESS_ACTUAL_A0_NEGATIVE_MATCHED_TRAIN_PLAN_READY | DM2 语言扩展与保持方法实证 |
+| M03-LA | DM2 | M02-LA, M03-L2 | IN_PROGRESS_A0_NEGATIVE_A1_A2_BOUNDED_RECIPE_FROZEN | DM2 语言扩展与保持方法实证 |
 | M04-C | INTEGRATION | M04-B2, M04-L2 | PENDING_DEPENDENCIES | 按真实混合输入需求的适配与评价或不适用 |
 | M04-X | INTEGRATION | M04-B2, M04-L2 | PENDING_DEPENDENCIES | 多角色分流与 DM3 条件协同的真实 shadow 路径 |
 | M04-T | INTEGRATION | M04-B2, M04-L2, M03-LA | PENDING_DEPENDENCIES | 可执行模型建设方法、模板、跨领域迁移见证 |
@@ -55,7 +55,7 @@ Owner approved #1847/7463935550 (proposal #1847/7462915635). D1-03/04/05, F01–
 | LR03D | DM2 | LR02 | COMPLETE_SCOPED_OWNER_AUTHORIZED_FROZEN_RESEARCH_REFERENCE | 领域、流程、知识、工具轨迹与冻结研究参考 |
 | LR03I | DM2 | LR02 | COMPLETE_SCOPED_TECHNICAL_IMPLEMENTATION_FORMAL_REFERENCE_PENDING | 候选基模及必要知识/训练/工具适配实现 |
 | LR04A | DM2 | LR03D, LR03I | COMPLETE_SCOPED_ACTUAL_MATCHED_DEV_NEGATIVE_QUALITY_CAUSAL_RECIPE_READY | 多路线同任务低成本实际基线及失败归因 |
-| LR04B | DM2 | LR04A | IN_PROGRESS_ALTERNATE_QWEN_ROUTE_IMPLEMENTED_PARTIAL_WEIGHTS | 针对性训练、知识/流程/语言及实际业务对比 |
+| LR04B | DM2 | LR04A | IN_PROGRESS_ACTUAL_QWEN_CONTEXT_SCOPED_GAIN_QUALITY_FAIL_ADAPTATION_PENDING | 针对性训练、知识/流程/语言及实际业务对比 |
 | LR05 | DM2 | LR04B | PENDING_DEPENDENCIES | Few-B多方案适用边界、可执行建设/部署模板 |
 | ER01 | DM3 | M01-R | IN_PROGRESS_PUBLIC_VERSION_PRICE_METADATA | 教师/诊断/灰度/兜底技术与服务选项 |
 | ER02 | DM3 | ER01 | PENDING_DEPENDENCIES | 四类用途独立任务合同和授权边界 |
@@ -218,3 +218,6 @@ Recovered exact M128 raw preflight. Actual V100 60 updates, 240 exposures, loss1
 
 ## M130 — alternate foundation acquisition and actual language A0
 Qwen3 1.7B exact revision, four verified files, first shard partial after download timeout; zero/context routes implemented, not executed. M03-LA actual A0 12 domain/6 general cases, semantic 0/0, 18 native calls, zero effects. Paired original/extended tokenizer train plan 306 CPT/180 SFT rows. No training or heldout. 44/68 unchanged.
+
+## M131 — actual Qwen alternate foundation / bounded language recipe
+Qwen 9/9 exact files, V100 FP16 nonthinking zero/context matched dev 24 each, structure4/14, scoped task pass0/12 (context 8 grounded advice + 4 explicit ASK), 50 native calls, zero effects; quality floors fail. A1/A2 bounded final MLP LoRA recipe frozen, 96 CPT subset/180 SFT, no fit. LR04B/M03-LA open, 44/68.
