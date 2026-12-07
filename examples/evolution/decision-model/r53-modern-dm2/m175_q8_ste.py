@@ -95,13 +95,13 @@ elif sys.argv[4]=="compare":
    a=out/label/str(i);native=load(a,"logits").reshape(2,-1);nf=load(a,"ffn_out-27");nh=load(a,"result_norm");nz=load(a,"ffn_inp-27");ids=load(a,"ffn_moe_topk-27","i32").reshape(2,16).long()
    # Boundary substitution is diagnostic only; not a deployable prediction.
    for mode in modes:
-    p=np.load(out/f"{mode}-{label}-{i}.npz");ld=torch.from_numpy(p["logit_delta"]);native_delta=native-d["logits"]
+    panel=np.load(out/f"{mode}-{label}-{i}.npz");ld=torch.from_numpy(panel["logit_delta"]);native_delta=native-d["logits"]
     c0=float(ce(d["logits"],d["target"]));nc=float(ce(native,d["target"]))-c0;pc=float(ce(d["logits"]+ld,d["target"]))-c0
-    e=measure_delta(native_delta,ld);route=bool(torch.equal(ids.sort().values,torch.from_numpy(p["ids"]).sort().values))
+    e=measure_delta(native_delta,ld);route=bool(torch.equal(ids.sort().values,torch.from_numpy(panel["ids"]).sort().values))
     with torch.no_grad():
      head_delta=mm(nh,head,mode)-mm(d["norm"],head,mode)
      ff,h,l,_=replay(nz,mode);f0,_,_,_=replay(d["z"],mode)
-    row={"mode":mode,"probe":label,"sequence":i,"logitDelta":e,"ffnDelta":measure_delta(nf-d["ff"],torch.from_numpy(p["ff_delta"])),"normDelta":measure_delta(nh-d["norm"],torch.from_numpy(p["norm_delta"])),"isolatedNativeInputFFNDelta":measure_delta(nf-d["ff"],ff-f0),"isolatedNativeNormHeadDelta":measure_delta(native_delta,head_delta),"nativeCEDelta":nc,"predictedCEDelta":pc,"routingSetExact":route}
+    row={"mode":mode,"probe":label,"sequence":i,"logitDelta":e,"ffnDelta":measure_delta(nf-d["ff"],torch.from_numpy(panel["ff_delta"])),"normDelta":measure_delta(nh-d["norm"],torch.from_numpy(panel["norm_delta"])),"isolatedNativeInputFFNDelta":measure_delta(nf-d["ff"],ff-f0),"isolatedNativeNormHeadDelta":measure_delta(native_delta,head_delta),"nativeCEDelta":nc,"predictedCEDelta":pc,"routingSetExact":route}
     row["pass"]=e["nativeRMS"]>=.02 and e["relativeError"]<=.25 and e["cosine"]>=.95 and abs(nc-pc)<=.03 and (abs(nc)<=.01 or nc*pc>0) and route;rows.append(row)
  result={"schema":"dh-m175-quantization-aware-delta/v1","repeat":repeat,"repeatPass":all(x["logits"]["max"]<=1e-5 and x["routeExact"] for x in repeat),"rows":rows,"passed":{m:sum(x["pass"] for x in rows if x["mode"]==m) for m in modes},"peakRSSMiB":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,"limits":"Fresh neutral technical sequences only; seq0 sets probe direction, seq1 different sequence. No optimizer or business fit. CPU STE approximation, not native derivative; boundary substitution diagnostic only."}
  (out/"receipt.json").write_text(json.dumps(result,indent=2)+"\n");print(json.dumps(result),flush=True)
