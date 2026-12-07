@@ -1259,7 +1259,7 @@
       ],
       "priority": "P0",
       "kind": "experiment",
-      "status": "IN_PROGRESS_R53_ACTUAL_TOOL_CHAIN_LOCAL_POSITIVE_OVERALL_QUALITY_FAIL",
+      "status": "IN_PROGRESS_R53_MODERN_MODEL_PORTFOLIO_METADATA_PREFLIGHT_DOWNLOAD_PENDING",
       "deliverable": "针对性训练、知识/流程/语言及实际业务对比",
       "exitEvidence": "按实际缺口选择紧凑语义SFT、LoRA/内部层适配、检索、CPT、蒸馏或组合；实际更新/重载并与低成本基线同scope对比；保留原M04-L2必须的真实DM2提议→原生绑定→实际工具→DM2消费→可验证内容，零未授权效果。新语言/保持仍由M03-LA与对应独立参考证明；无法达标记阻塞，不能以loss/JSON代替业务质量。；实际使用教师数据时按teacherBenefitClosure记录独立数据seal、授权、实际训练split/recipe与候选，预声明适用对照，保存实际消费、增益/负结果及独立效用核定；未使用不新增实验。",
       "reuseFrom": [
@@ -1732,6 +1732,18 @@
         ],
         "disposition": "Original M04-L2 gate stays open. Reuse original native/base/tuned negative and current constrained proposal evidence. Legal menu eliminates invalid selection syntax by construction, not proof of domain correctness; both models identical focus choices, exact 4/8, correct request sets/facts 8/8; no explicit ASK, full native/base/tuned 0/0/1 of8. Do not promote. No further fit on this panel.",
         "next": "Consolidate known boundary: explicit focus and request constraints belong to Interaction/Intent and typed Workflow where available, not generic DM2 interpretation. For truly residual tasks separate domain decision/interpretation from authority and native deterministic report. Use at least a materially distinct foundation/knowledge mechanism or non-fixed actual task with new frozen families; stronger native structured baseline, no more repeated menu/prompt tuning on this panel. Record current negative boundary in LR05 candidate catalog without marking LR04B/M04-L2 complete. Original required independent Q, original scope/thresholds remain."
+      },
+      "r5_3ModernPortfolio": {
+        "status": "METADATA_AND_RUNTIME_PREFLIGHT_COMPLETE_FIRST_WEIGHT_DOWNLOAD_IN_PROGRESS",
+        "path": "examples/evolution/decision-model/r53-modern-dm2/m147-modern-model-portfolio.json",
+        "candidateCount": 7,
+        "priorityCandidates": 4,
+        "actualGpuInference": 0,
+        "actualTrainingUpdates": 0,
+        "actualBusinessEvaluation": 0,
+        "job": "job_01M986F7VG00047GR0F87Q2VVS",
+        "pausedSpecialty": "#1859 unchanged",
+        "next": "V01 exact model and Q4 file identity, architecture import/runtime support, full SHA, 4K representative single-GPU technical smoke (all weights GPU, actual peak, pp/tg, reload); extend to 8K/representative workload only after pass"
       }
     },
     {
@@ -6049,6 +6061,18 @@
       "admission": "Freeze practical domain context and concurrency, backend/dtype and resource budgets before evaluating; verify exact Q4 candidate load, reload, real end-to-end inference peak VRAM with headroom, no OOM or forced weight offload; preserve all existing quality/authority/retention/independent qualification. Unknown or estimated-only fit cannot qualify.",
       "researchException": "Large source models beyond target are not active DM2 deployment candidates. Q4-Domain R1 #1859 retained only as paused future research; after MT-Pruning practical completion and explicit resume, larger source/teacher baseline may be investigated under approved research contract, never automatically qualified as target DM2. No current Qwen4 download or execution.",
       "next": "Continue active R5.3 within this target: refresh modern model portfolio, prioritize actual Q4 single-16GB-compatible candidates, strong native control and matched domain task; do not resume paused Q4-Domain or repeat failed Qwen3-1.7B recipes."
+    },
+    "m147": {
+      "status": "METADATA_AND_RUNTIME_PREFLIGHT_COMPLETE_FIRST_WEIGHT_DOWNLOAD_IN_PROGRESS",
+      "path": "examples/evolution/decision-model/r53-modern-dm2/m147-modern-model-portfolio.json",
+      "candidateCount": 7,
+      "priorityCandidates": 4,
+      "actualGpuInference": 0,
+      "actualTrainingUpdates": 0,
+      "actualBusinessEvaluation": 0,
+      "job": "job_01M986F7VG00047GR0F87Q2VVS",
+      "pausedSpecialty": "#1859 unchanged",
+      "next": "V01 exact model and Q4 file identity, architecture import/runtime support, full SHA, 4K representative single-GPU technical smoke (all weights GPU, actual peak, pp/tg, reload); extend to 8K/representative workload only after pass"
     }
   }
 }

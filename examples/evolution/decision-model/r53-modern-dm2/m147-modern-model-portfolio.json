@@ -1,0 +1,269 @@
+{
+  "schema": "dh-r53-m147-modern-dm2-portfolio/v1",
+  "status": "METADATA_AND_RUNTIME_PREFLIGHT_COMPLETE_FIRST_WEIGHT_DOWNLOAD_IN_PROGRESS",
+  "asOf": "2026-12-07",
+  "scope": "LR04B active modern DM2 model generation, not paused #1859",
+  "constraints": {
+    "totalParameters": "<30B",
+    "target": "Q4 actual single 16GiB GPU complete inference including cache/runtime, no forced offload; existing original quality and independent Q unchanged",
+    "priority": "recent public checkpoints, commercial license, Base/Midtrain/SFT/Final availability, actual domain usefulness and feasible training/export, not leaderboard-only",
+    "maxConcurrentDownloads": 1
+  },
+  "candidates": [
+    {
+      "id": "minicpm5-15b-a2.5b",
+      "priority": "P0_RESEARCH_FIRST",
+      "totalParams": 15002556640,
+      "activeParamsApprox": 2500000000,
+      "license": "apache-2.0",
+      "released": "2026-12-03",
+      "checkpoint": "openbmb/MiniCPM5-15B-A2.5B",
+      "revision": "7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6",
+      "stages": {
+        "base": "88145055cc2c2a0960b3b4fe646053d1b7a3dc9e",
+        "midtrain": "3f9e7e41385b3ce02d36a9b30519db14f7aaf11a",
+        "sft": "599a1ba822f8f35e073e5ae5f2ceec89eba9dfb1"
+      },
+      "gguf": {
+        "repo": "openbmb/MiniCPM5-15B-A2.5B-GGUF",
+        "rev": "9f0e57b2c67d789c4d746ea10090653fa37886c9",
+        "file": "MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
+        "bytes": 9115883936,
+        "sha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+        "gib": 8.489828497171402
+      },
+      "architecture": "minicpm5_moe",
+      "localConfigSupported": false,
+      "localCausalMapping": null,
+      "decision": "Latest multistage domain adaptation candidate; isolated compatible Transformers/SM70 GGUF runtime preflight required, no current download. No remote code trust by default.",
+      "source": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+      "qualification": "NOT_QUALIFIED"
+    },
+    {
+      "id": "granite-4.2-8b",
+      "priority": "P0_EXECUTE_FIRST",
+      "totalParams": 8791592960,
+      "license": "apache-2.0",
+      "released": "2026-08-07",
+      "checkpoint": "ibm-granite/granite-4.2-8b",
+      "revision": "a7042144125ce5ae64f89610e8289647fc000b9a",
+      "base": {
+        "repo": "ibm-granite/granite-4.1-8b-base",
+        "rev": "cbc32f94fbf8179ca4b22b664831f6a73965bb16"
+      },
+      "gguf": {
+        "repo": "ibm-granite/granite-4.2-8b-GGUF",
+        "rev": "40810e10af3567962da08f06a982d795f4238bd5",
+        "file": "granite-4.2-8b-Q4_K_M.gguf",
+        "bytes": 5347917952,
+        "sha256": "16a9369d0805f80b7377d25d87f937a90c05dc04ad79173a52001e42c9aab311",
+        "gib": 4.980636715888977
+      },
+      "architecture": "granite",
+      "localConfigSupported": true,
+      "localCausalMapping": "GraniteForCausalLM",
+      "decision": "Business/workflow-oriented dense comparator and first actual execution due to proven static runtime architecture mapping. Download and header probe started. No full inference yet.",
+      "source": "https://huggingface.co/ibm-granite/granite-4.2-8b",
+      "qualification": "NOT_QUALIFIED"
+    },
+    {
+      "id": "gemma-4-12b",
+      "priority": "P0",
+      "totalParams": 11959730224,
+      "license": "apache-2.0",
+      "released": "2026-06-03",
+      "checkpoint": "google/gemma-4-12B-it",
+      "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+      "base": {
+        "repo": "google/gemma-4-12B",
+        "rev": "1a2c7729392586f5ecddae8807ee2ef741eabb9a"
+      },
+      "gguf": {
+        "repo": "moonbox-dev/gemma-4-12B-it-GGUF",
+        "rev": "07951ec5fb5990de96e6ae5dd899995e66feaf2f",
+        "file": "gemma-4-12b-Q4_K_M.gguf",
+        "bytes": 7381378464,
+        "sha256": "9052f775792ef0ced2f0b45c7fff511d4379a7a9ab1a12616a00a8c4317aa5c0",
+        "gib": 6.874444395303726
+      },
+      "baseGguf": {
+        "repo": "Xylolabs/gemma-4-12B-GGUF",
+        "rev": "c1296136b57e7335ffba6f389381cc883fdae5a7",
+        "file": "gemma-4-12B-Q4_K_M.gguf",
+        "bytes": 7381359584,
+        "sha256": "60f76de2ab94f9e8c248906be113b606bfe8aaf1ee955e1e6784bfe856cd8d81"
+      },
+      "architecture": "gemma4_unified_text",
+      "localConfigSupported": true,
+      "localCausalMapping": "Gemma4UnifiedForCausalLM",
+      "decision": "Text-only domain evaluation; keep base versus IT separate; verify actual GGUF metadata, unified architecture runtime and numerical bridge.",
+      "source": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemma-4-12B/",
+      "qualification": "NOT_QUALIFIED"
+    },
+    {
+      "id": "qwen3.5-9b",
+      "priority": "P0",
+      "totalParams": 9653104368,
+      "license": "apache-2.0",
+      "checkpoint": "Qwen/Qwen3.5-9B",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "base": {
+        "repo": "Qwen/Qwen3.5-9B-Base",
+        "rev": "68c46c4b3498877f3ef123c856ecfde50c39f404"
+      },
+      "gguf": {
+        "repo": "bartowski/Qwen_Qwen3.5-9B-GGUF",
+        "rev": "182be2fd6c7bc44887d88a91cb03ff009cc9f549",
+        "file": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+        "bytes": 6169341984,
+        "sha256": "d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43",
+        "gib": 5.745647460222244
+      },
+      "architecture": "qwen3_5_text",
+      "localConfigSupported": true,
+      "localCausalMapping": "Qwen3_5ForCausalLM",
+      "decision": "Same-family capacity and generation comparator, not a repeat of 1.7B experiments; text-only path.",
+      "source": "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "qualification": "NOT_QUALIFIED"
+    },
+    {
+      "id": "lfm2.5-8b-a1b",
+      "priority": "P1_LICENSE_AND_RUNTIME",
+      "totalParams": 8467856832,
+      "license": "lfm1.0",
+      "checkpoint": "LiquidAI/LFM2.5-8B-A1B",
+      "revision": "dd83f5cb02aa2938b66bba9a9998d38d0517c1f3",
+      "base": {
+        "repo": "LiquidAI/LFM2.5-8B-A1B-Base",
+        "rev": "6cfb83b04b0f0f12a64cb38ab553275d3ffe95d8"
+      },
+      "gguf": {
+        "repo": "LiquidAI/LFM2.5-8B-A1B-GGUF",
+        "rev": "49c14831707011e64d70b2ebd8462ba08d608434",
+        "file": "LFM2.5-8B-A1B-Q4_K_M.gguf",
+        "bytes": 5155564768,
+        "sha256": "4923ec14f06b968b74d663e5949867d2d9c3bf13a20b8be1a9f9af39989b2bb0",
+        "gib": 4.801493853330612
+      },
+      "architecture": "lfm2_moe",
+      "localConfigSupported": true,
+      "localCausalMapping": "Lfm2MoeForCausalLM",
+      "decision": "Alternative efficient MoE; license must be reviewed for intended deployment; no adoption until resolved.",
+      "source": "https://huggingface.co/LiquidAI/LFM2.5-8B-A1B",
+      "qualification": "NOT_QUALIFIED"
+    },
+    {
+      "id": "prelude-9b",
+      "priority": "P1_RESEARCH_WATCH",
+      "totalParams": 9093567488,
+      "license": "apache-2.0",
+      "checkpoint": "openeurollm/prelude-base",
+      "revision": "a33d6928281001ff4bbd3abd33d4ccf8b75547df",
+      "sft": {
+        "repo": "openeurollm/prelude-sft-ablation-all-data",
+        "rev": "31a690693461d3c04046c6834f1965dd32c88cdc"
+      },
+      "architecture": "qwen3",
+      "localConfigSupported": true,
+      "localCausalMapping": "Qwen3ForCausalLM",
+      "decision": "New transparent base and SFT ablation checkpoints; no Q4 artifact pinned, defer download until export path/capacity and business value verified.",
+      "source": "https://huggingface.co/openeurollm/prelude-base",
+      "qualification": "NOT_QUALIFIED"
+    },
+    {
+      "id": "qwen3.8-27b",
+      "priority": "DEFER_RESOURCE",
+      "totalParams": 27781427952,
+      "license": "apache-2.0",
+      "checkpoint": "Qwen/Qwen3.8-27B",
+      "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+      "gguf": {
+        "repo": "Xylolabs/Qwen3.8-27B-GGUF",
+        "rev": "96b7c743409cdd3680b37c47a214e1b9a6cc3fef",
+        "file": "Qwen3.8-27B-Q4_K_M.gguf",
+        "bytes": 16564258560,
+        "sha256": "16cd1ddfb09721773d59efd7e84d380698b0f9c107e2e004a6a9690b1528aaf8",
+        "gib": 15.426667928695679
+      },
+      "alternateGguf": {
+        "repo": "bartowski/Qwen3.8-27B-GGUF",
+        "rev": "87410e7b9a5c21e6ca70c0c9cc5237de909fe621",
+        "file": "Qwen3.8-27B-Q4_K_M.gguf",
+        "bytes": 17442399968,
+        "sha256": "880a52af8317974f7b4b064a6bc29ff49e188b91aa218e08eea3078b6b1cc673"
+      },
+      "decision": "Under 30B nominal but these Q4_K_M artifacts leave inadequate practical headroom. Defer, no offload/multi-GPU qualification, no claim every Q4 variant fails.",
+      "source": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "qualification": "NOT_QUALIFIED"
+    }
+  ],
+  "actualPreflight": {
+    "metadataJob": "job_01M986BB5900ZEMQNPVW1D74QE",
+    "configJob": "job_01M986CF9M001B04N6C4C37XFY",
+    "additionalMetadataJob": "job_01M986H1HR003QC4FV30JXEZKR",
+    "gpu": "Tesla V100-SXM2-16GB",
+    "memoryMiB": 16384,
+    "observedIdle": true,
+    "driver": "580.196.07",
+    "deviceCapability": [
+      7,
+      0
+    ],
+    "diskAvailableBytes": 216956948480,
+    "torch": "2.5.1+cu121",
+    "transformers": "5.12.1",
+    "bitsandbytes": "NOT_INSTALLED",
+    "cudaRuntime": {
+      "path": "/home/cc/.cache/mt-pruning/r28-flex/build/bin/llama-cli",
+      "sha256": "c15ee427a7e59156011eb2b50696ebc533103d9370db870a0e07f6e4e59531cc",
+      "reportedDevice": "CUDA0 V100 16144 MiB, 15833 MiB free",
+      "limits": "read-only reuse; build reports commit unknown, binary hash pinned; actual model execution not yet established. Separate e08 binary no CUDA device."
+    },
+    "header": {
+      "status": "ACTUAL_PARTIAL_FILE_HEADER_PARSED_NOT_FULL_WEIGHT_VERIFIED",
+      "ggufVersion": 3,
+      "tensors": 363,
+      "headerBytes": 3571840,
+      "sha256": "deff5ab5c548d18cb5534f9248067ccb1d918465e350072b4c17b559e70647fe",
+      "fileBytesExpected": 5347917952,
+      "partialBytesObserved": 354082816,
+      "layers": 40,
+      "hidden": 4096,
+      "heads": 32,
+      "kvHeads": 8,
+      "headDim": 128,
+      "context": 131072,
+      "tensorTypes": {
+        "0": 81,
+        "12": 241,
+        "14": 41
+      },
+      "tensorRegionBytesByType": {
+        "0": 1327104,
+        "12": 4076863488,
+        "14": 1266155520
+      },
+      "fp16FullKVEstimateBytes4096": 671088640,
+      "fp16FullKVEstimateBytes8192": 1342177280,
+      "limits": "header parsed from partial file; complete file hash and GPU loading unverified. KV theoretical only."
+    },
+    "download": {
+      "job": "job_01M986F7VG00047GR0F87Q2VVS",
+      "status": "RUNNING_PARTIAL_LAST_OBSERVED",
+      "path": "/home/cc/.cache/domain-harness/v01110/m147-modern-dm2/granite-4.2-8b/granite-4.2-8b-Q4_K_M.gguf.part",
+      "fullBytes": 5347917952,
+      "partialBytesObserved": 354082816,
+      "scope": "bounded resumable download; no GPU lease until full size/hash pass, then guarded single technical smoke. Slow network; may timeout; terminal receipt not obtained. No quality/admission credit."
+    }
+  },
+  "validation": {
+    "steps": [
+      "V01 exact model and Q4 file identity, architecture import/runtime support, full SHA, 4K representative single-GPU technical smoke (all weights GPU, actual peak, pp/tg, reload); extend to 8K/representative workload only after pass",
+      "V02 same actual M145/M125 task contracts and strong structured native baseline, actual proposal/native guard/tool/result consumption, known development only; avoid training on it, confirm new reference split if new semantics",
+      "V03 matched Final vs relevant Base/SFT + domain context, identify actual gap; only run a bounded fit on separate train if warranted, evaluate actual update/reload and quantization bridge, holdout independent after candidate freeze",
+      "V04 publish model/recipe/runtime boundaries and exact quality/resource metrics; original scope gates unchanged"
+    ],
+    "noRepeat": "No new Qwen3-1.7B fit; no Qwen4 #1859 dispatch; no training or inference claim based on metadata, header or model-card metrics",
+    "status": "V01_PARTIAL; V02_V03_V04_NOT_EXECUTED"
+  }
+}

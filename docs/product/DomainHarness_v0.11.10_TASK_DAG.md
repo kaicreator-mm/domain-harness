@@ -282,3 +282,7 @@ Five new compound dev families, 15 actual nested Workflow runs, 14 professional 
 **本节优先于此前较大模型、混合卸载及专项 READY 文字。** #1859 全部18节点暂停，READY=0，未执行/下载/训练。等待 MT-Pruning #30 当前及后继主线实际实践完成的证据，并由 Owner 明确恢复后再推进；不自动调度，不阻塞 R5.3。
 
 DM2 当前目标：Q4 量化后单张16GB GPU完整实际推理可运行。显存包括模型权重、KV/状态缓存、计算缓冲及运行时；以预先声明的真实领域上下文及并发实际峰值为准，不把依赖CPU/SSD权重卸载或多卡算作满足目标。正常CPU辅助不受限。训练/研究参考的精度与部署规格分离；不为适配显存默认降到Q3。7–14B Dense仅候选筛选估算，实际字节/架构/运行时决定准入，不保证适配。较大Qwen4源模型只保留为未来专项研究方向，当前不执行。所有原业务质量、实际工具链、独立资格及采用要求不变。主DAG68节点/44完成，专项18节点29边/0完成。
+
+
+## M147 — modern <30B DM2 portfolio, Q4 single-16GiB target
+Actual HF API metadata and config check, 7 candidate dispositions: MiniCPM5-15B-A2.5B (Base/Midtrain/SFT/Final, latest priority, local Transformers mapping missing), Granite4.2-8B (first actual runtime candidate), Gemma4-12B (separate Base/IT GGUF), Qwen3.5-9B, LFM2.5-8B-A1B (license check), Prelude9B (watch, no pinned Q4), Qwen3.8-27B (defer resource). Five exact Q4_K_M artifact sizes, revisions and SHA pins. V100 real device/SM70, runtime static support, bitsandbytes absent; Granite actual partial header 363 tensors, 40 layers, expected 5347917952 bytes, actual partial 354082816, full SHA/runtime/quality pending. Bounded download job started, no GPU lease until full hash; no actual inference/training or original business gate completion. #1859 remains paused, 44/68 unchanged. [Portfolio](examples/evolution/decision-model/r53-modern-dm2/m147-modern-model-portfolio.json).
