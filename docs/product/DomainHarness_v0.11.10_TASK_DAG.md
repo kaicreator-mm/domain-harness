@@ -55,7 +55,7 @@ Owner approved #1847/7463935550 (proposal #1847/7462915635). D1-03/04/05, F01–
 | LR03D | DM2 | LR02 | COMPLETE_SCOPED_OWNER_AUTHORIZED_FROZEN_RESEARCH_REFERENCE | 领域、流程、知识、工具轨迹与冻结研究参考 |
 | LR03I | DM2 | LR02 | COMPLETE_SCOPED_TECHNICAL_IMPLEMENTATION_FORMAL_REFERENCE_PENDING | 候选基模及必要知识/训练/工具适配实现 |
 | LR04A | DM2 | LR03D, LR03I | COMPLETE_SCOPED_ACTUAL_MATCHED_DEV_NEGATIVE_QUALITY_CAUSAL_RECIPE_READY | 多路线同任务低成本实际基线及失败归因 |
-| LR04B | DM2 | LR04A | IN_PROGRESS_TRAIN_ONLY_PREFLIGHT_PASS_GPU_LEASE_BLOCKED_RAW_READBACK_PENDING | 针对性训练、知识/流程/语言及实际业务对比 |
+| LR04B | DM2 | LR04A | IN_PROGRESS_ACTUAL_FIRST_FIT_NEGATIVE_QUALITY_ALTERNATE_FOUNDATION_PENDING | 针对性训练、知识/流程/语言及实际业务对比 |
 | LR05 | DM2 | LR04B | PENDING_DEPENDENCIES | Few-B多方案适用边界、可执行建设/部署模板 |
 | ER01 | DM3 | M01-R | IN_PROGRESS_PUBLIC_VERSION_PRICE_METADATA | 教师/诊断/灰度/兜底技术与服务选项 |
 | ER02 | DM3 | ER01 | PENDING_DEPENDENCIES | 四类用途独立任务合同和授权边界 |
@@ -212,3 +212,6 @@ M125 exact dev 24 cases / 12 families per route; native/zero/context structural 
 
 ## M128 — exact frozen fit entry and actual train-only preflight
 M127 recipe implemented; actual CPU exact tokenizer 120 rows, 12811 prompt/3645 target tokens, max197; 11 equal-weight groups, 60 planned batches, 240 planned exposures; synthetic microbatch gradient delta1.39e-17. GPU shared lease busy, actual domain updates0, adapted evaluation not run. Raw receipt SHA and location reported by successful job; SSH banner timeouts prevent full raw Git readback, pending. LR04B open, 44/68 unchanged. [Execution](../../examples/evolution/decision-model/r52-dm2-compact/m128-fit-preflight-execution.json).
+
+## M129 — actual first LR04B domain fit and evaluation
+Recovered exact M128 raw preflight. Actual V100 60 updates, 240 exposures, loss1.353→0.493, reload exact. M125 cal/dev 24 each, structural4/10, semantic0/1, 70 actual Catalog calls, zero effects. All quality floors fail; first bounded recipe negative, LR04B open, alternate foundation next. 44/68.
