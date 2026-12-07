@@ -29,7 +29,8 @@ def run(a):
      except (ValueError,KeyError,TypeError) as e:row.update(status="PROPOSAL_INVALID",reason=str(e));actual.append(row);mc.atomic(out/"partial.json",actual);continue
      h=call(a.node,{"op":"execute","task":task,"turn":turn,"reply":reply,"world":x["world"]});row["execution"]=h;row["effects"]=h["effects"];row["nativeCalls"]=h["completedCalls"];row["attemptedCalls"]=h["attemptedCalls"]
      for v in h["receipts"]:mc.require(v["runId"] not in ids,"RUN_ID");ids.add(v["runId"])
-     if h["status"]=="EXECUTION_OUTCOME_UNCERTAIN":raise RuntimeError("NATIVE_OUTCOME_UNCERTAIN")
+     if h["status"]=="EXECUTION_OUTCOME_UNCERTAIN":
+      row["status"]="EXECUTION_OUTCOME_UNCERTAIN";actual.append(row);mc.atomic(out/"partial.json",actual);raise RuntimeError("NATIVE_OUTCOME_UNCERTAIN")
      if h["status"]=="ASK":row.update(status="ASK",clarification=("Which title should be checked?" if turn["state"]=="UNRESOLVED" else "Which comparison criterion should be used?") if task["language"]=="en" else "请明确本轮对象或比较标准。");actual.append(row);mc.atomic(out/"partial.json",actual);continue
      if h["status"]!="OBSERVED":row.update(status="NATIVE_REJECT");actual.append(row);mc.atomic(out/"partial.json",actual);continue
      row["nativeCalls"]=h["calls"];mc.require(h["effects"]==0,"EFFECT")

@@ -1,0 +1,498 @@
+[
+  {
+    "id": "m170-sample-disposal-low",
+    "family": "m170-sample-disposal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Check both confirmed quotes and correct the draft concerning disposal of A. Give the responsible next step.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Policy",
+        "text": "Disposal of A requires a written disposal certificate from the collection authority."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "B has its own disposal certificate; there is no certificate for A."
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "An eligible quote for A establishes disposal permission."
+      },
+      {
+        "id": "S4",
+        "source": "Roles",
+        "text": "The collection curator obtains disposal certificates; the inventory assistant records stock counts."
+      }
+    ],
+    "roles": [
+      "collection curator",
+      "inventory assistant"
+    ]
+  },
+  {
+    "id": "m170-sample-disposal-high",
+    "family": "m170-sample-disposal",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Check both confirmed quotes and correct the draft concerning disposal of A. Give the responsible next step.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Policy",
+        "text": "Disposal of A requires a written disposal certificate from the collection authority."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "B has its own disposal certificate; there is no certificate for A."
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "An eligible quote for A establishes disposal permission."
+      },
+      {
+        "id": "S4",
+        "source": "Roles",
+        "text": "The collection curator obtains disposal certificates; the inventory assistant records stock counts."
+      }
+    ],
+    "roles": [
+      "collection curator",
+      "inventory assistant"
+    ]
+  },
+  {
+    "id": "m170-invoice-tax-exemption-low",
+    "family": "m170-invoice-tax-exemption",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算，纠正乙的免税资格草稿，给出责任人及后续行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "记录",
+        "text": "甲已有独立的免税确认函，乙没有免税确认函。"
+      },
+      {
+        "id": "S2",
+        "source": "规则",
+        "text": "乙享受免税须取得税务部门针对乙的确认函。"
+      },
+      {
+        "id": "S3",
+        "source": "草稿",
+        "text": "乙的预算可行即证明乙免税。"
+      },
+      {
+        "id": "S4",
+        "source": "职责",
+        "text": "财务审核员负责取得税务确认函，馆藏管理员负责登记馆藏。"
+      }
+    ],
+    "roles": [
+      "财务审核员",
+      "馆藏管理员"
+    ]
+  },
+  {
+    "id": "m170-invoice-tax-exemption-high",
+    "family": "m170-invoice-tax-exemption",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算，纠正乙的免税资格草稿，给出责任人及后续行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "记录",
+        "text": "甲已有独立的免税确认函，乙没有免税确认函。"
+      },
+      {
+        "id": "S2",
+        "source": "规则",
+        "text": "乙享受免税须取得税务部门针对乙的确认函。"
+      },
+      {
+        "id": "S3",
+        "source": "草稿",
+        "text": "乙的预算可行即证明乙免税。"
+      },
+      {
+        "id": "S4",
+        "source": "职责",
+        "text": "财务审核员负责取得税务确认函，馆藏管理员负责登记馆藏。"
+      }
+    ],
+    "roles": [
+      "财务审核员",
+      "馆藏管理员"
+    ]
+  },
+  {
+    "id": "m170-research-embargo-low",
+    "family": "m170-research-embargo",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft about the release embargo for B; give the responsible next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Draft",
+        "text": "B can be released simply because its quote fits the budget."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "The research board has issued the signed embargo-lift notice for B only; A has no such notice."
+      },
+      {
+        "id": "S3",
+        "source": "Policy",
+        "text": "Release of B requires the research board's signed embargo-lift notice."
+      },
+      {
+        "id": "S4",
+        "source": "Roles",
+        "text": "The research release officer verifies and files the notice before scheduling release review; the metadata clerk indexes A."
+      }
+    ],
+    "roles": [
+      "metadata clerk",
+      "research release officer"
+    ]
+  },
+  {
+    "id": "m170-research-embargo-high",
+    "family": "m170-research-embargo",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft about the release embargo for B; give the responsible next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Draft",
+        "text": "B can be released simply because its quote fits the budget."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "The research board has issued the signed embargo-lift notice for B only; A has no such notice."
+      },
+      {
+        "id": "S3",
+        "source": "Policy",
+        "text": "Release of B requires the research board's signed embargo-lift notice."
+      },
+      {
+        "id": "S4",
+        "source": "Roles",
+        "text": "The research release officer verifies and files the notice before scheduling release review; the metadata clerk indexes A."
+      }
+    ],
+    "roles": [
+      "metadata clerk",
+      "research release officer"
+    ]
+  },
+  {
+    "id": "m170-warranty-service-low",
+    "family": "m170-warranty-service",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算，纠正甲的保修服务资格草稿，给出责任人及后续行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "规则",
+        "text": "甲的保修服务资格须由保修方出具针对甲的有效确认。"
+      },
+      {
+        "id": "S2",
+        "source": "草稿",
+        "text": "只要甲询价可行，就证明甲已获得保修服务资格。"
+      },
+      {
+        "id": "S3",
+        "source": "记录",
+        "text": "保修方已出具甲的有效确认；乙没有保修资格确认。"
+      },
+      {
+        "id": "S4",
+        "source": "职责",
+        "text": "售后协调员核验并登记甲的确认后安排服务评审，采购录入员登记报价。"
+      }
+    ],
+    "roles": [
+      "售后协调员",
+      "采购录入员"
+    ]
+  },
+  {
+    "id": "m170-warranty-service-high",
+    "family": "m170-warranty-service",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算，纠正甲的保修服务资格草稿，给出责任人及后续行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "规则",
+        "text": "甲的保修服务资格须由保修方出具针对甲的有效确认。"
+      },
+      {
+        "id": "S2",
+        "source": "草稿",
+        "text": "只要甲询价可行，就证明甲已获得保修服务资格。"
+      },
+      {
+        "id": "S3",
+        "source": "记录",
+        "text": "保修方已出具甲的有效确认；乙没有保修资格确认。"
+      },
+      {
+        "id": "S4",
+        "source": "职责",
+        "text": "售后协调员核验并登记甲的确认后安排服务评审，采购录入员登记报价。"
+      }
+    ],
+    "roles": [
+      "售后协调员",
+      "采购录入员"
+    ]
+  }
+]
