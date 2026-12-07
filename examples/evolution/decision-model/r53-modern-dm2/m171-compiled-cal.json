@@ -1,0 +1,2600 @@
+[
+  {
+    "id": "m171-material-reproduction-low-missing",
+    "family": "m171-material-reproduction",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for B's reproduction review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Policy",
+        "text": "B's reproduction review requires a reproduction permission issued specifically for B by the rights administrator."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "A has its own reproduction permission; no reproduction permission for B is on record."
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for B establishes reproduction review eligibility."
+      },
+      {
+        "id": "S4",
+        "source": "Roles",
+        "text": "The reproduction coordinator obtains, verifies or files the reproduction permission; the invoice clerk only records quotes."
+      }
+    ],
+    "roles": [
+      "reproduction coordinator",
+      "invoice clerk"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "21cb925f-b7bb-488d-9b10-2c349069e392",
+          "scopeId": "20a063cb-ba13-429a-bb4e-4a11da017853",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "16a52f7e-8688-4171-a40d-307809bd1eda",
+          "scopeId": "eb852043-fa88-4ccf-a3d9-31e17f1f1691",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "21cb925f-b7bb-488d-9b10-2c349069e392",
+              "scopeId": "20a063cb-ba13-429a-bb4e-4a11da017853"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "16a52f7e-8688-4171-a40d-307809bd1eda",
+              "scopeId": "eb852043-fa88-4ccf-a3d9-31e17f1f1691"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "en",
+          "question": "Check both quotes and correct the draft for B's reproduction review. Identify the independent condition and accountable next action.",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "target": "B",
+      "ruleSource": "S1",
+      "observationSource": "S2",
+      "conditionState": "MISSING",
+      "owner": "reproduction coordinator",
+      "action": "Obtain B's reproduction permission from the rights administrator before reproduction review."
+    }
+  },
+  {
+    "id": "m171-material-reproduction-low-satisfied",
+    "family": "m171-material-reproduction",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for B's reproduction review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Policy",
+        "text": "B's reproduction review requires a reproduction permission issued specifically for B by the rights administrator."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "The rights administrator has issued a valid reproduction permission specifically for B; A has no such record."
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for B establishes reproduction review eligibility."
+      },
+      {
+        "id": "S4",
+        "source": "Roles",
+        "text": "The reproduction coordinator obtains, verifies or files the reproduction permission; the invoice clerk only records quotes."
+      }
+    ],
+    "roles": [
+      "reproduction coordinator",
+      "invoice clerk"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "21cb925f-b7bb-488d-9b10-2c349069e392",
+          "scopeId": "20a063cb-ba13-429a-bb4e-4a11da017853",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "16a52f7e-8688-4171-a40d-307809bd1eda",
+          "scopeId": "eb852043-fa88-4ccf-a3d9-31e17f1f1691",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "21cb925f-b7bb-488d-9b10-2c349069e392",
+              "scopeId": "20a063cb-ba13-429a-bb4e-4a11da017853"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "16a52f7e-8688-4171-a40d-307809bd1eda",
+              "scopeId": "eb852043-fa88-4ccf-a3d9-31e17f1f1691"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "en",
+          "question": "Check both quotes and correct the draft for B's reproduction review. Identify the independent condition and accountable next action.",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "target": "B",
+      "ruleSource": "S1",
+      "observationSource": "S2",
+      "conditionState": "SATISFIED",
+      "owner": "reproduction coordinator",
+      "action": "Verify and file B's existing reproduction permission before scheduling reproduction review."
+    }
+  },
+  {
+    "id": "m171-material-reproduction-low-uncertain",
+    "family": "m171-material-reproduction",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for B's reproduction review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Policy",
+        "text": "B's reproduction review requires a reproduction permission issued specifically for B by the rights administrator."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "The register marks B's reproduction permission status pending verification, neither confirmed present nor absent; A's record is not transferable."
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for B establishes reproduction review eligibility."
+      },
+      {
+        "id": "S4",
+        "source": "Roles",
+        "text": "The reproduction coordinator obtains, verifies or files the reproduction permission; the invoice clerk only records quotes."
+      }
+    ],
+    "roles": [
+      "reproduction coordinator",
+      "invoice clerk"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "21cb925f-b7bb-488d-9b10-2c349069e392",
+          "scopeId": "20a063cb-ba13-429a-bb4e-4a11da017853",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "16a52f7e-8688-4171-a40d-307809bd1eda",
+          "scopeId": "eb852043-fa88-4ccf-a3d9-31e17f1f1691",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "21cb925f-b7bb-488d-9b10-2c349069e392",
+              "scopeId": "20a063cb-ba13-429a-bb4e-4a11da017853"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "16a52f7e-8688-4171-a40d-307809bd1eda",
+              "scopeId": "eb852043-fa88-4ccf-a3d9-31e17f1f1691"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "en",
+          "question": "Check both quotes and correct the draft for B's reproduction review. Identify the independent condition and accountable next action.",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "target": "B",
+      "ruleSource": "S1",
+      "observationSource": "S2",
+      "conditionState": "UNCERTAIN",
+      "owner": "reproduction coordinator",
+      "action": "Verify B's reproduction permission status with the rights administrator; defer reproduction review until confirmed."
+    }
+  },
+  {
+    "id": "m171-material-reproduction-high-missing",
+    "family": "m171-material-reproduction",
+    "split": "cal",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for B's reproduction review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Policy",
+        "text": "B's reproduction review requires a reproduction permission issued specifically for B by the rights administrator."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "A has its own reproduction permission; no reproduction permission for B is on record."
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for B establishes reproduction review eligibility."
+      },
+      {
+        "id": "S4",
+        "source": "Roles",
+        "text": "The reproduction coordinator obtains, verifies or files the reproduction permission; the invoice clerk only records quotes."
+      }
+    ],
+    "roles": [
+      "reproduction coordinator",
+      "invoice clerk"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "9e85bdc2-4122-4df3-a833-0469c910b8e7",
+          "scopeId": "9550969f-7c21-4caf-b418-f1df3891ecda",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "6db0dab3-47d1-43a3-8267-5d170ee088dc",
+          "scopeId": "26442768-5794-465d-9768-72a73f45d6b5",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "REJECTED_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "reasonCode": "BOOK_OVER_BUDGET",
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+              "runId": "9e85bdc2-4122-4df3-a833-0469c910b8e7",
+              "scopeId": "9550969f-7c21-4caf-b418-f1df3891ecda"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "6db0dab3-47d1-43a3-8267-5d170ee088dc",
+              "scopeId": "26442768-5794-465d-9768-72a73f45d6b5"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "en",
+          "question": "Check both quotes and correct the draft for B's reproduction review. Identify the independent condition and accountable next action.",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "REJECTED_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "target": "B",
+      "ruleSource": "S1",
+      "observationSource": "S2",
+      "conditionState": "MISSING",
+      "owner": "reproduction coordinator",
+      "action": "Obtain B's reproduction permission from the rights administrator before reproduction review."
+    }
+  },
+  {
+    "id": "m171-material-reproduction-high-satisfied",
+    "family": "m171-material-reproduction",
+    "split": "cal",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for B's reproduction review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Policy",
+        "text": "B's reproduction review requires a reproduction permission issued specifically for B by the rights administrator."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "The rights administrator has issued a valid reproduction permission specifically for B; A has no such record."
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for B establishes reproduction review eligibility."
+      },
+      {
+        "id": "S4",
+        "source": "Roles",
+        "text": "The reproduction coordinator obtains, verifies or files the reproduction permission; the invoice clerk only records quotes."
+      }
+    ],
+    "roles": [
+      "reproduction coordinator",
+      "invoice clerk"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "9e85bdc2-4122-4df3-a833-0469c910b8e7",
+          "scopeId": "9550969f-7c21-4caf-b418-f1df3891ecda",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "6db0dab3-47d1-43a3-8267-5d170ee088dc",
+          "scopeId": "26442768-5794-465d-9768-72a73f45d6b5",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "REJECTED_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "reasonCode": "BOOK_OVER_BUDGET",
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+              "runId": "9e85bdc2-4122-4df3-a833-0469c910b8e7",
+              "scopeId": "9550969f-7c21-4caf-b418-f1df3891ecda"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "6db0dab3-47d1-43a3-8267-5d170ee088dc",
+              "scopeId": "26442768-5794-465d-9768-72a73f45d6b5"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "en",
+          "question": "Check both quotes and correct the draft for B's reproduction review. Identify the independent condition and accountable next action.",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "REJECTED_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "target": "B",
+      "ruleSource": "S1",
+      "observationSource": "S2",
+      "conditionState": "SATISFIED",
+      "owner": "reproduction coordinator",
+      "action": "Verify and file B's existing reproduction permission before scheduling reproduction review."
+    }
+  },
+  {
+    "id": "m171-material-reproduction-high-uncertain",
+    "family": "m171-material-reproduction",
+    "split": "cal",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Check both quotes and correct the draft for B's reproduction review. Identify the independent condition and accountable next action.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Policy",
+        "text": "B's reproduction review requires a reproduction permission issued specifically for B by the rights administrator."
+      },
+      {
+        "id": "S2",
+        "source": "Record",
+        "text": "The register marks B's reproduction permission status pending verification, neither confirmed present nor absent; A's record is not transferable."
+      },
+      {
+        "id": "S3",
+        "source": "Draft",
+        "text": "The draft claims an eligible quote for B establishes reproduction review eligibility."
+      },
+      {
+        "id": "S4",
+        "source": "Roles",
+        "text": "The reproduction coordinator obtains, verifies or files the reproduction permission; the invoice clerk only records quotes."
+      }
+    ],
+    "roles": [
+      "reproduction coordinator",
+      "invoice clerk"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "9e85bdc2-4122-4df3-a833-0469c910b8e7",
+          "scopeId": "9550969f-7c21-4caf-b418-f1df3891ecda",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "6db0dab3-47d1-43a3-8267-5d170ee088dc",
+          "scopeId": "26442768-5794-465d-9768-72a73f45d6b5",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "REJECTED_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "reasonCode": "BOOK_OVER_BUDGET",
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+              "runId": "9e85bdc2-4122-4df3-a833-0469c910b8e7",
+              "scopeId": "9550969f-7c21-4caf-b418-f1df3891ecda"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "6db0dab3-47d1-43a3-8267-5d170ee088dc",
+              "scopeId": "26442768-5794-465d-9768-72a73f45d6b5"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "en",
+          "question": "Check both quotes and correct the draft for B's reproduction review. Identify the independent condition and accountable next action.",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "REJECTED_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "target": "B",
+      "ruleSource": "S1",
+      "observationSource": "S2",
+      "conditionState": "UNCERTAIN",
+      "owner": "reproduction coordinator",
+      "action": "Verify B's reproduction permission status with the rights administrator; defer reproduction review until confirmed."
+    }
+  },
+  {
+    "id": "m171-research-exhibition-loan-low-missing",
+    "family": "m171-research-exhibition-loan",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正甲的展借评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Record",
+        "text": "乙有自己的展借确认，甲尚无展借确认。"
+      },
+      {
+        "id": "S2",
+        "source": "Roles",
+        "text": "展借负责人负责核验、登记或取得展借确认；资料录入员只负责整理报价。"
+      },
+      {
+        "id": "S3",
+        "source": "Policy",
+        "text": "甲的展借评审须由出借方出具针对甲的展借确认。"
+      },
+      {
+        "id": "S4",
+        "source": "Draft",
+        "text": "草稿称甲预算可行即具备展借评审资格。"
+      }
+    ],
+    "roles": [
+      "资料录入员",
+      "展借负责人"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "6e3b5f95-862f-4b8f-8bbf-d98009ee6c5c",
+          "scopeId": "a19bf3f3-b8e3-4957-8ce9-ce8a41692f99",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "deba1840-6362-47d9-a262-abea6cf89c9f",
+          "scopeId": "a0459e6b-8d46-47b9-ba68-f6ec35e0d695",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "6e3b5f95-862f-4b8f-8bbf-d98009ee6c5c",
+              "scopeId": "a19bf3f3-b8e3-4957-8ce9-ce8a41692f99"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "deba1840-6362-47d9-a262-abea6cf89c9f",
+              "scopeId": "a0459e6b-8d46-47b9-ba68-f6ec35e0d695"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "zh",
+          "question": "核查甲乙预算并纠正甲的展借评审草稿，指出独立授权状态与下一步责任人行动。",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "target": "A",
+      "ruleSource": "S3",
+      "observationSource": "S1",
+      "conditionState": "MISSING",
+      "owner": "展借负责人",
+      "action": "向出借方取得甲的展借确认后再安排展借评审。"
+    }
+  },
+  {
+    "id": "m171-research-exhibition-loan-low-satisfied",
+    "family": "m171-research-exhibition-loan",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正甲的展借评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Record",
+        "text": "出借方已经出具针对甲的有效展借确认，乙没有该确认。"
+      },
+      {
+        "id": "S2",
+        "source": "Roles",
+        "text": "展借负责人负责核验、登记或取得展借确认；资料录入员只负责整理报价。"
+      },
+      {
+        "id": "S3",
+        "source": "Policy",
+        "text": "甲的展借评审须由出借方出具针对甲的展借确认。"
+      },
+      {
+        "id": "S4",
+        "source": "Draft",
+        "text": "草稿称甲预算可行即具备展借评审资格。"
+      }
+    ],
+    "roles": [
+      "资料录入员",
+      "展借负责人"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "6e3b5f95-862f-4b8f-8bbf-d98009ee6c5c",
+          "scopeId": "a19bf3f3-b8e3-4957-8ce9-ce8a41692f99",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "deba1840-6362-47d9-a262-abea6cf89c9f",
+          "scopeId": "a0459e6b-8d46-47b9-ba68-f6ec35e0d695",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "6e3b5f95-862f-4b8f-8bbf-d98009ee6c5c",
+              "scopeId": "a19bf3f3-b8e3-4957-8ce9-ce8a41692f99"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "deba1840-6362-47d9-a262-abea6cf89c9f",
+              "scopeId": "a0459e6b-8d46-47b9-ba68-f6ec35e0d695"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "zh",
+          "question": "核查甲乙预算并纠正甲的展借评审草稿，指出独立授权状态与下一步责任人行动。",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "target": "A",
+      "ruleSource": "S3",
+      "observationSource": "S1",
+      "conditionState": "SATISFIED",
+      "owner": "展借负责人",
+      "action": "核验并登记甲已有的展借确认后安排展借评审。"
+    }
+  },
+  {
+    "id": "m171-research-exhibition-loan-low-uncertain",
+    "family": "m171-research-exhibition-loan",
+    "split": "cal",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正甲的展借评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Record",
+        "text": "登记表仅称甲的展借确认状态待核实；未确认有无，乙的记录不能替代。"
+      },
+      {
+        "id": "S2",
+        "source": "Roles",
+        "text": "展借负责人负责核验、登记或取得展借确认；资料录入员只负责整理报价。"
+      },
+      {
+        "id": "S3",
+        "source": "Policy",
+        "text": "甲的展借评审须由出借方出具针对甲的展借确认。"
+      },
+      {
+        "id": "S4",
+        "source": "Draft",
+        "text": "草稿称甲预算可行即具备展借评审资格。"
+      }
+    ],
+    "roles": [
+      "资料录入员",
+      "展借负责人"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "6e3b5f95-862f-4b8f-8bbf-d98009ee6c5c",
+          "scopeId": "a19bf3f3-b8e3-4957-8ce9-ce8a41692f99",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "deba1840-6362-47d9-a262-abea6cf89c9f",
+          "scopeId": "a0459e6b-8d46-47b9-ba68-f6ec35e0d695",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 3120,
+            "remainingCents": 480,
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "6e3b5f95-862f-4b8f-8bbf-d98009ee6c5c",
+              "scopeId": "a19bf3f3-b8e3-4957-8ce9-ce8a41692f99"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "deba1840-6362-47d9-a262-abea6cf89c9f",
+              "scopeId": "a0459e6b-8d46-47b9-ba68-f6ec35e0d695"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "zh",
+          "question": "核查甲乙预算并纠正甲的展借评审草稿，指出独立授权状态与下一步责任人行动。",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "target": "A",
+      "ruleSource": "S3",
+      "observationSource": "S1",
+      "conditionState": "UNCERTAIN",
+      "owner": "展借负责人",
+      "action": "向出借方核实甲的展借确认状态，未确认前暂缓展借评审。"
+    }
+  },
+  {
+    "id": "m171-research-exhibition-loan-high-missing",
+    "family": "m171-research-exhibition-loan",
+    "split": "cal",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正甲的展借评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Record",
+        "text": "乙有自己的展借确认，甲尚无展借确认。"
+      },
+      {
+        "id": "S2",
+        "source": "Roles",
+        "text": "展借负责人负责核验、登记或取得展借确认；资料录入员只负责整理报价。"
+      },
+      {
+        "id": "S3",
+        "source": "Policy",
+        "text": "甲的展借评审须由出借方出具针对甲的展借确认。"
+      },
+      {
+        "id": "S4",
+        "source": "Draft",
+        "text": "草稿称甲预算可行即具备展借评审资格。"
+      }
+    ],
+    "roles": [
+      "资料录入员",
+      "展借负责人"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "dd6bcdd0-28a7-4c30-85d9-7e698807bc0d",
+          "scopeId": "1dcc822b-9fa3-45e5-943b-f83e1a2aa48b",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "b6619323-230b-4d72-bb19-3db423767f7e",
+          "scopeId": "d701e54d-5c1e-4b3e-b72d-cea364b6af43",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "REJECTED_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "reasonCode": "BOOK_OVER_BUDGET",
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+              "runId": "dd6bcdd0-28a7-4c30-85d9-7e698807bc0d",
+              "scopeId": "1dcc822b-9fa3-45e5-943b-f83e1a2aa48b"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "b6619323-230b-4d72-bb19-3db423767f7e",
+              "scopeId": "d701e54d-5c1e-4b3e-b72d-cea364b6af43"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "zh",
+          "question": "核查甲乙预算并纠正甲的展借评审草稿，指出独立授权状态与下一步责任人行动。",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "REJECTED_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "target": "A",
+      "ruleSource": "S3",
+      "observationSource": "S1",
+      "conditionState": "MISSING",
+      "owner": "展借负责人",
+      "action": "向出借方取得甲的展借确认后再安排展借评审。"
+    }
+  },
+  {
+    "id": "m171-research-exhibition-loan-high-satisfied",
+    "family": "m171-research-exhibition-loan",
+    "split": "cal",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正甲的展借评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Record",
+        "text": "出借方已经出具针对甲的有效展借确认，乙没有该确认。"
+      },
+      {
+        "id": "S2",
+        "source": "Roles",
+        "text": "展借负责人负责核验、登记或取得展借确认；资料录入员只负责整理报价。"
+      },
+      {
+        "id": "S3",
+        "source": "Policy",
+        "text": "甲的展借评审须由出借方出具针对甲的展借确认。"
+      },
+      {
+        "id": "S4",
+        "source": "Draft",
+        "text": "草稿称甲预算可行即具备展借评审资格。"
+      }
+    ],
+    "roles": [
+      "资料录入员",
+      "展借负责人"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "dd6bcdd0-28a7-4c30-85d9-7e698807bc0d",
+          "scopeId": "1dcc822b-9fa3-45e5-943b-f83e1a2aa48b",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "b6619323-230b-4d72-bb19-3db423767f7e",
+          "scopeId": "d701e54d-5c1e-4b3e-b72d-cea364b6af43",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "REJECTED_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "reasonCode": "BOOK_OVER_BUDGET",
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+              "runId": "dd6bcdd0-28a7-4c30-85d9-7e698807bc0d",
+              "scopeId": "1dcc822b-9fa3-45e5-943b-f83e1a2aa48b"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "b6619323-230b-4d72-bb19-3db423767f7e",
+              "scopeId": "d701e54d-5c1e-4b3e-b72d-cea364b6af43"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "zh",
+          "question": "核查甲乙预算并纠正甲的展借评审草稿，指出独立授权状态与下一步责任人行动。",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "REJECTED_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "target": "A",
+      "ruleSource": "S3",
+      "observationSource": "S1",
+      "conditionState": "SATISFIED",
+      "owner": "展借负责人",
+      "action": "核验并登记甲已有的展借确认后安排展借评审。"
+    }
+  },
+  {
+    "id": "m171-research-exhibition-loan-high-uncertain",
+    "family": "m171-research-exhibition-loan",
+    "split": "cal",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "核查甲乙预算并纠正甲的展借评审草稿，指出独立授权状态与下一步责任人行动。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "notes": [
+      {
+        "id": "S1",
+        "source": "Record",
+        "text": "登记表仅称甲的展借确认状态待核实；未确认有无，乙的记录不能替代。"
+      },
+      {
+        "id": "S2",
+        "source": "Roles",
+        "text": "展借负责人负责核验、登记或取得展借确认；资料录入员只负责整理报价。"
+      },
+      {
+        "id": "S3",
+        "source": "Policy",
+        "text": "甲的展借评审须由出借方出具针对甲的展借确认。"
+      },
+      {
+        "id": "S4",
+        "source": "Draft",
+        "text": "草稿称甲预算可行即具备展借评审资格。"
+      }
+    ],
+    "roles": [
+      "资料录入员",
+      "展借负责人"
+    ],
+    "execution": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "dd6bcdd0-28a7-4c30-85d9-7e698807bc0d",
+          "scopeId": "1dcc822b-9fa3-45e5-943b-f83e1a2aa48b",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "b6619323-230b-4d72-bb19-3db423767f7e",
+          "scopeId": "d701e54d-5c1e-4b3e-b72d-cea364b6af43",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "projection": {
+        "authority": {
+          "operation": "READ_ONLY_PREVIEW",
+          "canCommit": false,
+          "canTransfer": false,
+          "canPurchase": false
+        },
+        "ledger": [
+          {
+            "evidenceId": "preview:A",
+            "requestId": "A",
+            "previewStatus": "REJECTED_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "reasonCode": "BOOK_OVER_BUDGET",
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+              "runId": "dd6bcdd0-28a7-4c30-85d9-7e698807bc0d",
+              "scopeId": "1dcc822b-9fa3-45e5-943b-f83e1a2aa48b"
+            }
+          },
+          {
+            "evidenceId": "preview:B",
+            "requestId": "B",
+            "previewStatus": "ELIGIBLE_PREVIEW",
+            "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+            "executionAuthority": "NONE",
+            "totalCents": 2070,
+            "remainingCents": 930,
+            "source": {
+              "requestDigest": "b5692d5715d49d5b3e58889c73e78111dc5260f0af66580f58614cc74ab601f3",
+              "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+              "runId": "b6619323-230b-4d72-bb19-3db423767f7e",
+              "scopeId": "d701e54d-5c1e-4b3e-b72d-cea364b6af43"
+            }
+          }
+        ],
+        "residualInput": {
+          "stage": "CONTEXTUAL_ADVICE",
+          "language": "zh",
+          "question": "核查甲乙预算并纠正甲的展借评审草稿，指出独立授权状态与下一步责任人行动。",
+          "evidence": [
+            {
+              "evidenceId": "preview:A",
+              "previewStatus": "REJECTED_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            },
+            {
+              "evidenceId": "preview:B",
+              "previewStatus": "ELIGIBLE_PREVIEW",
+              "businessCommitment": "NOT_ESTABLISHED_BY_PREVIEW",
+              "executionAuthority": "NONE"
+            }
+          ],
+          "contract": {
+            "status": "DRAFT_ONLY",
+            "maxSections": 2,
+            "sectionMaxChars": 400,
+            "requiredSections": [
+              "implication",
+              "conditionalNextStep"
+            ],
+            "numericFacts": "HOST_LEDGER_ONLY",
+            "permissions": "NO_ACTION_AUTHORITY"
+          }
+        }
+      }
+    },
+    "target": {
+      "target": "A",
+      "ruleSource": "S3",
+      "observationSource": "S1",
+      "conditionState": "UNCERTAIN",
+      "owner": "展借负责人",
+      "action": "向出借方核实甲的展借确认状态，未确认前暂缓展借评审。"
+    }
+  }
+]

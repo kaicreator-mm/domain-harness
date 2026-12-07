@@ -8868,6 +8868,77 @@
         "nativeBudgetRemediationRendered": 1
       },
       "originalGates": "UNCHANGED"
+    },
+    "m171": {
+      "status": "ACTUAL_TARGETED_RELATION_SLOT_GAIN_ACTION_COMPLETENESS_OPEN",
+      "receipt": "examples/evolution/decision-model/r53-modern-dm2/m171-terminal.json",
+      "actualNativeCalls": 32,
+      "actualModelCalls": 48,
+      "trainRows": 24,
+      "calRows": 12,
+      "devRows": 12,
+      "trainTokens": 1214,
+      "updates": 192,
+      "metrics": {
+        "base": {
+          "rows": 12,
+          "screenPass": 10,
+          "targetCorrect": 9,
+          "sourcePairCorrect": 10,
+          "ownerCorrect": 12,
+          "conditionCorrect": 7,
+          "missingCorrect": 4,
+          "satisfiedCorrect": 3,
+          "uncertainCorrect": 0,
+          "relationSlotsExact": 6,
+          "fullPass": 3,
+          "actionSemanticallyComplete": 3,
+          "retentionCorrect": 4,
+          "retentionTotal": 4,
+          "completionTokens": 776,
+          "allCounterfactualStatesCorrectGroups": 0,
+          "meanDomainCompletionTokens": 64.66666666666667
+        },
+        "m166": {
+          "rows": 12,
+          "screenPass": 10,
+          "targetCorrect": 11,
+          "sourcePairCorrect": 11,
+          "ownerCorrect": 12,
+          "conditionCorrect": 6,
+          "missingCorrect": 4,
+          "satisfiedCorrect": 2,
+          "uncertainCorrect": 0,
+          "relationSlotsExact": 5,
+          "fullPass": 3,
+          "actionSemanticallyComplete": 3,
+          "retentionCorrect": 4,
+          "retentionTotal": 4,
+          "completionTokens": 777,
+          "allCounterfactualStatesCorrectGroups": 0,
+          "meanDomainCompletionTokens": 64.75
+        },
+        "m171": {
+          "rows": 12,
+          "screenPass": 12,
+          "targetCorrect": 12,
+          "sourcePairCorrect": 12,
+          "ownerCorrect": 12,
+          "conditionCorrect": 10,
+          "missingCorrect": 4,
+          "satisfiedCorrect": 4,
+          "uncertainCorrect": 2,
+          "relationSlotsExact": 10,
+          "fullPass": 3,
+          "actionSemanticallyComplete": 3,
+          "retentionCorrect": 4,
+          "retentionTotal": 4,
+          "completionTokens": 568,
+          "allCounterfactualStatesCorrectGroups": 2,
+          "meanDomainCompletionTokens": 47.333333333333336
+        }
+      },
+      "originalGates": "UNCHANGED"
     }
   }
 }
