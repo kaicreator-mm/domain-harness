@@ -1,0 +1,13 @@
+{
+  "shortLogitsExact": true,
+  "shortGradientTolerance": {
+    "rtol": 1e-05,
+    "atol": 1e-07
+  },
+  "longestSftId": "my:L-both-rejected-3-v1:ADVISE",
+  "longestSftTokens": 447,
+  "longestSftTargets": 211,
+  "peakAllocatedBytes": 11270356992,
+  "optimizerUpdates": 0,
+  "baseUnchanged": true
+}

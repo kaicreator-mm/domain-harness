@@ -1,0 +1,33 @@
+{
+  "schema": "dh-r52-m135-a3-gpu-preflight-execution/v1",
+  "status": "ACTUAL_GPU_GRADIENT_PARITY_AND_LONGEST_SFT_MEMORY_PASS_CPT_RUNNING",
+  "sourceHead": "70c1355da5f98672e77c790f1642442b1ec7028e",
+  "sourceRecoveryBlob": "11dbe98aa9c3ac1172c6c611e69bb06e67ee267c",
+  "runnerBlob": "1857e547dc484e4439643ff6ab151d0025f9ff20",
+  "actualJob": "job_01M97WDAN2001GB6KH26HM34NS",
+  "artifactPath": "r52-m135-a3/cpt.t1YEKs/A3-fit/preflight.json",
+  "preflight": {
+    "path": "examples/evolution/decision-model/r52-language/m135-a3-gpu-preflight.json",
+    "sha256": "b82a1b8b95468df6e21cc72e9fb58d12aa2148ed4c8b91a1938d22e683f0132f",
+    "blob": "b37a03682d2f96596b3e242547cd735cdadb3bd5",
+    "shortLogitsExact": true,
+    "shortGradientTolerance": {
+      "rtol": 1e-05,
+      "atol": 1e-07
+    },
+    "longestSftId": "my:L-both-rejected-3-v1:ADVISE",
+    "longestSftTokens": 447,
+    "longestSftTargets": 211,
+    "peakAllocatedBytes": 11270356992,
+    "optimizerUpdates": 0,
+    "baseUnchanged": true
+  },
+  "fitCreditedUpdates": 0,
+  "fitStatus": "RUNNING_NOT_TERMINAL_AT_PREFLIGHT_CAPTURE",
+  "heldout": "NOT_READ",
+  "limits": [
+    "Peak is allocated bytes during longest-row zero-update probe, not reserved memory or full training peak.",
+    "Short gradient parity uses fixed tolerance, not bitwise gradient identity; actual longest row completed backward. Full training and evaluation remain outstanding.",
+    "M134 artifact inspection was separate from PR/status lookup; original recovery receipt artifactInspectionJob points to PR/status lookup, not the separate remote ls. The observed directory was empty; no recoverable CPT weights."
+  ]
+}
