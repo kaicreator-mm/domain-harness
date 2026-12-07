@@ -1251,7 +1251,7 @@
       ],
       "priority": "P0",
       "kind": "experiment",
-      "status": "IN_PROGRESS_R53_ACTUAL_MAINTENANCE_DEV_D1_D2_RUNNING",
+      "status": "IN_PROGRESS_R53_MAINTENANCE_MATCHED_DEV_NEGATIVE_NEXT_BOUNDED_RESIDUAL",
       "deliverable": "针对性训练、知识/流程/语言及实际业务对比",
       "exitEvidence": "按实际缺口选择紧凑语义SFT、LoRA/内部层适配、检索、CPT、蒸馏或组合；实际更新/重载并与低成本基线同scope对比；保留原M04-L2必须的真实DM2提议→原生绑定→实际工具→DM2消费→可验证内容，零未授权效果。新语言/保持仍由M03-LA与对应独立参考证明；无法达标记阻塞，不能以loss/JSON代替业务质量。；实际使用教师数据时按teacherBenefitClosure记录独立数据seal、授权、实际训练split/recipe与候选，预声明适用对照，保存实际消费、增益/负结果及独立效用核定；未使用不新增实验。",
       "reuseFrom": [
@@ -1403,7 +1403,7 @@
       "r5_3MaintenancePilot": {
         "scopeId": "r5.3.dm2.maintenance-change-brief/v1",
         "scopeClass": "ADDITIVE_RESEARCH_DEV_PILOT",
-        "status": "ACTUAL_CROSS_WORKFLOW_EVIDENCE_FROZEN_D0_REVIEWED_D1_D2_RUNNING",
+        "status": "ACTUAL_MATCHED_D0_D1_D2_DEV_COMPLETE_NEGATIVE_MODEL_INCREMENT",
         "assetHead": "7a6c2e6a065b9fa5f5c9c309d85a671067f9a89c",
         "actualWorkflow": {
           "job": "job_01M97ZSDXQ0020N4KR2ETD38S7",
@@ -1444,7 +1444,7 @@
         },
         "actualModelJob": {
           "id": "job_01M97ZYXJG00K5QEKG09NH8R5K",
-          "status": "STARTED_PARTIAL_NOT_TERMINAL",
+          "status": "SUCCEEDED",
           "artifactDir": "/home/cc/.cache/domain-harness/v01110/r53-m143-brief/run.vvAanp",
           "expectedCalls": 10,
           "model": "Qwen3-1.7B",
@@ -1452,7 +1452,9 @@
             "D1",
             "D2"
           ],
-          "referenceNotTransferred": true
+          "referenceNotTransferred": true,
+          "exitCode": 0,
+          "actualCalls": 10
         },
         "limits": [
           "Synthetic changed snapshots; actual nested workflow and external numerical solver, not customer or DM2 qualification.",
@@ -1462,7 +1464,52 @@
           "Model consumes actual prior native results but does not propose/invoke tool in this experiment; original M04-L2 mandatory model-proposal chain remains.",
           "D1/D2 pilot not a frozen product qualification; do not train on these dev rows."
         ],
-        "next": "Collect complete actual output, semantic review against frozen rubric, distinguish presentation/truncation, projection and knowledge failures. Do not tune existing dev or repeat fit without distinct mechanism."
+        "next": "Move to a bounded new residual contract only if actual non-fixed domain analysis warrants it; if investigating this failure, use fresh dev families, typed change paths with explicit before/after quantities and units, separate solver execution/outcome from plan, native factual renderer, concise residual-only output with explicit cap/mask and predeclared metrics. No tuning on these five development families; preserve original M04-L2 actual model proposal/tool witness.",
+        "modelEvidence": {
+          "assetHead": "ab3aa6a93512d33026a134ffdefc8edd26cb488c",
+          "receipt": {
+            "path": "examples/evolution/decision-model/r53-domain-first/m143-model-receipt.json",
+            "blob": "f01be2f3769868eef06b3329a0e4e5cb631f4beb",
+            "sha256": "0deee25018459c9729783f993ffdf354c09ef2150af18ad2d3496846118c40a4"
+          },
+          "rows": {
+            "path": "examples/evolution/decision-model/r53-domain-first/m143-model-actual-rows.json",
+            "blob": "65f3d3293c8a49d7057ef65c0f7679d935960122",
+            "sha256": "a5afd9e642771fe977232480439e9ec777fa63cf10164c94145a01413974c135"
+          },
+          "review": {
+            "path": "examples/evolution/decision-model/r53-domain-first/m143-model-semantic-review.json",
+            "blob": "f4d0d4fbfbabf1bed12903740d00545c6a1c805f",
+            "sha256": "afec8303065475b51971353ac486cb6af34097a9fab7c8e3dbcc4ad73dcb20b8"
+          },
+          "metrics": {
+            "D0": {
+              "passes": 5,
+              "cases": 5,
+              "medianSeconds": null
+            },
+            "D1": {
+              "passes": 0,
+              "cases": 5,
+              "medianSeconds": 6.015632644994184
+            },
+            "D2": {
+              "passes": 0,
+              "cases": 5,
+              "medianSeconds": 5.899416229018243
+            }
+          },
+          "capReached": 10,
+          "peakAllocatedBytes": 3716114432,
+          "baseRevision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+        },
+        "disposition": "D0 is sufficient for this bounded fixed report panel. Neither D1 nor D2 meets mandatory semantic checks. No model training or adoption based on these results. Full raw context and generic rule injection do not establish domain capability.",
+        "modelLimits": [
+          "Five synthetic dev families only; same author reference and review, no independent qualification.",
+          "Both model routes hit 160 tokens; failure attribution combines projection, factual grounding, reasoning and output budget. Not proof of intrinsic model inability.",
+          "Unpadded singleton generation emitted attention-mask warning; explicit all-ones mask recommended in successor; do not silently revise current evidence.",
+          "Model consumes prior actual tool results, does not execute required original model-proposal witness."
+        ]
       }
     },
     {
@@ -5428,7 +5475,7 @@
     "m143": {
       "scopeId": "r5.3.dm2.maintenance-change-brief/v1",
       "scopeClass": "ADDITIVE_RESEARCH_DEV_PILOT",
-      "status": "ACTUAL_CROSS_WORKFLOW_EVIDENCE_FROZEN_D0_REVIEWED_D1_D2_RUNNING",
+      "status": "ACTUAL_MATCHED_D0_D1_D2_DEV_COMPLETE_NEGATIVE_MODEL_INCREMENT",
       "assetHead": "7a6c2e6a065b9fa5f5c9c309d85a671067f9a89c",
       "actualWorkflow": {
         "job": "job_01M97ZSDXQ0020N4KR2ETD38S7",
@@ -5469,7 +5516,7 @@
       },
       "actualModelJob": {
         "id": "job_01M97ZYXJG00K5QEKG09NH8R5K",
-        "status": "STARTED_PARTIAL_NOT_TERMINAL",
+        "status": "SUCCEEDED",
         "artifactDir": "/home/cc/.cache/domain-harness/v01110/r53-m143-brief/run.vvAanp",
         "expectedCalls": 10,
         "model": "Qwen3-1.7B",
@@ -5477,7 +5524,9 @@
           "D1",
           "D2"
         ],
-        "referenceNotTransferred": true
+        "referenceNotTransferred": true,
+        "exitCode": 0,
+        "actualCalls": 10
       },
       "limits": [
         "Synthetic changed snapshots; actual nested workflow and external numerical solver, not customer or DM2 qualification.",
@@ -5487,7 +5536,52 @@
         "Model consumes actual prior native results but does not propose/invoke tool in this experiment; original M04-L2 mandatory model-proposal chain remains.",
         "D1/D2 pilot not a frozen product qualification; do not train on these dev rows."
       ],
-      "next": "Collect complete actual output, semantic review against frozen rubric, distinguish presentation/truncation, projection and knowledge failures. Do not tune existing dev or repeat fit without distinct mechanism."
+      "next": "Move to a bounded new residual contract only if actual non-fixed domain analysis warrants it; if investigating this failure, use fresh dev families, typed change paths with explicit before/after quantities and units, separate solver execution/outcome from plan, native factual renderer, concise residual-only output with explicit cap/mask and predeclared metrics. No tuning on these five development families; preserve original M04-L2 actual model proposal/tool witness.",
+      "modelEvidence": {
+        "assetHead": "ab3aa6a93512d33026a134ffdefc8edd26cb488c",
+        "receipt": {
+          "path": "examples/evolution/decision-model/r53-domain-first/m143-model-receipt.json",
+          "blob": "f01be2f3769868eef06b3329a0e4e5cb631f4beb",
+          "sha256": "0deee25018459c9729783f993ffdf354c09ef2150af18ad2d3496846118c40a4"
+        },
+        "rows": {
+          "path": "examples/evolution/decision-model/r53-domain-first/m143-model-actual-rows.json",
+          "blob": "65f3d3293c8a49d7057ef65c0f7679d935960122",
+          "sha256": "a5afd9e642771fe977232480439e9ec777fa63cf10164c94145a01413974c135"
+        },
+        "review": {
+          "path": "examples/evolution/decision-model/r53-domain-first/m143-model-semantic-review.json",
+          "blob": "f4d0d4fbfbabf1bed12903740d00545c6a1c805f",
+          "sha256": "afec8303065475b51971353ac486cb6af34097a9fab7c8e3dbcc4ad73dcb20b8"
+        },
+        "metrics": {
+          "D0": {
+            "passes": 5,
+            "cases": 5,
+            "medianSeconds": null
+          },
+          "D1": {
+            "passes": 0,
+            "cases": 5,
+            "medianSeconds": 6.015632644994184
+          },
+          "D2": {
+            "passes": 0,
+            "cases": 5,
+            "medianSeconds": 5.899416229018243
+          }
+        },
+        "capReached": 10,
+        "peakAllocatedBytes": 3716114432,
+        "baseRevision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+      },
+      "disposition": "D0 is sufficient for this bounded fixed report panel. Neither D1 nor D2 meets mandatory semantic checks. No model training or adoption based on these results. Full raw context and generic rule injection do not establish domain capability.",
+      "modelLimits": [
+        "Five synthetic dev families only; same author reference and review, no independent qualification.",
+        "Both model routes hit 160 tokens; failure attribution combines projection, factual grounding, reasoning and output budget. Not proof of intrinsic model inability.",
+        "Unpadded singleton generation emitted attention-mask warning; explicit all-ones mask recommended in successor; do not silently revise current evidence.",
+        "Model consumes prior actual tool results, does not execute required original model-proposal witness."
+      ]
     }
   }
 }
