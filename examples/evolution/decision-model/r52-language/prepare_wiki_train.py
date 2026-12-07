@@ -12,7 +12,7 @@ SOURCE="https://huggingface.co/datasets/wikimedia/wikipedia/resolve/"+REV+"/2023
 LICENSE={"datasetCard":"https://huggingface.co/datasets/wikimedia/wikipedia/blob/"+REV+"/README.md","declared":["CC-BY-SA-3.0","GFDL"],"attribution":"Original Wikipedia contributors; article URL and ID retained per row; extracted/normalized paragraphs are modified. Preserve source notice and applicable license on redistribution.","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/","scope":"text source only; no blanket model redistribution determination"}
 MODELS=[
  ("Olmicro","allenai--olmicro-275m-base","04437a6ce781aa9fbd3063f74d372cf7e1999c06","18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300"),
- ("Qwen3.5","Qwen--Qwen3.5-0.8B-Base","dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68","fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bd9d50d2927"),
+ ("Qwen3.5","Qwen--Qwen3.5-0.8B-Base","dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68","fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927"),
  ("Gemma4","google--gemma-4-E2B","433813a669639fd7eaa83155828e9000ed357d53","9cad58a1ba9824a35574be51e8c9dcc2164a662cdfe56b1b008e06a231f80f0b")]
 def sha(b):return hashlib.sha256(b).hexdigest()
 def file_sha(p):
