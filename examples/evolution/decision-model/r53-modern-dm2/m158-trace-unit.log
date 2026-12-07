@@ -1,0 +1,13 @@
+test_all (test_m154_runtime.Test.test_all) ... ok
+test_driver_reserved_headroom (test_m154_runtime.Test.test_driver_reserved_headroom) ... ok
+test_flags (test_m154_runtime.Test.test_flags) ... ok
+test_host_kv (test_m154_runtime.Test.test_host_kv) ... ok
+test_host_weight (test_m154_runtime.Test.test_host_weight) ... ok
+test_incomplete_layers (test_m154_runtime.Test.test_incomplete_layers) ... ok
+test_small_weights (test_m154_runtime.Test.test_small_weights) ... ok
+test_trace_logging (test_m154_runtime.Test.test_trace_logging) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK

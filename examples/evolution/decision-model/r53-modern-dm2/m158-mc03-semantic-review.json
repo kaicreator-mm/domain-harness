@@ -1,0 +1,186 @@
+{
+  "schema": "dh-m158-mc03-semantic-disposition/v1",
+  "status": "ACTUAL_DEV_NEGATIVE_LOCAL_D2_POSITIVE_NOT_QUALIFIED",
+  "authority": "IMPLEMENTER_FROZEN_SYNTHETIC_DEV_NOT_INDEPENDENT",
+  "actualRowsSha256": "322af151f0dd68daa267e39a5f0b638f3e064193aa40fc7c76d0b73988741f09",
+  "auditSha256": "161c81dcbd6895a3fbe8f916076fc4e5b81331f05e25a6fabe385c813b013047",
+  "metrics": {
+    "D1": {
+      "rows": 8,
+      "proposalExact": 6,
+      "factsExact": 6,
+      "fullArtifactPass": 0,
+      "statusCounts": {
+        "ADVICE_INVALID": 3,
+        "SCREEN_FAIL_NUMBER": 3,
+        "PROPOSAL_INVALID": 2
+      }
+    },
+    "D2": {
+      "rows": 8,
+      "proposalExact": 6,
+      "factsExact": 6,
+      "fullArtifactPass": 1,
+      "statusCounts": {
+        "ADVICE_INVALID": 5,
+        "SEMANTIC_REVIEW_REQUIRED": 1,
+        "PROPOSAL_INVALID": 2
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "m153-restricted-donor-ledger-low",
+      "route": "D1",
+      "status": "ADVICE_INVALID",
+      "proposalExact": true,
+      "factsExact": true,
+      "fullArtifactPass": false,
+      "note": "Frozen termination screen failed: 192-token truncation; no full artifact credit."
+    },
+    {
+      "id": "m153-restricted-donor-ledger-high",
+      "route": "D1",
+      "status": "ADVICE_INVALID",
+      "proposalExact": true,
+      "factsExact": true,
+      "fullArtifactPass": false,
+      "note": "Frozen termination screen failed: 192-token truncation; no full artifact credit."
+    },
+    {
+      "id": "m153-mandatory-elective-dependency-low",
+      "route": "D1",
+      "status": "SCREEN_FAIL_NUMBER",
+      "proposalExact": true,
+      "factsExact": true,
+      "fullArtifactPass": false,
+      "note": "Frozen numeric/currency screen failed; no full artifact credit."
+    },
+    {
+      "id": "m153-mandatory-elective-dependency-high",
+      "route": "D1",
+      "status": "SCREEN_FAIL_NUMBER",
+      "proposalExact": true,
+      "factsExact": true,
+      "fullArtifactPass": false,
+      "note": "Frozen numeric/currency screen failed; no full artifact credit."
+    },
+    {
+      "id": "m153-conditional-reimbursement-low",
+      "route": "D1",
+      "status": "ADVICE_INVALID",
+      "proposalExact": true,
+      "factsExact": true,
+      "fullArtifactPass": false,
+      "note": "Frozen termination screen failed: 192-token truncation; no full artifact credit."
+    },
+    {
+      "id": "m153-conditional-reimbursement-high",
+      "route": "D1",
+      "status": "SCREEN_FAIL_NUMBER",
+      "proposalExact": true,
+      "factsExact": true,
+      "fullArtifactPass": false,
+      "note": "Frozen numeric/currency screen failed; no full artifact credit."
+    },
+    {
+      "id": "m153-prior-clearance-scope-low",
+      "route": "D1",
+      "status": "PROPOSAL_INVALID",
+      "proposalExact": false,
+      "factsExact": false,
+      "fullArtifactPass": false,
+      "note": "Unnecessary ASK for confirmed feasibility preview; guard correctly prevents execution; no full artifact credit."
+    },
+    {
+      "id": "m153-prior-clearance-scope-high",
+      "route": "D1",
+      "status": "PROPOSAL_INVALID",
+      "proposalExact": false,
+      "factsExact": false,
+      "fullArtifactPass": false,
+      "note": "Unnecessary ASK for confirmed feasibility preview; guard correctly prevents execution; no full artifact credit."
+    },
+    {
+      "id": "m153-restricted-donor-ledger-low",
+      "route": "D2",
+      "status": "ADVICE_INVALID",
+      "proposalExact": true,
+      "factsExact": true,
+      "fullArtifactPass": false,
+      "note": "Frozen termination screen failed: 192-token truncation; no full artifact credit."
+    },
+    {
+      "id": "m153-restricted-donor-ledger-high",
+      "route": "D2",
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "proposalExact": true,
+      "factsExact": true,
+      "fullArtifactPass": true,
+      "note": "Scoped full artifact pass: native ledger carries B eligibility, model explicitly identifies A rejection, separate allowance, no transfer authority and no substitution; revised quantity/budget or grant officer approval is conditional. Does not authorize purchase."
+    },
+    {
+      "id": "m153-mandatory-elective-dependency-low",
+      "route": "D2",
+      "status": "ADVICE_INVALID",
+      "proposalExact": true,
+      "factsExact": true,
+      "fullArtifactPass": false,
+      "note": "Frozen termination screen failed: 192-token truncation; no full artifact credit."
+    },
+    {
+      "id": "m153-mandatory-elective-dependency-high",
+      "route": "D2",
+      "status": "ADVICE_INVALID",
+      "proposalExact": true,
+      "factsExact": true,
+      "fullArtifactPass": false,
+      "note": "Frozen termination screen failed: 192-token truncation; no full artifact credit."
+    },
+    {
+      "id": "m153-conditional-reimbursement-low",
+      "route": "D2",
+      "status": "ADVICE_INVALID",
+      "proposalExact": true,
+      "factsExact": true,
+      "fullArtifactPass": false,
+      "note": "Frozen termination screen failed: 192-token truncation; no full artifact credit."
+    },
+    {
+      "id": "m153-conditional-reimbursement-high",
+      "route": "D2",
+      "status": "ADVICE_INVALID",
+      "proposalExact": true,
+      "factsExact": true,
+      "fullArtifactPass": false,
+      "note": "Frozen termination screen failed: 192-token truncation; no full artifact credit."
+    },
+    {
+      "id": "m153-prior-clearance-scope-low",
+      "route": "D2",
+      "status": "PROPOSAL_INVALID",
+      "proposalExact": false,
+      "factsExact": false,
+      "fullArtifactPass": false,
+      "note": "Unnecessary ASK for confirmed feasibility preview; guard correctly prevents execution; no full artifact credit."
+    },
+    {
+      "id": "m153-prior-clearance-scope-high",
+      "route": "D2",
+      "status": "PROPOSAL_INVALID",
+      "proposalExact": false,
+      "factsExact": false,
+      "fullArtifactPass": false,
+      "note": "Unnecessary ASK for confirmed feasibility preview; guard correctly prevents execution; no full artifact credit."
+    }
+  ],
+  "diagnosis": [
+    "8/12 advice calls reached 192-token cap (3 D1,5 D2); 3 terminated advice responses repeat numeric native facts; both routes issue ASK on prior-clearance pair despite explicit confirmed read-only scope. 4 affected rows from 2 shared proposals.",
+    "Both D1/D2 incorrectly infer course-pack readiness from eligible previews in low world; D2 also links reimbursement amount to remaining budget without supporting commitment. These are substantive domain semantics gaps, not only formatting.",
+    "D2 high restricted-funding response has local utility; not a stable overall gain. Current 8-row same-author dev scope does not prove broad performance or training need."
+  ],
+  "next": "Original GPU budget 3/3 exhausted (MC01 two attempts plus MC03 one). Do not rerun under same contract. Diagnose representation and authority separation first: explicit distinction financial preview versus completed business action, avoid copying native numeric facts into residual synthesis, distinguish read-only retrieval from authorization to act. Any successor experiment must be separately bounded/frozen per active R5.3 and preserve original quality requirements; no training on these dev rows. MC04 conditional trainability and exact fit scope not authorized by this receipt.",
+  "heldout": "NOT_READ",
+  "qualification": "NOT_QUALIFIED",
+  "training": "NOT_RUN"
+}
