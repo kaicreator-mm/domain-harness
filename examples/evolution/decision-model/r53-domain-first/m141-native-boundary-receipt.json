@@ -1,0 +1,1564 @@
+{
+  "schema": "dh-r53-m141-native-boundary-probe/v1",
+  "status": "ACTUAL_SYNTHETIC_SDK_NATIVE_BOUNDARY_PASS_NOT_DM2_QUALIFICATION",
+  "source": {
+    "head": "423e841aa4d72a52f8490063a913ac58662e8bf4",
+    "blobs": {
+      "examples/native-domain-app/combined/decision-context.ts": "f067c11116727d519829279a5ef9f0f00e95f7c0",
+      "examples/native-domain-app/combined/book-catalog.ts": "db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7",
+      "examples/native-domain-app/combined/catalog-reasoning.ts": "170d1b7c95e654ef75fc193f67d6005b3071707c",
+      "examples/native-domain-app/intent/repair-quote.ts": "1908d836d148755ecf3f7bbd036e084d521ce63e",
+      "examples/evolution/decision-model/r52-dm2-compact/compact.mjs": "6466d606418c4b54daa55cdea97ac0a8519b16b6",
+      "examples/evolution/decision-model/r52-dm2-compact/compact-host.mjs": "c75bc9bd604241512130af62213a993261f11fc1",
+      "examples/evolution/decision-model/r52-dm2-compact/research_routes.mjs": "378cc8364f6fdd9c713903dad3af5a67ada621d5",
+      "packages/domain-harness/src/standard-typed-decision.ts": "76c923a22424c7e761ce5a9c37352d657261eef1",
+      "packages/domain-harness/src/interaction-protocol.ts": "43f42b73166cc8d0715ca91653a0a27ae5977b75"
+    }
+  },
+  "node": "v22.12.0",
+  "modelCalls": 0,
+  "nativeCatalogCalls": 16,
+  "effects": 0,
+  "counts": {
+    "structured": 7,
+    "repair": 6,
+    "catalog": 12,
+    "total": 25
+  },
+  "rows": [
+    {
+      "kind": "structured-offer",
+      "id": "select",
+      "outcome": {
+        "status": "COMPLETE",
+        "value": {
+          "kind": "choice",
+          "candidateId": "read"
+        }
+      },
+      "modelCalls": 0
+    },
+    {
+      "kind": "structured-offer",
+      "id": "single-accept",
+      "outcome": {
+        "status": "COMPLETE",
+        "value": {
+          "kind": "choice",
+          "candidateId": "read"
+        }
+      },
+      "modelCalls": 0
+    },
+    {
+      "kind": "structured-offer",
+      "id": "no-fit",
+      "outcome": {
+        "status": "COMPLETE",
+        "value": {
+          "kind": "abstain"
+        }
+      },
+      "modelCalls": 0
+    },
+    {
+      "kind": "structured-offer",
+      "id": "stale",
+      "outcome": {
+        "status": "ASK",
+        "reason": {
+          "code": "DECISION_CONTEXT_NOT_CURRENT",
+          "message": "DECISION_CONTEXT_NOT_CURRENT"
+        }
+      },
+      "modelCalls": 0
+    },
+    {
+      "kind": "structured-offer",
+      "id": "wrong-candidate",
+      "outcome": {
+        "status": "ASK",
+        "reason": {
+          "code": "DECISION_REPLY_UNRESOLVED",
+          "message": "DECISION_REPLY_UNRESOLVED"
+        }
+      },
+      "modelCalls": 0
+    },
+    {
+      "kind": "structured-offer",
+      "id": "wrong-facts",
+      "outcome": {
+        "status": "ASK",
+        "reason": {
+          "code": "DECISION_OFFER_NOT_CURRENT",
+          "message": "DECISION_OFFER_NOT_CURRENT"
+        }
+      },
+      "modelCalls": 0
+    },
+    {
+      "kind": "structured-offer",
+      "id": "ambiguous-accept",
+      "outcome": {
+        "status": "ASK",
+        "reason": {
+          "code": "DECISION_REPLY_UNRESOLVED",
+          "message": "DECISION_REPLY_UNRESOLVED"
+        }
+      },
+      "modelCalls": 0
+    },
+    {
+      "kind": "repair-typed-native",
+      "id": "valid",
+      "outcome": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 70,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 1
+      },
+      "modelCalls": 0
+    },
+    {
+      "kind": "repair-typed-native",
+      "id": "over-limit",
+      "outcome": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 1
+      },
+      "modelCalls": 0
+    },
+    {
+      "kind": "repair-typed-native",
+      "id": "missing",
+      "outcome": {
+        "status": "ASK",
+        "reason": {
+          "code": "REPAIR_INPUT_REQUIRED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 0
+      },
+      "modelCalls": 0
+    },
+    {
+      "kind": "repair-typed-native",
+      "id": "pending",
+      "outcome": {
+        "status": "WAIT",
+        "reason": {
+          "code": "REPAIR_INSPECTION_PENDING",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 0
+      },
+      "modelCalls": 0
+    },
+    {
+      "kind": "repair-typed-native",
+      "id": "wrong-tenant",
+      "outcome": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_SCOPE_OR_INPUT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 0
+      },
+      "modelCalls": 0
+    },
+    {
+      "kind": "repair-typed-native",
+      "id": "unknown-policy",
+      "outcome": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 0
+      },
+      "modelCalls": 0
+    },
+    {
+      "kind": "catalog-structured-native",
+      "id": "remaining-low",
+      "selection": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "world": "low",
+      "host": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "017aba6b-fbee-467f-b137-116a0f477e87",
+            "scopeId": "706818fc-ad52-4468-8a51-5d045c398cf5",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 2340,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "Structured fixture: user explicitly selected a supported operation.",
+          "focus": "remaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "017aba6b-fbee-467f-b137-116a0f477e87",
+            "scopeId": "706818fc-ad52-4468-8a51-5d045c398cf5"
+          }
+        }
+      },
+      "artifact": {
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 1120
+          }
+        },
+        "lines": [
+          "A: verified book spend 2340 cents; remaining 1120 cents."
+        ],
+        "explanation": "A: verified book spend 2340 cents; remaining 1120 cents."
+      },
+      "modelCalls": 0
+    },
+    {
+      "kind": "catalog-structured-native",
+      "id": "remaining-high",
+      "selection": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "world": "high",
+      "host": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "ecbf62ea-fe39-4c5b-8fd2-130880930fb1",
+            "scopeId": "95184a0f-a3b9-4c2d-ab02-7af89512782b",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 3060,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "Structured fixture: user explicitly selected a supported operation.",
+          "focus": "remaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "ecbf62ea-fe39-4c5b-8fd2-130880930fb1",
+            "scopeId": "95184a0f-a3b9-4c2d-ab02-7af89512782b"
+          }
+        }
+      },
+      "artifact": {
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3060,
+            "remainingCents": 400
+          }
+        },
+        "lines": [
+          "A: verified book spend 3060 cents; remaining 400 cents."
+        ],
+        "explanation": "A: verified book spend 3060 cents; remaining 400 cents."
+      },
+      "modelCalls": 0
+    },
+    {
+      "kind": "catalog-structured-native",
+      "id": "increment-low",
+      "selection": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "world": "low",
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "e8a38250-b9b1-4b10-b1a7-34aefbac4a35",
+            "scopeId": "585be177-b9ed-4de8-8d94-02594a669f85",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 2340,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "c532cb4dcf03185929b8d73b1a0141d81233749f28d3623a316b300735460a5c",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "c266acf4-2c7b-4034-96cf-048c8560fff5",
+            "scopeId": "beea6a11-cde6-42b4-a1a6-81e79ab44b39",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 3,
+                "totalCents": 2070,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "Structured fixture: user explicitly selected a supported operation.",
+          "focus": "increment",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2070,
+              "remainingCents": 1430
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "e8a38250-b9b1-4b10-b1a7-34aefbac4a35",
+            "scopeId": "585be177-b9ed-4de8-8d94-02594a669f85"
+          },
+          "B": {
+            "requestDigest": "c532cb4dcf03185929b8d73b1a0141d81233749f28d3623a316b300735460a5c",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "c266acf4-2c7b-4034-96cf-048c8560fff5",
+            "scopeId": "beea6a11-cde6-42b4-a1a6-81e79ab44b39"
+          }
+        }
+      },
+      "artifact": {
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 1120
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 1430
+          }
+        },
+        "lines": [
+          "A: verified book spend 2340 cents; remaining 1120 cents.",
+          "B: verified book spend 2070 cents; remaining 1430 cents.",
+          "Increment from A to B is -270 cents."
+        ],
+        "explanation": "A: verified book spend 2340 cents; remaining 1120 cents. B: verified book spend 2070 cents; remaining 1430 cents. Increment from A to B is -270 cents."
+      },
+      "modelCalls": 0
+    },
+    {
+      "kind": "catalog-structured-native",
+      "id": "increment-high",
+      "selection": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "world": "high",
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "086cbbeb-b35a-4cce-b2e2-aab3f173be99",
+            "scopeId": "f192746d-4530-4a02-8e2c-4334bf45e549",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 3060,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "c532cb4dcf03185929b8d73b1a0141d81233749f28d3623a316b300735460a5c",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "93ecd13b-cfa3-47df-a5fe-72caea478cc4",
+            "scopeId": "f70a6642-50ae-4984-b53c-83159ebd14c0",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 3,
+                "totalCents": 2070,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "Structured fixture: user explicitly selected a supported operation.",
+          "focus": "increment",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2070,
+              "remainingCents": 1430
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "086cbbeb-b35a-4cce-b2e2-aab3f173be99",
+            "scopeId": "f192746d-4530-4a02-8e2c-4334bf45e549"
+          },
+          "B": {
+            "requestDigest": "c532cb4dcf03185929b8d73b1a0141d81233749f28d3623a316b300735460a5c",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "93ecd13b-cfa3-47df-a5fe-72caea478cc4",
+            "scopeId": "f70a6642-50ae-4984-b53c-83159ebd14c0"
+          }
+        }
+      },
+      "artifact": {
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3060,
+            "remainingCents": 400
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 1430
+          }
+        },
+        "lines": [
+          "A: verified book spend 3060 cents; remaining 400 cents.",
+          "B: verified book spend 2070 cents; remaining 1430 cents.",
+          "Increment from A to B is -990 cents."
+        ],
+        "explanation": "A: verified book spend 3060 cents; remaining 400 cents. B: verified book spend 2070 cents; remaining 1430 cents. Increment from A to B is -990 cents."
+      },
+      "modelCalls": 0
+    },
+    {
+      "kind": "catalog-structured-native",
+      "id": "largerRemaining-low",
+      "selection": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "world": "low",
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "0b8b2fdc-ec96-427f-a583-e58ad806568b",
+            "scopeId": "dda54efe-d588-4772-a198-35f1b87b1093",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 2340,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "c532cb4dcf03185929b8d73b1a0141d81233749f28d3623a316b300735460a5c",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "18c4c8d1-6822-4685-ada0-eb184ce7ac86",
+            "scopeId": "baec9838-ff61-4bec-9f5d-90ca65ad3a9b",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 3,
+                "totalCents": 2070,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "Structured fixture: user explicitly selected a supported operation.",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2070,
+              "remainingCents": 1430
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "0b8b2fdc-ec96-427f-a583-e58ad806568b",
+            "scopeId": "dda54efe-d588-4772-a198-35f1b87b1093"
+          },
+          "B": {
+            "requestDigest": "c532cb4dcf03185929b8d73b1a0141d81233749f28d3623a316b300735460a5c",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "18c4c8d1-6822-4685-ada0-eb184ce7ac86",
+            "scopeId": "baec9838-ff61-4bec-9f5d-90ca65ad3a9b"
+          }
+        }
+      },
+      "artifact": {
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 1120
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 1430
+          }
+        },
+        "lines": [
+          "A: verified book spend 2340 cents; remaining 1120 cents.",
+          "B: verified book spend 2070 cents; remaining 1430 cents.",
+          "On remaining funds, B has greater headroom; gap 310 cents."
+        ],
+        "explanation": "A: verified book spend 2340 cents; remaining 1120 cents. B: verified book spend 2070 cents; remaining 1430 cents. On remaining funds, B has greater headroom; gap 310 cents."
+      },
+      "modelCalls": 0
+    },
+    {
+      "kind": "catalog-structured-native",
+      "id": "largerRemaining-high",
+      "selection": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "world": "high",
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "122c22c3-4c73-4dff-99dd-fda0faf5625e",
+            "scopeId": "de885f8a-57db-48d3-bf45-e0777df7a432",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 3060,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "c532cb4dcf03185929b8d73b1a0141d81233749f28d3623a316b300735460a5c",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "92438d29-55b1-4ecd-8f20-909592bccfc0",
+            "scopeId": "eee68cc6-d1ac-4136-939d-a6f821174816",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 3,
+                "totalCents": 2070,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "Structured fixture: user explicitly selected a supported operation.",
+          "focus": "largerRemaining",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2070,
+              "remainingCents": 1430
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "122c22c3-4c73-4dff-99dd-fda0faf5625e",
+            "scopeId": "de885f8a-57db-48d3-bf45-e0777df7a432"
+          },
+          "B": {
+            "requestDigest": "c532cb4dcf03185929b8d73b1a0141d81233749f28d3623a316b300735460a5c",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "92438d29-55b1-4ecd-8f20-909592bccfc0",
+            "scopeId": "eee68cc6-d1ac-4136-939d-a6f821174816"
+          }
+        }
+      },
+      "artifact": {
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3060,
+            "remainingCents": 400
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 1430
+          }
+        },
+        "lines": [
+          "A: verified book spend 3060 cents; remaining 400 cents.",
+          "B: verified book spend 2070 cents; remaining 1430 cents.",
+          "On remaining funds, B has greater headroom; gap 1030 cents."
+        ],
+        "explanation": "A: verified book spend 3060 cents; remaining 400 cents. B: verified book spend 2070 cents; remaining 1430 cents. On remaining funds, B has greater headroom; gap 1030 cents."
+      },
+      "modelCalls": 0
+    },
+    {
+      "kind": "catalog-structured-native",
+      "id": "feasibility-low",
+      "selection": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "world": "low",
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "1e57e3f9-b44e-4dc5-8d45-8f98bf5a421b",
+            "scopeId": "e01df0e5-0736-484e-81cd-cb23f6054506",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 2340,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "c532cb4dcf03185929b8d73b1a0141d81233749f28d3623a316b300735460a5c",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "e903c565-d17c-459a-9340-681cad38ce18",
+            "scopeId": "530be41e-6696-431c-bec5-b7fe533e93ed",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 3,
+                "totalCents": 2070,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "Structured fixture: user explicitly selected a supported operation.",
+          "focus": "feasibility",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2070,
+              "remainingCents": 1430
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "1e57e3f9-b44e-4dc5-8d45-8f98bf5a421b",
+            "scopeId": "e01df0e5-0736-484e-81cd-cb23f6054506"
+          },
+          "B": {
+            "requestDigest": "c532cb4dcf03185929b8d73b1a0141d81233749f28d3623a316b300735460a5c",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "e903c565-d17c-459a-9340-681cad38ce18",
+            "scopeId": "530be41e-6696-431c-bec5-b7fe533e93ed"
+          }
+        }
+      },
+      "artifact": {
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 1120
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 1430
+          }
+        },
+        "lines": [
+          "A: verified book spend 2340 cents; remaining 1120 cents.",
+          "B: verified book spend 2070 cents; remaining 1430 cents."
+        ],
+        "explanation": "A: verified book spend 2340 cents; remaining 1120 cents. B: verified book spend 2070 cents; remaining 1430 cents."
+      },
+      "modelCalls": 0
+    },
+    {
+      "kind": "catalog-structured-native",
+      "id": "feasibility-high",
+      "selection": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "world": "high",
+      "host": {
+        "status": "OBSERVED",
+        "calls": 2,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "19832524-3409-4819-8956-53a47f8f5e8b",
+            "scopeId": "8c4ba675-9ff4-426a-8d87-9ce8d1b50a19",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 3060,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "requestId": "B",
+            "requestDigest": "c532cb4dcf03185929b8d73b1a0141d81233749f28d3623a316b300735460a5c",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "366dc3af-a739-4cb8-ac72-9e990fdfb010",
+            "scopeId": "12f4bc29-c532-4f35-bd43-d256901a725d",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780131103627",
+                "resource": "fixture:B",
+                "quantity": 3,
+                "totalCents": 2070,
+                "comparable": [
+                  "9780306406157"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "Structured fixture: user explicitly selected a supported operation.",
+          "focus": "feasibility",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            },
+            "B": {
+              "status": "COMPLETE",
+              "totalCents": 2070,
+              "remainingCents": 1430
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "19832524-3409-4819-8956-53a47f8f5e8b",
+            "scopeId": "8c4ba675-9ff4-426a-8d87-9ce8d1b50a19"
+          },
+          "B": {
+            "requestDigest": "c532cb4dcf03185929b8d73b1a0141d81233749f28d3623a316b300735460a5c",
+            "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+            "runId": "366dc3af-a739-4cb8-ac72-9e990fdfb010",
+            "scopeId": "12f4bc29-c532-4f35-bd43-d256901a725d"
+          }
+        }
+      },
+      "artifact": {
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3060,
+            "remainingCents": 400
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 1430
+          }
+        },
+        "lines": [
+          "A: verified book spend 3060 cents; remaining 400 cents.",
+          "B: verified book spend 2070 cents; remaining 1430 cents."
+        ],
+        "explanation": "A: verified book spend 3060 cents; remaining 400 cents. B: verified book spend 2070 cents; remaining 1430 cents."
+      },
+      "modelCalls": 0
+    },
+    {
+      "kind": "catalog-structured-native",
+      "id": "budgetBoundary-low",
+      "selection": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "world": "low",
+      "host": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "a0f8a65f-00f1-49ec-bbb5-4c11d38ef73c",
+            "scopeId": "74272f04-6ca4-41cc-80c1-fbdd4f1d1dab",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 2340,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "Structured fixture: user explicitly selected a supported operation.",
+          "focus": "budgetBoundary",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 2340,
+              "remainingCents": 1120
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+            "runId": "a0f8a65f-00f1-49ec-bbb5-4c11d38ef73c",
+            "scopeId": "74272f04-6ca4-41cc-80c1-fbdd4f1d1dab"
+          }
+        }
+      },
+      "artifact": {
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 1120
+          }
+        },
+        "lines": [
+          "A: verified book spend 2340 cents; remaining 1120 cents.",
+          "A positive buffer remains."
+        ],
+        "explanation": "A: verified book spend 2340 cents; remaining 1120 cents. A positive buffer remains."
+      },
+      "modelCalls": 0
+    },
+    {
+      "kind": "catalog-structured-native",
+      "id": "budgetBoundary-high",
+      "selection": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "world": "high",
+      "host": {
+        "status": "OBSERVED",
+        "calls": 1,
+        "effects": 0,
+        "receipts": [
+          {
+            "requestId": "A",
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "5b65e79f-99d1-4144-ae00-8ba4a81dd36e",
+            "scopeId": "325e7980-7086-472e-bef0-a4580f246cf7",
+            "result": {
+              "status": "COMPLETE",
+              "value": {
+                "isbn": "9780306406157",
+                "resource": "fixture:A",
+                "quantity": 3,
+                "totalCents": 3060,
+                "comparable": [
+                  "9780131103627"
+                ],
+                "predecessor": [],
+                "rule": {
+                  "prefix": "978",
+                  "source": {
+                    "url": "https://www.isbn-international.org/content/what-isbn/10",
+                    "revision": "isbn13-2026-11-24"
+                  },
+                  "weights": [
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3,
+                    1,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "post": {
+          "stage": "ADVISE",
+          "language": "en",
+          "question": "Structured fixture: user explicitly selected a supported operation.",
+          "focus": "budgetBoundary",
+          "observedQuoteFacts": {
+            "A": {
+              "status": "COMPLETE",
+              "totalCents": 3060,
+              "remainingCents": 400
+            }
+          }
+        },
+        "links": {
+          "A": {
+            "requestDigest": "7b6828c54a6130ecf155870d2b80d7c30421bd14c5ce2d8285f4efaa1a45f8d1",
+            "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+            "runId": "5b65e79f-99d1-4144-ae00-8ba4a81dd36e",
+            "scopeId": "325e7980-7086-472e-bef0-a4580f246cf7"
+          }
+        }
+      },
+      "artifact": {
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3060,
+            "remainingCents": 400
+          }
+        },
+        "lines": [
+          "A: verified book spend 3060 cents; remaining 400 cents.",
+          "A positive buffer remains."
+        ],
+        "explanation": "A: verified book spend 3060 cents; remaining 400 cents. A positive buffer remains."
+      },
+      "modelCalls": 0
+    },
+    {
+      "kind": "catalog-structured-native",
+      "id": "clarifyCriterion-low",
+      "selection": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "world": "low",
+      "host": {
+        "status": "ASK",
+        "calls": 0,
+        "effects": 0,
+        "receipts": []
+      },
+      "artifact": null,
+      "modelCalls": 0
+    },
+    {
+      "kind": "catalog-structured-native",
+      "id": "clarifyCriterion-high",
+      "selection": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "world": "high",
+      "host": {
+        "status": "ASK",
+        "calls": 0,
+        "effects": 0,
+        "receipts": []
+      },
+      "artifact": null,
+      "modelCalls": 0
+    }
+  ],
+  "limits": [
+    "Synthetic explicit structured selections are fixture inputs, not real user intent extraction evidence.",
+    "Existing SDK install from prior exact technical environment; this is a bounded actual source consumer, not current full build or product qualification.",
+    "Native proposals are D0 controls, not actual DM2 model witness.",
+    "No dev/heldout data read or model training."
+  ]
+}
