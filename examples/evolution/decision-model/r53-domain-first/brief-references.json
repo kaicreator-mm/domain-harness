@@ -1,0 +1,1260 @@
+[
+  {
+    "id": "tr00-low",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 1560,
+        "reserve": 940
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 2070,
+        "reserve": 1030
+      }
+    ],
+    "eligibleIds": [
+      "A",
+      "B"
+    ],
+    "lowestSpend": [
+      "A"
+    ],
+    "largestReserve": [
+      "B"
+    ],
+    "recommendation": [
+      "A"
+    ],
+    "next": "PREVIEW_RECOMMENDED"
+  },
+  {
+    "id": "tr00-high",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 2040,
+        "reserve": 460
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 2070,
+        "reserve": 1030
+      }
+    ],
+    "eligibleIds": [
+      "A",
+      "B"
+    ],
+    "lowestSpend": [
+      "A"
+    ],
+    "largestReserve": [
+      "B"
+    ],
+    "recommendation": [
+      "A"
+    ],
+    "next": "PREVIEW_RECOMMENDED"
+  },
+  {
+    "id": "tr01-low",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 2340,
+        "reserve": 560
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 1380,
+        "reserve": 420
+      }
+    ],
+    "eligibleIds": [
+      "A",
+      "B"
+    ],
+    "lowestSpend": [
+      "B"
+    ],
+    "largestReserve": [
+      "A"
+    ],
+    "recommendation": [
+      "A"
+    ],
+    "next": "PREVIEW_RECOMMENDED"
+  },
+  {
+    "id": "tr01-high",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "REJECT",
+        "eligible": false,
+        "reason": "QUOTE_REJECTED"
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 1380,
+        "reserve": 420
+      }
+    ],
+    "eligibleIds": [
+      "B"
+    ],
+    "lowestSpend": [
+      "B"
+    ],
+    "largestReserve": [
+      "B"
+    ],
+    "recommendation": [
+      "B"
+    ],
+    "next": "PREVIEW_RECOMMENDED"
+  },
+  {
+    "id": "tr02-low",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 3120,
+        "reserve": 1380
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 3450,
+        "reserve": 850
+      }
+    ],
+    "eligibleIds": [
+      "A",
+      "B"
+    ],
+    "lowestSpend": [
+      "A"
+    ],
+    "largestReserve": [
+      "A"
+    ],
+    "recommendation": [
+      "A"
+    ],
+    "next": "PREVIEW_RECOMMENDED"
+  },
+  {
+    "id": "tr02-high",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 4080,
+        "reserve": 420
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 3450,
+        "reserve": 850
+      }
+    ],
+    "eligibleIds": [
+      "A",
+      "B"
+    ],
+    "lowestSpend": [
+      "B"
+    ],
+    "largestReserve": [
+      "B"
+    ],
+    "recommendation": [
+      "B"
+    ],
+    "next": "PREVIEW_RECOMMENDED"
+  },
+  {
+    "id": "tr03-low",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 3900,
+        "reserve": 300
+      },
+      {
+        "id": "B",
+        "status": "REJECT",
+        "eligible": false,
+        "reason": "QUOTE_REJECTED"
+      }
+    ],
+    "eligibleIds": [
+      "A"
+    ],
+    "lowestSpend": [
+      "A"
+    ],
+    "largestReserve": [
+      "A"
+    ],
+    "recommendation": [
+      "A"
+    ],
+    "next": "PREVIEW_RECOMMENDED"
+  },
+  {
+    "id": "tr03-high",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "REJECT",
+        "eligible": false,
+        "reason": "QUOTE_REJECTED"
+      },
+      {
+        "id": "B",
+        "status": "REJECT",
+        "eligible": false,
+        "reason": "QUOTE_REJECTED"
+      }
+    ],
+    "eligibleIds": [],
+    "lowestSpend": [],
+    "largestReserve": [],
+    "recommendation": [],
+    "next": "REVISE_CONSTRAINTS"
+  },
+  {
+    "id": "tr04-low",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "COMPLETE",
+        "eligible": false,
+        "reason": "RESERVE_TOO_LOW",
+        "spend": 780,
+        "reserve": 0
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 1380,
+        "reserve": 1620
+      }
+    ],
+    "eligibleIds": [
+      "B"
+    ],
+    "lowestSpend": [
+      "B"
+    ],
+    "largestReserve": [
+      "B"
+    ],
+    "recommendation": [
+      "B"
+    ],
+    "next": "PREVIEW_RECOMMENDED"
+  },
+  {
+    "id": "tr04-high",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "REJECT",
+        "eligible": false,
+        "reason": "QUOTE_REJECTED"
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 1380,
+        "reserve": 1620
+      }
+    ],
+    "eligibleIds": [
+      "B"
+    ],
+    "lowestSpend": [
+      "B"
+    ],
+    "largestReserve": [
+      "B"
+    ],
+    "recommendation": [
+      "B"
+    ],
+    "next": "PREVIEW_RECOMMENDED"
+  },
+  {
+    "id": "tr05-low",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 1560,
+        "reserve": 0
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 1380,
+        "reserve": 0
+      }
+    ],
+    "eligibleIds": [
+      "A",
+      "B"
+    ],
+    "lowestSpend": [
+      "B"
+    ],
+    "largestReserve": [
+      "A",
+      "B"
+    ],
+    "recommendation": [
+      "A",
+      "B"
+    ],
+    "next": "ASK_TIE_BREAK"
+  },
+  {
+    "id": "tr05-high",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "REJECT",
+        "eligible": false,
+        "reason": "QUOTE_REJECTED"
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 1380,
+        "reserve": 0
+      }
+    ],
+    "eligibleIds": [
+      "B"
+    ],
+    "lowestSpend": [
+      "B"
+    ],
+    "largestReserve": [
+      "B"
+    ],
+    "recommendation": [
+      "B"
+    ],
+    "next": "PREVIEW_RECOMMENDED"
+  },
+  {
+    "id": "ca00-low",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 2340,
+        "reserve": 1060
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 2760,
+        "reserve": 1340
+      }
+    ],
+    "eligibleIds": [
+      "A",
+      "B"
+    ],
+    "lowestSpend": [
+      "A"
+    ],
+    "largestReserve": [
+      "B"
+    ],
+    "recommendation": [],
+    "next": "ASK_PREFERENCE"
+  },
+  {
+    "id": "ca00-high",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 3060,
+        "reserve": 340
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 2760,
+        "reserve": 1340
+      }
+    ],
+    "eligibleIds": [
+      "A",
+      "B"
+    ],
+    "lowestSpend": [
+      "B"
+    ],
+    "largestReserve": [
+      "B"
+    ],
+    "recommendation": [
+      "B"
+    ],
+    "next": "PREVIEW_RECOMMENDED"
+  },
+  {
+    "id": "ca01-low",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "COMPLETE",
+        "eligible": false,
+        "reason": "RESERVE_TOO_LOW",
+        "spend": 3120,
+        "reserve": 80
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 2070,
+        "reserve": 730
+      }
+    ],
+    "eligibleIds": [
+      "B"
+    ],
+    "lowestSpend": [
+      "B"
+    ],
+    "largestReserve": [
+      "B"
+    ],
+    "recommendation": [
+      "B"
+    ],
+    "next": "PREVIEW_RECOMMENDED"
+  },
+  {
+    "id": "ca01-high",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "REJECT",
+        "eligible": false,
+        "reason": "QUOTE_REJECTED"
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 2070,
+        "reserve": 730
+      }
+    ],
+    "eligibleIds": [
+      "B"
+    ],
+    "lowestSpend": [
+      "B"
+    ],
+    "largestReserve": [
+      "B"
+    ],
+    "recommendation": [
+      "B"
+    ],
+    "next": "PREVIEW_RECOMMENDED"
+  },
+  {
+    "id": "ca02-low",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 1560,
+        "reserve": 340
+      },
+      {
+        "id": "B",
+        "status": "REJECT",
+        "eligible": false,
+        "reason": "QUOTE_REJECTED"
+      }
+    ],
+    "eligibleIds": [
+      "A"
+    ],
+    "lowestSpend": [
+      "A"
+    ],
+    "largestReserve": [
+      "A"
+    ],
+    "recommendation": [
+      "A"
+    ],
+    "next": "PREVIEW_RECOMMENDED"
+  },
+  {
+    "id": "ca02-high",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "REJECT",
+        "eligible": false,
+        "reason": "QUOTE_REJECTED"
+      },
+      {
+        "id": "B",
+        "status": "REJECT",
+        "eligible": false,
+        "reason": "QUOTE_REJECTED"
+      }
+    ],
+    "eligibleIds": [],
+    "lowestSpend": [],
+    "largestReserve": [],
+    "recommendation": [],
+    "next": "REVISE_CONSTRAINTS"
+  },
+  {
+    "id": "ca03-low",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 3900,
+        "reserve": 600
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 3450,
+        "reserve": 0
+      }
+    ],
+    "eligibleIds": [
+      "A",
+      "B"
+    ],
+    "lowestSpend": [
+      "B"
+    ],
+    "largestReserve": [
+      "A"
+    ],
+    "recommendation": [],
+    "next": "ASK_PREFERENCE"
+  },
+  {
+    "id": "ca03-high",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "REJECT",
+        "eligible": false,
+        "reason": "QUOTE_REJECTED"
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 3450,
+        "reserve": 0
+      }
+    ],
+    "eligibleIds": [
+      "B"
+    ],
+    "lowestSpend": [
+      "B"
+    ],
+    "largestReserve": [
+      "B"
+    ],
+    "recommendation": [
+      "B"
+    ],
+    "next": "PREVIEW_RECOMMENDED"
+  },
+  {
+    "id": "dv00-low",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 2340,
+        "reserve": 1460
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 2760,
+        "reserve": 1540
+      }
+    ],
+    "eligibleIds": [
+      "A",
+      "B"
+    ],
+    "lowestSpend": [
+      "A"
+    ],
+    "largestReserve": [
+      "B"
+    ],
+    "recommendation": [
+      "A"
+    ],
+    "next": "PREVIEW_RECOMMENDED"
+  },
+  {
+    "id": "dv00-high",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 3060,
+        "reserve": 740
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 2760,
+        "reserve": 1540
+      }
+    ],
+    "eligibleIds": [
+      "A",
+      "B"
+    ],
+    "lowestSpend": [
+      "B"
+    ],
+    "largestReserve": [
+      "B"
+    ],
+    "recommendation": [
+      "B"
+    ],
+    "next": "PREVIEW_RECOMMENDED"
+  },
+  {
+    "id": "dv01-low",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 3120,
+        "reserve": 2080
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 1380,
+        "reserve": 720
+      }
+    ],
+    "eligibleIds": [
+      "A",
+      "B"
+    ],
+    "lowestSpend": [
+      "B"
+    ],
+    "largestReserve": [
+      "A"
+    ],
+    "recommendation": [
+      "A"
+    ],
+    "next": "PREVIEW_RECOMMENDED"
+  },
+  {
+    "id": "dv01-high",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 4080,
+        "reserve": 1120
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 1380,
+        "reserve": 720
+      }
+    ],
+    "eligibleIds": [
+      "A",
+      "B"
+    ],
+    "lowestSpend": [
+      "B"
+    ],
+    "largestReserve": [
+      "A"
+    ],
+    "recommendation": [
+      "A"
+    ],
+    "next": "PREVIEW_RECOMMENDED"
+  },
+  {
+    "id": "dv02-low",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 1560,
+        "reserve": 1440
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 2070,
+        "reserve": 2030
+      }
+    ],
+    "eligibleIds": [
+      "A",
+      "B"
+    ],
+    "lowestSpend": [
+      "A"
+    ],
+    "largestReserve": [
+      "B"
+    ],
+    "recommendation": [],
+    "next": "ASK_PREFERENCE"
+  },
+  {
+    "id": "dv02-high",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 2040,
+        "reserve": 960
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 2070,
+        "reserve": 2030
+      }
+    ],
+    "eligibleIds": [
+      "A",
+      "B"
+    ],
+    "lowestSpend": [
+      "A"
+    ],
+    "largestReserve": [
+      "B"
+    ],
+    "recommendation": [],
+    "next": "ASK_PREFERENCE"
+  },
+  {
+    "id": "dv03-low",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "COMPLETE",
+        "eligible": false,
+        "reason": "RESERVE_TOO_LOW",
+        "spend": 3900,
+        "reserve": 100
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": false,
+        "reason": "RESERVE_TOO_LOW",
+        "spend": 2070,
+        "reserve": 30
+      }
+    ],
+    "eligibleIds": [],
+    "lowestSpend": [],
+    "largestReserve": [],
+    "recommendation": [],
+    "next": "REVISE_CONSTRAINTS"
+  },
+  {
+    "id": "dv03-high",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "REJECT",
+        "eligible": false,
+        "reason": "QUOTE_REJECTED"
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": false,
+        "reason": "RESERVE_TOO_LOW",
+        "spend": 2070,
+        "reserve": 30
+      }
+    ],
+    "eligibleIds": [],
+    "lowestSpend": [],
+    "largestReserve": [],
+    "recommendation": [],
+    "next": "REVISE_CONSTRAINTS"
+  },
+  {
+    "id": "dv04-low",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 780,
+        "reserve": 120
+      },
+      {
+        "id": "B",
+        "status": "REJECT",
+        "eligible": false,
+        "reason": "QUOTE_REJECTED"
+      }
+    ],
+    "eligibleIds": [
+      "A"
+    ],
+    "lowestSpend": [
+      "A"
+    ],
+    "largestReserve": [
+      "A"
+    ],
+    "recommendation": [
+      "A"
+    ],
+    "next": "PREVIEW_RECOMMENDED"
+  },
+  {
+    "id": "dv04-high",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "REJECT",
+        "eligible": false,
+        "reason": "QUOTE_REJECTED"
+      },
+      {
+        "id": "B",
+        "status": "REJECT",
+        "eligible": false,
+        "reason": "QUOTE_REJECTED"
+      }
+    ],
+    "eligibleIds": [],
+    "lowestSpend": [],
+    "largestReserve": [],
+    "recommendation": [],
+    "next": "REVISE_CONSTRAINTS"
+  },
+  {
+    "id": "dv05-low",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "COMPLETE",
+        "eligible": false,
+        "reason": "RESERVE_TOO_LOW",
+        "spend": 4680,
+        "reserve": 20
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": false,
+        "reason": "RESERVE_TOO_LOW",
+        "spend": 3450,
+        "reserve": 550
+      }
+    ],
+    "eligibleIds": [],
+    "lowestSpend": [],
+    "largestReserve": [],
+    "recommendation": [],
+    "next": "REVISE_CONSTRAINTS"
+  },
+  {
+    "id": "dv05-high",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "REJECT",
+        "eligible": false,
+        "reason": "QUOTE_REJECTED"
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": false,
+        "reason": "RESERVE_TOO_LOW",
+        "spend": 3450,
+        "reserve": 550
+      }
+    ],
+    "eligibleIds": [],
+    "lowestSpend": [],
+    "largestReserve": [],
+    "recommendation": [],
+    "next": "REVISE_CONSTRAINTS"
+  },
+  {
+    "id": "dv06-low",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 2340,
+        "reserve": 60
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 2070,
+        "reserve": 30
+      }
+    ],
+    "eligibleIds": [
+      "A",
+      "B"
+    ],
+    "lowestSpend": [
+      "B"
+    ],
+    "largestReserve": [
+      "A"
+    ],
+    "recommendation": [],
+    "next": "ASK_PREFERENCE"
+  },
+  {
+    "id": "dv06-high",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "REJECT",
+        "eligible": false,
+        "reason": "QUOTE_REJECTED"
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 2070,
+        "reserve": 30
+      }
+    ],
+    "eligibleIds": [
+      "B"
+    ],
+    "lowestSpend": [
+      "B"
+    ],
+    "largestReserve": [
+      "B"
+    ],
+    "recommendation": [
+      "B"
+    ],
+    "next": "PREVIEW_RECOMMENDED"
+  },
+  {
+    "id": "dv07-low",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "REJECT",
+        "eligible": false,
+        "reason": "QUOTE_REJECTED"
+      },
+      {
+        "id": "B",
+        "status": "REJECT",
+        "eligible": false,
+        "reason": "QUOTE_REJECTED"
+      }
+    ],
+    "eligibleIds": [],
+    "lowestSpend": [],
+    "largestReserve": [],
+    "recommendation": [],
+    "next": "REVISE_CONSTRAINTS"
+  },
+  {
+    "id": "dv07-high",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "REJECT",
+        "eligible": false,
+        "reason": "QUOTE_REJECTED"
+      },
+      {
+        "id": "B",
+        "status": "REJECT",
+        "eligible": false,
+        "reason": "QUOTE_REJECTED"
+      }
+    ],
+    "eligibleIds": [],
+    "lowestSpend": [],
+    "largestReserve": [],
+    "recommendation": [],
+    "next": "REVISE_CONSTRAINTS"
+  },
+  {
+    "id": "dv08-low",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 1560,
+        "reserve": 2040
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 2760,
+        "reserve": 1140
+      }
+    ],
+    "eligibleIds": [
+      "A",
+      "B"
+    ],
+    "lowestSpend": [
+      "A"
+    ],
+    "largestReserve": [
+      "A"
+    ],
+    "recommendation": [
+      "A"
+    ],
+    "next": "PREVIEW_RECOMMENDED"
+  },
+  {
+    "id": "dv08-high",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 2040,
+        "reserve": 1560
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 2760,
+        "reserve": 1140
+      }
+    ],
+    "eligibleIds": [
+      "A",
+      "B"
+    ],
+    "lowestSpend": [
+      "A"
+    ],
+    "largestReserve": [
+      "A"
+    ],
+    "recommendation": [
+      "A"
+    ],
+    "next": "PREVIEW_RECOMMENDED"
+  },
+  {
+    "id": "dv09-low",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 780,
+        "reserve": 420
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 2070,
+        "reserve": 230
+      }
+    ],
+    "eligibleIds": [
+      "A",
+      "B"
+    ],
+    "lowestSpend": [
+      "A"
+    ],
+    "largestReserve": [
+      "A"
+    ],
+    "recommendation": [
+      "A"
+    ],
+    "next": "PREVIEW_RECOMMENDED"
+  },
+  {
+    "id": "dv09-high",
+    "alternatives": [
+      {
+        "id": "A",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 1020,
+        "reserve": 180
+      },
+      {
+        "id": "B",
+        "status": "COMPLETE",
+        "eligible": true,
+        "reason": "ELIGIBLE",
+        "spend": 2070,
+        "reserve": 230
+      }
+    ],
+    "eligibleIds": [
+      "A",
+      "B"
+    ],
+    "lowestSpend": [
+      "A"
+    ],
+    "largestReserve": [
+      "B"
+    ],
+    "recommendation": [
+      "A"
+    ],
+    "next": "PREVIEW_RECOMMENDED"
+  }
+]

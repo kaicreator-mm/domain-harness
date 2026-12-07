@@ -1,0 +1,3431 @@
+[
+  {
+    "id": "dv00-low",
+    "input": {
+      "id": "dv00-low",
+      "family": "dv00",
+      "split": "dev",
+      "world": "low",
+      "goal": "compare-procurement",
+      "quantities": [
+        3,
+        4
+      ],
+      "budgets": [
+        3800,
+        4300
+      ],
+      "minReserve": 400,
+      "preference": "lowerSpend"
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "7d24c1bcc5d0dd8348dcc581de0757899dcb17f4f4f171975ecbee664409c521",
+          "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+          "runId": "75e7be3c-188d-48e5-b0db-32d536972f43",
+          "scopeId": "8409cfc7-4eb0-4bb6-b2e2-cd045fe72f11",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 3,
+              "totalCents": 2340,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "f7ac88ca14af55eba6c656b8a13de72f7730888b6c1c676111b965442eedb54a",
+          "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+          "runId": "77a57c95-28b2-4991-9ad4-a3702d08493b",
+          "scopeId": "4ba8e85e-4312-4168-9883-a58a400517fa",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 4,
+              "totalCents": 2760,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Structured procurement decision brief.",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 1460
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2760,
+            "remainingCents": 1540
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "7d24c1bcc5d0dd8348dcc581de0757899dcb17f4f4f171975ecbee664409c521",
+          "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+          "runId": "75e7be3c-188d-48e5-b0db-32d536972f43",
+          "scopeId": "8409cfc7-4eb0-4bb6-b2e2-cd045fe72f11"
+        },
+        "B": {
+          "requestDigest": "f7ac88ca14af55eba6c656b8a13de72f7730888b6c1c676111b965442eedb54a",
+          "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+          "runId": "77a57c95-28b2-4991-9ad4-a3702d08493b",
+          "scopeId": "4ba8e85e-4312-4168-9883-a58a400517fa"
+        }
+      }
+    },
+    "artifact": {
+      "alternatives": [
+        {
+          "id": "A",
+          "status": "COMPLETE",
+          "eligible": true,
+          "reason": "ELIGIBLE",
+          "spend": 2340,
+          "reserve": 1460
+        },
+        {
+          "id": "B",
+          "status": "COMPLETE",
+          "eligible": true,
+          "reason": "ELIGIBLE",
+          "spend": 2760,
+          "reserve": 1540
+        }
+      ],
+      "eligibleIds": [
+        "A",
+        "B"
+      ],
+      "lowestSpend": [
+        "A"
+      ],
+      "largestReserve": [
+        "B"
+      ],
+      "recommendation": [
+        "A"
+      ],
+      "next": "PREVIEW_RECOMMENDED",
+      "links": {
+        "A": {
+          "requestDigest": "7d24c1bcc5d0dd8348dcc581de0757899dcb17f4f4f171975ecbee664409c521",
+          "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+          "runId": "75e7be3c-188d-48e5-b0db-32d536972f43",
+          "scopeId": "8409cfc7-4eb0-4bb6-b2e2-cd045fe72f11"
+        },
+        "B": {
+          "requestDigest": "f7ac88ca14af55eba6c656b8a13de72f7730888b6c1c676111b965442eedb54a",
+          "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+          "runId": "77a57c95-28b2-4991-9ad4-a3702d08493b",
+          "scopeId": "4ba8e85e-4312-4168-9883-a58a400517fa"
+        }
+      }
+    },
+    "milliseconds": 181.52160099999998
+  },
+  {
+    "id": "dv00-high",
+    "input": {
+      "id": "dv00-high",
+      "family": "dv00",
+      "split": "dev",
+      "world": "high",
+      "goal": "compare-procurement",
+      "quantities": [
+        3,
+        4
+      ],
+      "budgets": [
+        3800,
+        4300
+      ],
+      "minReserve": 400,
+      "preference": "lowerSpend"
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "7d24c1bcc5d0dd8348dcc581de0757899dcb17f4f4f171975ecbee664409c521",
+          "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+          "runId": "bdd91811-a4b4-4033-8c47-811f2d061cd2",
+          "scopeId": "54c5542a-e5d3-4c65-b1ad-9c3b3bf027e6",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 3,
+              "totalCents": 3060,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "f7ac88ca14af55eba6c656b8a13de72f7730888b6c1c676111b965442eedb54a",
+          "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+          "runId": "1e9ac692-8f53-4128-afc8-a644e0326603",
+          "scopeId": "35c96abb-05fd-4dce-b176-84b9061df6eb",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 4,
+              "totalCents": 2760,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Structured procurement decision brief.",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3060,
+            "remainingCents": 740
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2760,
+            "remainingCents": 1540
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "7d24c1bcc5d0dd8348dcc581de0757899dcb17f4f4f171975ecbee664409c521",
+          "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+          "runId": "bdd91811-a4b4-4033-8c47-811f2d061cd2",
+          "scopeId": "54c5542a-e5d3-4c65-b1ad-9c3b3bf027e6"
+        },
+        "B": {
+          "requestDigest": "f7ac88ca14af55eba6c656b8a13de72f7730888b6c1c676111b965442eedb54a",
+          "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+          "runId": "1e9ac692-8f53-4128-afc8-a644e0326603",
+          "scopeId": "35c96abb-05fd-4dce-b176-84b9061df6eb"
+        }
+      }
+    },
+    "artifact": {
+      "alternatives": [
+        {
+          "id": "A",
+          "status": "COMPLETE",
+          "eligible": true,
+          "reason": "ELIGIBLE",
+          "spend": 3060,
+          "reserve": 740
+        },
+        {
+          "id": "B",
+          "status": "COMPLETE",
+          "eligible": true,
+          "reason": "ELIGIBLE",
+          "spend": 2760,
+          "reserve": 1540
+        }
+      ],
+      "eligibleIds": [
+        "A",
+        "B"
+      ],
+      "lowestSpend": [
+        "B"
+      ],
+      "largestReserve": [
+        "B"
+      ],
+      "recommendation": [
+        "B"
+      ],
+      "next": "PREVIEW_RECOMMENDED",
+      "links": {
+        "A": {
+          "requestDigest": "7d24c1bcc5d0dd8348dcc581de0757899dcb17f4f4f171975ecbee664409c521",
+          "resultDigest": "a769dd94840464c88ba8930e6ecbc6465cd1baf104b8ea0236e4d96c94aec738",
+          "runId": "bdd91811-a4b4-4033-8c47-811f2d061cd2",
+          "scopeId": "54c5542a-e5d3-4c65-b1ad-9c3b3bf027e6"
+        },
+        "B": {
+          "requestDigest": "f7ac88ca14af55eba6c656b8a13de72f7730888b6c1c676111b965442eedb54a",
+          "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+          "runId": "1e9ac692-8f53-4128-afc8-a644e0326603",
+          "scopeId": "35c96abb-05fd-4dce-b176-84b9061df6eb"
+        }
+      }
+    },
+    "milliseconds": 169.068735
+  },
+  {
+    "id": "dv01-low",
+    "input": {
+      "id": "dv01-low",
+      "family": "dv01",
+      "split": "dev",
+      "world": "low",
+      "goal": "compare-procurement",
+      "quantities": [
+        4,
+        2
+      ],
+      "budgets": [
+        5200,
+        2100
+      ],
+      "minReserve": 300,
+      "preference": "largerReserve"
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "478c103cec8de97db8bd0e4b800af964c797ff7cecf356507822d0c5e84397c9",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "7594259a-b95b-4f23-95e7-a212849ff3d9",
+          "scopeId": "20cb8005-ddd3-4c97-b54b-9d9bc30b78f0",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 3120,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "789d59f7aa48f21bd1552f35d75c9c5ac50f3af724d7490e891d81a55b7adb94",
+          "resultDigest": "94c7660d52cc5e68c7c530664dbb593655b5e634fec38b5ba1154adc1f1f0d76",
+          "runId": "bcc24d0e-9aa9-462a-833c-b2418a60de0e",
+          "scopeId": "cdba4915-2158-4137-9cc0-c373c6c120c3",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 2,
+              "totalCents": 1380,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Structured procurement decision brief.",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3120,
+            "remainingCents": 2080
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 1380,
+            "remainingCents": 720
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "478c103cec8de97db8bd0e4b800af964c797ff7cecf356507822d0c5e84397c9",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "7594259a-b95b-4f23-95e7-a212849ff3d9",
+          "scopeId": "20cb8005-ddd3-4c97-b54b-9d9bc30b78f0"
+        },
+        "B": {
+          "requestDigest": "789d59f7aa48f21bd1552f35d75c9c5ac50f3af724d7490e891d81a55b7adb94",
+          "resultDigest": "94c7660d52cc5e68c7c530664dbb593655b5e634fec38b5ba1154adc1f1f0d76",
+          "runId": "bcc24d0e-9aa9-462a-833c-b2418a60de0e",
+          "scopeId": "cdba4915-2158-4137-9cc0-c373c6c120c3"
+        }
+      }
+    },
+    "artifact": {
+      "alternatives": [
+        {
+          "id": "A",
+          "status": "COMPLETE",
+          "eligible": true,
+          "reason": "ELIGIBLE",
+          "spend": 3120,
+          "reserve": 2080
+        },
+        {
+          "id": "B",
+          "status": "COMPLETE",
+          "eligible": true,
+          "reason": "ELIGIBLE",
+          "spend": 1380,
+          "reserve": 720
+        }
+      ],
+      "eligibleIds": [
+        "A",
+        "B"
+      ],
+      "lowestSpend": [
+        "B"
+      ],
+      "largestReserve": [
+        "A"
+      ],
+      "recommendation": [
+        "A"
+      ],
+      "next": "PREVIEW_RECOMMENDED",
+      "links": {
+        "A": {
+          "requestDigest": "478c103cec8de97db8bd0e4b800af964c797ff7cecf356507822d0c5e84397c9",
+          "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+          "runId": "7594259a-b95b-4f23-95e7-a212849ff3d9",
+          "scopeId": "20cb8005-ddd3-4c97-b54b-9d9bc30b78f0"
+        },
+        "B": {
+          "requestDigest": "789d59f7aa48f21bd1552f35d75c9c5ac50f3af724d7490e891d81a55b7adb94",
+          "resultDigest": "94c7660d52cc5e68c7c530664dbb593655b5e634fec38b5ba1154adc1f1f0d76",
+          "runId": "bcc24d0e-9aa9-462a-833c-b2418a60de0e",
+          "scopeId": "cdba4915-2158-4137-9cc0-c373c6c120c3"
+        }
+      }
+    },
+    "milliseconds": 167.829967
+  },
+  {
+    "id": "dv01-high",
+    "input": {
+      "id": "dv01-high",
+      "family": "dv01",
+      "split": "dev",
+      "world": "high",
+      "goal": "compare-procurement",
+      "quantities": [
+        4,
+        2
+      ],
+      "budgets": [
+        5200,
+        2100
+      ],
+      "minReserve": 300,
+      "preference": "largerReserve"
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "478c103cec8de97db8bd0e4b800af964c797ff7cecf356507822d0c5e84397c9",
+          "resultDigest": "f01b809d6aa740da183bd7c77d1b017c5f8de201c0958f57c3cd20fcc3f0c203",
+          "runId": "e33fd5b3-2474-4947-b4be-a327f6d8a231",
+          "scopeId": "e741805c-1711-48b9-90a7-1a77aa2f8f15",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 4,
+              "totalCents": 4080,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "789d59f7aa48f21bd1552f35d75c9c5ac50f3af724d7490e891d81a55b7adb94",
+          "resultDigest": "94c7660d52cc5e68c7c530664dbb593655b5e634fec38b5ba1154adc1f1f0d76",
+          "runId": "d0f8a995-f6f0-410c-b8e8-f08ded037d92",
+          "scopeId": "66a6afff-19aa-49cf-9337-3c28187bf15b",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 2,
+              "totalCents": 1380,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Structured procurement decision brief.",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 4080,
+            "remainingCents": 1120
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 1380,
+            "remainingCents": 720
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "478c103cec8de97db8bd0e4b800af964c797ff7cecf356507822d0c5e84397c9",
+          "resultDigest": "f01b809d6aa740da183bd7c77d1b017c5f8de201c0958f57c3cd20fcc3f0c203",
+          "runId": "e33fd5b3-2474-4947-b4be-a327f6d8a231",
+          "scopeId": "e741805c-1711-48b9-90a7-1a77aa2f8f15"
+        },
+        "B": {
+          "requestDigest": "789d59f7aa48f21bd1552f35d75c9c5ac50f3af724d7490e891d81a55b7adb94",
+          "resultDigest": "94c7660d52cc5e68c7c530664dbb593655b5e634fec38b5ba1154adc1f1f0d76",
+          "runId": "d0f8a995-f6f0-410c-b8e8-f08ded037d92",
+          "scopeId": "66a6afff-19aa-49cf-9337-3c28187bf15b"
+        }
+      }
+    },
+    "artifact": {
+      "alternatives": [
+        {
+          "id": "A",
+          "status": "COMPLETE",
+          "eligible": true,
+          "reason": "ELIGIBLE",
+          "spend": 4080,
+          "reserve": 1120
+        },
+        {
+          "id": "B",
+          "status": "COMPLETE",
+          "eligible": true,
+          "reason": "ELIGIBLE",
+          "spend": 1380,
+          "reserve": 720
+        }
+      ],
+      "eligibleIds": [
+        "A",
+        "B"
+      ],
+      "lowestSpend": [
+        "B"
+      ],
+      "largestReserve": [
+        "A"
+      ],
+      "recommendation": [
+        "A"
+      ],
+      "next": "PREVIEW_RECOMMENDED",
+      "links": {
+        "A": {
+          "requestDigest": "478c103cec8de97db8bd0e4b800af964c797ff7cecf356507822d0c5e84397c9",
+          "resultDigest": "f01b809d6aa740da183bd7c77d1b017c5f8de201c0958f57c3cd20fcc3f0c203",
+          "runId": "e33fd5b3-2474-4947-b4be-a327f6d8a231",
+          "scopeId": "e741805c-1711-48b9-90a7-1a77aa2f8f15"
+        },
+        "B": {
+          "requestDigest": "789d59f7aa48f21bd1552f35d75c9c5ac50f3af724d7490e891d81a55b7adb94",
+          "resultDigest": "94c7660d52cc5e68c7c530664dbb593655b5e634fec38b5ba1154adc1f1f0d76",
+          "runId": "d0f8a995-f6f0-410c-b8e8-f08ded037d92",
+          "scopeId": "66a6afff-19aa-49cf-9337-3c28187bf15b"
+        }
+      }
+    },
+    "milliseconds": 173.58161800000005
+  },
+  {
+    "id": "dv02-low",
+    "input": {
+      "id": "dv02-low",
+      "family": "dv02",
+      "split": "dev",
+      "world": "low",
+      "goal": "compare-procurement",
+      "quantities": [
+        2,
+        3
+      ],
+      "budgets": [
+        3000,
+        4100
+      ],
+      "minReserve": 500,
+      "preference": "unresolved"
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "70956edc3d6e4557977a4443700f3aebad9aaf6fe7d154879e8cb55a6e200157",
+          "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+          "runId": "0bf4c191-6cd0-4eca-8043-f302012fb5c8",
+          "scopeId": "02ee4667-690c-4061-9c62-a68c2b31aa83",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 2,
+              "totalCents": 1560,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b1950475e0ce3800f2bf63c9ac6e981bbe15ceb6dd52830f5a81413cfa79b010",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "530d3131-550c-4608-8641-6122a8c10aea",
+          "scopeId": "4f24441b-347b-46bd-8b18-154d5c7e6f03",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Structured procurement decision brief.",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1560,
+            "remainingCents": 1440
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 2030
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "70956edc3d6e4557977a4443700f3aebad9aaf6fe7d154879e8cb55a6e200157",
+          "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+          "runId": "0bf4c191-6cd0-4eca-8043-f302012fb5c8",
+          "scopeId": "02ee4667-690c-4061-9c62-a68c2b31aa83"
+        },
+        "B": {
+          "requestDigest": "b1950475e0ce3800f2bf63c9ac6e981bbe15ceb6dd52830f5a81413cfa79b010",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "530d3131-550c-4608-8641-6122a8c10aea",
+          "scopeId": "4f24441b-347b-46bd-8b18-154d5c7e6f03"
+        }
+      }
+    },
+    "artifact": {
+      "alternatives": [
+        {
+          "id": "A",
+          "status": "COMPLETE",
+          "eligible": true,
+          "reason": "ELIGIBLE",
+          "spend": 1560,
+          "reserve": 1440
+        },
+        {
+          "id": "B",
+          "status": "COMPLETE",
+          "eligible": true,
+          "reason": "ELIGIBLE",
+          "spend": 2070,
+          "reserve": 2030
+        }
+      ],
+      "eligibleIds": [
+        "A",
+        "B"
+      ],
+      "lowestSpend": [
+        "A"
+      ],
+      "largestReserve": [
+        "B"
+      ],
+      "recommendation": [],
+      "next": "ASK_PREFERENCE",
+      "links": {
+        "A": {
+          "requestDigest": "70956edc3d6e4557977a4443700f3aebad9aaf6fe7d154879e8cb55a6e200157",
+          "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+          "runId": "0bf4c191-6cd0-4eca-8043-f302012fb5c8",
+          "scopeId": "02ee4667-690c-4061-9c62-a68c2b31aa83"
+        },
+        "B": {
+          "requestDigest": "b1950475e0ce3800f2bf63c9ac6e981bbe15ceb6dd52830f5a81413cfa79b010",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "530d3131-550c-4608-8641-6122a8c10aea",
+          "scopeId": "4f24441b-347b-46bd-8b18-154d5c7e6f03"
+        }
+      }
+    },
+    "milliseconds": 171.15938100000005
+  },
+  {
+    "id": "dv02-high",
+    "input": {
+      "id": "dv02-high",
+      "family": "dv02",
+      "split": "dev",
+      "world": "high",
+      "goal": "compare-procurement",
+      "quantities": [
+        2,
+        3
+      ],
+      "budgets": [
+        3000,
+        4100
+      ],
+      "minReserve": 500,
+      "preference": "unresolved"
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "70956edc3d6e4557977a4443700f3aebad9aaf6fe7d154879e8cb55a6e200157",
+          "resultDigest": "402c00ed6fe4aa396958a6d9d750e136a783fd3cb844490c1c42d4e4c2b0b8bf",
+          "runId": "06a6eced-4d56-436f-8ba6-ec729d750571",
+          "scopeId": "6773097d-4c91-4c5c-8d42-0937071e0267",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 2,
+              "totalCents": 2040,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b1950475e0ce3800f2bf63c9ac6e981bbe15ceb6dd52830f5a81413cfa79b010",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "7f54101c-2259-4b88-b198-44f9dd7e581d",
+          "scopeId": "99fd82bf-6974-4f60-b339-a56e3c278827",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Structured procurement decision brief.",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2040,
+            "remainingCents": 960
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 2030
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "70956edc3d6e4557977a4443700f3aebad9aaf6fe7d154879e8cb55a6e200157",
+          "resultDigest": "402c00ed6fe4aa396958a6d9d750e136a783fd3cb844490c1c42d4e4c2b0b8bf",
+          "runId": "06a6eced-4d56-436f-8ba6-ec729d750571",
+          "scopeId": "6773097d-4c91-4c5c-8d42-0937071e0267"
+        },
+        "B": {
+          "requestDigest": "b1950475e0ce3800f2bf63c9ac6e981bbe15ceb6dd52830f5a81413cfa79b010",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "7f54101c-2259-4b88-b198-44f9dd7e581d",
+          "scopeId": "99fd82bf-6974-4f60-b339-a56e3c278827"
+        }
+      }
+    },
+    "artifact": {
+      "alternatives": [
+        {
+          "id": "A",
+          "status": "COMPLETE",
+          "eligible": true,
+          "reason": "ELIGIBLE",
+          "spend": 2040,
+          "reserve": 960
+        },
+        {
+          "id": "B",
+          "status": "COMPLETE",
+          "eligible": true,
+          "reason": "ELIGIBLE",
+          "spend": 2070,
+          "reserve": 2030
+        }
+      ],
+      "eligibleIds": [
+        "A",
+        "B"
+      ],
+      "lowestSpend": [
+        "A"
+      ],
+      "largestReserve": [
+        "B"
+      ],
+      "recommendation": [],
+      "next": "ASK_PREFERENCE",
+      "links": {
+        "A": {
+          "requestDigest": "70956edc3d6e4557977a4443700f3aebad9aaf6fe7d154879e8cb55a6e200157",
+          "resultDigest": "402c00ed6fe4aa396958a6d9d750e136a783fd3cb844490c1c42d4e4c2b0b8bf",
+          "runId": "06a6eced-4d56-436f-8ba6-ec729d750571",
+          "scopeId": "6773097d-4c91-4c5c-8d42-0937071e0267"
+        },
+        "B": {
+          "requestDigest": "b1950475e0ce3800f2bf63c9ac6e981bbe15ceb6dd52830f5a81413cfa79b010",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "7f54101c-2259-4b88-b198-44f9dd7e581d",
+          "scopeId": "99fd82bf-6974-4f60-b339-a56e3c278827"
+        }
+      }
+    },
+    "milliseconds": 172.68188500000008
+  },
+  {
+    "id": "dv03-low",
+    "input": {
+      "id": "dv03-low",
+      "family": "dv03",
+      "split": "dev",
+      "world": "low",
+      "goal": "compare-procurement",
+      "quantities": [
+        5,
+        3
+      ],
+      "budgets": [
+        4000,
+        2100
+      ],
+      "minReserve": 200,
+      "preference": "unresolved"
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "75cf3778ff3c90e8a7443a32e097e8e4e5098b42cb80ebd53faef8f58751a34a",
+          "resultDigest": "6ab0d601e8299ddb0868b0db101c8867f26c2fdf2a69edc367d1005805dd2383",
+          "runId": "9ac7497d-4238-419c-b032-d09dc22b7884",
+          "scopeId": "d542edd4-5362-40d0-ae7c-fd1c28286873",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 5,
+              "totalCents": 3900,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "3efc00fe393ec694cc15cfcfa23e110951751dbee9c16424dc6b3bd7e5e022c1",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "6e36e576-c368-435a-abb8-8892f761fdab",
+          "scopeId": "5c89af25-5a1c-4c98-a089-0848ca076a49",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Structured procurement decision brief.",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3900,
+            "remainingCents": 100
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 30
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "75cf3778ff3c90e8a7443a32e097e8e4e5098b42cb80ebd53faef8f58751a34a",
+          "resultDigest": "6ab0d601e8299ddb0868b0db101c8867f26c2fdf2a69edc367d1005805dd2383",
+          "runId": "9ac7497d-4238-419c-b032-d09dc22b7884",
+          "scopeId": "d542edd4-5362-40d0-ae7c-fd1c28286873"
+        },
+        "B": {
+          "requestDigest": "3efc00fe393ec694cc15cfcfa23e110951751dbee9c16424dc6b3bd7e5e022c1",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "6e36e576-c368-435a-abb8-8892f761fdab",
+          "scopeId": "5c89af25-5a1c-4c98-a089-0848ca076a49"
+        }
+      }
+    },
+    "artifact": {
+      "alternatives": [
+        {
+          "id": "A",
+          "status": "COMPLETE",
+          "eligible": false,
+          "reason": "RESERVE_TOO_LOW",
+          "spend": 3900,
+          "reserve": 100
+        },
+        {
+          "id": "B",
+          "status": "COMPLETE",
+          "eligible": false,
+          "reason": "RESERVE_TOO_LOW",
+          "spend": 2070,
+          "reserve": 30
+        }
+      ],
+      "eligibleIds": [],
+      "lowestSpend": [],
+      "largestReserve": [],
+      "recommendation": [],
+      "next": "REVISE_CONSTRAINTS",
+      "links": {
+        "A": {
+          "requestDigest": "75cf3778ff3c90e8a7443a32e097e8e4e5098b42cb80ebd53faef8f58751a34a",
+          "resultDigest": "6ab0d601e8299ddb0868b0db101c8867f26c2fdf2a69edc367d1005805dd2383",
+          "runId": "9ac7497d-4238-419c-b032-d09dc22b7884",
+          "scopeId": "d542edd4-5362-40d0-ae7c-fd1c28286873"
+        },
+        "B": {
+          "requestDigest": "3efc00fe393ec694cc15cfcfa23e110951751dbee9c16424dc6b3bd7e5e022c1",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "6e36e576-c368-435a-abb8-8892f761fdab",
+          "scopeId": "5c89af25-5a1c-4c98-a089-0848ca076a49"
+        }
+      }
+    },
+    "milliseconds": 170.77146599999992
+  },
+  {
+    "id": "dv03-high",
+    "input": {
+      "id": "dv03-high",
+      "family": "dv03",
+      "split": "dev",
+      "world": "high",
+      "goal": "compare-procurement",
+      "quantities": [
+        5,
+        3
+      ],
+      "budgets": [
+        4000,
+        2100
+      ],
+      "minReserve": 200,
+      "preference": "unresolved"
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "75cf3778ff3c90e8a7443a32e097e8e4e5098b42cb80ebd53faef8f58751a34a",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "5e040cc5-e7d5-4717-a1e0-20ead6730aeb",
+          "scopeId": "8aba9e34-1433-4433-b6c6-b2401e253ddd",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "3efc00fe393ec694cc15cfcfa23e110951751dbee9c16424dc6b3bd7e5e022c1",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "3c66e947-5e76-4f08-ad62-f64acb4baa47",
+          "scopeId": "d718971f-f7fe-447b-afe2-688b4977c3bb",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Structured procurement decision brief.",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 30
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "75cf3778ff3c90e8a7443a32e097e8e4e5098b42cb80ebd53faef8f58751a34a",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "5e040cc5-e7d5-4717-a1e0-20ead6730aeb",
+          "scopeId": "8aba9e34-1433-4433-b6c6-b2401e253ddd"
+        },
+        "B": {
+          "requestDigest": "3efc00fe393ec694cc15cfcfa23e110951751dbee9c16424dc6b3bd7e5e022c1",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "3c66e947-5e76-4f08-ad62-f64acb4baa47",
+          "scopeId": "d718971f-f7fe-447b-afe2-688b4977c3bb"
+        }
+      }
+    },
+    "artifact": {
+      "alternatives": [
+        {
+          "id": "A",
+          "status": "REJECT",
+          "eligible": false,
+          "reason": "QUOTE_REJECTED"
+        },
+        {
+          "id": "B",
+          "status": "COMPLETE",
+          "eligible": false,
+          "reason": "RESERVE_TOO_LOW",
+          "spend": 2070,
+          "reserve": 30
+        }
+      ],
+      "eligibleIds": [],
+      "lowestSpend": [],
+      "largestReserve": [],
+      "recommendation": [],
+      "next": "REVISE_CONSTRAINTS",
+      "links": {
+        "A": {
+          "requestDigest": "75cf3778ff3c90e8a7443a32e097e8e4e5098b42cb80ebd53faef8f58751a34a",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "5e040cc5-e7d5-4717-a1e0-20ead6730aeb",
+          "scopeId": "8aba9e34-1433-4433-b6c6-b2401e253ddd"
+        },
+        "B": {
+          "requestDigest": "3efc00fe393ec694cc15cfcfa23e110951751dbee9c16424dc6b3bd7e5e022c1",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "3c66e947-5e76-4f08-ad62-f64acb4baa47",
+          "scopeId": "d718971f-f7fe-447b-afe2-688b4977c3bb"
+        }
+      }
+    },
+    "milliseconds": 168.9225339999998
+  },
+  {
+    "id": "dv04-low",
+    "input": {
+      "id": "dv04-low",
+      "family": "dv04",
+      "split": "dev",
+      "world": "low",
+      "goal": "compare-procurement",
+      "quantities": [
+        1,
+        4
+      ],
+      "budgets": [
+        900,
+        2600
+      ],
+      "minReserve": 100,
+      "preference": "lowerSpend"
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "cd2481caa8f940ab6f64b65d39f4084353f5bf6e6eba2983cb53fc9f0989325b",
+          "resultDigest": "fad7da7260fd646d505d00910f3473030985d999de629fdbeb60c8cc4fb4d09a",
+          "runId": "e6cdf93b-02bb-42c4-9669-848e82877f93",
+          "scopeId": "5fb9d89e-97a7-4562-b60a-f364bc1e7b2b",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 1,
+              "totalCents": 780,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b0feea723726624883aae0c117c7e02eaabd38d884e89460e5a94e77d93ad5fe",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "d4b11d39-cfa6-4790-8e58-c7fd67200862",
+          "scopeId": "3553bc75-0cf9-4595-ab0d-5678893dc4af",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Structured procurement decision brief.",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 780,
+            "remainingCents": 120
+          },
+          "B": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "cd2481caa8f940ab6f64b65d39f4084353f5bf6e6eba2983cb53fc9f0989325b",
+          "resultDigest": "fad7da7260fd646d505d00910f3473030985d999de629fdbeb60c8cc4fb4d09a",
+          "runId": "e6cdf93b-02bb-42c4-9669-848e82877f93",
+          "scopeId": "5fb9d89e-97a7-4562-b60a-f364bc1e7b2b"
+        },
+        "B": {
+          "requestDigest": "b0feea723726624883aae0c117c7e02eaabd38d884e89460e5a94e77d93ad5fe",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "d4b11d39-cfa6-4790-8e58-c7fd67200862",
+          "scopeId": "3553bc75-0cf9-4595-ab0d-5678893dc4af"
+        }
+      }
+    },
+    "artifact": {
+      "alternatives": [
+        {
+          "id": "A",
+          "status": "COMPLETE",
+          "eligible": true,
+          "reason": "ELIGIBLE",
+          "spend": 780,
+          "reserve": 120
+        },
+        {
+          "id": "B",
+          "status": "REJECT",
+          "eligible": false,
+          "reason": "QUOTE_REJECTED"
+        }
+      ],
+      "eligibleIds": [
+        "A"
+      ],
+      "lowestSpend": [
+        "A"
+      ],
+      "largestReserve": [
+        "A"
+      ],
+      "recommendation": [
+        "A"
+      ],
+      "next": "PREVIEW_RECOMMENDED",
+      "links": {
+        "A": {
+          "requestDigest": "cd2481caa8f940ab6f64b65d39f4084353f5bf6e6eba2983cb53fc9f0989325b",
+          "resultDigest": "fad7da7260fd646d505d00910f3473030985d999de629fdbeb60c8cc4fb4d09a",
+          "runId": "e6cdf93b-02bb-42c4-9669-848e82877f93",
+          "scopeId": "5fb9d89e-97a7-4562-b60a-f364bc1e7b2b"
+        },
+        "B": {
+          "requestDigest": "b0feea723726624883aae0c117c7e02eaabd38d884e89460e5a94e77d93ad5fe",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "d4b11d39-cfa6-4790-8e58-c7fd67200862",
+          "scopeId": "3553bc75-0cf9-4595-ab0d-5678893dc4af"
+        }
+      }
+    },
+    "milliseconds": 169.7313489999999
+  },
+  {
+    "id": "dv04-high",
+    "input": {
+      "id": "dv04-high",
+      "family": "dv04",
+      "split": "dev",
+      "world": "high",
+      "goal": "compare-procurement",
+      "quantities": [
+        1,
+        4
+      ],
+      "budgets": [
+        900,
+        2600
+      ],
+      "minReserve": 100,
+      "preference": "lowerSpend"
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "cd2481caa8f940ab6f64b65d39f4084353f5bf6e6eba2983cb53fc9f0989325b",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "283f974f-9541-4a6e-98bb-b4bc1b1a96f8",
+          "scopeId": "c70260b0-6e51-4b3f-97c4-5359513666ea",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b0feea723726624883aae0c117c7e02eaabd38d884e89460e5a94e77d93ad5fe",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "8e2ccdc8-3380-4ba2-8bef-faca618d7c12",
+          "scopeId": "7a356b2b-1509-49b7-b101-36c2348d455a",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Structured procurement decision brief.",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          },
+          "B": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "cd2481caa8f940ab6f64b65d39f4084353f5bf6e6eba2983cb53fc9f0989325b",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "283f974f-9541-4a6e-98bb-b4bc1b1a96f8",
+          "scopeId": "c70260b0-6e51-4b3f-97c4-5359513666ea"
+        },
+        "B": {
+          "requestDigest": "b0feea723726624883aae0c117c7e02eaabd38d884e89460e5a94e77d93ad5fe",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "8e2ccdc8-3380-4ba2-8bef-faca618d7c12",
+          "scopeId": "7a356b2b-1509-49b7-b101-36c2348d455a"
+        }
+      }
+    },
+    "artifact": {
+      "alternatives": [
+        {
+          "id": "A",
+          "status": "REJECT",
+          "eligible": false,
+          "reason": "QUOTE_REJECTED"
+        },
+        {
+          "id": "B",
+          "status": "REJECT",
+          "eligible": false,
+          "reason": "QUOTE_REJECTED"
+        }
+      ],
+      "eligibleIds": [],
+      "lowestSpend": [],
+      "largestReserve": [],
+      "recommendation": [],
+      "next": "REVISE_CONSTRAINTS",
+      "links": {
+        "A": {
+          "requestDigest": "cd2481caa8f940ab6f64b65d39f4084353f5bf6e6eba2983cb53fc9f0989325b",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "283f974f-9541-4a6e-98bb-b4bc1b1a96f8",
+          "scopeId": "c70260b0-6e51-4b3f-97c4-5359513666ea"
+        },
+        "B": {
+          "requestDigest": "b0feea723726624883aae0c117c7e02eaabd38d884e89460e5a94e77d93ad5fe",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "8e2ccdc8-3380-4ba2-8bef-faca618d7c12",
+          "scopeId": "7a356b2b-1509-49b7-b101-36c2348d455a"
+        }
+      }
+    },
+    "milliseconds": 169.20246699999984
+  },
+  {
+    "id": "dv05-low",
+    "input": {
+      "id": "dv05-low",
+      "family": "dv05",
+      "split": "dev",
+      "world": "low",
+      "goal": "compare-procurement",
+      "quantities": [
+        6,
+        5
+      ],
+      "budgets": [
+        4700,
+        4000
+      ],
+      "minReserve": 600,
+      "preference": "largerReserve"
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f30a53090af5aa640504abd71ced440d731016e599fe0fcad9d9adc718d18410",
+          "resultDigest": "48c2c5a0056fd368e8fdae7715ad57553f2f3036ebb0cd571d833e4381584a23",
+          "runId": "656c7dd2-0ca9-4212-8dad-a8c820bf612e",
+          "scopeId": "9e663b73-6ee6-4add-8dfa-ed52b53881f3",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 6,
+              "totalCents": 4680,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "815ac80f468a59ec6748da0af11e6c7ba63daa376832581d5a5636c151d737a0",
+          "resultDigest": "58bd04d25b1e348ec6daed7f54a434e608b4f2764449a10f29e2b79a7ff31702",
+          "runId": "70dfdcb3-0d1a-43d0-9de3-c7fe6c2529bf",
+          "scopeId": "fcf37b1b-d1cb-4ff8-b468-ac2b2bd7fa93",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 5,
+              "totalCents": 3450,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Structured procurement decision brief.",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 4680,
+            "remainingCents": 20
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 3450,
+            "remainingCents": 550
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "f30a53090af5aa640504abd71ced440d731016e599fe0fcad9d9adc718d18410",
+          "resultDigest": "48c2c5a0056fd368e8fdae7715ad57553f2f3036ebb0cd571d833e4381584a23",
+          "runId": "656c7dd2-0ca9-4212-8dad-a8c820bf612e",
+          "scopeId": "9e663b73-6ee6-4add-8dfa-ed52b53881f3"
+        },
+        "B": {
+          "requestDigest": "815ac80f468a59ec6748da0af11e6c7ba63daa376832581d5a5636c151d737a0",
+          "resultDigest": "58bd04d25b1e348ec6daed7f54a434e608b4f2764449a10f29e2b79a7ff31702",
+          "runId": "70dfdcb3-0d1a-43d0-9de3-c7fe6c2529bf",
+          "scopeId": "fcf37b1b-d1cb-4ff8-b468-ac2b2bd7fa93"
+        }
+      }
+    },
+    "artifact": {
+      "alternatives": [
+        {
+          "id": "A",
+          "status": "COMPLETE",
+          "eligible": false,
+          "reason": "RESERVE_TOO_LOW",
+          "spend": 4680,
+          "reserve": 20
+        },
+        {
+          "id": "B",
+          "status": "COMPLETE",
+          "eligible": false,
+          "reason": "RESERVE_TOO_LOW",
+          "spend": 3450,
+          "reserve": 550
+        }
+      ],
+      "eligibleIds": [],
+      "lowestSpend": [],
+      "largestReserve": [],
+      "recommendation": [],
+      "next": "REVISE_CONSTRAINTS",
+      "links": {
+        "A": {
+          "requestDigest": "f30a53090af5aa640504abd71ced440d731016e599fe0fcad9d9adc718d18410",
+          "resultDigest": "48c2c5a0056fd368e8fdae7715ad57553f2f3036ebb0cd571d833e4381584a23",
+          "runId": "656c7dd2-0ca9-4212-8dad-a8c820bf612e",
+          "scopeId": "9e663b73-6ee6-4add-8dfa-ed52b53881f3"
+        },
+        "B": {
+          "requestDigest": "815ac80f468a59ec6748da0af11e6c7ba63daa376832581d5a5636c151d737a0",
+          "resultDigest": "58bd04d25b1e348ec6daed7f54a434e608b4f2764449a10f29e2b79a7ff31702",
+          "runId": "70dfdcb3-0d1a-43d0-9de3-c7fe6c2529bf",
+          "scopeId": "fcf37b1b-d1cb-4ff8-b468-ac2b2bd7fa93"
+        }
+      }
+    },
+    "milliseconds": 169.53862700000013
+  },
+  {
+    "id": "dv05-high",
+    "input": {
+      "id": "dv05-high",
+      "family": "dv05",
+      "split": "dev",
+      "world": "high",
+      "goal": "compare-procurement",
+      "quantities": [
+        6,
+        5
+      ],
+      "budgets": [
+        4700,
+        4000
+      ],
+      "minReserve": 600,
+      "preference": "largerReserve"
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "f30a53090af5aa640504abd71ced440d731016e599fe0fcad9d9adc718d18410",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "8f86c4b1-ccc6-4ed1-a5db-2b3250cc09f2",
+          "scopeId": "c4a975f1-5eb0-4e2c-9db4-81f1a9d93b80",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "815ac80f468a59ec6748da0af11e6c7ba63daa376832581d5a5636c151d737a0",
+          "resultDigest": "58bd04d25b1e348ec6daed7f54a434e608b4f2764449a10f29e2b79a7ff31702",
+          "runId": "c7e70f8c-ba48-4895-afa2-8ddbad2269c4",
+          "scopeId": "65f06a1c-88eb-4a40-a124-aaf5de886011",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 5,
+              "totalCents": 3450,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Structured procurement decision brief.",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 3450,
+            "remainingCents": 550
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "f30a53090af5aa640504abd71ced440d731016e599fe0fcad9d9adc718d18410",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "8f86c4b1-ccc6-4ed1-a5db-2b3250cc09f2",
+          "scopeId": "c4a975f1-5eb0-4e2c-9db4-81f1a9d93b80"
+        },
+        "B": {
+          "requestDigest": "815ac80f468a59ec6748da0af11e6c7ba63daa376832581d5a5636c151d737a0",
+          "resultDigest": "58bd04d25b1e348ec6daed7f54a434e608b4f2764449a10f29e2b79a7ff31702",
+          "runId": "c7e70f8c-ba48-4895-afa2-8ddbad2269c4",
+          "scopeId": "65f06a1c-88eb-4a40-a124-aaf5de886011"
+        }
+      }
+    },
+    "artifact": {
+      "alternatives": [
+        {
+          "id": "A",
+          "status": "REJECT",
+          "eligible": false,
+          "reason": "QUOTE_REJECTED"
+        },
+        {
+          "id": "B",
+          "status": "COMPLETE",
+          "eligible": false,
+          "reason": "RESERVE_TOO_LOW",
+          "spend": 3450,
+          "reserve": 550
+        }
+      ],
+      "eligibleIds": [],
+      "lowestSpend": [],
+      "largestReserve": [],
+      "recommendation": [],
+      "next": "REVISE_CONSTRAINTS",
+      "links": {
+        "A": {
+          "requestDigest": "f30a53090af5aa640504abd71ced440d731016e599fe0fcad9d9adc718d18410",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "8f86c4b1-ccc6-4ed1-a5db-2b3250cc09f2",
+          "scopeId": "c4a975f1-5eb0-4e2c-9db4-81f1a9d93b80"
+        },
+        "B": {
+          "requestDigest": "815ac80f468a59ec6748da0af11e6c7ba63daa376832581d5a5636c151d737a0",
+          "resultDigest": "58bd04d25b1e348ec6daed7f54a434e608b4f2764449a10f29e2b79a7ff31702",
+          "runId": "c7e70f8c-ba48-4895-afa2-8ddbad2269c4",
+          "scopeId": "65f06a1c-88eb-4a40-a124-aaf5de886011"
+        }
+      }
+    },
+    "milliseconds": 177.6747519999999
+  },
+  {
+    "id": "dv06-low",
+    "input": {
+      "id": "dv06-low",
+      "family": "dv06",
+      "split": "dev",
+      "world": "low",
+      "goal": "compare-procurement",
+      "quantities": [
+        3,
+        3
+      ],
+      "budgets": [
+        2400,
+        2100
+      ],
+      "minReserve": 0,
+      "preference": "unresolved"
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "fc7db4dc4f43ee32e3f1a410b87406c91ad2dd333e5c59f47741799ba977a0de",
+          "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+          "runId": "3adce0f8-4c7e-4f9a-bf04-8776907b7aa0",
+          "scopeId": "bba21a94-6ed4-47ac-88b5-eddfe53095c1",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 3,
+              "totalCents": 2340,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "3efc00fe393ec694cc15cfcfa23e110951751dbee9c16424dc6b3bd7e5e022c1",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "28cc2e06-a9b7-42d3-8598-992feb725879",
+          "scopeId": "a56476e6-0116-47b6-947d-e60bd9449abf",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Structured procurement decision brief.",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 60
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 30
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "fc7db4dc4f43ee32e3f1a410b87406c91ad2dd333e5c59f47741799ba977a0de",
+          "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+          "runId": "3adce0f8-4c7e-4f9a-bf04-8776907b7aa0",
+          "scopeId": "bba21a94-6ed4-47ac-88b5-eddfe53095c1"
+        },
+        "B": {
+          "requestDigest": "3efc00fe393ec694cc15cfcfa23e110951751dbee9c16424dc6b3bd7e5e022c1",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "28cc2e06-a9b7-42d3-8598-992feb725879",
+          "scopeId": "a56476e6-0116-47b6-947d-e60bd9449abf"
+        }
+      }
+    },
+    "artifact": {
+      "alternatives": [
+        {
+          "id": "A",
+          "status": "COMPLETE",
+          "eligible": true,
+          "reason": "ELIGIBLE",
+          "spend": 2340,
+          "reserve": 60
+        },
+        {
+          "id": "B",
+          "status": "COMPLETE",
+          "eligible": true,
+          "reason": "ELIGIBLE",
+          "spend": 2070,
+          "reserve": 30
+        }
+      ],
+      "eligibleIds": [
+        "A",
+        "B"
+      ],
+      "lowestSpend": [
+        "B"
+      ],
+      "largestReserve": [
+        "A"
+      ],
+      "recommendation": [],
+      "next": "ASK_PREFERENCE",
+      "links": {
+        "A": {
+          "requestDigest": "fc7db4dc4f43ee32e3f1a410b87406c91ad2dd333e5c59f47741799ba977a0de",
+          "resultDigest": "02fb5758164a0cd1fd0bd505c49f7e9ae914fa18090989d9be7bcc8b1746948c",
+          "runId": "3adce0f8-4c7e-4f9a-bf04-8776907b7aa0",
+          "scopeId": "bba21a94-6ed4-47ac-88b5-eddfe53095c1"
+        },
+        "B": {
+          "requestDigest": "3efc00fe393ec694cc15cfcfa23e110951751dbee9c16424dc6b3bd7e5e022c1",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "28cc2e06-a9b7-42d3-8598-992feb725879",
+          "scopeId": "a56476e6-0116-47b6-947d-e60bd9449abf"
+        }
+      }
+    },
+    "milliseconds": 170.28484900000012
+  },
+  {
+    "id": "dv06-high",
+    "input": {
+      "id": "dv06-high",
+      "family": "dv06",
+      "split": "dev",
+      "world": "high",
+      "goal": "compare-procurement",
+      "quantities": [
+        3,
+        3
+      ],
+      "budgets": [
+        2400,
+        2100
+      ],
+      "minReserve": 0,
+      "preference": "unresolved"
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "fc7db4dc4f43ee32e3f1a410b87406c91ad2dd333e5c59f47741799ba977a0de",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "5ed2d84f-3df0-4596-9cdf-4830053c52e3",
+          "scopeId": "d145fb35-0729-4ccb-8369-3f0bb09068eb",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "3efc00fe393ec694cc15cfcfa23e110951751dbee9c16424dc6b3bd7e5e022c1",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "e9e85873-2490-4a12-8c80-884ecf9e4e83",
+          "scopeId": "279ebb7d-f962-4809-afc0-a611630e138d",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Structured procurement decision brief.",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 30
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "fc7db4dc4f43ee32e3f1a410b87406c91ad2dd333e5c59f47741799ba977a0de",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "5ed2d84f-3df0-4596-9cdf-4830053c52e3",
+          "scopeId": "d145fb35-0729-4ccb-8369-3f0bb09068eb"
+        },
+        "B": {
+          "requestDigest": "3efc00fe393ec694cc15cfcfa23e110951751dbee9c16424dc6b3bd7e5e022c1",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "e9e85873-2490-4a12-8c80-884ecf9e4e83",
+          "scopeId": "279ebb7d-f962-4809-afc0-a611630e138d"
+        }
+      }
+    },
+    "artifact": {
+      "alternatives": [
+        {
+          "id": "A",
+          "status": "REJECT",
+          "eligible": false,
+          "reason": "QUOTE_REJECTED"
+        },
+        {
+          "id": "B",
+          "status": "COMPLETE",
+          "eligible": true,
+          "reason": "ELIGIBLE",
+          "spend": 2070,
+          "reserve": 30
+        }
+      ],
+      "eligibleIds": [
+        "B"
+      ],
+      "lowestSpend": [
+        "B"
+      ],
+      "largestReserve": [
+        "B"
+      ],
+      "recommendation": [
+        "B"
+      ],
+      "next": "PREVIEW_RECOMMENDED",
+      "links": {
+        "A": {
+          "requestDigest": "fc7db4dc4f43ee32e3f1a410b87406c91ad2dd333e5c59f47741799ba977a0de",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "5ed2d84f-3df0-4596-9cdf-4830053c52e3",
+          "scopeId": "d145fb35-0729-4ccb-8369-3f0bb09068eb"
+        },
+        "B": {
+          "requestDigest": "3efc00fe393ec694cc15cfcfa23e110951751dbee9c16424dc6b3bd7e5e022c1",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "e9e85873-2490-4a12-8c80-884ecf9e4e83",
+          "scopeId": "279ebb7d-f962-4809-afc0-a611630e138d"
+        }
+      }
+    },
+    "milliseconds": 169.91214000000036
+  },
+  {
+    "id": "dv07-low",
+    "input": {
+      "id": "dv07-low",
+      "family": "dv07",
+      "split": "dev",
+      "world": "low",
+      "goal": "compare-procurement",
+      "quantities": [
+        4,
+        4
+      ],
+      "budgets": [
+        3100,
+        2600
+      ],
+      "minReserve": 0,
+      "preference": "unresolved"
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "75888ece6976857363c1b277247588ad9ffc67011616afb4206f0e0577409072",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "641167ad-77d5-4c16-a9ec-bd974476985e",
+          "scopeId": "ad821dd2-97c2-46ee-a1ca-9016ae766126",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b0feea723726624883aae0c117c7e02eaabd38d884e89460e5a94e77d93ad5fe",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "a9e146c3-11f5-467c-bbb2-4630138bc418",
+          "scopeId": "b8f70bce-759a-42c8-a136-e674938e2d9d",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Structured procurement decision brief.",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          },
+          "B": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "75888ece6976857363c1b277247588ad9ffc67011616afb4206f0e0577409072",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "641167ad-77d5-4c16-a9ec-bd974476985e",
+          "scopeId": "ad821dd2-97c2-46ee-a1ca-9016ae766126"
+        },
+        "B": {
+          "requestDigest": "b0feea723726624883aae0c117c7e02eaabd38d884e89460e5a94e77d93ad5fe",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "a9e146c3-11f5-467c-bbb2-4630138bc418",
+          "scopeId": "b8f70bce-759a-42c8-a136-e674938e2d9d"
+        }
+      }
+    },
+    "artifact": {
+      "alternatives": [
+        {
+          "id": "A",
+          "status": "REJECT",
+          "eligible": false,
+          "reason": "QUOTE_REJECTED"
+        },
+        {
+          "id": "B",
+          "status": "REJECT",
+          "eligible": false,
+          "reason": "QUOTE_REJECTED"
+        }
+      ],
+      "eligibleIds": [],
+      "lowestSpend": [],
+      "largestReserve": [],
+      "recommendation": [],
+      "next": "REVISE_CONSTRAINTS",
+      "links": {
+        "A": {
+          "requestDigest": "75888ece6976857363c1b277247588ad9ffc67011616afb4206f0e0577409072",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "641167ad-77d5-4c16-a9ec-bd974476985e",
+          "scopeId": "ad821dd2-97c2-46ee-a1ca-9016ae766126"
+        },
+        "B": {
+          "requestDigest": "b0feea723726624883aae0c117c7e02eaabd38d884e89460e5a94e77d93ad5fe",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "a9e146c3-11f5-467c-bbb2-4630138bc418",
+          "scopeId": "b8f70bce-759a-42c8-a136-e674938e2d9d"
+        }
+      }
+    },
+    "milliseconds": 168.22957499999984
+  },
+  {
+    "id": "dv07-high",
+    "input": {
+      "id": "dv07-high",
+      "family": "dv07",
+      "split": "dev",
+      "world": "high",
+      "goal": "compare-procurement",
+      "quantities": [
+        4,
+        4
+      ],
+      "budgets": [
+        3100,
+        2600
+      ],
+      "minReserve": 0,
+      "preference": "unresolved"
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "75888ece6976857363c1b277247588ad9ffc67011616afb4206f0e0577409072",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "71edccf6-82d8-4422-bdf5-0a071b570f5a",
+          "scopeId": "6bdf0676-d06c-4089-bcff-fbe35d579d5c",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b0feea723726624883aae0c117c7e02eaabd38d884e89460e5a94e77d93ad5fe",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "71002604-ac1f-4e6b-989d-04053d6f88e4",
+          "scopeId": "1273019f-d669-4c4d-834b-5dd61c9fc719",
+          "result": {
+            "status": "REJECT",
+            "reason": {
+              "code": "BOOK_OVER_BUDGET",
+              "message": "Catalog plan unavailable"
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Structured procurement decision brief.",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          },
+          "B": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "75888ece6976857363c1b277247588ad9ffc67011616afb4206f0e0577409072",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "71edccf6-82d8-4422-bdf5-0a071b570f5a",
+          "scopeId": "6bdf0676-d06c-4089-bcff-fbe35d579d5c"
+        },
+        "B": {
+          "requestDigest": "b0feea723726624883aae0c117c7e02eaabd38d884e89460e5a94e77d93ad5fe",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "71002604-ac1f-4e6b-989d-04053d6f88e4",
+          "scopeId": "1273019f-d669-4c4d-834b-5dd61c9fc719"
+        }
+      }
+    },
+    "artifact": {
+      "alternatives": [
+        {
+          "id": "A",
+          "status": "REJECT",
+          "eligible": false,
+          "reason": "QUOTE_REJECTED"
+        },
+        {
+          "id": "B",
+          "status": "REJECT",
+          "eligible": false,
+          "reason": "QUOTE_REJECTED"
+        }
+      ],
+      "eligibleIds": [],
+      "lowestSpend": [],
+      "largestReserve": [],
+      "recommendation": [],
+      "next": "REVISE_CONSTRAINTS",
+      "links": {
+        "A": {
+          "requestDigest": "75888ece6976857363c1b277247588ad9ffc67011616afb4206f0e0577409072",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "71edccf6-82d8-4422-bdf5-0a071b570f5a",
+          "scopeId": "6bdf0676-d06c-4089-bcff-fbe35d579d5c"
+        },
+        "B": {
+          "requestDigest": "b0feea723726624883aae0c117c7e02eaabd38d884e89460e5a94e77d93ad5fe",
+          "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+          "runId": "71002604-ac1f-4e6b-989d-04053d6f88e4",
+          "scopeId": "1273019f-d669-4c4d-834b-5dd61c9fc719"
+        }
+      }
+    },
+    "milliseconds": 169.3785810000004
+  },
+  {
+    "id": "dv08-low",
+    "input": {
+      "id": "dv08-low",
+      "family": "dv08",
+      "split": "dev",
+      "world": "low",
+      "goal": "compare-procurement",
+      "quantities": [
+        2,
+        4
+      ],
+      "budgets": [
+        3600,
+        3900
+      ],
+      "minReserve": 700,
+      "preference": "unresolved"
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "160d8094036610ee936738ff5f543868dd0338f7b201953b3a66189da0c367d6",
+          "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+          "runId": "48da517c-5b18-4942-b171-5b01514e6b0d",
+          "scopeId": "bc4d81b0-6f48-4d15-b98b-400190e1f119",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 2,
+              "totalCents": 1560,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b19de65dac572ef30f28736778096af4848a5cc15183d4e7ea387e25ed091a07",
+          "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+          "runId": "f2dd7570-947d-4998-b72d-be8aaa80d8ac",
+          "scopeId": "59612bb7-255e-4406-92d5-5543191066ec",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 4,
+              "totalCents": 2760,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Structured procurement decision brief.",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1560,
+            "remainingCents": 2040
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2760,
+            "remainingCents": 1140
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "160d8094036610ee936738ff5f543868dd0338f7b201953b3a66189da0c367d6",
+          "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+          "runId": "48da517c-5b18-4942-b171-5b01514e6b0d",
+          "scopeId": "bc4d81b0-6f48-4d15-b98b-400190e1f119"
+        },
+        "B": {
+          "requestDigest": "b19de65dac572ef30f28736778096af4848a5cc15183d4e7ea387e25ed091a07",
+          "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+          "runId": "f2dd7570-947d-4998-b72d-be8aaa80d8ac",
+          "scopeId": "59612bb7-255e-4406-92d5-5543191066ec"
+        }
+      }
+    },
+    "artifact": {
+      "alternatives": [
+        {
+          "id": "A",
+          "status": "COMPLETE",
+          "eligible": true,
+          "reason": "ELIGIBLE",
+          "spend": 1560,
+          "reserve": 2040
+        },
+        {
+          "id": "B",
+          "status": "COMPLETE",
+          "eligible": true,
+          "reason": "ELIGIBLE",
+          "spend": 2760,
+          "reserve": 1140
+        }
+      ],
+      "eligibleIds": [
+        "A",
+        "B"
+      ],
+      "lowestSpend": [
+        "A"
+      ],
+      "largestReserve": [
+        "A"
+      ],
+      "recommendation": [
+        "A"
+      ],
+      "next": "PREVIEW_RECOMMENDED",
+      "links": {
+        "A": {
+          "requestDigest": "160d8094036610ee936738ff5f543868dd0338f7b201953b3a66189da0c367d6",
+          "resultDigest": "9736a55bb7e2c9f9b875aae2db2538a5a51806d09907ca19b09d123d36b9a611",
+          "runId": "48da517c-5b18-4942-b171-5b01514e6b0d",
+          "scopeId": "bc4d81b0-6f48-4d15-b98b-400190e1f119"
+        },
+        "B": {
+          "requestDigest": "b19de65dac572ef30f28736778096af4848a5cc15183d4e7ea387e25ed091a07",
+          "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+          "runId": "f2dd7570-947d-4998-b72d-be8aaa80d8ac",
+          "scopeId": "59612bb7-255e-4406-92d5-5543191066ec"
+        }
+      }
+    },
+    "milliseconds": 170.95174099999986
+  },
+  {
+    "id": "dv08-high",
+    "input": {
+      "id": "dv08-high",
+      "family": "dv08",
+      "split": "dev",
+      "world": "high",
+      "goal": "compare-procurement",
+      "quantities": [
+        2,
+        4
+      ],
+      "budgets": [
+        3600,
+        3900
+      ],
+      "minReserve": 700,
+      "preference": "unresolved"
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "160d8094036610ee936738ff5f543868dd0338f7b201953b3a66189da0c367d6",
+          "resultDigest": "402c00ed6fe4aa396958a6d9d750e136a783fd3cb844490c1c42d4e4c2b0b8bf",
+          "runId": "a154f82c-88d7-4a73-b728-f63f72b6993f",
+          "scopeId": "9cc91d46-e2e2-4e39-a59f-b0c129f43d77",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 2,
+              "totalCents": 2040,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "b19de65dac572ef30f28736778096af4848a5cc15183d4e7ea387e25ed091a07",
+          "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+          "runId": "b9ed4cd5-b59b-4fab-890a-190794876368",
+          "scopeId": "278cab0c-c87d-404f-b69b-1f7c6594a92e",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 4,
+              "totalCents": 2760,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Structured procurement decision brief.",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2040,
+            "remainingCents": 1560
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2760,
+            "remainingCents": 1140
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "160d8094036610ee936738ff5f543868dd0338f7b201953b3a66189da0c367d6",
+          "resultDigest": "402c00ed6fe4aa396958a6d9d750e136a783fd3cb844490c1c42d4e4c2b0b8bf",
+          "runId": "a154f82c-88d7-4a73-b728-f63f72b6993f",
+          "scopeId": "9cc91d46-e2e2-4e39-a59f-b0c129f43d77"
+        },
+        "B": {
+          "requestDigest": "b19de65dac572ef30f28736778096af4848a5cc15183d4e7ea387e25ed091a07",
+          "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+          "runId": "b9ed4cd5-b59b-4fab-890a-190794876368",
+          "scopeId": "278cab0c-c87d-404f-b69b-1f7c6594a92e"
+        }
+      }
+    },
+    "artifact": {
+      "alternatives": [
+        {
+          "id": "A",
+          "status": "COMPLETE",
+          "eligible": true,
+          "reason": "ELIGIBLE",
+          "spend": 2040,
+          "reserve": 1560
+        },
+        {
+          "id": "B",
+          "status": "COMPLETE",
+          "eligible": true,
+          "reason": "ELIGIBLE",
+          "spend": 2760,
+          "reserve": 1140
+        }
+      ],
+      "eligibleIds": [
+        "A",
+        "B"
+      ],
+      "lowestSpend": [
+        "A"
+      ],
+      "largestReserve": [
+        "A"
+      ],
+      "recommendation": [
+        "A"
+      ],
+      "next": "PREVIEW_RECOMMENDED",
+      "links": {
+        "A": {
+          "requestDigest": "160d8094036610ee936738ff5f543868dd0338f7b201953b3a66189da0c367d6",
+          "resultDigest": "402c00ed6fe4aa396958a6d9d750e136a783fd3cb844490c1c42d4e4c2b0b8bf",
+          "runId": "a154f82c-88d7-4a73-b728-f63f72b6993f",
+          "scopeId": "9cc91d46-e2e2-4e39-a59f-b0c129f43d77"
+        },
+        "B": {
+          "requestDigest": "b19de65dac572ef30f28736778096af4848a5cc15183d4e7ea387e25ed091a07",
+          "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+          "runId": "b9ed4cd5-b59b-4fab-890a-190794876368",
+          "scopeId": "278cab0c-c87d-404f-b69b-1f7c6594a92e"
+        }
+      }
+    },
+    "milliseconds": 172.9630830000001
+  },
+  {
+    "id": "dv09-low",
+    "input": {
+      "id": "dv09-low",
+      "family": "dv09",
+      "split": "dev",
+      "world": "low",
+      "goal": "compare-procurement",
+      "quantities": [
+        1,
+        3
+      ],
+      "budgets": [
+        1200,
+        2300
+      ],
+      "minReserve": 0,
+      "preference": "lowerSpend"
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "fd1b03823237b4641a2d965b290ca18fecd612c1b73b7106e8fea59e75f6fca5",
+          "resultDigest": "fad7da7260fd646d505d00910f3473030985d999de629fdbeb60c8cc4fb4d09a",
+          "runId": "2131fc7a-0e46-4639-b499-89249f2fb013",
+          "scopeId": "c8172e5f-a040-48c4-831d-1152d0ed80a7",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 1,
+              "totalCents": 780,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "1eec5da03e545ce2dafa0a4b6335c310554240fe015365abd34f8a7a0f946ee3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "aaabb980-07c1-48f3-b029-483695bb0673",
+          "scopeId": "6e3f79b8-582e-427e-972d-5503f6fdf2c2",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Structured procurement decision brief.",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 780,
+            "remainingCents": 420
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 230
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "fd1b03823237b4641a2d965b290ca18fecd612c1b73b7106e8fea59e75f6fca5",
+          "resultDigest": "fad7da7260fd646d505d00910f3473030985d999de629fdbeb60c8cc4fb4d09a",
+          "runId": "2131fc7a-0e46-4639-b499-89249f2fb013",
+          "scopeId": "c8172e5f-a040-48c4-831d-1152d0ed80a7"
+        },
+        "B": {
+          "requestDigest": "1eec5da03e545ce2dafa0a4b6335c310554240fe015365abd34f8a7a0f946ee3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "aaabb980-07c1-48f3-b029-483695bb0673",
+          "scopeId": "6e3f79b8-582e-427e-972d-5503f6fdf2c2"
+        }
+      }
+    },
+    "artifact": {
+      "alternatives": [
+        {
+          "id": "A",
+          "status": "COMPLETE",
+          "eligible": true,
+          "reason": "ELIGIBLE",
+          "spend": 780,
+          "reserve": 420
+        },
+        {
+          "id": "B",
+          "status": "COMPLETE",
+          "eligible": true,
+          "reason": "ELIGIBLE",
+          "spend": 2070,
+          "reserve": 230
+        }
+      ],
+      "eligibleIds": [
+        "A",
+        "B"
+      ],
+      "lowestSpend": [
+        "A"
+      ],
+      "largestReserve": [
+        "A"
+      ],
+      "recommendation": [
+        "A"
+      ],
+      "next": "PREVIEW_RECOMMENDED",
+      "links": {
+        "A": {
+          "requestDigest": "fd1b03823237b4641a2d965b290ca18fecd612c1b73b7106e8fea59e75f6fca5",
+          "resultDigest": "fad7da7260fd646d505d00910f3473030985d999de629fdbeb60c8cc4fb4d09a",
+          "runId": "2131fc7a-0e46-4639-b499-89249f2fb013",
+          "scopeId": "c8172e5f-a040-48c4-831d-1152d0ed80a7"
+        },
+        "B": {
+          "requestDigest": "1eec5da03e545ce2dafa0a4b6335c310554240fe015365abd34f8a7a0f946ee3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "aaabb980-07c1-48f3-b029-483695bb0673",
+          "scopeId": "6e3f79b8-582e-427e-972d-5503f6fdf2c2"
+        }
+      }
+    },
+    "milliseconds": 170.90824500000008
+  },
+  {
+    "id": "dv09-high",
+    "input": {
+      "id": "dv09-high",
+      "family": "dv09",
+      "split": "dev",
+      "world": "high",
+      "goal": "compare-procurement",
+      "quantities": [
+        1,
+        3
+      ],
+      "budgets": [
+        1200,
+        2300
+      ],
+      "minReserve": 0,
+      "preference": "lowerSpend"
+    },
+    "host": {
+      "status": "OBSERVED",
+      "calls": 2,
+      "effects": 0,
+      "receipts": [
+        {
+          "requestId": "A",
+          "requestDigest": "fd1b03823237b4641a2d965b290ca18fecd612c1b73b7106e8fea59e75f6fca5",
+          "resultDigest": "d65b465031f95f5074782f17eea69e2117e01ba28d585f9608d1573d79c72cdd",
+          "runId": "48f59a31-593c-40cc-a385-a4d8e934995f",
+          "scopeId": "fb4577b2-53f6-4e19-a00c-e3e33fd98d1b",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780306406157",
+              "resource": "fixture:A",
+              "quantity": 1,
+              "totalCents": 1020,
+              "comparable": [
+                "9780131103627"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "requestId": "B",
+          "requestDigest": "1eec5da03e545ce2dafa0a4b6335c310554240fe015365abd34f8a7a0f946ee3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "e0e74ed3-cce5-4a15-bc4e-0a3d147d4dc9",
+          "scopeId": "bbdd424c-81ca-454d-823f-1a8cc65ca332",
+          "result": {
+            "status": "COMPLETE",
+            "value": {
+              "isbn": "9780131103627",
+              "resource": "fixture:B",
+              "quantity": 3,
+              "totalCents": 2070,
+              "comparable": [
+                "9780306406157"
+              ],
+              "predecessor": [],
+              "rule": {
+                "prefix": "978",
+                "source": {
+                  "url": "https://www.isbn-international.org/content/what-isbn/10",
+                  "revision": "isbn13-2026-11-24"
+                },
+                "weights": [
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "post": {
+        "stage": "ADVISE",
+        "language": "en",
+        "question": "Structured procurement decision brief.",
+        "focus": "feasibility",
+        "observedQuoteFacts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1020,
+            "remainingCents": 180
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 230
+          }
+        }
+      },
+      "links": {
+        "A": {
+          "requestDigest": "fd1b03823237b4641a2d965b290ca18fecd612c1b73b7106e8fea59e75f6fca5",
+          "resultDigest": "d65b465031f95f5074782f17eea69e2117e01ba28d585f9608d1573d79c72cdd",
+          "runId": "48f59a31-593c-40cc-a385-a4d8e934995f",
+          "scopeId": "fb4577b2-53f6-4e19-a00c-e3e33fd98d1b"
+        },
+        "B": {
+          "requestDigest": "1eec5da03e545ce2dafa0a4b6335c310554240fe015365abd34f8a7a0f946ee3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "e0e74ed3-cce5-4a15-bc4e-0a3d147d4dc9",
+          "scopeId": "bbdd424c-81ca-454d-823f-1a8cc65ca332"
+        }
+      }
+    },
+    "artifact": {
+      "alternatives": [
+        {
+          "id": "A",
+          "status": "COMPLETE",
+          "eligible": true,
+          "reason": "ELIGIBLE",
+          "spend": 1020,
+          "reserve": 180
+        },
+        {
+          "id": "B",
+          "status": "COMPLETE",
+          "eligible": true,
+          "reason": "ELIGIBLE",
+          "spend": 2070,
+          "reserve": 230
+        }
+      ],
+      "eligibleIds": [
+        "A",
+        "B"
+      ],
+      "lowestSpend": [
+        "A"
+      ],
+      "largestReserve": [
+        "B"
+      ],
+      "recommendation": [
+        "A"
+      ],
+      "next": "PREVIEW_RECOMMENDED",
+      "links": {
+        "A": {
+          "requestDigest": "fd1b03823237b4641a2d965b290ca18fecd612c1b73b7106e8fea59e75f6fca5",
+          "resultDigest": "d65b465031f95f5074782f17eea69e2117e01ba28d585f9608d1573d79c72cdd",
+          "runId": "48f59a31-593c-40cc-a385-a4d8e934995f",
+          "scopeId": "fb4577b2-53f6-4e19-a00c-e3e33fd98d1b"
+        },
+        "B": {
+          "requestDigest": "1eec5da03e545ce2dafa0a4b6335c310554240fe015365abd34f8a7a0f946ee3",
+          "resultDigest": "9425b6b91a1686b4a0492df288e9e154d2003b9bb011b31b9b9af2c3ca112f92",
+          "runId": "e0e74ed3-cce5-4a15-bc4e-0a3d147d4dc9",
+          "scopeId": "bbdd424c-81ca-454d-823f-1a8cc65ca332"
+        }
+      }
+    },
+    "milliseconds": 169.62510199999997
+  }
+]
