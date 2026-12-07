@@ -926,7 +926,7 @@
       ],
       "priority": "P0",
       "kind": "implementation",
-      "status": "IN_PROGRESS_TECHNICAL_ROUTES_AND_TRAIN_PRIMITIVES_PASS_MODEL_INTEGRATION_PENDING",
+      "status": "IN_PROGRESS_ACTUAL_THREE_ROUTE_INTEGRATION_PASS_FORMAL_EVALUATION_ENTRY_PENDING",
       "deliverable": "候选基模及必要知识/训练/工具适配实现",
       "exitEvidence": "复用已有Few-B权重与运行证据；实际代表基模/适配器可行性（load/finite gradient/actual update/reload/generation），原生知识检索、精确绑定和权威计算、grounded结果校验；技术fixture与正式业务训练明确区分；不强制全部模型下载或内部层适配。",
       "reuseFrom": [
@@ -964,6 +964,16 @@
         "formalFit": 0,
         "newPretrainedInference": 0,
         "formalTraining": "BLOCKED_PENDING_LR03D_LR03I_LR04A_FROZEN_RECIPE"
+      },
+      "integratedImplementation": {
+        "receipt": "examples/evolution/decision-model/r52-dm2-compact/m118-integrated-execution.json",
+        "blob": "813996d67ffbc1bcdbb2c91c583475910cd56bef",
+        "actualTechnicalCases": 18,
+        "actualUniqueNativeRuns": 22,
+        "actualModelProposalGenerations": 6,
+        "autonomousModelNativeCalls": 14,
+        "autonomousAdviceRejected": 8,
+        "formalFit": 0
       }
     },
     {
@@ -4473,11 +4483,13 @@
       "contractDigest": "a9de44aeb674857fd72d0d059c26332d2532bcf67db5dd7a9b052557388bca7e",
       "formalTraining": "BLOCKED_PENDING_LR03D_LR03I",
       "lr03i": {
-        "status": "IN_PROGRESS_TECHNICAL_ROUTES_AND_TRAIN_PRIMITIVES_PASS_MODEL_INTEGRATION_PENDING",
+        "status": "IN_PROGRESS_ACTUAL_THREE_ROUTE_INTEGRATION_PASS_FORMAL_EVALUATION_ENTRY_PENDING",
         "receipt": "examples/evolution/decision-model/r52-dm2-compact/m116-technical-execution.json",
         "blob": "5e22c394293300012f6dbb6f37256bf1a5fddf0e",
         "routeReceipt": "examples/evolution/decision-model/r52-dm2-compact/m117-routes-execution.json",
-        "routeBlob": "4d8ceaefe60b60818616cfbe34c236dc2332fc05"
+        "routeBlob": "4d8ceaefe60b60818616cfbe34c236dc2332fc05",
+        "integratedReceipt": "examples/evolution/decision-model/r52-dm2-compact/m118-integrated-execution.json",
+        "integratedBlob": "813996d67ffbc1bcdbb2c91c583475910cd56bef"
       }
     },
     "currentConsumerRemediation": {
