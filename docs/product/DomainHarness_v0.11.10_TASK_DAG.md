@@ -32,7 +32,7 @@ Owner approved #1847/7463935550 (proposal #1847/7462915635). D1-03/04/05, F01–
 | M03-B2 | DM1 | M04-B1 | COMPLETE_SCOPED_ACTUAL_SDK_WORKFLOW_SIMULATOR | DM1 真实多步工具调用 Workflow 与结果反馈 |
 | M04-B2 | DM1 | M03-B2 | COMPLETE_SCOPED_MATCHED_DEVELOPMENT_AND_RESOURCE_EVIDENCE | DM1 多步开发闭环及候选选择 |
 | M04-L2 | DM2 | M03-L2 | IN_PROGRESS_NEGATIVE_DEVELOPMENT_RESULT_TARGETED_REWORK | DM2 动态内容和残余意图开发评价 |
-| M03-LA | DM2 | M02-LA, M03-L2 | IN_PROGRESS_ACTUAL_A1_A2_NEGATIVE_LANGUAGE_QUALITY_A3_DECISION_PENDING | DM2 语言扩展与保持方法实证 |
+| M03-LA | DM2 | M02-LA, M03-L2 | IN_PROGRESS_A3_FROZEN_ACTUAL_TRAIN_PREFLIGHT_PASS_GPU_FIT_PENDING | DM2 语言扩展与保持方法实证 |
 | M04-C | INTEGRATION | M04-B2, M04-L2 | PENDING_DEPENDENCIES | 按真实混合输入需求的适配与评价或不适用 |
 | M04-X | INTEGRATION | M04-B2, M04-L2 | PENDING_DEPENDENCIES | 多角色分流与 DM3 条件协同的真实 shadow 路径 |
 | M04-T | INTEGRATION | M04-B2, M04-L2, M03-LA | PENDING_DEPENDENCIES | 可执行模型建设方法、模板、跨领域迁移见证 |
@@ -227,3 +227,6 @@ Qwen 9/9 exact files, V100 FP16 nonthinking zero/context matched dev 24 each, st
 
 ## M133 — actual A1/A2 language fit and matched multilingual development
 A1 45 SFT updates; A2 24 CPT+45 SFT, same 180 rows/order, 331776 parameters, exact reload. A1/A2 my structural2/4 of12, en/zh structural14/10 of24, domain semantic0/36 and general my0/6 both. 100 completed native runs, 108 completed generations, zero effects. A2 eval timed out then completed on same saved adapter, no retrain. A3 conditional decision pending; M03-LA open, 44/68.
+
+## M134 — A3 distinct vocabulary mechanism admission and actual train preflight
+Exact 276 raw train rows / 552 route encodings; all 100278 old mappings retained, 128/128 new input and target coverage, 74 padding rows preserved. Burmese CPT 26106→14077 tokens, SFT 23356→15554; original en/zh unchanged. CPU sidecar tests 4/4, five Python files compile. Frozen A3 724992 trainable parameters, one 24 CPT + 45 SFT update budget, actual fit pending; unchanged M125 evaluation and gates. 44/68.
