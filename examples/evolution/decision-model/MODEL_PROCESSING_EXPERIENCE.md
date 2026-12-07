@@ -108,3 +108,8 @@ M176：新业务族/实际 native 收据、相同 train/cal 的 head 与 interna
 - 分离模型语义接口与架构后端：tm01_bridge.mjs复用原生typed bind/observe；不替换模型提议，不扩大eligible IDs，ASK零调用；按实际回执校验数量、run ID、请求/结果digest和零副作用；模型的claim必须绑定真实evidenceId及字段和值，拒绝不存在/拒绝预览的数值或越权行动。39/39真实技术测试，24条旧轨迹/20个旧native回执+15技术边界用例；不是新模型效果，输出全部draft-only，哈希不是身份认证，语义仍需独立验证。
 - 真实读取固定官方config并检查已编译SM70运行时源码与server哈希。MiniCPM5-2B 42层、2048维、16Q/2KV、128 head、130560 vocab、untied；Gemma4Unified 48层、3840维、16Q/8KV、40 SWA1024+8 global、256/512 head、262144 vocab、tied、logit softcap30、K=V配置及不同RoPE。Gemma转换器明确注册Unified；源码支持并不证明Q4 load、真实GPU residency、train/export parity。不得把MoE后缀计算硬套Dense。权重未下载，静态检查不计TECH_PASS。
 - 先以真实残余与强D0证明必要性，再冻结有限per-model budget，按MC02→MC01原流程执行；本轮只冻结历史技术复用合同，不把历史质量失败等同新增残余已准入。复用MoE资产；下一条2B低成本技术路径、随后Gemma；不扩大原资格或改动旧门槛。参见[TM01实施收据](r53-modern-dm2/tm01-progress.json)、[架构证据](r53-modern-dm2/tm01-architecture-evidence.json)。
+
+
+### E15：确定性结构化对照与语义残余分离（TM01）
+- 实际在 Node24.21.0 复用8条历史base轨迹及10条真实native回执，46/46检查通过；明确可信criterion后，剩余预算比较、可行性、无可用预览可确定性处理，缺失/不支持/数量不匹配criterion明确ASK；仍继承原生绑定、回执校验、零副作用和draft-only。新模块仅研究对照，不改变生产调用路径。
+- 历史proposal只作为技术测试的结构化输入，不是独立标注、不代表D0理解自由文本或新业务成功。平局分支已实现但本面板未覆盖；increment/budgetBoundary未覆盖，不能宣称完整D0。真正模型增益应来自明确可证的语义残余，而非让模型重复算数或读取价格。技术回放与真实配对评价、scope admission、MC02成本授权分离。未访问V100/heldout、未下载模型、未训练、未修改DAG或资格。参见[实际收据](r53-modern-dm2/tm01-native-control-receipt.json)。

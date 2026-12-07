@@ -1,0 +1,92 @@
+{
+  "schema": "dh-r53-tm01-native-control/v1",
+  "status": "ACTUAL_STRUCTURED_D0_TECHNICAL_REPLAY_PASS_SCOPE_PENDING",
+  "sourceHead": "44019ccc0d88fc2586636b938bdd8a7ac1bc59e6",
+  "sourceTree": "fa37416d7931500f5baeacb01d9f6b9df17fb5e7",
+  "job": "job_01M991B05500DPZS8FJXD7Z1W1",
+  "exit": 0,
+  "runtime": "Node v24.21.0",
+  "sourceBlobs": {
+    "bridge": "7cd189828026f30e74e209b894372661e538cf7b",
+    "compact": "6466d606418c4b54daa55cdea97ac0a8519b16b6",
+    "inputs": "63ca79f81f764ff7bbaa0ae9b6f757ab670269d2",
+    "actual": "8acb1242f637e1da95c89d9c87c62e5a9cd25d51"
+  },
+  "newSourceSHA256": {
+    "control": "f31de4b61b43d3f1fe4daae55b0ff8d4e0921ada117138b01bbb75a56eb2860b",
+    "test": "303631db750758542a5be3c67d0168196299285b1d7b665ce224dd4d3d7b0961"
+  },
+  "actual": {
+    "checks": 46,
+    "rows": 8,
+    "archivedCalls": 10,
+    "newNativeCalls": 0,
+    "newModelCalls": 0,
+    "decisions": [
+      {
+        "id": "buffer-handover-low",
+        "decision": "CARRY_PREVIEW",
+        "selectedIds": [
+          "A"
+        ]
+      },
+      {
+        "id": "buffer-handover-high",
+        "decision": "CARRY_PREVIEW",
+        "selectedIds": [
+          "B"
+        ]
+      },
+      {
+        "id": "blocked-substitute-low",
+        "decision": "CARRY_PREVIEW",
+        "selectedIds": [
+          "A"
+        ]
+      },
+      {
+        "id": "blocked-substitute-high",
+        "decision": "CARRY_PREVIEW",
+        "selectedIds": [
+          "B"
+        ]
+      },
+      {
+        "id": "single-reserve-low",
+        "decision": "REPORT_FEASIBILITY",
+        "selectedIds": [
+          "A"
+        ]
+      },
+      {
+        "id": "single-reserve-high",
+        "decision": "NO_ELIGIBLE_PREVIEW",
+        "selectedIds": []
+      },
+      {
+        "id": "unresolved-criterion-low",
+        "decision": "CLARIFY_CRITERION",
+        "selectedIds": []
+      },
+      {
+        "id": "unresolved-criterion-high",
+        "decision": "CLARIFY_CRITERION",
+        "selectedIds": []
+      }
+    ],
+    "limits": "Archived base proposal supplies typed criterion for technical replay only; no intent score, no new independent reference, no model comparison or new business outcome."
+  },
+  "newTrainingUpdates": 0,
+  "newWeightBytes": 0,
+  "effects": 0,
+  "scopeAdmission": false,
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "progress": "44/68",
+  "limits": [
+    "Typed criterion is supplied from archived base proposal for technical replay only, not genuine D0 recognition or new ground truth.",
+    "Only remaining, largerRemaining, feasibility implemented; unresolved/unsupported criterion returns ASK; tie handling implemented but not exercised by archived panel.",
+    "No fresh native or model call, no V100 access or occupancy verification, no new reference or MC02 budget authorization. Original DAG and gates unchanged."
+  ],
+  "next": "Obtain genuine source-linked independent contextual residual; compare strongest native recognition and structured rendering on matched fresh inputs; freeze finite authorized MC02 budget for 2B then Gemma; reuse MoE. If absent, record no-admission and advance other original tasks."
+}
