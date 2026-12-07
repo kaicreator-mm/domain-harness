@@ -1,0 +1,46 @@
+{
+  "schema": "dh-r53-m161-mc02-typed-prerequisites/v1",
+  "status": "FROZEN_D0_ONLY",
+  "sourceHead": "ba787dbc2f3c71af37960d981962cf609e2a9a47",
+  "domainProblem": "Planning handover relating budget eligibility to explicit business-owned nonfinancial prerequisites, responsible roles and next review; no purchase or commitment.",
+  "actualWorkflowPath": "Existing compact-host real StandardWorkflowSession/SQLite/BookCatalog preview and current verification; M160 exact binding/projection.",
+  "existingHarnessCapabilityEvidence": {
+    "pins": {
+      "examples/evolution/decision-model/r53-modern-dm2/m160-preview-boundary.mjs": "f53b1fd34c8b1466a13ddda07f4f2ba725832e4b",
+      "examples/evolution/decision-model/r52-dm2-compact/compact.mjs": "6466d606418c4b54daa55cdea97ac0a8519b16b6",
+      "examples/evolution/decision-model/r52-dm2-compact/compact-host.mjs": "c75bc9bd604241512130af62213a993261f11fc1",
+      "examples/native-domain-app/combined/book-catalog.ts": "db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7",
+      "examples/evolution/decision-model/r53-modern-dm2/m156-sdk-manifest.json": "dd7ad9c891559bbc02442e1bacebd8f23acb95cf",
+      "examples/evolution/decision-model/r53-modern-dm2/m153-dev-inputs.json": "9ccf92b13cf7dc1e4b211df0d6b3d8e5b7bb4047"
+    },
+    "prior": "M158 actual negative; M160 adapter unit/replay only"
+  },
+  "structuredInputContract": "Confirmed current read-only task and typed host intent; complete per-request business-owned prerequisite list with PASS/FAIL/UNKNOWN and responsible role; synthetic fixture authority. No note-derived permission.",
+  "residualNotDeterministicReason": "Hypothesis: typed prerequisites may be sufficient for this narrow task. If D0 sufficient, stop without model; no claim for unstructured notes.",
+  "expectedBusinessArtifact": "Per-request eligible/rejected preview, unmet prerequisites with owner, conditional review decision, next owner if applicable, no business commitment/action authority, linked native ledger.",
+  "nativeStrongControl": "Generic rule: rejected quote -> revise preview; eligible + any unmet prerequisite -> wait gate; eligible and all pass -> ready for REVIEW only. Preserve all unmet gates regardless of eligibility. No family/row lookup. Native render structured planning handover and factual ledger.",
+  "candidateMechanismAndHypothesis": "M160 typed projection and deterministic D0 first; if actual residual persists, separately freeze matched D1/D2; no model in current contract.",
+  "matchedMetricsAndBudget": {
+    "rows": 8,
+    "families": 4,
+    "maxNativeCalls": 16,
+    "maxCPUWallSeconds": 180,
+    "maxAttempts": 1,
+    "maxGPUAttempts": 0,
+    "maxModelCalls": 0,
+    "maxDownloadBytes": 0,
+    "accept": "all 8 full typed decisions, exact statuses, unmet gate owners and next owner, facts/source binding and zero effects; failure blocked or negative, no automatic retry"
+  },
+  "trainCalDevFamilySplit": {
+    "train": 0,
+    "cal": 0,
+    "dev": 8,
+    "families": 4,
+    "heldout": "NOT_READ",
+    "distinct": "IDs/questions checked vs M153 only; fixture ISBN reused intentionally; no claim complete historical dedup or independent quality."
+  },
+  "originalWitnessCrosswalk": "Additive research; Host proposal is NOT model proposal witness. Original M04-L2, M04-QL, adoption and original en/zh untouched.",
+  "languageRequirementAndReason": "English diagnostic for typed gate rendering; additional language not needed for narrow scope.",
+  "stopCondition": "If native 8/8 stop D0_SUFFICIENT_SCOPED. Otherwise preserve actual negative and diagnose; no GPU authorized.",
+  "reuseAndMethodRef": "M151/M159/M160, original scope and thresholds preserved. Same author synthetic inputs/reference; no independent qualification."
+}

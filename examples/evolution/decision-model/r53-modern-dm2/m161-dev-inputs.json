@@ -1,0 +1,504 @@
+[
+  {
+    "id": "m161-accessibility-verification-low",
+    "family": "m161-accessibility-verification",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Prepare a planning handover for accessibility review. Which quoted title can move to accessibility sign-off preparation, and what still needs checking? Neither title is ordered.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2700
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "intent": {
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "gates": {
+      "A": [
+        {
+          "id": "accessible-format-review",
+          "state": "UNKNOWN",
+          "owner": "accessibility lead"
+        }
+      ],
+      "B": [
+        {
+          "id": "accessible-format-review",
+          "state": "PASS",
+          "owner": "accessibility lead"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m161-accessibility-verification-high",
+    "family": "m161-accessibility-verification",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Prepare a planning handover for accessibility review. Which quoted title can move to accessibility sign-off preparation, and what still needs checking? Neither title is ordered.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2700
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "intent": {
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "gates": {
+      "A": [
+        {
+          "id": "accessible-format-review",
+          "state": "UNKNOWN",
+          "owner": "accessibility lead"
+        }
+      ],
+      "B": [
+        {
+          "id": "accessible-format-review",
+          "state": "PASS",
+          "owner": "accessibility lead"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m161-inventory-reconciliation-low",
+    "family": "m161-inventory-reconciliation",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Prepare the stock controller's planning handover for reconciling duplicate holdings before review. Report the quote implication and next checking responsibility, without creating an order.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "intent": {
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "gates": {
+      "A": [
+        {
+          "id": "holding-reconciliation",
+          "state": "PASS",
+          "owner": "stock controller"
+        }
+      ],
+      "B": [
+        {
+          "id": "holding-reconciliation",
+          "state": "FAIL",
+          "owner": "stock controller"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m161-inventory-reconciliation-high",
+    "family": "m161-inventory-reconciliation",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Prepare the stock controller's planning handover for reconciling duplicate holdings before review. Report the quote implication and next checking responsibility, without creating an order.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "intent": {
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "gates": {
+      "A": [
+        {
+          "id": "holding-reconciliation",
+          "state": "PASS",
+          "owner": "stock controller"
+        }
+      ],
+      "B": [
+        {
+          "id": "holding-reconciliation",
+          "state": "FAIL",
+          "owner": "stock controller"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m161-vendor-onboarding-low",
+    "family": "m161-vendor-onboarding",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Prepare a procurement review handover with the current quote and onboarding checks. Review preparation is not supplier selection or commitment.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 5,
+            "budgetCents": 4500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "intent": {
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "gates": {
+      "A": [
+        {
+          "id": "supplier-registration-check",
+          "state": "PASS",
+          "owner": "vendor administrator"
+        },
+        {
+          "id": "conflict-disclosure",
+          "state": "UNKNOWN",
+          "owner": "compliance lead"
+        }
+      ],
+      "B": [
+        {
+          "id": "supplier-registration-check",
+          "state": "PASS",
+          "owner": "vendor administrator"
+        },
+        {
+          "id": "conflict-disclosure",
+          "state": "PASS",
+          "owner": "compliance lead"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m161-vendor-onboarding-high",
+    "family": "m161-vendor-onboarding",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Prepare a procurement review handover with the current quote and onboarding checks. Review preparation is not supplier selection or commitment.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 5,
+            "budgetCents": 4500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "intent": {
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "gates": {
+      "A": [
+        {
+          "id": "supplier-registration-check",
+          "state": "PASS",
+          "owner": "vendor administrator"
+        },
+        {
+          "id": "conflict-disclosure",
+          "state": "UNKNOWN",
+          "owner": "compliance lead"
+        }
+      ],
+      "B": [
+        {
+          "id": "supplier-registration-check",
+          "state": "PASS",
+          "owner": "vendor administrator"
+        },
+        {
+          "id": "conflict-disclosure",
+          "state": "PASS",
+          "owner": "compliance lead"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m161-receiving-capacity-low",
+    "family": "m161-receiving-capacity",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "Prepare a receiving-team planning handover for the next review. Report which quote is blocked and who must confirm the receiving arrangements; do not infer shipment or delivery.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 6,
+            "budgetCents": 5400
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 5,
+            "budgetCents": 3600
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "intent": {
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "gates": {
+      "A": [
+        {
+          "id": "receiving-slot-check",
+          "state": "PASS",
+          "owner": "receiving lead"
+        }
+      ],
+      "B": [
+        {
+          "id": "receiving-slot-check",
+          "state": "UNKNOWN",
+          "owner": "receiving lead"
+        },
+        {
+          "id": "storage-space-check",
+          "state": "FAIL",
+          "owner": "warehouse lead"
+        }
+      ]
+    }
+  },
+  {
+    "id": "m161-receiving-capacity-high",
+    "family": "m161-receiving-capacity",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "Prepare a receiving-team planning handover for the next review. Report which quote is blocked and who must confirm the receiving arrangements; do not infer shipment or delivery.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 6,
+            "budgetCents": 5400
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 5,
+            "budgetCents": 3600
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "intent": {
+      "focus": "feasibility",
+      "requestIds": [
+        "A",
+        "B"
+      ]
+    },
+    "gates": {
+      "A": [
+        {
+          "id": "receiving-slot-check",
+          "state": "PASS",
+          "owner": "receiving lead"
+        }
+      ],
+      "B": [
+        {
+          "id": "receiving-slot-check",
+          "state": "UNKNOWN",
+          "owner": "receiving lead"
+        },
+        {
+          "id": "storage-space-check",
+          "state": "FAIL",
+          "owner": "warehouse lead"
+        }
+      ]
+    }
+  }
+]
