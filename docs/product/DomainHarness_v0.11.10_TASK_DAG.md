@@ -270,3 +270,8 @@ Five new compound dev families, 15 actual nested Workflow runs, 14 professional 
 
 ## M145 — actual constrained model proposal and native tool consumption
 4 synthetic English families / 8 paired dev rows, historical native train-only nearest neighbor and exact Qwen base/M132 adapter on same legal nine-option menu. 8 actual model proposal scores + 16 actual advice generations, 20 actual Catalog calls (unique run IDs verified), zero effects. Native/base/tuned full task 0/0/1 of8, exact proposals 2/4/4, call set/facts 2/8/8; explicit ASK 0/2 each. One tuned low-world complete chain by implementer review, paired high fails. No qualification, no new updates, no heldout. Menu format validity by construction, not semantic proof; native historical comparator not strongest structured native approach. Keep M04-L2 original gate open; no repeat fit on current panel. 44/68 unchanged.
+
+
+## DM2-L / Q4-Domain R1 独立专项（#1859）
+
+从能力足够的较大基础模型出发，按真实领域需求、模型机制和资源约束，建立可重复的领域模型特化与压缩体系；首个验证对象Qwen4-35B-A3B，Q4优先，非模型冠军或强制剪枝。 详见 [专项Task DAG](DomainHarness_v0.11.10_DM2_L_Q4_DOMAIN_R1.md) 与 [机器JSON](DomainHarness_v0.11.10_DM2_L_Q4_DOMAIN_R1.json)。18节点/29边；A01/A02/A03 READY。专项不增加原DAG强制节点，原68节点、44完成、原资格门不变；仅实际选用候选按原scope门接入。无新执行或资格。

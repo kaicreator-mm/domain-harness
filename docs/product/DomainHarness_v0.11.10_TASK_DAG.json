@@ -6018,6 +6018,23 @@
       ],
       "disposition": "Original M04-L2 gate stays open. Reuse original native/base/tuned negative and current constrained proposal evidence. Legal menu eliminates invalid selection syntax by construction, not proof of domain correctness; both models identical focus choices, exact 4/8, correct request sets/facts 8/8; no explicit ASK, full native/base/tuned 0/0/1 of8. Do not promote. No further fit on this panel.",
       "next": "Consolidate known boundary: explicit focus and request constraints belong to Interaction/Intent and typed Workflow where available, not generic DM2 interpretation. For truly residual tasks separate domain decision/interpretation from authority and native deterministic report. Use at least a materially distinct foundation/knowledge mechanism or non-fixed actual task with new frozen families; stronger native structured baseline, no more repeated menu/prompt tuning on this panel. Record current negative boundary in LR05 candidate catalog without marking LR04B/M04-L2 complete. Original required independent Q, original scope/thresholds remain."
+    },
+    "q4DomainR1": {
+      "id": "DM2-L-Q4-DOMAIN-R1",
+      "issue": 1859,
+      "status": "ACTIVE_REGISTERED_RESEARCH_SUBDAG",
+      "path": "docs/product/DomainHarness_v0.11.10_DM2_L_Q4_DOMAIN_R1.json",
+      "human": "docs/product/DomainHarness_v0.11.10_DM2_L_Q4_DOMAIN_R1.md",
+      "nodes": 18,
+      "edges": 29,
+      "ready": [
+        "A01",
+        "A02",
+        "A03"
+      ],
+      "completed": 0,
+      "qualifiedCandidates": 0,
+      "policy": "Additive research branch; no original node, edge, quality or adoption waiver. Scope-specific handoff via LR04B/LR05/M04-L2/M05-L/M04-T and original Q."
     }
   }
 }
