@@ -31,11 +31,11 @@ export function planExperienceReuse(record, targetPins, contract) {
   return {decision:"EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT",experienceId:record.experienceId,disposition:record.disposition,evidenceLevel:record.evidenceLevel};
 }
 
-export function scopeReadiness({active=false,techDispatch=false,weightVerified=false,techStatus="UNKNOWN",domainStatus="UNKNOWN",compilerReady=false,evalFrozen=false,baselineTerminal=false,causalFitGap="UNKNOWN",fitDispatch=false,commonCompareReady=false,exactCandidateEvidence=false,originalWitness=false,measuredTarget=false}={}) {
+export function scopeReadiness({active=false,techDispatch=false,weightVerified=false,techStatus="UNKNOWN",domainStatus="UNKNOWN",businessDispatch=false,compilerReady=false,evalFrozen=false,baselineTerminal=false,causalFitGap="UNKNOWN",fitDispatch=false,commonCompareReady=false,exactCandidateEvidence=false,originalWitness=false,measuredTarget=false}={}) {
   const pending="BLOCKED";
   if(!active)return {technical:pending,business:pending,fit:pending,comparison:pending,qualificationHandoff:pending};
   const technical=techDispatch&&weightVerified?"READY_TECH_ONLY":pending;
-  const business=domainStatus==="D0_SUFFICIENT"?"SKIPPED_NO_MODEL":techStatus==="TECH_NO_GO"?"SKIPPED_TECH_NO_GO":domainStatus==="RESIDUAL_ADMITTED"&&techStatus==="TECH_PASS"&&compilerReady&&evalFrozen?"READY_BUSINESS_BASELINE":pending;
+  const business=domainStatus==="D0_SUFFICIENT"?"SKIPPED_NO_MODEL":techStatus==="TECH_NO_GO"?"SKIPPED_TECH_NO_GO":domainStatus==="RESIDUAL_ADMITTED"&&techStatus==="TECH_PASS"&&businessDispatch&&compilerReady&&evalFrozen?"READY_BUSINESS_BASELINE":pending;
   let fit=pending;
   if(business.startsWith("SKIPPED"))fit=business;
   else if(business==="READY_BUSINESS_BASELINE"&&baselineTerminal)fit=causalFitGap===false?"SKIPPED_NO_FIT":causalFitGap===true&&fitDispatch?"READY_BOUNDED_BUSINESS_FIT":pending;
@@ -65,7 +65,8 @@ export function selfTest(contract){
  check("unknown domain blocks business",scopeReadiness({active:true,techStatus:"TECH_PASS",compilerReady:true,evalFrozen:true}).business==="BLOCKED");
  check("native only no model",scopeReadiness({active:true,domainStatus:"D0_SUFFICIENT",commonCompareReady:true}).comparison==="READY_NATIVE_ONLY");
  check("technical negative not fit",scopeReadiness({active:true,domainStatus:"RESIDUAL_ADMITTED",techStatus:"TECH_NO_GO",fitDispatch:true}).fit==="SKIPPED_TECH_NO_GO");
- const ready={active:true,domainStatus:"RESIDUAL_ADMITTED",techStatus:"TECH_PASS",compilerReady:true,evalFrozen:true,baselineTerminal:true,commonCompareReady:true};
+ const ready={active:true,domainStatus:"RESIDUAL_ADMITTED",techStatus:"TECH_PASS",businessDispatch:true,compilerReady:true,evalFrozen:true,baselineTerminal:true,commonCompareReady:true};
+ check("business current dispatch required",scopeReadiness({...ready,businessDispatch:false}).business==="BLOCKED");
  check("one model scoped comparison",scopeReadiness(ready).comparison==="READY_SCOPED_COMPARISON");
  check("unknown fit gap blocked",scopeReadiness(ready).fit==="BLOCKED");
  check("no fit justified",scopeReadiness({...ready,causalFitGap:false}).fit==="SKIPPED_NO_FIT");
