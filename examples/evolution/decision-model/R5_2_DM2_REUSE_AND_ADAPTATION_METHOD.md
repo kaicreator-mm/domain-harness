@@ -368,3 +368,7 @@ M166冻结dev两族4行，真实8唯一原生调用，所有路线共享同一�
 
 ## M172 — 内部Attention受限低秩方向训练预实施
 实际运行时源码：llama_set_param仅FP32原权重，现有PyTorch 2.10.0+cpu无CUDA；末层blk.27.attn_output.weight为[4096,2048]量化矩阵，实际图build_lora_mm支持内部适配。选择四个固定rank1方向的标量系数、真实全模型前向CE双侧差分，两轮有界更新，不声称常规反传LoRA/QLoRA。新5族15条、train6/cal3/dev6，三态与typed action目标静态校验15/15；dev标签独立；21面板预算在执行前修正。C++与Python实现已提交。远程执行请求被平台安全检查阻断，未启动GPU任务、未生成新实际工具收据/训练更新/模型输出/adapter，不消耗尝试预算。后续需实际编译、执行及merged adapter重载一致性，另做typed action新族实际对照；M171已有证据及原门不变。此方案仅验证内部方向可学习性，不替代完整内部LoRA梯度训练。
+
+
+### M172 — 计算核心本地实测及重载验证补齐
+前轮远程执行安全阻断保持，不尝试绕过。将实际fit调用的数值差分更新抽为m172-search.hpp，本地g++14.2.0 -std=c++17 -O2 -Wall -Wextra -Werror实际8/8，验证下降、两轮18次train panel、拒绝更差/平坦更新及非有限输入。实际GGUF生成调用的固定方向/合并因子数学抽为m172_math.py，本地NumPy5/5，实际形状4096→2048、四个固定rank1、signed scale合并误差2.235e-7；四份本地测试源码与Git blob精确一致。实现独立m172-reload.cpp：无adapter、四零scale、四拟合scale、合并rank4 scale1在train/cal全词表logit+CE比较，冻结8面板与阈值，验证zero及merged parity与非零实际变化。训练21面板预算不变；尚未使用真实模型编译/运行，无新增原生收据、训练更新、adapter、实际重载或业务评价。不可用合成loss/激活测试代替模型微调。后续需授权环境实际执行原M172，不重复设计审核。正式44/68与原始资格门不变。

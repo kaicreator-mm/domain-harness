@@ -8941,14 +8941,17 @@
       "originalGates": "UNCHANGED"
     },
     "m172": {
-      "status": "IMPLEMENTED_SCOPE_AND_STATIC_DATA_CHECK_REMOTE_EXECUTION_BLOCKED",
+      "status": "LOCAL_CORE_TESTS_PASS_ACTUAL_MODEL_EXECUTION_BLOCKED",
       "receipt": "examples/evolution/decision-model/r53-modern-dm2/m172-preexecution.json",
       "rows": 15,
       "families": 5,
       "newTrainingUpdates": 0,
       "newNativeCalls": 0,
       "actualModelCalls": 0,
-      "originalGates": "UNCHANGED"
+      "originalGates": "UNCHANGED",
+      "localReceipt": "examples/evolution/decision-model/r53-modern-dm2/m172-local-tests.json",
+      "localCoreTests": "13/13",
+      "actualReload": "NOT_RUN"
     }
   }
 }
