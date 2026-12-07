@@ -344,3 +344,7 @@ M156执行包实际重新核对15执行+6评价文件、99 SDK文件和Node二�
 
 ## M166 — 实际工具收据驱动的多Token领域适配训练
 复用M164真实缺口和M165冻结Q4输出头机制；新10业务族20样本，train6族12条/cal2族4条/dev2族4条，按族及规范化问题检查历史M153/M161–164，未穷尽语义去重。先冻结同作者参考与输入，实际Node22 SDK99/99、40唯一Catalog工具收据、零效果；训练/校准参考状态绑定及schema检查，dev无target、不进入fit。实际GGUF chat template thinking off渲染、完整token前缀及EOG检查，teacher forcing只监督assistant JSON+结束token，767 train+245 cal、0 prompt监督。GPU真实Q4隐藏状态及全词表logits，CPU rank4输出头530432参数96次SGD，cal不参与梯度/选模。训练CE 2.43801→1.01632、cal 2.62380→1.63360；实际重载隐藏差0、logit误差3.8147e-6，29层/KV全GPU，峰10657MiB、余5488MiB、lease16.46s、清洁卸载、原基座完整SHA不变。GGUF adapter独立Git blob2.12MB。结论实际领域多Token拟合技术通过，不把teacher-forced loss当业务准确率；M167固定dev实际自回归Base/guidance/adapted同信息同预算对照并核定server模板/adapter；不使用dev训练。合法提议协议仍单独实施，原质量门/#1859/44 of68不变。
+
+
+## M167 — 领域适配实际自回归对照与Token边界整改
+M166冻结dev两族4行，真实8唯一原生调用，所有路线共享同一收据与账本。第一次M167 GPU scope 1/1在生成前被文本模板比较阻断（0模型调用）；固定运行时common/chat.cpp主动剥离显式BOS、server-context.cpp调用分词自动添加BOS，GGUF元数据add_bos=true/BOS=0。保留负收据，不调整权重、任务、prompt、采样或参考；单独冻结M167B验证器纠正scope，复用8真实收据，零新原生调用。实际server /tokenize显式BOS与自动BOS的完整token ID逐项相同12/12、单BOS、usage匹配；base与adapter分别启动，实际scale1和路径通过、29/29及KV GPU、峰9515MiB、余6630MiB、lease13.85s、清洁卸载。12实际生成/12结构通过/0截断/0效果，D2-D3请求hash完全相同4/4，输出改变4/4。严格同作者冻结参考D0/D1/D2/D3均0/4完整；D1 3部分1事实范围错，D2 2部分2错误，D3 2部分2错误。D3 installation-low修复B对象范围，仍未明确display manager取得许可并保持关闭的完整行动（宽松功能等价可1/4，严格0/4）；membership-low退化为预算状态矛盾及错序。两route均遗漏high预算调整，head loss下降非任务提升。停止本dev追加训练/重复评价。后继单独合法模型提议合同及真实witness；针对源对象绑定、授权独立、高拒绝先调整的因果表示与新族数据对照，加入保留能力验证，必要时才研究深层适配。原质量门/#1859/44 of68不变。

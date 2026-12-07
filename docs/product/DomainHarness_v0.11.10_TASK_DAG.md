@@ -353,3 +353,7 @@ Actual pinned MiniCPM5 Q4 final normalized states and logits, rank4 output head,
 
 ### M166 — actual receipt-derived multi-token domain head fit
 10 disjoint families/20 rows, actual40 native receipts, train12/cal4/dev4; 767 train assistant tokens/245 cal/0 prompt labels, actual96 rank4 head updates, train CE2.438→1.016/cal2.624→1.634, reload parity3.81e-6, base unchanged. Peak10657MiB, GGUF adapter durable. Teacher-forced fit only, semantic autoregressive dev and proposal protocol pending; original gates/44 of68/#1859 pause unchanged.
+
+
+### M167 — actual matched autoregressive adapter comparison
+Initial text BOS verifier failed before generation; bounded M167B token-level correction with same model/data/messages/reference and reused eight actual receipts. 12/12 exact prompt tokens, actual server adapter scale1, 12 actual generation/zero effects, D2-D3 requests matched4/4 outputs changed4/4. Strict D0/D1/D2/D3 0/4; local scope improvement and regression, no demonstrated full task gain; original quality gates/44 of68 unchanged.

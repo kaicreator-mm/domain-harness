@@ -8800,6 +8800,23 @@
         "disposition": "DOMAIN_TRAINED_DEVELOPMENT_ONLY_NOT_PRODUCT_ADOPTED"
       },
       "originalGates": "UNCHANGED"
+    },
+    "m167": {
+      "status": "NO_STRICT_FULL_ARTIFACT_GAIN_LOCAL_SCOPE_IMPROVEMENT_AND_REGRESSION",
+      "receipt": "examples/evolution/decision-model/r53-modern-dm2/m167-terminal.json",
+      "firstAttempt": "examples/evolution/decision-model/r53-modern-dm2/m167-first-attempt.json",
+      "correctedScope": "examples/evolution/decision-model/r53-modern-dm2/m167b-scope.json",
+      "actualNativeCalls": 8,
+      "actualModelCalls": 12,
+      "tokenParity": 12,
+      "D0Full": 0,
+      "D1Full": 0,
+      "D2Full": 0,
+      "D3Full": 0,
+      "matchedPairs": 4,
+      "changedDrafts": 4,
+      "adapterServerActive": true,
+      "originalGates": "UNCHANGED"
     }
   }
 }

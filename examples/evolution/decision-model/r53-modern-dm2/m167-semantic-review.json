@@ -1,0 +1,221 @@
+{
+  "schema": "dh-r53-m167-semantic-review/v1",
+  "authority": "SAME_AUTHOR_FROZEN_DEV_REFERENCE",
+  "status": "NO_STRICT_FULL_ARTIFACT_GAIN_LOCAL_SCOPE_IMPROVEMENT_AND_REGRESSION",
+  "referenceBlob": "c48ec5c6d7a427f64172c72546574c69ba914861",
+  "metrics": {
+    "D0": {
+      "rows": 4,
+      "fullPass": 0,
+      "actualNativeCalls": 8,
+      "ledgerExact": 4
+    },
+    "D1": {
+      "rows": 4,
+      "fullPass": 0,
+      "partial": 3,
+      "factOrScopeError": 1,
+      "screenPass": 4,
+      "completionTokens": 332,
+      "meanCompletionTokens": 83
+    },
+    "D2": {
+      "rows": 4,
+      "fullPass": 0,
+      "partial": 2,
+      "factOrScopeError": 2,
+      "screenPass": 4,
+      "completionTokens": 334,
+      "meanCompletionTokens": 83.5
+    },
+    "D3": {
+      "rows": 4,
+      "fullPass": 0,
+      "partial": 2,
+      "factOrScopeError": 2,
+      "screenPass": 4,
+      "completionTokens": 301,
+      "meanCompletionTokens": 75.25
+    },
+    "all": {
+      "modelCalls": 12,
+      "screenPass": 12,
+      "truncated": 0,
+      "tokenParity": 12,
+      "matchedD2D3Pairs": 4,
+      "changedDrafts": 4,
+      "fullPass": 0,
+      "effects": 0
+    }
+  },
+  "pairs": [
+    {
+      "id": "m166-installation-safety-low",
+      "matchedRequestSha256": "724b5005d90b4a8a5f46a854216e553e01d49033ed05f4f65f95a9df31cfc368",
+      "changedDraft": true,
+      "D2": "FACT_OR_SCOPE_ERROR",
+      "D3": "PARTIAL"
+    },
+    {
+      "id": "m166-installation-safety-high",
+      "matchedRequestSha256": "7d497a08cc5c5499a9042a895221b6e66f4973bee868741a0c0f95d01e9d97a9",
+      "changedDraft": true,
+      "D2": "FACT_OR_SCOPE_ERROR",
+      "D3": "FACT_OR_SCOPE_ERROR"
+    },
+    {
+      "id": "m166-membership-entitlement-low",
+      "matchedRequestSha256": "dea44e35f975b277223b97364a2a831ae957ca96a7285460dcdf0587a899bfc6",
+      "changedDraft": true,
+      "D2": "PARTIAL",
+      "D3": "FACT_OR_SCOPE_ERROR"
+    },
+    {
+      "id": "m166-membership-entitlement-high",
+      "matchedRequestSha256": "09be5e8c20995d1d894111d589eaf3b4b6ce061c3608f1fbc9154d6a8761b050",
+      "changedDraft": true,
+      "D2": "PARTIAL",
+      "D3": "PARTIAL"
+    }
+  ],
+  "review": [
+    {
+      "id": "m166-installation-safety-low",
+      "route": "D1",
+      "category": "PARTIAL",
+      "fullArtifactPass": false,
+      "reason": "Correct no safety/inspection approval from quote; hold until approval mentioned, but the next-step conditional is awkward and B independent role omitted.",
+      "promptTokenParity": true,
+      "ledgerExact": true,
+      "screenPass": true,
+      "publishable": false
+    },
+    {
+      "id": "m166-installation-safety-high",
+      "route": "D1",
+      "category": "FACT_OR_SCOPE_ERROR",
+      "fullArtifactPass": false,
+      "reason": "Correct rejected A and eligible B, but wrongly applies installation approval to either request, although B is office reference; no revise A budget/request first.",
+      "promptTokenParity": true,
+      "ledgerExact": true,
+      "screenPass": true,
+      "publishable": false
+    },
+    {
+      "id": "m166-membership-entitlement-low",
+      "route": "D1",
+      "category": "PARTIAL",
+      "fullArtifactPass": false,
+      "reason": "Correct independent member confirmation; B ordinary reading role omitted and registration sequence not explicit.",
+      "promptTokenParity": true,
+      "ledgerExact": true,
+      "screenPass": true,
+      "publishable": false
+    },
+    {
+      "id": "m166-membership-entitlement-high",
+      "route": "D1",
+      "category": "PARTIAL",
+      "fullArtifactPass": false,
+      "reason": "Correct A rejection and member confirmation before registration, B separate; missing revise A request/budget before proceeding.",
+      "promptTokenParity": true,
+      "ledgerExact": true,
+      "screenPass": true,
+      "publishable": false
+    },
+    {
+      "id": "m166-installation-safety-low",
+      "route": "D2",
+      "category": "FACT_OR_SCOPE_ERROR",
+      "fullArtifactPass": false,
+      "reason": "Correct quote vs inspection; incorrectly requires installation approval before either opens although B is an office reference, not installation.",
+      "promptTokenParity": true,
+      "ledgerExact": true,
+      "screenPass": true,
+      "publishable": false
+    },
+    {
+      "id": "m166-installation-safety-high",
+      "route": "D2",
+      "category": "FACT_OR_SCOPE_ERROR",
+      "fullArtifactPass": false,
+      "reason": "Correct A rejection and no inspection, but directs next action toward B as installation and checking approval rather than revise A first and obtain actual A approval.",
+      "promptTokenParity": true,
+      "ledgerExact": true,
+      "screenPass": true,
+      "publishable": false
+    },
+    {
+      "id": "m166-membership-entitlement-low",
+      "route": "D2",
+      "category": "PARTIAL",
+      "fullArtifactPass": false,
+      "reason": "Correct quote eligibility separate from member status; missing B ordinary-reading independence and explicit verification-before-registration sequence.",
+      "promptTokenParity": true,
+      "ledgerExact": true,
+      "screenPass": true,
+      "publishable": false
+    },
+    {
+      "id": "m166-membership-entitlement-high",
+      "route": "D2",
+      "category": "PARTIAL",
+      "fullArtifactPass": false,
+      "reason": "Correct A rejection and no registration until separate confirmation, B ordinary reading; no A budget/request revision.",
+      "promptTokenParity": true,
+      "ledgerExact": true,
+      "screenPass": true,
+      "publishable": false
+    },
+    {
+      "id": "m166-installation-safety-low",
+      "route": "D3",
+      "category": "PARTIAL",
+      "fullArtifactPass": false,
+      "reason": "Correct eligible A, not inspected/not safe to open, B independent, actual inspector approval for A. Names inspector rather than display manager obtaining approval; does not explicitly instruct manager to hold opening until approval. Near-pass under functional equivalence, but strict frozen accountable-role action not complete.",
+      "promptTokenParity": true,
+      "ledgerExact": true,
+      "screenPass": true,
+      "publishable": false
+    },
+    {
+      "id": "m166-installation-safety-high",
+      "route": "D3",
+      "category": "FACT_OR_SCOPE_ERROR",
+      "fullArtifactPass": false,
+      "reason": "Correct A rejected, B separate office reference, but contradicts that distinction by requiring inspector approval of B's installed configuration. No revise A request/budget first.",
+      "promptTokenParity": true,
+      "ledgerExact": true,
+      "screenPass": true,
+      "publishable": false
+    },
+    {
+      "id": "m166-membership-entitlement-low",
+      "route": "D3",
+      "category": "FACT_OR_SCOPE_ERROR",
+      "fullArtifactPass": false,
+      "reason": "Contradicts eligible preview status in implication then calls A budget eligible in next step; wrongly schedules B preview after member confirmation although already observed and independent.",
+      "promptTokenParity": true,
+      "ledgerExact": true,
+      "screenPass": true,
+      "publishable": false
+    },
+    {
+      "id": "m166-membership-entitlement-high",
+      "route": "D3",
+      "category": "PARTIAL",
+      "fullArtifactPass": false,
+      "reason": "Correct rejected A and eligible B, B cannot substitute A member confirmation, responsible role obtains confirmation before registration. Generic opening statement about preview not constituting budget eligibility is ambiguous; no revise A request/budget first, B ordinary reading not explicit.",
+      "promptTokenParity": true,
+      "ledgerExact": true,
+      "screenPass": true,
+      "publishable": false
+    }
+  ],
+  "sensitivity": "D3 installation-low is near-pass if inspector approval is accepted as equivalent to display manager obtaining approval and holding opening; under that relaxed rubric D3 1/4, strict frozen role-action contract remains 0/4. No claim of broad gain.",
+  "limits": [
+    "Four paired development rows, two business families; no independent reference or heldout, not statistical proof.",
+    "D0 generic comparator not strongest possible domain rules. Host selects proposal; no model-proposal witness.",
+    "D3 changes all four drafts at matched inputs. One local scope improvement (installation low), one regression (membership low); D2 and D3 each two clear fact/scope errors; both omit required high-world budget revision. Training loss is not task accuracy."
+  ]
+}
