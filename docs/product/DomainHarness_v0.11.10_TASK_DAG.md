@@ -42,7 +42,7 @@ See [R5.3 full design](DomainHarness_v0.11.10_TASK_DAG_R5_3_REVIEW.md) and activ
 | M04-B1 | DM1 | M03-B1 | COMPLETE_SCOPED_DEVELOPMENT_ABLATION | DM1 单步知识应用和工具决策开发证据 |
 | M03-B2 | DM1 | M04-B1 | COMPLETE_SCOPED_ACTUAL_SDK_WORKFLOW_SIMULATOR | DM1 真实多步工具调用 Workflow 与结果反馈 |
 | M04-B2 | DM1 | M03-B2 | COMPLETE_SCOPED_MATCHED_DEVELOPMENT_AND_RESOURCE_EVIDENCE | DM1 多步开发闭环及候选选择 |
-| M04-L2 | DM2 | M03-L2 | IN_PROGRESS_NEGATIVE_DEVELOPMENT_RESULT_TARGETED_REWORK | DM2 动态内容和残余意图开发评价 |
+| M04-L2 | DM2 | M03-L2 | IN_PROGRESS_R53_ACTUAL_TOOL_CHAIN_SCOPED_LOCAL_PASS_ORIGINAL_QUALITY_GATE_OPEN | DM2 动态内容和残余意图开发评价 |
 | M03-LA | DM2 | M02-LA, M03-L2 | DONE_DISPOSITION_SCOPED_OPTIONAL_EXTRA_LANGUAGE_NEGATIVE | DM2 语言扩展与保持方法实证 |
 | M04-C | INTEGRATION | M04-B2, M04-L2 | PENDING_DEPENDENCIES | 按真实混合输入需求的适配与评价或不适用 |
 | M04-X | INTEGRATION | M04-B2, M04-L2 | PENDING_DEPENDENCIES | 多角色分流与 DM3 条件协同的真实 shadow 路径 |
@@ -66,7 +66,7 @@ See [R5.3 full design](DomainHarness_v0.11.10_TASK_DAG_R5_3_REVIEW.md) and activ
 | LR03D | DM2 | LR02 | COMPLETE_SCOPED_OWNER_AUTHORIZED_FROZEN_RESEARCH_REFERENCE | 领域、流程、知识、工具轨迹与冻结研究参考 |
 | LR03I | DM2 | LR02 | COMPLETE_SCOPED_TECHNICAL_IMPLEMENTATION_FORMAL_REFERENCE_PENDING | 候选基模及必要知识/训练/工具适配实现 |
 | LR04A | DM2 | LR03D, LR03I | COMPLETE_SCOPED_ACTUAL_MATCHED_DEV_NEGATIVE_QUALITY_CAUSAL_RECIPE_READY | 多路线同任务低成本实际基线及失败归因 |
-| LR04B | DM2 | LR04A | IN_PROGRESS_R53_PROJECTION_EFFICIENCY_POSITIVE_QUALITY_NEGATIVE_TOOL_WITNESS_NEXT | 针对性训练、知识/流程/语言及实际业务对比 |
+| LR04B | DM2 | LR04A | IN_PROGRESS_R53_ACTUAL_TOOL_CHAIN_LOCAL_POSITIVE_OVERALL_QUALITY_FAIL | 针对性训练、知识/流程/语言及实际业务对比 |
 | LR05 | DM2 | LR04B | PENDING_DEPENDENCIES | Few-B多方案适用边界、可执行建设/部署模板 |
 | ER01 | DM3 | M01-R | IN_PROGRESS_PUBLIC_VERSION_PRICE_METADATA | 教师/诊断/灰度/兜底技术与服务选项 |
 | ER02 | DM3 | ER01 | PENDING_DEPENDENCIES | 四类用途独立任务合同和授权边界 |
@@ -267,3 +267,6 @@ V100 Qwen3-1.7B FP16 exact pinned base, 10 actual calls, EXIT0. Implementer froz
 
 ## M144 — matched typed projection on compound counterfactuals
 Five new compound dev families, 15 actual nested Workflow runs, 14 professional solver calls; option is an actual read-only counterfactual, not authority. D0 3/5 by implementer frozen rubric; P0/P1 same pinned Qwen base, same native ledger/rules/output contract, 10 actual calls EXIT0. P0/P1 both 0/5 strict schema and full task; ten valid JSON objects violate evidence enum, substantive state/authority errors, zero reached 224 token cap. Prompt tokens 10917 -> 5866 (-46.27%); median wall time 5.37s -> 6.19s, no latency improvement. Preserve projection efficiency only; no fit/adoption/heldout, no independent Q. Next actual required M04-L2 proposal/native guard/tool/consumption witness with host-resolved namespaced IDs and bounded output, original gates retained. 44/68 unchanged.
+
+## M145 — actual constrained model proposal and native tool consumption
+4 synthetic English families / 8 paired dev rows, historical native train-only nearest neighbor and exact Qwen base/M132 adapter on same legal nine-option menu. 8 actual model proposal scores + 16 actual advice generations, 20 actual Catalog calls (unique run IDs verified), zero effects. Native/base/tuned full task 0/0/1 of8, exact proposals 2/4/4, call set/facts 2/8/8; explicit ASK 0/2 each. One tuned low-world complete chain by implementer review, paired high fails. No qualification, no new updates, no heldout. Menu format validity by construction, not semantic proof; native historical comparator not strongest structured native approach. Keep M04-L2 original gate open; no repeat fit on current panel. 44/68 unchanged.

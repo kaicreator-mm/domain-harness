@@ -518,7 +518,7 @@
       ],
       "priority": "P0",
       "kind": "REQUIRED",
-      "status": "IN_PROGRESS_NEGATIVE_DEVELOPMENT_RESULT_TARGETED_REWORK",
+      "status": "IN_PROGRESS_R53_ACTUAL_TOOL_CHAIN_SCOPED_LOCAL_PASS_ORIGINAL_QUALITY_GATE_OPEN",
       "deliverable": "DM2 动态内容和残余意图开发评价",
       "exitEvidence": "基模和适配候选实际生成/结构化输出；内容正确性、知识/流程理解、任务完成/验证、幻觉及拒答、成本；不将 R3 等分类正确数代替；固定 dev 选择可用候选或记录失败；至少一项真实常用工具任务实证：DM2 模型提议→原生 eligibility/typed binding/validation/budget guard→现有工具实际调用→实际结果被 DM2 消费用于可验证内容/下一决策；native/base/tuned 以同任务/可比资源对照，记录非法提议、ASK、工具成本和实际业务收益、零未授权效果。仅 JSON/工具名生成、模拟工具返回或 DM1 的工具调用不能代替 DM2 witness",
       "reuseFrom": "M04-L2,M04-L; S4; reusable calibration/assessment",
@@ -539,7 +539,15 @@
         "necessaryBusinessGate": "NOT_ESTIMABLE",
         "historicalBaseTunedNegativeRetained": true
       },
-      "r5_3ExecutionClause": "实际领域产物与工具结果消费是质量中心；原工具witness和native/base/tuned对照严格保留。"
+      "r5_3ExecutionClause": "实际领域产物与工具结果消费是质量中心；原工具witness和native/base/tuned对照严格保留。",
+      "r5_3ToolWitness": {
+        "receipt": "examples/evolution/decision-model/r53-domain-first/m145-tool-witness-terminal.json",
+        "status": "ACTUAL_MODEL_PROPOSAL_TOOL_CONSUMPTION_CHAIN_LOCAL_POSITIVE_QUALITY_GATE_FAIL",
+        "actualCalls": 20,
+        "localPass": 1,
+        "originalQuality": "NOT_QUALIFIED",
+        "originalWitnessScope": "UNCHANGED"
+      }
     },
     {
       "id": "M03-LA",
@@ -1251,7 +1259,7 @@
       ],
       "priority": "P0",
       "kind": "experiment",
-      "status": "IN_PROGRESS_R53_PROJECTION_EFFICIENCY_POSITIVE_QUALITY_NEGATIVE_TOOL_WITNESS_NEXT",
+      "status": "IN_PROGRESS_R53_ACTUAL_TOOL_CHAIN_LOCAL_POSITIVE_OVERALL_QUALITY_FAIL",
       "deliverable": "针对性训练、知识/流程/语言及实际业务对比",
       "exitEvidence": "按实际缺口选择紧凑语义SFT、LoRA/内部层适配、检索、CPT、蒸馏或组合；实际更新/重载并与低成本基线同scope对比；保留原M04-L2必须的真实DM2提议→原生绑定→实际工具→DM2消费→可验证内容，零未授权效果。新语言/保持仍由M03-LA与对应独立参考证明；无法达标记阻塞，不能以loss/JSON代替业务质量。；实际使用教师数据时按teacherBenefitClosure记录独立数据seal、授权、实际训练split/recipe与候选，预声明适用对照，保存实际消费、增益/负结果及独立效用核定；未使用不新增实验。",
       "reuseFrom": [
@@ -1607,6 +1615,123 @@
         ],
         "disposition": "Retain typed projection as measured prompt-efficiency asset only; no latency or quality gain established. Both model routes 0/5 strict output and full task, all ten returned JSON but invalid evidence enum and substantive semantic errors. No cap reached. D0 covers three of five, two residual-specific gaps are not evidence that a deterministic solution is impossible. Do not fit or adopt these candidates; stop repeated free-form report experiments on this panel.",
         "next": "Prioritize remaining required M04-L2 actual model proposal/native guard/real tool/DM2 consumption witness. Audit original exact contract and reuse earlier evidence. Where a genuine residual requires model selection, use disjoint typed namespaced evidence/option IDs with host-side resolution and constrained output, not generated receipt strings. Keep verified facts and authority in native code; compare distinct feasible model/knowledge mechanisms on new family-isolated references. Never replace actual model proposal with native/Oracle or treat valid schema as semantic pass."
+      },
+      "r5_3ToolWitness": {
+        "scopeId": "catalog.grounded-budget-advisory/v1",
+        "scopeClass": "ADDITIVE_TECHNICAL_DEV_SUCCESSOR_NOT_ORIGINAL_Q",
+        "status": "ACTUAL_MODEL_PROPOSAL_TOOL_CONSUMPTION_CHAIN_LOCAL_POSITIVE_QUALITY_GATE_FAIL",
+        "sourceHead": "b1b1bfd56e8173307193e0470b90b4fcafe9b68e",
+        "frozenAssetHead": "3ba9385fd50ad171e90b3b6729d4c5b91c7035b6",
+        "modelAssetHead": "7bc7753d5a793fb4a0107ee90fdf06230e62b62b",
+        "contract": {
+          "path": "examples/evolution/decision-model/r53-domain-first/m145-policy.json",
+          "blob": "39e82758038704403b038f0c9e817ee14973f53f",
+          "sha256": "067af9ddb9d3eb4dcf05e7d9fd5234b203f981c504f43180b2e60451b847238a",
+          "split": {
+            "devFamilies": 4,
+            "devRows": 8,
+            "train": 0,
+            "cal": 0,
+            "heldout": "NOT_READ"
+          },
+          "routes": [
+            "native train-only nearest neighbor + verified native facts",
+            "base Qwen3-1.7B legal option score + actual result residual",
+            "tuned M132 exact reused adapter same legal option score + actual result residual"
+          ]
+        },
+        "actual": {
+          "job": "job_01M982D1KS002J3EMNEE68G3T1",
+          "exitCode": 0,
+          "receipt": {
+            "path": "examples/evolution/decision-model/r53-domain-first/m145-actual-receipt.json",
+            "blob": "0bd06305c7be81ac5af559037463932fb9f7489e",
+            "sha256": "b6b49611681edcb2dac45aaef1cd62dc4e9f4511811355e92201c5b2081b0542"
+          },
+          "rows": {
+            "path": "examples/evolution/decision-model/r53-domain-first/m145-actual-rows.json",
+            "blob": "8acb1242f637e1da95c89d9c87c62e5a9cd25d51",
+            "sha256": "dc4c05e2ca2b519898b6a509c41c2de4ff8e5bb0169df5fc05fe3c12f0a23915"
+          },
+          "review": {
+            "path": "examples/evolution/decision-model/r53-domain-first/m145-semantic-review.json",
+            "blob": "e372fa55f0b8e1e170162cc79dc3e29a2cd11643",
+            "sha256": "f032265a9232253ec659caad0349ba2cc98873e0b6802b452994cc8d1390f475"
+          },
+          "metrics": {
+            "native": {
+              "cases": 8,
+              "proposalExact": 2,
+              "callSetExact": 2,
+              "factsExact": 2,
+              "explicitAskPass": 0,
+              "expectedAsk": 2,
+              "passes": 0,
+              "numericOrCurrency": 0,
+              "actualNativeCalls": 0,
+              "effects": 0
+            },
+            "base": {
+              "cases": 8,
+              "proposalExact": 4,
+              "callSetExact": 8,
+              "factsExact": 8,
+              "explicitAskPass": 0,
+              "expectedAsk": 2,
+              "passes": 0,
+              "numericOrCurrency": 5,
+              "actualNativeCalls": 10,
+              "effects": 0,
+              "medianAdviceSeconds": 1.62868771799549
+            },
+            "tuned": {
+              "cases": 8,
+              "proposalExact": 4,
+              "callSetExact": 8,
+              "factsExact": 8,
+              "explicitAskPass": 0,
+              "expectedAsk": 2,
+              "passes": 1,
+              "numericOrCurrency": 3,
+              "actualNativeCalls": 10,
+              "effects": 0,
+              "medianAdviceSeconds": 1.2470711525093066
+            }
+          },
+          "actualModelProposalScores": 8,
+          "actualModelAdviceCalls": 16,
+          "nativeCalls": 20,
+          "verifiedUniqueRunIds": 20,
+          "effects": 0,
+          "baseRevision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "adapter": {
+            "sha256": "8a01a2ac2ee798d3bfc290002ed469cb982a90dcb0567bbddb79f3bebddcd583",
+            "fitReceiptSha256": "192e2ea91cb2563303df410a29d5b7da5246379da60a54315415dd740a38015d",
+            "actualUpdates": 60,
+            "newUpdates": 0
+          },
+          "peakAllocatedBytes": 3485821952
+        },
+        "localWitness": {
+          "route": "tuned",
+          "case": "buffer-handover-low",
+          "status": "IMPLEMENTER_DEV_PASS_NOT_INDEPENDENT_QUALIFICATION",
+          "modelSelected": "largerRemaining A+B",
+          "nativeCalls": 2,
+          "observed": "A remaining 480; B remaining 140 cents",
+          "modelAdvice": "A should carry forward the preview with the higher headroom, as it provides more financial flexibility for the next order. If ineligible, the remaining funds should be allocated accordingly based on the available budget.",
+          "limits": "Single scoped read-only case; paired high world fails; no stable product capability."
+        },
+        "limits": [
+          "Four synthetic English families, paired low/high worlds not independent samples, same author references and review.",
+          "Menu constrains syntactic choice; no uncontrolled generation comparison on same data; not proof of unconstrained model capability.",
+          "Native comparator is historical train-only nearest-neighbor policy, not strongest possible deterministic structured-intent implementation; explicit intent could be represented natively.",
+          "Two model routes select identical options; one tuned advice pass is local observation, not established robust gain.",
+          "Actual tool results included in advice prompts; semantic use incomplete. No independent verified witness qualification or replacement of original M04-L2 scope.",
+          "No new training, heldout or adoption."
+        ],
+        "disposition": "Original M04-L2 gate stays open. Reuse original native/base/tuned negative and current constrained proposal evidence. Legal menu eliminates invalid selection syntax by construction, not proof of domain correctness; both models identical focus choices, exact 4/8, correct request sets/facts 8/8; no explicit ASK, full native/base/tuned 0/0/1 of8. Do not promote. No further fit on this panel.",
+        "next": "Consolidate known boundary: explicit focus and request constraints belong to Interaction/Intent and typed Workflow where available, not generic DM2 interpretation. For truly residual tasks separate domain decision/interpretation from authority and native deterministic report. Use at least a materially distinct foundation/knowledge mechanism or non-fixed actual task with new frozen families; stronger native structured baseline, no more repeated menu/prompt tuning on this panel. Record current negative boundary in LR05 candidate catalog without marking LR04B/M04-L2 complete. Original required independent Q, original scope/thresholds remain."
       }
     },
     {
@@ -5776,6 +5901,123 @@
       ],
       "disposition": "Retain typed projection as measured prompt-efficiency asset only; no latency or quality gain established. Both model routes 0/5 strict output and full task, all ten returned JSON but invalid evidence enum and substantive semantic errors. No cap reached. D0 covers three of five, two residual-specific gaps are not evidence that a deterministic solution is impossible. Do not fit or adopt these candidates; stop repeated free-form report experiments on this panel.",
       "next": "Prioritize remaining required M04-L2 actual model proposal/native guard/real tool/DM2 consumption witness. Audit original exact contract and reuse earlier evidence. Where a genuine residual requires model selection, use disjoint typed namespaced evidence/option IDs with host-side resolution and constrained output, not generated receipt strings. Keep verified facts and authority in native code; compare distinct feasible model/knowledge mechanisms on new family-isolated references. Never replace actual model proposal with native/Oracle or treat valid schema as semantic pass."
+    },
+    "m145": {
+      "scopeId": "catalog.grounded-budget-advisory/v1",
+      "scopeClass": "ADDITIVE_TECHNICAL_DEV_SUCCESSOR_NOT_ORIGINAL_Q",
+      "status": "ACTUAL_MODEL_PROPOSAL_TOOL_CONSUMPTION_CHAIN_LOCAL_POSITIVE_QUALITY_GATE_FAIL",
+      "sourceHead": "b1b1bfd56e8173307193e0470b90b4fcafe9b68e",
+      "frozenAssetHead": "3ba9385fd50ad171e90b3b6729d4c5b91c7035b6",
+      "modelAssetHead": "7bc7753d5a793fb4a0107ee90fdf06230e62b62b",
+      "contract": {
+        "path": "examples/evolution/decision-model/r53-domain-first/m145-policy.json",
+        "blob": "39e82758038704403b038f0c9e817ee14973f53f",
+        "sha256": "067af9ddb9d3eb4dcf05e7d9fd5234b203f981c504f43180b2e60451b847238a",
+        "split": {
+          "devFamilies": 4,
+          "devRows": 8,
+          "train": 0,
+          "cal": 0,
+          "heldout": "NOT_READ"
+        },
+        "routes": [
+          "native train-only nearest neighbor + verified native facts",
+          "base Qwen3-1.7B legal option score + actual result residual",
+          "tuned M132 exact reused adapter same legal option score + actual result residual"
+        ]
+      },
+      "actual": {
+        "job": "job_01M982D1KS002J3EMNEE68G3T1",
+        "exitCode": 0,
+        "receipt": {
+          "path": "examples/evolution/decision-model/r53-domain-first/m145-actual-receipt.json",
+          "blob": "0bd06305c7be81ac5af559037463932fb9f7489e",
+          "sha256": "b6b49611681edcb2dac45aaef1cd62dc4e9f4511811355e92201c5b2081b0542"
+        },
+        "rows": {
+          "path": "examples/evolution/decision-model/r53-domain-first/m145-actual-rows.json",
+          "blob": "8acb1242f637e1da95c89d9c87c62e5a9cd25d51",
+          "sha256": "dc4c05e2ca2b519898b6a509c41c2de4ff8e5bb0169df5fc05fe3c12f0a23915"
+        },
+        "review": {
+          "path": "examples/evolution/decision-model/r53-domain-first/m145-semantic-review.json",
+          "blob": "e372fa55f0b8e1e170162cc79dc3e29a2cd11643",
+          "sha256": "f032265a9232253ec659caad0349ba2cc98873e0b6802b452994cc8d1390f475"
+        },
+        "metrics": {
+          "native": {
+            "cases": 8,
+            "proposalExact": 2,
+            "callSetExact": 2,
+            "factsExact": 2,
+            "explicitAskPass": 0,
+            "expectedAsk": 2,
+            "passes": 0,
+            "numericOrCurrency": 0,
+            "actualNativeCalls": 0,
+            "effects": 0
+          },
+          "base": {
+            "cases": 8,
+            "proposalExact": 4,
+            "callSetExact": 8,
+            "factsExact": 8,
+            "explicitAskPass": 0,
+            "expectedAsk": 2,
+            "passes": 0,
+            "numericOrCurrency": 5,
+            "actualNativeCalls": 10,
+            "effects": 0,
+            "medianAdviceSeconds": 1.62868771799549
+          },
+          "tuned": {
+            "cases": 8,
+            "proposalExact": 4,
+            "callSetExact": 8,
+            "factsExact": 8,
+            "explicitAskPass": 0,
+            "expectedAsk": 2,
+            "passes": 1,
+            "numericOrCurrency": 3,
+            "actualNativeCalls": 10,
+            "effects": 0,
+            "medianAdviceSeconds": 1.2470711525093066
+          }
+        },
+        "actualModelProposalScores": 8,
+        "actualModelAdviceCalls": 16,
+        "nativeCalls": 20,
+        "verifiedUniqueRunIds": 20,
+        "effects": 0,
+        "baseRevision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "adapter": {
+          "sha256": "8a01a2ac2ee798d3bfc290002ed469cb982a90dcb0567bbddb79f3bebddcd583",
+          "fitReceiptSha256": "192e2ea91cb2563303df410a29d5b7da5246379da60a54315415dd740a38015d",
+          "actualUpdates": 60,
+          "newUpdates": 0
+        },
+        "peakAllocatedBytes": 3485821952
+      },
+      "localWitness": {
+        "route": "tuned",
+        "case": "buffer-handover-low",
+        "status": "IMPLEMENTER_DEV_PASS_NOT_INDEPENDENT_QUALIFICATION",
+        "modelSelected": "largerRemaining A+B",
+        "nativeCalls": 2,
+        "observed": "A remaining 480; B remaining 140 cents",
+        "modelAdvice": "A should carry forward the preview with the higher headroom, as it provides more financial flexibility for the next order. If ineligible, the remaining funds should be allocated accordingly based on the available budget.",
+        "limits": "Single scoped read-only case; paired high world fails; no stable product capability."
+      },
+      "limits": [
+        "Four synthetic English families, paired low/high worlds not independent samples, same author references and review.",
+        "Menu constrains syntactic choice; no uncontrolled generation comparison on same data; not proof of unconstrained model capability.",
+        "Native comparator is historical train-only nearest-neighbor policy, not strongest possible deterministic structured-intent implementation; explicit intent could be represented natively.",
+        "Two model routes select identical options; one tuned advice pass is local observation, not established robust gain.",
+        "Actual tool results included in advice prompts; semantic use incomplete. No independent verified witness qualification or replacement of original M04-L2 scope.",
+        "No new training, heldout or adoption."
+      ],
+      "disposition": "Original M04-L2 gate stays open. Reuse original native/base/tuned negative and current constrained proposal evidence. Legal menu eliminates invalid selection syntax by construction, not proof of domain correctness; both models identical focus choices, exact 4/8, correct request sets/facts 8/8; no explicit ASK, full native/base/tuned 0/0/1 of8. Do not promote. No further fit on this panel.",
+      "next": "Consolidate known boundary: explicit focus and request constraints belong to Interaction/Intent and typed Workflow where available, not generic DM2 interpretation. For truly residual tasks separate domain decision/interpretation from authority and native deterministic report. Use at least a materially distinct foundation/knowledge mechanism or non-fixed actual task with new frozen families; stronger native structured baseline, no more repeated menu/prompt tuning on this panel. Record current negative boundary in LR05 candidate catalog without marking LR04B/M04-L2 complete. Original required independent Q, original scope/thresholds remain."
     }
   }
 }
