@@ -6022,19 +6022,33 @@
     "q4DomainR1": {
       "id": "DM2-L-Q4-DOMAIN-R1",
       "issue": 1859,
-      "status": "ACTIVE_REGISTERED_RESEARCH_SUBDAG",
+      "status": "PAUSED_OWNER_WAIT_MT_PRUNING_PRACTICAL_COMPLETION",
       "path": "docs/product/DomainHarness_v0.11.10_DM2_L_Q4_DOMAIN_R1.json",
       "human": "docs/product/DomainHarness_v0.11.10_DM2_L_Q4_DOMAIN_R1.md",
       "nodes": 18,
       "edges": 29,
-      "ready": [
+      "ready": [],
+      "completed": 0,
+      "qualifiedCandidates": 0,
+      "policy": "Paused pending MT-Pruning practical completion and Owner resume; no original hard edges. New single-16GB Q4 target takes precedence over former large/hybrid target deployment.",
+      "paused": [
         "A01",
         "A02",
         "A03"
       ],
-      "completed": 0,
-      "qualifiedCandidates": 0,
-      "policy": "Additive research branch; no original node, edge, quality or adoption waiver. Scope-specific handoff via LR04B/LR05/M04-L2/M05-L/M04-T and original Q."
+      "dispatchAllowed": false,
+      "resume": "Explicit Owner direction after evidence of practical completion; audit latest MT-Pruning actual results and revise applicable contracts before dispatch. No automatic scheduling."
+    },
+    "dm2TargetDeployment": {
+      "status": "ACTIVE_OWNER_DM2_Q4_SINGLE_16GB_TARGET",
+      "effective": "2026-12-07",
+      "scope": "All new active DM2 model selection, development candidates and production deployment in R5.3. Historical evidence remains valid only in its original scope.",
+      "target": "Q4 quantized deployment on one 16 GB GPU, actual complete model inference workload within available device VRAM; model weights plus KV/cache, compute buffers, runtime and required representative context/concurrency. No model-size class above this target merely because a dedicated server or CPU/GPU hybrid exists.",
+      "screen": "Before downloads or expensive experiments, use exact checkpoint/quantization tensor bytes and runtime/backend support to estimate feasibility; do not assume nominal parameter count proves fit. Typical dense 7–14B candidates are a screening range only, not guaranteed, no hard parameter limit.",
+      "residency": "GPU-resident inference model; no mandatory offloading of model weight components to CPU/SSD or multi-GPU as a workaround to qualify. Normal host metadata/tokenization/I/O is allowed. Training/reference precision and training hardware are separate from inference target; no requirement to train in 16 GB. No reduction below Q4 merely to pass resource gate.",
+      "admission": "Freeze practical domain context and concurrency, backend/dtype and resource budgets before evaluating; verify exact Q4 candidate load, reload, real end-to-end inference peak VRAM with headroom, no OOM or forced weight offload; preserve all existing quality/authority/retention/independent qualification. Unknown or estimated-only fit cannot qualify.",
+      "researchException": "Large source models beyond target are not active DM2 deployment candidates. Q4-Domain R1 #1859 retained only as paused future research; after MT-Pruning practical completion and explicit resume, larger source/teacher baseline may be investigated under approved research contract, never automatically qualified as target DM2. No current Qwen4 download or execution.",
+      "next": "Continue active R5.3 within this target: refresh modern model portfolio, prioritize actual Q4 single-16GB-compatible candidates, strong native control and matched domain task; do not resume paused Q4-Domain or repeat failed Qwen3-1.7B recipes."
     }
   }
 }

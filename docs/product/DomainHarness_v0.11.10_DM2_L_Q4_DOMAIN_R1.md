@@ -1,10 +1,10 @@
 # DM2-L / Q4-Domain R1 — 大模型领域特化与压缩专项 Task DAG
 
-状态：ACTIVE_REGISTERED_RESEARCH_SUBDAG · #1859 · 父 R5.3 #1847 · PR #1855
+状态：PAUSED_OWNER_WAIT_MT_PRUNING_PRACTICAL_COMPLETION · #1859 · 父 R5.3 #1847 · PR #1855
 
 从能力足够的较大基础模型出发，按真实领域需求、模型机制和资源约束，建立可重复的领域模型特化与压缩体系；首个验证对象Qwen4-35B-A3B，Q4优先，非模型冠军或强制剪枝。
 
-**不是新运行体系。** 不改变原68节点、114静态边、2条件语言边及44已完成。Q4优先，V100 16GB仅研究部署目标，不以固定专家数或完全驻留替代业务质量。专项可负结果闭环；只有被选用的候选进入原资格链。
+**不是新运行体系。** 不改变原68节点、114静态边、2条件语言边及44已完成。Q4优先；旧部署设想由下方Owner调整覆盖。专项可负结果闭环；只有被选用的候选进入原资格链。
 
 ## 实施节点（18节点 / 29依赖边）
 
@@ -61,4 +61,13 @@ MT-Pruning当前R35，R34限定NO_GO，历史负结果保留；准确的逐文�
 
 examples/evolution/decision-model/q4-domain-r1/：manifests, reference, trace, masks, runtime, recipes, evaluation, receipts, method；GitHub code/manifest/receipt; large weights and trace shards durable storage with hashes, not Git blobs。
 
-首批 READY A01/A02/A03；无新推理/训练/候选资格。静态设计检查 15/15 通过，非独立审核或业务实测。机器合同 [JSON](DomainHarness_v0.11.10_DM2_L_Q4_DOMAIN_R1.json)。
+历史首批 READY A01/A02/A03（现均暂停）；无新推理/训练/候选资格。静态设计检查 15/15 通过，非独立审核或业务实测。机器合同 [JSON](DomainHarness_v0.11.10_DM2_L_Q4_DOMAIN_R1.json)。
+
+
+## Owner 调整 — Q4-Domain R1 暂停、DM2 单卡16GB目标（2026-12-07）
+
+**本节优先于此前较大模型、混合卸载及专项 READY 文字。** #1859 全部18节点暂停，READY=0，未执行/下载/训练。等待 MT-Pruning #30 当前及后继主线实际实践完成的证据，并由 Owner 明确恢复后再推进；不自动调度，不阻塞 R5.3。
+
+DM2 当前目标：Q4 量化后单张16GB GPU完整实际推理可运行。显存包括模型权重、KV/状态缓存、计算缓冲及运行时；以预先声明的真实领域上下文及并发实际峰值为准，不把依赖CPU/SSD权重卸载或多卡算作满足目标。正常CPU辅助不受限。训练/研究参考的精度与部署规格分离；不为适配显存默认降到Q3。7–14B Dense仅候选筛选估算，实际字节/架构/运行时决定准入，不保证适配。较大Qwen4源模型只保留为未来专项研究方向，当前不执行。所有原业务质量、实际工具链、独立资格及采用要求不变。主DAG68节点/44完成，专项18节点29边/0完成。
+
+机器DAG pauseChecks 9/9 通过。原任务内容作为未来研究设计保留，任何执行必须先解除全局暂停。
