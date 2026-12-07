@@ -2,6 +2,7 @@ import pathlib,json,sys,hashlib
 import numpy as np
 import gguf,jinja2
 from m172_common import messages
+from m172_math import make_directions,merge_factors
 def write_adapter(path,A,B,rank):
  w=gguf.GGUFWriter(path,"minicpm5_moe");w.add_type("adapter");w.add_string("adapter.type","lora");w.add_float32("adapter.lora.alpha",float(rank));w.add_tensor("blk.27.attn_output.weight.lora_a",np.ascontiguousarray(A,dtype=np.float32));w.add_tensor("blk.27.attn_output.weight.lora_b",np.ascontiguousarray(B,dtype=np.float32));w.write_header_to_file();w.write_kv_data_to_file();w.write_tensors_to_file();w.close()
 def prepare(model,train,cal,out):
@@ -15,9 +16,9 @@ def prepare(model,train,cal,out):
    msg=messages(x);prompt=j.render(messages=msg,tools=None,bos_token=bos,add_generation_prompt=True,enable_thinking=False);target=json.dumps(x["target"],sort_keys=True,separators=(",",":"));full=j.render(messages=msg+[{"role":"assistant","content":target}],tools=None,bos_token=bos,add_generation_prompt=False,enable_thinking=False);assert full==prompt+target+"<|im_end|>\n"
    q=p/(x["id"]+".prompt");u=p/(x["id"]+".full");q.write_text(prompt);u.write_text(full[:-1]);manifest.extend([x["id"],str(q),str(u)])
   (p/(split+".txt")).write_text("\n".join(manifest)+"\n")
- rng=np.random.default_rng(172);A=(rng.standard_normal((4,4096))/64).astype(np.float32);B=(rng.standard_normal((2048,4))*.05).astype(np.float32);np.savez(p/"directions.npz",A=A,B=B)
+ A,B=make_directions();np.savez(p/"directions.npz",A=A,B=B)
  for i in range(4):write_adapter(p/f"basis{i}.gguf",A[i:i+1],B[:,i:i+1],1)
 def merge(out,fit):
  p=pathlib.Path(out);x=json.loads(pathlib.Path(fit).read_text());w=np.load(p/"directions.npz");c=np.array(x["scales"],dtype=np.float32);assert x["trainCE"]<x["baseTrainCE"] and np.any(c!=0),"NO_GAIN"
- write_adapter(p/"adapter.gguf",w["A"],w["B"]*c,4);print("ADAPTER_SHA256="+hashlib.sha256((p/"adapter.gguf").read_bytes()).hexdigest(),flush=True)
+ A,B=merge_factors(w["A"],w["B"],c);write_adapter(p/"adapter.gguf",A,B,4);print("ADAPTER_SHA256="+hashlib.sha256((p/"adapter.gguf").read_bytes()).hexdigest(),flush=True)
 if __name__=="__main__":globals()[sys.argv[1]](*sys.argv[2:])

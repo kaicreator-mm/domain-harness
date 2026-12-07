@@ -1,6 +1,7 @@
 // Actual Q4 full-model forward finite-difference optimization in a fixed rank-4 internal subspace.
 #include "llama.h"
 #include "ggml-backend.h"
+#include "m172-search.hpp"
 #include <iostream>
 #include <fstream>
 #include <iomanip>
@@ -11,7 +12,7 @@
 #include <cmath>
 #include <algorithm>
 #include <iterator>
-using C=std::array<float,4>;
+using C=m172::Coordinates;
 void req(bool b,const char*m){if(!b)throw std::runtime_error(m);}
 std::string txt(const std::string&p){std::ifstream f(p,std::ios::binary);req(bool(f),"FILE");return {std::istreambuf_iterator<char>(f),{}};}
 std::vector<llama_token> tok(const llama_vocab*v,const std::string&s){std::vector<llama_token>t(2048);int n=llama_tokenize(v,s.data(),s.size(),t.data(),t.size(),false,true);req(n>0&&n<=1024,"TOKEN");t.resize(n);return t;}
@@ -26,11 +27,10 @@ int main(int argc,char**argv){try{
  auto*ctx=llama_init_from_model(m,cp);req(ctx,"CTX");std::array<llama_adapter_lora*,4>ad;for(int i=0;i<4;i++){ad[i]=llama_adapter_lora_init(m,argv[5+i]);req(ad[i],"INTERNAL_ADAPTER");}
  auto train=load(v,argv[2],6),cal=load(v,argv[3],3);int panels=0;
  auto loss=[&](const std::vector<Row>&rows,C c){req(llama_set_adapters_lora(ctx,ad.data(),4,c.data())==0,"SET");double sum=0;int tokens=0;for(auto&row:rows){llama_memory_clear(llama_get_memory(ctx),true);auto batch=llama_batch_init(row.t.size()-1,0,1);batch.n_tokens=row.t.size()-1;for(size_t i=0;i+1<row.t.size();i++){batch.token[i]=row.t[i];batch.pos[i]=i;batch.n_seq_id[i]=1;batch.seq_id[i][0]=0;batch.logits[i]=i+1>=row.prompt;}req(llama_decode(ctx,batch)==0,"DECODE");llama_batch_free(batch);llama_synchronize(ctx);for(size_t j=row.prompt;j<row.t.size();j++){auto*z=llama_get_logits_ith(ctx,j-1);req(z,"LOGITS");float max=*std::max_element(z,z+nv);double den=0;for(int k=0;k<nv;k++)den+=std::exp(double(z[k]-max));sum+=std::log(den)+max-z[row.t[j]];++tokens;}}++panels;req(panels<=21,"PANEL_BUDGET");req(tokens>0&&std::isfinite(sum),"LOSS");return sum/tokens;};
- // Zero-scale adapter equivalence against unadapted path (same graph runtime).
+ // Zero-scale starting point; actual unadapted parity is verified separately.
  C c{};double base=loss(train,c),cal0=loss(cal,c),best=base;std::cout<<std::setprecision(12)<<"BASE "<<base<<" CAL "<<cal0<<std::endl;
  std::ofstream out(argv[4]);req(bool(out),"OUTPUT");out<<std::setprecision(12);out<<"{\n\"baseTrainCE\":"<<base<<",\"baseCalCE\":"<<cal0<<",\"rounds\":[";
- for(int s=0;s<2;s++){C g{},next=c;double plus[4],minus[4];for(int i=0;i<4;i++){C a=c,b=c;a[i]+=1;b[i]-=1;plus[i]=loss(train,a);minus[i]=loss(train,b);g[i]=(plus[i]-minus[i])/2;next[i]=std::clamp(c[i]-(g[i]>0?.5f:g[i]<0?-.5f:0.f),-4.f,4.f);}
- double z=loss(train,next);bool accept=z<best;if(accept){best=z;c=next;}if(s)out<<",";out<<"{\"step\":"<<s+1<<",\"plus\":[";for(int i=0;i<4;i++)out<<(i?",":"")<<plus[i];out<<"],\"minus\":[";for(int i=0;i<4;i++)out<<(i?",":"")<<minus[i];out<<"],\"gradient\":[";for(int i=0;i<4;i++)out<<(i?",":"")<<g[i];out<<"],\"candidateCE\":"<<z<<",\"accepted\":"<<(accept?"true":"false")<<"}";out.flush();std::cout<<"ROUND "<<s+1<<" CANDIDATE "<<z<<" ACCEPT "<<accept<<std::endl;}
+ for(int s=0;s<2;s++){auto step=m172::step(c,best,[&](C q){return loss(train,q);});auto g=step.gradient;auto plus=step.plus,minus=step.minus;double z=step.candidateCE;bool accept=step.accepted;if(accept){best=z;c=step.next;}if(s)out<<",";out<<"{\"step\":"<<s+1<<",\"plus\":[";for(int i=0;i<4;i++)out<<(i?",":"")<<plus[i];out<<"],\"minus\":[";for(int i=0;i<4;i++)out<<(i?",":"")<<minus[i];out<<"],\"gradient\":[";for(int i=0;i<4;i++)out<<(i?",":"")<<g[i];out<<"],\"candidateCE\":"<<z<<",\"accepted\":"<<(accept?"true":"false")<<"}";out.flush();std::cout<<"ROUND "<<s+1<<" CANDIDATE "<<z<<" ACCEPT "<<accept<<std::endl;}
  double cal1=loss(cal,c);out<<"],\"scales\":[";for(int i=0;i<4;i++)out<<(i?",":"")<<c[i];out<<"],\"trainCE\":"<<best<<",\"calCE\":"<<cal1<<",\"panels\":"<<panels<<"}\n";out.close();
  llama_set_adapters_lora(ctx,nullptr,0,nullptr);llama_free(ctx);llama_model_free(m);llama_backend_free();return 0;
  }catch(const std::exception&e){std::cerr<<"M172_ERROR "<<e.what()<<std::endl;return 1;}}

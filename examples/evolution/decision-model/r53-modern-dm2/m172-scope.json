@@ -15,5 +15,22 @@
     "downloadBytes": 0,
     "panelAccounting": "2 initial train/cal + 2*(8 directional train + 1 candidate train) + 1 final cal = 21. Corrected before any GPU launch; reload/evaluation separate."
   },
-  "gate": "Actual nonzero internal-only parameter update and decrease in train CE, native reload parity in separate follow-up before qualification, clean unload; cal reported, no qualification. If negative, preserve; typed action evaluation separately and no old dev fit."
+  "gate": "Actual nonzero internal-only parameter update and decrease in train CE, native reload parity in separate follow-up before qualification, clean unload; cal reported, no qualification. If negative, preserve; typed action evaluation separately and no old dev fit.",
+  "reload": {
+    "budget": {
+      "maxAttempts": 1,
+      "maxGPUSeconds": 240,
+      "maxForwardPanels": 8,
+      "maxAssistantTokensPerSplit": 256
+    },
+    "method": "Same pinned model and identical teacher-forced token sequence, evaluate no adapter, four zero-scale bases, four fitted scales, merged rank4 scale1. Full vocabulary logits, per-split exact assistant-label count and CE; train and cal only, no dev. No selection.",
+    "thresholds": {
+      "zeroMaxAbsLogitError": 0.02,
+      "zeroMaxAbsCEDifference": 0.005,
+      "mergedMaxAbsLogitError": 0.1,
+      "mergedMaxAbsCEDifference": 0.02,
+      "minActualLogitDelta": 0.0001
+    },
+    "limits": "Local algebra tests do not establish llama.cpp reload correctness. Actual runner not compiled or executed yet."
+  }
 }
