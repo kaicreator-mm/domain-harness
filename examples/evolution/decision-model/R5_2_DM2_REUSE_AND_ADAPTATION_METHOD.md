@@ -273,3 +273,13 @@ Owner指定MiniCPM5-15B-A2.5B第一优先研究，非预定采用；先实际Fin
 ## M150-ADS — 独立复核接受后的受影响准入
 
 #1860/7482559917 ACCEPT_SCOPED P0/P1/P2=0/0/0，实际独立结构14/14、26原+9补充决策检查。以固定ADS4.18.0做exact intake/materiality/L1/L2/Task contract证据收敛，复用精确已接受设计范围，不把研究对象的未知运行/训练能力当产品架构已验证；历史<10B及旧文档明确待Owner授权后限定投影，原SDK/工具/质量/独立Q不变。实际native依赖回读无变化，#1860关闭、#1859全暂停。正式冻结/激活及实施dispatch待Owner最终确认；无新增审核、模型下载或执行。参见 docs/product/DomainHarness_v0.11.10_R5_3_MINICPM5_ADS_ADMISSION.md。
+
+
+## M151-FREEZE — Owner确认及受影响冻结
+
+
+
+## Owner 已确认的 R5.3 MiniCPM5 优先增量（M151-FREEZE，2026-12-07）
+Owner #1847/7482919085；独审 #1860/7482559917 ACCEPT_SCOPED；精确受审设计 46587ed09abd8ca1ec4f1e03344f3582971f43b3 / 952624ae2f2b6fc742be6d183f313e209cc53562，ADS 4.18.0 @ 2c395c55569fe2edf3f4135f12d3d069e526d0b7。**本节仅对新DM2研究范围优先于历史 few-B / <10B / 原Q8偏好等尺寸与目标形态表述；旧范围、receipt、角色职责和原质量/工具/授权/语言/独立Q全部保留。** 总参数严格<30B仅研究筛选，MiniCPM5-15B-A2.5B优先而非预定采用；最终Q4单张16GB完整GPU推理，实际代表负载、峰值+余量、重载、无强制CPU/SSD权重卸载/多卡/Q3规避；训练硬件可不同。MC02真实领域合同14字段、实际SDK/Workflow证据、强D0残余和有限资源预算先于成本型MC01；低成本只读预检可并行。MC03实际工具链和领域评价，MC04按因果缺口条件训练，MC05明确正负/无需模型边界，原M05-L→M04-QL→M06-L及M04-T/M07不豁免。#1859全暂停。Product/L2/Task DAG受影响范围由Owner明确冻结；不代表模型或实现已合格。正式DAG仍68节点/114静态边+2条件边/44完成。见 [冻结记录](https://github.com/kaicreator-mm/domain-harness/blob/implementation/v0.11.10-decision-model/docs/product/DomainHarness_v0.11.10_R5_3_MINICPM5_FREEZE.md) 与不可变已审核候选。
+
+方法：精确独立接受设计、受影响ADS证据与Owner确认绑定，按Product→L2→Task DAG顺序投影，旧文档保留历史并显式覆盖相关尺寸条款；实际资源和领域质量不由设计冻结证明。14/14静态检查。下一步MC02实际范围/证据及预算，先于下载。

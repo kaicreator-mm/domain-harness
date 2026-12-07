@@ -66,8 +66,8 @@ See [R5.3 full design](DomainHarness_v0.11.10_TASK_DAG_R5_3_REVIEW.md) and activ
 | LR03D | DM2 | LR02 | COMPLETE_SCOPED_OWNER_AUTHORIZED_FROZEN_RESEARCH_REFERENCE | 领域、流程、知识、工具轨迹与冻结研究参考 |
 | LR03I | DM2 | LR02 | COMPLETE_SCOPED_TECHNICAL_IMPLEMENTATION_FORMAL_REFERENCE_PENDING | 候选基模及必要知识/训练/工具适配实现 |
 | LR04A | DM2 | LR03D, LR03I | COMPLETE_SCOPED_ACTUAL_MATCHED_DEV_NEGATIVE_QUALITY_CAUSAL_RECIPE_READY | 多路线同任务低成本实际基线及失败归因 |
-| LR04B | DM2 | LR04A | IN_PROGRESS_R53_ACTUAL_TOOL_CHAIN_LOCAL_POSITIVE_OVERALL_QUALITY_FAIL | 针对性训练、知识/流程/语言及实际业务对比 |
-| LR05 | DM2 | LR04B | PENDING_DEPENDENCIES | Few-B多方案适用边界、可执行建设/部署模板 |
+| LR04B | DM2 | LR04A | IN_PROGRESS_R53_MINICPM5_PRIORITY_ACTIVE_MC02_SCOPE_PREPARATION | 针对性训练、知识/流程/语言及实际业务对比 |
+| LR05 | DM2 | LR04B | PENDING_DEPENDENCIES | DM2多方案适用边界、可执行建设/部署模板 |
 | ER01 | DM3 | M01-R | IN_PROGRESS_PUBLIC_VERSION_PRICE_METADATA | 教师/诊断/灰度/兜底技术与服务选项 |
 | ER02 | DM3 | ER01 | PENDING_DEPENDENCIES | 四类用途独立任务合同和授权边界 |
 | ER03D | DM3 | ER02 | PENDING_DEPENDENCIES | 专项数据与独立评价参考 |
@@ -286,3 +286,7 @@ DM2 当前目标：Q4 量化后单张16GB GPU完整实际推理可运行。显�
 
 ## M147 — modern <30B DM2 portfolio, Q4 single-16GiB target
 Actual HF API metadata and config check, 7 candidate dispositions: MiniCPM5-15B-A2.5B (Base/Midtrain/SFT/Final, latest priority, local Transformers mapping missing), Granite4.2-8B (first actual runtime candidate), Gemma4-12B (separate Base/IT GGUF), Qwen3.5-9B, LFM2.5-8B-A1B (license check), Prelude9B (watch, no pinned Q4), Qwen3.8-27B (defer resource). Five exact Q4_K_M artifact sizes, revisions and SHA pins. V100 real device/SM70, runtime static support, bitsandbytes absent; Granite actual partial header 363 tensors, 40 layers, expected 5347917952 bytes, actual partial 354082816, full SHA/runtime/quality pending. Bounded download job started, no GPU lease until full hash; no actual inference/training or original business gate completion. #1859 remains paused, 44/68 unchanged. [Portfolio](examples/evolution/decision-model/r53-modern-dm2/m147-modern-model-portfolio.json).
+
+
+## Owner 已确认的 R5.3 MiniCPM5 优先增量（M151-FREEZE，2026-12-07）
+Owner #1847/7482919085；独审 #1860/7482559917 ACCEPT_SCOPED；精确受审设计 46587ed09abd8ca1ec4f1e03344f3582971f43b3 / 952624ae2f2b6fc742be6d183f313e209cc53562，ADS 4.18.0 @ 2c395c55569fe2edf3f4135f12d3d069e526d0b7。**本节仅对新DM2研究范围优先于历史 few-B / <10B / 原Q8偏好等尺寸与目标形态表述；旧范围、receipt、角色职责和原质量/工具/授权/语言/独立Q全部保留。** 总参数严格<30B仅研究筛选，MiniCPM5-15B-A2.5B优先而非预定采用；最终Q4单张16GB完整GPU推理，实际代表负载、峰值+余量、重载、无强制CPU/SSD权重卸载/多卡/Q3规避；训练硬件可不同。MC02真实领域合同14字段、实际SDK/Workflow证据、强D0残余和有限资源预算先于成本型MC01；低成本只读预检可并行。MC03实际工具链和领域评价，MC04按因果缺口条件训练，MC05明确正负/无需模型边界，原M05-L→M04-QL→M06-L及M04-T/M07不豁免。#1859全暂停。Product/L2/Task DAG受影响范围由Owner明确冻结；不代表模型或实现已合格。正式DAG仍68节点/114静态边+2条件边/44完成。见 [冻结记录](https://github.com/kaicreator-mm/domain-harness/blob/implementation/v0.11.10-decision-model/docs/product/DomainHarness_v0.11.10_R5_3_MINICPM5_FREEZE.md) 与不可变已审核候选。
