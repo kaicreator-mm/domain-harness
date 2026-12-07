@@ -191,3 +191,6 @@ Actual Wikimedia Burmese training candidate: 109310 source articles scanned, 128
 
 ## M121 — M02-LA train-only candidate preparation
 186 passages screened by pinned Myanmar Tools; 128 appended grapheme tokens reduce same-train-text tokens 101347 to 54495, 100278 old IDs preserved, 120 en/zh replay rows unchanged. 60 my domain drafts from 16 original train families, native review pending. No model update or formal reference. M02-LA remains open, LR03D pending; 41/68 unchanged. [Receipt](../../examples/evolution/decision-model/r52-language/m121-preparation-execution.json).
+
+## M122 — actual vocabulary sidecar technical mechanism
+Olmicro base 100352 physical rows vs 100278 tokenizer IDs (74 padding rows); 128 logical extensions mapped to distinct append-only rows, untied input/output, 393216 trainable parameters. V100 actual 1 synthetic token-ID update, original weights unchanged, 3 old raw-logit controls exact, reload and generation parity exact. No language fit/qualification; M02-LA reference and LR03D pending, 41/68 unchanged. [Receipt](../../examples/evolution/decision-model/r52-language/m122-vocab-mechanism-execution.json).

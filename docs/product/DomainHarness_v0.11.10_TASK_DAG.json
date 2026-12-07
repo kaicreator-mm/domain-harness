@@ -358,6 +358,14 @@
         "formalFit": 0,
         "independentReference": "PENDING",
         "formalTraining": "NOT_AUTHORIZED"
+      },
+      "vocabularyMechanismPreparation": {
+        "receipt": "examples/evolution/decision-model/r52-language/m122-vocab-mechanism-execution.json",
+        "blob": "82ee9518c2f721d613f7d201c13783da6c66b0ee",
+        "status": "ACTUAL_VOCAB_SIDECAR_MECHANISM_PASS_FORMAL_LANGUAGE_REFERENCE_PENDING",
+        "trainableParameters": 393216,
+        "actualTechnicalUpdates": 1,
+        "formalFit": 0
       }
     },
     {
@@ -4579,7 +4587,10 @@
       "originalNode": "M02-LA",
       "compactScopeSeparate": true,
       "candidateReceipt": "examples/evolution/decision-model/r52-language/m121-preparation-execution.json",
-      "candidateBlob": "950263d82c5c26f07acaace5234fc679b9f7004f"
+      "candidateBlob": "950263d82c5c26f07acaace5234fc679b9f7004f",
+      "vocabMechanismReceipt": "examples/evolution/decision-model/r52-language/m122-vocab-mechanism-execution.json",
+      "vocabMechanismBlob": "82ee9518c2f721d613f7d201c13783da6c66b0ee",
+      "vocabMechanismStatus": "ACTUAL_VOCAB_SIDECAR_MECHANISM_PASS_FORMAL_LANGUAGE_REFERENCE_PENDING"
     }
   }
 }

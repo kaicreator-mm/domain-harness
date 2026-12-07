@@ -1,0 +1,1533 @@
+{
+  "schema": "dh-olmicro-vocab-sidecar/v1",
+  "baseVocabularyRows": 100352,
+  "oldLogicalTokens": 100278,
+  "basePaddingRowsPreserved": 74,
+  "newLogicalStart": 100278,
+  "newPhysicalAppendStart": 100352,
+  "newRows": 128,
+  "logicalVocabSize": 100406,
+  "physicalEquivalentRows": 100480,
+  "tieWordEmbeddings": false,
+  "runtime": "logical base ids 0..100277 + sidecar ids 100278..100405; base padding rows 100278..100351 are never emitted; no in-place resize",
+  "newTokens": [
+    {
+      "logicalId": 100278,
+      "physicalEquivalentId": 100352,
+      "text": "င်",
+      "oldIds": [
+        25870,
+        226,
+        25870,
+        118
+      ]
+    },
+    {
+      "logicalId": 100279,
+      "physicalEquivalentId": 100353,
+      "text": "ည်",
+      "oldIds": [
+        25870,
+        232,
+        25870,
+        118
+      ]
+    },
+    {
+      "logicalId": 100280,
+      "physicalEquivalentId": 100354,
+      "text": "စ်",
+      "oldIds": [
+        25870,
+        227,
+        25870,
+        118
+      ]
+    },
+    {
+      "logicalId": 100281,
+      "physicalEquivalentId": 100355,
+      "text": "က်",
+      "oldIds": [
+        25870,
+        222,
+        25870,
+        118
+      ]
+    },
+    {
+      "logicalId": 100282,
+      "physicalEquivalentId": 100356,
+      "text": "န်",
+      "oldIds": [
+        25870,
+        242,
+        25870,
+        118
+      ]
+    },
+    {
+      "logicalId": 100283,
+      "physicalEquivalentId": 100357,
+      "text": "ပ်",
+      "oldIds": [
+        25870,
+        243,
+        25870,
+        118
+      ]
+    },
+    {
+      "logicalId": 100284,
+      "physicalEquivalentId": 100358,
+      "text": "ရွ",
+      "oldIds": [
+        25870,
+        249,
+        25870,
+        121
+      ]
+    },
+    {
+      "logicalId": 100285,
+      "physicalEquivalentId": 100359,
+      "text": "တ်",
+      "oldIds": [
+        25870,
+        238,
+        25870,
+        118
+      ]
+    },
+    {
+      "logicalId": 100286,
+      "physicalEquivalentId": 100360,
+      "text": "ဖြ",
+      "oldIds": [
+        25870,
+        244,
+        25870,
+        120
+      ]
+    },
+    {
+      "logicalId": 100287,
+      "physicalEquivalentId": 100361,
+      "text": "ယ်",
+      "oldIds": [
+        25870,
+        248,
+        25870,
+        118
+      ]
+    },
+    {
+      "logicalId": 100288,
+      "physicalEquivalentId": 100362,
+      "text": "စု",
+      "oldIds": [
+        25870,
+        227,
+        25870,
+        107
+      ]
+    },
+    {
+      "logicalId": 100289,
+      "physicalEquivalentId": 100363,
+      "text": "တွ",
+      "oldIds": [
+        25870,
+        238,
+        25870,
+        121
+      ]
+    },
+    {
+      "logicalId": 100290,
+      "physicalEquivalentId": 100364,
+      "text": "င့်",
+      "oldIds": [
+        25870,
+        226,
+        25870,
+        115,
+        25870,
+        118
+      ]
+    },
+    {
+      "logicalId": 100291,
+      "physicalEquivalentId": 100365,
+      "text": "မျ",
+      "oldIds": [
+        25870,
+        247,
+        25870,
+        119
+      ]
+    },
+    {
+      "logicalId": 100292,
+      "physicalEquivalentId": 100366,
+      "text": "ကို",
+      "oldIds": [
+        25870,
+        222,
+        25870,
+        255,
+        25870,
+        107
+      ]
+    },
+    {
+      "logicalId": 100293,
+      "physicalEquivalentId": 100367,
+      "text": "မှ",
+      "oldIds": [
+        25870,
+        247,
+        25870,
+        122
+      ]
+    },
+    {
+      "logicalId": 100294,
+      "physicalEquivalentId": 100368,
+      "text": "နေ",
+      "oldIds": [
+        25870,
+        242,
+        25870,
+        109
+      ]
+    },
+    {
+      "logicalId": 100295,
+      "physicalEquivalentId": 100369,
+      "text": "ရှိ",
+      "oldIds": [
+        25870,
+        249,
+        25870,
+        122,
+        25870,
+        255
+      ]
+    },
+    {
+      "logicalId": 100296,
+      "physicalEquivalentId": 100370,
+      "text": "ကျေ",
+      "oldIds": [
+        25870,
+        222,
+        25870,
+        119,
+        25870,
+        109
+      ]
+    },
+    {
+      "logicalId": 100297,
+      "physicalEquivalentId": 100371,
+      "text": "နှ",
+      "oldIds": [
+        25870,
+        242,
+        25870,
+        122
+      ]
+    },
+    {
+      "logicalId": 100298,
+      "physicalEquivalentId": 100372,
+      "text": "သေ",
+      "oldIds": [
+        25870,
+        252,
+        25870,
+        109
+      ]
+    },
+    {
+      "logicalId": 100299,
+      "physicalEquivalentId": 100373,
+      "text": "မ်",
+      "oldIds": [
+        25870,
+        247,
+        25870,
+        118
+      ]
+    },
+    {
+      "logicalId": 100300,
+      "physicalEquivalentId": 100374,
+      "text": "အု",
+      "oldIds": [
+        25870,
+        94,
+        25870,
+        107
+      ]
+    },
+    {
+      "logicalId": 100301,
+      "physicalEquivalentId": 100375,
+      "text": "တေ",
+      "oldIds": [
+        25870,
+        238,
+        25870,
+        109
+      ]
+    },
+    {
+      "logicalId": 100302,
+      "physicalEquivalentId": 100376,
+      "text": "ာ်",
+      "oldIds": [
+        25870,
+        105,
+        25870,
+        118
+      ]
+    },
+    {
+      "logicalId": 100303,
+      "physicalEquivalentId": 100377,
+      "text": "ရေ",
+      "oldIds": [
+        25870,
+        249,
+        25870,
+        109
+      ]
+    },
+    {
+      "logicalId": 100304,
+      "physicalEquivalentId": 100378,
+      "text": "ပေ",
+      "oldIds": [
+        25870,
+        243,
+        25870,
+        109
+      ]
+    },
+    {
+      "logicalId": 100305,
+      "physicalEquivalentId": 100379,
+      "text": "မြို့",
+      "oldIds": [
+        25870,
+        247,
+        25870,
+        120,
+        25870,
+        255,
+        25870,
+        107,
+        25870,
+        115
+      ]
+    },
+    {
+      "logicalId": 100306,
+      "physicalEquivalentId": 100380,
+      "text": "ပြ",
+      "oldIds": [
+        25870,
+        243,
+        25870,
+        120
+      ]
+    },
+    {
+      "logicalId": 100307,
+      "physicalEquivalentId": 100381,
+      "text": "ကု",
+      "oldIds": [
+        25870,
+        222,
+        25870,
+        107
+      ]
+    },
+    {
+      "logicalId": 100308,
+      "physicalEquivalentId": 100382,
+      "text": "ကြ",
+      "oldIds": [
+        25870,
+        222,
+        25870,
+        120
+      ]
+    },
+    {
+      "logicalId": 100309,
+      "physicalEquivalentId": 100383,
+      "text": "တို",
+      "oldIds": [
+        25870,
+        238,
+        25870,
+        255,
+        25870,
+        107
+      ]
+    },
+    {
+      "logicalId": 100310,
+      "physicalEquivalentId": 100384,
+      "text": "ရို",
+      "oldIds": [
+        25870,
+        249,
+        25870,
+        255,
+        25870,
+        107
+      ]
+    },
+    {
+      "logicalId": 100311,
+      "physicalEquivalentId": 100385,
+      "text": "ခေ",
+      "oldIds": [
+        25870,
+        223,
+        25870,
+        109
+      ]
+    },
+    {
+      "logicalId": 100312,
+      "physicalEquivalentId": 100386,
+      "text": "ရှ",
+      "oldIds": [
+        25870,
+        249,
+        25870,
+        122
+      ]
+    },
+    {
+      "logicalId": 100313,
+      "physicalEquivalentId": 100387,
+      "text": "ကျ",
+      "oldIds": [
+        25870,
+        222,
+        25870,
+        119
+      ]
+    },
+    {
+      "logicalId": 100314,
+      "physicalEquivalentId": 100388,
+      "text": "ခဲ့",
+      "oldIds": [
+        25870,
+        223,
+        25870,
+        110,
+        25870,
+        115
+      ]
+    },
+    {
+      "logicalId": 100315,
+      "physicalEquivalentId": 100389,
+      "text": "နို",
+      "oldIds": [
+        25870,
+        242,
+        25870,
+        255,
+        25870,
+        107
+      ]
+    },
+    {
+      "logicalId": 100316,
+      "physicalEquivalentId": 100390,
+      "text": "ထို",
+      "oldIds": [
+        25870,
+        239,
+        25870,
+        255,
+        25870,
+        107
+      ]
+    },
+    {
+      "logicalId": 100317,
+      "physicalEquivalentId": 100391,
+      "text": "လေ",
+      "oldIds": [
+        25870,
+        250,
+        25870,
+        109
+      ]
+    },
+    {
+      "logicalId": 100318,
+      "physicalEquivalentId": 100392,
+      "text": "လူ",
+      "oldIds": [
+        25870,
+        250,
+        25870,
+        108
+      ]
+    },
+    {
+      "logicalId": 100319,
+      "physicalEquivalentId": 100393,
+      "text": "ကြီ",
+      "oldIds": [
+        25870,
+        222,
+        25870,
+        120,
+        25870,
+        106
+      ]
+    },
+    {
+      "logicalId": 100320,
+      "physicalEquivalentId": 100394,
+      "text": "တို့",
+      "oldIds": [
+        25870,
+        238,
+        25870,
+        255,
+        25870,
+        107,
+        25870,
+        115
+      ]
+    },
+    {
+      "logicalId": 100321,
+      "physicalEquivalentId": 100395,
+      "text": "မြ",
+      "oldIds": [
+        25870,
+        247,
+        25870,
+        120
+      ]
+    },
+    {
+      "logicalId": 100322,
+      "physicalEquivalentId": 100396,
+      "text": "ဒေ",
+      "oldIds": [
+        25870,
+        240,
+        25870,
+        109
+      ]
+    },
+    {
+      "logicalId": 100323,
+      "physicalEquivalentId": 100397,
+      "text": "ခု",
+      "oldIds": [
+        25870,
+        223,
+        25870,
+        107
+      ]
+    },
+    {
+      "logicalId": 100324,
+      "physicalEquivalentId": 100398,
+      "text": "ည့်",
+      "oldIds": [
+        25870,
+        232,
+        25870,
+        115,
+        25870,
+        118
+      ]
+    },
+    {
+      "logicalId": 100325,
+      "physicalEquivalentId": 100399,
+      "text": "သို့",
+      "oldIds": [
+        25870,
+        252,
+        25870,
+        255,
+        25870,
+        107,
+        25870,
+        115
+      ]
+    },
+    {
+      "logicalId": 100326,
+      "physicalEquivalentId": 100400,
+      "text": "သူ",
+      "oldIds": [
+        25870,
+        252,
+        25870,
+        108
+      ]
+    },
+    {
+      "logicalId": 100327,
+      "physicalEquivalentId": 100401,
+      "text": "ခြ",
+      "oldIds": [
+        25870,
+        223,
+        25870,
+        120
+      ]
+    },
+    {
+      "logicalId": 100328,
+      "physicalEquivalentId": 100402,
+      "text": "ပြီ",
+      "oldIds": [
+        25870,
+        243,
+        25870,
+        120,
+        25870,
+        106
+      ]
+    },
+    {
+      "logicalId": 100329,
+      "physicalEquivalentId": 100403,
+      "text": "ပို",
+      "oldIds": [
+        25870,
+        243,
+        25870,
+        255,
+        25870,
+        107
+      ]
+    },
+    {
+      "logicalId": 100330,
+      "physicalEquivalentId": 100404,
+      "text": "ဆို",
+      "oldIds": [
+        25870,
+        228,
+        25870,
+        255,
+        25870,
+        107
+      ]
+    },
+    {
+      "logicalId": 100331,
+      "physicalEquivalentId": 100405,
+      "text": "မျို",
+      "oldIds": [
+        25870,
+        247,
+        25870,
+        119,
+        25870,
+        255,
+        25870,
+        107
+      ]
+    },
+    {
+      "logicalId": 100332,
+      "physicalEquivalentId": 100406,
+      "text": "ကြေ",
+      "oldIds": [
+        25870,
+        222,
+        25870,
+        120,
+        25870,
+        109
+      ]
+    },
+    {
+      "logicalId": 100333,
+      "physicalEquivalentId": 100407,
+      "text": "ကေ",
+      "oldIds": [
+        25870,
+        222,
+        25870,
+        109
+      ]
+    },
+    {
+      "logicalId": 100334,
+      "physicalEquivalentId": 100408,
+      "text": "ငံ",
+      "oldIds": [
+        25870,
+        226,
+        25870,
+        114
+      ]
+    },
+    {
+      "logicalId": 100335,
+      "physicalEquivalentId": 100409,
+      "text": "ပြု",
+      "oldIds": [
+        25870,
+        243,
+        25870,
+        120,
+        25870,
+        107
+      ]
+    },
+    {
+      "logicalId": 100336,
+      "physicalEquivalentId": 100410,
+      "text": "မြေ",
+      "oldIds": [
+        25870,
+        247,
+        25870,
+        120,
+        25870,
+        109
+      ]
+    },
+    {
+      "logicalId": 100337,
+      "physicalEquivalentId": 100411,
+      "text": "သိ",
+      "oldIds": [
+        25870,
+        252,
+        25870,
+        255
+      ]
+    },
+    {
+      "logicalId": 100338,
+      "physicalEquivalentId": 100412,
+      "text": "ဟု",
+      "oldIds": [
+        25870,
+        253,
+        25870,
+        107
+      ]
+    },
+    {
+      "logicalId": 100339,
+      "physicalEquivalentId": 100413,
+      "text": "မေ",
+      "oldIds": [
+        25870,
+        247,
+        25870,
+        109
+      ]
+    },
+    {
+      "logicalId": 100340,
+      "physicalEquivalentId": 100414,
+      "text": "ရီ",
+      "oldIds": [
+        25870,
+        249,
+        25870,
+        106
+      ]
+    },
+    {
+      "logicalId": 100341,
+      "physicalEquivalentId": 100415,
+      "text": "ဆေ",
+      "oldIds": [
+        25870,
+        228,
+        25870,
+        109
+      ]
+    },
+    {
+      "logicalId": 100342,
+      "physicalEquivalentId": 100416,
+      "text": "ချ",
+      "oldIds": [
+        25870,
+        223,
+        25870,
+        119
+      ]
+    },
+    {
+      "logicalId": 100343,
+      "physicalEquivalentId": 100417,
+      "text": "တီ",
+      "oldIds": [
+        25870,
+        238,
+        25870,
+        106
+      ]
+    },
+    {
+      "logicalId": 100344,
+      "physicalEquivalentId": 100418,
+      "text": "မို",
+      "oldIds": [
+        25870,
+        247,
+        25870,
+        255,
+        25870,
+        107
+      ]
+    },
+    {
+      "logicalId": 100345,
+      "physicalEquivalentId": 100419,
+      "text": "ါ်",
+      "oldIds": [
+        25870,
+        104,
+        25870,
+        118
+      ]
+    },
+    {
+      "logicalId": 100346,
+      "physicalEquivalentId": 100420,
+      "text": "ဆုံ",
+      "oldIds": [
+        25870,
+        228,
+        25870,
+        107,
+        25870,
+        114
+      ]
+    },
+    {
+      "logicalId": 100347,
+      "physicalEquivalentId": 100421,
+      "text": "ရိ",
+      "oldIds": [
+        25870,
+        249,
+        25870,
+        255
+      ]
+    },
+    {
+      "logicalId": 100348,
+      "physicalEquivalentId": 100422,
+      "text": "စွ",
+      "oldIds": [
+        25870,
+        227,
+        25870,
+        121
+      ]
+    },
+    {
+      "logicalId": 100349,
+      "physicalEquivalentId": 100423,
+      "text": "မိ",
+      "oldIds": [
+        25870,
+        247,
+        25870,
+        255
+      ]
+    },
+    {
+      "logicalId": 100350,
+      "physicalEquivalentId": 100424,
+      "text": "ကွ",
+      "oldIds": [
+        25870,
+        222,
+        25870,
+        121
+      ]
+    },
+    {
+      "logicalId": 100351,
+      "physicalEquivalentId": 100425,
+      "text": "မှု",
+      "oldIds": [
+        25870,
+        247,
+        25870,
+        122,
+        25870,
+        107
+      ]
+    },
+    {
+      "logicalId": 100352,
+      "physicalEquivalentId": 100426,
+      "text": "လွ",
+      "oldIds": [
+        25870,
+        250,
+        25870,
+        121
+      ]
+    },
+    {
+      "logicalId": 100353,
+      "physicalEquivalentId": 100427,
+      "text": "န့်",
+      "oldIds": [
+        25870,
+        242,
+        25870,
+        115,
+        25870,
+        118
+      ]
+    },
+    {
+      "logicalId": 100354,
+      "physicalEquivalentId": 100428,
+      "text": "ခံ",
+      "oldIds": [
+        25870,
+        223,
+        25870,
+        114
+      ]
+    },
+    {
+      "logicalId": 100355,
+      "physicalEquivalentId": 100429,
+      "text": "စိ",
+      "oldIds": [
+        25870,
+        227,
+        25870,
+        255
+      ]
+    },
+    {
+      "logicalId": 100356,
+      "physicalEquivalentId": 100430,
+      "text": "ဘု",
+      "oldIds": [
+        25870,
+        246,
+        25870,
+        107
+      ]
+    },
+    {
+      "logicalId": 100357,
+      "physicalEquivalentId": 100431,
+      "text": "သွ",
+      "oldIds": [
+        25870,
+        252,
+        25870,
+        121
+      ]
+    },
+    {
+      "logicalId": 100358,
+      "physicalEquivalentId": 100432,
+      "text": "ခြေ",
+      "oldIds": [
+        25870,
+        223,
+        25870,
+        120,
+        25870,
+        109
+      ]
+    },
+    {
+      "logicalId": 100359,
+      "physicalEquivalentId": 100433,
+      "text": "ဆီ",
+      "oldIds": [
+        25870,
+        228,
+        25870,
+        106
+      ]
+    },
+    {
+      "logicalId": 100360,
+      "physicalEquivalentId": 100434,
+      "text": "ထွ",
+      "oldIds": [
+        25870,
+        239,
+        25870,
+        121
+      ]
+    },
+    {
+      "logicalId": 100361,
+      "physicalEquivalentId": 100435,
+      "text": "လု",
+      "oldIds": [
+        25870,
+        250,
+        25870,
+        107
+      ]
+    },
+    {
+      "logicalId": 100362,
+      "physicalEquivalentId": 100436,
+      "text": "ာ့",
+      "oldIds": [
+        25870,
+        105,
+        25870,
+        115
+      ]
+    },
+    {
+      "logicalId": 100363,
+      "physicalEquivalentId": 100437,
+      "text": "ခို",
+      "oldIds": [
+        25870,
+        223,
+        25870,
+        255,
+        25870,
+        107
+      ]
+    },
+    {
+      "logicalId": 100364,
+      "physicalEquivalentId": 100438,
+      "text": "ထိ",
+      "oldIds": [
+        25870,
+        239,
+        25870,
+        255
+      ]
+    },
+    {
+      "logicalId": 100365,
+      "physicalEquivalentId": 100439,
+      "text": "ပုံ",
+      "oldIds": [
+        25870,
+        243,
+        25870,
+        107,
+        25870,
+        114
+      ]
+    },
+    {
+      "logicalId": 100366,
+      "physicalEquivalentId": 100440,
+      "text": "မူ",
+      "oldIds": [
+        25870,
+        247,
+        25870,
+        108
+      ]
+    },
+    {
+      "logicalId": 100367,
+      "physicalEquivalentId": 100441,
+      "text": "အေ",
+      "oldIds": [
+        25870,
+        94,
+        25870,
+        109
+      ]
+    },
+    {
+      "logicalId": 100368,
+      "physicalEquivalentId": 100442,
+      "text": "ခွ",
+      "oldIds": [
+        25870,
+        223,
+        25870,
+        121
+      ]
+    },
+    {
+      "logicalId": 100369,
+      "physicalEquivalentId": 100443,
+      "text": "စီ",
+      "oldIds": [
+        25870,
+        227,
+        25870,
+        106
+      ]
+    },
+    {
+      "logicalId": 100370,
+      "physicalEquivalentId": 100444,
+      "text": "မီ",
+      "oldIds": [
+        25870,
+        247,
+        25870,
+        106
+      ]
+    },
+    {
+      "logicalId": 100371,
+      "physicalEquivalentId": 100445,
+      "text": "ရု",
+      "oldIds": [
+        25870,
+        249,
+        25870,
+        107
+      ]
+    },
+    {
+      "logicalId": 100372,
+      "physicalEquivalentId": 100446,
+      "text": "ရွှေ",
+      "oldIds": [
+        25870,
+        249,
+        25870,
+        121,
+        25870,
+        122,
+        25870,
+        109
+      ]
+    },
+    {
+      "logicalId": 100373,
+      "physicalEquivalentId": 100447,
+      "text": "လို",
+      "oldIds": [
+        25870,
+        250,
+        25870,
+        255,
+        25870,
+        107
+      ]
+    },
+    {
+      "logicalId": 100374,
+      "physicalEquivalentId": 100448,
+      "text": "လျှ",
+      "oldIds": [
+        25870,
+        250,
+        25870,
+        119,
+        25870,
+        122
+      ]
+    },
+    {
+      "logicalId": 100375,
+      "physicalEquivalentId": 100449,
+      "text": "စေ",
+      "oldIds": [
+        25870,
+        227,
+        25870,
+        109
+      ]
+    },
+    {
+      "logicalId": 100376,
+      "physicalEquivalentId": 100450,
+      "text": "ချု",
+      "oldIds": [
+        25870,
+        223,
+        25870,
+        119,
+        25870,
+        107
+      ]
+    },
+    {
+      "logicalId": 100377,
+      "physicalEquivalentId": 100451,
+      "text": "သုံ",
+      "oldIds": [
+        25870,
+        252,
+        25870,
+        107,
+        25870,
+        114
+      ]
+    },
+    {
+      "logicalId": 100378,
+      "physicalEquivalentId": 100452,
+      "text": "နေ့",
+      "oldIds": [
+        25870,
+        242,
+        25870,
+        109,
+        25870,
+        115
+      ]
+    },
+    {
+      "logicalId": 100379,
+      "physicalEquivalentId": 100453,
+      "text": "လုံ",
+      "oldIds": [
+        25870,
+        250,
+        25870,
+        107,
+        25870,
+        114
+      ]
+    },
+    {
+      "logicalId": 100380,
+      "physicalEquivalentId": 100454,
+      "text": "နီ",
+      "oldIds": [
+        25870,
+        242,
+        25870,
+        106
+      ]
+    },
+    {
+      "logicalId": 100381,
+      "physicalEquivalentId": 100455,
+      "text": "ရှေ့",
+      "oldIds": [
+        25870,
+        249,
+        25870,
+        122,
+        25870,
+        109,
+        25870,
+        115
+      ]
+    },
+    {
+      "logicalId": 100382,
+      "physicalEquivalentId": 100456,
+      "text": "ဉ်",
+      "oldIds": [
+        25870,
+        231,
+        25870,
+        118
+      ]
+    },
+    {
+      "logicalId": 100383,
+      "physicalEquivalentId": 100457,
+      "text": "ချို",
+      "oldIds": [
+        25870,
+        223,
+        25870,
+        119,
+        25870,
+        255,
+        25870,
+        107
+      ]
+    },
+    {
+      "logicalId": 100384,
+      "physicalEquivalentId": 100458,
+      "text": "တိ",
+      "oldIds": [
+        25870,
+        238,
+        25870,
+        255
+      ]
+    },
+    {
+      "logicalId": 100385,
+      "physicalEquivalentId": 100459,
+      "text": "လှ",
+      "oldIds": [
+        25870,
+        250,
+        25870,
+        122
+      ]
+    },
+    {
+      "logicalId": 100386,
+      "physicalEquivalentId": 100460,
+      "text": "အို",
+      "oldIds": [
+        25870,
+        94,
+        25870,
+        255,
+        25870,
+        107
+      ]
+    },
+    {
+      "logicalId": 100387,
+      "physicalEquivalentId": 100461,
+      "text": "ထူ",
+      "oldIds": [
+        25870,
+        239,
+        25870,
+        108
+      ]
+    },
+    {
+      "logicalId": 100388,
+      "physicalEquivalentId": 100462,
+      "text": "ထေ",
+      "oldIds": [
+        25870,
+        239,
+        25870,
+        109
+      ]
+    },
+    {
+      "logicalId": 100389,
+      "physicalEquivalentId": 100463,
+      "text": "လ်",
+      "oldIds": [
+        25870,
+        250,
+        25870,
+        118
+      ]
+    },
+    {
+      "logicalId": 100390,
+      "physicalEquivalentId": 100464,
+      "text": "ပု",
+      "oldIds": [
+        25870,
+        243,
+        25870,
+        107
+      ]
+    },
+    {
+      "logicalId": 100391,
+      "physicalEquivalentId": 100465,
+      "text": "ပဲ",
+      "oldIds": [
+        25870,
+        243,
+        25870,
+        110
+      ]
+    },
+    {
+      "logicalId": 100392,
+      "physicalEquivalentId": 100466,
+      "text": "ဖွဲ့",
+      "oldIds": [
+        25870,
+        244,
+        25870,
+        121,
+        25870,
+        110,
+        25870,
+        115
+      ]
+    },
+    {
+      "logicalId": 100393,
+      "physicalEquivalentId": 100467,
+      "text": "ဟို",
+      "oldIds": [
+        25870,
+        253,
+        25870,
+        255,
+        25870,
+        107
+      ]
+    },
+    {
+      "logicalId": 100394,
+      "physicalEquivalentId": 100468,
+      "text": "ဂျ",
+      "oldIds": [
+        25870,
+        224,
+        25870,
+        119
+      ]
+    },
+    {
+      "logicalId": 100395,
+      "physicalEquivalentId": 100469,
+      "text": "စ္စ",
+      "oldIds": [
+        25870,
+        227,
+        25870,
+        117,
+        25870,
+        227
+      ]
+    },
+    {
+      "logicalId": 100396,
+      "physicalEquivalentId": 100470,
+      "text": "ပွ",
+      "oldIds": [
+        25870,
+        243,
+        25870,
+        121
+      ]
+    },
+    {
+      "logicalId": 100397,
+      "physicalEquivalentId": 100471,
+      "text": "ဝေ",
+      "oldIds": [
+        25870,
+        251,
+        25870,
+        109
+      ]
+    },
+    {
+      "logicalId": 100398,
+      "physicalEquivalentId": 100472,
+      "text": "ခူ",
+      "oldIds": [
+        25870,
+        223,
+        25870,
+        108
+      ]
+    },
+    {
+      "logicalId": 100399,
+      "physicalEquivalentId": 100473,
+      "text": "ပွဲ",
+      "oldIds": [
+        25870,
+        243,
+        25870,
+        121,
+        25870,
+        110
+      ]
+    },
+    {
+      "logicalId": 100400,
+      "physicalEquivalentId": 100474,
+      "text": "အီ",
+      "oldIds": [
+        25870,
+        94,
+        25870,
+        106
+      ]
+    },
+    {
+      "logicalId": 100401,
+      "physicalEquivalentId": 100475,
+      "text": "ကူ",
+      "oldIds": [
+        25870,
+        222,
+        25870,
+        108
+      ]
+    },
+    {
+      "logicalId": 100402,
+      "physicalEquivalentId": 100476,
+      "text": "ကျို",
+      "oldIds": [
+        25870,
+        222,
+        25870,
+        119,
+        25870,
+        255,
+        25870,
+        107
+      ]
+    },
+    {
+      "logicalId": 100403,
+      "physicalEquivalentId": 100477,
+      "text": "န္တ",
+      "oldIds": [
+        25870,
+        242,
+        25870,
+        117,
+        25870,
+        238
+      ]
+    },
+    {
+      "logicalId": 100404,
+      "physicalEquivalentId": 100478,
+      "text": "ပြေ",
+      "oldIds": [
+        25870,
+        243,
+        25870,
+        120,
+        25870,
+        109
+      ]
+    },
+    {
+      "logicalId": 100405,
+      "physicalEquivalentId": 100479,
+      "text": "ဖွ",
+      "oldIds": [
+        25870,
+        244,
+        25870,
+        121
+      ]
+    }
+  ]
+}
