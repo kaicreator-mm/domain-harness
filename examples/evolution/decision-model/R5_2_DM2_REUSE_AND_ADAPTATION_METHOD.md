@@ -384,3 +384,7 @@ M166冻结dev两族4行，真实8唯一原生调用，所有路线共享同一�
 
 ### M173B — Preserve representation-specific parity; optimize decision gain not loss
 独立复载未合并非零系数栈，16→11 实际激活，train/cal max logit error 7.629e-6 / 5.722e-6，zero exact，独立重载 15.96s/9669MiB；不改变 M173 合并失败。实际相同 prompt/schema 16 triple、48 generation、token parity48/48，29/29+KV GPU，15.06s/9515MiB；基模/M171旧head/M173B condition 9/8/8 of12，action10/10/10，joint8/7/7，paired both3/2/2，retention4/4 each，escalate6/6 each。16 坐标实际优化虽然降低 CE，未提高决策，基模联合准确还高1条。不能以 loss/重载/完整运行替代业务收益；不要继续只扩随机子空间，应优先有梯度的冻结前缀/末层可训练路线及匹配同一新训练面板的head对照，并以误差驱动新家族数据/目标。现有 M171 旧head对照并非同面板重训；不作优化方法因果结论。合成参考非独立，无 heldout/真实业务副作用，无资格/采用。原 gate、44/68、#1859 pause 不变。
+
+
+### M174 — Native boundary capture, gradient feasibility and quantization-aware parity
+实际 V100 原始 Q4 full model 最末层 attn_gated、ffn_inp、ffn_norm、top16 route、FFN output 和 result_norm/full vocabulary logits 截取成功；2 序列/4 目标 token，9619MiB、2.23s 清洁卸载。CPU float32 dequant replay 实际包含动态 sigmoid top16、shared expert、RMS、全词表 head，31 个专家实际解量化，峰值 RSS3801.95MiB；B=0 时8192个非零 B gradient，有限差分误差0.0002543，A 初始不更新。两组 absolute forward gate 均失败（seq0 RMS .034015>.03；seq1 CE .036231>.02），路由集合相同。M174B 独立原生基线锚定并实际正负 rank4 probe，不是训练；V100 两次重载，9621MiB、4.35s，四组 perturbation relative error .8478–.9293、cosine .4040–.5304，4/4 CE方向相同却0/4 full gate 通过。保留两种失败；基线锚定不能替代非零扰动验证，CPU gradient 不能宣称 GPU backward，更不能用两条技术样本或低 CE 证明业务收益。优先隔离量化FFN/head误差、native repeat-noise、量化感知/STE 或 native forward + measured surrogate gradient，再依据新冻结阈值准入训练；不继续扩大随机系数。66/66 原始文件SHA验证并归档，不使用旧dev、不生成业务训练适配器，无新业务评价或资格，44/68及原门槛不变。

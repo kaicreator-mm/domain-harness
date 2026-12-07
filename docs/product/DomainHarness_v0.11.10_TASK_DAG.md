@@ -393,3 +393,7 @@ Node22 tests9/9; actual14 model calls/8 unique native receipts, exact8/8, ASK2/2
 
 ### M173B actual scoped result
 Unmerged stack independent reload passed; 48 actual matched generations. Base/M171/M173B condition 9/8/8, action 10/10/10, joint 8/7/7 of 12; retention 4/4 each. No demonstrated business gain or qualification. [Receipt](../../examples/evolution/decision-model/r53-modern-dm2/m173b-terminal.json). Original merged parity failure preserved, gates and 44/68 unchanged.
+
+
+### M174 actual technical result
+V100 native final-layer capture and CPU differentiable suffix gradient probe passed; absolute dequant replay 0/2 and anchored nonzero perturbation 0/4 failed. No business fit/eval or qualification. [Receipt](../../examples/evolution/decision-model/r53-modern-dm2/m174-terminal.json). Original gates and 44/68 unchanged.

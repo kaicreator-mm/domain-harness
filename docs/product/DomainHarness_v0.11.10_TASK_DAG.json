@@ -9080,6 +9080,17 @@
         }
       },
       "originalGates": "UNCHANGED"
+    },
+    "m174": {
+      "status": "ACTUAL_NATIVE_CAPTURE_AND_GRADIENT_PASS_QUANTIZED_REPLAY_AND_PERTURBATION_GATE_FAIL",
+      "receipt": "examples/evolution/decision-model/r53-modern-dm2/m174-terminal.json",
+      "nativeCapture": "PASS",
+      "gradient": "PASS_CPU_SURROGATE",
+      "replayParity": "FAIL_0_OF_2",
+      "anchoredPerturbation": "FAIL_0_OF_4",
+      "newTrainingUpdates": 0,
+      "actualBusinessModelCalls": 0,
+      "originalGates": "UNCHANGED"
     }
   }
 }
