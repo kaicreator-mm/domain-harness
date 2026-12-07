@@ -544,13 +544,22 @@
       ],
       "priority": "P1",
       "kind": "REQUIRED",
-      "status": "PENDING_DEPENDENCIES",
+      "status": "IN_PROGRESS_ACTUAL_A0_NEGATIVE_MATCHED_TRAIN_PLAN_READY",
       "deliverable": "DM2 语言扩展与保持方法实证",
       "exitEvidence": "复用 M03-L2 直接适配对照仅当同语料/任务/源版本/预算适用；否则最小必要匹配控制；实际原词表语言 CPT vs 条件词表扩展及任务适配，保持原语言/领域，测量新语言增长；不要求全候选；训练和开发评价同节点",
       "reuseFrom": "M03-LA,M04-L; A0–A6; R14 tokenizer; M03-L2 actual comparator",
       "resources": "V100_GPU_GUARDED",
       "roleScope": "DM2_ONLY_LANGUAGE_ADAPTATION",
-      "role": "DM2"
+      "role": "DM2",
+      "languageBaseline": {
+        "receipt": "examples/evolution/decision-model/r52-language/m130-language-baseline-execution.json",
+        "blob": "09adb23f010c8d619336500b3fa679de352047a2",
+        "domainPass": 0,
+        "domainCases": 12,
+        "generalPass": 0,
+        "generalCases": 6,
+        "trainingUpdates": 0
+      }
     },
     {
       "id": "M04-C",
@@ -1143,7 +1152,7 @@
       ],
       "priority": "P0",
       "kind": "experiment",
-      "status": "IN_PROGRESS_ACTUAL_FIRST_FIT_NEGATIVE_QUALITY_ALTERNATE_FOUNDATION_PENDING",
+      "status": "IN_PROGRESS_ALTERNATE_QWEN_ROUTE_IMPLEMENTED_PARTIAL_WEIGHTS",
       "deliverable": "针对性训练、知识/流程/语言及实际业务对比",
       "exitEvidence": "按实际缺口选择紧凑语义SFT、LoRA/内部层适配、检索、CPT、蒸馏或组合；实际更新/重载并与低成本基线同scope对比；保留原M04-L2必须的真实DM2提议→原生绑定→实际工具→DM2消费→可验证内容，零未授权效果。新语言/保持仍由M03-LA与对应独立参考证明；无法达标记阻塞，不能以loss/JSON代替业务质量。；实际使用教师数据时按teacherBenefitClosure记录独立数据seal、授权、实际训练split/recipe与候选，预声明适用对照，保存实际消费、增益/负结果及独立效用核定；未使用不新增实验。",
       "reuseFrom": [
@@ -1170,6 +1179,15 @@
         "calSemantic": 0,
         "quality": "FAIL_DEVELOPMENT",
         "heldout": "NOT_READ"
+      },
+      "alternateFoundation": {
+        "receipt": "examples/evolution/decision-model/r52-dm2-compact/m130-qwen-acquisition.json",
+        "blob": "2b275602c6630f2ad12583b861960ac552347ef5",
+        "routeCodeBlob": "741d010f5c354e9291da796cfd8cdf895ef12560",
+        "status": "PARTIAL_CACHE_NOT_READY",
+        "verifiedFiles": 4,
+        "expectedFiles": 9,
+        "actualModelGenerations": 0
       }
     },
     {
@@ -4670,7 +4688,16 @@
       "lr04bPreflightReceipt": "examples/evolution/decision-model/r52-dm2-compact/m128-fit-preflight-execution.json",
       "lr04bPreflightBlob": "a883d6cb3686cd2866fd04234fb812a68d228bdd",
       "lr04bFirstFitReceipt": "examples/evolution/decision-model/r52-dm2-compact/m129-fit-evaluation-execution.json",
-      "lr04bFirstFitBlob": "e61ed227cebed15e4bc9c983f5a6236743d3f5f1"
+      "lr04bFirstFitBlob": "e61ed227cebed15e4bc9c983f5a6236743d3f5f1",
+      "alternateFoundation": {
+        "receipt": "examples/evolution/decision-model/r52-dm2-compact/m130-qwen-acquisition.json",
+        "blob": "2b275602c6630f2ad12583b861960ac552347ef5",
+        "routeCodeBlob": "741d010f5c354e9291da796cfd8cdf895ef12560",
+        "status": "PARTIAL_CACHE_NOT_READY",
+        "verifiedFiles": 4,
+        "expectedFiles": 9,
+        "actualModelGenerations": 0
+      }
     },
     "currentConsumerRemediation": {
       "receipt": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m112-current-consumer-execution.json",
@@ -4700,7 +4727,7 @@
       }
     },
     "dm2LanguagePreparation": {
-      "status": "READY_M03_LA_RESEARCH_ONLY",
+      "status": "IN_PROGRESS_ACTUAL_A0_NEGATIVE_MATCHED_TRAIN_PLAN_READY",
       "receipt": "examples/evolution/decision-model/r52-language/m120-source-execution.json",
       "blob": "68486f41b8973612254ba2fef7e4c05ea10ced66",
       "originalNode": "M02-LA",
@@ -4711,7 +4738,9 @@
       "vocabMechanismBlob": "82ee9518c2f721d613f7d201c13783da6c66b0ee",
       "vocabMechanismStatus": "ACTUAL_VOCAB_SIDECAR_MECHANISM_PASS_FORMAL_LANGUAGE_REFERENCE_PENDING",
       "referenceSealDigest": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
-      "thresholdPolicyDigest": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a"
+      "thresholdPolicyDigest": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a",
+      "a0Receipt": "examples/evolution/decision-model/r52-language/m130-language-baseline-execution.json",
+      "a0Blob": "09adb23f010c8d619336500b3fa679de352047a2"
     },
     "dm2OriginalDevelopmentComparator": {
       "status": "ACTUAL_ORIGINAL_DEV_NATIVE_COMPARATOR_NEGATIVE_M04_L2_OPEN",
