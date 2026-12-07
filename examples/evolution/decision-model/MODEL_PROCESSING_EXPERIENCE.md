@@ -113,3 +113,8 @@ M176：新业务族/实际 native 收据、相同 train/cal 的 head 与 interna
 ### E15：确定性结构化对照与语义残余分离（TM01）
 - 实际在 Node24.21.0 复用8条历史base轨迹及10条真实native回执，46/46检查通过；明确可信criterion后，剩余预算比较、可行性、无可用预览可确定性处理，缺失/不支持/数量不匹配criterion明确ASK；仍继承原生绑定、回执校验、零副作用和draft-only。新模块仅研究对照，不改变生产调用路径。
 - 历史proposal只作为技术测试的结构化输入，不是独立标注、不代表D0理解自由文本或新业务成功。平局分支已实现但本面板未覆盖；increment/budgetBoundary未覆盖，不能宣称完整D0。真正模型增益应来自明确可证的语义残余，而非让模型重复算数或读取价格。技术回放与真实配对评价、scope admission、MC02成本授权分离。未访问V100/heldout、未下载模型、未训练、未修改DAG或资格。参见[实际收据](r53-modern-dm2/tm01-native-control-receipt.json)。
+
+
+### E16：按架构预估资源、区分历史实测与新范围必要性（TM01 / LR05）
+- 基于已冻结官方config与GGUF字节，对MiniCPM5-2B及Gemma4 12B的1K/4K/8K/16K FP16 KV payload进行实际ECMAScript计算；14/14检查通过。Gemma分别列窗口受限及全长分配两种场景，不对K=V/共享KV做未经实测的节省承诺。模型文件体积不是GPU权重分配，KV payload不含scratch、padding、allocator、driver等；不得宣称适配成功或授权下载。MoE M158实测9541MiB peak/6604MiB headroom独立保存，不能外推Dense。
+- 复查历史公开业务维护需求#1785和实际工程反例#1759：前者是固定约束和目标的历史任务，后者为SDK callback错误；均不构成新鲜原M04-L2领域残余，不访问其隐藏参考、不制造新标签。LR05仅释放可复用资源估算工具及源边界记录；MC02 scope admission和有限授权仍待实际源证据。参见[资源规划源码](r53-modern-dm2/tm01_resource_estimate.mjs)及[实际计算收据](r53-modern-dm2/tm01-resource-planning.json)。
