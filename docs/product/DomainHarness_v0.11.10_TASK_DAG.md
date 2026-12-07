@@ -55,7 +55,7 @@ Owner approved #1847/7463935550 (proposal #1847/7462915635). D1-03/04/05, F01–
 | LR03D | DM2 | LR02 | COMPLETE_SCOPED_OWNER_AUTHORIZED_FROZEN_RESEARCH_REFERENCE | 领域、流程、知识、工具轨迹与冻结研究参考 |
 | LR03I | DM2 | LR02 | COMPLETE_SCOPED_TECHNICAL_IMPLEMENTATION_FORMAL_REFERENCE_PENDING | 候选基模及必要知识/训练/工具适配实现 |
 | LR04A | DM2 | LR03D, LR03I | COMPLETE_SCOPED_ACTUAL_MATCHED_DEV_NEGATIVE_QUALITY_CAUSAL_RECIPE_READY | 多路线同任务低成本实际基线及失败归因 |
-| LR04B | DM2 | LR04A | IN_PROGRESS_ACTUAL_QWEN_CONTEXT_SCOPED_GAIN_QUALITY_FAIL_ADAPTATION_PENDING | 针对性训练、知识/流程/语言及实际业务对比 |
+| LR04B | DM2 | LR04A | IN_PROGRESS_ACTUAL_QWEN_INTERNAL_LORA_NEGATIVE_INCREMENTAL_QUALITY | 针对性训练、知识/流程/语言及实际业务对比 |
 | LR05 | DM2 | LR04B | PENDING_DEPENDENCIES | Few-B多方案适用边界、可执行建设/部署模板 |
 | ER01 | DM3 | M01-R | IN_PROGRESS_PUBLIC_VERSION_PRICE_METADATA | 教师/诊断/灰度/兜底技术与服务选项 |
 | ER02 | DM3 | ER01 | PENDING_DEPENDENCIES | 四类用途独立任务合同和授权边界 |
@@ -221,3 +221,6 @@ Qwen3 1.7B exact revision, four verified files, first shard partial after downlo
 
 ## M131 — actual Qwen alternate foundation / bounded language recipe
 Qwen 9/9 exact files, V100 FP16 nonthinking zero/context matched dev 24 each, structure4/14, scoped task pass0/12 (context 8 grounded advice + 4 explicit ASK), 50 native calls, zero effects; quality floors fail. A1/A2 bounded final MLP LoRA recipe frozen, 96 CPT subset/180 SFT, no fit. LR04B/M03-LA open, 44/68.
+
+## M132 — actual Qwen internal MLP LoRA
+60 updates/240 exposures, 196608 parameters, loss2.9603→1.1329, base unchanged and exact reload control. Matched dev zero/context structural6/12, scoped semantic0/9 (5 advice+4 explicit ASK), versus unadapted4/14 and0/12; 54 native runs, zero effects. No incremental quality gain, LR04B open; reusable LoRA for M131 language recipe, no language fit yet. 44/68.

@@ -1159,7 +1159,7 @@
       ],
       "priority": "P0",
       "kind": "experiment",
-      "status": "IN_PROGRESS_ACTUAL_QWEN_CONTEXT_SCOPED_GAIN_QUALITY_FAIL_ADAPTATION_PENDING",
+      "status": "IN_PROGRESS_ACTUAL_QWEN_INTERNAL_LORA_NEGATIVE_INCREMENTAL_QUALITY",
       "deliverable": "针对性训练、知识/流程/语言及实际业务对比",
       "exitEvidence": "按实际缺口选择紧凑语义SFT、LoRA/内部层适配、检索、CPT、蒸馏或组合；实际更新/重载并与低成本基线同scope对比；保留原M04-L2必须的真实DM2提议→原生绑定→实际工具→DM2消费→可验证内容，零未授权效果。新语言/保持仍由M03-LA与对应独立参考证明；无法达标记阻塞，不能以loss/JSON代替业务质量。；实际使用教师数据时按teacherBenefitClosure记录独立数据seal、授权、实际训练split/recipe与候选，预声明适用对照，保存实际消费、增益/负结果及独立效用核定；未使用不新增实验。",
       "reuseFrom": [
@@ -1205,6 +1205,21 @@
           "zero": 0,
           "context": 12
         }
+      },
+      "qwenInternalFit": {
+        "receipt": "examples/evolution/decision-model/r52-dm2-compact/m132-qwen-fit-execution.json",
+        "blob": "d2b22f313a6a830c50f7a3b0a02f0327e2c9669f",
+        "actualUpdates": 60,
+        "parameters": 196608,
+        "devStructural": {
+          "zero": 6,
+          "context": 12
+        },
+        "devSemantic": {
+          "zero": 0,
+          "context": 9
+        },
+        "quality": "FAIL_DEVELOPMENT"
       }
     },
     {
@@ -4724,6 +4739,21 @@
           "zero": 0,
           "context": 12
         }
+      },
+      "qwenInternalFit": {
+        "receipt": "examples/evolution/decision-model/r52-dm2-compact/m132-qwen-fit-execution.json",
+        "blob": "d2b22f313a6a830c50f7a3b0a02f0327e2c9669f",
+        "actualUpdates": 60,
+        "parameters": 196608,
+        "devStructural": {
+          "zero": 6,
+          "context": 12
+        },
+        "devSemantic": {
+          "zero": 0,
+          "context": 9
+        },
+        "quality": "FAIL_DEVELOPMENT"
       }
     },
     "currentConsumerRemediation": {
