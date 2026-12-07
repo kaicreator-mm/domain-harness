@@ -389,3 +389,7 @@ Node22 tests9/9; actual14 model calls/8 unique native receipts, exact8/8, ASK2/2
 
 ### M173 actual scoped result
 16-coordinate internal training executed; merged rank16 reload parity failed (0.142434 > 0.1); no merged business evaluation or qualification. [Receipt](../../examples/evolution/decision-model/r53-modern-dm2/m173-terminal.json). M173B unmerged stack is separate alternate representation; original gates and 44/68 unchanged.
+
+
+### M173B actual scoped result
+Unmerged stack independent reload passed; 48 actual matched generations. Base/M171/M173B condition 9/8/8, action 10/10/10, joint 8/7/7 of 12; retention 4/4 each. No demonstrated business gain or qualification. [Receipt](../../examples/evolution/decision-model/r53-modern-dm2/m173b-terminal.json). Original merged parity failure preserved, gates and 44/68 unchanged.

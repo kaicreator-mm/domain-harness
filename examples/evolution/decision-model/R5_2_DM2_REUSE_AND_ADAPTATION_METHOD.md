@@ -380,3 +380,7 @@ M166冻结dev两族4行，真实8唯一原生调用，所有路线共享同一�
 
 ### M173 — Expanded internal subspace and representation-sensitive parity
 实际 M173 使用原 MiniCPM5 Q4、16 个 block27 attn_output 固定 rank1 方向、6 步 SPSA 式零阶训练，21 个 full-model panels；train18/cal6/dev12，六个新合成命名家庭；状态与授权动作交叉，SDK99/99、12 次真实原生调用、0 effect。训练 CE 0.344035→0.297983，cal 0.426012→0.388994；6/6 更新、11/16 系数非零。48.59s、9669MiB、清洁卸载。首次链接 -llama 失败，使用精确原库文件路径重编译成功。独立重载零 scale 精确，分离栈 CE 重现；合并 rank16 train max logit error 0.142434 超过原 0.1（cal 0.061467），尽管 CE 近似相等。必须保留原负结果，不能以平均 CE 替代逐 logit 门槛、不能放宽门槛或把合并候选送业务评价。M173B 是独立未合并表示候选，仅复用已学系数，不再训练；需要独立重载和严格配对业务结果才有 scoped 证据。当前非标准 LoRA/QLoRA、合成参考非独立、原质量门槛及44/68不变。
+
+
+### M173B — Preserve representation-specific parity; optimize decision gain not loss
+独立复载未合并非零系数栈，16→11 实际激活，train/cal max logit error 7.629e-6 / 5.722e-6，zero exact，独立重载 15.96s/9669MiB；不改变 M173 合并失败。实际相同 prompt/schema 16 triple、48 generation、token parity48/48，29/29+KV GPU，15.06s/9515MiB；基模/M171旧head/M173B condition 9/8/8 of12，action10/10/10，joint8/7/7，paired both3/2/2，retention4/4 each，escalate6/6 each。16 坐标实际优化虽然降低 CE，未提高决策，基模联合准确还高1条。不能以 loss/重载/完整运行替代业务收益；不要继续只扩随机子空间，应优先有梯度的冻结前缀/末层可训练路线及匹配同一新训练面板的head对照，并以误差驱动新家族数据/目标。现有 M171 旧head对照并非同面板重训；不作优化方法因果结论。合成参考非独立，无 heldout/真实业务副作用，无资格/采用。原 gate、44/68、#1859 pause 不变。

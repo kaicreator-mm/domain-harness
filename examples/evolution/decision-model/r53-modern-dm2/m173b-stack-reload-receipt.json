@@ -1,0 +1,54 @@
+{
+  "schema": "dh-m173b-stack-reload/v1",
+  "status": "ACTUAL_RELOAD_PARITY_PASS",
+  "error": null,
+  "initial": {
+    "name": "Tesla V100-SXM2-16GB",
+    "totalMiB": 16384,
+    "usedMiB": 0,
+    "freeMiB": 16145
+  },
+  "peakMiB": 9669,
+  "headroomMiB": 6476,
+  "wallSeconds": 15.956358105002437,
+  "cleanUnload": true,
+  "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+  "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+  "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+  "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+  "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+  "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+  "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+  "sourceFitAdapterSHA256": "715164e15a646cec1bee47c0e834d94e496413fc4e5fe788393e532cfdf4decd",
+  "stackManifestSHA256": "f421c6a699330f615c3cb44bbce9000fd32358e39e850f961b6c5fffc0489ea8",
+  "reload": {
+    "splits": [
+      {
+        "split": "train",
+        "tokens": 288,
+        "baseCE": 0.344035120362,
+        "zeroCE": 0.344035120362,
+        "separateCE": 0.297982876806,
+        "reloadedStackCE": 0.297982882029,
+        "zeroLogitError": 0,
+        "stackReloadLogitError": 7.62939453125e-06,
+        "actualLogitDelta": 3.01390641928,
+        "pass": true
+      },
+      {
+        "split": "cal",
+        "tokens": 96,
+        "baseCE": 0.426012435644,
+        "zeroCE": 0.426012435644,
+        "separateCE": 0.388994189891,
+        "reloadedStackCE": 0.388994192987,
+        "zeroLogitError": 0,
+        "stackReloadLogitError": 5.72204589844e-06,
+        "actualLogitDelta": 2.77425312996,
+        "pass": true
+      }
+    ],
+    "panels": 8,
+    "status": "RELOAD_PARITY_PASS"
+  }
+}

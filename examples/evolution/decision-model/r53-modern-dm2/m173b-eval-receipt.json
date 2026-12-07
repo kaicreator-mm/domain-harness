@@ -1,0 +1,199 @@
+{
+  "schema": "dh-m173b-unmerged-eval/v1",
+  "status": "ACTUAL_MATCHED_COMPLETE",
+  "gpuWallSeconds": 15.056309527019039,
+  "initial": {
+    "name": "Tesla V100-SXM2-16GB",
+    "totalMiB": 16384,
+    "usedMiB": 0,
+    "freeMiB": 16145
+  },
+  "peakMiB": 9515,
+  "headroomMiB": 6630,
+  "gpuSamples": 150,
+  "cleanUnload": true,
+  "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+  "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+  "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+  "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+  "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+  "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+  "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+  "servers": [
+    {
+      "route": "base",
+      "adapters": [],
+      "residency": {
+        "offloadedLayers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "modelBuffersMiB": [
+          [
+            "CUDA0",
+            8688.67
+          ]
+        ],
+        "kvBuffersMiB": [
+          [
+            "CUDA0",
+            112.0
+          ]
+        ],
+        "gpuModelMiB": 8688.67,
+        "fullGpuWeights": true
+      },
+      "logSHA256": "0102416f84205a3176e4c85dc630afd56cccee596f2dbdd1864997310cc1cb7c"
+    },
+    {
+      "route": "m171",
+      "adapters": [
+        {
+          "id": 0,
+          "path": "/home/cc/.cache/domain-harness/v01110/m171-fit/attempt-1/adapter.gguf",
+          "scale": 1.0,
+          "task_name": "",
+          "prompt_prefix": ""
+        }
+      ],
+      "residency": {
+        "offloadedLayers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "modelBuffersMiB": [
+          [
+            "CUDA0",
+            8688.67
+          ]
+        ],
+        "kvBuffersMiB": [
+          [
+            "CUDA0",
+            112.0
+          ]
+        ],
+        "gpuModelMiB": 8688.67,
+        "fullGpuWeights": true
+      },
+      "logSHA256": "80e6f8d55f103c2f29817d082b3c447a848d115bc2d3712ced1c3e596dd4b996"
+    },
+    {
+      "route": "m173",
+      "adapters": [
+        {
+          "id": 0,
+          "path": "/home/cc/.cache/domain-harness/v01110/m173-fit/bundle.e4r6sd/fit-input/basis0.gguf",
+          "scale": 1.0,
+          "task_name": "",
+          "prompt_prefix": ""
+        },
+        {
+          "id": 1,
+          "path": "/home/cc/.cache/domain-harness/v01110/m173-fit/bundle.e4r6sd/fit-input/basis1.gguf",
+          "scale": -1.0,
+          "task_name": "",
+          "prompt_prefix": ""
+        },
+        {
+          "id": 2,
+          "path": "/home/cc/.cache/domain-harness/v01110/m173-fit/bundle.e4r6sd/fit-input/basis2.gguf",
+          "scale": -1.0,
+          "task_name": "",
+          "prompt_prefix": ""
+        },
+        {
+          "id": 3,
+          "path": "/home/cc/.cache/domain-harness/v01110/m173-fit/bundle.e4r6sd/fit-input/basis3.gguf",
+          "scale": 3.0,
+          "task_name": "",
+          "prompt_prefix": ""
+        },
+        {
+          "id": 4,
+          "path": "/home/cc/.cache/domain-harness/v01110/m173-fit/bundle.e4r6sd/fit-input/basis4.gguf",
+          "scale": -1.0,
+          "task_name": "",
+          "prompt_prefix": ""
+        },
+        {
+          "id": 5,
+          "path": "/home/cc/.cache/domain-harness/v01110/m173-fit/bundle.e4r6sd/fit-input/basis5.gguf",
+          "scale": 2.0,
+          "task_name": "",
+          "prompt_prefix": ""
+        },
+        {
+          "id": 6,
+          "path": "/home/cc/.cache/domain-harness/v01110/m173-fit/bundle.e4r6sd/fit-input/basis8.gguf",
+          "scale": -1.0,
+          "task_name": "",
+          "prompt_prefix": ""
+        },
+        {
+          "id": 7,
+          "path": "/home/cc/.cache/domain-harness/v01110/m173-fit/bundle.e4r6sd/fit-input/basis10.gguf",
+          "scale": 1.0,
+          "task_name": "",
+          "prompt_prefix": ""
+        },
+        {
+          "id": 8,
+          "path": "/home/cc/.cache/domain-harness/v01110/m173-fit/bundle.e4r6sd/fit-input/basis13.gguf",
+          "scale": 1.0,
+          "task_name": "",
+          "prompt_prefix": ""
+        },
+        {
+          "id": 9,
+          "path": "/home/cc/.cache/domain-harness/v01110/m173-fit/bundle.e4r6sd/fit-input/basis14.gguf",
+          "scale": -2.0,
+          "task_name": "",
+          "prompt_prefix": ""
+        },
+        {
+          "id": 10,
+          "path": "/home/cc/.cache/domain-harness/v01110/m173-fit/bundle.e4r6sd/fit-input/basis15.gguf",
+          "scale": -1.0,
+          "task_name": "",
+          "prompt_prefix": ""
+        }
+      ],
+      "residency": {
+        "offloadedLayers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "modelBuffersMiB": [
+          [
+            "CUDA0",
+            8688.67
+          ]
+        ],
+        "kvBuffersMiB": [
+          [
+            "CUDA0",
+            112.0
+          ]
+        ],
+        "gpuModelMiB": 8688.67,
+        "fullGpuWeights": true
+      },
+      "logSHA256": "eab073e1e6542f2fa11ba862d01e825a0ef00b4f5296952ff933f5a735e98962"
+    }
+  ],
+  "actualModelCalls": 48,
+  "newNativeCalls": 0,
+  "reusedDevNativeCalls": 4,
+  "effects": 0,
+  "rowsSha256": "0dc7a91bd627d798124c98743c792ee5a58d3f25e599ed10e5e43deaecd60772",
+  "error": null,
+  "heldout": "NOT_READ",
+  "qualification": "NOT_EVALUATED"
+}

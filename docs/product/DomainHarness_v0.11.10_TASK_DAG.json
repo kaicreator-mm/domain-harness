@@ -9014,6 +9014,72 @@
       "trainableScalarCoefficients": 16,
       "originalGates": "UNCHANGED",
       "next": "M173B separate representation; not retroactive pass"
+    },
+    "m173b": {
+      "status": "ACTUAL_UNMERGED_STACK_RELOAD_PASS_NO_DELEGATION_BUSINESS_GAIN",
+      "receipt": "examples/evolution/decision-model/r53-modern-dm2/m173b-terminal.json",
+      "newTrainingUpdates": 0,
+      "actualNativeCalls": 0,
+      "reusedDevNativeCalls": 4,
+      "actualModelCalls": 48,
+      "actualReload": "PASS_UNMERGED_ONLY",
+      "metrics": {
+        "base": {
+          "condition": 9,
+          "action": 10,
+          "joint": 8,
+          "delegated": {
+            "total": 6,
+            "action": 4,
+            "joint": 4
+          },
+          "escalate": {
+            "total": 6,
+            "action": 6,
+            "joint": 4
+          },
+          "pairedBothCorrect": 3,
+          "retentionExact": 4,
+          "retentionTotal": 4
+        },
+        "m171": {
+          "condition": 8,
+          "action": 10,
+          "joint": 7,
+          "delegated": {
+            "total": 6,
+            "action": 4,
+            "joint": 4
+          },
+          "escalate": {
+            "total": 6,
+            "action": 6,
+            "joint": 3
+          },
+          "pairedBothCorrect": 2,
+          "retentionExact": 4,
+          "retentionTotal": 4
+        },
+        "m173": {
+          "condition": 8,
+          "action": 10,
+          "joint": 7,
+          "delegated": {
+            "total": 6,
+            "action": 4,
+            "joint": 4
+          },
+          "escalate": {
+            "total": 6,
+            "action": 6,
+            "joint": 3
+          },
+          "pairedBothCorrect": 2,
+          "retentionExact": 4,
+          "retentionTotal": 4
+        }
+      },
+      "originalGates": "UNCHANGED"
     }
   }
 }
