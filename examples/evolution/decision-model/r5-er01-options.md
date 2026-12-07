@@ -27,3 +27,25 @@ Actual exact PR #1842 HEAD e3cd03ff72cf79fa09643072bfb9801d7c92390b, eight files
 | Fallback | Historical safe ASK and deterministic guard are applicable design evidence | Actual necessary unresolved scope, authorized exact service and measured resolution/safe failure |
 
 No current price or permission claim from historical evidence. Mutable alias deepseek-flash does not identify exact provider implementation. No new calls or transfers; ER01 remains IN_PROGRESS; ER02 not dispatched. DM2 priority unchanged.
+
+## R5.3 ER01 public option refresh — 2026-12-08
+STATUS=ACTUAL_PUBLIC_METADATA_AND_COST_ARITHMETIC_PASS_ACCOUNT_AUTHORITY_UNKNOWN
+SOURCE_HEAD=5c755c7f2eece0302ae429762edb90837c3a95c0; source DAG blob a3cf0b2400339a431298c43aa4f932a7ca1b6872. No new provider calls or private data transfer.
+
+Public listed USD/MTok, uncached input/output, standard short-context or conservative peak pricing. This is an illustrative same-token workload (100 requests × 4,000 input + 1,000 output tokens including reasoning), not a measured invoice, comparable quality panel, or approved dispatch budget. Excludes retries, tool costs, verification, cache storage/write and regional uplifts. Seven arithmetic cases checked against explicit expected values in ECMAScript, 7/7 passed.
+
+| Public API name | Input | Output | Illustrative USD | Intended research lane (not qualified) |
+|---|---:|---:|---:|---|
+| deepseek-flash | 0.3 | 1.2 | 0.240 | gray/diagnosis; teacher conditional |
+| deepseek-v4-pro | 1.32 | 3.96 | 0.924 | teacher/diagnosis; conditional fallback |
+| gpt-6.2-sol | 2 | 10 | 1.800 | diagnosis/gray |
+| gpt-6.2-astra | 8 | 40 | 7.200 | difficult diagnosis/fallback |
+| claude-sonnet-5-5 | 2 | 10 | 1.800 | diagnosis/gray |
+| claude-opus-5-5 | 4 | 20 | 3.600 | difficult diagnosis/fallback |
+| gemini-3.1-pro-preview | 2 | 12 | 2.000 | diagnosis/gray; preview caveat |
+
+Sources: https://developers.openai.com/api/docs/pricing (standard short context), https://developers.openai.com/api/docs/guides/your-data (default API training opt-out; retention varies by endpoint/account), https://platform.claude.com/docs/en/models/overview (API identifiers and rates), https://api-docs.deepseek.com/quick_start/pricing/ (peak, flash maps to V4.1-Flash-1017, pro maps to V4-Pro-0813; aliases mutable), https://ai.google.dev/gemini-api/docs/pricing (3.1 Pro preview, paid standard <=200k context; paid data not used for product improvement per public table). Public identifiers are not proof of an immutable served model or user account access. Data-use policy is not permission to train a student on outputs; applicable terms and account authorization must be checked separately, including exact approved output use. Teacher remains blocked absent verified rights and independently sealed train-only assets; diagnosis, gray and fallback each need purpose-specific authority and residual, projected data, exact invocation identity, independent evaluation and finite budget before any call. No ER02 dispatch or qualification. ER01 remains in progress because account-specific terms/rights are unresolved. Native verification and ASK remain the first control.
+
+Method increment: separate catalog price, worst-case bounded token budget, actual invoice and verified business utility; avoid choosing provider by nominal token price alone. Use actual measured billable tokens and verification/retry/tool charges in future matched purpose panels. This public metadata increment may run while DM2 MC02 is blocked, without changing DM2 priority or original gates.
+
+TM01 source audit extension: #1747 actual historical workshop planner uses explicit objective/calendar, deterministic MILP + exhaustive/constraint oracle and clarification; no fresh contextual note or new residual identified. #1853 actual qualification task is historical multi-domain SDK integration and does not itself provide fresh M04-L2 residual input/reference. #1489 is historical same-intent route identity limitation (static released-source finding and pre-release consumer reproduction), not a new semantic business residual. Retain as reusable native/engineering sources only. No inference that all residuals are absent; MC02 remains BLOCKED/UNKNOWN, no new model weights, data, GPU run or evaluation. 44/68 and #1859 pause unchanged.
