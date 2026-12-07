@@ -421,3 +421,7 @@ Native repeat exact; FP32 absolute/delta 0/2,0/4; Q8 STE absolute/delta 2/2,4/4.
 
 ### M180 partial reusable model recipe extraction
 Core unit tests 8/8, archived token layout 108 branches/648 positions verified; full raw logit replay and native cross-workflow audit not run due environment and blocked retry. No new training, model call, scope admission or independent reference. [Partial receipt](../../examples/evolution/decision-model/r53-modern-dm2/m180-partial.json). [Experience E12](../../examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md). 44/68 and original gates unchanged.
+
+
+### M180 actual completion of reuse validation
+33 native Workflow cases passed, 216 historical branches/1296 positions exact, 126 byte-exact prompt/full files, three stored adapters reconstructed with native parity, core8/8 + contract11/11. No new fit or residual scope admission; independent references pending genuine evidence. [Terminal receipt](../../examples/evolution/decision-model/r53-modern-dm2/m180-terminal.json). [Experience E12](../../examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md). Original gates and 44/68 unchanged.

@@ -9177,17 +9177,23 @@
       "originalGates": "UNCHANGED"
     },
     "m180": {
-      "status": "PARTIAL_REUSABLE_RECIPE_CORE_PASS_NATIVE_WORKFLOW_AND_RAW_LOGIT_REPLAY_PENDING",
-      "receipt": "examples/evolution/decision-model/r53-modern-dm2/m180-partial.json",
+      "status": "ACTUAL_REUSABLE_RECIPE_REPRODUCTION_AND_NATIVE_FIRST_BOUNDARY_PASS_NEW_SCOPE_NOT_ADMITTED",
+      "receipt": "examples/evolution/decision-model/r53-modern-dm2/m180-terminal.json",
       "recipeCatalog": "examples/evolution/decision-model/r53-modern-dm2/MODEL_RECIPE_CATALOG.json",
-      "coreTests": "8_OF_8_PASS_EXACT_BLOBS",
+      "coreTests": "8_OF_8_PASS",
       "archivedTokenLayouts": "6_UNIQUE_108_BRANCHES_648_POSITIONS_PASS",
-      "rawLogitReplay": "NOT_RUN",
-      "nativeAudit": "NOT_RUN_ENVIRONMENT_BLOCK",
+      "rawLogitReplay": "5_PANELS_216_BRANCHES_1296_POSITIONS_EXACT",
+      "nativeAudit": "33_OF_33_ACTUAL_READ_ONLY_PASS",
       "newScopeAdmission": "NONE",
       "referencePreparation": "examples/evolution/decision-model/r53-modern-dm2/m180-reference-preparation.json",
       "experience": "examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md",
-      "originalGates": "UNCHANGED"
+      "originalGates": "UNCHANGED",
+      "previousPartialReceipt": "examples/evolution/decision-model/r53-modern-dm2/m180-partial.json",
+      "nativeScopeDisposition": "examples/evolution/decision-model/r53-modern-dm2/m180-scope-disposition.json",
+      "reusableEngineReproduction": "126_EXACT_FILES_3_ADAPTERS_NATIVE_PARITY_PASS_REPLAY_ONLY",
+      "contractTests": "11_OF_11_PASS",
+      "freshTraining": "NOT_RUN_NO_NEW_SCOPE_ADMITTED",
+      "referenceSeal": "NOT_SEALED"
     }
   }
 }

@@ -1,0 +1,16 @@
+test_actual_reproduction_config (__main__.ContractTest.test_actual_reproduction_config) ... ok
+test_bad_modes (__main__.ContractTest.test_bad_modes) ... ok
+test_budget (__main__.ContractTest.test_budget) ... ok
+test_dev_forbidden (__main__.ContractTest.test_dev_forbidden) ... ok
+test_duplicate_id (__main__.ContractTest.test_duplicate_id) ... ok
+test_family_overlap (__main__.ContractTest.test_family_overlap) ... ok
+test_input_hash (__main__.ContractTest.test_input_hash) ... ok
+test_meta_drift (__main__.ContractTest.test_meta_drift) ... ok
+test_pair_cross_family (__main__.ContractTest.test_pair_cross_family) ... ok
+test_schema (__main__.ContractTest.test_schema) ... ok
+test_source_and_target (__main__.ContractTest.test_source_and_target) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.008s
+
+OK

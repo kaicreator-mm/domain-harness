@@ -1,0 +1,51 @@
+{
+  "schema": "dh-m180-reusable-engine-reproduction/v1",
+  "status": "PASS",
+  "historicalOnly": true,
+  "prepared": {
+    "train": {
+      "rows": 12,
+      "uniquePromptAndFullFiles": 84,
+      "exact": true
+    },
+    "cal": {
+      "rows": 6,
+      "uniquePromptAndFullFiles": 42,
+      "exact": true
+    }
+  },
+  "baseMetricExact": true,
+  "routes": {
+    "head-ce": {
+      "metricExact": true,
+      "parityPass": true,
+      "maxLogitError": 1.9073486328125e-06,
+      "maxBranchScoreError": 1.1920928955078125e-07,
+      "branches": 36,
+      "adapterSHA256": "647a59abc262e8a328594d5c5b8f2019dd2fd38a9d42f4b0569de8ba00edba0e",
+      "rawHashesVerified": 289
+    },
+    "head": {
+      "metricExact": true,
+      "parityPass": true,
+      "maxLogitError": 9.5367431640625e-07,
+      "maxBranchScoreError": 0,
+      "branches": 36,
+      "adapterSHA256": "bc211c69122d7961bedb6d82d0dcb717b250061a4b988d6b3da619f9b88ab203",
+      "rawHashesVerified": 289
+    },
+    "internal": {
+      "metricExact": true,
+      "parityPass": true,
+      "maxLogitError": 0.0314946174621582,
+      "maxBranchScoreError": 0.0002148747444152832,
+      "branches": 36,
+      "adapterSHA256": "8a9174a714e102a1b040a6f870b57655e2e3d65ca9a26d325e8fbebc1ae25614",
+      "rawHashesVerified": 289
+    }
+  },
+  "newModelCalls": 0,
+  "newTrainingUpdates": 0,
+  "heldout": "NOT_READ",
+  "qualification": "NOT_QUALIFIED"
+}
