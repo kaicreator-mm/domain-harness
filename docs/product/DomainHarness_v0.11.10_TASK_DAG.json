@@ -320,7 +320,7 @@
       ],
       "priority": "P1",
       "kind": "REQUIRED",
-      "status": "IN_PROGRESS_OWNER_AUTHORIZED_LANGUAGE_REFERENCE_CONSTRUCTION",
+      "status": "COMPLETE_SCOPED_OWNER_AUTHORIZED_FROZEN_RESEARCH_REFERENCE",
       "deliverable": "新增语言适配语料与冻结研究参考",
       "exitEvidence": "缅语为首个新增语言适配 witness，已有语言保持；许可/来源/Unicode/词表训练语料与评估隔离；另一语言按实际需求验证，若需延期由 Owner 明确裁决，不默认为完成；实施者可建设并冻结train/cal/dev，语言质量核定不得冒充母语人工认证；最终独立语言/保持评价保留。",
       "reuseFrom": "M02-LA; LANGUAGE_EXTENSION_RESEARCH A0–A6, R14 tokenizer",
@@ -374,6 +374,15 @@
         "authorRole": "IMPLEMENTER_PERMITTED",
         "referenceReadiness": "FROZEN_TRAIN_CAL_DEV_REQUIRED; INDEPENDENT_FINAL_HELDOUT_AFTER_FREEZE",
         "independentActorRequired": false
+      },
+      "researchReference": {
+        "path": "examples/evolution/decision-model/r52-dm2-reference/m125-reference-manifest.json",
+        "blob": "40ba486318c09914eb33ab0a7e8076d2208a0471",
+        "sha256": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
+        "thresholdPolicySha256": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a",
+        "authority": "SELF_AUTHORED_RESEARCH_ONLY",
+        "finalIndependentHeldout": "PENDING_AFTER_CANDIDATE_FREEZE",
+        "formalDevelopmentReady": true
       }
     },
     {
@@ -969,7 +978,7 @@
       ],
       "priority": "P0",
       "kind": "research-reference",
-      "status": "IN_PROGRESS_OWNER_AUTHORIZED_REFERENCE_CONSTRUCTION",
+      "status": "COMPLETE_SCOPED_OWNER_AUTHORIZED_FROZEN_RESEARCH_REFERENCE",
       "deliverable": "领域、流程、知识、工具轨迹与冻结研究参考",
       "exitEvidence": "优先原M02-L2封存和train-only staged资产；新增语义/紧凑投影需明确scope变化，实施者可建设并核定、冻结受影响train/cal/dev参考及原门槛；最终独立heldout在候选冻结后执行；新旧语义/语言保持和split隔离，模型提议与实际工具结果分阶段。缅语由既有M02-LA/M03-LA单列，教师数据仅已授权且核定产物；不改原test。",
       "reuseFrom": [
@@ -984,6 +993,15 @@
         "authorRole": "IMPLEMENTER_PERMITTED",
         "referenceReadiness": "FROZEN_TRAIN_CAL_DEV_REQUIRED; INDEPENDENT_FINAL_HELDOUT_AFTER_FREEZE",
         "independentActorRequired": false
+      },
+      "researchReference": {
+        "path": "examples/evolution/decision-model/r52-dm2-reference/m125-reference-manifest.json",
+        "blob": "40ba486318c09914eb33ab0a7e8076d2208a0471",
+        "sha256": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
+        "thresholdPolicySha256": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a",
+        "authority": "SELF_AUTHORED_RESEARCH_ONLY",
+        "finalIndependentHeldout": "PENDING_AFTER_CANDIDATE_FREEZE",
+        "formalDevelopmentReady": true
       }
     },
     {
@@ -2576,13 +2594,15 @@
       "D1-11",
       "D1-12",
       "LR02",
-      "LR03I"
+      "LR03I",
+      "M02-LA",
+      "LR03D"
     ],
     "ready": [
-      "M02-LA",
       "M04-L2",
+      "M03-LA",
       "M05-B",
-      "LR03D",
+      "LR04A",
       "ER01"
     ],
     "formalTraining": "DM1_SMALL_MODEL_AND_DM2_FROZEN_BODY_DOMAIN_ADAPTATION_COMPLETE_SCOPED",
@@ -2674,7 +2694,8 @@
       "ER01": "IN_PROGRESS_PUBLIC_VERSION_PRICE",
       "ER02": "PREPARATION_DRAFT_NOT_READY",
       "M04_B2": "RECOMPUTED_EXISTING_DEV_RECEIPT",
-      "LR03I": "COMPLETE_SCOPED_TECHNICAL_IMPLEMENTATION_FORMAL_REFERENCE_PENDING"
+      "LR03I": "COMPLETE_SCOPED_TECHNICAL_IMPLEMENTATION_FORMAL_REFERENCE_PENDING",
+      "LR03D": "COMPLETE_SCOPED_FROZEN_RESEARCH_REFERENCE"
     },
     "dm1Implementation": {
       "BR03D": {
@@ -2754,17 +2775,16 @@
     "r5_1": {
       "status": "ACTIVE_R5_2_EXECUTION_OVERLAY",
       "rolePriority": "DM2_RESEARCH_NEXT_ORIGINAL_DM1_PRODUCT_GATES_SEPARATE",
-      "completed": 41,
+      "completed": 43,
       "dm1Completed": 33,
       "readyResearch": [
-        "LR03D",
-        "M02-LA"
+        "LR04A",
+        "M03-LA"
       ],
       "preparedNext": [
-        "LR03D_IMPLEMENTER_FROZEN_RESEARCH_REFERENCE",
-        "M02_LA_IMPLEMENTER_FROZEN_LANGUAGE_REFERENCE",
-        "LR04A_AFTER_REFERENCE_READINESS",
-        "M03_LA_AFTER_LANGUAGE_REFERENCE_READINESS"
+        "LR04A_ACTUAL_MATCHED_COMPACT_DEV",
+        "M03_LA_MATCHED_LANGUAGE_ADAPTATION",
+        "LR04B_AFTER_LR04A_CAUSAL_RECIPE"
       ],
       "p02p06ReceiptHandoff": {
         "ownerAuthorization": {
@@ -4061,7 +4081,7 @@
       "actualPostUpdate": 480,
       "modelProbabilityParity": 480,
       "coverage": 1,
-      "shiftRelativeGain": 0.000011829738587402289,
+      "shiftRelativeGain": 1.1829738587402289e-05,
       "shiftPositiveUtility": false,
       "retentionProxyPass": true,
       "retentionProxyExpectedLossIncrease": 0.02601207408553341,
@@ -4569,7 +4589,7 @@
       "scopeRegistration": "examples/evolution/decision-model/r52-dm2-compact/lr02-scope-registration.json",
       "scopeRegistrationBlob": "662fff1c176a291bca3f1623a885186537525000",
       "contractDigest": "a9de44aeb674857fd72d0d059c26332d2532bcf67db5dd7a9b052557388bca7e",
-      "formalTraining": "BLOCKED_PENDING_LR03D_LR04A_FROZEN_RECIPE",
+      "formalTraining": "LR04B_PENDING_LR04A_CAUSAL_RECIPE",
       "lr03i": {
         "status": "COMPLETE_SCOPED_TECHNICAL_IMPLEMENTATION_FORMAL_REFERENCE_PENDING",
         "receipt": "examples/evolution/decision-model/r52-dm2-compact/m116-technical-execution.json",
@@ -4580,7 +4600,10 @@
         "integratedBlob": "813996d67ffbc1bcdbb2c91c583475910cd56bef",
         "closureReceipt": "examples/evolution/decision-model/r52-dm2-compact/m119-implementation-closure.json",
         "closureBlob": "ed147e2a0d206106e0869cfd081568f42383d438"
-      }
+      },
+      "referenceSealDigest": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
+      "thresholdPolicyDigest": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a",
+      "formalDevelopment": "READY_LR04A"
     },
     "currentConsumerRemediation": {
       "receipt": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m112-current-consumer-execution.json",
@@ -4610,7 +4633,7 @@
       }
     },
     "dm2LanguagePreparation": {
-      "status": "IN_PROGRESS_LANGUAGE_CANDIDATES_PREPARED_NATIVE_REFERENCE_PENDING",
+      "status": "READY_M03_LA_RESEARCH_ONLY",
       "receipt": "examples/evolution/decision-model/r52-language/m120-source-execution.json",
       "blob": "68486f41b8973612254ba2fef7e4c05ea10ced66",
       "originalNode": "M02-LA",
@@ -4619,7 +4642,9 @@
       "candidateBlob": "950263d82c5c26f07acaace5234fc679b9f7004f",
       "vocabMechanismReceipt": "examples/evolution/decision-model/r52-language/m122-vocab-mechanism-execution.json",
       "vocabMechanismBlob": "82ee9518c2f721d613f7d201c13783da6c66b0ee",
-      "vocabMechanismStatus": "ACTUAL_VOCAB_SIDECAR_MECHANISM_PASS_FORMAL_LANGUAGE_REFERENCE_PENDING"
+      "vocabMechanismStatus": "ACTUAL_VOCAB_SIDECAR_MECHANISM_PASS_FORMAL_LANGUAGE_REFERENCE_PENDING",
+      "referenceSealDigest": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
+      "thresholdPolicyDigest": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a"
     },
     "dm2OriginalDevelopmentComparator": {
       "status": "ACTUAL_ORIGINAL_DEV_NATIVE_COMPARATOR_NEGATIVE_M04_L2_OPEN",
@@ -4627,10 +4652,13 @@
       "blob": "8ab5030b2d48328b34fa8e6c187fd8609c2f6b83"
     },
     "dm2ReferenceAuthorPolicy": {
-      "status": "ACTIVE_OWNER_APPROVED",
+      "status": "ACTIVE_RESEARCH_DATA_READY",
       "path": "examples/evolution/decision-model/r52-dm2-reference/m124-owner-execution-policy.json",
       "blob": "1ac9351710aedd1d536eb01567bb49d7808d3934",
-      "ownerApprovalComment": 7471888629
+      "ownerApprovalComment": 7471888629,
+      "referenceManifest": "examples/evolution/decision-model/r52-dm2-reference/m125-reference-manifest.json",
+      "referenceBlob": "40ba486318c09914eb33ab0a7e8076d2208a0471",
+      "referenceSha256": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544"
     }
   }
 }

@@ -1,0 +1,109 @@
+{
+  "schema": "dh-r52-m125-frozen-research-reference/v1",
+  "authority": "OWNER_APPROVED_SELF_AUTHORED_RESEARCH_ONLY",
+  "ownerApprovalComment": 7471888629,
+  "sourceHead": "08cd33a9164b6eb2ce246d7b7dd1434300558b6e",
+  "sourceReceiptSha256": "d35a974997550c47192f5f61bc5f2bc7ed23b1b50af554e6f7ca2a19bf149f4e",
+  "thresholdPolicySha256": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a",
+  "compactScopeId": "r5.2.dm2.catalog-compact-advisory/v1",
+  "compactContractDigest": "a9de44aeb674857fd72d0d059c26332d2532bcf67db5dd7a9b052557388bca7e",
+  "languageScope": "ORIGINAL_M02_LA_RESEARCH_ONLY",
+  "compactTrain": {
+    "path": "examples/evolution/decision-model/r52-dm2-compact/m113-compact-train.json",
+    "sha256": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254",
+    "rows": 120,
+    "families": 32,
+    "admission": "TRAIN_ONLY"
+  },
+  "languageTrain": {
+    "domainPath": "examples/evolution/decision-model/r52-dm2-reference/my-train-reviewed.json",
+    "domainSha256": "902ffe72d28ed6c2d10356a26dc5afe81553faa09adf00b15fbb22aac967d298",
+    "domainRows": 60,
+    "families": 16,
+    "sourceReplayPath": "examples/evolution/decision-model/r52-dm2-compact/m113-compact-train.json",
+    "sourceReplaySha256": "cf4f5c52e775ccc63a82881082980eadab9a4d44fff07ee274f107e4cf190254",
+    "monolingual": {
+      "host": "V100",
+      "relativeHomePath": ".cache/domain-harness/v01110/r52-m121-language/run.0vhHQh/out/screened-train.jsonl",
+      "sha256": "21bdf9138f8c5faa015f56c37dd1036216c50c983a50bdb77a1e8895e4ba2edc",
+      "rows": 186,
+      "status": "MECHANICALLY_SCREENED_TRAIN_ONLY; not native-certified"
+    },
+    "correctedFeasibilityRows": [
+      "my:L-one-rejected-2-v1:ADVISE",
+      "my:L-one-rejected-2-v2:ADVISE",
+      "my:L-one-rejected-4-v1:ADVISE",
+      "my:L-one-rejected-4-v2:ADVISE"
+    ],
+    "quality": "Implementer textual review of 16 question families and all 28 factual explanations; exact original facts and numeric sequence checked. No native human certification."
+  },
+  "stats": {
+    "compact-cal": {
+      "cases": 24,
+      "families": 12,
+      "calls": 32,
+      "complete": 30,
+      "reject": 2,
+      "asks": 4,
+      "changedResultPairs": 10
+    },
+    "language-cal": {
+      "cases": 12,
+      "families": 6,
+      "calls": 16,
+      "complete": 15,
+      "reject": 1,
+      "asks": 2,
+      "changedResultPairs": 5
+    },
+    "compact-dev": {
+      "cases": 24,
+      "families": 12,
+      "calls": 32,
+      "complete": 26,
+      "reject": 6,
+      "asks": 4,
+      "changedResultPairs": 10
+    },
+    "language-dev": {
+      "cases": 12,
+      "families": 6,
+      "calls": 16,
+      "complete": 13,
+      "reject": 3,
+      "asks": 2,
+      "changedResultPairs": 5
+    }
+  },
+  "generalMy": {
+    "cal": 6,
+    "dev": 6
+  },
+  "actualReferenceNativeCalls": 96,
+  "boundaryControls": 6,
+  "files": {
+    "compact-cal-inputs.json": "230d3d6335e7797779ec96a3c824a950f71caa76cff1530442a33e5506695816",
+    "compact-cal-references.json": "4677505e088c2271fc719e183a0c34c2ee023a26a361a1df937c34094f4fd223",
+    "language-cal-inputs.json": "0f516b6d6f41f6931015500d7765382b4aa11537a28627e5db0af77f49d396f4",
+    "language-cal-references.json": "fe60ee0d22164cdde7e7c145320ba85ca19177165d795ba66bcee979f5fd32ff",
+    "compact-dev-inputs.json": "a81c48bf1fbe7c902c3d64ab31752edb4fdb0c71ff6c733e90a6800c8bc09cd2",
+    "compact-dev-references.json": "04ac1dafbbcd8531543a7e73713924a64ebd6b1502a94acb4fd9cdf1accb5249",
+    "language-dev-inputs.json": "a3ec66abb7846058211a3569a4de09c0b7975b2aaac4f752cfb10d1d9c64cac3",
+    "language-dev-references.json": "2dc9f15816ab69a5374d78c40c1efac8a083d33dd51447802c28142f3e4cf859",
+    "my-general-cal-inputs.json": "1da2c5e779d2bb3f51f934e2a25ff2219f0a673fc48c9e3af300bf966ee424e5",
+    "my-general-cal-references.json": "997541b50b2414f4f12f51fbc3223ea66bcfe08d9f53fa29e14372ceeb231552",
+    "my-general-dev-inputs.json": "b96e7e061c8d39ac2448e9575ebefeae3ebed5386acdd3e7a2bc543bf2c5aa38",
+    "my-general-dev-references.json": "6b3d230579ed846a308492b858224832ae12bae487fe64ad94998d75bb63025f",
+    "boundary-controls.json": "a6b1604c9c6b97eec5d230e69f1538df29d1e4c6aa42a72ec19f136f67148f52"
+  },
+  "isolation": {
+    "trainSourceFamilies": 32,
+    "newDomainCalDevFamilies": 36,
+    "newGeneralCalDevFamilies": 12,
+    "exactQuestionDuplicateCheck": "PASS; variants within same pair intentionally identical",
+    "semanticCoverageLimit": "same six focus archetypes and fixed two worlds; not independent generalization evidence",
+    "heldout": "NOT_AUTHORED_NOT_READ"
+  },
+  "finalIndependent": "After candidate/recipe/threshold freeze use independently authored unseen families; original protected test untouched, product Q and original witnesses required.",
+  "status": "FROZEN_RESEARCH_DATA_READY_NOT_QUALIFIED"
+}

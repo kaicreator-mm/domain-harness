@@ -23,7 +23,7 @@ Owner approved #1847/7463935550 (proposal #1847/7462915635). D1-03/04/05, F01–
 | M01-L2 | DM2 | M01-R | COMPLETE_SCOPED_CONTRACT | DM2 实际动态内容/残余意图任务及领域知识流程契约、基模要求 |
 | M02-B | DM1 | M01-B0 | COMPLETE_SCOPED_REFERENCE_SEAL | DM1 结构化数据与独立参考封存 |
 | M02-L2 | DM2 | M01-L2 | COMPLETE_SCOPED_REFERENCE_SEAL | DM2 动态内容、领域流程与残余意图数据、独立评价参考 |
-| M02-LA | DM2 | M01-L2 | IN_PROGRESS_OWNER_AUTHORIZED_LANGUAGE_REFERENCE_CONSTRUCTION | 新增语言适配语料与冻结研究参考 |
+| M02-LA | DM2 | M01-L2 | COMPLETE_SCOPED_OWNER_AUTHORIZED_FROZEN_RESEARCH_REFERENCE | 新增语言适配语料与冻结研究参考 |
 | M03-B0 | DM1 | M01-B0 | COMPLETE_SCOPED_TECHNICAL_AND_DEVELOPMENT_BASELINE | DM1 确定性/简单模型基线与可执行训练适配 |
 | M03-LP | DM2 | M01-L2 | COMPLETE_SCOPED_FEW_B_CAUSAL_FEASIBILITY | DM2 基模选型及实际训练可行性 |
 | M03-B1 | DM1 | M02-B, M03-B0 | COMPLETE_SCOPED_SMALL_STRUCTURED_TRAIN | DM1 首个自主训练模型及训练配方 |
@@ -52,7 +52,7 @@ Owner approved #1847/7463935550 (proposal #1847/7462915635). D1-03/04/05, F01–
 | BR05 | DM1 | BR04A, BR04B | COMPLETE_SCOPED_PORTFOLIO_AND_EXECUTABLE_WORKFLOW_TEMPLATE | 结构化方案库、选择规则、可执行自主训练/部署模板 |
 | LR01 | DM2 | M01-R | COMPLETE_SCOPED_PINNED_OPTION_MATRIX | 基模/知识/适配/部署技术选项 |
 | LR02 | DM2 | LR01, M01-L2 | COMPLETE_SCOPED_CONTRACT_REGISTERED_REFERENCE_AND_IMPLEMENTATION_PENDING | 领域能力及多方案评价合同 |
-| LR03D | DM2 | LR02 | IN_PROGRESS_OWNER_AUTHORIZED_REFERENCE_CONSTRUCTION | 领域、流程、知识、工具轨迹与冻结研究参考 |
+| LR03D | DM2 | LR02 | COMPLETE_SCOPED_OWNER_AUTHORIZED_FROZEN_RESEARCH_REFERENCE | 领域、流程、知识、工具轨迹与冻结研究参考 |
 | LR03I | DM2 | LR02 | COMPLETE_SCOPED_TECHNICAL_IMPLEMENTATION_FORMAL_REFERENCE_PENDING | 候选基模及必要知识/训练/工具适配实现 |
 | LR04A | DM2 | LR03D, LR03I | PENDING_DEPENDENCIES | 多路线同任务低成本实际基线及失败归因 |
 | LR04B | DM2 | LR04A | PENDING_DEPENDENCIES | 针对性训练、知识/流程/语言及实际业务对比 |
@@ -200,3 +200,6 @@ Reuse fixed M117 train-only comparator on exact original 16 development cases / 
 
 ## M124 — Owner-approved reference author policy
 #1847/7471888629: LR03D and M02-LA may be authored and frozen by the implementer for research train/cal/dev. No separate actor; substantive reference readiness, original gates, independent final heldout after candidate freeze, and product qualification remain. Historical registration immutable; scoped execution overlay controls author role. [Policy](../../examples/evolution/decision-model/r52-dm2-reference/m124-owner-execution-policy.json). 41/68 until actual reference readiness.
+
+## M125 — actual frozen research reference
+Owner-authorized self-authored train/cal/dev: 120 compact train stages, 48 compact cal/dev cases, 24 my domain cases, 12 general my probes, 96 actual Catalog reference calls, six boundary controls, 60 reviewed my train stages and 186 screened paragraphs. LR03D and M02-LA scoped data ready; LR04A and M03-LA ready. Final independent heldout after candidate freeze; original product gates intact. 43/68, DM2 9/17.
