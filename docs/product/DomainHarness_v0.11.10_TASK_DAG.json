@@ -505,7 +505,19 @@
       "limitations": "Actual 16-case developer screen: tuned JSON16, correct call set8, correct focus4, ASK0/2, post JSON8, necessary gate0; no qualification. Scope unchanged; targeted semantic projection/training and native binding/grounding correction before further evaluation.",
       "developmentReceipt": "examples/evolution/decision-model/r4-dm2-domain/dev/receipt.json",
       "diagnosticReceipt": "examples/evolution/decision-model/r4-dm2-domain/dev/diagnostics.json",
-      "role": "DM2"
+      "role": "DM2",
+      "originalNativeComparator": {
+        "receipt": "examples/evolution/decision-model/r4-dm2-domain/m123-native-comparator-execution.json",
+        "blob": "8ab5030b2d48328b34fa8e6c187fd8609c2f6b83",
+        "status": "ACTUAL_ORIGINAL_DEV_NATIVE_COMPARATOR_NEGATIVE_M04_L2_OPEN",
+        "cases": 16,
+        "families": 8,
+        "abstain": 16,
+        "correctExplicitAsk": 0,
+        "actualNativeCalls": 0,
+        "necessaryBusinessGate": "NOT_ESTIMABLE",
+        "historicalBaseTunedNegativeRetained": true
+      }
     },
     {
       "id": "M03-LA",
@@ -4591,6 +4603,11 @@
       "vocabMechanismReceipt": "examples/evolution/decision-model/r52-language/m122-vocab-mechanism-execution.json",
       "vocabMechanismBlob": "82ee9518c2f721d613f7d201c13783da6c66b0ee",
       "vocabMechanismStatus": "ACTUAL_VOCAB_SIDECAR_MECHANISM_PASS_FORMAL_LANGUAGE_REFERENCE_PENDING"
+    },
+    "dm2OriginalDevelopmentComparator": {
+      "status": "ACTUAL_ORIGINAL_DEV_NATIVE_COMPARATOR_NEGATIVE_M04_L2_OPEN",
+      "receipt": "examples/evolution/decision-model/r4-dm2-domain/m123-native-comparator-execution.json",
+      "blob": "8ab5030b2d48328b34fa8e6c187fd8609c2f6b83"
     }
   }
 }

@@ -194,3 +194,6 @@ Actual Wikimedia Burmese training candidate: 109310 source articles scanned, 128
 
 ## M122 — actual vocabulary sidecar technical mechanism
 Olmicro base 100352 physical rows vs 100278 tokenizer IDs (74 padding rows); 128 logical extensions mapped to distinct append-only rows, untied input/output, 393216 trainable parameters. V100 actual 1 synthetic token-ID update, original weights unchanged, 3 old raw-logit controls exact, reload and generation parity exact. No language fit/qualification; M02-LA reference and LR03D pending, 41/68 unchanged. [Receipt](../../examples/evolution/decision-model/r52-language/m122-vocab-mechanism-execution.json).
+
+## M123 — original M04-L2 native development comparator
+Reuse fixed M117 train-only comparator on exact original 16 development cases / 8 families. Actual Node22 original host invoked 16 times, all ASK from abstention; zero Catalog calls and zero effects. Two expected ASK action/structure matches, zero explicit recognized ASK; no semantic pass. Historical base/tuned negative results retained, no new model or independent test. M04-L2 remains open; LR03D/M02-LA pending; 41/68 unchanged. [Receipt](../../examples/evolution/decision-model/r4-dm2-domain/m123-native-comparator-execution.json).
