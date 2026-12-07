@@ -1260,7 +1260,7 @@
       ],
       "priority": "P0",
       "kind": "experiment",
-      "status": "IN_PROGRESS_R53_MINICPM5_PRIORITY_ACTIVE_MC02_SCOPE_PREPARATION",
+      "status": "IN_PROGRESS_R53_MINICPM5_MC02_NATIVE_HISTORICAL_STOP_FRESH_RESIDUAL_NEXT",
       "deliverable": "针对性训练、知识/流程/语言及实际业务对比",
       "exitEvidence": "按实际缺口选择紧凑语义SFT、LoRA/内部层适配、检索、CPT、蒸馏或组合；实际更新/重载并与低成本基线同scope对比；保留原M04-L2必须的真实DM2提议→原生绑定→实际工具→DM2消费→可验证内容，零未授权效果。新语言/保持仍由M03-LA与对应独立参考证明；无法达标记阻塞，不能以loss/JSON代替业务质量。；实际使用教师数据时按teacherBenefitClosure记录独立数据seal、授权、实际训练split/recipe与候选，预声明适用对照，保存实际消费、增益/负结果及独立效用核定；未使用不新增实验。",
       "reuseFrom": [
@@ -1750,9 +1750,51 @@
         "policyRef": "r5_3DomainFirst.minicpm5PriorityDelta",
         "activation": 7482919085,
         "stage": "MC02",
-        "status": "SCOPE_PREPARATION",
-        "modelDownload": "NOT_AUTHORIZED_UNTIL_RESIDUAL_ADMITTED",
-        "modelQualification": "NOT_EVALUATED"
+        "status": "HISTORICAL_DIAGNOSTIC_TERMINAL_NEW_RESIDUAL_REQUIRED",
+        "modelDownload": "NOT_AUTHORIZED_UNTIL_NEW_RESIDUAL_ADMITTED",
+        "modelQualification": "NOT_EVALUATED",
+        "m152": {
+          "scopeId": "r5.3.dm2.maintenance-counterfactual-handover/v1#native-strengthening-historical",
+          "status": "MC02_HISTORICAL_NATIVE_SUFFICIENT_SCOPED_STOP_NO_MODEL_DISPATCH",
+          "scopeHead": "6ce9beddb1c4adf02fa0c645ed08ba1caa81738c",
+          "assetHead": "39fbeb872a2f2c90f51b549fc4da0318da0e742c",
+          "contract": {
+            "path": "examples/evolution/decision-model/r53-modern-dm2/m152-mc02-scope.json",
+            "blob": "362a6190a9338f77e9ea3e7686c567d91c2fae25"
+          },
+          "implementation": {
+            "path": "examples/evolution/decision-model/r53-modern-dm2/m152-native-evidence-brief.mjs",
+            "blob": "4e746edd1dff29e61c98ee5d9920ba83c042a20f"
+          },
+          "actual": {
+            "receipt": {
+              "path": "examples/evolution/decision-model/r53-modern-dm2/m152-d0-receipt.json",
+              "blob": "b5b65cb3aaeebd65899b6f8bb4789759dd0b8ed7",
+              "sha256": "a67807fa402776d06d2f3e9aa6c56f54ccd5a66c627252e8e65d5dd97829442d"
+            },
+            "rows": {
+              "path": "examples/evolution/decision-model/r53-modern-dm2/m152-d0-actual-rows.json",
+              "blob": "2b1525d99c6a0a45e61a857f1fd870d149ee06b5",
+              "sha256": "0824daa541d4c139c375bd81a40cbf86c1c87aa8b885787b5a359a09b0283f1a"
+            },
+            "review": {
+              "path": "examples/evolution/decision-model/r53-modern-dm2/m152-d0-semantic-review.json",
+              "blob": "38a9762ece3df2adf979214439054885455bedef",
+              "sha256": "eef75962f331bb7a0bd027a02ef04a83056a48a162878d774346d44bcb3a3805"
+            },
+            "historicalD0": 3,
+            "strengthenedD0": 5,
+            "cases": 5,
+            "reusedWorkflowRuns": 15,
+            "reusedSolverCalls": 14,
+            "newWorkflowRuns": 0,
+            "newModelCalls": 0,
+            "effects": 0,
+            "heldout": "NOT_READ"
+          },
+          "disposition": "Historical seen-development diagnostic only; sufficient native artifact for this bounded subset under predeclared stop. No independent/generalization/product qualification, no candidate download/adaptation authorized by this scope. Original M04-L2 actual model proposal→native guard→tool→model consumption and independent gates unchanged.",
+          "next": "Register fresh actual domain residual scope with 14 required fields, strong deterministic comparator and genuine utility beyond structured native output; prioritize original Catalog tool witness with distinct legitimate domain reasoning tasks, not further historical panel tuning. Before cost-bearing MC01 require positive residual, exact runtime/model and finite resource budget. MiniCPM5 remains first research candidate, #1859 paused."
+        }
       }
     },
     {
@@ -7057,6 +7099,48 @@
         "originalQ": true,
         "noModelQualification": true
       }
+    },
+    "m152": {
+      "scopeId": "r5.3.dm2.maintenance-counterfactual-handover/v1#native-strengthening-historical",
+      "status": "MC02_HISTORICAL_NATIVE_SUFFICIENT_SCOPED_STOP_NO_MODEL_DISPATCH",
+      "scopeHead": "6ce9beddb1c4adf02fa0c645ed08ba1caa81738c",
+      "assetHead": "39fbeb872a2f2c90f51b549fc4da0318da0e742c",
+      "contract": {
+        "path": "examples/evolution/decision-model/r53-modern-dm2/m152-mc02-scope.json",
+        "blob": "362a6190a9338f77e9ea3e7686c567d91c2fae25"
+      },
+      "implementation": {
+        "path": "examples/evolution/decision-model/r53-modern-dm2/m152-native-evidence-brief.mjs",
+        "blob": "4e746edd1dff29e61c98ee5d9920ba83c042a20f"
+      },
+      "actual": {
+        "receipt": {
+          "path": "examples/evolution/decision-model/r53-modern-dm2/m152-d0-receipt.json",
+          "blob": "b5b65cb3aaeebd65899b6f8bb4789759dd0b8ed7",
+          "sha256": "a67807fa402776d06d2f3e9aa6c56f54ccd5a66c627252e8e65d5dd97829442d"
+        },
+        "rows": {
+          "path": "examples/evolution/decision-model/r53-modern-dm2/m152-d0-actual-rows.json",
+          "blob": "2b1525d99c6a0a45e61a857f1fd870d149ee06b5",
+          "sha256": "0824daa541d4c139c375bd81a40cbf86c1c87aa8b885787b5a359a09b0283f1a"
+        },
+        "review": {
+          "path": "examples/evolution/decision-model/r53-modern-dm2/m152-d0-semantic-review.json",
+          "blob": "38a9762ece3df2adf979214439054885455bedef",
+          "sha256": "eef75962f331bb7a0bd027a02ef04a83056a48a162878d774346d44bcb3a3805"
+        },
+        "historicalD0": 3,
+        "strengthenedD0": 5,
+        "cases": 5,
+        "reusedWorkflowRuns": 15,
+        "reusedSolverCalls": 14,
+        "newWorkflowRuns": 0,
+        "newModelCalls": 0,
+        "effects": 0,
+        "heldout": "NOT_READ"
+      },
+      "disposition": "Historical seen-development diagnostic only; sufficient native artifact for this bounded subset under predeclared stop. No independent/generalization/product qualification, no candidate download/adaptation authorized by this scope. Original M04-L2 actual model proposal→native guard→tool→model consumption and independent gates unchanged.",
+      "next": "Register fresh actual domain residual scope with 14 required fields, strong deterministic comparator and genuine utility beyond structured native output; prioritize original Catalog tool witness with distinct legitimate domain reasoning tasks, not further historical panel tuning. Before cost-bearing MC01 require positive residual, exact runtime/model and finite resource budget. MiniCPM5 remains first research candidate, #1859 paused."
     }
   }
 }
