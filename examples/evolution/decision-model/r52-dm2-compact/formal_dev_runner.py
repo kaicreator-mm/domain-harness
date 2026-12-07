@@ -13,7 +13,7 @@ def load(p,pin):
  if sha(b)!=pin:raise ValueError("PIN_MISMATCH "+str(p))
  return json.loads(b)
 def main():
- a=argparse.ArgumentParser();a.add_argument("--split",choices=["cal","dev"],required=True);a.add_argument("--route",choices=["native","zero","context"],required=True);a.add_argument("--node",type=pathlib.Path,required=True);a.add_argument("--out",type=pathlib.Path,required=True);a.add_argument("--base",type=pathlib.Path);args=a.parse_args()
+ a=argparse.ArgumentParser();a.add_argument("--split",choices=["cal","dev"],required=True);a.add_argument("--route",choices=["native","zero","context","adapted"],required=True);a.add_argument("--node",type=pathlib.Path,required=True);a.add_argument("--out",type=pathlib.Path,required=True);a.add_argument("--base",type=pathlib.Path);a.add_argument("--adapter",type=pathlib.Path);args=a.parse_args()
  man=load(REF/"m125-reference-manifest.json",MANIFEST_SHA);pol=load(REF/"m125-threshold-policy.json",POLICY_SHA)
  assert man["authority"]=="OWNER_APPROVED_SELF_AUTHORED_RESEARCH_ONLY" and man["thresholdPolicySha256"]==POLICY_SHA
  assert sha((HERE/"m113-compact-train.json").read_bytes())==man["compactTrain"]["sha256"]
@@ -36,6 +36,16 @@ def main():
   base=args.base.resolve();assert torch.cuda.is_available() and all(prior.sha(base/k)==v for k,v in prior.PINS.items())
   sys.path.insert(0,str(base.parent));torch.manual_seed(126);torch.set_num_threads(2);torch.cuda.reset_peak_memory_stats()
   tok=Tokenizer.from_file(str(base/"tokenizer.json"));lm=prior.load(base);assert sum(p.numel() for p in lm.parameters())==2688613632
+  adapter=None
+  if args.route=="adapted":
+   from safetensors.torch import load_file
+   from fit_runner import ResidualAdapter
+   from domain_fit_m128 import RECIPE_SHA
+   assert args.adapter
+   fit=json.loads((args.adapter/"receipt.json").read_bytes())
+   assert fit["recipeSha256"]==RECIPE_SHA and fit["referenceSha256"]==MANIFEST_SHA and fit["policySha256"]==POLICY_SHA and fit["basePins"]==prior.PINS and fit["actualUpdates"]==60 and fit["reloadMaxAbs"]==0
+   assert sha((args.adapter/"adapter.safetensors").read_bytes())==fit["adapterSha256"]
+   adapter=ResidualAdapter(1536,8).cuda();adapter.load_state_dict(load_file(str(args.adapter/"adapter.safetensors")),strict=True);adapter.eval()
   def generate(obj,ctx):
    examples=ctx["examples"] if ctx else [];text=prompt_for(obj,examples);ids=tok.encode(text,add_special_tokens=False).ids
    assert 0<len(ids)<=2048
@@ -43,7 +53,7 @@ def main():
    with torch.no_grad():
     res=lm.model(input_ids=torch.tensor([ids],device="cuda"),use_cache=True);h=res.last_hidden_state[:,-1,:];cache=res.past_key_values
     for _ in range(cap):
-     logits=lm.lm_head(h);assert torch.isfinite(logits).all();t=int(logits.argmax(-1).item())
+     logits=lm.lm_head(adapter(h) if adapter is not None else h);assert torch.isfinite(logits).all();t=int(logits.argmax(-1).item())
      if t==100257:stop="EOS";break
      result.append(t);s=tok.decode(result)
      if s.rstrip().endswith("}"):
@@ -52,6 +62,7 @@ def main():
      res=lm.model(input_ids=torch.tensor([[t]],device="cuda"),past_key_values=cache,use_cache=True);h=res.last_hidden_state[:,-1,:];cache=res.past_key_values
    return {"input":obj,"contextAudit":ctx["audit"] if ctx else [],"promptSha256":sha(text.encode()),"promptTokens":len(ids),"generatedTokens":len(result),"text":tok.decode(result),"parsed":parsed,"stop":stop,"seconds":time.monotonic()-tick}
   resource={"gpu":torch.cuda.get_device_name(0),"torch":torch.__version__,"basePins":prior.PINS,"baseRevision":"7a7826f1f95306b8e8f11da69a4ae6905dceab89"}
+ if args.route=="adapted":resource.update(adapterSha256=fit["adapterSha256"],recipeSha256=RECIPE_SHA,fitReceiptSha256=sha((args.adapter/"receipt.json").read_bytes()))
  cache={};rows=[];seen=set()
  for c in inputs:
   family=c["family"]
