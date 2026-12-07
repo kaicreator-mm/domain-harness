@@ -212,7 +212,8 @@
       "id": "TM01",
       "depends": [],
       "task": "metadata/architecture/source pins and common contract; original scope necessity and finite budget first",
-      "state": "METADATA_ACTUAL_PASS_SCOPE_PENDING"
+      "state": "COMMON_BRIDGE_ACTUAL_PASS_STATIC_BACKEND_PRECHECK_PASS_RESIDUAL_SCOPE_PENDING",
+      "technicalReceipt": "tm01-progress.json"
     },
     {
       "id": "TM02",

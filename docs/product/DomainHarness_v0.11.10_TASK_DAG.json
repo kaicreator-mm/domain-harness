@@ -9238,7 +9238,7 @@
         {
           "id": "TM01",
           "depends": [],
-          "state": "METADATA_ACTUAL_PASS_SCOPE_PENDING"
+          "state": "COMMON_BRIDGE_ACTUAL_PASS_STATIC_BACKEND_PRECHECK_PASS_RESIDUAL_SCOPE_PENDING"
         },
         {
           "id": "TM02",
@@ -9272,7 +9272,8 @@
       ],
       "existingPolicy": "minicpm5PriorityDelta.effectiveModelAdmission + scopeAdmission + dispatchBudget + terminalRouting unchanged",
       "originalGates": "UNCHANGED",
-      "next": "TM01 common M04-L2 scope and bounded dispatch, no costly work yet"
+      "next": "Actual residual admission and per-model finite dispatch caps before new weight acquisition; shared technical protocol and static precheck pass",
+      "tm01Progress": "examples/evolution/decision-model/r53-modern-dm2/tm01-progress.json"
     }
   }
 }

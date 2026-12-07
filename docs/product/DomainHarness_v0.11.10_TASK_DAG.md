@@ -433,3 +433,7 @@ Core unit tests 8/8, archived token layout 108 branches/648 positions verified; 
 
 ### DM2 three-model research portfolio (Owner selected)
 MiniCPM5-2B, Gemma 4 12B, MiniCPM5-15B-A2.5B. [Portfolio](../../examples/evolution/decision-model/r53-modern-dm2/THREE_MODEL_PORTFOLIO.json). Metadata pinned only; existing MC02→MC01→MC03→conditional MC04→MC05 authorization and all canonical nodes/gates unchanged. TM01–TM05 are execution batches, not new mandatory nodes.
+
+
+### TM01 technical progress
+Common witness bridge 39/39 actual technical tests (24 archived rows, 20 historical native receipts); two exact Dense config and runtime source prechecks. No new model calls/downloads or scope admission. [TM01 progress](../../examples/evolution/decision-model/r53-modern-dm2/tm01-progress.json). Original gates unchanged.

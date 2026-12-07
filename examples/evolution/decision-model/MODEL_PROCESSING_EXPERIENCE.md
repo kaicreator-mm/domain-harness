@@ -102,3 +102,9 @@ M176：新业务族/实际 native 收据、相同 train/cal 的 head 与 interna
 - Owner确定MiniCPM5-2B、Gemma 4 12B、MiniCPM5-15B-A2.5B作为DM2主线，分别代表轻量Dense、容量Dense、稀疏MoE。不要求一个冠军或每条路线都训练。先复用原模型证据，再做相同真实业务配对；模型名称与激活参数不能替代完整权重参数和目标运行资源。
 - 实际读取6个官方HF repo元数据，冻结revision、license、LFS文件字节和预期SHA256；MiniCPM5-2B实为约2.52B，Gemma完整checkpoint约11.96B（文本GGUF约11.91B张量参数），Q4文件分别1.56GB、6.98GB，MoE已验证9.12GB。文件体积只用于预筛，实际驻留、KV、上下文、reload和训练峰值单独实测。官方QAT GGUF不等同可训练checkpoint，V100 FP16/SM70支持必须实际核验。
 - 共享领域数据/语义目标/证据链/评价/生命周期，不复用架构特有Token ID、template、attention、norm、tensor shape、MoE路由或GGUF adapter写法。Gemma滑动/全局注意力及softcap、tied embedding独立验证；2B先作低成本移植，12B作容量与业务质量对照；没有实际新权重下载、训练或评价。本次只选型/固定元数据，不改变MC02 scope-first和原始资格门。参见[三模型组合](r53-modern-dm2/THREE_MODEL_PORTFOLIO.json)。
+
+
+### E14 增量：跨架构共享业务协议及架构预检（TM01）
+- 分离模型语义接口与架构后端：tm01_bridge.mjs复用原生typed bind/observe；不替换模型提议，不扩大eligible IDs，ASK零调用；按实际回执校验数量、run ID、请求/结果digest和零副作用；模型的claim必须绑定真实evidenceId及字段和值，拒绝不存在/拒绝预览的数值或越权行动。39/39真实技术测试，24条旧轨迹/20个旧native回执+15技术边界用例；不是新模型效果，输出全部draft-only，哈希不是身份认证，语义仍需独立验证。
+- 真实读取固定官方config并检查已编译SM70运行时源码与server哈希。MiniCPM5-2B 42层、2048维、16Q/2KV、128 head、130560 vocab、untied；Gemma4Unified 48层、3840维、16Q/8KV、40 SWA1024+8 global、256/512 head、262144 vocab、tied、logit softcap30、K=V配置及不同RoPE。Gemma转换器明确注册Unified；源码支持并不证明Q4 load、真实GPU residency、train/export parity。不得把MoE后缀计算硬套Dense。权重未下载，静态检查不计TECH_PASS。
+- 先以真实残余与强D0证明必要性，再冻结有限per-model budget，按MC02→MC01原流程执行；本轮只冻结历史技术复用合同，不把历史质量失败等同新增残余已准入。复用MoE资产；下一条2B低成本技术路径、随后Gemma；不扩大原资格或改动旧门槛。参见[TM01实施收据](r53-modern-dm2/tm01-progress.json)、[架构证据](r53-modern-dm2/tm01-architecture-evidence.json)。
