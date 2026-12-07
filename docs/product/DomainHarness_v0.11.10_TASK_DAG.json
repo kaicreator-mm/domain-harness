@@ -320,9 +320,9 @@
       ],
       "priority": "P1",
       "kind": "REQUIRED",
-      "status": "IN_PROGRESS_LANGUAGE_CANDIDATES_PREPARED_NATIVE_REFERENCE_PENDING",
-      "deliverable": "新增语言适配语料与独立语言参考",
-      "exitEvidence": "缅语为首个新增语言适配 witness，已有语言保持；许可/来源/Unicode/词表训练语料与评估隔离；另一语言按实际需求验证，若需延期由 Owner 明确裁决，不默认为完成",
+      "status": "IN_PROGRESS_OWNER_AUTHORIZED_LANGUAGE_REFERENCE_CONSTRUCTION",
+      "deliverable": "新增语言适配语料与冻结研究参考",
+      "exitEvidence": "缅语为首个新增语言适配 witness，已有语言保持；许可/来源/Unicode/词表训练语料与评估隔离；另一语言按实际需求验证，若需延期由 Owner 明确裁决，不默认为完成；实施者可建设并冻结train/cal/dev，语言质量核定不得冒充母语人工认证；最终独立语言/保持评价保留。",
       "reuseFrom": "M02-LA; LANGUAGE_EXTENSION_RESEARCH A0–A6, R14 tokenizer",
       "resources": "CPU/PREP",
       "roleScope": "DM2_ONLY_LANGUAGE_ADAPTATION",
@@ -366,6 +366,14 @@
         "trainableParameters": 393216,
         "actualTechnicalUpdates": 1,
         "formalFit": 0
+      },
+      "executionPolicy": {
+        "path": "examples/evolution/decision-model/r52-dm2-reference/m124-owner-execution-policy.json",
+        "blob": "1ac9351710aedd1d536eb01567bb49d7808d3934",
+        "ownerApprovalComment": 7471888629,
+        "authorRole": "IMPLEMENTER_PERMITTED",
+        "referenceReadiness": "FROZEN_TRAIN_CAL_DEV_REQUIRED; INDEPENDENT_FINAL_HELDOUT_AFTER_FREEZE",
+        "independentActorRequired": false
       }
     },
     {
@@ -960,15 +968,23 @@
         "LR02"
       ],
       "priority": "P0",
-      "kind": "independent-reference",
-      "status": "PENDING_DEPENDENCIES",
-      "deliverable": "领域、流程、知识、工具轨迹与新范围独立参考",
-      "exitEvidence": "优先原M02-L2封存和train-only staged资产；新增语义/紧凑投影需明确scope变化，独立作者核定受影响参考/门槛；新旧语义/语言保持和split隔离，模型提议与实际工具结果分阶段。缅语由既有M02-LA/M03-LA单列，教师数据仅已授权且核定产物；不改原test。",
+      "kind": "research-reference",
+      "status": "IN_PROGRESS_OWNER_AUTHORIZED_REFERENCE_CONSTRUCTION",
+      "deliverable": "领域、流程、知识、工具轨迹与冻结研究参考",
+      "exitEvidence": "优先原M02-L2封存和train-only staged资产；新增语义/紧凑投影需明确scope变化，实施者可建设并核定、冻结受影响train/cal/dev参考及原门槛；最终独立heldout在候选冻结后执行；新旧语义/语言保持和split隔离，模型提议与实际工具结果分阶段。缅语由既有M02-LA/M03-LA单列，教师数据仅已授权且核定产物；不改原test。",
       "reuseFrom": [
         "M02-L2",
         "M02-LA"
       ],
-      "resources": "CPU; independent reference author"
+      "resources": "CPU; implementer permitted",
+      "executionPolicy": {
+        "path": "examples/evolution/decision-model/r52-dm2-reference/m124-owner-execution-policy.json",
+        "blob": "1ac9351710aedd1d536eb01567bb49d7808d3934",
+        "ownerApprovalComment": 7471888629,
+        "authorRole": "IMPLEMENTER_PERMITTED",
+        "referenceReadiness": "FROZEN_TRAIN_CAL_DEV_REQUIRED; INDEPENDENT_FINAL_HELDOUT_AFTER_FREEZE",
+        "independentActorRequired": false
+      }
     },
     {
       "id": "LR03I",
@@ -2741,13 +2757,14 @@
       "completed": 41,
       "dm1Completed": 33,
       "readyResearch": [
-        "LR03D"
+        "LR03D",
+        "M02-LA"
       ],
       "preparedNext": [
-        "LR03D_INDEPENDENT_AFFECTED_REFERENCE",
-        "LR04A_BIND_SEALED_REFERENCE_AND_ACTUAL_DEVELOPMENT_AFTER_LR03D",
-        "ORIGINAL_WORKSHOP_ACTUAL_BUSINESS_WITNESS_HANDOFF",
-        "RELATION_ORIGINAL_PRODUCT_QUALIFICATION"
+        "LR03D_IMPLEMENTER_FROZEN_RESEARCH_REFERENCE",
+        "M02_LA_IMPLEMENTER_FROZEN_LANGUAGE_REFERENCE",
+        "LR04A_AFTER_REFERENCE_READINESS",
+        "M03_LA_AFTER_LANGUAGE_REFERENCE_READINESS"
       ],
       "p02p06ReceiptHandoff": {
         "ownerAuthorization": {
@@ -4044,7 +4061,7 @@
       "actualPostUpdate": 480,
       "modelProbabilityParity": 480,
       "coverage": 1,
-      "shiftRelativeGain": 1.1829738587402289e-05,
+      "shiftRelativeGain": 0.000011829738587402289,
       "shiftPositiveUtility": false,
       "retentionProxyPass": true,
       "retentionProxyExpectedLossIncrease": 0.02601207408553341,
@@ -4608,6 +4625,12 @@
       "status": "ACTUAL_ORIGINAL_DEV_NATIVE_COMPARATOR_NEGATIVE_M04_L2_OPEN",
       "receipt": "examples/evolution/decision-model/r4-dm2-domain/m123-native-comparator-execution.json",
       "blob": "8ab5030b2d48328b34fa8e6c187fd8609c2f6b83"
+    },
+    "dm2ReferenceAuthorPolicy": {
+      "status": "ACTIVE_OWNER_APPROVED",
+      "path": "examples/evolution/decision-model/r52-dm2-reference/m124-owner-execution-policy.json",
+      "blob": "1ac9351710aedd1d536eb01567bb49d7808d3934",
+      "ownerApprovalComment": 7471888629
     }
   }
 }

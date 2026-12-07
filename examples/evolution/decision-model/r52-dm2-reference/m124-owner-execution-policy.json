@@ -1,0 +1,35 @@
+{
+  "schema": "dh-r52-m124-owner-research-execution-policy/v1",
+  "status": "ACTIVE_OWNER_APPROVED",
+  "ownerApproval": {
+    "issue": 1847,
+    "comment": 7471888629,
+    "instruction": "取消这两个节点不必要的独立作者阻塞，由当前对话直接完成参考数据建设，然后继续实际训练和评价"
+  },
+  "baseHead": "32bc48fc9450dabf9c0d99bf4d9c0df63c3d994f",
+  "affectedNodes": [
+    "LR03D",
+    "M02-LA"
+  ],
+  "immutableLR02": {
+    "path": "examples/evolution/decision-model/r52-dm2-compact/lr02-scope-registration.json",
+    "blob": "662fff1c176a291bca3f1623a885186537525000",
+    "contractDigest": "a9de44aeb674857fd72d0d059c26332d2532bcf67db5dd7a9b052557388bca7e"
+  },
+  "precedence": "For these two ordinary research reference-construction nodes, supersede separate-author/actor/custodian language in the historical scope registration, DAG and handoffs only. A self-authored, frozen research train/cal/dev reference meets the reference readiness requirement for formal development after substantive data validation. The term independently sealed in affected research predecessors means isolated frozen data/evaluation, not a separate author. No independent author attestation may be claimed.",
+  "stages": {
+    "trainCalDev": "Implementer authors, validates and freezes before formal development; record family/source separation and provenance; no heldout or candidate-driven label changes.",
+    "heldout": "Existing original independent test remains untouched. New final independent test is authored/evaluated separately after candidate, recipe and thresholds freeze; disjoint from all training, cal/dev families and known technical fixtures. No heldout-based selection/tuning.",
+    "language": "Automated Unicode/Zawgyi and semantic consistency checks plus implementer Burmese textual review are permitted for scoped research data; explicitly not native-human certification. Record uncertain rows and exclude from admitted training when unresolved; independent language-quality/retention evaluation at final gate.",
+    "release": "No formal development or fit before applicable data readiness and implementation receipts. LR04B recipe still depends on actual LR04A causal evidence; M03-LA still depends on M02-LA and M03-L2. No new teacher/provider authority."
+  },
+  "preserved": [
+    "68 nodes/116 static edges and aggregate closure",
+    "existing original test, contracts, business witnesses and thresholds",
+    "applicable mixed/route artifacts",
+    "final independent review, product qualification and authorized adoption",
+    "native typed binding, actual tool results, zero unauthorized effects",
+    "negative research results and all immutable historical receipts"
+  ],
+  "noQualification": true
+}
