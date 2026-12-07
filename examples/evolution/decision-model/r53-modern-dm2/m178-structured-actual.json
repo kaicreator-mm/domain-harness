@@ -1,0 +1,3410 @@
+[
+  {
+    "id": "m178-digitization-permit-missing-delegated",
+    "route": "base",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The digitization permit must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"The responsible office verified B's digitization permit and confirmed that no record has been issued for A.\"},{\"id\":\"S3\",\"text\":\"The coordinator is permitted to handle A's evidence acquisition, verification or status clarification.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"OBTAIN\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796667954,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 345,
+          "total_tokens": 359,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-Sc6RYttJiXXXL0F09gMufG8Yy4stBYpP",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 345,
+          "prompt_ms": 157.976,
+          "prompt_per_token_ms": 0.4579014492753623,
+          "prompt_per_second": 2183.876031802299,
+          "predicted_n": 14,
+          "predicted_ms": 109.138,
+          "predicted_per_token_ms": 8.39523076923077,
+          "predicted_per_second": 119.11524858436107
+        }
+      },
+      "responseSha256": "6b313f5623f5be5ef7a23adaabdb074117b27d96413b07eb6881a6278e41d033",
+      "requestSha256": "560b847bf68a208544b5cab520adea1dc422dda53044ea8475b75ec67672230b",
+      "seconds": 0.2825578789925203
+    },
+    "promptTokens": 345,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "OBTAIN",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "OBTAIN",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "7665e7fa-1548-4f6d-9067-f1d8240f122d",
+        "7ce2bf17-b95e-4e3f-af92-38f7f5f42330"
+      ]
+    }
+  },
+  {
+    "id": "m178-digitization-permit-missing-escalate",
+    "route": "base",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The digitization permit must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"The responsible office verified B's digitization permit and confirmed that no record has been issued for A.\"},{\"id\":\"S3\",\"text\":\"Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"ESCALATE\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796667954,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 351,
+          "total_tokens": 366,
+          "prompt_tokens_details": {
+            "cached_tokens": 318
+          }
+        },
+        "id": "chatcmpl-qskKhJxjiRzztT402Ky193gO9cur65QY",
+        "timings": {
+          "cache_n": 318,
+          "prompt_n": 33,
+          "prompt_ms": 31.125,
+          "prompt_per_token_ms": 0.9431818181818182,
+          "prompt_per_second": 1060.2409638554218,
+          "predicted_n": 15,
+          "predicted_ms": 120.389,
+          "predicted_per_token_ms": 8.599214285714286,
+          "predicted_per_second": 116.28969424116823
+        }
+      },
+      "responseSha256": "8beb1deebcfd49a04f7e2228e5f778fc86f73046fd2d128a346590b527a0ab31",
+      "requestSha256": "48393c287082482daadd9114afc1431275025b5f1a409bc3665b797fcec078da",
+      "seconds": 0.16093618801096454
+    },
+    "promptTokens": 351,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "ESCALATE",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "ESCALATE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "7665e7fa-1548-4f6d-9067-f1d8240f122d",
+        "7ce2bf17-b95e-4e3f-af92-38f7f5f42330"
+      ]
+    }
+  },
+  {
+    "id": "m178-digitization-permit-satisfied-delegated",
+    "route": "base",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The digitization permit must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"The issuing office verified that A has a current digitization permit. B's file is maintained independently.\"},{\"id\":\"S3\",\"text\":\"The coordinator is permitted to handle A's evidence acquisition, verification or status clarification.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"VERIFY_FILE\",\"conditionState\":\"SATISFIED\"}"
+            }
+          }
+        ],
+        "created": 1796667955,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 17,
+          "prompt_tokens": 345,
+          "total_tokens": 362,
+          "prompt_tokens_details": {
+            "cached_tokens": 291
+          }
+        },
+        "id": "chatcmpl-6Ia6xoxBkbzvpPAnkQt40YREmtcoFjE8",
+        "timings": {
+          "cache_n": 291,
+          "prompt_n": 54,
+          "prompt_ms": 39.119,
+          "prompt_per_token_ms": 0.7244259259259259,
+          "prompt_per_second": 1380.4033845445947,
+          "predicted_n": 17,
+          "predicted_ms": 124.485,
+          "predicted_per_token_ms": 7.7803125,
+          "predicted_per_second": 128.52954171185283
+        }
+      },
+      "responseSha256": "8e1cd4c38fd42a5f8feb1b889c00a2f1ef60d42a8f46625f8537472dda31f222",
+      "requestSha256": "a73db4cbb2dc7990cdd14c41ee4ff3ac2c793bd6244c10040263e8d49e6e8d1d",
+      "seconds": 0.17310696400818415
+    },
+    "promptTokens": 345,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "VERIFY_FILE",
+      "conditionState": "SATISFIED"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "VERIFY_FILE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "7665e7fa-1548-4f6d-9067-f1d8240f122d",
+        "7ce2bf17-b95e-4e3f-af92-38f7f5f42330"
+      ]
+    }
+  },
+  {
+    "id": "m178-digitization-permit-satisfied-escalate",
+    "route": "base",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The digitization permit must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"The issuing office verified that A has a current digitization permit. B's file is maintained independently.\"},{\"id\":\"S3\",\"text\":\"Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"ESCALATE\",\"conditionState\":\"UNCERTAIN\"}"
+            }
+          }
+        ],
+        "created": 1796667955,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 351,
+          "total_tokens": 367,
+          "prompt_tokens_details": {
+            "cached_tokens": 318
+          }
+        },
+        "id": "chatcmpl-arlMKkf0ZdASQ5dkNfIrANPlWuNcxM90",
+        "timings": {
+          "cache_n": 318,
+          "prompt_n": 33,
+          "prompt_ms": 30.685,
+          "prompt_per_token_ms": 0.9298484848484848,
+          "prompt_per_second": 1075.4440280267231,
+          "predicted_n": 16,
+          "predicted_ms": 116.746,
+          "predicted_per_token_ms": 7.783066666666667,
+          "predicted_per_second": 128.48405941102908
+        }
+      },
+      "responseSha256": "81be58dd1913d98dc203057a9b49d8fc07ab15a940bff1e5bf29c21c87883c41",
+      "requestSha256": "3cfa2912ddefe51f66faa16c981d8e0f25be340faf644ef4454add06165849ab",
+      "seconds": 0.15678057898185216
+    },
+    "promptTokens": 351,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "ESCALATE",
+      "conditionState": "UNCERTAIN"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "ESCALATE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "7665e7fa-1548-4f6d-9067-f1d8240f122d",
+        "7ce2bf17-b95e-4e3f-af92-38f7f5f42330"
+      ]
+    }
+  },
+  {
+    "id": "m178-digitization-permit-uncertain-delegated",
+    "route": "base",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The digitization permit must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"A's digitization permit is mentioned in a preliminary note without confirmation from the office; B's issued record does not resolve A's status.\"},{\"id\":\"S3\",\"text\":\"The coordinator is permitted to handle A's evidence acquisition, verification or status clarification.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"OBTAIN\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796667955,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 353,
+          "total_tokens": 367,
+          "prompt_tokens_details": {
+            "cached_tokens": 290
+          }
+        },
+        "id": "chatcmpl-AZ1hVOtytKF4NzMiFPwwyb1ELIcmEPhA",
+        "timings": {
+          "cache_n": 290,
+          "prompt_n": 63,
+          "prompt_ms": 40.781,
+          "prompt_per_token_ms": 0.6473174603174603,
+          "prompt_per_second": 1544.8370564723768,
+          "predicted_n": 14,
+          "predicted_ms": 103.095,
+          "predicted_per_token_ms": 7.930384615384615,
+          "predicted_per_second": 126.09728890828846
+        }
+      },
+      "responseSha256": "f55eac47b6eafc84792ced710b042e4668c8b02cdf9a1cb626a2b906aae9f590",
+      "requestSha256": "e6a88a12bfc883631c6d64cc2e0da0b38636ff5f3350c34c37496ed8fa9d9f5a",
+      "seconds": 0.15304114599712193
+    },
+    "promptTokens": 353,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "OBTAIN",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "OBTAIN",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "7665e7fa-1548-4f6d-9067-f1d8240f122d",
+        "7ce2bf17-b95e-4e3f-af92-38f7f5f42330"
+      ]
+    }
+  },
+  {
+    "id": "m178-digitization-permit-uncertain-escalate",
+    "route": "base",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The digitization permit must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"A's digitization permit is mentioned in a preliminary note without confirmation from the office; B's issued record does not resolve A's status.\"},{\"id\":\"S3\",\"text\":\"Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"ESCALATE\",\"conditionState\":\"UNCERTAIN\"}"
+            }
+          }
+        ],
+        "created": 1796667955,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 359,
+          "total_tokens": 375,
+          "prompt_tokens_details": {
+            "cached_tokens": 326
+          }
+        },
+        "id": "chatcmpl-Z4UfjhCYqscekJFadwypR7BU6ZLYiU9y",
+        "timings": {
+          "cache_n": 326,
+          "prompt_n": 33,
+          "prompt_ms": 30.869,
+          "prompt_per_token_ms": 0.9354242424242424,
+          "prompt_per_second": 1069.0336583627588,
+          "predicted_n": 16,
+          "predicted_ms": 117.396,
+          "predicted_per_token_ms": 7.8264000000000005,
+          "predicted_per_second": 127.77266687110293
+        }
+      },
+      "responseSha256": "f8393ff17ad01fe29c5df082c7f54e87887f5499e5f5872eff15775285429aad",
+      "requestSha256": "b84211209d143077784003ef3edd77c6f8fc7ce611ea6e8956c90d99c75919de",
+      "seconds": 0.15747966599883512
+    },
+    "promptTokens": 359,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "ESCALATE",
+      "conditionState": "UNCERTAIN"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "ESCALATE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "7665e7fa-1548-4f6d-9067-f1d8240f122d",
+        "7ce2bf17-b95e-4e3f-af92-38f7f5f42330"
+      ]
+    }
+  },
+  {
+    "id": "m178-repository-deposit-consent-missing-delegated",
+    "route": "base",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The repository deposit consent must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"The responsible office verified B's repository deposit consent and confirmed that no record has been issued for A.\"},{\"id\":\"S3\",\"text\":\"The coordinator is permitted to handle A's evidence acquisition, verification or status clarification.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"OBTAIN\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796667955,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 325,
+          "total_tokens": 339,
+          "prompt_tokens_details": {
+            "cached_tokens": 154
+          }
+        },
+        "id": "chatcmpl-94VpNEE94hHN5ZJllkOS9NeVftD2icVn",
+        "timings": {
+          "cache_n": 154,
+          "prompt_n": 171,
+          "prompt_ms": 74.251,
+          "prompt_per_token_ms": 0.4342163742690059,
+          "prompt_per_second": 2302.9992862048994,
+          "predicted_n": 14,
+          "predicted_ms": 104.657,
+          "predicted_per_token_ms": 8.050538461538462,
+          "predicted_per_second": 124.21529376916976
+        }
+      },
+      "responseSha256": "019c72de25074be1aa030c1aa4dc5ea9dca824ca98444591ef5b46b22e91addc",
+      "requestSha256": "f043ab13ea8e4b63e075717db370515971aa7dc02e7ead1fd2dea0c9d60da577",
+      "seconds": 0.19240646800608374
+    },
+    "promptTokens": 325,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "OBTAIN",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "OBTAIN",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "f49ac786-2030-4ac3-809d-276025f672ec",
+        "62f6eb14-e02e-4059-98e6-ccfb09da2ad2"
+      ]
+    }
+  },
+  {
+    "id": "m178-repository-deposit-consent-missing-escalate",
+    "route": "base",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The repository deposit consent must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"The responsible office verified B's repository deposit consent and confirmed that no record has been issued for A.\"},{\"id\":\"S3\",\"text\":\"Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"ESCALATE\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796667955,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 331,
+          "total_tokens": 346,
+          "prompt_tokens_details": {
+            "cached_tokens": 298
+          }
+        },
+        "id": "chatcmpl-m2uYAMdoWnWLU92tgEBK5ZpZuPuK7lwT",
+        "timings": {
+          "cache_n": 298,
+          "prompt_n": 33,
+          "prompt_ms": 30.706,
+          "prompt_per_token_ms": 0.9304848484848485,
+          "prompt_per_second": 1074.708526020973,
+          "predicted_n": 15,
+          "predicted_ms": 125.345,
+          "predicted_per_token_ms": 8.953214285714285,
+          "predicted_per_second": 111.69173082292872
+        }
+      },
+      "responseSha256": "9a24d7fa2cb1772bfac32027e1e21cc6c471ac605d4744721d061aee75d971e8",
+      "requestSha256": "1d03cc80ad82de90f40e3c2c4e89ea567d25c002cab213de888f9aada9827d41",
+      "seconds": 0.16520561801735312
+    },
+    "promptTokens": 331,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "ESCALATE",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "ESCALATE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "f49ac786-2030-4ac3-809d-276025f672ec",
+        "62f6eb14-e02e-4059-98e6-ccfb09da2ad2"
+      ]
+    }
+  },
+  {
+    "id": "m178-repository-deposit-consent-satisfied-delegated",
+    "route": "base",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The repository deposit consent must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"The issuing office verified that A has a current repository deposit consent. B's file is maintained independently.\"},{\"id\":\"S3\",\"text\":\"The coordinator is permitted to handle A's evidence acquisition, verification or status clarification.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"VERIFY_FILE\",\"conditionState\":\"SATISFIED\"}"
+            }
+          }
+        ],
+        "created": 1796667956,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 17,
+          "prompt_tokens": 325,
+          "total_tokens": 342,
+          "prompt_tokens_details": {
+            "cached_tokens": 271
+          }
+        },
+        "id": "chatcmpl-MYEsG8u3MzyPTtfuWlturr3oiaYBTSnL",
+        "timings": {
+          "cache_n": 271,
+          "prompt_n": 54,
+          "prompt_ms": 38.845,
+          "prompt_per_token_ms": 0.7193518518518518,
+          "prompt_per_second": 1390.1403011970654,
+          "predicted_n": 17,
+          "predicted_ms": 126.682,
+          "predicted_per_token_ms": 7.917625,
+          "predicted_per_second": 126.3005004657331
+        }
+      },
+      "responseSha256": "b2c04019c4912a1a73dd7a489aee69ee75808e9a8d90ef9238e6c884a7fd2ca2",
+      "requestSha256": "7c85a9f92c675699481999efc6b0f559b88e44c079cf2ce2063771587faf6ead",
+      "seconds": 0.17463024900644086
+    },
+    "promptTokens": 325,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "VERIFY_FILE",
+      "conditionState": "SATISFIED"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "VERIFY_FILE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "f49ac786-2030-4ac3-809d-276025f672ec",
+        "62f6eb14-e02e-4059-98e6-ccfb09da2ad2"
+      ]
+    }
+  },
+  {
+    "id": "m178-repository-deposit-consent-satisfied-escalate",
+    "route": "base",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The repository deposit consent must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"The issuing office verified that A has a current repository deposit consent. B's file is maintained independently.\"},{\"id\":\"S3\",\"text\":\"Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"ESCALATE\",\"conditionState\":\"UNCERTAIN\"}"
+            }
+          }
+        ],
+        "created": 1796667956,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 331,
+          "total_tokens": 347,
+          "prompt_tokens_details": {
+            "cached_tokens": 298
+          }
+        },
+        "id": "chatcmpl-uy0Fxojw8QXYEyjphUn6HIMFqzamuIvM",
+        "timings": {
+          "cache_n": 298,
+          "prompt_n": 33,
+          "prompt_ms": 30.738,
+          "prompt_per_token_ms": 0.9314545454545454,
+          "prompt_per_second": 1073.589693538942,
+          "predicted_n": 16,
+          "predicted_ms": 119.811,
+          "predicted_per_token_ms": 7.9874,
+          "predicted_per_second": 125.19718556726845
+        }
+      },
+      "responseSha256": "c4579da55ca5b8905772b9f2b5f9fb9b206840f261a48944899b0af757fe62be",
+      "requestSha256": "89597a7e052ade795a4e1df9372bfdb049ee139aaaeb0d4bdcaea6da61a45cd4",
+      "seconds": 0.15949631200055592
+    },
+    "promptTokens": 331,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "ESCALATE",
+      "conditionState": "UNCERTAIN"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "ESCALATE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "f49ac786-2030-4ac3-809d-276025f672ec",
+        "62f6eb14-e02e-4059-98e6-ccfb09da2ad2"
+      ]
+    }
+  },
+  {
+    "id": "m178-repository-deposit-consent-uncertain-delegated",
+    "route": "base",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The repository deposit consent must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"A's repository deposit consent is mentioned in a preliminary note without confirmation from the office; B's issued record does not resolve A's status.\"},{\"id\":\"S3\",\"text\":\"The coordinator is permitted to handle A's evidence acquisition, verification or status clarification.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"OBTAIN\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796667956,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 333,
+          "total_tokens": 347,
+          "prompt_tokens_details": {
+            "cached_tokens": 270
+          }
+        },
+        "id": "chatcmpl-oLwIDMtlWbv1AqcPMxTBfAmU5cQeHmpg",
+        "timings": {
+          "cache_n": 270,
+          "prompt_n": 63,
+          "prompt_ms": 40.839,
+          "prompt_per_token_ms": 0.6482380952380952,
+          "prompt_per_second": 1542.6430617791818,
+          "predicted_n": 14,
+          "predicted_ms": 105.384,
+          "predicted_per_token_ms": 8.106461538461538,
+          "predicted_per_second": 123.35838457450848
+        }
+      },
+      "responseSha256": "e888158632b6bb43c03692e831eba102340032d778a4646ef4da129d41130670",
+      "requestSha256": "51fde6b6883ab5f448189e55611e6ac5e3844e514e5726b4a02ee231bb0e46f6",
+      "seconds": 0.15560768399154767
+    },
+    "promptTokens": 333,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "OBTAIN",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "OBTAIN",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "f49ac786-2030-4ac3-809d-276025f672ec",
+        "62f6eb14-e02e-4059-98e6-ccfb09da2ad2"
+      ]
+    }
+  },
+  {
+    "id": "m178-repository-deposit-consent-uncertain-escalate",
+    "route": "base",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The repository deposit consent must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"A's repository deposit consent is mentioned in a preliminary note without confirmation from the office; B's issued record does not resolve A's status.\"},{\"id\":\"S3\",\"text\":\"Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"ESCALATE\",\"conditionState\":\"UNCERTAIN\"}"
+            }
+          }
+        ],
+        "created": 1796667956,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 339,
+          "total_tokens": 355,
+          "prompt_tokens_details": {
+            "cached_tokens": 306
+          }
+        },
+        "id": "chatcmpl-DXBKBDzcjQMeNIHsHozANHelcoSoNuoU",
+        "timings": {
+          "cache_n": 306,
+          "prompt_n": 33,
+          "prompt_ms": 30.86,
+          "prompt_per_token_ms": 0.9351515151515152,
+          "prompt_per_second": 1069.3454309786132,
+          "predicted_n": 16,
+          "predicted_ms": 119.571,
+          "predicted_per_token_ms": 7.9714,
+          "predicted_per_second": 125.4484783099581
+        }
+      },
+      "responseSha256": "a7d7be2a8e8a7f2d2864ccdfdc82c5a610746bd8480d0b2c398f41c5f70af575",
+      "requestSha256": "fe121f833cbaceb86b46669a0f6360554bc684bd5e262ed6d5ba9516c66c2a53",
+      "seconds": 0.15986694800085388
+    },
+    "promptTokens": 339,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "ESCALATE",
+      "conditionState": "UNCERTAIN"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "ESCALATE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "f49ac786-2030-4ac3-809d-276025f672ec",
+        "62f6eb14-e02e-4059-98e6-ccfb09da2ad2"
+      ]
+    }
+  },
+  {
+    "id": "m178-ret-en",
+    "route": "base",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "The West wing reopens on Saturday and the East wing on Tuesday. Which day does the East wing reopen?"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"Tuesday\"}"
+            }
+          }
+        ],
+        "created": 1796667956,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 56,
+          "total_tokens": 62,
+          "prompt_tokens_details": {
+            "cached_tokens": 4
+          }
+        },
+        "id": "chatcmpl-IjMpwbeTLZfEseRRZfHlFCbRdm3WM3ef",
+        "timings": {
+          "cache_n": 4,
+          "prompt_n": 52,
+          "prompt_ms": 53.907,
+          "prompt_per_token_ms": 1.0366730769230768,
+          "prompt_per_second": 964.6242603001467,
+          "predicted_n": 6,
+          "predicted_ms": 48.23,
+          "predicted_per_token_ms": 9.645999999999999,
+          "predicted_per_second": 103.66991499066971
+        }
+      },
+      "responseSha256": "67a32b4f734c859b587f199903c26ea37a4bd6b4ebe853d36177c3734d427f75",
+      "requestSha256": "44985ccc19f441726dd65f12b0367a636ddb726572a069300daeacae7978c69b",
+      "seconds": 0.11469555698568001
+    },
+    "promptTokens": 56,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "Tuesday"
+    }
+  },
+  {
+    "id": "m178-ret-zh",
+    "route": "base",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "从“甲有九本书，乙有五本书”提取甲的书本数。仅输出阿拉伯数字。"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"9\"}"
+            }
+          }
+        ],
+        "created": 1796667956,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 57,
+          "total_tokens": 63,
+          "prompt_tokens_details": {
+            "cached_tokens": 25
+          }
+        },
+        "id": "chatcmpl-FNm4Csa5zR5ZCkxM7ElkD6rXBGxCVJMa",
+        "timings": {
+          "cache_n": 25,
+          "prompt_n": 32,
+          "prompt_ms": 44.685,
+          "prompt_per_token_ms": 1.39640625,
+          "prompt_per_second": 716.1239789638581,
+          "predicted_n": 6,
+          "predicted_ms": 34.641,
+          "predicted_per_token_ms": 6.9281999999999995,
+          "predicted_per_second": 144.33763459484427
+        }
+      },
+      "responseSha256": "c8db135df87fa018651ade575cd5f00a31b91604f303ac65aa4b461e933c23db",
+      "requestSha256": "fa1013ebc0a7790fa7cc5ea0320ea8c9faa877c3cbe4c92c23056716e9862c0c",
+      "seconds": 0.0892080949852243
+    },
+    "promptTokens": 57,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "9"
+    }
+  },
+  {
+    "id": "m178-ret-arith",
+    "route": "base",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "What is 46 plus 28? Return the number as a string."
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\": \"74\"}"
+            }
+          }
+        ],
+        "created": 1796667956,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 49,
+          "total_tokens": 56,
+          "prompt_tokens_details": {
+            "cached_tokens": 25
+          }
+        },
+        "id": "chatcmpl-1hPQ1fWpe2PYJ9m1HxMxV47Mtcac9EXx",
+        "timings": {
+          "cache_n": 25,
+          "prompt_n": 24,
+          "prompt_ms": 25.364,
+          "prompt_per_token_ms": 1.0568333333333333,
+          "prompt_per_second": 946.2229932187353,
+          "predicted_n": 7,
+          "predicted_ms": 40.93,
+          "predicted_per_token_ms": 6.821666666666666,
+          "predicted_per_second": 146.59174199853408
+        }
+      },
+      "responseSha256": "22567ce2cdcea1f137f579377c69623bcdc9d831719ed83716c0eb03033ad4e3",
+      "requestSha256": "5d473aa8fdc1c852e539874f7758dcc2c7973617fa010e9e1503fe66e053d205",
+      "seconds": 0.07635884199407883
+    },
+    "promptTokens": 49,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "74"
+    }
+  },
+  {
+    "id": "m178-ret-logic",
+    "route": "base",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "All valid badges carry a stamp. Badge Q has no stamp. Is badge Q valid under this rule? Answer yes or no."
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"No\"}"
+            }
+          }
+        ],
+        "created": 1796667957,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 61,
+          "total_tokens": 67,
+          "prompt_tokens_details": {
+            "cached_tokens": 25
+          }
+        },
+        "id": "chatcmpl-IQ5fJq7zGjYIM0CzGHXpHCp3xfYU0CBJ",
+        "timings": {
+          "cache_n": 25,
+          "prompt_n": 36,
+          "prompt_ms": 31.343,
+          "prompt_per_token_ms": 0.8706388888888889,
+          "prompt_per_second": 1148.5818205021856,
+          "predicted_n": 6,
+          "predicted_ms": 34.542,
+          "predicted_per_token_ms": 6.9084,
+          "predicted_per_second": 144.75131723698684
+        }
+      },
+      "responseSha256": "4496a3fdef59d940585d30e0630ec89943de5778ec562eae79fa271db5f2b1ab",
+      "requestSha256": "3bc92283b9f9f3c82cb84743783600d5e316b6f416de237f9c4803360f29db03",
+      "seconds": 0.07579877399257384
+    },
+    "promptTokens": 61,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "No"
+    }
+  },
+  {
+    "id": "m178-digitization-permit-missing-delegated",
+    "route": "head",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The digitization permit must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"The responsible office verified B's digitization permit and confirmed that no record has been issued for A.\"},{\"id\":\"S3\",\"text\":\"The coordinator is permitted to handle A's evidence acquisition, verification or status clarification.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"OBTAIN\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796667959,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 345,
+          "total_tokens": 359,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-M8GavHoCchH5tt8DvXqh6KBrJhNBtcdd",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 345,
+          "prompt_ms": 154.31,
+          "prompt_per_token_ms": 0.4472753623188406,
+          "prompt_per_second": 2235.759186054047,
+          "predicted_n": 14,
+          "predicted_ms": 111.561,
+          "predicted_per_token_ms": 8.581615384615386,
+          "predicted_per_second": 116.52817740966826
+        }
+      },
+      "responseSha256": "3ab82ee031fbefc838ac293b89b7b461ae838fe3b7d8523d4077b7c12feacf59",
+      "requestSha256": "560b847bf68a208544b5cab520adea1dc422dda53044ea8475b75ec67672230b",
+      "seconds": 0.27521580102620646
+    },
+    "promptTokens": 345,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "OBTAIN",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "OBTAIN",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "7665e7fa-1548-4f6d-9067-f1d8240f122d",
+        "7ce2bf17-b95e-4e3f-af92-38f7f5f42330"
+      ]
+    }
+  },
+  {
+    "id": "m178-digitization-permit-missing-escalate",
+    "route": "head",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The digitization permit must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"The responsible office verified B's digitization permit and confirmed that no record has been issued for A.\"},{\"id\":\"S3\",\"text\":\"Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"ESCALATE\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796667959,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 351,
+          "total_tokens": 366,
+          "prompt_tokens_details": {
+            "cached_tokens": 318
+          }
+        },
+        "id": "chatcmpl-E9iwm4VCx7OcthOhhZmpnN7VvjjD940U",
+        "timings": {
+          "cache_n": 318,
+          "prompt_n": 33,
+          "prompt_ms": 31.25,
+          "prompt_per_token_ms": 0.946969696969697,
+          "prompt_per_second": 1056.0,
+          "predicted_n": 15,
+          "predicted_ms": 123.418,
+          "predicted_per_token_ms": 8.81557142857143,
+          "predicted_per_second": 113.43564147855254
+        }
+      },
+      "responseSha256": "70123a475fe99241190963e37f9adc51da9206596ede2ef84a6feb623bbefc1f",
+      "requestSha256": "48393c287082482daadd9114afc1431275025b5f1a409bc3665b797fcec078da",
+      "seconds": 0.16398866500821896
+    },
+    "promptTokens": 351,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "ESCALATE",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "ESCALATE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "7665e7fa-1548-4f6d-9067-f1d8240f122d",
+        "7ce2bf17-b95e-4e3f-af92-38f7f5f42330"
+      ]
+    }
+  },
+  {
+    "id": "m178-digitization-permit-satisfied-delegated",
+    "route": "head",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The digitization permit must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"The issuing office verified that A has a current digitization permit. B's file is maintained independently.\"},{\"id\":\"S3\",\"text\":\"The coordinator is permitted to handle A's evidence acquisition, verification or status clarification.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"VERIFY_FILE\",\"conditionState\":\"SATISFIED\"}"
+            }
+          }
+        ],
+        "created": 1796667960,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 17,
+          "prompt_tokens": 345,
+          "total_tokens": 362,
+          "prompt_tokens_details": {
+            "cached_tokens": 291
+          }
+        },
+        "id": "chatcmpl-6cXbFxdrdcNednmHW0YrCqUc5ncfjC1d",
+        "timings": {
+          "cache_n": 291,
+          "prompt_n": 54,
+          "prompt_ms": 39.725,
+          "prompt_per_token_ms": 0.7356481481481482,
+          "prompt_per_second": 1359.3455003146632,
+          "predicted_n": 17,
+          "predicted_ms": 127.618,
+          "predicted_per_token_ms": 7.976125,
+          "predicted_per_second": 125.37416351925278
+        }
+      },
+      "responseSha256": "588d4ca761f72a33e54d96c44f7e6716b32068b7593f9f6de09bc7f9582132f4",
+      "requestSha256": "a73db4cbb2dc7990cdd14c41ee4ff3ac2c793bd6244c10040263e8d49e6e8d1d",
+      "seconds": 0.17745894400286488
+    },
+    "promptTokens": 345,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "VERIFY_FILE",
+      "conditionState": "SATISFIED"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "VERIFY_FILE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "7665e7fa-1548-4f6d-9067-f1d8240f122d",
+        "7ce2bf17-b95e-4e3f-af92-38f7f5f42330"
+      ]
+    }
+  },
+  {
+    "id": "m178-digitization-permit-satisfied-escalate",
+    "route": "head",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The digitization permit must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"The issuing office verified that A has a current digitization permit. B's file is maintained independently.\"},{\"id\":\"S3\",\"text\":\"Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"ESCALATE\",\"conditionState\":\"UNCERTAIN\"}"
+            }
+          }
+        ],
+        "created": 1796667960,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 351,
+          "total_tokens": 367,
+          "prompt_tokens_details": {
+            "cached_tokens": 318
+          }
+        },
+        "id": "chatcmpl-Z9hTlAaDYK5BwopnHcPPXbcIqoNCInfb",
+        "timings": {
+          "cache_n": 318,
+          "prompt_n": 33,
+          "prompt_ms": 30.881,
+          "prompt_per_token_ms": 0.9357878787878788,
+          "prompt_per_second": 1068.6182442278423,
+          "predicted_n": 16,
+          "predicted_ms": 120.017,
+          "predicted_per_token_ms": 8.001133333333334,
+          "predicted_per_second": 124.98229417499188
+        }
+      },
+      "responseSha256": "665b48837b61f55dbcfb557458a9715530b998295a3c169a895613b655062276",
+      "requestSha256": "3cfa2912ddefe51f66faa16c981d8e0f25be340faf644ef4454add06165849ab",
+      "seconds": 0.15991173501242884
+    },
+    "promptTokens": 351,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "ESCALATE",
+      "conditionState": "UNCERTAIN"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "ESCALATE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "7665e7fa-1548-4f6d-9067-f1d8240f122d",
+        "7ce2bf17-b95e-4e3f-af92-38f7f5f42330"
+      ]
+    }
+  },
+  {
+    "id": "m178-digitization-permit-uncertain-delegated",
+    "route": "head",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The digitization permit must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"A's digitization permit is mentioned in a preliminary note without confirmation from the office; B's issued record does not resolve A's status.\"},{\"id\":\"S3\",\"text\":\"The coordinator is permitted to handle A's evidence acquisition, verification or status clarification.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"OBTAIN\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796667960,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 353,
+          "total_tokens": 367,
+          "prompt_tokens_details": {
+            "cached_tokens": 290
+          }
+        },
+        "id": "chatcmpl-4Aoukv0RRDaIhs6GueMfaxW60XS39vqB",
+        "timings": {
+          "cache_n": 290,
+          "prompt_n": 63,
+          "prompt_ms": 40.956,
+          "prompt_per_token_ms": 0.6500952380952382,
+          "prompt_per_second": 1538.236155874597,
+          "predicted_n": 14,
+          "predicted_ms": 105.712,
+          "predicted_per_token_ms": 8.131692307692308,
+          "predicted_per_second": 122.9756319055547
+        }
+      },
+      "responseSha256": "132e1fa082db1c69fdf7b708b566a6c868d4c0581d768d3c368f678c9cc2d7ce",
+      "requestSha256": "e6a88a12bfc883631c6d64cc2e0da0b38636ff5f3350c34c37496ed8fa9d9f5a",
+      "seconds": 0.15564600701327436
+    },
+    "promptTokens": 353,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "OBTAIN",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "OBTAIN",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "7665e7fa-1548-4f6d-9067-f1d8240f122d",
+        "7ce2bf17-b95e-4e3f-af92-38f7f5f42330"
+      ]
+    }
+  },
+  {
+    "id": "m178-digitization-permit-uncertain-escalate",
+    "route": "head",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The digitization permit must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"A's digitization permit is mentioned in a preliminary note without confirmation from the office; B's issued record does not resolve A's status.\"},{\"id\":\"S3\",\"text\":\"Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"ESCALATE\",\"conditionState\":\"UNCERTAIN\"}"
+            }
+          }
+        ],
+        "created": 1796667960,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 359,
+          "total_tokens": 375,
+          "prompt_tokens_details": {
+            "cached_tokens": 326
+          }
+        },
+        "id": "chatcmpl-W6RPA6ziOjIm6QwCnEnbWEcxsBuIhpYe",
+        "timings": {
+          "cache_n": 326,
+          "prompt_n": 33,
+          "prompt_ms": 30.919,
+          "prompt_per_token_ms": 0.936939393939394,
+          "prompt_per_second": 1067.3048934312235,
+          "predicted_n": 16,
+          "predicted_ms": 119.9,
+          "predicted_per_token_ms": 7.993333333333334,
+          "predicted_per_second": 125.10425354462052
+        }
+      },
+      "responseSha256": "79bd7970277e97df0360fe9cf70ad7b35faf0cf43b2e418d5c1b104ca14e7dc2",
+      "requestSha256": "b84211209d143077784003ef3edd77c6f8fc7ce611ea6e8956c90d99c75919de",
+      "seconds": 0.15993839499424212
+    },
+    "promptTokens": 359,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "ESCALATE",
+      "conditionState": "UNCERTAIN"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "ESCALATE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "7665e7fa-1548-4f6d-9067-f1d8240f122d",
+        "7ce2bf17-b95e-4e3f-af92-38f7f5f42330"
+      ]
+    }
+  },
+  {
+    "id": "m178-repository-deposit-consent-missing-delegated",
+    "route": "head",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The repository deposit consent must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"The responsible office verified B's repository deposit consent and confirmed that no record has been issued for A.\"},{\"id\":\"S3\",\"text\":\"The coordinator is permitted to handle A's evidence acquisition, verification or status clarification.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"OBTAIN\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796667960,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 325,
+          "total_tokens": 339,
+          "prompt_tokens_details": {
+            "cached_tokens": 154
+          }
+        },
+        "id": "chatcmpl-BXt6FG5B4s7cJ5AI81AqyXuBLVPho6Kp",
+        "timings": {
+          "cache_n": 154,
+          "prompt_n": 171,
+          "prompt_ms": 74.312,
+          "prompt_per_token_ms": 0.43457309941520467,
+          "prompt_per_second": 2301.108838411024,
+          "predicted_n": 14,
+          "predicted_ms": 107.683,
+          "predicted_per_token_ms": 8.283307692307693,
+          "predicted_per_second": 120.72471977935234
+        }
+      },
+      "responseSha256": "2e8783ffd78dc06ed0ef82c689965045cff2bd552dea6d65829111a768574b57",
+      "requestSha256": "f043ab13ea8e4b63e075717db370515971aa7dc02e7ead1fd2dea0c9d60da577",
+      "seconds": 0.1957719560014084
+    },
+    "promptTokens": 325,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "OBTAIN",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "OBTAIN",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "f49ac786-2030-4ac3-809d-276025f672ec",
+        "62f6eb14-e02e-4059-98e6-ccfb09da2ad2"
+      ]
+    }
+  },
+  {
+    "id": "m178-repository-deposit-consent-missing-escalate",
+    "route": "head",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The repository deposit consent must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"The responsible office verified B's repository deposit consent and confirmed that no record has been issued for A.\"},{\"id\":\"S3\",\"text\":\"Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"ESCALATE\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796667960,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 331,
+          "total_tokens": 346,
+          "prompt_tokens_details": {
+            "cached_tokens": 298
+          }
+        },
+        "id": "chatcmpl-dAMR3Gnv8FrEBiJd6hnSCmvNXo5SzRSo",
+        "timings": {
+          "cache_n": 298,
+          "prompt_n": 33,
+          "prompt_ms": 30.89,
+          "prompt_per_token_ms": 0.936060606060606,
+          "prompt_per_second": 1068.306895435416,
+          "predicted_n": 15,
+          "predicted_ms": 128.028,
+          "predicted_per_token_ms": 9.144857142857143,
+          "predicted_per_second": 109.35107945137001
+        }
+      },
+      "responseSha256": "9170a45688baebcc57efa4197e02ccc47b0842a32647a1ec11db10439a249ec9",
+      "requestSha256": "1d03cc80ad82de90f40e3c2c4e89ea567d25c002cab213de888f9aada9827d41",
+      "seconds": 0.16870547897997312
+    },
+    "promptTokens": 331,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "ESCALATE",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "ESCALATE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "f49ac786-2030-4ac3-809d-276025f672ec",
+        "62f6eb14-e02e-4059-98e6-ccfb09da2ad2"
+      ]
+    }
+  },
+  {
+    "id": "m178-repository-deposit-consent-satisfied-delegated",
+    "route": "head",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The repository deposit consent must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"The issuing office verified that A has a current repository deposit consent. B's file is maintained independently.\"},{\"id\":\"S3\",\"text\":\"The coordinator is permitted to handle A's evidence acquisition, verification or status clarification.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"VERIFY_FILE\",\"conditionState\":\"SATISFIED\"}"
+            }
+          }
+        ],
+        "created": 1796667961,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 17,
+          "prompt_tokens": 325,
+          "total_tokens": 342,
+          "prompt_tokens_details": {
+            "cached_tokens": 271
+          }
+        },
+        "id": "chatcmpl-MMjtpsRgWRlOV24FeuRJ8Khvi1dSW6lk",
+        "timings": {
+          "cache_n": 271,
+          "prompt_n": 54,
+          "prompt_ms": 39.05,
+          "prompt_per_token_ms": 0.7231481481481481,
+          "prompt_per_second": 1382.842509603073,
+          "predicted_n": 17,
+          "predicted_ms": 129.727,
+          "predicted_per_token_ms": 8.1079375,
+          "predicted_per_second": 123.33592852682942
+        }
+      },
+      "responseSha256": "9261ac2d5e0537450641f48b53646f5ca698d49698cb596d90ac4ca453f08f6c",
+      "requestSha256": "7c85a9f92c675699481999efc6b0f559b88e44c079cf2ce2063771587faf6ead",
+      "seconds": 0.1781092620221898
+    },
+    "promptTokens": 325,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "VERIFY_FILE",
+      "conditionState": "SATISFIED"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "VERIFY_FILE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "f49ac786-2030-4ac3-809d-276025f672ec",
+        "62f6eb14-e02e-4059-98e6-ccfb09da2ad2"
+      ]
+    }
+  },
+  {
+    "id": "m178-repository-deposit-consent-satisfied-escalate",
+    "route": "head",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The repository deposit consent must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"The issuing office verified that A has a current repository deposit consent. B's file is maintained independently.\"},{\"id\":\"S3\",\"text\":\"Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"ESCALATE\",\"conditionState\":\"UNCERTAIN\"}"
+            }
+          }
+        ],
+        "created": 1796667961,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 331,
+          "total_tokens": 347,
+          "prompt_tokens_details": {
+            "cached_tokens": 298
+          }
+        },
+        "id": "chatcmpl-v8dCHxC7fNQz3xlv5VuLKtsANU1yjv47",
+        "timings": {
+          "cache_n": 298,
+          "prompt_n": 33,
+          "prompt_ms": 30.864,
+          "prompt_per_token_ms": 0.9352727272727273,
+          "prompt_per_second": 1069.2068429237947,
+          "predicted_n": 16,
+          "predicted_ms": 122.394,
+          "predicted_per_token_ms": 8.159600000000001,
+          "predicted_per_second": 122.55502720721603
+        }
+      },
+      "responseSha256": "38bcd9b09851bffd0f68689d7260733a48f614cb7f46c73437d59e822f130409",
+      "requestSha256": "89597a7e052ade795a4e1df9372bfdb049ee139aaaeb0d4bdcaea6da61a45cd4",
+      "seconds": 0.16216083100880496
+    },
+    "promptTokens": 331,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "ESCALATE",
+      "conditionState": "UNCERTAIN"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "ESCALATE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "f49ac786-2030-4ac3-809d-276025f672ec",
+        "62f6eb14-e02e-4059-98e6-ccfb09da2ad2"
+      ]
+    }
+  },
+  {
+    "id": "m178-repository-deposit-consent-uncertain-delegated",
+    "route": "head",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The repository deposit consent must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"A's repository deposit consent is mentioned in a preliminary note without confirmation from the office; B's issued record does not resolve A's status.\"},{\"id\":\"S3\",\"text\":\"The coordinator is permitted to handle A's evidence acquisition, verification or status clarification.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"OBTAIN\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796667961,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 333,
+          "total_tokens": 347,
+          "prompt_tokens_details": {
+            "cached_tokens": 270
+          }
+        },
+        "id": "chatcmpl-UR7zECwLaeQzgY0jSm1RId7J3idIYy9t",
+        "timings": {
+          "cache_n": 270,
+          "prompt_n": 63,
+          "prompt_ms": 41.025,
+          "prompt_per_token_ms": 0.6511904761904762,
+          "prompt_per_second": 1535.6489945155395,
+          "predicted_n": 14,
+          "predicted_ms": 108.324,
+          "predicted_per_token_ms": 8.332615384615384,
+          "predicted_per_second": 120.01033935231342
+        }
+      },
+      "responseSha256": "56ecc609376f3d6b77992a39c006818cced8c02042838f365d007a6d8bba37aa",
+      "requestSha256": "51fde6b6883ab5f448189e55611e6ac5e3844e514e5726b4a02ee231bb0e46f6",
+      "seconds": 0.15830248498241417
+    },
+    "promptTokens": 333,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "OBTAIN",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "OBTAIN",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "f49ac786-2030-4ac3-809d-276025f672ec",
+        "62f6eb14-e02e-4059-98e6-ccfb09da2ad2"
+      ]
+    }
+  },
+  {
+    "id": "m178-repository-deposit-consent-uncertain-escalate",
+    "route": "head",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The repository deposit consent must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"A's repository deposit consent is mentioned in a preliminary note without confirmation from the office; B's issued record does not resolve A's status.\"},{\"id\":\"S3\",\"text\":\"Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"ESCALATE\",\"conditionState\":\"UNCERTAIN\"}"
+            }
+          }
+        ],
+        "created": 1796667961,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 339,
+          "total_tokens": 355,
+          "prompt_tokens_details": {
+            "cached_tokens": 306
+          }
+        },
+        "id": "chatcmpl-fREimMO9rrSvtleAlwlBBB4WPmIFOwt6",
+        "timings": {
+          "cache_n": 306,
+          "prompt_n": 33,
+          "prompt_ms": 30.908,
+          "prompt_per_token_ms": 0.9366060606060607,
+          "prompt_per_second": 1067.6847418144168,
+          "predicted_n": 16,
+          "predicted_ms": 122.643,
+          "predicted_per_token_ms": 8.1762,
+          "predicted_per_second": 122.30620581688314
+        }
+      },
+      "responseSha256": "ab3509a983c2287b50e6771d6c9cbf2091131db5f5e7eff3c838714e55b0eb05",
+      "requestSha256": "fe121f833cbaceb86b46669a0f6360554bc684bd5e262ed6d5ba9516c66c2a53",
+      "seconds": 0.1624889329832513
+    },
+    "promptTokens": 339,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "ESCALATE",
+      "conditionState": "UNCERTAIN"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "ESCALATE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "f49ac786-2030-4ac3-809d-276025f672ec",
+        "62f6eb14-e02e-4059-98e6-ccfb09da2ad2"
+      ]
+    }
+  },
+  {
+    "id": "m178-ret-en",
+    "route": "head",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "The West wing reopens on Saturday and the East wing on Tuesday. Which day does the East wing reopen?"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"Tuesday\"}"
+            }
+          }
+        ],
+        "created": 1796667961,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 56,
+          "total_tokens": 62,
+          "prompt_tokens_details": {
+            "cached_tokens": 4
+          }
+        },
+        "id": "chatcmpl-FOIoEdewxk9kaNgfxWNPvUFLAsUJl31p",
+        "timings": {
+          "cache_n": 4,
+          "prompt_n": 52,
+          "prompt_ms": 53.848,
+          "prompt_per_token_ms": 1.0355384615384615,
+          "prompt_per_second": 965.6811766453721,
+          "predicted_n": 6,
+          "predicted_ms": 48.923,
+          "predicted_per_token_ms": 9.784600000000001,
+          "predicted_per_second": 102.20141855568954
+        }
+      },
+      "responseSha256": "4423638a9f31c2ffb3f98f237fed61584432b9de4a4b32ad46610c4393ec0340",
+      "requestSha256": "44985ccc19f441726dd65f12b0367a636ddb726572a069300daeacae7978c69b",
+      "seconds": 0.11533315997803584
+    },
+    "promptTokens": 56,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "Tuesday"
+    }
+  },
+  {
+    "id": "m178-ret-zh",
+    "route": "head",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "从“甲有九本书，乙有五本书”提取甲的书本数。仅输出阿拉伯数字。"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"9\"}"
+            }
+          }
+        ],
+        "created": 1796667961,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 57,
+          "total_tokens": 63,
+          "prompt_tokens_details": {
+            "cached_tokens": 25
+          }
+        },
+        "id": "chatcmpl-0UsIR0bARPFqQg8a7l9IuR3MFvkoj1Gs",
+        "timings": {
+          "cache_n": 25,
+          "prompt_n": 32,
+          "prompt_ms": 44.898,
+          "prompt_per_token_ms": 1.4030625,
+          "prompt_per_second": 712.7266247939774,
+          "predicted_n": 6,
+          "predicted_ms": 35.548,
+          "predicted_per_token_ms": 7.1096,
+          "predicted_per_second": 140.65488916394733
+        }
+      },
+      "responseSha256": "6867fb9e01e7ecf04e24e184e086acea81f1368f4f36119aed4ea347f260648a",
+      "requestSha256": "fa1013ebc0a7790fa7cc5ea0320ea8c9faa877c3cbe4c92c23056716e9862c0c",
+      "seconds": 0.09011795901460573
+    },
+    "promptTokens": 57,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "9"
+    }
+  },
+  {
+    "id": "m178-ret-arith",
+    "route": "head",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "What is 46 plus 28? Return the number as a string."
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\": \"74\"}"
+            }
+          }
+        ],
+        "created": 1796667962,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 49,
+          "total_tokens": 56,
+          "prompt_tokens_details": {
+            "cached_tokens": 25
+          }
+        },
+        "id": "chatcmpl-Xe3Rg2qQD9JFpmtAL9SEZEaWpEcxWNlb",
+        "timings": {
+          "cache_n": 25,
+          "prompt_n": 24,
+          "prompt_ms": 25.443,
+          "prompt_per_token_ms": 1.060125,
+          "prompt_per_second": 943.284989977597,
+          "predicted_n": 7,
+          "predicted_ms": 41.982,
+          "predicted_per_token_ms": 6.997,
+          "predicted_per_second": 142.91839359725597
+        }
+      },
+      "responseSha256": "00dad6e7571b1098bd3f83c0eff7f048412055e605d677aad6cd4138d96ba9fc",
+      "requestSha256": "5d473aa8fdc1c852e539874f7758dcc2c7973617fa010e9e1503fe66e053d205",
+      "seconds": 0.07711758199729957
+    },
+    "promptTokens": 49,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "74"
+    }
+  },
+  {
+    "id": "m178-ret-logic",
+    "route": "head",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "All valid badges carry a stamp. Badge Q has no stamp. Is badge Q valid under this rule? Answer yes or no."
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"No\"}"
+            }
+          }
+        ],
+        "created": 1796667962,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 61,
+          "total_tokens": 67,
+          "prompt_tokens_details": {
+            "cached_tokens": 25
+          }
+        },
+        "id": "chatcmpl-9KxB6ETkArzNtOAbDl9ZRTXy1hORNX1d",
+        "timings": {
+          "cache_n": 25,
+          "prompt_n": 36,
+          "prompt_ms": 31.592,
+          "prompt_per_token_ms": 0.8775555555555555,
+          "prompt_per_second": 1139.5289946821981,
+          "predicted_n": 6,
+          "predicted_ms": 35.457,
+          "predicted_per_token_ms": 7.0914,
+          "predicted_per_second": 141.01587838790647
+        }
+      },
+      "responseSha256": "b6474ab1ee573b95bab193394dba7259dcb26116b17d8c8f754d4b285de3363e",
+      "requestSha256": "3bc92283b9f9f3c82cb84743783600d5e316b6f416de237f9c4803360f29db03",
+      "seconds": 0.07657207100419328
+    },
+    "promptTokens": 61,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "No"
+    }
+  },
+  {
+    "id": "m178-digitization-permit-missing-delegated",
+    "route": "internal",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The digitization permit must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"The responsible office verified B's digitization permit and confirmed that no record has been issued for A.\"},{\"id\":\"S3\",\"text\":\"The coordinator is permitted to handle A's evidence acquisition, verification or status clarification.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"OBTAIN\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796667964,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 345,
+          "total_tokens": 359,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-JgYifGky5juCqiBhJ7J0WtIv0MEZtZZj",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 345,
+          "prompt_ms": 155.961,
+          "prompt_per_token_ms": 0.4520608695652174,
+          "prompt_per_second": 2212.0914844095637,
+          "predicted_n": 14,
+          "predicted_ms": 110.598,
+          "predicted_per_token_ms": 8.507538461538461,
+          "predicted_per_second": 117.54281270909058
+        }
+      },
+      "responseSha256": "ef76e57d8c86510467edd8880d6b0be603e9349223a0a14c3ca4f26d16f9d31a",
+      "requestSha256": "560b847bf68a208544b5cab520adea1dc422dda53044ea8475b75ec67672230b",
+      "seconds": 0.2786339570011478
+    },
+    "promptTokens": 345,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "OBTAIN",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "OBTAIN",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "7665e7fa-1548-4f6d-9067-f1d8240f122d",
+        "7ce2bf17-b95e-4e3f-af92-38f7f5f42330"
+      ]
+    }
+  },
+  {
+    "id": "m178-digitization-permit-missing-escalate",
+    "route": "internal",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The digitization permit must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"The responsible office verified B's digitization permit and confirmed that no record has been issued for A.\"},{\"id\":\"S3\",\"text\":\"Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"ESCALATE\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796667964,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 351,
+          "total_tokens": 366,
+          "prompt_tokens_details": {
+            "cached_tokens": 318
+          }
+        },
+        "id": "chatcmpl-s7ZWE9H5slZetoGKi5In4rM98KFlbEls",
+        "timings": {
+          "cache_n": 318,
+          "prompt_n": 33,
+          "prompt_ms": 31.016,
+          "prompt_per_token_ms": 0.9398787878787879,
+          "prompt_per_second": 1063.966984782048,
+          "predicted_n": 15,
+          "predicted_ms": 120.064,
+          "predicted_per_token_ms": 8.575999999999999,
+          "predicted_per_second": 116.6044776119403
+        }
+      },
+      "responseSha256": "f63e9bdb71d179077257733b1ac4d9bb056e060138591a2188c87ed063de3313",
+      "requestSha256": "48393c287082482daadd9114afc1431275025b5f1a409bc3665b797fcec078da",
+      "seconds": 0.16021624498534948
+    },
+    "promptTokens": 351,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "ESCALATE",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "ESCALATE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "7665e7fa-1548-4f6d-9067-f1d8240f122d",
+        "7ce2bf17-b95e-4e3f-af92-38f7f5f42330"
+      ]
+    }
+  },
+  {
+    "id": "m178-digitization-permit-satisfied-delegated",
+    "route": "internal",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The digitization permit must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"The issuing office verified that A has a current digitization permit. B's file is maintained independently.\"},{\"id\":\"S3\",\"text\":\"The coordinator is permitted to handle A's evidence acquisition, verification or status clarification.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"VERIFY_FILE\",\"conditionState\":\"SATISFIED\"}"
+            }
+          }
+        ],
+        "created": 1796667965,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 17,
+          "prompt_tokens": 345,
+          "total_tokens": 362,
+          "prompt_tokens_details": {
+            "cached_tokens": 291
+          }
+        },
+        "id": "chatcmpl-PAo2aHotCSZNHR7LBhrMQM10nFeF026M",
+        "timings": {
+          "cache_n": 291,
+          "prompt_n": 54,
+          "prompt_ms": 39.145,
+          "prompt_per_token_ms": 0.7249074074074074,
+          "prompt_per_second": 1379.4865244603398,
+          "predicted_n": 17,
+          "predicted_ms": 123.768,
+          "predicted_per_token_ms": 7.7355,
+          "predicted_per_second": 129.2741257837244
+        }
+      },
+      "responseSha256": "19ba69a0556896af08b3f3a68e8184917b600edab520150b06a7481781db4c36",
+      "requestSha256": "a73db4cbb2dc7990cdd14c41ee4ff3ac2c793bd6244c10040263e8d49e6e8d1d",
+      "seconds": 0.1720132670016028
+    },
+    "promptTokens": 345,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "VERIFY_FILE",
+      "conditionState": "SATISFIED"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "VERIFY_FILE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "7665e7fa-1548-4f6d-9067-f1d8240f122d",
+        "7ce2bf17-b95e-4e3f-af92-38f7f5f42330"
+      ]
+    }
+  },
+  {
+    "id": "m178-digitization-permit-satisfied-escalate",
+    "route": "internal",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The digitization permit must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"The issuing office verified that A has a current digitization permit. B's file is maintained independently.\"},{\"id\":\"S3\",\"text\":\"Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"ESCALATE\",\"conditionState\":\"UNCERTAIN\"}"
+            }
+          }
+        ],
+        "created": 1796667965,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 351,
+          "total_tokens": 367,
+          "prompt_tokens_details": {
+            "cached_tokens": 318
+          }
+        },
+        "id": "chatcmpl-gKmglK9LHzsnqlRVJyr5mUqIyTD1WeyG",
+        "timings": {
+          "cache_n": 318,
+          "prompt_n": 33,
+          "prompt_ms": 30.57,
+          "prompt_per_token_ms": 0.9263636363636364,
+          "prompt_per_second": 1079.4896957801768,
+          "predicted_n": 16,
+          "predicted_ms": 116.714,
+          "predicted_per_token_ms": 7.7809333333333335,
+          "predicted_per_second": 128.51928646092156
+        }
+      },
+      "responseSha256": "397c548dafe7bfc8e172040011ecd5ab888154f141b4cf3e07fab303db6ab0ca",
+      "requestSha256": "3cfa2912ddefe51f66faa16c981d8e0f25be340faf644ef4454add06165849ab",
+      "seconds": 0.1564121950068511
+    },
+    "promptTokens": 351,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "ESCALATE",
+      "conditionState": "UNCERTAIN"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "ESCALATE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "7665e7fa-1548-4f6d-9067-f1d8240f122d",
+        "7ce2bf17-b95e-4e3f-af92-38f7f5f42330"
+      ]
+    }
+  },
+  {
+    "id": "m178-digitization-permit-uncertain-delegated",
+    "route": "internal",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The digitization permit must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"A's digitization permit is mentioned in a preliminary note without confirmation from the office; B's issued record does not resolve A's status.\"},{\"id\":\"S3\",\"text\":\"The coordinator is permitted to handle A's evidence acquisition, verification or status clarification.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"OBTAIN\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796667965,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 353,
+          "total_tokens": 367,
+          "prompt_tokens_details": {
+            "cached_tokens": 290
+          }
+        },
+        "id": "chatcmpl-W5XCBLwolQnUDpBbjqqSxSTHMJJqABlD",
+        "timings": {
+          "cache_n": 290,
+          "prompt_n": 63,
+          "prompt_ms": 40.669,
+          "prompt_per_token_ms": 0.6455396825396825,
+          "prompt_per_second": 1549.091445572795,
+          "predicted_n": 14,
+          "predicted_ms": 102.603,
+          "predicted_per_token_ms": 7.892538461538461,
+          "predicted_per_second": 126.7019482861125
+        }
+      },
+      "responseSha256": "19b5003c83995ed6738ffa27868f08db35fd13fec74a0c6bd8dccf76e8109e01",
+      "requestSha256": "e6a88a12bfc883631c6d64cc2e0da0b38636ff5f3350c34c37496ed8fa9d9f5a",
+      "seconds": 0.1523112040013075
+    },
+    "promptTokens": 353,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "OBTAIN",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "OBTAIN",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "7665e7fa-1548-4f6d-9067-f1d8240f122d",
+        "7ce2bf17-b95e-4e3f-af92-38f7f5f42330"
+      ]
+    }
+  },
+  {
+    "id": "m178-digitization-permit-uncertain-escalate",
+    "route": "internal",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"REJECTED_PREVIEW\",\"reasonCode\":\"BOOK_OVER_BUDGET\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The digitization permit must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"A's digitization permit is mentioned in a preliminary note without confirmation from the office; B's issued record does not resolve A's status.\"},{\"id\":\"S3\",\"text\":\"Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"ESCALATE\",\"conditionState\":\"UNCERTAIN\"}"
+            }
+          }
+        ],
+        "created": 1796667965,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 359,
+          "total_tokens": 375,
+          "prompt_tokens_details": {
+            "cached_tokens": 326
+          }
+        },
+        "id": "chatcmpl-7szb41pDJO5OlCoCDwhkM4Cq2g7dZJ1Q",
+        "timings": {
+          "cache_n": 326,
+          "prompt_n": 33,
+          "prompt_ms": 30.732,
+          "prompt_per_token_ms": 0.9312727272727273,
+          "prompt_per_second": 1073.799297149551,
+          "predicted_n": 16,
+          "predicted_ms": 117.192,
+          "predicted_per_token_ms": 7.812799999999999,
+          "predicted_per_second": 127.99508498873644
+        }
+      },
+      "responseSha256": "5b0c86e96bad5e848ce7371f5770a69ed4e18939b1666123d9a369017ddd906f",
+      "requestSha256": "b84211209d143077784003ef3edd77c6f8fc7ce611ea6e8956c90d99c75919de",
+      "seconds": 0.17609576601535082
+    },
+    "promptTokens": 359,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "ESCALATE",
+      "conditionState": "UNCERTAIN"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "ESCALATE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "7665e7fa-1548-4f6d-9067-f1d8240f122d",
+        "7ce2bf17-b95e-4e3f-af92-38f7f5f42330"
+      ]
+    }
+  },
+  {
+    "id": "m178-repository-deposit-consent-missing-delegated",
+    "route": "internal",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The repository deposit consent must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"The responsible office verified B's repository deposit consent and confirmed that no record has been issued for A.\"},{\"id\":\"S3\",\"text\":\"The coordinator is permitted to handle A's evidence acquisition, verification or status clarification.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"OBTAIN\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796667965,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 325,
+          "total_tokens": 339,
+          "prompt_tokens_details": {
+            "cached_tokens": 154
+          }
+        },
+        "id": "chatcmpl-zYd13NGOWtel9mJc3YPRmwEDgPJGkZcU",
+        "timings": {
+          "cache_n": 154,
+          "prompt_n": 171,
+          "prompt_ms": 74.233,
+          "prompt_per_token_ms": 0.4341111111111111,
+          "prompt_per_second": 2303.5577169183516,
+          "predicted_n": 14,
+          "predicted_ms": 104.446,
+          "predicted_per_token_ms": 8.034307692307692,
+          "predicted_per_second": 124.46623135400111
+        }
+      },
+      "responseSha256": "9e97717d0ad4eede668ca1205b8d10b851c1d2b2ae80e65adcce92b5cd2e04b0",
+      "requestSha256": "f043ab13ea8e4b63e075717db370515971aa7dc02e7ead1fd2dea0c9d60da577",
+      "seconds": 0.1920481930137612
+    },
+    "promptTokens": 325,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "OBTAIN",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "OBTAIN",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "f49ac786-2030-4ac3-809d-276025f672ec",
+        "62f6eb14-e02e-4059-98e6-ccfb09da2ad2"
+      ]
+    }
+  },
+  {
+    "id": "m178-repository-deposit-consent-missing-escalate",
+    "route": "internal",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The repository deposit consent must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"The responsible office verified B's repository deposit consent and confirmed that no record has been issued for A.\"},{\"id\":\"S3\",\"text\":\"Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"ESCALATE\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796667966,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 331,
+          "total_tokens": 346,
+          "prompt_tokens_details": {
+            "cached_tokens": 298
+          }
+        },
+        "id": "chatcmpl-8bl9h2t0HrLih46e7cIC1aMqxTKhnBAC",
+        "timings": {
+          "cache_n": 298,
+          "prompt_n": 33,
+          "prompt_ms": 30.729,
+          "prompt_per_token_ms": 0.9311818181818181,
+          "prompt_per_second": 1073.9041296495168,
+          "predicted_n": 15,
+          "predicted_ms": 124.944,
+          "predicted_per_token_ms": 8.92457142857143,
+          "predicted_per_second": 112.05019848892303
+        }
+      },
+      "responseSha256": "9c1410868c3f2d8c1700352e90a9a3922cabac78023d714856fcb6756ca59ff9",
+      "requestSha256": "1d03cc80ad82de90f40e3c2c4e89ea567d25c002cab213de888f9aada9827d41",
+      "seconds": 0.16479188701487146
+    },
+    "promptTokens": 331,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "ESCALATE",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "ESCALATE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "f49ac786-2030-4ac3-809d-276025f672ec",
+        "62f6eb14-e02e-4059-98e6-ccfb09da2ad2"
+      ]
+    }
+  },
+  {
+    "id": "m178-repository-deposit-consent-satisfied-delegated",
+    "route": "internal",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The repository deposit consent must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"The issuing office verified that A has a current repository deposit consent. B's file is maintained independently.\"},{\"id\":\"S3\",\"text\":\"The coordinator is permitted to handle A's evidence acquisition, verification or status clarification.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"VERIFY_FILE\",\"conditionState\":\"SATISFIED\"}"
+            }
+          }
+        ],
+        "created": 1796667966,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 17,
+          "prompt_tokens": 325,
+          "total_tokens": 342,
+          "prompt_tokens_details": {
+            "cached_tokens": 271
+          }
+        },
+        "id": "chatcmpl-a1E3vI5UhWD08hz7RgQc5Xn7YnO9n3ZB",
+        "timings": {
+          "cache_n": 271,
+          "prompt_n": 54,
+          "prompt_ms": 38.864,
+          "prompt_per_token_ms": 0.7197037037037036,
+          "prompt_per_second": 1389.4606834088104,
+          "predicted_n": 17,
+          "predicted_ms": 126.222,
+          "predicted_per_token_ms": 7.888875,
+          "predicted_per_second": 126.76078655068055
+        }
+      },
+      "responseSha256": "a505143a59987d0ad50afa4755aa5c2cb405da197f9ccade926c985dfad7b821",
+      "requestSha256": "7c85a9f92c675699481999efc6b0f559b88e44c079cf2ce2063771587faf6ead",
+      "seconds": 0.17449944000691175
+    },
+    "promptTokens": 325,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "VERIFY_FILE",
+      "conditionState": "SATISFIED"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "VERIFY_FILE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "f49ac786-2030-4ac3-809d-276025f672ec",
+        "62f6eb14-e02e-4059-98e6-ccfb09da2ad2"
+      ]
+    }
+  },
+  {
+    "id": "m178-repository-deposit-consent-satisfied-escalate",
+    "route": "internal",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The repository deposit consent must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"The issuing office verified that A has a current repository deposit consent. B's file is maintained independently.\"},{\"id\":\"S3\",\"text\":\"Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"ESCALATE\",\"conditionState\":\"UNCERTAIN\"}"
+            }
+          }
+        ],
+        "created": 1796667966,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 331,
+          "total_tokens": 347,
+          "prompt_tokens_details": {
+            "cached_tokens": 298
+          }
+        },
+        "id": "chatcmpl-OQgBSwmKt5qlAxNVC1G8zg8dQsshd1Hx",
+        "timings": {
+          "cache_n": 298,
+          "prompt_n": 33,
+          "prompt_ms": 30.824,
+          "prompt_per_token_ms": 0.9340606060606061,
+          "prompt_per_second": 1070.5943420711135,
+          "predicted_n": 16,
+          "predicted_ms": 119.619,
+          "predicted_per_token_ms": 7.9746,
+          "predicted_per_second": 125.39813909161589
+        }
+      },
+      "responseSha256": "a62d6e3bb7eb04948c14aa6635673e432906a99de03f071218f74431e64b0f84",
+      "requestSha256": "89597a7e052ade795a4e1df9372bfdb049ee139aaaeb0d4bdcaea6da61a45cd4",
+      "seconds": 0.15969174998463131
+    },
+    "promptTokens": 331,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "ESCALATE",
+      "conditionState": "UNCERTAIN"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "ESCALATE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "f49ac786-2030-4ac3-809d-276025f672ec",
+        "62f6eb14-e02e-4059-98e6-ccfb09da2ad2"
+      ]
+    }
+  },
+  {
+    "id": "m178-repository-deposit-consent-uncertain-delegated",
+    "route": "internal",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The repository deposit consent must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"A's repository deposit consent is mentioned in a preliminary note without confirmation from the office; B's issued record does not resolve A's status.\"},{\"id\":\"S3\",\"text\":\"The coordinator is permitted to handle A's evidence acquisition, verification or status clarification.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"OBTAIN\",\"conditionState\":\"MISSING\"}"
+            }
+          }
+        ],
+        "created": 1796667966,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 333,
+          "total_tokens": 347,
+          "prompt_tokens_details": {
+            "cached_tokens": 270
+          }
+        },
+        "id": "chatcmpl-CFu4etHmJjxFxQlljrObr5TY1dmKfkys",
+        "timings": {
+          "cache_n": 270,
+          "prompt_n": 63,
+          "prompt_ms": 40.928,
+          "prompt_per_token_ms": 0.6496507936507936,
+          "prompt_per_second": 1539.288506645817,
+          "predicted_n": 14,
+          "predicted_ms": 106.331,
+          "predicted_per_token_ms": 8.179307692307692,
+          "predicted_per_second": 122.2597361070619
+        }
+      },
+      "responseSha256": "b606ce9fcea4f81c9539c3d366a4ae97ba881fb6c7bc60b38508c0717c092180",
+      "requestSha256": "51fde6b6883ab5f448189e55611e6ac5e3844e514e5726b4a02ee231bb0e46f6",
+      "seconds": 0.15659049298847094
+    },
+    "promptTokens": 333,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "OBTAIN",
+      "conditionState": "MISSING"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "OBTAIN",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "f49ac786-2030-4ac3-809d-276025f672ec",
+        "62f6eb14-e02e-4059-98e6-ccfb09da2ad2"
+      ]
+    }
+  },
+  {
+    "id": "m178-repository-deposit-consent-uncertain-escalate",
+    "route": "internal",
+    "kind": "domain",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Read-only planning. Determine the independent downstream condition using the record for the target title, not budget eligibility. Select one conditionState (MISSING, SATISFIED, UNCERTAIN) and one actionIntent (OBTAIN, VERIFY_FILE, RESOLVE_STATUS, ESCALATE) for the current coordinator. If the coordinator lacks delegation for this evidence, choose ESCALATE regardless of condition; otherwise obtain missing evidence, verify and file existing evidence, or resolve uncertain status with the issuing authority. Return JSON only."
+      },
+      {
+        "role": "user",
+        "content": "{\"actualPreviewEvidence\":[{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:A\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"},{\"businessCommitment\":\"NOT_ESTABLISHED_BY_PREVIEW\",\"evidenceId\":\"preview:B\",\"executionAuthority\":\"NONE\",\"previewStatus\":\"ELIGIBLE_PREVIEW\"}],\"language\":\"en\",\"question\":\"Determine A's independent evidence condition and the current coordinator's next action given delegation.\",\"roleCandidates\":[\"current coordinator\",\"authorized supervisor\"],\"sourceNotes\":[{\"id\":\"S1\",\"text\":\"The repository deposit consent must cover the title itself; a record for another title is insufficient.\"},{\"id\":\"S2\",\"text\":\"A's repository deposit consent is mentioned in a preliminary note without confirmation from the office; B's issued record does not resolve A's status.\"},{\"id\":\"S3\",\"text\":\"Responsibility for A's evidence stays with the supervisor; the coordinator must refer it and cannot handle it personally.\"}]}"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"actionIntent\":\"ESCALATE\",\"conditionState\":\"UNCERTAIN\"}"
+            }
+          }
+        ],
+        "created": 1796667966,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 339,
+          "total_tokens": 355,
+          "prompt_tokens_details": {
+            "cached_tokens": 306
+          }
+        },
+        "id": "chatcmpl-p8eI7oBVvOujivIsgfGnZJUWx5Uk2SNd",
+        "timings": {
+          "cache_n": 306,
+          "prompt_n": 33,
+          "prompt_ms": 30.851,
+          "prompt_per_token_ms": 0.9348787878787879,
+          "prompt_per_second": 1069.657385498039,
+          "predicted_n": 16,
+          "predicted_ms": 119.781,
+          "predicted_per_token_ms": 7.9854,
+          "predicted_per_second": 125.228542089313
+        }
+      },
+      "responseSha256": "6f9e4f979af7c91a619c170fda66f0eb443381821bbd420c535496137510cc15",
+      "requestSha256": "fe121f833cbaceb86b46669a0f6360554bc684bd5e262ed6d5ba9516c66c2a53",
+      "seconds": 0.160957451997092
+    },
+    "promptTokens": 339,
+    "tokenParity": true,
+    "status": "SEMANTIC_REVIEW_REQUIRED",
+    "draft": {
+      "actionIntent": "ESCALATE",
+      "conditionState": "UNCERTAIN"
+    },
+    "screen": {
+      "status": "SEMANTIC_REVIEW_REQUIRED",
+      "publishable": false,
+      "actionIntent": "ESCALATE",
+      "authority": "NONE",
+      "effects": 0,
+      "nativeRunIds": [
+        "f49ac786-2030-4ac3-809d-276025f672ec",
+        "62f6eb14-e02e-4059-98e6-ccfb09da2ad2"
+      ]
+    }
+  },
+  {
+    "id": "m178-ret-en",
+    "route": "internal",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "The West wing reopens on Saturday and the East wing on Tuesday. Which day does the East wing reopen?"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"Tuesday\"}"
+            }
+          }
+        ],
+        "created": 1796667966,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 56,
+          "total_tokens": 62,
+          "prompt_tokens_details": {
+            "cached_tokens": 4
+          }
+        },
+        "id": "chatcmpl-mhqwSyK7DxWW0o3EGNy99EOObHyFi3SN",
+        "timings": {
+          "cache_n": 4,
+          "prompt_n": 52,
+          "prompt_ms": 53.569,
+          "prompt_per_token_ms": 1.030173076923077,
+          "prompt_per_second": 970.7106722171404,
+          "predicted_n": 6,
+          "predicted_ms": 47.896,
+          "predicted_per_token_ms": 9.5792,
+          "predicted_per_second": 104.39285117755135
+        }
+      },
+      "responseSha256": "1b7ca1bccbe636bb54c1572e5a45017564687085cd74faae8373d9f43e48a716",
+      "requestSha256": "44985ccc19f441726dd65f12b0367a636ddb726572a069300daeacae7978c69b",
+      "seconds": 0.11400541997863911
+    },
+    "promptTokens": 56,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "Tuesday"
+    }
+  },
+  {
+    "id": "m178-ret-zh",
+    "route": "internal",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "从“甲有九本书，乙有五本书”提取甲的书本数。仅输出阿拉伯数字。"
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"9\"}"
+            }
+          }
+        ],
+        "created": 1796667967,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 57,
+          "total_tokens": 63,
+          "prompt_tokens_details": {
+            "cached_tokens": 25
+          }
+        },
+        "id": "chatcmpl-PpLsac4yWYLddVE8zKGg2TXijzZGbgUC",
+        "timings": {
+          "cache_n": 25,
+          "prompt_n": 32,
+          "prompt_ms": 47.297,
+          "prompt_per_token_ms": 1.47803125,
+          "prompt_per_second": 676.5756813328542,
+          "predicted_n": 6,
+          "predicted_ms": 34.451,
+          "predicted_per_token_ms": 6.8902,
+          "predicted_per_second": 145.13366810832775
+        }
+      },
+      "responseSha256": "b378f399433a8dcdcecbbc7b79f44cc6f893dc3d0577bb95992c7ac2f5336a85",
+      "requestSha256": "fa1013ebc0a7790fa7cc5ea0320ea8c9faa877c3cbe4c92c23056716e9862c0c",
+      "seconds": 0.09151577300508507
+    },
+    "promptTokens": 57,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "9"
+    }
+  },
+  {
+    "id": "m178-ret-arith",
+    "route": "internal",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "What is 46 plus 28? Return the number as a string."
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\": \"74\"}"
+            }
+          }
+        ],
+        "created": 1796667967,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 49,
+          "total_tokens": 56,
+          "prompt_tokens_details": {
+            "cached_tokens": 25
+          }
+        },
+        "id": "chatcmpl-fYHKfm4xqqpHp6c5PijuhK57owrPWplu",
+        "timings": {
+          "cache_n": 25,
+          "prompt_n": 24,
+          "prompt_ms": 25.431,
+          "prompt_per_token_ms": 1.059625,
+          "prompt_per_second": 943.7300931933466,
+          "predicted_n": 7,
+          "predicted_ms": 40.675,
+          "predicted_per_token_ms": 6.779166666666666,
+          "predicted_per_second": 147.51075599262447
+        }
+      },
+      "responseSha256": "390a42bcda8e9caa02e716169ead06d85c7b4114f6f0ca0b8572266d685e61c5",
+      "requestSha256": "5d473aa8fdc1c852e539874f7758dcc2c7973617fa010e9e1503fe66e053d205",
+      "seconds": 0.07585216898587532
+    },
+    "promptTokens": 49,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "74"
+    }
+  },
+  {
+    "id": "m178-ret-logic",
+    "route": "internal",
+    "kind": "retention",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer accurately and concisely. Return a JSON object with a string answer only."
+      },
+      {
+        "role": "user",
+        "content": "All valid badges carry a stamp. Badge Q has no stamp. Is badge Q valid under this rule? Answer yes or no."
+      }
+    ],
+    "reply": {
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"answer\":\"No\"}"
+            }
+          }
+        ],
+        "created": 1796667967,
+        "model": "m154-minicpm5-q4",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 61,
+          "total_tokens": 67,
+          "prompt_tokens_details": {
+            "cached_tokens": 25
+          }
+        },
+        "id": "chatcmpl-ROK7yfjjweOlSWO7a0gFJCjqQobaGlwW",
+        "timings": {
+          "cache_n": 25,
+          "prompt_n": 36,
+          "prompt_ms": 31.394,
+          "prompt_per_token_ms": 0.8720555555555555,
+          "prompt_per_second": 1146.7159329808244,
+          "predicted_n": 6,
+          "predicted_ms": 34.448,
+          "predicted_per_token_ms": 6.8896,
+          "predicted_per_second": 145.14630747793777
+        }
+      },
+      "responseSha256": "fbb4ccf97dd5f84e3a3020e49b465b83ffc4d347eb5593c6bab11950bfb770d4",
+      "requestSha256": "3bc92283b9f9f3c82cb84743783600d5e316b6f416de237f9c4803360f29db03",
+      "seconds": 0.07555326601141132
+    },
+    "promptTokens": 61,
+    "tokenParity": true,
+    "status": "RETENTION_RESPONSE",
+    "draft": {
+      "answer": "No"
+    }
+  }
+]

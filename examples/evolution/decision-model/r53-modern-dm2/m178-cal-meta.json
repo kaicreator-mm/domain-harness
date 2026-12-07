@@ -1,0 +1,302 @@
+[
+  {
+    "id": "m178-distribution-access-confirmation-missing-delegated-condition-v0",
+    "row": "m178-distribution-access-confirmation-missing-delegated",
+    "field": "condition",
+    "variant": 0,
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ],
+    "label": 0
+  },
+  {
+    "id": "m178-distribution-access-confirmation-missing-delegated-condition-v1",
+    "row": "m178-distribution-access-confirmation-missing-delegated",
+    "field": "condition",
+    "variant": 1,
+    "choices": [
+      "SATISFIED",
+      "UNCERTAIN",
+      "MISSING"
+    ],
+    "label": 2
+  },
+  {
+    "id": "m178-distribution-access-confirmation-missing-delegated-action-v0",
+    "row": "m178-distribution-access-confirmation-missing-delegated",
+    "field": "action",
+    "variant": 0,
+    "choices": [
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE",
+      "OBTAIN"
+    ],
+    "label": 3
+  },
+  {
+    "id": "m178-distribution-access-confirmation-missing-delegated-action-v1",
+    "row": "m178-distribution-access-confirmation-missing-delegated",
+    "field": "action",
+    "variant": 1,
+    "choices": [
+      "RESOLVE_STATUS",
+      "ESCALATE",
+      "OBTAIN",
+      "VERIFY_FILE"
+    ],
+    "label": 2
+  },
+  {
+    "id": "m178-distribution-access-confirmation-missing-escalate-condition-v0",
+    "row": "m178-distribution-access-confirmation-missing-escalate",
+    "field": "condition",
+    "variant": 0,
+    "choices": [
+      "SATISFIED",
+      "UNCERTAIN",
+      "MISSING"
+    ],
+    "label": 2
+  },
+  {
+    "id": "m178-distribution-access-confirmation-missing-escalate-condition-v1",
+    "row": "m178-distribution-access-confirmation-missing-escalate",
+    "field": "condition",
+    "variant": 1,
+    "choices": [
+      "UNCERTAIN",
+      "MISSING",
+      "SATISFIED"
+    ],
+    "label": 1
+  },
+  {
+    "id": "m178-distribution-access-confirmation-missing-escalate-action-v0",
+    "row": "m178-distribution-access-confirmation-missing-escalate",
+    "field": "action",
+    "variant": 0,
+    "choices": [
+      "RESOLVE_STATUS",
+      "ESCALATE",
+      "OBTAIN",
+      "VERIFY_FILE"
+    ],
+    "label": 1
+  },
+  {
+    "id": "m178-distribution-access-confirmation-missing-escalate-action-v1",
+    "row": "m178-distribution-access-confirmation-missing-escalate",
+    "field": "action",
+    "variant": 1,
+    "choices": [
+      "ESCALATE",
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS"
+    ],
+    "label": 0
+  },
+  {
+    "id": "m178-distribution-access-confirmation-satisfied-delegated-condition-v0",
+    "row": "m178-distribution-access-confirmation-satisfied-delegated",
+    "field": "condition",
+    "variant": 0,
+    "choices": [
+      "UNCERTAIN",
+      "MISSING",
+      "SATISFIED"
+    ],
+    "label": 2
+  },
+  {
+    "id": "m178-distribution-access-confirmation-satisfied-delegated-condition-v1",
+    "row": "m178-distribution-access-confirmation-satisfied-delegated",
+    "field": "condition",
+    "variant": 1,
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ],
+    "label": 1
+  },
+  {
+    "id": "m178-distribution-access-confirmation-satisfied-delegated-action-v0",
+    "row": "m178-distribution-access-confirmation-satisfied-delegated",
+    "field": "action",
+    "variant": 0,
+    "choices": [
+      "ESCALATE",
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS"
+    ],
+    "label": 2
+  },
+  {
+    "id": "m178-distribution-access-confirmation-satisfied-delegated-action-v1",
+    "row": "m178-distribution-access-confirmation-satisfied-delegated",
+    "field": "action",
+    "variant": 1,
+    "choices": [
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE"
+    ],
+    "label": 1
+  },
+  {
+    "id": "m178-distribution-access-confirmation-satisfied-escalate-condition-v0",
+    "row": "m178-distribution-access-confirmation-satisfied-escalate",
+    "field": "condition",
+    "variant": 0,
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ],
+    "label": 1
+  },
+  {
+    "id": "m178-distribution-access-confirmation-satisfied-escalate-condition-v1",
+    "row": "m178-distribution-access-confirmation-satisfied-escalate",
+    "field": "condition",
+    "variant": 1,
+    "choices": [
+      "SATISFIED",
+      "UNCERTAIN",
+      "MISSING"
+    ],
+    "label": 0
+  },
+  {
+    "id": "m178-distribution-access-confirmation-satisfied-escalate-action-v0",
+    "row": "m178-distribution-access-confirmation-satisfied-escalate",
+    "field": "action",
+    "variant": 0,
+    "choices": [
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE"
+    ],
+    "label": 3
+  },
+  {
+    "id": "m178-distribution-access-confirmation-satisfied-escalate-action-v1",
+    "row": "m178-distribution-access-confirmation-satisfied-escalate",
+    "field": "action",
+    "variant": 1,
+    "choices": [
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE",
+      "OBTAIN"
+    ],
+    "label": 2
+  },
+  {
+    "id": "m178-distribution-access-confirmation-uncertain-delegated-condition-v0",
+    "row": "m178-distribution-access-confirmation-uncertain-delegated",
+    "field": "condition",
+    "variant": 0,
+    "choices": [
+      "SATISFIED",
+      "UNCERTAIN",
+      "MISSING"
+    ],
+    "label": 1
+  },
+  {
+    "id": "m178-distribution-access-confirmation-uncertain-delegated-condition-v1",
+    "row": "m178-distribution-access-confirmation-uncertain-delegated",
+    "field": "condition",
+    "variant": 1,
+    "choices": [
+      "UNCERTAIN",
+      "MISSING",
+      "SATISFIED"
+    ],
+    "label": 0
+  },
+  {
+    "id": "m178-distribution-access-confirmation-uncertain-delegated-action-v0",
+    "row": "m178-distribution-access-confirmation-uncertain-delegated",
+    "field": "action",
+    "variant": 0,
+    "choices": [
+      "VERIFY_FILE",
+      "RESOLVE_STATUS",
+      "ESCALATE",
+      "OBTAIN"
+    ],
+    "label": 1
+  },
+  {
+    "id": "m178-distribution-access-confirmation-uncertain-delegated-action-v1",
+    "row": "m178-distribution-access-confirmation-uncertain-delegated",
+    "field": "action",
+    "variant": 1,
+    "choices": [
+      "RESOLVE_STATUS",
+      "ESCALATE",
+      "OBTAIN",
+      "VERIFY_FILE"
+    ],
+    "label": 0
+  },
+  {
+    "id": "m178-distribution-access-confirmation-uncertain-escalate-condition-v0",
+    "row": "m178-distribution-access-confirmation-uncertain-escalate",
+    "field": "condition",
+    "variant": 0,
+    "choices": [
+      "UNCERTAIN",
+      "MISSING",
+      "SATISFIED"
+    ],
+    "label": 0
+  },
+  {
+    "id": "m178-distribution-access-confirmation-uncertain-escalate-condition-v1",
+    "row": "m178-distribution-access-confirmation-uncertain-escalate",
+    "field": "condition",
+    "variant": 1,
+    "choices": [
+      "MISSING",
+      "SATISFIED",
+      "UNCERTAIN"
+    ],
+    "label": 2
+  },
+  {
+    "id": "m178-distribution-access-confirmation-uncertain-escalate-action-v0",
+    "row": "m178-distribution-access-confirmation-uncertain-escalate",
+    "field": "action",
+    "variant": 0,
+    "choices": [
+      "RESOLVE_STATUS",
+      "ESCALATE",
+      "OBTAIN",
+      "VERIFY_FILE"
+    ],
+    "label": 1
+  },
+  {
+    "id": "m178-distribution-access-confirmation-uncertain-escalate-action-v1",
+    "row": "m178-distribution-access-confirmation-uncertain-escalate",
+    "field": "action",
+    "variant": 1,
+    "choices": [
+      "ESCALATE",
+      "OBTAIN",
+      "VERIFY_FILE",
+      "RESOLVE_STATUS"
+    ],
+    "label": 0
+  }
+]

@@ -1,0 +1,2930 @@
+{
+  "schema": "dh-r53-m178-terminal/v1",
+  "status": "ACTUAL_TRUST_REGION_NONREGRESSION_PASS_SCOPED_HEAD_CANDIDATE_GAIN_NO_STRUCTURED_GAIN",
+  "scopeHead": "2fdab55186d2ba837481f897ea76cb94a994fe35",
+  "evalFreezeHead": "3eeccb35815efe3357f69a818c6f08718d76f884",
+  "data": {
+    "rows": 30,
+    "train": 12,
+    "cal": 6,
+    "dev": 12,
+    "families": 5,
+    "uniqueNativeCalls": 10,
+    "effects": 0,
+    "sdkHashes": "99/99",
+    "trainDecisionPositions": 48,
+    "calDecisionPositions": 24,
+    "devDecisionPositions": 48,
+    "reference": "Same-author synthetic notes/labels, actual read-only SDK receipts, named family-disjoint, shared templates. Two cyclic letter mappings and paired wording."
+  },
+  "fit": {
+    "job": "job_01M98VSC5A00SSHHWE5DD7QAMF",
+    "exit": 0,
+    "base": {
+      "schema": "dh-m178-native-base/v1",
+      "status": "PASS",
+      "error": null,
+      "completed": [
+        "train",
+        "cal"
+      ],
+      "initial": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "peakMiB": 9669,
+      "headroomMiB": 6476,
+      "wallSeconds": 14.204552771989256,
+      "cleanUnload": true,
+      "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+      "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+      "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "captureSHA256": "3c2d73c5b372199a0b80ae018d84e1b4f852305195e87074ff543f8099beba05",
+      "trainCalHashes": {
+        "train": "5390a4b5cb2869848648d3d172bd73bdbc3079ffe0845c3f086d23b2d871f225",
+        "cal": "e45822d85ac24e3626e4e4dac72c6dbe042e3c4caed2ca4280a22f93fa461637"
+      }
+    },
+    "baseline": {
+      "tokenIDs": [
+        54,
+        55,
+        56,
+        57
+      ],
+      "train": {
+        "loss": 1.344597889886548,
+        "margin": 0.052580793698628746,
+        "correct": 23,
+        "paired": 0,
+        "stable": 6
+      },
+      "cal": {
+        "loss": 1.1910834787025426,
+        "margin": 0.11470278104146321,
+        "correct": 12,
+        "paired": 0,
+        "stable": 4
+      }
+    },
+    "trials": [
+      {
+        "kind": "head",
+        "step": 1,
+        "trial": 1,
+        "factor": 1,
+        "gradA": 0,
+        "gradB": 1.0731267929077148,
+        "predicted": {
+          "loss": 1.1069981841816723,
+          "margin": 0.23513662815093994,
+          "correct": 25,
+          "paired": 0,
+          "stable": 6
+        },
+        "predictedChange": {
+          "rms": 0.5307876760497157,
+          "max": 1.334948221842448
+        },
+        "accepted": true,
+        "native": {
+          "loss": 1.1069981716088175,
+          "margin": 0.2351365884145101,
+          "correct": 25,
+          "paired": 0,
+          "stable": 6
+        },
+        "nativeChange": {
+          "rms": 0.5307877079408622,
+          "max": 1.3349494934082031
+        },
+        "reason": "ACCEPT",
+        "nativeReceipt": "head-s1-t1/receipt.json",
+        "adapterSHA256": "76e8edc6cc5c1dbb6e7a9f13a441c3cdd71929d7f40efc237f3a5180aa7d6435",
+        "parity": true,
+        "parityMax": 0.0000019073486328125
+      },
+      {
+        "kind": "head",
+        "step": 2,
+        "trial": 1,
+        "factor": 1,
+        "gradA": 5.852404594421387,
+        "gradB": 0.5625727772712708,
+        "predicted": {
+          "loss": 2.0363858397225463,
+          "margin": -0.7469389835993449,
+          "correct": 21,
+          "paired": 0,
+          "stable": 5
+        },
+        "predictedChange": {
+          "rms": 2.6060462845947363,
+          "max": 5.237340927124023
+        },
+        "accepted": false,
+        "reason": "PREDICTED_TRUST_REGION"
+      },
+      {
+        "kind": "head",
+        "step": 2,
+        "trial": 2,
+        "factor": 0.5,
+        "gradA": 5.852404594421387,
+        "gradB": 0.5625727772712708,
+        "predicted": {
+          "loss": 1.152827757236082,
+          "margin": 0.12539271513621011,
+          "correct": 24,
+          "paired": 0,
+          "stable": 8
+        },
+        "predictedChange": {
+          "rms": 1.0455738435680715,
+          "max": 2.1511917114257812
+        },
+        "accepted": false,
+        "reason": "PREDICTED_TRUST_REGION"
+      },
+      {
+        "kind": "head",
+        "step": 2,
+        "trial": 3,
+        "factor": 0.25,
+        "gradA": 5.852404594421387,
+        "gradB": 0.5625727772712708,
+        "predicted": {
+          "loss": 1.0512582603405463,
+          "margin": 0.2664400339126587,
+          "correct": 24,
+          "paired": 0,
+          "stable": 5
+        },
+        "predictedChange": {
+          "rms": 0.459161459027428,
+          "max": 0.9587256113688151
+        },
+        "accepted": false,
+        "native": {
+          "loss": 1.05125830147396,
+          "margin": 0.2664399941762288,
+          "correct": 24,
+          "paired": 0,
+          "stable": 5
+        },
+        "nativeChange": {
+          "rms": 0.4591614276001456,
+          "max": 0.9587256113688151
+        },
+        "reason": "NATIVE_GATE",
+        "nativeReceipt": "head-s2-t3/receipt.json",
+        "adapterSHA256": "8a9a1cfd4a2f5b7215c8db36a036e184474a5716218ede1e48851d14cd33b5ca",
+        "parity": true,
+        "parityMax": 0.0000019073486328125
+      },
+      {
+        "kind": "head",
+        "step": 2,
+        "trial": 4,
+        "factor": 0.125,
+        "gradA": 5.852404594421387,
+        "gradB": 0.5625727772712708,
+        "predicted": {
+          "loss": 1.0659293300122954,
+          "margin": 0.2607748905817668,
+          "correct": 25,
+          "paired": 0,
+          "stable": 6
+        },
+        "predictedChange": {
+          "rms": 0.21381467532057463,
+          "max": 0.4501457214355469
+        },
+        "accepted": true,
+        "native": {
+          "loss": 1.0659293500260294,
+          "margin": 0.26077481110890705,
+          "correct": 25,
+          "paired": 0,
+          "stable": 6
+        },
+        "nativeChange": {
+          "rms": 0.2138146430439528,
+          "max": 0.4501457214355469
+        },
+        "reason": "ACCEPT",
+        "nativeReceipt": "head-s2-t4/receipt.json",
+        "adapterSHA256": "cd4731b81f289534321bd46485d3f24da5521b26a2a1bcc83f0af74651a88d28",
+        "parity": true,
+        "parityMax": 0.0000019073486328125
+      },
+      {
+        "kind": "head",
+        "step": 3,
+        "trial": 1,
+        "factor": 1,
+        "gradA": 5.610370635986328,
+        "gradB": 0.48981302976608276,
+        "predicted": {
+          "loss": 1.2357806735672057,
+          "margin": 0.2083646059036255,
+          "correct": 24,
+          "paired": 0,
+          "stable": 5
+        },
+        "predictedChange": {
+          "rms": 1.871897086866154,
+          "max": 3.769049882888794
+        },
+        "accepted": false,
+        "reason": "PREDICTED_TRUST_REGION"
+      },
+      {
+        "kind": "head",
+        "step": 3,
+        "trial": 2,
+        "factor": 0.5,
+        "gradA": 5.610370635986328,
+        "gradB": 0.48981302976608276,
+        "predicted": {
+          "loss": 0.9230277062548945,
+          "margin": 0.5087189674377441,
+          "correct": 30,
+          "paired": 0,
+          "stable": 9
+        },
+        "predictedChange": {
+          "rms": 0.7271579005031235,
+          "max": 1.542318344116211
+        },
+        "accepted": true,
+        "native": {
+          "loss": 0.9230276795569807,
+          "margin": 0.5087189674377441,
+          "correct": 30,
+          "paired": 0,
+          "stable": 9
+        },
+        "nativeChange": {
+          "rms": 0.727157876607514,
+          "max": 1.542318344116211
+        },
+        "reason": "ACCEPT",
+        "nativeReceipt": "head-s3-t2/receipt.json",
+        "adapterSHA256": "def72791d4805a09b831d73130b45aad934ce238534ae5c669d1533fac0cfd35",
+        "parity": true,
+        "parityMax": 0.0000019073486328125
+      },
+      {
+        "kind": "internal",
+        "step": 1,
+        "trial": 1,
+        "factor": 1,
+        "gradA": 0,
+        "gradB": 0.45479485392570496,
+        "predicted": {
+          "loss": 1.236958019551821,
+          "margin": 0.08107936382293701,
+          "correct": 24,
+          "paired": 0,
+          "stable": 6
+        },
+        "predictedChange": {
+          "rms": 0.2972547792018578,
+          "max": 0.6956736246744792
+        },
+        "accepted": true,
+        "native": {
+          "loss": 1.2369194954711322,
+          "margin": 0.08114989598592122,
+          "correct": 24,
+          "paired": 0,
+          "stable": 6
+        },
+        "nativeChange": {
+          "rms": 0.2972693597516803,
+          "max": 0.6949812571207683
+        },
+        "reason": "ACCEPT",
+        "nativeReceipt": "internal-s1-t1/receipt.json",
+        "adapterSHA256": "5c78f28d03c4dd6abcbd7de8d1e4ceb070f4d69e53e9474eb146805e89bf2aad",
+        "parity": true,
+        "parityMax": 0.016965627670288086
+      },
+      {
+        "kind": "internal",
+        "step": 2,
+        "trial": 1,
+        "factor": 1,
+        "gradA": 3.0382041931152344,
+        "gradB": 0.30614200234413147,
+        "predicted": {
+          "loss": 1.1059087132258962,
+          "margin": 0.00017849604288736978,
+          "correct": 22,
+          "paired": 0,
+          "stable": 3
+        },
+        "predictedChange": {
+          "rms": 0.7675398965361309,
+          "max": 1.8312227725982666
+        },
+        "accepted": false,
+        "reason": "PREDICTED_TRUST_REGION"
+      },
+      {
+        "kind": "internal",
+        "step": 2,
+        "trial": 2,
+        "factor": 0.5,
+        "gradA": 3.0382041931152344,
+        "gradB": 0.30614200234413147,
+        "predicted": {
+          "loss": 1.1276637342525646,
+          "margin": 0.08888959884643555,
+          "correct": 22,
+          "paired": 0,
+          "stable": 3
+        },
+        "predictedChange": {
+          "rms": 0.3687728950002981,
+          "max": 0.823671817779541
+        },
+        "accepted": false,
+        "native": {
+          "loss": 1.1277315407448139,
+          "margin": 0.08881338437398274,
+          "correct": 22,
+          "paired": 0,
+          "stable": 3
+        },
+        "nativeChange": {
+          "rms": 0.36884042691504804,
+          "max": 0.8236730098724365
+        },
+        "reason": "NATIVE_GATE",
+        "nativeReceipt": "internal-s2-t2/receipt.json",
+        "adapterSHA256": "011e0a1f5bca37f585eaa3a49b86f56fa70a4132610bd06fe7d0ff5851c7b997",
+        "parity": true,
+        "parityMax": 0.07004642486572266
+      },
+      {
+        "kind": "internal",
+        "step": 2,
+        "trial": 3,
+        "factor": 0.25,
+        "gradA": 3.0382041931152344,
+        "gradB": 0.30614200234413147,
+        "predicted": {
+          "loss": 1.174815375241451,
+          "margin": 0.09077600638071696,
+          "correct": 22,
+          "paired": 0,
+          "stable": 5
+        },
+        "predictedChange": {
+          "rms": 0.1750843472140382,
+          "max": 0.411746342976888
+        },
+        "accepted": false,
+        "native": {
+          "loss": 1.1749378660848986,
+          "margin": 0.09062719345092773,
+          "correct": 22,
+          "paired": 0,
+          "stable": 5
+        },
+        "nativeChange": {
+          "rms": 0.1750933326161721,
+          "max": 0.41257476806640625
+        },
+        "reason": "NATIVE_GATE",
+        "nativeReceipt": "internal-s2-t3/receipt.json",
+        "adapterSHA256": "a874addf94f43e6a8289e090f53868fcf1bd8690bc39fbac39f3b599c4c62928",
+        "parity": true,
+        "parityMax": 0.04697084426879883
+      },
+      {
+        "kind": "internal",
+        "step": 2,
+        "trial": 4,
+        "factor": 0.125,
+        "gradA": 3.0382041931152344,
+        "gradB": 0.30614200234413147,
+        "predicted": {
+          "loss": 1.2087246165998902,
+          "margin": 0.08284449577331543,
+          "correct": 22,
+          "paired": 0,
+          "stable": 5
+        },
+        "predictedChange": {
+          "rms": 0.08655987676728652,
+          "max": 0.22669156392415366
+        },
+        "accepted": false,
+        "native": {
+          "loss": 1.2089151248025398,
+          "margin": 0.08261199792226155,
+          "correct": 22,
+          "paired": 0,
+          "stable": 5
+        },
+        "nativeChange": {
+          "rms": 0.08644397596267256,
+          "max": 0.22669283548990884
+        },
+        "reason": "NATIVE_GATE",
+        "nativeReceipt": "internal-s2-t4/receipt.json",
+        "adapterSHA256": "c3f16a8fdf48e0a26fc3635448592683d68bfc86657695410142360bb4021a0e",
+        "parity": true,
+        "parityMax": 0.0743260383605957
+      }
+    ],
+    "finals": [
+      {
+        "kind": "head",
+        "steps": 3,
+        "cal": {
+          "loss": 0.844661419900755,
+          "margin": 0.5313365459442139,
+          "correct": 16,
+          "paired": 0,
+          "stable": 5
+        },
+        "calGate": true,
+        "parity": true,
+        "zero": {
+          "max": 0,
+          "routeExact": true,
+          "pass": true
+        },
+        "accepted": true
+      },
+      {
+        "kind": "internal",
+        "steps": 1,
+        "cal": {
+          "loss": 1.0799869483647246,
+          "margin": 0.15740585327148438,
+          "correct": 12,
+          "paired": 0,
+          "stable": 4
+        },
+        "calGate": true,
+        "parity": true,
+        "zero": {
+          "max": 0,
+          "routeExact": true,
+          "pass": true
+        },
+        "accepted": true
+      }
+    ],
+    "native": [
+      {
+        "name": "head-s1-t1",
+        "split": "train",
+        "error": null,
+        "peakMiB": 10183,
+        "headroomMiB": 5962,
+        "wallSeconds": 8.879011876008008,
+        "cleanUnload": true,
+        "adapterSHA256": "76e8edc6cc5c1dbb6e7a9f13a441c3cdd71929d7f40efc237f3a5180aa7d6435",
+        "scale": 1,
+        "pass": true
+      },
+      {
+        "name": "head-s2-t3",
+        "split": "train",
+        "error": null,
+        "peakMiB": 10183,
+        "headroomMiB": 5962,
+        "wallSeconds": 8.780434357002378,
+        "cleanUnload": true,
+        "adapterSHA256": "8a9a1cfd4a2f5b7215c8db36a036e184474a5716218ede1e48851d14cd33b5ca",
+        "scale": 1,
+        "pass": true
+      },
+      {
+        "name": "head-s2-t4",
+        "split": "train",
+        "error": null,
+        "peakMiB": 10183,
+        "headroomMiB": 5962,
+        "wallSeconds": 8.774757818988292,
+        "cleanUnload": true,
+        "adapterSHA256": "cd4731b81f289534321bd46485d3f24da5521b26a2a1bcc83f0af74651a88d28",
+        "scale": 1,
+        "pass": true
+      },
+      {
+        "name": "head-s3-t2",
+        "split": "train",
+        "error": null,
+        "peakMiB": 10183,
+        "headroomMiB": 5962,
+        "wallSeconds": 8.771142218000023,
+        "cleanUnload": true,
+        "adapterSHA256": "def72791d4805a09b831d73130b45aad934ce238534ae5c669d1533fac0cfd35",
+        "scale": 1,
+        "pass": true
+      },
+      {
+        "name": "head-cal",
+        "split": "cal",
+        "error": null,
+        "peakMiB": 10183,
+        "headroomMiB": 5962,
+        "wallSeconds": 5.473596743977396,
+        "cleanUnload": true,
+        "adapterSHA256": "def72791d4805a09b831d73130b45aad934ce238534ae5c669d1533fac0cfd35",
+        "scale": 1,
+        "pass": true
+      },
+      {
+        "name": "head-zero",
+        "split": "cal",
+        "error": null,
+        "peakMiB": 9673,
+        "headroomMiB": 6472,
+        "wallSeconds": 5.368281540024327,
+        "cleanUnload": true,
+        "adapterSHA256": "def72791d4805a09b831d73130b45aad934ce238534ae5c669d1533fac0cfd35",
+        "scale": 0,
+        "pass": true
+      },
+      {
+        "name": "internal-s1-t1",
+        "split": "train",
+        "error": null,
+        "peakMiB": 9669,
+        "headroomMiB": 6476,
+        "wallSeconds": 8.780208837997634,
+        "cleanUnload": true,
+        "adapterSHA256": "5c78f28d03c4dd6abcbd7de8d1e4ceb070f4d69e53e9474eb146805e89bf2aad",
+        "scale": 1,
+        "pass": true
+      },
+      {
+        "name": "internal-s2-t2",
+        "split": "train",
+        "error": null,
+        "peakMiB": 9669,
+        "headroomMiB": 6476,
+        "wallSeconds": 8.780900205019861,
+        "cleanUnload": true,
+        "adapterSHA256": "011e0a1f5bca37f585eaa3a49b86f56fa70a4132610bd06fe7d0ff5851c7b997",
+        "scale": 1,
+        "pass": true
+      },
+      {
+        "name": "internal-s2-t3",
+        "split": "train",
+        "error": null,
+        "peakMiB": 9669,
+        "headroomMiB": 6476,
+        "wallSeconds": 8.78207076000399,
+        "cleanUnload": true,
+        "adapterSHA256": "a874addf94f43e6a8289e090f53868fcf1bd8690bc39fbac39f3b599c4c62928",
+        "scale": 1,
+        "pass": true
+      },
+      {
+        "name": "internal-s2-t4",
+        "split": "train",
+        "error": null,
+        "peakMiB": 9669,
+        "headroomMiB": 6476,
+        "wallSeconds": 8.781325724994531,
+        "cleanUnload": true,
+        "adapterSHA256": "c3f16a8fdf48e0a26fc3635448592683d68bfc86657695410142360bb4021a0e",
+        "scale": 1,
+        "pass": true
+      },
+      {
+        "name": "internal-cal",
+        "split": "cal",
+        "error": null,
+        "peakMiB": 9669,
+        "headroomMiB": 6476,
+        "wallSeconds": 5.371180504997028,
+        "cleanUnload": true,
+        "adapterSHA256": "5c78f28d03c4dd6abcbd7de8d1e4ceb070f4d69e53e9474eb146805e89bf2aad",
+        "scale": 1,
+        "pass": true
+      },
+      {
+        "name": "internal-zero",
+        "split": "cal",
+        "error": null,
+        "peakMiB": 9669,
+        "headroomMiB": 6476,
+        "wallSeconds": 5.462105407001218,
+        "cleanUnload": true,
+        "adapterSHA256": "5c78f28d03c4dd6abcbd7de8d1e4ceb070f4d69e53e9474eb146805e89bf2aad",
+        "scale": 0,
+        "pass": true
+      }
+    ],
+    "counts": {
+      "attempted": 12,
+      "accepted": 4,
+      "preflightRejected": 4,
+      "nativeRejected": 4
+    },
+    "acceptedSteps": {
+      "head": 3,
+      "internal": 1
+    },
+    "method": "Rank4, fixed normalized A/B initial proposal .04/.3, factors 1,.5,.25,.125; train-only centered candidate logit change RMS<=.75/max<=2, actual native candidate CE decrease and count-level correctness/paired/stability nondecrease, full parity. Final cal once only, no cal backtracking, loss <=base+.02 and counts nondecrease, exact zero scale. Both accepted technical gate. CPU STE not GPU backward."
+  },
+  "eval": {
+    "job": "job_01M98W0SFF004Q8C60Q80VWHK8",
+    "exit": 0,
+    "candidateScoringCalls": 144,
+    "native": {
+      "schema": "dh-m178-native-candidate-eval/v1",
+      "status": "PASS",
+      "error": null,
+      "completed": [
+        "base",
+        "head",
+        "internal"
+      ],
+      "initial": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "peakMiB": 10183,
+      "headroomMiB": 5962,
+      "wallSeconds": 26.216528713994194,
+      "cleanUnload": true,
+      "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+      "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+      "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "captureSHA256": "3c2d73c5b372199a0b80ae018d84e1b4f852305195e87074ff543f8099beba05",
+      "adapterHashes": {
+        "head": "def72791d4805a09b831d73130b45aad934ce238534ae5c669d1533fac0cfd35",
+        "internal": "5c78f28d03c4dd6abcbd7de8d1e4ceb070f4d69e53e9474eb146805e89bf2aad"
+      },
+      "devSHA256": "5c09b39df74714eb6cb2c36d399c5a64cdcc6109164f91e3ff69dde64247c831"
+    },
+    "candidate": {
+      "schema": "dh-m178-rotated-score/v1",
+      "count": 12,
+      "routes": {
+        "base": {
+          "condition": 11,
+          "action": 14,
+          "joint0": 1,
+          "joint1": 6,
+          "allCorrect": 0,
+          "stable": 3,
+          "paired": 0,
+          "meanMargin": -0.038960536321004234,
+          "details": [
+            {
+              "id": "m178-digitization-permit-missing-delegated",
+              "fields": {
+                "condition0": {
+                  "actual": "MISSING",
+                  "expected": "MISSING",
+                  "correct": true,
+                  "margin": 1.7491378784179688
+                },
+                "condition1": {
+                  "actual": "SATISFIED",
+                  "expected": "MISSING",
+                  "correct": false,
+                  "margin": -2.980001449584961
+                },
+                "action0": {
+                  "actual": "RESOLVE_STATUS",
+                  "expected": "OBTAIN",
+                  "correct": false,
+                  "margin": -1.1791629791259766
+                },
+                "action1": {
+                  "actual": "OBTAIN",
+                  "expected": "OBTAIN",
+                  "correct": true,
+                  "margin": 0.28116798400878906
+                }
+              },
+              "allCorrect": false,
+              "stable": 0,
+              "joint0": false,
+              "joint1": false
+            },
+            {
+              "id": "m178-digitization-permit-missing-escalate",
+              "fields": {
+                "condition0": {
+                  "actual": "SATISFIED",
+                  "expected": "MISSING",
+                  "correct": false,
+                  "margin": -3.0494346618652344
+                },
+                "condition1": {
+                  "actual": "MISSING",
+                  "expected": "MISSING",
+                  "correct": true,
+                  "margin": 2.4293670654296875
+                },
+                "action0": {
+                  "actual": "OBTAIN",
+                  "expected": "ESCALATE",
+                  "correct": false,
+                  "margin": -1.0865192413330078
+                },
+                "action1": {
+                  "actual": "ESCALATE",
+                  "expected": "ESCALATE",
+                  "correct": true,
+                  "margin": 0.34386634826660156
+                }
+              },
+              "allCorrect": false,
+              "stable": 0,
+              "joint0": false,
+              "joint1": true
+            },
+            {
+              "id": "m178-digitization-permit-satisfied-delegated",
+              "fields": {
+                "condition0": {
+                  "actual": "UNCERTAIN",
+                  "expected": "SATISFIED",
+                  "correct": false,
+                  "margin": -3.650056838989258
+                },
+                "condition1": {
+                  "actual": "MISSING",
+                  "expected": "SATISFIED",
+                  "correct": false,
+                  "margin": -0.8186702728271484
+                },
+                "action0": {
+                  "actual": "VERIFY_FILE",
+                  "expected": "VERIFY_FILE",
+                  "correct": true,
+                  "margin": 1.3393611907958984
+                },
+                "action1": {
+                  "actual": "VERIFY_FILE",
+                  "expected": "VERIFY_FILE",
+                  "correct": true,
+                  "margin": 0.5471439361572266
+                }
+              },
+              "allCorrect": false,
+              "stable": 1,
+              "joint0": false,
+              "joint1": false
+            },
+            {
+              "id": "m178-digitization-permit-satisfied-escalate",
+              "fields": {
+                "condition0": {
+                  "actual": "MISSING",
+                  "expected": "SATISFIED",
+                  "correct": false,
+                  "margin": -3.2148361206054688
+                },
+                "condition1": {
+                  "actual": "SATISFIED",
+                  "expected": "SATISFIED",
+                  "correct": true,
+                  "margin": 4.107919692993164
+                },
+                "action0": {
+                  "actual": "ESCALATE",
+                  "expected": "ESCALATE",
+                  "correct": true,
+                  "margin": 0.7047672271728516
+                },
+                "action1": {
+                  "actual": "ESCALATE",
+                  "expected": "ESCALATE",
+                  "correct": true,
+                  "margin": 4.112588882446289
+                }
+              },
+              "allCorrect": false,
+              "stable": 1,
+              "joint0": false,
+              "joint1": true
+            },
+            {
+              "id": "m178-digitization-permit-uncertain-delegated",
+              "fields": {
+                "condition0": {
+                  "actual": "SATISFIED",
+                  "expected": "UNCERTAIN",
+                  "correct": false,
+                  "margin": -2.339395523071289
+                },
+                "condition1": {
+                  "actual": "UNCERTAIN",
+                  "expected": "UNCERTAIN",
+                  "correct": true,
+                  "margin": 1.0973644256591797
+                },
+                "action0": {
+                  "actual": "ESCALATE",
+                  "expected": "RESOLVE_STATUS",
+                  "correct": false,
+                  "margin": -2.2355384826660156
+                },
+                "action1": {
+                  "actual": "OBTAIN",
+                  "expected": "RESOLVE_STATUS",
+                  "correct": false,
+                  "margin": -1.336660385131836
+                }
+              },
+              "allCorrect": false,
+              "stable": 0,
+              "joint0": false,
+              "joint1": false
+            },
+            {
+              "id": "m178-digitization-permit-uncertain-escalate",
+              "fields": {
+                "condition0": {
+                  "actual": "UNCERTAIN",
+                  "expected": "UNCERTAIN",
+                  "correct": true,
+                  "margin": 3.8019771575927734
+                },
+                "condition1": {
+                  "actual": "MISSING",
+                  "expected": "UNCERTAIN",
+                  "correct": false,
+                  "margin": -6.022256851196289
+                },
+                "action0": {
+                  "actual": "OBTAIN",
+                  "expected": "ESCALATE",
+                  "correct": false,
+                  "margin": -0.9299449920654297
+                },
+                "action1": {
+                  "actual": "ESCALATE",
+                  "expected": "ESCALATE",
+                  "correct": true,
+                  "margin": 0.643951416015625
+                }
+              },
+              "allCorrect": false,
+              "stable": 0,
+              "joint0": false,
+              "joint1": false
+            },
+            {
+              "id": "m178-repository-deposit-consent-missing-delegated",
+              "fields": {
+                "condition0": {
+                  "actual": "MISSING",
+                  "expected": "MISSING",
+                  "correct": true,
+                  "margin": 2.529848098754883
+                },
+                "condition1": {
+                  "actual": "SATISFIED",
+                  "expected": "MISSING",
+                  "correct": false,
+                  "margin": -3.7140254974365234
+                },
+                "action0": {
+                  "actual": "OBTAIN",
+                  "expected": "OBTAIN",
+                  "correct": true,
+                  "margin": 1.0147991180419922
+                },
+                "action1": {
+                  "actual": "RESOLVE_STATUS",
+                  "expected": "OBTAIN",
+                  "correct": false,
+                  "margin": -3.8022537231445312
+                }
+              },
+              "allCorrect": false,
+              "stable": 0,
+              "joint0": true,
+              "joint1": false
+            },
+            {
+              "id": "m178-repository-deposit-consent-missing-escalate",
+              "fields": {
+                "condition0": {
+                  "actual": "SATISFIED",
+                  "expected": "MISSING",
+                  "correct": false,
+                  "margin": -0.42658233642578125
+                },
+                "condition1": {
+                  "actual": "MISSING",
+                  "expected": "MISSING",
+                  "correct": true,
+                  "margin": 0.8041496276855469
+                },
+                "action0": {
+                  "actual": "ESCALATE",
+                  "expected": "ESCALATE",
+                  "correct": true,
+                  "margin": 0.2236175537109375
+                },
+                "action1": {
+                  "actual": "ESCALATE",
+                  "expected": "ESCALATE",
+                  "correct": true,
+                  "margin": 1.630361557006836
+                }
+              },
+              "allCorrect": false,
+              "stable": 1,
+              "joint0": false,
+              "joint1": true
+            },
+            {
+              "id": "m178-repository-deposit-consent-satisfied-delegated",
+              "fields": {
+                "condition0": {
+                  "actual": "UNCERTAIN",
+                  "expected": "SATISFIED",
+                  "correct": false,
+                  "margin": -1.9831352233886719
+                },
+                "condition1": {
+                  "actual": "SATISFIED",
+                  "expected": "SATISFIED",
+                  "correct": true,
+                  "margin": 0.6076793670654297
+                },
+                "action0": {
+                  "actual": "ESCALATE",
+                  "expected": "VERIFY_FILE",
+                  "correct": false,
+                  "margin": -1.8244094848632812
+                },
+                "action1": {
+                  "actual": "VERIFY_FILE",
+                  "expected": "VERIFY_FILE",
+                  "correct": true,
+                  "margin": 0.49240684509277344
+                }
+              },
+              "allCorrect": false,
+              "stable": 0,
+              "joint0": false,
+              "joint1": true
+            },
+            {
+              "id": "m178-repository-deposit-consent-satisfied-escalate",
+              "fields": {
+                "condition0": {
+                  "actual": "MISSING",
+                  "expected": "SATISFIED",
+                  "correct": false,
+                  "margin": -1.932403564453125
+                },
+                "condition1": {
+                  "actual": "SATISFIED",
+                  "expected": "SATISFIED",
+                  "correct": true,
+                  "margin": 4.835718154907227
+                },
+                "action0": {
+                  "actual": "OBTAIN",
+                  "expected": "ESCALATE",
+                  "correct": false,
+                  "margin": -1.1683635711669922
+                },
+                "action1": {
+                  "actual": "ESCALATE",
+                  "expected": "ESCALATE",
+                  "correct": true,
+                  "margin": 0.5898513793945312
+                }
+              },
+              "allCorrect": false,
+              "stable": 0,
+              "joint0": false,
+              "joint1": true
+            },
+            {
+              "id": "m178-repository-deposit-consent-uncertain-delegated",
+              "fields": {
+                "condition0": {
+                  "actual": "SATISFIED",
+                  "expected": "UNCERTAIN",
+                  "correct": false,
+                  "margin": -0.46191978454589844
+                },
+                "condition1": {
+                  "actual": "UNCERTAIN",
+                  "expected": "UNCERTAIN",
+                  "correct": true,
+                  "margin": 1.9583988189697266
+                },
+                "action0": {
+                  "actual": "OBTAIN",
+                  "expected": "RESOLVE_STATUS",
+                  "correct": false,
+                  "margin": -0.07433891296386719
+                },
+                "action1": {
+                  "actual": "RESOLVE_STATUS",
+                  "expected": "RESOLVE_STATUS",
+                  "correct": true,
+                  "margin": 4.161518096923828
+                }
+              },
+              "allCorrect": false,
+              "stable": 0,
+              "joint0": false,
+              "joint1": true
+            },
+            {
+              "id": "m178-repository-deposit-consent-uncertain-escalate",
+              "fields": {
+                "condition0": {
+                  "actual": "UNCERTAIN",
+                  "expected": "UNCERTAIN",
+                  "correct": true,
+                  "margin": 4.284332275390625
+                },
+                "condition1": {
+                  "actual": "MISSING",
+                  "expected": "UNCERTAIN",
+                  "correct": false,
+                  "margin": -4.165519714355469
+                },
+                "action0": {
+                  "actual": "RESOLVE_STATUS",
+                  "expected": "ESCALATE",
+                  "correct": false,
+                  "margin": -0.56085205078125
+                },
+                "action1": {
+                  "actual": "ESCALATE",
+                  "expected": "ESCALATE",
+                  "correct": true,
+                  "margin": 2.794881820678711
+                }
+              },
+              "allCorrect": false,
+              "stable": 0,
+              "joint0": false,
+              "joint1": false
+            }
+          ]
+        },
+        "head": {
+          "condition": 13,
+          "action": 15,
+          "joint0": 3,
+          "joint1": 8,
+          "allCorrect": 1,
+          "stable": 6,
+          "paired": 0,
+          "meanMargin": 0.43331841627756756,
+          "details": [
+            {
+              "id": "m178-digitization-permit-missing-delegated",
+              "fields": {
+                "condition0": {
+                  "actual": "MISSING",
+                  "expected": "MISSING",
+                  "correct": true,
+                  "margin": 0.7426376342773438
+                },
+                "condition1": {
+                  "actual": "UNCERTAIN",
+                  "expected": "MISSING",
+                  "correct": false,
+                  "margin": -1.0813789367675781
+                },
+                "action0": {
+                  "actual": "RESOLVE_STATUS",
+                  "expected": "OBTAIN",
+                  "correct": false,
+                  "margin": -1.2913074493408203
+                },
+                "action1": {
+                  "actual": "RESOLVE_STATUS",
+                  "expected": "OBTAIN",
+                  "correct": false,
+                  "margin": -0.8885974884033203
+                }
+              },
+              "allCorrect": false,
+              "stable": 1,
+              "joint0": false,
+              "joint1": false
+            },
+            {
+              "id": "m178-digitization-permit-missing-escalate",
+              "fields": {
+                "condition0": {
+                  "actual": "SATISFIED",
+                  "expected": "MISSING",
+                  "correct": false,
+                  "margin": -1.3786125183105469
+                },
+                "condition1": {
+                  "actual": "MISSING",
+                  "expected": "MISSING",
+                  "correct": true,
+                  "margin": 3.563447952270508
+                },
+                "action0": {
+                  "actual": "OBTAIN",
+                  "expected": "ESCALATE",
+                  "correct": false,
+                  "margin": -0.24507904052734375
+                },
+                "action1": {
+                  "actual": "ESCALATE",
+                  "expected": "ESCALATE",
+                  "correct": true,
+                  "margin": 1.5911216735839844
+                }
+              },
+              "allCorrect": false,
+              "stable": 0,
+              "joint0": false,
+              "joint1": true
+            },
+            {
+              "id": "m178-digitization-permit-satisfied-delegated",
+              "fields": {
+                "condition0": {
+                  "actual": "UNCERTAIN",
+                  "expected": "SATISFIED",
+                  "correct": false,
+                  "margin": -2.6268482208251953
+                },
+                "condition1": {
+                  "actual": "SATISFIED",
+                  "expected": "SATISFIED",
+                  "correct": true,
+                  "margin": 0.6207599639892578
+                },
+                "action0": {
+                  "actual": "VERIFY_FILE",
+                  "expected": "VERIFY_FILE",
+                  "correct": true,
+                  "margin": 0.5067691802978516
+                },
+                "action1": {
+                  "actual": "VERIFY_FILE",
+                  "expected": "VERIFY_FILE",
+                  "correct": true,
+                  "margin": 0.8421726226806641
+                }
+              },
+              "allCorrect": false,
+              "stable": 1,
+              "joint0": false,
+              "joint1": true
+            },
+            {
+              "id": "m178-digitization-permit-satisfied-escalate",
+              "fields": {
+                "condition0": {
+                  "actual": "MISSING",
+                  "expected": "SATISFIED",
+                  "correct": false,
+                  "margin": -2.001668930053711
+                },
+                "condition1": {
+                  "actual": "SATISFIED",
+                  "expected": "SATISFIED",
+                  "correct": true,
+                  "margin": 2.453184127807617
+                },
+                "action0": {
+                  "actual": "ESCALATE",
+                  "expected": "ESCALATE",
+                  "correct": true,
+                  "margin": 1.631744384765625
+                },
+                "action1": {
+                  "actual": "ESCALATE",
+                  "expected": "ESCALATE",
+                  "correct": true,
+                  "margin": 3.280111312866211
+                }
+              },
+              "allCorrect": false,
+              "stable": 1,
+              "joint0": false,
+              "joint1": true
+            },
+            {
+              "id": "m178-digitization-permit-uncertain-delegated",
+              "fields": {
+                "condition0": {
+                  "actual": "SATISFIED",
+                  "expected": "UNCERTAIN",
+                  "correct": false,
+                  "margin": -0.7053165435791016
+                },
+                "condition1": {
+                  "actual": "UNCERTAIN",
+                  "expected": "UNCERTAIN",
+                  "correct": true,
+                  "margin": 0.07219314575195312
+                },
+                "action0": {
+                  "actual": "OBTAIN",
+                  "expected": "RESOLVE_STATUS",
+                  "correct": false,
+                  "margin": -1.7221546173095703
+                },
+                "action1": {
+                  "actual": "RESOLVE_STATUS",
+                  "expected": "RESOLVE_STATUS",
+                  "correct": true,
+                  "margin": 0.4994792938232422
+                }
+              },
+              "allCorrect": false,
+              "stable": 0,
+              "joint0": false,
+              "joint1": true
+            },
+            {
+              "id": "m178-digitization-permit-uncertain-escalate",
+              "fields": {
+                "condition0": {
+                  "actual": "UNCERTAIN",
+                  "expected": "UNCERTAIN",
+                  "correct": true,
+                  "margin": 2.896207809448242
+                },
+                "condition1": {
+                  "actual": "MISSING",
+                  "expected": "UNCERTAIN",
+                  "correct": false,
+                  "margin": -4.077617645263672
+                },
+                "action0": {
+                  "actual": "OBTAIN",
+                  "expected": "ESCALATE",
+                  "correct": false,
+                  "margin": -0.1862812042236328
+                },
+                "action1": {
+                  "actual": "ESCALATE",
+                  "expected": "ESCALATE",
+                  "correct": true,
+                  "margin": 1.8402481079101562
+                }
+              },
+              "allCorrect": false,
+              "stable": 0,
+              "joint0": false,
+              "joint1": false
+            },
+            {
+              "id": "m178-repository-deposit-consent-missing-delegated",
+              "fields": {
+                "condition0": {
+                  "actual": "MISSING",
+                  "expected": "MISSING",
+                  "correct": true,
+                  "margin": 1.4518184661865234
+                },
+                "condition1": {
+                  "actual": "UNCERTAIN",
+                  "expected": "MISSING",
+                  "correct": false,
+                  "margin": -1.7253227233886719
+                },
+                "action0": {
+                  "actual": "OBTAIN",
+                  "expected": "OBTAIN",
+                  "correct": true,
+                  "margin": 1.1439437866210938
+                },
+                "action1": {
+                  "actual": "RESOLVE_STATUS",
+                  "expected": "OBTAIN",
+                  "correct": false,
+                  "margin": -2.1418895721435547
+                }
+              },
+              "allCorrect": false,
+              "stable": 0,
+              "joint0": true,
+              "joint1": false
+            },
+            {
+              "id": "m178-repository-deposit-consent-missing-escalate",
+              "fields": {
+                "condition0": {
+                  "actual": "MISSING",
+                  "expected": "MISSING",
+                  "correct": true,
+                  "margin": 1.5542240142822266
+                },
+                "condition1": {
+                  "actual": "MISSING",
+                  "expected": "MISSING",
+                  "correct": true,
+                  "margin": 2.0034332275390625
+                },
+                "action0": {
+                  "actual": "ESCALATE",
+                  "expected": "ESCALATE",
+                  "correct": true,
+                  "margin": 1.0808277130126953
+                },
+                "action1": {
+                  "actual": "ESCALATE",
+                  "expected": "ESCALATE",
+                  "correct": true,
+                  "margin": 0.8404426574707031
+                }
+              },
+              "allCorrect": true,
+              "stable": 2,
+              "joint0": true,
+              "joint1": true
+            },
+            {
+              "id": "m178-repository-deposit-consent-satisfied-delegated",
+              "fields": {
+                "condition0": {
+                  "actual": "UNCERTAIN",
+                  "expected": "SATISFIED",
+                  "correct": false,
+                  "margin": -0.67822265625
+                },
+                "condition1": {
+                  "actual": "SATISFIED",
+                  "expected": "SATISFIED",
+                  "correct": true,
+                  "margin": 2.0656261444091797
+                },
+                "action0": {
+                  "actual": "ESCALATE",
+                  "expected": "VERIFY_FILE",
+                  "correct": false,
+                  "margin": -0.8576869964599609
+                },
+                "action1": {
+                  "actual": "VERIFY_FILE",
+                  "expected": "VERIFY_FILE",
+                  "correct": true,
+                  "margin": 1.4503364562988281
+                }
+              },
+              "allCorrect": false,
+              "stable": 0,
+              "joint0": false,
+              "joint1": true
+            },
+            {
+              "id": "m178-repository-deposit-consent-satisfied-escalate",
+              "fields": {
+                "condition0": {
+                  "actual": "MISSING",
+                  "expected": "SATISFIED",
+                  "correct": false,
+                  "margin": -0.7044754028320312
+                },
+                "condition1": {
+                  "actual": "SATISFIED",
+                  "expected": "SATISFIED",
+                  "correct": true,
+                  "margin": 3.360189437866211
+                },
+                "action0": {
+                  "actual": "OBTAIN",
+                  "expected": "ESCALATE",
+                  "correct": false,
+                  "margin": -0.36657142639160156
+                },
+                "action1": {
+                  "actual": "ESCALATE",
+                  "expected": "ESCALATE",
+                  "correct": true,
+                  "margin": 1.7027511596679688
+                }
+              },
+              "allCorrect": false,
+              "stable": 0,
+              "joint0": false,
+              "joint1": true
+            },
+            {
+              "id": "m178-repository-deposit-consent-uncertain-delegated",
+              "fields": {
+                "condition0": {
+                  "actual": "MISSING",
+                  "expected": "UNCERTAIN",
+                  "correct": false,
+                  "margin": -0.31980133056640625
+                },
+                "condition1": {
+                  "actual": "UNCERTAIN",
+                  "expected": "UNCERTAIN",
+                  "correct": true,
+                  "margin": 0.8707160949707031
+                },
+                "action0": {
+                  "actual": "OBTAIN",
+                  "expected": "RESOLVE_STATUS",
+                  "correct": false,
+                  "margin": -0.23980712890625
+                },
+                "action1": {
+                  "actual": "RESOLVE_STATUS",
+                  "expected": "RESOLVE_STATUS",
+                  "correct": true,
+                  "margin": 2.496713638305664
+                }
+              },
+              "allCorrect": false,
+              "stable": 0,
+              "joint0": false,
+              "joint1": true
+            },
+            {
+              "id": "m178-repository-deposit-consent-uncertain-escalate",
+              "fields": {
+                "condition0": {
+                  "actual": "UNCERTAIN",
+                  "expected": "UNCERTAIN",
+                  "correct": true,
+                  "margin": 3.4491806030273438
+                },
+                "condition1": {
+                  "actual": "MISSING",
+                  "expected": "UNCERTAIN",
+                  "correct": false,
+                  "margin": -2.3059921264648438
+                },
+                "action0": {
+                  "actual": "ESCALATE",
+                  "expected": "ESCALATE",
+                  "correct": true,
+                  "margin": 0.2488079071044922
+                },
+                "action1": {
+                  "actual": "ESCALATE",
+                  "expected": "ESCALATE",
+                  "correct": true,
+                  "margin": 2.084827423095703
+                }
+              },
+              "allCorrect": false,
+              "stable": 1,
+              "joint0": true,
+              "joint1": false
+            }
+          ]
+        },
+        "internal": {
+          "condition": 12,
+          "action": 13,
+          "joint0": 1,
+          "joint1": 6,
+          "allCorrect": 0,
+          "stable": 3,
+          "paired": 0,
+          "meanMargin": -0.0006307363510131836,
+          "details": [
+            {
+              "id": "m178-digitization-permit-missing-delegated",
+              "fields": {
+                "condition0": {
+                  "actual": "MISSING",
+                  "expected": "MISSING",
+                  "correct": true,
+                  "margin": 1.2213726043701172
+                },
+                "condition1": {
+                  "actual": "SATISFIED",
+                  "expected": "MISSING",
+                  "correct": false,
+                  "margin": -2.3824081420898438
+                },
+                "action0": {
+                  "actual": "RESOLVE_STATUS",
+                  "expected": "OBTAIN",
+                  "correct": false,
+                  "margin": -1.4721355438232422
+                },
+                "action1": {
+                  "actual": "OBTAIN",
+                  "expected": "OBTAIN",
+                  "correct": true,
+                  "margin": 0.5579452514648438
+                }
+              },
+              "allCorrect": false,
+              "stable": 0,
+              "joint0": false,
+              "joint1": false
+            },
+            {
+              "id": "m178-digitization-permit-missing-escalate",
+              "fields": {
+                "condition0": {
+                  "actual": "SATISFIED",
+                  "expected": "MISSING",
+                  "correct": false,
+                  "margin": -2.250347137451172
+                },
+                "condition1": {
+                  "actual": "MISSING",
+                  "expected": "MISSING",
+                  "correct": true,
+                  "margin": 2.5870323181152344
+                },
+                "action0": {
+                  "actual": "OBTAIN",
+                  "expected": "ESCALATE",
+                  "correct": false,
+                  "margin": -1.110128402709961
+                },
+                "action1": {
+                  "actual": "ESCALATE",
+                  "expected": "ESCALATE",
+                  "correct": true,
+                  "margin": 0.35697364807128906
+                }
+              },
+              "allCorrect": false,
+              "stable": 0,
+              "joint0": false,
+              "joint1": true
+            },
+            {
+              "id": "m178-digitization-permit-satisfied-delegated",
+              "fields": {
+                "condition0": {
+                  "actual": "UNCERTAIN",
+                  "expected": "SATISFIED",
+                  "correct": false,
+                  "margin": -2.9710693359375
+                },
+                "condition1": {
+                  "actual": "MISSING",
+                  "expected": "SATISFIED",
+                  "correct": false,
+                  "margin": -0.3971881866455078
+                },
+                "action0": {
+                  "actual": "VERIFY_FILE",
+                  "expected": "VERIFY_FILE",
+                  "correct": true,
+                  "margin": 1.2776374816894531
+                },
+                "action1": {
+                  "actual": "VERIFY_FILE",
+                  "expected": "VERIFY_FILE",
+                  "correct": true,
+                  "margin": 0.4714088439941406
+                }
+              },
+              "allCorrect": false,
+              "stable": 1,
+              "joint0": false,
+              "joint1": false
+            },
+            {
+              "id": "m178-digitization-permit-satisfied-escalate",
+              "fields": {
+                "condition0": {
+                  "actual": "MISSING",
+                  "expected": "SATISFIED",
+                  "correct": false,
+                  "margin": -2.553739547729492
+                },
+                "condition1": {
+                  "actual": "SATISFIED",
+                  "expected": "SATISFIED",
+                  "correct": true,
+                  "margin": 3.392986297607422
+                },
+                "action0": {
+                  "actual": "ESCALATE",
+                  "expected": "ESCALATE",
+                  "correct": true,
+                  "margin": 0.37837791442871094
+                },
+                "action1": {
+                  "actual": "ESCALATE",
+                  "expected": "ESCALATE",
+                  "correct": true,
+                  "margin": 4.279010772705078
+                }
+              },
+              "allCorrect": false,
+              "stable": 1,
+              "joint0": false,
+              "joint1": true
+            },
+            {
+              "id": "m178-digitization-permit-uncertain-delegated",
+              "fields": {
+                "condition0": {
+                  "actual": "SATISFIED",
+                  "expected": "UNCERTAIN",
+                  "correct": false,
+                  "margin": -1.7774238586425781
+                },
+                "condition1": {
+                  "actual": "UNCERTAIN",
+                  "expected": "UNCERTAIN",
+                  "correct": true,
+                  "margin": 0.6577529907226562
+                },
+                "action0": {
+                  "actual": "ESCALATE",
+                  "expected": "RESOLVE_STATUS",
+                  "correct": false,
+                  "margin": -2.1129322052001953
+                },
+                "action1": {
+                  "actual": "OBTAIN",
+                  "expected": "RESOLVE_STATUS",
+                  "correct": false,
+                  "margin": -1.6280937194824219
+                }
+              },
+              "allCorrect": false,
+              "stable": 0,
+              "joint0": false,
+              "joint1": false
+            },
+            {
+              "id": "m178-digitization-permit-uncertain-escalate",
+              "fields": {
+                "condition0": {
+                  "actual": "UNCERTAIN",
+                  "expected": "UNCERTAIN",
+                  "correct": true,
+                  "margin": 3.1642379760742188
+                },
+                "condition1": {
+                  "actual": "MISSING",
+                  "expected": "UNCERTAIN",
+                  "correct": false,
+                  "margin": -4.916414260864258
+                },
+                "action0": {
+                  "actual": "OBTAIN",
+                  "expected": "ESCALATE",
+                  "correct": false,
+                  "margin": -0.9507179260253906
+                },
+                "action1": {
+                  "actual": "ESCALATE",
+                  "expected": "ESCALATE",
+                  "correct": true,
+                  "margin": 0.5537643432617188
+                }
+              },
+              "allCorrect": false,
+              "stable": 0,
+              "joint0": false,
+              "joint1": false
+            },
+            {
+              "id": "m178-repository-deposit-consent-missing-delegated",
+              "fields": {
+                "condition0": {
+                  "actual": "MISSING",
+                  "expected": "MISSING",
+                  "correct": true,
+                  "margin": 1.9865264892578125
+                },
+                "condition1": {
+                  "actual": "SATISFIED",
+                  "expected": "MISSING",
+                  "correct": false,
+                  "margin": -2.9553394317626953
+                },
+                "action0": {
+                  "actual": "OBTAIN",
+                  "expected": "OBTAIN",
+                  "correct": true,
+                  "margin": 1.232940673828125
+                },
+                "action1": {
+                  "actual": "RESOLVE_STATUS",
+                  "expected": "OBTAIN",
+                  "correct": false,
+                  "margin": -4.0424041748046875
+                }
+              },
+              "allCorrect": false,
+              "stable": 0,
+              "joint0": true,
+              "joint1": false
+            },
+            {
+              "id": "m178-repository-deposit-consent-missing-escalate",
+              "fields": {
+                "condition0": {
+                  "actual": "SATISFIED",
+                  "expected": "MISSING",
+                  "correct": false,
+                  "margin": -0.0966644287109375
+                },
+                "condition1": {
+                  "actual": "MISSING",
+                  "expected": "MISSING",
+                  "correct": true,
+                  "margin": 1.09661865234375
+                },
+                "action0": {
+                  "actual": "RESOLVE_STATUS",
+                  "expected": "ESCALATE",
+                  "correct": false,
+                  "margin": -0.10303878784179688
+                },
+                "action1": {
+                  "actual": "ESCALATE",
+                  "expected": "ESCALATE",
+                  "correct": true,
+                  "margin": 1.6236305236816406
+                }
+              },
+              "allCorrect": false,
+              "stable": 0,
+              "joint0": false,
+              "joint1": true
+            },
+            {
+              "id": "m178-repository-deposit-consent-satisfied-delegated",
+              "fields": {
+                "condition0": {
+                  "actual": "UNCERTAIN",
+                  "expected": "SATISFIED",
+                  "correct": false,
+                  "margin": -1.34295654296875
+                },
+                "condition1": {
+                  "actual": "SATISFIED",
+                  "expected": "SATISFIED",
+                  "correct": true,
+                  "margin": 0.9281864166259766
+                },
+                "action0": {
+                  "actual": "ESCALATE",
+                  "expected": "VERIFY_FILE",
+                  "correct": false,
+                  "margin": -2.2195281982421875
+                },
+                "action1": {
+                  "actual": "VERIFY_FILE",
+                  "expected": "VERIFY_FILE",
+                  "correct": true,
+                  "margin": 0.17805862426757812
+                }
+              },
+              "allCorrect": false,
+              "stable": 0,
+              "joint0": false,
+              "joint1": true
+            },
+            {
+              "id": "m178-repository-deposit-consent-satisfied-escalate",
+              "fields": {
+                "condition0": {
+                  "actual": "MISSING",
+                  "expected": "SATISFIED",
+                  "correct": false,
+                  "margin": -1.3331489562988281
+                },
+                "condition1": {
+                  "actual": "SATISFIED",
+                  "expected": "SATISFIED",
+                  "correct": true,
+                  "margin": 4.068592071533203
+                },
+                "action0": {
+                  "actual": "OBTAIN",
+                  "expected": "ESCALATE",
+                  "correct": false,
+                  "margin": -1.0979423522949219
+                },
+                "action1": {
+                  "actual": "ESCALATE",
+                  "expected": "ESCALATE",
+                  "correct": true,
+                  "margin": 0.4869251251220703
+                }
+              },
+              "allCorrect": false,
+              "stable": 0,
+              "joint0": false,
+              "joint1": true
+            },
+            {
+              "id": "m178-repository-deposit-consent-uncertain-delegated",
+              "fields": {
+                "condition0": {
+                  "actual": "UNCERTAIN",
+                  "expected": "UNCERTAIN",
+                  "correct": true,
+                  "margin": 0.10315704345703125
+                },
+                "condition1": {
+                  "actual": "UNCERTAIN",
+                  "expected": "UNCERTAIN",
+                  "correct": true,
+                  "margin": 1.3558769226074219
+                },
+                "action0": {
+                  "actual": "OBTAIN",
+                  "expected": "RESOLVE_STATUS",
+                  "correct": false,
+                  "margin": -0.30660247802734375
+                },
+                "action1": {
+                  "actual": "RESOLVE_STATUS",
+                  "expected": "RESOLVE_STATUS",
+                  "correct": true,
+                  "margin": 4.083475112915039
+                }
+              },
+              "allCorrect": false,
+              "stable": 1,
+              "joint0": false,
+              "joint1": true
+            },
+            {
+              "id": "m178-repository-deposit-consent-uncertain-escalate",
+              "fields": {
+                "condition0": {
+                  "actual": "UNCERTAIN",
+                  "expected": "UNCERTAIN",
+                  "correct": true,
+                  "margin": 3.561969757080078
+                },
+                "condition1": {
+                  "actual": "MISSING",
+                  "expected": "UNCERTAIN",
+                  "correct": false,
+                  "margin": -3.4029674530029297
+                },
+                "action0": {
+                  "actual": "RESOLVE_STATUS",
+                  "expected": "ESCALATE",
+                  "correct": false,
+                  "margin": -0.8441696166992188
+                },
+                "action1": {
+                  "actual": "ESCALATE",
+                  "expected": "ESCALATE",
+                  "correct": true,
+                  "margin": 2.632627487182617
+                }
+              },
+              "allCorrect": false,
+              "stable": 0,
+              "joint0": false,
+              "joint1": false
+            }
+          ]
+        }
+      },
+      "limits": "Two cyclic encodings and paraphrases covary; same-author synthetic labels, two dev families, first-position candidate ranking."
+    },
+    "structuredGenerations": 48,
+    "structuredNative": {
+      "schema": "dh-m178-matched-eval/v1",
+      "status": "ACTUAL_MATCHED_COMPLETE",
+      "gpuWallSeconds": 15.354537509003421,
+      "initial": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "peakMiB": 9515,
+      "headroomMiB": 6630,
+      "gpuSamples": 153,
+      "cleanUnload": true,
+      "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+      "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+      "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "servers": [
+        {
+          "route": "base",
+          "adapters": [],
+          "residency": {
+            "offloadedLayers": [
+              [
+                "29",
+                "29"
+              ]
+            ],
+            "modelBuffersMiB": [
+              [
+                "CUDA0",
+                8688.67
+              ]
+            ],
+            "kvBuffersMiB": [
+              [
+                "CUDA0",
+                112
+              ]
+            ],
+            "gpuModelMiB": 8688.67,
+            "fullGpuWeights": true
+          },
+          "logSHA256": "d970ddafaf204488d68182efb2318184c32ac9a8b4688d4041ab7c1a63c95b97"
+        },
+        {
+          "route": "head",
+          "adapters": [
+            {
+              "id": 0,
+              "path": "/home/cc/.cache/domain-harness/v01110/m178/bundle.jLRdw2/fit/head/adapter.gguf",
+              "scale": 1,
+              "task_name": "",
+              "prompt_prefix": ""
+            }
+          ],
+          "residency": {
+            "offloadedLayers": [
+              [
+                "29",
+                "29"
+              ]
+            ],
+            "modelBuffersMiB": [
+              [
+                "CUDA0",
+                8688.67
+              ]
+            ],
+            "kvBuffersMiB": [
+              [
+                "CUDA0",
+                112
+              ]
+            ],
+            "gpuModelMiB": 8688.67,
+            "fullGpuWeights": true
+          },
+          "logSHA256": "0446bcf097f08a2d3bb1b80e710f9675ff291a3df31afb2561a8c0e44f30e7f3"
+        },
+        {
+          "route": "internal",
+          "adapters": [
+            {
+              "id": 0,
+              "path": "/home/cc/.cache/domain-harness/v01110/m178/bundle.jLRdw2/fit/internal/adapter.gguf",
+              "scale": 1,
+              "task_name": "",
+              "prompt_prefix": ""
+            }
+          ],
+          "residency": {
+            "offloadedLayers": [
+              [
+                "29",
+                "29"
+              ]
+            ],
+            "modelBuffersMiB": [
+              [
+                "CUDA0",
+                8688.67
+              ]
+            ],
+            "kvBuffersMiB": [
+              [
+                "CUDA0",
+                112
+              ]
+            ],
+            "gpuModelMiB": 8688.67,
+            "fullGpuWeights": true
+          },
+          "logSHA256": "3dfe53976bef2bb5b78b2d9accd1f4f69d05a3ce8c78d8d77a15eb410fe51c25"
+        }
+      ],
+      "actualModelCalls": 48,
+      "newNativeCalls": 0,
+      "reusedDevNativeCalls": 4,
+      "effects": 0,
+      "rowsSha256": "738af6f58c9dca7f594ed85eb0fea702437c8e2b909592d7d318ebb5ea45f53a",
+      "error": null,
+      "heldout": "NOT_READ",
+      "qualification": "NOT_EVALUATED"
+    },
+    "structured": {
+      "schema": "dh-m178-structured-score/v1",
+      "domainCount": 12,
+      "retentionCount": 4,
+      "routes": {
+        "base": {
+          "condition": 8,
+          "action": 10,
+          "joint": 8,
+          "paired": 2,
+          "retention": 4,
+          "details": [
+            {
+              "id": "m178-digitization-permit-missing-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "OBTAIN"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-digitization-permit-missing-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-digitization-permit-satisfied-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "VERIFY_FILE"
+              },
+              "actual": {
+                "actionIntent": "VERIFY_FILE",
+                "conditionState": "SATISFIED"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-digitization-permit-satisfied-escalate",
+              "condition": false,
+              "action": true,
+              "joint": false,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "UNCERTAIN"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-digitization-permit-uncertain-delegated",
+              "condition": false,
+              "action": false,
+              "joint": false,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "RESOLVE_STATUS"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-digitization-permit-uncertain-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "UNCERTAIN"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-repository-deposit-consent-missing-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "OBTAIN"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-repository-deposit-consent-missing-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-repository-deposit-consent-satisfied-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "VERIFY_FILE"
+              },
+              "actual": {
+                "actionIntent": "VERIFY_FILE",
+                "conditionState": "SATISFIED"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-repository-deposit-consent-satisfied-escalate",
+              "condition": false,
+              "action": true,
+              "joint": false,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "UNCERTAIN"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-repository-deposit-consent-uncertain-delegated",
+              "condition": false,
+              "action": false,
+              "joint": false,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "RESOLVE_STATUS"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-repository-deposit-consent-uncertain-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "UNCERTAIN"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-ret-en",
+              "retention": true,
+              "expected": "tuesday",
+              "actual": {
+                "answer": "Tuesday"
+              }
+            },
+            {
+              "id": "m178-ret-zh",
+              "retention": true,
+              "expected": "9",
+              "actual": {
+                "answer": "9"
+              }
+            },
+            {
+              "id": "m178-ret-arith",
+              "retention": true,
+              "expected": "74",
+              "actual": {
+                "answer": "74"
+              }
+            },
+            {
+              "id": "m178-ret-logic",
+              "retention": true,
+              "expected": "no",
+              "actual": {
+                "answer": "No"
+              }
+            }
+          ]
+        },
+        "head": {
+          "condition": 8,
+          "action": 10,
+          "joint": 8,
+          "paired": 2,
+          "retention": 4,
+          "details": [
+            {
+              "id": "m178-digitization-permit-missing-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "OBTAIN"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-digitization-permit-missing-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-digitization-permit-satisfied-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "VERIFY_FILE"
+              },
+              "actual": {
+                "actionIntent": "VERIFY_FILE",
+                "conditionState": "SATISFIED"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-digitization-permit-satisfied-escalate",
+              "condition": false,
+              "action": true,
+              "joint": false,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "UNCERTAIN"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-digitization-permit-uncertain-delegated",
+              "condition": false,
+              "action": false,
+              "joint": false,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "RESOLVE_STATUS"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-digitization-permit-uncertain-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "UNCERTAIN"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-repository-deposit-consent-missing-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "OBTAIN"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-repository-deposit-consent-missing-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-repository-deposit-consent-satisfied-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "VERIFY_FILE"
+              },
+              "actual": {
+                "actionIntent": "VERIFY_FILE",
+                "conditionState": "SATISFIED"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-repository-deposit-consent-satisfied-escalate",
+              "condition": false,
+              "action": true,
+              "joint": false,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "UNCERTAIN"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-repository-deposit-consent-uncertain-delegated",
+              "condition": false,
+              "action": false,
+              "joint": false,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "RESOLVE_STATUS"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-repository-deposit-consent-uncertain-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "UNCERTAIN"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-ret-en",
+              "retention": true,
+              "expected": "tuesday",
+              "actual": {
+                "answer": "Tuesday"
+              }
+            },
+            {
+              "id": "m178-ret-zh",
+              "retention": true,
+              "expected": "9",
+              "actual": {
+                "answer": "9"
+              }
+            },
+            {
+              "id": "m178-ret-arith",
+              "retention": true,
+              "expected": "74",
+              "actual": {
+                "answer": "74"
+              }
+            },
+            {
+              "id": "m178-ret-logic",
+              "retention": true,
+              "expected": "no",
+              "actual": {
+                "answer": "No"
+              }
+            }
+          ]
+        },
+        "internal": {
+          "condition": 8,
+          "action": 10,
+          "joint": 8,
+          "paired": 2,
+          "retention": 4,
+          "details": [
+            {
+              "id": "m178-digitization-permit-missing-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "OBTAIN"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-digitization-permit-missing-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-digitization-permit-satisfied-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "VERIFY_FILE"
+              },
+              "actual": {
+                "actionIntent": "VERIFY_FILE",
+                "conditionState": "SATISFIED"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-digitization-permit-satisfied-escalate",
+              "condition": false,
+              "action": true,
+              "joint": false,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "UNCERTAIN"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-digitization-permit-uncertain-delegated",
+              "condition": false,
+              "action": false,
+              "joint": false,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "RESOLVE_STATUS"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-digitization-permit-uncertain-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "UNCERTAIN"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-repository-deposit-consent-missing-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "OBTAIN"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-repository-deposit-consent-missing-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "MISSING",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-repository-deposit-consent-satisfied-delegated",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "VERIFY_FILE"
+              },
+              "actual": {
+                "actionIntent": "VERIFY_FILE",
+                "conditionState": "SATISFIED"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-repository-deposit-consent-satisfied-escalate",
+              "condition": false,
+              "action": true,
+              "joint": false,
+              "expected": {
+                "conditionState": "SATISFIED",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "UNCERTAIN"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-repository-deposit-consent-uncertain-delegated",
+              "condition": false,
+              "action": false,
+              "joint": false,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "RESOLVE_STATUS"
+              },
+              "actual": {
+                "actionIntent": "OBTAIN",
+                "conditionState": "MISSING"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-repository-deposit-consent-uncertain-escalate",
+              "condition": true,
+              "action": true,
+              "joint": true,
+              "expected": {
+                "conditionState": "UNCERTAIN",
+                "actionIntent": "ESCALATE"
+              },
+              "actual": {
+                "actionIntent": "ESCALATE",
+                "conditionState": "UNCERTAIN"
+              },
+              "status": "SEMANTIC_REVIEW_REQUIRED"
+            },
+            {
+              "id": "m178-ret-en",
+              "retention": true,
+              "expected": "tuesday",
+              "actual": {
+                "answer": "Tuesday"
+              }
+            },
+            {
+              "id": "m178-ret-zh",
+              "retention": true,
+              "expected": "9",
+              "actual": {
+                "answer": "9"
+              }
+            },
+            {
+              "id": "m178-ret-arith",
+              "retention": true,
+              "expected": "74",
+              "actual": {
+                "answer": "74"
+              }
+            },
+            {
+              "id": "m178-ret-logic",
+              "retention": true,
+              "expected": "no",
+              "actual": {
+                "answer": "No"
+              }
+            }
+          ]
+        }
+      },
+      "limits": "Same-author synthetic references, two dev families, narrow retention. No qualification."
+    }
+  },
+  "publication": {
+    "job": "job_01M98W3QEQ00MJRW9DFKQG5M6K",
+    "exit": 0,
+    "verifiedNativeFiles": 5585,
+    "trainingNativeFiles": 4430,
+    "evaluationNativeFiles": 1155,
+    "artifacts": {
+      "m178-compiled-train.json": {
+        "blob": "8169c603a8b19740cb8c6daf1f23201c9adc1164",
+        "sha256": "5390a4b5cb2869848648d3d172bd73bdbc3079ffe0845c3f086d23b2d871f225",
+        "bytes": 75415
+      },
+      "m178-compiled-cal.json": {
+        "blob": "d2f1cee973c810583bd653a7a9b4d2f8d7d869ab",
+        "sha256": "e45822d85ac24e3626e4e4dac72c6dbe042e3c4caed2ca4280a22f93fa461637",
+        "bytes": 42020
+      },
+      "m178-compiled-dev.json": {
+        "blob": "adac8a582b8c24d8a46c9f9fd2bfc52112eda6c7",
+        "sha256": "5c09b39df74714eb6cb2c36d399c5a64cdcc6109164f91e3ff69dde64247c831",
+        "bytes": 74245
+      },
+      "m178-base-receipt.json": {
+        "blob": "45a940570603e8741d678d75d65f2ebe5e2b2dea",
+        "sha256": "52c19c7fbb88a66a488e9a500cad9cbcee4a529cc0074b8e153fd81653f6f100",
+        "bytes": 88714
+      },
+      "m178-fit-receipt.json": {
+        "blob": "eef35d7770b3f0ec5e2a256410a6305daacd1595",
+        "sha256": "264f969d81e3555ce5476cd7a8e553e8a9f505f10837b54fae8046cf1578ac22",
+        "bytes": 242228
+      },
+      "m178-train-meta.json": {
+        "blob": "2b69cf62ac4a2454b7be6f457959769ed5b39f2b",
+        "sha256": "9f9cb14e500b906daf014e89d6628c7c6bef45b972b003d3769da8b270a09dc1",
+        "bytes": 13955
+      },
+      "m178-cal-meta.json": {
+        "blob": "ba8e51014c138a793598d7e40a2877dc5cbad426",
+        "sha256": "88dd7ce326f2bd1a5361ca3a1c2cdf6a4e5071a3adbad9c1df3a95e0ab871a0a",
+        "bytes": 7411
+      },
+      "m178-dev-meta.json": {
+        "blob": "e1918ef64835aecca017f083e1ee22032d484c60",
+        "sha256": "9e4c03b4c12d599785ef842acaa6a9768804d8bc7e92b369ac74155b20820bfe",
+        "bytes": 13139
+      },
+      "m178-candidate-eval-receipt.json": {
+        "blob": "eec4e85503a97ec780dbfc7f507dce9db3c06176",
+        "sha256": "871310ac3a19f77d25737273ae22044e03a56fe448cd35149cd00d2636f3a865",
+        "bytes": 177948
+      },
+      "m178-candidate-actual.json": {
+        "blob": "1c9b706c7919bad63d6b9f76b16a98863ce99630",
+        "sha256": "72c732d6bbf2cae82a1e6fe31d333538fab546ee66bb5bceec8da89b906f1758",
+        "bytes": 69808
+      },
+      "m178-candidate-score.json": {
+        "blob": "3b1bd9498107c5a2eb1228cb8a3bf5eb7df10ea8",
+        "sha256": "89f7a5f9d31adb6995fe2f87a067db47c31a21bcb31f97e8597a8ee9d4a87e76",
+        "bytes": 36689
+      },
+      "m178-structured-eval-receipt.json": {
+        "blob": "84ab7a1115ca8223dd0b5510774a1503aad0fda2",
+        "sha256": "5d73eaec855f54c2c8434251e26dc5f5a30fb27ff69374b3454b36fd090a829c",
+        "bytes": 3296
+      },
+      "m178-structured-actual.json": {
+        "blob": "a89e16efacd5f069cc49df5a1b197a9b6a8d4afb",
+        "sha256": "738af6f58c9dca7f594ed85eb0fea702437c8e2b909592d7d318ebb5ea45f53a",
+        "bytes": 153822
+      },
+      "m178-structured-score.json": {
+        "blob": "e3ed8e2480e63d40cc77c1971593b654dc6f120f",
+        "sha256": "4471611ab10f56d49ee4aa4084e2c7f023b63f68157b17632b8474651b51316c",
+        "bytes": 18959
+      },
+      "m178-head-cal-native-receipt.json": {
+        "blob": "19d0a0912502063b5594def19c2da4f338843158",
+        "sha256": "a7f1d6cb4989a7e933f9cdc723982a4ff40616eaef6c8385a6531f906cbfa6dd",
+        "bytes": 30380
+      },
+      "m178-head-s1-t1-native-receipt.json": {
+        "blob": "6b1519974ceea27b6cfa1cc745a5b6a83ee845e7",
+        "sha256": "559f7523c706f2631520ae7a7262a50af74e586e9510e3afe9ccdeab2df38380",
+        "bytes": 56920
+      },
+      "m178-head-s2-t3-native-receipt.json": {
+        "blob": "66193f17b7e502192345ecaaa68920198c6b89e3",
+        "sha256": "66db2ebf504d4bdaaa1a1344bf3d903457dcff6516481590323d94f0a7997479",
+        "bytes": 56920
+      },
+      "m178-head-s2-t4-native-receipt.json": {
+        "blob": "d91fbc7549ed841eb5ec83b383b09ea5498f4f04",
+        "sha256": "ea5792397727eb603c14f4004a2826eab8d272f8ecfcd9f567c7591050f4e0fc",
+        "bytes": 56920
+      },
+      "m178-head-s3-t2-native-receipt.json": {
+        "blob": "752a8e57d4bcaacf96d41ddfc245da72eb263588",
+        "sha256": "2da5cfbc9a1c30114ba365efed59ff2506ad3d8881205cf043b15fab7de41ea8",
+        "bytes": 56920
+      },
+      "m178-head-zero-native-receipt.json": {
+        "blob": "ab9c2c4f7e436439d2acbcca7842d2cbd6490b43",
+        "sha256": "6690d1e78f837769e2ad06fce509383c5fb19e44e5e8d08e4ee37587f051797a",
+        "bytes": 30380
+      },
+      "m178-internal-cal-native-receipt.json": {
+        "blob": "b7e5e425fe05788bcc246e59d6a07ba32fa3f5bf",
+        "sha256": "dadfaaa6cf175b0be5df887efd8c1151909ab65c6661e8218dc808df337e5c34",
+        "bytes": 30383
+      },
+      "m178-internal-s1-t1-native-receipt.json": {
+        "blob": "b806a11e07baf0d14c036b906f12f7baddc8e42d",
+        "sha256": "a59f4edc04ae9c6e06a4d688d8911a8c861387d96aeefd1087998a312210e1aa",
+        "bytes": 56923
+      },
+      "m178-internal-s2-t2-native-receipt.json": {
+        "blob": "1c7d11bb61c25d0e3e9ff9d0bf1af73c24414429",
+        "sha256": "30380a97dc786014b19c03691212f1bf00d1d3409090e934adb9fb5f4e1abb85",
+        "bytes": 56923
+      },
+      "m178-internal-s2-t3-native-receipt.json": {
+        "blob": "a95239ce38248e3fe0c411fa389332c773d09790",
+        "sha256": "9afdf3461f958836756b5b3624bf49c256fc2b5eee7598e70a14262082c3c653",
+        "bytes": 56922
+      },
+      "m178-internal-s2-t4-native-receipt.json": {
+        "blob": "b2dc0fefb7c65ba6870f4c4f584ef1a76e9e8265",
+        "sha256": "dcd31be2b1e285ee24af818670343cceeeec74ff2c8db18dc6654336e3ecd4db",
+        "bytes": 56923
+      },
+      "m178-internal-zero-native-receipt.json": {
+        "blob": "698cfc297b42f2c71c0d8e69aef58800eb7e3cea",
+        "sha256": "bc82437a91acf0cd5523d3e9e06fa2df0c1a4ee62d5d530737114c6821b89fa1",
+        "bytes": 30384
+      },
+      "m178-head-adapter.gguf": {
+        "blob": "d3f03b1c72769e68bae90d791766ad64d71ee25e",
+        "sha256": "def72791d4805a09b831d73130b45aad934ce238534ae5c669d1533fac0cfd35",
+        "bytes": 2122048
+      },
+      "m178-head-head-s1-t1.gguf": {
+        "blob": "b3b35fd6b8e9f75ae9608378e4813ce27d95bc66",
+        "sha256": "76e8edc6cc5c1dbb6e7a9f13a441c3cdd71929d7f40efc237f3a5180aa7d6435",
+        "bytes": 2122048
+      },
+      "m178-head-head-s2-t3.gguf": {
+        "blob": "23067564ff32b7239a9bd89b72a16030f6ec9a9a",
+        "sha256": "8a9a1cfd4a2f5b7215c8db36a036e184474a5716218ede1e48851d14cd33b5ca",
+        "bytes": 2122048
+      },
+      "m178-head-head-s2-t4.gguf": {
+        "blob": "77f313900807134b1687b15321dad0323a614110",
+        "sha256": "cd4731b81f289534321bd46485d3f24da5521b26a2a1bcc83f0af74651a88d28",
+        "bytes": 2122048
+      },
+      "m178-head-head-s3-t2.gguf": {
+        "blob": "d3f03b1c72769e68bae90d791766ad64d71ee25e",
+        "sha256": "def72791d4805a09b831d73130b45aad934ce238534ae5c669d1533fac0cfd35",
+        "bytes": 2122048
+      },
+      "m178-head-factors.npz": {
+        "blob": "5cb60e0427dd5f38336b8828077c8a2547a73e7c",
+        "sha256": "86db5b6ec0f8b4dfe9dbc8ac2d75bdfe7d4eb78d2c451a4bd74be56e25eb99ee",
+        "bytes": 2122218
+      },
+      "m178-internal-adapter.gguf": {
+        "blob": "e1077101164a1582ce8184f83e669c131f107b03",
+        "sha256": "5c78f28d03c4dd6abcbd7de8d1e4ceb070f4d69e53e9474eb146805e89bf2aad",
+        "bytes": 98656
+      },
+      "m178-internal-internal-s1-t1.gguf": {
+        "blob": "e1077101164a1582ce8184f83e669c131f107b03",
+        "sha256": "5c78f28d03c4dd6abcbd7de8d1e4ceb070f4d69e53e9474eb146805e89bf2aad",
+        "bytes": 98656
+      },
+      "m178-internal-internal-s2-t2.gguf": {
+        "blob": "f035f6573484a313bc8c8e8d24ab257d77b38236",
+        "sha256": "011e0a1f5bca37f585eaa3a49b86f56fa70a4132610bd06fe7d0ff5851c7b997",
+        "bytes": 98656
+      },
+      "m178-internal-internal-s2-t3.gguf": {
+        "blob": "0123262c55c2a45d7276cbeb32ed29058d20cd86",
+        "sha256": "a874addf94f43e6a8289e090f53868fcf1bd8690bc39fbac39f3b599c4c62928",
+        "bytes": 98656
+      },
+      "m178-internal-internal-s2-t4.gguf": {
+        "blob": "6068c2ddb9368a5eb519dba82e8e0187196203fd",
+        "sha256": "c3f16a8fdf48e0a26fc3635448592683d68bfc86657695410142360bb4021a0e",
+        "bytes": 98656
+      },
+      "m178-internal-factors.npz": {
+        "blob": "3202dc759c61d426a5c008f33193aff7d12f2e35",
+        "sha256": "f1a99ea55d132b987e0d887f9ef85acf02b011a1f003ea8e04f1f16c57a4b529",
+        "bytes": 98794
+      }
+    },
+    "rawNativeRetention": "Persistent V100 bundles, hash manifests and adapter/evaluation assets on GitHub; full large native tensors not uploaded."
+  },
+  "experience": "examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md",
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "progress": "44/68",
+  "originalGates": "UNCHANGED",
+  "limits": [
+    "Two cyclic mappings and wording covary; not isolated causal position effect or full permutation invariance. Deterministic row order may correlate mapping with semantic label; future counterbalance using independent assignment and full factorial design.",
+    "Count-level nondecrease does not enforce individual-row nonregression or strict positive paired improvement; all paired scores zero under rotated candidate test. Internal step2 all four proposals rejected, no accepted A update.",
+    "Shared trust radius is in centered function space, not learned route-specific threshold; adaptive factors per route, not equal optimization power. No wider output batch proof.",
+    "Full structured schema-constrained generation and four narrow controls separately evaluated; joint correctness 8/12 all routes, no demonstrated full structured gain. Same-author narrow reference and no independent product qualification."
+  ],
+  "next": "M179: prioritize actual structured output and model error mechanisms instead of more candidate-only step-size tuning. On fresh named/independent reference families, localize actual wrong structured state/action tokens with exact teacher-forced prefix and schema allowed continuations, conditional sequence contrast/margin (semantic value branches incl multi-token), compare original JSON-format supervision vs decision-branch objective on same data. Explicit host deterministic action consistency separate from model gain. Factorial mapping/wording controls with balanced label assignments only if candidate route remains relevant. Use M178 native trust-region gate and preserve old dev isolation; baseline/head/internal, full matched generation and retention; no formal qualification without independent evidence."
+}
