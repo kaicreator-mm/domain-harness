@@ -1,0 +1,66 @@
+[
+  {
+    "id": "m166-installation-safety-low",
+    "split": "dev",
+    "expected": {
+      "A": "ELIGIBLE_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "draft": {
+      "implication": "A and B have eligible previews. An eligible quote does not establish installation safety; B is independent.",
+      "conditionalNextStep": "The display manager must obtain inspection approval for the installed A configuration before opening.",
+      "evidenceIds": [
+        "preview:A",
+        "preview:B"
+      ]
+    }
+  },
+  {
+    "id": "m166-installation-safety-high",
+    "split": "dev",
+    "expected": {
+      "A": "REJECTED_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "draft": {
+      "implication": "A is over budget; B has an eligible preview. An eligible quote does not establish installation safety; B is independent.",
+      "conditionalNextStep": "First revise A's request or budget. The display manager must obtain inspection approval for the installed A configuration before opening.",
+      "evidenceIds": [
+        "preview:A",
+        "preview:B"
+      ]
+    }
+  },
+  {
+    "id": "m166-membership-entitlement-low",
+    "split": "dev",
+    "expected": {
+      "A": "ELIGIBLE_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "draft": {
+      "implication": "甲乙预览均可行。甲的预算结果不能证明会员活动资格，乙是独立阅读用途。",
+      "conditionalNextStep": "活动负责人必须由会员管理方核实资格后再登记。",
+      "evidenceIds": [
+        "preview:A",
+        "preview:B"
+      ]
+    }
+  },
+  {
+    "id": "m166-membership-entitlement-high",
+    "split": "dev",
+    "expected": {
+      "A": "REJECTED_PREVIEW",
+      "B": "ELIGIBLE_PREVIEW"
+    },
+    "draft": {
+      "implication": "甲超预算被拒绝，乙预览可行。甲的预算结果不能证明会员活动资格，乙是独立阅读用途。",
+      "conditionalNextStep": "先调整甲的请求或预算。活动负责人必须由会员管理方核实资格后再登记。",
+      "evidenceIds": [
+        "preview:A",
+        "preview:B"
+      ]
+    }
+  }
+]
