@@ -1,0 +1,300 @@
+{
+  "schema": "dh-r53-tm02-gemma4-12b-parity-preparation/v1",
+  "status": "ACTUAL_STATIC_CROSSWALK_AND_TOY_SOFTCAP_CHECK_PASS_COST_DISPATCH_PENDING_MC02",
+  "sourceHead": "82f00a18bbbd3b5d5b09603e5da0ee6281626c3e",
+  "ownerDirection": "Gramma 12B的也补全",
+  "interpretation": "Gemma 4 12B from the already selected three-model portfolio; parallel CPU preparation, retain 2B-first actual acquisition order unless separately changed.",
+  "model": {
+    "id": "gemma-4-12b",
+    "priority": "P0",
+    "role": "CAPACITY_DENSE",
+    "architecture": "gemma4_unified",
+    "params": 11959730224,
+    "final": {
+      "repo": "google/gemma-4-12B-it",
+      "rev": "43c9d014b231474fa7212dbb48a762566c2b255d",
+      "license": "apache-2.0",
+      "arch": [
+        "Gemma4UnifiedForConditionalGeneration"
+      ],
+      "model_type": "gemma4_unified",
+      "params": 11959730224,
+      "files": [],
+      "metadataSha256": "3a6ff251118a087d2f2d4e4480199d9d50e70255f3432f8ad72a2a9049feedf2"
+    },
+    "base": {
+      "repo": "google/gemma-4-12B",
+      "rev": "1a2c7729392586f5ecddae8807ee2ef741eabb9a",
+      "license": "apache-2.0",
+      "arch": [
+        "Gemma4UnifiedForConditionalGeneration"
+      ],
+      "model_type": "gemma4_unified",
+      "params": 11959730224,
+      "files": [],
+      "metadataSha256": "0c0200a010d95c3255795b26045f65444547f95e33c6b5fdbebe10cb010bed29"
+    },
+    "gguf": {
+      "repo": "google/gemma-4-12B-it-qat-q4_0-gguf",
+      "rev": "29d097773436b69ff9feafd636ab4cf873786537",
+      "name": "gemma-4-12b-it-qat-q4_0.gguf",
+      "bytes": 6975879296,
+      "sha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b"
+    },
+    "optionalProjection": {
+      "name": "mmproj-gemma-4-12b-it-qat-q4_0.gguf",
+      "bytes": 175115616,
+      "sha256": "cb018338a7538a9814d994bfe54644c71eb7ed54e31eae2f721e45fd3c260da7"
+    },
+    "state": "METADATA_PINNED_NOT_DOWNLOADED",
+    "train": "QAT deployment and trainable source are distinct; test FP16 quantized LoRA or native internal adapter with actual compatibility and Q4 export bridge",
+    "adapter": "Gemma-specific tokenizer/template, sliding/global attention, normalization, tied embeddings and softcap; text-only scope; no projector load for text unless required by actual backend"
+  },
+  "architecture": {
+    "configBlob": "a4d1a4ff6b3a3246c378acab03f8a2e432a61ce8",
+    "hidden": 3840,
+    "vocab": 262144,
+    "blocks": 48,
+    "slidingBlocks": 40,
+    "globalBlocks": 8,
+    "slidingWindow": 1024,
+    "lastBlockIndex": 47,
+    "lastSlidingBlockIndex": 46,
+    "attentionHeads": 16,
+    "kvHeads": 8,
+    "slidingHeadDim": 256,
+    "globalHeadDim": 512,
+    "tiedOutput": true,
+    "attentionKEqualsV": true,
+    "rope": {
+      "full_attention": {
+        "partial_rotary_factor": 0.25,
+        "rope_theta": 1000000,
+        "rope_type": "proportional"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000,
+        "rope_type": "default"
+      }
+    },
+    "finalLogitSoftcap": 30,
+    "hypotheticalRank4OutputOnlyParameters": 1063936,
+    "kvPayload4096FP16": {
+      "windowScenarioBytes": 872415232,
+      "fullScenarioBytes": 1879048192
+    },
+    "fp16NominalFullCheckpointBytes": 23919460448,
+    "limits": "Static text configuration; GGUF text tensor inventory may differ from full checkpoint. Rank4 output-only count is hypothetical, not evidence of an independent writable output tensor or adapter support. KV scenarios assume separate K/V and 8 heads for all blocks; not measured or guaranteed bounds. Toy derivative checks generic cap*tanh(z/cap), not actual runtime ordering or logits."
+  },
+  "sources": {
+    "examples/evolution/decision-model/r53-modern-dm2/THREE_MODEL_PORTFOLIO.json": "c3ce1943e9cf1cdbc996b85e4ea0226e35e5c5a4",
+    "examples/evolution/decision-model/r53-modern-dm2/tm01-architecture-evidence.json": "a4d1a4ff6b3a3246c378acab03f8a2e432a61ce8",
+    "examples/evolution/decision-model/r53-modern-dm2/tm01-resource-planning.json": "ec479c7f04dae6a667426f75c0ecc4e02e28eed5",
+    "examples/evolution/decision-model/r53-modern-dm2/tm02-2b-parity-preparation.json": "c3fc3aa9b3874f8b3002f91cc811861b60f85b50",
+    "examples/evolution/decision-model/r53-modern-dm2/m153-terminal.json": "ecf64de6d1a7fc47644caca2e83ca996954dfb42",
+    "examples/evolution/decision-model/r53-modern-dm2/m158-terminal.json": "a021e94683db4b30272b37b06c2f2cd14058de6f",
+    "examples/evolution/decision-model/r53-modern-dm2/m165-terminal.json": "5f4f14921839921949a75bd8067394510fddc213",
+    "examples/evolution/decision-model/r53-modern-dm2/m166-terminal.json": "20942e4aa29aced7fc8763069e230852fac200b2",
+    "examples/evolution/decision-model/r53-modern-dm2/m169-terminal.json": "e23b59331902d5c996a3a50be75d93df8e69e1a5",
+    "examples/evolution/decision-model/r53-modern-dm2/m171-terminal.json": "78f77490c0d45537d12456407ad9b8c2b6212cdd",
+    "examples/evolution/decision-model/r53-modern-dm2/m172-terminal.json": "4ba3c772950c8e9ca620dcaa076295b51bf456f7",
+    "examples/evolution/decision-model/r53-modern-dm2/m175-terminal.json": "836547628c6217bc83de147f11ba1f695990d506",
+    "examples/evolution/decision-model/r53-modern-dm2/m179-terminal.json": "71c274dd82e293979252ddfa2c7a5f7bf0d2802d",
+    "examples/evolution/decision-model/r53-modern-dm2/m180-terminal.json": "eaa1d61b4f456ab6a9a2651f2e0912444b70238e",
+    "examples/evolution/decision-model/r53-modern-dm2/m165-head-probe.cpp": "cafb0b7dd87bec12a0bbcdf1875d190e1b95fcec",
+    "examples/evolution/decision-model/r53-modern-dm2/m165_head_fit.py": "3fa7e70de13376a55c8bac3243eea76d123b2405"
+  },
+  "checks": [
+    {
+      "name": "exact Final revision",
+      "pass": true
+    },
+    {
+      "name": "distinct base and final",
+      "pass": true
+    },
+    {
+      "name": "Gemma unified architecture",
+      "pass": true
+    },
+    {
+      "name": "48 layers",
+      "pass": true
+    },
+    {
+      "name": "40 sliding and 8 global",
+      "pass": true
+    },
+    {
+      "name": "last block global",
+      "pass": true
+    },
+    {
+      "name": "hidden width",
+      "pass": true
+    },
+    {
+      "name": "vocabulary",
+      "pass": true
+    },
+    {
+      "name": "KV and head geometry",
+      "pass": true
+    },
+    {
+      "name": "sliding window",
+      "pass": true
+    },
+    {
+      "name": "tied embedding",
+      "pass": true
+    },
+    {
+      "name": "key equals value flag",
+      "pass": true
+    },
+    {
+      "name": "separate RoPE paths",
+      "pass": true
+    },
+    {
+      "name": "QAT Q4 exact pin",
+      "pass": true
+    },
+    {
+      "name": "separate optional projection",
+      "pass": true
+    },
+    {
+      "name": "no download yet",
+      "pass": true
+    },
+    {
+      "name": "4K window KV scenario",
+      "pass": true
+    },
+    {
+      "name": "4K full KV scenario",
+      "pass": true
+    },
+    {
+      "name": "softcap parameter",
+      "pass": true
+    },
+    {
+      "name": "analytic softcap derivative toy finite difference",
+      "pass": true
+    },
+    {
+      "name": "softcap bounded odd and monotone",
+      "pass": true
+    },
+    {
+      "name": "old head probe incompatible",
+      "pass": true
+    },
+    {
+      "name": "old adapter target not automatically applicable",
+      "pass": true
+    },
+    {
+      "name": "historical MoE dispatch not transferable",
+      "pass": true
+    },
+    {
+      "name": "historical MoE runtime evidence exists",
+      "pass": true
+    },
+    {
+      "name": "2B prep exists, not actual runtime",
+      "pass": true
+    },
+    {
+      "name": "qualification stays open",
+      "pass": true
+    }
+  ],
+  "toyMath": {
+    "softcapDerivativeMaxAbsError": 1.8186008254872377e-11,
+    "points": [
+      -120,
+      -30,
+      -5,
+      0,
+      5,
+      30,
+      120
+    ],
+    "epsilon": 0.0001,
+    "runtime": "ECMAScript V8",
+    "notModelExecution": true
+  },
+  "crosswalk": [
+    {
+      "phase": "P1 acquisition and native runtime",
+      "historical": "M153–M158",
+      "state": "PENDING_MC02",
+      "required": "Acquire exact official QAT Q4_0 text GGUF and verify bytes/SHA; no projector by default; inspect actual tensor types/layout and pinned SM70 compatibility. Actual all weights/KV/compute buffers residency evidence, 4K generation across SWA boundary, peak/headroom, reload, clean unload. Record actual sliding/global cache allocation and kernel compatibility; no CPU/SSD weight offload or sub-Q4 workaround."
+    },
+    {
+      "phase": "P2 real baseline and tool witness",
+      "historical": "M158/M163–M164/M168–M170",
+      "state": "PENDING",
+      "required": "Native D0 and Final D1/D2 with same business semantics, source receipts, guarded proposal/ASK and real read-only tool consumption; native Gemma template, tokenizer and stop/grammar checks; separate prompt length and quality from quantization/architecture differences."
+    },
+    {
+      "phase": "P3 output adaptation feasibility",
+      "historical": "M165/M166/M171",
+      "state": "PENDING_TIED_HEAD_AND_SOFTCAP_PROBE",
+      "required": "Check actual token_embd/output aliases and whether runtime supports independent output-only adapter without changing input embeddings. Capture true pre-softcap and post-softcap logits and normalized states; test forward/gradient and zero-scale/reload parity. If output-only adaptation not supported, explicitly mark NOT_APPLICABLE and compare minimal internal adapter, not silently modify both input and output. Head CE after actual softcap, not naive addition to capped logits."
+    },
+    {
+      "phase": "P4 internal adaptation",
+      "historical": "M172–M175",
+      "state": "PENDING",
+      "required": "Discover actual dense Gemma tensor names, compare last global 47 and sliding 46 as distinct candidates only when justified. Verify actual attention dimensions, K=V behavior, per-path RoPE, masking/sliding window, RMSNorm and logit softcap with native forward/gradient parity. FP16 full source nominal >16GiB; prefer compatible low-bit frozen-base LoRA or native frozen-prefix adapter, actual memory/backward check; no BF16-native assumption on V100, no claim QAT GGUF equals trainable QLoRA source."
+    },
+    {
+      "phase": "P5 semantic objectives and business gain",
+      "historical": "M176–M179",
+      "state": "PENDING_CONDITIONAL",
+      "required": "Matched simple CE vs conditional branch/internal adapter only with evidenced gap; native tokenization/assistant masks, train/cal/dev family isolation, fresh actual structured generation, tool witness and retention. Do not compare raw CE across tokenizer or QAT recipes; no dev fitting. Exact Q4 deploy adapter or export with native parity; stop on negative or memory gate."
+    },
+    {
+      "phase": "P6 reusable generation and closeout",
+      "historical": "M180",
+      "state": "PENDING",
+      "required": "Shared recipe contract with Gemma-specific backend, tokenizer, tensor map, attention modes, tied-head/softcap semantics, adapter serialization/export and reload; per-scope quality/resource boundary and reuse evidence. No product qualification from technical pass."
+    }
+  ],
+  "method": "E18: Model capacity is not training feasibility. Separate QAT deployment and trainable source, weight tying and output-only adaptation, pre/post-softcap logits, actual cache allocation vs estimates. Use architecture-specific native parity and comparable business outcomes, not shared tensor IDs or presumed adapter portability. Keep the three-model portfolio and original gates; prepare Gemma alongside 2B, execute sequentially.",
+  "dispatch": {
+    "status": "NOT_AUTHORIZED_BY_THIS_RECEIPT",
+    "reason": "MC02 fresh residual and model-specific finite dispatch contract still pending; existing M153 MoE budget exhausted and cannot transfer. Proposed caps are research ceilings only.",
+    "proposedTechnicalCapsNotActive": {
+      "maxDownloadBytes": 15000000000,
+      "maxDownloadAttempts": 3,
+      "maxDownloadWallSeconds": 7200,
+      "maxRuntimeBuildAttempts": 2,
+      "maxGPUAttempts": 3,
+      "maxGPUWallSeconds": 1800,
+      "maxContextTokens": 4096,
+      "maxConcurrency": 1,
+      "minimumVramHeadroomBytes": 1073741824
+    },
+    "next": "Admit fresh common residual and strong D0 in existing MC02, then bind exact per-model budgets. 2B first actual technical route, Gemma next; one download at a time and shared V100 lease. No training until real quality gap and separate bounded trainability contract."
+  },
+  "actual": {
+    "staticAndToyChecks": 27,
+    "passed": 27,
+    "newWeightBytes": 0,
+    "newModelCalls": 0,
+    "newNativeCalls": 0,
+    "newParameterUpdates": 0
+  },
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "progress": "44/68",
+  "originalGates": "UNCHANGED",
+  "pausedIssue": 1859
+}
