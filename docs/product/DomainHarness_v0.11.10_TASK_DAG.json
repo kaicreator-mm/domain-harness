@@ -9194,6 +9194,22 @@
       "contractTests": "11_OF_11_PASS",
       "freshTraining": "NOT_RUN_NO_NEW_SCOPE_ADMITTED",
       "referenceSeal": "NOT_SEALED"
+    },
+    "m181": {
+      "status": "ACTUAL_NATIVE_REPORT_BASELINE_PASS_RESIDUAL_UNPROVEN_RETURN_ORIGINAL_FRONTIER",
+      "receipt": "examples/evolution/decision-model/r53-modern-dm2/m181-terminal.json",
+      "nativeRenderer": "examples/evolution/decision-model/r53-modern-dm2/evidence_report.mjs",
+      "nativeReports": 19,
+      "syntheticNotes": 6,
+      "tests": "33_OF_33_PASS",
+      "newNativeCalls": 0,
+      "newModelCalls": 0,
+      "newTrainingUpdates": 0,
+      "scopeDisposition": "examples/evolution/decision-model/r53-modern-dm2/m181-residual-disposition.json",
+      "originalFrontierCrosswalk": "examples/evolution/decision-model/r53-modern-dm2/m181-original-frontier-crosswalk.json",
+      "newScopeAdmission": "NONE",
+      "experience": "examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md",
+      "originalGates": "UNCHANGED"
     }
   }
 }

@@ -425,3 +425,7 @@ Core unit tests 8/8, archived token layout 108 branches/648 positions verified; 
 
 ### M180 actual completion of reuse validation
 33 native Workflow cases passed, 216 historical branches/1296 positions exact, 126 byte-exact prompt/full files, three stored adapters reconstructed with native parity, core8/8 + contract11/11. No new fit or residual scope admission; independent references pending genuine evidence. [Terminal receipt](../../examples/evolution/decision-model/r53-modern-dm2/m180-terminal.json). [Experience E12](../../examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md). Original gates and 44/68 unchanged.
+
+
+### M181 actual stronger native report comparator and original frontier
+19 archived actual native receipt reports, 6 synthetic unverified notes, 33/33 tests, zero new model/SDK calls or effects; residual not admitted. Historical M145/M158/M179 scores reconciled; original M04-L2/LR04B open. [Terminal](../../examples/evolution/decision-model/r53-modern-dm2/m181-terminal.json), [E13](../../examples/evolution/decision-model/MODEL_PROCESSING_EXPERIENCE.md). 44/68 original gates unchanged.
