@@ -8,11 +8,12 @@
     "maxGPUSeconds": 240,
     "maxTrainSteps": 2,
     "maxDirections": 4,
-    "maxForwardPanels": 20,
+    "maxForwardPanels": 21,
     "trainingRows": 6,
     "calRows": 3,
     "devRows": 6,
-    "downloadBytes": 0
+    "downloadBytes": 0,
+    "panelAccounting": "2 initial train/cal + 2*(8 directional train + 1 candidate train) + 1 final cal = 21. Corrected before any GPU launch; reload/evaluation separate."
   },
-  "gate": "Actual nonzero internal-only parameter update and decrease in train CE, native reload parity, clean unload; cal reported, no qualification. If negative, preserve; typed action evaluation separately and no old dev fit."
+  "gate": "Actual nonzero internal-only parameter update and decrease in train CE, native reload parity in separate follow-up before qualification, clean unload; cal reported, no qualification. If negative, preserve; typed action evaluation separately and no old dev fit."
 }

@@ -1,0 +1,56 @@
+{
+  "schema": "dh-r53-m172-preexecution/v1",
+  "status": "IMPLEMENTED_SCOPE_AND_STATIC_DATA_CHECK_REMOTE_EXECUTION_BLOCKED",
+  "implementationHead": "dce3038fd40fe514eacd02ee036393e2efe89f07",
+  "sourceBlobs": {
+    "examples/evolution/decision-model/r53-modern-dm2/m172-scope.json": "e4dbea675710654eb5b11f80cb1f6cd0d7fae8b8",
+    "examples/evolution/decision-model/r53-modern-dm2/m172-inputs.json": "8807c8eedbabf6b554a4f361c2cc665d455e95dc",
+    "examples/evolution/decision-model/r53-modern-dm2/m172-train-cal-reference.json": "bff157e9369de035bdaf5933bab2b776536e50bb",
+    "examples/evolution/decision-model/r53-modern-dm2/m172-dev-reference.json": "cabfc04c1986e6d1e24758b6d6ac4e3658aa344b",
+    "examples/evolution/decision-model/r53-modern-dm2/m172-fit.cpp": "78e55150476ba5b067f879b4dc0f26ac2eed0efb",
+    "examples/evolution/decision-model/r53-modern-dm2/m172_prepare.py": "b201181c4801645c0566d8e4d056665569cdec1d",
+    "examples/evolution/decision-model/r53-modern-dm2/m172-compile.mjs": "c57001ef18b453a6c65e07bb2755faa978e2c06a",
+    "examples/evolution/decision-model/r53-modern-dm2/m172_common.py": "bc9227624b1050a26190af7968552786bc9a4e2f"
+  },
+  "staticData": {
+    "rows": 15,
+    "families": 5,
+    "splits": {
+      "train": 6,
+      "cal": 3,
+      "dev": 6
+    },
+    "balancedThreeStatesPerFamily": true,
+    "uniqueIds": 15,
+    "referenceJoins": 15
+  },
+  "actual": {
+    "newNativeCalls": 0,
+    "newTrainingUpdates": 0,
+    "newModelCalls": 0,
+    "adapterGenerated": false,
+    "remoteFitJob": null
+  },
+  "blocker": "The remote execution request was blocked by platform security checks before job submission. No GPU attempt or training budget was consumed. Do not bypass the block.",
+  "verifiedRuntime": {
+    "previousProbeJob": "job_01M98PB38J000VDMNPDCWSY4SV",
+    "gpu": "V100 16GB",
+    "freeMiB": 16145,
+    "torch": "2.10.0+cpu",
+    "cudaTorch": false,
+    "baseTrainRegistration": "FP32 tensors only",
+    "target": "blk.27.attn_output.weight",
+    "shape": [
+      4096,
+      2048
+    ],
+    "quantType": 12,
+    "method": "four scalar coefficients on fixed rank-1 directions, native actual CE finite difference, not conventional LoRA backprop"
+  },
+  "limits": [
+    "Static JS data/reference validation only; no new actual native receipts, no C++ compilation or runtime update/reload observed.",
+    "Train/cal/dev labels synthetic; condition/action intent tightly coupled by policy; no general domain reasoning claim.",
+    "The original scope listed 20 panels but code needs 21, corrected pre-execution."
+  ],
+  "next": "Run approved remote compiler and internal directional fit when execution capability is available; then merged adapter reload parity and actual dev typed action comparison; keep M171 unchanged."
+}
