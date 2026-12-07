@@ -12,7 +12,7 @@ def load_recipe_rows():
  recipe=load(HERE/"m127-lr04b-recipe.json",RECIPE_SHA);man=load(HERE.parent/"r52-dm2-reference/m125-reference-manifest.json",MANIFEST_SHA)
  load(HERE.parent/"r52-dm2-reference/m125-threshold-policy.json",POLICY_SHA)
  receipt=HERE/"m127-development-reconciliation.json";raw=receipt.read_bytes()
- assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\\0"+raw).hexdigest()==recipe["prerequisiteBlob"]
+ assert hashlib.sha1(b"blob "+str(len(raw)).encode()+bytes([0])+raw).hexdigest()==recipe["prerequisiteBlob"]
  assert recipe["referenceSha256"]==MANIFEST_SHA and recipe["policySha256"]==POLICY_SHA and man["thresholdPolicySha256"]==POLICY_SHA
  plan=recipe["recipe"];assert [plan[k] for k in ["rank","batch","epochs","updates","lr","seed","maxTokens"]]==[8,4,2,60,.001,127,256]
  rows=load(HERE/"m113-compact-train.json",recipe["train"]["sha256"]);assert len(rows)==120 and len({r["id"] for r in rows})==120 and len({r["family"] for r in rows})==32
