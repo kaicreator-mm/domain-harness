@@ -1,0 +1,11 @@
+{
+  "schema": "dh-m176-matched-eval-freeze/v1",
+  "sha256": {
+    "dev": "15322b637021ce3eba41aad68fe8b55b0b7f6fb0f99a61f1182b95f114402177"
+  },
+  "adapterHashes": {
+    "head": "ce2deff862984595423f98d15b3c8527cddf85eead3781b1742794993897ee40",
+    "internal": "dd0949bdbdc1873601d69fe7d538058730babbabc4f27c208c2f4518013c2a18"
+  },
+  "method": "Actual autoregressive schema-constrained same prompt and token budget, base/head/internal. 6 fresh dev rows one family and 4 fresh retention controls, 30 calls. References separate, only score after generation. Report condition/action/joint, paired authorization, retention, errors, no qualification from small panel."
+}
