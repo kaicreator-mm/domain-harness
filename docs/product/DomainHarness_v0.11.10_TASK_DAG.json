@@ -8751,6 +8751,28 @@
       "gpuWallSeconds": 19.500678437994793,
       "peakMiB": 9509,
       "originalGates": "UNCHANGED"
+    },
+    "m165": {
+      "status": "ACTUAL_Q4_OUTPUT_HEAD_LORA_TECH_PASS_DOMAIN_TRAINING_PENDING",
+      "receipt": "examples/evolution/decision-model/r53-modern-dm2/m165-terminal.json",
+      "scopeFreezeHead": "3d8ac4003df0ff2edd41995882a05c2d1425ad1c",
+      "technicalUpdates": 12,
+      "domainUpdates": 0,
+      "rank": 4,
+      "trainableParameters": 530432,
+      "peakMiB": 9355,
+      "headroomMiB": 6790,
+      "baseCE": 0.21640270948410034,
+      "reloadCE": 0.06489233672618866,
+      "adapter": {
+        "path": "examples/evolution/decision-model/r53-modern-dm2/m165-head-adapter.gguf",
+        "blob": "637ee525018900feaada6c99615986668fe58314",
+        "sha256": "039baa261fdef8494290e34545866260d872b30526183ca742cdf6976a9b0b9f",
+        "bytes": 2122048,
+        "publishJob": "job_01M98HYBV400QPW2CHM7S3F8XK",
+        "disposition": "TECHNICAL_ONLY_NOT_PRODUCT_ADOPTED"
+      },
+      "originalGates": "UNCHANGED"
     }
   }
 }

@@ -345,3 +345,7 @@ Actual D0 4 rows/8 native calls, facts exact but source-specific artifact 0/4. M
 
 ### M164 — isolated actual dynamic synthesis
 Actual D0 8 rows/16 tool calls, facts exact but source-specific artifact 0/8. MiniCPM5 direct actual advice under host-confirmed intent: 16 calls/32 native receipts, 16/16 structure, D1 0/8 D2 1/8 strict semantic artifacts, zero effects. Local positive, overall quality negative, no model proposal credit; next causal adaptation preparation, no fit or retry. Original gates/44 of68/#1859 pause unchanged.
+
+
+### M165 — actual frozen-Q4 output-head LoRA technical pass
+Actual pinned MiniCPM5 Q4 final normalized states and logits, rank4 output head, 530432 parameters/12 CPU SGD updates, V100 capture/reload peak9355 MiB, parity 1.91e-6, hidden unchanged, base SHA unchanged. Technical neutral rows only, no domain fit or proposal protocol claim. Adapter GGUF durable Git blob. Original gates/44 of68/#1859 pause unchanged.
