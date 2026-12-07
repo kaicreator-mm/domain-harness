@@ -54,7 +54,7 @@ Owner approved #1847/7463935550 (proposal #1847/7462915635). D1-03/04/05, F01–
 | LR02 | DM2 | LR01, M01-L2 | COMPLETE_SCOPED_CONTRACT_REGISTERED_REFERENCE_AND_IMPLEMENTATION_PENDING | 领域能力及多方案评价合同 |
 | LR03D | DM2 | LR02 | COMPLETE_SCOPED_OWNER_AUTHORIZED_FROZEN_RESEARCH_REFERENCE | 领域、流程、知识、工具轨迹与冻结研究参考 |
 | LR03I | DM2 | LR02 | COMPLETE_SCOPED_TECHNICAL_IMPLEMENTATION_FORMAL_REFERENCE_PENDING | 候选基模及必要知识/训练/工具适配实现 |
-| LR04A | DM2 | LR03D, LR03I | PENDING_DEPENDENCIES | 多路线同任务低成本实际基线及失败归因 |
+| LR04A | DM2 | LR03D, LR03I | IN_PROGRESS_ACTUAL_FROZEN_DEV_NATIVE_BASELINE_MODEL_ROUTES_PENDING | 多路线同任务低成本实际基线及失败归因 |
 | LR04B | DM2 | LR04A | PENDING_DEPENDENCIES | 针对性训练、知识/流程/语言及实际业务对比 |
 | LR05 | DM2 | LR04B | PENDING_DEPENDENCIES | Few-B多方案适用边界、可执行建设/部署模板 |
 | ER01 | DM3 | M01-R | IN_PROGRESS_PUBLIC_VERSION_PRICE_METADATA | 教师/诊断/灰度/兜底技术与服务选项 |
@@ -203,3 +203,6 @@ Reuse fixed M117 train-only comparator on exact original 16 development cases / 
 
 ## M125 — actual frozen research reference
 Owner-authorized self-authored train/cal/dev: 120 compact train stages, 48 compact cal/dev cases, 24 my domain cases, 12 general my probes, 96 actual Catalog reference calls, six boundary controls, 60 reviewed my train stages and 186 screened paragraphs. LR03D and M02-LA scoped data ready; LR04A and M03-LA ready. Final independent heldout after candidate freeze; original product gates intact. 43/68, DM2 9/17.
+
+## M126 — actual LR04A native development entry
+M125 frozen compact dev 24 cases/12 families, fixed native comparator 8/24 structural, 14 abstain, zero explicit correct ASK, 16 actual Catalog runs, zero effects. Shared GPU lease busy; zero/context routes not executed, no fit. LR04A in progress, 43/68 unchanged.

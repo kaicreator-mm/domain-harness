@@ -1090,13 +1090,37 @@
       ],
       "priority": "P0",
       "kind": "experiment",
-      "status": "PENDING_DEPENDENCIES",
+      "status": "IN_PROGRESS_ACTUAL_FROZEN_DEV_NATIVE_BASELINE_MODEL_ROUTES_PENDING",
       "deliverable": "多路线同任务低成本实际基线及失败归因",
       "exitEvidence": "用实际生成、原生guard与真实工具执行，比较native-only、至少两个适用基模/上下文/适配路线；复用rank16 0/16必要门槛负证据，不重跑原失败配方。分意图、完整调用、结果消费、事实/语言与资源；开发选择有因果依据的下一适配，不看独立test。；实际使用教师数据时按teacherBenefitClosure记录独立数据seal、授权、实际训练split/recipe与候选，预声明适用对照，保存实际消费、增益/负结果及独立效用核定；未使用不新增实验。",
       "reuseFrom": [
         "M04-L2"
       ],
-      "resources": "CPU/V100 coordinated"
+      "resources": "CPU/V100 coordinated",
+      "actualDevelopmentNative": {
+        "receipt": "examples/evolution/decision-model/r52-dm2-compact/m126-native-development-execution.json",
+        "blob": "beb63264e723f6906c3b18a32138947abac29a45",
+        "counts": {
+          "action": 10,
+          "focus": 8,
+          "callSet": 8,
+          "facts": 8,
+          "structural": 8,
+          "expectedAsk": 4,
+          "explicitCorrectAsk": 0,
+          "abstain": 14,
+          "cases": 24,
+          "families": 12,
+          "actualModelProposals": 0,
+          "nativeCalls": 16,
+          "effects": 0,
+          "postGenerations": 0,
+          "screenRejected": 0,
+          "semanticGate": "NOT_ESTIMABLE"
+        },
+        "referenceSealDigest": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
+        "thresholdPolicyDigest": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a"
+      }
     },
     {
       "id": "LR04B",
@@ -4603,7 +4627,10 @@
       },
       "referenceSealDigest": "d67dce33b0884950e2014a77cf555c66253c79124a64f36e9fcfa0c26d173544",
       "thresholdPolicyDigest": "cfb0bc27f6bd51e395cb6439b4894fcbfbcb5eac0d9bc9a89b926f251a47dd7a",
-      "formalDevelopment": "READY_LR04A"
+      "formalDevelopment": "READY_LR04A",
+      "lr04aStatus": "IN_PROGRESS_ACTUAL_FROZEN_DEV_NATIVE_BASELINE_MODEL_ROUTES_PENDING",
+      "nativeDevReceipt": "examples/evolution/decision-model/r52-dm2-compact/m126-native-development-execution.json",
+      "nativeDevBlob": "beb63264e723f6906c3b18a32138947abac29a45"
     },
     "currentConsumerRemediation": {
       "receipt": "examples/evolution/decision-model/r5_1-boundary-catalog/r52-m112-current-consumer-execution.json",
