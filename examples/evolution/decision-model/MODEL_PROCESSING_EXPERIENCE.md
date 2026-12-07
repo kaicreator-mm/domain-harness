@@ -118,3 +118,13 @@ M176：新业务族/实际 native 收据、相同 train/cal 的 head 与 interna
 ### E16：按架构预估资源、区分历史实测与新范围必要性（TM01 / LR05）
 - 基于已冻结官方config与GGUF字节，对MiniCPM5-2B及Gemma4 12B的1K/4K/8K/16K FP16 KV payload进行实际ECMAScript计算；14/14检查通过。Gemma分别列窗口受限及全长分配两种场景，不对K=V/共享KV做未经实测的节省承诺。模型文件体积不是GPU权重分配，KV payload不含scratch、padding、allocator、driver等；不得宣称适配成功或授权下载。MoE M158实测9541MiB peak/6604MiB headroom独立保存，不能外推Dense。
 - 复查历史公开业务维护需求#1785和实际工程反例#1759：前者是固定约束和目标的历史任务，后者为SDK callback错误；均不构成新鲜原M04-L2领域残余，不访问其隐藏参考、不制造新标签。LR05仅释放可复用资源估算工具及源边界记录；MC02 scope admission和有限授权仍待实际源证据。参见[资源规划源码](r53-modern-dm2/tm01_resource_estimate.mjs)及[实际计算收据](r53-modern-dm2/tm01-resource-planning.json)。
+
+## E17–E19：两类 Dense 适配、获取与证据合同（R5.3 实际进展）
+- MiniCPM5-2B 42层 Llama，2048 hidden、130560 vocab、untied head；与 MoE head 维度相同仅说明可复用算法，不能复用 adapter bytes/token IDs/内部层号。18/18 静态核查：[收据](r53-modern-dm2/tm02-2b-parity-preparation.json)。
+- Gemma 4 12B 40 SWA+8 global、tied embedding、softcap30、两类 head dimension/RoPE；QAT GGUF 与训练源分离。27/27 静态及数学检查，仅 generic softcap derivative，不代表实际 native parity：[收据](r53-modern-dm2/tm02-gemma4-12b-parity-preparation.json)。
+- 获取单锁、精确 revision/bytes/SHA、有限累计预算、持久化和可恢复前缀；60/60 Node CPU 收据字段检查不替代实际文件 rehash 或 native trace：[获取收据](r53-modern-dm2/tm02-dense-acquisition-progress.json)。同一 job 已实际完成 2B 全文件 SHA256 校验，Gemma 在下载中；无新 GPU/fit。保留 acquisition-only Owner #1847/7495230756 权限边界。
+
+## E20：经验作为模型处理工程资产（R5.4 候选，待激活）
+- 经验不能仅是自然语言总结。每个模型处理阶段登记版本化 profile、算子与精度/量化、问题与触发条件、决策、可复用算法/配方、实现与测试、真实结果/成本、失败签名/恢复、适用/不适用边界、依赖指纹与迁移回归。正面、负面、部分、阻塞和不适用均留证；证据等级不混用。
+- 新模型添加或替换，先查已有能力及经验，做 profile/兼容差异比对，仅复验受影响资产，保留仍匹配的旧证据；架构未知不能假定兼容。通用接口与架构专属适配分离。经验交付既可独立完成也不替代原业务资格；不为凑齐配方强制重复实验。
+- [候选合同](../../../docs/product/DomainHarness_v0.11.10_TASK_DAG_R5_4_DM2_REVIEW.json) 与 [经验验证/迁移计划探针](model-processing/experience-contract.mjs)。Node24.21.0 job_01M993W8P700BCRR4B29PS5GND EXIT0，42/42 fixture 合同测试；实际第四模型 adapter、全量迁移回归与实际业务仍待实施。候选不激活、不授予新执行权限。
