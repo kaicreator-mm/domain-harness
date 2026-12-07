@@ -32,7 +32,7 @@
     },
     "DM2": {
       "role": "Harness-native residual domain understanding, reasoning and dynamic content generation",
-      "researchMaxParametersExclusive": 10000000000,
+      "researchMaxParametersExclusive": 30000000000,
       "training": "Pretrained base plus evidence-selected domain adaptation or knowledge/context injection; no mandatory tuning or language expansion",
       "branch": "L and conditional C",
       "languageAdaptationScope": "Additional language expansion only where registered scope requires it; original task language/retention preserved.",
@@ -46,7 +46,8 @@
         "LR05"
       ],
       "input": "Structured intent and typed domain state, eligible knowledge/tool descriptors and observed results; optional irreducible text",
-      "output": "Typed/validated dynamic artifact or residual semantic analysis; natural-language output only where task requires it"
+      "output": "Typed/validated dynamic artifact or residual semantic analysis; natural-language output only where task requires it",
+      "researchSizeSemantics": "Candidate after authorization: <30B total research screening only, not deployment pass; exact measured single 16GB Q4 target per r5_3DomainFirst.minicpm5PriorityDelta.effectiveModelAdmission. Prior <10B retained as historical evidence only."
     },
     "DM3": {
       "role": "approved external strong model for evolution, gray data candidates, teacher and exceptional fallback",
@@ -262,7 +263,7 @@
       "kind": "REQUIRED",
       "status": "COMPLETE_SCOPED_CONTRACT",
       "deliverable": "DM2 实际动态内容/残余意图任务及领域知识流程契约、基模要求",
-      "exitEvidence": "固定内容正确性/可验证结果、动态节点及语言需求，明确规则可处理部分；候选按任务选择，数B主力、<10B研究；现有语义分类仅为控制；必须选至少一个常用真实动态任务，其中领域知识/流程及工具结果对实际内容或决策有必要贡献；固定 eligible tools、typed 参数与绑定、前置条件、native authority/预算/ASK、真实结果消费及验证目标。可与原动态内容 witness 合并；原 Catalog/Workshop 及十项 shadow/96条独立测试按契约核对适用性，变更原交付范围须 Owner 决策；按 scopeId 声明 mixed/route 需求",
+      "exitEvidence": "固定内容正确性/可验证结果、动态节点及语言需求，明确规则可处理部分；候选按任务选择，新DM2候选总参数<30B仅研究筛选（非部署准入），实际Q4单卡16GB完整推理及质量门必须满足；历史<10B研究仅适用于其原证据；现有语义分类仅为控制；必须选至少一个常用真实动态任务，其中领域知识/流程及工具结果对实际内容或决策有必要贡献；固定 eligible tools、typed 参数与绑定、前置条件、native authority/预算/ASK、真实结果消费及验证目标。可与原动态内容 witness 合并；原 Catalog/Workshop 及十项 shadow/96条独立测试按契约核对适用性，变更原交付范围须 Owner 决策；按 scopeId 声明 mixed/route 需求",
       "reuseFrom": "M01-L2,M01-L; candidate matrix, S0, D0–D4",
       "resources": "CPU/PREP",
       "receiptRef": "examples/evolution/decision-model/r4-m01-task-scopes.json",
@@ -6056,7 +6057,7 @@
       "effective": "2026-12-07",
       "scope": "All new active DM2 model selection, development candidates and production deployment in R5.3. Historical evidence remains valid only in its original scope.",
       "target": "Q4 quantized deployment on one 16 GB GPU, actual complete model inference workload within available device VRAM; model weights plus KV/cache, compute buffers, runtime and required representative context/concurrency. No model-size class above this target merely because a dedicated server or CPU/GPU hybrid exists.",
-      "screen": "Before downloads or expensive experiments, use exact checkpoint/quantization tensor bytes and runtime/backend support to estimate feasibility; do not assume nominal parameter count proves fit. Typical dense 7–14B candidates are a screening range only, not guaranteed, no hard parameter limit.",
+      "screen": "Candidate new DM2 research screen: total checkpoint parameters <30B; exact checkpoint/Q4 tensor bytes or justified export path and plausible backend fit before downloads; measured complete single-16GB Q4 inference remains mandatory for qualification. Historical <10B is superseded only for new scope; no fixed parameter count guarantees fit.",
       "residency": "GPU-resident inference model; no mandatory offloading of model weight components to CPU/SSD or multi-GPU as a workaround to qualify. Normal host metadata/tokenization/I/O is allowed. Training/reference precision and training hardware are separate from inference target; no requirement to train in 16 GB. No reduction below Q4 merely to pass resource gate.",
       "admission": "Freeze practical domain context and concurrency, backend/dtype and resource budgets before evaluating; verify exact Q4 candidate load, reload, real end-to-end inference peak VRAM with headroom, no OOM or forced weight offload; preserve all existing quality/authority/retention/independent qualification. Unknown or estimated-only fit cannot qualify.",
       "researchException": "Large source models beyond target are not active DM2 deployment candidates. Q4-Domain R1 #1859 retained only as paused future research; after MT-Pruning practical completion and explicit resume, larger source/teacher baseline may be investigated under approved research contract, never automatically qualified as target DM2. No current Qwen4 download or execution.",
@@ -6177,15 +6178,19 @@
       "stages": [
         {
           "id": "MC01",
-          "depends": [],
-          "scope": "pin与运行时兼容",
-          "exit": "基于已固定Final/Q4、官方 upstream llama.cpp PR32644/b12847+ 源码及支持minicpm5_moe的Transformers精确版本；分离环境，不改共享MT-Pruning构建。验证SM70 CUDA设备、真实Q4权重完整SHA、4K加载/生成/reload、全层/实际模型权重驻留和GPU峰值；失败分类/有界修复，未通过不开展该路线正式GPU业务评价。"
+          "depends": [
+            "MC02"
+          ],
+          "scope": "已准入范围的Q4实际技术验证",
+          "exit": "MC01的低成本只读元数据/官方源码/现有runtime静态检查允许在MC02准备期间并行（不含新数据、权重下载、GPU执行或模型评价，不计MC01完成）。仅满足when后下载并验证Final Q4完整SHA、独立环境固定源码/工具链，实际SM70 CUDA 4K加载、生成、reload、全权重GPU驻留及峰值；技术通过记TECH_PASS。已用尽预封存预算或实证不兼容记TECH_NO_GO，保存真实终态与部分资产；网络/环境原因不等同模型质量失败。临时阻塞且预算仍有余额记BLOCKED（不自动重试）。",
+          "when": "MC02=RESIDUAL_ADMITTED; scope contract 14 fields and actual SDK/Workflow verification sealed, actual residual evidence and finite resource/download/repair budget approved in scope, current dispatch authorized; exact metadata/size precheck pass; lease before GPU."
         },
         {
           "id": "MC02",
           "depends": [],
-          "scope": "业务合同与数据准备",
-          "exit": "复用M125/M145/M04-L2实际业务，强D0、scopeAdmission 14字段、原生权限与证据、真实任务及原有质量阈值；兼容历史dev可作历史对照，不训练；受影响新族隔离train/cal/dev，原独立heldout不读。冻结业务、context/并发、生成参数、质量/资源及停止门。"
+          "scope": "领域合同、真实残余与有限预算准入",
+          "exit": "先核对实际SDK/Workflow/Interaction源与既有强D0证据，封存scopeAdmission全部14字段及source pins、原witness crosswalk、任务语言、family split和强D0；不得在封存前新建数据、下载权重、训练或执行评价。若旧证据足够证明D0充分，记D0_SUFFICIENT，选择native，无模型。若需新增真实D0评价/数据，先封存完整14字段及评估设计/独立划分、有限资源和停止合同，再按授权执行D0，保留实际结果；只有D0仍不足且真实残余证据、scope、Q4预检与有限预算已核定才记RESIDUAL_ADMITTED。未核实、矛盾或预算未冻结记BLOCKED/UNKNOWN，不能派发MC01。",
+          "when": "Owner/ADS activated current scoped dispatch; initially reuse existing data/source and evidence only."
         },
         {
           "id": "MC03",
@@ -6194,7 +6199,8 @@
             "MC02"
           ],
           "scope": "Final Q4真实领域基线",
-          "exit": "D0强native / D1 Final无新增领域适配 / D2 Final+实际领域知识与状态/工具结果；同scope、模板和预算；原M04-L2实际模型提议→guard→工具→模型消费；错误提议/ASK/事实/动态内容/实际业务收益、零未授权效果；Q4实测显存和延迟；绝对门未达则诊断，不预定成功。D1是released Final不等同pretraining Base，其他阶段另有匹配对照。"
+          "exit": "D0强native / D1 Final无新增领域适配 / D2 Final+实际领域知识与状态/工具结果；同scope、模板和预算；原M04-L2实际模型提议→guard→工具→模型消费；错误提议/ASK/事实/动态内容/实际业务收益、零未授权效果；Q4实测显存和延迟；绝对门未达则诊断，不预定成功。D1是released Final不等同pretraining Base，其他阶段另有匹配对照。 真实基线终态BASELINE_TERMINAL（含PASS或实际负结果），明确是否存在可训练缺口；技术/环境未完成不是负质量终态。",
+          "when": "MC02=RESIDUAL_ADMITTED and MC01=TECH_PASS; exact scope/model/runtime and current dispatch match; no technical failure/skip substitution."
         },
         {
           "id": "MC04",
@@ -6202,21 +6208,23 @@
             "MC03"
           ],
           "scope": "有界领域微调及量化桥（条件式）",
-          "when": "真实业务仍有可归因、可训练的残余缺口；强native与D2不能解决；训练/导出可行",
+          "when": "MC03=BASELINE_TERMINAL; 真实业务有可归因且可训练残余缺口，强D0/D2不能解决，训练导出可行且单独train/预算已封存。明确false→SKIPPED_NO_FIT；未知→BLOCKED，仅影响此范围。",
           "exit": "选择Base/Midtrain/SFT/Final中有依据的一个原始训练checkpoint及同起点未领域适配对照，冻结train-only数据、方法、预算和门；先小真实梯度/update/reload及量化桥，训练与推理硬件分离；按需SFT/LoRA/蒸馏/CPT，不全组合；同一Q4最终部署形态对比实际业务和保持、零未授权效果，报告精度桥及资源。不得在历史dev/独立heldout训练。"
         },
         {
           "id": "MC05",
           "depends": [
+            "MC02",
+            "MC01",
             "MC03",
             "MC04"
           ],
           "scope": "适用边界与原资格移交",
-          "when": "MC03和适用MC04终态；允许负结果/条件跳过",
-          "exit": "LR05登记真实模型、训练起点/方法、知识注入、实际资源、领域效用及不可用范围；如果有符合门槛的候选，按原M05-L exact候选冻结→M04-QL独立评价→M06-L实际采用；M04-T/M07原合同保留；无正向则负证据封存并选择有证据的异构后备，不强制训练或模型采用。"
+          "when": "按terminalRouting: MC02 D0_SUFFICIENT + MC01/03/04 explicit SKIPPED; OR MC02 RESIDUAL_ADMITTED + MC01 TECH_NO_GO + MC03/04 explicit SKIPPED; OR MC02 RESIDUAL_ADMITTED + MC01 TECH_PASS + MC03 BASELINE_TERMINAL + MC04 FIT_TERMINAL/SKIPPED_NO_FIT. BLOCKED/UNKNOWN not terminal, cannot close. No skip is quality PASS.",
+          "exit": "LR05登记真实模型、训练起点/方法、知识注入、实际资源、领域效用及不可用范围；如果有符合门槛的候选，按原M05-L exact候选冻结→M04-QL独立评价→M06-L实际采用；M04-T/M07原合同保留；无正向则负证据封存并选择有证据的异构后备，不强制训练或模型采用。 对前两条早停路径只登记native/no-model或技术/资源负面边界和必要后备，不声称实际模型业务评价或资格。"
         }
       ],
-      "stageSemantics": "These are bounded execution batches of existing LR04B/M04-L2/LR05 scope, not new canonical nodes or dependencies; MC04 optional, false predicate explicitly SKIP, unknown blocks only affected scope. MC01/02 parallel once activated; CPU preparation may proceed under GPU lease rules; no new affected dispatch before Owner activation.",
+      "stageSemantics": "Five batches remain existing LR04B/M04-L2/LR05 scope, not canonical nodes/edges. Only cheap read-only metadata/source/runtime inspection (no new data, weights, GPU or evaluation) may parallel MC02. MC01 cost-bearing work strictly depends on MC02 RESIDUAL_ADMITTED. MC02 freeze before new data/evaluation even for D0. Conditional terminals and skips are explicit, unknown blocks affected scope only. All require current exact authorized dispatch; no activity before Owner/ADS activation.",
       "gatePreservation": "All original 68 nodes, 114 static edges, 2 conditional language edges, 44 completions, frozen references and original quality/independent Q/adoption unchanged. #1859 stays fully paused; no new hard dependencies or exemption. Prior negative/positive actual evidence preserved. No new release.",
       "ads": {
         "repository": "kaicreator-mm/ai-development-standard",
@@ -6241,7 +6249,7 @@
         "noAutoDispatch": true
       },
       "review": {
-        "status": "SELF_ADVERSARIAL_REMEDIATED_NOT_INDEPENDENT",
+        "status": "TWO_P1_REMEDIATED_PENDING_EXACT_SUCCESSOR_INDEPENDENT_DELTA",
         "findings": [
           {
             "id": "AR-P1-01",
@@ -6294,10 +6302,10 @@
             "repair": "先资源、实际业务和强native边界，允许无模型或负结果；仅明确因果及新增机制可再实验，LR05汇总方法及边界而非强制冠军。"
           }
         ],
-        "independentReview": "NOT_RUN",
+        "independentReview": "PREDECESSOR_REVISE_REQUIRED_SUCCESSOR_NOT_RUN",
         "adsActivation": "NOT_RUN",
         "ownerFinal": "PENDING",
-        "staticChecks": {
+        "historicalSelfChecks": {
           "nodesExact": true,
           "gatePolicyExact": true,
           "frontierExact": true,
@@ -6313,6 +6321,551 @@
           "noActivation": true,
           "allFindingsAddressed": true,
           "adsPin": true
+        }
+      },
+      "effectiveModelAdmission": {
+        "status": "PROPOSED_EFFECTIVE_AFTER_OWNER_ADS_ACTIVATION",
+        "scope": "New active DM2 model research and deployment selection only; historical M01-L2 completion, old assets, DM1/DM3, and original mandatory business/quality/authority/qualification remain unchanged.",
+        "authority": [
+          {
+            "issue": 1847,
+            "comment": 7481383220,
+            "decision": "Q4 complete single 16GB GPU target; #1859 paused"
+          },
+          {
+            "issue": 1857,
+            "comment": 7481634055,
+            "decision": "Owner <30B screen recorded in M147 portfolio"
+          },
+          {
+            "issue": 1847,
+            "comment": 7481990249,
+            "decision": "MiniCPM5 priority research direction, not adoption"
+          },
+          {
+            "issue": 1860,
+            "comment": 7482107430,
+            "decision": "independent P1-01 effective policy conflict"
+          }
+        ],
+        "historical": {
+          "path": "rolePolicy.DM2.researchMaxParametersExclusive",
+          "value": 10000000000,
+          "node": "M01-L2",
+          "originalExitEvidence": "固定内容正确性/可验证结果、动态节点及语言需求，明确规则可处理部分；候选按任务选择，数B主力、<10B研究；现有语义分类仅为控制；必须选至少一个常用真实动态任务，其中领域知识/流程及工具结果对实际内容或决策有必要贡献；固定 eligible tools、typed 参数与绑定、前置条件、native authority/预算/ASK、真实结果消费及验证目标。可与原动态内容 witness 合并；原 Catalog/Workshop 及十项 shadow/96条独立测试按契约核对适用性，变更原交付范围须 Owner 决策；按 scopeId 声明 mixed/route 需求",
+          "sourceHead": "fee8a865dc4132d9525dcdde54eedebb86e89ddd",
+          "applies": "Historical evidence/old scope only, never a veto of new authorized scope."
+        },
+        "researchScreen": {
+          "totalParametersExclusive": 30000000000,
+          "measure": "total checkpoint parameters, not activated MoE parameters",
+          "required": "Exact model/checkpoint identity and count, Q4 artifact or justified export path, plausible device fit; unknown or implausible resource evidence blocks costly admission. Screen is not deployment qualification."
+        },
+        "target": {
+          "quantization": "Q4",
+          "gpuCount": 1,
+          "nominalDeviceBytes": 17179869184,
+          "rule": "Actual same exact candidate/runtime on one 16GB device; peak measured under frozen representative context/concurrency plus declared headroom <= actual available device memory (and <=16GiB nominal); all inference model weights GPU-resident; no forced CPU/SSD weight offload, no multi-GPU, no Q3 workaround, no OOM; reload and actual business scope gates remain required.",
+          "unknown": "NOT_QUALIFIED; no adoption, no inference success claim."
+        },
+        "precedence": "Upon authorized activation project rolePolicy.DM2.researchMaxParametersExclusive=30000000000 as new research screen only; M01-L2 model-size phrase replaced only for new scope; dm2TargetDeployment.screen clarifies <30B plus measured fit. All consumers must apply BOTH research screen and target gates for new DM2; historical <10B is retained in this record and old exact DAG/receipt, not live admission. Current active DAG is unchanged until final authorization."
+      },
+      "dispatchBudget": {
+        "freezeAt": "MC02 before new data/model download/evaluation; separate training budget before MC04",
+        "requiredFields": [
+          "maxDownloadBytes",
+          "maxDownloadAttempts",
+          "maxDownloadWallSeconds",
+          "maxRuntimeBuildAttempts",
+          "maxRuntimeRepairAttempts",
+          "maxGPUWallSeconds",
+          "maxGPUAttempts",
+          "maxNativeEvalRows",
+          "maxModelEvalRows",
+          "maxContextTokens",
+          "maxConcurrency",
+          "minimumVramHeadroomBytes",
+          "maxNewDataRows",
+          "stopCondition",
+          "durableReceiptPath"
+        ],
+        "rules": "Per-scope finite numeric caps, positive or explicit zero/disabled as relevant, no unspecified/unbounded; cumulative accounting of attempts/time/bytes across resumes (including partial downloads), no automatic retries outside authorized remaining budget, one weight download at a time, shared GPU lease + device check before actual GPU work, immutable terminal or blocked receipt with raw artifacts, exact scope/model/runtime and resource counters. Exhaustion yields TECH_NO_GO if MC01 blocked after budget, or scoped negative/incomplete boundary for later stage with no qualification. MC04 freezes separate train rows/steps/wall time/attempts before fit; no dev/heldout training. No arbitrary global caps now."
+      },
+      "terminalRouting": {
+        "admission": "MC02=BLOCKED/UNKNOWN => no MC01 costly dispatch, MC03/04/05 not ready; D0_SUFFICIENT => record MC01/03/04 SKIPPED_NO_MODEL, MC05 native-only boundary; RESIDUAL_ADMITTED => eligible MC01 after budget/lease/currentness.",
+        "technical": "MC01=TECH_NO_GO => MC03/04 SKIPPED_TECH_NO_GO, MC05 technical negative/alternate boundary; MC01=BLOCKED/UNKNOWN => affected scope remains blocked, no model eval; TECH_PASS => MC03 only when MC02 admitted.",
+        "fit": "MC03 BASELINE_TERMINAL + fit false => MC04 SKIPPED_NO_FIT; fit true => MC04 actual fit under frozen budget; unknown=>BLOCKED. Fit terminal can be positive, negative, or bounded incomplete (no quality pass inferred).",
+        "closeout": "MC05 accepts only explicit terminal routes with actual receipts and scope; promotion candidate-specific only after measured target + original business/retention/authority gates, M05-L freeze then M04-QL independent Q/M06-L adoption. Negative/skip/no-model never substitute mandatory original M04-L2 witness or discharge original gates."
+      },
+      "remediation": {
+        "status": "TWO_P1_ADDRESSED_BY_DESIGNER_PENDING_INDEPENDENT_DELTA",
+        "previousReview": {
+          "issue": 1860,
+          "comment": 7482107430,
+          "reviewedHead": "6f4481544e1dd7ce4078840bf3520dc123a41b60",
+          "verdict": "REVISE_REQUIRED",
+          "P0": 0,
+          "P1": 2,
+          "P2": 0
+        },
+        "repairs": [
+          {
+            "id": "P1-01",
+            "paths": [
+              "rolePolicy.DM2.researchMaxParametersExclusive",
+              "rolePolicy.DM2.researchSizeSemantics",
+              "nodes[M01-L2].exitEvidence",
+              "r5_3DomainFirst.dm2TargetDeployment.screen",
+              "r5_3DomainFirst.minicpm5PriorityDelta.effectiveModelAdmission"
+            ],
+            "result": "Explicit machine projection and historical supersession; activation only after exact review/ADS/Owner."
+          },
+          {
+            "id": "P1-02",
+            "paths": [
+              "stages.MC01",
+              "stages.MC02",
+              "stages.MC03",
+              "stages.MC04",
+              "stages.MC05",
+              "stageSemantics",
+              "dispatchBudget",
+              "terminalRouting"
+            ],
+            "result": "Scope first, bounded resource dispatch and negative/no-model closure; no new canonical nodes."
+          }
+        ],
+        "testVectors": [
+          {
+            "kind": "screen",
+            "name": "MiniCPM15B screen",
+            "input": {
+              "known": true,
+              "params": 15002556640,
+              "q4Path": true,
+              "plausible": true
+            },
+            "expected": "RESEARCH_SCREEN_ELIGIBLE_NOT_QUALIFIED",
+            "actual": "RESEARCH_SCREEN_ELIGIBLE_NOT_QUALIFIED"
+          },
+          {
+            "kind": "screen",
+            "name": "30B exclusive",
+            "input": {
+              "known": true,
+              "params": 30000000000,
+              "q4Path": true,
+              "plausible": true
+            },
+            "expected": "BLOCK_RESEARCH",
+            "actual": "BLOCK_RESEARCH"
+          },
+          {
+            "kind": "screen",
+            "name": "known implausible fit",
+            "input": {
+              "known": true,
+              "params": 27781427952,
+              "q4Path": true,
+              "plausible": false
+            },
+            "expected": "BLOCK_RESEARCH",
+            "actual": "BLOCK_RESEARCH"
+          },
+          {
+            "kind": "screen",
+            "name": "unknown model identity",
+            "input": {
+              "known": false,
+              "params": 15002556640,
+              "q4Path": true,
+              "plausible": true
+            },
+            "expected": "BLOCK_RESEARCH",
+            "actual": "BLOCK_RESEARCH"
+          },
+          {
+            "kind": "target",
+            "name": "estimate only",
+            "input": {
+              "quant": "Q4",
+              "gpus": 1,
+              "offload": false,
+              "oom": false,
+              "resident": true,
+              "reload": true,
+              "representative": true,
+              "peak": null,
+              "headroom": 1073741824,
+              "available": 17179869184
+            },
+            "expected": "BLOCK_TARGET_NOT_QUALIFIED",
+            "actual": "BLOCK_TARGET_NOT_QUALIFIED"
+          },
+          {
+            "kind": "target",
+            "name": "over 16GiB",
+            "input": {
+              "quant": "Q4",
+              "gpus": 1,
+              "offload": false,
+              "oom": false,
+              "resident": true,
+              "reload": true,
+              "representative": true,
+              "peak": 17179869184,
+              "headroom": 1073741824,
+              "available": 17179869184
+            },
+            "expected": "BLOCK_TARGET_NOT_QUALIFIED",
+            "actual": "BLOCK_TARGET_NOT_QUALIFIED"
+          },
+          {
+            "kind": "target",
+            "name": "forced offload",
+            "input": {
+              "quant": "Q4",
+              "gpus": 1,
+              "offload": true,
+              "oom": false,
+              "resident": true,
+              "reload": true,
+              "representative": true,
+              "peak": 12884901888,
+              "headroom": 1073741824,
+              "available": 17179869184
+            },
+            "expected": "BLOCK_TARGET_NOT_QUALIFIED",
+            "actual": "BLOCK_TARGET_NOT_QUALIFIED"
+          },
+          {
+            "kind": "target",
+            "name": "Q3",
+            "input": {
+              "quant": "Q3",
+              "gpus": 1,
+              "offload": false,
+              "oom": false,
+              "resident": true,
+              "reload": true,
+              "representative": true,
+              "peak": 12884901888,
+              "headroom": 1073741824,
+              "available": 17179869184
+            },
+            "expected": "BLOCK_TARGET_NOT_QUALIFIED",
+            "actual": "BLOCK_TARGET_NOT_QUALIFIED"
+          },
+          {
+            "kind": "target",
+            "name": "positive resource only",
+            "input": {
+              "quant": "Q4",
+              "gpus": 1,
+              "offload": false,
+              "oom": false,
+              "resident": true,
+              "reload": true,
+              "representative": true,
+              "peak": 12884901888,
+              "headroom": 1073741824,
+              "available": 17179869184
+            },
+            "expected": "RESOURCE_PASS_ONLY_NOT_MODEL_QUALIFIED",
+            "actual": "RESOURCE_PASS_ONLY_NOT_MODEL_QUALIFIED"
+          },
+          {
+            "kind": "route",
+            "name": "unactivated",
+            "input": {
+              "activated": false,
+              "sealed": true,
+              "sources": true,
+              "budget": true,
+              "scope": "RESIDUAL_ADMITTED",
+              "tech": "PENDING",
+              "base": "PENDING",
+              "fit": "PENDING"
+            },
+            "expected": "NO_DISPATCH",
+            "actual": "NO_DISPATCH"
+          },
+          {
+            "kind": "route",
+            "name": "missing contract",
+            "input": {
+              "activated": true,
+              "sealed": false,
+              "sources": true,
+              "budget": true,
+              "scope": "RESIDUAL_ADMITTED",
+              "tech": "PENDING",
+              "base": "PENDING",
+              "fit": "PENDING"
+            },
+            "expected": "BLOCK_SCOPE_ADMISSION",
+            "actual": "BLOCK_SCOPE_ADMISSION"
+          },
+          {
+            "kind": "route",
+            "name": "missing actual source",
+            "input": {
+              "activated": true,
+              "sealed": true,
+              "sources": false,
+              "budget": true,
+              "scope": "RESIDUAL_ADMITTED",
+              "tech": "PENDING",
+              "base": "PENDING",
+              "fit": "PENDING"
+            },
+            "expected": "BLOCK_SCOPE_ADMISSION",
+            "actual": "BLOCK_SCOPE_ADMISSION"
+          },
+          {
+            "kind": "route",
+            "name": "missing finite budget",
+            "input": {
+              "activated": true,
+              "sealed": true,
+              "sources": true,
+              "budget": false,
+              "scope": "RESIDUAL_ADMITTED",
+              "tech": "PENDING",
+              "base": "PENDING",
+              "fit": "PENDING"
+            },
+            "expected": "BLOCK_SCOPE_ADMISSION",
+            "actual": "BLOCK_SCOPE_ADMISSION"
+          },
+          {
+            "kind": "route",
+            "name": "unknown residual",
+            "input": {
+              "activated": true,
+              "sealed": true,
+              "sources": true,
+              "budget": true,
+              "scope": "UNKNOWN",
+              "tech": "PENDING",
+              "base": "PENDING",
+              "fit": "PENDING"
+            },
+            "expected": "BLOCK_SCOPE_ADMISSION",
+            "actual": "BLOCK_SCOPE_ADMISSION"
+          },
+          {
+            "kind": "route",
+            "name": "native sufficient no skip receipts",
+            "input": {
+              "activated": true,
+              "sealed": true,
+              "sources": true,
+              "budget": true,
+              "scope": "D0_SUFFICIENT",
+              "tech": "PENDING",
+              "base": "PENDING",
+              "fit": "PENDING"
+            },
+            "expected": "RECORD_NO_MODEL_SKIPS",
+            "actual": "RECORD_NO_MODEL_SKIPS"
+          },
+          {
+            "kind": "route",
+            "name": "native sufficient close",
+            "input": {
+              "activated": true,
+              "sealed": true,
+              "sources": true,
+              "budget": true,
+              "scope": "D0_SUFFICIENT",
+              "tech": "SKIPPED_NO_MODEL",
+              "base": "SKIPPED_NO_MODEL",
+              "fit": "SKIPPED_NO_MODEL"
+            },
+            "expected": "MC05_NATIVE_ONLY",
+            "actual": "MC05_NATIVE_ONLY"
+          },
+          {
+            "kind": "route",
+            "name": "positive admission",
+            "input": {
+              "activated": true,
+              "sealed": true,
+              "sources": true,
+              "budget": true,
+              "scope": "RESIDUAL_ADMITTED",
+              "tech": "PENDING",
+              "base": "PENDING",
+              "fit": "PENDING"
+            },
+            "expected": "MC01_ALLOWED_SUBJECT_TO_BUDGET_LEASE",
+            "actual": "MC01_ALLOWED_SUBJECT_TO_BUDGET_LEASE"
+          },
+          {
+            "kind": "route",
+            "name": "runtime blocked",
+            "input": {
+              "activated": true,
+              "sealed": true,
+              "sources": true,
+              "budget": true,
+              "scope": "RESIDUAL_ADMITTED",
+              "tech": "BLOCKED",
+              "base": "PENDING",
+              "fit": "PENDING"
+            },
+            "expected": "BLOCK_TECH",
+            "actual": "BLOCK_TECH"
+          },
+          {
+            "kind": "route",
+            "name": "timeout exhausted",
+            "input": {
+              "activated": true,
+              "sealed": true,
+              "sources": true,
+              "budget": true,
+              "scope": "RESIDUAL_ADMITTED",
+              "tech": "TECH_NO_GO",
+              "base": "PENDING",
+              "fit": "PENDING"
+            },
+            "expected": "RECORD_TECH_NO_GO_SKIPS",
+            "actual": "RECORD_TECH_NO_GO_SKIPS"
+          },
+          {
+            "kind": "route",
+            "name": "unsupported runtime close",
+            "input": {
+              "activated": true,
+              "sealed": true,
+              "sources": true,
+              "budget": true,
+              "scope": "RESIDUAL_ADMITTED",
+              "tech": "TECH_NO_GO",
+              "base": "SKIPPED_TECH_NO_GO",
+              "fit": "SKIPPED_TECH_NO_GO"
+            },
+            "expected": "MC05_TECH_NEGATIVE",
+            "actual": "MC05_TECH_NEGATIVE"
+          },
+          {
+            "kind": "route",
+            "name": "actual technical pass",
+            "input": {
+              "activated": true,
+              "sealed": true,
+              "sources": true,
+              "budget": true,
+              "scope": "RESIDUAL_ADMITTED",
+              "tech": "TECH_PASS",
+              "base": "PENDING",
+              "fit": "PENDING"
+            },
+            "expected": "MC03_ALLOWED",
+            "actual": "MC03_ALLOWED"
+          },
+          {
+            "kind": "route",
+            "name": "no fit needed",
+            "input": {
+              "activated": true,
+              "sealed": true,
+              "sources": true,
+              "budget": true,
+              "scope": "RESIDUAL_ADMITTED",
+              "tech": "TECH_PASS",
+              "base": "BASELINE_TERMINAL",
+              "fit": "PENDING",
+              "fitNeeded": false
+            },
+            "expected": "RECORD_NO_FIT_SKIP",
+            "actual": "RECORD_NO_FIT_SKIP"
+          },
+          {
+            "kind": "route",
+            "name": "no-fit boundary",
+            "input": {
+              "activated": true,
+              "sealed": true,
+              "sources": true,
+              "budget": true,
+              "scope": "RESIDUAL_ADMITTED",
+              "tech": "TECH_PASS",
+              "base": "BASELINE_TERMINAL",
+              "fit": "SKIPPED_NO_FIT"
+            },
+            "expected": "MC05_BOUNDARY",
+            "actual": "MC05_BOUNDARY"
+          },
+          {
+            "kind": "route",
+            "name": "fit unknown",
+            "input": {
+              "activated": true,
+              "sealed": true,
+              "sources": true,
+              "budget": true,
+              "scope": "RESIDUAL_ADMITTED",
+              "tech": "TECH_PASS",
+              "base": "BASELINE_TERMINAL",
+              "fit": "PENDING"
+            },
+            "expected": "BLOCK_FIT_SCOPE",
+            "actual": "BLOCK_FIT_SCOPE"
+          },
+          {
+            "kind": "route",
+            "name": "fit eligible",
+            "input": {
+              "activated": true,
+              "sealed": true,
+              "sources": true,
+              "budget": true,
+              "scope": "RESIDUAL_ADMITTED",
+              "tech": "TECH_PASS",
+              "base": "BASELINE_TERMINAL",
+              "fit": "PENDING",
+              "fitNeeded": true,
+              "fitBudget": true
+            },
+            "expected": "MC04_ALLOWED",
+            "actual": "MC04_ALLOWED"
+          },
+          {
+            "kind": "route",
+            "name": "fit terminal",
+            "input": {
+              "activated": true,
+              "sealed": true,
+              "sources": true,
+              "budget": true,
+              "scope": "RESIDUAL_ADMITTED",
+              "tech": "TECH_PASS",
+              "base": "BASELINE_TERMINAL",
+              "fit": "FIT_TERMINAL"
+            },
+            "expected": "MC05_BOUNDARY",
+            "actual": "MC05_BOUNDARY"
+          }
+        ],
+        "testAuthority": "Builder static decision-table evaluation in current design, no implementation/model/qualification; no independent delta yet.",
+        "staticChecks": {
+          "activeSourceUnchanged": true,
+          "onlyM01SizePhraseChanged": true,
+          "roleOnlySizeChanged": true,
+          "gatePolicyExact": true,
+          "frontierExact": true,
+          "pauseExact": true,
+          "scopeAdmissionExact": true,
+          "topologyExact": true,
+          "M01HistoricalReceiptExact": true,
+          "scopeBeforeCost": true,
+          "conditionalClosure": true,
+          "allVectorsPass": true,
+          "noActivation": true,
+          "originalWitnessPreserved": true
         }
       }
     }
