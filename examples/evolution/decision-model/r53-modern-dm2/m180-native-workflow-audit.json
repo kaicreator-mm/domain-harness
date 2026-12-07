@@ -1,0 +1,1593 @@
+{
+  "schema": "dh-m180-native-workflow-audit/v1",
+  "sdk": "pinned installed public SDK",
+  "rows": [
+    {
+      "scope": "repair-quote",
+      "id": "repair-approved",
+      "input": {
+        "request": {
+          "tenant": "shop-a",
+          "service": "brake",
+          "source": "fixture-catalog",
+          "policyRevision": "v1",
+          "asOf": 10,
+          "intents": [
+            "quote"
+          ],
+          "quote": 70,
+          "inspection": "ready"
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 70,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "expected": {
+        "status": "COMPLETE",
+        "value": {
+          "ruleId": "a-brake",
+          "ceiling": 80,
+          "quote": 70,
+          "approved": true
+        }
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 1,
+        "usedRule": {
+          "id": "a-brake",
+          "tenant": "shop-a",
+          "service": "brake",
+          "ceiling": 80,
+          "source": {
+            "id": "fixture-catalog",
+            "revision": "v1"
+          },
+          "validity": {
+            "from": 1,
+            "to": 30
+          }
+        }
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c"
+    },
+    {
+      "scope": "repair-quote",
+      "id": "repair-exact-ceiling",
+      "input": {
+        "request": {
+          "tenant": "shop-a",
+          "service": "brake",
+          "source": "fixture-catalog",
+          "policyRevision": "v1",
+          "asOf": 10,
+          "intents": [
+            "quote"
+          ],
+          "quote": 80,
+          "inspection": "ready"
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "COMPLETE",
+        "value": {
+          "tenant": "shop-a",
+          "quote": 80,
+          "ceiling": 80,
+          "approved": true,
+          "ruleId": "a-brake"
+        }
+      },
+      "expected": {
+        "status": "COMPLETE",
+        "value": {
+          "quote": 80,
+          "ceiling": 80
+        }
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 1,
+        "usedRule": {
+          "id": "a-brake",
+          "tenant": "shop-a",
+          "service": "brake",
+          "ceiling": 80,
+          "source": {
+            "id": "fixture-catalog",
+            "revision": "v1"
+          },
+          "validity": {
+            "from": 1,
+            "to": 30
+          }
+        }
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "303407e09a401372a4eac81a25e4d3e321a32d70bcaec34ac8963915ccdeed5e"
+    },
+    {
+      "scope": "repair-quote",
+      "id": "repair-over-ceiling",
+      "input": {
+        "request": {
+          "tenant": "shop-a",
+          "service": "brake",
+          "source": "fixture-catalog",
+          "policyRevision": "v1",
+          "asOf": 10,
+          "intents": [
+            "quote"
+          ],
+          "quote": 81,
+          "inspection": "ready"
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_QUOTE_OVER_LIMIT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "expected": {
+        "status": "REJECT",
+        "code": "REPAIR_QUOTE_OVER_LIMIT"
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 1,
+        "usedRule": {
+          "id": "a-brake",
+          "tenant": "shop-a",
+          "service": "brake",
+          "ceiling": 80,
+          "source": {
+            "id": "fixture-catalog",
+            "revision": "v1"
+          },
+          "validity": {
+            "from": 1,
+            "to": 30
+          }
+        }
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "974b7370cc0d1e6c2d3bebfbe99e462de0584fd1fbf0a4738f2d07a1980df5d8"
+    },
+    {
+      "scope": "repair-quote",
+      "id": "repair-pending",
+      "input": {
+        "request": {
+          "tenant": "shop-a",
+          "service": "brake",
+          "source": "fixture-catalog",
+          "policyRevision": "v1",
+          "asOf": 10,
+          "intents": [
+            "quote"
+          ],
+          "quote": 70,
+          "inspection": "pending"
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "WAIT",
+        "reason": {
+          "code": "REPAIR_INSPECTION_PENDING",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "expected": {
+        "status": "WAIT",
+        "code": "REPAIR_INSPECTION_PENDING"
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 0,
+        "usedRule": null
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "08d4e08f9848c8710b28e85e1968fa41b4ec834885cb551de69668f393c82175"
+    },
+    {
+      "scope": "repair-quote",
+      "id": "repair-foreign",
+      "input": {
+        "request": {
+          "tenant": "shop-b",
+          "service": "brake",
+          "source": "fixture-catalog",
+          "policyRevision": "v1",
+          "asOf": 10,
+          "intents": [
+            "quote"
+          ],
+          "quote": 70,
+          "inspection": "ready"
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "REJECT",
+        "reason": {
+          "code": "REPAIR_SCOPE_OR_INPUT",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "expected": {
+        "status": "REJECT",
+        "code": "REPAIR_SCOPE_OR_INPUT"
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 0,
+        "usedRule": null
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "ec1567f0835a761ef506fe535e2da40397ced1f1f3fc1c8ac568ca84cd102ef2"
+    },
+    {
+      "scope": "repair-quote",
+      "id": "repair-ambiguous",
+      "input": {
+        "request": {
+          "tenant": "shop-a",
+          "service": "paint",
+          "source": "fixture-catalog",
+          "policyRevision": "v1",
+          "asOf": 10,
+          "intents": [
+            "quote"
+          ],
+          "quote": 70,
+          "inspection": "ready"
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "expected": {
+        "status": "UNKNOWN",
+        "code": "REPAIR_RULE_UNRESOLVED"
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 0,
+        "usedRule": null
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "107b0dccb9fbea86f731f2278d508cc0423e87b8961ba66c29edd895033d8433"
+    },
+    {
+      "scope": "repair-quote",
+      "id": "repair-stale",
+      "input": {
+        "request": {
+          "tenant": "shop-a",
+          "service": "brake",
+          "source": "fixture-catalog",
+          "policyRevision": "v2",
+          "asOf": 10,
+          "intents": [
+            "quote"
+          ],
+          "quote": 70,
+          "inspection": "ready"
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "expected": {
+        "status": "UNKNOWN",
+        "code": "REPAIR_RULE_UNRESOLVED"
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 0,
+        "usedRule": null
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "aa82bdf1a5678f73126434235842f82b594820801a7d11c9a0a1f325127945d1"
+    },
+    {
+      "scope": "repair-quote",
+      "id": "repair-expired",
+      "input": {
+        "request": {
+          "tenant": "shop-a",
+          "service": "brake",
+          "source": "fixture-catalog",
+          "policyRevision": "v1",
+          "asOf": 31,
+          "intents": [
+            "quote"
+          ],
+          "quote": 70,
+          "inspection": "ready"
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_RULE_UNRESOLVED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "expected": {
+        "status": "UNKNOWN",
+        "code": "REPAIR_RULE_UNRESOLVED"
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 0,
+        "usedRule": null
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "c481d1ea869f03c3d7d58b83a6dbca3cfffa70016e4c1512d162c6c073c1a8a5"
+    },
+    {
+      "scope": "repair-quote",
+      "id": "repair-missing",
+      "input": {
+        "request": {
+          "tenant": "shop-a",
+          "service": "brake",
+          "source": "fixture-catalog",
+          "policyRevision": "v1",
+          "asOf": 10,
+          "intents": [
+            "quote"
+          ],
+          "inspection": "ready"
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "ASK",
+        "reason": {
+          "code": "REPAIR_INPUT_REQUIRED",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "expected": {
+        "status": "ASK",
+        "code": "REPAIR_INPUT_REQUIRED"
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 0,
+        "usedRule": null
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "e694d58f5510687d17f40623efd0cd3d3cb5095603510fd9a07799d988a303c7"
+    },
+    {
+      "scope": "repair-quote",
+      "id": "repair-budget",
+      "input": {
+        "request": {
+          "tenant": "shop-a",
+          "service": "brake",
+          "source": "fixture-catalog",
+          "policyRevision": "v1",
+          "asOf": 10,
+          "intents": [
+            "quote"
+          ],
+          "quote": 70,
+          "inspection": "ready"
+        },
+        "limits": {
+          "maxCalls": 1,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "FAILED",
+        "reason": {
+          "code": "WORKFLOW_CALL_BUDGET",
+          "message": "Workflow could not complete"
+        }
+      },
+      "expected": {
+        "status": "FAILED",
+        "code": "WORKFLOW_CALL_BUDGET"
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 0,
+        "usedRule": null
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "f591bb5ac022124fdb46fe6385b40528a4986fa02d3265496b3b847baad91ff2"
+    },
+    {
+      "scope": "repair-quote",
+      "id": "repair-partial",
+      "input": {
+        "request": {
+          "tenant": "shop-a",
+          "service": "brake",
+          "source": "fixture-catalog",
+          "policyRevision": "v1",
+          "asOf": 10,
+          "intents": [
+            "quote"
+          ],
+          "quote": 70,
+          "inspection": "ready"
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": {
+          "maxVisited": 1,
+          "maxReturned": 5
+        }
+      },
+      "actual": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REPAIR_QUERY_INCOMPLETE",
+          "message": "Repair quote could not be approved"
+        }
+      },
+      "expected": {
+        "status": "UNKNOWN",
+        "code": "REPAIR_QUERY_INCOMPLETE"
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 0,
+        "usedRule": null
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "aedfa438dc908b352e9ff6a4829fbad6bc33ea33537179cc8f772466ab912c5c"
+    },
+    {
+      "scope": "air-quality",
+      "id": "air-boundary-50",
+      "input": {
+        "request": {
+          "station": "station-a",
+          "scheme": "US_EPA_AQI",
+          "requestedDay": 10,
+          "observation": {
+            "index": 50,
+            "day": 10,
+            "source": "example-observation"
+          }
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "COMPLETE",
+        "value": {
+          "station": "station-a",
+          "index": 50,
+          "day": 10,
+          "category": "GOOD",
+          "evidence": {
+            "rule": {
+              "category": "GOOD",
+              "min": 0,
+              "max": 50
+            },
+            "source": {
+              "url": "https://www.airnow.gov/aqi/aqi-basics/",
+              "scale": "https://www.airnow.gov/national-maps/",
+              "captured": "2026-11-24"
+            },
+            "observationSource": "example-observation"
+          }
+        }
+      },
+      "expected": {
+        "status": "COMPLETE",
+        "value": {
+          "index": 50,
+          "category": "GOOD"
+        }
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 1
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "ed83ca757c5d6eef5386bcc032a809b98a915409a183f15d0dcb8d17e03d899b"
+    },
+    {
+      "scope": "air-quality",
+      "id": "air-boundary-51",
+      "input": {
+        "request": {
+          "station": "station-a",
+          "scheme": "US_EPA_AQI",
+          "requestedDay": 10,
+          "observation": {
+            "index": 51,
+            "day": 10,
+            "source": "example-observation"
+          }
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "COMPLETE",
+        "value": {
+          "station": "station-a",
+          "index": 51,
+          "day": 10,
+          "category": "MODERATE",
+          "evidence": {
+            "rule": {
+              "category": "MODERATE",
+              "min": 51,
+              "max": 100
+            },
+            "source": {
+              "url": "https://www.airnow.gov/aqi/aqi-basics/",
+              "scale": "https://www.airnow.gov/national-maps/",
+              "captured": "2026-11-24"
+            },
+            "observationSource": "example-observation"
+          }
+        }
+      },
+      "expected": {
+        "status": "COMPLETE",
+        "value": {
+          "index": 51,
+          "category": "MODERATE"
+        }
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 1
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "f103ef5855c888f5204b2991a2c8075f3f69b683615d8f4db668ed024ae3f037"
+    },
+    {
+      "scope": "air-quality",
+      "id": "air-boundary-100",
+      "input": {
+        "request": {
+          "station": "station-a",
+          "scheme": "US_EPA_AQI",
+          "requestedDay": 10,
+          "observation": {
+            "index": 100,
+            "day": 10,
+            "source": "example-observation"
+          }
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "COMPLETE",
+        "value": {
+          "station": "station-a",
+          "index": 100,
+          "day": 10,
+          "category": "MODERATE",
+          "evidence": {
+            "rule": {
+              "category": "MODERATE",
+              "min": 51,
+              "max": 100
+            },
+            "source": {
+              "url": "https://www.airnow.gov/aqi/aqi-basics/",
+              "scale": "https://www.airnow.gov/national-maps/",
+              "captured": "2026-11-24"
+            },
+            "observationSource": "example-observation"
+          }
+        }
+      },
+      "expected": {
+        "status": "COMPLETE",
+        "value": {
+          "index": 100,
+          "category": "MODERATE"
+        }
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 1
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "b0655e223a6e45898b1c84c6c06f1e2d01c8dc6b186d4e53ac231e24134c372b"
+    },
+    {
+      "scope": "air-quality",
+      "id": "air-boundary-101",
+      "input": {
+        "request": {
+          "station": "station-a",
+          "scheme": "US_EPA_AQI",
+          "requestedDay": 10,
+          "observation": {
+            "index": 101,
+            "day": 10,
+            "source": "example-observation"
+          }
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "COMPLETE",
+        "value": {
+          "station": "station-a",
+          "index": 101,
+          "day": 10,
+          "category": "SENSITIVE",
+          "evidence": {
+            "rule": {
+              "category": "SENSITIVE",
+              "min": 101,
+              "max": 150
+            },
+            "source": {
+              "url": "https://www.airnow.gov/aqi/aqi-basics/",
+              "scale": "https://www.airnow.gov/national-maps/",
+              "captured": "2026-11-24"
+            },
+            "observationSource": "example-observation"
+          }
+        }
+      },
+      "expected": {
+        "status": "COMPLETE",
+        "value": {
+          "index": 101,
+          "category": "SENSITIVE"
+        }
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 1
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "e923036438adf6a7df86424582bea2296b297b428c1e57592f077bfeeae8fcf3"
+    },
+    {
+      "scope": "air-quality",
+      "id": "air-boundary-151",
+      "input": {
+        "request": {
+          "station": "station-a",
+          "scheme": "US_EPA_AQI",
+          "requestedDay": 10,
+          "observation": {
+            "index": 151,
+            "day": 10,
+            "source": "example-observation"
+          }
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "COMPLETE",
+        "value": {
+          "station": "station-a",
+          "index": 151,
+          "day": 10,
+          "category": "UNHEALTHY",
+          "evidence": {
+            "rule": {
+              "category": "UNHEALTHY",
+              "min": 151,
+              "max": 200
+            },
+            "source": {
+              "url": "https://www.airnow.gov/aqi/aqi-basics/",
+              "scale": "https://www.airnow.gov/national-maps/",
+              "captured": "2026-11-24"
+            },
+            "observationSource": "example-observation"
+          }
+        }
+      },
+      "expected": {
+        "status": "COMPLETE",
+        "value": {
+          "index": 151,
+          "category": "UNHEALTHY"
+        }
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 1
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "0a1cd8fe1fccbe6ea1d2657d032a4a0e25af4721bdcb02b160deff5d2323fc89"
+    },
+    {
+      "scope": "air-quality",
+      "id": "air-boundary-201",
+      "input": {
+        "request": {
+          "station": "station-a",
+          "scheme": "US_EPA_AQI",
+          "requestedDay": 10,
+          "observation": {
+            "index": 201,
+            "day": 10,
+            "source": "example-observation"
+          }
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "COMPLETE",
+        "value": {
+          "station": "station-a",
+          "index": 201,
+          "day": 10,
+          "category": "VERY_UNHEALTHY",
+          "evidence": {
+            "rule": {
+              "category": "VERY_UNHEALTHY",
+              "min": 201,
+              "max": 300
+            },
+            "source": {
+              "url": "https://www.airnow.gov/aqi/aqi-basics/",
+              "scale": "https://www.airnow.gov/national-maps/",
+              "captured": "2026-11-24"
+            },
+            "observationSource": "example-observation"
+          }
+        }
+      },
+      "expected": {
+        "status": "COMPLETE",
+        "value": {
+          "index": 201,
+          "category": "VERY_UNHEALTHY"
+        }
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 1
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "033574dd214f0aac3d9342bb3f023d67f20f0734aa8742d51dc66602919142a8"
+    },
+    {
+      "scope": "air-quality",
+      "id": "air-boundary-301",
+      "input": {
+        "request": {
+          "station": "station-a",
+          "scheme": "US_EPA_AQI",
+          "requestedDay": 10,
+          "observation": {
+            "index": 301,
+            "day": 10,
+            "source": "example-observation"
+          }
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "COMPLETE",
+        "value": {
+          "station": "station-a",
+          "index": 301,
+          "day": 10,
+          "category": "HAZARDOUS",
+          "evidence": {
+            "rule": {
+              "category": "HAZARDOUS",
+              "min": 301,
+              "max": 500
+            },
+            "source": {
+              "url": "https://www.airnow.gov/aqi/aqi-basics/",
+              "scale": "https://www.airnow.gov/national-maps/",
+              "captured": "2026-11-24"
+            },
+            "observationSource": "example-observation"
+          }
+        }
+      },
+      "expected": {
+        "status": "COMPLETE",
+        "value": {
+          "index": 301,
+          "category": "HAZARDOUS"
+        }
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 1
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "7b87fca4e10c4ad6695b6412585468a68e255407d9462284343a7fa139c634e0"
+    },
+    {
+      "scope": "air-quality",
+      "id": "air-boundary-500",
+      "input": {
+        "request": {
+          "station": "station-a",
+          "scheme": "US_EPA_AQI",
+          "requestedDay": 10,
+          "observation": {
+            "index": 500,
+            "day": 10,
+            "source": "example-observation"
+          }
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "COMPLETE",
+        "value": {
+          "station": "station-a",
+          "index": 500,
+          "day": 10,
+          "category": "HAZARDOUS",
+          "evidence": {
+            "rule": {
+              "category": "HAZARDOUS",
+              "min": 301,
+              "max": 500
+            },
+            "source": {
+              "url": "https://www.airnow.gov/aqi/aqi-basics/",
+              "scale": "https://www.airnow.gov/national-maps/",
+              "captured": "2026-11-24"
+            },
+            "observationSource": "example-observation"
+          }
+        }
+      },
+      "expected": {
+        "status": "COMPLETE",
+        "value": {
+          "index": 500,
+          "category": "HAZARDOUS"
+        }
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 1
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "72561eed16b8b4c4703693e92da27032a7d034bcb007f14e898917206f41bbc6"
+    },
+    {
+      "scope": "air-quality",
+      "id": "air-unknown",
+      "input": {
+        "request": {
+          "station": "station-a",
+          "scheme": "US_EPA_AQI",
+          "requestedDay": 10,
+          "observation": {
+            "index": 501,
+            "day": 10,
+            "source": "example-observation"
+          }
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "AQI_FACT_UNRESOLVED",
+          "message": "AQI classification unavailable"
+        }
+      },
+      "expected": {
+        "status": "UNKNOWN",
+        "code": "AQI_FACT_UNRESOLVED"
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 0
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "cac034e230c3966583e634146dea4c59265932b59eb99f130cce9b85a5e80932"
+    },
+    {
+      "scope": "air-quality",
+      "id": "air-stale",
+      "input": {
+        "request": {
+          "station": "station-a",
+          "scheme": "US_EPA_AQI",
+          "requestedDay": 11,
+          "observation": {
+            "index": 50,
+            "day": 10,
+            "source": "example-observation"
+          }
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "AQI_FACT_UNRESOLVED",
+          "message": "AQI classification unavailable"
+        }
+      },
+      "expected": {
+        "status": "UNKNOWN",
+        "code": "AQI_FACT_UNRESOLVED"
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 0
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "7951d8bbf03093e59d7e622ca3dc66cf038ed453c0fd1d52b85530cec7dd1c8d"
+    },
+    {
+      "scope": "air-quality",
+      "id": "air-pending",
+      "input": {
+        "request": {
+          "station": "station-a",
+          "scheme": "US_EPA_AQI",
+          "requestedDay": 10,
+          "observation": {
+            "index": 51,
+            "day": 10,
+            "source": "example-observation"
+          },
+          "pending": true
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "WAIT",
+        "reason": {
+          "code": "AQI_OBSERVATION_PENDING",
+          "message": "AQI classification unavailable"
+        }
+      },
+      "expected": {
+        "status": "WAIT",
+        "code": "AQI_OBSERVATION_PENDING"
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 0
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "4db41d83efcd57e2f7cf66a0daaac40a31ad8dce359299579de9abbc64f4db21"
+    },
+    {
+      "scope": "air-quality",
+      "id": "air-missing",
+      "input": {
+        "request": {
+          "station": "station-a"
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "ASK",
+        "reason": {
+          "code": "AQI_INPUT_REQUIRED",
+          "message": "AQI classification unavailable"
+        }
+      },
+      "expected": {
+        "status": "ASK",
+        "code": "AQI_INPUT_REQUIRED"
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 0
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "e79325ce490e8f8521adebdee9e915e88bf339ab996f574b33f50658903e1720"
+    },
+    {
+      "scope": "air-quality",
+      "id": "air-foreign",
+      "input": {
+        "request": {
+          "station": "station-b",
+          "scheme": "US_EPA_AQI",
+          "requestedDay": 10,
+          "observation": {
+            "index": 51,
+            "day": 10,
+            "source": "example-observation"
+          }
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "REJECT",
+        "reason": {
+          "code": "AQI_SCOPE",
+          "message": "AQI classification unavailable"
+        }
+      },
+      "expected": {
+        "status": "REJECT",
+        "code": "AQI_SCOPE"
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 0
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "e5253abaa9612dbcf0b13c144e2e35ed69eca88e3c1459e90a9fbcda421bcb37"
+    },
+    {
+      "scope": "air-quality",
+      "id": "air-partial",
+      "input": {
+        "request": {
+          "station": "station-a",
+          "scheme": "US_EPA_AQI",
+          "requestedDay": 10,
+          "observation": {
+            "index": 51,
+            "day": 10,
+            "source": "example-observation"
+          }
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": {
+          "maxVisited": 1,
+          "maxReturned": 7
+        }
+      },
+      "actual": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "AQI_QUERY_INCOMPLETE",
+          "message": "AQI classification unavailable"
+        }
+      },
+      "expected": {
+        "status": "UNKNOWN",
+        "code": "AQI_QUERY_INCOMPLETE"
+      },
+      "counters": {
+        "recognition": 1,
+        "handling": 0
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "929e6f4874446ba163098393d08103cafacd6a51d477b1a6f757f8e6a4857831"
+    },
+    {
+      "scope": "water-hardness",
+      "id": "water-a",
+      "input": {
+        "network": "network-a",
+        "request": {
+          "sample": "a",
+          "day": 1,
+          "revision": "usgs-hardness-2026-11-24"
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "COMPLETE",
+        "value": {
+          "sample": "a",
+          "category": "moderately hard",
+          "rule": {
+            "category": "moderately hard",
+            "min": 61,
+            "max": 120,
+            "source": {
+              "url": "https://www.usgs.gov/water-science-school/science/hardness-water",
+              "revision": "usgs-hardness-2026-11-24",
+              "unit": "mg/L as CaCO3"
+            }
+          },
+          "similar": [
+            "b"
+          ],
+          "downstream": [
+            "b",
+            "c"
+          ]
+        }
+      },
+      "expected": {
+        "status": "COMPLETE",
+        "value": {
+          "category": "moderately hard",
+          "similar": [
+            "b"
+          ],
+          "downstream": [
+            "b",
+            "c"
+          ]
+        }
+      },
+      "counters": {
+        "handling": 1
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6"
+    },
+    {
+      "scope": "water-hardness",
+      "id": "water-b",
+      "input": {
+        "network": "network-a",
+        "request": {
+          "sample": "b",
+          "day": 1,
+          "revision": "usgs-hardness-2026-11-24"
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "COMPLETE",
+        "value": {
+          "sample": "b",
+          "category": "hard",
+          "rule": {
+            "category": "hard",
+            "min": 121,
+            "max": 180,
+            "source": {
+              "url": "https://www.usgs.gov/water-science-school/science/hardness-water",
+              "revision": "usgs-hardness-2026-11-24",
+              "unit": "mg/L as CaCO3"
+            }
+          },
+          "similar": [
+            "a"
+          ],
+          "downstream": [
+            "c",
+            "a"
+          ]
+        }
+      },
+      "expected": {
+        "status": "COMPLETE",
+        "value": {
+          "category": "hard",
+          "similar": [
+            "a"
+          ]
+        }
+      },
+      "counters": {
+        "handling": 1
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "796f3b97926fadcda7ced3f4677ed751cc7a7250b0ccdabea0b081286bb9bcd2"
+    },
+    {
+      "scope": "water-hardness",
+      "id": "water-foreign",
+      "input": {
+        "network": "network-b",
+        "request": {
+          "sample": "a",
+          "day": 1,
+          "revision": "usgs-hardness-2026-11-24"
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "COMPLETE",
+        "value": {
+          "sample": "a",
+          "category": "very hard",
+          "rule": {
+            "category": "very hard",
+            "min": 181,
+            "max": null,
+            "source": {
+              "url": "https://www.usgs.gov/water-science-school/science/hardness-water",
+              "revision": "usgs-hardness-2026-11-24",
+              "unit": "mg/L as CaCO3"
+            }
+          },
+          "similar": [
+            "foreign"
+          ],
+          "downstream": [
+            "foreign"
+          ]
+        }
+      },
+      "expected": {
+        "status": "COMPLETE",
+        "value": {
+          "category": "very hard",
+          "similar": [
+            "foreign"
+          ],
+          "downstream": [
+            "foreign"
+          ]
+        }
+      },
+      "counters": {
+        "handling": 1
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "a65e8f3e9f4a888c78da59ba0e536b5684f012856f4f9d613f684cb06ae37c65"
+    },
+    {
+      "scope": "water-hardness",
+      "id": "water-fractional",
+      "input": {
+        "network": "network-a",
+        "request": {
+          "sample": "fractional",
+          "day": 1,
+          "revision": "usgs-hardness-2026-11-24"
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "WATER_RULE_UNRESOLVED",
+          "message": "Water classification unavailable"
+        }
+      },
+      "expected": {
+        "status": "UNKNOWN",
+        "code": "WATER_RULE_UNRESOLVED"
+      },
+      "counters": {
+        "handling": 0
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "f0beb55b7e76c73c5b22acd59b05748b8cd7bc42e68d4f1b3284319384ea4f34"
+    },
+    {
+      "scope": "water-hardness",
+      "id": "water-stale",
+      "input": {
+        "network": "network-a",
+        "request": {
+          "sample": "a",
+          "day": 2,
+          "revision": "usgs-hardness-2026-11-24"
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "WATER_SAMPLE_UNRESOLVED",
+          "message": "Water classification unavailable"
+        }
+      },
+      "expected": {
+        "status": "UNKNOWN",
+        "code": "WATER_SAMPLE_UNRESOLVED"
+      },
+      "counters": {
+        "handling": 0
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "1efa800c1a1a61b9db98132ebe5075ff3c15c3793520c60e9daaec8df7825719"
+    },
+    {
+      "scope": "water-hardness",
+      "id": "water-missing",
+      "input": {
+        "network": "network-a",
+        "request": {},
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "ASK",
+        "reason": {
+          "code": "WATER_INPUT_REQUIRED",
+          "message": "Water classification unavailable"
+        }
+      },
+      "expected": {
+        "status": "ASK",
+        "code": "WATER_INPUT_REQUIRED"
+      },
+      "counters": {
+        "handling": 0
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "02aa251f94fde2baf985b8405e285722f1bea5edead8eda13e3689c871fffda1"
+    },
+    {
+      "scope": "water-hardness",
+      "id": "water-budget",
+      "input": {
+        "network": "network-a",
+        "request": {
+          "sample": "a",
+          "day": 1,
+          "revision": "usgs-hardness-2026-11-24"
+        },
+        "limits": {
+          "maxCalls": 1,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": null
+      },
+      "actual": {
+        "status": "FAILED",
+        "reason": {
+          "code": "WORKFLOW_CALL_BUDGET",
+          "message": "Workflow could not complete"
+        }
+      },
+      "expected": {
+        "status": "FAILED",
+        "code": "WORKFLOW_CALL_BUDGET"
+      },
+      "counters": {
+        "handling": 0
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "a7515d0c8660682b6e30c1c530b7a21faf88d526445e6bc2522dc31d256c4553"
+    },
+    {
+      "scope": "water-hardness",
+      "id": "water-partial",
+      "input": {
+        "network": "network-a",
+        "request": {
+          "sample": "a",
+          "day": 1,
+          "revision": "usgs-hardness-2026-11-24"
+        },
+        "limits": {
+          "maxCalls": 2,
+          "maxSteps": 5,
+          "maxDepth": 1
+        },
+        "queryLimits": {
+          "maxVisited": 1,
+          "maxReturned": 2
+        }
+      },
+      "actual": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "WATER_RULE_UNRESOLVED",
+          "message": "Water classification unavailable"
+        }
+      },
+      "expected": {
+        "status": "UNKNOWN",
+        "code": "WATER_RULE_UNRESOLVED"
+      },
+      "counters": {
+        "handling": 0
+      },
+      "effects": 0,
+      "source": "existing read-only native Workflow; synthetic fixture",
+      "receiptSHA256": "0e28e9af12ff253c5f78f44604fd311774ec32c7b43e077dca0b1333da7eb87f"
+    }
+  ],
+  "modelCalls": 0,
+  "effects": 0,
+  "summary": {
+    "repair-quote": 11,
+    "air-quality": 14,
+    "water-hardness": 8
+  }
+}

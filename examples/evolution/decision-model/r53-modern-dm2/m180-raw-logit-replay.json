@@ -1,0 +1,38 @@
+{
+  "schema": "dh-m180-actual-recipe-replay/v1",
+  "panels": {
+    "base-train": {
+      "rows": 12,
+      "branches": 72,
+      "selectedPositions": 432,
+      "maxScoreError": 0.0
+    },
+    "base-cal": {
+      "rows": 6,
+      "branches": 36,
+      "selectedPositions": 216,
+      "maxScoreError": 0.0
+    },
+    "head-ce-cal": {
+      "rows": 6,
+      "branches": 36,
+      "selectedPositions": 216,
+      "maxScoreError": 0.0
+    },
+    "head-cal": {
+      "rows": 6,
+      "branches": 36,
+      "selectedPositions": 216,
+      "maxScoreError": 0.0
+    },
+    "internal-cal": {
+      "rows": 6,
+      "branches": 36,
+      "selectedPositions": 216,
+      "maxScoreError": 0.0
+    }
+  },
+  "newModelCalls": 0,
+  "newTrainingUpdates": 0,
+  "heldout": "NOT_READ"
+}

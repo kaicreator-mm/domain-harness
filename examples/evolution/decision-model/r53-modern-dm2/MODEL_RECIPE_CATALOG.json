@@ -57,7 +57,9 @@
     "semantic": "semantic_recipe.py",
     "admission": "recipe_admission.py",
     "capture": "m177-capture.cpp",
-    "replay": "m180_replay.py"
+    "replay": "m180_replay.py",
+    "contract": "recipe_contract.py",
+    "historicalReproduction": "m180_reproduce.py"
   },
-  "limits": "Engine is research-only; adapter training execution still pinned MiniCPM5 model/runtime and final-layer implementation; no general architecture portability claim. Fresh workflow-specific schema and verified evidence required. Mechanical admission is not authorization."
+  "limits": "Engine is research-only; adapter training execution still pinned MiniCPM5 model/runtime and final-layer implementation; no general architecture portability claim. Fresh workflow-specific schema and verified evidence required. Mechanical admission is not authorization. Replay-only mode validates historical assets and may not enter the fitting entry point. Scope, input, family/pair identity and finite bounded config are checked mechanically; no independent qualification or authorization."
 }

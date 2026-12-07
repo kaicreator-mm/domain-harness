@@ -1,12 +1,12 @@
 """Generic canonical JSON input preparation; workflow adapter owns message and label construction."""
 import pathlib,json,sys,gguf,jinja2
 from semantic_recipe import alternatives
-from recipe_admission import decide
+from recipe_contract import load_panel,validate_config
 def prepare(model,source,out,split,config):
- assert decide(config["scope"])["train"] and split in ("train","cal")
+ validate_config(config);rows=load_panel(source,split,config)
  p=pathlib.Path(out);p.mkdir(parents=True,exist_ok=True);r=gguf.GGUFReader(model)
  tpl=r.fields["tokenizer.chat_template"].contents();bos=r.fields["tokenizer.ggml.tokens"].contents(r.fields["tokenizer.ggml.bos_token_id"].contents());j=jinja2.Environment(undefined=jinja2.Undefined).from_string(tpl)
- rows=json.loads(pathlib.Path(source).read_text());assert len(rows)==config["counts"][split];manifest=[];meta=[]
+ manifest=[];meta=[]
  assert len({x["id"] for x in rows})==len(rows)
  for x in rows:
   assert x["split"]==split and x["effects"]==0 and x["sourceReceipt"] and x["pair"]

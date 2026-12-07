@@ -1,11 +1,20 @@
 import sys,pathlib,json,time,resource
 from semantic_recipe import selection,branch_scores,branch_objective,centered_change,train_gate,cal_gate
-from recipe_admission import decide
+from recipe_contract import validate_config,verify_panels,require,sha as file_sha
+import m154_runtime as rt
 import numpy as np,torch,gguf
 from gguf.quants import dequantize
 from torch.nn import functional as F
 torch.set_num_threads(4)
-model,src,out=map(pathlib.Path,sys.argv[1:4]);config=json.loads(pathlib.Path(sys.argv[5]).read_text());assert decide(config["scope"])["train"],"SCOPE_NOT_ADMITTED";out.mkdir(exist_ok=True)
+model,src,out=map(pathlib.Path,sys.argv[1:4]);inp=pathlib.Path(sys.argv[4]);binary=inp/"capture"
+config=validate_config(json.loads(pathlib.Path(sys.argv[5]).read_text()));verify_panels(inp,config)
+require(model.resolve()==rt.MODEL.resolve(),"MODEL_PATH_PIN")
+pins=rt.verified_assets(rt.M/"acquire-03.json",rt.R/"build-01.json");tech=rt.read(pathlib.Path("m158-attempt2-technical-receipt.json"));require(all(tech[k]==v for k,v in pins.items()),"RUNTIME_PIN")
+base_receipt=rt.read(src/"receipt.json");require(base_receipt["status"]=="PASS" and base_receipt["captureSHA256"]==config["captureSHA256"] and all(base_receipt[k]==v for k,v in pins.items()),"BASE_RECEIPT")
+if config["mode"]=="TRAIN":require(base_receipt["trainCalHashes"]=={s:config["splitPins"][s]["inputSHA256"] for s in ("train","cal")},"BASE_PANEL_PIN")
+else:require(file_sha(src/"receipt.json")==config["historicalReceiptSHA256"],"HISTORICAL_RECEIPT_PIN")
+require(bool(base_receipt["artifacts"]) and all(file_sha(src/f)==h for f,h in base_receipt["artifacts"].items()),"BASE_RAW_HASHES")
+out.mkdir(exist_ok=True)
 r=gguf.GGUFReader(str(model));ts={t.name:t for t in r.tensors}
 def wt(n,idx=None):
  t=ts[n]; a=t.data if idx is None else t.data[idx]
@@ -56,10 +65,9 @@ def adapter(path,A,B,name):
  w=gguf.GGUFWriter(path,"minicpm5_moe");w.add_type("adapter");w.add_string("adapter.type","lora");w.add_float32("adapter.lora.alpha",4.)
  w.add_tensor(name+".lora_a",np.ascontiguousarray(A.detach().numpy(),dtype=np.float32));w.add_tensor(name+".lora_b",np.ascontiguousarray(B.detach().numpy(),dtype=np.float32));w.write_header_to_file();w.write_kv_data_to_file();w.write_tensors_to_file();w.close()
 
-# Train/cal only; each choice has a single assistant letter + EOG, confirmed in native tokenization.
+# Train/cal only; native canonical JSON semantic branches.
 import subprocess,os,hashlib
-import m154_runtime as rt
-inp=pathlib.Path(sys.argv[4]);binary=inp/"capture"
+
 
 def readset(root,split):
  meta=json.loads((inp/(split+"-meta.json")).read_text());raw={x["id"]:x for x in rows(root)}
@@ -114,10 +122,11 @@ def metric(ds,kind=None,A=None,B=None):
 def summary(m):return {k:v for k,v in m.items() if k!="rows"}
 change=centered_change
 def parity(base,actual,kind,A,B):
+ assert len(base)==len(actual)
  stats=[]
  with torch.no_grad():
   for d,a in zip(base,actual):
-   assert d["id"]==a["id"];ls={};ns={}
+   assert d["id"]==a["id"] and len(d["branches"])==len(a["branches"]);ls={};ns={}
    for b,c in zip(d["branches"],a["branches"]):
     assert b["id"]==c["id"] and torch.equal(b["target"],c["target"]) and b["spans"]==c["spans"]
     l,ids=logits(b,kind,A,B);ls[b["id"]]=l;ns[b["id"]]=c["logits"]
@@ -134,8 +143,8 @@ def zero_check(base,zero):
  return {"max":max(es),"routeExact":route,"pass":max(es)<=1e-5 and route}
 gate=train_gate
 if __name__=="__main__":
+ require(config["mode"]=="TRAIN","REPLAY_ONLY_NO_FIT")
  assert not (inp/"dev-meta.json").exists() and not (inp/"dev.json").exists()
- pins=rt.verified_assets(rt.M/"acquire-03.json",rt.R/"build-01.json");tech=rt.read(pathlib.Path("m158-attempt2-technical-receipt.json"));assert all(tech[k]==v for k,v in pins.items())
  train=readset(src/"train","train");cal=readset(src/"cal","cal");assert len(train)==config["counts"]["train"] and len(cal)==config["counts"]["cal"]
  spans={s:[{"id":x["id"],"branches":[{k:b[k] for k in ("id","value","originalTarget","spans","fullN","n")} for b in x["branches"]]} for x in ds] for s,ds in (("train",train),("cal",cal))}
  rt.atomic(out/"spans.json",spans)
