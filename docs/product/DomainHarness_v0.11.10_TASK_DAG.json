@@ -320,13 +320,22 @@
       ],
       "priority": "P1",
       "kind": "REQUIRED",
-      "status": "READY_SUBJECT_TO_NODE_CONTRACT",
+      "status": "IN_PROGRESS_ACTUAL_BURMESE_TRAIN_SOURCE_AND_TOKENIZER_EVIDENCE_REFERENCE_PENDING",
       "deliverable": "新增语言适配语料与独立语言参考",
       "exitEvidence": "缅语为首个新增语言适配 witness，已有语言保持；许可/来源/Unicode/词表训练语料与评估隔离；另一语言按实际需求验证，若需延期由 Owner 明确裁决，不默认为完成",
       "reuseFrom": "M02-LA; LANGUAGE_EXTENSION_RESEARCH A0–A6, R14 tokenizer",
       "resources": "CPU/PREP",
       "roleScope": "DM2_ONLY_LANGUAGE_ADAPTATION",
-      "role": "DM2"
+      "role": "DM2",
+      "languageSourcePreparation": {
+        "receipt": "examples/evolution/decision-model/r52-language/m120-source-execution.json",
+        "blob": "68486f41b8973612254ba2fef7e4c05ea10ced66",
+        "candidateFamilies": 128,
+        "paragraphs": 186,
+        "tokenizers": 3,
+        "independentReference": "PENDING",
+        "formalTraining": "NOT_AUTHORIZED"
+      }
     },
     {
       "id": "M03-B0",
@@ -4539,6 +4548,13 @@
         "verdict": "ACCEPT_SCOPED",
         "P1": "CLOSED"
       }
+    },
+    "dm2LanguagePreparation": {
+      "status": "IN_PROGRESS_ACTUAL_BURMESE_TRAIN_SOURCE_AND_TOKENIZER_EVIDENCE_REFERENCE_PENDING",
+      "receipt": "examples/evolution/decision-model/r52-language/m120-source-execution.json",
+      "blob": "68486f41b8973612254ba2fef7e4c05ea10ced66",
+      "originalNode": "M02-LA",
+      "compactScopeSeparate": true
     }
   }
 }

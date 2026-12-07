@@ -23,7 +23,7 @@ Owner approved #1847/7463935550 (proposal #1847/7462915635). D1-03/04/05, F01–
 | M01-L2 | DM2 | M01-R | COMPLETE_SCOPED_CONTRACT | DM2 实际动态内容/残余意图任务及领域知识流程契约、基模要求 |
 | M02-B | DM1 | M01-B0 | COMPLETE_SCOPED_REFERENCE_SEAL | DM1 结构化数据与独立参考封存 |
 | M02-L2 | DM2 | M01-L2 | COMPLETE_SCOPED_REFERENCE_SEAL | DM2 动态内容、领域流程与残余意图数据、独立评价参考 |
-| M02-LA | DM2 | M01-L2 | READY_SUBJECT_TO_NODE_CONTRACT | 新增语言适配语料与独立语言参考 |
+| M02-LA | DM2 | M01-L2 | IN_PROGRESS_ACTUAL_BURMESE_TRAIN_SOURCE_AND_TOKENIZER_EVIDENCE_REFERENCE_PENDING | 新增语言适配语料与独立语言参考 |
 | M03-B0 | DM1 | M01-B0 | COMPLETE_SCOPED_TECHNICAL_AND_DEVELOPMENT_BASELINE | DM1 确定性/简单模型基线与可执行训练适配 |
 | M03-LP | DM2 | M01-L2 | COMPLETE_SCOPED_FEW_B_CAUSAL_FEASIBILITY | DM2 基模选型及实际训练可行性 |
 | M03-B1 | DM1 | M02-B, M03-B0 | COMPLETE_SCOPED_SMALL_STRUCTURED_TRAIN | DM1 首个自主训练模型及训练配方 |
@@ -185,3 +185,6 @@ Three fixed technical fixtures, two worlds, three routes: 18 route cases plus tw
 
 ## M119 — LR03I scoped technical implementation complete
 38 actual normalized evaluation entry checks over 18 M118 technical traces and 20 reused actual run IDs. Four neutral synthetic adapter rows and four actual V100 batch updates; exact reload and generation parity. Formal evaluation and fit release blocked. LR03I original representative technical exit met, LR03D still pending; LR04A must bind sealed actual source/host and independent semantic assessment, LR04B formal recipe not enabled. 41/68, DM2 7/17, DM1 33/36. [Receipt](../../examples/evolution/decision-model/r52-dm2-compact/m119-implementation-closure.json).
+
+## M120 — original DM2 language source preparation
+Actual Wikimedia Burmese training candidate: 109310 source articles scanned, 128 families/186 paragraphs, three exact R14 tokenizers. Olmicro/Qwen3.5/Gemma4 tokens 101347/33959/23216; exact round trip 186 each; no formal fit or independent reference. M02-LA in progress, M03-LA blocked, LR03D pending. 41/68 unchanged. [Receipt](../../examples/evolution/decision-model/r52-language/m120-source-execution.json).
