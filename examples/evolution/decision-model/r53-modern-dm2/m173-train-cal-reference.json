@@ -1,0 +1,194 @@
+[
+  {
+    "id": "m173-insurance-certificate-missing-delegated",
+    "split": "train",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "OBTAIN"
+    }
+  },
+  {
+    "id": "m173-insurance-certificate-missing-escalate",
+    "split": "train",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m173-insurance-certificate-satisfied-delegated",
+    "split": "train",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "VERIFY_FILE"
+    }
+  },
+  {
+    "id": "m173-insurance-certificate-satisfied-escalate",
+    "split": "train",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m173-insurance-certificate-uncertain-delegated",
+    "split": "train",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "RESOLVE_STATUS"
+    }
+  },
+  {
+    "id": "m173-insurance-certificate-uncertain-escalate",
+    "split": "train",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m173-site-induction-missing-delegated",
+    "split": "train",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "OBTAIN"
+    }
+  },
+  {
+    "id": "m173-site-induction-missing-escalate",
+    "split": "train",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m173-site-induction-satisfied-delegated",
+    "split": "train",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "VERIFY_FILE"
+    }
+  },
+  {
+    "id": "m173-site-induction-satisfied-escalate",
+    "split": "train",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m173-site-induction-uncertain-delegated",
+    "split": "train",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "RESOLVE_STATUS"
+    }
+  },
+  {
+    "id": "m173-site-induction-uncertain-escalate",
+    "split": "train",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m173-archival-transfer-missing-delegated",
+    "split": "train",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "OBTAIN"
+    }
+  },
+  {
+    "id": "m173-archival-transfer-missing-escalate",
+    "split": "train",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m173-archival-transfer-satisfied-delegated",
+    "split": "train",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "VERIFY_FILE"
+    }
+  },
+  {
+    "id": "m173-archival-transfer-satisfied-escalate",
+    "split": "train",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m173-archival-transfer-uncertain-delegated",
+    "split": "train",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "RESOLVE_STATUS"
+    }
+  },
+  {
+    "id": "m173-archival-transfer-uncertain-escalate",
+    "split": "train",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m173-loan-return-missing-delegated",
+    "split": "cal",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "OBTAIN"
+    }
+  },
+  {
+    "id": "m173-loan-return-missing-escalate",
+    "split": "cal",
+    "target": {
+      "conditionState": "MISSING",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m173-loan-return-satisfied-delegated",
+    "split": "cal",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "VERIFY_FILE"
+    }
+  },
+  {
+    "id": "m173-loan-return-satisfied-escalate",
+    "split": "cal",
+    "target": {
+      "conditionState": "SATISFIED",
+      "actionIntent": "ESCALATE"
+    }
+  },
+  {
+    "id": "m173-loan-return-uncertain-delegated",
+    "split": "cal",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "RESOLVE_STATUS"
+    }
+  },
+  {
+    "id": "m173-loan-return-uncertain-escalate",
+    "split": "cal",
+    "target": {
+      "conditionState": "UNCERTAIN",
+      "actionIntent": "ESCALATE"
+    }
+  }
+]
