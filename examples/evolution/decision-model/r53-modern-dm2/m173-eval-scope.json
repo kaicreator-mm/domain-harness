@@ -1,0 +1,27 @@
+{
+  "schema": "dh-m173-eval-freeze/v1",
+  "sourceHead": "a9a60dbfe02d74810125208d20c516b2d852f324",
+  "implementationHead": "8d46fd9ae877dd1e5357e6aeb3085a06d278b299",
+  "sha256": {
+    "train": "dd563d53e61cc1b37b799f4f463ede22830c991716edecd5779541eefd5d639d",
+    "cal": "c46fc9a35b798578cdfb45ee1a068e6b4d358d90e9b01ac0a233eb50a4d01494",
+    "dev": "57ba86c8692dd9d0074dce89f1c0e7a4054eaff5b17c6fb3470b408a611c83b0"
+  },
+  "pins": {
+    "m173_eval.py": "2d8f0899908da8e679defd4a79801435859fcca0",
+    "m173_score.py": "2a787035e265bf4d33bc453f09736d5cf6db9079",
+    "m173-dev-reference.json": "bcfadfb87db7709ff5b2144a40daf3f99b9caafc",
+    "m171-retention-inputs.json": "8c5e3ecf612877cc81d2fb59a555853090ab4361",
+    "m171-retention-reference.json": "6be02894e0543d32b59f5af3bae51a607b64e70c"
+  },
+  "routes": [
+    "base",
+    "m171",
+    "m173"
+  ],
+  "calls": 48,
+  "budgetSeconds": 240,
+  "match": "identical messages/schema and tokenization for all three routes, exact condition/action/joint, paired delegation both correct, inherited exact retention; reference not in eval environment, score after raw generation",
+  "qualification": "NOT_EVALUATED",
+  "scope": "same-author synthetic development only; no old dev fit, no external effects or heldout access"
+}
