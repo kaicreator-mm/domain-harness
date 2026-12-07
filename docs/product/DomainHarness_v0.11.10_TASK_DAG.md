@@ -373,3 +373,7 @@ Node22 tests9/9; actual14 model calls/8 unique native receipts, exact8/8, ASK2/2
 
 ## M171 — 平衡反事实分解式领域适配实训
 8个新业务族48条，train24/cal12/dev12，三个授权状态与预算low/high正交；16 family/world共享组，32唯一真实原生收据，非48次独立证据；无dev标签进入训练。真实冻结Q4 GPU hidden/logit + CPU rank4输出头SGD192次，1214训练/596校准目标Token、零prompt监督，训练CE1.849316→0.162982、cal1.827073→0.245279，reload误差3.81e-6，峰10657MiB/余5488MiB，28.52s；原始模型SHA不变。3实际server匹配base/M166/M171，48/48生成和Token一致、适配器scale1、峰9515MiB/余6630MiB、31.38s、零效果；领域状态正确7/6/10 of12，完整关系槽6/5/10 of12，严格完整产物3/3/3 of12，4条窄保留控制均4/4。M171已满足4/4，未知2/4；中文未知及行动自指、已缺失证据的含糊verify-or-obtain仍需解决。不能以损失/槽位替代完整业务质量，宽松两条missing行动可5/12但严格保持3/12。后续M172分解条件与行动训练、独立新族与释义对照、定向内部attention LoRA技术可行性及有界训练，避免在既有dev拟合。原门/#1859/44 of68不变。
+
+
+## M172 — 内部Attention受限低秩方向训练预实施
+实际运行时源码：llama_set_param仅FP32原权重，现有PyTorch 2.10.0+cpu无CUDA；末层blk.27.attn_output.weight为[4096,2048]量化矩阵，实际图build_lora_mm支持内部适配。选择四个固定rank1方向的标量系数、真实全模型前向CE双侧差分，两轮有界更新，不声称常规反传LoRA/QLoRA。新5族15条、train6/cal3/dev6，三态与typed action目标静态校验15/15；dev标签独立；21面板预算在执行前修正。C++与Python实现已提交。远程执行请求被平台安全检查阻断，未启动GPU任务、未生成新实际工具收据/训练更新/模型输出/adapter，不消耗尝试预算。后续需实际编译、执行及merged adapter重载一致性，另做typed action新族实际对照；M171已有证据及原门不变。此方案仅验证内部方向可学习性，不替代完整内部LoRA梯度训练。
