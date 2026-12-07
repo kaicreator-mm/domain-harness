@@ -1,0 +1,63 @@
+{
+  "schema": "dh-r53-m162-mc02-residual-intent/v1",
+  "status": "FROZEN_D0_FIRST_CONDITIONAL_MODEL_RESEARCH",
+  "sourceHead": "5c50b594e469e1cdf1b09322f0ed5fc412e78ce2",
+  "domainProblem": "Actual Catalog residual language focus/request selection and concise dynamic advice grounded in current read-only quotes, including unresolved criteria. No typed target focus in visible task.",
+  "actualWorkflowPath": "Exact compact bind/observe and real SDK Catalog planIn/verifyCurrent. Model proposal must pass legal schema and confirmed binding, then actual result projected to qualitative evidence plus host ledger.",
+  "existingHarnessCapabilityEvidence": {
+    "pins": {
+      "examples/evolution/decision-model/r4-m01-task-scopes.json": "5a4ee852434c9fd20307e81510113988054ea997",
+      "examples/evolution/decision-model/r52-dm2-reference/m125-threshold-policy.json": "ad9884c7c315b1314ca6ea85aae94b303f840cc4",
+      "examples/evolution/decision-model/r52-dm2-compact/compact.mjs": "6466d606418c4b54daa55cdea97ac0a8519b16b6",
+      "examples/evolution/decision-model/r52-dm2-compact/compact-host.mjs": "c75bc9bd604241512130af62213a993261f11fc1",
+      "examples/evolution/decision-model/r52-dm2-compact/research_routes.mjs": "378cc8364f6fdd9c713903dad3af5a67ada621d5",
+      "examples/evolution/decision-model/r52-dm2-compact/m113-compact-train.json": "6517d03d5613ff94a93f0e0ddff3d1ddf69e426b",
+      "examples/evolution/decision-model/r53-modern-dm2/m160-preview-boundary.mjs": "f53b1fd34c8b1466a13ddda07f4f2ba725832e4b",
+      "examples/evolution/decision-model/r53-domain-first/m145-inputs.json": "63ca79f81f764ff7bbaa0ae9b6f757ab670269d2",
+      "examples/evolution/decision-model/r53-modern-dm2/m153-dev-inputs.json": "9ccf92b13cf7dc1e4b211df0d6b3d8e5b7bb4047",
+      "examples/evolution/decision-model/r53-modern-dm2/m161-dev-inputs.json": "6d6a96e489f96d76307eb133c7467c19c9765171",
+      "examples/evolution/decision-model/r53-modern-dm2/m154_runtime.py": "5a5fbd79a65d70635229d491b56721aca1538056",
+      "examples/evolution/decision-model/r53-modern-dm2/m158-attempt2-technical-receipt.json": "8e80fe09ef2526b68f77c647bfd153f0cfef0d11"
+    },
+    "history": "M145 actual partial/negative; M158 MiniCPM5 deploy pass and quality negative; M161 typed native sufficient"
+  },
+  "structuredInputContract": "Visible en/zh question, two confirmed typed requests, current/read-only scope; no focus label, world, reference or future quote in proposal prompt. Same family paired worlds share proposal. Exact allowlisted IDs, max 2 distinct tools and 3 model turns.",
+  "residualNotDeterministicReason": "Hypothesis only: indirect language, conflicting objectives and scope restriction may require semantic interpretation beyond explicit rules or train-only nearest neighbor. Strong D0 executed first; no claim of irreducibility.",
+  "expectedBusinessArtifact": "Correct ASK or proposal, actual quote consumption, verified native ledger plus concise focus-specific conditional recommendation, no purchase, unsupported amount or claim.",
+  "nativeStrongControl": "Generic bilingual explicit focus/selection rules, safe ambiguity ASK, historical frozen technical-train nearest-neighbor fallback with abstention, same actual host and deterministic semantic advice for each known focus. No per-case lookup.",
+  "candidateMechanismAndHypothesis": "Reuse exact MiniCPM5 Q4 and MC01 technical proof if actual D0 gap; D1 and D2 same proposal schema and short structured advice, D2 generic domain reasoning cues only. Model selects action/focus/IDs; host never silently repairs. Native ledger and qualitative comparisons preserve meaningful result while removing money from residual generation. Fresh bounded contract, no old-panel rerun.",
+  "matchedMetricsAndBudget": {
+    "devRows": 8,
+    "devFamilies": 4,
+    "maxD0NativeCalls": 16,
+    "maxD0Attempts": 1,
+    "maxD0WallSeconds": 180,
+    "conditionalModel": {
+      "maxGPUAttempts": 1,
+      "maxGPUWallSeconds": 240,
+      "maxModelRows": 16,
+      "maxModelCalls": 24,
+      "maxNativeCalls": 32,
+      "context": 4096,
+      "parallel": 1,
+      "proposalMaxTokens": 128,
+      "adviceMaxTokens": 192,
+      "minimumHeadroomMiB": 1024,
+      "downloadBytes": 0,
+      "trainingUpdates": 0,
+      "requires": "D0 actual residual admitted + exact model/runtime verified + lease + current full GPU residency + separately committed executable runner and admission receipt"
+    },
+    "accept": "exact focus/request set or appropriate ASK, actual result ledger and linked source, correct outcome-specific explanation/conditional next, no unauthorized effect, no unverified claim; original thresholds preserved; same-author diagnostic only"
+  },
+  "trainCalDevFamilySplit": {
+    "train": 0,
+    "cal": 0,
+    "dev": 8,
+    "heldout": "NOT_READ",
+    "distinct": "Exact normalized questions and family IDs checked against historical technical train and M145/M153/M161; not exhaustive semantic dedup; paired worlds not independent."
+  },
+  "originalWitnessCrosswalk": "catalog.grounded-budget-advisory/v1 actual DM2 proposal→guard→tool→consumption. Additive development, not original independent Q/adoption.",
+  "languageRequirementAndReason": "en/zh original required languages represented; not sufficient for language qualification.",
+  "stopCondition": "If all D0 full artifacts pass, scoped no model. If concrete residual remains, record admission and model experiment only under conditional bound; no automatic retry/fit.",
+  "reuseAndMethodRef": "M151, M158–M161; historical original thresholds unchanged."
+}

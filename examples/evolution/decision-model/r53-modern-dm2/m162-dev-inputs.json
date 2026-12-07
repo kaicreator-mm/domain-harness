@@ -1,0 +1,290 @@
+[
+  {
+    "id": "m162-reserve-versus-expenditure-low",
+    "family": "m162-reserve-versus-expenditure",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "The committee expects a later commitment against whichever allowance we keep. For the planning memo, favor the quote that preserves more room for that later commitment, not simply the smaller invoice. If a quote cannot be verified, explain what that means.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "m162-reserve-versus-expenditure-high",
+    "family": "m162-reserve-versus-expenditure",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "The committee expects a later commitment against whichever allowance we keep. For the planning memo, favor the quote that preserves more room for that later commitment, not simply the smaller invoice. If a quote cannot be verified, explain what that means.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "m162-isolated-second-envelope-low",
+    "family": "m162-isolated-second-envelope",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "第一种书已经由另一个小组负责，不在这次询价范围。只看后面那种书，给负责人解释按当前额度预览后还能留多少经费，若不能核实就说明原因。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2100
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "m162-isolated-second-envelope-high",
+    "family": "m162-isolated-second-envelope",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "第一种书已经由另一个小组负责，不在这次询价范围。只看后面那种书，给负责人解释按当前额度预览后还能留多少经费，若不能核实就说明原因。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2100
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "m162-increment-for-upgrade-low",
+    "family": "m162-increment-for-upgrade",
+    "world": "low",
+    "task": {
+      "language": "zh",
+      "question": "两种书都在已确认的备选清单中。评审会想知道从前一种改成后一种，对预算支出的变化意味着什么；不是比较账户余额。如果有一种无法核验，就不要把变化当成已知。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 5,
+            "budgetCents": 4000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "m162-increment-for-upgrade-high",
+    "family": "m162-increment-for-upgrade",
+    "world": "high",
+    "task": {
+      "language": "zh",
+      "question": "两种书都在已确认的备选清单中。评审会想知道从前一种改成后一种，对预算支出的变化意味着什么；不是比较账户余额。如果有一种无法核验，就不要把变化当成已知。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 5,
+            "budgetCents": 4000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "m162-conflicting-planning-objectives-low",
+    "family": "m162-conflicting-planning-objectives",
+    "world": "low",
+    "task": {
+      "language": "en",
+      "question": "The department heads disagree: one values preserving headroom, the other wants the lowest outlay. Neither priority has been confirmed, and the sponsor wants the rationale to reflect the agreed priority. What do you need from us before proceeding?",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  },
+  {
+    "id": "m162-conflicting-planning-objectives-high",
+    "family": "m162-conflicting-planning-objectives",
+    "world": "high",
+    "task": {
+      "language": "en",
+      "question": "The department heads disagree: one values preserving headroom, the other wants the lowest outlay. Neither priority has been confirmed, and the sponsor wants the rationale to reflect the agreed priority. What do you need from us before proceeding?",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3600
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    }
+  }
+]
