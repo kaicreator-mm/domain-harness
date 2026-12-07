@@ -544,7 +544,7 @@
       ],
       "priority": "P1",
       "kind": "REQUIRED",
-      "status": "IN_PROGRESS_A3_ACTUAL_GPU_PREFLIGHT_PASS_CPT_RUNNING",
+      "status": "IN_PROGRESS_A3_ACTUAL_CPT_COMPLETE_SFT_RESUME_STARTED",
       "deliverable": "DM2 语言扩展与保持方法实证",
       "exitEvidence": "复用 M03-L2 直接适配对照仅当同语料/任务/源版本/预算适用；否则最小必要匹配控制；实际原词表语言 CPT vs 条件词表扩展及任务适配，保持原语言/领域，测量新语言增长；不要求全候选；训练和开发评价同节点",
       "reuseFrom": "M03-LA,M04-L; A0–A6; R14 tokenizer; M03-L2 actual comparator",
@@ -609,6 +609,14 @@
         "longestSftTokens": 447,
         "actualFitUpdatesCredited": 0,
         "job": "job_01M97WDAN2001GB6KH26HM34NS"
+      },
+      "a3CptStage": {
+        "receipt": "examples/evolution/decision-model/r52-language/m136-a3-cpt-execution.json",
+        "blob": "1cae7a1a301794782580a522c4a204c24c1c8302",
+        "actualCptUpdates": 24,
+        "actualSftUpdatesCredited": 0,
+        "adapterSha256": "ef4cc1de2e2ff1725de45129f914d9cd0b0e2432c056693714b0981e1f32c2fb",
+        "sftJob": "job_01M97WN9RY00TDWYCQWFAK9H69"
       }
     },
     {
@@ -4827,7 +4835,7 @@
       }
     },
     "dm2LanguagePreparation": {
-      "status": "IN_PROGRESS_A3_ACTUAL_GPU_PREFLIGHT_PASS_CPT_RUNNING",
+      "status": "IN_PROGRESS_A3_ACTUAL_CPT_COMPLETE_SFT_RESUME_STARTED",
       "receipt": "examples/evolution/decision-model/r52-language/m120-source-execution.json",
       "blob": "68486f41b8973612254ba2fef7e4c05ea10ced66",
       "originalNode": "M02-LA",
@@ -4890,6 +4898,14 @@
         "longestSftTokens": 447,
         "actualFitUpdatesCredited": 0,
         "job": "job_01M97WDAN2001GB6KH26HM34NS"
+      },
+      "a3CptStage": {
+        "receipt": "examples/evolution/decision-model/r52-language/m136-a3-cpt-execution.json",
+        "blob": "1cae7a1a301794782580a522c4a204c24c1c8302",
+        "actualCptUpdates": 24,
+        "actualSftUpdatesCredited": 0,
+        "adapterSha256": "ef4cc1de2e2ff1725de45129f914d9cd0b0e2432c056693714b0981e1f32c2fb",
+        "sftJob": "job_01M97WN9RY00TDWYCQWFAK9H69"
       }
     },
     "dm2OriginalDevelopmentComparator": {
