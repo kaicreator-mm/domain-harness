@@ -1,0 +1,23 @@
+examples/evolution/decision-model/r53-modern-dm2/m167-scope.json 4b0a5238ea16ca853194570c27cdfa7dcb02aed6 346a2905579e597318c13ddde5773a3f72d6eef3c03620a2f860c98bf9ac4a6b
+examples/evolution/decision-model/r53-modern-dm2/m167-dev-inputs.json d38da4791ecb84065cc50927bd7792dfa310984e b90d0a8fdc7d3cdc2d45faf5c801371c53033f29738884191c697ac4df3dc117
+examples/evolution/decision-model/r53-modern-dm2/m167_eval.py 621ecb2cd99fb87c4dcd29c2538f33c245a5055b fc45d2b277cd12c75508d846d8f00b490a05c135cdec8cc8084f135f252601d0
+examples/evolution/decision-model/r53-modern-dm2/m166-terminal.json 20942e4aa29aced7fc8763069e230852fac200b2 755d77831907e0464d146d5b2f4e21a78cf4b9afb3741ec7e0eb9f5c746a7dd8
+examples/evolution/decision-model/r53-modern-dm2/m166-compiled-dev.json 52e2cead53f8f00d3813b69ce879924c2a17d670 2eac09065b40e92473c3b4887c2d258d5890a9d14ad89b93c9bed20ac040e84b
+examples/evolution/decision-model/r53-modern-dm2/m166-render.json b3b3b706ab2f42a7af93210006dac0185dea115c 99d16aa549d05c12fde6639ad0debf8459985a9bb2f74dab0bc1974e13bd3655
+examples/evolution/decision-model/r53-modern-dm2/m164_model_run.py 4ecd48d86894a4912cfe182d15a43030737388b1 ab82ac81f3a53fe977da88ad3ecc83b876ad74f304fe774a68995ebc84b0b0e6
+examples/evolution/decision-model/r53-modern-dm2/m154_mc03.py 47195a2708ff9a23e400fe775bb3fc2c3335b3c2 d4140e0eb1adf31a7e1a7fbc3f613260e962caa6ba953f0bdbf3edd0932e447f
+examples/evolution/decision-model/r53-modern-dm2/m154_runtime.py 5a5fbd79a65d70635229d491b56721aca1538056 f4c1fd52c8eafe22b562751f1ac252347979162489039589a75218a85d368d19
+examples/evolution/decision-model/r53-modern-dm2/m163-host.mjs 31ac0a432404c41b8e2d10fb5c932c1fd473424f 623ee89c90f915611d06ad080c2e3da0e128f70b116e63209afaa4e50f1ea9b8
+examples/evolution/decision-model/r53-modern-dm2/m160-preview-boundary.mjs f53b1fd34c8b1466a13ddda07f4f2ba725832e4b a92c144dafc440a10c9b45bc0ee26119cbf3439a66f719e8b7f5dcb31b7dbc3e
+examples/evolution/decision-model/r53-modern-dm2/m156-sdk-manifest.json dd7ad9c891559bbc02442e1bacebd8f23acb95cf 0cb41fa59a34aa6875739356d344d4a93e1e93d8be8eee610d8d344d552771ed
+examples/evolution/decision-model/r53-modern-dm2/m158-attempt2-technical-receipt.json 8e80fe09ef2526b68f77c647bfd153f0cfef0d11 cbdb82b98ed9f082253a448b6573b03413f494e7fda1f8160198f2d154b7c8d3
+examples/evolution/decision-model/r52-dm2-compact/compact.mjs 6466d606418c4b54daa55cdea97ac0a8519b16b6 0aa0b3c1a2c8366809564525b1fc60a8cf97d6ca67196e1f63a9b17ec36991e7
+examples/evolution/decision-model/r52-dm2-compact/compact-host.mjs c75bc9bd604241512130af62213a993261f11fc1 20d0a82004c1fab6ad1ad2904a9bd9ca76262af19aac17d12bd2f36418e6b51e
+examples/native-domain-app/combined/book-catalog.ts db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7 3ba50c19cb6e0e8bf200f3951525a2c5960653512044fe17f5e07f33d3517865
+ARTIFACT_DIR=/home/cc/.cache/domain-harness/v01110/m167-eval/bundle.cDKzVA
+v22.12.0
+177208bfc4a9403121a40c72d038c670f4fd937fa16ca7df0a720e90be0fe2d9  /home/cc/.cache/domain-harness/v01110/product-05d86775/tools/package/bin/node
+SDK_HASHES=99/99
+{"schema": "dh-m167-model-run/v1", "status": "ACTUAL_RUN_NOT_PASS", "attempt": 1, "gpuWallSeconds": 2.3612416480027605, "initial": {"name": "Tesla V100-SXM2-16GB", "totalMiB": 16384, "usedMiB": 0, "freeMiB": 16145}, "peakMiB": 9459, "headroomMiB": 6686, "gpuSamples": 23, "cleanUnload": true, "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523", "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1", "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147", "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b", "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47", "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b", "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b", "adapterSHA256": "bbf194c471a23bd8b15c3f3d3b5bc3b149f77f2c198853caa822ecac9684dde6", "servers": [], "actualModelCalls": 0, "actualNativeCalls": 8, "effects": 0, "rows": 1, "rowsSha256": "87c8a96c4de3759a1ec0ffa7bd4107f47a18ed463839e2179f55d8284eecc3aa", "nativeSha256": "8aa7fe0b60f8b42734a33a1dcd3e9fe7aefeb26c5e2bd9288b026bf69ab1b298", "error": "ValueError: TEMPLATE_MISMATCH", "heldout": "NOT_READ", "training": "NOT_RUN", "qualification": "NOT_EVALUATED"}
+87c8a96c4de3759a1ec0ffa7bd4107f47a18ed463839e2179f55d8284eecc3aa  /home/cc/.cache/domain-harness/v01110/m167-eval/attempt-1/actual-rows.json
+8aa7fe0b60f8b42734a33a1dcd3e9fe7aefeb26c5e2bd9288b026bf69ab1b298  /home/cc/.cache/domain-harness/v01110/m167-eval/attempt-1/native.json

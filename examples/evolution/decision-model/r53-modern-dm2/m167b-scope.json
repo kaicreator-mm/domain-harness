@@ -1,0 +1,72 @@
+{
+  "schema": "dh-r53-m167b-token-equivalence-actual-eval/v1",
+  "status": "FROZEN_NEW_VERIFIER_CORRECTION_SCOPE",
+  "sourceHead": "5ca3fc247dc8081d5f7d0e07072af1c4b22ff837",
+  "priorAttempt": {
+    "schema": "dh-m167-first-attempt/v1",
+    "status": "STOPPED_BEFORE_GENERATION_TEMPLATE_VERIFIER_FALSE_NEGATIVE",
+    "scopeHead": "5ca3fc247dc8081d5f7d0e07072af1c4b22ff837",
+    "job": "job_01M98KCNTA00H34DZA10Z5QZPC",
+    "exitCode": 1,
+    "receipt": {
+      "schema": "dh-m167-model-run/v1",
+      "status": "ACTUAL_RUN_NOT_PASS",
+      "attempt": 1,
+      "gpuWallSeconds": 2.3612416480027605,
+      "initial": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "peakMiB": 9459,
+      "headroomMiB": 6686,
+      "gpuSamples": 23,
+      "cleanUnload": true,
+      "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+      "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+      "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "adapterSHA256": "bbf194c471a23bd8b15c3f3d3b5bc3b149f77f2c198853caa822ecac9684dde6",
+      "servers": [],
+      "actualModelCalls": 0,
+      "actualNativeCalls": 8,
+      "effects": 0,
+      "rows": 1,
+      "rowsSha256": "87c8a96c4de3759a1ec0ffa7bd4107f47a18ed463839e2179f55d8284eecc3aa",
+      "nativeSha256": "8aa7fe0b60f8b42734a33a1dcd3e9fe7aefeb26c5e2bd9288b026bf69ab1b298",
+      "error": "ValueError: TEMPLATE_MISMATCH",
+      "heldout": "NOT_READ",
+      "training": "NOT_RUN",
+      "qualification": "NOT_EVALUATED"
+    },
+    "observed": "Local prompt equals <s> plus server prompt exactly. Pinned common/chat.cpp lines 1220–1223 removes explicit BOS when add_bos true; server-context.cpp line 5337 uses tokenize_input_prompts(...,true,true); actual GGUF metadata add_bos=true, bos token0. Text mismatch is expected by design; actual token parity still to be verified.",
+    "budget": {
+      "used": 1,
+      "max": 1,
+      "remaining": 0,
+      "modelCalls": 0,
+      "nativeCalls": 8
+    },
+    "quality": "NOT_EVALUATED"
+  },
+  "reason": "Deterministic verifier fault, no prior model response inspected or generated. Correct metric to exact token equality; no changes to model, task, prompts, decoding, expected outputs, semantic rubric. Not reset of M167 budget. Reuse eight actual prior native receipts; no new native execution.",
+  "model": {
+    "adapterSHA256": "bbf194c471a23bd8b15c3f3d3b5bc3b149f77f2c198853caa822ecac9684dde6"
+  },
+  "gate": "For every request, local explicit BOS text equals BOS+server text; local /tokenize add_special false equals server /tokenize add_special true exactly, both single BOS ID0, usage prompt token count equal. Fail closed otherwise. Verify active adapter path and scale, exact D2/D3 request, original M167 rubric.",
+  "budget": {
+    "maxGPUAttempts": 1,
+    "maxGPUWallSeconds": 240,
+    "maxServerStarts": 2,
+    "maxModelCalls": 12,
+    "maxNewNativeCalls": 0,
+    "reusedNativeCalls": 8,
+    "trainingUpdates": 0,
+    "downloadBytes": 0
+  },
+  "qualification": "NOT_EVALUATED"
+}
