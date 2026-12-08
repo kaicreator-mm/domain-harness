@@ -1,0 +1,44 @@
+{
+  "schema": "dh-r54-corrective-dispatch/v1",
+  "status": "AUTHORIZED_PENDING_CORRECTION",
+  "activeHead": "e814904dd499a7491aa381a5918a91df2b228ddc",
+  "owner": 7509810406,
+  "scope": [
+    "CPM2-A04",
+    "CPM2-A05"
+  ],
+  "prior": {
+    "head": "691358a36e7706c8d21712e88bf92073d6ef17da",
+    "blob": "4d23914fe27e1289761b19ea253f83c595b63100",
+    "attempts": 1,
+    "gpuWallSeconds": 2.3480417449991364,
+    "builds": 1,
+    "generationRequests": 2
+  },
+  "cause": "2009 tokens below unchanged 2048 threshold; rendered trailing newline after apparent EOG must be removed as formatting and EOG verified natively",
+  "sourceHead": "ec5845e50f6d972152b339897a10305dc1979dc1",
+  "sourceBlob": "13c6a09d402e62a90a88b7f7d8371154b5691bfb",
+  "dependencies": {
+    "r54_a04_a05.py": "c1acf09b518dd01ba9429b451079384ad58a2a74",
+    "r54_native_2b.py": "1967dd42f4bf25832dacedb41239efaf45e053fb",
+    "r54_neutral_compile.py": "e270cbf17df7ec8cf9b254d1403ed12847fb6d33",
+    "r54-neutral-capture.cpp": "a8c4e6e62f8a02749c49c7068730b1862c35880e"
+  },
+  "budget": {
+    "additionalAttempts": 1,
+    "additionalGPUWallSeconds": 120,
+    "cumulativeGPUWallCeiling": 300,
+    "cumulativeAttemptsCeiling": 2,
+    "additionalBuilds": 0,
+    "additionalGenerationRequests": 1,
+    "maxCompletionTokens": 64,
+    "maxRows": 6,
+    "maxTargetPositions": 96,
+    "maxContextTokens": 4096,
+    "maxFitUpdates": 0,
+    "stop": "terminal pass or blocked; no further auto retry"
+  },
+  "lease": "two exclusive locks, fresh idle",
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ"
+}
