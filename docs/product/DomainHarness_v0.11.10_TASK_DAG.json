@@ -10209,7 +10209,8 @@
         "CPM15-A10": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED_BUSINESS_PENDING",
         "C03": "PARTIAL_EXECUTABLE_EXPERIENCE_REGISTRY_ACTUAL_TEST_PASS",
         "D01": "PARTIAL_FROZEN_THREE_STRUCTURED_NATIVE_CONTROL_SCOPES_REAL_RESIDUAL_PENDING",
-        "D02": "PARTIAL_D0_SUFFICIENT_THREE_TESTED_STRUCTURED_ARTIFACTS_UNSTRUCTURED_RESIDUAL_UNKNOWN"
+        "D02": "PARTIAL_D0_SUFFICIENT_THREE_TESTED_STRUCTURED_ARTIFACTS_UNSTRUCTURED_RESIDUAL_UNKNOWN",
+        "D03": "PARTIAL_FIXTURE_EVAL_IMPLEMENTED_DISPATCH_FROZEN"
       },
       "cpm2A03": {
         "status": "TECH_PASS",
@@ -10748,6 +10749,27 @@
         "newNativeWorkflowCalls": 0,
         "qualification": "NOT_QUALIFIED",
         "next": "D03 shared matched evaluator and actual source-linked residual discovery; no new fit on already deterministic structured paths."
+      },
+      "domainMatchedEvaluator": {
+        "status": "FIXTURE_DISPATCH_FROZEN_NOT_RUN",
+        "path": "examples/evolution/decision-model/r54-matched-eval/dispatch.json",
+        "blob": "b19892464e1dee47b8b1179dafc1dd34f947a6eb",
+        "mode": "FIXTURE_ONLY",
+        "originalGate": "UNCHANGED",
+        "budget": {
+          "attempts": 1,
+          "rows": 7,
+          "devRows": 5,
+          "arms": 2,
+          "maxHostProcesses": 6,
+          "maxActualNativeCalls": 12,
+          "maxNativeCallsPerCase": 2,
+          "maxFixtureTurnsPerCase": 2,
+          "maxWallMsPerCase": 30000,
+          "maxActualModelCalls": 0,
+          "maxFitUpdates": 0,
+          "heldout": "NOT_READ"
+        }
       }
     },
     "nativeDependencyMutation": "NONE",

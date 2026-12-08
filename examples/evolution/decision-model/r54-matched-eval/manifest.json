@@ -1,0 +1,41 @@
+{
+  "schema": "dh-d03-manifest/v1",
+  "scopeId": "catalog.grounded-budget-advisory/v1:technical-fixture",
+  "mode": "FIXTURE_ONLY",
+  "cases": [
+    {
+      "id": "train-fixture",
+      "digest": "2fc95a8271c0901199bdfcde5daccf5ea37bf3af59ac09b7e5645bdf3fc02339"
+    },
+    {
+      "id": "cal-fixture",
+      "digest": "7a98e905d62088d82f1a4698eb733b842617dcd1c2a73c44c212bec3f64d4aed"
+    },
+    {
+      "id": "valid",
+      "digest": "a5855df32cec946d58e0b18db64196619ff2bdb6a6af6632b29d69dfa9ebb046"
+    },
+    {
+      "id": "ask",
+      "digest": "3389b19535e77671d403f38a2f3f8087581f97069747fd205f4afb95a3339a09"
+    },
+    {
+      "id": "invalid-proposal",
+      "digest": "43855823fc2faaa09316ca00ca608f8262b735eb5f7478b572a797b525ae87d1"
+    },
+    {
+      "id": "invalid-draft",
+      "digest": "2b2a0414c8a14ba13e98316374c978c437307435dea51bcaf7c068beb8e6d416"
+    },
+    {
+      "id": "retention",
+      "digest": "85a338bbdb811a38207e6bea46d8acab4430e8a0e22f5bb994a0d026bf744412"
+    }
+  ],
+  "budget": {
+    "maxRows": 7,
+    "maxNativeCallsPerCase": 2,
+    "maxTurnsPerCase": 2,
+    "maxWallMsPerCase": 30000
+  }
+}
