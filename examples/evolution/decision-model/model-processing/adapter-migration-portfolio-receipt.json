@@ -1,0 +1,1827 @@
+{
+  "schema": "dh-model-processing-adapter-migration/v1",
+  "status": "THREE_ACTUAL_DIRECTORIES_STATIC_TARGET_PLANS_NOT_TRAINING",
+  "sourceHead": "f84429480728051954f5236229a29703a42ff486",
+  "sourceBlob": "419d71f0454f54d861cc763e8cd8b236b8bf94e5",
+  "inputBlob": "d8f109c25370adea347a8884def379d89f09d537",
+  "job": "job_01M9A2ZGS300MBPC4EN43ND762",
+  "exitCode": 0,
+  "tests": {
+    "status": "PASS",
+    "checks": 32,
+    "cases": [
+      "actual dense last block",
+      "actual moe last block",
+      "same head dimensions count",
+      "dense attention output",
+      "moe attention output",
+      "dense FFN count",
+      "moe expert excluded",
+      "bidirectional architecture change",
+      "head algorithm reuse only",
+      "attention shape revalidation",
+      "all adapter bytes prohibited",
+      "tokenizer metadata not equivalent",
+      "unknown architecture blocks",
+      "wrong matrix shape blocks",
+      "missing head does not imply tied",
+      "missing layer fingerprint",
+      "invalid rank",
+      "oversized rank",
+      "actual Gemma layer groups",
+      "SWA uses last corresponding layer",
+      "FULL uses last global layer",
+      "head isolated mapping blocked",
+      "head hypothetical rank4",
+      "full K coupled",
+      "full independent V blocked",
+      "SWA separate V",
+      "full Q geometry",
+      "SWA Q geometry",
+      "FFN geometry",
+      "wrong hparams",
+      "representative drift",
+      "group drift"
+    ],
+    "scope": "ACTUAL_DIRECTORY_BASED_PLANNING_AND_SYNTHETIC_MUTATIONS_ONLY"
+  },
+  "plans": {
+    "minicpm5-2b": {
+      "architecture": "llama",
+      "directorySha256": "66e55083fa5b479825c26712d1b2ec777ab07dcc4bd70c65857d186573d6c178",
+      "blockCount": 42,
+      "lastBlock": 41,
+      "hidden": 2048,
+      "vocabSize": 130560,
+      "tokenizer": {
+        "metadataOnly": true,
+        "model": "gpt2",
+        "pre": "minicpm5",
+        "bos": 0,
+        "eos": 1
+      },
+      "targets": {
+        "head": {
+          "tensor": "output.weight",
+          "shape": [
+            2048,
+            130560
+          ],
+          "quant": "Q6_K",
+          "kind": "INDEPENDENT_OUTPUT_HEAD",
+          "rank": 4,
+          "trainableParameterCount": 530432,
+          "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+        },
+        "attn_q.weight": {
+          "tensor": "blk.41.attn_q.weight",
+          "shape": [
+            2048,
+            2048
+          ],
+          "quant": "Q4_K",
+          "kind": "LAST_BLOCK_MATRIX",
+          "rank": 4,
+          "trainableParameterCount": 16384,
+          "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+        },
+        "attn_k.weight": {
+          "tensor": "blk.41.attn_k.weight",
+          "shape": [
+            2048,
+            256
+          ],
+          "quant": "Q4_K",
+          "kind": "LAST_BLOCK_MATRIX",
+          "rank": 4,
+          "trainableParameterCount": 9216,
+          "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+        },
+        "attn_v.weight": {
+          "tensor": "blk.41.attn_v.weight",
+          "shape": [
+            2048,
+            256
+          ],
+          "quant": "Q6_K",
+          "kind": "LAST_BLOCK_MATRIX",
+          "rank": 4,
+          "trainableParameterCount": 9216,
+          "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+        },
+        "attn_output.weight": {
+          "tensor": "blk.41.attn_output.weight",
+          "shape": [
+            2048,
+            2048
+          ],
+          "quant": "Q4_K",
+          "kind": "LAST_BLOCK_MATRIX",
+          "rank": 4,
+          "trainableParameterCount": 16384,
+          "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+        },
+        "ffn_gate.weight": {
+          "tensor": "blk.41.ffn_gate.weight",
+          "shape": [
+            2048,
+            6144
+          ],
+          "quant": "Q4_K",
+          "kind": "LAST_BLOCK_MATRIX",
+          "rank": 4,
+          "trainableParameterCount": 32768,
+          "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+        },
+        "ffn_up.weight": {
+          "tensor": "blk.41.ffn_up.weight",
+          "shape": [
+            2048,
+            6144
+          ],
+          "quant": "Q4_K",
+          "kind": "LAST_BLOCK_MATRIX",
+          "rank": 4,
+          "trainableParameterCount": 32768,
+          "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+        },
+        "ffn_down.weight": {
+          "tensor": "blk.41.ffn_down.weight",
+          "shape": [
+            6144,
+            2048
+          ],
+          "quant": "Q6_K",
+          "kind": "LAST_BLOCK_MATRIX",
+          "rank": 4,
+          "trainableParameterCount": 32768,
+          "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+        }
+      },
+      "blockedFamilies": [],
+      "status": "STATIC_PLAN_NOT_TRAINING_OR_QUALIFICATION"
+    },
+    "minicpm5-15b-a2.5b": {
+      "architecture": "minicpm5_moe",
+      "directorySha256": "0254382d8ff160cd9f4d487ad6dbaded81740e332fc1f2e182a57ac2b8d549c8",
+      "blockCount": 28,
+      "lastBlock": 27,
+      "hidden": 2048,
+      "vocabSize": 130560,
+      "tokenizer": {
+        "metadataOnly": true,
+        "model": "gpt2",
+        "pre": "minicpm5",
+        "bos": 0,
+        "eos": 1
+      },
+      "targets": {
+        "head": {
+          "tensor": "output.weight",
+          "shape": [
+            2048,
+            130560
+          ],
+          "quant": "Q6_K",
+          "kind": "INDEPENDENT_OUTPUT_HEAD",
+          "rank": 4,
+          "trainableParameterCount": 530432,
+          "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+        },
+        "attn_q.weight": {
+          "tensor": "blk.27.attn_q.weight",
+          "shape": [
+            2048,
+            4096
+          ],
+          "quant": "Q4_K",
+          "kind": "LAST_BLOCK_MATRIX",
+          "rank": 4,
+          "trainableParameterCount": 24576,
+          "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+        },
+        "attn_k.weight": {
+          "tensor": "blk.27.attn_k.weight",
+          "shape": [
+            2048,
+            256
+          ],
+          "quant": "Q4_K",
+          "kind": "LAST_BLOCK_MATRIX",
+          "rank": 4,
+          "trainableParameterCount": 9216,
+          "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+        },
+        "attn_v.weight": {
+          "tensor": "blk.27.attn_v.weight",
+          "shape": [
+            2048,
+            256
+          ],
+          "quant": "Q6_K",
+          "kind": "LAST_BLOCK_MATRIX",
+          "rank": 4,
+          "trainableParameterCount": 9216,
+          "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+        },
+        "attn_output.weight": {
+          "tensor": "blk.27.attn_output.weight",
+          "shape": [
+            4096,
+            2048
+          ],
+          "quant": "Q4_K",
+          "kind": "LAST_BLOCK_MATRIX",
+          "rank": 4,
+          "trainableParameterCount": 24576,
+          "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+        },
+        "attn_gate.weight": {
+          "tensor": "blk.27.attn_gate.weight",
+          "shape": [
+            2048,
+            4096
+          ],
+          "quant": "Q4_K",
+          "kind": "LAST_BLOCK_MATRIX",
+          "rank": 4,
+          "trainableParameterCount": 24576,
+          "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+        }
+      },
+      "blockedFamilies": [
+        {
+          "family": "EXPERT_AND_ROUTER",
+          "reason": "3D expert matrices and routing semantics require specialized adapter and native parity; no dense flattening"
+        }
+      ],
+      "status": "STATIC_PLAN_NOT_TRAINING_OR_QUALIFICATION"
+    },
+    "gemma-4-12b": {
+      "architecture": "gemma4",
+      "directorySha256": "5a28aa34ca5fb7e9eefedbbe258614eef08088002f0dc3ddad424e0ad1ce391f",
+      "blockCount": 48,
+      "lastBlock": 47,
+      "hidden": 3840,
+      "vocabSize": 262144,
+      "layerGroups": {
+        "SWA": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          16,
+          18,
+          19,
+          20,
+          21,
+          22,
+          24,
+          25,
+          26,
+          27,
+          28,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          37,
+          38,
+          39,
+          40,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "FULL": [
+          5,
+          11,
+          17,
+          23,
+          29,
+          35,
+          41,
+          47
+        ]
+      },
+      "tokenizer": {
+        "metadataOnly": true,
+        "model": "gemma4",
+        "bos": 2,
+        "eos": 1
+      },
+      "targets": {
+        "head": {
+          "kind": "OUTPUT_HEAD",
+          "state": "BLOCKED_OUTPUT_ONLY_ISOLATION_UNVERIFIED",
+          "reason": "No output.weight; inspected Gemma loader duplicates token_embd for output. Independent output-only adapter and input embedding isolation not established.",
+          "hypotheticalRankParameters": 1063936
+        },
+        "SWA:attn_q.weight": {
+          "tensor": "blk.46.attn_q.weight",
+          "shape": [
+            3840,
+            4096
+          ],
+          "quant": "Q4_0",
+          "kind": "SWA_MATRIX",
+          "rank": 4,
+          "trainableParameterCount": 31744,
+          "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+        },
+        "SWA:attn_k.weight": {
+          "tensor": "blk.46.attn_k.weight",
+          "shape": [
+            3840,
+            2048
+          ],
+          "quant": "Q4_0",
+          "kind": "SWA_MATRIX",
+          "rank": 4,
+          "trainableParameterCount": 23552,
+          "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+        },
+        "SWA:attn_output.weight": {
+          "tensor": "blk.46.attn_output.weight",
+          "shape": [
+            4096,
+            3840
+          ],
+          "quant": "Q4_0",
+          "kind": "SWA_MATRIX",
+          "rank": 4,
+          "trainableParameterCount": 31744,
+          "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+        },
+        "SWA:ffn_gate.weight": {
+          "tensor": "blk.46.ffn_gate.weight",
+          "shape": [
+            3840,
+            15360
+          ],
+          "quant": "Q4_0",
+          "kind": "SWA_MATRIX",
+          "rank": 4,
+          "trainableParameterCount": 76800,
+          "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+        },
+        "SWA:ffn_up.weight": {
+          "tensor": "blk.46.ffn_up.weight",
+          "shape": [
+            3840,
+            15360
+          ],
+          "quant": "Q4_0",
+          "kind": "SWA_MATRIX",
+          "rank": 4,
+          "trainableParameterCount": 76800,
+          "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+        },
+        "SWA:ffn_down.weight": {
+          "tensor": "blk.46.ffn_down.weight",
+          "shape": [
+            15360,
+            3840
+          ],
+          "quant": "Q4_0",
+          "kind": "SWA_MATRIX",
+          "rank": 4,
+          "trainableParameterCount": 76800,
+          "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+        },
+        "SWA:attn_v.weight": {
+          "tensor": "blk.46.attn_v.weight",
+          "shape": [
+            3840,
+            2048
+          ],
+          "quant": "Q4_0",
+          "kind": "SWA_MATRIX",
+          "rank": 4,
+          "trainableParameterCount": 23552,
+          "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+        },
+        "FULL:attn_q.weight": {
+          "tensor": "blk.47.attn_q.weight",
+          "shape": [
+            3840,
+            8192
+          ],
+          "quant": "Q4_0",
+          "kind": "FULL_MATRIX",
+          "rank": 4,
+          "trainableParameterCount": 48128,
+          "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+        },
+        "FULL:attn_k.weight": {
+          "tensor": "blk.47.attn_k.weight",
+          "shape": [
+            3840,
+            512
+          ],
+          "quant": "Q4_0",
+          "kind": "COUPLED_K_V_PROJECTION",
+          "rank": 4,
+          "trainableParameterCount": 17408,
+          "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+        },
+        "FULL:attn_output.weight": {
+          "tensor": "blk.47.attn_output.weight",
+          "shape": [
+            8192,
+            3840
+          ],
+          "quant": "Q4_0",
+          "kind": "FULL_MATRIX",
+          "rank": 4,
+          "trainableParameterCount": 48128,
+          "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+        },
+        "FULL:ffn_gate.weight": {
+          "tensor": "blk.47.ffn_gate.weight",
+          "shape": [
+            3840,
+            15360
+          ],
+          "quant": "Q4_0",
+          "kind": "FULL_MATRIX",
+          "rank": 4,
+          "trainableParameterCount": 76800,
+          "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+        },
+        "FULL:ffn_up.weight": {
+          "tensor": "blk.47.ffn_up.weight",
+          "shape": [
+            3840,
+            15360
+          ],
+          "quant": "Q4_0",
+          "kind": "FULL_MATRIX",
+          "rank": 4,
+          "trainableParameterCount": 76800,
+          "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+        },
+        "FULL:ffn_down.weight": {
+          "tensor": "blk.47.ffn_down.weight",
+          "shape": [
+            15360,
+            3840
+          ],
+          "quant": "Q4_0",
+          "kind": "FULL_MATRIX",
+          "rank": 4,
+          "trainableParameterCount": 76800,
+          "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+        },
+        "FULL:attn_v.weight": {
+          "kind": "COUPLED_K_V_PROJECTION",
+          "state": "BLOCKED_NO_INDEPENDENT_V_TENSOR",
+          "reason": "Inspected runtime uses Kcur as Vcur before separate normalization; K adaptation affects both."
+        }
+      },
+      "blockedFamilies": [
+        {
+          "family": "OUTPUT_ONLY",
+          "reason": "Tied mapping needs actual input/output isolation proof"
+        },
+        {
+          "family": "FULL_INDEPENDENT_V",
+          "reason": "No independent V tensor"
+        },
+        {
+          "family": "LOGIT_AND_SUFFIX_PARITY",
+          "reason": "Q4_0 native path, proportional RoPE, post norms and tanh softcap require actual parity; not inherited from MiniCPM5"
+        }
+      ],
+      "sourceInspection": {
+        "path": "src/models/gemma4.cpp",
+        "sha256": "8f996d2d14be15a6c0e04347e576e0b2e29ae5a8f495e1d197dd89e4398c664f",
+        "job": "job_01M9A2XCND00W0WE4DP93PFB7G",
+        "scope": "LOCAL_SOURCE_FILE_INSPECTION_NOT_FRESH_GIT_REV_OR_RUNTIME"
+      },
+      "status": "STATIC_PLAN_NOT_TRAINING_OR_QUALIFICATION"
+    }
+  },
+  "blockedModels": {},
+  "migration": [
+    {
+      "sourceModel": "minicpm5-2b",
+      "targetModel": "minicpm5-15b-a2.5b",
+      "sourceArchitecture": "llama",
+      "destinationArchitecture": "minicpm5_moe",
+      "sourceDirectory": "66e55083fa5b479825c26712d1b2ec777ab07dcc4bd70c65857d186573d6c178",
+      "destinationDirectory": "0254382d8ff160cd9f4d487ad6dbaded81740e332fc1f2e182a57ac2b8d549c8",
+      "architectureChanged": true,
+      "tokenizerEquivalence": "UNPROVEN_METADATA_ONLY",
+      "runtimeParity": "NOT_RUN",
+      "training": "NOT_RUN",
+      "qualification": "NOT_QUALIFIED",
+      "commonBusinessContract": "REUSE_SEMANTIC_CONTRACT_ONLY_RECOMPILE_MODEL_TOKENS",
+      "decisions": [
+        {
+          "target": "head",
+          "source": {
+            "tensor": "output.weight",
+            "shape": [
+              2048,
+              130560
+            ],
+            "quant": "Q6_K",
+            "kind": "INDEPENDENT_OUTPUT_HEAD",
+            "rank": 4,
+            "trainableParameterCount": 530432,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "destination": {
+            "tensor": "output.weight",
+            "shape": [
+              2048,
+              130560
+            ],
+            "quant": "Q6_K",
+            "kind": "INDEPENDENT_OUTPUT_HEAD",
+            "rank": 4,
+            "trainableParameterCount": 530432,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "REUSE_ALGORITHM_ONLY_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "attn_q.weight",
+          "source": {
+            "tensor": "blk.41.attn_q.weight",
+            "shape": [
+              2048,
+              2048
+            ],
+            "quant": "Q4_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 16384,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "destination": {
+            "tensor": "blk.27.attn_q.weight",
+            "shape": [
+              2048,
+              4096
+            ],
+            "quant": "Q4_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 24576,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "attn_k.weight",
+          "source": {
+            "tensor": "blk.41.attn_k.weight",
+            "shape": [
+              2048,
+              256
+            ],
+            "quant": "Q4_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 9216,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "destination": {
+            "tensor": "blk.27.attn_k.weight",
+            "shape": [
+              2048,
+              256
+            ],
+            "quant": "Q4_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 9216,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "REUSE_ALGORITHM_ONLY_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "attn_v.weight",
+          "source": {
+            "tensor": "blk.41.attn_v.weight",
+            "shape": [
+              2048,
+              256
+            ],
+            "quant": "Q6_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 9216,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "destination": {
+            "tensor": "blk.27.attn_v.weight",
+            "shape": [
+              2048,
+              256
+            ],
+            "quant": "Q6_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 9216,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "REUSE_ALGORITHM_ONLY_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "attn_output.weight",
+          "source": {
+            "tensor": "blk.41.attn_output.weight",
+            "shape": [
+              2048,
+              2048
+            ],
+            "quant": "Q4_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 16384,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "destination": {
+            "tensor": "blk.27.attn_output.weight",
+            "shape": [
+              4096,
+              2048
+            ],
+            "quant": "Q4_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 24576,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "attn_gate.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.27.attn_gate.weight",
+            "shape": [
+              2048,
+              4096
+            ],
+            "quant": "Q4_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 24576,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        }
+      ],
+      "blockedFamilies": [
+        {
+          "family": "EXPERT_AND_ROUTER",
+          "reason": "3D expert matrices and routing semantics require specialized adapter and native parity; no dense flattening"
+        }
+      ]
+    },
+    {
+      "sourceModel": "minicpm5-2b",
+      "targetModel": "gemma-4-12b",
+      "sourceArchitecture": "llama",
+      "destinationArchitecture": "gemma4",
+      "sourceDirectory": "66e55083fa5b479825c26712d1b2ec777ab07dcc4bd70c65857d186573d6c178",
+      "destinationDirectory": "5a28aa34ca5fb7e9eefedbbe258614eef08088002f0dc3ddad424e0ad1ce391f",
+      "architectureChanged": true,
+      "tokenizerEquivalence": "UNPROVEN_METADATA_ONLY",
+      "runtimeParity": "NOT_RUN",
+      "training": "NOT_RUN",
+      "qualification": "NOT_QUALIFIED",
+      "commonBusinessContract": "REUSE_SEMANTIC_CONTRACT_ONLY_RECOMPILE_MODEL_TOKENS",
+      "decisions": [
+        {
+          "target": "head",
+          "source": {
+            "tensor": "output.weight",
+            "shape": [
+              2048,
+              130560
+            ],
+            "quant": "Q6_K",
+            "kind": "INDEPENDENT_OUTPUT_HEAD",
+            "rank": 4,
+            "trainableParameterCount": 530432,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "destination": {
+            "kind": "OUTPUT_HEAD",
+            "state": "BLOCKED_OUTPUT_ONLY_ISOLATION_UNVERIFIED",
+            "reason": "No output.weight; inspected Gemma loader duplicates token_embd for output. Independent output-only adapter and input embedding isolation not established.",
+            "hypotheticalRankParameters": 1063936
+          },
+          "decision": "BLOCKED_OUTPUT_ONLY_ISOLATION_UNVERIFIED",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "SWA:attn_q.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.46.attn_q.weight",
+            "shape": [
+              3840,
+              4096
+            ],
+            "quant": "Q4_0",
+            "kind": "SWA_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 31744,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "SWA:attn_k.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.46.attn_k.weight",
+            "shape": [
+              3840,
+              2048
+            ],
+            "quant": "Q4_0",
+            "kind": "SWA_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 23552,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "SWA:attn_output.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.46.attn_output.weight",
+            "shape": [
+              4096,
+              3840
+            ],
+            "quant": "Q4_0",
+            "kind": "SWA_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 31744,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "SWA:ffn_gate.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.46.ffn_gate.weight",
+            "shape": [
+              3840,
+              15360
+            ],
+            "quant": "Q4_0",
+            "kind": "SWA_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 76800,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "SWA:ffn_up.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.46.ffn_up.weight",
+            "shape": [
+              3840,
+              15360
+            ],
+            "quant": "Q4_0",
+            "kind": "SWA_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 76800,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "SWA:ffn_down.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.46.ffn_down.weight",
+            "shape": [
+              15360,
+              3840
+            ],
+            "quant": "Q4_0",
+            "kind": "SWA_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 76800,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "SWA:attn_v.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.46.attn_v.weight",
+            "shape": [
+              3840,
+              2048
+            ],
+            "quant": "Q4_0",
+            "kind": "SWA_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 23552,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "FULL:attn_q.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.47.attn_q.weight",
+            "shape": [
+              3840,
+              8192
+            ],
+            "quant": "Q4_0",
+            "kind": "FULL_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 48128,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "FULL:attn_k.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.47.attn_k.weight",
+            "shape": [
+              3840,
+              512
+            ],
+            "quant": "Q4_0",
+            "kind": "COUPLED_K_V_PROJECTION",
+            "rank": 4,
+            "trainableParameterCount": 17408,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "FULL:attn_output.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.47.attn_output.weight",
+            "shape": [
+              8192,
+              3840
+            ],
+            "quant": "Q4_0",
+            "kind": "FULL_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 48128,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "FULL:ffn_gate.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.47.ffn_gate.weight",
+            "shape": [
+              3840,
+              15360
+            ],
+            "quant": "Q4_0",
+            "kind": "FULL_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 76800,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "FULL:ffn_up.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.47.ffn_up.weight",
+            "shape": [
+              3840,
+              15360
+            ],
+            "quant": "Q4_0",
+            "kind": "FULL_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 76800,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "FULL:ffn_down.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.47.ffn_down.weight",
+            "shape": [
+              15360,
+              3840
+            ],
+            "quant": "Q4_0",
+            "kind": "FULL_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 76800,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "FULL:attn_v.weight",
+          "source": null,
+          "destination": {
+            "kind": "COUPLED_K_V_PROJECTION",
+            "state": "BLOCKED_NO_INDEPENDENT_V_TENSOR",
+            "reason": "Inspected runtime uses Kcur as Vcur before separate normalization; K adaptation affects both."
+          },
+          "decision": "BLOCKED_NO_INDEPENDENT_V_TENSOR",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        }
+      ],
+      "blockedFamilies": [
+        {
+          "family": "OUTPUT_ONLY",
+          "reason": "Tied mapping needs actual input/output isolation proof"
+        },
+        {
+          "family": "FULL_INDEPENDENT_V",
+          "reason": "No independent V tensor"
+        },
+        {
+          "family": "LOGIT_AND_SUFFIX_PARITY",
+          "reason": "Q4_0 native path, proportional RoPE, post norms and tanh softcap require actual parity; not inherited from MiniCPM5"
+        }
+      ]
+    },
+    {
+      "sourceModel": "minicpm5-15b-a2.5b",
+      "targetModel": "minicpm5-2b",
+      "sourceArchitecture": "minicpm5_moe",
+      "destinationArchitecture": "llama",
+      "sourceDirectory": "0254382d8ff160cd9f4d487ad6dbaded81740e332fc1f2e182a57ac2b8d549c8",
+      "destinationDirectory": "66e55083fa5b479825c26712d1b2ec777ab07dcc4bd70c65857d186573d6c178",
+      "architectureChanged": true,
+      "tokenizerEquivalence": "UNPROVEN_METADATA_ONLY",
+      "runtimeParity": "NOT_RUN",
+      "training": "NOT_RUN",
+      "qualification": "NOT_QUALIFIED",
+      "commonBusinessContract": "REUSE_SEMANTIC_CONTRACT_ONLY_RECOMPILE_MODEL_TOKENS",
+      "decisions": [
+        {
+          "target": "head",
+          "source": {
+            "tensor": "output.weight",
+            "shape": [
+              2048,
+              130560
+            ],
+            "quant": "Q6_K",
+            "kind": "INDEPENDENT_OUTPUT_HEAD",
+            "rank": 4,
+            "trainableParameterCount": 530432,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "destination": {
+            "tensor": "output.weight",
+            "shape": [
+              2048,
+              130560
+            ],
+            "quant": "Q6_K",
+            "kind": "INDEPENDENT_OUTPUT_HEAD",
+            "rank": 4,
+            "trainableParameterCount": 530432,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "REUSE_ALGORITHM_ONLY_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "attn_q.weight",
+          "source": {
+            "tensor": "blk.27.attn_q.weight",
+            "shape": [
+              2048,
+              4096
+            ],
+            "quant": "Q4_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 24576,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "destination": {
+            "tensor": "blk.41.attn_q.weight",
+            "shape": [
+              2048,
+              2048
+            ],
+            "quant": "Q4_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 16384,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "attn_k.weight",
+          "source": {
+            "tensor": "blk.27.attn_k.weight",
+            "shape": [
+              2048,
+              256
+            ],
+            "quant": "Q4_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 9216,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "destination": {
+            "tensor": "blk.41.attn_k.weight",
+            "shape": [
+              2048,
+              256
+            ],
+            "quant": "Q4_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 9216,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "REUSE_ALGORITHM_ONLY_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "attn_v.weight",
+          "source": {
+            "tensor": "blk.27.attn_v.weight",
+            "shape": [
+              2048,
+              256
+            ],
+            "quant": "Q6_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 9216,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "destination": {
+            "tensor": "blk.41.attn_v.weight",
+            "shape": [
+              2048,
+              256
+            ],
+            "quant": "Q6_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 9216,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "REUSE_ALGORITHM_ONLY_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "attn_output.weight",
+          "source": {
+            "tensor": "blk.27.attn_output.weight",
+            "shape": [
+              4096,
+              2048
+            ],
+            "quant": "Q4_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 24576,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "destination": {
+            "tensor": "blk.41.attn_output.weight",
+            "shape": [
+              2048,
+              2048
+            ],
+            "quant": "Q4_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 16384,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "ffn_gate.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.41.ffn_gate.weight",
+            "shape": [
+              2048,
+              6144
+            ],
+            "quant": "Q4_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 32768,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "ffn_up.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.41.ffn_up.weight",
+            "shape": [
+              2048,
+              6144
+            ],
+            "quant": "Q4_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 32768,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "ffn_down.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.41.ffn_down.weight",
+            "shape": [
+              6144,
+              2048
+            ],
+            "quant": "Q6_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 32768,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        }
+      ],
+      "blockedFamilies": []
+    },
+    {
+      "sourceModel": "minicpm5-15b-a2.5b",
+      "targetModel": "gemma-4-12b",
+      "sourceArchitecture": "minicpm5_moe",
+      "destinationArchitecture": "gemma4",
+      "sourceDirectory": "0254382d8ff160cd9f4d487ad6dbaded81740e332fc1f2e182a57ac2b8d549c8",
+      "destinationDirectory": "5a28aa34ca5fb7e9eefedbbe258614eef08088002f0dc3ddad424e0ad1ce391f",
+      "architectureChanged": true,
+      "tokenizerEquivalence": "UNPROVEN_METADATA_ONLY",
+      "runtimeParity": "NOT_RUN",
+      "training": "NOT_RUN",
+      "qualification": "NOT_QUALIFIED",
+      "commonBusinessContract": "REUSE_SEMANTIC_CONTRACT_ONLY_RECOMPILE_MODEL_TOKENS",
+      "decisions": [
+        {
+          "target": "head",
+          "source": {
+            "tensor": "output.weight",
+            "shape": [
+              2048,
+              130560
+            ],
+            "quant": "Q6_K",
+            "kind": "INDEPENDENT_OUTPUT_HEAD",
+            "rank": 4,
+            "trainableParameterCount": 530432,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "destination": {
+            "kind": "OUTPUT_HEAD",
+            "state": "BLOCKED_OUTPUT_ONLY_ISOLATION_UNVERIFIED",
+            "reason": "No output.weight; inspected Gemma loader duplicates token_embd for output. Independent output-only adapter and input embedding isolation not established.",
+            "hypotheticalRankParameters": 1063936
+          },
+          "decision": "BLOCKED_OUTPUT_ONLY_ISOLATION_UNVERIFIED",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "SWA:attn_q.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.46.attn_q.weight",
+            "shape": [
+              3840,
+              4096
+            ],
+            "quant": "Q4_0",
+            "kind": "SWA_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 31744,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "SWA:attn_k.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.46.attn_k.weight",
+            "shape": [
+              3840,
+              2048
+            ],
+            "quant": "Q4_0",
+            "kind": "SWA_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 23552,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "SWA:attn_output.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.46.attn_output.weight",
+            "shape": [
+              4096,
+              3840
+            ],
+            "quant": "Q4_0",
+            "kind": "SWA_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 31744,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "SWA:ffn_gate.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.46.ffn_gate.weight",
+            "shape": [
+              3840,
+              15360
+            ],
+            "quant": "Q4_0",
+            "kind": "SWA_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 76800,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "SWA:ffn_up.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.46.ffn_up.weight",
+            "shape": [
+              3840,
+              15360
+            ],
+            "quant": "Q4_0",
+            "kind": "SWA_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 76800,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "SWA:ffn_down.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.46.ffn_down.weight",
+            "shape": [
+              15360,
+              3840
+            ],
+            "quant": "Q4_0",
+            "kind": "SWA_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 76800,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "SWA:attn_v.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.46.attn_v.weight",
+            "shape": [
+              3840,
+              2048
+            ],
+            "quant": "Q4_0",
+            "kind": "SWA_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 23552,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "FULL:attn_q.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.47.attn_q.weight",
+            "shape": [
+              3840,
+              8192
+            ],
+            "quant": "Q4_0",
+            "kind": "FULL_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 48128,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "FULL:attn_k.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.47.attn_k.weight",
+            "shape": [
+              3840,
+              512
+            ],
+            "quant": "Q4_0",
+            "kind": "COUPLED_K_V_PROJECTION",
+            "rank": 4,
+            "trainableParameterCount": 17408,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "FULL:attn_output.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.47.attn_output.weight",
+            "shape": [
+              8192,
+              3840
+            ],
+            "quant": "Q4_0",
+            "kind": "FULL_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 48128,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "FULL:ffn_gate.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.47.ffn_gate.weight",
+            "shape": [
+              3840,
+              15360
+            ],
+            "quant": "Q4_0",
+            "kind": "FULL_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 76800,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "FULL:ffn_up.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.47.ffn_up.weight",
+            "shape": [
+              3840,
+              15360
+            ],
+            "quant": "Q4_0",
+            "kind": "FULL_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 76800,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "FULL:ffn_down.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.47.ffn_down.weight",
+            "shape": [
+              15360,
+              3840
+            ],
+            "quant": "Q4_0",
+            "kind": "FULL_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 76800,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "FULL:attn_v.weight",
+          "source": null,
+          "destination": {
+            "kind": "COUPLED_K_V_PROJECTION",
+            "state": "BLOCKED_NO_INDEPENDENT_V_TENSOR",
+            "reason": "Inspected runtime uses Kcur as Vcur before separate normalization; K adaptation affects both."
+          },
+          "decision": "BLOCKED_NO_INDEPENDENT_V_TENSOR",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        }
+      ],
+      "blockedFamilies": [
+        {
+          "family": "OUTPUT_ONLY",
+          "reason": "Tied mapping needs actual input/output isolation proof"
+        },
+        {
+          "family": "FULL_INDEPENDENT_V",
+          "reason": "No independent V tensor"
+        },
+        {
+          "family": "LOGIT_AND_SUFFIX_PARITY",
+          "reason": "Q4_0 native path, proportional RoPE, post norms and tanh softcap require actual parity; not inherited from MiniCPM5"
+        }
+      ]
+    },
+    {
+      "sourceModel": "gemma-4-12b",
+      "targetModel": "minicpm5-2b",
+      "sourceArchitecture": "gemma4",
+      "destinationArchitecture": "llama",
+      "sourceDirectory": "5a28aa34ca5fb7e9eefedbbe258614eef08088002f0dc3ddad424e0ad1ce391f",
+      "destinationDirectory": "66e55083fa5b479825c26712d1b2ec777ab07dcc4bd70c65857d186573d6c178",
+      "architectureChanged": true,
+      "tokenizerEquivalence": "UNPROVEN_METADATA_ONLY",
+      "runtimeParity": "NOT_RUN",
+      "training": "NOT_RUN",
+      "qualification": "NOT_QUALIFIED",
+      "commonBusinessContract": "REUSE_SEMANTIC_CONTRACT_ONLY_RECOMPILE_MODEL_TOKENS",
+      "decisions": [
+        {
+          "target": "head",
+          "source": {
+            "kind": "OUTPUT_HEAD",
+            "state": "BLOCKED_OUTPUT_ONLY_ISOLATION_UNVERIFIED",
+            "reason": "No output.weight; inspected Gemma loader duplicates token_embd for output. Independent output-only adapter and input embedding isolation not established.",
+            "hypotheticalRankParameters": 1063936
+          },
+          "destination": {
+            "tensor": "output.weight",
+            "shape": [
+              2048,
+              130560
+            ],
+            "quant": "Q6_K",
+            "kind": "INDEPENDENT_OUTPUT_HEAD",
+            "rank": 4,
+            "trainableParameterCount": 530432,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "attn_q.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.41.attn_q.weight",
+            "shape": [
+              2048,
+              2048
+            ],
+            "quant": "Q4_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 16384,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "attn_k.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.41.attn_k.weight",
+            "shape": [
+              2048,
+              256
+            ],
+            "quant": "Q4_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 9216,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "attn_v.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.41.attn_v.weight",
+            "shape": [
+              2048,
+              256
+            ],
+            "quant": "Q6_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 9216,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "attn_output.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.41.attn_output.weight",
+            "shape": [
+              2048,
+              2048
+            ],
+            "quant": "Q4_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 16384,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "ffn_gate.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.41.ffn_gate.weight",
+            "shape": [
+              2048,
+              6144
+            ],
+            "quant": "Q4_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 32768,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "ffn_up.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.41.ffn_up.weight",
+            "shape": [
+              2048,
+              6144
+            ],
+            "quant": "Q4_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 32768,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "ffn_down.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.41.ffn_down.weight",
+            "shape": [
+              6144,
+              2048
+            ],
+            "quant": "Q6_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 32768,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        }
+      ],
+      "blockedFamilies": []
+    },
+    {
+      "sourceModel": "gemma-4-12b",
+      "targetModel": "minicpm5-15b-a2.5b",
+      "sourceArchitecture": "gemma4",
+      "destinationArchitecture": "minicpm5_moe",
+      "sourceDirectory": "5a28aa34ca5fb7e9eefedbbe258614eef08088002f0dc3ddad424e0ad1ce391f",
+      "destinationDirectory": "0254382d8ff160cd9f4d487ad6dbaded81740e332fc1f2e182a57ac2b8d549c8",
+      "architectureChanged": true,
+      "tokenizerEquivalence": "UNPROVEN_METADATA_ONLY",
+      "runtimeParity": "NOT_RUN",
+      "training": "NOT_RUN",
+      "qualification": "NOT_QUALIFIED",
+      "commonBusinessContract": "REUSE_SEMANTIC_CONTRACT_ONLY_RECOMPILE_MODEL_TOKENS",
+      "decisions": [
+        {
+          "target": "head",
+          "source": {
+            "kind": "OUTPUT_HEAD",
+            "state": "BLOCKED_OUTPUT_ONLY_ISOLATION_UNVERIFIED",
+            "reason": "No output.weight; inspected Gemma loader duplicates token_embd for output. Independent output-only adapter and input embedding isolation not established.",
+            "hypotheticalRankParameters": 1063936
+          },
+          "destination": {
+            "tensor": "output.weight",
+            "shape": [
+              2048,
+              130560
+            ],
+            "quant": "Q6_K",
+            "kind": "INDEPENDENT_OUTPUT_HEAD",
+            "rank": 4,
+            "trainableParameterCount": 530432,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "attn_q.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.27.attn_q.weight",
+            "shape": [
+              2048,
+              4096
+            ],
+            "quant": "Q4_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 24576,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "attn_k.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.27.attn_k.weight",
+            "shape": [
+              2048,
+              256
+            ],
+            "quant": "Q4_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 9216,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "attn_v.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.27.attn_v.weight",
+            "shape": [
+              2048,
+              256
+            ],
+            "quant": "Q6_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 9216,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "attn_output.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.27.attn_output.weight",
+            "shape": [
+              4096,
+              2048
+            ],
+            "quant": "Q4_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 24576,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        },
+        {
+          "target": "attn_gate.weight",
+          "source": null,
+          "destination": {
+            "tensor": "blk.27.attn_gate.weight",
+            "shape": [
+              2048,
+              4096
+            ],
+            "quant": "Q4_K",
+            "kind": "LAST_BLOCK_MATRIX",
+            "rank": 4,
+            "trainableParameterCount": 24576,
+            "state": "STATIC_TARGET_ONLY_REQUIRES_NATIVE_PARITY_AND_FIT"
+          },
+          "decision": "ADAPT_TARGET_AND_REVALIDATE_NATIVE",
+          "adapterPayloadReuse": "NOT_AUTHORIZED"
+        }
+      ],
+      "blockedFamilies": [
+        {
+          "family": "EXPERT_AND_ROUTER",
+          "reason": "3D expert matrices and routing semantics require specialized adapter and native parity; no dense flattening"
+        }
+      ]
+    }
+  ],
+  "experience": {
+    "id": "E27",
+    "method": "Use layer fingerprints to group heterogeneous model layers; actual Gemma 40 SWA and 8 full, distinct matrix dimensions and K/V coupling; native source inspected with exact file SHA; no independent output.weight, output-only isolation blocked; no independent full V; rank-4 target counts are planning, no copied adapter bytes. Cross-architecture migration compares role as well as geometry and quant type. Actual native logits/softcap/quantization parity, tokenizer equivalence and real training still required.",
+    "limits": "Local source archive not a Git checkout: commit not independently re-read; source file SHA and historical pin recorded. No runtime, training, GPU lease or business qualification."
+  },
+  "reviewedHead": "e5a59cce314d5da05dde38708b1d1e25681a3afd",
+  "integration": "Separate evidence branch, not merged or activated."
+}
