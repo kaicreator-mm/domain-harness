@@ -41,3 +41,11 @@ D01 合同、数据、实际 Workflow → D02 同可见信息的强 DM0 → D03 
 
 ## 5. 审核与激活
 仅本次多域模拟准入、数据建设、资源和证据边界变更，继承 R5.4 已审定技术及历史收据。68/114+2/44 canonical、45/81 overlay、DM2 10/17，DM1/DM3、#1859 pause 不变。无新 mandatory DAG 节点、无 provider 调用、无 E67 重试、无已耗预算重置。限定独立审核→ADS 4.18.0 affected freeze→激活。当前只提交候选；尚未生成数据/训练/部署。
+
+## 6. 两项 P1 限定整改（独立裁决 #1847/7522492104）
+
+P1-01：新增 researchCrosswalk，SYNTHETIC_DOMAIN_RESEARCH 独立 readiness 分支覆盖 D01/D02/D03/A09/B02/A10/X01–X03/L01/L02/LR05；冻结 scope/class/contract/plan/protocol/model+runtime/candidate identity 与相关候选集合、事先选择子集。明确 D0 足够、真实研究残余、基线终态、no-fit、技术 no-go、预算不完整、未选择、冲突。部分 no-go 不作全部 no-go；未选择不作正/负质量；单候选实际匹配收据可发布范围比较，不等待全36格；所有格仅有合法计划处置才可称计划处置完成，原 X03/A10/LR05/资格聚合依赖不变。L02 必须是精确实际选定候选、原适用实际见证、测量目标、原范围 crosswalk，仍进入原资格门槛。研究状态绝不转换成原产品终态。既有 R5.4 helper 不改，激活后消费者必须明确使用研究分支。
+
+P1-02：首次评分前冻结领域/模型选择与替代顺序、族清单/切片算法、同输入各 arm、cal-only recipe/threshold、推进/停止和最低完整配对覆盖及收益门槛、留存/硬安全、有限累计预算。64→256→1000 是嵌套开发扩展，不是独立验证；精确复用每臂64+192+744=1000，逐层重跑64+256+1000=1320；身份/recipe 改变重新匹配评估，不借用旧臂；所有重复/失败成本计入。每臂记计划/尝试/完成/超时/阻塞/预算受限/未运行及全部配对族交集，未通过或缺失计入计划分母的保守下界；部分不冒充基线终态，不选删负例。硬违规立即止损；未完整、无收益、未授权下一阶段不推进。D0、native/guard/tool、模型、load/build、fit/cal/eval 等分别冻结累计 cap；2 turn pilot 只用于可行任务，3 turn 顺序工具必须事先单独封存与重新预算，不能静默提额。所有 pilot 结果保留。独立集不用于调参。具体范围推进门槛及预算在 D01/D03 评分/成本前确定，不新增独立审批节点。
+
+实际实施者纯 ECMAScript 决策表 39/39 通过（静态设计 fixtures，非 scheduler、真实模型或 SDK 测试）。原独立裁决为 REVISE_REQUIRED；本次为整改候选，待仅两项 P1 的独立增量复核，未激活。12领域、60,000案例目标和原门槛不变，E67 不重试。详见 JSON researchCrosswalk、stagedEvaluationContract 及 decision-table 模块。

@@ -51,14 +51,16 @@
     "examples/qualification/workshop/plan.ts": "f8b1fc35445bd3227013306db0a7c419aefe9f73",
     "examples/native-domain-app/action/client.ts": "7a294b7b17330fbe82575d61bbef679cf49085bc",
     "examples/native-domain-app/action/authority.ts": "45429bd5d490ddde0b9397ffbeeeb335dd817771",
-    "examples/native-domain-app/README.md": "f191f82a90649f5802b5863679783c7469973022"
+    "examples/native-domain-app/README.md": "f191f82a90649f5802b5863679783c7469973022",
+    "examples/evolution/decision-model/model-processing/experience-contract.mjs": "f30705e347f530f9a1dd3ec7500bd53d6e11e5ef"
   },
   "precedence": {
     "activation": "Only after exact targeted independent review and existing ADS affected freeze; no changes to active DAG until then.",
     "replace": [
       "R5.4 D01 real-source condition for new DM2 research scopes",
       "R5.4 D02 real-world residual prerequisite for synthetic research only",
-      "R5.4 A09/B02 business admission terminology for synthetic research only"
+      "R5.4 A09/B02 business admission terminology for synthetic research only",
+      "For SYNTHETIC_DOMAIN_RESEARCH only, all D01/D02/D03/A09/B02/A10/X01-X03/L01/L02/LR05 readiness consumers use researchCrosswalk, not old R5.4 status strings. Original and technical consumers unchanged."
     ],
     "preserve": [
       "14 MC02 fields",
@@ -780,7 +782,174 @@
         "expected": "scope denominators and unresolved rows explicit",
         "status": "DESIGN_SELF_CHECK_NOT_EXECUTED"
       }
-    ]
+    ],
+    "remediation": {
+      "review": 7522492104,
+      "actualDesignFixtures": {
+        "count": 39,
+        "pass": 39,
+        "runner": "ECMAScript in-memory design fixture execution by implementer; exact source functions emitted as module and test runner, independent runtime verification pending",
+        "results": [
+          {
+            "name": "inactive blocked",
+            "pass": true
+          },
+          {
+            "name": "original scope excluded",
+            "pass": true
+          },
+          {
+            "name": "D0 sufficient skip without tech",
+            "pass": true
+          },
+          {
+            "name": "unknown residual blocked",
+            "pass": true
+          },
+          {
+            "name": "actual D0 needed",
+            "pass": true
+          },
+          {
+            "name": "D03 needed",
+            "pass": true
+          },
+          {
+            "name": "selected ready, unselected not evaluated",
+            "pass": true
+          },
+          {
+            "name": "no authority no dispatch",
+            "pass": true
+          },
+          {
+            "name": "one actual baseline partial set",
+            "pass": true
+          },
+          {
+            "name": "no-fit disposition plan complete not aggregate",
+            "pass": true
+          },
+          {
+            "name": "fit pending partial",
+            "pass": true
+          },
+          {
+            "name": "fit terminal",
+            "pass": true
+          },
+          {
+            "name": "budget incomplete not terminal",
+            "pass": true
+          },
+          {
+            "name": "subset no-go not all",
+            "pass": true
+          },
+          {
+            "name": "all relevant no-go",
+            "pass": true
+          },
+          {
+            "name": "tech conflict blocks",
+            "pass": true
+          },
+          {
+            "name": "duplicate terminal blocks",
+            "pass": true
+          },
+          {
+            "name": "foreign scope ignored",
+            "pass": true
+          },
+          {
+            "name": "drift current blocks",
+            "pass": true
+          },
+          {
+            "name": "unselected actual conflict",
+            "pass": true
+          },
+          {
+            "name": "coverage incomplete cannot promote",
+            "pass": true
+          },
+          {
+            "name": "research cannot handoff alone",
+            "pass": true
+          },
+          {
+            "name": "L02 original witness required",
+            "pass": true
+          },
+          {
+            "name": "handoff only submit original gate",
+            "pass": true
+          },
+          {
+            "name": "nested exact reuse 64+192+744",
+            "pass": true
+          },
+          {
+            "name": "replay 64+256+1000",
+            "pass": true
+          },
+          {
+            "name": "changed candidate fresh full arms",
+            "pass": true
+          },
+          {
+            "name": "changed candidate mismatched comparison blocked",
+            "pass": true
+          },
+          {
+            "name": "reuse drift blocked",
+            "pass": true
+          },
+          {
+            "name": "pre-score contract required",
+            "pass": true
+          },
+          {
+            "name": "partial pair/deadline incomplete",
+            "pass": true
+          },
+          {
+            "name": "not run cap incomplete",
+            "pass": true
+          },
+          {
+            "name": "hard failure noncompensable",
+            "pass": true
+          },
+          {
+            "name": "negative gain stop",
+            "pass": true
+          },
+          {
+            "name": "budget not automatically authorized",
+            "pass": true
+          },
+          {
+            "name": "cumulative cap includes prior",
+            "pass": true
+          },
+          {
+            "name": "actual replay charged",
+            "pass": true
+          },
+          {
+            "name": "complete stage may advance not independent",
+            "pass": true
+          },
+          {
+            "name": "final stage no auto advance",
+            "pass": true
+          }
+        ]
+      },
+      "noRuntimeClaims": true
+    }
   },
   "revision": {
     "name": "R5.5 expanded multi-domain design",
@@ -790,6 +959,132 @@
       "issue": 1847,
       "comment": 7522271122
     },
-    "reviewSubject": "Latest revised candidate only; prior four-domain proposal superseded, active R5.4 untouched."
+    "reviewSubject": "Latest revised candidate only; prior four-domain proposal superseded, active R5.4 untouched.",
+    "p1Remediation": {
+      "reviewIssue": 1847,
+      "reviewComment": 7522492104,
+      "priorHead": "132f21659c3917ae3ed5cfc312a7963f0cb1808c",
+      "priorJsonBlob": "826f6d6fe79889d18df771abb0155ad7d0654d8c",
+      "priorMdBlob": "4134a8ce3c73b82a08f59dc2c573284be793b935",
+      "claim": 7522722963,
+      "status": "IMPLEMENTER_REMEDIATED_PENDING_TARGETED_INDEPENDENT_DELTA"
+    }
+  },
+  "researchCrosswalk": {
+    "scopeClass": "SYNTHETIC_DOMAIN_RESEARCH",
+    "designOnly": "Pure decision table fixture, no scheduler or authorization. Before activation and actual dispatch integrate exact research consumer boundary; never feed research-prefixed states into unchanged original helpers or coerce to original statuses.",
+    "key": [
+      "scopeId",
+      "scopeClass",
+      "contractDigest",
+      "frozenPlanDigest",
+      "protocolDigest",
+      "modelId",
+      "modelAndRuntimeIdentityDigest",
+      "candidate/representation/recipe digest for fit and qualification"
+    ],
+    "registry": "Freeze all relevant registered model identities per domain; explicit selected subset, pre-score selection rule/reasons, unselected cells NOT_EVALUATED_BY_PLAN; no omitted cell; currentness and exact receipt verification upstream; foreign/historical ignored, current mismatched/duplicate/conflicting receipts fail closed. Changing scope/model/recipe makes new identity, not reuse.",
+    "domain": [
+      {
+        "status": "RESEARCH_D0_SUFFICIENT",
+        "requires": "D01 and actual exact D0 outcome; A09/B02 skip SKIPPED_NO_MODEL independent of A03, no model dispatch",
+        "comparison": "READY_NATIVE_ONLY when X01 protocol/comparison ready, no handoff"
+      },
+      {
+        "status": "RESEARCH_RESIDUAL_ADMITTED",
+        "requires": "D01 + actual exact D0 residual + D03 exact protocol + selected model",
+        "comparison": "Per-cell A09 baseline under technical PASS and compiler, lawful finite dispatch"
+      },
+      {
+        "status": "BLOCKED_UNKNOWN",
+        "requires": "No dispatch; report reason",
+        "comparison": "BLOCKED"
+      }
+    ],
+    "cellTable": [
+      {
+        "status": "NOT_EVALUATED_BY_PLAN",
+        "when": "Explicit unselected relevant model/domain before scores",
+        "consumer": "Not tested, no fit, no technical no-go, no qualification; terminal only for bounded research plan disposition"
+      },
+      {
+        "status": "SKIPPED_NO_MODEL",
+        "when": "Exact D0 sufficient",
+        "consumer": "No model fit or positive model score"
+      },
+      {
+        "status": "SKIPPED_TECH_NO_GO",
+        "when": "Exact current technical no-go for selected relevant cell; no conflicting receipts",
+        "consumer": "Terminal scoped technical negative, no quality score"
+      },
+      {
+        "status": "RESEARCH_BASELINE_TERMINAL",
+        "when": "Actual complete declared matched tier, verified model→guard→tool→result consumption witness (required eligible cases), includes measured negative quality",
+        "consumer": "B02 no-fit if evidenced no trainable gap, or explicit bounded fit contract; negative baseline doesn't mean quality pass"
+      },
+      {
+        "status": "NO_FIT",
+        "when": "Exact actual baseline plus causal no-fit disposition",
+        "consumer": "Research cell terminal, not adoption"
+      },
+      {
+        "status": "RESEARCH_FIT_TERMINAL",
+        "when": "Exact train-only fit, actual update/export/reload, matched dev and retention receipt; positive or negative",
+        "consumer": "Research cell terminal, not adoption"
+      },
+      {
+        "status": "FIT_PENDING/FIT_BLOCKED",
+        "when": "Unknown gap, missing fit evidence or budget",
+        "consumer": "Partial only; cannot close selected cell"
+      },
+      {
+        "status": "BUDGET_INCOMPLETE/BLOCKED",
+        "when": "Uncompleted declared matched tier, cap or failed execution without adequate exact terminal outcome",
+        "consumer": "Report actual attempted outcomes, no full comparison or baseline terminal"
+      },
+      {
+        "status": "BLOCKED_CONFLICT",
+        "when": "Contradictory current exact receipt or mismatched current identity",
+        "consumer": "Hold affected cell, comparisons and handoff; unrelated domain unaffected"
+      }
+    ],
+    "consumers": {
+      "D01": "Register scoped synthetic contract and exact source, model set/selection plan, family and budgets; not proof of residual.",
+      "D02": "Typed exact domain states above; actual same-information D0.",
+      "D03": "Freeze protocol and evaluation contract, not actual witness pass.",
+      "A09": "New separate branch under exact selected identities, no original status alias. Explicit technical pass/no-go, exact current receipts, compiler and dispatch.",
+      "B02": "Consumes research baseline only, actual causal fit evidence or explicit no-fit; no model for no-model/no-go/unselected.",
+      "A10": "Per-model technical A01–A08/C03 existing terminals unchanged. Research selected cells' exact baseline and fit/no-fit or lawful skip can yield scoped research disposition, not A10 original aggregate; unselected and budget incomplete never satisfy original A09/B02 or original witness.",
+      "X01": "Exact scoped comparison protocol and plan.",
+      "X02": "For D0 sufficient native-only. At least one exact selected actual baseline enables scoped comparison (not other model wait); all registered relevant exact TECH_NO_GO enables ALL_RELEVANT_TECH_NO_GO only if all selected and evidenced; subset no-go including all selected but unselected relevant models is PARTIAL_TECH_NEGATIVE_ONLY. Conflicts blocked for affected scope; incomplete/unknown not positive.",
+      "X03": "Publish partial 12×3 matrix as each scope resolves. Bounded plan disposition complete only if all declared cells have actual terminal/explicit no-fit/lawful skip/unselected by preregistered plan; budget incomplete/blocked may be published with explicit status but not completed. Original X03 all A10/C03/X02 and original LR05/M07 completion unchanged; no hidden all36 actual wait for research report.",
+      "LR05": "Research applicability evidence and methods can publish without original aggregate closure; original required scope evidence still required.",
+      "L01": "Historical technical preparation not qualification.",
+      "L02": "Only actual matched exact selected candidate (fit identity if applicable), actual original applicable witness, measured target and accepted original scope crosswalk may be submitted to unchanged M05-L/M04-QL/M06-L. No-model/no-go/unselected/budget-incomplete cannot handoff. Existing qualification authority decides; no shortcut or scope migration."
+    },
+    "fixtures": [
+      "examples/evolution/decision-model/r55-design/decision-table.mjs",
+      "examples/evolution/decision-model/r55-design/decision-table.test.mjs"
+    ],
+    "limits": "Fixture predicates consume controller-verified inputs, not actual authenticity, dispatcher, scheduler or proof of qualification. Independent review only affected design."
+  },
+  "stagedEvaluationContract": {
+    "preregisterBeforeFirstScore": [
+      "exact per-domain contract and source; relevant model set and selection reasons including predeclared representative domains and alternative order if no residual",
+      "full family-ID manifest, latent scenario lineage and deterministic stratified nested slice selection algorithm before partial realization; freeze realized data/rubric before evaluating corresponding tier, no score-adaptive relabeling",
+      "same visible input and matched arm identities, train subset and cal-only recipe/threshold selection; original thresholds never relaxed",
+      "scope-specific advancement/stop thresholds, minimum paired coverage, meaningful paired gain or preregistered diagnostic question, all hard gates, retention, time and cumulative budget caps; select based on cal or predeclared dev comparisons only, not independent",
+      "workflow feasibility: actual max turns and tool counts per case; pilot cap 2 turns may only cover workflows feasible within 2; sequential two-tool paths needing 3 turns get separately capped lawful stage under original maximum3, or explicit incomplete coverage, not quality pass"
+    ],
+    "selection": "All pilot results including failed/no-go/no-fit retained; compare all frozen arms and strata. Before first score define deterministic advancement/stop and selection tie rules, minimum paired coverage (complete declared tier required for baseline terminal; lower coverage is diagnostic only), minimum meaningful gain and retention. No advance with hard violation, missing pair coverage, no relevant causal question, negative/no gain, exhausted/unapproved cap; report no advance. Any diagnostic advancement criterion distinct and preregistered, not a qualification. 256 and 1000 nested slices are developmental extensions not independent tests. Report incremental nonoverlapping families separately, no extrapolation or independent-generalization claim. Final independent 500/domain separately authored after exact candidate/threshold freeze, original panels preserved.",
+    "accounting": {
+      "unchangedReuse": "Exact scope, model/candidate/representation/runtime, recipe, protocol, case and receipt identity only; verify original receipts, reuse 64 then 192 then 744 new exposures per unchanged arm =1000, prior exposures retain their original costs.",
+      "replay": "If replay each nested tier, charge 64+256+1000=1320 actual exposures/arm; repeated/retried calls charged even if no new case or failed. No duplicate evidence independence.",
+      "changedCandidate": "New exact matched evaluation over entire selected tier for changed candidate/recipe and all relevant comparison arms; only exact unchanged control with matching protocol/case/receipt may be separately reused under preregistered rule, otherwise rerun. No borrowing old changed-arm scores. Separate original cost and incremental cost, no reset.",
+      "denominators": "Per planned arm/case/family, record attempted, completed, blocked, timeout, budget-limited, not-run, invalid/hard failures, actual unique and repeated calls. Report planned denominator, per-arm completed denominator, intersection of fully completed paired families across all arms and actual complete coverage. All planned cases with no verified pass count against lower-bound pass rate; no unpaired positive/gain. Preserve hard failures even when other arm incomplete. Any incomplete declared tier is BUDGET_INCOMPLETE or BLOCKED, not RESEARCH_BASELINE_TERMINAL; report only diagnostic partial evidence.",
+      "resources": "Before each stage freeze separate finite per-scope/arm and cumulative caps (prior spent + proposed new <= authorized cap) for D0, native/guard/tool, model turns/input/output tokens, build/load/unload/CPU/GPU time, peak RSS/VRAM, train/cal/eval/fit steps and failed attempts. Distinguish shared exact control reuse, original and new costs; resource dimensions do not compensate. Pilot proposed 18*64*2=2304 model case-arm exposures, 4608 model generation calls at 2 turns, 4608 modeled native calls at 2 calls, 1179648 max completion tokens, 16200 GPU seconds; D0, cal/fit/other stages are outside these totals and separately capped; if 3 turns required recalculate exact stage before dispatch (no automatic higher cap). 900s/128 exposures=7.03125s mean ceiling incl load, not guarantee. No data-volume-to-execution equivalence or unlimited expansion. No budget reset.",
+      "terminal": "Complete tier may be negative, no quality qualification. Hard failure stop; incomplete no full comparison; exact completed pairs only for paired gain, report missing; no automatic advance even if target met; separately authorized next stage."
+    },
+    "fixtureLimit": "Tests exercise conservative complete-tier/positive-gain advancement and exact matched replay branch; diagnostics/unchanged control reuse require frozen exact stage rules, not blanket permission."
   }
 }
