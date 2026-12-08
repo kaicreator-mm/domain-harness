@@ -10197,7 +10197,11 @@
         "G12-A03": "TECH_PASS",
         "CPM2-A10": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED_BUSINESS_PENDING",
         "G12-A04": "TECH_PASS",
-        "G12-A05": "TECH_PASS_SCOPED_NATIVE_NEUTRAL_COMPILER"
+        "G12-A05": "TECH_PASS_SCOPED_NATIVE_NEUTRAL_COMPILER",
+        "G12-A06": "TECH_PASS_SCOPED_ACTUAL_LAST_FFN_DOWN_FIT_AND_NATIVE_RELOAD",
+        "G12-A08": "TECH_PASS_SCOPED_LAST_FFN_DOWN_GGUF_NATIVE_RELOAD",
+        "G12-A07": "SCOPED_INTERNAL_LORA_EVIDENCE_REUSED_NO_ADDITIONAL_SWEEP",
+        "G12-A10": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED_BUSINESS_PENDING"
       },
       "cpm2A03": {
         "status": "TECH_PASS",
@@ -10491,6 +10495,88 @@
         ],
         "fit": "NOT_RUN",
         "business": "NOT_RUN"
+      },
+      "g12A06A08Terminal": {
+        "status": "TECH_PASS_SCOPED",
+        "evidenceLevel": "NATIVE_TECH_ACTUAL",
+        "head": "76c561624d4909b7bdf8c4c4e8626875a14b0743",
+        "receiptBlob": "af215a40df94015cf1df83b05ce7bbe47e498954",
+        "path": "examples/evolution/decision-model/model-processing/r54-g12-a06-reload/attempt-01/receipt.json",
+        "job": "job_01M9APJ60H00EYBZEJFW2Z3DNM",
+        "readbackJob": "job_01M9APKMVM00DBJQM8M0C2ZW9G",
+        "exitCode": 0,
+        "readbackExitCode": 0,
+        "readbackFiles": 13,
+        "rawReceiptSHA256": "86b67f78d5c38f70b5ac1fc54044a85ac27400a9d72399a728fe5c8c35f47f44",
+        "fit": {
+          "head": "457fdccbe2806cbf18d0c9e59a51d0ecb11cd89a",
+          "blob": "401df8d62cdca21d80f5eb0d68bf7962f268dcf3",
+          "path": "examples/evolution/decision-model/model-processing/r54-g12-a06-fit/attempt-02/fit.json",
+          "rawSHA256": "945356f1fb54672553065170d6bc6275a8f9b6fcddcbfda49d03fa62dd4226fa",
+          "updates": 8,
+          "parameters": 76800,
+          "train": 12,
+          "cal": 7,
+          "rank": 4,
+          "fullVocab": 262144,
+          "transportExit": 255,
+          "recoveredOriginal": true,
+          "readbackJob": "job_01M9AMB9Y800QRM2KEZHQHQZAQ"
+        },
+        "panel": {
+          "head": "421f59382577b33739a4ff7c91fa4d0bce5da2fe",
+          "blob": "7cb49c0124373f2fdf108458f20d32a9bc435877",
+          "rawSHA256": "ea1ecf57c28196312eec2752a9eefdf7d1c4ee33c78805a08e61a14e16209e37"
+        },
+        "priorNegative": {
+          "head": "802d8553fc3736260accf979750d5f47aff59a08",
+          "blob": "bcc2c66411505aeead4a3b0b5171ea57ad86ad04",
+          "status": "CPU_FIT_NEGATIVE_NATIVE_NOT_ADMITTED",
+          "predictedDeltaRMS": 0.00044143901322968304,
+          "updates": 8
+        },
+        "actual": {
+          "zeroExact": true,
+          "frozenGEGLUExact": true,
+          "frozenAttentionExact": true,
+          "actualDeltaRMS": 1.245830071522083,
+          "relativeRMS": 0.00017885673160306784,
+          "cosine": 0.9999999840229111,
+          "trainCE": [
+            4.818831203232367,
+            4.024273423253692
+          ],
+          "calCE": [
+            4.479517835479667,
+            4.1039938515386885
+          ],
+          "adapterSHA256": "a1d3103698b208df7a0ad37a5fc67ba11545629b3e6f1f08d79ab331e7f30073",
+          "baseUnchanged": true,
+          "gpuWallSeconds": 5.229335471001832,
+          "peakMiB": 7485,
+          "headroomMiB": 8660,
+          "releasedMiB": 0
+        },
+        "dispatch": "CLOSED_ON_PASS_NO_REDISPATCH",
+        "scope": "exact quantized base, rank4 last FFN down, neutral technical data; A06/A08 shared evidence, not separate runs",
+        "business": "NOT_RUN",
+        "heldout": "NOT_READ",
+        "qualification": "NOT_QUALIFIED"
+      },
+      "g12A07Disposition": {
+        "status": "SCOPED_INTERNAL_LORA_EVIDENCE_REUSED_NO_ADDITIONAL_SWEEP",
+        "evidenceHead": "76c561624d4909b7bdf8c4c4e8626875a14b0743",
+        "diagnosticHead": "b67425afd86d246218b2adc78651cd1d7ef11ebe",
+        "diagnosticBlob": "18a0a11cbed438604b809853a7f3038ba9fdef5a",
+        "reason": "Internal LoRA proven by A06/A08; no distinct necessary technical gap for that route. Additional head/semantic mechanisms not tested; tied-head isolation unestablished. No forced repeat; separately admit any future distinct gap.",
+        "additionalFitAttempts": 0,
+        "qualification": "NOT_QUALIFIED"
+      },
+      "g12TechnicalRecipe": {
+        "path": "examples/evolution/decision-model/model-processing/r54-g12-technical-recipe.md",
+        "blob": "0693b62177d2b064b240851860f155a67fe8abb6",
+        "status": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED",
+        "a10Closure": "NOT_COMPLETE_A09_B02_C03_PENDING"
       }
     },
     "nativeDependencyMutation": "NONE",
