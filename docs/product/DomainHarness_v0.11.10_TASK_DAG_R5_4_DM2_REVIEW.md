@@ -36,8 +36,15 @@ COMMON、CPM2、G12、CPM15、DOMAIN、COMPARE、DEPLOY。三个模型各 A01–
 - 不同证据层级 STATIC、FIXTURE_TEST、NATIVE_TECH_ACTUAL、BUSINESS_ACTUAL、INDEPENDENT_QUALIFIED 不可互换。
 - L03 以合成第四后端先验证增加/替换通路；不称实际第四模型验证。
 - 原模型 M158/M165/M172/M175/M179/M180 作为历史可复用证据，不能直接转移模型参数、token ID 或业务资格。
-- [机器合同](DomainHarness_v0.11.10_TASK_DAG_R5_4_DM2_REVIEW.json) candidate blob d25701779b12d5ace9199f9a3059a02935458565。
-- [经验校验与迁移/调度探针](../../examples/evolution/decision-model/model-processing/experience-contract.mjs) blob 682768e2689b8c06158520c3abff5095ccb29e2a，Node24.21.0 job_01M993W8P700BCRR4B29PS5GND EXIT0，42/42 合成结构/边界检查；不是 production scheduler、真实第四模型、模型训练或权限。
+- [机器合同](DomainHarness_v0.11.10_TASK_DAG_R5_4_DM2_REVIEW.json) candidate blob 6549926ff8496857ec2bdd929d262a1bdbe5d0cd。
+- [经验校验与迁移/调度探针](../../examples/evolution/decision-model/model-processing/experience-contract.mjs) blob 44501ff23c8ecee377e26f5196446a65a0fbfa2f，Node24.21.0 job_01M9A00R8X002V2HR8EZ2EDW9Z EXIT0，63/63 合成结构/边界检查；不是 production scheduler、真实第四模型、模型训练或权限。
 
 ## 4. 当前实际状态
-2B 完整权重 SHA256 已实际校验（1561318368 bytes），Gemma 下载中（候选记录快照 201326592/6975879296 bytes），同一已有 job job_01M9938BJ600NE57V3D7QHMK71。不重复下载。模型 GPU 与训练尚未执行。本候选静态检查 23/23，独立 review 未运行；主 DAG、原资格及 44/68 不变。
+2B 完整权重 SHA256 已实际校验（1561318368 bytes），Gemma 原 job job_01M9938BJ600NE57V3D7QHMK71 FAILED EXIT255；已核实新 job job_01M99ZZGQH00545FDZ5AV8B9M5 恢复下载，805306368/6975879296 bytes 快照。不重复下载。模型 GPU 与训练尚未执行。本候选静态检查 28/28，独立 review 未运行；主 DAG、原资格及 44/68 不变。
+
+## 5. #1861 两个P1定向整改（当前候选，未激活）
+- 审核 #1861/7506065075 REVISE_REQUIRED，P0=0/P1=2/P2=0；独立执行因平台阻塞未完成，不能据此激活。
+- P1-01：A01/A02/适用C02 显式 PASS/VERIFIED、BLOCKED/UNKNOWN、exact NO_GO。预算耗尽/明确不兼容凭精确证据路由 A03 TECH_NO_GO_TERMINAL，无需GPU；下游 scoped SKIPPED_TECH_NO_GO/A10可形成边界，不替代原业务见证。中断且预算仍可用保持 BLOCKED，不自动重派；先验证已封存前缀、累计预算与锁，再按已有权威恢复。
+- P1-02：X02 仅接受精确 scope/注册模型集真实 BASELINE_TERMINAL 或全体 exact TECH_NO_GO；单个或部分 no-go 为 PARTIAL_TECH_NEGATIVE_ONLY，不是比较完成。当前 pending+授权+正向前驱才可启动技术实验；终态不重复派发；漂移需另建精确当前记录。L02 仍只接受该候选真实业务基线及原见证、实测设备门，未采用。
+- 实际 Node24.21.0 63/63 fixture tests (EXIT0)，28/28 累计结构检查（历史及新定向条件）；Builder证据非独立验收。
+- 已真实恢复既有获取作业：2B完整文件重哈希通过；Gemma已封存前缀671088640字节校验，25165824字节未封存尾部单独保留，保守按第一次完整可能响应6975879296字节、整个旧job841秒记账；剩余预算内第二次range下载，最新805306368/6975879296字节，未完整验证。无新GPU或训练。
