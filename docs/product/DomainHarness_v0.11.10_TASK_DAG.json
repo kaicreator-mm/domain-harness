@@ -11998,8 +11998,8 @@
           ]
         },
         "water-hardness": {
-          "state": "D01_SCOPED_PREREGISTRATION_FROZEN_REALIZATION_PENDING",
-          "generatedTrain": 0,
+          "state": "D01_SCOPED_PREREGISTRATION_FROZEN_CANDIDATE_REALIZATION_STARTED",
+          "generatedTrain": 40,
           "generatedCal": 0,
           "generatedDev": 0,
           "independent": "NOT_AUTHORED_NOT_READ",
@@ -12014,7 +12014,20 @@
           "plannedDevelopmentFamilies": 2250,
           "plannedDevelopmentCases": 4500,
           "plannedPilotCases": 450,
-          "dispatch": false
+          "dispatch": false,
+          "generatedFamilies": 20,
+          "sealedTrain": 0,
+          "actualNativeCandidateStatusChecks": 40,
+          "pilot01": {
+            "receiptPath": "examples/evolution/decision-model/r55-water/pilot-01-native-check.json",
+            "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED"
+          },
+          "pending": [
+            "semantic lineage audit",
+            "remaining pilot realization",
+            "strong D0 and matched protocol",
+            "finite exact dispatch"
+          ]
         },
         "workshop-planning": {
           "state": "D01_PENDING",
