@@ -12859,6 +12859,19 @@
           "admitted": 0,
           "semanticSealed": false,
           "dispatch": false
+        },
+        "catalogOriginalReplay": {
+          "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b001-catalog-native-replay.json",
+          "actualHostExecutions": 500,
+          "nativePreviewCalls": 800,
+          "zeroCallAsks": 52,
+          "nativeFactsAndArithmeticMatches": 500,
+          "semanticAssessment": "NOT_RUN",
+          "cumulativeNativeExecutions": 6000,
+          "cumulativeFullNativeMatchesOriginalReferencesExcludingCatalogSemanticAssessment": 5700,
+          "cumulativeNativeMatchesIncludingBlockedReasonCorrections": 6000,
+          "admitted": 0,
+          "dispatch": false
         }
       }
     },
