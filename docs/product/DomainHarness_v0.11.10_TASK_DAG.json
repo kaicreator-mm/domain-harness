@@ -10577,6 +10577,24 @@
         "blob": "0693b62177d2b064b240851860f155a67fe8abb6",
         "status": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED",
         "a10Closure": "NOT_COMPLETE_A09_B02_C03_PENDING"
+      },
+      "cpm15Currentness": {
+        "status": "STATIC_CURRENTNESS_PASS_HISTORICAL_TECH_REUSE_CANDIDATE",
+        "path": "examples/evolution/decision-model/model-processing/r54-cpm15-currentness-receipt.json",
+        "blob": "2ce1293d806449ed6bf895e67a65613a78ed45bc",
+        "job": "job_01M9AQJ38F00R6BSND726P6E7H",
+        "exitCode": 0,
+        "priorReceiptBlob": "8e80fe09ef2526b68f77c647bfd153f0cfef0d11",
+        "priorReceiptSHA256": "cbdb82b98ed9f082253a448b6573b03413f494e7fda1f8160198f2d154b7c8d3",
+        "actual": {
+          "bytes": 9115883936,
+          "sha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+          "seconds": 16.0973592190021,
+          "libraries": 22
+        },
+        "dispatch": "NO_GPU_REDISPATCH_MATCHING_HISTORICAL_TERMINAL",
+        "next": "Reconcile A02/C02 applicable static prerequisites and scoped A03 reuse; inventory historical adapter evidence; distinct gaps only",
+        "qualification": "NOT_QUALIFIED"
       }
     },
     "nativeDependencyMutation": "NONE",
