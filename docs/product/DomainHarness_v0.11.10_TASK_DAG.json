@@ -11942,20 +11942,34 @@
           }
         },
         "repair-quote": {
-          "state": "D01_PENDING",
+          "state": "D01_SCOPED_PREREGISTRATION_FROZEN_REALIZATION_PENDING",
           "generatedTrain": 0,
           "generatedCal": 0,
           "generatedDev": 0,
           "independent": "NOT_AUTHORED_NOT_READ",
-          "actualModelCalls": 0
+          "actualModelCalls": 0,
+          "scopePath": "examples/evolution/decision-model/r55-repair/scope.json",
+          "familyPlanPath": "examples/evolution/decision-model/r55-repair/family-plan.json",
+          "plannedDevelopmentFamilies": 2250,
+          "plannedDevelopmentCases": 4500,
+          "plannedPilotCases": 450,
+          "actualNativeTechnicalCalls": 8,
+          "dispatch": false
         },
         "air-quality": {
-          "state": "D01_PENDING",
+          "state": "D01_SCOPED_PREREGISTRATION_FROZEN_REALIZATION_PENDING",
           "generatedTrain": 0,
           "generatedCal": 0,
           "generatedDev": 0,
           "independent": "NOT_AUTHORED_NOT_READ",
-          "actualModelCalls": 0
+          "actualModelCalls": 0,
+          "scopePath": "examples/evolution/decision-model/r55-air/scope.json",
+          "familyPlanPath": "examples/evolution/decision-model/r55-air/family-plan.json",
+          "plannedDevelopmentFamilies": 2250,
+          "plannedDevelopmentCases": 4500,
+          "plannedPilotCases": 450,
+          "actualNativeTechnicalCalls": 8,
+          "dispatch": false
         },
         "water-hardness": {
           "state": "D01_PENDING",
