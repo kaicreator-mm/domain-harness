@@ -12839,6 +12839,26 @@
           "semanticSealed": false,
           "admitted": 0,
           "dispatch": false
+        },
+        "fixInspection": {
+          "status": "BLOCKED_FIX_SOURCE_BINDING_CONTENT_INSPECTED",
+          "intakeReceipt": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b001-fix-intake.json",
+          "nativeReceipt": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b001-fix-native-check.json",
+          "recoveredOriginalMarkdown": 2,
+          "recoveredOriginalStructuralCases": 1000,
+          "sourceBindingIssues": 6,
+          "revisedReasonLabels": 300,
+          "priorNativeReasonMatches": 300,
+          "newRepairActualExecutions": 500,
+          "newRepairMatches": 500,
+          "cumulativeNativeExecutions": 5500,
+          "cumulativeOriginalFullMatches": 5200,
+          "cumulativeMatchesIncludingBlockedRevisedLabels": 5500,
+          "catalogActualReplayPending": 500,
+          "formalFixAccepted": false,
+          "admitted": 0,
+          "semanticSealed": false,
+          "dispatch": false
         }
       }
     },
