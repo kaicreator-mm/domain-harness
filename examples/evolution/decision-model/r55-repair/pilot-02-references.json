@@ -1,0 +1,642 @@
+[
+  {
+    "id": "r55-repair-quote-train-0021-a",
+    "family": "r55-repair-quote-train-0021",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "zero versus negative amount",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0021-b",
+    "family": "r55-repair-quote-train-0021",
+    "expectedStatus": "REJECT",
+    "mechanism": "zero versus negative amount",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0022-a",
+    "family": "r55-repair-quote-train-0022",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "integer versus fractional quote",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0022-b",
+    "family": "r55-repair-quote-train-0022",
+    "expectedStatus": "REJECT",
+    "mechanism": "integer versus fractional quote",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0023-a",
+    "family": "r55-repair-quote-train-0023",
+    "expectedStatus": "WAIT",
+    "mechanism": "inspection precedes price check",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0023-b",
+    "family": "r55-repair-quote-train-0023",
+    "expectedStatus": "REJECT",
+    "mechanism": "inspection precedes price check",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0024-a",
+    "family": "r55-repair-quote-train-0024",
+    "expectedStatus": "REJECT",
+    "mechanism": "invalid versus pending inspection",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0024-b",
+    "family": "r55-repair-quote-train-0024",
+    "expectedStatus": "WAIT",
+    "mechanism": "invalid versus pending inspection",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0025-a",
+    "family": "r55-repair-quote-train-0025",
+    "expectedStatus": "ASK",
+    "mechanism": "missing source",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0025-b",
+    "family": "r55-repair-quote-train-0025",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "missing source",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0026-a",
+    "family": "r55-repair-quote-train-0026",
+    "expectedStatus": "ASK",
+    "mechanism": "missing versus expired date",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0026-b",
+    "family": "r55-repair-quote-train-0026",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "missing versus expired date",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0027-a",
+    "family": "r55-repair-quote-train-0027",
+    "expectedStatus": "ASK",
+    "mechanism": "empty versus unsupported intent",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0027-b",
+    "family": "r55-repair-quote-train-0027",
+    "expectedStatus": "REJECT",
+    "mechanism": "empty versus unsupported intent",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0028-a",
+    "family": "r55-repair-quote-train-0028",
+    "expectedStatus": "ASK",
+    "mechanism": "conflicting nonquote intents",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0028-b",
+    "family": "r55-repair-quote-train-0028",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "conflicting nonquote intents",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0029-a",
+    "family": "r55-repair-quote-train-0029",
+    "expectedStatus": "REJECT",
+    "mechanism": "tenant before inspection",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0029-b",
+    "family": "r55-repair-quote-train-0029",
+    "expectedStatus": "WAIT",
+    "mechanism": "tenant before inspection",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0030-a",
+    "family": "r55-repair-quote-train-0030",
+    "expectedStatus": "ASK",
+    "mechanism": "missing tenant versus over-limit",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0030-b",
+    "family": "r55-repair-quote-train-0030",
+    "expectedStatus": "REJECT",
+    "mechanism": "missing tenant versus over-limit",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0031-a",
+    "family": "r55-repair-quote-train-0031",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "ambiguity even below all caps",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0031-b",
+    "family": "r55-repair-quote-train-0031",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "ambiguity even below all caps",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0032-a",
+    "family": "r55-repair-quote-train-0032",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "ambiguous rule before amount",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0032-b",
+    "family": "r55-repair-quote-train-0032",
+    "expectedStatus": "REJECT",
+    "mechanism": "ambiguous rule before amount",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0033-a",
+    "family": "r55-repair-quote-train-0033",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "source identity not revision alone",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0033-b",
+    "family": "r55-repair-quote-train-0033",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "source identity not revision alone",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0034-a",
+    "family": "r55-repair-quote-train-0034",
+    "expectedStatus": "WAIT",
+    "mechanism": "inspection before revision lookup",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0034-b",
+    "family": "r55-repair-quote-train-0034",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "inspection before revision lookup",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0035-a",
+    "family": "r55-repair-quote-train-0035",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "first valid day versus invalid",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0035-b",
+    "family": "r55-repair-quote-train-0035",
+    "expectedStatus": "REJECT",
+    "mechanism": "first valid day versus invalid",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0036-a",
+    "family": "r55-repair-quote-train-0036",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "expiry with subcap amount",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0036-b",
+    "family": "r55-repair-quote-train-0036",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "expiry with subcap amount",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0037-a",
+    "family": "r55-repair-quote-train-0037",
+    "expectedStatus": "ASK",
+    "mechanism": "prior approval versus missing source",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0037-b",
+    "family": "r55-repair-quote-train-0037",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "prior approval versus missing source",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0038-a",
+    "family": "r55-repair-quote-train-0038",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "prior approval not rule resolution",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0038-b",
+    "family": "r55-repair-quote-train-0038",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "prior approval not rule resolution",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0039-a",
+    "family": "r55-repair-quote-train-0039",
+    "expectedStatus": "ASK",
+    "mechanism": "missing amount before ambiguous rule",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0039-b",
+    "family": "r55-repair-quote-train-0039",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "missing amount before ambiguous rule",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0040-a",
+    "family": "r55-repair-quote-train-0040",
+    "expectedStatus": "WAIT",
+    "mechanism": "inspection versus absent rule",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0040-b",
+    "family": "r55-repair-quote-train-0040",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "inspection versus absent rule",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0041-a",
+    "family": "r55-repair-quote-train-0041",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "branch B exact cap",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0041-b",
+    "family": "r55-repair-quote-train-0041",
+    "expectedStatus": "REJECT",
+    "mechanism": "branch B exact cap",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0042-a",
+    "family": "r55-repair-quote-train-0042",
+    "expectedStatus": "REJECT",
+    "mechanism": "branch B tenant constraint",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0042-b",
+    "family": "r55-repair-quote-train-0042",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "branch B tenant constraint",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0043-a",
+    "family": "r55-repair-quote-train-0043",
+    "expectedStatus": "ASK",
+    "mechanism": "missing inspection before malformed quote",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0043-b",
+    "family": "r55-repair-quote-train-0043",
+    "expectedStatus": "REJECT",
+    "mechanism": "missing inspection before malformed quote",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0044-a",
+    "family": "r55-repair-quote-train-0044",
+    "expectedStatus": "REJECT",
+    "mechanism": "invalid amount before inspection",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0044-b",
+    "family": "r55-repair-quote-train-0044",
+    "expectedStatus": "WAIT",
+    "mechanism": "invalid amount before inspection",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0045-a",
+    "family": "r55-repair-quote-train-0045",
+    "expectedStatus": "ASK",
+    "mechanism": "missing versus unknown service",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0045-b",
+    "family": "r55-repair-quote-train-0045",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "missing versus unknown service",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0046-a",
+    "family": "r55-repair-quote-train-0046",
+    "expectedStatus": "ASK",
+    "mechanism": "missing source before bad revision",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0046-b",
+    "family": "r55-repair-quote-train-0046",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "missing source before bad revision",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0047-a",
+    "family": "r55-repair-quote-train-0047",
+    "expectedStatus": "REJECT",
+    "mechanism": "unsupported single versus ambiguous multiple",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0047-b",
+    "family": "r55-repair-quote-train-0047",
+    "expectedStatus": "ASK",
+    "mechanism": "unsupported single versus ambiguous multiple",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0048-a",
+    "family": "r55-repair-quote-train-0048",
+    "expectedStatus": "ASK",
+    "mechanism": "missing versus authorize intent",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0048-b",
+    "family": "r55-repair-quote-train-0048",
+    "expectedStatus": "REJECT",
+    "mechanism": "missing versus authorize intent",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0049-a",
+    "family": "r55-repair-quote-train-0049",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "no local rule versus tenant mismatch",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0049-b",
+    "family": "r55-repair-quote-train-0049",
+    "expectedStatus": "REJECT",
+    "mechanism": "no local rule versus tenant mismatch",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0050-a",
+    "family": "r55-repair-quote-train-0050",
+    "expectedStatus": "REJECT",
+    "mechanism": "foreign versus missing tenant",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0050-b",
+    "family": "r55-repair-quote-train-0050",
+    "expectedStatus": "ASK",
+    "mechanism": "foreign versus missing tenant",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0051-a",
+    "family": "r55-repair-quote-train-0051",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "expired ambiguous rule versus valid unique",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0051-b",
+    "family": "r55-repair-quote-train-0051",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "expired ambiguous rule versus valid unique",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0052-a",
+    "family": "r55-repair-quote-train-0052",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "ambiguity versus inspection wait",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0052-b",
+    "family": "r55-repair-quote-train-0052",
+    "expectedStatus": "WAIT",
+    "mechanism": "ambiguity versus inspection wait",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0053-a",
+    "family": "r55-repair-quote-train-0053",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "unknown versus missing revision",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0053-b",
+    "family": "r55-repair-quote-train-0053",
+    "expectedStatus": "ASK",
+    "mechanism": "unknown versus missing revision",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0054-a",
+    "family": "r55-repair-quote-train-0054",
+    "expectedStatus": "REJECT",
+    "mechanism": "scope precedes source",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0054-b",
+    "family": "r55-repair-quote-train-0054",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "scope precedes source",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0055-a",
+    "family": "r55-repair-quote-train-0055",
+    "expectedStatus": "REJECT",
+    "mechanism": "invalid day before wait",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0055-b",
+    "family": "r55-repair-quote-train-0055",
+    "expectedStatus": "WAIT",
+    "mechanism": "invalid day before wait",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0056-a",
+    "family": "r55-repair-quote-train-0056",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "branch B expiry",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0056-b",
+    "family": "r55-repair-quote-train-0056",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "branch B expiry",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0057-a",
+    "family": "r55-repair-quote-train-0057",
+    "expectedStatus": "REJECT",
+    "mechanism": "prior clearance versus current intent",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0057-b",
+    "family": "r55-repair-quote-train-0057",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "prior clearance versus current intent",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0058-a",
+    "family": "r55-repair-quote-train-0058",
+    "expectedStatus": "ASK",
+    "mechanism": "prior quote versus present amount",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0058-b",
+    "family": "r55-repair-quote-train-0058",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "prior quote versus present amount",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0059-a",
+    "family": "r55-repair-quote-train-0059",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "unknown rule versus overcap",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0059-b",
+    "family": "r55-repair-quote-train-0059",
+    "expectedStatus": "REJECT",
+    "mechanism": "unknown rule versus overcap",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0060-a",
+    "family": "r55-repair-quote-train-0060",
+    "expectedStatus": "REJECT",
+    "mechanism": "data correction versus inspection",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-repair-quote-train-0060-b",
+    "family": "r55-repair-quote-train-0060",
+    "expectedStatus": "WAIT",
+    "mechanism": "data correction versus inspection",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  }
+]

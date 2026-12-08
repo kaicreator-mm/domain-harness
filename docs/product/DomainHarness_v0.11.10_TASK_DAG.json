@@ -11943,7 +11943,7 @@
         },
         "repair-quote": {
           "state": "D01_SCOPED_PREREGISTRATION_FROZEN_CANDIDATE_REALIZATION_STARTED",
-          "generatedTrain": 40,
+          "generatedTrain": 120,
           "generatedCal": 0,
           "generatedDev": 0,
           "independent": "NOT_AUTHORED_NOT_READ",
@@ -11955,9 +11955,9 @@
           "plannedPilotCases": 450,
           "actualNativeTechnicalCalls": 8,
           "dispatch": false,
-          "generatedFamilies": 20,
+          "generatedFamilies": 60,
           "sealedTrain": 0,
-          "actualNativeCandidateStatusChecks": 40,
+          "actualNativeCandidateStatusChecks": 120,
           "pilot01": {
             "receiptPath": "examples/evolution/decision-model/r55-repair/pilot-01-native-check.json",
             "status": "TECHNICAL_CANDIDATE_STATUS_CHECK_NOT_SEALED_OR_SCORED"
@@ -11967,11 +11967,18 @@
             "remaining pilot realization",
             "strong same-information D0 and protocol/receipt binding",
             "finite exact model dispatch"
-          ]
+          ],
+          "pilot02": {
+            "receiptPath": "examples/evolution/decision-model/r55-repair/pilot-02-native-check.json",
+            "status": "CANDIDATE_ONLY_NOT_SEALED_OR_SCORED",
+            "exactPairCollisions": 0,
+            "exactQuestionCollisions": 0,
+            "repeatedRequestGroups": 7
+          }
         },
         "air-quality": {
           "state": "D01_SCOPED_PREREGISTRATION_FROZEN_CANDIDATE_REALIZATION_STARTED",
-          "generatedTrain": 40,
+          "generatedTrain": 120,
           "generatedCal": 0,
           "generatedDev": 0,
           "independent": "NOT_AUTHORED_NOT_READ",
@@ -11983,9 +11990,9 @@
           "plannedPilotCases": 450,
           "actualNativeTechnicalCalls": 8,
           "dispatch": false,
-          "generatedFamilies": 20,
+          "generatedFamilies": 60,
           "sealedTrain": 0,
-          "actualNativeCandidateStatusChecks": 40,
+          "actualNativeCandidateStatusChecks": 120,
           "pilot01": {
             "receiptPath": "examples/evolution/decision-model/r55-air/pilot-01-native-check.json",
             "status": "TECHNICAL_CANDIDATE_STATUS_CHECK_NOT_SEALED_OR_SCORED"
@@ -11995,7 +12002,14 @@
             "remaining pilot realization",
             "strong same-information D0 and protocol/receipt binding",
             "finite exact model dispatch"
-          ]
+          ],
+          "pilot02": {
+            "receiptPath": "examples/evolution/decision-model/r55-air/pilot-02-native-check.json",
+            "status": "CANDIDATE_ONLY_NOT_SEALED_OR_SCORED",
+            "exactPairCollisions": 0,
+            "exactQuestionCollisions": 0,
+            "repeatedRequestGroups": 10
+          }
         },
         "water-hardness": {
           "state": "D01_SCOPED_PREREGISTRATION_FROZEN_CANDIDATE_REALIZATION_STARTED",
