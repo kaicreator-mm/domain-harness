@@ -11928,9 +11928,9 @@
           },
           "pending": [
             "Shared mechanism adjudication and split seal",
-            "Independent semantic assessment including two conditional handoff issues",
-            "Live server endpoint template/token parity and actual GPU wall/lease control; offline pinned vocabulary/template verified",
-            "Freeze finite cumulative caps and paired gain/retention criteria",
+            "Independent semantic assessor to confirm conditional handoff wording and full business artifact relevance/completeness; technical renderer available",
+            "Live server endpoint template/token parity and actual GPU wall/lease control",
+            "Freeze finite cumulative caps, paired gain/retention criteria and actual evaluator evidence binding",
             "Actual D0 paired tier and residual admission before model dispatch"
           ],
           "sealedCal": 0,
@@ -11950,7 +11950,7 @@
             "dev64Unchanged": true
           },
           "matchedProtocol": {
-            "path": "examples/evolution/decision-model/r55-catalog/matched-protocol-draft-v5.json",
+            "path": "examples/evolution/decision-model/r55-catalog/matched-protocol-draft-v6.json",
             "status": "DRAFT_NOT_FROZEN_NOT_DISPATCHABLE"
           },
           "matchedContinuationTechnical": {
@@ -12078,6 +12078,31 @@
             "gpuLoads": 0,
             "generationCalls": 0,
             "serverEndpointParity": false,
+            "dispatch": false
+          },
+          "businessBriefTechnical": {
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/business-brief-receipt.json",
+            "executions": 32,
+            "nativeCalls": 52,
+            "conditionalChecks": 8,
+            "briefGuards": 32,
+            "compilerGuards": 182,
+            "permutationChecks": 30,
+            "status": "TECHNICAL_BUSINESS_BRIEF_NOT_MODEL_SCORE",
+            "dispatch": false
+          },
+          "pairedAccountingTechnical": {
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/paired-accounting-receipt.json",
+            "positive": 4,
+            "negative": 15,
+            "status": "TECHNICAL_ONLY",
+            "dispatch": false
+          },
+          "cacheMaintenance": {
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/v100-cache-maintenance-receipt.json",
+            "recoveredAllocatedBytes": 8368332800,
+            "preservedExact": 4,
+            "status": "COMPLETE_SCOPED_CLEANUP",
             "dispatch": false
           }
         },
