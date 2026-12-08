@@ -1,0 +1,324 @@
+{
+  "schema": "dh-r54-a04-a05-terminal/v1",
+  "status": "TECH_PASS",
+  "scope": [
+    "CPM2-A04",
+    "CPM2-A05"
+  ],
+  "activeHead": "e814904dd499a7491aa381a5918a91df2b228ddc",
+  "owner": 7509810406,
+  "prior": {
+    "head": "691358a36e7706c8d21712e88bf92073d6ef17da",
+    "blob": "4d23914fe27e1289761b19ea253f83c595b63100",
+    "receipt": "63840fe73d9b0f32c515a71ecbe2af656e5d4009f87d6445684b3ad06776caff",
+    "job": "job_01M9AACP1J00YDTTCW9K95RR5J",
+    "exit": 1,
+    "negative": "long 2009<2048; raw template has trailing newline; capture not run",
+    "short": {
+      "id": "short",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "1. Red\n2. Blue\n3. Green\n4. Yellow\n5. Black\n6. White\n7. Orange\n8. Purple\n9. Pink\n10. Brown\n11. Gray\n12. Cyan"
+            }
+          }
+        ],
+        "created": 1796716526,
+        "model": "r54-cpm2",
+        "system_fingerprint": "b0-unknown",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 48,
+          "prompt_tokens": 28,
+          "total_tokens": 76,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-Y9gtTje4MMTviOoelejH4LdNzu6XyHEt",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 28,
+          "prompt_ms": 62.063,
+          "prompt_per_token_ms": 2.2165357142857145,
+          "prompt_per_second": 451.1544720687043,
+          "predicted_n": 48,
+          "predicted_ms": 252.656,
+          "predicted_per_token_ms": 5.375659574468085,
+          "predicted_per_second": 186.02368437717686
+        }
+      },
+      "wall": 0.3367223989989725,
+      "templateTokens": 28,
+      "templateSHA256": "db11597b3b315e162db33922fd615b2c03b44ef822806bee7c6ab08cb2e96aff"
+    }
+  },
+  "repair": {
+    "head": "9e1a094311e1ee8c5825682dc908b11ce8008817",
+    "packBlob": "163473d205e1a08791db0490fa453abecefa9cba",
+    "comment": 7510223713,
+    "sourceBlob": "13c6a09d402e62a90a88b7f7d8371154b5691bfb",
+    "job": "job_01M9AAH5GE00F23SRBYPDRWSKQ",
+    "exit": 0,
+    "rawPath": "/home/cc/.cache/domain-harness/v01110/r54-cpm2-a04-a05/attempt-02",
+    "actual": {
+      "status": "TECH_PASS",
+      "gpuWallSeconds": 2.9421507449987985,
+      "initial": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "final": {
+        "name": "Tesla V100-SXM2-16GB",
+        "totalMiB": 16384,
+        "usedMiB": 0,
+        "freeMiB": 16145
+      },
+      "peakMiB": 2221,
+      "headroomMiB": 13924,
+      "samples": 29,
+      "perf": {
+        "label": "long",
+        "usage": {
+          "completion_tokens": 48,
+          "prompt_tokens": 2189,
+          "total_tokens": 2237,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "wallSeconds": 0.6875161240004672,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 2189,
+          "prompt_ms": 415.362,
+          "prompt_per_token_ms": 0.1897496573777981,
+          "prompt_per_second": 5270.101742576355,
+          "predicted_n": 48,
+          "predicted_ms": 265.714,
+          "predicted_per_token_ms": 5.653489361702127,
+          "predicted_per_second": 176.88191062571033
+        }
+      },
+      "residency": {
+        "offloadedLayers": [
+          [
+            "43",
+            "43"
+          ]
+        ],
+        "modelBuffersMiB": [
+          [
+            "CUDA0",
+            1484.08
+          ]
+        ],
+        "kvBuffersMiB": [
+          [
+            "CUDA0",
+            168
+          ]
+        ],
+        "computeBuffersMiB": [
+          [
+            "CUDA0",
+            157.01
+          ],
+          [
+            "CUDA_Host",
+            17.01
+          ]
+        ],
+        "gpuModelMiB": 1484.08,
+        "context": 4096,
+        "parallel": 1
+      },
+      "capture": {
+        "rows": 6,
+        "targets": 20,
+        "trainTargets": 13,
+        "calTargets": 7,
+        "eogIds": [
+          130073
+        ],
+        "httpCppTokenParity": true,
+        "compiledDigest": "31336ebb9d049d124767610109dc87636de72a6b164a35906681fca704d70d70",
+        "captureBytes": 10608640,
+        "captureSHA256": "d5dc3deee0e9219e0ee07f02ecd606a35c5ae419de1b3f3a8f69176142ba3947"
+      },
+      "captureResidency": {
+        "weights": [
+          [
+            "CUDA0",
+            1484.08
+          ]
+        ],
+        "kv": [
+          [
+            "CUDA0",
+            21
+          ]
+        ],
+        "context": 512
+      },
+      "error": null,
+      "pins": {
+        "modelSha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+        "modelBytes": 1561318368,
+        "directorySha256": "66e55083fa5b479825c26712d1b2ec777ab07dcc4bd70c65857d186573d6c178",
+        "directorySource": "E24 actual inventory; whole file rehash matches",
+        "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+        "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+        "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+        "libraries": 22
+      },
+      "files": {
+        "capture.log": "9d5ce9834e9b9cf54a3a9b938b946f3f937d069febf133df3cfa8842b1b0bf75",
+        "T03.full": "231507f777895bf532930134c349ac9b55b5f01ad19ea4585b67e5ccbe6b19d1",
+        "T03.prompt": "8c9089a517e54630b45c01e20a00ba4b936a0ec509ca0311c7c2e5fc0a42861b",
+        "native-tokens.json": "0f95ca14ab2fe4e6c6b709228738026d90ed8b4cbdc66f72751a82433a82901d",
+        "capture.tsv": "3df943d268fa9584855264b067d3fd9ddf7b0268612d77f7e0bf1171fcac1fcd",
+        "T04.full": "177af490aba6c48b6e518103539d8b8baee6d77d839fc8a3244485f3a21b5c3b",
+        "T04.prompt": "b586e157e123058199d2f36f4d5201103d3ea581c31345f1e7d2242e46fd51d3",
+        "C02.prompt": "4608d645fb03385c5d3f45e59dce82886bfba88dfc65da11ae6d3863ef9f7022",
+        "start.json": "712d98ddb92892951658894f2dffc362af8e4d6efc492fe3e4e8e8d2c26f85e3",
+        "server-args.json": "2fcd86cee248bbbc6a290ca6675d5281072e6ef0a14048c4aecf4be68214a84f",
+        "server.log": "7701bb5a7dd6f16c6d64634309445299441c8496a0003b64371c3096072f4a6b",
+        "capture.bin": "d5dc3deee0e9219e0ee07f02ecd606a35c5ae419de1b3f3a8f69176142ba3947",
+        "T01.prompt": "36a76fcfe19efea6858e6326aa1a14c50e628ebcade75786a5f883b1c349dc51",
+        "T01.full": "b707f424b276c06461d5c0fa287fc16719eaaa372701343f4fede18f600b6332",
+        "gpu.csv": "c36b7af9dcdac6458d2254ae22032d3dff668862eeee114c1cd4c840f2980e46",
+        "compiled.json": "f1c07cf6997cdf91226d6c5c29a661885e9829ab4be1a405e833df02f849e33d",
+        "long.json": "f292015f08caa92a47dbfaa4b8c8f65bcb7d4c02f72591aa0955c1d9c9978615",
+        "C02.full": "2155a2d0bfff98321a060b06b7cf952731d5a55f1725638b8f498fbc4e0743ad",
+        "T02.full": "df6b6509c11f594c5d377ace93b6571339e7b19819a555f93b7cc4828de9cd14",
+        "T02.prompt": "fd1f22ba6587dbaacb5365e263e0d115814e676ee12dc68a44c7d4ac7926fd2b",
+        "template-tail.json": "0ad60d62b97b818c4cb0f98c23bcc4f292d45a2f0d59e35889c56971876918d8",
+        "manifest.txt": "65cb776c35465b692b821f661ab68a1d77f2261e75fac96fdfb0ee9cff0811a6",
+        "C01.prompt": "4cbc00658834bfc5d8f42b43b661238b3ff910b072cef8b1cc17f1f3eee3f209",
+        "tokens.tsv": "de7dead42d740b6df090a18a2bac0e58879d0f63ab660c1fd5c3291530973149",
+        "C01.full": "27bfec1f5aefcf89fbee60bbd511498b8f333b750c757152343cbe8e07e00882"
+      },
+      "fit": "NOT_RUN",
+      "business": "NOT_RUN"
+    },
+    "readbackJob": "job_01M9AAJ2TF00Q4R68EEC4S3779",
+    "readback": {
+      "status": "PASS",
+      "receiptSHA256": "fe1c6cf2efe9298fab30d1a1b64b99d03233f0dbb03eae98baf5982296ea59b1",
+      "filesVerified": 25,
+      "finiteFloat32Values": 2652160,
+      "captureSHA256": "d5dc3deee0e9219e0ee07f02ecd606a35c5ae419de1b3f3a8f69176142ba3947",
+      "trainIds": [
+        "T01",
+        "T02",
+        "T03",
+        "T04"
+      ],
+      "calIds": [
+        "C01",
+        "C02"
+      ],
+      "targetsByRow": [
+        {
+          "id": "T01",
+          "split": "train",
+          "targets": 4
+        },
+        {
+          "id": "T02",
+          "split": "train",
+          "targets": 3
+        },
+        {
+          "id": "T03",
+          "split": "train",
+          "targets": 3
+        },
+        {
+          "id": "T04",
+          "split": "train",
+          "targets": 3
+        },
+        {
+          "id": "C01",
+          "split": "cal",
+          "targets": 3
+        },
+        {
+          "id": "C02",
+          "split": "cal",
+          "targets": 4
+        }
+      ],
+      "templateTail": [
+        {
+          "id": "T01",
+          "rawFullTokens": 23,
+          "trimmedFullTokens": 22,
+          "excludedFormattingToken": 220,
+          "lastSupervisedCandidate": 130073
+        },
+        {
+          "id": "T02",
+          "rawFullTokens": 22,
+          "trimmedFullTokens": 21,
+          "excludedFormattingToken": 220,
+          "lastSupervisedCandidate": 130073
+        },
+        {
+          "id": "T03",
+          "rawFullTokens": 22,
+          "trimmedFullTokens": 21,
+          "excludedFormattingToken": 220,
+          "lastSupervisedCandidate": 130073
+        },
+        {
+          "id": "T04",
+          "rawFullTokens": 22,
+          "trimmedFullTokens": 21,
+          "excludedFormattingToken": 220,
+          "lastSupervisedCandidate": 130073
+        },
+        {
+          "id": "C01",
+          "rawFullTokens": 22,
+          "trimmedFullTokens": 21,
+          "excludedFormattingToken": 220,
+          "lastSupervisedCandidate": 130073
+        },
+        {
+          "id": "C02",
+          "rawFullTokens": 24,
+          "trimmedFullTokens": 23,
+          "excludedFormattingToken": 220,
+          "lastSupervisedCandidate": 130073
+        }
+      ],
+      "cleanUnload": true
+    }
+  },
+  "budget": {
+    "attempts": 2,
+    "builds": 1,
+    "generationRequests": 3,
+    "gpuWallSeconds": 5.290192489997935,
+    "cumulativeCeiling": 300,
+    "closed": "ON_PASS_NO_REDISPATCH",
+    "fitUpdates": 0
+  },
+  "experience": {
+    "id": "E37",
+    "evidenceLevel": "NATIVE_TECH_ACTUAL",
+    "method": "Native template HTTP rendering/tokenization paired with C++ vocabulary EOG and actual frozen head capture. Preserve raw full template; remove exactly terminal formatting newline only if native retokenization equals exact prefix of raw IDs and actual EOG validates. Preflight actual token count instead of approximate repeated text length. Reuse one native compiled executable and record first failure without relaxing thresholds. Separate 4K benchmark and 512-token capture, 4 train/2 cal and shifted targets exact.",
+    "limits": "Neutral lexical fixtures only, not business/family-generalization evidence. 48-token single probes not stable benchmark. Capture verified finite/identity/position, native head algebra and zero-scale/fitted reload still to verify in A06/A08. No fit, heldout, business, qualification."
+  },
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ"
+}
