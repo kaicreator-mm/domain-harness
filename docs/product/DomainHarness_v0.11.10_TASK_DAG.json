@@ -10831,7 +10831,7 @@
         },
         "qualification": "NOT_QUALIFIED",
         "correction": {
-          "status": "CURRENT_BOUNDED_CORRECTION_NOT_RUN",
+          "status": "PRE_LEASE_DENIED_NO_GPU_ATTEMPT_CONSUMED",
           "path": "examples/evolution/decision-model/model-processing/r54-cpm15-e57/correction-dispatch.json",
           "blob": "916b13a21ac5fa49364773cbb8fcba8f0ec70ea1",
           "source": "47cf976a55b9703c2a652ddb9382852dab416d9a",
@@ -10849,7 +10849,28 @@
             "newGeneration": 0,
             "downloadBytes": 0,
             "minimumHeadroomMiB": 1024
-          }
+          },
+          "denialPath": "examples/evolution/decision-model/model-processing/r54-cpm15-e57/correction-lease-denial.json",
+          "denialBlob": "1cf763c8bd5fa5b56593e3692f8e84e273e1b476",
+          "job": "job_01M9ATWCH6003A6KCYWKAZYND4",
+          "exit": 1,
+          "gpuAttemptsConsumed": 0
+        }
+      },
+      "cpm15E58": {
+        "status": "CPU_NATIVE_CHAT_DISPATCH_NOT_RUN",
+        "path": "examples/evolution/decision-model/model-processing/r54-cpm15-e57/native-chat-dispatch.json",
+        "blob": "2f72de12905e8292b33cddb670c24ef58a264da7",
+        "budget": {
+          "isolatedBuilds": 1,
+          "executionAttempts": 1,
+          "buildTimeoutSeconds": 45,
+          "nativeTimeoutSeconds": 45,
+          "rows": 6,
+          "performanceCountChecks": 2,
+          "downloadBytes": 0,
+          "gpuAttempts": 0,
+          "fitUpdates": 0
         }
       }
     },
