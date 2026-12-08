@@ -1,0 +1,58 @@
+{
+  "schema": "dh-r54-internal-down-dispatch/v1",
+  "status": "AUTHORIZED_PENDING",
+  "scope": "CPM2-A07 and internal A08 scoped extension",
+  "owner": 7509810406,
+  "activeHead": "7bddd18ab6d21d84a01a612e08be13cc81a6eb87",
+  "activeDag": "83f3ea9b3b053c6278767afcee0aa783cad802a8",
+  "sourceHead": "c1750ec56ef9ebfa129c3115e95f03b4a4eb8c1d",
+  "sourceBlobs": {
+    "r54_internal_down.py": "233b7e7ed607d123df82e45792f37940081c71a3",
+    "r54-internal-down.cpp": "4af955cad7c65415e61dd5460326ff1390624b84",
+    "r54_head_fit.py": "465a3c02fecd65a3219b9cc3dc118ed876506a61",
+    "r54_native_2b.py": "1967dd42f4bf25832dacedb41239efaf45e053fb",
+    "r54_neutral_compile.py": "e270cbf17df7ec8cf9b254d1403ed12847fb6d33"
+  },
+  "model": {
+    "revision": "8ad02b786ab81e33d465e1c80562640c55ab2877",
+    "license": "apache-2.0",
+    "sha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+    "bytes": 1561318368,
+    "target": "blk.41.ffn_down.weight",
+    "shape": [
+      6144,
+      2048
+    ],
+    "quant": "Q6_K"
+  },
+  "prerequisites": {
+    "A06": "E38 actual head PASS",
+    "A05": "E37 exact native capture",
+    "preflight": "job_01M9ABFE3X00Y27HJE5C6V3E5A EXIT0 idle snapshot"
+  },
+  "technicalQuestion": "Can actual last Dense FFN down LoRA improve native neutral train CE and preserve exact frozen SwiGLU boundary, with anchored reference delta parity?",
+  "trainability": {
+    "method": "native SwiGLU/l_out capture, analytical CPU RMS/head gradient using actual dequantized Q6_K output head; anchored native base logits; rank4,32768 factors, fixed8 clipped SGD, lrA .002 lrB .02, seed391,13train/7cal, no selection by cal",
+    "gate": "base norm max<.01, zero scale exact, unchanged SwiGLU and targets, fitted native delta RMS>=.001, relative error<=.25, cosine>=.95, residual max error<=.05, native train CE lower; record cal without threshold; reference gradient not native quantized derivative"
+  },
+  "budget": {
+    "maxBuilds": 1,
+    "maxFitAttempts": 1,
+    "maxFitUpdates": 8,
+    "maxGPUAttempts": 1,
+    "maxGPUWallSeconds": 180,
+    "maxNativeCaptures": 3,
+    "maxRowsPerCapture": 6,
+    "maxPositionsPerCapture": 20,
+    "maxContextTokens": 512,
+    "maxConcurrency": 1,
+    "minHeadroomMiB": 1024,
+    "newDownloadBytes": 0,
+    "newDataRows": 0,
+    "stop": "pass or blocked; no auto retry",
+    "durablePath": "/home/cc/.cache/domain-harness/v01110/r54-cpm2-a07-down/attempt-01"
+  },
+  "lease": "both shared exclusive locks, fresh idle, no preemption; CPU fit within bounded lease",
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ"
+}
