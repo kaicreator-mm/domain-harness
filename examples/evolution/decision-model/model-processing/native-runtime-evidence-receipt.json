@@ -1,0 +1,142 @@
+{
+  "schema": "dh-native-runtime-evidence/v1",
+  "status": "HISTORICAL_ACTUAL_RAW_TRACE_REPLAY_PASS_NOT_NEW_GPU_RUN",
+  "sourceHead": "08310b9056f653e7ebd4049b80a02f047b549e92",
+  "sourceBlob": "3ce6fd91498acc859421ce311a1281a2b2f73965",
+  "job": "job_01M9A465KP00EWBY9Y4VCB5WKX",
+  "exitCode": 0,
+  "inventoryBlob": "d8f109c25370adea347a8884def379d89f09d537",
+  "historicalTechnicalReceiptBlob": "8e80fe09ef2526b68f77c647bfd153f0cfef0d11",
+  "historicalRawReceiptSha256": "cbdb82b98ed9f082253a448b6573b03413f494e7fda1f8160198f2d154b7c8d3",
+  "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+  "serverCurrentReadbackJob": "job_01M9A43CG100DDT54AP3QVQ9W9",
+  "tests": {
+    "status": "PASS",
+    "checks": 12,
+    "cases": [
+      "43 layer trace",
+      "wrong layers",
+      "host model",
+      "host kv",
+      "tiny GPU census",
+      "missing compute",
+      "context drift",
+      "concurrency drift",
+      "strict flags",
+      "offload drift",
+      "unexpected projector",
+      "trace disabled"
+    ],
+    "scope": "FIXTURE_ONLY"
+  },
+  "audit": {
+    "status": "HISTORICAL_RAW_TRACE_REPLAY_PASS",
+    "scope": "READ_ONLY_HISTORICAL_NOT_NEW_RUN",
+    "probes": [
+      {
+        "index": 1,
+        "trace": {
+          "offloadedLayers": [
+            [
+              "29",
+              "29"
+            ]
+          ],
+          "modelBuffersMiB": [
+            [
+              "CUDA0",
+              8688.67
+            ]
+          ],
+          "kvBuffersMiB": [
+            [
+              "CUDA0",
+              112
+            ]
+          ],
+          "computeBuffersMiB": [
+            [
+              "CUDA0",
+              297.01
+            ],
+            [
+              "CUDA_Host",
+              17.01
+            ]
+          ],
+          "gpuModelMiB": 8688.67,
+          "context": 4096,
+          "parallel": 1
+        },
+        "promptTokens": 24,
+        "completionTokens": 11,
+        "logSha256": "fd8e30536ae52872c303bd65ccbe2ba37732f7fcb38fde3e15c47f72fbbca635",
+        "probeSha256": "8110ba0c691509ac5a94cb2f2b5cf4cf1eca2d555c649303e4b3ee2ae05cd52b"
+      },
+      {
+        "index": 2,
+        "trace": {
+          "offloadedLayers": [
+            [
+              "29",
+              "29"
+            ]
+          ],
+          "modelBuffersMiB": [
+            [
+              "CUDA0",
+              8688.67
+            ]
+          ],
+          "kvBuffersMiB": [
+            [
+              "CUDA0",
+              112
+            ]
+          ],
+          "computeBuffersMiB": [
+            [
+              "CUDA0",
+              297.01
+            ],
+            [
+              "CUDA_Host",
+              17.01
+            ]
+          ],
+          "gpuModelMiB": 8688.67,
+          "context": 4096,
+          "parallel": 1
+        },
+        "promptTokens": 2495,
+        "completionTokens": 19,
+        "logSha256": "2726cbfb4c78e561f614c918d39f1e562f4e87f5e071d8b88deac6358da47888",
+        "probeSha256": "3ab6dc0834c8ef4dd0dc251c9002b9a9d3b9fafb46b385a7e2731d3b7a9b93d4"
+      }
+    ],
+    "samples": 57,
+    "peakMiB": 9541,
+    "headroomMiB": 6604,
+    "limitations": [
+      "Historical shutdown/lease proof not recreated by replay.",
+      "Not a new model execution or business qualification."
+    ],
+    "newGPU": "NOT_RUN",
+    "qualification": "NOT_QUALIFIED"
+  },
+  "resourceSnapshot": {
+    "job": "job_01M9A41R190073VP9C6Y1WV2JN",
+    "device": "Tesla V100-SXM2-16GB",
+    "totalMiB": 16384,
+    "usedMiB": 12973,
+    "utilizationPercent": 33,
+    "existingProcess": 71109,
+    "disposition": "GPU_BUSY_NO_PREEMPTION"
+  },
+  "experience": {
+    "id": "E28",
+    "method": "Separate raw trace byte identity, all-layer/model/KV residency, compute allocation, actual prompt/concurrency and sampled memory headroom. Reuse same strict launch argument planner, but require fresh actual trace for each model; historical compute host staging is not model weight offload. No GPU launch API in this helper.",
+    "limits": "Historical raw trace replay checks archived flags and traces; historical args are not independently signed and shutdown/lease proof cannot be recreated. Fresh model/runtime identity and authorization before new execution."
+  },
+  "reviewedHead": "e5a59cce314d5da05dde38708b1d1e25681a3afd"
+}
