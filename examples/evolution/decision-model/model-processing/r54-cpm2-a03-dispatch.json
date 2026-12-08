@@ -1,0 +1,56 @@
+{
+  "schema": "dh-r54-current-technical-dispatch/v1",
+  "id": "CPM2-A03-ATTEMPT-01",
+  "status": "AUTHORIZED_PENDING",
+  "ownerComment": 7509810406,
+  "activeHead": "b6ec094b6806c295358051100cc64240151b9de8",
+  "activeDag": "5447181e634785cd53a8cb0f9f4a0f71e5beeff9",
+  "review": 7509504908,
+  "sourceHead": "00d423b03462dc25792b206cd1e51d55d93cf2b4",
+  "sourceBlob": "1967dd42f4bf25832dacedb41239efaf45e053fb",
+  "model": {
+    "id": "minicpm5-2b",
+    "revision": "8ad02b786ab81e33d465e1c80562640c55ab2877",
+    "license": "apache-2.0",
+    "bytes": 1561318368,
+    "sha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+    "directorySha256": "66e55083fa5b479825c26712d1b2ec777ab07dcc4bd70c65857d186573d6c178"
+  },
+  "prerequisites": {
+    "A01": "VERIFIED E34 full SHA and E19 acquisition terminal",
+    "A02": "PASS scoped 18/18 static preflight + E24 actual directory; no native viability inferred",
+    "C01": "Applicable profile and A03 runtime contract available from exact portfolio/E24/E28; aggregate not complete",
+    "C02": "Applicable PASS for A03 only: prior 60 acquisition/trace tests, E28 12/12 + historical raw trace replay, E34 runtime and 22 libs, existing SM70 binary; training tokenizer compiler/split not consumed, global C02 partial."
+  },
+  "technicalQuestion": "Exact Q4_K_M 2B fully resident on V100 SM70 weights/KV, two isolated loads/generations including >=2048 prompt tokens at 4096 context/one slot and clean unload; neutral text only.",
+  "budget": {
+    "maxNewDownloadBytes": 0,
+    "maxDownloadAttempts": 0,
+    "maxRuntimeBuildAttempts": 0,
+    "maxRuntimeRepairAttempts": 0,
+    "maxGPUAttempts": 2,
+    "maxGPUWallSeconds": 900,
+    "attempt": 1,
+    "attemptWallLimit": 120,
+    "maxModelEvalRows": 2,
+    "maxNativeEvalRows": 0,
+    "maxContextTokens": 4096,
+    "maxConcurrency": 1,
+    "minimumVramHeadroomBytes": 1073741824,
+    "maxNewDataRows": 0,
+    "maxFitUpdates": 0,
+    "maxFitAttempts": 0,
+    "stop": "first pass or blocked attempt; no automatic retry, reconcile actual costs and separate dispatch before second attempt; no partial evidence qualification",
+    "durableReceiptPath": "/home/cc/.cache/domain-harness/v01110/r54-cpm2-a03/attempt-01/technical-receipt.json"
+  },
+  "lease": "exclusive both existing shared locks during execution, idle recheck, no preemption",
+  "claim": {
+    "issue": 1857,
+    "role": "Controller/implementation",
+    "scope": "existing #1857 DM2, exact A03 only",
+    "operator": "current ChatGPT conversation",
+    "noConcurrentWriter": "new unique attempt path; evidence branch only; no shared main DAG runtime write"
+  },
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ"
+}
