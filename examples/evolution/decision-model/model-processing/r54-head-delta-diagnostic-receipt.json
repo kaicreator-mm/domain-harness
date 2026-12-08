@@ -1,0 +1,193 @@
+{
+  "schema": "dh-r54-head-delta-diagnostic/v1",
+  "status": "CAUSAL_QUANTIZATION_REFERENCE_SUPPORTED_SIGNAL_GATE_UNCHANGED",
+  "scope": "CPM2-A07 E39 existing capture only",
+  "activeHead": "d633b1f73419af9ea183ce897b04d56cbc9e174f",
+  "sourceHead": "17d5fec57bb785411341a98d259b5919e741e779",
+  "sourceBlobs": {
+    "r54_head_delta_diagnostic.py": "9f6245d18af39bf55c8cbc2351de84689c9234d9",
+    "r54_head_fit.py": "465a3c02fecd65a3219b9cc3dc118ed876506a61",
+    "r54_native_2b.py": "1967dd42f4bf25832dacedb41239efaf45e053fb",
+    "r54_neutral_compile.py": "e270cbf17df7ec8cf9b254d1403ed12847fb6d33",
+    "mixed_quant_core.py": "7a1c59663fc0be80c7e592d57adbba71ff33b7a5",
+    "cpu_quant_adapter.py": "b9b2f5fd6a4fb0fcbc42104d8ce915be2fa8d4ec"
+  },
+  "pinnedRuntimeSource": {
+    "revision": "e18d1b21505423004e48b85403e3c699407e97c1",
+    "quantize.cu": "9d89d6a41b54c683880ebb3fce65183ececb6abb",
+    "mmq.cuh": "637e913635fd39bbe3cb6fb461aadced1466c532",
+    "vecdotq.cuh": "d5ff93b9124135f0c4cfec194b640b374816a8be",
+    "ggml-cuda.cu": "8bae601333115f689e18b25bbae0c0f9fc8574d0",
+    "mmq.cu": "ecdeb3466fd0455bf41a848877fad6614080d528",
+    "mmvq.cu": "fad806d76682b9dbd1d541f1ab05975adf62236a"
+  },
+  "executionJob": "job_01M9AC2NDX00ZD8NEC5NGPX4SH",
+  "exitCode": 0,
+  "rawPath": "/home/cc/.cache/domain-harness/v01110/r54-cpm2-a07-down/diagnostic-01/diagnostic.json",
+  "actual": {
+    "status": "ACTUAL_CAPTURE_DIAGNOSTIC_ONLY",
+    "modelSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+    "sourceReceiptSHA256": "e4dddbc1ae050ee98693c77d4e6ef78195d4cc3921bd7e4339f79ca8c9287c1c",
+    "nativeCaptureHashes": {
+      "base": "d5dc3deee0e9219e0ee07f02ecd606a35c5ae419de1b3f3a8f69176142ba3947",
+      "fitted": "f724c3dde9588d145a4fb90c47faed19d002837a68860abe998f1a841b5e3e57"
+    },
+    "hiddenChange": {
+      "max": 0.000102996826171875,
+      "rms": 0.000010835988060428679
+    },
+    "predictedHiddenError": {
+      "max": 0.0000152587890625,
+      "rms": 3.618673156422235e-7
+    },
+    "baseNormError": {
+      "max": 0.0000152587890625,
+      "rms": 2.971516594585192e-7
+    },
+    "quantizationChanges": {
+      "Q8_1_HALF": {
+        "changedIntegerCodes": 4,
+        "changedScaleBlocks": 1,
+        "totalCodes": 40960,
+        "totalScaleBlocks": 1280
+      },
+      "Q8_1_D4": {
+        "changedIntegerCodes": 4,
+        "changedScaleBlocks": 1167,
+        "totalCodes": 40960,
+        "totalScaleBlocks": 1280
+      }
+    },
+    "metrics": {
+      "FP32": {
+        "baseAbsolute": {
+          "max": 0.18230703473091125,
+          "rms": 0.026292995778010007
+        },
+        "fittedAbsolute": {
+          "max": 0.18231263756752014,
+          "rms": 0.026297281386132826
+        },
+        "nativeDeltaRMS": 0.0004395624880303554,
+        "predDeltaRMS": 0.000023748367232601994,
+        "relativeDeltaError": 1.0036699863409864,
+        "deltaCosine": -0.0410393952763705,
+        "trainCEDeltaPred": -0.00005281716585159302,
+        "calCEDeltaPred": -0.0000013993121683597565
+      },
+      "Q8_1_HALF": {
+        "baseAbsolute": {
+          "max": 0.006472945213317871,
+          "rms": 0.0009572610725764204
+        },
+        "fittedAbsolute": {
+          "max": 0.006475210189819336,
+          "rms": 0.0009564406364977922
+        },
+        "nativeDeltaRMS": 0.0004395624880303554,
+        "predDeltaRMS": 0.00044083017708794014,
+        "relativeDeltaError": 0.06531089654193074,
+        "deltaCosine": 0.9978775232431065,
+        "trainCEDeltaPred": -0.00004832446575164795,
+        "calCEDeltaPred": -3.3527612686157227e-8
+      },
+      "Q8_1_D4": {
+        "baseAbsolute": {
+          "max": 0.000026702880859375,
+          "rms": 0.000002057472508521292
+        },
+        "fittedAbsolute": {
+          "max": 0.0000247955322265625,
+          "rms": 0.000002056561570593675
+        },
+        "nativeDeltaRMS": 0.0004395624880303554,
+        "predDeltaRMS": 0.0004395461753869564,
+        "relativeDeltaError": 0.004245187198419982,
+        "deltaCosine": 0.9999909895470545,
+        "trainCEDeltaPred": -0.00005140155553817749,
+        "calCEDeltaPred": -8.335337042808533e-8
+      },
+      "Q8_K": {
+        "baseAbsolute": {
+          "max": 0.5464520454406738,
+          "rms": 0.062113855553132036
+        },
+        "fittedAbsolute": {
+          "max": 0.5464520454406738,
+          "rms": 0.06211031412430403
+        },
+        "nativeDeltaRMS": 0.0004395624880303554,
+        "predDeltaRMS": 0.000585965780952588,
+        "relativeDeltaError": 1.67218140179122,
+        "deltaCosine": -0.007173629459002841,
+        "trainCEDeltaPred": -2.4586915969848633e-7,
+        "calCEDeltaPred": 1.6763806343078613e-8
+      },
+      "FP16_ACT": {
+        "baseAbsolute": {
+          "max": 0.18225792050361633,
+          "rms": 0.026321335689506932
+        },
+        "fittedAbsolute": {
+          "max": 0.18228498101234436,
+          "rms": 0.026332141902604366
+        },
+        "nativeDeltaRMS": 0.0004395624880303554,
+        "predDeltaRMS": 0.00009693645286947024,
+        "relativeDeltaError": 1.024581206498591,
+        "deltaCosine": -0.0025697963790470195,
+        "trainCEDeltaPred": -0.00005463510751724243,
+        "calCEDeltaPred": -8.833594620227814e-7
+      },
+      "Q8_1_D4_PREDICTED_HIDDEN": {
+        "baseAbsolute": {
+          "max": 0.000026702880859375,
+          "rms": 0.0000020877091648408095
+        },
+        "fittedAbsolute": {
+          "max": 0.000025272369384765625,
+          "rms": 0.0000020620150936274425
+        },
+        "nativeDeltaRMS": 0.0004395624880303554,
+        "predDeltaRMS": 0.00043956052697749395,
+        "relativeDeltaError": 0.004310042806517892,
+        "deltaCosine": 0.999990711734017,
+        "trainCEDeltaPred": -0.00005129724740982056,
+        "calCEDeltaPred": -6.705522537231445e-8
+      },
+      "Q8_1_HALF_PREDICTED_HIDDEN": {
+        "baseAbsolute": {
+          "max": 0.006472945213317871,
+          "rms": 0.0009572610725764204
+        },
+        "fittedAbsolute": {
+          "max": 0.006475210189819336,
+          "rms": 0.0009564406364977922
+        },
+        "nativeDeltaRMS": 0.0004395624880303554,
+        "predDeltaRMS": 0.00044083017708794014,
+        "relativeDeltaError": 0.06531089654193074,
+        "deltaCosine": 0.9978775232431065,
+        "trainCEDeltaPred": -0.00004832446575164795,
+        "calCEDeltaPred": -3.3527612686157227e-8
+      }
+    },
+    "nativeTrainCEDelta": -0.00005082041025161743,
+    "nativeCalCEDelta": -6.705522537231445e-8,
+    "wallSeconds": 9.731507139000314,
+    "peakRSSMiB": 1145.6015625,
+    "newGPUAttempts": 0,
+    "fitUpdates": 0,
+    "qualification": "NOT_QUALIFIED",
+    "heldout": "NOT_READ",
+    "limits": "Dequantized head matrix products with source-derived activation scales, not native integer accumulation or exact CUDA dispatch trace. Predicted hidden modes isolate end-to-end reference sensitivity; measured hidden modes isolate head."
+  },
+  "experience": {
+    "id": "E40",
+    "evidenceLevel": "ACTUAL_CAPTURE_DIAGNOSTIC",
+    "method": "Use exact native measured and reconstructed hidden states, same frozen Q6_K head, source-derived CUDA Q8_1 half-scale and D4 FP32 scale vs FP32, Q8_K, FP16 activation. D4 Q6_K scale layout source verified; observed exact absolute/delta agreement strongly supports D4 numerical semantics on these captures, not proof of actual kernel dispatch. Four integer codes change, 1167/1280 D4 scales change; 1/1280 half scales change. No new GPU, optimizer, model load. Distinguish reference parity on existing signal from minimum informative signal gate.",
+    "next": "One bounded corrective fit with D4 quantized forward + STE backward, same train/cal, rank4, fixed8, initialization .01 inherited M165 (was .001), no calibration selection, same E39 parity/minimum signal gates; reuse compiled probe. No auto retry or threshold change."
+  },
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ"
+}
