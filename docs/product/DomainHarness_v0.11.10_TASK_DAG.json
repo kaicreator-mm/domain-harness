@@ -10189,7 +10189,9 @@
         "CPM2-A02": "PASS_SCOPED_STATIC_PRECHECK",
         "CPM2-A03": "TECH_PASS",
         "CPM2-A04": "TECH_PASS",
-        "CPM2-A05": "TECH_PASS_SCOPED_NATIVE_NEUTRAL_COMPILER"
+        "CPM2-A05": "TECH_PASS_SCOPED_NATIVE_NEUTRAL_COMPILER",
+        "CPM2-A06": "TECH_PASS_SCOPED_ACTUAL_HEAD_FIT",
+        "CPM2-A08": "TECH_PASS_SCOPED_HEAD_ADAPTER_NATIVE_RELOAD"
       },
       "cpm2A03": {
         "status": "TECH_PASS",
@@ -10305,6 +10307,39 @@
         ],
         "fit": "NOT_RUN",
         "business": "NOT_RUN"
+      },
+      "cpm2HeadFitTerminal": {
+        "head": "806ea507ee27cf0b79f7427da3c22e08e1c86a8d",
+        "receiptBlob": "d6612a4e038cd381ec685e5615c7dbbf636086ab",
+        "path": "examples/evolution/decision-model/model-processing/r54-head-fit-terminal.json",
+        "job": "job_01M9AB4BC100NF9N7MN1ETGB89",
+        "readbackJob": "job_01M9AB5MDJ00ANY1A2A4KFEJ77",
+        "rawReceiptSHA256": "ab069da15a28ce2caf920949bf4176a767e3862d6528fa10b616fedbbc3ed305",
+        "actual": {
+          "updates": 12,
+          "parameters": 530432,
+          "trainPositions": 13,
+          "calPositions": 7,
+          "trainCE": [
+            0.11936315894126892,
+            0.0022332933731377125
+          ],
+          "calCE": [
+            0.004819394554942846,
+            0.001874289708212018
+          ],
+          "adapterSHA256": "116443f075b28e8a2d20ac2d0dda4622f9f2c56278931281bf9638e3ef54a9cb",
+          "zeroScaleExact": true,
+          "nativePredictionMaxAbs": 9.5367431640625e-7,
+          "baseUnchanged": true
+        },
+        "dispatch": "CLOSED_ON_PASS_NO_REDISPATCH",
+        "scope": "head only; no body training",
+        "next": [
+          "CPM2-A07 scoped internal trainability distinct from head"
+        ],
+        "business": "NOT_RUN",
+        "qualification": "NOT_QUALIFIED"
       }
     },
     "nativeDependencyMutation": "NONE",
