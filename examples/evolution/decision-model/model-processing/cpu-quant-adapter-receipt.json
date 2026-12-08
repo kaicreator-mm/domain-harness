@@ -1,0 +1,239 @@
+{
+  "schema": "dh-cpu-quant-adapter-receipt/v1",
+  "sourceHead": "0073e5b448c6a82b12cfef429eaa85b11b3dd2da",
+  "sourceBlobs": {
+    "cpu_quant_adapter.py": "b9b2f5fd6a4fb0fcbc42104d8ce915be2fa8d4ec",
+    "quant_block_oracle.c": "43a8b0e51c150a9e6c85fd0694c3abba8463d3a3"
+  },
+  "sourceIdentity": "Both local executed source git hashes exactly match GitHub readback",
+  "upstream": {
+    "revision": "e18d1b21505423004e48b85403e3c699407e97c1",
+    "ggml/src/ggml-quants.c": "40ffe1e6bfda4797708607684c0de332aec3e06e",
+    "ggml/src/ggml-common.h": "1dbbe326d0fc6a5ce8a86d237cb94901340443af",
+    "src/llama-adapter.cpp": "824601ed6f6a0b6f75d7ca429090fd17bc58c65a"
+  },
+  "execution": "ChatGPT local CPU only, Python3.13.5, cc -std=gnu11 -O2 -ffp-contract=off -shared -fPIC; no remote compute host connection",
+  "exitCode": 0,
+  "rawStdoutSha256": "1e7269b9150a6719138bef355b86c12c56835fe92de85f40e41f942bfacecaa7",
+  "oracleBinarySha256": "a6daed58e6ec4b634c23f0f31effa6c22c1e06d0b1db287822d784014702187b",
+  "results": {
+    "status": "PASS_CPU_PACKED_FIXTURE_AND_FORMAT_ROUNDTRIP_ONLY",
+    "torch": "2.10.0+cpu",
+    "numpy": "2.3.5",
+    "checks": [
+      "Q4_0 256 C oracle blocks",
+      "Q4_0 truncation",
+      "Q4_0 row alignment",
+      "Q4_K 256 C oracle blocks",
+      "Q4_K truncation",
+      "Q4_K row alignment",
+      "Q6_K 256 C oracle blocks",
+      "Q6_K truncation",
+      "Q6_K row alignment",
+      "Q4_0 nibble known answer",
+      "unknown quant type",
+      "NaN scale",
+      "frozen quantized matmul LoRA gradient",
+      "llama blk.41.attn_output.weight exact factors",
+      "llama blk.41.attn_v.weight exact factors",
+      "llama exact reloaded delta",
+      "llama truncated file",
+      "llama trailing file",
+      "minicpm5_moe blk.27.attn_output.weight exact factors",
+      "minicpm5_moe exact reloaded delta",
+      "minicpm5_moe truncated file",
+      "minicpm5_moe trailing file",
+      "gemma4 blk.47.attn_k.weight exact factors",
+      "gemma4 exact reloaded delta",
+      "gemma4 truncated file",
+      "gemma4 trailing file",
+      "Gemma tied output rejected",
+      "Gemma independent full V rejected",
+      "wrong architecture rejected"
+    ],
+    "oracle": [
+      {
+        "type": "Q4_0",
+        "blocks": 256,
+        "values": 8192,
+        "maxAbsError": 0,
+        "rawSHA256": "147c4d0cd49cd99d7953b9869822618ff2a278074a7a4e9f81e9336e587af653"
+      },
+      {
+        "type": "Q4_K",
+        "blocks": 256,
+        "values": 65536,
+        "maxAbsError": 0,
+        "rawSHA256": "e018e56a7cbf33361c672c2ddf3c626ee5eacb0dfc6945d211ce80a0ae521c6b"
+      },
+      {
+        "type": "Q6_K",
+        "blocks": 256,
+        "values": 65536,
+        "maxAbsError": 0,
+        "rawSHA256": "e2551c3682e4c196f03067b83f7202e53b893ac0a50bd9afae2cde4f179872c5"
+      }
+    ],
+    "fits": [
+      {
+        "architecture": "llama",
+        "target": "blk.41.attn_output.weight",
+        "quant": "Q4_K",
+        "input": 2048,
+        "output": 2048,
+        "parameters": 16384,
+        "packedBytes": 2359296,
+        "packedSHA256": "e076d5f0b0f3b9fb07e681de9e851967d83eae430eef40f0545c09f50af00a25",
+        "updates": 8,
+        "initialMSE": 0.00034260679967701435,
+        "finalMSE": 0.000088034852524288,
+        "curve": [
+          0.0003336468944326043,
+          0.00022864803031552583,
+          0.00017895700875669718,
+          0.00014320110494736582,
+          0.00009353563655167818,
+          0.00008745978266233578,
+          0.00009337406663689762,
+          0.000088034852524288
+        ],
+        "calBefore": 0.00027878780383616686,
+        "calAfter": 0.0002761411014944315,
+        "zeroDelta": true
+      },
+      {
+        "architecture": "llama",
+        "target": "blk.41.attn_v.weight",
+        "quant": "Q6_K",
+        "input": 2048,
+        "output": 256,
+        "parameters": 9216,
+        "packedBytes": 430080,
+        "packedSHA256": "54a3458bccd056d27d6468db0813aec35edf97381f946b84e3534813d5f73df6",
+        "updates": 8,
+        "initialMSE": 0.000292869663098827,
+        "finalMSE": 0.00004467023609322496,
+        "curve": [
+          0.00028816977282986045,
+          0.0001842162455432117,
+          0.00009641539509175345,
+          0.00010315110557712615,
+          0.00006760159158147871,
+          0.00004127690044697374,
+          0.000041006176616065204,
+          0.00004467023609322496
+        ],
+        "calBefore": 0.0006230266881175339,
+        "calAfter": 0.0006392233190126717,
+        "zeroDelta": true
+      },
+      {
+        "architecture": "minicpm5_moe",
+        "target": "blk.27.attn_output.weight",
+        "quant": "Q4_K",
+        "input": 4096,
+        "output": 2048,
+        "parameters": 24576,
+        "packedBytes": 4718592,
+        "packedSHA256": "9abc34f7064ed77fe9d53e209d0fd26a387e8576148fc37e9b0d5da0b6f23424",
+        "updates": 8,
+        "initialMSE": 0.0003501487663015723,
+        "finalMSE": 0.000053209787438390777,
+        "curve": [
+          0.0003448550996836275,
+          0.00020844099344685674,
+          0.00015359028475359082,
+          0.00011992602230748162,
+          0.00006701873644487932,
+          0.00005572458394453861,
+          0.00005994019375066273,
+          0.000053209787438390777
+        ],
+        "calBefore": 0.0006002559093758464,
+        "calAfter": 0.0005830635200254619,
+        "zeroDelta": true
+      },
+      {
+        "architecture": "gemma4",
+        "target": "blk.47.attn_k.weight",
+        "quant": "Q4_0",
+        "input": 3840,
+        "output": 512,
+        "parameters": 17408,
+        "packedBytes": 1105920,
+        "packedSHA256": "4da162ccabb3b124012368b9bccbcdb02b66c276e85e6d5849b9dbd42fd3ca6e",
+        "updates": 8,
+        "initialMSE": 0.0006072332616895437,
+        "finalMSE": 0.00006423015292966738,
+        "curve": [
+          0.0005944747244939208,
+          0.0004065387765876949,
+          0.00022758026898372918,
+          0.00015847201575525105,
+          0.00013553997268900275,
+          0.0000943925479077734,
+          0.00006092746843933128,
+          0.00006423015292966738
+        ],
+        "calBefore": 0.00039361510425806046,
+        "calAfter": 0.00039234411087818444,
+        "zeroDelta": true
+      }
+    ],
+    "exports": [
+      {
+        "architecture": "llama",
+        "targets": [
+          "blk.41.attn_output.weight",
+          "blk.41.attn_v.weight"
+        ],
+        "bytes": 102880,
+        "sha256": "a1832883c12b8b9821bdf243e6443b3709bbfb77419e549f3ab39592bc18a1c6",
+        "deltaMaxError": 0,
+        "scope": "SYNTHETIC_NOT_APPLICABLE_TO_REAL_MODEL"
+      },
+      {
+        "architecture": "minicpm5_moe",
+        "targets": [
+          "blk.27.attn_output.weight"
+        ],
+        "bytes": 98656,
+        "sha256": "77af4e4d914c567936c7b0cae8e792f4e8e81f3f33f6c05f867e217c9f0c8bc6",
+        "deltaMaxError": 0,
+        "scope": "SYNTHETIC_NOT_APPLICABLE_TO_REAL_MODEL"
+      },
+      {
+        "architecture": "gemma4",
+        "targets": [
+          "blk.47.attn_k.weight"
+        ],
+        "bytes": 69952,
+        "sha256": "ef1920012f1dda06e6615b2bc3ad89beb11f8d842b043a3b063291338cd74e8c",
+        "deltaMaxError": 0,
+        "scope": "SYNTHETIC_NOT_APPLICABLE_TO_REAL_MODEL"
+      }
+    ],
+    "updates": 32,
+    "wallSeconds": 1.6844982569998592,
+    "peakRSSMiB": 438.015625,
+    "nativeModelCalls": 0,
+    "realModelUpdates": 0,
+    "gpu": "NOT_RUN",
+    "nativeReload": "NOT_RUN",
+    "qualification": "NOT_EVALUATED"
+  },
+  "experience": {
+    "id": "E31",
+    "method": "Decode packed weight blocks independently of native execution using source-pinned layouts, compare vectorized NumPy against independent scalar C, freeze decoded FP32 base and optimize LoRA factors; write/read exact F32 A/B GGUF v3 with rank alpha, names and shape checks. Preserve target-specific output and V blockers; do not treat matching format as native load authorization.",
+    "negative": "Q6_K V-projection synthetic cal MSE 0.0006230266881→0.0006392233190 (+2.60%) despite train improvement. Retain as negative; not a quantization-type ranking because different target/data.",
+    "limits": [
+      "Synthetic packed blocks, not actual model tensor payload or native quantizer output; no full native kernel or Q8 activation parity, STE, actual model update or inference.",
+      "C oracle is scalar reimplementation of pinned reference, not compiled upstream full native library.",
+      "GGUF format roundtrip uses local strict reader, not llama.cpp adapter loading; no export artifact qualifies for real model.",
+      "Four target profiles deliberately bounded to known fixture shapes; generic arbitrary target registry and model-hash binding remain required before real use.",
+      "No synthetic binaries published to GitHub, only code and receipt; reproduce locally. No activation or new GPU lease."
+    ]
+  },
+  "reviewedHead": "e5a59cce314d5da05dde38708b1d1e25681a3afd",
+  "integration": "Separate evidence branch; not merged or activated"
+}
