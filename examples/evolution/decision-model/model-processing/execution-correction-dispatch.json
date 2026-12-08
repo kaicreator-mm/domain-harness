@@ -1,8 +1,8 @@
 {
   "schema": "dh-r54-e61-correction/v1",
-  "status": "PENDING_FRESH_GPU_READMISSION_CPU_TEST_ONLY",
+  "status": "CONTROLLER_CURRENT_BOUNDED_TECHNICAL_DISPATCH",
   "mode": "NEUTRAL_INTERFACE_ONLY",
-  "sourceHead": "19f68d9410c4090436b488717f92d464d7c8073e",
+  "sourceHead": "c64303a2c788a6e820d69b7d411d77e3899333fa",
   "ownerActivation": 7509810406,
   "configSHA256": "12d99bf7ceb78b9dfbd798c89f694b0d196d66331c0b151383c4fc07f7bf3aad",
   "portfolioSHA256": "11fda0d50eff963c529fee2cd3a8ec3451ec8c16402a6555735690d179e36b00",
@@ -45,8 +45,8 @@
     "m154_mc03.py": "47195a2708ff9a23e400fe775bb3fc2c3335b3c2"
   },
   "question": "Can one parameterized execution adapter resolve three exact native models, verify actual model/runtime hashes, use a shared dual lease, invoke neutral generation and recover exact output, token counts, residency, and release without model-specific runner code?",
-  "pass": "12 CPU contract checks including explicit/auto BOS and pending dispatch rejection. Actual route blocked until separate current GPU readmission; intended remaining distinct correction budget must be authorized then; no automatic retry.",
-  "limits": "CPU tests only now. Budget describes proposed single corrective run, not granted GPU authorization. No new fit/business/heldout.",
+  "pass": "12 contract tests then actual three-model sequential common execution; one corrective attempt <=120s, cumulative two attempts <=240s; 3 generation calls max64 tokens each, exact native BOS metadata/token usage, complete residency, clean release, exact unchanged weights. Stop first failure; retain evidence; no auto retry.",
+  "limits": "Distinct correction after actual E61 BOS negative and CPU fix. Neutral interface only, no domain/fit/heldout, no build/download. This dispatch grants only one bounded corrective attempt. No production qualification.",
   "prior": {
     "receipt": "6f2c6345df9cdd2e17143a7ee62c580aeda6869b",
     "gpuAttemptsConsumed": 1,
@@ -54,9 +54,9 @@
     "actualCalls": 0
   },
   "snapshot": {
-    "job": "job_01M9AXPDHQ007N50GP3JW9XEHK",
-    "sharedLock": "BUSY",
-    "localLock": "AVAILABLE",
-    "usedMiB": 0
+    "job": "job_01M9AXWYDG00MEK0HQXTHQJMRZ",
+    "bothLocksAvailable": true,
+    "usedMiB": 0,
+    "notReservation": true
   }
 }

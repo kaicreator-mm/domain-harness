@@ -10976,6 +10976,28 @@
           "actualGenerationCalls": 0,
           "next": "Fresh current bounded corrective dispatch, exact source and nonblocking shared lease; no automatic retry."
         }
+      },
+      "e62NativeExecution": {
+        "status": "CURRENT_BOUNDED_CORRECTION_NOT_RUN",
+        "path": "examples/evolution/decision-model/model-processing/execution-correction-dispatch.json",
+        "blob": "c17d0cd63e8c6cabd82e8526d79f60c0311e4489",
+        "sourceHead": "c64303a2c788a6e820d69b7d411d77e3899333fa",
+        "budget": {
+          "gpuAttempts": 1,
+          "gpuWallSeconds": 120,
+          "serverLoads": 3,
+          "generationCalls": 3,
+          "maxTokensPerCall": 64,
+          "newFitUpdates": 0,
+          "downloadBytes": 0,
+          "builds": 0
+        },
+        "prior": {
+          "receipt": "6f2c6345df9cdd2e17143a7ee62c580aeda6869b",
+          "gpuAttemptsConsumed": 1,
+          "gpuWallSeconds": 1.240188838000904,
+          "actualCalls": 0
+        }
       }
     },
     "nativeDependencyMutation": "NONE",
