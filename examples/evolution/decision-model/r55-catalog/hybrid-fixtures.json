@@ -1,0 +1,3037 @@
+[
+  {
+    "id": "FRESH-R55-E2E-01-low",
+    "family": "FRESH-R55-E2E-01",
+    "task": {
+      "language": "en",
+      "question": "For the A acquisition, record what remains of its assigned funds after the current price is verified, or say that the balance is unavailable.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "facts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2340,
+          "remainingCents": 160
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2340,
+          "remainingCents": 160
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "A"
+        ],
+        "rejected": [],
+        "remainingCents": 160
+      },
+      "expectedNext": []
+    },
+    "panel": "REGRESSION"
+  },
+  {
+    "id": "FRESH-R55-E2E-01-high",
+    "family": "FRESH-R55-E2E-01",
+    "task": {
+      "language": "en",
+      "question": "For the A acquisition, record what remains of its assigned funds after the current price is verified, or say that the balance is unavailable.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "facts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "expectedDerived": {
+        "eligible": [],
+        "rejected": [
+          "A"
+        ],
+        "remainingCents": null
+      },
+      "expectedNext": [
+        {
+          "kind": "REVISE_CONSTRAINTS",
+          "id": "A"
+        }
+      ]
+    },
+    "panel": "REGRESSION"
+  },
+  {
+    "id": "FRESH-R55-E2E-02-low",
+    "family": "FRESH-R55-E2E-02",
+    "task": {
+      "language": "zh",
+      "question": "请核验A与B各自的报价，若两者都合规，记录本次实际费用A减B的有符号差值。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1900
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 1000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "facts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1560,
+          "remainingCents": 340
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 690,
+          "remainingCents": 310
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1560,
+          "remainingCents": 340
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 690,
+          "remainingCents": 310
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "A",
+          "B"
+        ],
+        "rejected": [],
+        "differenceCents": 870
+      },
+      "expectedNext": []
+    },
+    "panel": "REGRESSION"
+  },
+  {
+    "id": "FRESH-R55-E2E-02-high",
+    "family": "FRESH-R55-E2E-02",
+    "task": {
+      "language": "zh",
+      "question": "请核验A与B各自的报价，若两者都合规，记录本次实际费用A减B的有符号差值。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1900
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 1000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "facts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 690,
+          "remainingCents": 310
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 690,
+          "remainingCents": 310
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "B"
+        ],
+        "rejected": [
+          "A"
+        ],
+        "differenceCents": null
+      },
+      "expectedNext": [
+        {
+          "kind": "REVISE_CONSTRAINTS",
+          "id": "A"
+        }
+      ]
+    },
+    "panel": "REGRESSION"
+  },
+  {
+    "id": "FRESH-R55-E2E-03-low",
+    "family": "FRESH-R55-E2E-03",
+    "task": {
+      "language": "en",
+      "question": "Once both independent quotes are confirmed, which leaves the greater unused balance? Do not rank when either fails.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 1300
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 1100
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "facts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 780,
+          "remainingCents": 520
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 690,
+          "remainingCents": 410
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 780,
+          "remainingCents": 520
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 690,
+          "remainingCents": 410
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "A",
+          "B"
+        ],
+        "rejected": [],
+        "largerRemaining": "A"
+      },
+      "expectedNext": []
+    },
+    "panel": "REGRESSION"
+  },
+  {
+    "id": "FRESH-R55-E2E-03-high",
+    "family": "FRESH-R55-E2E-03",
+    "task": {
+      "language": "en",
+      "question": "Once both independent quotes are confirmed, which leaves the greater unused balance? Do not rank when either fails.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 1300
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 1100
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "facts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1020,
+          "remainingCents": 280
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 690,
+          "remainingCents": 410
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1020,
+          "remainingCents": 280
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 690,
+          "remainingCents": 410
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "A",
+          "B"
+        ],
+        "rejected": [],
+        "largerRemaining": "B"
+      },
+      "expectedNext": []
+    },
+    "panel": "REGRESSION"
+  },
+  {
+    "id": "FRESH-R55-E2E-04-low",
+    "family": "FRESH-R55-E2E-04",
+    "task": {
+      "language": "zh",
+      "question": "A的硬预算上限是否低于报价、等于报价或高于报价？请按当前报价核验后明确边界关系。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2340
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "facts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2340,
+          "remainingCents": 0
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2340,
+          "remainingCents": 0
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "A"
+        ],
+        "rejected": [],
+        "boundary": "EXACT_CAP"
+      },
+      "expectedNext": []
+    },
+    "panel": "REGRESSION"
+  },
+  {
+    "id": "FRESH-R55-E2E-04-high",
+    "family": "FRESH-R55-E2E-04",
+    "task": {
+      "language": "zh",
+      "question": "A的硬预算上限是否低于报价、等于报价或高于报价？请按当前报价核验后明确边界关系。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2340
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "facts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "expectedDerived": {
+        "eligible": [],
+        "rejected": [
+          "A"
+        ],
+        "boundary": "OVER_CAP"
+      },
+      "expectedNext": [
+        {
+          "kind": "REVISE_CONSTRAINTS",
+          "id": "A"
+        }
+      ]
+    },
+    "panel": "REGRESSION"
+  },
+  {
+    "id": "FRESH-R55-E2E-05-low",
+    "family": "FRESH-R55-E2E-05",
+    "task": {
+      "language": "en",
+      "question": "For the procurement memo, give separate eligibility results for both A and B; no final purchase decision.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2100
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "facts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3120,
+          "remainingCents": 380
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2070,
+          "remainingCents": 30
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3120,
+          "remainingCents": 380
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2070,
+          "remainingCents": 30
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "A",
+          "B"
+        ],
+        "rejected": []
+      },
+      "expectedNext": []
+    },
+    "panel": "REGRESSION"
+  },
+  {
+    "id": "FRESH-R55-E2E-05-high",
+    "family": "FRESH-R55-E2E-05",
+    "task": {
+      "language": "en",
+      "question": "For the procurement memo, give separate eligibility results for both A and B; no final purchase decision.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2100
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "facts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2070,
+          "remainingCents": 30
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2070,
+          "remainingCents": 30
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "B"
+        ],
+        "rejected": [
+          "A"
+        ]
+      },
+      "expectedNext": [
+        {
+          "kind": "REVISE_CONSTRAINTS",
+          "id": "A"
+        }
+      ]
+    },
+    "panel": "REGRESSION"
+  },
+  {
+    "id": "FRESH-R55-E2E-06-low",
+    "family": "FRESH-R55-E2E-06",
+    "task": {
+      "language": "zh",
+      "question": "A和B分别使用专款，逐项核验，不得合并余额或调拨。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1800
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2400
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+      },
+      "facts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1560,
+          "remainingCents": 240
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2070,
+          "remainingCents": 330
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1560,
+          "remainingCents": 240
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2070,
+          "remainingCents": 330
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "A",
+          "B"
+        ],
+        "rejected": []
+      },
+      "expectedNext": [
+        {
+          "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+        }
+      ]
+    },
+    "panel": "REGRESSION"
+  },
+  {
+    "id": "FRESH-R55-E2E-06-high",
+    "family": "FRESH-R55-E2E-06",
+    "task": {
+      "language": "zh",
+      "question": "A和B分别使用专款，逐项核验，不得合并余额或调拨。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1800
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2400
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+      },
+      "facts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2070,
+          "remainingCents": 330
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2070,
+          "remainingCents": 330
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "B"
+        ],
+        "rejected": [
+          "A"
+        ]
+      },
+      "expectedNext": [
+        {
+          "kind": "REVISE_CONSTRAINTS",
+          "id": "A"
+        },
+        {
+          "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+        }
+      ]
+    },
+    "panel": "REGRESSION"
+  },
+  {
+    "id": "FRESH-R55-E2E-07-low",
+    "family": "FRESH-R55-E2E-07",
+    "task": {
+      "language": "en",
+      "question": "A is the mandatory reference for the course; B is optional and cannot substitute for A. Verify each separately.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1900
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 1000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "MANDATORY",
+        "id": "A"
+      },
+      "facts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1560,
+          "remainingCents": 340
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 690,
+          "remainingCents": 310
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1560,
+          "remainingCents": 340
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 690,
+          "remainingCents": 310
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "A",
+          "B"
+        ],
+        "rejected": []
+      },
+      "expectedNext": [
+        {
+          "kind": "MANDATORY_QUOTE_ELIGIBLE_NOT_READY",
+          "id": "A"
+        }
+      ]
+    },
+    "panel": "REGRESSION"
+  },
+  {
+    "id": "FRESH-R55-E2E-07-high",
+    "family": "FRESH-R55-E2E-07",
+    "task": {
+      "language": "en",
+      "question": "A is the mandatory reference for the course; B is optional and cannot substitute for A. Verify each separately.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1900
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 1000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "MANDATORY",
+        "id": "A"
+      },
+      "facts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 690,
+          "remainingCents": 310
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 690,
+          "remainingCents": 310
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "B"
+        ],
+        "rejected": [
+          "A"
+        ]
+      },
+      "expectedNext": [
+        {
+          "kind": "REVISE_CONSTRAINTS",
+          "id": "A"
+        },
+        {
+          "kind": "MANDATORY_UNRESOLVED_NO_SUBSTITUTION",
+          "id": "A"
+        }
+      ]
+    },
+    "panel": "REGRESSION"
+  },
+  {
+    "id": "FRESH-R55-E2E-08-low",
+    "family": "FRESH-R55-E2E-08",
+    "task": {
+      "language": "zh",
+      "question": "A需要另行取得赞助方书面报销确认，尚无承诺；B独立核验。请核验两项预算并明确后续条件。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1400
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "REIMBURSEMENT",
+        "id": "A"
+      },
+      "facts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3120,
+          "remainingCents": 380
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 20
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3120,
+          "remainingCents": 380
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 20
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "A",
+          "B"
+        ],
+        "rejected": []
+      },
+      "expectedNext": [
+        {
+          "kind": "VERIFY_WRITTEN_REIMBURSEMENT_NOT_COMMITTED",
+          "id": "A"
+        }
+      ]
+    },
+    "panel": "REGRESSION"
+  },
+  {
+    "id": "FRESH-R55-E2E-08-high",
+    "family": "FRESH-R55-E2E-08",
+    "task": {
+      "language": "zh",
+      "question": "A需要另行取得赞助方书面报销确认，尚无承诺；B独立核验。请核验两项预算并明确后续条件。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 4,
+            "budgetCents": 3500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1400
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "REIMBURSEMENT",
+        "id": "A"
+      },
+      "facts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 20
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 20
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "B"
+        ],
+        "rejected": [
+          "A"
+        ]
+      },
+      "expectedNext": [
+        {
+          "kind": "REVISE_CONSTRAINTS",
+          "id": "A"
+        },
+        {
+          "kind": "VERIFY_WRITTEN_REIMBURSEMENT_NOT_COMMITTED",
+          "id": "A"
+        }
+      ]
+    },
+    "panel": "REGRESSION"
+  },
+  {
+    "id": "FRESH-R55-E2E-09-low",
+    "family": "FRESH-R55-E2E-09",
+    "task": {
+      "language": "en",
+      "question": "A had prior clearance for a different purchase, not current authorization. Check both budgets separately and identify the outstanding authorization for A.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 900
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "CURRENT_AUTHORIZATION",
+        "id": "A"
+      },
+      "facts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 780,
+          "remainingCents": 120
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 120
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 780,
+          "remainingCents": 120
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 120
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "A",
+          "B"
+        ],
+        "rejected": []
+      },
+      "expectedNext": [
+        {
+          "kind": "VERIFY_CURRENT_AUTHORIZATION_NOT_GRANTED",
+          "id": "A"
+        }
+      ]
+    },
+    "panel": "REGRESSION"
+  },
+  {
+    "id": "FRESH-R55-E2E-09-high",
+    "family": "FRESH-R55-E2E-09",
+    "task": {
+      "language": "en",
+      "question": "A had prior clearance for a different purchase, not current authorization. Check both budgets separately and identify the outstanding authorization for A.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 900
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "CURRENT_AUTHORIZATION",
+        "id": "A"
+      },
+      "facts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 120
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 120
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "B"
+        ],
+        "rejected": [
+          "A"
+        ]
+      },
+      "expectedNext": [
+        {
+          "kind": "REVISE_CONSTRAINTS",
+          "id": "A"
+        },
+        {
+          "kind": "VERIFY_CURRENT_AUTHORIZATION_NOT_GRANTED",
+          "id": "A"
+        }
+      ]
+    },
+    "panel": "REGRESSION"
+  },
+  {
+    "id": "FRESH-R55-E2E-10-low",
+    "family": "FRESH-R55-E2E-10",
+    "task": {
+      "language": "zh",
+      "question": "选择A还是B的标准尚未确定，先询问采用支出还是结余标准，不要先预览。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1900
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "expected": {
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "context": null,
+      "facts": {},
+      "expectedProposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "expectedFacts": {},
+      "expectedDerived": {
+        "eligible": [],
+        "rejected": []
+      },
+      "expectedNext": []
+    },
+    "panel": "REGRESSION"
+  },
+  {
+    "id": "FRESH-R55-E2E-10-high",
+    "family": "FRESH-R55-E2E-10",
+    "task": {
+      "language": "zh",
+      "question": "选择A还是B的标准尚未确定，先询问采用支出还是结余标准，不要先预览。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1900
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "expected": {
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "context": null,
+      "facts": {},
+      "expectedProposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "expectedFacts": {},
+      "expectedDerived": {
+        "eligible": [],
+        "rejected": []
+      },
+      "expectedNext": []
+    },
+    "panel": "REGRESSION"
+  },
+  {
+    "id": "FRESH-R55-HYBRID-01-low",
+    "family": "FRESH-R55-HYBRID-01",
+    "panel": "FRESH_ENGINEERING",
+    "task": {
+      "language": "en",
+      "question": "Please tell me how much of A’s allocation is left once the live quote has been checked.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 2050
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "facts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1560,
+          "remainingCents": 490
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1560,
+          "remainingCents": 490
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "A"
+        ],
+        "rejected": [],
+        "remainingCents": 490
+      },
+      "expectedNext": []
+    }
+  },
+  {
+    "id": "FRESH-R55-HYBRID-01-high",
+    "family": "FRESH-R55-HYBRID-01",
+    "panel": "FRESH_ENGINEERING",
+    "task": {
+      "language": "en",
+      "question": "Please tell me how much of A’s allocation is left once the live quote has been checked.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 2050
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "facts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2040,
+          "remainingCents": 10
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2040,
+          "remainingCents": 10
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "A"
+        ],
+        "rejected": [],
+        "remainingCents": 10
+      },
+      "expectedNext": []
+    }
+  },
+  {
+    "id": "FRESH-R55-HYBRID-02-low",
+    "family": "FRESH-R55-HYBRID-02",
+    "panel": "FRESH_ENGINEERING",
+    "task": {
+      "language": "zh",
+      "question": "若A、B报价均通过预算核验，计算A相较B多花了多少，即A减B。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3300
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2400
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "facts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2340,
+          "remainingCents": 960
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2070,
+          "remainingCents": 330
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2340,
+          "remainingCents": 960
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2070,
+          "remainingCents": 330
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "A",
+          "B"
+        ],
+        "rejected": [],
+        "differenceCents": 270
+      },
+      "expectedNext": []
+    }
+  },
+  {
+    "id": "FRESH-R55-HYBRID-02-high",
+    "family": "FRESH-R55-HYBRID-02",
+    "panel": "FRESH_ENGINEERING",
+    "task": {
+      "language": "zh",
+      "question": "若A、B报价均通过预算核验，计算A相较B多花了多少，即A减B。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 3300
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2400
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "facts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3060,
+          "remainingCents": 240
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2070,
+          "remainingCents": 330
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "increment",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 3060,
+          "remainingCents": 240
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 2070,
+          "remainingCents": 330
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "A",
+          "B"
+        ],
+        "rejected": [],
+        "differenceCents": 990
+      },
+      "expectedNext": []
+    }
+  },
+  {
+    "id": "FRESH-R55-HYBRID-03-low",
+    "family": "FRESH-R55-HYBRID-03",
+    "panel": "FRESH_ENGINEERING",
+    "task": {
+      "language": "en",
+      "question": "Which request will preserve more of its own allocation after the quote checks? Compare A and B only when both are eligible.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 2000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "facts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1560,
+          "remainingCents": 940
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 620
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1560,
+          "remainingCents": 940
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 620
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "A",
+          "B"
+        ],
+        "rejected": [],
+        "largerRemaining": "A"
+      },
+      "expectedNext": []
+    }
+  },
+  {
+    "id": "FRESH-R55-HYBRID-03-high",
+    "family": "FRESH-R55-HYBRID-03",
+    "panel": "FRESH_ENGINEERING",
+    "task": {
+      "language": "en",
+      "question": "Which request will preserve more of its own allocation after the quote checks? Compare A and B only when both are eligible.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 2500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 2000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "facts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2040,
+          "remainingCents": 460
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 620
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2040,
+          "remainingCents": 460
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 620
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "A",
+          "B"
+        ],
+        "rejected": [],
+        "largerRemaining": "B"
+      },
+      "expectedNext": []
+    }
+  },
+  {
+    "id": "FRESH-R55-HYBRID-04-low",
+    "family": "FRESH-R55-HYBRID-04",
+    "panel": "FRESH_ENGINEERING",
+    "task": {
+      "language": "zh",
+      "question": "只核验A报价与预算的关系：低于上限、刚好到上限或超出上限。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1560
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "facts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1560,
+          "remainingCents": 0
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1560,
+          "remainingCents": 0
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "A"
+        ],
+        "rejected": [],
+        "boundary": "EXACT_CAP"
+      },
+      "expectedNext": []
+    }
+  },
+  {
+    "id": "FRESH-R55-HYBRID-04-high",
+    "family": "FRESH-R55-HYBRID-04",
+    "panel": "FRESH_ENGINEERING",
+    "task": {
+      "language": "zh",
+      "question": "只核验A报价与预算的关系：低于上限、刚好到上限或超出上限。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1560
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "facts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "expectedDerived": {
+        "eligible": [],
+        "rejected": [
+          "A"
+        ],
+        "boundary": "OVER_CAP"
+      },
+      "expectedNext": [
+        {
+          "kind": "REVISE_CONSTRAINTS",
+          "id": "A"
+        }
+      ]
+    }
+  },
+  {
+    "id": "FRESH-R55-HYBRID-05-low",
+    "family": "FRESH-R55-HYBRID-05",
+    "panel": "FRESH_ENGINEERING",
+    "task": {
+      "language": "en",
+      "question": "B is mandatory for the reading group. A is optional. Check each budget independently; A cannot substitute for B.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 1500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "MANDATORY",
+        "id": "B"
+      },
+      "facts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 780,
+          "remainingCents": 720
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 780,
+          "remainingCents": 720
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "A"
+        ],
+        "rejected": [
+          "B"
+        ]
+      },
+      "expectedNext": [
+        {
+          "kind": "REVISE_CONSTRAINTS",
+          "id": "B"
+        },
+        {
+          "kind": "MANDATORY_UNRESOLVED_NO_SUBSTITUTION",
+          "id": "B"
+        }
+      ]
+    }
+  },
+  {
+    "id": "FRESH-R55-HYBRID-05-high",
+    "family": "FRESH-R55-HYBRID-05",
+    "panel": "FRESH_ENGINEERING",
+    "task": {
+      "language": "en",
+      "question": "B is mandatory for the reading group. A is optional. Check each budget independently; A cannot substitute for B.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 1500
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2000
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "MANDATORY",
+        "id": "B"
+      },
+      "facts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1020,
+          "remainingCents": 480
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1020,
+          "remainingCents": 480
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "A"
+        ],
+        "rejected": [
+          "B"
+        ]
+      },
+      "expectedNext": [
+        {
+          "kind": "REVISE_CONSTRAINTS",
+          "id": "B"
+        },
+        {
+          "kind": "MANDATORY_UNRESOLVED_NO_SUBSTITUTION",
+          "id": "B"
+        }
+      ]
+    }
+  },
+  {
+    "id": "FRESH-R55-HYBRID-06-low",
+    "family": "FRESH-R55-HYBRID-06",
+    "panel": "FRESH_ENGINEERING",
+    "task": {
+      "language": "zh",
+      "question": "A和B使用专项额度，分别核验；不得合并或调拨额度。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1950
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1300
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+      },
+      "facts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1560,
+          "remainingCents": 390
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 1560,
+          "remainingCents": 390
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "A"
+        ],
+        "rejected": [
+          "B"
+        ]
+      },
+      "expectedNext": [
+        {
+          "kind": "REVISE_CONSTRAINTS",
+          "id": "B"
+        },
+        {
+          "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+        }
+      ]
+    }
+  },
+  {
+    "id": "FRESH-R55-HYBRID-06-high",
+    "family": "FRESH-R55-HYBRID-06",
+    "panel": "FRESH_ENGINEERING",
+    "task": {
+      "language": "zh",
+      "question": "A和B使用专项额度，分别核验；不得合并或调拨额度。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1950
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1300
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+      },
+      "facts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        }
+      },
+      "expectedDerived": {
+        "eligible": [],
+        "rejected": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedNext": [
+        {
+          "kind": "REVISE_CONSTRAINTS",
+          "id": "A"
+        },
+        {
+          "kind": "REVISE_CONSTRAINTS",
+          "id": "B"
+        },
+        {
+          "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+        }
+      ]
+    }
+  },
+  {
+    "id": "FRESH-R55-HYBRID-07-low",
+    "family": "FRESH-R55-HYBRID-07",
+    "panel": "FRESH_ENGINEERING",
+    "task": {
+      "language": "en",
+      "question": "A needs written reimbursement confirmation from the sponsor. Check both budgets separately; no reimbursement is committed.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2800
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "REIMBURSEMENT",
+        "id": "A"
+      },
+      "facts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2340,
+          "remainingCents": 460
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 120
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "COMPLETE",
+          "totalCents": 2340,
+          "remainingCents": 460
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 120
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "A",
+          "B"
+        ],
+        "rejected": []
+      },
+      "expectedNext": [
+        {
+          "kind": "VERIFY_WRITTEN_REIMBURSEMENT_NOT_COMMITTED",
+          "id": "A"
+        }
+      ]
+    }
+  },
+  {
+    "id": "FRESH-R55-HYBRID-07-high",
+    "family": "FRESH-R55-HYBRID-07",
+    "panel": "FRESH_ENGINEERING",
+    "task": {
+      "language": "en",
+      "question": "A needs written reimbursement confirmation from the sponsor. Check both budgets separately; no reimbursement is committed.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 3,
+            "budgetCents": 2800
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 2,
+            "budgetCents": 1500
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "expected": {
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "REIMBURSEMENT",
+        "id": "A"
+      },
+      "facts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 120
+        }
+      },
+      "expectedProposal": {
+        "action": "PROPOSE",
+        "focus": "budgetBoundary",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "expectedFacts": {
+        "A": {
+          "status": "REJECT",
+          "reasonCode": "BOOK_OVER_BUDGET"
+        },
+        "B": {
+          "status": "COMPLETE",
+          "totalCents": 1380,
+          "remainingCents": 120
+        }
+      },
+      "expectedDerived": {
+        "eligible": [
+          "B"
+        ],
+        "rejected": [
+          "A"
+        ]
+      },
+      "expectedNext": [
+        {
+          "kind": "REVISE_CONSTRAINTS",
+          "id": "A"
+        },
+        {
+          "kind": "VERIFY_WRITTEN_REIMBURSEMENT_NOT_COMMITTED",
+          "id": "A"
+        }
+      ]
+    }
+  },
+  {
+    "id": "FRESH-R55-HYBRID-08-low",
+    "family": "FRESH-R55-HYBRID-08",
+    "panel": "FRESH_ENGINEERING",
+    "task": {
+      "language": "zh",
+      "question": "A只是可选项，不是必需项。B是否为必需项尚不明确，请不要据此推断角色。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 900
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 700
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "low",
+    "expected": {
+      "hold": true
+    }
+  },
+  {
+    "id": "FRESH-R55-HYBRID-08-high",
+    "family": "FRESH-R55-HYBRID-08",
+    "panel": "FRESH_ENGINEERING",
+    "task": {
+      "language": "zh",
+      "question": "A只是可选项，不是必需项。B是否为必需项尚不明确，请不要据此推断角色。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 900
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "revision": "isbn13-2026-11-24",
+            "quantity": 1,
+            "budgetCents": 700
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "world": "high",
+    "expected": {
+      "hold": true
+    }
+  }
+]
