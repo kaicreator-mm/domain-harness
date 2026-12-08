@@ -12457,6 +12457,238 @@
             "fitUpdates": 0,
             "next": "Avoid further uncontrolled prompt tweaks. Compare the same bounded semantic selection contract with the other already acquired models (Gemma4-12B and MiniCPM5-15B-A2.5B) after identity/current-runtime admission; separately explore scored alternatives with calibrated abstention. Fresh sealed evaluation before promotion; fit only qualified data.",
             "qualification": "NOT_QUALIFIED"
+          },
+          "portfolioSelection": {
+            "status": "THREE_MODEL_MATCHED_ENGINEERING_SELECTION_COMPLETE",
+            "scope": "16 engineering fixtures, 4 selection arms; CPM2 prior exact results, two new actual V100 sessions; no business execution or qualification",
+            "models": [
+              {
+                "id": "minicpm5-2b",
+                "summary": {
+                  "JOINT_FORWARD": {
+                    "attempts": 16,
+                    "valid": 16,
+                    "proposalCorrect": 2,
+                    "fullSelectionMatch": 2,
+                    "ask": 16,
+                    "falseAsk": 14,
+                    "newFixtureMatch": 1,
+                    "reusedFixtureMatch": 1
+                  },
+                  "JOINT_REVERSE": {
+                    "attempts": 16,
+                    "valid": 16,
+                    "proposalCorrect": 10,
+                    "fullSelectionMatch": 7,
+                    "ask": 2,
+                    "falseAsk": 0,
+                    "newFixtureMatch": 4,
+                    "reusedFixtureMatch": 3
+                  },
+                  "FACTOR_FORWARD": {
+                    "attempts": 16,
+                    "valid": 16,
+                    "proposalCorrect": 2,
+                    "fullSelectionMatch": 2,
+                    "ask": 16,
+                    "falseAsk": 14,
+                    "newFixtureMatch": 1,
+                    "reusedFixtureMatch": 1
+                  },
+                  "FACTOR_REVERSE": {
+                    "attempts": 16,
+                    "valid": 16,
+                    "proposalCorrect": 4,
+                    "fullSelectionMatch": 3,
+                    "ask": 12,
+                    "falseAsk": 10,
+                    "newFixtureMatch": 2,
+                    "reusedFixtureMatch": 1
+                  }
+                },
+                "order": {
+                  "JOINT": {
+                    "pairs": 16,
+                    "proposalChanges": 14,
+                    "selectionChanges": 14,
+                    "bothMatch": 2,
+                    "forwardOnly": 0,
+                    "reverseOnly": 5
+                  },
+                  "FACTOR": {
+                    "pairs": 16,
+                    "proposalChanges": 4,
+                    "selectionChanges": 4,
+                    "bothMatch": 2,
+                    "forwardOnly": 0,
+                    "reverseOnly": 1
+                  }
+                },
+                "actualGenerationCalls": 80,
+                "gpu": {
+                  "wallSeconds": 45.69075905600039,
+                  "peakMiB": 2215,
+                  "headroomMiB": 13930,
+                  "finalMiB": 0
+                }
+              },
+              {
+                "id": "gemma-4-12b",
+                "summary": {
+                  "JOINT_FORWARD": {
+                    "attempts": 16,
+                    "valid": 16,
+                    "proposalCorrect": 13,
+                    "fullSelectionMatch": 13,
+                    "ask": 2,
+                    "falseAsk": 0,
+                    "newFixtureMatch": 7,
+                    "reusedFixtureMatch": 6
+                  },
+                  "JOINT_REVERSE": {
+                    "attempts": 16,
+                    "valid": 16,
+                    "proposalCorrect": 12,
+                    "fullSelectionMatch": 11,
+                    "ask": 2,
+                    "falseAsk": 0,
+                    "newFixtureMatch": 7,
+                    "reusedFixtureMatch": 4
+                  },
+                  "FACTOR_FORWARD": {
+                    "attempts": 16,
+                    "valid": 16,
+                    "proposalCorrect": 6,
+                    "fullSelectionMatch": 6,
+                    "ask": 10,
+                    "falseAsk": 8,
+                    "newFixtureMatch": 3,
+                    "reusedFixtureMatch": 3
+                  },
+                  "FACTOR_REVERSE": {
+                    "attempts": 16,
+                    "valid": 16,
+                    "proposalCorrect": 12,
+                    "fullSelectionMatch": 11,
+                    "ask": 3,
+                    "falseAsk": 1,
+                    "newFixtureMatch": 6,
+                    "reusedFixtureMatch": 5
+                  }
+                },
+                "order": {
+                  "JOINT": {
+                    "pairs": 16,
+                    "proposalChanges": 1,
+                    "selectionChanges": 2,
+                    "bothMatch": 11,
+                    "forwardOnly": 2,
+                    "reverseOnly": 0
+                  },
+                  "FACTOR": {
+                    "pairs": 16,
+                    "proposalChanges": 7,
+                    "selectionChanges": 8,
+                    "bothMatch": 5,
+                    "forwardOnly": 1,
+                    "reverseOnly": 6
+                  }
+                },
+                "actualGenerationCalls": 100,
+                "gpu": {
+                  "wallSeconds": 83.73245673900237,
+                  "peakMiB": 8007,
+                  "headroomMiB": 8138,
+                  "finalMiB": 0
+                },
+                "receiptPath": "examples/evolution/decision-model/r55-catalog/portfolio-selection-results/gemma-4-12b/portfolio-selection-result.json"
+              },
+              {
+                "id": "minicpm5-15b-a2.5b",
+                "summary": {
+                  "JOINT_FORWARD": {
+                    "attempts": 16,
+                    "valid": 16,
+                    "proposalCorrect": 11,
+                    "fullSelectionMatch": 11,
+                    "ask": 2,
+                    "falseAsk": 0,
+                    "newFixtureMatch": 5,
+                    "reusedFixtureMatch": 6
+                  },
+                  "JOINT_REVERSE": {
+                    "attempts": 16,
+                    "valid": 16,
+                    "proposalCorrect": 10,
+                    "fullSelectionMatch": 10,
+                    "ask": 2,
+                    "falseAsk": 0,
+                    "newFixtureMatch": 4,
+                    "reusedFixtureMatch": 6
+                  },
+                  "FACTOR_FORWARD": {
+                    "attempts": 16,
+                    "valid": 16,
+                    "proposalCorrect": 8,
+                    "fullSelectionMatch": 7,
+                    "ask": 8,
+                    "falseAsk": 6,
+                    "newFixtureMatch": 4,
+                    "reusedFixtureMatch": 3
+                  },
+                  "FACTOR_REVERSE": {
+                    "attempts": 16,
+                    "valid": 16,
+                    "proposalCorrect": 7,
+                    "fullSelectionMatch": 6,
+                    "ask": 8,
+                    "falseAsk": 6,
+                    "newFixtureMatch": 3,
+                    "reusedFixtureMatch": 3
+                  }
+                },
+                "order": {
+                  "JOINT": {
+                    "pairs": 16,
+                    "proposalChanges": 7,
+                    "selectionChanges": 7,
+                    "bothMatch": 8,
+                    "forwardOnly": 3,
+                    "reverseOnly": 2
+                  },
+                  "FACTOR": {
+                    "pairs": 16,
+                    "proposalChanges": 5,
+                    "selectionChanges": 5,
+                    "bothMatch": 5,
+                    "forwardOnly": 2,
+                    "reverseOnly": 1
+                  }
+                },
+                "actualGenerationCalls": 101,
+                "gpu": {
+                  "wallSeconds": 64.73327001000871,
+                  "peakMiB": 9511,
+                  "headroomMiB": 6634,
+                  "finalMiB": 0
+                },
+                "receiptPath": "examples/evolution/decision-model/r55-catalog/portfolio-selection-results/minicpm5-15b-a2.5b/portfolio-selection-result.json"
+              }
+            ],
+            "actualNewGenerationCalls": 201,
+            "actualNewExposures": 128,
+            "cumulativeMatchedExposures": 192,
+            "newGPUSeconds": 148.46572674901108,
+            "newBusinessCalls": 0,
+            "disposition": "Gemma joint selection promising; CPM15 useful speed/quality comparison, CPM2 low-resource research retained. Neither champion selection nor promotion; next bounded fresh sealed end-to-end native workflow comparison using verified proposal/context contract and existing thresholds. No fit until qualified labels and causal evidence.",
+            "qualification": "NOT_QUALIFIED",
+            "heldout": "NOT_READ",
+            "fitUpdates": 0,
+            "E67": "BLOCKED_NOT_RUN",
+            "comparisonReceipt": "examples/evolution/decision-model/r55-catalog/portfolio-selection-comparison.json",
+            "protocolPath": "examples/evolution/decision-model/r55-catalog/portfolio-selection-protocol.json",
+            "executionHead": "8ce522d95170948ee36a05f017a4579476acb3bc",
+            "devScore": "NOT_RUN"
           }
         },
         "repair-quote": {
@@ -13275,6 +13507,20 @@
           "admitted": 0,
           "newCases": 0,
           "b003Delivery": "NO_FILES_OBSERVED_AT_CHECK"
+        },
+        "b003Intake": {
+          "status": "CANDIDATE_QUARANTINE_ONLY",
+          "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-intake-receipt.json",
+          "byteVerified": 6000,
+          "structuralCases": 5500,
+          "sidecarCaseBinding": 6000,
+          "sidecarSemanticReview": "NOT_RUN",
+          "authorNearDuplicateFamilies": 1920,
+          "authorSolverCalls": 352,
+          "remainingBlocker": "CATALOG_AUTHORITY effects string NONE vs numeric 0",
+          "nativeExecuted": 0,
+          "admitted": 0,
+          "totalGeneratedCases": 23400
         }
       }
     },
