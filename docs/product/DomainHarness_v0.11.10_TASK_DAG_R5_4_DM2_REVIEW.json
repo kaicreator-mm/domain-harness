@@ -70,7 +70,7 @@
       "prefix": "G12",
       "id": "gemma-4-12b",
       "role": "CAPACITY_DENSE",
-      "state": "ACQUISITION_RUNNING",
+      "state": "ACQUISITION_RECOVERY_DISPATCHED_NOT_VERIFIED",
       "profile": "Gemma4 unified; 40 SWA/8 global; tied output, softcap, QAT bridge"
     },
     {
@@ -100,7 +100,8 @@
       "resource": "CPU",
       "priority": "P0",
       "exitEvidence": "Reusable exact acquisition/trace validators, isolated runtime builder, tokenizer compiler, data split guard; tests and known negative fixtures, no model-specific constants in shared logic.",
-      "state": "PARTIAL_EXISTING_60_CHECKS"
+      "state": "PARTIAL_EXISTING_60_CHECKS",
+      "terminalRouting": "Applicable model-specific prerequisite: PASS or BLOCKED/UNKNOWN, or exact definitive incompatibility/bounded exhaustion NO_GO; no global shutdown of other compatible lanes."
     },
     {
       "id": "C03",
@@ -151,7 +152,12 @@
       "exitEvidence": "Exact official revision, license, byte count, full file SHA256 and durable receipt; finite per-model budget and shared lock; fail/partial not success.",
       "model": "minicpm5-2b",
       "state": "FULL_WEIGHT_SHA_VERIFIED_HISTORICAL_R53_ACQUISITION",
-      "admission": "TECHNICAL_CONTRACT_ONLY"
+      "admission": "TECHNICAL_CONTRACT_ONLY",
+      "terminalRouting": {
+        "VERIFIED": "exact full SHA/size receipt",
+        "BLOCKED": "interrupted/unknown with remaining budget or unreconciled prefix; no auto retry",
+        "NO_GO": "exact bounded exhausted acquisition receipt; no quality judgment"
+      }
     },
     {
       "id": "CPM2-A02",
@@ -161,7 +167,12 @@
       "priority": "P0",
       "exitEvidence": "Static architecture/config/operator and source map independent of full weight acquisition; actual tensor inventory belongs to A03; profile includes dtype/quant/layout/tokenizer risks, no native parity inference.",
       "model": "minicpm5-2b",
-      "state": "STATIC_PRECHECK_OR_HISTORY"
+      "state": "STATIC_PRECHECK_OR_HISTORY",
+      "terminalRouting": {
+        "PASS": "exact supported preflight",
+        "BLOCKED": "unknown or remediable without authorized terminal",
+        "NO_GO": "definitive model-specific incompatibility, exact source/budget evidence"
+      }
     },
     {
       "id": "CPM2-A03",
@@ -176,7 +187,18 @@
       "exitEvidence": "Actual tensor inventory and rehash exact weight, runtime/toolchain, actual native load/generate/reload and full GPU weights+KV, 4K representative probe, peak/headroom and clean unload; TECH_PASS/TECH_NO_GO/BLOCKED.",
       "model": "minicpm5-2b",
       "admission": "TECHNICAL_CONTRACT_ONLY",
-      "reuse": "NEW_ACTUAL"
+      "reuse": "NEW_ACTUAL",
+      "conditionalInputs": {
+        "positive": [
+          "A01 VERIFIED",
+          "A02 PASS",
+          "C02 applicable PASS",
+          "current exact technical dispatch",
+          "shared GPU lease"
+        ],
+        "terminal": "A01/A02/applicable C02 exact NO_GO -> TECH_NO_GO_TERMINAL (no GPU run), downstream explicit SKIPPED_TECH_NO_GO; existing runtime TECH_PASS/TECH_NO_GO terminal not fresh dispatch; drift requires new exact authorized pending record",
+        "unknown": "BLOCKED; no auto retry"
+      }
     },
     {
       "id": "CPM2-A04",
@@ -295,7 +317,7 @@
       "priority": "P0",
       "exitEvidence": "Model capability boundary, reusable recipe, experience registry, exact positive/negative evidence and regression fixtures; terminal not all-pass, explicit skips only per route conditions; incomplete business branch stays open, reusable technical assets can publish earlier.",
       "model": "minicpm5-2b",
-      "publication": "Per-stage technical experience and reusable assets publish without A09/B02. Full A10 closure requires all listed terminal receipts or explicit lawful skips; partial not complete."
+      "publication": "Per-stage technical experience and reusable assets publish without A09/B02. Full A10 closure requires all listed terminal receipts or explicit lawful skips; partial not complete. Exact acquisition/preflight NO_GO routes A03 to terminal without GPU; downstream explicit skips and actual acquisition/preflight evidence allow technical boundary closure, not business qualification."
     },
     {
       "id": "G12-A01",
@@ -305,8 +327,13 @@
       "priority": "P0",
       "exitEvidence": "Exact official revision, license, byte count, full file SHA256 and durable receipt; finite per-model budget and shared lock; fail/partial not success.",
       "model": "gemma-4-12b",
-      "state": "ACQUISITION_RUNNING",
-      "admission": "TECHNICAL_CONTRACT_ONLY"
+      "state": "RECOVERY_DISPATCHED_NOT_VERIFIED",
+      "admission": "TECHNICAL_CONTRACT_ONLY",
+      "terminalRouting": {
+        "VERIFIED": "exact full SHA/size receipt",
+        "BLOCKED": "interrupted/unknown with remaining budget or unreconciled prefix; no auto retry",
+        "NO_GO": "exact bounded exhausted acquisition receipt; no quality judgment"
+      }
     },
     {
       "id": "G12-A02",
@@ -316,7 +343,12 @@
       "priority": "P0",
       "exitEvidence": "Static architecture/config/operator and source map independent of full weight acquisition; actual tensor inventory belongs to A03; profile includes dtype/quant/layout/tokenizer risks, no native parity inference.",
       "model": "gemma-4-12b",
-      "state": "STATIC_PRECHECK_OR_HISTORY"
+      "state": "STATIC_PRECHECK_OR_HISTORY",
+      "terminalRouting": {
+        "PASS": "exact supported preflight",
+        "BLOCKED": "unknown or remediable without authorized terminal",
+        "NO_GO": "definitive model-specific incompatibility, exact source/budget evidence"
+      }
     },
     {
       "id": "G12-A03",
@@ -331,7 +363,18 @@
       "exitEvidence": "Actual tensor inventory and rehash exact weight, runtime/toolchain, actual native load/generate/reload and full GPU weights+KV, 4K representative probe, peak/headroom and clean unload; TECH_PASS/TECH_NO_GO/BLOCKED.",
       "model": "gemma-4-12b",
       "admission": "TECHNICAL_CONTRACT_ONLY",
-      "reuse": "NEW_ACTUAL"
+      "reuse": "NEW_ACTUAL",
+      "conditionalInputs": {
+        "positive": [
+          "A01 VERIFIED",
+          "A02 PASS",
+          "C02 applicable PASS",
+          "current exact technical dispatch",
+          "shared GPU lease"
+        ],
+        "terminal": "A01/A02/applicable C02 exact NO_GO -> TECH_NO_GO_TERMINAL (no GPU run), downstream explicit SKIPPED_TECH_NO_GO; existing runtime TECH_PASS/TECH_NO_GO terminal not fresh dispatch; drift requires new exact authorized pending record",
+        "unknown": "BLOCKED; no auto retry"
+      }
     },
     {
       "id": "G12-A04",
@@ -450,7 +493,7 @@
       "priority": "P0",
       "exitEvidence": "Model capability boundary, reusable recipe, experience registry, exact positive/negative evidence and regression fixtures; terminal not all-pass, explicit skips only per route conditions; incomplete business branch stays open, reusable technical assets can publish earlier.",
       "model": "gemma-4-12b",
-      "publication": "Per-stage technical experience and reusable assets publish without A09/B02. Full A10 closure requires all listed terminal receipts or explicit lawful skips; partial not complete."
+      "publication": "Per-stage technical experience and reusable assets publish without A09/B02. Full A10 closure requires all listed terminal receipts or explicit lawful skips; partial not complete. Exact acquisition/preflight NO_GO routes A03 to terminal without GPU; downstream explicit skips and actual acquisition/preflight evidence allow technical boundary closure, not business qualification."
     },
     {
       "id": "CPM15-A01",
@@ -461,7 +504,12 @@
       "exitEvidence": "Exact official revision, license, byte count, full file SHA256 and durable receipt; finite per-model budget and shared lock; fail/partial not success.",
       "model": "minicpm5-15b-a2.5b",
       "state": "HISTORICAL_ACTUAL_REUSE",
-      "admission": "TECHNICAL_CONTRACT_ONLY"
+      "admission": "TECHNICAL_CONTRACT_ONLY",
+      "terminalRouting": {
+        "VERIFIED": "exact full SHA/size receipt",
+        "BLOCKED": "interrupted/unknown with remaining budget or unreconciled prefix; no auto retry",
+        "NO_GO": "exact bounded exhausted acquisition receipt; no quality judgment"
+      }
     },
     {
       "id": "CPM15-A02",
@@ -471,7 +519,12 @@
       "priority": "P0",
       "exitEvidence": "Static architecture/config/operator and source map independent of full weight acquisition; actual tensor inventory belongs to A03; profile includes dtype/quant/layout/tokenizer risks, no native parity inference.",
       "model": "minicpm5-15b-a2.5b",
-      "state": "STATIC_PRECHECK_OR_HISTORY"
+      "state": "STATIC_PRECHECK_OR_HISTORY",
+      "terminalRouting": {
+        "PASS": "exact supported preflight",
+        "BLOCKED": "unknown or remediable without authorized terminal",
+        "NO_GO": "definitive model-specific incompatibility, exact source/budget evidence"
+      }
     },
     {
       "id": "CPM15-A03",
@@ -486,7 +539,18 @@
       "exitEvidence": "Actual tensor inventory and rehash exact weight, runtime/toolchain, actual native load/generate/reload and full GPU weights+KV, 4K representative probe, peak/headroom and clean unload; TECH_PASS/TECH_NO_GO/BLOCKED.",
       "model": "minicpm5-15b-a2.5b",
       "admission": "TECHNICAL_CONTRACT_ONLY",
-      "reuse": "M158 exact scoped technical pass; rehash/currentness at new use; no duplicate run unless drift"
+      "reuse": "M158 exact scoped technical pass; rehash/currentness at new use; no duplicate run unless drift",
+      "conditionalInputs": {
+        "positive": [
+          "A01 VERIFIED",
+          "A02 PASS",
+          "C02 applicable PASS",
+          "current exact technical dispatch",
+          "shared GPU lease"
+        ],
+        "terminal": "A01/A02/applicable C02 exact NO_GO -> TECH_NO_GO_TERMINAL (no GPU run), downstream explicit SKIPPED_TECH_NO_GO; existing runtime TECH_PASS/TECH_NO_GO terminal not fresh dispatch; drift requires new exact authorized pending record",
+        "unknown": "BLOCKED; no auto retry"
+      }
     },
     {
       "id": "CPM15-A04",
@@ -605,7 +669,7 @@
       "priority": "P0",
       "exitEvidence": "Model capability boundary, reusable recipe, experience registry, exact positive/negative evidence and regression fixtures; terminal not all-pass, explicit skips only per route conditions; incomplete business branch stays open, reusable technical assets can publish earlier.",
       "model": "minicpm5-15b-a2.5b",
-      "publication": "Per-stage technical experience and reusable assets publish without A09/B02. Full A10 closure requires all listed terminal receipts or explicit lawful skips; partial not complete."
+      "publication": "Per-stage technical experience and reusable assets publish without A09/B02. Full A10 closure requires all listed terminal receipts or explicit lawful skips; partial not complete. Exact acquisition/preflight NO_GO routes A03 to terminal without GPU; downstream explicit skips and actual acquisition/preflight evidence allow technical boundary closure, not business qualification."
     },
     {
       "id": "X01",
@@ -630,7 +694,7 @@
       "when": "D02 RESIDUAL_ADMITTED or D0_SUFFICIENT native-only; explicit per-model terminal/skip; no wait for unrelated fit",
       "conditionalInputs": {
         "scope": "exact selected scope",
-        "whenResidual": "at least one exact candidate A09 baseline terminal (positive/negative) or all candidates scoped TECH_NO_GO; consume B02 fit only if actually terminal, otherwise report pending; do not claim selected fit without its exact terminal",
+        "whenResidual": "At least one exact A09 BASELINE_TERMINAL for the admitted scope and registered model set, OR all exact relevant registered candidates TECH_NO_GO. A single or subset NO_GO with others pending yields PARTIAL_TECH_NEGATIVE_ONLY, not X02 readiness or aggregate closure. Ignore foreign/mismatched evidence; contradictory current exact receipts fail closed.",
         "whenNative": "D02 D0_SUFFICIENT and actual D0 receipt; no model prerequisite",
         "unknown": "BLOCKED, no release",
         "partial": "candidate-scoped report can publish; no aggregate completion"
@@ -740,7 +804,7 @@
   ],
   "dependencySemantics": {
     "default": "all required positive prerequisites, except explicit terminal evidence edges below; UNKNOWN/BLOCKED remains blocked only for affected scope; CPU partial assets can publish separately, never mark aggregate complete.",
-    "terminalEdges": "Explicit typed alternate routes override default positive-edge semantics only as documented. D02 D0_SUFFICIENT → business A09/B02 SKIPPED_NO_MODEL independent of A03; A03 TECH_NO_GO → A04/A06/A07/A08/A09/B02 scoped SKIPPED_TECH_NO_GO, no business score. For neutral technical fit route A06 negative or N/A, A07/A08 record evidence-linked skip unless alternative route separately justified. A10 requires explicit terminal receipts or lawful skips, but each stage publishes reusable experience immediately. X02 depends only on X01/D02 and conditional per-scope model evidence; X03 aggregate separately depends all A10; L02 no all-model barrier. Unknown remains blocked; no original required witness discharged by skips. If conflict, fail closed.",
+    "terminalEdges": "Explicit typed alternate routes override default positive-edge semantics only as documented. D02 D0_SUFFICIENT → business A09/B02 SKIPPED_NO_MODEL independent of A03; A03 TECH_NO_GO → A04/A06/A07/A08/A09/B02 scoped SKIPPED_TECH_NO_GO, no business score. For neutral technical fit route A06 negative or N/A, A07/A08 record evidence-linked skip unless alternative route separately justified. A10 requires explicit terminal receipts or lawful skips, but each stage publishes reusable experience immediately. X02 depends only on X01/D02 and conditional per-scope model evidence; X03 aggregate separately depends all A10; L02 no all-model barrier. Unknown remains blocked; no original required witness discharged by skips. If conflict, fail closed. A01/A02/applicable C02 exact NO_GO routes A03 TECH_NO_GO_TERMINAL without native execution, downstream explicit scoped skips; interruption/unreconciled or remaining budget is BLOCKED. Existing terminal TECH_PASS/TECH_NO_GO is never fresh dispatch. X02 uses exact registered model set and scope; subset NO_GO permits partial negative publication only.",
     "resourceEdges": "No cross-model hard wait; single transfer lock (2B then Gemma existing job), one GPU lease with priority 2B→Gemma→needed MoE, CPU work concurrent; no GPU jobs interrupted. Existing #1859 remains paused."
   },
   "policyDelta": {
@@ -758,7 +822,8 @@
         "durable receipts and explicit Owner/Controller current dispatch",
         "shared GPU lease before GPU, separate trainability budget before fit"
       ],
-      "permits": "Download, source analysis, isolated compile, native smoke and bounded neutral technical adaptation independent of domain MC02. Only after lawful activation/current dispatch. No real domain data, business inference, provider calls or product acceptance."
+      "permits": "Download, source analysis, isolated compile, native smoke and bounded neutral technical adaptation independent of domain MC02. Only after lawful activation/current dispatch. No real domain data, business inference, provider calls or product acceptance.",
+      "requiresCurrentPending": "A03 only exact authorized PENDING with positive prerequisites, never UNKNOWN/BLOCKED or prior terminal; drift requires separate current authorized record. Acquisition recovery requires reconciled exact prefix/cumulative budget/current lock; no automatic retry."
     },
     "businessAdmission": {
       "inherits": "MC02 14 fields, actual SDK/Workflow source and strong D0, original witness, family separation and all original gates",
@@ -849,7 +914,16 @@
       "total": 6975879296,
       "attempt": 1
     },
-    "jobStatus": "running"
+    "jobStatus": "FAILED_EXIT_255",
+    "gemmaRecovery": {
+      "previousJob": "job_01M9938BJ600NE57V3D7QHMK71",
+      "observedBytes": 696254464,
+      "sealedBytes": 671088640,
+      "readbackJob": "job_01M99ZX76T00AFD3F1SJXSBQXV",
+      "resumeJob": "job_01M99ZZGQH00545FDZ5AV8B9M5",
+      "status": "DISPATCHED_NOT_TERMINAL",
+      "authority": "existing acquisition-only #1847/7495230756; preserve tail, verify prefix, conservative original whole response/841s charged; no GPU"
+    }
   },
   "review": {
     "required": true,
@@ -981,9 +1055,44 @@
       {
         "name": "acquisition actual checksum pin",
         "pass": true
+      },
+      {
+        "name": "all 3 prerequisite terminal routes",
+        "pass": true
+      },
+      {
+        "name": "subset no-go partial only",
+        "pass": true
+      },
+      {
+        "name": "no redispatch",
+        "pass": true
+      },
+      {
+        "name": "original topology unchanged",
+        "pass": true
+      },
+      {
+        "name": "no activation",
+        "pass": true
       }
     ],
-    "independent": "NOT_RUN"
+    "independent": "PENDING_TARGETED_RECHECK",
+    "remediation": {
+      "priorComment": 7506065075,
+      "priorVerdict": "REVISE_REQUIRED",
+      "findings": [
+        {
+          "id": "P1-01",
+          "resolution": "Explicit prerequisite NO_GO/BLOCKED/positive routes, terminal A03 without GPU, downstream skips/A10 and non-quality boundary."
+        },
+        {
+          "id": "P1-02",
+          "resolution": "Exact relevant model/scope comparison set, subset negative partial only, all NO_GO distinct, current pending dispatch and terminal no redispatch; candidate-specific real baseline handoff."
+        }
+      ],
+      "independent": "PENDING_TARGETED_RECHECK"
+    }
   },
   "qualification": "NOT_QUALIFIED",
   "heldout": "NOT_READ",
