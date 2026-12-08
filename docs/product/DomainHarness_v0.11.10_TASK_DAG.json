@@ -11983,9 +11983,9 @@
         },
         "repair-quote": {
           "state": "D01_SCOPED_PREREGISTRATION_FROZEN_CANDIDATE_REALIZATION_STARTED",
-          "generatedTrain": 120,
-          "generatedCal": 0,
-          "generatedDev": 0,
+          "generatedTrain": 300,
+          "generatedCal": 50,
+          "generatedDev": 100,
           "independent": "NOT_AUTHORED_NOT_READ",
           "actualModelCalls": 0,
           "scopePath": "examples/evolution/decision-model/r55-repair/scope.json",
@@ -11995,18 +11995,17 @@
           "plannedPilotCases": 450,
           "actualNativeTechnicalCalls": 8,
           "dispatch": false,
-          "generatedFamilies": 60,
+          "generatedFamilies": 225,
           "sealedTrain": 0,
-          "actualNativeCandidateStatusChecks": 120,
+          "actualNativeCandidateStatusChecks": 450,
           "pilot01": {
             "receiptPath": "examples/evolution/decision-model/r55-repair/pilot-01-native-check.json",
             "status": "TECHNICAL_CANDIDATE_STATUS_CHECK_NOT_SEALED_OR_SCORED"
           },
           "pending": [
-            "semantic lineage audit and replacement if needed",
-            "remaining pilot realization",
-            "strong same-information D0 and protocol/receipt binding",
-            "finite exact model dispatch"
+            "Adjudicate exact pair/request collisions and shared question templates; no semantic seal",
+            "Complete business artifact reference/semantic assessor",
+            "Strong D0 and matched protocol, finite exact model dispatch"
           ],
           "pilot02": {
             "receiptPath": "examples/evolution/decision-model/r55-repair/pilot-02-native-check.json",
@@ -12014,13 +12013,25 @@
             "exactPairCollisions": 0,
             "exactQuestionCollisions": 0,
             "repeatedRequestGroups": 7
+          },
+          "sealedCal": 0,
+          "sealedDev": 0,
+          "pilot03": {
+            "receiptPath": "examples/evolution/decision-model/r55-repair/pilot-03-native-check.json",
+            "status": "MECHANICAL_PILOT_REALIZED_NOT_SEALED_OR_SCORED",
+            "actualWorkflowExecutions": 330,
+            "exactPairCollisions": 6,
+            "exactCrossSplitRequestGroups": 2,
+            "crossSplitQuestionGroups": 20,
+            "semanticIndependence": "NOT_ESTABLISHED_SHARED_RULE_AND_MECHANISM_CLUSTERS",
+            "dispatch": false
           }
         },
         "air-quality": {
           "state": "D01_SCOPED_PREREGISTRATION_FROZEN_CANDIDATE_REALIZATION_STARTED",
-          "generatedTrain": 120,
-          "generatedCal": 0,
-          "generatedDev": 0,
+          "generatedTrain": 300,
+          "generatedCal": 50,
+          "generatedDev": 100,
           "independent": "NOT_AUTHORED_NOT_READ",
           "actualModelCalls": 0,
           "scopePath": "examples/evolution/decision-model/r55-air/scope.json",
@@ -12030,18 +12041,17 @@
           "plannedPilotCases": 450,
           "actualNativeTechnicalCalls": 8,
           "dispatch": false,
-          "generatedFamilies": 60,
+          "generatedFamilies": 225,
           "sealedTrain": 0,
-          "actualNativeCandidateStatusChecks": 120,
+          "actualNativeCandidateStatusChecks": 450,
           "pilot01": {
             "receiptPath": "examples/evolution/decision-model/r55-air/pilot-01-native-check.json",
             "status": "TECHNICAL_CANDIDATE_STATUS_CHECK_NOT_SEALED_OR_SCORED"
           },
           "pending": [
-            "semantic lineage audit and replacement if needed",
-            "remaining pilot realization",
-            "strong same-information D0 and protocol/receipt binding",
-            "finite exact model dispatch"
+            "Adjudicate exact pair/request collisions and shared question templates; no semantic seal",
+            "Complete business artifact reference/semantic assessor",
+            "Strong D0 and matched protocol, finite exact model dispatch"
           ],
           "pilot02": {
             "receiptPath": "examples/evolution/decision-model/r55-air/pilot-02-native-check.json",
@@ -12049,13 +12059,25 @@
             "exactPairCollisions": 0,
             "exactQuestionCollisions": 0,
             "repeatedRequestGroups": 10
+          },
+          "sealedCal": 0,
+          "sealedDev": 0,
+          "pilot03": {
+            "receiptPath": "examples/evolution/decision-model/r55-air/pilot-03-native-check.json",
+            "status": "MECHANICAL_PILOT_REALIZED_NOT_SEALED_OR_SCORED",
+            "actualWorkflowExecutions": 330,
+            "exactPairCollisions": 0,
+            "exactCrossSplitRequestGroups": 0,
+            "crossSplitQuestionGroups": 20,
+            "semanticIndependence": "NOT_ESTABLISHED_SHARED_RULE_AND_MECHANISM_CLUSTERS",
+            "dispatch": false
           }
         },
         "water-hardness": {
           "state": "D01_SCOPED_PREREGISTRATION_FROZEN_CANDIDATE_REALIZATION_STARTED",
-          "generatedTrain": 120,
-          "generatedCal": 0,
-          "generatedDev": 0,
+          "generatedTrain": 300,
+          "generatedCal": 50,
+          "generatedDev": 100,
           "independent": "NOT_AUTHORED_NOT_READ",
           "actualModelCalls": 0,
           "actualNativeTechnicalCalls": 7,
@@ -12069,23 +12091,34 @@
           "plannedDevelopmentCases": 4500,
           "plannedPilotCases": 450,
           "dispatch": false,
-          "generatedFamilies": 60,
+          "generatedFamilies": 225,
           "sealedTrain": 0,
-          "actualNativeCandidateStatusChecks": 120,
+          "actualNativeCandidateStatusChecks": 450,
           "pilot01": {
             "receiptPath": "examples/evolution/decision-model/r55-water/pilot-01-native-check.json",
             "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED"
           },
           "pending": [
-            "semantic lineage audit",
-            "remaining pilot realization",
-            "strong D0 and matched protocol",
-            "finite exact dispatch"
+            "Adjudicate exact pair/request collisions and shared question templates; no semantic seal",
+            "Complete business artifact reference/semantic assessor",
+            "Strong D0 and matched protocol, finite exact model dispatch"
           ],
           "pilot02": {
             "receiptPath": "examples/evolution/decision-model/r55-water/pilot-02-native-check.json",
             "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
             "exactPairCollisions": 0
+          },
+          "sealedCal": 0,
+          "sealedDev": 0,
+          "pilot03": {
+            "receiptPath": "examples/evolution/decision-model/r55-water/pilot-03-native-check.json",
+            "status": "MECHANICAL_PILOT_REALIZED_NOT_SEALED_OR_SCORED",
+            "actualWorkflowExecutions": 330,
+            "exactPairCollisions": 0,
+            "exactCrossSplitRequestGroups": 3,
+            "crossSplitQuestionGroups": 20,
+            "semanticIndependence": "NOT_ESTABLISHED_SHARED_RULE_AND_MECHANISM_CLUSTERS",
+            "dispatch": false
           }
         },
         "workshop-planning": {
