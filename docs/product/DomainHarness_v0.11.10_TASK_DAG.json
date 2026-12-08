@@ -10191,7 +10191,8 @@
         "CPM2-A04": "TECH_PASS",
         "CPM2-A05": "TECH_PASS_SCOPED_NATIVE_NEUTRAL_COMPILER",
         "CPM2-A06": "TECH_PASS_SCOPED_ACTUAL_HEAD_FIT",
-        "CPM2-A08": "TECH_PASS_SCOPED_HEAD_ADAPTER_NATIVE_RELOAD"
+        "CPM2-A08": "TECH_PASS_SCOPED_HEAD_ADAPTER_NATIVE_RELOAD",
+        "CPM2-A07": "BLOCKED_ATTEMPT_REVIEW_ACTUAL_FFN_DOWN_DELTA_PARITY_NEGATIVE"
       },
       "cpm2A03": {
         "status": "TECH_PASS",
@@ -10339,6 +10340,41 @@
           "CPM2-A07 scoped internal trainability distinct from head"
         ],
         "business": "NOT_RUN",
+        "qualification": "NOT_QUALIFIED"
+      },
+      "cpm2InternalDownAttempt": {
+        "head": "83168a3e1b4677d419eeffb9d65758f6f7f28df4",
+        "receiptBlob": "9fd11815c080b17e704ba9f253b0ec189843a7db",
+        "path": "examples/evolution/decision-model/model-processing/r54-internal-down-attempt01.json",
+        "job": "job_01M9ABM4BC004263004D8NJ2K6",
+        "readbackJob": "job_01M9ABN8PG009MAD47VSDWW0VK",
+        "rawReceiptSHA256": "e4dddbc1ae050ee98693c77d4e6ef78195d4cc3921bd7e4339f79ca8c9287c1c",
+        "actual": {
+          "updates": 8,
+          "parameters": 32768,
+          "zeroExact": true,
+          "frozenPrefixExact": true,
+          "parity": {
+            "zeroExact": true,
+            "frozenSwiGLUExact": true,
+            "nativeDeltaRMS": 0.0004395624855533242,
+            "predDeltaRMS": 0.00002363379462622106,
+            "relativeDeltaError": 1.0036461683881062,
+            "deltaCosine": -0.04105515405535698,
+            "residualDeltaMaxError": 0.000003814697265625,
+            "nativeTrainCE": [
+              0.11936315894126892,
+              0.1193123385310173
+            ],
+            "nativeCalCE": [
+              0.004819394554942846,
+              0.004819327499717474
+            ]
+          },
+          "baseUnchanged": true
+        },
+        "dispatch": "CLOSED_BLOCKED_NO_AUTO_RETRY",
+        "next": "source-pinned quantized head diagnostic from existing capture; no new fit or GPU until causal gap scoped",
         "qualification": "NOT_QUALIFIED"
       }
     },
