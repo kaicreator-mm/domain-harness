@@ -10829,7 +10829,28 @@
           "reason": "Pinned common/chat.cpp strips template-leading BOS when native tokenizer auto-adds BOS. E52 directly rendered explicit BOS and tokenized without special insertion. Attempt compared different representations. Actual server response not saved before guard, so exact mismatch not yet proven.",
           "next": "Separate current bounded correction: compare raw server template with explicit BOS removed, verify native add_special=true exactly equals E52 tokens and add_special=false equals E52 without BOS; preserve observed raw responses before checks. Reuse exact compiled zero probe, run A04 and independent zero check within one lease; retain failed attempt."
         },
-        "qualification": "NOT_QUALIFIED"
+        "qualification": "NOT_QUALIFIED",
+        "correction": {
+          "status": "CURRENT_BOUNDED_CORRECTION_NOT_RUN",
+          "path": "examples/evolution/decision-model/model-processing/r54-cpm15-e57/correction-dispatch.json",
+          "blob": "916b13a21ac5fa49364773cbb8fcba8f0ec70ea1",
+          "source": "47cf976a55b9703c2a652ddb9382852dab416d9a",
+          "budget": {
+            "additionalBuilds": 0,
+            "additionalGPUAttempts": 1,
+            "additionalGPUWallSeconds": 120,
+            "cumulativeGPUAttempts": 2,
+            "cumulativeGPUWallSecondsCeiling": 240,
+            "serverLoads": 1,
+            "zeroCaptureLoads": 1,
+            "neutralRows": 6,
+            "perfCountChecks": 2,
+            "newFitUpdates": 0,
+            "newGeneration": 0,
+            "downloadBytes": 0,
+            "minimumHeadroomMiB": 1024
+          }
+        }
       }
     },
     "nativeDependencyMutation": "NONE",

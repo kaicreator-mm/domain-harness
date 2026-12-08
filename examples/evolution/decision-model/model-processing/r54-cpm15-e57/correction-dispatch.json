@@ -1,0 +1,36 @@
+{
+  "schema": "dh-r54-e57-correction/v1",
+  "status": "CONTROLLER_CURRENT_BOUNDED_TECHNICAL_CORRECTION",
+  "sourceHead": "a04d2688679979a2994cc89fef3fc2c4127446e2",
+  "ownerActivation": 7509810406,
+  "prior": {
+    "head": "a04d2688679979a2994cc89fef3fc2c4127446e2",
+    "blob": "f1d05647491cd785db14a13c01f5d7ba15e0c398",
+    "comment": 7517267177,
+    "consumedGPUAttempts": 1,
+    "consumedWallSeconds": 4.352572356001474
+  },
+  "source": "47cf976a55b9703c2a652ddb9382852dab416d9a",
+  "hypothesis": "Native template strips BOS if model tokenizer auto-adds BOS. Exact expected raw server bytes = E52 explicit template minus initial <s>; auto token sequence equals E52, bare sequence equals E52 minus first token0. No general normalization or relaxed token threshold.",
+  "scope": [
+    "A04 template correction",
+    "A06/A08 historical M165 zero-scale (previously not executed)"
+  ],
+  "budget": {
+    "additionalBuilds": 0,
+    "additionalGPUAttempts": 1,
+    "additionalGPUWallSeconds": 120,
+    "cumulativeGPUAttempts": 2,
+    "cumulativeGPUWallSecondsCeiling": 240,
+    "serverLoads": 1,
+    "zeroCaptureLoads": 1,
+    "neutralRows": 6,
+    "perfCountChecks": 2,
+    "newFitUpdates": 0,
+    "newGeneration": 0,
+    "downloadBytes": 0,
+    "minimumHeadroomMiB": 1024
+  },
+  "pass": "Exact actual raw template bytes with BOS-only difference, exact auto/bare token sequences and historical prompt counts, exact historical adapter zero capture and clean GPU release/base hash. Independent zero branch only if GPU clean and remaining wall >60s. Preserve raw response before checks. Stop after bounded attempt, no automatic retry.",
+  "limits": "No model generation/fit, no domain/heldout/qualification. M165 exact neutral single-token scope; not full-mask fit."
+}
