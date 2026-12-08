@@ -10952,19 +10952,16 @@
         "next": "Implement and validate actual model execution adapter shared interface; genuine business residual and reference remain independent gates. No repeat of completed technical experiments."
       },
       "e61NativeExecution": {
-        "status": "CURRENT_BOUNDED_DISPATCH_NOT_RUN",
-        "path": "examples/evolution/decision-model/model-processing/execution-dispatch.json",
-        "blob": "858a4a2ab95d9e456688e91dafb6aaeba60bef90",
-        "budget": {
-          "gpuAttempts": 1,
-          "gpuWallSeconds": 120,
-          "serverLoads": 3,
-          "generationCalls": 3,
-          "maxTokensPerCall": 64,
-          "newFitUpdates": 0,
-          "downloadBytes": 0,
-          "builds": 0
-        }
+        "status": "BLOCKED_ATTEMPT_REVIEW",
+        "path": "examples/evolution/decision-model/model-processing/e61-negative-receipt.json",
+        "blob": "6f2c6345df9cdd2e17143a7ee62c580aeda6869b",
+        "job": "job_01M9AXJAJ500B9ENC5H9EZFD7E",
+        "exit": 1,
+        "contractTests": 10,
+        "actualCalls": 0,
+        "gpuAttemptsConsumed": 1,
+        "gpuWallSeconds": 1.240188838000904,
+        "diagnosis": "2B actual rendered <s>, bare==auto, exactly one BOS0, GGUF metadata add_bos=false. Shared code incorrectly assumed auto=[BOS]+bare for all. Fix profile-specific native insertion policy and require raw metadata and token equality; preserve failed attempt. No generation occurred; other models not loaded."
       }
     },
     "nativeDependencyMutation": "NONE",
