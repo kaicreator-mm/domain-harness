@@ -1,0 +1,39 @@
+{
+  "schema": "dh-r54-owner-execution-priority/v1",
+  "status": "ACTIVE_PRIORITY_DIRECTION_NOT_DAG_DELTA",
+  "date": "2026-12-08",
+  "parentHead": "ed0efa9560b0684fa873b2dff5719c9d11cfb526",
+  "ownerDirectionRecord": {
+    "issue": 1847,
+    "comment": 7520309267
+  },
+  "canonicalDagBlob": "2a926f25f2064c4c8bf52573758dfbcd0ddebe77",
+  "primary": "DM2",
+  "orderedFocus": [
+    "D01/D02",
+    "D03",
+    "A09",
+    "B02_IF_CAUSAL_GAP",
+    "LR05",
+    "M05-L",
+    "M04-QL",
+    "M06-L"
+  ],
+  "secondary": {
+    "topic": "DM0_DM1_DM2_JOINT_EVOLUTION",
+    "status": "SPARE_CAPACITY_RESEARCH_ONLY",
+    "reuse": [
+      "M04-C",
+      "M04-X",
+      "M04-T",
+      "M07"
+    ],
+    "gpuCompetition": false,
+    "externalCalls": false,
+    "newBudget": false
+  },
+  "E67": "BLOCKED_NOT_RUN",
+  "newGate": false,
+  "qualification": "NOT_QUALIFIED",
+  "release": "NO"
+}
