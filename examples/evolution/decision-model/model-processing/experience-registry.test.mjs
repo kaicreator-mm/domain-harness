@@ -1,0 +1,24 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {test} from "node:test";
+import {validateRegistry,lookupExperience,migrationDiff} from "./experience-registry.mjs";
+import {selfTest} from "./experience-contract.mjs";
+const registry=JSON.parse(fs.readFileSync(new URL("./experience-registry.json",import.meta.url)));
+const contract=JSON.parse(fs.readFileSync(new URL("./dag.json",import.meta.url))).r5_4DM2.experience;
+const copy=x=>structuredClone(x);
+const pins=r=>Object.fromEntries(r.dependenciesAndInvalidationRules.map(d=>[d.key,d.value]));
+test("accepted base contract regression",()=>{const r=selfTest(contract);assert.equal(r.length,70);assert.ok(r.every(x=>x.pass));});
+test("actual source registry structure",()=>{assert.equal(validateRegistry(registry,contract).length,8);assert.ok(registry.entries.every(r=>r.confidenceAndScope.qualification==="NOT_QUALIFIED"));});
+test("positive and negative coexist under same query",()=>{const q=registry.entries[1].lookup;const r=lookupExperience(registry,q,contract);assert.equal(r.status,"CANDIDATES_REQUIRE_EXACT_SCOPE_AUDIT");assert.deepEqual(r.matches.map(x=>x.disposition).sort(),["NEGATIVE","POSITIVE"]);});
+test("different architectures remain isolated",()=>{const q=registry.entries[4].lookup;assert.ok(lookupExperience(registry,q,contract).matches.every(x=>x.record.modelAndRevision.id==="gemma-4-12b"));});
+test("missing query dimension fails closed",()=>{const q={...registry.entries[0].lookup};delete q.device;assert.equal(lookupExperience(registry,q,contract).status,"BLOCKED_UNKNOWN_QUERY");});
+test("foreign model query cannot match",()=>{assert.equal(lookupExperience(registry,{...registry.entries[0].lookup,architecture:"synthetic-fourth"},contract).status,"NO_MATCH");});
+test("unknown query key rejected",()=>{assert.equal(lookupExperience(registry,{...registry.entries[0].lookup,typo:"x"},contract).status,"BLOCKED_UNKNOWN_QUERY");});
+test("duplicate ID rejected",()=>{const x=copy(registry);x.entries.push(x.entries[0]);assert.throws(()=>validateRegistry(x,contract),/ID/);});
+test("malformed source ref rejected",()=>{const x=copy(registry);x.entries[0].testAndEvidenceRefs[0].ref="wrong";assert.throws(()=>validateRegistry(x,contract),/SOURCE_PIN/);});
+test("lookup dependency mismatch rejected",()=>{const x=copy(registry);x.entries[0].lookup.device="other";assert.throws(()=>validateRegistry(x,contract),/LOOKUP_PIN_CONFLICT/);});
+test("migration isolates changed runtime",()=>{const targets=Object.fromEntries(registry.entries.map(r=>[r.experienceId,pins(r)]));targets[registry.entries[0].experienceId].runtimeCommit="changed";const diff=migrationDiff(registry,targets,contract);assert.equal(diff[0].decision,"REVALIDATE_AFFECTED");assert.deepEqual(diff[0].changed,["runtimeCommit"]);assert.ok(diff.slice(1).every(r=>r.decision==="EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT"));});
+test("missing migration target blocks only affected",()=>{const targets=Object.fromEntries(registry.entries.map(r=>[r.experienceId,pins(r)]));delete targets[registry.entries[0].experienceId];const diff=migrationDiff(registry,targets,contract);assert.equal(diff[0].decision,"BLOCKED_UNKNOWN_TARGET");assert.ok(diff.slice(1).every(r=>r.decision==="EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT"));});
+test("unknown migration ID rejected",()=>assert.throws(()=>migrationDiff(registry,{unknown:{}},contract),/UNKNOWN_RECORD/));
+
+test("malformed implementation ref rejected",()=>{const x=copy(registry);x.entries[0].implementationRef[0].ref="wrong";assert.throws(()=>validateRegistry(x,contract),/SOURCE_PIN/);});

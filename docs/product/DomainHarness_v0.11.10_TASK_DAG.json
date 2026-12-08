@@ -10206,7 +10206,8 @@
         "CPM15-A03": "TECH_PASS_HISTORICAL_EXACT_CURRENT_REUSE",
         "CPM15-A04": "PARTIAL_HISTORICAL_SHORT_LONG_PERF_NATIVE_TEMPLATE_EOG_PENDING",
         "CPM15-A05": "PARTIAL_HISTORICAL_COMPILER_NEUTRAL_MASK_RECONCILIATION_PENDING",
-        "CPM15-A10": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED_BUSINESS_PENDING"
+        "CPM15-A10": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED_BUSINESS_PENDING",
+        "C03": "PARTIAL_EXECUTABLE_EXPERIENCE_REGISTRY_ACTUAL_TEST_PASS"
       },
       "cpm2A03": {
         "status": "TECH_PASS",
@@ -10626,6 +10627,35 @@
         "dispatch": "A03_CLOSED_ON_MATCHING_HISTORICAL_PASS_NO_REDISPATCH",
         "qualification": "NOT_QUALIFIED",
         "next": "A04/A05 targeted native template/mask audit, then consume eligible A06/A07/A08 exact evidence; C03 and domain lanes independent"
+      },
+      "commonExperienceRegistry": {
+        "status": "PARTIAL_C03_EXECUTABLE_REGISTRY_TEST_PASS",
+        "head": "d5daee06444ae2db2d65e26db3fbbf97653362c5",
+        "registryPath": "examples/evolution/decision-model/model-processing/experience-registry.json",
+        "registryBlob": "4f004be25d991c09063af1d40897447a25633aa8",
+        "modulePath": "examples/evolution/decision-model/model-processing/experience-registry.mjs",
+        "moduleBlob": "0eab7cab52938bd3ba22d4a231cb868c90b2221e",
+        "testPath": "examples/evolution/decision-model/model-processing/experience-registry.test.mjs",
+        "testBlob": "a28caf8f14f12b163cad9433a59c1d61ff2a64be",
+        "receiptPath": "examples/evolution/decision-model/model-processing/experience-registry-validation.json",
+        "receiptBlob": "8f85241f0b7d5abc4247351cf9f601a2d77fcd0b",
+        "job": "job_01M9AR68110093ZSA66VD0G9AY",
+        "exitCode": 0,
+        "actual": {
+          "entries": 8,
+          "positive": 5,
+          "negative": 3,
+          "architectures": 3,
+          "sourcePins": "20/20",
+          "receiptPins": "9/9",
+          "implementationPins": "11/11",
+          "testCases": "14/14",
+          "inheritedContractChecks": "70/70",
+          "node": "24.21.0",
+          "execution": "Temporary CPU staging on jump host, exact Git blobs; no GPU or model execution."
+        },
+        "qualification": "NOT_QUALIFIED",
+        "next": "Extend exact experience coverage and synthetic fourth-backend addition/replacement plus affected adapter regression rehearsal; domain lanes not gated by registry completion"
       }
     },
     "nativeDependencyMutation": "NONE",
