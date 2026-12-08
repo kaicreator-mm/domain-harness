@@ -12825,6 +12825,20 @@
           "newCases": 6000,
           "fixReasonLabels": 300,
           "missingMarkdown": 2
+        },
+        "exactPairDisposition": {
+          "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b001-exact-pair-disposition.json",
+          "domains": 4,
+          "withinExactGroups": 458,
+          "bilingualContrastGroups": 458,
+          "sameLanguageStructuredRedundantFamilies": 84,
+          "heldCases": 168,
+          "priorTrainReviewFamilies": 10,
+          "structuredPairsAcrossTenInspectedDomains": 1958,
+          "rawFamiliesAcrossTenInspectedDomains": 2500,
+          "semanticSealed": false,
+          "admitted": 0,
+          "dispatch": false
         }
       }
     },
