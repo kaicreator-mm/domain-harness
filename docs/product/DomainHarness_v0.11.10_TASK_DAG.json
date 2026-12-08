@@ -12104,6 +12104,27 @@
             "preservedExact": 4,
             "status": "COMPLETE_SCOPED_CLEANUP",
             "dispatch": false
+          },
+          "pilot64PrescoreReview": {
+            "status": "PROPOSED_LIMITED_BASELINE_FREEZE_NOT_AUTHORIZED",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/pilot64-prescore-review.json",
+            "executorPath": "examples/evolution/decision-model/r55-catalog/pilot64-d0-executor.mjs",
+            "trainingInspectionPath": "examples/evolution/decision-model/r55-catalog/pilot64-d0-train-inspection.json",
+            "referenceArithmeticChecks": 64,
+            "reviewFamilies": 56,
+            "sharedGroupDispositions": 43,
+            "conditionalAuthorizationCases": 2,
+            "sourcePins": 50,
+            "dev64Digest": "bd153e4f4d66051a0991aa0dab1b0db0d415d13d3fb4049050c38328bab79224",
+            "trainingInspectionOutputs": 18,
+            "trainingInspectionNativeCalls": 34,
+            "allOtherHoldsPreserved": true,
+            "scoreAuthorized": false,
+            "dispatch": false,
+            "actualDevScored": 0,
+            "modelCalls": 0,
+            "requiredNext": "TARGETED_INDEPENDENT_PILOT64_PRE_SCORE_REVIEW_THEN_ACTUAL_D0",
+            "dataGenerationNotPrerequisite": true
           }
         },
         "repair-quote": {
