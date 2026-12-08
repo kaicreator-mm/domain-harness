@@ -10192,7 +10192,10 @@
         "CPM2-A05": "TECH_PASS_SCOPED_NATIVE_NEUTRAL_COMPILER",
         "CPM2-A06": "TECH_PASS_SCOPED_ACTUAL_HEAD_FIT",
         "CPM2-A08": "TECH_PASS_SCOPED_HEAD_AND_LAST_FFN_DOWN_NATIVE_RELOAD_SEPARATELY",
-        "CPM2-A07": "TECH_PASS_SCOPED_ACTUAL_LAST_FFN_DOWN_D4_STE"
+        "CPM2-A07": "TECH_PASS_SCOPED_ACTUAL_LAST_FFN_DOWN_D4_STE",
+        "G12-A02": "PASS_SCOPED_STATIC_PRECHECK",
+        "G12-A03": "TECH_PASS",
+        "CPM2-A10": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED_BUSINESS_PENDING"
       },
       "cpm2A03": {
         "status": "TECH_PASS",
@@ -10428,6 +10431,37 @@
         "dispatch": "CLOSED_ON_PASS_NO_REDISPATCH",
         "next": "CPM2-A10 scope/experience consolidation; A09 only under D02 actual domain admission; independent G12 lane technical work can advance under its prerequisites",
         "qualification": "NOT_QUALIFIED"
+      },
+      "g12A03Terminal": {
+        "head": "3f2570568c1d44232ba5f3f7bb4afa552aad3c77",
+        "receiptBlob": "c1058577f2db2158e493020d1db282b8ae9fb18b",
+        "path": "examples/evolution/decision-model/model-processing/r54-g12-a03-terminal.json",
+        "job": "job_01M9AD30DW000BQBMEZFH97MKJ",
+        "readbackJob": "job_01M9AD43X100M1PWDHTBHMQHMR",
+        "rawReceiptSHA256": "0a5f2dad6a22bcf4feb0c4e647e271e5455f8deea2f46cea41344aef7142131e",
+        "actual": {
+          "attempts": 2,
+          "peakMiB": 8003,
+          "headroomMiB": 8142,
+          "gpuWallSeconds": 12.30418335899958,
+          "probes": 2,
+          "cleanUnload": true,
+          "tokenPolicy": "native add_special=true exact BOS2",
+          "kvMiB": 640
+        },
+        "dispatch": "CLOSED_ON_PASS_NO_REDISPATCH",
+        "next": [
+          "G12-A04",
+          "G12-A05"
+        ],
+        "qualification": "NOT_QUALIFIED"
+      },
+      "cpm2TechnicalRecipe": {
+        "head": "b4d61ec9cc024f6ca88ec90e59f4eeab1fcab944",
+        "blob": "bcc6b1b4c163c90e89d1b30e8ac76b83fe7fde8b",
+        "path": "examples/evolution/decision-model/model-processing/r54-cpm2-technical-recipe.md",
+        "status": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED",
+        "a10Closure": "NOT_COMPLETE_A09_B02_C03_PENDING"
       }
     },
     "nativeDependencyMutation": "NONE",
