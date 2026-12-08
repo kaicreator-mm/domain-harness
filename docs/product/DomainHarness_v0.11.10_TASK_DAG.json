@@ -12771,7 +12771,26 @@
       "oldQualification": "NOT_QUALIFIED",
       "newQualification": "NOT_QUALIFIED",
       "heldout": "NOT_READ",
-      "release": "NO"
+      "release": "NO",
+      "geminiB001": {
+        "status": "EXTERNAL_DELIVERY_QUARANTINED_NOT_CORPUS_ADMITTED",
+        "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b001-actual-intake-receipt.json",
+        "manifestPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b001-delivery-manifest.json",
+        "sourceHead": "af94c6eddcce3b426fbb478c88ba7a93056cfa48",
+        "driveFolder": "https://drive.google.com/drive/folders/1WBphUeqikLThSwla8vBpoKEk-ji0IFRp",
+        "receivedCases": 6000,
+        "structuralIntakeCases": 5000,
+        "domainsPassed": 10,
+        "blockedCases": 1000,
+        "blockedDomains": [
+          "catalog",
+          "repair-quote"
+        ],
+        "admittedCases": 0,
+        "nativeExecuted": 0,
+        "semanticSealed": false,
+        "dispatch": false
+      }
     },
     "nativeDependencyMutation": false
   }

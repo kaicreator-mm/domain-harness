@@ -1,0 +1,11 @@
+{
+  "schema": "dh-r55-gemini-intake-technical/v1",
+  "status": "TEST_FIXTURES_ONLY",
+  "domains": 12,
+  "fixtureCases": 24,
+  "negativeGuards": 25,
+  "actualExternalCases": 0,
+  "admitted": 0,
+  "dispatch": false,
+  "heldout": "NOT_READ"
+}
