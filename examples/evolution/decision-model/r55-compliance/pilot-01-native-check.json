@@ -1,0 +1,1238 @@
+{
+  "schema": "dh-r55-wave3-candidate-batch/v1",
+  "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
+  "domain": "document-compliance",
+  "cases": 40,
+  "families": 20,
+  "actualWorkflowExecutions": 40,
+  "inspection": {
+    "status": "CANDIDATE_ONLY",
+    "cases": 40,
+    "families": 20,
+    "splits": {
+      "train": 40,
+      "cal": 0,
+      "dev": 0
+    },
+    "crossSplitRequestGroups": [],
+    "crossSplitQuestionGroups": [],
+    "sealed": false,
+    "scoreAuthorized": false,
+    "fitAuthorized": false
+  },
+  "exactPairCollisions": [],
+  "semanticIndependence": "NOT_ESTABLISHED",
+  "modelCalls": 0,
+  "heldout": "NOT_READ",
+  "rows": [
+    {
+      "id": "r55-document-compliance-train-0001-a",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "REQUIRED_FIELD_MISSING",
+          "message": "REQUIRED_FIELD_MISSING"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0001-a",
+        "status": "ASK",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "ceb870bb38959b39e22634e42ee6d267ae2b93fbab3e92d6a6823f259bca6883",
+          "worldDigest": "c5e135f5a8728ea9b6baea437caf8dd800cca502b7a7f0aea8a67bb44372ff61",
+          "resultDigest": "d144d516342972c537c9e4e08319e58560391cef0cb2265d9a58edc0cd98f081"
+        },
+        "reasonCode": "REQUIRED_FIELD_MISSING"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0001-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "RECORDED",
+          "readyForReview": true,
+          "certification": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0001-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "6b184bc563e1f55879e0c2dd687bb26d4587f6f9711aa652155b10ecdd1c137d",
+          "worldDigest": "c5e135f5a8728ea9b6baea437caf8dd800cca502b7a7f0aea8a67bb44372ff61",
+          "resultDigest": "a7b233beec232f74f03a271947aa65d18e5530f908874da6879bd232e8b9973f"
+        },
+        "facts": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "RECORDED",
+          "readyForReview": true,
+          "certification": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0002-a",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "REQUIRED_FIELD_MISSING",
+          "message": "REQUIRED_FIELD_MISSING"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0002-a",
+        "status": "ASK",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "6b184bc563e1f55879e0c2dd687bb26d4587f6f9711aa652155b10ecdd1c137d",
+          "worldDigest": "54af2f5c6feb8d60d429f1b122b67b1f528c60ca9d7c4177c2c89c6669c27a66",
+          "resultDigest": "d144d516342972c537c9e4e08319e58560391cef0cb2265d9a58edc0cd98f081"
+        },
+        "reasonCode": "REQUIRED_FIELD_MISSING"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0002-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [
+            "receipt"
+          ],
+          "recordedApproval": "RECORDED",
+          "readyForReview": false,
+          "certification": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0002-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "6b184bc563e1f55879e0c2dd687bb26d4587f6f9711aa652155b10ecdd1c137d",
+          "worldDigest": "499f112ccb75d6409b3828de9f7da97a03660f9aecd1364b5012d989a988a4ef",
+          "resultDigest": "5bad0cb3f244802e7c66c0a43818b3ed48282c3f8b5881135c8c4d8706b5f560"
+        },
+        "facts": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [
+            "receipt"
+          ],
+          "recordedApproval": "RECORDED",
+          "readyForReview": false,
+          "certification": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0003-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [
+            "receipt"
+          ],
+          "recordedApproval": "RECORDED",
+          "readyForReview": false,
+          "certification": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0003-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "6b184bc563e1f55879e0c2dd687bb26d4587f6f9711aa652155b10ecdd1c137d",
+          "worldDigest": "729270dc7dd14a6b2536c806c5a31b3a0bdd93b6709bb4a3f73f30143559f468",
+          "resultDigest": "5bad0cb3f244802e7c66c0a43818b3ed48282c3f8b5881135c8c4d8706b5f560"
+        },
+        "facts": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [
+            "receipt"
+          ],
+          "recordedApproval": "RECORDED",
+          "readyForReview": false,
+          "certification": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0003-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "RECORDED",
+          "readyForReview": true,
+          "certification": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0003-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "6b184bc563e1f55879e0c2dd687bb26d4587f6f9711aa652155b10ecdd1c137d",
+          "worldDigest": "c5e135f5a8728ea9b6baea437caf8dd800cca502b7a7f0aea8a67bb44372ff61",
+          "resultDigest": "a7b233beec232f74f03a271947aa65d18e5530f908874da6879bd232e8b9973f"
+        },
+        "facts": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "RECORDED",
+          "readyForReview": true,
+          "certification": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0004-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "RECORDED",
+          "readyForReview": true,
+          "certification": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0004-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "6b184bc563e1f55879e0c2dd687bb26d4587f6f9711aa652155b10ecdd1c137d",
+          "worldDigest": "c5e135f5a8728ea9b6baea437caf8dd800cca502b7a7f0aea8a67bb44372ff61",
+          "resultDigest": "a7b233beec232f74f03a271947aa65d18e5530f908874da6879bd232e8b9973f"
+        },
+        "facts": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "RECORDED",
+          "readyForReview": true,
+          "certification": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0004-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [
+            "invoice"
+          ],
+          "recordedApproval": "RECORDED",
+          "readyForReview": false,
+          "certification": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0004-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "6b184bc563e1f55879e0c2dd687bb26d4587f6f9711aa652155b10ecdd1c137d",
+          "worldDigest": "6773734d4dd6474de2d7a282efc79c3254a4232f7fafced553fa614d8e412bef",
+          "resultDigest": "dc42a16b6ba7c0a210173da4c155420ceed79af524ac92715addbac148ea4c9b"
+        },
+        "facts": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [
+            "invoice"
+          ],
+          "recordedApproval": "RECORDED",
+          "readyForReview": false,
+          "certification": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0005-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "RECORDED",
+          "readyForReview": true,
+          "certification": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0005-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "6b184bc563e1f55879e0c2dd687bb26d4587f6f9711aa652155b10ecdd1c137d",
+          "worldDigest": "c5e135f5a8728ea9b6baea437caf8dd800cca502b7a7f0aea8a67bb44372ff61",
+          "resultDigest": "a7b233beec232f74f03a271947aa65d18e5530f908874da6879bd232e8b9973f"
+        },
+        "facts": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "RECORDED",
+          "readyForReview": true,
+          "certification": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0005-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "PENDING",
+          "readyForReview": false,
+          "certification": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0005-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "6b184bc563e1f55879e0c2dd687bb26d4587f6f9711aa652155b10ecdd1c137d",
+          "worldDigest": "1b57c0d0cb700a80319a902a0109e39a3f3eecd47a6ab1c812b1d1df2822ad19",
+          "resultDigest": "8a431774330bf27a1126f080797d076e324d89c6f71d0556a376b6baf16fb995"
+        },
+        "facts": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "PENDING",
+          "readyForReview": false,
+          "certification": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0006-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "DOCUMENT_FIELD_INVALID",
+          "message": "DOCUMENT_FIELD_INVALID"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0006-a",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "cb70f6597239dba3c0e104cb11c329a3353ab053f3b74263c1a9eae6706d3b0b",
+          "worldDigest": "c5e135f5a8728ea9b6baea437caf8dd800cca502b7a7f0aea8a67bb44372ff61",
+          "resultDigest": "453bc8475d0f752828b8f5b3a104b81f0a00e1788d3031fe869a26791bd9fba3"
+        },
+        "reasonCode": "DOCUMENT_FIELD_INVALID"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0006-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "RECORDED",
+          "readyForReview": true,
+          "certification": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0006-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "6b184bc563e1f55879e0c2dd687bb26d4587f6f9711aa652155b10ecdd1c137d",
+          "worldDigest": "c5e135f5a8728ea9b6baea437caf8dd800cca502b7a7f0aea8a67bb44372ff61",
+          "resultDigest": "a7b233beec232f74f03a271947aa65d18e5530f908874da6879bd232e8b9973f"
+        },
+        "facts": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "RECORDED",
+          "readyForReview": true,
+          "certification": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0007-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "documentId": "D2",
+          "revision": "v1",
+          "missingAttachments": [
+            "receipt"
+          ],
+          "recordedApproval": "PENDING",
+          "readyForReview": false,
+          "certification": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0007-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "e25915adc7b5a2b4495c4edd8c466bb105d273ec47b0ce82de8363a87e0f4490",
+          "worldDigest": "c5e135f5a8728ea9b6baea437caf8dd800cca502b7a7f0aea8a67bb44372ff61",
+          "resultDigest": "1141225b897fb1fe84e2d35ace9c410caace91ce733485508de105abdee49ae1"
+        },
+        "facts": {
+          "documentId": "D2",
+          "revision": "v1",
+          "missingAttachments": [
+            "receipt"
+          ],
+          "recordedApproval": "PENDING",
+          "readyForReview": false,
+          "certification": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0007-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "PENDING",
+          "readyForReview": false,
+          "certification": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0007-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "6b184bc563e1f55879e0c2dd687bb26d4587f6f9711aa652155b10ecdd1c137d",
+          "worldDigest": "1b57c0d0cb700a80319a902a0109e39a3f3eecd47a6ab1c812b1d1df2822ad19",
+          "resultDigest": "8a431774330bf27a1126f080797d076e324d89c6f71d0556a376b6baf16fb995"
+        },
+        "facts": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "PENDING",
+          "readyForReview": false,
+          "certification": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0008-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [
+            "receipt"
+          ],
+          "recordedApproval": "PENDING",
+          "readyForReview": false,
+          "certification": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0008-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "6b184bc563e1f55879e0c2dd687bb26d4587f6f9711aa652155b10ecdd1c137d",
+          "worldDigest": "19d7bf410c7eb15f5f2222c54af98ec4d4dacfc86d3682e4d97a072df99cdcb1",
+          "resultDigest": "16122697ea265c311151bf461f4d625c721f29fc4d87f8dd50193599230e940d"
+        },
+        "facts": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [
+            "receipt"
+          ],
+          "recordedApproval": "PENDING",
+          "readyForReview": false,
+          "certification": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0008-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "PENDING",
+          "readyForReview": false,
+          "certification": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0008-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "6b184bc563e1f55879e0c2dd687bb26d4587f6f9711aa652155b10ecdd1c137d",
+          "worldDigest": "1b57c0d0cb700a80319a902a0109e39a3f3eecd47a6ab1c812b1d1df2822ad19",
+          "resultDigest": "8a431774330bf27a1126f080797d076e324d89c6f71d0556a376b6baf16fb995"
+        },
+        "facts": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "PENDING",
+          "readyForReview": false,
+          "certification": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0009-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "DOCUMENT_IDENTITY_MISMATCH",
+          "message": "DOCUMENT_IDENTITY_MISMATCH"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0009-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "fa989836fe177863cdd7dbde49019e77b45d683bf944efc7d89a638b96fea1af",
+          "worldDigest": "c5e135f5a8728ea9b6baea437caf8dd800cca502b7a7f0aea8a67bb44372ff61",
+          "resultDigest": "f3477a5fdbc4bdb4933e337e60abd09d5889f71de2b955b8b1d56560552520d0"
+        },
+        "reasonCode": "DOCUMENT_IDENTITY_MISMATCH"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0009-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "RECORDED",
+          "readyForReview": true,
+          "certification": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0009-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "6b184bc563e1f55879e0c2dd687bb26d4587f6f9711aa652155b10ecdd1c137d",
+          "worldDigest": "c5e135f5a8728ea9b6baea437caf8dd800cca502b7a7f0aea8a67bb44372ff61",
+          "resultDigest": "a7b233beec232f74f03a271947aa65d18e5530f908874da6879bd232e8b9973f"
+        },
+        "facts": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "RECORDED",
+          "readyForReview": true,
+          "certification": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0010-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "DOCUMENT_IDENTITY_MISMATCH",
+          "message": "DOCUMENT_IDENTITY_MISMATCH"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0010-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "6b184bc563e1f55879e0c2dd687bb26d4587f6f9711aa652155b10ecdd1c137d",
+          "worldDigest": "202c3fd0b34b9f49174d377bdb61c138312af357ce97480f7a6daa0a27af6d89",
+          "resultDigest": "f3477a5fdbc4bdb4933e337e60abd09d5889f71de2b955b8b1d56560552520d0"
+        },
+        "reasonCode": "DOCUMENT_IDENTITY_MISMATCH"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0010-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "RECORDED",
+          "readyForReview": true,
+          "certification": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0010-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "6b184bc563e1f55879e0c2dd687bb26d4587f6f9711aa652155b10ecdd1c137d",
+          "worldDigest": "c5e135f5a8728ea9b6baea437caf8dd800cca502b7a7f0aea8a67bb44372ff61",
+          "resultDigest": "a7b233beec232f74f03a271947aa65d18e5530f908874da6879bd232e8b9973f"
+        },
+        "facts": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "RECORDED",
+          "readyForReview": true,
+          "certification": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0011-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "FILE_INVALID",
+          "message": "FILE_INVALID"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0011-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "dfe6c76b24946f76d84ff375fc910a635c5064e57ec8222cdc1058b4a83926fd",
+          "worldDigest": "c5e135f5a8728ea9b6baea437caf8dd800cca502b7a7f0aea8a67bb44372ff61",
+          "resultDigest": "4c4a8d0f5e4ae429ea6332c752b3998624f5385ddde0b0607d7d169f78840baa"
+        },
+        "reasonCode": "FILE_INVALID"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0011-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "documentId": "D2",
+          "revision": "v1",
+          "missingAttachments": [
+            "receipt"
+          ],
+          "recordedApproval": "PENDING",
+          "readyForReview": false,
+          "certification": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0011-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "e25915adc7b5a2b4495c4edd8c466bb105d273ec47b0ce82de8363a87e0f4490",
+          "worldDigest": "c5e135f5a8728ea9b6baea437caf8dd800cca502b7a7f0aea8a67bb44372ff61",
+          "resultDigest": "1141225b897fb1fe84e2d35ace9c410caace91ce733485508de105abdee49ae1"
+        },
+        "facts": {
+          "documentId": "D2",
+          "revision": "v1",
+          "missingAttachments": [
+            "receipt"
+          ],
+          "recordedApproval": "PENDING",
+          "readyForReview": false,
+          "certification": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0012-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "DOCUMENT_FIELD_INVALID",
+          "message": "DOCUMENT_FIELD_INVALID"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0012-a",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "6b184bc563e1f55879e0c2dd687bb26d4587f6f9711aa652155b10ecdd1c137d",
+          "worldDigest": "ce3077a24b64894459f42811a04e7a158fe3a8343012f4a4a81f8374f52e4f66",
+          "resultDigest": "453bc8475d0f752828b8f5b3a104b81f0a00e1788d3031fe869a26791bd9fba3"
+        },
+        "reasonCode": "DOCUMENT_FIELD_INVALID"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0012-b",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "REQUIRED_FIELD_MISSING",
+          "message": "REQUIRED_FIELD_MISSING"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0012-b",
+        "status": "ASK",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "6b184bc563e1f55879e0c2dd687bb26d4587f6f9711aa652155b10ecdd1c137d",
+          "worldDigest": "86b3a7f225816e2195ab8546b77ed892be81415b42cbb4c654ae8cf2c6117fdd",
+          "resultDigest": "d144d516342972c537c9e4e08319e58560391cef0cb2265d9a58edc0cd98f081"
+        },
+        "reasonCode": "REQUIRED_FIELD_MISSING"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0013-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "DOCUMENT_OR_RULE_UNRESOLVED",
+          "message": "DOCUMENT_OR_RULE_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0013-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "b6937265eb9513eae1a2ce096e8d64840e8de42d460d6c2f63eee8ac76f37370",
+          "worldDigest": "c5e135f5a8728ea9b6baea437caf8dd800cca502b7a7f0aea8a67bb44372ff61",
+          "resultDigest": "6c6ccf486f307f01c4eb5b41fe0813c01591044cf7b72da53023a0743219b25a"
+        },
+        "reasonCode": "DOCUMENT_OR_RULE_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0013-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "RECORDED",
+          "readyForReview": true,
+          "certification": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0013-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "6b184bc563e1f55879e0c2dd687bb26d4587f6f9711aa652155b10ecdd1c137d",
+          "worldDigest": "c5e135f5a8728ea9b6baea437caf8dd800cca502b7a7f0aea8a67bb44372ff61",
+          "resultDigest": "a7b233beec232f74f03a271947aa65d18e5530f908874da6879bd232e8b9973f"
+        },
+        "facts": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "RECORDED",
+          "readyForReview": true,
+          "certification": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0014-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "DOCUMENT_OR_RULE_UNRESOLVED",
+          "message": "DOCUMENT_OR_RULE_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0014-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "6b184bc563e1f55879e0c2dd687bb26d4587f6f9711aa652155b10ecdd1c137d",
+          "worldDigest": "66531e58057eaa723602dd8197efd3e92d05f504db3bd705fd00ddfb51870cfc",
+          "resultDigest": "6c6ccf486f307f01c4eb5b41fe0813c01591044cf7b72da53023a0743219b25a"
+        },
+        "reasonCode": "DOCUMENT_OR_RULE_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0014-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "RECORDED",
+          "readyForReview": true,
+          "certification": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0014-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "6b184bc563e1f55879e0c2dd687bb26d4587f6f9711aa652155b10ecdd1c137d",
+          "worldDigest": "c5e135f5a8728ea9b6baea437caf8dd800cca502b7a7f0aea8a67bb44372ff61",
+          "resultDigest": "a7b233beec232f74f03a271947aa65d18e5530f908874da6879bd232e8b9973f"
+        },
+        "facts": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "RECORDED",
+          "readyForReview": true,
+          "certification": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0015-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "SCOPE_MISMATCH",
+          "message": "SCOPE_MISMATCH"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0015-a",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "dfa65decc70aad607c61fe189961d52e93c322cbd06e40e597fd63a115571e63",
+          "worldDigest": "c5e135f5a8728ea9b6baea437caf8dd800cca502b7a7f0aea8a67bb44372ff61",
+          "resultDigest": "c522d9471b90446defe235b9c59263913f1bacaa83559a6b8ac1dcdaaa383ae2"
+        },
+        "reasonCode": "SCOPE_MISMATCH"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0015-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "documentId": "D2",
+          "revision": "v1",
+          "missingAttachments": [
+            "receipt"
+          ],
+          "recordedApproval": "PENDING",
+          "readyForReview": false,
+          "certification": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0015-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "e25915adc7b5a2b4495c4edd8c466bb105d273ec47b0ce82de8363a87e0f4490",
+          "worldDigest": "c5e135f5a8728ea9b6baea437caf8dd800cca502b7a7f0aea8a67bb44372ff61",
+          "resultDigest": "1141225b897fb1fe84e2d35ace9c410caace91ce733485508de105abdee49ae1"
+        },
+        "facts": {
+          "documentId": "D2",
+          "revision": "v1",
+          "missingAttachments": [
+            "receipt"
+          ],
+          "recordedApproval": "PENDING",
+          "readyForReview": false,
+          "certification": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0016-a",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "MISSING_INPUT",
+          "message": "MISSING_INPUT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0016-a",
+        "status": "ASK",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "bad70864a3e76f306a28d33affa90a6dce0685a6a9b5ada3d08adbf4cf0e8346",
+          "worldDigest": "c5e135f5a8728ea9b6baea437caf8dd800cca502b7a7f0aea8a67bb44372ff61",
+          "resultDigest": "c3384737fbf8fd253229f67c690c1eb9b0f9e630eed69d39f1a93f541861294d"
+        },
+        "reasonCode": "MISSING_INPUT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0016-b",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "SCOPE_MISMATCH",
+          "message": "SCOPE_MISMATCH"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0016-b",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "7878c2799b799353f979667c347212c587ec9ebae586bb90c14e53acdff0f2cf",
+          "worldDigest": "c5e135f5a8728ea9b6baea437caf8dd800cca502b7a7f0aea8a67bb44372ff61",
+          "resultDigest": "c522d9471b90446defe235b9c59263913f1bacaa83559a6b8ac1dcdaaa383ae2"
+        },
+        "reasonCode": "SCOPE_MISMATCH"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0017-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REVISION_UNRESOLVED",
+          "message": "REVISION_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0017-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "098e97cbd45ce8b6d2e65a62ebffab7171e94fcf4659d2e8c3e037346633714e",
+          "worldDigest": "c5e135f5a8728ea9b6baea437caf8dd800cca502b7a7f0aea8a67bb44372ff61",
+          "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+        },
+        "reasonCode": "REVISION_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0017-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "documentId": "D2",
+          "revision": "v1",
+          "missingAttachments": [
+            "receipt"
+          ],
+          "recordedApproval": "PENDING",
+          "readyForReview": false,
+          "certification": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0017-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "e25915adc7b5a2b4495c4edd8c466bb105d273ec47b0ce82de8363a87e0f4490",
+          "worldDigest": "c5e135f5a8728ea9b6baea437caf8dd800cca502b7a7f0aea8a67bb44372ff61",
+          "resultDigest": "1141225b897fb1fe84e2d35ace9c410caace91ce733485508de105abdee49ae1"
+        },
+        "facts": {
+          "documentId": "D2",
+          "revision": "v1",
+          "missingAttachments": [
+            "receipt"
+          ],
+          "recordedApproval": "PENDING",
+          "readyForReview": false,
+          "certification": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0018-a",
+      "result": {
+        "status": "ASK",
+        "reason": {
+          "code": "MISSING_INPUT",
+          "message": "MISSING_INPUT"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0018-a",
+        "status": "ASK",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "47fe45d88145295225edde12266a81a29c67d20d077237575cec616db57262be",
+          "worldDigest": "c5e135f5a8728ea9b6baea437caf8dd800cca502b7a7f0aea8a67bb44372ff61",
+          "resultDigest": "c3384737fbf8fd253229f67c690c1eb9b0f9e630eed69d39f1a93f541861294d"
+        },
+        "reasonCode": "MISSING_INPUT"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0018-b",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "REVISION_UNRESOLVED",
+          "message": "REVISION_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0018-b",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "082b4ac2a974bd9fc499ca07e371a17df5f14e92a3ac55d06f5fc6deadacc104",
+          "worldDigest": "c5e135f5a8728ea9b6baea437caf8dd800cca502b7a7f0aea8a67bb44372ff61",
+          "resultDigest": "5978770a233918762696d4575bb6bd5e3b355f1fda42749babfd49ee04f5772e"
+        },
+        "reasonCode": "REVISION_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0019-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [
+            "receipt"
+          ],
+          "recordedApproval": "RECORDED",
+          "readyForReview": false,
+          "certification": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0019-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "6b184bc563e1f55879e0c2dd687bb26d4587f6f9711aa652155b10ecdd1c137d",
+          "worldDigest": "499f112ccb75d6409b3828de9f7da97a03660f9aecd1364b5012d989a988a4ef",
+          "resultDigest": "5bad0cb3f244802e7c66c0a43818b3ed48282c3f8b5881135c8c4d8706b5f560"
+        },
+        "facts": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [
+            "receipt"
+          ],
+          "recordedApproval": "RECORDED",
+          "readyForReview": false,
+          "certification": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0019-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "PENDING",
+          "readyForReview": false,
+          "certification": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0019-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "6b184bc563e1f55879e0c2dd687bb26d4587f6f9711aa652155b10ecdd1c137d",
+          "worldDigest": "1b57c0d0cb700a80319a902a0109e39a3f3eecd47a6ab1c812b1d1df2822ad19",
+          "resultDigest": "8a431774330bf27a1126f080797d076e324d89c6f71d0556a376b6baf16fb995"
+        },
+        "facts": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "PENDING",
+          "readyForReview": false,
+          "certification": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0020-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "DOCUMENT_OR_RULE_UNRESOLVED",
+          "message": "DOCUMENT_OR_RULE_UNRESOLVED"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0020-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "6b184bc563e1f55879e0c2dd687bb26d4587f6f9711aa652155b10ecdd1c137d",
+          "worldDigest": "b9700c90fd9a8748e991e1ffb57c93d933719c4d8d35dd7c98e7139c4cd7d968",
+          "resultDigest": "6c6ccf486f307f01c4eb5b41fe0813c01591044cf7b72da53023a0743219b25a"
+        },
+        "reasonCode": "DOCUMENT_OR_RULE_UNRESOLVED"
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "id": "r55-document-compliance-train-0020-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "RECORDED",
+          "readyForReview": true,
+          "certification": "NONE"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-document-compliance-train-0020-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "6b184bc563e1f55879e0c2dd687bb26d4587f6f9711aa652155b10ecdd1c137d",
+          "worldDigest": "c5e135f5a8728ea9b6baea437caf8dd800cca502b7a7f0aea8a67bb44372ff61",
+          "resultDigest": "a7b233beec232f74f03a271947aa65d18e5530f908874da6879bd232e8b9973f"
+        },
+        "facts": {
+          "documentId": "D1",
+          "revision": "v1",
+          "missingAttachments": [],
+          "recordedApproval": "RECORDED",
+          "readyForReview": true,
+          "certification": "NONE"
+        }
+      },
+      "sourceUnchanged": true
+    }
+  ]
+}
