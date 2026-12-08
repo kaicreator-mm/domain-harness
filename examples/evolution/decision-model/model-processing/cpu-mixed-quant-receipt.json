@@ -1,0 +1,163 @@
+{
+  "schema": "dh-cpu-mixed-quant-receipt/v1",
+  "sourceHead": "90a8eef8946fbd4bd1b95fc436f370ffed6ab170",
+  "sourceBlobs": {
+    "mixed_quant_core.py": "7a1c59663fc0be80c7e592d57adbba71ff33b7a5",
+    "mixed_quant_oracle.c": "f9e61f518d09bc2621568cb7cf68cd416f19d4f8",
+    "cpu_quant_adapter.py": "b9b2f5fd6a4fb0fcbc42104d8ce915be2fa8d4ec"
+  },
+  "execution": "Local ChatGPT CPU, 2 threads; cc -O2 -ffp-contract=off -shared -fPIC mixed_quant_oracle.c -o mixed.so -lm; python mixed_quant_core.py mixed.so; no remote compute host or GPU",
+  "exitCode": 0,
+  "rawStdoutSha256": "1a8593edee81b55768ca35b66c5b43e1c29bbf62ea5d06a95bd5146236b8b5f5",
+  "oracleBinarySha256": "dcb47c15f86f52633d87e83512e3889a8fea0022e5dd940d6acd59abe75d203e",
+  "results": {
+    "status": "PASS_CPU_SYNTHETIC_ONLY",
+    "checks": [
+      "Q4_0 activation scales",
+      "Q4_0 activation codes",
+      "Q4_0 activation sums",
+      "Q4_0 integer dot C parity",
+      "Q4_0 dequantized dot parity",
+      "Q4_0 NaN activation",
+      "Q4_0 STE surrogate gradient",
+      "Q4_0 frozen weights",
+      "Q4_0 upstream STE adapter gradient",
+      "Q4_0 bounded fit gain",
+      "Q4_0 frozen base after fit",
+      "Q4_K activation scales",
+      "Q4_K activation codes",
+      "Q4_K activation sums",
+      "Q4_K integer dot C parity",
+      "Q4_K dequantized dot parity",
+      "Q4_K NaN activation",
+      "Q4_K STE surrogate gradient",
+      "Q4_K frozen weights",
+      "Q4_K upstream STE adapter gradient",
+      "Q4_K bounded fit gain",
+      "Q4_K frozen base after fit",
+      "Q6_K activation scales",
+      "Q6_K activation codes",
+      "Q6_K activation sums",
+      "Q6_K integer dot C parity",
+      "Q6_K dequantized dot parity",
+      "Q6_K NaN activation",
+      "Q6_K STE surrogate gradient",
+      "Q6_K frozen weights",
+      "Q6_K upstream STE adapter gradient",
+      "Q6_K bounded fit gain",
+      "Q6_K frozen base after fit"
+    ],
+    "comparisons": [
+      {
+        "weight": "Q4_0",
+        "activation": "Q8_0",
+        "activationBlocks": 15,
+        "dotCount": 85,
+        "scalarMaxError": 0,
+        "dequantDotMaxError": 1.1920928955078125e-7,
+        "unquantizedDotMaxDifference": 0.004576206207275391
+      },
+      {
+        "weight": "Q4_K",
+        "activation": "Q8_K",
+        "activationBlocks": 15,
+        "dotCount": 85,
+        "scalarMaxError": 0,
+        "dequantDotMaxError": 9.5367431640625e-7,
+        "unquantizedDotMaxDifference": 0.061200618743896484
+      },
+      {
+        "weight": "Q6_K",
+        "activation": "Q8_K",
+        "activationBlocks": 15,
+        "dotCount": 85,
+        "scalarMaxError": 0,
+        "dequantDotMaxError": 2.384185791015625e-7,
+        "unquantizedDotMaxDifference": 0.014005690813064575
+      }
+    ],
+    "fits": [
+      {
+        "weight": "Q4_0",
+        "updates": 8,
+        "dim": 512,
+        "rank": 4,
+        "params": 4096,
+        "initialMSE": 0.0006151254056021571,
+        "finalMSE": 0.00030867327586747706,
+        "curve": [
+          0.0006075518322177231,
+          0.0005880424869246781,
+          0.000556309474632144,
+          0.0005131298094056547,
+          0.00046231967280618846,
+          0.00040793491643853486,
+          0.00035500767990015447,
+          0.00030867327586747706
+        ],
+        "firstGradientNorm": 0.0000735711510060355
+      },
+      {
+        "weight": "Q4_K",
+        "updates": 8,
+        "dim": 512,
+        "rank": 4,
+        "params": 4096,
+        "initialMSE": 0.008018499240279198,
+        "finalMSE": 0.0044998349621891975,
+        "curve": [
+          0.007263649720698595,
+          0.005328433588147163,
+          0.005472199525684118,
+          0.005271002650260925,
+          0.004723796155303717,
+          0.00464484840631485,
+          0.004684962332248688,
+          0.0044998349621891975
+        ],
+        "firstGradientNorm": 0.007515139877796173
+      },
+      {
+        "weight": "Q6_K",
+        "updates": 8,
+        "dim": 512,
+        "rank": 4,
+        "params": 4096,
+        "initialMSE": 0.0003460549341980368,
+        "finalMSE": 0.0001502533268649131,
+        "curve": [
+          0.00034250636235810816,
+          0.0003281027020420879,
+          0.0003044807817786932,
+          0.0002730278065428138,
+          0.00023719872115179896,
+          0.00020211336959619075,
+          0.00017153436783701181,
+          0.0001502533268649131
+        ],
+        "firstGradientNorm": 0.000034622455132193863
+      }
+    ],
+    "updates": 24,
+    "torch": "2.10.0+cpu",
+    "numpy": "2.3.5",
+    "wallSeconds": 1.025624242000049,
+    "peakRSSMiB": 318.32421875,
+    "gpu": "NOT_RUN",
+    "nativeParity": "NOT_RUN",
+    "realModelUpdates": 0
+  },
+  "experience": {
+    "id": "E32",
+    "method": "Separate packed integer dot and Q8 activation quantization from STE backward; respect signed Q8_K peak and group sums, Q4_K minimum compensation and Q6_K signed scales. Compare independent scalar implementation and float dequantized activation dot, not unquantized activations. Verify upstream factor gradient through frozen second quantized projection. Preserve Q4_K nonmonotonic fit curve.",
+    "limits": [
+      "Synthetic 512-wide two-projection fixtures, not real pretrained weights or full Transformer. No independent calibration performed in E32.",
+      "C scalar oracle reimplements the pinned layout, not upstream CPU optimized kernel; reduction order may differ. Zero Q8_K group sums explicitly initialized for mathematical reference, not uninitialized upstream zero-block buffer bytes.",
+      "STE is a surrogate; no exact quantizer derivative, CUDA MMVQ/MMQ parity, adapter native reload or business qualification.",
+      "Input bounds/shape and extreme finite activation edge cases require further hardening before general production use; current fixture helper passes separately decoded weight to backward, not yet cryptographically bound to packed bytes.",
+      "No R5.4 activation, heldout read or GPU use."
+    ]
+  },
+  "reviewedHead": "e5a59cce314d5da05dde38708b1d1e25681a3afd",
+  "integration": "Separate evidence branch; not merged"
+}
