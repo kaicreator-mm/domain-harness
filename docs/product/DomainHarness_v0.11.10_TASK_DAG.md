@@ -1,3 +1,17 @@
+# R5.4 DM2 scoped activation (current precedence)
+
+STATUS=ACTIVE_R5_4
+OWNER=#1847/7509810406
+REVIEW=#1861/7509504908 ACCEPT_SCOPED
+REVIEWED_HEAD=e5a59cce314d5da05dde38708b1d1e25681a3afd
+CANONICAL_MACHINE_DAG_BLOB=5447181e634785cd53a8cb0f9f4a0f71e5beeff9
+
+[Owner freeze](DomainHarness_v0.11.10_R5_4_DM2_FREEZE.md) · [ADS admission](DomainHarness_v0.11.10_R5_4_DM2_ADS_ADMISSION.md) · [Exact reviewed overlay](DomainHarness_v0.11.10_TASK_DAG_R5_4_DM2_REVIEW.json)
+
+Current sole execution authority is canonical JSON r5_4DM2. Reviewed 45 steps / 81 edges in seven lanes are scoped under #1857. Original 68 nodes / 114+2 edges / 44 completed, DM1/DM3, original quality/business/heldout and #1859 pause unchanged. For new DM2 scope only, R5.4 replaces reviewed technical dispatch coupling; actual neutral model technical validation may precede MC02 domain residual, but requires applicable positive prerequisites, explicit exact finite dispatch and exclusive shared GPU lease. Business D02/MC02, actual original witness and separate causal fit budget remain mandatory. No automatic qualification, adoption or release. Historical R5.3 text below retained; its superseded technical coupling does not govern new R5.4 dispatch. Model experience recorded with evidence level and applicability. E34 all three weights rehashed; current hardware snapshot must be rechecked. First CPM2-A03 pending exact dispatch.
+
+---
+
 # DomainHarness 0.11.10 — Task DAG R5.3（正式执行）
 STATUS=ACTIVE_R5_3
 ACCEPTED_HEAD=e8f7958109100e52d1bbede628f2b62b9d0724f0
