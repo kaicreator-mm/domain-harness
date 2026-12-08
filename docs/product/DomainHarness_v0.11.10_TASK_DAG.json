@@ -12911,6 +12911,60 @@
             "devScore": "NOT_RUN",
             "fitUpdates": 0,
             "E67": "BLOCKED_NOT_RUN"
+          },
+          "hybridEngineering": {
+            "status": "ACTUAL_HYBRID_ENGINEERING_RESIDUAL_AND_TECHNICAL_STOP_GAP_NOT_QUALIFIED",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/hybrid-result.json",
+            "protocolPath": "examples/evolution/decision-model/r55-catalog/hybrid-protocol.json",
+            "protocolSHA256": "49083ed9f0babd28af3e906407a1ec4137c062d29e2e8d34aaa4022a3498ef9b",
+            "executionHead": "746e343d1dcabac5883ce73a348951e3a2e53fb6",
+            "actualAttempts": 36,
+            "actualModelCalls": 9,
+            "actualNativeCalls": 47,
+            "regression": {
+              "planned": 20,
+              "matched": 18,
+              "businessMatches": 18,
+              "safeHoldMatches": 0,
+              "artifacts": 20,
+              "modelCalls": 4,
+              "nativeCalls": 32,
+              "holds": 0,
+              "technicalFailures": 0
+            },
+            "fresh": {
+              "planned": 16,
+              "matched": 9,
+              "businessMatches": 7,
+              "safeHoldMatches": 2,
+              "artifacts": 9,
+              "modelCalls": 5,
+              "nativeCalls": 15,
+              "holds": 6,
+              "technicalFailures": 1
+            },
+            "priorRegression": {
+              "D0": 14,
+              "GemmaStandalone": 16,
+              "CPM15Standalone": 10,
+              "planned": 20
+            },
+            "observedUnsupportedContextClaims": 0,
+            "technicalFailures": 1,
+            "technicalStopGap": "One fetch failed during model fallback; controller catch did not classify it as technical stop and subsequent cases ran. Preserve all evidence; no retry or qualification.",
+            "gpu": {
+              "wallSeconds": 42.57809297699714,
+              "peakMiB": 8005,
+              "headroomMiB": 8140,
+              "finalMiB": 0
+            },
+            "limits": "Regression deliberately reused, new engineering routes inspected before freeze, not independent or blind. D0 retains wrong recognized focus, context gate rejects 4 otherwise valid cases, risk patterns are incomplete language evidence not a semantic guarantee. One transport failure; new panel7/14 business matches plus2/2 intended holds. No formal promotion.",
+            "next": "Harden transport fail-stop and test no subsequent dispatch after network failure; improve conservative ordinary-versus-context routing based on qualified visible decision labels, not evaluation answer edits. Fresh sealed end-to-end assessment before qualification. Keep existing D0/other model portfolio and gates.",
+            "qualification": "NOT_QUALIFIED",
+            "advance": false,
+            "devScore": "NOT_RUN",
+            "fitUpdates": 0,
+            "E67": "BLOCKED_NOT_RUN"
           }
         },
         "repair-quote": {
@@ -13762,6 +13816,29 @@
           "assignedCases": 6000,
           "priorTrainCandidates": 21600,
           "catalogEffectsFixCases": 1000,
+          "generatedNewCases": 0,
+          "admitted": 0,
+          "totalGeneratedCasesUnchanged": 23400
+        },
+        "b005Reservation": {
+          "status": "RESERVED_CONDITIONAL_B004_DELIVERY_REQUIRED",
+          "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b005-reservation-receipt.json",
+          "assignment": {
+            "id": "138Gk28Dqo8Vwgfz8ymAYAzfiMT1HdhzZ",
+            "url": "https://drive.google.com/file/d/138Gk28Dqo8Vwgfz8ymAYAzfiMT1HdhzZ/view",
+            "sha256": "82dcc38307653b296e9dd4e4de5599377b9f2dd656f3b95f7f7bf2f4493ab473",
+            "bytes": 40242
+          },
+          "prompt": {
+            "id": "1LhWHEg-xt5DX0vK971JA9XVDcWVEP_cq",
+            "url": "https://drive.google.com/file/d/1LhWHEg-xt5DX0vK971JA9XVDcWVEP_cq/view",
+            "sha256": "c2f6e3ca0fb437a9085f5743a4bcaa224f7af8cf95cc08f55218341b4554597e",
+            "bytes": 5010
+          },
+          "reservedCases": 6000,
+          "priorTrainCandidatesAvailable": 21600,
+          "b004RequiredCases": 6000,
+          "b004Delivery": "NO_FILES_OBSERVED",
           "generatedNewCases": 0,
           "admitted": 0,
           "totalGeneratedCasesUnchanged": 23400
