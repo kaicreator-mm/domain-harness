@@ -1,0 +1,204 @@
+{
+  "schema": "dh-r54-internal-down-attempt/v1",
+  "status": "BLOCKED_ATTEMPT_REVIEW",
+  "scope": "CPM2-A07_FFN_DOWN_ONLY",
+  "activeHead": "7bddd18ab6d21d84a01a612e08be13cc81a6eb87",
+  "owner": 7509810406,
+  "dispatch": {
+    "head": "ddfd5b233a1071d9d3049d8a6fff9b6fa02b39c4",
+    "blob": "02560824e0d866680c6fedec7199bfb5414df22f",
+    "comment": 7510665443
+  },
+  "sourceBlobs": {
+    "r54_internal_down.py": "233b7e7ed607d123df82e45792f37940081c71a3",
+    "r54-internal-down.cpp": "4af955cad7c65415e61dd5460326ff1390624b84",
+    "r54_head_fit.py": "465a3c02fecd65a3219b9cc3dc118ed876506a61",
+    "r54_native_2b.py": "1967dd42f4bf25832dacedb41239efaf45e053fb",
+    "r54_neutral_compile.py": "e270cbf17df7ec8cf9b254d1403ed12847fb6d33"
+  },
+  "executionJob": "job_01M9ABM4BC004263004D8NJ2K6",
+  "exitCode": 1,
+  "readbackJob": "job_01M9ABN8PG009MAD47VSDWW0VK",
+  "readbackExit": 0,
+  "rawPath": "/home/cc/.cache/domain-harness/v01110/r54-cpm2-a07-down/attempt-01",
+  "actual": {
+    "status": "BLOCKED_ATTEMPT_REVIEW",
+    "fit": {
+      "status": "ACTUAL_INTERNAL_CPU_GRADIENT",
+      "parameters": 32768,
+      "updates": 8,
+      "trainPositions": 13,
+      "calPositions": 7,
+      "trainCE": [
+        0.11936315894126892,
+        0.11931034177541733
+      ],
+      "calCE": [
+        0.004819394554942846,
+        0.0048180450685322285
+      ],
+      "curve": [
+        0.11935702711343765,
+        0.11935099959373474,
+        0.1193447858095169,
+        0.11933842301368713,
+        0.11933194845914841,
+        0.11932520568370819,
+        0.1193179041147232,
+        0.11931034177541733
+      ],
+      "gradientNorms": [
+        [
+          0,
+          0.017422273755073547
+        ],
+        [
+          0.002730664797127247,
+          0.01742185838520527
+        ],
+        [
+          0.005461136344820261,
+          0.017464257776737213
+        ],
+        [
+          0.008198118768632412,
+          0.01754942163825035
+        ],
+        [
+          0.01094831246882677,
+          0.01767747476696968
+        ],
+        [
+          0.013718435540795326,
+          0.01784861832857132
+        ],
+        [
+          0.016515227034687996,
+          0.018063141033053398
+        ],
+        [
+          0.019345451146364212,
+          0.018321437761187553
+        ]
+      ],
+      "deltaANorm": 0.00015383474237751216,
+      "deltaBNorm": 0.0028353696689009666,
+      "baseNormMaxAbs": 0.0000152587890625,
+      "adapterSHA256": "ac028bbcb795948dd7e33448188bf30436f37edbd35220a9f61080848f75f212",
+      "fitSeconds": 4.362688891998914
+    },
+    "nativeParity": null,
+    "gpuLeaseSeconds": 14.077508636000857,
+    "initial": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "final": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "peakMiB": 2023,
+    "headroomMiB": 14122,
+    "samples": 140,
+    "error": "ValueError: NATIVE_INTERNAL_PARITY_OR_GAIN",
+    "pins": {
+      "modelSha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+      "modelBytes": 1561318368,
+      "directorySha256": "66e55083fa5b479825c26712d1b2ec777ab07dcc4bd70c65857d186573d6c178",
+      "directorySource": "E24 actual inventory; whole file rehash matches",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "libraries": 22
+    },
+    "baseSHAAfter": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+    "files": {
+      "zero.log": "d59aa471b8cff0b05498202e340f536e375f45fdff2bed2cccfe89d3147bcf4f",
+      "base.log": "3248338bc8c5117094ee4d37f91c2b2920c7d4c32e8c5c065c3ede1723abf716",
+      "fit.json": "e5597e5dda46c30db3a1298c845d4e866564d6f7d327afc3eae6607a81f6bbd2",
+      "base-internal.bin": "afb4df1ff249ab8de8c46b6df45d1a006e450b820d937a996512cacb79a84823",
+      "fitted-internal.bin": "6d4a4ef9be39e5444065c183be079f3066ccc87451fe0346db443e37380a544a",
+      "start.json": "45d90b67bd290894cccef97353e0681a8b476d4e39cb746f63d05aa9e6d0e8c1",
+      "factors.npz": "fe90d7ec05a760fca4ac576330936e353654521867ff578b7f2510d2971df6ec",
+      "gpu.csv": "7ded67379afab6d941defe110098dc108492193827bbc2dca863ec26dffe1ec0",
+      "zero-tokens.tsv": "de7dead42d740b6df090a18a2bac0e58879d0f63ab660c1fd5c3291530973149",
+      "fitted-tokens.tsv": "de7dead42d740b6df090a18a2bac0e58879d0f63ab660c1fd5c3291530973149",
+      "probe": "7ec5959abdaf744d99ee2a162a59041c6b61f9bb6f665389180b4191757111a5",
+      "base.bin": "d5dc3deee0e9219e0ee07f02ecd606a35c5ae419de1b3f3a8f69176142ba3947",
+      "fitted.log": "26269b5172d4241148043ed472a3e905b9447eaf03c7d82878fd1f17e3971ac3",
+      "build.log": "3d1d39646d1530f9fd3f6a57b68c2d2af32121421f0f6f3cd028245080ee88b5",
+      "parity.json": "ff9d797511ce79c34955c8fd6b2d699bc91ea6c416c471c67fd8386130c204c6",
+      "zero.tsv": "3df943d268fa9584855264b067d3fd9ddf7b0268612d77f7e0bf1171fcac1fcd",
+      "zero-internal.bin": "afb4df1ff249ab8de8c46b6df45d1a006e450b820d937a996512cacb79a84823",
+      "adapter.gguf": "ac028bbcb795948dd7e33448188bf30436f37edbd35220a9f61080848f75f212",
+      "base.tsv": "3df943d268fa9584855264b067d3fd9ddf7b0268612d77f7e0bf1171fcac1fcd",
+      "base-tokens.tsv": "de7dead42d740b6df090a18a2bac0e58879d0f63ab660c1fd5c3291530973149",
+      "fitted.bin": "f724c3dde9588d145a4fb90c47faed19d002837a68860abe998f1a841b5e3e57",
+      "fitted.tsv": "3df943d268fa9584855264b067d3fd9ddf7b0268612d77f7e0bf1171fcac1fcd",
+      "zero.bin": "d5dc3deee0e9219e0ee07f02ecd606a35c5ae419de1b3f3a8f69176142ba3947"
+    },
+    "business": "NOT_RUN",
+    "qualification": "NOT_QUALIFIED",
+    "heldout": "NOT_READ"
+  },
+  "readback": {
+    "receiptSHA256": "e4dddbc1ae050ee98693c77d4e6ef78195d4cc3921bd7e4339f79ca8c9287c1c",
+    "filesVerified": 23,
+    "parity": {
+      "zeroExact": true,
+      "frozenSwiGLUExact": true,
+      "nativeDeltaRMS": 0.0004395624855533242,
+      "predDeltaRMS": 0.00002363379462622106,
+      "relativeDeltaError": 1.0036461683881062,
+      "deltaCosine": -0.04105515405535698,
+      "residualDeltaMaxError": 0.000003814697265625,
+      "nativeTrainCE": [
+        0.11936315894126892,
+        0.1193123385310173
+      ],
+      "nativeCalCE": [
+        0.004819394554942846,
+        0.004819327499717474
+      ]
+    },
+    "adapterBytes": 131392,
+    "baseZeroExact": true,
+    "cleanUnload": true
+  },
+  "gateResults": {
+    "actualFiniteFit": true,
+    "baseNormParity": true,
+    "zeroExact": true,
+    "frozenPrefixExact": true,
+    "residualDeltaMaxErrorPass": true,
+    "nativeTrainCEGain": true,
+    "signalRMSPass": false,
+    "relativeDeltaErrorPass": false,
+    "cosinePass": false
+  },
+  "budget": {
+    "attempts": 1,
+    "fitAttempts": 1,
+    "updates": 8,
+    "builds": 1,
+    "nativeCaptures": 3,
+    "gpuLeaseSeconds": 14.077508636000857,
+    "closed": "BLOCKED_NO_AUTO_RETRY",
+    "noNewDownloads": true
+  },
+  "experience": {
+    "id": "E39",
+    "evidenceLevel": "NATIVE_TECH_ACTUAL_NEGATIVE",
+    "method": "Use real Dense final layer SwiGLU input and post residual boundary, independent output norm and dequantized Q6_K head to compute anchored native-logit delta and analytical RMS/CE gradient. Fit only 13 train positions, 7 cal untouched; native no-adapter/zero/fitted capture on exact base. Output residual prediction accurate; actual native head delta fails predetermined signal and directional agreement gates.",
+    "observed": "Exact zero scale and frozen SwiGLU; RMS norm base max1.52587890625e-5, residual delta max3.814697265625e-6. Native logit RMS .00043956, predicted .0000236338, relative1.00365, cosine-.041055, native CE slightly lower. Native delta is larger than reference and direction not aligned. A quantization-boundary effect or numeric sensitivity is a hypothesis, not yet demonstrated.",
+    "limits": "Actual CPU gradient and native adapter load, not native GPU backprop. Single target, 6 lexical neutral rows, small signal; no mechanism or business generalization, no head+internal comparison superiority. Native parity field null in top-level receipt because compare raised; preserved parity.json verified through independent file readback (same Controller). A08 head-only prior pass unchanged; internal fitted artifact unqualified. Do not treat as TECH_NO_GO for model or retry automatically.",
+    "next": "Use existing raw native hidden/residual and fitted delta for no-fit/no-GPU head quantization diagnostic, compare FP32 and source-pinned activation quantization route with exact runtime path. Only if causal gap supported, authorize one bounded informative perturbation/replay; do not sweep hyperparameters or change original gates."
+  },
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "release": false
+}
