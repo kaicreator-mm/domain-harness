@@ -11929,7 +11929,7 @@
           "pending": [
             "Shared mechanism adjudication and split seal",
             "Independent semantic assessment including two conditional handoff issues",
-            "Live runtime tokenizer/template binding and cumulative resource accounting; current assets verified read-only",
+            "Actual pinned backend tokenizer/template and GPU wall/lease control; cumulative call/token reservation tested only on mock transport",
             "Freeze finite cumulative caps and paired gain/retention criteria",
             "Actual D0 paired tier and residual admission before model dispatch"
           ],
@@ -11950,7 +11950,7 @@
             "dev64Unchanged": true
           },
           "matchedProtocol": {
-            "path": "examples/evolution/decision-model/r55-catalog/matched-protocol-draft-v3.json",
+            "path": "examples/evolution/decision-model/r55-catalog/matched-protocol-draft-v4.json",
             "status": "DRAFT_NOT_FROZEN_NOT_DISPATCHABLE"
           },
           "matchedContinuationTechnical": {
@@ -12046,6 +12046,23 @@
             "status": "CURRENT_ASSET_IDENTITY_PASS_NOT_RUNTIME_DISPATCH",
             "gpuLoads": 0,
             "modelCalls": 0,
+            "dispatch": false
+          },
+          "cumulativeTechnicalLedger": {
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/cumulative-technical-ledger-receipt.json",
+            "checks": 3,
+            "guards": 13,
+            "restartReservationPreserved": true,
+            "dispatch": false
+          },
+          "matchedRuntimeTechnicalV3": {
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/matched-runtime-technical-v3-receipt.json",
+            "positiveCases": 6,
+            "negativeGuards": 9,
+            "localHttpCalls": 15,
+            "nativeCalls": 8,
+            "reservationEvents": 47,
+            "mockTokenization": true,
             "dispatch": false
           }
         },
