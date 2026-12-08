@@ -1,0 +1,46 @@
+{
+  "schema": "dh-r54-technical-dispatch/v1",
+  "status": "AUTHORIZED_PENDING",
+  "scope": [
+    "CPM2-A04",
+    "CPM2-A05"
+  ],
+  "owner": 7509810406,
+  "activeHead": "e814904dd499a7491aa381a5918a91df2b228ddc",
+  "activeDag": "12f9668a67ca7de430b134a04237e3aa3a286f05",
+  "prerequisites": {
+    "A03": "TECH_PASS E35 exact",
+    "A02": "PASS",
+    "C02": "Applicable scoped pass, E36 compiler fixture 19/19; actual tokenizer/capture pending"
+  },
+  "sourceHead": "997a19f0494456f4e852613ee9a1421a7563cbd3",
+  "sourceBlobs": {
+    "r54_a04_a05.py": "c1acf09b518dd01ba9429b451079384ad58a2a74",
+    "r54_native_2b.py": "1967dd42f4bf25832dacedb41239efaf45e053fb",
+    "r54_neutral_compile.py": "e270cbf17df7ec8cf9b254d1403ed12847fb6d33",
+    "r54-neutral-capture.cpp": "a8c4e6e62f8a02749c49c7068730b1862c35880e"
+  },
+  "preflight": "job_01M9AA8XTB003Z5WQP2R4VS442 EXIT0, GPU idle snapshot only",
+  "technicalQuestion": "Actual native template/token parity, EOG/assistant mask, neutral frozen hidden/logits, longer decode samples; no fit.",
+  "budget": {
+    "attempt": 1,
+    "maxAttempts": 1,
+    "maxBuildAttempts": 1,
+    "maxGPUWallSeconds": 180,
+    "maxGenerationRequests": 2,
+    "maxCompletionTokens": 64,
+    "maxNeutralRows": 6,
+    "maxTargetPositions": 96,
+    "maxContextTokens": 4096,
+    "maxConcurrency": 1,
+    "minimumHeadroomMiB": 1024,
+    "maxNewDownloadBytes": 0,
+    "maxFitUpdates": 0,
+    "stop": "Pass or blocked; no automatic retry; record partial actual evidence and cost",
+    "durablePath": "/home/cc/.cache/domain-harness/v01110/r54-cpm2-a04-a05/attempt-01"
+  },
+  "lease": "existing two exclusive locks, current idle, no preemption",
+  "data": "E36 frozen 4train/2cal neutral only",
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ"
+}
