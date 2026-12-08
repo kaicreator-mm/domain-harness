@@ -10978,9 +10978,9 @@
         }
       },
       "e62NativeExecution": {
-        "status": "CURRENT_BOUNDED_CORRECTION_NOT_RUN",
+        "status": "CURRENT_CORRECTION_PRE_GPU_FIXTURE_REPAIRED_NOT_RUN",
         "path": "examples/evolution/decision-model/model-processing/execution-correction-dispatch.json",
-        "blob": "c17d0cd63e8c6cabd82e8526d79f60c0311e4489",
+        "blob": "87f6e5e2d6e60f3880fc9c06412c78a99eea763e",
         "sourceHead": "c64303a2c788a6e820d69b7d411d77e3899333fa",
         "budget": {
           "gpuAttempts": 1,
@@ -10997,6 +10997,11 @@
           "gpuAttemptsConsumed": 1,
           "gpuWallSeconds": 1.240188838000904,
           "actualCalls": 0
+        },
+        "preGpuFailure": {
+          "blob": "2f1eae2fc11a734181417e3492151a1f31d5a632",
+          "job": "job_01M9AXYZFS007QN3NHZ18ZR1S0",
+          "attemptsConsumed": 0
         }
       }
     },

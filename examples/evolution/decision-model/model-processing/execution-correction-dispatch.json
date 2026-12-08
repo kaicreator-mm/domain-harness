@@ -2,7 +2,7 @@
   "schema": "dh-r54-e61-correction/v1",
   "status": "CONTROLLER_CURRENT_BOUNDED_TECHNICAL_DISPATCH",
   "mode": "NEUTRAL_INTERFACE_ONLY",
-  "sourceHead": "c64303a2c788a6e820d69b7d411d77e3899333fa",
+  "sourceHead": "82f2dda4a7901bd9aa07ec6dcfd3e729f46c1d80",
   "ownerActivation": 7509810406,
   "configSHA256": "12d99bf7ceb78b9dfbd798c89f694b0d196d66331c0b151383c4fc07f7bf3aad",
   "portfolioSHA256": "11fda0d50eff963c529fee2cd3a8ec3451ec8c16402a6555735690d179e36b00",
@@ -38,7 +38,7 @@
   },
   "sourcePins": {
     "native_execution.py": "252fe820c941459d6ac4d2dd1a1de49fedf78a88",
-    "test_native_execution.py": "a468acc63b35b163cdd560d37a0d9cd550010b75",
+    "test_native_execution.py": "f5d00fb1909c859abfeee1a6287fae7ce02bb9ab",
     "native-execution-profiles.json": "096d03abcb6cda72cc33188bf0c2dcc76197eea2",
     "model-profiles.json": "d2c96267583ddd45c24092f1c8a88cab3aafbe17",
     "m154_runtime.py": "5a5fbd79a65d70635229d491b56721aca1538056",
@@ -58,5 +58,10 @@
     "bothLocksAvailable": true,
     "usedMiB": 0,
     "notReservation": true
+  },
+  "preGpuFailure": {
+    "blob": "2f1eae2fc11a734181417e3492151a1f31d5a632",
+    "job": "job_01M9AXYZFS007QN3NHZ18ZR1S0",
+    "attemptsConsumed": 0
   }
 }

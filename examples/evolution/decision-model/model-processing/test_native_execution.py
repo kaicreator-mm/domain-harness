@@ -2,7 +2,7 @@ import copy,json,pathlib,unittest
 from native_execution import Registry,admit,audit,token_contract,validate_response,inside,HERE
 class Contract(unittest.TestCase):
  def setUp(self):
-  self.cfg=json.loads((HERE/"native-execution-profiles.json").read_bytes());self.port=json.loads((HERE/"model-profiles.json").read_bytes());self.d=json.loads((HERE/"execution-correction-dispatch.json").read_bytes());self.r=Registry(self.cfg,self.port);self.pending=copy.deepcopy(self.d);self.d["status"]="CONTROLLER_CURRENT_BOUNDED_TECHNICAL_DISPATCH"
+  self.cfg=json.loads((HERE/"native-execution-profiles.json").read_bytes());self.port=json.loads((HERE/"model-profiles.json").read_bytes());self.d=json.loads((HERE/"execution-correction-dispatch.json").read_bytes());self.r=Registry(self.cfg,self.port);self.pending=copy.deepcopy(self.d);self.pending["status"]="PENDING_FRESH_GPU_READMISSION_CPU_TEST_ONLY";self.d["status"]="CONTROLLER_CURRENT_BOUNDED_TECHNICAL_DISPATCH"
  def test_real_profiles(self):self.assertEqual(len(self.r.profiles),3);admit(self.d,self.r,self.cfg,self.port)
  def test_pending_dispatch(self):
   with self.assertRaisesRegex(ValueError,"DISPATCH"):admit(self.pending,self.r,self.cfg,self.port)
