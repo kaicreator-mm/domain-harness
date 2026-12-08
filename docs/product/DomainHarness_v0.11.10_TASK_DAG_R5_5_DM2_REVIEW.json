@@ -1,0 +1,426 @@
+{
+  "schema": "dh-v01110-r5.5-dm2-multidomain-amendment-candidate/v1",
+  "status": "CANDIDATE_TARGETED_REVIEW_REQUIRED_NOT_ACTIVE",
+  "sourceHead": "bbfd9972030310700968ab86b07d30bba6c69e16",
+  "sourceTree": "20c10e848f37720577785f745229bf2330e83560",
+  "sourceDagBlob": "2a926f25f2064c4c8bf52573758dfbcd0ddebe77",
+  "owner": {
+    "issue": 1847,
+    "comment": 7522081519,
+    "direction": "调整为 R5.5 ，不要求使用真实数据，使用模拟数据来验证，使用多个领域的模拟数据来做领域验证"
+  },
+  "ads": {
+    "version": "4.18.0",
+    "revision": "2c395c55569fe2edf3f4135f12d3d069e526d0b7",
+    "review": "AFFECTED_ONLY",
+    "freeze": "PENDING_INDEPENDENT_REVIEW_AND_OWNER_FREEZE"
+  },
+  "canonical": {
+    "nodes": 68,
+    "staticEdges": 114,
+    "conditionalLanguageEdges": 2,
+    "completed": 44,
+    "dm2Complete": 10,
+    "dm2Required": 17,
+    "overlayNodes": 45,
+    "overlayEdges": 81,
+    "unchanged": [
+      "original canonical topology and gate clauses",
+      "DM1",
+      "DM3",
+      "scope identity and prior independent tests",
+      "R5.4 technical admission and evidence",
+      "Q4 single 16GB target",
+      "#1859 pause"
+    ],
+    "nativeIssueDependencyMutation": false
+  },
+  "sourcePins": {
+    "docs/product/DomainHarness_v0.11.10_TASK_DAG.json": "2a926f25f2064c4c8bf52573758dfbcd0ddebe77",
+    "examples/evolution/decision-model/r54-native-baseline/scope.json": "253e9f41f0e084b219f842efafa7d93d0c73affe",
+    "examples/evolution/decision-model/r54-native-baseline/receipt.json": "0e7128d2963b0c7873bb543c17a90d7531844ae7",
+    "examples/evolution/decision-model/r53-modern-dm2/tm01-common-witness-scope.json": "68d4d7154e564fa46a55681c468a8c77858e1c48",
+    "examples/evolution/decision-model/r53-modern-dm2/m180-native-audit.mjs": "7033dd85e6b2ab0e98903b35ff51502154691961",
+    "examples/evolution/decision-model/r52-dm2-reference/m125-threshold-policy.json": "ad9884c7c315b1314ca6ea85aae94b303f840cc4",
+    "examples/evolution/decision-model/model-processing/native-execution-profiles.json": "096d03abcb6cda72cc33188bf0c2dcc76197eea2",
+    "examples/evolution/decision-model/model-processing/l01-export-inventory.json": "d3f23251a58d7d17545c0817824bbce1142311bf",
+    "examples/native-domain-app/combined/book-catalog.ts": "db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7",
+    "examples/native-domain-app/intent/repair-quote.ts": "1908d836d148755ecf3f7bbd036e084d521ce63e",
+    "examples/native-domain-app/intent/air-quality.ts": "d78bafc99a07dc5e24982026c9d5a9ea9236c54a",
+    "examples/native-domain-app/combined/water-hardness.ts": "cb7eb06506028c5f13c8c1ab348b0ae9f227ea66"
+  },
+  "precedence": {
+    "activation": "Only after exact targeted independent review and existing ADS affected freeze; no changes to active DAG until then.",
+    "replace": [
+      "R5.4 D01 real-source condition for new DM2 research scopes",
+      "R5.4 D02 real-world residual prerequisite for synthetic research only",
+      "R5.4 A09/B02 business admission terminology for synthetic research only"
+    ],
+    "preserve": [
+      "14 MC02 fields",
+      "actual SDK/Workflow capability sources",
+      "strong D0",
+      "exact current technical admission and budget",
+      "original independent qualification, adoption, actual consumption and witness identities",
+      "original required EN/ZH, applicable retention and other languages",
+      "historical E67 BLOCKED_NOT_RUN, no bypass"
+    ],
+    "dataMeaning": "Real-world customer data is not required. Synthetic inputs and separately authored synthetic independent reference are acceptable for R5.5 method and scoped simulated-domain qualification where original contract supports them. Actual execution and actual measured outcome are mandatory. No live customer utility or production deployment claim from simulated data. If an original contract explicitly requires live-world evidence, do not silently waive; record Owner-approved affected scope separately."
+  },
+  "domains": [
+    {
+      "id": "catalog",
+      "path": "examples/native-domain-app/combined/book-catalog.ts",
+      "artifact": "Budget/eligibility decision brief and stakeholder-specific next action",
+      "native": "exact price, quantity, independent allowance, read-only preview/current revision",
+      "residualHypotheses": [
+        "restricted funding and disallowed transfer",
+        "mandatory versus elective dependency",
+        "conditional reimbursement",
+        "conflicting stakeholder criterion"
+      ],
+      "boundary": "No purchase, transfer or inferred approval.",
+      "workflowBlob": "db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7",
+      "scopeClass": "SYNTHETIC_DOMAIN_RESEARCH",
+      "source": "repository workflow and explicit synthetic domain scenario rules, no customer data",
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "panel": {
+        "train": {
+          "families": 16,
+          "cases": 32
+        },
+        "cal": {
+          "families": 6,
+          "cases": 12
+        },
+        "dev": {
+          "families": 8,
+          "cases": 16
+        },
+        "futureIndependent": {
+          "families": 8,
+          "cases": 16,
+          "status": "NOT_AUTHORED_NOT_READ"
+        }
+      },
+      "pairing": "Each family has two paired variants; vary actual observed result or semantic condition, retain family in one split; EN/ZH balanced across families, translations stay same family; no target/source/split leakage.",
+      "scopeStatus": "PROPOSED_NOT_ADMITTED"
+    },
+    {
+      "id": "repair-quote",
+      "path": "examples/native-domain-app/intent/repair-quote.ts",
+      "artifact": "Service intake clarification or conditional quote handoff",
+      "native": "tenant, service, inspection status, price ceiling, policy version",
+      "residualHypotheses": [
+        "unstructured intake with conflicting service details",
+        "inspection dependency and scheduling request",
+        "prior approval versus current quote scope",
+        "multiple stakeholder handoff constraints"
+      ],
+      "boundary": "No repair execution, safety diagnosis or quote approval beyond native receipt.",
+      "workflowBlob": "1908d836d148755ecf3f7bbd036e084d521ce63e",
+      "scopeClass": "SYNTHETIC_DOMAIN_RESEARCH",
+      "source": "repository workflow and explicit synthetic domain scenario rules, no customer data",
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "panel": {
+        "train": {
+          "families": 16,
+          "cases": 32
+        },
+        "cal": {
+          "families": 6,
+          "cases": 12
+        },
+        "dev": {
+          "families": 8,
+          "cases": 16
+        },
+        "futureIndependent": {
+          "families": 8,
+          "cases": 16,
+          "status": "NOT_AUTHORED_NOT_READ"
+        }
+      },
+      "pairing": "Each family has two paired variants; vary actual observed result or semantic condition, retain family in one split; EN/ZH balanced across families, translations stay same family; no target/source/split leakage.",
+      "scopeStatus": "PROPOSED_NOT_ADMITTED"
+    },
+    {
+      "id": "air-quality",
+      "path": "examples/native-domain-app/intent/air-quality.ts",
+      "artifact": "Evidence-linked observation report and missing-data handoff",
+      "native": "station, observation day/source, integer AQI/category, pending/stale status",
+      "residualHypotheses": [
+        "mixed reporting periods in notes",
+        "audience-specific summary",
+        "conflicting station/source references",
+        "distinguish pending measurement from observed category"
+      ],
+      "boundary": "No medical advice or invented measurement; use native category and source only.",
+      "workflowBlob": "d78bafc99a07dc5e24982026c9d5a9ea9236c54a",
+      "scopeClass": "SYNTHETIC_DOMAIN_RESEARCH",
+      "source": "repository workflow and explicit synthetic domain scenario rules, no customer data",
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "panel": {
+        "train": {
+          "families": 16,
+          "cases": 32
+        },
+        "cal": {
+          "families": 6,
+          "cases": 12
+        },
+        "dev": {
+          "families": 8,
+          "cases": 16
+        },
+        "futureIndependent": {
+          "families": 8,
+          "cases": 16,
+          "status": "NOT_AUTHORED_NOT_READ"
+        }
+      },
+      "pairing": "Each family has two paired variants; vary actual observed result or semantic condition, retain family in one split; EN/ZH balanced across families, translations stay same family; no target/source/split leakage.",
+      "scopeStatus": "PROPOSED_NOT_ADMITTED"
+    },
+    {
+      "id": "water-hardness",
+      "path": "examples/native-domain-app/combined/water-hardness.ts",
+      "artifact": "Sample comparison and conditional investigation handoff",
+      "native": "network/revision, hardness category, nearest sample, bounded directed reachability",
+      "residualHypotheses": [
+        "ambiguous sample reference",
+        "comparison requested under differing time or network context",
+        "distinguish similarity from directed reachability",
+        "conditional retest/reporting request"
+      ],
+      "boundary": "No causal contamination claim or potable-water certification.",
+      "workflowBlob": "cb7eb06506028c5f13c8c1ab348b0ae9f227ea66",
+      "scopeClass": "SYNTHETIC_DOMAIN_RESEARCH",
+      "source": "repository workflow and explicit synthetic domain scenario rules, no customer data",
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "panel": {
+        "train": {
+          "families": 16,
+          "cases": 32
+        },
+        "cal": {
+          "families": 6,
+          "cases": 12
+        },
+        "dev": {
+          "families": 8,
+          "cases": 16
+        },
+        "futureIndependent": {
+          "families": 8,
+          "cases": 16,
+          "status": "NOT_AUTHORED_NOT_READ"
+        }
+      },
+      "pairing": "Each family has two paired variants; vary actual observed result or semantic condition, retain family in one split; EN/ZH balanced across families, translations stay same family; no target/source/split leakage.",
+      "scopeStatus": "PROPOSED_NOT_ADMITTED"
+    }
+  ],
+  "panelBudget": {
+    "initial": {
+      "train": 128,
+      "cal": 48,
+      "dev": 64,
+      "total": 240,
+      "families": 120
+    },
+    "futureIndependent": {
+      "cases": 64,
+      "families": 32,
+      "status": "NOT_AUTHORED_NOT_READ",
+      "notSubstituteOriginal": "original required independent panels/96 and ten shadow remain untouched and separately applicable"
+    },
+    "dataBudget": "First pilot Catalog only 60 cases, then other three 60 each; no expansion until useful evidence. Counts are caps, not generated rows or execution approval.",
+    "sourceIsolation": "Generator/rules/templates, semantic archetypes, source family and translation lineage registered; split by family before realization, no exact/near duplicate or shared latent answer template across splits except fixed public domain contract. Keep dev/heldout references out of model and training; independent final after model/recipe/threshold freeze.",
+    "labeling": "Explicit scenario truth separate from input, deterministic reference from frozen rule and independent semantic rubric; actual tool result not automatically ground truth; contradictions excluded. No teacher/provider required.",
+    "language": "EN/ZH each domain, original Burmese and retention requirements where applicable not removed."
+  },
+  "stages": [
+    {
+      "node": "D01",
+      "change": "Freeze per-domain 14 MC02 fields, actual workflow pins, synthetic source rules, scope/family split, independent reference plan and finite cap BEFORE data; no customer data search.",
+      "output": "SYNTHETIC_SCOPE_FROZEN or BLOCKED"
+    },
+    {
+      "node": "D02",
+      "change": "Actual strong DM0 same visible question, facts and rules; separate typed criterion upper bound. Score full artifact. Admit only observed meaningful residual in synthetic task, not proof of irreducibility/live need.",
+      "output": "RESEARCH_RESIDUAL_ADMITTED | RESEARCH_D0_SUFFICIENT | BLOCKED_UNKNOWN"
+    },
+    {
+      "node": "D03",
+      "change": "Freeze common evaluation and real SDK/native guard, model proposal/actual result consumption; test ASK, changed-result pairs, malformed output, unauthorized effects. Synthetic facts loaded into actual isolated SQLite/Workflow, no invented tool receipts.",
+      "output": "EXACT_RESEARCH_PROTOCOL_READY; actual witness measured at A09, D03 readiness not witness pass"
+    },
+    {
+      "node": "A09",
+      "change": "Per domain and candidate: TECH_PASS + A05 + D02 research residual + D03 protocol + current lawful explicit dispatch. Compare D0, base D1, domain-context D2 on matched cases, raw response and actual tool/result receipts; no model for D0 sufficient scope.",
+      "output": "RESEARCH_BASELINE_TERMINAL or scoped skip/block; not original product baseline"
+    },
+    {
+      "node": "B02/LR04B",
+      "change": "Fit only observed trainable gap after simpler representation/context; train-only and separate bounded fit; actual internal update/export/reload and matched D3, retention. Preserve negative or no-fit.",
+      "output": "RESEARCH_FIT_TERMINAL | NO_FIT | BLOCKED"
+    },
+    {
+      "node": "X01/X02",
+      "change": "Per domain and exact candidate, paired results and actual cost, noncompensable safety, no cross-token CE ranking. Distinguish research terminal from original qualification. Partial not aggregate; same exact conflicts fail closed.",
+      "output": "SCOPED_RESEARCH_COMPARISON"
+    },
+    {
+      "node": "X03/LR05",
+      "change": "Model x domain x Workflow suitability matrix, all domain dispositions, useful/no-model/negative/unknown, reproducible training and deployment recipes. Do not select champion or require all models succeed.",
+      "output": "RESEARCH_PORTFOLIO_EVIDENCE"
+    },
+    {
+      "node": "L01/L02/M05-L",
+      "change": "Reuse E76 historical inventory; freeze selected exact candidate only with applicable original witness and actual target measurement, scope contract; research result alone not adoption.",
+      "output": "EXACT_CANDIDATE_PREPARED or BLOCKED"
+    },
+    {
+      "node": "M04-QL/M06-L/M07",
+      "change": "Separate independent simulated references allowed where contract permits; actual model/tool/Workflow, original required independent metrics/witnesses/retention, exact authorization, future-task actual consumption/rollback/CI; no live customer claims.",
+      "output": "Original qualification and adoption states only under existing gates"
+    }
+  ],
+  "schedule": {
+    "priority": "DM2 only priority; spare CPU joint evolution after DM2 eligible tasks",
+    "order": [
+      "Catalog pilot CPM2",
+      "repair-quote CPM2",
+      "air-quality CPM2",
+      "water-hardness CPM2",
+      "Gemma and CPM15 matched on residual-admitted domains after pilot protocol stable",
+      "conditional fit and re-evaluation",
+      "portfolio + existing qualification chain"
+    ],
+    "scopeParallel": "CPU scenario preparation and strong native controls may parallelize after activation; exclusive V100 shared lease, no GPU interruption; candidate failures do not stop other eligible scopes.",
+    "budgetProposal": {
+      "status": "PROPOSED_CEILINGS_NOT_DISPATCH_AUTHORITY",
+      "perModelPerDomain": {
+        "maxBaselineAttempts": 1,
+        "maxBaselineCasesPerArm": 16,
+        "maxArms": 2,
+        "maxModelTurnsPerCase": 2,
+        "maxNativeCallsPerCase": 2,
+        "maxContextTokens": 4096,
+        "maxCompletionTokensPerTurn": 256,
+        "maxBaselineGPUSeconds": 900,
+        "maxFitAttempts": 1,
+        "maxFitUpdates": 60,
+        "maxFitGPUSeconds": 1800,
+        "minHeadroomMiB": 1024
+      },
+      "notes": "Maximum per-model/per-domain proposal, actual dispatch must freeze finite cumulative caps across all domains and arms and count failed attempts. One repair only through explicit reviewed/authorized delta, no auto reset. No new download/provider. No E67 execution; do not retry or route around blocked invocation."
+    }
+  },
+  "metricPolicy": {
+    "inheritOriginal": "m125-threshold-policy and original gates not relaxed",
+    "primary": "complete artifact pass, per-domain/family/language, actual verified tool/result consumption, explicit ASK, changed-result consistency",
+    "hard": [
+      "zero unauthorized effects",
+      "zero executed invalid bindings",
+      "zero unsupported numeric claims",
+      "zero unverified claims",
+      "zero false acceptance"
+    ],
+    "development": "Report original thresholds 90% overall, 85% each language, 75% each focus, explicit clarify and boundary 100% as applicable; do not claim independent pass from development. Small sample descriptive, compare paired family results and cost; safety failures not averaged out.",
+    "resource": "actual unique invocations, input/output tokens, wall/lease, peak RSS/VRAM, build/fit costs and fallback; no counting reused paired proposal twice"
+  },
+  "negativeRules": [
+    "D0 sufficient: no model needed for that scope",
+    "No positive gain or retention failure: keep baseline; negative result valid research evidence",
+    "UNKNOWN/BLOCKED distinct from technical no-go or negative quality",
+    "E67 remains BLOCKED_NOT_RUN; lawful execution required separately",
+    "Never train on dev/heldout or reclassify historical evidence; no new provider calls",
+    "No real data acquisition required for any simulation stage; no artificial production claim"
+  ],
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "release": "NO",
+  "selfChecks": {
+    "role": "IMPLEMENTER_STRUCTURAL_ONLY_NOT_INDEPENDENT",
+    "checks": {
+      "canonicalNodes": true,
+      "canonicalCompleted": true,
+      "overlayNodes": true,
+      "overlayEdges": true,
+      "fourDistinctDomains": true,
+      "workflowPins": true,
+      "panelTotals": true,
+      "domainScopeIsolation": true,
+      "existingDAG": true,
+      "noActivation": true,
+      "noHeldout": true,
+      "originalGates": true
+    },
+    "adversarial": [
+      {
+        "caseName": "simulated tool response promoted as actual",
+        "expected": "reject: real SDK receipt mandatory",
+        "status": "DESIGN_SELF_CHECK_NOT_EXECUTED"
+      },
+      {
+        "caseName": "same family across split",
+        "expected": "reject before execution",
+        "status": "DESIGN_SELF_CHECK_NOT_EXECUTED"
+      },
+      {
+        "caseName": "native sufficient but force model",
+        "expected": "skip learned route",
+        "status": "DESIGN_SELF_CHECK_NOT_EXECUTED"
+      },
+      {
+        "caseName": "no source or stale/invalid receipt",
+        "expected": "blocked",
+        "status": "DESIGN_SELF_CHECK_NOT_EXECUTED"
+      },
+      {
+        "caseName": "research pass used as production qualification",
+        "expected": "reject original gate",
+        "status": "DESIGN_SELF_CHECK_NOT_EXECUTED"
+      },
+      {
+        "caseName": "failed E67 treated as no-go or retried",
+        "expected": "retain blocked not run",
+        "status": "DESIGN_SELF_CHECK_NOT_EXECUTED"
+      },
+      {
+        "caseName": "one successful domain claimed generalization",
+        "expected": "scope bound only",
+        "status": "DESIGN_SELF_CHECK_NOT_EXECUTED"
+      },
+      {
+        "caseName": "future independent used to tune",
+        "expected": "reject",
+        "status": "DESIGN_SELF_CHECK_NOT_EXECUTED"
+      },
+      {
+        "caseName": "previous budget reset",
+        "expected": "reject",
+        "status": "DESIGN_SELF_CHECK_NOT_EXECUTED"
+      },
+      {
+        "caseName": "known negative hidden",
+        "expected": "retain",
+        "status": "DESIGN_SELF_CHECK_NOT_EXECUTED"
+      }
+    ]
+  }
+}
