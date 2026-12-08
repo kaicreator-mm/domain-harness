@@ -10809,6 +10809,28 @@
         },
         "qualification": "NOT_QUALIFIED",
         "next": "Actual model execution adapter interface and affected native regression inventory as new real routes qualify; remaining CPM15 neutral zero-scale/server parity distinct gaps. No forced fourth real model or duplicate experiments."
+      },
+      "cpm15E57": {
+        "status": "CURRENT_BOUNDED_DISPATCH_NOT_RUN",
+        "path": "examples/evolution/decision-model/model-processing/r54-cpm15-e57/dispatch.json",
+        "blob": "ccf6db8c0be8e8f14c5b335ef2009aea8f435b46",
+        "sourceHead": "ad5deea21f7780b14854bc950a257fe80a8ad18d",
+        "budget": {
+          "builds": 1,
+          "gpuAttempts": 1,
+          "maxGPUWallSeconds": 120,
+          "serverLoads": 1,
+          "zeroCaptureLoads": 1,
+          "serverNeutralRows": 6,
+          "performanceTokenCountChecks": 2,
+          "zeroRows": 6,
+          "maxContext": 4096,
+          "minimumHeadroomMiB": 1024,
+          "newGeneration": 0,
+          "newFitUpdates": 0,
+          "newDownloadBytes": 0,
+          "heldout": "NOT_READ"
+        }
       }
     },
     "nativeDependencyMutation": "NONE",
