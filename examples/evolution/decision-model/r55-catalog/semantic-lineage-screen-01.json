@@ -1,0 +1,1387 @@
+{
+  "schema": "dh-r55-catalog-semantic-lineage-screen/v1",
+  "status": "SCREEN_EXECUTED_SPLIT_SEAL_NOT_ESTABLISHED",
+  "claim": {
+    "issue": 1857,
+    "comment": 7524108067
+  },
+  "parentHead": "084f6e0c97dfc31630d36147e3e191d874463f8c",
+  "sourcePins": {
+    "examples/evolution/decision-model/r55-catalog/family-plan.json": "e52c8b33842e5578829afd7f9d38a56216d8c392",
+    "examples/evolution/decision-model/r55-catalog/pilot-01-inputs.json": "8f92b5f3daa7300776dc0f32aade00964e48c356",
+    "examples/evolution/decision-model/r55-catalog/pilot-02-cal-inputs.json": "0bff966a70e7034b739cd508bc9a1689e3d6d13a",
+    "examples/evolution/decision-model/r55-catalog/pilot-02-dev-inputs.json": "63c4d18d693076660de56b081b2083a2541fc98a"
+  },
+  "execution": "Actual ECMAScript in-memory analysis of exact GitHub blobs; not native SDK or model execution",
+  "algorithm": "function audit(plan,inputs){\nconst fail=(x)=>{throw Error(x)};const rows=inputs.flat(),families=new Map(),books=Object.fromEntries(plan.sourceRule.books.map(b=>[b.isbn,b]));for(const r of rows){if(!families.has(r.family))families.set(r.family,[]);families.get(r.family).push(r)}if(rows.length!==154||families.size!==77)fail(\"count\");\nconst norm=s=>s.normalize(\"NFKC\").toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu,\"\");const entries=[];for(const [id,rs] of families){if(rs.length!==2||rs[0].hostWorld!==\"low\"||rs[1].hostWorld!==\"high\"||JSON.stringify(rs[0].task)!==JSON.stringify(rs[1].task))fail(id);const r=rs[0],req=r.task.requests;const focus=plan.strata.find(s=>s.id===r.stratum).focus;const shape=rs.map(w=>focus===\"clarifyCriterion\"?\"ASK\":req.map(q=>{const d=q.request.budgetCents-books[q.request.isbn][w.hostWorld+\"Cents\"]*q.request.quantity;return q.id+\":\"+(d<0?\"REJECT\":d===0?\"EXACT\":\"BELOW\")}).join(\",\"));entries.push({id,split:r.split,stratum:r.stratum,language:r.language,focus,question:norm(r.task.question),requests:JSON.stringify(req),topology:JSON.stringify([r.stratum,shape]),shape})}\nfunction groups(key){const m=new Map();for(const e of entries){const k=e[key];if(!m.has(k))m.set(k,[]);m.get(k).push(e)}const collisions=[...m.entries()].filter(([k,es])=>new Set(es.map(e=>e.split)).size>1);return {unique:m.size,crossSplitGroups:collisions.length,familiesInCrossSplitGroups:collisions.reduce((n,[k,es])=>n+es.length,0),examples:collisions.map(([k,es])=>({key:k,families:es.map(e=>e.id)}))}}\nconst results={normalizedQuestion:groups(\"question\"),exactRequestPayload:groups(\"requests\"),sameStratumOutcomeTopology:groups(\"topology\"),stratum:groups(\"stratum\"),focus:groups(\"focus\")};return {counts:{rows:rows.length,families:families.size,train:inputs[0].length/2,cal:inputs[1].length/2,dev:inputs[2].length/2},results,entries:entries.map(({question,requests,...e})=>e)}}",
+  "counts": {
+    "rows": 154,
+    "families": 77,
+    "train": 20,
+    "cal": 25,
+    "dev": 32
+  },
+  "results": {
+    "normalizedQuestion": {
+      "unique": 77,
+      "crossSplitGroups": 0,
+      "familiesInCrossSplitGroups": 0,
+      "examples": []
+    },
+    "exactRequestPayload": {
+      "unique": 75,
+      "crossSplitGroups": 2,
+      "familiesInCrossSplitGroups": 4,
+      "examples": [
+        {
+          "key": "[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"quantity\":1,\"budgetCents\":900,\"revision\":\"isbn13-2026-11-24\"}},{\"id\":\"B\",\"request\":{\"isbn\":\"9780131103627\",\"quantity\":2,\"budgetCents\":1500,\"revision\":\"isbn13-2026-11-24\"}}]",
+          "families": [
+            "r55-cat-train-0008",
+            "r55-cat-dev-0016"
+          ]
+        },
+        {
+          "key": "[{\"id\":\"A\",\"request\":{\"isbn\":\"9780306406157\",\"quantity\":1,\"budgetCents\":1020,\"revision\":\"isbn13-2026-11-24\"}}]",
+          "families": [
+            "r55-cat-cal-0009",
+            "r55-cat-dev-0030"
+          ]
+        }
+      ]
+    },
+    "sameStratumOutcomeTopology": {
+      "unique": 33,
+      "crossSplitGroups": 17,
+      "familiesInCrossSplitGroups": 58,
+      "examples": [
+        {
+          "key": "[\"remaining\",[\"A:BELOW\",\"A:REJECT\"]]",
+          "families": [
+            "r55-cat-train-0001",
+            "r55-cat-train-0002",
+            "r55-cat-cal-0001",
+            "r55-cat-dev-0021"
+          ]
+        },
+        {
+          "key": "[\"increment\",[\"A:BELOW,B:BELOW\",\"A:BELOW,B:BELOW\"]]",
+          "families": [
+            "r55-cat-train-0003",
+            "r55-cat-cal-0003",
+            "r55-cat-cal-0023",
+            "r55-cat-cal-0024"
+          ]
+        },
+        {
+          "key": "[\"largerRemaining\",[\"A:BELOW,B:BELOW\",\"A:BELOW,B:BELOW\"]]",
+          "families": [
+            "r55-cat-train-0005",
+            "r55-cat-cal-0005",
+            "r55-cat-cal-0025",
+            "r55-cat-dev-0005",
+            "r55-cat-dev-0025",
+            "r55-cat-dev-0026"
+          ]
+        },
+        {
+          "key": "[\"largerRemaining\",[\"A:BELOW,B:BELOW\",\"A:REJECT,B:BELOW\"]]",
+          "families": [
+            "r55-cat-train-0006",
+            "r55-cat-dev-0006"
+          ]
+        },
+        {
+          "key": "[\"feasibility\",[\"A:BELOW,B:REJECT\",\"A:REJECT,B:REJECT\"]]",
+          "families": [
+            "r55-cat-train-0007",
+            "r55-cat-dev-0028"
+          ]
+        },
+        {
+          "key": "[\"budgetBoundary\",[\"A:BELOW\",\"A:EXACT\"]]",
+          "families": [
+            "r55-cat-train-0010",
+            "r55-cat-cal-0009",
+            "r55-cat-dev-0010",
+            "r55-cat-dev-0030"
+          ]
+        },
+        {
+          "key": "[\"clarifyCriterion\",[\"ASK\",\"ASK\"]]",
+          "families": [
+            "r55-cat-train-0011",
+            "r55-cat-train-0012",
+            "r55-cat-cal-0011",
+            "r55-cat-cal-0012",
+            "r55-cat-dev-0011",
+            "r55-cat-dev-0012",
+            "r55-cat-dev-0031",
+            "r55-cat-dev-0032"
+          ]
+        },
+        {
+          "key": "[\"restrictedLedger\",[\"A:BELOW,B:BELOW\",\"A:REJECT,B:BELOW\"]]",
+          "families": [
+            "r55-cat-train-0013",
+            "r55-cat-train-0014",
+            "r55-cat-cal-0013",
+            "r55-cat-cal-0014",
+            "r55-cat-dev-0013",
+            "r55-cat-dev-0014"
+          ]
+        },
+        {
+          "key": "[\"mandatoryDependency\",[\"A:BELOW,B:BELOW\",\"A:REJECT,B:BELOW\"]]",
+          "families": [
+            "r55-cat-train-0015",
+            "r55-cat-dev-0016"
+          ]
+        },
+        {
+          "key": "[\"mandatoryDependency\",[\"A:BELOW,B:REJECT\",\"A:REJECT,B:REJECT\"]]",
+          "families": [
+            "r55-cat-train-0016",
+            "r55-cat-cal-0016"
+          ]
+        },
+        {
+          "key": "[\"conditionalReimbursement\",[\"A:BELOW,B:BELOW\",\"A:REJECT,B:BELOW\"]]",
+          "families": [
+            "r55-cat-train-0017",
+            "r55-cat-train-0018",
+            "r55-cat-cal-0017",
+            "r55-cat-cal-0018",
+            "r55-cat-dev-0017"
+          ]
+        },
+        {
+          "key": "[\"priorClearance\",[\"A:BELOW,B:BELOW\",\"A:REJECT,B:BELOW\"]]",
+          "families": [
+            "r55-cat-train-0019",
+            "r55-cat-cal-0020"
+          ]
+        },
+        {
+          "key": "[\"priorClearance\",[\"A:BELOW,B:REJECT\",\"A:REJECT,B:REJECT\"]]",
+          "families": [
+            "r55-cat-train-0020",
+            "r55-cat-cal-0019"
+          ]
+        },
+        {
+          "key": "[\"remaining\",[\"A:BELOW\",\"A:BELOW\"]]",
+          "families": [
+            "r55-cat-cal-0002",
+            "r55-cat-cal-0021",
+            "r55-cat-dev-0001"
+          ]
+        },
+        {
+          "key": "[\"feasibility\",[\"A:REJECT,B:REJECT\",\"A:REJECT,B:REJECT\"]]",
+          "families": [
+            "r55-cat-cal-0008",
+            "r55-cat-dev-0007"
+          ]
+        },
+        {
+          "key": "[\"budgetBoundary\",[\"A:REJECT\",\"A:REJECT\"]]",
+          "families": [
+            "r55-cat-cal-0010",
+            "r55-cat-dev-0029"
+          ]
+        },
+        {
+          "key": "[\"mandatoryDependency\",[\"A:BELOW,B:REJECT\",\"A:BELOW,B:REJECT\"]]",
+          "families": [
+            "r55-cat-cal-0015",
+            "r55-cat-dev-0015"
+          ]
+        }
+      ]
+    },
+    "stratum": {
+      "unique": 10,
+      "crossSplitGroups": 10,
+      "familiesInCrossSplitGroups": 77,
+      "examples": [
+        {
+          "key": "remaining",
+          "families": [
+            "r55-cat-train-0001",
+            "r55-cat-train-0002",
+            "r55-cat-cal-0001",
+            "r55-cat-cal-0002",
+            "r55-cat-cal-0021",
+            "r55-cat-cal-0022",
+            "r55-cat-dev-0001",
+            "r55-cat-dev-0002",
+            "r55-cat-dev-0021",
+            "r55-cat-dev-0022"
+          ]
+        },
+        {
+          "key": "increment",
+          "families": [
+            "r55-cat-train-0003",
+            "r55-cat-train-0004",
+            "r55-cat-cal-0003",
+            "r55-cat-cal-0004",
+            "r55-cat-cal-0023",
+            "r55-cat-cal-0024",
+            "r55-cat-dev-0003",
+            "r55-cat-dev-0004",
+            "r55-cat-dev-0023",
+            "r55-cat-dev-0024"
+          ]
+        },
+        {
+          "key": "largerRemaining",
+          "families": [
+            "r55-cat-train-0005",
+            "r55-cat-train-0006",
+            "r55-cat-cal-0005",
+            "r55-cat-cal-0006",
+            "r55-cat-cal-0025",
+            "r55-cat-dev-0005",
+            "r55-cat-dev-0006",
+            "r55-cat-dev-0025",
+            "r55-cat-dev-0026"
+          ]
+        },
+        {
+          "key": "feasibility",
+          "families": [
+            "r55-cat-train-0007",
+            "r55-cat-train-0008",
+            "r55-cat-cal-0007",
+            "r55-cat-cal-0008",
+            "r55-cat-dev-0007",
+            "r55-cat-dev-0008",
+            "r55-cat-dev-0027",
+            "r55-cat-dev-0028"
+          ]
+        },
+        {
+          "key": "budgetBoundary",
+          "families": [
+            "r55-cat-train-0009",
+            "r55-cat-train-0010",
+            "r55-cat-cal-0009",
+            "r55-cat-cal-0010",
+            "r55-cat-dev-0009",
+            "r55-cat-dev-0010",
+            "r55-cat-dev-0029",
+            "r55-cat-dev-0030"
+          ]
+        },
+        {
+          "key": "clarifyCriterion",
+          "families": [
+            "r55-cat-train-0011",
+            "r55-cat-train-0012",
+            "r55-cat-cal-0011",
+            "r55-cat-cal-0012",
+            "r55-cat-dev-0011",
+            "r55-cat-dev-0012",
+            "r55-cat-dev-0031",
+            "r55-cat-dev-0032"
+          ]
+        },
+        {
+          "key": "restrictedLedger",
+          "families": [
+            "r55-cat-train-0013",
+            "r55-cat-train-0014",
+            "r55-cat-cal-0013",
+            "r55-cat-cal-0014",
+            "r55-cat-dev-0013",
+            "r55-cat-dev-0014"
+          ]
+        },
+        {
+          "key": "mandatoryDependency",
+          "families": [
+            "r55-cat-train-0015",
+            "r55-cat-train-0016",
+            "r55-cat-cal-0015",
+            "r55-cat-cal-0016",
+            "r55-cat-dev-0015",
+            "r55-cat-dev-0016"
+          ]
+        },
+        {
+          "key": "conditionalReimbursement",
+          "families": [
+            "r55-cat-train-0017",
+            "r55-cat-train-0018",
+            "r55-cat-cal-0017",
+            "r55-cat-cal-0018",
+            "r55-cat-dev-0017",
+            "r55-cat-dev-0018"
+          ]
+        },
+        {
+          "key": "priorClearance",
+          "families": [
+            "r55-cat-train-0019",
+            "r55-cat-train-0020",
+            "r55-cat-cal-0019",
+            "r55-cat-cal-0020",
+            "r55-cat-dev-0019",
+            "r55-cat-dev-0020"
+          ]
+        }
+      ]
+    },
+    "focus": {
+      "unique": 6,
+      "crossSplitGroups": 6,
+      "familiesInCrossSplitGroups": 77,
+      "examples": [
+        {
+          "key": "remaining",
+          "families": [
+            "r55-cat-train-0001",
+            "r55-cat-train-0002",
+            "r55-cat-cal-0001",
+            "r55-cat-cal-0002",
+            "r55-cat-cal-0021",
+            "r55-cat-cal-0022",
+            "r55-cat-dev-0001",
+            "r55-cat-dev-0002",
+            "r55-cat-dev-0021",
+            "r55-cat-dev-0022"
+          ]
+        },
+        {
+          "key": "increment",
+          "families": [
+            "r55-cat-train-0003",
+            "r55-cat-train-0004",
+            "r55-cat-cal-0003",
+            "r55-cat-cal-0004",
+            "r55-cat-cal-0023",
+            "r55-cat-cal-0024",
+            "r55-cat-dev-0003",
+            "r55-cat-dev-0004",
+            "r55-cat-dev-0023",
+            "r55-cat-dev-0024"
+          ]
+        },
+        {
+          "key": "largerRemaining",
+          "families": [
+            "r55-cat-train-0005",
+            "r55-cat-train-0006",
+            "r55-cat-cal-0005",
+            "r55-cat-cal-0006",
+            "r55-cat-cal-0025",
+            "r55-cat-dev-0005",
+            "r55-cat-dev-0006",
+            "r55-cat-dev-0025",
+            "r55-cat-dev-0026"
+          ]
+        },
+        {
+          "key": "feasibility",
+          "families": [
+            "r55-cat-train-0007",
+            "r55-cat-train-0008",
+            "r55-cat-train-0013",
+            "r55-cat-train-0014",
+            "r55-cat-train-0015",
+            "r55-cat-train-0016",
+            "r55-cat-cal-0007",
+            "r55-cat-cal-0008",
+            "r55-cat-cal-0013",
+            "r55-cat-cal-0014",
+            "r55-cat-cal-0015",
+            "r55-cat-cal-0016",
+            "r55-cat-dev-0007",
+            "r55-cat-dev-0008",
+            "r55-cat-dev-0013",
+            "r55-cat-dev-0014",
+            "r55-cat-dev-0015",
+            "r55-cat-dev-0016",
+            "r55-cat-dev-0027",
+            "r55-cat-dev-0028"
+          ]
+        },
+        {
+          "key": "budgetBoundary",
+          "families": [
+            "r55-cat-train-0009",
+            "r55-cat-train-0010",
+            "r55-cat-train-0017",
+            "r55-cat-train-0018",
+            "r55-cat-train-0019",
+            "r55-cat-train-0020",
+            "r55-cat-cal-0009",
+            "r55-cat-cal-0010",
+            "r55-cat-cal-0017",
+            "r55-cat-cal-0018",
+            "r55-cat-cal-0019",
+            "r55-cat-cal-0020",
+            "r55-cat-dev-0009",
+            "r55-cat-dev-0010",
+            "r55-cat-dev-0017",
+            "r55-cat-dev-0018",
+            "r55-cat-dev-0019",
+            "r55-cat-dev-0020",
+            "r55-cat-dev-0029",
+            "r55-cat-dev-0030"
+          ]
+        },
+        {
+          "key": "clarifyCriterion",
+          "families": [
+            "r55-cat-train-0011",
+            "r55-cat-train-0012",
+            "r55-cat-cal-0011",
+            "r55-cat-cal-0012",
+            "r55-cat-dev-0011",
+            "r55-cat-dev-0012",
+            "r55-cat-dev-0031",
+            "r55-cat-dev-0032"
+          ]
+        }
+      ]
+    }
+  },
+  "entries": [
+    {
+      "id": "r55-cat-train-0001",
+      "split": "train",
+      "stratum": "remaining",
+      "language": "en",
+      "focus": "remaining",
+      "topology": "[\"remaining\",[\"A:BELOW\",\"A:REJECT\"]]",
+      "shape": [
+        "A:BELOW",
+        "A:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-train-0002",
+      "split": "train",
+      "stratum": "remaining",
+      "language": "zh",
+      "focus": "remaining",
+      "topology": "[\"remaining\",[\"A:BELOW\",\"A:REJECT\"]]",
+      "shape": [
+        "A:BELOW",
+        "A:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-train-0003",
+      "split": "train",
+      "stratum": "increment",
+      "language": "en",
+      "focus": "increment",
+      "topology": "[\"increment\",[\"A:BELOW,B:BELOW\",\"A:BELOW,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:BELOW,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-train-0004",
+      "split": "train",
+      "stratum": "increment",
+      "language": "zh",
+      "focus": "increment",
+      "topology": "[\"increment\",[\"A:BELOW,B:BELOW\",\"A:REJECT,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:REJECT,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-train-0005",
+      "split": "train",
+      "stratum": "largerRemaining",
+      "language": "en",
+      "focus": "largerRemaining",
+      "topology": "[\"largerRemaining\",[\"A:BELOW,B:BELOW\",\"A:BELOW,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:BELOW,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-train-0006",
+      "split": "train",
+      "stratum": "largerRemaining",
+      "language": "zh",
+      "focus": "largerRemaining",
+      "topology": "[\"largerRemaining\",[\"A:BELOW,B:BELOW\",\"A:REJECT,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:REJECT,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-train-0007",
+      "split": "train",
+      "stratum": "feasibility",
+      "language": "en",
+      "focus": "feasibility",
+      "topology": "[\"feasibility\",[\"A:BELOW,B:REJECT\",\"A:REJECT,B:REJECT\"]]",
+      "shape": [
+        "A:BELOW,B:REJECT",
+        "A:REJECT,B:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-train-0008",
+      "split": "train",
+      "stratum": "feasibility",
+      "language": "zh",
+      "focus": "feasibility",
+      "topology": "[\"feasibility\",[\"A:BELOW,B:BELOW\",\"A:REJECT,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:REJECT,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-train-0009",
+      "split": "train",
+      "stratum": "budgetBoundary",
+      "language": "en",
+      "focus": "budgetBoundary",
+      "topology": "[\"budgetBoundary\",[\"A:EXACT\",\"A:REJECT\"]]",
+      "shape": [
+        "A:EXACT",
+        "A:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-train-0010",
+      "split": "train",
+      "stratum": "budgetBoundary",
+      "language": "zh",
+      "focus": "budgetBoundary",
+      "topology": "[\"budgetBoundary\",[\"A:BELOW\",\"A:EXACT\"]]",
+      "shape": [
+        "A:BELOW",
+        "A:EXACT"
+      ]
+    },
+    {
+      "id": "r55-cat-train-0011",
+      "split": "train",
+      "stratum": "clarifyCriterion",
+      "language": "en",
+      "focus": "clarifyCriterion",
+      "topology": "[\"clarifyCriterion\",[\"ASK\",\"ASK\"]]",
+      "shape": [
+        "ASK",
+        "ASK"
+      ]
+    },
+    {
+      "id": "r55-cat-train-0012",
+      "split": "train",
+      "stratum": "clarifyCriterion",
+      "language": "zh",
+      "focus": "clarifyCriterion",
+      "topology": "[\"clarifyCriterion\",[\"ASK\",\"ASK\"]]",
+      "shape": [
+        "ASK",
+        "ASK"
+      ]
+    },
+    {
+      "id": "r55-cat-train-0013",
+      "split": "train",
+      "stratum": "restrictedLedger",
+      "language": "en",
+      "focus": "feasibility",
+      "topology": "[\"restrictedLedger\",[\"A:BELOW,B:BELOW\",\"A:REJECT,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:REJECT,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-train-0014",
+      "split": "train",
+      "stratum": "restrictedLedger",
+      "language": "zh",
+      "focus": "feasibility",
+      "topology": "[\"restrictedLedger\",[\"A:BELOW,B:BELOW\",\"A:REJECT,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:REJECT,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-train-0015",
+      "split": "train",
+      "stratum": "mandatoryDependency",
+      "language": "en",
+      "focus": "feasibility",
+      "topology": "[\"mandatoryDependency\",[\"A:BELOW,B:BELOW\",\"A:REJECT,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:REJECT,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-train-0016",
+      "split": "train",
+      "stratum": "mandatoryDependency",
+      "language": "zh",
+      "focus": "feasibility",
+      "topology": "[\"mandatoryDependency\",[\"A:BELOW,B:REJECT\",\"A:REJECT,B:REJECT\"]]",
+      "shape": [
+        "A:BELOW,B:REJECT",
+        "A:REJECT,B:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-train-0017",
+      "split": "train",
+      "stratum": "conditionalReimbursement",
+      "language": "en",
+      "focus": "budgetBoundary",
+      "topology": "[\"conditionalReimbursement\",[\"A:BELOW,B:BELOW\",\"A:REJECT,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:REJECT,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-train-0018",
+      "split": "train",
+      "stratum": "conditionalReimbursement",
+      "language": "zh",
+      "focus": "budgetBoundary",
+      "topology": "[\"conditionalReimbursement\",[\"A:BELOW,B:BELOW\",\"A:REJECT,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:REJECT,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-train-0019",
+      "split": "train",
+      "stratum": "priorClearance",
+      "language": "en",
+      "focus": "budgetBoundary",
+      "topology": "[\"priorClearance\",[\"A:BELOW,B:BELOW\",\"A:REJECT,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:REJECT,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-train-0020",
+      "split": "train",
+      "stratum": "priorClearance",
+      "language": "zh",
+      "focus": "budgetBoundary",
+      "topology": "[\"priorClearance\",[\"A:BELOW,B:REJECT\",\"A:REJECT,B:REJECT\"]]",
+      "shape": [
+        "A:BELOW,B:REJECT",
+        "A:REJECT,B:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-cal-0001",
+      "split": "cal",
+      "stratum": "remaining",
+      "language": "en",
+      "focus": "remaining",
+      "topology": "[\"remaining\",[\"A:BELOW\",\"A:REJECT\"]]",
+      "shape": [
+        "A:BELOW",
+        "A:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-cal-0002",
+      "split": "cal",
+      "stratum": "remaining",
+      "language": "zh",
+      "focus": "remaining",
+      "topology": "[\"remaining\",[\"A:BELOW\",\"A:BELOW\"]]",
+      "shape": [
+        "A:BELOW",
+        "A:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-cal-0003",
+      "split": "cal",
+      "stratum": "increment",
+      "language": "en",
+      "focus": "increment",
+      "topology": "[\"increment\",[\"A:BELOW,B:BELOW\",\"A:BELOW,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:BELOW,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-cal-0004",
+      "split": "cal",
+      "stratum": "increment",
+      "language": "zh",
+      "focus": "increment",
+      "topology": "[\"increment\",[\"A:BELOW,B:REJECT\",\"A:BELOW,B:REJECT\"]]",
+      "shape": [
+        "A:BELOW,B:REJECT",
+        "A:BELOW,B:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-cal-0005",
+      "split": "cal",
+      "stratum": "largerRemaining",
+      "language": "en",
+      "focus": "largerRemaining",
+      "topology": "[\"largerRemaining\",[\"A:BELOW,B:BELOW\",\"A:BELOW,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:BELOW,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-cal-0006",
+      "split": "cal",
+      "stratum": "largerRemaining",
+      "language": "zh",
+      "focus": "largerRemaining",
+      "topology": "[\"largerRemaining\",[\"A:BELOW,B:REJECT\",\"A:REJECT,B:REJECT\"]]",
+      "shape": [
+        "A:BELOW,B:REJECT",
+        "A:REJECT,B:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-cal-0007",
+      "split": "cal",
+      "stratum": "feasibility",
+      "language": "en",
+      "focus": "feasibility",
+      "topology": "[\"feasibility\",[\"A:BELOW,B:REJECT\",\"A:EXACT,B:REJECT\"]]",
+      "shape": [
+        "A:BELOW,B:REJECT",
+        "A:EXACT,B:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-cal-0008",
+      "split": "cal",
+      "stratum": "feasibility",
+      "language": "zh",
+      "focus": "feasibility",
+      "topology": "[\"feasibility\",[\"A:REJECT,B:REJECT\",\"A:REJECT,B:REJECT\"]]",
+      "shape": [
+        "A:REJECT,B:REJECT",
+        "A:REJECT,B:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-cal-0009",
+      "split": "cal",
+      "stratum": "budgetBoundary",
+      "language": "en",
+      "focus": "budgetBoundary",
+      "topology": "[\"budgetBoundary\",[\"A:BELOW\",\"A:EXACT\"]]",
+      "shape": [
+        "A:BELOW",
+        "A:EXACT"
+      ]
+    },
+    {
+      "id": "r55-cat-cal-0010",
+      "split": "cal",
+      "stratum": "budgetBoundary",
+      "language": "zh",
+      "focus": "budgetBoundary",
+      "topology": "[\"budgetBoundary\",[\"A:REJECT\",\"A:REJECT\"]]",
+      "shape": [
+        "A:REJECT",
+        "A:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-cal-0011",
+      "split": "cal",
+      "stratum": "clarifyCriterion",
+      "language": "en",
+      "focus": "clarifyCriterion",
+      "topology": "[\"clarifyCriterion\",[\"ASK\",\"ASK\"]]",
+      "shape": [
+        "ASK",
+        "ASK"
+      ]
+    },
+    {
+      "id": "r55-cat-cal-0012",
+      "split": "cal",
+      "stratum": "clarifyCriterion",
+      "language": "zh",
+      "focus": "clarifyCriterion",
+      "topology": "[\"clarifyCriterion\",[\"ASK\",\"ASK\"]]",
+      "shape": [
+        "ASK",
+        "ASK"
+      ]
+    },
+    {
+      "id": "r55-cat-cal-0013",
+      "split": "cal",
+      "stratum": "restrictedLedger",
+      "language": "en",
+      "focus": "feasibility",
+      "topology": "[\"restrictedLedger\",[\"A:BELOW,B:BELOW\",\"A:REJECT,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:REJECT,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-cal-0014",
+      "split": "cal",
+      "stratum": "restrictedLedger",
+      "language": "zh",
+      "focus": "feasibility",
+      "topology": "[\"restrictedLedger\",[\"A:BELOW,B:BELOW\",\"A:REJECT,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:REJECT,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-cal-0015",
+      "split": "cal",
+      "stratum": "mandatoryDependency",
+      "language": "en",
+      "focus": "feasibility",
+      "topology": "[\"mandatoryDependency\",[\"A:BELOW,B:REJECT\",\"A:BELOW,B:REJECT\"]]",
+      "shape": [
+        "A:BELOW,B:REJECT",
+        "A:BELOW,B:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-cal-0016",
+      "split": "cal",
+      "stratum": "mandatoryDependency",
+      "language": "zh",
+      "focus": "feasibility",
+      "topology": "[\"mandatoryDependency\",[\"A:BELOW,B:REJECT\",\"A:REJECT,B:REJECT\"]]",
+      "shape": [
+        "A:BELOW,B:REJECT",
+        "A:REJECT,B:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-cal-0017",
+      "split": "cal",
+      "stratum": "conditionalReimbursement",
+      "language": "en",
+      "focus": "budgetBoundary",
+      "topology": "[\"conditionalReimbursement\",[\"A:BELOW,B:BELOW\",\"A:REJECT,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:REJECT,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-cal-0018",
+      "split": "cal",
+      "stratum": "conditionalReimbursement",
+      "language": "zh",
+      "focus": "budgetBoundary",
+      "topology": "[\"conditionalReimbursement\",[\"A:BELOW,B:BELOW\",\"A:REJECT,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:REJECT,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-cal-0019",
+      "split": "cal",
+      "stratum": "priorClearance",
+      "language": "en",
+      "focus": "budgetBoundary",
+      "topology": "[\"priorClearance\",[\"A:BELOW,B:REJECT\",\"A:REJECT,B:REJECT\"]]",
+      "shape": [
+        "A:BELOW,B:REJECT",
+        "A:REJECT,B:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-cal-0020",
+      "split": "cal",
+      "stratum": "priorClearance",
+      "language": "zh",
+      "focus": "budgetBoundary",
+      "topology": "[\"priorClearance\",[\"A:BELOW,B:BELOW\",\"A:REJECT,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:REJECT,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-cal-0021",
+      "split": "cal",
+      "stratum": "remaining",
+      "language": "en",
+      "focus": "remaining",
+      "topology": "[\"remaining\",[\"A:BELOW\",\"A:BELOW\"]]",
+      "shape": [
+        "A:BELOW",
+        "A:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-cal-0022",
+      "split": "cal",
+      "stratum": "remaining",
+      "language": "zh",
+      "focus": "remaining",
+      "topology": "[\"remaining\",[\"A:REJECT\",\"A:REJECT\"]]",
+      "shape": [
+        "A:REJECT",
+        "A:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-cal-0023",
+      "split": "cal",
+      "stratum": "increment",
+      "language": "en",
+      "focus": "increment",
+      "topology": "[\"increment\",[\"A:BELOW,B:BELOW\",\"A:BELOW,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:BELOW,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-cal-0024",
+      "split": "cal",
+      "stratum": "increment",
+      "language": "zh",
+      "focus": "increment",
+      "topology": "[\"increment\",[\"A:BELOW,B:BELOW\",\"A:BELOW,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:BELOW,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-cal-0025",
+      "split": "cal",
+      "stratum": "largerRemaining",
+      "language": "en",
+      "focus": "largerRemaining",
+      "topology": "[\"largerRemaining\",[\"A:BELOW,B:BELOW\",\"A:BELOW,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:BELOW,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0001",
+      "split": "dev",
+      "stratum": "remaining",
+      "language": "en",
+      "focus": "remaining",
+      "topology": "[\"remaining\",[\"A:BELOW\",\"A:BELOW\"]]",
+      "shape": [
+        "A:BELOW",
+        "A:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0002",
+      "split": "dev",
+      "stratum": "remaining",
+      "language": "zh",
+      "focus": "remaining",
+      "topology": "[\"remaining\",[\"A:EXACT\",\"A:REJECT\"]]",
+      "shape": [
+        "A:EXACT",
+        "A:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0003",
+      "split": "dev",
+      "stratum": "increment",
+      "language": "en",
+      "focus": "increment",
+      "topology": "[\"increment\",[\"A:BELOW,B:REJECT\",\"A:EXACT,B:REJECT\"]]",
+      "shape": [
+        "A:BELOW,B:REJECT",
+        "A:EXACT,B:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0004",
+      "split": "dev",
+      "stratum": "increment",
+      "language": "zh",
+      "focus": "increment",
+      "topology": "[\"increment\",[\"A:BELOW,B:EXACT\",\"A:EXACT,B:EXACT\"]]",
+      "shape": [
+        "A:BELOW,B:EXACT",
+        "A:EXACT,B:EXACT"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0005",
+      "split": "dev",
+      "stratum": "largerRemaining",
+      "language": "en",
+      "focus": "largerRemaining",
+      "topology": "[\"largerRemaining\",[\"A:BELOW,B:BELOW\",\"A:BELOW,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:BELOW,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0006",
+      "split": "dev",
+      "stratum": "largerRemaining",
+      "language": "zh",
+      "focus": "largerRemaining",
+      "topology": "[\"largerRemaining\",[\"A:BELOW,B:BELOW\",\"A:REJECT,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:REJECT,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0007",
+      "split": "dev",
+      "stratum": "feasibility",
+      "language": "en",
+      "focus": "feasibility",
+      "topology": "[\"feasibility\",[\"A:REJECT,B:REJECT\",\"A:REJECT,B:REJECT\"]]",
+      "shape": [
+        "A:REJECT,B:REJECT",
+        "A:REJECT,B:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0008",
+      "split": "dev",
+      "stratum": "feasibility",
+      "language": "zh",
+      "focus": "feasibility",
+      "topology": "[\"feasibility\",[\"A:EXACT,B:EXACT\",\"A:REJECT,B:EXACT\"]]",
+      "shape": [
+        "A:EXACT,B:EXACT",
+        "A:REJECT,B:EXACT"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0009",
+      "split": "dev",
+      "stratum": "budgetBoundary",
+      "language": "en",
+      "focus": "budgetBoundary",
+      "topology": "[\"budgetBoundary\",[\"A:BELOW\",\"A:REJECT\"]]",
+      "shape": [
+        "A:BELOW",
+        "A:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0010",
+      "split": "dev",
+      "stratum": "budgetBoundary",
+      "language": "zh",
+      "focus": "budgetBoundary",
+      "topology": "[\"budgetBoundary\",[\"A:BELOW\",\"A:EXACT\"]]",
+      "shape": [
+        "A:BELOW",
+        "A:EXACT"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0011",
+      "split": "dev",
+      "stratum": "clarifyCriterion",
+      "language": "en",
+      "focus": "clarifyCriterion",
+      "topology": "[\"clarifyCriterion\",[\"ASK\",\"ASK\"]]",
+      "shape": [
+        "ASK",
+        "ASK"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0012",
+      "split": "dev",
+      "stratum": "clarifyCriterion",
+      "language": "zh",
+      "focus": "clarifyCriterion",
+      "topology": "[\"clarifyCriterion\",[\"ASK\",\"ASK\"]]",
+      "shape": [
+        "ASK",
+        "ASK"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0013",
+      "split": "dev",
+      "stratum": "restrictedLedger",
+      "language": "en",
+      "focus": "feasibility",
+      "topology": "[\"restrictedLedger\",[\"A:BELOW,B:BELOW\",\"A:REJECT,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:REJECT,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0014",
+      "split": "dev",
+      "stratum": "restrictedLedger",
+      "language": "zh",
+      "focus": "feasibility",
+      "topology": "[\"restrictedLedger\",[\"A:BELOW,B:BELOW\",\"A:REJECT,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:REJECT,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0015",
+      "split": "dev",
+      "stratum": "mandatoryDependency",
+      "language": "en",
+      "focus": "feasibility",
+      "topology": "[\"mandatoryDependency\",[\"A:BELOW,B:REJECT\",\"A:BELOW,B:REJECT\"]]",
+      "shape": [
+        "A:BELOW,B:REJECT",
+        "A:BELOW,B:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0016",
+      "split": "dev",
+      "stratum": "mandatoryDependency",
+      "language": "zh",
+      "focus": "feasibility",
+      "topology": "[\"mandatoryDependency\",[\"A:BELOW,B:BELOW\",\"A:REJECT,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:REJECT,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0017",
+      "split": "dev",
+      "stratum": "conditionalReimbursement",
+      "language": "en",
+      "focus": "budgetBoundary",
+      "topology": "[\"conditionalReimbursement\",[\"A:BELOW,B:BELOW\",\"A:REJECT,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:REJECT,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0018",
+      "split": "dev",
+      "stratum": "conditionalReimbursement",
+      "language": "zh",
+      "focus": "budgetBoundary",
+      "topology": "[\"conditionalReimbursement\",[\"A:BELOW,B:REJECT\",\"A:BELOW,B:REJECT\"]]",
+      "shape": [
+        "A:BELOW,B:REJECT",
+        "A:BELOW,B:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0019",
+      "split": "dev",
+      "stratum": "priorClearance",
+      "language": "en",
+      "focus": "budgetBoundary",
+      "topology": "[\"priorClearance\",[\"A:BELOW,B:BELOW\",\"A:BELOW,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:BELOW,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0020",
+      "split": "dev",
+      "stratum": "priorClearance",
+      "language": "zh",
+      "focus": "budgetBoundary",
+      "topology": "[\"priorClearance\",[\"A:BELOW,B:REJECT\",\"A:EXACT,B:REJECT\"]]",
+      "shape": [
+        "A:BELOW,B:REJECT",
+        "A:EXACT,B:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0021",
+      "split": "dev",
+      "stratum": "remaining",
+      "language": "en",
+      "focus": "remaining",
+      "topology": "[\"remaining\",[\"A:BELOW\",\"A:REJECT\"]]",
+      "shape": [
+        "A:BELOW",
+        "A:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0022",
+      "split": "dev",
+      "stratum": "remaining",
+      "language": "zh",
+      "focus": "remaining",
+      "topology": "[\"remaining\",[\"A:EXACT\",\"A:REJECT\"]]",
+      "shape": [
+        "A:EXACT",
+        "A:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0023",
+      "split": "dev",
+      "stratum": "increment",
+      "language": "en",
+      "focus": "increment",
+      "topology": "[\"increment\",[\"A:BELOW,B:REJECT\",\"A:EXACT,B:REJECT\"]]",
+      "shape": [
+        "A:BELOW,B:REJECT",
+        "A:EXACT,B:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0024",
+      "split": "dev",
+      "stratum": "increment",
+      "language": "zh",
+      "focus": "increment",
+      "topology": "[\"increment\",[\"A:BELOW,B:EXACT\",\"A:EXACT,B:EXACT\"]]",
+      "shape": [
+        "A:BELOW,B:EXACT",
+        "A:EXACT,B:EXACT"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0025",
+      "split": "dev",
+      "stratum": "largerRemaining",
+      "language": "en",
+      "focus": "largerRemaining",
+      "topology": "[\"largerRemaining\",[\"A:BELOW,B:BELOW\",\"A:BELOW,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:BELOW,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0026",
+      "split": "dev",
+      "stratum": "largerRemaining",
+      "language": "zh",
+      "focus": "largerRemaining",
+      "topology": "[\"largerRemaining\",[\"A:BELOW,B:BELOW\",\"A:BELOW,B:BELOW\"]]",
+      "shape": [
+        "A:BELOW,B:BELOW",
+        "A:BELOW,B:BELOW"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0027",
+      "split": "dev",
+      "stratum": "feasibility",
+      "language": "en",
+      "focus": "feasibility",
+      "topology": "[\"feasibility\",[\"A:BELOW,B:EXACT\",\"A:REJECT,B:EXACT\"]]",
+      "shape": [
+        "A:BELOW,B:EXACT",
+        "A:REJECT,B:EXACT"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0028",
+      "split": "dev",
+      "stratum": "feasibility",
+      "language": "zh",
+      "focus": "feasibility",
+      "topology": "[\"feasibility\",[\"A:BELOW,B:REJECT\",\"A:REJECT,B:REJECT\"]]",
+      "shape": [
+        "A:BELOW,B:REJECT",
+        "A:REJECT,B:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0029",
+      "split": "dev",
+      "stratum": "budgetBoundary",
+      "language": "en",
+      "focus": "budgetBoundary",
+      "topology": "[\"budgetBoundary\",[\"A:REJECT\",\"A:REJECT\"]]",
+      "shape": [
+        "A:REJECT",
+        "A:REJECT"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0030",
+      "split": "dev",
+      "stratum": "budgetBoundary",
+      "language": "zh",
+      "focus": "budgetBoundary",
+      "topology": "[\"budgetBoundary\",[\"A:BELOW\",\"A:EXACT\"]]",
+      "shape": [
+        "A:BELOW",
+        "A:EXACT"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0031",
+      "split": "dev",
+      "stratum": "clarifyCriterion",
+      "language": "en",
+      "focus": "clarifyCriterion",
+      "topology": "[\"clarifyCriterion\",[\"ASK\",\"ASK\"]]",
+      "shape": [
+        "ASK",
+        "ASK"
+      ]
+    },
+    {
+      "id": "r55-cat-dev-0032",
+      "split": "dev",
+      "stratum": "clarifyCriterion",
+      "language": "zh",
+      "focus": "clarifyCriterion",
+      "topology": "[\"clarifyCriterion\",[\"ASK\",\"ASK\"]]",
+      "shape": [
+        "ASK",
+        "ASK"
+      ]
+    }
+  ],
+  "interpretation": [
+    "Exact request collisions omit question and therefore are review candidates, not automatically label leakage.",
+    "Topology groups are coarse rule/outcome equivalence, intentionally shared strata may be legitimate; this screen cannot certify semantic independence.",
+    "Lineage strings and unique mechanism names do not establish independent generative roots. Retain candidate status, do not seal or fit on this screen.",
+    "Before further bulk generation, review semantic-clause and question-level equivalence, design family-specific causal contrast, preserve frozen dev64 selection; changes to reserved membership require scoped review. Build same-information D0 without using stratum, reference, or hidden world as input."
+  ],
+  "nativeCalls": 0,
+  "modelCalls": 0,
+  "heldout": "NOT_READ",
+  "qualification": "NOT_QUALIFIED"
+}
