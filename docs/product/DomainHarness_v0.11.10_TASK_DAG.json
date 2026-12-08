@@ -12334,6 +12334,47 @@
             "next": "Separate bounded representation/interface experiment with stage-specific exact schema and grammar-constrained JSON, test on neutral/nondev fixtures before new matched dispatch; no Dev-tuned prompt or repair, no automatic retry, no fit before actual causal evidence.",
             "qualification": "NOT_QUALIFIED",
             "advance": false
+          },
+          "interfaceProbe": {
+            "status": "ACTUAL_GRAMMAR_INTERFACE_PASS_SEMANTIC_SELECTION_NEGATIVE",
+            "executionHead": "f5ed7d8c24e9adf22b08fb78a5d80a4dd35082d8",
+            "protocolPath": "examples/evolution/decision-model/r55-catalog/interface-probe-protocol.json",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/interface-probe-result.json",
+            "journalPath": "examples/evolution/decision-model/r55-catalog/interface-probe-actual.jsonl",
+            "protocolSHA256": "be20852d7dcc591fb6c006d83fcb9650d39bf8b7480167db6f614c5ec9cdf3b6",
+            "journalSHA256": "acb7b99044faf400729ac918bb518b8af2a5ed51c6e115caf5b5cddffa865a03",
+            "summary": {
+              "PROMPT_ONLY": {
+                "attempts": 8,
+                "proposalAccepted": 0,
+                "proposalCorrect": 0,
+                "artifactProduced": 0,
+                "fullFixtureMatch": 0,
+                "nativeCalls": 0
+              },
+              "GRAMMAR": {
+                "attempts": 8,
+                "proposalAccepted": 8,
+                "proposalCorrect": 3,
+                "artifactProduced": 8,
+                "fullFixtureMatch": 2,
+                "nativeCalls": 7
+              }
+            },
+            "actualGenerationCalls": 22,
+            "actualNativeCalls": 7,
+            "observedHardViolations": 0,
+            "gpu": {
+              "wallSeconds": 21.714021876003244,
+              "peakMiB": 2215,
+              "headroomMiB": 13930,
+              "finalMiB": 0
+            },
+            "scope": "8 neutral integration fixtures, not scored Dev or A09 replacement",
+            "devScore": "NOT_RUN",
+            "fitUpdates": 0,
+            "next": "Use a bounded new non-Dev semantic-selection experiment: factorized decision heads/classification or scored alternatives, balanced candidate ordering and role selection, then compare models on fresh sealed scope. Do not expand or fit before causal evidence and qualified train data.",
+            "qualification": "NOT_QUALIFIED"
           }
         },
         "repair-quote": {
@@ -13118,6 +13159,28 @@
           "admitted": 0,
           "totalGeneratedCases": 17400,
           "semanticSealed": false
+        },
+        "b003Assignment": {
+          "status": "ASSIGNED_AND_EXACT_DRIVE_READBACK_PASS",
+          "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-assignment-receipt.json",
+          "assignment": {
+            "id": "18-0sAQrObd6lcYOy-ZTDQRfwEfI5uTF1",
+            "url": "https://drive.google.com/file/d/18-0sAQrObd6lcYOy-ZTDQRfwEfI5uTF1/view",
+            "sha256": "e35cf9d1767cb3fcbf7b7e57d6326bcf8cf72d0405c92e1071e190d252b6df55",
+            "bytes": 797611
+          },
+          "prompt": {
+            "id": "1DCPro5uOps9O9pXeIDtrFBOJSjrwVVps",
+            "url": "https://drive.google.com/file/d/1DCPro5uOps9O9pXeIDtrFBOJSjrwVVps/view",
+            "sha256": "d3d9f3c22576a90684afb2de07902c70b6ed0d25d06b2329d14e1b799c2c469b",
+            "bytes": 7847
+          },
+          "assignedCases": 6000,
+          "priorTrainCandidates": 15600,
+          "generatedNewCases": 0,
+          "admitted": 0,
+          "b002Fix": "CATALOG_REFERENCE_STATUS_PROVENANCE_BOUND_500_NO_NEW_CASES",
+          "totalGeneratedCasesUnchanged": 17400
         }
       }
     },

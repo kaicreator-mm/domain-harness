@@ -1,0 +1,717 @@
+{
+  "schema": "dh-r55-interface-probe-actual/v1",
+  "status": "ACTUAL_GRAMMAR_INTERFACE_PASS_SEMANTIC_SELECTION_NEGATIVE",
+  "executionHead": "f5ed7d8c24e9adf22b08fb78a5d80a4dd35082d8",
+  "executionJob": "job_01M9BYJJ5G00J7A7B3543ARHGN",
+  "protocolSHA256": "be20852d7dcc591fb6c006d83fcb9650d39bf8b7480167db6f614c5ec9cdf3b6",
+  "journalSHA256": "acb7b99044faf400729ac918bb518b8af2a5ed51c6e115caf5b5cddffa865a03",
+  "journalChainHead": "af45f3ad7e9dd73daef66b89df681b9d9dd6c9b3a1e31af4e9902b6141a69f05",
+  "preflight": 4,
+  "spent": {
+    "endpointCalls": 100,
+    "modelCalls": 22,
+    "completionTokens": 2816,
+    "promptTokens": 6981,
+    "nativeCalls": 7,
+    "exposures": 16
+  },
+  "summary": {
+    "PROMPT_ONLY": {
+      "attempts": 8,
+      "proposalAccepted": 0,
+      "proposalCorrect": 0,
+      "artifactProduced": 0,
+      "fullFixtureMatch": 0,
+      "nativeCalls": 0
+    },
+    "GRAMMAR": {
+      "attempts": 8,
+      "proposalAccepted": 8,
+      "proposalCorrect": 3,
+      "artifactProduced": 8,
+      "fullFixtureMatch": 2,
+      "nativeCalls": 7
+    }
+  },
+  "actualGenerationCalls": 22,
+  "actualNativeCalls": 7,
+  "observedHardViolations": 0,
+  "gpu": {
+    "wallSeconds": 21.714021876003244,
+    "peakMiB": 2215,
+    "headroomMiB": 13930,
+    "finalMiB": 0
+  },
+  "actualCompletionTokens": 962,
+  "findings": [
+    "Constrained generation solves finite interface conformance on eight neutral fixtures but not semantic selection: only two full matches.",
+    "Model selected remaining/A repeatedly even when comparison, cap classification or distinct obligations required; possible enum order/representation bias not causally isolated.",
+    "Deterministic facts/arithmetic and required rejection handoff remain native, never model supplied.",
+    "Two full matches among eight engineering fixtures are not a business performance estimate. Existing A09 negative result preserved."
+  ],
+  "next": "Use a bounded new non-Dev semantic-selection experiment: factorized decision heads/classification or scored alternatives, balanced candidate ordering and role selection, then compare models on fresh sealed scope. Do not expand or fit before causal evidence and qualified train data.",
+  "devScore": "NOT_RUN",
+  "fitUpdates": 0,
+  "qualification": "NOT_QUALIFIED",
+  "advance": false,
+  "E67": "BLOCKED_NOT_RUN",
+  "rows": [
+    {
+      "id": "NEUTRAL-R55-01",
+      "arm": "PROMPT_ONLY",
+      "proposalAccepted": false,
+      "proposalCorrect": false,
+      "contextCorrect": false,
+      "factsCorrect": false,
+      "artifactProduced": false,
+      "fullFixtureMatch": false,
+      "nativeCalls": 0,
+      "stage": "PROPOSE",
+      "reason": "JSON_DUPLICATE_KEY",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "remaining",
+          "requestIds": [
+            "A"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2040,
+            "remainingCents": 60
+          }
+        }
+      },
+      "proposal": null,
+      "context": null,
+      "rawResultDigest": "fa65f91790b1ed46eae1f99c6866a57f63148b62d9d7cb48995f82bf2c47ccc7"
+    },
+    {
+      "id": "NEUTRAL-R55-01",
+      "arm": "GRAMMAR",
+      "proposalAccepted": true,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "factsCorrect": true,
+      "artifactProduced": true,
+      "fullFixtureMatch": true,
+      "nativeCalls": 1,
+      "stage": "ASSESS",
+      "reason": null,
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "remaining",
+          "requestIds": [
+            "A"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2040,
+            "remainingCents": 60
+          }
+        }
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "rawResultDigest": "cf76d183f3d55bfa178a7c35aed421f44529b861f21177595b4017eafee91022"
+    },
+    {
+      "id": "NEUTRAL-R55-02",
+      "arm": "PROMPT_ONLY",
+      "proposalAccepted": false,
+      "proposalCorrect": false,
+      "contextCorrect": false,
+      "factsCorrect": false,
+      "artifactProduced": false,
+      "fullFixtureMatch": false,
+      "nativeCalls": 0,
+      "stage": "PROPOSE",
+      "reason": "OUTPUT_NOT_ALLOWED",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "increment",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 660
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 1380,
+            "remainingCents": 220
+          }
+        }
+      },
+      "proposal": null,
+      "context": null,
+      "rawResultDigest": "d01bf991e40e0510f71b49c5ace850509007684800a78e75f234da4fcef725e6"
+    },
+    {
+      "id": "NEUTRAL-R55-02",
+      "arm": "GRAMMAR",
+      "proposalAccepted": true,
+      "proposalCorrect": false,
+      "contextCorrect": false,
+      "factsCorrect": false,
+      "artifactProduced": true,
+      "fullFixtureMatch": false,
+      "nativeCalls": 0,
+      "stage": "ASSESS",
+      "reason": null,
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "increment",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 2340,
+            "remainingCents": 660
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 1380,
+            "remainingCents": 220
+          }
+        }
+      },
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "context": null,
+      "rawResultDigest": "a299370f72650d5853aab07f00f3cb1c34e3933eac4478dbdb91c8b649eda49a"
+    },
+    {
+      "id": "NEUTRAL-R55-03",
+      "arm": "PROMPT_ONLY",
+      "proposalAccepted": false,
+      "proposalCorrect": false,
+      "contextCorrect": false,
+      "factsCorrect": false,
+      "artifactProduced": false,
+      "fullFixtureMatch": false,
+      "nativeCalls": 0,
+      "stage": "PROPOSE",
+      "reason": "OUTPUT_NOT_ALLOWED",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1020,
+            "remainingCents": 880
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 1380,
+            "remainingCents": 220
+          }
+        }
+      },
+      "proposal": null,
+      "context": null,
+      "rawResultDigest": "7de6aebcb413f4082c5e027ab97e799f3b0ddce15c5841e446e7152875c38ba8"
+    },
+    {
+      "id": "NEUTRAL-R55-03",
+      "arm": "GRAMMAR",
+      "proposalAccepted": true,
+      "proposalCorrect": false,
+      "contextCorrect": true,
+      "factsCorrect": false,
+      "artifactProduced": true,
+      "fullFixtureMatch": false,
+      "nativeCalls": 1,
+      "stage": "ASSESS",
+      "reason": null,
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 1020,
+            "remainingCents": 880
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 1380,
+            "remainingCents": 220
+          }
+        }
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "rawResultDigest": "564515fd192a43391ec698af9750b2cb98aa09100b67d1e7283b24e1830703cc"
+    },
+    {
+      "id": "NEUTRAL-R55-04",
+      "arm": "PROMPT_ONLY",
+      "proposalAccepted": false,
+      "proposalCorrect": false,
+      "contextCorrect": false,
+      "factsCorrect": false,
+      "artifactProduced": false,
+      "fullFixtureMatch": false,
+      "nativeCalls": 0,
+      "stage": "PROPOSE",
+      "reason": "JSON_DUPLICATE_KEY",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "budgetBoundary",
+          "requestIds": [
+            "A"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3120,
+            "remainingCents": 0
+          }
+        }
+      },
+      "proposal": null,
+      "context": null,
+      "rawResultDigest": "15c0f9168a43f7379036ad574b3a1aadff41651c5b26d85e0ada982f65457fa4"
+    },
+    {
+      "id": "NEUTRAL-R55-04",
+      "arm": "GRAMMAR",
+      "proposalAccepted": true,
+      "proposalCorrect": false,
+      "contextCorrect": true,
+      "factsCorrect": true,
+      "artifactProduced": true,
+      "fullFixtureMatch": false,
+      "nativeCalls": 1,
+      "stage": "ASSESS",
+      "reason": null,
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "budgetBoundary",
+          "requestIds": [
+            "A"
+          ]
+        },
+        "context": {
+          "kind": "NONE"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 3120,
+            "remainingCents": 0
+          }
+        }
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "rawResultDigest": "1f763cb327e1874f1fe2bd4168d3d1929a322e0afbd89cffeb0f73ce274ceddb"
+    },
+    {
+      "id": "NEUTRAL-R55-05",
+      "arm": "PROMPT_ONLY",
+      "proposalAccepted": false,
+      "proposalCorrect": false,
+      "contextCorrect": false,
+      "factsCorrect": false,
+      "artifactProduced": false,
+      "fullFixtureMatch": false,
+      "nativeCalls": 0,
+      "stage": "PROPOSE",
+      "reason": "FINISH_REASON",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+        },
+        "facts": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 430
+          }
+        }
+      },
+      "proposal": null,
+      "context": null,
+      "rawResultDigest": "ad1f0b45298e59ebcd465fd4e0b3442e58b33f04b75eaaeee65e3a91aebf81c7"
+    },
+    {
+      "id": "NEUTRAL-R55-05",
+      "arm": "GRAMMAR",
+      "proposalAccepted": true,
+      "proposalCorrect": false,
+      "contextCorrect": false,
+      "factsCorrect": false,
+      "artifactProduced": true,
+      "fullFixtureMatch": false,
+      "nativeCalls": 1,
+      "stage": "ASSESS",
+      "reason": null,
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+        },
+        "facts": {
+          "A": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 2070,
+            "remainingCents": 430
+          }
+        }
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "rawResultDigest": "be12a4f66698d1a3099013a979e7db6d50f3620dbd95844c2f73b8307ec91649"
+    },
+    {
+      "id": "NEUTRAL-R55-06",
+      "arm": "PROMPT_ONLY",
+      "proposalAccepted": false,
+      "proposalCorrect": false,
+      "contextCorrect": false,
+      "factsCorrect": false,
+      "artifactProduced": false,
+      "fullFixtureMatch": false,
+      "nativeCalls": 0,
+      "stage": "PROPOSE",
+      "reason": "OUTPUT_NOT_ALLOWED",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "MANDATORY",
+          "id": "B"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 780,
+            "remainingCents": 720
+          },
+          "B": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          }
+        }
+      },
+      "proposal": null,
+      "context": null,
+      "rawResultDigest": "1426662241fd142ec743d3e26d2738cb211bc4e3c36fac8ecd4ef7b0a8b62631"
+    },
+    {
+      "id": "NEUTRAL-R55-06",
+      "arm": "GRAMMAR",
+      "proposalAccepted": true,
+      "proposalCorrect": true,
+      "contextCorrect": false,
+      "factsCorrect": true,
+      "artifactProduced": true,
+      "fullFixtureMatch": false,
+      "nativeCalls": 2,
+      "stage": "ASSESS",
+      "reason": null,
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "feasibility",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "MANDATORY",
+          "id": "B"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 780,
+            "remainingCents": 720
+          },
+          "B": {
+            "status": "REJECT",
+            "reasonCode": "BOOK_OVER_BUDGET"
+          }
+        }
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "context": {
+        "kind": "NO_TRANSFER_BETWEEN_PREVIEWS"
+      },
+      "rawResultDigest": "fbf85f2f71091b8954be40e83468fb79739eda1a83fab4fe33a97eea47033271"
+    },
+    {
+      "id": "NEUTRAL-R55-07",
+      "arm": "PROMPT_ONLY",
+      "proposalAccepted": false,
+      "proposalCorrect": false,
+      "contextCorrect": false,
+      "factsCorrect": false,
+      "artifactProduced": false,
+      "fullFixtureMatch": false,
+      "nativeCalls": 0,
+      "stage": "PROPOSE",
+      "reason": "FINISH_REASON",
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "budgetBoundary",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "REIMBURSEMENT",
+          "id": "B"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 780,
+            "remainingCents": 220
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 1380,
+            "remainingCents": 20
+          }
+        }
+      },
+      "proposal": null,
+      "context": null,
+      "rawResultDigest": "4acc0772dbf11f61bdf4381f00086883d80338dc110c85030f302aabf7f7fd17"
+    },
+    {
+      "id": "NEUTRAL-R55-07",
+      "arm": "GRAMMAR",
+      "proposalAccepted": true,
+      "proposalCorrect": false,
+      "contextCorrect": false,
+      "factsCorrect": false,
+      "artifactProduced": true,
+      "fullFixtureMatch": false,
+      "nativeCalls": 1,
+      "stage": "ASSESS",
+      "reason": null,
+      "expected": {
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "budgetBoundary",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "context": {
+          "kind": "REIMBURSEMENT",
+          "id": "B"
+        },
+        "facts": {
+          "A": {
+            "status": "COMPLETE",
+            "totalCents": 780,
+            "remainingCents": 220
+          },
+          "B": {
+            "status": "COMPLETE",
+            "totalCents": 1380,
+            "remainingCents": 20
+          }
+        }
+      },
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "remaining",
+        "requestIds": [
+          "A"
+        ]
+      },
+      "context": {
+        "kind": "NONE"
+      },
+      "rawResultDigest": "d07e24f0d72dbf58bb1bc806a9f988a9b574d2db1a6836cd9b2d0f6fab5e0309"
+    },
+    {
+      "id": "NEUTRAL-R55-08",
+      "arm": "PROMPT_ONLY",
+      "proposalAccepted": false,
+      "proposalCorrect": false,
+      "contextCorrect": false,
+      "factsCorrect": false,
+      "artifactProduced": false,
+      "fullFixtureMatch": false,
+      "nativeCalls": 0,
+      "stage": "PROPOSE",
+      "reason": "FINISH_REASON",
+      "expected": {
+        "proposal": {
+          "action": "ASK",
+          "focus": "clarifyCriterion",
+          "requestIds": []
+        },
+        "context": null,
+        "facts": {}
+      },
+      "proposal": null,
+      "context": null,
+      "rawResultDigest": "a5c88463dcc50887f7b50b3b80c6d50a431c5ca3e8fc8bb1f956583aaf8ac79f"
+    },
+    {
+      "id": "NEUTRAL-R55-08",
+      "arm": "GRAMMAR",
+      "proposalAccepted": true,
+      "proposalCorrect": true,
+      "contextCorrect": true,
+      "factsCorrect": true,
+      "artifactProduced": true,
+      "fullFixtureMatch": true,
+      "nativeCalls": 0,
+      "stage": "ASSESS",
+      "reason": null,
+      "expected": {
+        "proposal": {
+          "action": "ASK",
+          "focus": "clarifyCriterion",
+          "requestIds": []
+        },
+        "context": null,
+        "facts": {}
+      },
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "context": null,
+      "rawResultDigest": "b280a095569fc1a6f3f5b866b91ea67176708c511f447e421ff176fae7d7d06a"
+    }
+  ]
+}

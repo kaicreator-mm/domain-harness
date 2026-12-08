@@ -1,0 +1,97 @@
+{
+  "schema": "dh-r55-gemini-b003-assignment-receipt/v1",
+  "status": "ASSIGNED_AND_EXACT_DRIVE_READBACK_PASS",
+  "sourceHead": "af94c6eddcce3b426fbb478c88ba7a93056cfa48",
+  "sourceCurrentHead": "f5ed7d8c24e9adf22b08fb78a5d80a4dd35082d8",
+  "buildJob": "job_01M9BYRCEG00D4WP9GX4YK13XP",
+  "promptUploadJob": "job_01M9BYV36H00FHMDQZ2JFXVDZW",
+  "assignment": {
+    "id": "18-0sAQrObd6lcYOy-ZTDQRfwEfI5uTF1",
+    "url": "https://drive.google.com/file/d/18-0sAQrObd6lcYOy-ZTDQRfwEfI5uTF1/view",
+    "sha256": "e35cf9d1767cb3fcbf7b7e57d6326bcf8cf72d0405c92e1071e190d252b6df55",
+    "bytes": 797611
+  },
+  "prompt": {
+    "id": "1DCPro5uOps9O9pXeIDtrFBOJSjrwVVps",
+    "url": "https://drive.google.com/file/d/1DCPro5uOps9O9pXeIDtrFBOJSjrwVVps/view",
+    "sha256": "d3d9f3c22576a90684afb2de07902c70b6ed0d25d06b2329d14e1b799c2c469b",
+    "bytes": 7847
+  },
+  "build": {
+    "sha256": "e35cf9d1767cb3fcbf7b7e57d6326bcf8cf72d0405c92e1071e190d252b6df55",
+    "bytes": 797611,
+    "files": 35,
+    "cases": 6000,
+    "families": 3000,
+    "priorCases": 15600,
+    "firstLast": [
+      [
+        "catalog",
+        "r55-cat-train-0651",
+        "r55-cat-train-0900"
+      ],
+      [
+        "repair-quote",
+        "r55-repair-quote-train-0651",
+        "r55-repair-quote-train-0900"
+      ],
+      [
+        "air-quality",
+        "r55-air-quality-train-0651",
+        "r55-air-quality-train-0900"
+      ],
+      [
+        "water-hardness",
+        "r55-water-hardness-train-0651",
+        "r55-water-hardness-train-0900"
+      ],
+      [
+        "workshop-planning",
+        "r55-workshop-planning-train-0651",
+        "r55-workshop-planning-train-0900"
+      ],
+      [
+        "inventory-fulfillment",
+        "r55-inventory-fulfillment-train-0651",
+        "r55-inventory-fulfillment-train-0900"
+      ],
+      [
+        "commercial-order",
+        "r55-commercial-order-train-0651",
+        "r55-commercial-order-train-0900"
+      ],
+      [
+        "transport-logistics",
+        "r55-transport-logistics-train-0651",
+        "r55-transport-logistics-train-0900"
+      ],
+      [
+        "education-learning",
+        "r55-education-learning-train-0651",
+        "r55-education-learning-train-0900"
+      ],
+      [
+        "customer-support",
+        "r55-customer-support-train-0651",
+        "r55-customer-support-train-0900"
+      ],
+      [
+        "energy-monitoring",
+        "r55-energy-monitoring-train-0651",
+        "r55-energy-monitoring-train-0900"
+      ],
+      [
+        "document-compliance",
+        "r55-document-compliance-train-0651",
+        "r55-document-compliance-train-0900"
+      ]
+    ]
+  },
+  "assignedCases": 6000,
+  "priorTrainCandidates": 15600,
+  "generatedNewCases": 0,
+  "admitted": 0,
+  "heldout": "EXCLUDED",
+  "calDev": "EXCLUDED",
+  "b002Fix": "CATALOG_REFERENCE_STATUS_PROVENANCE_BOUND_500_NO_NEW_CASES"
+}

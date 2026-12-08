@@ -1,0 +1,60 @@
+# DH 0.11.10 / R5.5 — Gemini BATCH-003
+OUTPUT_LABEL=DH_V01110_R5_5_GEMINI_MULTIDOMAIN_SYNTHETIC_CANDIDATE_BATCH_03
+ROLE=EXTERNAL_SYNTHETIC_DATA_AUTHOR
+REPO=kaicreator-mm/domain-harness
+REFERENCE_HEAD=af94c6eddcce3b426fbb478c88ba7a93056cfa48
+TASK_ISSUE=#1857
+
+## 1. 资料和任务
+读取原始 train-only 规则、原生实现和样本资料：
+https://drive.google.com/file/d/19fmIR32kE0TJd5M7z0wjdJw7eKr4nQdg/view
+原始 ZIP SHA256=62c0485e018d63f9ce0357aca4251ae0736fb56d9dfced0c2836c5502ea7a17e
+读取本次精确分配包：
+https://drive.google.com/file/d/18-0sAQrObd6lcYOy-ZTDQRfwEfI5uTF1/view
+分配 ZIP SHA256=e35cf9d1767cb3fcbf7b7e57d6326bcf8cf72d0405c92e1071e190d252b6df55
+先实际计算两个 ZIP 的 SHA256，校验 manifest 内每个文件的 SHA256 与字节长度，不要手工抄写或猜测。新包包含12域各250个未使用训练样本族（0651–0900）、前批及初始 train-only 共15600条候选输入和对应 host worlds，供跨批次去重；这些旧候选不是已批准训练数据。不得访问/生成 cal、dev、独立评价数据，不读取主仓评价结果。不需要访问 GitHub。
+
+目标：12域×250族×2案例=6000条新候选，每域500条（250 EN、250 ZH）。仅允许本次分配的 family、case ID、variant、scope、stratum、language、lineage；禁止重用 B001/B002 槽位。不能凑数，无法实现的领域或子机制允许部分交付并记录缺口。固定原生能力、规则、权限和资源限制；不新增假工具或伪造实现。
+
+## 2. 针对已经发现的质量问题
+先做各域机制矩阵，再生成，每域内及跨历史批次执行 exact typed pair/request-world、同语言重复和近语义重复检查。B001 曾出现大量双语相同结构配对、商业订单同语言冗余；不能用改数字、换名字、翻译、复述或复制相同业务机制冒充新机制。区分真实独立因果机制、语言对照、参数压力与共享祖先。对照旧候选的 typed inputs/worlds，若同语言同机制同事实/世界重复，重做该族或登记缺口；跨语言刻意对照可保留但仅记一次结构机制。对小状态空间域不要承诺无限唯一机制；利用新颖约束组合、不同决策目标或有效对比并诚实记录能力上限。每族说明变化因素、为什么变/不变、业务结果证据、共享机制、最近历史族、真实新增价值。优先高频且有实际业务意义的变化。
+
+Catalog：保持 low/high 对同一个 typed task 的世界配对和原有 ISBN/价格/版本规则；侧重意图、焦点、需要澄清的标准、多个请求的角色、独立额度、不可替代依赖、当前授权、条件报销。用自然、非模板化的 EN/ZH，确保文本真正能区分 remaining、increment、largerRemaining、feasibility、budgetBoundary、clarifyCriterion；不能在问题里直接透露枚举答案或隐藏事实。不要制造不可执行的采购/审批。
+Repair/Air/Water：真实边界、时效/规则/身份/来源、先决条件和有向图组合。
+Workshop：符合已有 solver 能力的工序/窗口/停机/冲突/预算组合，不能声称未实现的优化能力。
+Inventory/Order：实际有限规则、库存/金额构成/部分交付与异常原因；库存合成目录与资源须有明确可验证解释；不能批准订单、预留或出库。
+Transport/Education/Support/Energy/Compliance：原生路径、图闭包、SLA、窗口读数、身份/附件/记录等真实结构和上下文；不模拟未实现的实际升级、设备控制、颁证等外部操作。
+
+## 3. 参考及模型训练辅助标签
+保留原始冻结文件/字段合同：输入可见信息、host world、独立参考分离。参考从规则及因果逻辑独立推导，原生测试是核验不是标签来源。每个非 COMPLETE 非 Catalog 参考给出确切 expectedReason（包括 FAILED）；COMPLETE 参考包含完整适用事实。Catalog referenceStatus 必须为 CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED，其他域为 IMPLEMENTER_CANDIDATE_NOT_SEALED；所有权威为 NONE、外部效果为0、资格 NOT_QUALIFIED。
+在每域另附 decision-supervision.json（只作为可审查的候选标签，不进入 inputs.json；清单哈希绑定），每条记录按现有 case ID 对应：用户可见语义目标、适用的明确/待澄清决策标准、允许的工具/请求选择、角色绑定、上下文约束/性交接动作、可见信息证据依据、后验事实需由原生 Workflow 提供的说明。Catalog 优先提供 action/focus/requestIds 以及上下文角色/义务（NONE、独立额度、MANDATORY、REIMBURSEMENT、CURRENT_AUTHORIZATION，按适用规则）。这些字段仅做后续因子化决策训练候选；不改变原有参考真值、不把原生数值推理交给模型、不凭空编造目标，缺乏证据则标记 ambiguous 或 unsupported 并说明。只提交真正有依据的标签。不得训练或正式评价模型。
+
+## 4. 同步修复 BATCH-002 Catalog（不计新增）
+依据 B003 包内 b002-fix-catalog.json，从 BATCH-002 的根清单及 Catalog ZIP 的实际哈希选取正确版本，避免 Drive 同名文件歧义。该根清单 SHA256=7f4d54b85387d321b71660f4919a59996365505ec9feece126cf8e3f3366f86c，根清单文件：
+https://drive.google.com/file/d/1rcVvFjibKsVvBDXj-hLoKTr-FlbqjZdV/view
+500条 Catalog referenceStatus 错用了其他域枚举。仅当原独立规则 oracle 来源确实符合 Catalog 候选合同，将该字段修正为 CANDIDATE_SYNTHETIC_RULE_ORACLE_NOT_SEALED；除此之外全部业务字段、原输入、世界、样本ID、其他文件保持原始字节或字段完全一致。若实际来源不支持该状态，报告冲突，不得冒充独立依据。单独提交 BATCH-002-FIX/catalog/manifest.json + catalog.zip，根 manifest/summary，绑定原始 B002 根/领域清单及 ZIP SHA256，明确 changeLog，修正文件和所有关联哈希；newCases=0。禁止覆盖 BATCH-002。
+
+## 5. 上传和收据
+每域交付 inputs.json、references.json、host-worlds.json（按原合同）、family-index.json、mechanism-register.json、quality-report.json、capability-gaps.json、generation-method.md、decision-supervision.json、manifest.json、generator/（如适用）。保留原始格式和哈希，manifest 内包含真实 referenceHead、inputPackageSha256、assignmentPackageSha256、batch、scopeId、domain、cases、pairedFamilies、语言统计、每个文件 SHA256 和 bytes、实际测试状态。每域上传完整原字节 ZIP（包括 manifest）及 manifest.json，不能用 Docs/DOCX 替代 Markdown；生成器不包含凭据或外部网络操作，不能要求实施方执行未知代码。根 summary.json 与 manifest.json 记录每域 manifest/ZIP 的 SHA256/长度、实际数据量、机制统计及重复风险，未完成和失败保留；不要声称测试、原生 replay、语义隔离或资格已通过，不能实际验证标 NOT_RUN。
+
+私密目录：DomainHarness/0.11.10/R5.5/Gemini/BATCH-003/<domain>/；整改：Gemini/BATCH-002-FIX/catalog/。
+每域完成即上传，不等待全部完成。若重复提交，使用独立版本目录并在新版根清单绑定文件 ID 与哈希，避免 Drive 同名文件。不要删除或覆盖其他 Agent 的文件，不公开分享。若不能实际上传，提供 ZIP 与明确阻塞。不要虚构上传/执行结果。
+
+最终简短报告：
+OUTPUT_LABEL=DH_V01110_R5_5_GEMINI_MULTIDOMAIN_SYNTHETIC_CANDIDATE_BATCH_03
+STATUS=
+B002_CATALOG_FIX= /500
+B003_DOMAINS= /12
+B003_CASES= /6000
+B003_FAMILIES= /3000
+EXACT_DUPLICATES=
+BILINGUAL_SHARED_TYPED_PAIRS=
+DECLARED_MECHANISM_CLUSTERS=
+SEMANTIC_RISKS=
+DECISION_SUPERVISION_CASES=
+ACTUAL_TESTS=
+BLOCKERS=
+B003_DRIVE_FOLDER_URL=
+B002_FIX_DRIVE_FOLDER_URL=
+ROOT_MANIFEST_SHA256=
+直接实施，不只返回计划。
