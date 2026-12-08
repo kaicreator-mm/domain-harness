@@ -1,0 +1,253 @@
+{
+  "schema": "dh-r54-a04-a05-attempt/v1",
+  "status": "BLOCKED_ATTEMPT_REVIEW",
+  "dispatchHead": "5e746c00f307fb58a6c7094dfc2677c41a495a51",
+  "dispatchComment": 7510170155,
+  "executionJob": "job_01M9AACP1J00YDTTCW9K95RR5J",
+  "exitCode": 1,
+  "readbackJob": "job_01M9AADK9K00ADVASECRCT35VG",
+  "readbackExit": 0,
+  "receipt": {
+    "status": "BLOCKED_ATTEMPT_REVIEW",
+    "gpuWallSeconds": 2.3480417449991364,
+    "initial": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "final": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "peakMiB": 2217,
+    "headroomMiB": 13928,
+    "samples": 23,
+    "perf": [],
+    "residency": null,
+    "capture": null,
+    "error": "ValueError: PERF_TOKEN_CONTRACT",
+    "pins": {
+      "modelSha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+      "modelBytes": 1561318368,
+      "directorySha256": "66e55083fa5b479825c26712d1b2ec777ab07dcc4bd70c65857d186573d6c178",
+      "directorySource": "E24 actual inventory; whole file rehash matches",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "libraries": 22
+    },
+    "files": {
+      "T03.full": "9aea7117f6002c0d5cbe6e5eed8744a068ec69c9274cc45d1ff9f0e4b67e1be5",
+      "T03.prompt": "8c9089a517e54630b45c01e20a00ba4b936a0ec509ca0311c7c2e5fc0a42861b",
+      "native-tokens.json": "a1f73aa0a62e6f183e9f26b0c985d6c19cbaf8cd0b3c4bfba18f2c328b70fbb6",
+      "T04.full": "a5c2889ede205595219d62414b7fd589cba13e86ac426fc91889bf66647f4ab3",
+      "T04.prompt": "b586e157e123058199d2f36f4d5201103d3ea581c31345f1e7d2242e46fd51d3",
+      "C02.prompt": "4608d645fb03385c5d3f45e59dce82886bfba88dfc65da11ae6d3863ef9f7022",
+      "start.json": "4965cefa555ad1c084fd013dc57d6a4debd34898cae6164bc72dc61fff739f35",
+      "server-args.json": "95cac2d766bebf5df0a5520936004788fe4f02d8d87fb0133da59998b1133afb",
+      "server.log": "8b2627a51c850b1fbc0585d975a4e90452139e94f6238eb443e9170a15395d62",
+      "T01.prompt": "36a76fcfe19efea6858e6326aa1a14c50e628ebcade75786a5f883b1c349dc51",
+      "short.json": "d08c86f31bd0a609f8d42e08253371056735528d4258c3dfda5ab9d5613c46dc",
+      "T01.full": "2e800a0a85c9f424c7437e063678464a723a01cb9276084de126053d23de61ea",
+      "gpu.csv": "f6d88d9bd3ace21b22f067e90cecf07f1cbf7fd392150d6351499ab4afc77e82",
+      "long.json": "6a5b284d5ff5c4be56566efed3557df5f9374092a428829d0ae931d52a1ba1b5",
+      "C02.full": "3e2855df996df70e7ff3bf298736d93676a67f183219aa6e3e6917426ced0c76",
+      "T02.full": "2f87490096fbcf8d082299f3f9542a809081c929c695258f116b43c89a05024a",
+      "build.log": "180483f6f261c998a659e8f1e9e56386a70bef92a09218ad511cbe87ef73a70c",
+      "capture": "de1b1dadd4d411700efb7015bca7e42af3aa842e84638c6c4f02e268a69d0e2c",
+      "T02.prompt": "fd1f22ba6587dbaacb5365e263e0d115814e676ee12dc68a44c7d4ac7926fd2b",
+      "manifest.txt": "02165765959402bf72d03f8d51d6e81a11acecf073b9f2953f13fe200ebe0b46",
+      "C01.prompt": "4cbc00658834bfc5d8f42b43b661238b3ff910b072cef8b1cc17f1f3eee3f209",
+      "C01.full": "1796be27c92e7eaa6849ddeafead64d7b66149aee954a4f7a2d997e2bef2c405"
+    },
+    "fit": "NOT_RUN",
+    "business": "NOT_RUN"
+  },
+  "readback": {
+    "receiptSHA256": "63840fe73d9b0f32c515a71ecbe2af656e5d4009f87d6445684b3ad06776caff",
+    "fileHashesVerified": 22,
+    "nativeRows": [
+      {
+        "id": "T01",
+        "prompt": 18,
+        "full": 23,
+        "suffix": [
+          54,
+          4596,
+          35,
+          130073,
+          220
+        ],
+        "prefixMatch": true
+      },
+      {
+        "id": "T02",
+        "prompt": 18,
+        "full": 22,
+        "suffix": [
+          31477,
+          35,
+          130073,
+          220
+        ],
+        "prefixMatch": true
+      },
+      {
+        "id": "T03",
+        "prompt": 18,
+        "full": 22,
+        "suffix": [
+          120208,
+          35,
+          130073,
+          220
+        ],
+        "prefixMatch": true
+      },
+      {
+        "id": "T04",
+        "prompt": 18,
+        "full": 22,
+        "suffix": [
+          66865,
+          35,
+          130073,
+          220
+        ],
+        "prefixMatch": true
+      },
+      {
+        "id": "C01",
+        "prompt": 18,
+        "full": 22,
+        "suffix": [
+          39059,
+          35,
+          130073,
+          220
+        ],
+        "prefixMatch": true
+      },
+      {
+        "id": "C02",
+        "prompt": 19,
+        "full": 24,
+        "suffix": [
+          85884,
+          1130,
+          35,
+          130073,
+          220
+        ],
+        "prefixMatch": true
+      }
+    ],
+    "firstRendered": {
+      "prompt": "<s><|im_start|>user\nRepeat exactly: Amber.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "full": "<s><|im_start|>user\nRepeat exactly: Amber.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nAmber.<|im_end|>\n"
+    },
+    "perf": [
+      {
+        "id": "short",
+        "response": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "1. Red\n2. Blue\n3. Green\n4. Yellow\n5. Black\n6. White\n7. Orange\n8. Purple\n9. Pink\n10. Brown\n11. Gray\n12. Cyan"
+              }
+            }
+          ],
+          "created": 1796716526,
+          "model": "r54-cpm2",
+          "system_fingerprint": "b0-unknown",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 48,
+            "prompt_tokens": 28,
+            "total_tokens": 76,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-Y9gtTje4MMTviOoelejH4LdNzu6XyHEt",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 28,
+            "prompt_ms": 62.063,
+            "prompt_per_token_ms": 2.2165357142857145,
+            "prompt_per_second": 451.1544720687043,
+            "predicted_n": 48,
+            "predicted_ms": 252.656,
+            "predicted_per_token_ms": 5.375659574468085,
+            "predicted_per_second": 186.02368437717686
+          }
+        },
+        "wall": 0.3367223989989725,
+        "templateTokens": 28,
+        "templateSHA256": "db11597b3b315e162db33922fd615b2c03b44ef822806bee7c6ab08cb2e96aff"
+      },
+      {
+        "id": "long",
+        "response": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "1. Red\n2. Blue\n3. Green\n4. Yellow\n5. Black\n6. White\n7. Pink\n8. Brown\n9. Purple\n10. Orange\n11. Gray\n12. Cyan"
+              }
+            }
+          ],
+          "created": 1796716527,
+          "model": "r54-cpm2",
+          "system_fingerprint": "b0-unknown",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 48,
+            "prompt_tokens": 2009,
+            "total_tokens": 2057,
+            "prompt_tokens_details": {
+              "cached_tokens": 4
+            }
+          },
+          "id": "chatcmpl-CdNzFwS2KjmM767dxFNPPRlVJuwKpXvD",
+          "timings": {
+            "cache_n": 4,
+            "prompt_n": 2005,
+            "prompt_ms": 342.713,
+            "prompt_per_token_ms": 0.1709291770573566,
+            "prompt_per_second": 5850.376262353631,
+            "predicted_n": 48,
+            "predicted_ms": 259.595,
+            "predicted_per_token_ms": 5.523297872340426,
+            "predicted_per_second": 181.0512529131917
+          }
+        },
+        "wall": 0.6110327189999225,
+        "templateTokens": 2009,
+        "templateSHA256": "273321e5da0ed9fc50161178da8372d6c239eb31594093058f1d4b2f24daa9fe"
+      }
+    ],
+    "log": [
+      "0.00.204.218 I load_tensors: offloaded 43/43 layers to GPU",
+      "0.00.204.223 I load_tensors:        CUDA0 model buffer size =  1484.08 MiB",
+      "0.00.464.873 I llama_context: n_seq_max             = 1",
+      "0.00.464.873 I llama_context: n_ctx                 = 4096",
+      "0.00.466.276 I llama_kv_cache:      CUDA0 KV buffer size =   168.00 MiB",
+      "0.00.476.076 I sched_reserve:      CUDA0 compute buffer size =   157.01 MiB",
+      "0.00.476.080 I sched_reserve:  CUDA_Host compute buffer size =    17.01 MiB",
+      "0.00.525.299 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 4096"
+    ],
+    "buildLog": "/home/cc/.cache/domain-harness/v01110/r54-cpm2-a04-a05/bundle-01/r54-neutral-capture.cpp: In function ‘int main(int, char**)’:\n/home/cc/.cache/domain-harness/v01110/r54-cpm2-a04-a05/bundle-01/r54-neutral-capture.cpp:41:29: warning: ‘llama_batch llama_batch_init(int32_t, int32_t, int32_t)’ is deprecated: use llama_batch_ext_init instead [-Wdeprecated-declarations]\n   41 |  auto batch=llama_batch_init(all.size()-1,0,1);batch.n_tokens=all.size()-1;\n      |             ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~\nIn file included from /home/cc/.cache/domain-harness/v01110/r54-cpm2-a04-a05/bundle-01/r54-neutral-capture.cpp:3:\n/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/llama.cpp-e18d1b21505423004e48b85403e3c699407e97c1/include/llama.h:981:45: note: declared here\n  981 |     DEPRECATED(LLAMA_API struct llama_batch llama_batch_init(\n      |                                             ^~~~~~~~~~~~~~~~\n/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/llama.cpp-e18d1b21505423004e48b85403e3c699407e97c1/include/llama.h:30:36: note: in definition of macro ‘DEPRECATED’\n   30 | #    define DEPRECATED(func, hint) func __attribute__((deprecated(hint)))\n      |                                    ^~~~\n/home/cc/.cache/domain-harness/v01110/r54-cpm2-a04-a05/bundle-01/r54-neutral-capture.cpp:43:18: warning: ‘int32_t llama_decode(llama_context*, llama_batch)’ is deprecated: use llama_process with LLAMA_PROCESS_TYPE_DECODE instead [-Wdeprecated-declarations]\n   43 |  req(llama_decode(ctx,batch)==0,\"DECODE\");llama_batch_free(batch);llama_synchronize(ctx);\n      |      ~~~~~~~~~~~~^~~~~~~~~~~\n/home/cc/.cache/domain-harness/v01110/m154-minicpm5-runtime/llama.cpp-e18d1b21505423004e48b85403e3c699407e97c1/include/llama.h:1014:34: note: declared here\n 1014 |     DEPRECATED(LLAMA_API ",
+    "captureExecuted": false
+  },
+  "disposition": "A04 long input 2009 < 2048, short and long both generated 48 tokens and exact template token counts. A05 six native prefix checks pass, C++ compile succeeds, capture NOT_RUN. Rendered template has final newline following apparent end marker; actual EOG requires native verification. No model incompatibility inferred.",
+  "experience": "E37a: measure actual token count before choosing long probe; preserve raw template, distinguish trailing formatting from supervised EOG; separate capture and generation evidence. No automatic retry; bounded corrective dispatch only."
+}
