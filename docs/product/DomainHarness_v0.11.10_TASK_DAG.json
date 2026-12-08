@@ -12123,9 +12123,9 @@
         },
         "workshop-planning": {
           "state": "D01_SCOPED_PREREGISTRATION_FROZEN_CANDIDATE_REALIZATION_STARTED",
-          "generatedTrain": 80,
-          "generatedCal": 0,
-          "generatedDev": 0,
+          "generatedTrain": 300,
+          "generatedCal": 50,
+          "generatedDev": 100,
           "independent": "NOT_AUTHORED_NOT_READ",
           "actualModelCalls": 0,
           "scopePath": "examples/evolution/decision-model/r55-workshop/scope.json",
@@ -12139,31 +12139,43 @@
             "status": "TECHNICAL_SOURCE_CAPABILITY_NOT_D01_ADMISSION"
           },
           "dispatch": false,
-          "generatedFamilies": 40,
+          "generatedFamilies": 225,
           "sealedTrain": 0,
-          "actualNativeCandidateStatusChecks": 80,
+          "actualNativeCandidateStatusChecks": 450,
           "pilot01": {
             "receiptPath": "examples/evolution/decision-model/r55-workshop/pilot-01-native-check.json",
             "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
             "actualSolverCalls": 25
           },
           "pending": [
-            "semantic lineage audit and remaining pilot realization",
-            "strong D0 and matched protocol",
-            "finite exact model dispatch"
+            "Adjudicate shared question templates and exact pair collisions",
+            "Complete business artifact reference and assessor",
+            "Strong D0 and matched protocol, finite model dispatch"
           ],
           "pilot02": {
             "receiptPath": "examples/evolution/decision-model/r55-workshop/pilot-02-native-check.json",
             "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
             "actualSolverCalls": 24,
             "exactPairCollisions": 0
+          },
+          "sealedCal": 0,
+          "sealedDev": 0,
+          "pilot03": {
+            "receiptPath": "examples/evolution/decision-model/r55-workshop/pilot-03-native-check.json",
+            "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
+            "actualWorkflowExecutions": 370,
+            "actualSolverCalls": 239,
+            "exactPairCollisions": 0,
+            "crossSplitQuestionGroups": 20,
+            "semanticIndependence": "NOT_ESTABLISHED",
+            "dispatch": false
           }
         },
         "inventory-fulfillment": {
           "state": "D01_SCOPED_PREREGISTRATION_FROZEN_CANDIDATE_REALIZATION_STARTED",
-          "generatedTrain": 80,
-          "generatedCal": 0,
-          "generatedDev": 0,
+          "generatedTrain": 300,
+          "generatedCal": 50,
+          "generatedDev": 100,
           "independent": "NOT_AUTHORED_NOT_READ",
           "actualModelCalls": 0,
           "scopePath": "examples/evolution/decision-model/r55-inventory/scope.json",
@@ -12177,31 +12189,43 @@
             "status": "TECHNICAL_SOURCE_CAPABILITY_NOT_D01_ADMISSION"
           },
           "dispatch": false,
-          "generatedFamilies": 40,
+          "generatedFamilies": 225,
           "sealedTrain": 0,
-          "actualNativeCandidateStatusChecks": 80,
+          "actualNativeCandidateStatusChecks": 450,
           "pilot01": {
             "receiptPath": "examples/evolution/decision-model/r55-inventory/pilot-01-native-check.json",
             "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
             "actualSolverCalls": 0
           },
           "pending": [
-            "semantic lineage audit and remaining pilot realization",
-            "strong D0 and matched protocol",
-            "finite exact model dispatch"
+            "Adjudicate shared question templates and exact pair collisions",
+            "Complete business artifact reference and assessor",
+            "Strong D0 and matched protocol, finite model dispatch"
           ],
           "pilot02": {
             "receiptPath": "examples/evolution/decision-model/r55-inventory/pilot-02-native-check.json",
             "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
             "actualSolverCalls": 0,
             "exactPairCollisions": 0
+          },
+          "sealedCal": 0,
+          "sealedDev": 0,
+          "pilot03": {
+            "receiptPath": "examples/evolution/decision-model/r55-inventory/pilot-03-native-check.json",
+            "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
+            "actualWorkflowExecutions": 370,
+            "actualSolverCalls": 0,
+            "exactPairCollisions": 0,
+            "crossSplitQuestionGroups": 20,
+            "semanticIndependence": "NOT_ESTABLISHED",
+            "dispatch": false
           }
         },
         "commercial-order": {
           "state": "D01_SCOPED_PREREGISTRATION_FROZEN_CANDIDATE_REALIZATION_STARTED",
-          "generatedTrain": 80,
-          "generatedCal": 0,
-          "generatedDev": 0,
+          "generatedTrain": 300,
+          "generatedCal": 50,
+          "generatedDev": 100,
           "independent": "NOT_AUTHORED_NOT_READ",
           "actualModelCalls": 0,
           "scopePath": "examples/evolution/decision-model/r55-order/scope.json",
@@ -12215,24 +12239,36 @@
             "status": "TECHNICAL_SOURCE_CAPABILITY_NOT_D01_ADMISSION"
           },
           "dispatch": false,
-          "generatedFamilies": 40,
+          "generatedFamilies": 225,
           "sealedTrain": 0,
-          "actualNativeCandidateStatusChecks": 80,
+          "actualNativeCandidateStatusChecks": 450,
           "pilot01": {
             "receiptPath": "examples/evolution/decision-model/r55-order/pilot-01-native-check.json",
             "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
             "actualSolverCalls": 0
           },
           "pending": [
-            "semantic lineage audit and remaining pilot realization",
-            "strong D0 and matched protocol",
-            "finite exact model dispatch"
+            "Adjudicate shared question templates and exact pair collisions",
+            "Complete business artifact reference and assessor",
+            "Strong D0 and matched protocol, finite model dispatch"
           ],
           "pilot02": {
             "receiptPath": "examples/evolution/decision-model/r55-order/pilot-02-native-check.json",
             "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
             "actualSolverCalls": 0,
             "exactPairCollisions": 0
+          },
+          "sealedCal": 0,
+          "sealedDev": 0,
+          "pilot03": {
+            "receiptPath": "examples/evolution/decision-model/r55-order/pilot-03-native-check.json",
+            "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
+            "actualWorkflowExecutions": 370,
+            "actualSolverCalls": 0,
+            "exactPairCollisions": 1,
+            "crossSplitQuestionGroups": 20,
+            "semanticIndependence": "NOT_ESTABLISHED",
+            "dispatch": false
           }
         },
         "transport-logistics": {
