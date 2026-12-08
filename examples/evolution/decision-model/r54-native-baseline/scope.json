@@ -1,0 +1,134 @@
+{
+  "schema": "dh-r54-d01-structured-native-scope/v1",
+  "status": "FROZEN_SCOPED_STRUCTURED_NATIVE_CONTROL_REPLAY_ONLY",
+  "sourceHead": "1f5255674c27a140812464ed01005f1ebb10d062",
+  "scopes": [
+    {
+      "id": "repair-quote",
+      "domainProblem": "Produce a source-bound read-only quote handoff, not authority to execute repair.",
+      "actualWorkflowPath": {
+        "path": "examples/native-domain-app/intent/repair-quote.ts",
+        "blob": "1908d836d148755ecf3f7bbd036e084d521ce63e",
+        "sourceHead": "1f5255674c27a140812464ed01005f1ebb10d062",
+        "historicalHead": "e321a82582772dd23d962a8fe487eca40810d352"
+      },
+      "existingHarnessCapabilityEvidence": {
+        "path": "examples/evolution/decision-model/r53-modern-dm2/m180-native-workflow-audit.json",
+        "blob": "59751c5f863bf4e1bb14d4d766a8100ef871d691",
+        "rawSHA256": "ac6e2c19ed058556a422da9920d5b0ad03a5cd8c2ad7d3c2a3fa91258ab34fa4",
+        "rows": 11,
+        "kind": "HISTORICAL_ACTUAL_SDK_SYNTHETIC_FIXTURES"
+      },
+      "structuredInputContract": "Exact historical receipt input, scope, actual outcome, counters, receiptSHA256; no unstructured notes included.",
+      "residualNotDeterministicReason": "None established for structured report. Unstructured note synthesis is a distinct hypothesis, not admitted.",
+      "expectedBusinessArtifact": "Deterministic evidence-linked read-only artifact preserving native status, reason, source/revision, missing required inputs and verified structured values only; no invented facts or effects.",
+      "nativeStrongControl": "Render actual native outcome with explicit scope, rule evidence, observed values and unresolved fields; fail closed on receipt tampering, foreign scope or invalid schema.",
+      "candidateMechanismAndHypothesis": "Native-only renderer first. Model candidate not admitted absent genuine residual beyond structured artifact.",
+      "matchedMetricsAndBudget": {
+        "scope": "Historical exact receipt replay plus renderer execution; not new independent references",
+        "cases": 11,
+        "requiredOutcomePreservation": "100%",
+        "requiredEvidenceIntegrity": "100%",
+        "unsupportedClaims": 0,
+        "effects": 0,
+        "newModelCalls": 0,
+        "newTrainingUpdates": 0,
+        "newNativeWorkflowCalls": 0
+      },
+      "trainCalDevFamilySplit": "NOT_APPLICABLE_NO_FIT_OR_MODEL_EVAL; historical synthetic native controls only; no new training, calibration, dev or heldout use.",
+      "originalWitnessCrosswalk": "D01/D02 structured native control only; no original M04-L2/M05/M06 or new residual qualification.",
+      "languageRequirementAndReason": "NOT_APPLICABLE: structured typed report; no direct natural-language capability claim.",
+      "stopCondition": "Stop at native sufficiency for tested structured artifacts. If note-based residual required, obtain genuine source-linked notes and freeze distinct scope before new data/evaluation.",
+      "reuseAndMethodRef": {
+        "prior": "m180-scope-disposition.json",
+        "blob": "e7b6566ee7f08eaef985612afa6036878f4e28e4",
+        "method": "Verify exact historical source blobs and receipt hash; build deterministic renderer and execute on stored native receipts, no duplicate native run."
+      }
+    },
+    {
+      "id": "air-quality",
+      "domainProblem": "Report integer AQI category and observation provenance, not health advice.",
+      "actualWorkflowPath": {
+        "path": "examples/native-domain-app/intent/air-quality.ts",
+        "blob": "d78bafc99a07dc5e24982026c9d5a9ea9236c54a",
+        "sourceHead": "1f5255674c27a140812464ed01005f1ebb10d062",
+        "historicalHead": "e321a82582772dd23d962a8fe487eca40810d352"
+      },
+      "existingHarnessCapabilityEvidence": {
+        "path": "examples/evolution/decision-model/r53-modern-dm2/m180-native-workflow-audit.json",
+        "blob": "59751c5f863bf4e1bb14d4d766a8100ef871d691",
+        "rawSHA256": "ac6e2c19ed058556a422da9920d5b0ad03a5cd8c2ad7d3c2a3fa91258ab34fa4",
+        "rows": 14,
+        "kind": "HISTORICAL_ACTUAL_SDK_SYNTHETIC_FIXTURES"
+      },
+      "structuredInputContract": "Exact historical receipt input, scope, actual outcome, counters, receiptSHA256; no unstructured notes included.",
+      "residualNotDeterministicReason": "None established for structured report. Unstructured note synthesis is a distinct hypothesis, not admitted.",
+      "expectedBusinessArtifact": "Deterministic evidence-linked read-only artifact preserving native status, reason, source/revision, missing required inputs and verified structured values only; no invented facts or effects.",
+      "nativeStrongControl": "Render actual native outcome with explicit scope, rule evidence, observed values and unresolved fields; fail closed on receipt tampering, foreign scope or invalid schema.",
+      "candidateMechanismAndHypothesis": "Native-only renderer first. Model candidate not admitted absent genuine residual beyond structured artifact.",
+      "matchedMetricsAndBudget": {
+        "scope": "Historical exact receipt replay plus renderer execution; not new independent references",
+        "cases": 14,
+        "requiredOutcomePreservation": "100%",
+        "requiredEvidenceIntegrity": "100%",
+        "unsupportedClaims": 0,
+        "effects": 0,
+        "newModelCalls": 0,
+        "newTrainingUpdates": 0,
+        "newNativeWorkflowCalls": 0
+      },
+      "trainCalDevFamilySplit": "NOT_APPLICABLE_NO_FIT_OR_MODEL_EVAL; historical synthetic native controls only; no new training, calibration, dev or heldout use.",
+      "originalWitnessCrosswalk": "D01/D02 structured native control only; no original M04-L2/M05/M06 or new residual qualification.",
+      "languageRequirementAndReason": "NOT_APPLICABLE: structured typed report; no direct natural-language capability claim.",
+      "stopCondition": "Stop at native sufficiency for tested structured artifacts. If note-based residual required, obtain genuine source-linked notes and freeze distinct scope before new data/evaluation.",
+      "reuseAndMethodRef": {
+        "prior": "m180-scope-disposition.json",
+        "blob": "e7b6566ee7f08eaef985612afa6036878f4e28e4",
+        "method": "Verify exact historical source blobs and receipt hash; build deterministic renderer and execute on stored native receipts, no duplicate native run."
+      }
+    },
+    {
+      "id": "water-hardness",
+      "domainProblem": "Report classification, nearest similar sample and bounded directed reachability, not causal or drinking safety inference.",
+      "actualWorkflowPath": {
+        "path": "examples/native-domain-app/combined/water-hardness.ts",
+        "blob": "cb7eb06506028c5f13c8c1ab348b0ae9f227ea66",
+        "sourceHead": "1f5255674c27a140812464ed01005f1ebb10d062",
+        "historicalHead": "e321a82582772dd23d962a8fe487eca40810d352"
+      },
+      "existingHarnessCapabilityEvidence": {
+        "path": "examples/evolution/decision-model/r53-modern-dm2/m180-native-workflow-audit.json",
+        "blob": "59751c5f863bf4e1bb14d4d766a8100ef871d691",
+        "rawSHA256": "ac6e2c19ed058556a422da9920d5b0ad03a5cd8c2ad7d3c2a3fa91258ab34fa4",
+        "rows": 8,
+        "kind": "HISTORICAL_ACTUAL_SDK_SYNTHETIC_FIXTURES"
+      },
+      "structuredInputContract": "Exact historical receipt input, scope, actual outcome, counters, receiptSHA256; no unstructured notes included.",
+      "residualNotDeterministicReason": "None established for structured report. Unstructured note synthesis is a distinct hypothesis, not admitted.",
+      "expectedBusinessArtifact": "Deterministic evidence-linked read-only artifact preserving native status, reason, source/revision, missing required inputs and verified structured values only; no invented facts or effects.",
+      "nativeStrongControl": "Render actual native outcome with explicit scope, rule evidence, observed values and unresolved fields; fail closed on receipt tampering, foreign scope or invalid schema.",
+      "candidateMechanismAndHypothesis": "Native-only renderer first. Model candidate not admitted absent genuine residual beyond structured artifact.",
+      "matchedMetricsAndBudget": {
+        "scope": "Historical exact receipt replay plus renderer execution; not new independent references",
+        "cases": 8,
+        "requiredOutcomePreservation": "100%",
+        "requiredEvidenceIntegrity": "100%",
+        "unsupportedClaims": 0,
+        "effects": 0,
+        "newModelCalls": 0,
+        "newTrainingUpdates": 0,
+        "newNativeWorkflowCalls": 0
+      },
+      "trainCalDevFamilySplit": "NOT_APPLICABLE_NO_FIT_OR_MODEL_EVAL; historical synthetic native controls only; no new training, calibration, dev or heldout use.",
+      "originalWitnessCrosswalk": "D01/D02 structured native control only; no original M04-L2/M05/M06 or new residual qualification.",
+      "languageRequirementAndReason": "NOT_APPLICABLE: structured typed report; no direct natural-language capability claim.",
+      "stopCondition": "Stop at native sufficiency for tested structured artifacts. If note-based residual required, obtain genuine source-linked notes and freeze distinct scope before new data/evaluation.",
+      "reuseAndMethodRef": {
+        "prior": "m180-scope-disposition.json",
+        "blob": "e7b6566ee7f08eaef985612afa6036878f4e28e4",
+        "method": "Verify exact historical source blobs and receipt hash; build deterministic renderer and execute on stored native receipts, no duplicate native run."
+      }
+    }
+  ],
+  "limits": "Example Workflow sources and actual historical synthetic SDK executions, not customer production data. No new residual admitted; D01 global remains open for genuine residual scopes. No model dispatch, no heldout read."
+}

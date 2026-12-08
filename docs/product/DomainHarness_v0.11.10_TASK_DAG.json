@@ -10207,7 +10207,8 @@
         "CPM15-A04": "PARTIAL_HISTORICAL_PERF_AND_VOCAB_TEMPLATE_WITNESS_SERVER_PARITY_PENDING",
         "CPM15-A05": "TECH_PASS_SCOPED_NATIVE_VOCAB_NEUTRAL_COMPILER",
         "CPM15-A10": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED_BUSINESS_PENDING",
-        "C03": "PARTIAL_EXECUTABLE_EXPERIENCE_REGISTRY_ACTUAL_TEST_PASS"
+        "C03": "PARTIAL_EXECUTABLE_EXPERIENCE_REGISTRY_ACTUAL_TEST_PASS",
+        "D01": "PARTIAL_FROZEN_THREE_STRUCTURED_NATIVE_CONTROL_SCOPES_REAL_RESIDUAL_PENDING"
       },
       "cpm2A03": {
         "status": "TECH_PASS",
@@ -10689,6 +10690,45 @@
         "qualification": "NOT_QUALIFIED",
         "gpu": "NOT_RUN",
         "next": "Use existing M165/M179 exact evidence to reconcile neutral zero-scale and historical server template parity; no repeat solely for data compilation."
+      },
+      "domainNativeScope": {
+        "status": "FROZEN_SCOPED_STRUCTURED_NATIVE_CONTROL_REPLAY_ONLY",
+        "path": "examples/evolution/decision-model/r54-native-baseline/scope.json",
+        "blob": "253e9f41f0e084b219f842efafa7d93d0c73affe",
+        "sourceHead": "1f5255674c27a140812464ed01005f1ebb10d062",
+        "scopes": [
+          {
+            "id": "repair-quote",
+            "source": {
+              "path": "examples/native-domain-app/intent/repair-quote.ts",
+              "blob": "1908d836d148755ecf3f7bbd036e084d521ce63e",
+              "sourceHead": "1f5255674c27a140812464ed01005f1ebb10d062",
+              "historicalHead": "e321a82582772dd23d962a8fe487eca40810d352"
+            },
+            "rows": 11
+          },
+          {
+            "id": "air-quality",
+            "source": {
+              "path": "examples/native-domain-app/intent/air-quality.ts",
+              "blob": "d78bafc99a07dc5e24982026c9d5a9ea9236c54a",
+              "sourceHead": "1f5255674c27a140812464ed01005f1ebb10d062",
+              "historicalHead": "e321a82582772dd23d962a8fe487eca40810d352"
+            },
+            "rows": 14
+          },
+          {
+            "id": "water-hardness",
+            "source": {
+              "path": "examples/native-domain-app/combined/water-hardness.ts",
+              "blob": "cb7eb06506028c5f13c8c1ab348b0ae9f227ea66",
+              "sourceHead": "1f5255674c27a140812464ed01005f1ebb10d062",
+              "historicalHead": "e321a82582772dd23d962a8fe487eca40810d352"
+            },
+            "rows": 8
+          }
+        ],
+        "next": "Execute strong deterministic renderer on source-pinned historical native receipts; no new data/model calls."
       }
     },
     "nativeDependencyMutation": "NONE",
