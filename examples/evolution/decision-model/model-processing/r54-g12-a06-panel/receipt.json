@@ -1,0 +1,158 @@
+{
+  "status": "TECH_PASS",
+  "gpuWallSeconds": 5.371758951998345,
+  "initial": {
+    "name": "Tesla V100-SXM2-16GB",
+    "totalMiB": 16384,
+    "usedMiB": 0,
+    "freeMiB": 16145
+  },
+  "final": {
+    "name": "Tesla V100-SXM2-16GB",
+    "totalMiB": 16384,
+    "usedMiB": 0,
+    "freeMiB": 16145
+  },
+  "peakMiB": 7863,
+  "headroomMiB": 8282,
+  "samples": 53,
+  "residency": {
+    "hybridCacheCells": [
+      [
+        "non-SWA",
+        "4096"
+      ],
+      [
+        "SWA",
+        "1536"
+      ]
+    ],
+    "offloadedLayers": [
+      [
+        "49",
+        "49"
+      ]
+    ],
+    "modelBuffersMiB": [
+      [
+        "CUDA0",
+        6637.69
+      ]
+    ],
+    "kvBuffersMiB": [
+      [
+        "CUDA0",
+        160.0
+      ],
+      [
+        "CUDA0",
+        480.0
+      ]
+    ],
+    "computeBuffersMiB": [
+      [
+        "CUDA0",
+        217.02
+      ],
+      [
+        "CUDA_Host",
+        42.02
+      ]
+    ],
+    "gpuModelMiB": 6637.69,
+    "context": 4096,
+    "parallel": 1
+  },
+  "capture": {
+    "rows": 6,
+    "targets": 19,
+    "trainTargets": 12,
+    "calTargets": 7,
+    "eogIds": [
+      106
+    ],
+    "httpCppTokenParity": true,
+    "compiledDigest": "494287a18762f5f0e651ee4b329a12b1807cc67c6034759ab70453106f34e82e",
+    "captureBytes": 20214784,
+    "captureSHA256": "6fa7f317549335287e8a77dd69d15c744f75a3631950e8577066ba04e78d744f",
+    "internalBytes": 2042880,
+    "internalSHA256": "4f6b650071b6cfb738cdc1376f46ca73c962bb56285e1f5587f0b796d6ff622b",
+    "internalOrder": [
+      "ffn_geglu-47:15360",
+      "ffn_out-47:3840",
+      "attn_out-47:3840",
+      "l_out-47:3840"
+    ],
+    "weights": [
+      [
+        "CUDA0",
+        6637.69
+      ]
+    ],
+    "kv": [
+      [
+        "CUDA0",
+        20.0
+      ],
+      [
+        "CUDA0",
+        160.0
+      ]
+    ]
+  },
+  "error": null,
+  "pins": {
+    "modelSha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+    "modelBytes": 6975879296,
+    "directorySha256": "5a28aa34ca5fb7e9eefedbbe258614eef08088002f0dc3ddad424e0ad1ce391f",
+    "directorySource": "E26 actual inventory; whole file rehash matches",
+    "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+    "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+    "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+    "libraries": 22
+  },
+  "priorPerfReceiptSHA256": "0a5f2dad6a22bcf4feb0c4e647e271e5455f8deea2f46cea41344aef7142131e",
+  "fixtureChecks": 19,
+  "files": {
+    "T02.history": "53008288c18179196552c2640a96b5f3718ae5496db04fee2d8a3a1ac97188b6",
+    "C01.history": "b1c3f9b0dcbf4afc58149ba69cb3d633a3977fdb02f6c183d6b7a5733816c335",
+    "T03.history": "fcb97ee4c8715cd34c4b4a328c1679126cf5466782f476a49ae3bf74672a3d18",
+    "template-derivation.json": "e5163d47d81cdba5b00b3150e267f7ce51500ab8bc389e000ac07fbe96c80923",
+    "capture.log": "6183c641521308f6b6cc5a58bb507a73dcbfed9f8ec526cfb4b6635941cad6a9",
+    "C01.raw": "83c8b92f21f4ff22e9fe80c10eb7834a408421bd8944700d3473d788a5943d0e",
+    "T03.full": "ac04142dc90bdf3ac3b3e183be7c577532d6bf511a71735b9ebf2add77a21921",
+    "T03.prompt": "bc7dc8e637fd5e708f953ff2321f6b63ac94748794e66a307697f941d31833da",
+    "native-tokens.json": "0272d90f45acecaae871821209bf39c22ae1437bc8f5bdc113b9e13ed51b1aeb",
+    "C02.raw": "b781b903607ff3ed621e2566dda61f49d54d207fc8457010d764891509c434cc",
+    "capture.tsv": "6e3d703a8d7db7f4686c3126f722374a3278bb7b8cbeec527b05cabe334569f6",
+    "T04.full": "e278ea19b5257b8ecc4e9f59d4bca2df76adecf9c3c59c41206e4ba6ca0234d9",
+    "T04.history": "91022fbb947880ddb698ff71f4ccc74edcbd50d9f9c22e58d32cd45e88ca092f",
+    "T04.prompt": "796e5a16ede8f3fb169b4f3bf5b2c501465d1e86e7d012a9fd4d7bf763c1fe24",
+    "C02.prompt": "8968864a23a6a4e9307115f67a032558832a867eec127e7d7ded317ba447a5d4",
+    "start.json": "3b8ab8f880c7ff82dbd8001d214fd08374cf19285ee899bd92f7993d158f7e88",
+    "server-args.json": "7b7f8bed827612b0d5f5a1ac7abc6d02fa8a52b2aa65b786cc85d84ef2bb7f79",
+    "server.log": "d3c6074964d00c514d7eaf7ebbecb304ccbe1fce6b27d5f6f3a87f21cacce399",
+    "capture.bin": "6fa7f317549335287e8a77dd69d15c744f75a3631950e8577066ba04e78d744f",
+    "T01.history": "0eab25e9e765aa4f377defb59846dec28238b8dd4a0cdef4a72f143b17cbbedc",
+    "T01.prompt": "4a52f8cb03270f522277f61b2d85d8c45bda561e67f000496cd15d8199a89585",
+    "internal.bin": "4f6b650071b6cfb738cdc1376f46ca73c962bb56285e1f5587f0b796d6ff622b",
+    "T03.raw": "5b8ab24e4d25c337c823185c09327ac7742fa7a6ec75d04aa0087f7c073b4b83",
+    "C02.history": "9a647ab6ae1cc8ea7dba072a64c0102015115c6f84b55205d14d89fb1ea45854",
+    "T01.full": "4f146198381c926cfb271100c493f074c2f58ba22ec204ba9797dc7edad91806",
+    "gpu.csv": "a265cea44f614c9015fc38ea1612d38dbaa2ab6cc0a7beddba2920d9cbee4c73",
+    "T04.raw": "52b0aed2727b976ffb1b4ffd29f031f13222c812017a8e9616d7530c696cdf64",
+    "compiled.json": "2bf83762e3beedeab355c230af359038d538103934c5ee07aa32934d0dc1999e",
+    "fixture-tests.json": "cdee436eda2c9db9fef9eac75476ff798c94514b975935e7bb84fd5ec8de4dc2",
+    "C02.full": "a5671d5f9c70a9e54bf784687d38e49d3d0b7f2d52d328e00bbf0bf9876ad588",
+    "T02.raw": "99a131b6e7f64c5d12fa56e7b19911b872cd8991e23333aff82e3b69cd61d163",
+    "T02.full": "cda5fefa6a6873d19de9bd015d92b8860733d6ee963399eea5f0d45e144ac935",
+    "T01.raw": "6423903a38fe79ace9bfd65ad5fdf3e9d18ee29763613cdb028a7d8e15176207",
+    "T02.prompt": "7740ede9742c5347b733e63c80742a3d55a6a8f8e4ce71698b9f107c3ef95be0",
+    "manifest.txt": "86aca63e6c855cef763e1867c06c226036e7fff478c383e40201f6cf3f79785b",
+    "C01.prompt": "d82048eb239cb03acfc592c0ade30fe3a684dbbb28216a903c3ee65f5701c7d7",
+    "tokens.tsv": "33f85edc4151a3a22debe9c51364dda8be691f52c5d7843ad978eedef87e3e75",
+    "C01.full": "82a9a32cc0b07a75831fe516d7b89af072bf32551773626446704ba8284ea97f"
+  },
+  "fit": "NOT_RUN",
+  "business": "NOT_RUN"
+}
