@@ -48,3 +48,8 @@ COMMON、CPM2、G12、CPM15、DOMAIN、COMPARE、DEPLOY。三个模型各 A01–
 - P1-02：X02 仅接受精确 scope/注册模型集真实 BASELINE_TERMINAL 或全体 exact TECH_NO_GO；单个或部分 no-go 为 PARTIAL_TECH_NEGATIVE_ONLY，不是比较完成。当前 pending+授权+正向前驱才可启动技术实验；终态不重复派发；漂移需另建精确当前记录。L02 仍只接受该候选真实业务基线及原见证、实测设备门，未采用。
 - 实际 Node24.21.0 63/63 fixture tests (EXIT0)，28/28 累计结构检查（历史及新定向条件）；Builder证据非独立验收。
 - 已真实恢复既有获取作业：2B完整文件重哈希通过；Gemma已封存前缀671088640字节校验，25165824字节未封存尾部单独保留，保守按第一次完整可能响应6975879296字节、整个旧job841秒记账；剩余预算内第二次range下载，最新805306368/6975879296字节，未完整验证。无新GPU或训练。
+
+## 6. P1-02 current receipt conflict 补充整改（未激活）
+- #1861 尚无新 ACCEPT_SCOPED。当前技术状态与同 scope/model 精确终态冲突（例如当前 TECH_NO_GO 但旧业务基线仍被声明为 current；当前 PASS 与 NO_GO 收据矛盾）一律 BLOCKED_CONFLICT：不得比较、fit、重新派发或进入原资格交接。不同模型的有效证据仍按其自身 scope 独立使用。历史/变化身份收据须按依赖重新验证。
+- Node24.21.0 job_01M9A0ZQ6W00HZ5XS4PF1WBE57 EXIT0，70/70 fixture；新增7项冲突测试；31/31累计结构检查。候选 blob 72a654cd6b05098031c7225219abeed53b0b6dc1，helper blob f30705e347f530f9a1dd3ec7500bd53d6e11e5ef。Builder 非独立验收。
+- Gemma第二次传输断线，实际文件终态收据1140850688字节，SHA前缀4134cee0cf411cd2bef252c394c7cd23453adfb601d685d3b262c50fe7bcbdfe，累计网络7445641344字节/970.664秒。第三次且最后一次在原有预算内启动（预计累计13280689952字节 <15GB），job_01M9A0Y6AW00KFXSTH44E09011 EXIT0 仅为启动回执，PID53214，实际主机持久日志 acquire-03.log 独立于SSH输出；前缀重哈希后实际开始range续传。无第四次、无新GPU/fit。保留正式R5.3。
