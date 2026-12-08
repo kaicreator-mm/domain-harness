@@ -1,0 +1,114 @@
+{
+  "schema": "dh-cpu-bound-mixed-adapter-receipt/v1",
+  "status": "PASS_CPU_FIXTURE_ONLY",
+  "sourceHead": "f186b3acd8eb209def8169c795b3a5f2bc5a0f70",
+  "sourceBlobs": {
+    "bound_mixed.py": "730109f28f561815340b415075cfb46b4aada74c",
+    "replay_bound.py": "8e80aaf733c132920e68383a27d547188dff7d57",
+    "adapter_binding.py": "415b3142a3f6aa6b3f16f1c7682e4868f667b2ed",
+    "mixed_quant_core.py": "7a1c59663fc0be80c7e592d57adbba71ff33b7a5",
+    "cpu_quant_adapter.py": "b9b2f5fd6a4fb0fcbc42104d8ce915be2fa8d4ec",
+    "gguf_inventory.py": "610d13e63a749c121b94165b8f99490302236c9d"
+  },
+  "execution": "ChatGPT local CPU container, Torch 2.10.0+cpu, no connected compute host or V100",
+  "exitCodes": [
+    0,
+    0,
+    0
+  ],
+  "boundMixed": {
+    "checks": 44,
+    "forwardOutputs": 255,
+    "forwardMaxError": 0,
+    "surrogateGradientMaxError": 0,
+    "wallSeconds": 0.20249040099997728,
+    "peakRSSMiB": 286.36328125,
+    "stdoutSha256": "af77f8bab64671dd196bb415f13a1187bf3a07d9973cf287096881a5f6858170",
+    "formats": [
+      {
+        "type": "Q4_0",
+        "outputs": 85,
+        "packedSHA256": "85ef64f5be21850644e8ca6b716bd3dc8343fc31cffa6cb9a17625cae8204a50"
+      },
+      {
+        "type": "Q4_K",
+        "outputs": 85,
+        "packedSHA256": "6e27bbfeaf1f67f0842ddb632c1405f4fa194471a1dba2c16b5dcf0114a7fb0f"
+      },
+      {
+        "type": "Q6_K",
+        "outputs": 85,
+        "packedSHA256": "c1cc1a5accb31eaf766c419f2f3fb7eb5b0c00b71619511614a6bc36e3462366"
+      }
+    ]
+  },
+  "replay": {
+    "checks": 33,
+    "updates": 24,
+    "wallSeconds": 1.050289290999899,
+    "stdoutSha256": "b8f0885166b8a532cadbda216be867a7e7d847ab36bd76da97b40b94f38a05b4",
+    "fits": [
+      {
+        "type": "Q4_0",
+        "initialMSE": 0.0006151254056021571,
+        "finalMSE": 0.00030867327586747706
+      },
+      {
+        "type": "Q4_K",
+        "initialMSE": 0.008018499240279198,
+        "finalMSE": 0.0044998349621891975
+      },
+      {
+        "type": "Q6_K",
+        "initialMSE": 0.0003460549341980368,
+        "finalMSE": 0.0001502533268649131
+      }
+    ],
+    "note": "E32 fixture replay, not 33 new tests or independent evidence; preserves nonmonotonic Q4_K; no independent calibration"
+  },
+  "binding": {
+    "checks": 27,
+    "roundtrips": 3,
+    "stdoutSha256": "b5b4297e6aa16ed8efea8172dedc257f11beba8efdcf3ad04eaf8f85797863ce",
+    "bundles": [
+      {
+        "arch": "llama",
+        "baseBytes": 2789600,
+        "baseSHA256": "c829da00592eccb4444c62af43bdb7d2f36e20b2cf3292e726b9619ade0d44a3",
+        "directorySHA256": "f57fc99d15df6263275f0111ad30abfe8f20a3ac02ba7eaf02b0046de7eb267a",
+        "adapterBytes": 102880,
+        "adapterSHA256": "6bb5d198e9305f25de23d2563ecba80ed82d83f847a5ef5712ef2f66ac881049"
+      },
+      {
+        "arch": "minicpm5_moe",
+        "baseBytes": 4718752,
+        "baseSHA256": "ea51711232638add674a854e908cce2fad503c332c25aca2cf7b11934fc86cfa",
+        "directorySHA256": "a44c4b11d0e8f5daafd4ab38e0b2a87a81115d6c49733220119ff5fc8c629125",
+        "adapterBytes": 98656,
+        "adapterSHA256": "25ea0fc5c9b1ac5f575f34d074f0cf6745c0ee7b37f0f136e28f62c6b1c3e329"
+      },
+      {
+        "arch": "gemma4",
+        "baseBytes": 1106080,
+        "baseSHA256": "b2e6315b937445193655eee8e05c437819b21629f442cec5f03768044d447400",
+        "directorySHA256": "eba550d553898e7be6e2030c9b888d6555af1f42a62f48253f51468ec912c366",
+        "adapterBytes": 69952,
+        "adapterSHA256": "0b17da4b80ee0249205c9cd7bf2cf0649639312144382291c11024722bc6df34"
+      }
+    ],
+    "note": "Actual synthetic files generated and read, random factors, not fitted E32 factors; temporary files removed. No full model checkpoint or native load."
+  },
+  "experience": {
+    "id": "E33",
+    "method": "Bind mixed forward and backward surrogate to immutable packed weight bytes and exact hash; reject malformed inputs and unsafe activation-scale ranges. Bind fixture adapter format and targets to base file full SHA, directory fingerprint, exact shape, quant type and per-factor hashes; compare with previously trusted manifest, not names or file sizes. Preserve full prior tests via replay.",
+    "limits": [
+      "No native CUDA parity or exact quantization derivative; legacy core still exists and must not be called unbound in future real route.",
+      "Reference rehash/decode every forward intentionally, not performance optimized; conservative FP16 underflow rule rejects some representable values.",
+      "Binding supports only fixture rank4 known target registry and endpoint/global rows, not arbitrary model or intermediate layers.",
+      "Fixture scope flag is not authentication or security enforcement; pins/manifest must be trusted and native dispatch separately authorized. Source file stat comparison is not adversarial race protection. Raw Adapter is not self-enforcing; actual loader integration is required.",
+      "No real model training, native reload, GPU use or product qualification."
+    ]
+  },
+  "reviewedHead": "e5a59cce314d5da05dde38708b1d1e25681a3afd",
+  "integration": "Separate evidence branch; no activation or merge"
+}
