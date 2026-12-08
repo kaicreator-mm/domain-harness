@@ -1,0 +1,55 @@
+{
+  "schema": "dh-r54-d02-native-report-receipt/v1",
+  "status": "PASS_SCOPED_HISTORICAL_RECEIPT_RENDERER",
+  "sourceHead": "e4eb125d8eb4eefdd806605fbfbbd2fdcd631b1f",
+  "scopeBlob": "253e9f41f0e084b219f842efafa7d93d0c73affe",
+  "auditBlob": "59751c5f863bf4e1bb14d4d766a8100ef871d691",
+  "implementationBlob": "92897abe4327a3419601966a0539314f1c14dd65",
+  "testBlob": "716b145c85745009cc66237fd560a33fe00a82b6",
+  "resultsBlob": "61fc9e34fb6c305502c64d7261e8faa61a16f8e4",
+  "rawResultsSHA256": "8430e64d3101214ec18b995bff18a0e0089ab2fbe1af135980b6f85fab1d4b6d",
+  "job": "job_01M9AS0JS800TEEPWPNYPE97E4",
+  "exit": 0,
+  "actual": {
+    "status": "PASS_SCOPED_HISTORICAL_RECEIPT_RENDERER",
+    "rows": 33,
+    "scopeCounts": {
+      "repair-quote": 11,
+      "air-quality": 14,
+      "water-hardness": 8
+    },
+    "statusCounts": {
+      "COMPLETE": 13,
+      "REJECT": 3,
+      "WAIT": 2,
+      "UNKNOWN": 10,
+      "ASK": 3,
+      "FAILED": 2
+    },
+    "rejected": [
+      "tampered receipt",
+      "wrong trusted digest",
+      "foreign scope",
+      "effects prohibited",
+      "invalid success quote",
+      "foreign rule",
+      "stale AQI",
+      "foreign water revision",
+      "non-success cannot carry value"
+    ],
+    "sourceRawSHA256": "ac6e2c19ed058556a422da9920d5b0ad03a5cd8c2ad7d3c2a3fa91258ab34fa4",
+    "newNativeWorkflowCalls": 0,
+    "newModelCalls": 0,
+    "effects": 0,
+    "qualification": "NOT_QUALIFIED",
+    "heldout": "NOT_READ",
+    "limits": "Historical synthetic actual receipts; not independent reference, no new residual admission or proof of production outcomes."
+  },
+  "log": "PIN native-report.mjs 92897abe4327a3419601966a0539314f1c14dd65 071203a403c563eb19f90a1344231300617e0b26a63761da99dd7169a8a615cb\nPIN native-report.test.mjs 716b145c85745009cc66237fd560a33fe00a82b6 22c9ab7cac483aa3a1538ee805e21de9efd7961e9d246c049a50f5a0dac9ed83\nPIN scope.json 253e9f41f0e084b219f842efafa7d93d0c73affe 3dd916c24b357e3a10e8e45590fcdbf53eaaad900f7eea0657d5efed358bee65\nPIN audit.json 59751c5f863bf4e1bb14d4d766a8100ef871d691 ac6e2c19ed058556a422da9920d5b0ad03a5cd8c2ad7d3c2a3fa91258ab34fa4\nv24.21.0\n{\"status\":\"PASS_SCOPED_HISTORICAL_RECEIPT_RENDERER\",\"rows\":33,\"scopeCounts\":{\"repair-quote\":11,\"air-quality\":14,\"water-hardness\":8},\"statusCounts\":{\"COMPLETE\":13,\"REJECT\":3,\"WAIT\":2,\"UNKNOWN\":10,\"ASK\":3,\"FAILED\":2},\"rejected\":[\"tampered receipt\",\"wrong trusted digest\",\"foreign scope\",\"effects prohibited\",\"invalid success quote\",\"foreign rule\",\"stale AQI\",\"foreign water revision\",\"non-success cannot carry value\"],\"sourceRawSHA256\":\"ac6e2c19ed058556a422da9920d5b0ad03a5cd8c2ad7d3c2a3fa91258ab34fa4\",\"newNativeWorkflowCalls\":0,\"newModelCalls\":0,\"effects\":0,\"qualification\":\"NOT_QUALIFIED\",\"heldout\":\"NOT_READ\",\"limits\":\"Historical synthetic actual receipts; not independent reference, no new residual admission or proof of production outcomes.\"}\n8430e64d3101214ec18b995bff18a0e0089ab2fbe1af135980b6f85fab1d4b6d  results.json",
+  "command": "set -euo pipefail\nR=kaicreator-mm/domain-harness; D=$(mktemp -d /tmp/dh-e54.XXXXXX); trap 'rm -rf \"$D\"' EXIT\nexport R D\npython3 - <<'PY'\nimport os, pathlib, hashlib, subprocess, json, base64\nd=pathlib.Path(os.environ[\"D\"]);r=os.environ[\"R\"]\nfor n,s in {\"native-report.mjs\":\"92897abe4327a3419601966a0539314f1c14dd65\",\"native-report.test.mjs\":\"716b145c85745009cc66237fd560a33fe00a82b6\",\"scope.json\":\"253e9f41f0e084b219f842efafa7d93d0c73affe\",\"audit.json\":\"59751c5f863bf4e1bb14d4d766a8100ef871d691\"}.items():\n a=json.loads(subprocess.check_output([\"gh\",\"api\",f\"repos/{r}/git/blobs/{s}\"]));b=base64.b64decode(a[\"content\"]);assert hashlib.sha1(b\"blob \"+str(len(b)).encode()+b\"\\0\"+b).hexdigest()==s;(d/n).write_bytes(b);print(\"PIN\",n,s,hashlib.sha256(b).hexdigest())\nPY\ncd \"$D\"; node --version; node native-report.test.mjs scope.json audit.json results.json\nsha256sum results.json\npython3 - <<'PY'\nimport json\nx=json.load(open(\"results.json\")); print(\"RESULTS\",json.dumps(x,separators=(\",\",\":\")))\nPY",
+  "disposition": "D0_SUFFICIENT_FOR_TESTED_STRUCTURED_ARTIFACTS_ONLY",
+  "residual": "UNKNOWN_UNSTRUCTURED_NOTE_SYNTHESIS_NOT_ADMITTED",
+  "limitations": "Actual renderer execution on 33 exact historical synthetic SDK receipts; no fresh SDK calls, no customer evidence, no independent reference, no new model evaluation. Trusted receipt pins must be bound to verified artifact; self-hash is not authentication. Recomputed hash mutation fixtures test semantic guards only.",
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ"
+}

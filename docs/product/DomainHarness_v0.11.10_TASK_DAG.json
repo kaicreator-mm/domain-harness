@@ -10208,7 +10208,8 @@
         "CPM15-A05": "TECH_PASS_SCOPED_NATIVE_VOCAB_NEUTRAL_COMPILER",
         "CPM15-A10": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED_BUSINESS_PENDING",
         "C03": "PARTIAL_EXECUTABLE_EXPERIENCE_REGISTRY_ACTUAL_TEST_PASS",
-        "D01": "PARTIAL_FROZEN_THREE_STRUCTURED_NATIVE_CONTROL_SCOPES_REAL_RESIDUAL_PENDING"
+        "D01": "PARTIAL_FROZEN_THREE_STRUCTURED_NATIVE_CONTROL_SCOPES_REAL_RESIDUAL_PENDING",
+        "D02": "PARTIAL_D0_SUFFICIENT_THREE_TESTED_STRUCTURED_ARTIFACTS_UNSTRUCTURED_RESIDUAL_UNKNOWN"
       },
       "cpm2A03": {
         "status": "TECH_PASS",
@@ -10729,6 +10730,24 @@
           }
         ],
         "next": "Execute strong deterministic renderer on source-pinned historical native receipts; no new data/model calls."
+      },
+      "domainNativeRenderer": {
+        "status": "PASS_SCOPED_HISTORICAL_RECEIPT_RENDERER",
+        "sourceHead": "e4eb125d8eb4eefdd806605fbfbbd2fdcd631b1f",
+        "receiptPath": "examples/evolution/decision-model/r54-native-baseline/receipt.json",
+        "receiptBlob": "0e7128d2963b0c7873bb543c17a90d7531844ae7",
+        "resultsPath": "examples/evolution/decision-model/r54-native-baseline/results.json",
+        "resultsBlob": "61fc9e34fb6c305502c64d7261e8faa61a16f8e4",
+        "job": "job_01M9AS0JS800TEEPWPNYPE97E4",
+        "exit": 0,
+        "rows": 33,
+        "negativeChecks": 9,
+        "disposition": "D0_SUFFICIENT_FOR_TESTED_STRUCTURED_ARTIFACTS_ONLY",
+        "residual": "UNKNOWN_UNSTRUCTURED_NOTE_SYNTHESIS_NOT_ADMITTED",
+        "newModelCalls": 0,
+        "newNativeWorkflowCalls": 0,
+        "qualification": "NOT_QUALIFIED",
+        "next": "D03 shared matched evaluator and actual source-linked residual discovery; no new fit on already deterministic structured paths."
       }
     },
     "nativeDependencyMutation": "NONE",

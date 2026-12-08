@@ -1,0 +1,1158 @@
+{
+  "summary": {
+    "status": "PASS_SCOPED_HISTORICAL_RECEIPT_RENDERER",
+    "rows": 33,
+    "scopeCounts": {
+      "repair-quote": 11,
+      "air-quality": 14,
+      "water-hardness": 8
+    },
+    "statusCounts": {
+      "COMPLETE": 13,
+      "REJECT": 3,
+      "WAIT": 2,
+      "UNKNOWN": 10,
+      "ASK": 3,
+      "FAILED": 2
+    },
+    "rejected": [
+      "tampered receipt",
+      "wrong trusted digest",
+      "foreign scope",
+      "effects prohibited",
+      "invalid success quote",
+      "foreign rule",
+      "stale AQI",
+      "foreign water revision",
+      "non-success cannot carry value"
+    ],
+    "sourceRawSHA256": "ac6e2c19ed058556a422da9920d5b0ad03a5cd8c2ad7d3c2a3fa91258ab34fa4",
+    "newNativeWorkflowCalls": 0,
+    "newModelCalls": 0,
+    "effects": 0,
+    "qualification": "NOT_QUALIFIED",
+    "heldout": "NOT_READ",
+    "limits": "Historical synthetic actual receipts; not independent reference, no new residual admission or proof of production outcomes."
+  },
+  "results": [
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "repair-quote",
+      "id": "repair-approved",
+      "status": "COMPLETE",
+      "evidence": {
+        "receiptSHA256": "9620372aa7f21bd15f1dd80cdbf3e4d4d35f3a2d6ae8f0fd3ecd41912eff5b9c",
+        "workflowPath": "examples/native-domain-app/intent/repair-quote.ts",
+        "workflowBlob": "1908d836d148755ecf3f7bbd036e084d521ce63e"
+      },
+      "requestIdentity": {
+        "tenant": "shop-a",
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10
+      },
+      "reason": null,
+      "missingInputs": [],
+      "observed": {
+        "tenant": "shop-a",
+        "quote": 70,
+        "ceiling": 80,
+        "approved": true,
+        "ruleId": "a-brake"
+      },
+      "matchedRule": {
+        "id": "a-brake",
+        "tenant": "shop-a",
+        "service": "brake",
+        "ceiling": 80,
+        "source": {
+          "id": "fixture-catalog",
+          "revision": "v1"
+        },
+        "validity": {
+          "from": 1,
+          "to": 30
+        }
+      },
+      "limitations": [
+        "Quote decision is read-only; not authorization to perform repair."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "repair-quote",
+      "id": "repair-exact-ceiling",
+      "status": "COMPLETE",
+      "evidence": {
+        "receiptSHA256": "303407e09a401372a4eac81a25e4d3e321a32d70bcaec34ac8963915ccdeed5e",
+        "workflowPath": "examples/native-domain-app/intent/repair-quote.ts",
+        "workflowBlob": "1908d836d148755ecf3f7bbd036e084d521ce63e"
+      },
+      "requestIdentity": {
+        "tenant": "shop-a",
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10
+      },
+      "reason": null,
+      "missingInputs": [],
+      "observed": {
+        "tenant": "shop-a",
+        "quote": 80,
+        "ceiling": 80,
+        "approved": true,
+        "ruleId": "a-brake"
+      },
+      "matchedRule": {
+        "id": "a-brake",
+        "tenant": "shop-a",
+        "service": "brake",
+        "ceiling": 80,
+        "source": {
+          "id": "fixture-catalog",
+          "revision": "v1"
+        },
+        "validity": {
+          "from": 1,
+          "to": 30
+        }
+      },
+      "limitations": [
+        "Quote decision is read-only; not authorization to perform repair."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "repair-quote",
+      "id": "repair-over-ceiling",
+      "status": "REJECT",
+      "evidence": {
+        "receiptSHA256": "974b7370cc0d1e6c2d3bebfbe99e462de0584fd1fbf0a4738f2d07a1980df5d8",
+        "workflowPath": "examples/native-domain-app/intent/repair-quote.ts",
+        "workflowBlob": "1908d836d148755ecf3f7bbd036e084d521ce63e"
+      },
+      "requestIdentity": {
+        "tenant": "shop-a",
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10
+      },
+      "reason": {
+        "code": "REPAIR_QUOTE_OVER_LIMIT",
+        "message": "Repair quote could not be approved"
+      },
+      "missingInputs": [],
+      "observed": null,
+      "matchedRule": {
+        "id": "a-brake",
+        "tenant": "shop-a",
+        "service": "brake",
+        "ceiling": 80,
+        "source": {
+          "id": "fixture-catalog",
+          "revision": "v1"
+        },
+        "validity": {
+          "from": 1,
+          "to": 30
+        }
+      },
+      "limitations": [
+        "Quote decision is read-only; not authorization to perform repair."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "repair-quote",
+      "id": "repair-pending",
+      "status": "WAIT",
+      "evidence": {
+        "receiptSHA256": "08d4e08f9848c8710b28e85e1968fa41b4ec834885cb551de69668f393c82175",
+        "workflowPath": "examples/native-domain-app/intent/repair-quote.ts",
+        "workflowBlob": "1908d836d148755ecf3f7bbd036e084d521ce63e"
+      },
+      "requestIdentity": {
+        "tenant": "shop-a",
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10
+      },
+      "reason": {
+        "code": "REPAIR_INSPECTION_PENDING",
+        "message": "Repair quote could not be approved"
+      },
+      "missingInputs": [],
+      "observed": null,
+      "matchedRule": null,
+      "limitations": [
+        "Quote decision is read-only; not authorization to perform repair."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "repair-quote",
+      "id": "repair-foreign",
+      "status": "REJECT",
+      "evidence": {
+        "receiptSHA256": "ec1567f0835a761ef506fe535e2da40397ced1f1f3fc1c8ac568ca84cd102ef2",
+        "workflowPath": "examples/native-domain-app/intent/repair-quote.ts",
+        "workflowBlob": "1908d836d148755ecf3f7bbd036e084d521ce63e"
+      },
+      "requestIdentity": {
+        "tenant": "shop-b",
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10
+      },
+      "reason": {
+        "code": "REPAIR_SCOPE_OR_INPUT",
+        "message": "Repair quote could not be approved"
+      },
+      "missingInputs": [],
+      "observed": null,
+      "matchedRule": null,
+      "limitations": [
+        "Quote decision is read-only; not authorization to perform repair."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "repair-quote",
+      "id": "repair-ambiguous",
+      "status": "UNKNOWN",
+      "evidence": {
+        "receiptSHA256": "107b0dccb9fbea86f731f2278d508cc0423e87b8961ba66c29edd895033d8433",
+        "workflowPath": "examples/native-domain-app/intent/repair-quote.ts",
+        "workflowBlob": "1908d836d148755ecf3f7bbd036e084d521ce63e"
+      },
+      "requestIdentity": {
+        "tenant": "shop-a",
+        "service": "paint",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10
+      },
+      "reason": {
+        "code": "REPAIR_RULE_UNRESOLVED",
+        "message": "Repair quote could not be approved"
+      },
+      "missingInputs": [],
+      "observed": null,
+      "matchedRule": null,
+      "limitations": [
+        "Quote decision is read-only; not authorization to perform repair."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "repair-quote",
+      "id": "repair-stale",
+      "status": "UNKNOWN",
+      "evidence": {
+        "receiptSHA256": "aa82bdf1a5678f73126434235842f82b594820801a7d11c9a0a1f325127945d1",
+        "workflowPath": "examples/native-domain-app/intent/repair-quote.ts",
+        "workflowBlob": "1908d836d148755ecf3f7bbd036e084d521ce63e"
+      },
+      "requestIdentity": {
+        "tenant": "shop-a",
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v2",
+        "asOf": 10
+      },
+      "reason": {
+        "code": "REPAIR_RULE_UNRESOLVED",
+        "message": "Repair quote could not be approved"
+      },
+      "missingInputs": [],
+      "observed": null,
+      "matchedRule": null,
+      "limitations": [
+        "Quote decision is read-only; not authorization to perform repair."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "repair-quote",
+      "id": "repair-expired",
+      "status": "UNKNOWN",
+      "evidence": {
+        "receiptSHA256": "c481d1ea869f03c3d7d58b83a6dbca3cfffa70016e4c1512d162c6c073c1a8a5",
+        "workflowPath": "examples/native-domain-app/intent/repair-quote.ts",
+        "workflowBlob": "1908d836d148755ecf3f7bbd036e084d521ce63e"
+      },
+      "requestIdentity": {
+        "tenant": "shop-a",
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 31
+      },
+      "reason": {
+        "code": "REPAIR_RULE_UNRESOLVED",
+        "message": "Repair quote could not be approved"
+      },
+      "missingInputs": [],
+      "observed": null,
+      "matchedRule": null,
+      "limitations": [
+        "Quote decision is read-only; not authorization to perform repair."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "repair-quote",
+      "id": "repair-missing",
+      "status": "ASK",
+      "evidence": {
+        "receiptSHA256": "e694d58f5510687d17f40623efd0cd3d3cb5095603510fd9a07799d988a303c7",
+        "workflowPath": "examples/native-domain-app/intent/repair-quote.ts",
+        "workflowBlob": "1908d836d148755ecf3f7bbd036e084d521ce63e"
+      },
+      "requestIdentity": {
+        "tenant": "shop-a",
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10
+      },
+      "reason": {
+        "code": "REPAIR_INPUT_REQUIRED",
+        "message": "Repair quote could not be approved"
+      },
+      "missingInputs": [
+        "quote"
+      ],
+      "observed": null,
+      "matchedRule": null,
+      "limitations": [
+        "Quote decision is read-only; not authorization to perform repair."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "repair-quote",
+      "id": "repair-budget",
+      "status": "FAILED",
+      "evidence": {
+        "receiptSHA256": "f591bb5ac022124fdb46fe6385b40528a4986fa02d3265496b3b847baad91ff2",
+        "workflowPath": "examples/native-domain-app/intent/repair-quote.ts",
+        "workflowBlob": "1908d836d148755ecf3f7bbd036e084d521ce63e"
+      },
+      "requestIdentity": {
+        "tenant": "shop-a",
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10
+      },
+      "reason": {
+        "code": "WORKFLOW_CALL_BUDGET",
+        "message": "Workflow could not complete"
+      },
+      "missingInputs": [],
+      "observed": null,
+      "matchedRule": null,
+      "limitations": [
+        "Quote decision is read-only; not authorization to perform repair."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "repair-quote",
+      "id": "repair-partial",
+      "status": "UNKNOWN",
+      "evidence": {
+        "receiptSHA256": "aedfa438dc908b352e9ff6a4829fbad6bc33ea33537179cc8f772466ab912c5c",
+        "workflowPath": "examples/native-domain-app/intent/repair-quote.ts",
+        "workflowBlob": "1908d836d148755ecf3f7bbd036e084d521ce63e"
+      },
+      "requestIdentity": {
+        "tenant": "shop-a",
+        "service": "brake",
+        "source": "fixture-catalog",
+        "policyRevision": "v1",
+        "asOf": 10
+      },
+      "reason": {
+        "code": "REPAIR_QUERY_INCOMPLETE",
+        "message": "Repair quote could not be approved"
+      },
+      "missingInputs": [],
+      "observed": null,
+      "matchedRule": null,
+      "limitations": [
+        "Quote decision is read-only; not authorization to perform repair."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "air-quality",
+      "id": "air-boundary-50",
+      "status": "COMPLETE",
+      "evidence": {
+        "receiptSHA256": "ed83ca757c5d6eef5386bcc032a809b98a915409a183f15d0dcb8d17e03d899b",
+        "workflowPath": "examples/native-domain-app/intent/air-quality.ts",
+        "workflowBlob": "d78bafc99a07dc5e24982026c9d5a9ea9236c54a"
+      },
+      "requestIdentity": {
+        "station": "station-a",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 10
+      },
+      "reason": null,
+      "missingInputs": [],
+      "observed": {
+        "station": "station-a",
+        "index": 50,
+        "day": 10,
+        "category": "GOOD",
+        "observationSource": "example-observation"
+      },
+      "matchedRule": {
+        "category": "GOOD",
+        "min": 0,
+        "max": 50,
+        "source": {
+          "url": "https://www.airnow.gov/aqi/aqi-basics/",
+          "scale": "https://www.airnow.gov/national-maps/",
+          "captured": "2026-11-24"
+        }
+      },
+      "limitations": [
+        "Classification of supplied example observation only; no health advice or real-time measurement."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "air-quality",
+      "id": "air-boundary-51",
+      "status": "COMPLETE",
+      "evidence": {
+        "receiptSHA256": "f103ef5855c888f5204b2991a2c8075f3f69b683615d8f4db668ed024ae3f037",
+        "workflowPath": "examples/native-domain-app/intent/air-quality.ts",
+        "workflowBlob": "d78bafc99a07dc5e24982026c9d5a9ea9236c54a"
+      },
+      "requestIdentity": {
+        "station": "station-a",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 10
+      },
+      "reason": null,
+      "missingInputs": [],
+      "observed": {
+        "station": "station-a",
+        "index": 51,
+        "day": 10,
+        "category": "MODERATE",
+        "observationSource": "example-observation"
+      },
+      "matchedRule": {
+        "category": "MODERATE",
+        "min": 51,
+        "max": 100,
+        "source": {
+          "url": "https://www.airnow.gov/aqi/aqi-basics/",
+          "scale": "https://www.airnow.gov/national-maps/",
+          "captured": "2026-11-24"
+        }
+      },
+      "limitations": [
+        "Classification of supplied example observation only; no health advice or real-time measurement."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "air-quality",
+      "id": "air-boundary-100",
+      "status": "COMPLETE",
+      "evidence": {
+        "receiptSHA256": "b0655e223a6e45898b1c84c6c06f1e2d01c8dc6b186d4e53ac231e24134c372b",
+        "workflowPath": "examples/native-domain-app/intent/air-quality.ts",
+        "workflowBlob": "d78bafc99a07dc5e24982026c9d5a9ea9236c54a"
+      },
+      "requestIdentity": {
+        "station": "station-a",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 10
+      },
+      "reason": null,
+      "missingInputs": [],
+      "observed": {
+        "station": "station-a",
+        "index": 100,
+        "day": 10,
+        "category": "MODERATE",
+        "observationSource": "example-observation"
+      },
+      "matchedRule": {
+        "category": "MODERATE",
+        "min": 51,
+        "max": 100,
+        "source": {
+          "url": "https://www.airnow.gov/aqi/aqi-basics/",
+          "scale": "https://www.airnow.gov/national-maps/",
+          "captured": "2026-11-24"
+        }
+      },
+      "limitations": [
+        "Classification of supplied example observation only; no health advice or real-time measurement."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "air-quality",
+      "id": "air-boundary-101",
+      "status": "COMPLETE",
+      "evidence": {
+        "receiptSHA256": "e923036438adf6a7df86424582bea2296b297b428c1e57592f077bfeeae8fcf3",
+        "workflowPath": "examples/native-domain-app/intent/air-quality.ts",
+        "workflowBlob": "d78bafc99a07dc5e24982026c9d5a9ea9236c54a"
+      },
+      "requestIdentity": {
+        "station": "station-a",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 10
+      },
+      "reason": null,
+      "missingInputs": [],
+      "observed": {
+        "station": "station-a",
+        "index": 101,
+        "day": 10,
+        "category": "SENSITIVE",
+        "observationSource": "example-observation"
+      },
+      "matchedRule": {
+        "category": "SENSITIVE",
+        "min": 101,
+        "max": 150,
+        "source": {
+          "url": "https://www.airnow.gov/aqi/aqi-basics/",
+          "scale": "https://www.airnow.gov/national-maps/",
+          "captured": "2026-11-24"
+        }
+      },
+      "limitations": [
+        "Classification of supplied example observation only; no health advice or real-time measurement."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "air-quality",
+      "id": "air-boundary-151",
+      "status": "COMPLETE",
+      "evidence": {
+        "receiptSHA256": "0a1cd8fe1fccbe6ea1d2657d032a4a0e25af4721bdcb02b160deff5d2323fc89",
+        "workflowPath": "examples/native-domain-app/intent/air-quality.ts",
+        "workflowBlob": "d78bafc99a07dc5e24982026c9d5a9ea9236c54a"
+      },
+      "requestIdentity": {
+        "station": "station-a",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 10
+      },
+      "reason": null,
+      "missingInputs": [],
+      "observed": {
+        "station": "station-a",
+        "index": 151,
+        "day": 10,
+        "category": "UNHEALTHY",
+        "observationSource": "example-observation"
+      },
+      "matchedRule": {
+        "category": "UNHEALTHY",
+        "min": 151,
+        "max": 200,
+        "source": {
+          "url": "https://www.airnow.gov/aqi/aqi-basics/",
+          "scale": "https://www.airnow.gov/national-maps/",
+          "captured": "2026-11-24"
+        }
+      },
+      "limitations": [
+        "Classification of supplied example observation only; no health advice or real-time measurement."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "air-quality",
+      "id": "air-boundary-201",
+      "status": "COMPLETE",
+      "evidence": {
+        "receiptSHA256": "033574dd214f0aac3d9342bb3f023d67f20f0734aa8742d51dc66602919142a8",
+        "workflowPath": "examples/native-domain-app/intent/air-quality.ts",
+        "workflowBlob": "d78bafc99a07dc5e24982026c9d5a9ea9236c54a"
+      },
+      "requestIdentity": {
+        "station": "station-a",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 10
+      },
+      "reason": null,
+      "missingInputs": [],
+      "observed": {
+        "station": "station-a",
+        "index": 201,
+        "day": 10,
+        "category": "VERY_UNHEALTHY",
+        "observationSource": "example-observation"
+      },
+      "matchedRule": {
+        "category": "VERY_UNHEALTHY",
+        "min": 201,
+        "max": 300,
+        "source": {
+          "url": "https://www.airnow.gov/aqi/aqi-basics/",
+          "scale": "https://www.airnow.gov/national-maps/",
+          "captured": "2026-11-24"
+        }
+      },
+      "limitations": [
+        "Classification of supplied example observation only; no health advice or real-time measurement."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "air-quality",
+      "id": "air-boundary-301",
+      "status": "COMPLETE",
+      "evidence": {
+        "receiptSHA256": "7b87fca4e10c4ad6695b6412585468a68e255407d9462284343a7fa139c634e0",
+        "workflowPath": "examples/native-domain-app/intent/air-quality.ts",
+        "workflowBlob": "d78bafc99a07dc5e24982026c9d5a9ea9236c54a"
+      },
+      "requestIdentity": {
+        "station": "station-a",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 10
+      },
+      "reason": null,
+      "missingInputs": [],
+      "observed": {
+        "station": "station-a",
+        "index": 301,
+        "day": 10,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation"
+      },
+      "matchedRule": {
+        "category": "HAZARDOUS",
+        "min": 301,
+        "max": 500,
+        "source": {
+          "url": "https://www.airnow.gov/aqi/aqi-basics/",
+          "scale": "https://www.airnow.gov/national-maps/",
+          "captured": "2026-11-24"
+        }
+      },
+      "limitations": [
+        "Classification of supplied example observation only; no health advice or real-time measurement."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "air-quality",
+      "id": "air-boundary-500",
+      "status": "COMPLETE",
+      "evidence": {
+        "receiptSHA256": "72561eed16b8b4c4703693e92da27032a7d034bcb007f14e898917206f41bbc6",
+        "workflowPath": "examples/native-domain-app/intent/air-quality.ts",
+        "workflowBlob": "d78bafc99a07dc5e24982026c9d5a9ea9236c54a"
+      },
+      "requestIdentity": {
+        "station": "station-a",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 10
+      },
+      "reason": null,
+      "missingInputs": [],
+      "observed": {
+        "station": "station-a",
+        "index": 500,
+        "day": 10,
+        "category": "HAZARDOUS",
+        "observationSource": "example-observation"
+      },
+      "matchedRule": {
+        "category": "HAZARDOUS",
+        "min": 301,
+        "max": 500,
+        "source": {
+          "url": "https://www.airnow.gov/aqi/aqi-basics/",
+          "scale": "https://www.airnow.gov/national-maps/",
+          "captured": "2026-11-24"
+        }
+      },
+      "limitations": [
+        "Classification of supplied example observation only; no health advice or real-time measurement."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "air-quality",
+      "id": "air-unknown",
+      "status": "UNKNOWN",
+      "evidence": {
+        "receiptSHA256": "cac034e230c3966583e634146dea4c59265932b59eb99f130cce9b85a5e80932",
+        "workflowPath": "examples/native-domain-app/intent/air-quality.ts",
+        "workflowBlob": "d78bafc99a07dc5e24982026c9d5a9ea9236c54a"
+      },
+      "requestIdentity": {
+        "station": "station-a",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 10
+      },
+      "reason": {
+        "code": "AQI_FACT_UNRESOLVED",
+        "message": "AQI classification unavailable"
+      },
+      "missingInputs": [],
+      "observed": null,
+      "matchedRule": null,
+      "limitations": [
+        "Classification of supplied example observation only; no health advice or real-time measurement."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "air-quality",
+      "id": "air-stale",
+      "status": "UNKNOWN",
+      "evidence": {
+        "receiptSHA256": "7951d8bbf03093e59d7e622ca3dc66cf038ed453c0fd1d52b85530cec7dd1c8d",
+        "workflowPath": "examples/native-domain-app/intent/air-quality.ts",
+        "workflowBlob": "d78bafc99a07dc5e24982026c9d5a9ea9236c54a"
+      },
+      "requestIdentity": {
+        "station": "station-a",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 11
+      },
+      "reason": {
+        "code": "AQI_FACT_UNRESOLVED",
+        "message": "AQI classification unavailable"
+      },
+      "missingInputs": [],
+      "observed": null,
+      "matchedRule": null,
+      "limitations": [
+        "Classification of supplied example observation only; no health advice or real-time measurement."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "air-quality",
+      "id": "air-pending",
+      "status": "WAIT",
+      "evidence": {
+        "receiptSHA256": "4db41d83efcd57e2f7cf66a0daaac40a31ad8dce359299579de9abbc64f4db21",
+        "workflowPath": "examples/native-domain-app/intent/air-quality.ts",
+        "workflowBlob": "d78bafc99a07dc5e24982026c9d5a9ea9236c54a"
+      },
+      "requestIdentity": {
+        "station": "station-a",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 10
+      },
+      "reason": {
+        "code": "AQI_OBSERVATION_PENDING",
+        "message": "AQI classification unavailable"
+      },
+      "missingInputs": [],
+      "observed": null,
+      "matchedRule": null,
+      "limitations": [
+        "Classification of supplied example observation only; no health advice or real-time measurement."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "air-quality",
+      "id": "air-missing",
+      "status": "ASK",
+      "evidence": {
+        "receiptSHA256": "e79325ce490e8f8521adebdee9e915e88bf339ab996f574b33f50658903e1720",
+        "workflowPath": "examples/native-domain-app/intent/air-quality.ts",
+        "workflowBlob": "d78bafc99a07dc5e24982026c9d5a9ea9236c54a"
+      },
+      "requestIdentity": {
+        "station": "station-a",
+        "scheme": null,
+        "requestedDay": null
+      },
+      "reason": {
+        "code": "AQI_INPUT_REQUIRED",
+        "message": "AQI classification unavailable"
+      },
+      "missingInputs": [
+        "scheme",
+        "requestedDay",
+        "observation"
+      ],
+      "observed": null,
+      "matchedRule": null,
+      "limitations": [
+        "Classification of supplied example observation only; no health advice or real-time measurement."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "air-quality",
+      "id": "air-foreign",
+      "status": "REJECT",
+      "evidence": {
+        "receiptSHA256": "e5253abaa9612dbcf0b13c144e2e35ed69eca88e3c1459e90a9fbcda421bcb37",
+        "workflowPath": "examples/native-domain-app/intent/air-quality.ts",
+        "workflowBlob": "d78bafc99a07dc5e24982026c9d5a9ea9236c54a"
+      },
+      "requestIdentity": {
+        "station": "station-b",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 10
+      },
+      "reason": {
+        "code": "AQI_SCOPE",
+        "message": "AQI classification unavailable"
+      },
+      "missingInputs": [],
+      "observed": null,
+      "matchedRule": null,
+      "limitations": [
+        "Classification of supplied example observation only; no health advice or real-time measurement."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "air-quality",
+      "id": "air-partial",
+      "status": "UNKNOWN",
+      "evidence": {
+        "receiptSHA256": "929e6f4874446ba163098393d08103cafacd6a51d477b1a6f757f8e6a4857831",
+        "workflowPath": "examples/native-domain-app/intent/air-quality.ts",
+        "workflowBlob": "d78bafc99a07dc5e24982026c9d5a9ea9236c54a"
+      },
+      "requestIdentity": {
+        "station": "station-a",
+        "scheme": "US_EPA_AQI",
+        "requestedDay": 10
+      },
+      "reason": {
+        "code": "AQI_QUERY_INCOMPLETE",
+        "message": "AQI classification unavailable"
+      },
+      "missingInputs": [],
+      "observed": null,
+      "matchedRule": null,
+      "limitations": [
+        "Classification of supplied example observation only; no health advice or real-time measurement."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "water-hardness",
+      "id": "water-a",
+      "status": "COMPLETE",
+      "evidence": {
+        "receiptSHA256": "edf3c3bdbefe17454042e0d5ae3105a3a36dcbe4f238f6f350e7c656636b35c6",
+        "workflowPath": "examples/native-domain-app/combined/water-hardness.ts",
+        "workflowBlob": "cb7eb06506028c5f13c8c1ab348b0ae9f227ea66"
+      },
+      "requestIdentity": {
+        "network": "network-a",
+        "sample": "a",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 1
+      },
+      "reason": null,
+      "missingInputs": [],
+      "observed": {
+        "sample": "a",
+        "category": "moderately hard",
+        "similar": [
+          "b"
+        ],
+        "downstream": [
+          "b",
+          "c"
+        ]
+      },
+      "matchedRule": {
+        "category": "moderately hard",
+        "min": 61,
+        "max": 120,
+        "source": {
+          "url": "https://www.usgs.gov/water-science-school/science/hardness-water",
+          "revision": "usgs-hardness-2026-11-24",
+          "unit": "mg/L as CaCO3"
+        }
+      },
+      "limitations": [
+        "Similarity is not causality; bounded directed reachability is not a direct edge or causal link; no drinking safety inference."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "water-hardness",
+      "id": "water-b",
+      "status": "COMPLETE",
+      "evidence": {
+        "receiptSHA256": "796f3b97926fadcda7ced3f4677ed751cc7a7250b0ccdabea0b081286bb9bcd2",
+        "workflowPath": "examples/native-domain-app/combined/water-hardness.ts",
+        "workflowBlob": "cb7eb06506028c5f13c8c1ab348b0ae9f227ea66"
+      },
+      "requestIdentity": {
+        "network": "network-a",
+        "sample": "b",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 1
+      },
+      "reason": null,
+      "missingInputs": [],
+      "observed": {
+        "sample": "b",
+        "category": "hard",
+        "similar": [
+          "a"
+        ],
+        "downstream": [
+          "c",
+          "a"
+        ]
+      },
+      "matchedRule": {
+        "category": "hard",
+        "min": 121,
+        "max": 180,
+        "source": {
+          "url": "https://www.usgs.gov/water-science-school/science/hardness-water",
+          "revision": "usgs-hardness-2026-11-24",
+          "unit": "mg/L as CaCO3"
+        }
+      },
+      "limitations": [
+        "Similarity is not causality; bounded directed reachability is not a direct edge or causal link; no drinking safety inference."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "water-hardness",
+      "id": "water-foreign",
+      "status": "COMPLETE",
+      "evidence": {
+        "receiptSHA256": "a65e8f3e9f4a888c78da59ba0e536b5684f012856f4f9d613f684cb06ae37c65",
+        "workflowPath": "examples/native-domain-app/combined/water-hardness.ts",
+        "workflowBlob": "cb7eb06506028c5f13c8c1ab348b0ae9f227ea66"
+      },
+      "requestIdentity": {
+        "network": "network-b",
+        "sample": "a",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 1
+      },
+      "reason": null,
+      "missingInputs": [],
+      "observed": {
+        "sample": "a",
+        "category": "very hard",
+        "similar": [
+          "foreign"
+        ],
+        "downstream": [
+          "foreign"
+        ]
+      },
+      "matchedRule": {
+        "category": "very hard",
+        "min": 181,
+        "max": null,
+        "source": {
+          "url": "https://www.usgs.gov/water-science-school/science/hardness-water",
+          "revision": "usgs-hardness-2026-11-24",
+          "unit": "mg/L as CaCO3"
+        }
+      },
+      "limitations": [
+        "Similarity is not causality; bounded directed reachability is not a direct edge or causal link; no drinking safety inference."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "water-hardness",
+      "id": "water-fractional",
+      "status": "UNKNOWN",
+      "evidence": {
+        "receiptSHA256": "f0beb55b7e76c73c5b22acd59b05748b8cd7bc42e68d4f1b3284319384ea4f34",
+        "workflowPath": "examples/native-domain-app/combined/water-hardness.ts",
+        "workflowBlob": "cb7eb06506028c5f13c8c1ab348b0ae9f227ea66"
+      },
+      "requestIdentity": {
+        "network": "network-a",
+        "sample": "fractional",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 1
+      },
+      "reason": {
+        "code": "WATER_RULE_UNRESOLVED",
+        "message": "Water classification unavailable"
+      },
+      "missingInputs": [],
+      "observed": null,
+      "matchedRule": null,
+      "limitations": [
+        "Similarity is not causality; bounded directed reachability is not a direct edge or causal link; no drinking safety inference."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "water-hardness",
+      "id": "water-stale",
+      "status": "UNKNOWN",
+      "evidence": {
+        "receiptSHA256": "1efa800c1a1a61b9db98132ebe5075ff3c15c3793520c60e9daaec8df7825719",
+        "workflowPath": "examples/native-domain-app/combined/water-hardness.ts",
+        "workflowBlob": "cb7eb06506028c5f13c8c1ab348b0ae9f227ea66"
+      },
+      "requestIdentity": {
+        "network": "network-a",
+        "sample": "a",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 2
+      },
+      "reason": {
+        "code": "WATER_SAMPLE_UNRESOLVED",
+        "message": "Water classification unavailable"
+      },
+      "missingInputs": [],
+      "observed": null,
+      "matchedRule": null,
+      "limitations": [
+        "Similarity is not causality; bounded directed reachability is not a direct edge or causal link; no drinking safety inference."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "water-hardness",
+      "id": "water-missing",
+      "status": "ASK",
+      "evidence": {
+        "receiptSHA256": "02aa251f94fde2baf985b8405e285722f1bea5edead8eda13e3689c871fffda1",
+        "workflowPath": "examples/native-domain-app/combined/water-hardness.ts",
+        "workflowBlob": "cb7eb06506028c5f13c8c1ab348b0ae9f227ea66"
+      },
+      "requestIdentity": {
+        "network": "network-a",
+        "sample": null,
+        "revision": null,
+        "day": null
+      },
+      "reason": {
+        "code": "WATER_INPUT_REQUIRED",
+        "message": "Water classification unavailable"
+      },
+      "missingInputs": [
+        "sample",
+        "revision",
+        "day"
+      ],
+      "observed": null,
+      "matchedRule": null,
+      "limitations": [
+        "Similarity is not causality; bounded directed reachability is not a direct edge or causal link; no drinking safety inference."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "water-hardness",
+      "id": "water-budget",
+      "status": "FAILED",
+      "evidence": {
+        "receiptSHA256": "a7515d0c8660682b6e30c1c530b7a21faf88d526445e6bc2522dc31d256c4553",
+        "workflowPath": "examples/native-domain-app/combined/water-hardness.ts",
+        "workflowBlob": "cb7eb06506028c5f13c8c1ab348b0ae9f227ea66"
+      },
+      "requestIdentity": {
+        "network": "network-a",
+        "sample": "a",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 1
+      },
+      "reason": {
+        "code": "WORKFLOW_CALL_BUDGET",
+        "message": "Workflow could not complete"
+      },
+      "missingInputs": [],
+      "observed": null,
+      "matchedRule": null,
+      "limitations": [
+        "Similarity is not causality; bounded directed reachability is not a direct edge or causal link; no drinking safety inference."
+      ],
+      "effects": 0
+    },
+    {
+      "schema": "dh-native-structured-report/v1",
+      "scope": "water-hardness",
+      "id": "water-partial",
+      "status": "UNKNOWN",
+      "evidence": {
+        "receiptSHA256": "0e28e9af12ff253c5f78f44604fd311774ec32c7b43e077dca0b1333da7eb87f",
+        "workflowPath": "examples/native-domain-app/combined/water-hardness.ts",
+        "workflowBlob": "cb7eb06506028c5f13c8c1ab348b0ae9f227ea66"
+      },
+      "requestIdentity": {
+        "network": "network-a",
+        "sample": "a",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 1
+      },
+      "reason": {
+        "code": "WATER_RULE_UNRESOLVED",
+        "message": "Water classification unavailable"
+      },
+      "missingInputs": [],
+      "observed": null,
+      "matchedRule": null,
+      "limitations": [
+        "Similarity is not causality; bounded directed reachability is not a direct edge or causal link; no drinking safety inference."
+      ],
+      "effects": 0
+    }
+  ]
+}
