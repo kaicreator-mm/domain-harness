@@ -12791,14 +12791,40 @@
         "semanticSealed": false,
         "dispatch": false,
         "nativeReplay": {
-          "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b001-native-wave3-summary.json",
-          "domains": 5,
-          "actualExecutions": 2500,
-          "matchedCases": 2500,
-          "completeMatchedFamilies": 1250,
-          "sourceUnchanged": 2500,
+          "receiptPaths": [
+            "examples/evolution/decision-model/r55-domain-pipeline/gemini-b001-native-wave3-summary.json",
+            "examples/evolution/decision-model/r55-domain-pipeline/gemini-b001-native-wave12-summary.json"
+          ],
+          "domains": 10,
+          "actualExecutions": 5000,
+          "matchedCases": 4700,
+          "reasonReferenceMissing": 300,
+          "completeMatchedFamilies": 2252,
+          "sourceUnchanged": 5000,
+          "solverCalls": 300,
           "admitted": 0,
           "semanticSealed": false
+        },
+        "lineageRisk": {
+          "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b001-lineage-screen.json",
+          "externalCases": 5000,
+          "priorCases": 4500,
+          "exactPairGroupsWithinExternal": 458,
+          "exactPairGroupsAgainstPriorTrain": 2,
+          "exactPairRiskAffectedFamilies": 1000,
+          "exactCrossSplitPairGroups": 0,
+          "exactCrossSplitRequestWorldGroups": 0,
+          "exactCrossSplitRequestGroups": 0,
+          "semanticIndependence": "NOT_ESTABLISHED",
+          "disposition": "ALL_EXTERNAL_REMAIN_QUARANTINED"
+        },
+        "followOnAuthoring": {
+          "status": "TASK_UPLOADED_NO_NEW_DELIVERY_ADMITTED",
+          "taskIssueComment": 7532585146,
+          "assignmentSHA256": "248c68eae071c8f9e7cc617abc344546544f80c0cbc492c7c65da0af5a47bfee",
+          "newCases": 6000,
+          "fixReasonLabels": 300,
+          "missingMarkdown": 2
         }
       }
     },
