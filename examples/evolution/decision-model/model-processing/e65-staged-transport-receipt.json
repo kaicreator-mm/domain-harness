@@ -1,0 +1,47 @@
+{
+  "schema": "dh-r54-e65-staged-transport-receipt/v1",
+  "status": "PASS_SCOPED_LOOPBACK_HTTP_FIXTURE",
+  "claim": {
+    "issue": 1857,
+    "comment": 7519467851
+  },
+  "parentHead": "1ded63f7bcfa32537f2488a940307860d45cb816",
+  "parentTree": "9c8b75bc968e609b3fa5e82314963b358112ebef",
+  "sourcePins": {
+    "native_execution.py": "252fe820c941459d6ac4d2dd1a1de49fedf78a88",
+    "m154_runtime.py": "5a5fbd79a65d70635229d491b56721aca1538056",
+    "m154_mc03.py": "47195a2708ff9a23e400fe775bb3fc2c3335b3c2",
+    "native-execution-profiles.json": "096d03abcb6cda72cc33188bf0c2dcc76197eea2"
+  },
+  "testedBlobs": {
+    "staged_transport.py": "fc9f0a397359e546f6871d98fd1b3ebc486c40da",
+    "test_staged_transport.py": "60c1f54d24f8b034e365376e64474d316ad65ea9"
+  },
+  "execution": {
+    "job": "job_01M9AZN3HA00XM7A0ZB3AFSAZ1",
+    "exit": 0,
+    "python": "3.12.3",
+    "host": "aliyun-sg temporary CPU staging",
+    "tests": 10,
+    "pass": 10,
+    "stdout": "EXACT_SOURCE_PINS=4\nPython 3.12.3\ntest_bad_bos_pre_generation (test_staged_transport.Tests.test_bad_bos_pre_generation) ... ok\ntest_context_pre_generation (test_staged_transport.Tests.test_context_pre_generation) ... ok\ntest_draft_first (test_staged_transport.Tests.test_draft_first) ... ok\ntest_duplicate_raw_envelope (test_staged_transport.Tests.test_duplicate_raw_envelope) ... ok\ntest_explicit_bos (test_staged_transport.Tests.test_explicit_bos) ... ok\ntest_http_timeout_preserves_attempt (test_staged_transport.Tests.test_http_timeout_preserves_attempt) ... ok\ntest_request_policy_pre_http (test_staged_transport.Tests.test_request_policy_pre_http) ... ok\ntest_total_usage (test_staged_transport.Tests.test_total_usage) ... ok\ntest_two_ordered_http_stages (test_staged_transport.Tests.test_two_ordered_http_stages) ... ok\ntest_usage_raw_retained_and_no_retry (test_staged_transport.Tests.test_usage_raw_retained_and_no_retry) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 5.141s\n\nOK\nfc9f0a397359e546f6871d98fd1b3ebc486c40da\n60c1f54d24f8b034e365376e64474d316ad65ea9\n"
+  },
+  "evidenceLevel": "ACTUAL_CPU_HTTP_FIXTURE",
+  "actualNativeSessionCalls": 0,
+  "actualModelCalls": 0,
+  "actualSDKCalls": 0,
+  "gpuAttempts": 0,
+  "fitUpdates": 0,
+  "reference": "NOT_ADMITTED",
+  "heldout": "NOT_READ",
+  "qualification": "NOT_QUALIFIED",
+  "release": "NO",
+  "canonicalProgress": "44/68 unchanged",
+  "limitations": [
+    "Loopback stub, not llama-server, not actual NativeSession/TM01 end-to-end.",
+    "Socket timeout and stage elapsed checks do not guarantee hard absolute deadline against slow streaming; outer controller must enforce deadline and session cleanup.",
+    "Controller must establish verified model/runtime/lease, stage admission, semantic proposal guard and exact transport endpoint ownership; kernel itself is not authorization.",
+    "Raw bounded completed HTTP bodies retained; partial or timed-out bodies may not be available. Files survive normal rejection, not proven crash-fsync durable."
+  ],
+  "next": "Wire staged transport into controller-owned actual NativeSession under separate source-linked residual and bounded dispatch; preserve E62 neutral source."
+}
