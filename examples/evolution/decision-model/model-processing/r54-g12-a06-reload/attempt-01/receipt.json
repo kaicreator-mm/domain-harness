@@ -1,0 +1,69 @@
+{
+  "status": "TECH_PASS_SCOPED",
+  "error": null,
+  "metrics": {
+    "zeroExact": true,
+    "frozenGEGLUExact": true,
+    "frozenAttentionExact": true,
+    "actualDeltaRMS": 1.245830071522083,
+    "relativeRMS": 0.00017885673160306784,
+    "cosine": 0.9999999840229111,
+    "ffnPredictionRMS": 2.9319514331965757e-09,
+    "layerPredictionRMS": 1.0469557240692406e-08,
+    "trainCE": [
+      4.818831203232367,
+      4.024273423253692
+    ],
+    "calCE": [
+      4.479517835479667,
+      4.1039938515386885
+    ]
+  },
+  "initial": {
+    "name": "Tesla V100-SXM2-16GB",
+    "totalMiB": 16384,
+    "usedMiB": 0,
+    "freeMiB": 16145
+  },
+  "final": {
+    "name": "Tesla V100-SXM2-16GB",
+    "totalMiB": 16384,
+    "usedMiB": 0,
+    "freeMiB": 16145
+  },
+  "peakMiB": 7485,
+  "headroomMiB": 8660,
+  "gpuWallSeconds": 5.229335471001832,
+  "samples": 52,
+  "pins": {
+    "modelSha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+    "modelBytes": 6975879296,
+    "directorySha256": "5a28aa34ca5fb7e9eefedbbe258614eef08088002f0dc3ddad424e0ad1ce391f",
+    "directorySource": "E26 actual inventory; whole file rehash matches",
+    "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+    "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+    "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+    "libraries": 22
+  },
+  "baseUnchanged": true,
+  "fitReceiptSHA256": "945356f1fb54672553065170d6bc6275a8f9b6fcddcbfda49d03fa62dd4226fa",
+  "adapterSHA256": "a1d3103698b208df7a0ad37a5fc67ba11545629b3e6f1f08d79ab331e7f30073",
+  "predictionSHA256": "100b2f80aaf5d4303242ba4e8226a79414238b9b46897ba8688ba3be9a4013d7",
+  "sourceSHA256": "11eebde3101319c986ceb54579ef7ec9e1318087ba1bfb6cc9d93e119b972608",
+  "files": {
+    "gpu.csv": "30fc5c0a14cdbed8d9f6eeba4fc5247c52b409970aced1df9317c6f791362d7a",
+    "fitted/capture.log": "6e4586d7ff4b7499262f5c8d6accb87f6f9a6e7a54289a10cee5cdb5d8194f77",
+    "fitted/capture.tsv": "6e3d703a8d7db7f4686c3126f722374a3278bb7b8cbeec527b05cabe334569f6",
+    "fitted/capture.bin": "695c8f5f5098e7e0224890b026610ab90e593b179d2f132e33d37487d0f8f09e",
+    "fitted/internal.bin": "3726b3ca96251b99079e374b91d328f37ad08cb95727c2d57c9bb10918413786",
+    "fitted/tokens.tsv": "33f85edc4151a3a22debe9c51364dda8be691f52c5d7843ad978eedef87e3e75",
+    "zero/capture.log": "f4dacec9ecd232f8f9f1e4bd0bcb2f2d262cdad80105437edac54ccc28ad9b04",
+    "zero/capture.tsv": "6e3d703a8d7db7f4686c3126f722374a3278bb7b8cbeec527b05cabe334569f6",
+    "zero/capture.bin": "6fa7f317549335287e8a77dd69d15c744f75a3631950e8577066ba04e78d744f",
+    "zero/internal.bin": "4f6b650071b6cfb738cdc1376f46ca73c962bb56285e1f5587f0b796d6ff622b",
+    "zero/tokens.tsv": "33f85edc4151a3a22debe9c51364dda8be691f52c5d7843ad978eedef87e3e75"
+  },
+  "business": "NOT_RUN",
+  "heldout": "NOT_READ",
+  "qualification": "NOT_QUALIFIED"
+}
