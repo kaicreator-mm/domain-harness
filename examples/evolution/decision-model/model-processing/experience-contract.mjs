@@ -58,8 +58,15 @@ export function scopeReadiness({active=false,techDispatch=false,acquisition="UNK
  const techPass=techStatus==="TECH_PASS"&&prereq==="PREREQUISITES_PASS"&&terminalEvidenceExact;
  const technical=terminalNoGo?"TECH_NO_GO_TERMINAL":techPass?"TECH_PASS_TERMINAL":techDispatch&&prereq==="PREREQUISITES_PASS"&&techStatus==="PENDING"?"READY_TECH_ONLY":pending;
  const identity=typeof scopeId==="string"&&!!scopeId&&typeof modelId==="string"&&expectedModels.includes(modelId);
- const baselineRows=receipts.filter(x=>x?.scopeId===scopeId&&x.modelId===modelId&&x.exact===true&&x.status==="BASELINE_TERMINAL");
- const baselineTerminal=identity&&baselineRows.length===1&&receipts.filter(x=>x?.scopeId===scopeId&&x.modelId===modelId&&x.exact===true).length===1;
+ const localRows=identity?receipts.filter(x=>x?.scopeId===scopeId&&x.modelId===modelId&&x.exact===true&&["BASELINE_TERMINAL","TECH_NO_GO"].includes(x.status)):[];
+ const baselineRows=localRows.filter(x=>x.status==="BASELINE_TERMINAL");
+ const noGoRows=localRows.filter(x=>x.status==="TECH_NO_GO");
+ // A current model/scope terminal may not contradict its current technical prerequisites.
+ // Historical/foreign receipts must already be excluded by exact scope/identity.
+ // Hold the affected route and comparison until the current evidence is reconciled.
+ const conflict=localRows.length>1||(baselineRows.length>0&&!techPass)||(noGoRows.length>0&&!terminalNoGo)||(techStatus==="TECH_PASS"&&prereq==="TECH_NO_GO");
+ if(conflict)return {technical:"BLOCKED_CONFLICT",business:"BLOCKED",fit:"BLOCKED",comparison:"BLOCKED",qualificationHandoff:"BLOCKED"};
+ const baselineTerminal=identity&&baselineRows.length===1;
  const business=domainStatus==="D0_SUFFICIENT"?"SKIPPED_NO_MODEL":terminalNoGo?"SKIPPED_TECH_NO_GO":domainStatus==="RESIDUAL_ADMITTED"&&techPass&&identity&&compilerReady&&evalFrozen?(baselineTerminal?"BASELINE_TERMINAL":businessDispatch?"READY_BUSINESS_BASELINE":pending):pending;
  let fit=pending;
  if(business.startsWith("SKIPPED"))fit=business;
@@ -117,6 +124,13 @@ export function selfTest(contract){
  check("foreign candidate excluded",scopeReadiness({...ready,receipts:[{...baseline,modelId:"other"}]}).comparison==="BLOCKED");
  check("missing scope blocks comparison",scopeReadiness({...ready,scopeId:undefined}).comparison==="BLOCKED");
  check("contradictory same candidate blocked",scopeReadiness({...ready,receipts:[baseline,noGo("a")]}).comparison==="BLOCKED");
+ check("local no-go versus baseline conflict",Object.values(scopeReadiness({...ready,techStatus:"TECH_NO_GO"})).every(x=>x==="BLOCKED"||x==="BLOCKED_CONFLICT"));
+ check("prerequisite no-go versus baseline conflict",scopeReadiness({...ready,acquisition:"NO_GO"}).comparison==="BLOCKED");
+ check("unknown technical status cannot consume local baseline",scopeReadiness({...ready,techStatus:"UNKNOWN"}).comparison==="BLOCKED");
+ check("local pass versus no-go receipt conflict",scopeReadiness({...ready,receipts:[noGo("a")]}).technical==="BLOCKED_CONFLICT");
+ check("pending cannot redispatch with current terminal receipt",scopeReadiness({...ready,techStatus:"PENDING",techDispatch:true}).technical==="BLOCKED_CONFLICT");
+ check("unrelated candidate baseline remains scoped",scopeReadiness({...ready,techStatus:"TECH_NO_GO",receipts:[noGo("a"),{...baseline,modelId:"b"}]}).comparison==="READY_SCOPED_COMPARISON");
+ check("current prerequisite conflict without baseline",scopeReadiness({...ready,acquisition:"NO_GO",receipts:[]}).technical==="BLOCKED_CONFLICT");
  check("unknown fit gap blocked",scopeReadiness(ready).fit==="BLOCKED");
  check("no fit justified",scopeReadiness({...ready,causalFitGap:false}).fit==="SKIPPED_NO_FIT");
  check("fit separate authority",scopeReadiness({...ready,causalFitGap:true}).fit==="BLOCKED");
