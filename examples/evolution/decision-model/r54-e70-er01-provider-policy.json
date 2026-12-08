@@ -1,0 +1,87 @@
+{
+  "schema": "dh-r54-e70-er01-provider-policy/v1",
+  "status": "SCOPED_PUBLIC_POLICY_RESEARCH_ACCOUNT_AUTHORITY_UNKNOWN",
+  "date": "2026-12-08",
+  "parentHead": "968b5712d1ee750be2ae0a27bc0859a12f84f9ed",
+  "claim": 7520174105,
+  "sourcePins": {
+    "r5-er01-options.md": "cd6de70611079c926da1e904d26a78f9ce5641df",
+    "r5-er02-prep-draft.json": "6c200d8a8d96bc115ec037adcfa2e6926f840376",
+    "r53-modern-dm2/m157-history.json": "95b62b300e1feecb1ed8846576067cbad30703e1"
+  },
+  "providers": [
+    {
+      "provider": "DeepSeek",
+      "url": "https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html",
+      "sections": [
+        "4.1",
+        "4.2"
+      ],
+      "publicPolicy": "API terms explicitly contemplate training other models, including distillation, conditional on law and terms; input rights required.",
+      "teacher": "CANDIDATE_EXPLICIT_CONDITIONAL_PUBLIC_TERMS",
+      "accountAuthority": "UNKNOWN",
+      "dispatch": false
+    },
+    {
+      "provider": "OpenAI",
+      "url": "https://openai.com/policies/services-agreement/",
+      "sections": [
+        "3.3(e)",
+        "4.1–4.3",
+        "Permitted Exception"
+      ],
+      "publicPolicy": "Restrictions on developing competing models; narrow exceptions for non-distributed classifiers and provider customization. Output ownership and no default provider training do not establish downstream student-training permission.",
+      "teacher": "BLOCK_PENDING_SCOPE_AND_APPLICABLE_AGREEMENT",
+      "accountAuthority": "UNKNOWN",
+      "dispatch": false
+    },
+    {
+      "provider": "Anthropic",
+      "url": "https://www.anthropic.com/legal/commercial-terms",
+      "effective": "2025-06-17",
+      "sections": [
+        "B",
+        "D.4"
+      ],
+      "publicPolicy": "Customer output ownership and provider no-training clause distinct from restrictions on competing products/models absent express approval.",
+      "teacher": "BLOCK_PENDING_SCOPE_AND_APPLICABLE_AGREEMENT",
+      "accountAuthority": "UNKNOWN",
+      "dispatch": false
+    },
+    {
+      "provider": "Google Gemini Developer API",
+      "url": "https://ai.google.dev/gemini-api/terms",
+      "effective": "2026-03-23",
+      "sections": [
+        "Use Restrictions",
+        "Unpaid Services",
+        "Paid Services",
+        "Grounding with Google Search / Use Restrictions"
+      ],
+      "publicPolicy": "Competing-model development restricted; unpaid tier may use content for improvement with regional exceptions, paid content not used for improvement but safety logging remains. Search Grounding results have distinct restrictions on training and learning.",
+      "teacher": "BLOCK_PENDING_SCOPE_AND_APPLICABLE_AGREEMENT",
+      "groundingTeacher": "EXCLUDED_UNDER_PUBLIC_GROUNDING_TERMS",
+      "accountAuthority": "UNKNOWN",
+      "dispatch": false
+    }
+  ],
+  "purposeBoundaries": {
+    "teacher": "Confirm exact accepted agreement, noncompeting or permitted use where applicable, input/output rights, feature and account terms before any train-only candidate generation; independent truth and measured student gain remain required.",
+    "diagnosis": "Read-only minimal approved trace projection and separately verified repair; no permission to train implied.",
+    "gray": "Approved residual panel, independent rubric and native comparator; no consensus as truth.",
+    "fallback": "Actual necessary residual only after native and qualified paths; ASK and bounded safe failure remain alternatives."
+  },
+  "newProviderCalls": 0,
+  "privateDataTransfers": 0,
+  "newGPU": 0,
+  "fitUpdates": 0,
+  "qualification": "NOT_VALIDATED",
+  "canonicalProgress": "44/68 unchanged",
+  "heldout": "NOT_READ",
+  "release": "NO",
+  "limitations": [
+    "Public terms research only, not legal determination or account agreement verification.",
+    "No public pricing refresh: prior same-day catalog capture retained as historical illustrative arithmetic; no invoice or rate authorization inferred.",
+    "ER01 remains partial; ER02 preparation not activated; no DM2 residual or E67 resolution."
+  ]
+}
