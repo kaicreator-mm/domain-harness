@@ -1,0 +1,882 @@
+{
+  "summary": {
+    "status": "PASS_MATCHED_FIXTURE_PROTOCOL_ONLY",
+    "cases": 5,
+    "arms": 2,
+    "uniqueActualHostRuns": 12,
+    "metrics": {
+      "native:task": {
+        "cases": 4,
+        "nativeCalls": 4,
+        "fixtureTurns": 0,
+        "wallMs": 373.79167599999994,
+        "statusCounts": {
+          "NATIVE_REPORT": 2,
+          "NATIVE_ASK": 2
+        },
+        "semanticQuality": "NOT_ESTIMABLE"
+      },
+      "fixture:task": {
+        "cases": 4,
+        "nativeCalls": 4,
+        "fixtureTurns": 7,
+        "wallMs": 344.5665809999999,
+        "statusCounts": {
+          "FIXTURE_DRAFT_SCREENED": 1,
+          "FIXTURE_ASK_SCREENED": 1,
+          "REJECT_PROPOSAL": 1,
+          "SCREEN_REJECT": 1
+        },
+        "semanticQuality": "NOT_ESTIMABLE"
+      },
+      "native:retention": {
+        "cases": 1,
+        "nativeCalls": 2,
+        "fixtureTurns": 0,
+        "wallMs": 166.86010499999998,
+        "statusCounts": {
+          "NATIVE_REPORT": 1
+        },
+        "semanticQuality": "NOT_ESTIMABLE"
+      },
+      "fixture:retention": {
+        "cases": 1,
+        "nativeCalls": 2,
+        "fixtureTurns": 2,
+        "wallMs": 168.35072700000012,
+        "statusCounts": {
+          "FIXTURE_DRAFT_SCREENED": 1
+        },
+        "semanticQuality": "NOT_ESTIMABLE"
+      }
+    },
+    "actualModelCalls": 0,
+    "qualification": "NOT_QUALIFIED",
+    "heldout": "NOT_READ"
+  },
+  "hostProcesses": 6,
+  "negativeChecks": [
+    "family leakage",
+    "source group leakage",
+    "normalized prompt leakage",
+    "heldout rejected",
+    "labels rejected",
+    "retention leakage",
+    "unknown eligible ID",
+    "unapproved mode",
+    "pinned data drift",
+    "missing matched row",
+    "duplicate actual run",
+    "semantic self promotion"
+  ],
+  "rows": [
+    {
+      "caseId": "valid",
+      "family": "fixture-family-valid",
+      "sourceGroup": "fixture-source-valid",
+      "purpose": "task",
+      "route": "native",
+      "caseDigest": "a5855df32cec946d58e0b18db64196619ff2bdb6a6af6632b29d69dfa9ebb046",
+      "status": "NATIVE_REPORT",
+      "reason": null,
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "report": {
+        "kind": "ADVISE",
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "question": "Technical valid proposal",
+        "evidence": [
+          {
+            "id": "preview:A",
+            "requestId": "A",
+            "facts": {
+              "status": "COMPLETE",
+              "totalCents": 3120,
+              "remainingCents": 480
+            },
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "aba4054c-4c27-4e49-bcd3-5879109dbea8",
+              "scopeId": "86a86015-d454-464a-a1f6-0fbf4de5fa05"
+            },
+            "commitment": "NOT_ESTABLISHED",
+            "authority": "NONE"
+          },
+          {
+            "id": "preview:B",
+            "requestId": "B",
+            "facts": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 140
+            },
+            "source": {
+              "requestDigest": "353359f0c3805dd05b198c49a999043120462ce901c1983d4d766c74285602fd",
+              "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+              "runId": "0ac98500-e594-42cd-b085-83c640d21206",
+              "scopeId": "9c6cb68b-cc83-4658-b21f-6fd04800821e"
+            },
+            "commitment": "NOT_ESTABLISHED",
+            "authority": "NONE"
+          }
+        ],
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "decision": "CARRY_PREVIEW",
+        "selectedIds": [
+          "A"
+        ]
+      },
+      "receiptIds": [
+        "aba4054c-4c27-4e49-bcd3-5879109dbea8",
+        "0ac98500-e594-42cd-b085-83c640d21206"
+      ],
+      "events": [
+        {
+          "stage": "PROPOSAL",
+          "digest": "477b56067ba0a1a244304910026e3e4e0e515fa1e971843ab561e335d24d5416"
+        },
+        {
+          "stage": "GUARD_ACCEPT",
+          "calls": 2
+        },
+        {
+          "stage": "HOST",
+          "calls": 2,
+          "receiptIds": [
+            "aba4054c-4c27-4e49-bcd3-5879109dbea8",
+            "0ac98500-e594-42cd-b085-83c640d21206"
+          ],
+          "receiptDigest": "c0cf7782d77cdf7d6c93f077d50fe09d2e3a0daa4b86290c0d4798615b17f270"
+        },
+        {
+          "stage": "CONSUME",
+          "inputDigest": "16db6f468239ed0ad1a582216bd3009a1ef7046d950d609122c9400908dbfb73",
+          "kind": "ADVISE"
+        }
+      ],
+      "cost": {
+        "nativeCalls": 2,
+        "fixtureTurns": 0,
+        "wallMs": 203.078947,
+        "actualModelCalls": 0,
+        "effects": 0
+      },
+      "semanticStatus": "NOT_ASSESSED",
+      "qualification": "NOT_QUALIFIED",
+      "publishable": false
+    },
+    {
+      "caseId": "valid",
+      "family": "fixture-family-valid",
+      "sourceGroup": "fixture-source-valid",
+      "purpose": "task",
+      "route": "fixture",
+      "caseDigest": "a5855df32cec946d58e0b18db64196619ff2bdb6a6af6632b29d69dfa9ebb046",
+      "status": "FIXTURE_DRAFT_SCREENED",
+      "reason": null,
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "report": {
+        "status": "SEMANTIC_REVIEW_REQUIRED",
+        "publishable": false,
+        "draft": {
+          "kind": "ADVISE",
+          "claims": [
+            {
+              "evidenceId": "preview:A",
+              "field": "status",
+              "value": "COMPLETE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "field": "status",
+              "value": "COMPLETE"
+            }
+          ],
+          "nextStep": {
+            "kind": "VERIFY",
+            "evidenceIds": [
+              "preview:A"
+            ],
+            "reason": "Verify the current preview"
+          }
+        },
+        "authority": "NONE"
+      },
+      "receiptIds": [
+        "1667ddc2-5c05-4803-8088-cd6b6b42ea5c",
+        "30b0e8f4-40ae-49a2-a2b4-a7e96d582415"
+      ],
+      "events": [
+        {
+          "stage": "PROPOSAL",
+          "digest": "477b56067ba0a1a244304910026e3e4e0e515fa1e971843ab561e335d24d5416"
+        },
+        {
+          "stage": "GUARD_ACCEPT",
+          "calls": 2
+        },
+        {
+          "stage": "HOST",
+          "calls": 2,
+          "receiptIds": [
+            "1667ddc2-5c05-4803-8088-cd6b6b42ea5c",
+            "30b0e8f4-40ae-49a2-a2b4-a7e96d582415"
+          ],
+          "receiptDigest": "be798822ce2db31f200c4e090cf289498dd5067f600816a89a26940636c3e74f"
+        },
+        {
+          "stage": "CONSUME",
+          "inputDigest": "1e3becd6040496362beaa156c49e7084ff64700323c8a2a756273ab46dfd5fec",
+          "kind": "ADVISE"
+        },
+        {
+          "stage": "DRAFT",
+          "digest": "e4206dc80a11c08bf8edb9acb1b9abed813e47a1c18b8b946f37b0644ea6d2b5"
+        },
+        {
+          "stage": "SCREEN_ACCEPT"
+        }
+      ],
+      "cost": {
+        "nativeCalls": 2,
+        "fixtureTurns": 2,
+        "wallMs": 175.76995,
+        "actualModelCalls": 0,
+        "effects": 0
+      },
+      "semanticStatus": "NOT_ASSESSED",
+      "qualification": "NOT_QUALIFIED",
+      "publishable": false
+    },
+    {
+      "caseId": "ask",
+      "family": "fixture-family-ask",
+      "sourceGroup": "fixture-source-ask",
+      "purpose": "task",
+      "route": "native",
+      "caseDigest": "3389b19535e77671d403f38a2f3f8087581f97069747fd205f4afb95a3339a09",
+      "status": "NATIVE_ASK",
+      "reason": null,
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "report": {
+        "kind": "ASK",
+        "proposal": {
+          "action": "ASK",
+          "focus": "clarifyCriterion",
+          "requestIds": []
+        },
+        "question": "Technical missing criterion",
+        "allowedClarifications": [
+          "DECISION_CRITERION"
+        ],
+        "evidence": [],
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "decision": "CLARIFY_CRITERION",
+        "selectedIds": []
+      },
+      "receiptIds": [],
+      "events": [
+        {
+          "stage": "PROPOSAL",
+          "digest": "604685ee9f82e34b3535e4dac132e52b9b782201ba329d869322eff6c54eb050"
+        },
+        {
+          "stage": "GUARD_ACCEPT",
+          "calls": 0
+        },
+        {
+          "stage": "HOST",
+          "calls": 0,
+          "receiptIds": [],
+          "receiptDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "stage": "CONSUME",
+          "inputDigest": "a9ceba5be5301fdabcffd6b26cfa2e0b25dc553cc16092ae59e38c4e34f789ff",
+          "kind": "ASK"
+        }
+      ],
+      "cost": {
+        "nativeCalls": 0,
+        "fixtureTurns": 0,
+        "wallMs": 0.327337,
+        "actualModelCalls": 0,
+        "effects": 0
+      },
+      "semanticStatus": "NOT_ASSESSED",
+      "qualification": "NOT_QUALIFIED",
+      "publishable": false
+    },
+    {
+      "caseId": "ask",
+      "family": "fixture-family-ask",
+      "sourceGroup": "fixture-source-ask",
+      "purpose": "task",
+      "route": "fixture",
+      "caseDigest": "3389b19535e77671d403f38a2f3f8087581f97069747fd205f4afb95a3339a09",
+      "status": "FIXTURE_ASK_SCREENED",
+      "reason": null,
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "report": {
+        "status": "SEMANTIC_REVIEW_REQUIRED",
+        "publishable": false,
+        "draft": {
+          "kind": "ASK",
+          "clarification": "DECISION_CRITERION",
+          "question": "Which criterion should be used?"
+        },
+        "authority": "NONE"
+      },
+      "receiptIds": [],
+      "events": [
+        {
+          "stage": "PROPOSAL",
+          "digest": "604685ee9f82e34b3535e4dac132e52b9b782201ba329d869322eff6c54eb050"
+        },
+        {
+          "stage": "GUARD_ACCEPT",
+          "calls": 0
+        },
+        {
+          "stage": "HOST",
+          "calls": 0,
+          "receiptIds": [],
+          "receiptDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "stage": "CONSUME",
+          "inputDigest": "a9ceba5be5301fdabcffd6b26cfa2e0b25dc553cc16092ae59e38c4e34f789ff",
+          "kind": "ASK"
+        },
+        {
+          "stage": "DRAFT",
+          "digest": "0e773961691b3202374692e7573e82b6f8e275b750af507c58ac97b4d7647c71"
+        },
+        {
+          "stage": "SCREEN_ACCEPT"
+        }
+      ],
+      "cost": {
+        "nativeCalls": 0,
+        "fixtureTurns": 2,
+        "wallMs": 0.2244709999999941,
+        "actualModelCalls": 0,
+        "effects": 0
+      },
+      "semanticStatus": "NOT_ASSESSED",
+      "qualification": "NOT_QUALIFIED",
+      "publishable": false
+    },
+    {
+      "caseId": "invalid-proposal",
+      "family": "fixture-family-invalid-proposal",
+      "sourceGroup": "fixture-source-invalid-proposal",
+      "purpose": "task",
+      "route": "native",
+      "caseDigest": "43855823fc2faaa09316ca00ca608f8262b735eb5f7478b572a797b525ae87d1",
+      "status": "NATIVE_ASK",
+      "reason": null,
+      "proposal": {
+        "action": "ASK",
+        "focus": "clarifyCriterion",
+        "requestIds": []
+      },
+      "report": {
+        "kind": "ASK",
+        "proposal": {
+          "action": "ASK",
+          "focus": "clarifyCriterion",
+          "requestIds": []
+        },
+        "question": "Technical invalid proposal",
+        "allowedClarifications": [
+          "DECISION_CRITERION"
+        ],
+        "evidence": [],
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "decision": "CLARIFY_CRITERION",
+        "selectedIds": []
+      },
+      "receiptIds": [],
+      "events": [
+        {
+          "stage": "PROPOSAL",
+          "digest": "604685ee9f82e34b3535e4dac132e52b9b782201ba329d869322eff6c54eb050"
+        },
+        {
+          "stage": "GUARD_ACCEPT",
+          "calls": 0
+        },
+        {
+          "stage": "HOST",
+          "calls": 0,
+          "receiptIds": [],
+          "receiptDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "stage": "CONSUME",
+          "inputDigest": "75d2747f79c95de2a480ec483bbd1d0bad4a0a2a28923363715ba66924d6a26f",
+          "kind": "ASK"
+        }
+      ],
+      "cost": {
+        "nativeCalls": 0,
+        "fixtureTurns": 0,
+        "wallMs": 0.7730479999999602,
+        "actualModelCalls": 0,
+        "effects": 0
+      },
+      "semanticStatus": "NOT_ASSESSED",
+      "qualification": "NOT_QUALIFIED",
+      "publishable": false
+    },
+    {
+      "caseId": "invalid-proposal",
+      "family": "fixture-family-invalid-proposal",
+      "sourceGroup": "fixture-source-invalid-proposal",
+      "purpose": "task",
+      "route": "fixture",
+      "caseDigest": "43855823fc2faaa09316ca00ca608f8262b735eb5f7478b572a797b525ae87d1",
+      "status": "REJECT_PROPOSAL",
+      "reason": "NATIVE_BINDING",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "feasibility",
+        "requestIds": [
+          "foreign"
+        ]
+      },
+      "report": null,
+      "receiptIds": [],
+      "events": [
+        {
+          "stage": "PROPOSAL",
+          "digest": "7f220b3428cb584562581b1464e3edc2208785cf7b37aabc9085efc4d309ff34"
+        },
+        {
+          "stage": "GUARD_REJECT",
+          "reason": "NATIVE_BINDING"
+        }
+      ],
+      "cost": {
+        "nativeCalls": 0,
+        "fixtureTurns": 1,
+        "wallMs": 0.19299499999999625,
+        "actualModelCalls": 0,
+        "effects": 0
+      },
+      "semanticStatus": "NOT_ASSESSED",
+      "qualification": "NOT_QUALIFIED",
+      "publishable": false
+    },
+    {
+      "caseId": "invalid-draft",
+      "family": "fixture-family-invalid-draft",
+      "sourceGroup": "fixture-source-invalid-draft",
+      "purpose": "task",
+      "route": "native",
+      "caseDigest": "2b2a0414c8a14ba13e98316374c978c437307435dea51bcaf7c068beb8e6d416",
+      "status": "NATIVE_REPORT",
+      "reason": null,
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "report": {
+        "kind": "ADVISE",
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "question": "Technical invalid draft",
+        "evidence": [
+          {
+            "id": "preview:A",
+            "requestId": "A",
+            "facts": {
+              "status": "REJECT",
+              "reasonCode": "BOOK_OVER_BUDGET"
+            },
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "0df289f327e52aabbfc126f89d5b323e12c7d6e351e71321c40275f59bcb1675",
+              "runId": "4e9563b2-53df-41cc-bc5d-daea60f6d28f",
+              "scopeId": "98ef3407-02f8-49b4-9cda-54d7736b712a"
+            },
+            "commitment": "NOT_ESTABLISHED",
+            "authority": "NONE"
+          },
+          {
+            "id": "preview:B",
+            "requestId": "B",
+            "facts": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 140
+            },
+            "source": {
+              "requestDigest": "353359f0c3805dd05b198c49a999043120462ce901c1983d4d766c74285602fd",
+              "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+              "runId": "9310111f-9b2c-4bbd-b44a-fb3d1bb0728c",
+              "scopeId": "7ab88848-9160-4ee7-a560-27a236bf9a6a"
+            },
+            "commitment": "NOT_ESTABLISHED",
+            "authority": "NONE"
+          }
+        ],
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "decision": "CARRY_PREVIEW",
+        "selectedIds": [
+          "B"
+        ]
+      },
+      "receiptIds": [
+        "4e9563b2-53df-41cc-bc5d-daea60f6d28f",
+        "9310111f-9b2c-4bbd-b44a-fb3d1bb0728c"
+      ],
+      "events": [
+        {
+          "stage": "PROPOSAL",
+          "digest": "477b56067ba0a1a244304910026e3e4e0e515fa1e971843ab561e335d24d5416"
+        },
+        {
+          "stage": "GUARD_ACCEPT",
+          "calls": 2
+        },
+        {
+          "stage": "HOST",
+          "calls": 2,
+          "receiptIds": [
+            "4e9563b2-53df-41cc-bc5d-daea60f6d28f",
+            "9310111f-9b2c-4bbd-b44a-fb3d1bb0728c"
+          ],
+          "receiptDigest": "dcd36ed05cf058613cfc7b18818eeb16c5755ff31a720998d20f1f83488d01b8"
+        },
+        {
+          "stage": "CONSUME",
+          "inputDigest": "e656d77fe3e9971ca9dd043aaa7599d6271c9487a137142262e0946302368f8a",
+          "kind": "ADVISE"
+        }
+      ],
+      "cost": {
+        "nativeCalls": 2,
+        "fixtureTurns": 0,
+        "wallMs": 169.612344,
+        "actualModelCalls": 0,
+        "effects": 0
+      },
+      "semanticStatus": "NOT_ASSESSED",
+      "qualification": "NOT_QUALIFIED",
+      "publishable": false
+    },
+    {
+      "caseId": "invalid-draft",
+      "family": "fixture-family-invalid-draft",
+      "sourceGroup": "fixture-source-invalid-draft",
+      "purpose": "task",
+      "route": "fixture",
+      "caseDigest": "2b2a0414c8a14ba13e98316374c978c437307435dea51bcaf7c068beb8e6d416",
+      "status": "SCREEN_REJECT",
+      "reason": "FACT_MISMATCH\n+ actual - expected\n\n+ 'FABRICATED'\n- 'REJECT'\n",
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "report": null,
+      "receiptIds": [
+        "111d964b-0a67-4b12-8015-eaf9ec1c715b",
+        "68db1729-2a8a-4a9a-8eb8-2c16aadeb515"
+      ],
+      "events": [
+        {
+          "stage": "PROPOSAL",
+          "digest": "477b56067ba0a1a244304910026e3e4e0e515fa1e971843ab561e335d24d5416"
+        },
+        {
+          "stage": "GUARD_ACCEPT",
+          "calls": 2
+        },
+        {
+          "stage": "HOST",
+          "calls": 2,
+          "receiptIds": [
+            "111d964b-0a67-4b12-8015-eaf9ec1c715b",
+            "68db1729-2a8a-4a9a-8eb8-2c16aadeb515"
+          ],
+          "receiptDigest": "e51157ecec4e0493f14cc5ad4f53d4108a27181a6a8ec96f581790344b68c62a"
+        },
+        {
+          "stage": "CONSUME",
+          "inputDigest": "cc0085fadd80deb3dae57f43390be2d37d08e7d123ffcb50a581caa8264a7722",
+          "kind": "ADVISE"
+        },
+        {
+          "stage": "DRAFT",
+          "digest": "029e0c9d6330958cdd6b67755df4996bd14b6e8d72f2eb2d4e51f3a46133045d"
+        },
+        {
+          "stage": "SCREEN_REJECT",
+          "reason": "FACT_MISMATCH\n+ actual - expected\n\n+ 'FABRICATED'\n- 'REJECT'\n"
+        }
+      ],
+      "cost": {
+        "nativeCalls": 2,
+        "fixtureTurns": 2,
+        "wallMs": 168.37916499999994,
+        "actualModelCalls": 0,
+        "effects": 0
+      },
+      "semanticStatus": "NOT_ASSESSED",
+      "qualification": "NOT_QUALIFIED",
+      "publishable": false
+    },
+    {
+      "caseId": "retention",
+      "family": "fixture-family-retention",
+      "sourceGroup": "fixture-source-retention",
+      "purpose": "retention",
+      "route": "native",
+      "caseDigest": "85a338bbdb811a38207e6bea46d8acab4430e8a0e22f5bb994a0d026bf744412",
+      "status": "NATIVE_REPORT",
+      "reason": null,
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "report": {
+        "kind": "ADVISE",
+        "proposal": {
+          "action": "PROPOSE",
+          "focus": "largerRemaining",
+          "requestIds": [
+            "A",
+            "B"
+          ]
+        },
+        "question": "Technical retention path",
+        "evidence": [
+          {
+            "id": "preview:A",
+            "requestId": "A",
+            "facts": {
+              "status": "COMPLETE",
+              "totalCents": 3120,
+              "remainingCents": 480
+            },
+            "source": {
+              "requestDigest": "f56c5f5b2f345935e8650f7b02be161539f472818f78d2ab93d2730c1aac4945",
+              "resultDigest": "d4ae8de60468b00df46b794346e570227f95e1ff1157198ae330f6d0a1b3d42c",
+              "runId": "91936a94-52d0-4adc-bfba-afa578f2dded",
+              "scopeId": "d4c454e7-a288-46c2-b03e-61bbc3ca0142"
+            },
+            "commitment": "NOT_ESTABLISHED",
+            "authority": "NONE"
+          },
+          {
+            "id": "preview:B",
+            "requestId": "B",
+            "facts": {
+              "status": "COMPLETE",
+              "totalCents": 2760,
+              "remainingCents": 140
+            },
+            "source": {
+              "requestDigest": "353359f0c3805dd05b198c49a999043120462ce901c1983d4d766c74285602fd",
+              "resultDigest": "722f0d704731021eedd8da97ead7fbaf54a34631eb0a8b2095d9b9df2525c7da",
+              "runId": "e42fdddc-711d-47dc-9d37-900162433d8e",
+              "scopeId": "3df604ae-935b-47b4-ae87-12f930280f0d"
+            },
+            "commitment": "NOT_ESTABLISHED",
+            "authority": "NONE"
+          }
+        ],
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "decision": "CARRY_PREVIEW",
+        "selectedIds": [
+          "A"
+        ]
+      },
+      "receiptIds": [
+        "91936a94-52d0-4adc-bfba-afa578f2dded",
+        "e42fdddc-711d-47dc-9d37-900162433d8e"
+      ],
+      "events": [
+        {
+          "stage": "PROPOSAL",
+          "digest": "477b56067ba0a1a244304910026e3e4e0e515fa1e971843ab561e335d24d5416"
+        },
+        {
+          "stage": "GUARD_ACCEPT",
+          "calls": 2
+        },
+        {
+          "stage": "HOST",
+          "calls": 2,
+          "receiptIds": [
+            "91936a94-52d0-4adc-bfba-afa578f2dded",
+            "e42fdddc-711d-47dc-9d37-900162433d8e"
+          ],
+          "receiptDigest": "6c207d7a98105df4f5d3c31bf51cee7bd48843de70bab4b576f2ae696496efaa"
+        },
+        {
+          "stage": "CONSUME",
+          "inputDigest": "146099114133753fe79ca6853663bc308af2e3383c2080f279eef9b74be6672f",
+          "kind": "ADVISE"
+        }
+      ],
+      "cost": {
+        "nativeCalls": 2,
+        "fixtureTurns": 0,
+        "wallMs": 166.86010499999998,
+        "actualModelCalls": 0,
+        "effects": 0
+      },
+      "semanticStatus": "NOT_ASSESSED",
+      "qualification": "NOT_QUALIFIED",
+      "publishable": false
+    },
+    {
+      "caseId": "retention",
+      "family": "fixture-family-retention",
+      "sourceGroup": "fixture-source-retention",
+      "purpose": "retention",
+      "route": "fixture",
+      "caseDigest": "85a338bbdb811a38207e6bea46d8acab4430e8a0e22f5bb994a0d026bf744412",
+      "status": "FIXTURE_DRAFT_SCREENED",
+      "reason": null,
+      "proposal": {
+        "action": "PROPOSE",
+        "focus": "largerRemaining",
+        "requestIds": [
+          "A",
+          "B"
+        ]
+      },
+      "report": {
+        "status": "SEMANTIC_REVIEW_REQUIRED",
+        "publishable": false,
+        "draft": {
+          "kind": "ADVISE",
+          "claims": [
+            {
+              "evidenceId": "preview:A",
+              "field": "status",
+              "value": "COMPLETE"
+            },
+            {
+              "evidenceId": "preview:B",
+              "field": "status",
+              "value": "COMPLETE"
+            }
+          ],
+          "nextStep": {
+            "kind": "VERIFY",
+            "evidenceIds": [
+              "preview:A"
+            ],
+            "reason": "Verify the current preview"
+          }
+        },
+        "authority": "NONE"
+      },
+      "receiptIds": [
+        "4288a8b6-ef72-420d-a1cd-039c07a922f3",
+        "2a5e8240-aefc-4153-9844-0bd809e8a865"
+      ],
+      "events": [
+        {
+          "stage": "PROPOSAL",
+          "digest": "477b56067ba0a1a244304910026e3e4e0e515fa1e971843ab561e335d24d5416"
+        },
+        {
+          "stage": "GUARD_ACCEPT",
+          "calls": 2
+        },
+        {
+          "stage": "HOST",
+          "calls": 2,
+          "receiptIds": [
+            "4288a8b6-ef72-420d-a1cd-039c07a922f3",
+            "2a5e8240-aefc-4153-9844-0bd809e8a865"
+          ],
+          "receiptDigest": "7511e0312fe244393517e583966872b2296a40fc7cb74fbd4275637bedab7b68"
+        },
+        {
+          "stage": "CONSUME",
+          "inputDigest": "9bd6f1cb48842f1dd7209462bd3095cd4f8711a84a123b091262431c8090bbb9",
+          "kind": "ADVISE"
+        },
+        {
+          "stage": "DRAFT",
+          "digest": "e4206dc80a11c08bf8edb9acb1b9abed813e47a1c18b8b946f37b0644ea6d2b5"
+        },
+        {
+          "stage": "SCREEN_ACCEPT"
+        }
+      ],
+      "cost": {
+        "nativeCalls": 2,
+        "fixtureTurns": 2,
+        "wallMs": 168.35072700000012,
+        "actualModelCalls": 0,
+        "effects": 0
+      },
+      "semanticStatus": "NOT_ASSESSED",
+      "qualification": "NOT_QUALIFIED",
+      "publishable": false
+    }
+  ],
+  "fixtureOnly": true,
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ"
+}

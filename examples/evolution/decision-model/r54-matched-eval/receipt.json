@@ -1,0 +1,105 @@
+{
+  "schema": "dh-r54-d03-matched-fixture-receipt/v1",
+  "status": "PASS_MATCHED_FIXTURE_PROTOCOL_ONLY",
+  "dispatch": {
+    "head": "31adbddd2f696db6958980c439210c98121db8d3",
+    "blob": "b19892464e1dee47b8b1179dafc1dd34f947a6eb",
+    "comment": 7516774644
+  },
+  "job": "job_01M9ASPB3N00PE03P5P3FD0B5P",
+  "exit": 0,
+  "readbackJob": "job_01M9ASQC7200C2Q03KAZ60NM5W",
+  "readbackExit": 0,
+  "runtime": "Node v22.12.0 on V100 host CPU; CUDA hidden",
+  "sdkVerified": 99,
+  "sourcePins": 11,
+  "rawResultsSHA256": "dbc9607bc3e034f4c65f5296ece23c86297acb413d59601a2ac1c808200e02a9",
+  "rawLogSHA256": "81c4c454e4c614ed04280251165bb93e1bd5e6b889766f5875f7baa301be32f0",
+  "resultsBlob": "5e8617cf53e8e699b27e8f985b8328d8a2b2495d",
+  "actual": {
+    "status": "PASS_MATCHED_FIXTURE_PROTOCOL_ONLY",
+    "cases": 5,
+    "arms": 2,
+    "uniqueActualHostRuns": 12,
+    "metrics": {
+      "native:task": {
+        "cases": 4,
+        "nativeCalls": 4,
+        "fixtureTurns": 0,
+        "wallMs": 373.79167599999994,
+        "statusCounts": {
+          "NATIVE_REPORT": 2,
+          "NATIVE_ASK": 2
+        },
+        "semanticQuality": "NOT_ESTIMABLE"
+      },
+      "fixture:task": {
+        "cases": 4,
+        "nativeCalls": 4,
+        "fixtureTurns": 7,
+        "wallMs": 344.5665809999999,
+        "statusCounts": {
+          "FIXTURE_DRAFT_SCREENED": 1,
+          "FIXTURE_ASK_SCREENED": 1,
+          "REJECT_PROPOSAL": 1,
+          "SCREEN_REJECT": 1
+        },
+        "semanticQuality": "NOT_ESTIMABLE"
+      },
+      "native:retention": {
+        "cases": 1,
+        "nativeCalls": 2,
+        "fixtureTurns": 0,
+        "wallMs": 166.86010499999998,
+        "statusCounts": {
+          "NATIVE_REPORT": 1
+        },
+        "semanticQuality": "NOT_ESTIMABLE"
+      },
+      "fixture:retention": {
+        "cases": 1,
+        "nativeCalls": 2,
+        "fixtureTurns": 2,
+        "wallMs": 168.35072700000012,
+        "statusCounts": {
+          "FIXTURE_DRAFT_SCREENED": 1
+        },
+        "semanticQuality": "NOT_ESTIMABLE"
+      }
+    },
+    "actualModelCalls": 0,
+    "qualification": "NOT_QUALIFIED",
+    "heldout": "NOT_READ"
+  },
+  "hostProcesses": 6,
+  "negativeChecks": [
+    "family leakage",
+    "source group leakage",
+    "normalized prompt leakage",
+    "heldout rejected",
+    "labels rejected",
+    "retention leakage",
+    "unknown eligible ID",
+    "unapproved mode",
+    "pinned data drift",
+    "missing matched row",
+    "duplicate actual run",
+    "semantic self promotion"
+  ],
+  "log": "PIN examples/evolution/decision-model/r54-matched-eval/manifest.json 267c70ee7437b8ee7313cdad2fbee69afc487bd6\nPIN examples/evolution/decision-model/r54-matched-eval/fixtures.json d7ac77d2c017ed07d4ed68135fceea8a83b7a09e\nPIN examples/evolution/decision-model/r54-matched-eval/matched-eval.mjs 72c0c9bfff0b639a8df7c06f313928f6ffac0996\n\nPIN examples/evolution/decision-model/r54-matched-eval/matched-eval.test.mjs 18ad8d170d6bf985fe2d52a8baf7d6fe8bc65aa5\nPIN examples/evolution/decision-model/r54-matched-eval/dispatch.json b19892464e1dee47b8b1179dafc1dd34f947a6eb\nPIN examples/evolution/decision-model/r53-modern-dm2/tm01_bridge.mjs 7cd189828026f30e74e209b894372661e538cf7b\n\nPIN examples/evolution/decision-model/r53-modern-dm2/tm01_native_control.mjs fb0974b7fb330e6e678374f2c09276eaee65e6af\nPIN examples/evolution/decision-model/r53-modern-dm2/m156-sdk-manifest.json dd7ad9c891559bbc02442e1bacebd8f23acb95cf\nPIN examples/evolution/decision-model/r52-dm2-compact/compact.mjs 6466d606418c4b54daa55cdea97ac0a8519b16b6\n\nPIN examples/evolution/decision-model/r52-dm2-compact/compact-host.mjs c75bc9bd604241512130af62213a993261f11fc1\nPIN examples/native-domain-app/combined/book-catalog.ts db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7\n\nv22.12.0\nSDK_HASHES=99/99\n\n(node:257978) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n\n{\"summary\":{\"status\":\"PASS_MATCHED_FIXTURE_PROTOCOL_ONLY\",\"cases\":5,\"arms\":2,\"uniqueActualHostRuns\":12,\"metrics\":{\"native:task\":{\"cases\":4,\"nativeCalls\":4,\"fixtureTurns\":0,\"wallMs\":373.79167599999994,\"statusCounts\":{\"NATIVE_REPORT\":2,\"NATIVE_ASK\":2},\"semanticQuality\":\"NOT_ESTIMABLE\"},\"fixture:task\":{\"cases\":4,\"nativeCalls\":4,\"fixtureTurns\":7,\"wallMs\":344.5665809999999,\"statusCounts\":{\"FIXTURE_DRAFT_SCREENED\":1,\"FIXTURE_ASK_SCREENED\":1,\"REJECT_PROPOSAL\":1,\"SCREEN_REJECT\":1},\"semanticQuality\":\"NOT_ESTIMABLE\"},\"native:retention\":{\"cases\":1,\"nativeCalls\":2,\"fixtureTurns\":0,\"wallMs\":166.86010499999998,\"statusCounts\":{\"NATIVE_REPORT\":1},\"semanticQuality\":\"NOT_ESTIMABLE\"},\"fixture:retention\":{\"cases\":1,\"nativeCalls\":2,\"fixtureTurns\":2,\"wallMs\":168.35072700000012,\"statusCounts\":{\"FIXTURE_DRAFT_SCREENED\":1},\"semanticQuality\":\"NOT_ESTIMABLE\"}},\"actualModelCalls\":0,\"qualification\":\"NOT_QUALIFIED\",\"heldout\":\"NOT_READ\"},\"hostProcesses\":6,\"negativeChecks\":[\"family leakage\",\"source group leakage\",\"normalized prompt leakage\",\"heldout rejected\",\"labels rejected\",\"retention leakage\",\"unknown eligible ID\",\"unapproved mode\",\"pinned data drift\",\"missing matched row\",\"duplicate actual run\",\"semantic self promotion\"]}\ndbc9607bc3e034f4c65f5296ece23c86297acb413d59601a2ac1c808200e02a9  /home/cc/.cache/domain-harness/v01110/r54-d03-e55/results.json\n81c4c454e4c614ed04280251165bb93e1bd5e6b889766f5875f7baa301be32f0  /home/cc/.cache/domain-harness/v01110/r54-d03-e55/execution.log\n",
+  "readback": [
+    "VERIFIED results.json dbc9607bc3e034f4c65f5296ece23c86297acb413d59601a2ac1c808200e02a9 25507",
+    "VERIFIED execution.log 81c4c454e4c614ed04280251165bb93e1bd5e6b889766f5875f7baa301be32f0 1215"
+  ],
+  "command": "set -euo pipefail\nexport R=kaicreator-mm/domain-harness H=31adbddd2f696db6958980c439210c98121db8d3 D=$(mktemp -d /tmp/dh-e55.XXXXXX)\ntrap 'rm -rf \"$D\"' EXIT\npython3 - <<'PY'\nimport os,pathlib,hashlib,subprocess,json,base64\nd=pathlib.Path(os.environ[\"D\"]);r=os.environ[\"R\"];h=os.environ[\"H\"];base=\"examples/evolution/decision-model/\"\npins={\nbase+\"r54-matched-eval/manifest.json\":\"267c70ee7437b8ee7313cdad2fbee69afc487bd6\",\nbase+\"r54-matched-eval/fixtures.json\":\"d7ac77d2c017ed07d4ed68135fceea8a83b7a09e\",\nbase+\"r54-matched-eval/matched-eval.mjs\":\"72c0c9bfff0b639a8df7c06f313928f6ffac0996\",\nbase+\"r54-matched-eval/matched-eval.test.mjs\":\"18ad8d170d6bf985fe2d52a8baf7d6fe8bc65aa5\",\nbase+\"r54-matched-eval/dispatch.json\":\"b19892464e1dee47b8b1179dafc1dd34f947a6eb\",\nbase+\"r53-modern-dm2/tm01_bridge.mjs\":\"7cd189828026f30e74e209b894372661e538cf7b\",\nbase+\"r53-modern-dm2/tm01_native_control.mjs\":\"fb0974b7fb330e6e678374f2c09276eaee65e6af\",\nbase+\"r53-modern-dm2/m156-sdk-manifest.json\":\"dd7ad9c891559bbc02442e1bacebd8f23acb95cf\",\nbase+\"r52-dm2-compact/compact.mjs\":\"6466d606418c4b54daa55cdea97ac0a8519b16b6\",\nbase+\"r52-dm2-compact/compact-host.mjs\":\"c75bc9bd604241512130af62213a993261f11fc1\",\n\"examples/native-domain-app/combined/book-catalog.ts\":\"db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7\"}\nfor path,s in pins.items():\n a=json.loads(subprocess.check_output([\"gh\",\"api\",f\"repos/{r}/contents/{path}?ref={h}\"]));b=base64.b64decode(a[\"content\"]);assert a[\"sha\"]==s and hashlib.sha1(b\"blob \"+str(len(b)).encode()+b\"\\0\"+b).hexdigest()==s\n p=d/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b);print(\"PIN\",path,s,flush=True)\nPY\ntar -C \"$D\" -cf - . | ssh -o BatchMode=yes -o ConnectTimeout=12 -p 22022 cc@localhost 'set -euo pipefail\nV=\"$HOME/.cache/domain-harness/v01110\"; W=\"$V/product-05d86775\"; O=\"$V/r54-d03-e55\"; test ! -e \"$O\"; mkdir \"$O\"; tar -xf - -C \"$O\"; cd \"$O\"\nln -s \"$W/context-r11/node_modules\" node_modules\nNODE=\"$W/tools/package/bin/node\"; B=examples/evolution/decision-model/r54-matched-eval\n\"$NODE\" --version\npython3 -c '\"'\"'import json,hashlib,pathlib; m=json.load(open(\"examples/evolution/decision-model/r53-modern-dm2/m156-sdk-manifest.json\")); p=pathlib.Path(\"node_modules/@kaicreator/domain-harness\"); assert len(m)==99 and all(hashlib.sha256((p/x[\"path\"]).read_bytes()).hexdigest()==x[\"sha256\"] for x in m); print(\"SDK_HASHES=99/99\")'\"'\"'\nexport CUDA_VISIBLE_DEVICES=\"\"\n\"$NODE\" --experimental-transform-types \"$B/matched-eval.test.mjs\" \"$B/manifest.json\" \"$B/fixtures.json\" \"$O/results.json\" | tee \"$O/execution.log\"\nsha256sum \"$O/results.json\" \"$O/execution.log\"\n'",
+  "limitations": [
+    "Fixture-only: scripted proposal/draft; 12 actual SDK read-only calls but zero model inference, no new domain reference or training. Actual model route deliberately blocked.",
+    "Scope is existing Catalog integration protocol, not a general cross-domain semantic evaluator; model-independent shared orchestration, Catalog-specific binding and report contracts.",
+    "Family/source-group/normalized-question guards detect declared or exact overlaps only; fixture source groups are synthetic, not independent genuine source families. Semantic near-duplicate and independent source validation remain necessary.",
+    "Native and fixture durations include different execution stages and are not comparable model performance. Wall-time is checked after stages; host subprocess timeout is enforced, no general preemptive model deadline yet.",
+    "No reference scorer or actual tokenizer-specific training compiler admitted for business data. D03 partial; original M04-L2 gate unchanged.",
+    "M181 already implemented repair/water report and TM01 archived protocol; E54 overlapped historical report capabilities. Reuse these rather than redo native report or archived protocol."
+  ],
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ"
+}
