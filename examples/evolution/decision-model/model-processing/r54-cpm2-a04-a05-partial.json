@@ -1,0 +1,86 @@
+{
+  "schema": "dh-r54-cpm2-a04-a05-partial/v1",
+  "status": "A04_BLOCKED_CONNECTIVITY_A05_PARTIAL_FIXTURE_PASS",
+  "activeHead": "c7ee535d54cacedd538534464ef24a06cc60fa20",
+  "activeDag": "df50842332fa2b9841fc367a17478ebeae4251a7",
+  "priorA03": "TECH_PASS_UNCHANGED",
+  "sourceHead": "0b7e4206dd5359229018a0cdf0201fbc952d88a1",
+  "sourceBlobs": {
+    "compiler": "e270cbf17df7ec8cf9b254d1403ed12847fb6d33",
+    "capture": "a8c4e6e62f8a02749c49c7068730b1862c35880e",
+    "priorCapture": "aa725134a8060740cc0ef07507e5afb3ecc3a94d"
+  },
+  "preflight": [
+    {
+      "job": "job_01M9A9Y6AM006TQFVKM8ZVWKBY",
+      "status": "failed",
+      "exitCode": 255,
+      "stderr": "Connection timed out during banner exchange\r\nConnection to 127.0.0.1 port 22022 timed out\r\n"
+    },
+    {
+      "job": "job_01M9A9Z4QN0046BP1GA7GV4D2N",
+      "status": "failed",
+      "exitCode": 255,
+      "stderr": "Connection timed out during banner exchange\r\nConnection to 127.0.0.1 port 22022 timed out\r\n"
+    }
+  ],
+  "actualLocal": {
+    "python": "3.13.5",
+    "exitCode": 0,
+    "checks": [
+      "4 train / 2 cal",
+      "assistant shifted positions",
+      "prompt not supervised",
+      "last EOG supervised",
+      "deterministic",
+      "family cross split",
+      "duplicate id",
+      "foreign split",
+      "prefix mismatch",
+      "missing EOG",
+      "early EOG",
+      "invalid token",
+      "boolean token",
+      "sequence too long",
+      "missing native row",
+      "duplicate prompt",
+      "missing EOG set",
+      "no cal",
+      "extra row field"
+    ],
+    "sourceRows": 6,
+    "train": 4,
+    "cal": 2,
+    "sourceDigest": "3652bbe47ac0a6d52387ae14d7cb2db061d43ca95c9df9d2bc4f38599afb33c4",
+    "fixtureCompiledDigest": "8840ce4021ed767ad0f8386516540b7f00c1f385bcf6f05e73c52b895e713ce7",
+    "stdoutSHA256": "cdee436eda2c9db9fef9eac75476ff798c94514b975935e7bb84fd5ec8de4dc2",
+    "exactExecutedCompilerBlob": "e270cbf17df7ec8cf9b254d1403ed12847fb6d33"
+  },
+  "capture": {
+    "status": "SOURCE_PREPARED_NOT_COMPILED_OR_EXECUTED",
+    "maxRows": 6,
+    "maxSequenceTokens": 256,
+    "maxTargetPositions": 96,
+    "dim": 2048,
+    "vocab": 130560,
+    "output": "assistant-only actual frozen hidden/logit pairs, per-token EOG evidence; real native template and token prefix must be verified first"
+  },
+  "experience": {
+    "id": "E36",
+    "evidenceLevel": "FIXTURE_TEST_PLUS_STATIC_SOURCE_AND_BLOCKED_PREFLIGHT",
+    "method": "Reuse M166 native multi-token capture and shift targets by one; freeze neutral train/cal source before native tokenization, assert prefix and actual EOG, exclude prompt positions and calibration from optimization. Compare exact IDs and capture metadata before any fit. Two read-only SSH banner timeouts leave actual host/GPU state unknown; do not reset budget or infer model failure.",
+    "limits": [
+      "Synthetic fixture tokens, no real tokenizer/templates or capture. Six neutral lexical families share the repeat-exactly instruction; not independent semantic/business families and not generalization evidence.",
+      "Native C++ adaptation uncompiled/unexecuted; actual template render and native EOG must be confirmed. Compiler trusts externally supplied native evidence and needs exact source/pins at execution.",
+      "No GPU/lease, build, actual model calls, new weights, fit, heldout, business qualification."
+    ],
+    "next": "Restore normal SSH connectivity; fresh device/lease check, current bounded A04 and A05 actual native template/tokenizer and capture dispatch. A06 fit separate."
+  },
+  "newGPUAttempts": 0,
+  "newGPUSeconds": 0,
+  "nativeTokenizerCalls": 0,
+  "nativeCaptureRows": 0,
+  "fitUpdates": 0,
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ"
+}
