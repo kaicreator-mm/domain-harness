@@ -1,0 +1,31 @@
+{
+  "schema": "dh-r54-g12-a03-lease-readmission/v1",
+  "status": "AUTHORIZED_PENDING_FIRST_ACTUAL_GPU_ATTEMPT",
+  "priorDispatch": {
+    "head": "4e44aad939791a963c0ffd55c94a12fa982c68ed",
+    "blob": "e5cca050c2d6584c71235e1ba5f306415bc1d74b",
+    "issueComment": 7511182983,
+    "job": "job_01M9ACX7MQ00N5D8FW8P65ADYM",
+    "exit": 1,
+    "error": "BlockingIOError [Errno 11] during nonblocking exclusive lease before attempt directory or GPU work",
+    "gpuAttemptsConsumed": 0
+  },
+  "readback": {
+    "job": "job_01M9ACYB6P00SQ549KT5HA1ZXA",
+    "exit": 0,
+    "deviceUsedMiB": 0,
+    "attemptDirectoryNotCreated": true
+  },
+  "freshSharedLockProbe": {
+    "job": "job_01M9ACYVSM00NERXCRAFBR1QBD",
+    "exit": 0,
+    "sharedReadLocksAvailable": true,
+    "sourceBlob": "95acc17bee01567dcd8742f58e883c502f2c9900"
+  },
+  "owner": 7509810406,
+  "activeHead": "719aa83bded647b4f5a188dc604f387216762f29",
+  "remainingBudget": "one actual GPU attempt,180s,2 native requests, no build/download/fit; no reset or additional actual attempt",
+  "stop": "one readmission after fresh lock availability; require both exclusive locks again, no preemption; if blocked again stop",
+  "source": "reuse exact already-staged source",
+  "qualification": "NOT_QUALIFIED"
+}
