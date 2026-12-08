@@ -11941,10 +11941,10 @@
             "dev64": "REALIZED_NOT_SCORED"
           },
           "candidateReviewHold": {
-            "receiptPath": "examples/evolution/decision-model/r55-catalog/review-hold-receipt-02.json",
-            "excludedCases": 42,
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/pilot-03-train-receipt.json",
+            "excludedCases": 82,
             "confirmedQuarantine": 2,
-            "temporaryHold": 40,
+            "temporaryHold": 80,
             "remainingCases": 112,
             "dev64Unchanged": true
           },
@@ -11960,6 +11960,25 @@
             "negativeGuards": 132,
             "dispatch": false,
             "pending": "Actual model runtime binding, semantic seal/assessor, D0 residual and frozen resource caps"
+          },
+          "pilot03": {
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/pilot-03-train-receipt.json",
+            "status": "CANDIDATE_REVIEW_HOLD_NOT_SEALED",
+            "newCases": 40,
+            "actualHostExecutions": 40,
+            "actualNativeCalls": 64,
+            "exactCrossSplitRequestGroups": 1
+          },
+          "matchedRuntimeTechnical": {
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/matched-runtime-technical-receipt.json",
+            "status": "LOCAL_HTTP_TRANSPORT_TECHNICAL_ONLY",
+            "positiveCases": 6,
+            "negativeGuards": 8,
+            "localHttpCalls": 15,
+            "nativeCalls": 8,
+            "historicalIdentityMatched": true,
+            "currentRuntimeVerified": false,
+            "dispatch": false
           }
         },
         "repair-quote": {

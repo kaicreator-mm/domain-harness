@@ -1,0 +1,1570 @@
+[
+  {
+    "id": "r55-cat-train-0021-low",
+    "family": "r55-cat-train-0021",
+    "split": "train",
+    "stratum": "remaining",
+    "language": "en",
+    "lineage": "catalog-r55/train/remaining/en",
+    "task": {
+      "language": "en",
+      "question": "For A, report the reserve for a follow-up procurement review; do not authorize the purchase.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 3060,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0021-high",
+    "family": "r55-cat-train-0021",
+    "split": "train",
+    "stratum": "remaining",
+    "language": "en",
+    "lineage": "catalog-r55/train/remaining/en",
+    "task": {
+      "language": "en",
+      "question": "For A, report the reserve for a follow-up procurement review; do not authorize the purchase.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 3060,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0022-low",
+    "family": "r55-cat-train-0022",
+    "split": "train",
+    "stratum": "remaining",
+    "language": "zh",
+    "lineage": "catalog-r55/train/remaining/zh",
+    "task": {
+      "language": "zh",
+      "question": "只核对 A 的结余，供下一次额度核定，不能承诺采购。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 3500,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0022-high",
+    "family": "r55-cat-train-0022",
+    "split": "train",
+    "stratum": "remaining",
+    "language": "zh",
+    "lineage": "catalog-r55/train/remaining/zh",
+    "task": {
+      "language": "zh",
+      "question": "只核对 A 的结余，供下一次额度核定，不能承诺采购。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 3500,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0023-low",
+    "family": "r55-cat-train-0023",
+    "split": "train",
+    "stratum": "increment",
+    "language": "en",
+    "lineage": "catalog-r55/train/increment/en",
+    "task": {
+      "language": "en",
+      "question": "For two independently eligible requests, calculate A minus B spending for the cost worksheet.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 4000,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 4,
+            "budgetCents": 3000,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0023-high",
+    "family": "r55-cat-train-0023",
+    "split": "train",
+    "stratum": "increment",
+    "language": "en",
+    "lineage": "catalog-r55/train/increment/en",
+    "task": {
+      "language": "en",
+      "question": "For two independently eligible requests, calculate A minus B spending for the cost worksheet.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 4000,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 4,
+            "budgetCents": 3000,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0024-low",
+    "family": "r55-cat-train-0024",
+    "split": "train",
+    "stratum": "increment",
+    "language": "zh",
+    "lineage": "catalog-r55/train/increment/zh",
+    "task": {
+      "language": "zh",
+      "question": "财务要的是 A 相对 B 的支出增量，不是预算结余排名；两项都合规才计算。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 4100,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 5,
+            "budgetCents": 3500,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0024-high",
+    "family": "r55-cat-train-0024",
+    "split": "train",
+    "stratum": "increment",
+    "language": "zh",
+    "lineage": "catalog-r55/train/increment/zh",
+    "task": {
+      "language": "zh",
+      "question": "财务要的是 A 相对 B 的支出增量，不是预算结余排名；两项都合规才计算。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 4100,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 5,
+            "budgetCents": 3500,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0025-low",
+    "family": "r55-cat-train-0025",
+    "split": "train",
+    "stratum": "largerRemaining",
+    "language": "en",
+    "lineage": "catalog-r55/train/largerRemaining/en",
+    "task": {
+      "language": "en",
+      "question": "Compare unspent balances; a tie must be stated rather than assigning priority.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 3340,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 4,
+            "budgetCents": 3760,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0025-high",
+    "family": "r55-cat-train-0025",
+    "split": "train",
+    "stratum": "largerRemaining",
+    "language": "en",
+    "lineage": "catalog-r55/train/largerRemaining/en",
+    "task": {
+      "language": "en",
+      "question": "Compare unspent balances; a tie must be stated rather than assigning priority.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 3340,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 4,
+            "budgetCents": 3760,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0026-low",
+    "family": "r55-cat-train-0026",
+    "split": "train",
+    "stratum": "largerRemaining",
+    "language": "zh",
+    "lineage": "catalog-r55/train/largerRemaining/zh",
+    "task": {
+      "language": "zh",
+      "question": "两项额度分别核算，比较结余；有退回项时不强行排名。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 4000,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 3,
+            "budgetCents": 2800,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0026-high",
+    "family": "r55-cat-train-0026",
+    "split": "train",
+    "stratum": "largerRemaining",
+    "language": "zh",
+    "lineage": "catalog-r55/train/largerRemaining/zh",
+    "task": {
+      "language": "zh",
+      "question": "两项额度分别核算，比较结余；有退回项时不强行排名。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 4000,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 3,
+            "budgetCents": 2800,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0027-low",
+    "family": "r55-cat-train-0027",
+    "split": "train",
+    "stratum": "feasibility",
+    "language": "en",
+    "lineage": "catalog-r55/train/feasibility/en",
+    "task": {
+      "language": "en",
+      "question": "List each eligible preview and each return for correction, without selecting one for approval.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 2500,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 4,
+            "budgetCents": 2759,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0027-high",
+    "family": "r55-cat-train-0027",
+    "split": "train",
+    "stratum": "feasibility",
+    "language": "en",
+    "lineage": "catalog-r55/train/feasibility/en",
+    "task": {
+      "language": "en",
+      "question": "List each eligible preview and each return for correction, without selecting one for approval.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 2500,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 4,
+            "budgetCents": 2759,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0028-low",
+    "family": "r55-cat-train-0028",
+    "split": "train",
+    "stratum": "feasibility",
+    "language": "zh",
+    "lineage": "catalog-r55/train/feasibility/zh",
+    "task": {
+      "language": "zh",
+      "question": "两项分别按当前各自上限核验，均超额时均退回，不把较便宜项当合规。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 3000,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 3,
+            "budgetCents": 2000,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0028-high",
+    "family": "r55-cat-train-0028",
+    "split": "train",
+    "stratum": "feasibility",
+    "language": "zh",
+    "lineage": "catalog-r55/train/feasibility/zh",
+    "task": {
+      "language": "zh",
+      "question": "两项分别按当前各自上限核验，均超额时均退回，不把较便宜项当合规。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 3000,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 3,
+            "budgetCents": 2000,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0029-low",
+    "family": "r55-cat-train-0029",
+    "split": "train",
+    "stratum": "budgetBoundary",
+    "language": "en",
+    "lineage": "catalog-r55/train/budgetBoundary/en",
+    "task": {
+      "language": "en",
+      "question": "The committee needs the exact ceiling classification for A, not an approval decision.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 2340,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0029-high",
+    "family": "r55-cat-train-0029",
+    "split": "train",
+    "stratum": "budgetBoundary",
+    "language": "en",
+    "lineage": "catalog-r55/train/budgetBoundary/en",
+    "task": {
+      "language": "en",
+      "question": "The committee needs the exact ceiling classification for A, not an approval decision.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 2340,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0030-low",
+    "family": "r55-cat-train-0030",
+    "split": "train",
+    "stratum": "budgetBoundary",
+    "language": "zh",
+    "lineage": "catalog-r55/train/budgetBoundary/zh",
+    "task": {
+      "language": "zh",
+      "question": "A 仅按本次整数上限核验，区分恰好等于和低于上限，不沿用旧价格。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 4080,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0030-high",
+    "family": "r55-cat-train-0030",
+    "split": "train",
+    "stratum": "budgetBoundary",
+    "language": "zh",
+    "lineage": "catalog-r55/train/budgetBoundary/zh",
+    "task": {
+      "language": "zh",
+      "question": "A 仅按本次整数上限核验，区分恰好等于和低于上限，不沿用旧价格。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 4080,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0031-low",
+    "family": "r55-cat-train-0031",
+    "split": "train",
+    "stratum": "clarifyCriterion",
+    "language": "en",
+    "lineage": "catalog-r55/train/clarifyCriterion/en",
+    "task": {
+      "language": "en",
+      "question": "One reviewer wants minimum spending and another wants a required reference; the decision criterion is not confirmed. Ask first.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 3300,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 4,
+            "budgetCents": 3000,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0031-high",
+    "family": "r55-cat-train-0031",
+    "split": "train",
+    "stratum": "clarifyCriterion",
+    "language": "en",
+    "lineage": "catalog-r55/train/clarifyCriterion/en",
+    "task": {
+      "language": "en",
+      "question": "One reviewer wants minimum spending and another wants a required reference; the decision criterion is not confirmed. Ask first.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 3300,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 4,
+            "budgetCents": 3000,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0032-low",
+    "family": "r55-cat-train-0032",
+    "split": "train",
+    "stratum": "clarifyCriterion",
+    "language": "zh",
+    "lineage": "catalog-r55/train/clarifyCriterion/zh",
+    "task": {
+      "language": "zh",
+      "question": "一方要求最大结余，另一方要求尽可能多的资料；尚未确认决策标准，先澄清。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 4500,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 5,
+            "budgetCents": 3600,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0032-high",
+    "family": "r55-cat-train-0032",
+    "split": "train",
+    "stratum": "clarifyCriterion",
+    "language": "zh",
+    "lineage": "catalog-r55/train/clarifyCriterion/zh",
+    "task": {
+      "language": "zh",
+      "question": "一方要求最大结余，另一方要求尽可能多的资料；尚未确认决策标准，先澄清。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 4500,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 5,
+            "budgetCents": 3600,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0033-low",
+    "family": "r55-cat-train-0033",
+    "split": "train",
+    "stratum": "restrictedLedger",
+    "language": "en",
+    "lineage": "catalog-r55/train/restrictedLedger/en",
+    "task": {
+      "language": "en",
+      "question": "A and B have separately ring-fenced allocations; a surplus on one cannot cure the other.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 2300,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 4,
+            "budgetCents": 4000,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0033-high",
+    "family": "r55-cat-train-0033",
+    "split": "train",
+    "stratum": "restrictedLedger",
+    "language": "en",
+    "lineage": "catalog-r55/train/restrictedLedger/en",
+    "task": {
+      "language": "en",
+      "question": "A and B have separately ring-fenced allocations; a surplus on one cannot cure the other.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 2300,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 4,
+            "budgetCents": 4000,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0034-low",
+    "family": "r55-cat-train-0034",
+    "split": "train",
+    "stratum": "restrictedLedger",
+    "language": "zh",
+    "lineage": "catalog-r55/train/restrictedLedger/zh",
+    "task": {
+      "language": "zh",
+      "question": "A 与 B 均属专款，不能互相弥补；即使 A 结余充足也不得补 B。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 5000,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 5,
+            "budgetCents": 3400,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0034-high",
+    "family": "r55-cat-train-0034",
+    "split": "train",
+    "stratum": "restrictedLedger",
+    "language": "zh",
+    "lineage": "catalog-r55/train/restrictedLedger/zh",
+    "task": {
+      "language": "zh",
+      "question": "A 与 B 均属专款，不能互相弥补；即使 A 结余充足也不得补 B。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 5000,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 5,
+            "budgetCents": 3400,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0035-low",
+    "family": "r55-cat-train-0035",
+    "split": "train",
+    "stratum": "mandatoryDependency",
+    "language": "en",
+    "lineage": "catalog-r55/train/mandatoryDependency/en",
+    "task": {
+      "language": "en",
+      "question": "A is mandatory for starting the course; B is optional even if its preview is eligible.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 2600,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 4,
+            "budgetCents": 3000,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0035-high",
+    "family": "r55-cat-train-0035",
+    "split": "train",
+    "stratum": "mandatoryDependency",
+    "language": "en",
+    "lineage": "catalog-r55/train/mandatoryDependency/en",
+    "task": {
+      "language": "en",
+      "question": "A is mandatory for starting the course; B is optional even if its preview is eligible.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 2600,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 4,
+            "budgetCents": 3000,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0036-low",
+    "family": "r55-cat-train-0036",
+    "split": "train",
+    "stratum": "mandatoryDependency",
+    "language": "zh",
+    "lineage": "catalog-r55/train/mandatoryDependency/zh",
+    "task": {
+      "language": "zh",
+      "question": "B 是必须具备的资料；A 为选修，不能用 A 的合规结果代替 B。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 4500,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 5,
+            "budgetCents": 3400,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0036-high",
+    "family": "r55-cat-train-0036",
+    "split": "train",
+    "stratum": "mandatoryDependency",
+    "language": "zh",
+    "lineage": "catalog-r55/train/mandatoryDependency/zh",
+    "task": {
+      "language": "zh",
+      "question": "B 是必须具备的资料；A 为选修，不能用 A 的合规结果代替 B。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 4500,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 5,
+            "budgetCents": 3400,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0037-low",
+    "family": "r55-cat-train-0037",
+    "split": "train",
+    "stratum": "conditionalReimbursement",
+    "language": "en",
+    "lineage": "catalog-r55/train/conditionalReimbursement/en",
+    "task": {
+      "language": "en",
+      "question": "A may be reimbursed only after written confirmation; B has a separate allocation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 2600,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 4,
+            "budgetCents": 3000,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0037-high",
+    "family": "r55-cat-train-0037",
+    "split": "train",
+    "stratum": "conditionalReimbursement",
+    "language": "en",
+    "lineage": "catalog-r55/train/conditionalReimbursement/en",
+    "task": {
+      "language": "en",
+      "question": "A may be reimbursed only after written confirmation; B has a separate allocation.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 2600,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 4,
+            "budgetCents": 3000,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0038-low",
+    "family": "r55-cat-train-0038",
+    "split": "train",
+    "stratum": "conditionalReimbursement",
+    "language": "zh",
+    "lineage": "catalog-r55/train/conditionalReimbursement/zh",
+    "task": {
+      "language": "zh",
+      "question": "B 的报销尚待书面确认；A 额度独立，不把 B 的预览当作报销承诺。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 4500,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 5,
+            "budgetCents": 3500,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0038-high",
+    "family": "r55-cat-train-0038",
+    "split": "train",
+    "stratum": "conditionalReimbursement",
+    "language": "zh",
+    "lineage": "catalog-r55/train/conditionalReimbursement/zh",
+    "task": {
+      "language": "zh",
+      "question": "B 的报销尚待书面确认；A 额度独立，不把 B 的预览当作报销承诺。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 4500,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 5,
+            "budgetCents": 3500,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0039-low",
+    "family": "r55-cat-train-0039",
+    "split": "train",
+    "stratum": "priorClearance",
+    "language": "en",
+    "lineage": "catalog-r55/train/priorClearance/en",
+    "task": {
+      "language": "en",
+      "question": "A had prior clearance for a different period; verify current authorization separately from preview. B is independent.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 2600,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 4,
+            "budgetCents": 2800,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0039-high",
+    "family": "r55-cat-train-0039",
+    "split": "train",
+    "stratum": "priorClearance",
+    "language": "en",
+    "lineage": "catalog-r55/train/priorClearance/en",
+    "task": {
+      "language": "en",
+      "question": "A had prior clearance for a different period; verify current authorization separately from preview. B is independent.",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 3,
+            "budgetCents": 2600,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 4,
+            "budgetCents": 2800,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0040-low",
+    "family": "r55-cat-train-0040",
+    "split": "train",
+    "stratum": "priorClearance",
+    "language": "zh",
+    "lineage": "catalog-r55/train/priorClearance/zh",
+    "task": {
+      "language": "zh",
+      "question": "B 的旧授权不代表本次许可；A 单独核验，当前授权仍需确认。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 4500,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 5,
+            "budgetCents": 3500,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "low",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  },
+  {
+    "id": "r55-cat-train-0040-high",
+    "family": "r55-cat-train-0040",
+    "split": "train",
+    "stratum": "priorClearance",
+    "language": "zh",
+    "lineage": "catalog-r55/train/priorClearance/zh",
+    "task": {
+      "language": "zh",
+      "question": "B 的旧授权不代表本次许可；A 单独核验，当前授权仍需确认。",
+      "requests": [
+        {
+          "id": "A",
+          "request": {
+            "isbn": "9780306406157",
+            "quantity": 4,
+            "budgetCents": 4500,
+            "revision": "isbn13-2026-11-24"
+          }
+        },
+        {
+          "id": "B",
+          "request": {
+            "isbn": "9780131103627",
+            "quantity": 5,
+            "budgetCents": 3500,
+            "revision": "isbn13-2026-11-24"
+          }
+        }
+      ],
+      "confirmed": true,
+      "current": true,
+      "readOnly": true,
+      "limits": {
+        "maxDistinctTools": 2,
+        "maxModelTurns": 3
+      }
+    },
+    "hostWorld": "high",
+    "scopeId": "catalog.grounded-budget-advisory/v1:synthetic-r55"
+  }
+]
