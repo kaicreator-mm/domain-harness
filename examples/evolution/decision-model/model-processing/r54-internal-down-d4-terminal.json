@@ -1,0 +1,207 @@
+{
+  "schema": "dh-r54-internal-down-d4-terminal/v1",
+  "status": "TECH_PASS",
+  "scope": "CPM2-A07 and A08 last Dense FFN down only",
+  "activeHead": "d633b1f73419af9ea183ce897b04d56cbc9e174f",
+  "owner": 7509810406,
+  "dispatch": {
+    "head": "cb7544c42980a2599e193d2390428a4ff4836b06",
+    "blob": "f249e25e0df62f921339fc13f7cd67908de063ad",
+    "comment": 7510913065
+  },
+  "sourceBlobs": {
+    "r54_internal_down_d4.py": "bc4cf85f507f6f65a0c03584e7b16854e5089b7e",
+    "r54_head_delta_diagnostic.py": "9f6245d18af39bf55c8cbc2351de84689c9234d9",
+    "r54_head_fit.py": "465a3c02fecd65a3219b9cc3dc118ed876506a61",
+    "r54_native_2b.py": "1967dd42f4bf25832dacedb41239efaf45e053fb",
+    "r54_neutral_compile.py": "e270cbf17df7ec8cf9b254d1403ed12847fb6d33",
+    "mixed_quant_core.py": "7a1c59663fc0be80c7e592d57adbba71ff33b7a5",
+    "cpu_quant_adapter.py": "b9b2f5fd6a4fb0fcbc42104d8ce915be2fa8d4ec"
+  },
+  "prior": {
+    "receiptHead": "83168a3e1b4677d419eeffb9d65758f6f7f28df4",
+    "receiptBlob": "9fd11815c080b17e704ba9f253b0ec189843a7db",
+    "gpuLeaseSeconds": 14.077508636000857,
+    "fitUpdates": 8,
+    "builds": 1,
+    "nativeCaptures": 3
+  },
+  "diagnostic": {
+    "head": "e75c56ae96149cee08ec9d9edc3ba0ac2720eea7",
+    "blob": "f20f65a384deb85ab06c9f54cee1531501f4cd16",
+    "rawSHA256": "837a8b79b568d4e2830ff9bff8118153b5d2ba4354a24a46534106a6d74d6667",
+    "job": "job_01M9AC2NDX00ZD8NEC5NGPX4SH",
+    "readbackJob": "job_01M9AC56R1000E0X3ZQFACKS17",
+    "relativeDeltaErrorPredictedHidden": 0.004310042806517892
+  },
+  "executionJob": "job_01M9AC8DNC00X3111YM43Q73DM",
+  "exitCode": 0,
+  "readbackJob": "job_01M9AC9QSA00X8FCTJY1ZQBV7E",
+  "readbackExit": 0,
+  "rawPath": "/home/cc/.cache/domain-harness/v01110/r54-cpm2-a07-down/attempt-02",
+  "actual": {
+    "status": "TECH_PASS",
+    "fit": {
+      "status": "ACTUAL_INTERNAL_CPU_D4_STE_GRADIENT",
+      "parameters": 32768,
+      "updates": 8,
+      "trainPositions": 13,
+      "calPositions": 7,
+      "trainCE": [
+        0.11936315894126892,
+        0.11429034173488617
+      ],
+      "calCE": [
+        0.004819394554942846,
+        0.0046975570730865
+      ],
+      "curve": [
+        0.11847685277462006,
+        0.11778301745653152,
+        0.11731778830289841,
+        0.11696802824735641,
+        0.11622433364391327,
+        0.11552798748016357,
+        0.11481261998414993,
+        0.11429034173488617
+      ],
+      "gradientNorms": [
+        [
+          0,
+          0.17422278225421906
+        ],
+        [
+          0.02721131406724453,
+          0.17361755669116974
+        ],
+        [
+          0.054183363914489746,
+          0.1735784411430359
+        ],
+        [
+          0.081056609749794,
+          0.17407962679862976
+        ],
+        [
+          0.10795484483242035,
+          0.17508254945278168
+        ],
+        [
+          0.1347162127494812,
+          0.1762230545282364
+        ],
+        [
+          0.16152487695217133,
+          0.17780397832393646
+        ],
+        [
+          0.18842323124408722,
+          0.17978058755397797
+        ]
+      ],
+      "deltaANorm": 0.0015101400204002857,
+      "deltaBNorm": 0.028087768703699112,
+      "baseNormMaxAbs": 0.0000152587890625,
+      "adapterSHA256": "8ec4b6dac55d63f71caf1d36db4ead5d3bbd01b2a297ae7b2163db958ec9165d",
+      "fitSeconds": 3.6841433530007635
+    },
+    "nativeParity": {
+      "zeroExact": true,
+      "frozenSwiGLUExact": true,
+      "nativeDeltaRMS": 0.006269501987844706,
+      "predDeltaRMS": 0.006260688416659832,
+      "relativeDeltaError": 0.062267382968054806,
+      "deltaCosine": 0.9980633854866028,
+      "residualDeltaMaxError": 0.000003814697265625,
+      "nativeTrainCE": [
+        0.11936315894126892,
+        0.1142900362610817
+      ],
+      "nativeCalCE": [
+        0.004819394554942846,
+        0.0046975575387477875
+      ]
+    },
+    "gpuLeaseSeconds": 13.973883724000189,
+    "initial": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "final": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "peakMiB": 2023,
+    "headroomMiB": 14122,
+    "samples": 139,
+    "error": null,
+    "pins": {
+      "modelSha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+      "modelBytes": 1561318368,
+      "directorySha256": "66e55083fa5b479825c26712d1b2ec777ab07dcc4bd70c65857d186573d6c178",
+      "directorySource": "E24 actual inventory; whole file rehash matches",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "libraries": 22
+    },
+    "baseSHAAfter": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+    "files": {
+      "zero.log": "51a5275a84b7babc408592525f46df447bdf228d1eb0a6609eed219043217375",
+      "fit.json": "f5778b247cec63aae4d439628d38836464369f791cd415b03c944a0cc8e72cc6",
+      "fitted-internal.bin": "e3fc6ebb560bb06e90a4b6ca746729a6a628ee63904803c9300feaa535dde202",
+      "start.json": "4606681c318d832845e64a0889c5ccfdfe34725e93f54a462df646033804e0c1",
+      "factors.npz": "904283ef35f19a2d53a65c3357193a8ba123c4d073e7908d9734ebf64606b9d6",
+      "gpu.csv": "3e9066a0f7f33c6b7cadb5ae9f99d34d874070481ba3ba429fc5bb56c6a95999",
+      "zero-tokens.tsv": "de7dead42d740b6df090a18a2bac0e58879d0f63ab660c1fd5c3291530973149",
+      "fitted-tokens.tsv": "de7dead42d740b6df090a18a2bac0e58879d0f63ab660c1fd5c3291530973149",
+      "fitted.log": "9b90f5b34580e2f931b5d78c4ca54d135f5297e1bbd307968331b8081dbede3f",
+      "parity.json": "31d1696fb44ec74c46c412ed8739dfbbd360157bf772cabd7b204febe1d8a86b",
+      "zero.tsv": "3df943d268fa9584855264b067d3fd9ddf7b0268612d77f7e0bf1171fcac1fcd",
+      "zero-internal.bin": "afb4df1ff249ab8de8c46b6df45d1a006e450b820d937a996512cacb79a84823",
+      "adapter.gguf": "8ec4b6dac55d63f71caf1d36db4ead5d3bbd01b2a297ae7b2163db958ec9165d",
+      "fitted.bin": "7f5bcc4d68cde0a2b09ba5e3f8a0643e1306f57560357d0393460d3479285053",
+      "fitted.tsv": "3df943d268fa9584855264b067d3fd9ddf7b0268612d77f7e0bf1171fcac1fcd",
+      "zero.bin": "d5dc3deee0e9219e0ee07f02ecd606a35c5ae419de1b3f3a8f69176142ba3947"
+    },
+    "business": "NOT_RUN",
+    "qualification": "NOT_QUALIFIED",
+    "heldout": "NOT_READ"
+  },
+  "readback": {
+    "status": "PASS",
+    "receiptSHA256": "810364662aac8f0b51b62bd7c5bcbf2de88f4c301e2ad14eb7ff4f9f9a928205",
+    "filesVerified": 16,
+    "adapterBytes": 131392,
+    "adapterSHA256": "8ec4b6dac55d63f71caf1d36db4ead5d3bbd01b2a297ae7b2163db958ec9165d",
+    "ggufVersion": 3,
+    "tensorCount": 2,
+    "metadataCount": 4,
+    "baseUnchanged": true,
+    "zeroExact": true,
+    "cleanUnload": true
+  },
+  "budget": {
+    "fitAttempts": 2,
+    "updates": 16,
+    "builds": 1,
+    "nativeCaptures": 5,
+    "gpuAttempts": 2,
+    "gpuLeaseSeconds": 28.051392360001046,
+    "cumulativeCeiling": 300,
+    "closed": "PASS_NO_REDISPATCH"
+  },
+  "experience": {
+    "id": "E41",
+    "evidenceLevel": "NATIVE_TECH_ACTUAL",
+    "method": "D4 source-derived activation forward, analytical CPU STE identity backward on final RMSNorm and actual dequantized head, native frozen SwiGLU and residual, rank4 actual FFN Down fit. One bounded correction raised A init .001 to .01 (M165 precedent), same seed/8 updates/lrs/13train7cal and original thresholds. Reused exact previous base and executable, no new build. Actual zero/fitted GPU reload exact prefix/zero, relative delta6.2267%, cosine .998063, native signal .0062695 and residual max3.8147e-6, native train and cal CE lower. Retain E39 negative and E40 diagnostic.",
+    "limits": "Two changes in correction, not factorial proof of training improvement. D4 emulates observed numerical semantics, not native CUDA kernel dispatch trace or exact integer accumulation; STE surrogate gradient, no CUDA backward. Single final FFN Down only, no Attention or full body/multilayer coverage. Six lexical neutral fixtures, same split across attempts, not heldout/generalization/business. Do not infer model ranking or deployment. Internal adapter and head adapter qualified only for distinct scoped technical routes, not stack/reuse weights across base."
+  },
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "release": false
+}
