@@ -1,0 +1,1070 @@
+{
+  "schema": "dh-r54-experience-registry/v1",
+  "status": "E68_E61_E66_SCOPED_EXTENSION",
+  "sourceHead": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+  "baseRegistryBlob": "67582ed195291bdbbb5a376156027ab90d61248e",
+  "entries": [
+    {
+      "experienceId": "E62-minicpm5-2b-NATIVE",
+      "schemaVersion": "dh-model-processing-experience/v1",
+      "type": "RUNTIME_RECIPE",
+      "evidenceLevel": "NATIVE_TECH_ACTUAL",
+      "disposition": "POSITIVE",
+      "modelAndRevision": {
+        "id": "minicpm5-2b",
+        "ggufRevision": "8ad02b786ab81e33d465e1c80562640c55ab2877"
+      },
+      "runtimeAndHardwareIdentity": {
+        "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+        "device": "SM70",
+        "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+        "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b"
+      },
+      "architectureAndTensorFingerprint": {
+        "architecture": "llama",
+        "modelSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+        "operator": "native-staged-template-token-contract"
+      },
+      "operatorAndQuantization": {
+        "operator": "native-staged-template-token-contract",
+        "quantization": "Q4_K_M"
+      },
+      "problemAndTrigger": "Native template and BOS contract must match exact profile before generation.",
+      "hypothesisAndAlternatives": "Universal auto-BOS assumption versus profile-specific explicit/auto-BOS metadata.",
+      "decisionAndReason": "Exact profile and runtime parity permit only the observed neutral transport path.",
+      "reusableAlgorithmOrRecipe": [
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/model-processing/native_execution.py",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/model-processing/native_execution.py",
+          "digest": "252fe820c941459d6ac4d2dd1a1de49fedf78a88"
+        },
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/model-processing/native-execution-profiles.json",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/model-processing/native-execution-profiles.json",
+          "digest": "096d03abcb6cda72cc33188bf0c2dcc76197eea2"
+        }
+      ],
+      "implementationRef": [
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/model-processing/native_execution.py",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/model-processing/native_execution.py",
+          "digest": "252fe820c941459d6ac4d2dd1a1de49fedf78a88"
+        },
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/model-processing/native-execution-profiles.json",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/model-processing/native-execution-profiles.json",
+          "digest": "096d03abcb6cda72cc33188bf0c2dcc76197eea2"
+        }
+      ],
+      "testAndEvidenceRefs": [
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/model-processing/e62-native-execution-receipt.json",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/model-processing/e62-native-execution-receipt.json",
+          "digest": "679e2a863823bf50ff8f8e54c0a614fbafebb73d",
+          "kind": "ACTUAL_NATIVE_RECEIPT"
+        }
+      ],
+      "actualOutcomeAndResourceCost": {
+        "generationCalls": 1,
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 31,
+          "total_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "neutralJSONShape": true,
+        "loadSeconds": 1.0055890190051286,
+        "generationSeconds": 0.11131017599836923,
+        "sharedLeaseSeconds": 6.439376524998806,
+        "sharedPeakMiB": 9473
+      },
+      "failureSignatureAndRecovery": {
+        "signature": "No failure in neutral transport",
+        "recovery": "Keep raw output; check model/tokenizer/profile exact pins. Revalidate only affected path; no automatic redispatch."
+      },
+      "applicabilityAndContraindications": "Neutral native execution only; no business or semantic qualification; shared resource costs are not per-model additive.",
+      "confidenceAndScope": {
+        "scope": "E62-neutral-single-call",
+        "qualification": "NOT_QUALIFIED",
+        "heldout": "NOT_READ",
+        "newBusinessAdmission": false
+      },
+      "dependenciesAndInvalidationRules": [
+        {
+          "key": "architecture",
+          "value": "llama"
+        },
+        {
+          "key": "operator",
+          "value": "native-staged-template-token-contract"
+        },
+        {
+          "key": "quantization",
+          "value": "Q4_K_M"
+        },
+        {
+          "key": "device",
+          "value": "SM70"
+        },
+        {
+          "key": "modelSHA256",
+          "value": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd"
+        },
+        {
+          "key": "revision",
+          "value": "8ad02b786ab81e33d465e1c80562640c55ab2877"
+        },
+        {
+          "key": "runtimeCommit",
+          "value": "e18d1b21505423004e48b85403e3c699407e97c1"
+        },
+        {
+          "key": "serverSHA256",
+          "value": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147"
+        },
+        {
+          "key": "linkageReceiptSHA256",
+          "value": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b"
+        },
+        {
+          "key": "profileBlob",
+          "value": "096d03abcb6cda72cc33188bf0c2dcc76197eea2"
+        },
+        {
+          "key": "implementationBlob",
+          "value": "252fe820c941459d6ac4d2dd1a1de49fedf78a88"
+        },
+        {
+          "key": "scope",
+          "value": "E62-neutral-single-call"
+        }
+      ],
+      "migrationRecipeAndRegressionFixtures": "Recheck exact native source, model/profile and runtime pins; scope audit mandatory. Do not repeat neutral execution merely for registration.",
+      "lookup": {
+        "architecture": "llama",
+        "operator": "native-staged-template-token-contract",
+        "quantization": "Q4_K_M",
+        "device": "SM70",
+        "task": "neutral-native-execution"
+      }
+    },
+    {
+      "experienceId": "E62-gemma-4-12b-NATIVE",
+      "schemaVersion": "dh-model-processing-experience/v1",
+      "type": "RUNTIME_RECIPE",
+      "evidenceLevel": "NATIVE_TECH_ACTUAL",
+      "disposition": "POSITIVE",
+      "modelAndRevision": {
+        "id": "gemma-4-12b",
+        "ggufRevision": "29d097773436b69ff9feafd636ab4cf873786537"
+      },
+      "runtimeAndHardwareIdentity": {
+        "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+        "device": "SM70",
+        "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+        "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b"
+      },
+      "architectureAndTensorFingerprint": {
+        "architecture": "gemma4_unified",
+        "modelSHA256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+        "operator": "native-staged-template-token-contract"
+      },
+      "operatorAndQuantization": {
+        "operator": "native-staged-template-token-contract",
+        "quantization": "QAT_Q4_0"
+      },
+      "problemAndTrigger": "Native template and BOS contract must match exact profile before generation.",
+      "hypothesisAndAlternatives": "Universal auto-BOS assumption versus profile-specific explicit/auto-BOS metadata.",
+      "decisionAndReason": "Exact profile and runtime parity permit only the observed neutral transport path.",
+      "reusableAlgorithmOrRecipe": [
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/model-processing/native_execution.py",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/model-processing/native_execution.py",
+          "digest": "252fe820c941459d6ac4d2dd1a1de49fedf78a88"
+        },
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/model-processing/native-execution-profiles.json",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/model-processing/native-execution-profiles.json",
+          "digest": "096d03abcb6cda72cc33188bf0c2dcc76197eea2"
+        }
+      ],
+      "implementationRef": [
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/model-processing/native_execution.py",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/model-processing/native_execution.py",
+          "digest": "252fe820c941459d6ac4d2dd1a1de49fedf78a88"
+        },
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/model-processing/native-execution-profiles.json",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/model-processing/native-execution-profiles.json",
+          "digest": "096d03abcb6cda72cc33188bf0c2dcc76197eea2"
+        }
+      ],
+      "testAndEvidenceRefs": [
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/model-processing/e62-native-execution-receipt.json",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/model-processing/e62-native-execution-receipt.json",
+          "digest": "679e2a863823bf50ff8f8e54c0a614fbafebb73d",
+          "kind": "ACTUAL_NATIVE_RECEIPT"
+        }
+      ],
+      "actualOutcomeAndResourceCost": {
+        "generationCalls": 1,
+        "usage": {
+          "completion_tokens": 17,
+          "prompt_tokens": 31,
+          "total_tokens": 48,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "neutralJSONShape": false,
+        "loadSeconds": 2.006084184999054,
+        "generationSeconds": 0.35345149700151524,
+        "sharedLeaseSeconds": 6.439376524998806,
+        "sharedPeakMiB": 9473
+      },
+      "failureSignatureAndRecovery": {
+        "signature": "Fenced JSON: transport pass, raw object reject",
+        "recovery": "Keep raw output; check model/tokenizer/profile exact pins. Revalidate only affected path; no automatic redispatch."
+      },
+      "applicabilityAndContraindications": "Neutral native execution only; no business or semantic qualification; shared resource costs are not per-model additive.",
+      "confidenceAndScope": {
+        "scope": "E62-neutral-single-call",
+        "qualification": "NOT_QUALIFIED",
+        "heldout": "NOT_READ",
+        "newBusinessAdmission": false
+      },
+      "dependenciesAndInvalidationRules": [
+        {
+          "key": "architecture",
+          "value": "gemma4_unified"
+        },
+        {
+          "key": "operator",
+          "value": "native-staged-template-token-contract"
+        },
+        {
+          "key": "quantization",
+          "value": "QAT_Q4_0"
+        },
+        {
+          "key": "device",
+          "value": "SM70"
+        },
+        {
+          "key": "modelSHA256",
+          "value": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b"
+        },
+        {
+          "key": "revision",
+          "value": "29d097773436b69ff9feafd636ab4cf873786537"
+        },
+        {
+          "key": "runtimeCommit",
+          "value": "e18d1b21505423004e48b85403e3c699407e97c1"
+        },
+        {
+          "key": "serverSHA256",
+          "value": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147"
+        },
+        {
+          "key": "linkageReceiptSHA256",
+          "value": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b"
+        },
+        {
+          "key": "profileBlob",
+          "value": "096d03abcb6cda72cc33188bf0c2dcc76197eea2"
+        },
+        {
+          "key": "implementationBlob",
+          "value": "252fe820c941459d6ac4d2dd1a1de49fedf78a88"
+        },
+        {
+          "key": "scope",
+          "value": "E62-neutral-single-call"
+        }
+      ],
+      "migrationRecipeAndRegressionFixtures": "Recheck exact native source, model/profile and runtime pins; scope audit mandatory. Do not repeat neutral execution merely for registration.",
+      "lookup": {
+        "architecture": "gemma4_unified",
+        "operator": "native-staged-template-token-contract",
+        "quantization": "QAT_Q4_0",
+        "device": "SM70",
+        "task": "neutral-native-execution"
+      }
+    },
+    {
+      "experienceId": "E62-minicpm5-15b-a2.5b-NATIVE",
+      "schemaVersion": "dh-model-processing-experience/v1",
+      "type": "RUNTIME_RECIPE",
+      "evidenceLevel": "NATIVE_TECH_ACTUAL",
+      "disposition": "POSITIVE",
+      "modelAndRevision": {
+        "id": "minicpm5-15b-a2.5b",
+        "ggufRevision": "9f0e57b2c67d789c4d746ea10090653fa37886c9"
+      },
+      "runtimeAndHardwareIdentity": {
+        "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+        "device": "SM70",
+        "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+        "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b"
+      },
+      "architectureAndTensorFingerprint": {
+        "architecture": "minicpm5_moe",
+        "modelSHA256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+        "operator": "native-staged-template-token-contract"
+      },
+      "operatorAndQuantization": {
+        "operator": "native-staged-template-token-contract",
+        "quantization": "Q4_K_M"
+      },
+      "problemAndTrigger": "Native template and BOS contract must match exact profile before generation.",
+      "hypothesisAndAlternatives": "Universal auto-BOS assumption versus profile-specific explicit/auto-BOS metadata.",
+      "decisionAndReason": "Exact profile and runtime parity permit only the observed neutral transport path.",
+      "reusableAlgorithmOrRecipe": [
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/model-processing/native_execution.py",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/model-processing/native_execution.py",
+          "digest": "252fe820c941459d6ac4d2dd1a1de49fedf78a88"
+        },
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/model-processing/native-execution-profiles.json",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/model-processing/native-execution-profiles.json",
+          "digest": "096d03abcb6cda72cc33188bf0c2dcc76197eea2"
+        }
+      ],
+      "implementationRef": [
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/model-processing/native_execution.py",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/model-processing/native_execution.py",
+          "digest": "252fe820c941459d6ac4d2dd1a1de49fedf78a88"
+        },
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/model-processing/native-execution-profiles.json",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/model-processing/native-execution-profiles.json",
+          "digest": "096d03abcb6cda72cc33188bf0c2dcc76197eea2"
+        }
+      ],
+      "testAndEvidenceRefs": [
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/model-processing/e62-native-execution-receipt.json",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/model-processing/e62-native-execution-receipt.json",
+          "digest": "679e2a863823bf50ff8f8e54c0a614fbafebb73d",
+          "kind": "ACTUAL_NATIVE_RECEIPT"
+        }
+      ],
+      "actualOutcomeAndResourceCost": {
+        "generationCalls": 1,
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 31,
+          "total_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "neutralJSONShape": true,
+        "loadSeconds": 2.006542615003127,
+        "generationSeconds": 0.1262816410016967,
+        "sharedLeaseSeconds": 6.439376524998806,
+        "sharedPeakMiB": 9473
+      },
+      "failureSignatureAndRecovery": {
+        "signature": "No failure in neutral transport",
+        "recovery": "Keep raw output; check model/tokenizer/profile exact pins. Revalidate only affected path; no automatic redispatch."
+      },
+      "applicabilityAndContraindications": "Neutral native execution only; no business or semantic qualification; shared resource costs are not per-model additive.",
+      "confidenceAndScope": {
+        "scope": "E62-neutral-single-call",
+        "qualification": "NOT_QUALIFIED",
+        "heldout": "NOT_READ",
+        "newBusinessAdmission": false
+      },
+      "dependenciesAndInvalidationRules": [
+        {
+          "key": "architecture",
+          "value": "minicpm5_moe"
+        },
+        {
+          "key": "operator",
+          "value": "native-staged-template-token-contract"
+        },
+        {
+          "key": "quantization",
+          "value": "Q4_K_M"
+        },
+        {
+          "key": "device",
+          "value": "SM70"
+        },
+        {
+          "key": "modelSHA256",
+          "value": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523"
+        },
+        {
+          "key": "revision",
+          "value": "9f0e57b2c67d789c4d746ea10090653fa37886c9"
+        },
+        {
+          "key": "runtimeCommit",
+          "value": "e18d1b21505423004e48b85403e3c699407e97c1"
+        },
+        {
+          "key": "serverSHA256",
+          "value": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147"
+        },
+        {
+          "key": "linkageReceiptSHA256",
+          "value": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b"
+        },
+        {
+          "key": "profileBlob",
+          "value": "096d03abcb6cda72cc33188bf0c2dcc76197eea2"
+        },
+        {
+          "key": "implementationBlob",
+          "value": "252fe820c941459d6ac4d2dd1a1de49fedf78a88"
+        },
+        {
+          "key": "scope",
+          "value": "E62-neutral-single-call"
+        }
+      ],
+      "migrationRecipeAndRegressionFixtures": "Recheck exact native source, model/profile and runtime pins; scope audit mandatory. Do not repeat neutral execution merely for registration.",
+      "lookup": {
+        "architecture": "minicpm5_moe",
+        "operator": "native-staged-template-token-contract",
+        "quantization": "Q4_K_M",
+        "device": "SM70",
+        "task": "neutral-native-execution"
+      }
+    },
+    {
+      "experienceId": "E61-CPM2-BOS-NEG",
+      "schemaVersion": "dh-model-processing-experience/v1",
+      "type": "FAILURE_RECOVERY",
+      "evidenceLevel": "NATIVE_TECH_ACTUAL",
+      "disposition": "NEGATIVE",
+      "modelAndRevision": {
+        "id": "minicpm5-2b",
+        "ggufRevision": "8ad02b786ab81e33d465e1c80562640c55ab2877"
+      },
+      "runtimeAndHardwareIdentity": {
+        "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+        "device": "SM70",
+        "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+        "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b"
+      },
+      "architectureAndTensorFingerprint": {
+        "architecture": "llama",
+        "modelSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+        "operator": "native-staged-template-token-contract"
+      },
+      "operatorAndQuantization": {
+        "operator": "native-staged-template-token-contract",
+        "quantization": "Q4_K_M"
+      },
+      "problemAndTrigger": "Native template and BOS contract must match exact profile before generation.",
+      "hypothesisAndAlternatives": "Universal auto-BOS assumption versus profile-specific explicit/auto-BOS metadata.",
+      "decisionAndReason": "Reject original auto-BOS assumption; no generation occurred.",
+      "reusableAlgorithmOrRecipe": [
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/model-processing/native_execution.py",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/model-processing/native_execution.py",
+          "digest": "252fe820c941459d6ac4d2dd1a1de49fedf78a88"
+        },
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/model-processing/native-execution-profiles.json",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/model-processing/native-execution-profiles.json",
+          "digest": "096d03abcb6cda72cc33188bf0c2dcc76197eea2"
+        }
+      ],
+      "implementationRef": [
+        {
+          "commit": "21d7b200502fef2604b40fb33c217b93a661f766",
+          "path": "examples/evolution/decision-model/model-processing/native_execution.py",
+          "ref": "21d7b200502fef2604b40fb33c217b93a661f766:examples/evolution/decision-model/model-processing/native_execution.py",
+          "digest": "07ae3d199c49dae5904ce1188d9e9747e6912f67"
+        },
+        {
+          "commit": "21d7b200502fef2604b40fb33c217b93a661f766",
+          "path": "examples/evolution/decision-model/model-processing/native-execution-profiles.json",
+          "ref": "21d7b200502fef2604b40fb33c217b93a661f766:examples/evolution/decision-model/model-processing/native-execution-profiles.json",
+          "digest": "f00476ce6749455d72fe6e6db44cb9ad866a9268"
+        },
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/model-processing/native_execution.py",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/model-processing/native_execution.py",
+          "digest": "252fe820c941459d6ac4d2dd1a1de49fedf78a88"
+        },
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/model-processing/native-execution-profiles.json",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/model-processing/native-execution-profiles.json",
+          "digest": "096d03abcb6cda72cc33188bf0c2dcc76197eea2"
+        }
+      ],
+      "testAndEvidenceRefs": [
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/model-processing/e61-negative-receipt.json",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/model-processing/e61-negative-receipt.json",
+          "digest": "6f2c6345df9cdd2e17143a7ee62c580aeda6869b",
+          "kind": "ACTUAL_NATIVE_RECEIPT"
+        }
+      ],
+      "actualOutcomeAndResourceCost": {
+        "generationCalls": 0,
+        "gpuWallSeconds": 1.240188838,
+        "peakMiB": 2175,
+        "scope": "historical E61 failed attempt"
+      },
+      "failureSignatureAndRecovery": {
+        "signature": "BOS contract mismatch before generation",
+        "recovery": "Keep raw output; check model/tokenizer/profile exact pins. Revalidate only affected path; no automatic redispatch."
+      },
+      "applicabilityAndContraindications": "Neutral native execution only; no business or semantic qualification; shared resource costs are not per-model additive. Historical failure implementation and corrected recovery are separately pinned; not a current failure.",
+      "confidenceAndScope": {
+        "scope": "E61-explicit-BOS-negative",
+        "qualification": "NOT_QUALIFIED",
+        "heldout": "NOT_READ",
+        "newBusinessAdmission": false
+      },
+      "dependenciesAndInvalidationRules": [
+        {
+          "key": "architecture",
+          "value": "llama"
+        },
+        {
+          "key": "operator",
+          "value": "native-staged-template-token-contract"
+        },
+        {
+          "key": "quantization",
+          "value": "Q4_K_M"
+        },
+        {
+          "key": "device",
+          "value": "SM70"
+        },
+        {
+          "key": "modelSHA256",
+          "value": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd"
+        },
+        {
+          "key": "revision",
+          "value": "8ad02b786ab81e33d465e1c80562640c55ab2877"
+        },
+        {
+          "key": "runtimeCommit",
+          "value": "e18d1b21505423004e48b85403e3c699407e97c1"
+        },
+        {
+          "key": "serverSHA256",
+          "value": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147"
+        },
+        {
+          "key": "linkageReceiptSHA256",
+          "value": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b"
+        },
+        {
+          "key": "profileBlob",
+          "value": "f00476ce6749455d72fe6e6db44cb9ad866a9268"
+        },
+        {
+          "key": "implementationBlob",
+          "value": "07ae3d199c49dae5904ce1188d9e9747e6912f67"
+        },
+        {
+          "key": "scope",
+          "value": "E61-explicit-BOS-negative"
+        },
+        {
+          "key": "recoveryImplementationBlob",
+          "value": "252fe820c941459d6ac4d2dd1a1de49fedf78a88"
+        },
+        {
+          "key": "recoveryProfileBlob",
+          "value": "096d03abcb6cda72cc33188bf0c2dcc76197eea2"
+        }
+      ],
+      "migrationRecipeAndRegressionFixtures": "Recheck exact native source, model/profile and runtime pins; scope audit mandatory. Do not repeat neutral execution merely for registration.",
+      "lookup": {
+        "architecture": "llama",
+        "operator": "native-staged-template-token-contract",
+        "quantization": "Q4_K_M",
+        "device": "SM70",
+        "task": "neutral-native-execution"
+      }
+    },
+    {
+      "experienceId": "E63-SHARED",
+      "schemaVersion": "dh-model-processing-experience/v1",
+      "type": "RUNTIME_RECIPE",
+      "evidenceLevel": "FIXTURE_TEST",
+      "disposition": "POSITIVE",
+      "modelAndRevision": {
+        "id": "NO_MODEL_EXECUTED",
+        "revision": "fixture-only"
+      },
+      "runtimeAndHardwareIdentity": {
+        "runtime": "Node24.21.0",
+        "device": "CPU"
+      },
+      "architectureAndTensorFingerprint": {
+        "architecture": "shared-protocol",
+        "operator": "raw-boundary",
+        "tensor": "NOT_APPLICABLE"
+      },
+      "operatorAndQuantization": {
+        "operator": "raw-boundary",
+        "quantization": "NOT_APPLICABLE"
+      },
+      "problemAndTrigger": "Shared staged execution requires independent protocol boundary evidence.",
+      "hypothesisAndAlternatives": "Reuse common guards and bounded stage lifecycle without model-specific duplication.",
+      "decisionAndReason": "Raw syntax acceptance separated from transport and semantics; historical 2/3 raw accepted.",
+      "reusableAlgorithmOrRecipe": [
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/r54-matched-eval/raw-model-boundary.mjs",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/r54-matched-eval/raw-model-boundary.mjs",
+          "digest": "68494b597346f081bb8d184a17542b13fc648301"
+        }
+      ],
+      "implementationRef": [
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/r54-matched-eval/raw-model-boundary.mjs",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/r54-matched-eval/raw-model-boundary.mjs",
+          "digest": "68494b597346f081bb8d184a17542b13fc648301"
+        }
+      ],
+      "testAndEvidenceRefs": [
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/r54-matched-eval/e63-raw-boundary-receipt.json",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/r54-matched-eval/e63-raw-boundary-receipt.json",
+          "digest": "9f6ac264b129b4be90f72bf5c010d9290d73165d",
+          "kind": "FIXTURE"
+        }
+      ],
+      "actualOutcomeAndResourceCost": {
+        "tests": 7,
+        "passed": 7,
+        "newModelCalls": 0,
+        "actualSDKCalls": 0,
+        "gpuAttempts": 0
+      },
+      "failureSignatureAndRecovery": {
+        "signature": "Fixture only; real integration not established.",
+        "recovery": "Preserve separate actual model/SDK admission; do not infer semantic quality."
+      },
+      "applicabilityAndContraindications": "Only the exact fixture scope; not native runtime or business evidence.",
+      "confidenceAndScope": {
+        "scope": "E63-CPU-fixture-only",
+        "qualification": "NOT_QUALIFIED",
+        "heldout": "NOT_READ",
+        "newBusinessAdmission": false
+      },
+      "dependenciesAndInvalidationRules": [
+        {
+          "key": "architecture",
+          "value": "shared-protocol"
+        },
+        {
+          "key": "operator",
+          "value": "raw-boundary"
+        },
+        {
+          "key": "quantization",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "key": "device",
+          "value": "CPU"
+        },
+        {
+          "key": "task",
+          "value": "staged-transport-fixture"
+        },
+        {
+          "key": "implementationBlob",
+          "value": "68494b597346f081bb8d184a17542b13fc648301"
+        },
+        {
+          "key": "receiptBlob",
+          "value": "9f6ac264b129b4be90f72bf5c010d9290d73165d"
+        },
+        {
+          "key": "scope",
+          "value": "E63-CPU-fixture-only"
+        }
+      ],
+      "migrationRecipeAndRegressionFixtures": "Revalidate affected protocol on code/receipt drift; scope audit required.",
+      "lookup": {
+        "architecture": "shared-protocol",
+        "operator": "raw-boundary",
+        "quantization": "NOT_APPLICABLE",
+        "device": "CPU",
+        "task": "staged-transport-fixture"
+      }
+    },
+    {
+      "experienceId": "E64-SHARED",
+      "schemaVersion": "dh-model-processing-experience/v1",
+      "type": "RUNTIME_RECIPE",
+      "evidenceLevel": "FIXTURE_TEST",
+      "disposition": "POSITIVE",
+      "modelAndRevision": {
+        "id": "NO_MODEL_EXECUTED",
+        "revision": "fixture-only"
+      },
+      "runtimeAndHardwareIdentity": {
+        "runtime": "Node24.21.0",
+        "device": "CPU"
+      },
+      "architectureAndTensorFingerprint": {
+        "architecture": "shared-protocol",
+        "operator": "tm01-boundary-composition",
+        "tensor": "NOT_APPLICABLE"
+      },
+      "operatorAndQuantization": {
+        "operator": "tm01-boundary-composition",
+        "quantization": "NOT_APPLICABLE"
+      },
+      "problemAndTrigger": "Shared staged execution requires independent protocol boundary evidence.",
+      "hypothesisAndAlternatives": "Reuse common guards and bounded stage lifecycle without model-specific duplication.",
+      "decisionAndReason": "Preserve stage evidence after draft failure; fixture host not actual SDK.",
+      "reusableAlgorithmOrRecipe": [
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/r54-matched-eval/boundary-composition.mjs",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/r54-matched-eval/boundary-composition.mjs",
+          "digest": "9a4c02a6d946ae5654c98087e795adc2e4e5f58d"
+        }
+      ],
+      "implementationRef": [
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/r54-matched-eval/boundary-composition.mjs",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/r54-matched-eval/boundary-composition.mjs",
+          "digest": "9a4c02a6d946ae5654c98087e795adc2e4e5f58d"
+        }
+      ],
+      "testAndEvidenceRefs": [
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/r54-matched-eval/e64-boundary-composition-receipt.json",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/r54-matched-eval/e64-boundary-composition-receipt.json",
+          "digest": "0b6b0f8eedc7bb544714577a159c01785040f506",
+          "kind": "FIXTURE"
+        }
+      ],
+      "actualOutcomeAndResourceCost": {
+        "tests": 19,
+        "passed": 19,
+        "newModelCalls": 0,
+        "actualSDKCalls": 0,
+        "gpuAttempts": 0
+      },
+      "failureSignatureAndRecovery": {
+        "signature": "Fixture only; real integration not established.",
+        "recovery": "Preserve separate actual model/SDK admission; do not infer semantic quality."
+      },
+      "applicabilityAndContraindications": "Only the exact fixture scope; not native runtime or business evidence.",
+      "confidenceAndScope": {
+        "scope": "E64-CPU-fixture-only",
+        "qualification": "NOT_QUALIFIED",
+        "heldout": "NOT_READ",
+        "newBusinessAdmission": false
+      },
+      "dependenciesAndInvalidationRules": [
+        {
+          "key": "architecture",
+          "value": "shared-protocol"
+        },
+        {
+          "key": "operator",
+          "value": "tm01-boundary-composition"
+        },
+        {
+          "key": "quantization",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "key": "device",
+          "value": "CPU"
+        },
+        {
+          "key": "task",
+          "value": "staged-transport-fixture"
+        },
+        {
+          "key": "implementationBlob",
+          "value": "9a4c02a6d946ae5654c98087e795adc2e4e5f58d"
+        },
+        {
+          "key": "receiptBlob",
+          "value": "0b6b0f8eedc7bb544714577a159c01785040f506"
+        },
+        {
+          "key": "scope",
+          "value": "E64-CPU-fixture-only"
+        }
+      ],
+      "migrationRecipeAndRegressionFixtures": "Revalidate affected protocol on code/receipt drift; scope audit required.",
+      "lookup": {
+        "architecture": "shared-protocol",
+        "operator": "tm01-boundary-composition",
+        "quantization": "NOT_APPLICABLE",
+        "device": "CPU",
+        "task": "staged-transport-fixture"
+      }
+    },
+    {
+      "experienceId": "E65-SHARED",
+      "schemaVersion": "dh-model-processing-experience/v1",
+      "type": "RUNTIME_RECIPE",
+      "evidenceLevel": "FIXTURE_TEST",
+      "disposition": "POSITIVE",
+      "modelAndRevision": {
+        "id": "NO_MODEL_EXECUTED",
+        "revision": "fixture-only"
+      },
+      "runtimeAndHardwareIdentity": {
+        "runtime": "Python3.12.3",
+        "device": "CPU"
+      },
+      "architectureAndTensorFingerprint": {
+        "architecture": "shared-protocol",
+        "operator": "staged-http-transport",
+        "tensor": "NOT_APPLICABLE"
+      },
+      "operatorAndQuantization": {
+        "operator": "staged-http-transport",
+        "quantization": "NOT_APPLICABLE"
+      },
+      "problemAndTrigger": "Shared staged execution requires independent protocol boundary evidence.",
+      "hypothesisAndAlternatives": "Reuse common guards and bounded stage lifecycle without model-specific duplication.",
+      "decisionAndReason": "Actual loopback HTTP fixture; token contract and attempt accounting, no retry.",
+      "reusableAlgorithmOrRecipe": [
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/model-processing/staged_transport.py",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/model-processing/staged_transport.py",
+          "digest": "fc9f0a397359e546f6871d98fd1b3ebc486c40da"
+        }
+      ],
+      "implementationRef": [
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/model-processing/staged_transport.py",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/model-processing/staged_transport.py",
+          "digest": "fc9f0a397359e546f6871d98fd1b3ebc486c40da"
+        }
+      ],
+      "testAndEvidenceRefs": [
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/model-processing/e65-staged-transport-receipt.json",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/model-processing/e65-staged-transport-receipt.json",
+          "digest": "11f2ae2015246d917878b447ae946ae45cd8673d",
+          "kind": "FIXTURE"
+        }
+      ],
+      "actualOutcomeAndResourceCost": {
+        "tests": 10,
+        "passed": 10,
+        "newModelCalls": 0,
+        "actualSDKCalls": 0,
+        "gpuAttempts": 0
+      },
+      "failureSignatureAndRecovery": {
+        "signature": "Fixture only; real integration not established.",
+        "recovery": "Preserve separate actual model/SDK admission; do not infer semantic quality."
+      },
+      "applicabilityAndContraindications": "Only the exact fixture scope; not native runtime or business evidence.",
+      "confidenceAndScope": {
+        "scope": "E65-CPU-fixture-only",
+        "qualification": "NOT_QUALIFIED",
+        "heldout": "NOT_READ",
+        "newBusinessAdmission": false
+      },
+      "dependenciesAndInvalidationRules": [
+        {
+          "key": "architecture",
+          "value": "shared-protocol"
+        },
+        {
+          "key": "operator",
+          "value": "staged-http-transport"
+        },
+        {
+          "key": "quantization",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "key": "device",
+          "value": "CPU"
+        },
+        {
+          "key": "task",
+          "value": "staged-transport-fixture"
+        },
+        {
+          "key": "implementationBlob",
+          "value": "fc9f0a397359e546f6871d98fd1b3ebc486c40da"
+        },
+        {
+          "key": "receiptBlob",
+          "value": "11f2ae2015246d917878b447ae946ae45cd8673d"
+        },
+        {
+          "key": "scope",
+          "value": "E65-CPU-fixture-only"
+        }
+      ],
+      "migrationRecipeAndRegressionFixtures": "Revalidate affected protocol on code/receipt drift; scope audit required.",
+      "lookup": {
+        "architecture": "shared-protocol",
+        "operator": "staged-http-transport",
+        "quantization": "NOT_APPLICABLE",
+        "device": "CPU",
+        "task": "staged-transport-fixture"
+      }
+    },
+    {
+      "experienceId": "E66-SHARED",
+      "schemaVersion": "dh-model-processing-experience/v1",
+      "type": "RUNTIME_RECIPE",
+      "evidenceLevel": "FIXTURE_TEST",
+      "disposition": "POSITIVE",
+      "modelAndRevision": {
+        "id": "NO_MODEL_EXECUTED",
+        "revision": "fixture-only"
+      },
+      "runtimeAndHardwareIdentity": {
+        "runtime": "Python3.12.3",
+        "device": "CPU"
+      },
+      "architectureAndTensorFingerprint": {
+        "architecture": "shared-protocol",
+        "operator": "owned-stage-lifecycle",
+        "tensor": "NOT_APPLICABLE"
+      },
+      "operatorAndQuantization": {
+        "operator": "owned-stage-lifecycle",
+        "quantization": "NOT_APPLICABLE"
+      },
+      "problemAndTrigger": "Shared staged execution requires independent protocol boundary evidence.",
+      "hypothesisAndAlternatives": "Reuse common guards and bounded stage lifecycle without model-specific duplication.",
+      "decisionAndReason": "CPU subprocess fixture; absolute main-thread work deadline, direct-child cleanup.",
+      "reusableAlgorithmOrRecipe": [
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/model-processing/owned_stages.py",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/model-processing/owned_stages.py",
+          "digest": "7fea5ebf620cea4c39b26a6528059042b1b94e7e"
+        }
+      ],
+      "implementationRef": [
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/model-processing/owned_stages.py",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/model-processing/owned_stages.py",
+          "digest": "7fea5ebf620cea4c39b26a6528059042b1b94e7e"
+        }
+      ],
+      "testAndEvidenceRefs": [
+        {
+          "commit": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4",
+          "path": "examples/evolution/decision-model/model-processing/e66-owned-stages-receipt.json",
+          "ref": "56a26d7b78a3c4437c3ab95bb9203b039cd101a4:examples/evolution/decision-model/model-processing/e66-owned-stages-receipt.json",
+          "digest": "d7dbbcb3d2064873932c15e99952f83c02eab23b",
+          "kind": "FIXTURE"
+        }
+      ],
+      "actualOutcomeAndResourceCost": {
+        "tests": 19,
+        "passed": 19,
+        "newModelCalls": 0,
+        "actualSDKCalls": 0,
+        "gpuAttempts": 0
+      },
+      "failureSignatureAndRecovery": {
+        "signature": "Fixture only; real integration not established.",
+        "recovery": "Preserve separate actual model/SDK admission; do not infer semantic quality."
+      },
+      "applicabilityAndContraindications": "Only the exact fixture scope; not native runtime or business evidence.",
+      "confidenceAndScope": {
+        "scope": "E66-CPU-fixture-only",
+        "qualification": "NOT_QUALIFIED",
+        "heldout": "NOT_READ",
+        "newBusinessAdmission": false
+      },
+      "dependenciesAndInvalidationRules": [
+        {
+          "key": "architecture",
+          "value": "shared-protocol"
+        },
+        {
+          "key": "operator",
+          "value": "owned-stage-lifecycle"
+        },
+        {
+          "key": "quantization",
+          "value": "NOT_APPLICABLE"
+        },
+        {
+          "key": "device",
+          "value": "CPU"
+        },
+        {
+          "key": "task",
+          "value": "staged-transport-fixture"
+        },
+        {
+          "key": "implementationBlob",
+          "value": "7fea5ebf620cea4c39b26a6528059042b1b94e7e"
+        },
+        {
+          "key": "receiptBlob",
+          "value": "d7dbbcb3d2064873932c15e99952f83c02eab23b"
+        },
+        {
+          "key": "scope",
+          "value": "E66-CPU-fixture-only"
+        }
+      ],
+      "migrationRecipeAndRegressionFixtures": "Revalidate affected protocol on code/receipt drift; scope audit required.",
+      "lookup": {
+        "architecture": "shared-protocol",
+        "operator": "owned-stage-lifecycle",
+        "quantization": "NOT_APPLICABLE",
+        "device": "CPU",
+        "task": "staged-transport-fixture"
+      }
+    }
+  ]
+}
