@@ -150,15 +150,26 @@ def self_test(dense,moe):
     rejects("oversized rank",lambda:target_plan(dense,4096),"RANK_EXCEEDS_DIMENSION")
     return {"status":"PASS","checks":len(checks),"cases":checks,"scope":"ACTUAL_DIRECTORY_BASED_PLANNING_AND_SYNTHETIC_MUTATIONS_ONLY"}
 
-def main(receipt):
-    by={m["model"]:m["inventory"] for m in receipt["models"]}
-    d=by["minicpm5-2b"];m=by["minicpm5-15b-a2.5b"]
-    return {"tests":self_test(d,m),"plans":{k:target_plan(v) for k,v in by.items()},
-            "migration":[migration(m,d),migration(d,m)]}
+def main(receipt,regression=False):
+    models=receipt["models"]
+    by={m["model"]:m["inventory"] for m in models}
+    require(len(by)==len(models) and len(by)>0,"MODEL_SET")
+    plans={}
+    unsupported={}
+    for k,v in by.items():
+        try:
+            plans[k]=target_plan(v)
+        except ValueError as e:
+            unsupported[k]=str(e)
+    return {"tests":self_test(by["minicpm5-2b"],by["minicpm5-15b-a2.5b"]) if regression else "NOT_RUN",
+            "plans":plans,"blockedModels":unsupported,
+            "migration":[{"sourceModel":a,"targetModel":b,**migration(by[a],by[b])}
+                         for a in plans for b in plans if a!=b]}
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("receipt")
+    p.add_argument("--dense-moe-regression",action="store_true")
     a=p.parse_args()
     with open(a.receipt,encoding="utf8") as f:
-        print(json.dumps(main(json.load(f)),indent=2,sort_keys=True))
+        print(json.dumps(main(json.load(f),a.dense_moe_regression),indent=2,sort_keys=True))
