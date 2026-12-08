@@ -10201,7 +10201,12 @@
         "G12-A06": "TECH_PASS_SCOPED_ACTUAL_LAST_FFN_DOWN_FIT_AND_NATIVE_RELOAD",
         "G12-A08": "TECH_PASS_SCOPED_LAST_FFN_DOWN_GGUF_NATIVE_RELOAD",
         "G12-A07": "SCOPED_INTERNAL_LORA_EVIDENCE_REUSED_NO_ADDITIONAL_SWEEP",
-        "G12-A10": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED_BUSINESS_PENDING"
+        "G12-A10": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED_BUSINESS_PENDING",
+        "CPM15-A02": "PASS_SCOPED_STATIC_PRECHECK",
+        "CPM15-A03": "TECH_PASS_HISTORICAL_EXACT_CURRENT_REUSE",
+        "CPM15-A04": "PARTIAL_HISTORICAL_SHORT_LONG_PERF_NATIVE_TEMPLATE_EOG_PENDING",
+        "CPM15-A05": "PARTIAL_HISTORICAL_COMPILER_NEUTRAL_MASK_RECONCILIATION_PENDING",
+        "CPM15-A10": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED_BUSINESS_PENDING"
       },
       "cpm2A03": {
         "status": "TECH_PASS",
@@ -10595,6 +10600,32 @@
         "dispatch": "NO_GPU_REDISPATCH_MATCHING_HISTORICAL_TERMINAL",
         "next": "Reconcile A02/C02 applicable static prerequisites and scoped A03 reuse; inventory historical adapter evidence; distinct gaps only",
         "qualification": "NOT_QUALIFIED"
+      },
+      "cpm15HistoricalTechnicalReuse": {
+        "status": "SCOPED_HISTORICAL_TECHNICAL_EVIDENCE_RECONCILED",
+        "path": "examples/evolution/decision-model/model-processing/r54-cpm15-technical-reuse.json",
+        "blob": "48d811265d8e7d91c2b458b9afdc480572323809",
+        "recipePath": "examples/evolution/decision-model/model-processing/r54-cpm15-technical-recipe.md",
+        "recipeBlob": "f63b67a93cf08559c640c7f60460898a10eb6057",
+        "job": "job_01M9AQVMTA00M0A84W4T9Z7BPZ",
+        "exitCode": 0,
+        "fixtureTests": "8/8",
+        "currentAssetHashes": "5/5",
+        "priorNativeReceiptBlob": "8e80fe09ef2526b68f77c647bfd153f0cfef0d11",
+        "scope": {
+          "A02": "PASS_SCOPED_STATIC_PRECHECK",
+          "C02": "Applicable A03 acquisition/runtime/trace prerequisites verified; not global C02 closure",
+          "A03": "TECH_PASS_HISTORICAL_EXACT_CURRENT_REUSE",
+          "A04": "PARTIAL_HISTORICAL_SHORT_LONG_PERF_NATIVE_TEMPLATE_EOG_RECONCILIATION_PENDING",
+          "A05": "PARTIAL_HISTORICAL_COMPILER_NEUTRAL_NATIVE_MASK_RECONCILIATION_PENDING",
+          "A06": "PARTIAL_HISTORICAL_HEAD_FIT_PASS_ZERO_SCALE_AND_A05_PREREQUISITE_RECONCILIATION_PENDING",
+          "A07": "HISTORICAL_TECH_EVIDENCE_AVAILABLE_NOT_NEW_DISPATCH",
+          "A08": "HISTORICAL_RELOAD_EVIDENCE_AVAILABLE_NOT_NEW_DISPATCH",
+          "A10": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED"
+        },
+        "dispatch": "A03_CLOSED_ON_MATCHING_HISTORICAL_PASS_NO_REDISPATCH",
+        "qualification": "NOT_QUALIFIED",
+        "next": "A04/A05 targeted native template/mask audit, then consume eligible A06/A07/A08 exact evidence; C03 and domain lanes independent"
       }
     },
     "nativeDependencyMutation": "NONE",

@@ -1,0 +1,128 @@
+{
+  "schema": "dh-r54-cpm15-technical-reuse/v1",
+  "status": "SCOPED_HISTORICAL_TECHNICAL_EVIDENCE_RECONCILED",
+  "sourceHead": "a0dbe49cc24bad5321c0aa05e0887f333db3dbc6",
+  "job": "job_01M9AQVMTA00M0A84W4T9Z7BPZ",
+  "exitCode": 0,
+  "command": "set -euo pipefail\nR=kaicreator-mm/domain-harness; H=a0dbe49cc24bad5321c0aa05e0887f333db3dbc6\nD=$(mktemp -d /tmp/dh-e50.XXXXXX); trap 'rm -rf \"$D\"' EXIT\nexport R H D\npython3 - <<'PY'\nimport os, pathlib, subprocess,json,base64,hashlib\nd=pathlib.Path(os.environ[\"D\"]);p=\"examples/evolution/decision-model/r53-modern-dm2/\"\nfor n in [\"m154_runtime.py\",\"m154_mc03.py\",\"test_m154_runtime.py\"]:\n r=json.loads(subprocess.check_output([\"gh\",\"api\",f\"repos/{os.environ['R']}/contents/{p+n}?ref={os.environ['H']}\"]))\n b=base64.b64decode(r[\"content\"]);assert hashlib.sha1(b\"blob \"+str(len(b)).encode()+b\"\\0\"+b).hexdigest()==r[\"sha\"];(d/n).write_bytes(b);print(\"PIN\",n,r[\"sha\"],hashlib.sha256(b).hexdigest())\nPY\n(cd \"$D\"; python3 -m unittest -v test_m154_runtime.py)\nssh -o BatchMode=yes -o ConnectTimeout=10 -p 22022 cc@localhost 'python3 -' <<'PY'\nimport pathlib,hashlib,json\nv=pathlib.Path.home()/\".cache/domain-harness/v01110\"\npins={\n\"m154-minicpm5-runtime/llama.cpp-e18d1b21505423004e48b85403e3c699407e97c1/src/models/minicpm5-moe.cpp\":\"bd38e09c10863307ba4cc4a2daee5e85eaab7df56ee0c517d469f8c1b2a3ca58\",\n\"m165-head/attempt-1/adapter.gguf\":\"039baa261fdef8494290e34545866260d872b30526183ca742cdf6976a9b0b9f\",\n\"m179/bundle.lZpgHW/fit/head-ce/adapter.gguf\":\"647a59abc262e8a328594d5c5b8f2019dd2fd38a9d42f4b0569de8ba00edba0e\",\n\"m179/bundle.lZpgHW/fit/head/adapter.gguf\":\"bc211c69122d7961bedb6d82d0dcb717b250061a4b988d6b3da619f9b88ab203\",\n\"m179/bundle.lZpgHW/fit/internal/adapter.gguf\":\"8a9174a714e102a1b040a6f870b57655e2e3d65ca9a26d325e8fbebc1ae25614\"}\nout=[]\nfor name,want in pins.items():\n p=v/name\n if not p.is_file():out.append(dict(path=name,status=\"MISSING\"));continue\n b=p.read_bytes();h=hashlib.sha256(b).hexdigest()\n out.append(dict(path=name,sha256=h,bytes=len(b),status=\"PASS\" if h==want else \"MISMATCH\"))\nprint(json.dumps(dict(status=\"PASS\" if all(x[\"status\"]==\"PASS\" for x in out) else \"BLOCKED\",assets=out,gpu=\"NOT_RUN\",fit=\"NOT_RUN\")),flush=True)\nassert all(x[\"status\"]==\"PASS\" for x in out)\nPY",
+  "actual": {
+    "status": "PASS",
+    "assets": [
+      {
+        "path": "m154-minicpm5-runtime/llama.cpp-e18d1b21505423004e48b85403e3c699407e97c1/src/models/minicpm5-moe.cpp",
+        "sha256": "bd38e09c10863307ba4cc4a2daee5e85eaab7df56ee0c517d469f8c1b2a3ca58",
+        "bytes": 8931,
+        "status": "PASS"
+      },
+      {
+        "path": "m165-head/attempt-1/adapter.gguf",
+        "sha256": "039baa261fdef8494290e34545866260d872b30526183ca742cdf6976a9b0b9f",
+        "bytes": 2122048,
+        "status": "PASS"
+      },
+      {
+        "path": "m179/bundle.lZpgHW/fit/head-ce/adapter.gguf",
+        "sha256": "647a59abc262e8a328594d5c5b8f2019dd2fd38a9d42f4b0569de8ba00edba0e",
+        "bytes": 2122048,
+        "status": "PASS"
+      },
+      {
+        "path": "m179/bundle.lZpgHW/fit/head/adapter.gguf",
+        "sha256": "bc211c69122d7961bedb6d82d0dcb717b250061a4b988d6b3da619f9b88ab203",
+        "bytes": 2122048,
+        "status": "PASS"
+      },
+      {
+        "path": "m179/bundle.lZpgHW/fit/internal/adapter.gguf",
+        "sha256": "8a9174a714e102a1b040a6f870b57655e2e3d65ca9a26d325e8fbebc1ae25614",
+        "bytes": 98656,
+        "status": "PASS"
+      }
+    ],
+    "gpu": "NOT_RUN",
+    "fit": "NOT_RUN"
+  },
+  "runtimeFixture": {
+    "passed": 8,
+    "total": 8,
+    "log": "test_all (test_m154_runtime.Test.test_all) ... ok\ntest_driver_reserved_headroom (test_m154_runtime.Test.test_driver_reserved_headroom) ... ok\ntest_flags (test_m154_runtime.Test.test_flags) ... ok\ntest_host_kv (test_m154_runtime.Test.test_host_kv) ... ok\ntest_host_weight (test_m154_runtime.Test.test_host_weight) ... ok\ntest_incomplete_layers (test_m154_runtime.Test.test_incomplete_layers) ... ok\ntest_small_weights (test_m154_runtime.Test.test_small_weights) ... ok\ntest_trace_logging (test_m154_runtime.Test.test_trace_logging) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.002s\n\nOK\n",
+    "sourcePins": "PIN m154_runtime.py 5a5fbd79a65d70635229d491b56721aca1538056 f4c1fd52c8eafe22b562751f1ac252347979162489039589a75218a85d368d19\nPIN m154_mc03.py 47195a2708ff9a23e400fe775bb3fc2c3335b3c2 d4140e0eb1adf31a7e1a7fbc3f613260e962caa6ba953f0bdbf3edd0932e447f\nPIN test_m154_runtime.py 480b325fde5466829c80ed8d97a6a4569b92dc2f f5f450ccb0c604c805a4b1518dfb6a45e867543963f0a6c2079feda930b6a46d\n",
+    "firstAttempt": {
+      "job": "job_01M9AQTR8Q00MBYA4T1PCWGZF0",
+      "exit": 1,
+      "reason": "Temporary test staging omitted m154_mc03 import; test never reached assertions",
+      "repair": "Stage exact existing dependency; no source/test/gate change"
+    }
+  },
+  "pins": {
+    "m153": "147af619a25a49e73c50ddaabb2309b0f4ca6c53",
+    "m158": "8e80fe09ef2526b68f77c647bfd153f0cfef0d11",
+    "m165": "5f4f14921839921949a75bd8067394510fddc213",
+    "m172": "4ba3c772950c8e9ca620dcaa076295b51bf456f7",
+    "m175": "836547628c6217bc83de147f11ba1f695990d506",
+    "m179": "71c274dd82e293979252ddfa2c7a5f7bf0d2802d",
+    "m180": "eaa1d61b4f456ab6a9a2651f2e0912444b70238e",
+    "architecture": "a4d1a4ff6b3a3246c378acab03f8a2e432a61ce8",
+    "currentness": "2ce1293d806449ed6bf895e67a65613a78ed45bc"
+  },
+  "scope": {
+    "A02": "PASS_SCOPED_STATIC_PRECHECK",
+    "C02": "Applicable A03 acquisition/runtime/trace prerequisites verified; not global C02 closure",
+    "A03": "TECH_PASS_HISTORICAL_EXACT_CURRENT_REUSE",
+    "A04": "PARTIAL_HISTORICAL_SHORT_LONG_PERF_NATIVE_TEMPLATE_EOG_RECONCILIATION_PENDING",
+    "A05": "PARTIAL_HISTORICAL_COMPILER_NEUTRAL_NATIVE_MASK_RECONCILIATION_PENDING",
+    "A06": "PARTIAL_HISTORICAL_HEAD_FIT_PASS_ZERO_SCALE_AND_A05_PREREQUISITE_RECONCILIATION_PENDING",
+    "A07": "HISTORICAL_TECH_EVIDENCE_AVAILABLE_NOT_NEW_DISPATCH",
+    "A08": "HISTORICAL_RELOAD_EVIDENCE_AVAILABLE_NOT_NEW_DISPATCH",
+    "A10": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED"
+  },
+  "historical": {
+    "native": {
+      "layers": "29/29",
+      "context": 4096,
+      "shortTokens": 24,
+      "longTokens": 2495,
+      "peakMiB": 9541,
+      "headroomMiB": 6604,
+      "wallSeconds": 5.7584761850012,
+      "reloadPass": true
+    },
+    "head": {
+      "rank": 4,
+      "params": 530432,
+      "updates": 12,
+      "trainCE": [
+        0.21640270948410034,
+        0.06489233672618866
+      ],
+      "maxAbsPredictedVsReloaded": 0.0000019073486328125,
+      "hiddenMaxAbs": 0
+    },
+    "internal": {
+      "q8Absolute": "2/2",
+      "q8Delta": "4/4",
+      "fp32Absolute": "0/2",
+      "fp32Delta": "0/4",
+      "m172Joint": [
+        3,
+        3
+      ],
+      "m179Joint": [
+        9,
+        10
+      ],
+      "m179AllAdaptedSame": true,
+      "m179AcceptedSteps": 6,
+      "m179PreflightRejected": 1,
+      "m179ZeroScaleExact": true,
+      "m180ReplayBranches": 216,
+      "m180ReplayPositions": 1296,
+      "m180ReplayScoreError": 0
+    }
+  },
+  "newGPU": 0,
+  "newFit": 0,
+  "newBusiness": 0,
+  "heldout": "NOT_READ",
+  "qualification": "NOT_QUALIFIED"
+}
