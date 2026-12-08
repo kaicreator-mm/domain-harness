@@ -1,0 +1,7 @@
+# R5.5 next-domain native source preflight
+
+Exact source reuse: repair-quote.ts blob 1908d836d148755ecf3f7bbd036e084d521ce63e and air-quality.ts blob d78bafc99a07dc5e24982026c9d5a9ea9236c54a. Existing SDK built at the prior exact parent in temporary CPU staging. Actual Workflow calls: eight repair, eight air, expected status and applicable reason/category assertions passed. No production data or model use. These are implementation-authored technical probes, not D01 scope admission or evaluation data, and do not establish a residual.
+
+Repair handles exact quote ceiling, over-limit, pending inspection, missing input, ambiguous source rule, expiry, wrong tenant and policy revision. Its COMPLETE value contains approved:true under the synthetic source rule; a future research read-only adapter must explicitly distinguish quote feasibility from operational approval/repair execution. Air handles integer classification boundaries, pending/missing/stale/unverified observations and wrong station; no health advice or invented measurement. These two native paths show why ASK/WAIT/UNKNOWN/REJECT must remain separate, not flattened into failure or a generated answer. Domain scopes must explicitly bind authority, evidence and allowable output before panel construction.
+
+Next construct separate bilingual scope and family plans using actual source statuses and context contrasts; avoid replicating Catalog's two-price topology across domains. No D01 promotion, no heldout, no model/fit/GPU or E67 bypass.
