@@ -12267,9 +12267,9 @@
         },
         "education-learning": {
           "state": "D01_SCOPED_PREREGISTRATION_FROZEN_CANDIDATE_REALIZATION_STARTED",
-          "generatedTrain": 120,
-          "generatedCal": 0,
-          "generatedDev": 0,
+          "generatedTrain": 300,
+          "generatedCal": 50,
+          "generatedDev": 100,
           "independent": "NOT_AUTHORED_NOT_READ",
           "actualModelCalls": 0,
           "scopePath": "examples/evolution/decision-model/r55-education/scope.json",
@@ -12283,18 +12283,18 @@
             "status": "TECHNICAL_SOURCE_CAPABILITY_NOT_D01_ADMISSION"
           },
           "dispatch": false,
-          "generatedFamilies": 60,
+          "generatedFamilies": 225,
           "sealedTrain": 0,
-          "actualNativeCandidateStatusChecks": 120,
+          "actualNativeCandidateStatusChecks": 450,
           "pilot01": {
             "receiptPath": "examples/evolution/decision-model/r55-education/pilot-01-native-check.json",
             "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
             "exactPairCollisions": 0
           },
           "pending": [
-            "semantic lineage audit and remaining pilot realization",
-            "strong D0 and matched protocol",
-            "finite exact model dispatch"
+            "Cross-split shared question templates and mechanism adjudication; candidate pilot only",
+            "Complete independent business artifact reference/semantic assessor",
+            "Strong D0 and matched protocol, finite exact model dispatch"
           ],
           "pilot02": {
             "receiptPath": "examples/evolution/decision-model/r55-education/pilot-02-native-check.json",
@@ -12303,13 +12303,40 @@
             "mechanismClusters": 20,
             "stressRegimes": 2,
             "semanticIndependence": "NOT_ESTABLISHED"
+          },
+          "sealedCal": 0,
+          "sealedDev": 0,
+          "pilot03": {
+            "receiptPath": "examples/evolution/decision-model/r55-education/pilot-03-native-check.json",
+            "status": "MECHANICAL_PILOT_REALIZED_NOT_SEALED_OR_SCORED",
+            "actualWorkflowExecutions": 330,
+            "exactPairCollisions": 0,
+            "exactCrossSplitRequestGroups": 0,
+            "crossSplitQuestionGroups": 20,
+            "sourceShapeRegimes": {
+              "train": [
+                4,
+                5
+              ],
+              "cal": [
+                6,
+                7
+              ],
+              "dev": [
+                8,
+                9,
+                10
+              ]
+            },
+            "semanticIndependence": "NOT_ESTABLISHED_SHARED_RULE_AND_MECHANISM_CLUSTERS",
+            "dispatch": false
           }
         },
         "customer-support": {
           "state": "D01_SCOPED_PREREGISTRATION_FROZEN_CANDIDATE_REALIZATION_STARTED",
-          "generatedTrain": 120,
-          "generatedCal": 0,
-          "generatedDev": 0,
+          "generatedTrain": 300,
+          "generatedCal": 50,
+          "generatedDev": 100,
           "independent": "NOT_AUTHORED_NOT_READ",
           "actualModelCalls": 0,
           "scopePath": "examples/evolution/decision-model/r55-support/scope.json",
@@ -12323,18 +12350,18 @@
             "status": "TECHNICAL_SOURCE_CAPABILITY_NOT_D01_ADMISSION"
           },
           "dispatch": false,
-          "generatedFamilies": 60,
+          "generatedFamilies": 225,
           "sealedTrain": 0,
-          "actualNativeCandidateStatusChecks": 120,
+          "actualNativeCandidateStatusChecks": 450,
           "pilot01": {
             "receiptPath": "examples/evolution/decision-model/r55-support/pilot-01-native-check.json",
             "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
             "exactPairCollisions": 0
           },
           "pending": [
-            "semantic lineage audit and remaining pilot realization",
-            "strong D0 and matched protocol",
-            "finite exact model dispatch"
+            "Cross-split shared question templates and mechanism adjudication; candidate pilot only",
+            "Complete independent business artifact reference/semantic assessor",
+            "Strong D0 and matched protocol, finite exact model dispatch"
           ],
           "pilot02": {
             "receiptPath": "examples/evolution/decision-model/r55-support/pilot-02-native-check.json",
@@ -12343,6 +12370,33 @@
             "mechanismClusters": 20,
             "stressRegimes": 2,
             "semanticIndependence": "NOT_ESTABLISHED"
+          },
+          "sealedCal": 0,
+          "sealedDev": 0,
+          "pilot03": {
+            "receiptPath": "examples/evolution/decision-model/r55-support/pilot-03-native-check.json",
+            "status": "MECHANICAL_PILOT_REALIZED_NOT_SEALED_OR_SCORED",
+            "actualWorkflowExecutions": 330,
+            "exactPairCollisions": 0,
+            "exactCrossSplitRequestGroups": 0,
+            "crossSplitQuestionGroups": 20,
+            "sourceShapeRegimes": {
+              "train": [
+                3,
+                4
+              ],
+              "cal": [
+                5,
+                6
+              ],
+              "dev": [
+                7,
+                8,
+                9
+              ]
+            },
+            "semanticIndependence": "NOT_ESTABLISHED_SHARED_RULE_AND_MECHANISM_CLUSTERS",
+            "dispatch": false
           }
         },
         "energy-monitoring": {
@@ -12426,9 +12480,9 @@
         },
         "document-compliance": {
           "state": "D01_SCOPED_PREREGISTRATION_FROZEN_CANDIDATE_REALIZATION_STARTED",
-          "generatedTrain": 120,
-          "generatedCal": 0,
-          "generatedDev": 0,
+          "generatedTrain": 300,
+          "generatedCal": 50,
+          "generatedDev": 100,
           "independent": "NOT_AUTHORED_NOT_READ",
           "actualModelCalls": 0,
           "scopePath": "examples/evolution/decision-model/r55-compliance/scope.json",
@@ -12442,18 +12496,18 @@
             "status": "TECHNICAL_SOURCE_CAPABILITY_NOT_D01_ADMISSION"
           },
           "dispatch": false,
-          "generatedFamilies": 60,
+          "generatedFamilies": 225,
           "sealedTrain": 0,
-          "actualNativeCandidateStatusChecks": 120,
+          "actualNativeCandidateStatusChecks": 450,
           "pilot01": {
             "receiptPath": "examples/evolution/decision-model/r55-compliance/pilot-01-native-check.json",
             "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
             "exactPairCollisions": 0
           },
           "pending": [
-            "semantic lineage audit and remaining pilot realization",
-            "strong D0 and matched protocol",
-            "finite exact model dispatch"
+            "Cross-split shared question templates and mechanism adjudication; candidate pilot only",
+            "Complete independent business artifact reference/semantic assessor",
+            "Strong D0 and matched protocol, finite exact model dispatch"
           ],
           "pilot02": {
             "receiptPath": "examples/evolution/decision-model/r55-compliance/pilot-02-native-check.json",
@@ -12462,6 +12516,33 @@
             "mechanismClusters": 20,
             "stressRegimes": 2,
             "semanticIndependence": "NOT_ESTABLISHED"
+          },
+          "sealedCal": 0,
+          "sealedDev": 0,
+          "pilot03": {
+            "receiptPath": "examples/evolution/decision-model/r55-compliance/pilot-03-native-check.json",
+            "status": "MECHANICAL_PILOT_REALIZED_NOT_SEALED_OR_SCORED",
+            "actualWorkflowExecutions": 330,
+            "exactPairCollisions": 0,
+            "exactCrossSplitRequestGroups": 0,
+            "crossSplitQuestionGroups": 20,
+            "sourceShapeRegimes": {
+              "train": [
+                2,
+                3
+              ],
+              "cal": [
+                4,
+                5
+              ],
+              "dev": [
+                6,
+                7,
+                8
+              ]
+            },
+            "semanticIndependence": "NOT_ESTABLISHED_SHARED_RULE_AND_MECHANISM_CLUSTERS",
+            "dispatch": false
           }
         }
       },

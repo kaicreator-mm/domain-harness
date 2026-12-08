@@ -1,0 +1,118 @@
+{
+  "schema": "dh-r55-candidate-corpus-integrity/v1",
+  "status": "TECHNICAL_INTEGRITY_NOT_SEMANTIC_SEAL",
+  "total": 3044,
+  "excluded": 82,
+  "remaining": 2962,
+  "candidateNativeChecks": 2890,
+  "results": [
+    {
+      "domain": "catalog",
+      "cases": 194,
+      "excluded": 82,
+      "candidateNativeChecks": 40,
+      "semanticStatus": "REVIEW_HOLD_NOT_SEALED"
+    },
+    {
+      "domain": "r55-repair",
+      "cases": 120,
+      "families": 60,
+      "excluded": 0,
+      "candidateNativeChecks": 120,
+      "resultDigestChecks": 0,
+      "semanticStatus": "NOT_ESTABLISHED"
+    },
+    {
+      "domain": "r55-air",
+      "cases": 120,
+      "families": 60,
+      "excluded": 0,
+      "candidateNativeChecks": 120,
+      "resultDigestChecks": 0,
+      "semanticStatus": "NOT_ESTABLISHED"
+    },
+    {
+      "domain": "r55-water",
+      "cases": 120,
+      "families": 60,
+      "excluded": 0,
+      "candidateNativeChecks": 120,
+      "resultDigestChecks": 120,
+      "semanticStatus": "NOT_ESTABLISHED"
+    },
+    {
+      "domain": "r55-workshop",
+      "cases": 80,
+      "families": 40,
+      "excluded": 0,
+      "candidateNativeChecks": 80,
+      "resultDigestChecks": 80,
+      "semanticStatus": "NOT_ESTABLISHED"
+    },
+    {
+      "domain": "r55-inventory",
+      "cases": 80,
+      "families": 40,
+      "excluded": 0,
+      "candidateNativeChecks": 80,
+      "resultDigestChecks": 80,
+      "semanticStatus": "NOT_ESTABLISHED"
+    },
+    {
+      "domain": "r55-order",
+      "cases": 80,
+      "families": 40,
+      "excluded": 0,
+      "candidateNativeChecks": 80,
+      "resultDigestChecks": 80,
+      "semanticStatus": "NOT_ESTABLISHED"
+    },
+    {
+      "domain": "r55-transport",
+      "cases": 450,
+      "families": 225,
+      "excluded": 0,
+      "candidateNativeChecks": 450,
+      "resultDigestChecks": 450,
+      "semanticStatus": "NOT_ESTABLISHED"
+    },
+    {
+      "domain": "r55-education",
+      "cases": 450,
+      "families": 225,
+      "excluded": 0,
+      "candidateNativeChecks": 450,
+      "resultDigestChecks": 450,
+      "semanticStatus": "NOT_ESTABLISHED"
+    },
+    {
+      "domain": "r55-support",
+      "cases": 450,
+      "families": 225,
+      "excluded": 0,
+      "candidateNativeChecks": 450,
+      "resultDigestChecks": 450,
+      "semanticStatus": "NOT_ESTABLISHED"
+    },
+    {
+      "domain": "r55-energy",
+      "cases": 450,
+      "families": 225,
+      "excluded": 0,
+      "candidateNativeChecks": 450,
+      "resultDigestChecks": 450,
+      "semanticStatus": "NOT_ESTABLISHED"
+    },
+    {
+      "domain": "r55-compliance",
+      "cases": 450,
+      "families": 225,
+      "excluded": 0,
+      "candidateNativeChecks": 450,
+      "resultDigestChecks": 450,
+      "semanticStatus": "NOT_ESTABLISHED"
+    }
+  ],
+  "heldout": "NOT_READ",
+  "modelCalls": 0
+}
