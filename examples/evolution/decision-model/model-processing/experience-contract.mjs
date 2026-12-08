@@ -31,17 +31,42 @@ export function planExperienceReuse(record, targetPins, contract) {
   return {decision:"EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT",experienceId:record.experienceId,disposition:record.disposition,evidenceLevel:record.evidenceLevel};
 }
 
-export function scopeReadiness({active=false,techDispatch=false,weightVerified=false,techStatus="UNKNOWN",domainStatus="UNKNOWN",businessDispatch=false,compilerReady=false,evalFrozen=false,baselineTerminal=false,causalFitGap="UNKNOWN",fitDispatch=false,commonCompareReady=false,exactCandidateEvidence=false,originalWitness=false,measuredTarget=false}={}) {
-  const pending="BLOCKED";
-  if(!active)return {technical:pending,business:pending,fit:pending,comparison:pending,qualificationHandoff:pending};
-  const technical=techDispatch&&weightVerified?"READY_TECH_ONLY":pending;
-  const business=domainStatus==="D0_SUFFICIENT"?"SKIPPED_NO_MODEL":techStatus==="TECH_NO_GO"?"SKIPPED_TECH_NO_GO":domainStatus==="RESIDUAL_ADMITTED"&&techStatus==="TECH_PASS"&&businessDispatch&&compilerReady&&evalFrozen?"READY_BUSINESS_BASELINE":pending;
-  let fit=pending;
-  if(business.startsWith("SKIPPED"))fit=business;
-  else if(business==="READY_BUSINESS_BASELINE"&&baselineTerminal)fit=causalFitGap===false?"SKIPPED_NO_FIT":causalFitGap===true&&fitDispatch?"READY_BOUNDED_BUSINESS_FIT":pending;
-  const comparison=commonCompareReady&&domainStatus==="D0_SUFFICIENT"?"READY_NATIVE_ONLY":commonCompareReady&&domainStatus==="RESIDUAL_ADMITTED"&&((business==="READY_BUSINESS_BASELINE"&&baselineTerminal)||business==="SKIPPED_TECH_NO_GO")?"READY_SCOPED_COMPARISON":pending;
-  const qualificationHandoff=comparison==="READY_SCOPED_COMPARISON"&&business==="READY_BUSINESS_BASELINE"&&exactCandidateEvidence&&originalWitness&&measuredTarget?"READY_FOR_ORIGINAL_QUALIFICATION_NOT_ADOPTED":pending;
-  return {technical,business,fit,comparison,qualificationHandoff};
+export function technicalPrerequisite({acquisition="UNKNOWN",preflight="UNKNOWN",common="UNKNOWN",terminalEvidenceExact=false}={}){
+ const states=[acquisition,preflight,common];
+ if(states.some(x=>x==="NO_GO")&&terminalEvidenceExact)return "TECH_NO_GO";
+ if(acquisition==="VERIFIED"&&preflight==="PASS"&&common==="PASS")return "PREREQUISITES_PASS";
+ return "BLOCKED";
+}
+
+export function comparisonReadiness({scopeId,expectedModels,receipts,domainStatus,commonCompareReady}={}){
+ if(!commonCompareReady||typeof scopeId!=="string"||!scopeId||!Array.isArray(expectedModels)||!expectedModels.length||expectedModels.some(x=>typeof x!=="string"||!x)||new Set(expectedModels).size!==expectedModels.length||!Array.isArray(receipts))return "BLOCKED";
+ if(domainStatus==="D0_SUFFICIENT")return "READY_NATIVE_ONLY";
+ if(domainStatus!=="RESIDUAL_ADMITTED")return "BLOCKED";
+ const current=receipts.filter(x=>x?.scopeId===scopeId&&expectedModels.includes(x.modelId)&&x.exact===true&&["BASELINE_TERMINAL","TECH_NO_GO"].includes(x.status));
+ if(new Set(current.map(x=>x.modelId)).size!==current.length)return "BLOCKED";
+ if(current.some(x=>x.status==="BASELINE_TERMINAL"))return "READY_SCOPED_COMPARISON";
+ if(expectedModels.every(id=>current.some(x=>x.modelId===id&&x.status==="TECH_NO_GO")))return "READY_ALL_TECH_NO_GO";
+ if(current.some(x=>x.status==="TECH_NO_GO"))return "PARTIAL_TECH_NEGATIVE_ONLY";
+ return "BLOCKED";
+}
+
+export function scopeReadiness({active=false,techDispatch=false,acquisition="UNKNOWN",preflight="UNKNOWN",common="UNKNOWN",terminalEvidenceExact=false,techStatus="UNKNOWN",domainStatus="UNKNOWN",businessDispatch=false,compilerReady=false,evalFrozen=false,scopeId,modelId,expectedModels=[],receipts=[],causalFitGap="UNKNOWN",fitDispatch=false,commonCompareReady=false,exactCandidateEvidence=false,originalWitness=false,measuredTarget=false}={}){
+ const pending="BLOCKED";
+ if(!active)return {technical:pending,business:pending,fit:pending,comparison:pending,qualificationHandoff:pending};
+ const prereq=technicalPrerequisite({acquisition,preflight,common,terminalEvidenceExact});
+ const terminalNoGo=techStatus==="TECH_NO_GO"&&terminalEvidenceExact||prereq==="TECH_NO_GO";
+ const techPass=techStatus==="TECH_PASS"&&prereq==="PREREQUISITES_PASS"&&terminalEvidenceExact;
+ const technical=terminalNoGo?"TECH_NO_GO_TERMINAL":techPass?"TECH_PASS_TERMINAL":techDispatch&&prereq==="PREREQUISITES_PASS"&&techStatus==="PENDING"?"READY_TECH_ONLY":pending;
+ const identity=typeof scopeId==="string"&&!!scopeId&&typeof modelId==="string"&&expectedModels.includes(modelId);
+ const baselineRows=receipts.filter(x=>x?.scopeId===scopeId&&x.modelId===modelId&&x.exact===true&&x.status==="BASELINE_TERMINAL");
+ const baselineTerminal=identity&&baselineRows.length===1&&receipts.filter(x=>x?.scopeId===scopeId&&x.modelId===modelId&&x.exact===true).length===1;
+ const business=domainStatus==="D0_SUFFICIENT"?"SKIPPED_NO_MODEL":terminalNoGo?"SKIPPED_TECH_NO_GO":domainStatus==="RESIDUAL_ADMITTED"&&techPass&&identity&&compilerReady&&evalFrozen?(baselineTerminal?"BASELINE_TERMINAL":businessDispatch?"READY_BUSINESS_BASELINE":pending):pending;
+ let fit=pending;
+ if(business.startsWith("SKIPPED"))fit=business;
+ else if(business==="BASELINE_TERMINAL")fit=causalFitGap===false?"SKIPPED_NO_FIT":causalFitGap===true&&fitDispatch?"READY_BOUNDED_BUSINESS_FIT":pending;
+ const comparison=comparisonReadiness({scopeId,expectedModels,receipts,domainStatus,commonCompareReady});
+ const qualificationHandoff=comparison==="READY_SCOPED_COMPARISON"&&business==="BASELINE_TERMINAL"&&exactCandidateEvidence&&originalWitness&&measuredTarget?"READY_FOR_ORIGINAL_QUALIFICATION_NOT_ADOPTED":pending;
+ return {technical,business,fit,comparison,qualificationHandoff};
 }
 
 export function selfTest(contract){
@@ -60,19 +85,44 @@ export function selfTest(contract){
  check("same pins need scope audit",planExperienceReuse(fixture,{arch:"fixture-v1",runtime:"r1",newUnrelatedModel:"fixture-4"},contract).decision==="EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT");
  check("runtime drift targets dependent record",planExperienceReuse(fixture,{arch:"fixture-v1",runtime:"r2"},contract).changed[0]==="runtime");
  check("new arch not blindly reused",planExperienceReuse(fixture,{arch:"fixture-v2",runtime:"r1"},contract).decision==="REVALIDATE_AFFECTED");
- check("candidate inactive holds all",Object.values(scopeReadiness({active:false,techDispatch:true,weightVerified:true})).every(x=>x==="BLOCKED"));
- check("tech independent domain",scopeReadiness({active:true,techDispatch:true,weightVerified:true}).technical==="READY_TECH_ONLY");
- check("unknown domain blocks business",scopeReadiness({active:true,techStatus:"TECH_PASS",compilerReady:true,evalFrozen:true}).business==="BLOCKED");
- check("native only no model",scopeReadiness({active:true,domainStatus:"D0_SUFFICIENT",commonCompareReady:true}).comparison==="READY_NATIVE_ONLY");
- check("technical negative not fit",scopeReadiness({active:true,domainStatus:"RESIDUAL_ADMITTED",techStatus:"TECH_NO_GO",fitDispatch:true}).fit==="SKIPPED_TECH_NO_GO");
- const ready={active:true,domainStatus:"RESIDUAL_ADMITTED",techStatus:"TECH_PASS",businessDispatch:true,compilerReady:true,evalFrozen:true,baselineTerminal:true,commonCompareReady:true};
- check("business current dispatch required",scopeReadiness({...ready,businessDispatch:false}).business==="BLOCKED");
+ const pins={acquisition:"VERIFIED",preflight:"PASS",common:"PASS"};
+ const ids=["a","b","c"],scopeId="scope-1",modelId="a",identity={scopeId,modelId,expectedModels:ids};
+ const baseline={scopeId,modelId,status:"BASELINE_TERMINAL",exact:true};
+ const noGo=id=>({scopeId,modelId:id,status:"TECH_NO_GO",exact:true});
+ check("candidate inactive holds all",Object.values(scopeReadiness({active:false,techDispatch:true,...pins})).every(x=>x==="BLOCKED"));
+ check("tech independent domain",scopeReadiness({active:true,techDispatch:true,techStatus:"PENDING",...pins}).technical==="READY_TECH_ONLY");
+ check("interrupted acquisition blocked",technicalPrerequisite({acquisition:"BLOCKED",preflight:"PASS",common:"PASS"})==="BLOCKED");
+ check("exhausted acquisition terminal",technicalPrerequisite({acquisition:"NO_GO",terminalEvidenceExact:true})==="TECH_NO_GO");
+ check("unproved no-go blocked",technicalPrerequisite({acquisition:"NO_GO"})==="BLOCKED");
+ check("incompatible preflight terminal",technicalPrerequisite({acquisition:"VERIFIED",preflight:"NO_GO",terminalEvidenceExact:true})==="TECH_NO_GO");
+ check("common incompatibility terminal",technicalPrerequisite({common:"NO_GO",terminalEvidenceExact:true})==="TECH_NO_GO");
+ check("normal prerequisite pass",technicalPrerequisite(pins)==="PREREQUISITES_PASS");
+ check("terminal pass no redispatch",scopeReadiness({active:true,techDispatch:true,...pins,techStatus:"TECH_PASS",terminalEvidenceExact:true}).technical==="TECH_PASS_TERMINAL");
+ check("terminal no-go no redispatch",scopeReadiness({active:true,techDispatch:true,...pins,techStatus:"TECH_NO_GO",terminalEvidenceExact:true}).technical==="TECH_NO_GO_TERMINAL");
+ check("blocked runtime no redispatch",scopeReadiness({active:true,techDispatch:true,...pins,techStatus:"BLOCKED"}).technical==="BLOCKED");
+ check("unknown runtime no redispatch",scopeReadiness({active:true,techDispatch:true,...pins}).technical==="BLOCKED");
+ check("no weight no native dispatch",scopeReadiness({active:true,techDispatch:true,techStatus:"PENDING",acquisition:"NO_GO",terminalEvidenceExact:true}).technical==="TECH_NO_GO_TERMINAL");
+ check("unknown domain blocks business",scopeReadiness({active:true,...pins,techStatus:"TECH_PASS",terminalEvidenceExact:true,compilerReady:true,evalFrozen:true}).business==="BLOCKED");
+ check("native only no model",scopeReadiness({active:true,...identity,domainStatus:"D0_SUFFICIENT",commonCompareReady:true}).comparison==="READY_NATIVE_ONLY");
+ check("technical negative not fit",scopeReadiness({active:true,domainStatus:"RESIDUAL_ADMITTED",techStatus:"TECH_NO_GO",terminalEvidenceExact:true,fitDispatch:true}).fit==="SKIPPED_TECH_NO_GO");
+ const ready={active:true,...identity,...pins,domainStatus:"RESIDUAL_ADMITTED",techStatus:"TECH_PASS",terminalEvidenceExact:true,businessDispatch:true,compilerReady:true,evalFrozen:true,commonCompareReady:true,receipts:[baseline]};
+ check("business current dispatch required",scopeReadiness({...ready,receipts:[],businessDispatch:false}).business==="BLOCKED");
+ check("baseline terminal no redispatch",scopeReadiness(ready).business==="BASELINE_TERMINAL");
  check("one model scoped comparison",scopeReadiness(ready).comparison==="READY_SCOPED_COMPARISON");
+ check("single NO_GO is partial only",scopeReadiness({...ready,techStatus:"TECH_NO_GO",receipts:[noGo("a")]}).comparison==="PARTIAL_TECH_NEGATIVE_ONLY");
+ check("all exact NO_GO",scopeReadiness({...ready,techStatus:"TECH_NO_GO",receipts:ids.map(noGo)}).comparison==="READY_ALL_TECH_NO_GO");
+ check("missing candidate not all NO_GO",scopeReadiness({...ready,techStatus:"TECH_NO_GO",receipts:[noGo("a"),noGo("b")]}).comparison==="PARTIAL_TECH_NEGATIVE_ONLY");
+ check("foreign scope baseline blocked",scopeReadiness({...ready,receipts:[{...baseline,scopeId:"other"}]}).comparison==="BLOCKED");
+ check("unverified baseline blocked",scopeReadiness({...ready,receipts:[{...baseline,exact:false}]}).comparison==="BLOCKED");
+ check("foreign candidate excluded",scopeReadiness({...ready,receipts:[{...baseline,modelId:"other"}]}).comparison==="BLOCKED");
+ check("missing scope blocks comparison",scopeReadiness({...ready,scopeId:undefined}).comparison==="BLOCKED");
+ check("contradictory same candidate blocked",scopeReadiness({...ready,receipts:[baseline,noGo("a")]}).comparison==="BLOCKED");
  check("unknown fit gap blocked",scopeReadiness(ready).fit==="BLOCKED");
  check("no fit justified",scopeReadiness({...ready,causalFitGap:false}).fit==="SKIPPED_NO_FIT");
  check("fit separate authority",scopeReadiness({...ready,causalFitGap:true}).fit==="BLOCKED");
  check("actual fit readiness",scopeReadiness({...ready,causalFitGap:true,fitDispatch:true}).fit==="READY_BOUNDED_BUSINESS_FIT");
  check("no actual witness no qualification",scopeReadiness({...ready,exactCandidateEvidence:true,measuredTarget:true}).qualificationHandoff==="BLOCKED");
+ check("other model baseline cannot qualify current",scopeReadiness({...ready,receipts:[{...baseline,modelId:"b"}],exactCandidateEvidence:true,originalWitness:true,measuredTarget:true}).qualificationHandoff==="BLOCKED");
  check("qualification handoff only",scopeReadiness({...ready,exactCandidateEvidence:true,originalWitness:true,measuredTarget:true}).qualificationHandoff==="READY_FOR_ORIGINAL_QUALIFICATION_NOT_ADOPTED");
  return a;
 }
