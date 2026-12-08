@@ -10211,12 +10211,12 @@
         "D01": "PARTIAL_FROZEN_THREE_STRUCTURED_NATIVE_CONTROL_SCOPES_REAL_RESIDUAL_PENDING",
         "D02": "PARTIAL_D0_SUFFICIENT_THREE_TESTED_STRUCTURED_ARTIFACTS_UNSTRUCTURED_RESIDUAL_UNKNOWN",
         "D03": "PARTIAL_ACTUAL_MATCHED_SDK_FIXTURE_PROTOCOL_PASS_REAL_MODEL_REFERENCE_COMPILER_PENDING",
-        "C01": "PARTIAL_NATIVE_EXECUTION_INTERFACE_IMPLEMENTED_CPU_CONTRACT_PASS_ACTUAL_CALL_PENDING_CORRECTION",
+        "C01": "PARTIAL_THREE_REAL_NATIVE_EXECUTION_ROUTES_PASS_NEUTRAL_ONLY",
         "L03": "PASS_FIRST_SCOPED_SYNTHETIC_ADDITION_REPLACEMENT_HISTORICAL_RECEIPT_REGRESSION",
         "CPM15-A06": "TECH_PASS_SCOPED_M165_SINGLE_TARGET_HEAD_FIT_AND_ZERO_SCALE",
         "CPM15-A08": "TECH_PASS_SCOPED_M165_GGUF_HEAD_ADAPTER_NATIVE_RELOAD_ZERO_SCALE",
         "CPM15-A07": "TECH_PASS_SCOPED_HISTORICAL_M175_M179_M180_INTERNAL_Q8_STE",
-        "C02": "PARTIAL_SHARED_NATIVE_EXECUTION_VALIDATORS_CPU_PASS"
+        "C02": "PARTIAL_SHARED_NATIVE_EXECUTION_VALIDATORS_ACTUAL_PASS"
       },
       "cpm2A03": {
         "status": "TECH_PASS",
@@ -10978,31 +10978,54 @@
         }
       },
       "e62NativeExecution": {
-        "status": "CURRENT_CORRECTION_PRE_GPU_FIXTURE_REPAIRED_NOT_RUN",
-        "path": "examples/evolution/decision-model/model-processing/execution-correction-dispatch.json",
-        "blob": "87f6e5e2d6e60f3880fc9c06412c78a99eea763e",
-        "sourceHead": "c64303a2c788a6e820d69b7d411d77e3899333fa",
-        "budget": {
-          "gpuAttempts": 1,
-          "gpuWallSeconds": 120,
-          "serverLoads": 3,
-          "generationCalls": 3,
-          "maxTokensPerCall": 64,
-          "newFitUpdates": 0,
-          "downloadBytes": 0,
-          "builds": 0
+        "status": "PASS_SCOPED_ACTUAL_COMMON_NATIVE_EXECUTION",
+        "path": "examples/evolution/decision-model/model-processing/e62-native-execution-receipt.json",
+        "blob": "679e2a863823bf50ff8f8e54c0a614fbafebb73d",
+        "observedBlob": "37261b3d3714b24fa5993ccffd49d151ea21cae1",
+        "job": "job_01M9AY1H9900KFV3SG6M71DG83",
+        "readbackJob": "job_01M9AY3JPK001E9ZZ4QTBNR4VN",
+        "exit": 0,
+        "rawFilesVerified": 19,
+        "contractTests": 12,
+        "actualCalls": 3,
+        "strictJSONShape": 2,
+        "models": [
+          {
+            "id": "minicpm5-2b",
+            "calls": 1,
+            "neutralJSONShape": true,
+            "loadSeconds": 1.0055890190051286,
+            "generationSeconds": 0.11131017599836923
+          },
+          {
+            "id": "gemma-4-12b",
+            "calls": 1,
+            "neutralJSONShape": false,
+            "loadSeconds": 2.006084184999054,
+            "generationSeconds": 0.35345149700151524
+          },
+          {
+            "id": "minicpm5-15b-a2.5b",
+            "calls": 1,
+            "neutralJSONShape": true,
+            "loadSeconds": 2.006542615003127,
+            "generationSeconds": 0.1262816410016967
+          }
+        ],
+        "gpuWallSeconds": 6.439376524998806,
+        "peakMiB": 9473,
+        "headroomMiB": 6672,
+        "cumulative": {
+          "gpuAttempts": 2,
+          "gpuWallSeconds": 7.6795653629997105,
+          "generationCalls": 3
         },
-        "prior": {
-          "receipt": "6f2c6345df9cdd2e17143a7ee62c580aeda6869b",
-          "gpuAttemptsConsumed": 1,
-          "gpuWallSeconds": 1.240188838000904,
-          "actualCalls": 0
+        "scope": {
+          "C01": "PARTIAL_THREE_REAL_NATIVE_EXECUTION_ROUTES_PASS_NEUTRAL_ONLY",
+          "C02": "PARTIAL_SHARED_NATIVE_EXECUTION_VALIDATORS_ACTUAL_PASS"
         },
-        "preGpuFailure": {
-          "blob": "2f1eae2fc11a734181417e3492151a1f31d5a632",
-          "job": "job_01M9AXYZFS007QN3NHZ18ZR1S0",
-          "attemptsConsumed": 0
-        }
+        "qualification": "NOT_QUALIFIED",
+        "next": "Common request/session and model proposal/draft boundary, strict schema behavior and actual D03 integration after residual/reference admission; actual fit/export adapters remain separate. No more repeat of neutral calls."
       }
     },
     "nativeDependencyMutation": "NONE",

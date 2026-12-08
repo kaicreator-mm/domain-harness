@@ -1,0 +1,321 @@
+{
+  "minicpm5-2b": {
+    "template": {
+      "rendered": "<s><|im_start|>user\nReturn a JSON object with one field named status and value ready. Do not add explanation.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "bare": [
+        0,
+        130072,
+        8448,
+        220,
+        32717,
+        280,
+        43754,
+        2140,
+        401,
+        678,
+        2632,
+        8476,
+        6198,
+        316,
+        1886,
+        6066,
+        35,
+        4203,
+        492,
+        1804,
+        10005,
+        35,
+        130073,
+        220,
+        130072,
+        130071,
+        220,
+        8,
+        130063,
+        9,
+        130063
+      ],
+      "auto": [
+        0,
+        130072,
+        8448,
+        220,
+        32717,
+        280,
+        43754,
+        2140,
+        401,
+        678,
+        2632,
+        8476,
+        6198,
+        316,
+        1886,
+        6066,
+        35,
+        4203,
+        492,
+        1804,
+        10005,
+        35,
+        130073,
+        220,
+        130072,
+        130071,
+        220,
+        8,
+        130063,
+        9,
+        130063
+      ]
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"status\": \"ready\"}"
+          }
+        }
+      ],
+      "created": 1796737143,
+      "model": "minicpm5-2b",
+      "system_fingerprint": "b0-unknown",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 31,
+        "total_tokens": 38,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-g1Y3Ck6tbLK4q381Ge5in6IWiufzh7PW",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 31,
+        "prompt_ms": 57.895,
+        "prompt_per_token_ms": 1.8675806451612904,
+        "prompt_per_second": 535.4521115813109,
+        "predicted_n": 7,
+        "predicted_ms": 35.111,
+        "predicted_per_token_ms": 5.8518333333333326,
+        "predicted_per_second": 170.88661672979978
+      }
+    }
+  },
+  "gemma-4-12b": {
+    "template": {
+      "rendered": "<|turn>user\nReturn a JSON object with one field named status and value ready. Do not add explanation.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+      "bare": [
+        105,
+        2364,
+        107,
+        13293,
+        496,
+        10434,
+        2495,
+        607,
+        886,
+        2135,
+        7489,
+        4981,
+        532,
+        1550,
+        5508,
+        236761,
+        3574,
+        711,
+        1138,
+        15569,
+        236761,
+        106,
+        107,
+        105,
+        4368,
+        107,
+        100,
+        45518,
+        107,
+        101
+      ],
+      "auto": [
+        2,
+        105,
+        2364,
+        107,
+        13293,
+        496,
+        10434,
+        2495,
+        607,
+        886,
+        2135,
+        7489,
+        4981,
+        532,
+        1550,
+        5508,
+        236761,
+        3574,
+        711,
+        1138,
+        15569,
+        236761,
+        106,
+        107,
+        105,
+        4368,
+        107,
+        100,
+        45518,
+        107,
+        101
+      ]
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```json\n{\n  \"status\": \"ready\"\n}\n```"
+          }
+        }
+      ],
+      "created": 1796737146,
+      "model": "gemma-4-12b",
+      "system_fingerprint": "b0-unknown",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 31,
+        "total_tokens": 48,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-wdNPDsUJUZXfavdKlU1nztzmh0deCYyt",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 31,
+        "prompt_ms": 127.087,
+        "prompt_per_token_ms": 4.09958064516129,
+        "prompt_per_second": 243.92738832453358,
+        "predicted_n": 17,
+        "predicted_ms": 222.363,
+        "predicted_per_token_ms": 13.8976875,
+        "predicted_per_second": 71.95441687690848
+      }
+    }
+  },
+  "minicpm5-15b-a2.5b": {
+    "template": {
+      "rendered": "<|im_start|>user\nReturn a JSON object with one field named status and value ready. Do not add explanation.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "bare": [
+        130072,
+        8448,
+        220,
+        32717,
+        280,
+        43754,
+        2140,
+        401,
+        678,
+        2632,
+        8476,
+        6198,
+        316,
+        1886,
+        6066,
+        35,
+        4203,
+        492,
+        1804,
+        10005,
+        35,
+        130073,
+        220,
+        130072,
+        130071,
+        220,
+        8,
+        130063,
+        9,
+        130063
+      ],
+      "auto": [
+        0,
+        130072,
+        8448,
+        220,
+        32717,
+        280,
+        43754,
+        2140,
+        401,
+        678,
+        2632,
+        8476,
+        6198,
+        316,
+        1886,
+        6066,
+        35,
+        4203,
+        492,
+        1804,
+        10005,
+        35,
+        130073,
+        220,
+        130072,
+        130071,
+        220,
+        8,
+        130063,
+        9,
+        130063
+      ]
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"status\": \"ready\"}"
+          }
+        }
+      ],
+      "created": 1796737148,
+      "model": "minicpm5-15b-a2.5b",
+      "system_fingerprint": "b0-unknown",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 31,
+        "total_tokens": 38,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-6QGqGxZdY0TG55scF7ivODs44TVTANi7",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 31,
+        "prompt_ms": 74.357,
+        "prompt_per_token_ms": 2.3986129032258066,
+        "prompt_per_second": 416.9076213402908,
+        "predicted_n": 7,
+        "predicted_ms": 42.09,
+        "predicted_per_token_ms": 7.015000000000001,
+        "predicted_per_second": 142.55167498218103
+      }
+    }
+  }
+}
