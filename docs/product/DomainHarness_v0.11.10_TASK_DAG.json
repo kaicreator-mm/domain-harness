@@ -10195,7 +10195,9 @@
         "CPM2-A07": "TECH_PASS_SCOPED_ACTUAL_LAST_FFN_DOWN_D4_STE",
         "G12-A02": "PASS_SCOPED_STATIC_PRECHECK",
         "G12-A03": "TECH_PASS",
-        "CPM2-A10": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED_BUSINESS_PENDING"
+        "CPM2-A10": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED_BUSINESS_PENDING",
+        "G12-A04": "TECH_PASS",
+        "G12-A05": "TECH_PASS_SCOPED_NATIVE_NEUTRAL_COMPILER"
       },
       "cpm2A03": {
         "status": "TECH_PASS",
@@ -10462,6 +10464,33 @@
         "path": "examples/evolution/decision-model/model-processing/r54-cpm2-technical-recipe.md",
         "status": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED",
         "a10Closure": "NOT_COMPLETE_A09_B02_C03_PENDING"
+      },
+      "g12A04A05Terminal": {
+        "head": "637a4562a68e39610ac2b05fa2a051001d353e0a",
+        "receiptBlob": "1494f853c47f0c4979e95863d56f40ed6c6c6911",
+        "path": "examples/evolution/decision-model/model-processing/r54-g12-a04-a05-terminal.json",
+        "job": "job_01M9ADKNQ70075QY60R4RMF1YJ",
+        "readbackJob": "job_01M9ADMS380095ESY0RN7PDGBM",
+        "rawReceiptSHA256": "7a865b173693647564f87efc1774924d804016ed617344f1c6ae788f601dc6e5",
+        "actual": {
+          "rows": 6,
+          "targets": 18,
+          "train": 12,
+          "cal": 6,
+          "eog": 106,
+          "bos": 2,
+          "excludedFormattingToken": 107,
+          "compiledDigest": "beccbbdc6b30159e4bcac0cb3c46ef0dbb860e0226e9606ec22079d9f8172cfe",
+          "captureSHA256": "62b8649d9d08a5a860efcc64d157c92624b7055c4b867532c5751220ca6e8cc9",
+          "internalSHA256": "eb956b3e5b0cb65312f17c1d4afe1784a0565a0afde4d29c5a31112a3ba71ebd",
+          "gpuWallSeconds": 5.154344198001127
+        },
+        "dispatch": "CLOSED_ON_PASS_NO_REDISPATCH",
+        "next": [
+          "G12-A06"
+        ],
+        "fit": "NOT_RUN",
+        "business": "NOT_RUN"
       }
     },
     "nativeDependencyMutation": "NONE",
