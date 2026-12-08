@@ -12244,6 +12244,96 @@
             "modelCalls": 0,
             "allOtherHoldsPreserved": true,
             "qualification": "NOT_QUALIFIED"
+          },
+          "pilot64CPM2Actual": {
+            "status": "ACTUAL_MATCHED_ATTEMPTS_COMPLETE_INTERFACE_NEGATIVE_NO_BUSINESS_WITNESS",
+            "executionHead": "6f08960b6525f7a77b73fb925f300500f8682a77",
+            "protocolPath": "examples/evolution/decision-model/r55-catalog/pilot64-matched-frozen.json",
+            "protocolSHA256": "b301de2b4fa28143e6e8788cfd59040e81e8b739fa745b3613d65eba59b7a5c3",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/pilot64-matched-actual-result.json",
+            "journalPath": "examples/evolution/decision-model/r55-catalog/pilot64-matched-actual.jsonl",
+            "journalSHA256": "aa5340cb3ff3394eb7ad22ed7522ebb5350247cf7b8b6f522805f278a54f5249",
+            "gpuReceiptPath": "examples/evolution/decision-model/r55-catalog/pilot64-cpm2-gpu-receipt.json",
+            "actualGenerationCalls": 128,
+            "actualNativeCalls": 0,
+            "fullArtifactPasses": 0,
+            "arms": {
+              "D1": {
+                "planned": 64,
+                "attempted": 64,
+                "terminalRejected": 64,
+                "fullArtifactPassed": 0,
+                "validJSON": 64,
+                "reasons": {
+                  "PROPOSAL_SCHEMA": 64
+                },
+                "missingFields": {
+                  "focus": 64,
+                  "requestIds": 38
+                },
+                "extraFields": {
+                  "reason": 38,
+                  "focusOptions": 26,
+                  "next": 14,
+                  "actionOptions": 2,
+                  "requestId": 2,
+                  "facts": 2,
+                  "derived": 2
+                },
+                "actions": {
+                  "ASK": 46,
+                  "PROPOSE": 18
+                },
+                "actualPromptTokens": 22590,
+                "actualCompletionTokens": 2770,
+                "nativeWitness": false
+              },
+              "D2": {
+                "planned": 64,
+                "attempted": 64,
+                "terminalRejected": 64,
+                "fullArtifactPassed": 0,
+                "validJSON": 62,
+                "reasons": {
+                  "PROPOSAL_SCHEMA": 62,
+                  "JSON_ARRAY_SEPARATOR": 2
+                },
+                "missingFields": {
+                  "focus": 60,
+                  "requestIds": 4,
+                  "action": 2
+                },
+                "extraFields": {
+                  "facts": 6,
+                  "reasoning": 4,
+                  "clarifyCriterion": 34,
+                  "next": 4,
+                  "reason": 4
+                },
+                "actions": {
+                  "ASK": 60,
+                  "ABSENT_OR_INVALID": 2,
+                  "PROPOSE": 2
+                },
+                "actualPromptTokens": 22718,
+                "actualCompletionTokens": 2640,
+                "nativeWitness": false
+              }
+            },
+            "pairedAttemptFamilies": 32,
+            "completeBusinessWitnessFamilies": 0,
+            "hardFailuresObserved": 0,
+            "gpu": {
+              "wallSeconds": 101.6887401809945,
+              "peakMiB": 2217,
+              "headroomMiB": 13928,
+              "finalMiB": 0
+            },
+            "fitUpdates": 0,
+            "disposition": "A09_INTERFACE_NEGATIVE_WITNESS_NOT_ESTABLISHED",
+            "next": "Separate bounded representation/interface experiment with stage-specific exact schema and grammar-constrained JSON, test on neutral/nondev fixtures before new matched dispatch; no Dev-tuned prompt or repair, no automatic retry, no fit before actual causal evidence.",
+            "qualification": "NOT_QUALIFIED",
+            "advance": false
           }
         },
         "repair-quote": {
@@ -13012,6 +13102,22 @@
           "cumulativeNativeMatchesIncludingBlockedReasonCorrections": 6000,
           "admitted": 0,
           "dispatch": false
+        },
+        "correctedFixAndB002": {
+          "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-current-delivery-receipt.json",
+          "correctedFixIntakePath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b001-fix-corrected-intake.json",
+          "fixedStatus": "FIX_CANDIDATE_ONLY",
+          "fixedReasonLabels": 300,
+          "recoveredMarkdown": 2,
+          "b002ByteVerified": 6000,
+          "b002StructuralInspected": 5500,
+          "b002BlockedCases": 500,
+          "b002BlockedDomain": "catalog",
+          "b002Blocker": "REFERENCE_STATUS",
+          "newNativeExecutions": 0,
+          "admitted": 0,
+          "totalGeneratedCases": 17400,
+          "semanticSealed": false
         }
       }
     },

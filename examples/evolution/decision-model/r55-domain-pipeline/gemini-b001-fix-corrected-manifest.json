@@ -1,0 +1,42 @@
+{
+  "schema": "dh-r55-batch-root-manifest/v1",
+  "batch": "BATCH-001-FIX",
+  "supersedes": "BATCH-001",
+  "referenceHead": "af94c6eddcce3b426fbb478c88ba7a93056cfa48",
+  "inputPackageSha256": "62c0485e018d63f9ce0357aca4251ae0736fb56d9dfced0c2836c5502ea7a17e",
+  "assignmentPackageSha256": "248c68eae071c8f9e7cc617abc344546544f80c0cbc492c7c65da0af5a47bfee",
+  "newCases": 0,
+  "status": "CANDIDATE_NOT_SEALED",
+  "qualification": "NOT_QUALIFIED",
+  "summarySha256": "6feb2226150a577a8e86a9c8483a3c34b5046523ff79ed73df95739397c202ba",
+  "domains": {
+    "catalog": {
+      "originalManifestSHA256": "78d29cc5a9bedbf63c4ec97f9343a29e9e7d41d6e7f4923dc2503eb4586a1be7",
+      "manifestSha256": "24b3ad8e1126ed27e1772768d47c36b32f3135cd62b3cbb5c6909452b071e7d2",
+      "zipFile": "catalog.zip",
+      "zipSha256": "bb55ca432b4ee867e2c94c493830bf473a6b3d0d5c0841325c34822c39d3a37e",
+      "zipBytes": 90798
+    },
+    "repair-quote": {
+      "originalManifestSHA256": "84dfb3c901fb7d6cd11933df5054086ff861e1df921f4cc4ee07da0eb2933434",
+      "manifestSha256": "a3c4c65f56681cd1dc42b24d052d2adb02f37165e43a99de749399cd4324b90c",
+      "zipFile": "repair-quote.zip",
+      "zipSha256": "c73b332160b05217fccc4a9d304c702ce83ead19857827f94f5a469257e1184f",
+      "zipBytes": 65347
+    },
+    "commercial-order": {
+      "originalManifestSHA256": "e35aa7179e449f02d2ea01670109c0cfe309f41226292e85000f1813503bdbad",
+      "manifestSha256": "345af0b9305f5f90f4eda3e790002bee6513eb659395e46a5bea443984975368",
+      "zipFile": "commercial-order.zip",
+      "zipSha256": "3cbdcd93caf01476dff6ce61f455cdf3a8331b8537f9267686a638440cb1fcf1",
+      "zipBytes": 43623
+    },
+    "inventory-fulfillment": {
+      "originalManifestSHA256": "724705ee06b18e0f7f847ad8df39a5af6c6ade6b8c95a8aa6dfb6a571f7474a1",
+      "manifestSha256": "dd1500d77ec4467d6ad2d319bf232a5d386d55ea05d7cde5898e88f21e11b383",
+      "zipFile": "inventory-fulfillment.zip",
+      "zipSha256": "9cb08bbb4f0475479ab4a9f540418554c703c17cfb154d78c63eea76f7820d86",
+      "zipBytes": 45287
+    }
+  }
+}
