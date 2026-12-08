@@ -1,7 +1,7 @@
 {
   "schema": "dh-r54-experience-registry/v1",
-  "status": "PARTIAL_TECHNICAL_REGISTRY_NO_AUTHORITY",
-  "sourceHead": "d5daee06444ae2db2d65e26db3fbbf97653362c5",
+  "status": "PARTIAL_EXPANDED_NATIVE_VOCAB_AND_MIGRATION_REGRESSION",
+  "sourceHead": "8e4832bc21e96bea348cbe2982a0db24bda6d808",
   "entries": [
     {
       "experienceId": "CPM2-HEAD-001",
@@ -1137,6 +1137,176 @@
         "quantization": "Q4_K_M",
         "device": "SM70",
         "task": "native-forward-parity"
+      }
+    },
+    {
+      "experienceId": "CPM15-VOCAB-001",
+      "schemaVersion": "dh-model-processing-experience/v1",
+      "type": "DATA_COMPILER",
+      "evidenceLevel": "NATIVE_TECH_ACTUAL",
+      "disposition": "POSITIVE",
+      "modelAndRevision": {
+        "id": "minicpm5-15b-a2.5b",
+        "ggufRevision": "9f0e57b2c67d789c4d746ea10090653fa37886c9"
+      },
+      "runtimeAndHardwareIdentity": {
+        "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+        "device": "CPU_V100_HOST",
+        "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+        "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b"
+      },
+      "architectureAndTensorFingerprint": {
+        "architecture": "minicpm5_moe",
+        "modelSHA256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+        "operator": "native-vocabulary-compiler",
+        "geometry": "6-neutral-rows-13train-7cal"
+      },
+      "operatorAndQuantization": {
+        "operator": "native-vocabulary-compiler",
+        "quantization": "Q4_K_M",
+        "method": "GGUF-Jinja-native-vocab-only"
+      },
+      "problemAndTrigger": "Need native template and mask verification without loading tensor weights.",
+      "hypothesisAndAlternatives": "Vocabulary-only original loader vs full GPU context; compare exact prefix and native EOG.",
+      "decisionAndReason": "Actual vocab-only native tokenization and exact assistant mask; not server-renderer parity.",
+      "reusableAlgorithmOrRecipe": [
+        {
+          "commit": "8e4832bc21e96bea348cbe2982a0db24bda6d808",
+          "path": "examples/evolution/decision-model/model-processing/r54-cpm15-vocab/r54_cpm15_vocab_v2.cpp",
+          "ref": "8e4832bc21e96bea348cbe2982a0db24bda6d808:examples/evolution/decision-model/model-processing/r54-cpm15-vocab/r54_cpm15_vocab_v2.cpp",
+          "digest": "ae042e3d52272cfd20cbc50f12686ad5de95de0f"
+        },
+        {
+          "commit": "8e4832bc21e96bea348cbe2982a0db24bda6d808",
+          "path": "examples/evolution/decision-model/model-processing/r54-cpm15-vocab/r54_cpm15_vocab.py",
+          "ref": "8e4832bc21e96bea348cbe2982a0db24bda6d808:examples/evolution/decision-model/model-processing/r54-cpm15-vocab/r54_cpm15_vocab.py",
+          "digest": "2db8db4971408c4a0fe9fe6945df24526e723cab"
+        },
+        {
+          "commit": "8e4832bc21e96bea348cbe2982a0db24bda6d808",
+          "path": "examples/evolution/decision-model/model-processing/r54-cpm15-vocab/r54_neutral_compile.py",
+          "ref": "8e4832bc21e96bea348cbe2982a0db24bda6d808:examples/evolution/decision-model/model-processing/r54-cpm15-vocab/r54_neutral_compile.py",
+          "digest": "e270cbf17df7ec8cf9b254d1403ed12847fb6d33"
+        }
+      ],
+      "implementationRef": [
+        {
+          "commit": "8e4832bc21e96bea348cbe2982a0db24bda6d808",
+          "path": "examples/evolution/decision-model/model-processing/r54-cpm15-vocab/r54_cpm15_vocab_v2.cpp",
+          "ref": "8e4832bc21e96bea348cbe2982a0db24bda6d808:examples/evolution/decision-model/model-processing/r54-cpm15-vocab/r54_cpm15_vocab_v2.cpp",
+          "digest": "ae042e3d52272cfd20cbc50f12686ad5de95de0f"
+        },
+        {
+          "commit": "8e4832bc21e96bea348cbe2982a0db24bda6d808",
+          "path": "examples/evolution/decision-model/model-processing/r54-cpm15-vocab/r54_cpm15_vocab.py",
+          "ref": "8e4832bc21e96bea348cbe2982a0db24bda6d808:examples/evolution/decision-model/model-processing/r54-cpm15-vocab/r54_cpm15_vocab.py",
+          "digest": "2db8db4971408c4a0fe9fe6945df24526e723cab"
+        },
+        {
+          "commit": "8e4832bc21e96bea348cbe2982a0db24bda6d808",
+          "path": "examples/evolution/decision-model/model-processing/r54-cpm15-vocab/r54_neutral_compile.py",
+          "ref": "8e4832bc21e96bea348cbe2982a0db24bda6d808:examples/evolution/decision-model/model-processing/r54-cpm15-vocab/r54_neutral_compile.py",
+          "digest": "e270cbf17df7ec8cf9b254d1403ed12847fb6d33"
+        }
+      ],
+      "testAndEvidenceRefs": [
+        {
+          "commit": "8e4832bc21e96bea348cbe2982a0db24bda6d808",
+          "path": "examples/evolution/decision-model/model-processing/r54-cpm15-vocab/receipt.json",
+          "ref": "8e4832bc21e96bea348cbe2982a0db24bda6d808:examples/evolution/decision-model/model-processing/r54-cpm15-vocab/receipt.json",
+          "digest": "54d4531906db7fcbdf3f3a3cd70889ecc85f31f9",
+          "kind": "ACTUAL_NATIVE_RECEIPT"
+        }
+      ],
+      "actualOutcomeAndResourceCost": {
+        "rows": 6,
+        "targets": 20,
+        "trainTargets": 13,
+        "calTargets": 7,
+        "fixtureChecks": 19,
+        "eogIds": [
+          1,
+          130073
+        ],
+        "readbackFiles": 23,
+        "gpu": "NOT_RUN"
+      },
+      "failureSignatureAndRecovery": {
+        "signature": "Pinned llama_model_params lacks use_mmap; gguf-py import path absent.",
+        "recovery": "Use pinned runtime gguf-py path, remove unsupported field; retain failures."
+      },
+      "applicabilityAndContraindications": "Neutral user/assistant mask only; no tool template or server parity, no trainability or business claims.",
+      "confidenceAndScope": {
+        "scope": "CPM15-A05-native-vocab-only",
+        "qualification": "NOT_QUALIFIED",
+        "heldout": "NOT_READ",
+        "newBusinessAdmission": false
+      },
+      "dependenciesAndInvalidationRules": [
+        {
+          "key": "modelSHA256",
+          "value": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523"
+        },
+        {
+          "key": "revision",
+          "value": "9f0e57b2c67d789c4d746ea10090653fa37886c9"
+        },
+        {
+          "key": "architecture",
+          "value": "minicpm5_moe"
+        },
+        {
+          "key": "quantization",
+          "value": "Q4_K_M"
+        },
+        {
+          "key": "runtimeCommit",
+          "value": "e18d1b21505423004e48b85403e3c699407e97c1"
+        },
+        {
+          "key": "serverSHA256",
+          "value": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147"
+        },
+        {
+          "key": "linkageReceiptSHA256",
+          "value": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b"
+        },
+        {
+          "key": "device",
+          "value": "CPU_V100_HOST"
+        },
+        {
+          "key": "operator",
+          "value": "native-vocabulary-compiler"
+        },
+        {
+          "key": "method",
+          "value": "GGUF-Jinja-native-vocab-only"
+        },
+        {
+          "key": "geometry",
+          "value": "6-neutral-rows-13train-7cal"
+        },
+        {
+          "key": "scope",
+          "value": "CPM15-A05-native-vocab-only"
+        },
+        {
+          "key": "templateSHA256",
+          "value": "cc945752db555d60949b16989df4ccfeb52a313d6b4b5c5229dd786e2e9fcf1c"
+        },
+        {
+          "key": "nativeTokenArtifactSHA256",
+          "value": "0f95ca14ab2fe4e6c6b709228738026d90ed8b4cbdc66f72751a82433a82901d"
+        }
+      ],
+      "migrationRecipeAndRegressionFixtures": "Recheck changed pins, source and actual evidence; rerun affected operator/native parity only under separate bounded admission; retain negative results; never promote technical evidence to business qualification.",
+      "lookup": {
+        "architecture": "minicpm5_moe",
+        "operator": "native-vocabulary-compiler",
+        "quantization": "Q4_K_M",
+        "device": "CPU_V100_HOST",
+        "task": "neutral-assistant-mask"
       }
     }
   ]

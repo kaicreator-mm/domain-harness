@@ -1,0 +1,340 @@
+{
+  "schema": "dh-r54-e56-profile-migration-receipt/v1",
+  "status": "PASS_SCOPED_PROFILE_AND_MIGRATION_REHEARSAL",
+  "sourceHead": "8e4832bc21e96bea348cbe2982a0db24bda6d808",
+  "executionJob": "job_01M9AT66TX002WJB2JW88YACFJ",
+  "exitCode": 0,
+  "node": "24.21.0",
+  "execution": "Temporary CPU staging on aliyun-sg; no GPU or persistent build. Exact Git blob and source-commit path verification.",
+  "sourceRefs": 33,
+  "staged": 9,
+  "experienceRecords": 9,
+  "positive": 6,
+  "negative": 3,
+  "sourceMetricsVerified": 9,
+  "existingTests": 14,
+  "inheritedContractChecks": 70,
+  "newChecks": 19,
+  "historicalArchitectureChecks": 15,
+  "actual": {
+    "status": "PASS_SCOPED_PROFILE_AND_MIGRATION_REHEARSAL",
+    "realHistoricalAdapters": [
+      {
+        "id": "minicpm5-2b",
+        "status": "PASS_HISTORICAL_RECEIPT_REGRESSION",
+        "checks": [
+          "runtime",
+          "native-compiler",
+          "head-zero-reload",
+          "down-zero-reload",
+          "negative-preserved"
+        ],
+        "qualification": "NOT_QUALIFIED",
+        "dispatch": false
+      },
+      {
+        "id": "gemma-4-12b",
+        "status": "PASS_HISTORICAL_RECEIPT_REGRESSION",
+        "checks": [
+          "runtime",
+          "native-compiler",
+          "neutral-fit",
+          "zero-reload",
+          "negative-preserved"
+        ],
+        "qualification": "NOT_QUALIFIED",
+        "dispatch": false
+      },
+      {
+        "id": "minicpm5-15b-a2.5b",
+        "status": "PASS_HISTORICAL_RECEIPT_REGRESSION",
+        "checks": [
+          "runtime",
+          "native-vocab-only",
+          "head-fit-reload",
+          "quantized-forward-negative-and-positive",
+          "historical-branch-zero-not-neutral"
+        ],
+        "qualification": "NOT_QUALIFIED",
+        "dispatch": false
+      }
+    ],
+    "checks": [
+      "source metrics:CPM2-HEAD-001",
+      "source metrics:CPM2-DOWN-NEG-001",
+      "source metrics:CPM2-DOWN-001",
+      "source metrics:G12-DOWN-NEG-001",
+      "source metrics:G12-DOWN-001",
+      "source metrics:CPM15-HEAD-001",
+      "source metrics:CPM15-Q8-NEG-001",
+      "source metrics:CPM15-Q8-001",
+      "source metrics:CPM15-VOCAB-001",
+      "unknown model/stage/backend fail closed",
+      "fourth backend addition and all three old adapters",
+      "fixture promotion rejected",
+      "backend architecture mismatch rejected",
+      "one model replacement invalidates only that model",
+      "runtime change isolates downstream stages",
+      "compiler evidence change propagates",
+      "shared architecture source change invalidates dependent stages",
+      "experience invalidation matches model replacement",
+      "MoE/2B identical neutral token artifact but distinct base"
+    ],
+    "addition": [
+      {
+        "id": "minicpm5-2b",
+        "status": "EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED",
+        "affected": [],
+        "unchanged": [
+          "acquisition",
+          "inventory",
+          "runtime",
+          "compiler",
+          "fit",
+          "reload",
+          "evaluation"
+        ],
+        "changedPins": []
+      },
+      {
+        "id": "gemma-4-12b",
+        "status": "EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED",
+        "affected": [],
+        "unchanged": [
+          "acquisition",
+          "inventory",
+          "runtime",
+          "compiler",
+          "fit",
+          "reload",
+          "evaluation"
+        ],
+        "changedPins": []
+      },
+      {
+        "id": "minicpm5-15b-a2.5b",
+        "status": "EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED",
+        "affected": [],
+        "unchanged": [
+          "acquisition",
+          "inventory",
+          "runtime",
+          "compiler",
+          "fit",
+          "reload",
+          "evaluation"
+        ],
+        "changedPins": []
+      },
+      {
+        "id": "fixture-fourth",
+        "status": "ADDED",
+        "affected": [
+          "acquisition",
+          "inventory",
+          "runtime",
+          "compiler",
+          "fit",
+          "reload",
+          "evaluation"
+        ],
+        "unchanged": [],
+        "changedPins": []
+      }
+    ],
+    "replacement": [
+      {
+        "id": "minicpm5-2b",
+        "status": "REVALIDATE_AFFECTED",
+        "affected": [
+          "acquisition",
+          "inventory",
+          "runtime",
+          "compiler",
+          "fit",
+          "reload",
+          "evaluation"
+        ],
+        "unchanged": [],
+        "changedPins": [
+          "revision",
+          "modelSHA256"
+        ]
+      },
+      {
+        "id": "gemma-4-12b",
+        "status": "EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED",
+        "affected": [],
+        "unchanged": [
+          "acquisition",
+          "inventory",
+          "runtime",
+          "compiler",
+          "fit",
+          "reload",
+          "evaluation"
+        ],
+        "changedPins": []
+      },
+      {
+        "id": "minicpm5-15b-a2.5b",
+        "status": "EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED",
+        "affected": [],
+        "unchanged": [
+          "acquisition",
+          "inventory",
+          "runtime",
+          "compiler",
+          "fit",
+          "reload",
+          "evaluation"
+        ],
+        "changedPins": []
+      }
+    ],
+    "runtimeChange": [
+      {
+        "id": "minicpm5-2b",
+        "status": "EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED",
+        "affected": [],
+        "unchanged": [
+          "acquisition",
+          "inventory",
+          "runtime",
+          "compiler",
+          "fit",
+          "reload",
+          "evaluation"
+        ],
+        "changedPins": []
+      },
+      {
+        "id": "gemma-4-12b",
+        "status": "REVALIDATE_AFFECTED",
+        "affected": [
+          "runtime",
+          "compiler",
+          "fit",
+          "reload",
+          "evaluation"
+        ],
+        "unchanged": [
+          "acquisition",
+          "inventory"
+        ],
+        "changedPins": [
+          "runtimeCommit"
+        ]
+      },
+      {
+        "id": "minicpm5-15b-a2.5b",
+        "status": "EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED",
+        "affected": [],
+        "unchanged": [
+          "acquisition",
+          "inventory",
+          "runtime",
+          "compiler",
+          "fit",
+          "reload",
+          "evaluation"
+        ],
+        "changedPins": []
+      }
+    ],
+    "experienceMigration": [
+      {
+        "experienceId": "CPM2-HEAD-001",
+        "decision": "REVALIDATE_AFFECTED",
+        "changed": [
+          "modelSHA256",
+          "revision"
+        ]
+      },
+      {
+        "experienceId": "CPM2-DOWN-NEG-001",
+        "decision": "REVALIDATE_AFFECTED",
+        "changed": [
+          "modelSHA256",
+          "revision"
+        ]
+      },
+      {
+        "experienceId": "CPM2-DOWN-001",
+        "decision": "REVALIDATE_AFFECTED",
+        "changed": [
+          "modelSHA256",
+          "revision"
+        ]
+      },
+      {
+        "experienceId": "G12-DOWN-NEG-001",
+        "decision": "EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT",
+        "disposition": "NEGATIVE",
+        "evidenceLevel": "NATIVE_TECH_ACTUAL"
+      },
+      {
+        "experienceId": "G12-DOWN-001",
+        "decision": "EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT",
+        "disposition": "POSITIVE",
+        "evidenceLevel": "NATIVE_TECH_ACTUAL"
+      },
+      {
+        "experienceId": "CPM15-HEAD-001",
+        "decision": "EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT",
+        "disposition": "POSITIVE",
+        "evidenceLevel": "NATIVE_TECH_ACTUAL"
+      },
+      {
+        "experienceId": "CPM15-Q8-NEG-001",
+        "decision": "EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT",
+        "disposition": "NEGATIVE",
+        "evidenceLevel": "NATIVE_TECH_ACTUAL"
+      },
+      {
+        "experienceId": "CPM15-Q8-001",
+        "decision": "EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT",
+        "disposition": "POSITIVE",
+        "evidenceLevel": "NATIVE_TECH_ACTUAL"
+      },
+      {
+        "experienceId": "CPM15-VOCAB-001",
+        "decision": "EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT",
+        "disposition": "POSITIVE",
+        "evidenceLevel": "NATIVE_TECH_ACTUAL"
+      }
+    ],
+    "actualModelsExecuted": 0,
+    "gpu": "NOT_RUN",
+    "fit": "NOT_RUN",
+    "qualification": "NOT_QUALIFIED",
+    "heldout": "NOT_READ"
+  },
+  "files": {
+    "model-profiles.json": "bfc1eb389ad61555f39da1d23c09cace98d74971",
+    "model-profile-registry.mjs": "fb8c0430865dc969b27c63413cc093d291bea730",
+    "historical-receipt-adapters.mjs": "172f11290fef730514b5f3254fc8c3a72912a455",
+    "model-profile-registry.test.mjs": "094b6bea1f63787af1ce944f6d30b7dbe904020b",
+    "experience-registry.json": "e4ab1e2fe7a54baf93e6432bda9e0da88a1e0708",
+    "experience-registry.test.mjs": "f27ae6fdb3e645c3525bf3a963c42e483bb20a8e",
+    "model-profile-migration-results.json": "4c1965cb81e8325d192266a2340f2f64bf546955"
+  },
+  "resultsRawSHA256": "b4eb8306e469717e547614914eab4d9a5aa0cca1a2aaa6a42e70c080aa22df65",
+  "command": "set -euo pipefail\nexport R=kaicreator-mm/domain-harness D=$(mktemp -d /tmp/dh-e56.XXXXXX)\ntrap 'rm -rf \"$D\"' EXIT\npython3 - <<'PY'\nimport os,pathlib,hashlib,subprocess,json,base64,concurrent.futures\nd=pathlib.Path(os.environ[\"D\"]);r=os.environ[\"R\"];root=\"examples/evolution/decision-model/model-processing/\"\ndef blob(s):\n a=json.loads(subprocess.check_output([\"gh\",\"api\",f\"repos/{r}/git/blobs/{s}\"]));b=base64.b64decode(a[\"content\"]);assert hashlib.sha1(b\"blob \"+str(len(b)).encode()+b\"\\0\"+b).hexdigest()==s;return b\nfiles={root+\"model-profiles.json\":\"bfc1eb389ad61555f39da1d23c09cace98d74971\",root+\"model-profile-registry.mjs\":\"fb8c0430865dc969b27c63413cc093d291bea730\",root+\"historical-receipt-adapters.mjs\":\"172f11290fef730514b5f3254fc8c3a72912a455\",root+\"model-profile-registry.test.mjs\":\"094b6bea1f63787af1ce944f6d30b7dbe904020b\",root+\"experience-registry.json\":\"e4ab1e2fe7a54baf93e6432bda9e0da88a1e0708\",root+\"experience-registry.test.mjs\":\"f27ae6fdb3e645c3525bf3a963c42e483bb20a8e\",root+\"experience-registry.mjs\":\"0eab7cab52938bd3ba22d4a231cb868c90b2221e\",root+\"experience-contract.mjs\":\"f30705e347f530f9a1dd3ec7500bd53d6e11e5ef\",\"docs/product/DomainHarness_v0.11.10_TASK_DAG.json\":\"415d33e906d95f5b36793b21d29dbb31e240bb34\"}\ndef write(item):\n p,s=item;b=blob(s);q=d/p;q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(b)\nwith concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:list(ex.map(write,files.items()))\nprofiles=json.loads((d/root/\"model-profiles.json\").read_bytes()) if False else json.loads((d/(root+\"model-profiles.json\")).read_bytes())\nreg=json.loads((d/(root+\"experience-registry.json\")).read_bytes())\nrefs={(v[\"commit\"],v[\"path\"],v[\"blob\"]) for v in profiles[\"refs\"].values()}\nrefs.update((v[\"commit\"],v[\"path\"],v[\"digest\"]) for e in reg[\"entries\"] for v in e[\"testAndEvidenceRefs\"]+e[\"implementationRef\"])\nout=d/\"refs\";out.mkdir()\ndef verify(x):\n c,p,s=x;a=json.loads(subprocess.check_output([\"gh\",\"api\",f\"repos/{r}/contents/{p}?ref={c}\"]));assert a[\"sha\"]==s,(p,s,a[\"sha\"]);b=base64.b64decode(a[\"content\"]);assert hashlib.sha1(b\"blob \"+str(len(b)).encode()+b\"\\0\"+b).hexdigest()==s;(out/s).write_bytes(b);return 1\nwith concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:n=sum(ex.map(verify,sorted(refs)))\nprint(\"EXACT_SOURCE_REFS\",n,\"STAGED\",len(files),flush=True)\nPY\nB=examples/evolution/decision-model/model-processing\ncd \"$D\"\nnode --version\nnode --test \"$B/experience-registry.test.mjs\"\nnode \"$B/model-profile-registry.test.mjs\" \"$D/refs\" \"$D/results.json\"\nsha256sum \"$D/results.json\"\npython3 -c 'import json; print(\"RESULTS\",json.dumps(json.load(open(\"results.json\")),separators=(\",\",\":\")))'",
+  "log": "EXACT_SOURCE_REFS 33 STAGED 9\nv24.21.0\n✔ accepted base contract regression (6.688222ms)\n✔ actual source registry structure (4.759955ms)\n✔ positive and negative coexist under same query (3.453214ms)\n✔ different architectures remain isolated (1.986982ms)\n✔ missing query dimension fails closed (1.199915ms)\n✔ foreign model query cannot match (1.24723ms)\n✔ unknown query key rejected (0.84143ms)\n✔ duplicate ID rejected (3.300914ms)\n✔ malformed source ref rejected (1.533444ms)\n✔ lookup dependency mismatch rejected (1.825198ms)\n✔ migration isolates changed runtime (1.677042ms)\n✔ missing migration target blocks only affected (1.938509ms)\n✔ unknown migration ID rejected (0.953475ms)\n✔ malformed implementation ref rejected (2.195922ms)\nℹ tests 14\nℹ suites 0\nℹ pass 14\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 222.97337\n{\"status\":\"PASS_SCOPED_PROFILE_AND_MIGRATION_REHEARSAL\",\"realHistoricalAdapters\":[{\"id\":\"minicpm5-2b\",\"status\":\"PASS_HISTORICAL_RECEIPT_REGRESSION\",\"checks\":[\"runtime\",\"native-compiler\",\"head-zero-reload\",\"down-zero-reload\",\"negative-preserved\"],\"qualification\":\"NOT_QUALIFIED\",\"dispatch\":false},{\"id\":\"gemma-4-12b\",\"status\":\"PASS_HISTORICAL_RECEIPT_REGRESSION\",\"checks\":[\"runtime\",\"native-compiler\",\"neutral-fit\",\"zero-reload\",\"negative-preserved\"],\"qualification\":\"NOT_QUALIFIED\",\"dispatch\":false},{\"id\":\"minicpm5-15b-a2.5b\",\"status\":\"PASS_HISTORICAL_RECEIPT_REGRESSION\",\"checks\":[\"runtime\",\"native-vocab-only\",\"head-fit-reload\",\"quantized-forward-negative-and-positive\",\"historical-branch-zero-not-neutral\"],\"qualification\":\"NOT_QUALIFIED\",\"dispatch\":false}],\"checks\":[\"source metrics:CPM2-HEAD-001\",\"source metrics:CPM2-DOWN-NEG-001\",\"source metrics:CPM2-DOWN-001\",\"source metrics:G12-DOWN-NEG-001\",\"source metrics:G12-DOWN-001\",\"source metrics:CPM15-HEAD-001\",\"source metrics:CPM15-Q8-NEG-001\",\"source metrics:CPM15-Q8-001\",\"source metrics:CPM15-VOCAB-001\",\"unknown model/stage/backend fail closed\",\"fourth backend addition and all three old adapters\",\"fixture promotion rejected\",\"backend architecture mismatch rejected\",\"one model replacement invalidates only that model\",\"runtime change isolates downstream stages\",\"compiler evidence change propagates\",\"shared architecture source change invalidates dependent stages\",\"experience invalidation matches model replacement\",\"MoE/2B identical neutral token artifact but distinct base\"],\"addition\":[{\"id\":\"minicpm5-2b\",\"status\":\"EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED\",\"affected\":[],\"unchanged\":[\"acquisition\",\"inventory\",\"runtime\",\"compiler\",\"fit\",\"reload\",\"evaluation\"],\"changedPins\":[]},{\"id\":\"gemma-4-12b\",\"status\":\"EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED\",\"affected\":[],\"unchanged\":[\"acquisition\",\"inventory\",\"runtime\",\"compiler\",\"fit\",\"reload\",\"evaluation\"],\"changedPins\":[]},{\"id\":\"minicpm5-15b-a2.5b\",\"status\":\"EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED\",\"affected\":[],\"unchanged\":[\"acquisition\",\"inventory\",\"runtime\",\"compiler\",\"fit\",\"reload\",\"evaluation\"],\"changedPins\":[]},{\"id\":\"fixture-fourth\",\"status\":\"ADDED\",\"affected\":[\"acquisition\",\"inventory\",\"runtime\",\"compiler\",\"fit\",\"reload\",\"evaluation\"],\"unchanged\":[],\"changedPins\":[]}],\"replacement\":[{\"id\":\"minicpm5-2b\",\"status\":\"REVALIDATE_AFFECTED\",\"affected\":[\"acquisition\",\"inventory\",\"runtime\",\"compiler\",\"fit\",\"reload\",\"evaluation\"],\"unchanged\":[],\"changedPins\":[\"revision\",\"modelSHA256\"]},{\"id\":\"gemma-4-12b\",\"status\":\"EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED\",\"affected\":[],\"unchanged\":[\"acquisition\",\"inventory\",\"runtime\",\"compiler\",\"fit\",\"reload\",\"evaluation\"],\"changedPins\":[]},{\"id\":\"minicpm5-15b-a2.5b\",\"status\":\"EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED\",\"affected\":[],\"unchanged\":[\"acquisition\",\"inventory\",\"runtime\",\"compiler\",\"fit\",\"reload\",\"evaluation\"],\"changedPins\":[]}],\"runtimeChange\":[{\"id\":\"minicpm5-2b\",\"status\":\"EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED\",\"affected\":[],\"unchanged\":[\"acquisition\",\"inventory\",\"runtime\",\"compiler\",\"fit\",\"reload\",\"evaluation\"],\"changedPins\":[]},{\"id\":\"gemma-4-12b\",\"status\":\"REVALIDATE_AFFECTED\",\"affected\":[\"runtime\",\"compiler\",\"fit\",\"reload\",\"evaluation\"],\"unchanged\":[\"acquisition\",\"inventory\"],\"changedPins\":[\"runtimeCommit\"]},{\"id\":\"minicpm5-15b-a2.5b\",\"status\":\"EXACT_PROFILE_MATCH_SCOPE_AUDIT_REQUIRED\",\"affected\":[],\"unchanged\":[\"acquisition\",\"inventory\",\"runtime\",\"compiler\",\"fit\",\"reload\",\"evaluation\"],\"changedPins\":[]}],\"experienceMigration\":[{\"experienceId\":\"CPM2-HEAD-001\",\"decision\":\"REVALIDATE_AFFECTED\",\"changed\":[\"modelSHA256\",\"revision\"]},{\"experienceId\":\"CPM2-DOWN-NEG-001\",\"decision\":\"REVALIDATE_AFFECTED\",\"changed\":[\"modelSHA256\",\"revision\"]},{\"experienceId\":\"CPM2-DOWN-001\",\"decision\":\"REVALIDATE_AFFECTED\",\"changed\":[\"modelSHA256\",\"revision\"]},{\"experienceId\":\"G12-DOWN-NEG-001\",\"decision\":\"EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT\",\"disposition\":\"NEGATIVE\",\"evidenceLevel\":\"NATIVE_TECH_ACTUAL\"},{\"experienceId\":\"G12-DOWN-001\",\"decision\":\"EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT\",\"disposition\":\"POSITIVE\",\"evidenceLevel\":\"NATIVE_TECH_ACTUAL\"},{\"experienceId\":\"CPM15-HEAD-001\",\"decision\":\"EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT\",\"disposition\":\"POSITIVE\",\"evidenceLevel\":\"NATIVE_TECH_ACTUAL\"},{\"experienceId\":\"CPM15-Q8-NEG-001\",\"decision\":\"EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT\",\"disposition\":\"NEGATIVE\",\"evidenceLevel\":\"NATIVE_TECH_ACTUAL\"},{\"experienceId\":\"CPM15-Q8-001\",\"decision\":\"EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT\",\"disposition\":\"POSITIVE\",\"evidenceLevel\":\"NATIVE_TECH_ACTUAL\"},{\"experienceId\":\"CPM15-VOCAB-001\",\"decision\":\"EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT\",\"disposition\":\"POSITIVE\",\"evidenceLevel\":\"NATIVE_TECH_ACTUAL\"}],\"actualModelsExecuted\":0,\"gpu\":\"NOT_RUN\",\"fit\":\"NOT_RUN\",\"qualification\":\"NOT_QUALIFIED\",\"heldout\":\"NOT_READ\"}\nb4eb8306e469717e547614914eab4d9a5aa0cca1a2aaa6a42e70c080aa22df65  /tmp/dh-e56.x7EPUV/results.json",
+  "scope": {
+    "C01": "PARTIAL_VERSIONED_PROFILE_PLANNING_AND_HISTORICAL_RECEIPT_ADAPTERS",
+    "C03": "PARTIAL_EXPANDED_EXPERIENCE_AND_MIGRATION_REGRESSION_PASS",
+    "L03": "PASS_FIRST_SCOPED_SYNTHETIC_ADDITION_REPLACEMENT_HISTORICAL_RECEIPT_REGRESSION"
+  },
+  "limitations": [
+    "Registry resolves profiles, declares capabilities and validates historical evidence; no actual acquisition, native invocation or training dispatch interface yet. Unknown/mismatched backend fails closed.",
+    "Three old architecture regressions validate exact historical receipts, not fresh native inference/reload; synthetic fourth backend does not establish real model compatibility.",
+    "Model replacement invalidates seven stages and three CPM2 experience records in rehearsal; the other two profiles/six records require exact scope audit, not automatic qualification reuse.",
+    "Source metric audit permits rounding tolerance; original eight records are supported, no numeric correction needed. New CPM15 vocabulary record added. E51 test path corrected to canonical DAG instead of staging-only alias.",
+    "CPM2/CPM15 actual six-row native token artifact SHA equal, not proof of general tokenizer equivalence or cross-model adapter portability.",
+    "M179 zero-scale evidence is for historical synthetic domain branches, not M165 neutral adapter or E52 full-assistant-mask fit. CPM15 A04/A06/A08 remain partial/open; no new GPU dispatch."
+  ],
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ"
+}

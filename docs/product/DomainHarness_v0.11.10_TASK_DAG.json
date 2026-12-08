@@ -10207,10 +10207,12 @@
         "CPM15-A04": "PARTIAL_HISTORICAL_PERF_AND_VOCAB_TEMPLATE_WITNESS_SERVER_PARITY_PENDING",
         "CPM15-A05": "TECH_PASS_SCOPED_NATIVE_VOCAB_NEUTRAL_COMPILER",
         "CPM15-A10": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED_BUSINESS_PENDING",
-        "C03": "PARTIAL_EXECUTABLE_EXPERIENCE_REGISTRY_ACTUAL_TEST_PASS",
+        "C03": "PARTIAL_EXPANDED_EXPERIENCE_AND_MIGRATION_REGRESSION_PASS",
         "D01": "PARTIAL_FROZEN_THREE_STRUCTURED_NATIVE_CONTROL_SCOPES_REAL_RESIDUAL_PENDING",
         "D02": "PARTIAL_D0_SUFFICIENT_THREE_TESTED_STRUCTURED_ARTIFACTS_UNSTRUCTURED_RESIDUAL_UNKNOWN",
-        "D03": "PARTIAL_ACTUAL_MATCHED_SDK_FIXTURE_PROTOCOL_PASS_REAL_MODEL_REFERENCE_COMPILER_PENDING"
+        "D03": "PARTIAL_ACTUAL_MATCHED_SDK_FIXTURE_PROTOCOL_PASS_REAL_MODEL_REFERENCE_COMPILER_PENDING",
+        "C01": "PARTIAL_VERSIONED_PROFILE_PLANNING_AND_HISTORICAL_RECEIPT_ADAPTERS",
+        "L03": "PASS_FIRST_SCOPED_SYNTHETIC_ADDITION_REPLACEMENT_HISTORICAL_RECEIPT_REGRESSION"
       },
       "cpm2A03": {
         "status": "TECH_PASS",
@@ -10773,6 +10775,40 @@
         "qualification": "NOT_QUALIFIED",
         "originalGate": "UNCHANGED",
         "next": "Source-linked genuine residual and separate fresh scope/reference, actual model adapter and compiler/scorer under matched finite budget; no historical dev refit. Advance remaining technical closures without repeating existing native report or protocol."
+      },
+      "commonProfileMigration": {
+        "status": "PASS_SCOPED_PROFILE_AND_MIGRATION_REHEARSAL",
+        "sourceHead": "8e4832bc21e96bea348cbe2982a0db24bda6d808",
+        "path": "examples/evolution/decision-model/model-processing/model-profile-migration-receipt.json",
+        "blob": "4fcb7f1016fff5aed9f609ae411ceb22872d8ba9",
+        "resultBlob": "4c1965cb81e8325d192266a2340f2f64bf546955",
+        "files": {
+          "model-profiles.json": "bfc1eb389ad61555f39da1d23c09cace98d74971",
+          "model-profile-registry.mjs": "fb8c0430865dc969b27c63413cc093d291bea730",
+          "historical-receipt-adapters.mjs": "172f11290fef730514b5f3254fc8c3a72912a455",
+          "model-profile-registry.test.mjs": "094b6bea1f63787af1ce944f6d30b7dbe904020b",
+          "experience-registry.json": "e4ab1e2fe7a54baf93e6432bda9e0da88a1e0708",
+          "experience-registry.test.mjs": "f27ae6fdb3e645c3525bf3a963c42e483bb20a8e",
+          "model-profile-migration-results.json": "4c1965cb81e8325d192266a2340f2f64bf546955",
+          "model-profile-migration-receipt.json": "4fcb7f1016fff5aed9f609ae411ceb22872d8ba9",
+          "MODEL_PROFILE_MIGRATION_EXPERIENCE.md": "43e84780d28212eb5d39b5eda4a34220fbd1178f"
+        },
+        "job": "job_01M9AT66TX002WJB2JW88YACFJ",
+        "exit": 0,
+        "sourceRefs": 33,
+        "experienceRecords": 9,
+        "sourceMetricsVerified": 9,
+        "existingTests": 14,
+        "inheritedContractChecks": 70,
+        "newChecks": 19,
+        "architectureChecks": 15,
+        "scope": {
+          "C01": "PARTIAL_VERSIONED_PROFILE_PLANNING_AND_HISTORICAL_RECEIPT_ADAPTERS",
+          "C03": "PARTIAL_EXPANDED_EXPERIENCE_AND_MIGRATION_REGRESSION_PASS",
+          "L03": "PASS_FIRST_SCOPED_SYNTHETIC_ADDITION_REPLACEMENT_HISTORICAL_RECEIPT_REGRESSION"
+        },
+        "qualification": "NOT_QUALIFIED",
+        "next": "Actual model execution adapter interface and affected native regression inventory as new real routes qualify; remaining CPM15 neutral zero-scale/server parity distinct gaps. No forced fourth real model or duplicate experiments."
       }
     },
     "nativeDependencyMutation": "NONE",
