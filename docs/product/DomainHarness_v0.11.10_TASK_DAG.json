@@ -12789,7 +12789,17 @@
         "admittedCases": 0,
         "nativeExecuted": 0,
         "semanticSealed": false,
-        "dispatch": false
+        "dispatch": false,
+        "nativeReplay": {
+          "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b001-native-wave3-summary.json",
+          "domains": 5,
+          "actualExecutions": 2500,
+          "matchedCases": 2500,
+          "completeMatchedFamilies": 1250,
+          "sourceUnchanged": 2500,
+          "admitted": 0,
+          "semanticSealed": false
+        }
       }
     },
     "nativeDependencyMutation": false
