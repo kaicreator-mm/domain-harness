@@ -1,0 +1,296 @@
+{
+  "schema": "dh-r55-portfolio-exact-pair-disposition/v1",
+  "status": "IMPLEMENTER_REDUNDANCY_HOLD_NOT_SEALED",
+  "domains": [
+    {
+      "domain": "repair",
+      "rawCases": 450,
+      "heldCases": [
+        "r55-repair-quote-train-0101-a",
+        "r55-repair-quote-train-0101-b",
+        "r55-repair-quote-train-0141-a",
+        "r55-repair-quote-train-0141-b",
+        "r55-repair-quote-train-0102-a",
+        "r55-repair-quote-train-0102-b",
+        "r55-repair-quote-train-0142-a",
+        "r55-repair-quote-train-0142-b",
+        "r55-repair-quote-train-0121-a",
+        "r55-repair-quote-train-0121-b",
+        "r55-repair-quote-train-0122-a",
+        "r55-repair-quote-train-0122-b",
+        "r55-repair-quote-dev-0041-a",
+        "r55-repair-quote-dev-0041-b",
+        "r55-repair-quote-dev-0042-a",
+        "r55-repair-quote-dev-0042-b"
+      ],
+      "candidateCases": 434,
+      "decisions": [
+        {
+          "family": "r55-repair-quote-train-0101",
+          "retainedComparator": "r55-repair-quote-train-0061",
+          "disposition": "HOLD_SAME_LANGUAGE_EXACT_PAIR_REDUNDANCY",
+          "reason": "Same split, language, declared goal and exact request/host-world pair; do not count as distinct scenario."
+        },
+        {
+          "family": "r55-repair-quote-train-0141",
+          "retainedComparator": "r55-repair-quote-train-0061",
+          "disposition": "HOLD_SAME_LANGUAGE_EXACT_PAIR_REDUNDANCY",
+          "reason": "Same split, language, declared goal and exact request/host-world pair; do not count as distinct scenario."
+        },
+        {
+          "family": "r55-repair-quote-train-0102",
+          "retainedComparator": "r55-repair-quote-train-0062",
+          "disposition": "HOLD_SAME_LANGUAGE_EXACT_PAIR_REDUNDANCY",
+          "reason": "Same split, language, declared goal and exact request/host-world pair; do not count as distinct scenario."
+        },
+        {
+          "family": "r55-repair-quote-train-0142",
+          "retainedComparator": "r55-repair-quote-train-0062",
+          "disposition": "HOLD_SAME_LANGUAGE_EXACT_PAIR_REDUNDANCY",
+          "reason": "Same split, language, declared goal and exact request/host-world pair; do not count as distinct scenario."
+        },
+        {
+          "families": [
+            "r55-repair-quote-train-0061",
+            "r55-repair-quote-train-0062",
+            "r55-repair-quote-train-0101",
+            "r55-repair-quote-train-0102",
+            "r55-repair-quote-train-0141",
+            "r55-repair-quote-train-0142"
+          ],
+          "disposition": "BILINGUAL_CONTRAST_NOT_INDEPENDENT_MECHANISM"
+        },
+        {
+          "family": "r55-repair-quote-train-0121",
+          "retainedComparator": "r55-repair-quote-train-0081",
+          "disposition": "HOLD_SAME_LANGUAGE_EXACT_PAIR_REDUNDANCY",
+          "reason": "Same split, language, declared goal and exact request/host-world pair; do not count as distinct scenario."
+        },
+        {
+          "family": "r55-repair-quote-train-0122",
+          "retainedComparator": "r55-repair-quote-train-0082",
+          "disposition": "HOLD_SAME_LANGUAGE_EXACT_PAIR_REDUNDANCY",
+          "reason": "Same split, language, declared goal and exact request/host-world pair; do not count as distinct scenario."
+        },
+        {
+          "families": [
+            "r55-repair-quote-train-0081",
+            "r55-repair-quote-train-0082",
+            "r55-repair-quote-train-0121",
+            "r55-repair-quote-train-0122"
+          ],
+          "disposition": "BILINGUAL_CONTRAST_NOT_INDEPENDENT_MECHANISM"
+        },
+        {
+          "families": [
+            "r55-repair-quote-cal-0001",
+            "r55-repair-quote-cal-0002"
+          ],
+          "disposition": "BILINGUAL_CONTRAST_NOT_INDEPENDENT_MECHANISM"
+        },
+        {
+          "families": [
+            "r55-repair-quote-cal-0021",
+            "r55-repair-quote-cal-0022"
+          ],
+          "disposition": "BILINGUAL_CONTRAST_NOT_INDEPENDENT_MECHANISM"
+        },
+        {
+          "family": "r55-repair-quote-dev-0041",
+          "retainedComparator": "r55-repair-quote-dev-0001",
+          "disposition": "HOLD_SAME_LANGUAGE_EXACT_PAIR_REDUNDANCY",
+          "reason": "Same split, language, declared goal and exact request/host-world pair; do not count as distinct scenario."
+        },
+        {
+          "family": "r55-repair-quote-dev-0042",
+          "retainedComparator": "r55-repair-quote-dev-0002",
+          "disposition": "HOLD_SAME_LANGUAGE_EXACT_PAIR_REDUNDANCY",
+          "reason": "Same split, language, declared goal and exact request/host-world pair; do not count as distinct scenario."
+        },
+        {
+          "families": [
+            "r55-repair-quote-dev-0001",
+            "r55-repair-quote-dev-0002",
+            "r55-repair-quote-dev-0041",
+            "r55-repair-quote-dev-0042"
+          ],
+          "disposition": "BILINGUAL_CONTRAST_NOT_INDEPENDENT_MECHANISM"
+        },
+        {
+          "families": [
+            "r55-repair-quote-dev-0021",
+            "r55-repair-quote-dev-0022"
+          ],
+          "disposition": "BILINGUAL_CONTRAST_NOT_INDEPENDENT_MECHANISM"
+        },
+        {
+          "caseIds": [
+            "r55-repair-quote-cal-0015-a",
+            "r55-repair-quote-dev-0015-a"
+          ],
+          "disposition": "REQUEST_COLLISION_REVIEW_REQUIRED",
+          "reason": "Single request may be a legitimate changed-world or changed-intent contrast; no automatic release or quarantine."
+        },
+        {
+          "caseIds": [
+            "r55-repair-quote-cal-0016-a",
+            "r55-repair-quote-dev-0016-a"
+          ],
+          "disposition": "REQUEST_COLLISION_REVIEW_REQUIRED",
+          "reason": "Single request may be a legitimate changed-world or changed-intent contrast; no automatic release or quarantine."
+        }
+      ],
+      "sharedQuestionGroups": 20,
+      "semanticStatus": "NOT_SEALED",
+      "dispatch": false
+    },
+    {
+      "domain": "air",
+      "rawCases": 450,
+      "heldCases": [],
+      "candidateCases": 450,
+      "decisions": [],
+      "sharedQuestionGroups": 20,
+      "semanticStatus": "NOT_SEALED",
+      "dispatch": false
+    },
+    {
+      "domain": "water",
+      "rawCases": 450,
+      "heldCases": [],
+      "candidateCases": 450,
+      "decisions": [
+        {
+          "caseIds": [
+            "r55-water-hardness-train-0066-a",
+            "r55-water-hardness-train-0086-a",
+            "r55-water-hardness-train-0106-a",
+            "r55-water-hardness-train-0126-a",
+            "r55-water-hardness-train-0146-a",
+            "r55-water-hardness-cal-0006-a",
+            "r55-water-hardness-dev-0006-a",
+            "r55-water-hardness-dev-0026-a",
+            "r55-water-hardness-dev-0046-a"
+          ],
+          "disposition": "REQUEST_COLLISION_REVIEW_REQUIRED",
+          "reason": "Single request may be a legitimate changed-world or changed-intent contrast; no automatic release or quarantine."
+        },
+        {
+          "caseIds": [
+            "r55-water-hardness-cal-0007-a",
+            "r55-water-hardness-dev-0007-a"
+          ],
+          "disposition": "REQUEST_COLLISION_REVIEW_REQUIRED",
+          "reason": "Single request may be a legitimate changed-world or changed-intent contrast; no automatic release or quarantine."
+        },
+        {
+          "caseIds": [
+            "r55-water-hardness-cal-0008-a",
+            "r55-water-hardness-dev-0008-a"
+          ],
+          "disposition": "REQUEST_COLLISION_REVIEW_REQUIRED",
+          "reason": "Single request may be a legitimate changed-world or changed-intent contrast; no automatic release or quarantine."
+        }
+      ],
+      "sharedQuestionGroups": 20,
+      "semanticStatus": "NOT_SEALED",
+      "dispatch": false
+    },
+    {
+      "domain": "workshop",
+      "rawCases": 450,
+      "heldCases": [],
+      "candidateCases": 450,
+      "decisions": [],
+      "sharedQuestionGroups": 20,
+      "semanticStatus": "NOT_SEALED",
+      "dispatch": false
+    },
+    {
+      "domain": "inventory",
+      "rawCases": 450,
+      "heldCases": [],
+      "candidateCases": 450,
+      "decisions": [],
+      "sharedQuestionGroups": 20,
+      "semanticStatus": "NOT_SEALED",
+      "dispatch": false
+    },
+    {
+      "domain": "order",
+      "rawCases": 450,
+      "heldCases": [
+        "r55-commercial-order-train-0131-a",
+        "r55-commercial-order-train-0131-b"
+      ],
+      "candidateCases": 448,
+      "decisions": [
+        {
+          "family": "r55-commercial-order-train-0131",
+          "retainedComparator": "r55-commercial-order-train-0071",
+          "disposition": "HOLD_SAME_LANGUAGE_EXACT_PAIR_REDUNDANCY",
+          "reason": "Same split, language, declared goal and exact request/host-world pair; do not count as distinct scenario."
+        }
+      ],
+      "sharedQuestionGroups": 20,
+      "semanticStatus": "NOT_SEALED",
+      "dispatch": false
+    },
+    {
+      "domain": "transport",
+      "rawCases": 450,
+      "heldCases": [],
+      "candidateCases": 450,
+      "decisions": [],
+      "sharedQuestionGroups": 20,
+      "semanticStatus": "NOT_SEALED",
+      "dispatch": false
+    },
+    {
+      "domain": "education",
+      "rawCases": 450,
+      "heldCases": [],
+      "candidateCases": 450,
+      "decisions": [],
+      "sharedQuestionGroups": 20,
+      "semanticStatus": "NOT_SEALED",
+      "dispatch": false
+    },
+    {
+      "domain": "support",
+      "rawCases": 450,
+      "heldCases": [],
+      "candidateCases": 450,
+      "decisions": [],
+      "sharedQuestionGroups": 20,
+      "semanticStatus": "NOT_SEALED",
+      "dispatch": false
+    },
+    {
+      "domain": "energy",
+      "rawCases": 450,
+      "heldCases": [],
+      "candidateCases": 450,
+      "decisions": [],
+      "sharedQuestionGroups": 20,
+      "semanticStatus": "NOT_SEALED",
+      "dispatch": false
+    },
+    {
+      "domain": "compliance",
+      "rawCases": 450,
+      "heldCases": [],
+      "candidateCases": 450,
+      "decisions": [],
+      "sharedQuestionGroups": 20,
+      "semanticStatus": "NOT_SEALED",
+      "dispatch": false
+    }
+  ],
+  "heldCases": 18,
+  "sameLanguageRedundantPairs": 9,
+  "bilingualContrastGroups": 6,
+  "dispatch": false,
+  "fit": false,
+  "heldout": "NOT_READ"
+}

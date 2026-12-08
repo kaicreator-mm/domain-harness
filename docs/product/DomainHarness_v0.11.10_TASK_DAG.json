@@ -11927,8 +11927,8 @@
             "status": "ACTUAL_CANDIDATE_DATA_GENERATED_SCHEMA_VALIDATED_NOT_SEALED"
           },
           "pending": [
-            "Shared goal/role/topology and independently assessed business artifact reference",
-            "Actual D0 residual and finite model runtime admission"
+            "Independent semantic assessment including two conditional handoff issues and shared mechanism review",
+            "D0 residual and finite actual model runtime admission"
           ],
           "sealedCal": 0,
           "sealedDev": 0,
@@ -11998,6 +11998,21 @@
             "sharedMechanismGroups": 14,
             "sharedTopologyGroups": 29,
             "dispatch": false
+          },
+          "typedArtifactReference": {
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/typed-reference-overlay.json",
+            "cases": 450,
+            "semanticIssues": 2,
+            "status": "CANDIDATE_NOT_SEALED_OR_SCORED"
+          },
+          "structuredRubricV2": {
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/artifact-rubric-v2-receipt.json",
+            "executions": 28,
+            "nativeCalls": 44,
+            "orderChecks": 52,
+            "negativeGuards": 127,
+            "status": "TECHNICAL_ONLY_NOT_FROZEN",
+            "dispatch": false
           }
         },
         "repair-quote": {
@@ -12043,6 +12058,12 @@
             "exactCrossSplitRequestGroups": 2,
             "crossSplitQuestionGroups": 20,
             "semanticIndependence": "NOT_ESTABLISHED_SHARED_RULE_AND_MECHANISM_CLUSTERS",
+            "dispatch": false
+          },
+          "pairRedundancyReview": {
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/portfolio-pair-disposition.json",
+            "recommendedHoldCases": 16,
+            "status": "IMPLEMENTER_OVERLAY_NOT_ADMISSION_ENFORCED",
             "dispatch": false
           }
         },
@@ -12287,6 +12308,12 @@
             "exactPairCollisions": 1,
             "crossSplitQuestionGroups": 20,
             "semanticIndependence": "NOT_ESTABLISHED",
+            "dispatch": false
+          },
+          "pairRedundancyReview": {
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/portfolio-pair-disposition.json",
+            "recommendedHoldCases": 2,
+            "status": "IMPLEMENTER_OVERLAY_NOT_ADMISSION_ENFORCED",
             "dispatch": false
           }
         },
