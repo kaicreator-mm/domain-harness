@@ -10950,6 +10950,21 @@
         },
         "qualification": "NOT_QUALIFIED",
         "next": "Implement and validate actual model execution adapter shared interface; genuine business residual and reference remain independent gates. No repeat of completed technical experiments."
+      },
+      "e61NativeExecution": {
+        "status": "CURRENT_BOUNDED_DISPATCH_NOT_RUN",
+        "path": "examples/evolution/decision-model/model-processing/execution-dispatch.json",
+        "blob": "858a4a2ab95d9e456688e91dafb6aaeba60bef90",
+        "budget": {
+          "gpuAttempts": 1,
+          "gpuWallSeconds": 120,
+          "serverLoads": 3,
+          "generationCalls": 3,
+          "maxTokensPerCall": 64,
+          "newFitUpdates": 0,
+          "downloadBytes": 0,
+          "builds": 0
+        }
       }
     },
     "nativeDependencyMutation": "NONE",

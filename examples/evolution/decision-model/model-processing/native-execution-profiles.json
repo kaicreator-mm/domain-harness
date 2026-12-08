@@ -1,0 +1,81 @@
+{
+  "schema": "dh-native-execution-profiles/v1",
+  "sourceHead": "7a5407bb650ed8e22173b157224daccb2b341883",
+  "runtime": {
+    "relativeDir": "m154-minicpm5-runtime",
+    "server": "build-sm70/bin/llama-server",
+    "archiveSHA256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+    "buildSHA256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+    "libraries": 22,
+    "context": 4096,
+    "parallel": 1
+  },
+  "profiles": [
+    {
+      "id": "minicpm5-2b",
+      "identity": {
+        "architecture": "llama",
+        "ggufArchitecture": "llama",
+        "revision": "8ad02b786ab81e33d465e1c80562640c55ab2877",
+        "modelSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+        "bytes": 1561318368,
+        "quantization": "Q4_K_M",
+        "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+        "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+        "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+        "device": "SM70"
+      },
+      "path": "tm02-dense-acquisition/minicpm5-2b/MiniCPM5-2B-Q4_K_M.gguf",
+      "layers": 43,
+      "tensorBytes": 1556172800,
+      "bos": 0,
+      "hybridKV": false,
+      "backend": "llama-server-sm70/v1",
+      "qualification": "NOT_QUALIFIED"
+    },
+    {
+      "id": "gemma-4-12b",
+      "identity": {
+        "architecture": "gemma4_unified",
+        "ggufArchitecture": "gemma4",
+        "revision": "29d097773436b69ff9feafd636ab4cf873786537",
+        "modelSHA256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+        "bytes": 6975879296,
+        "quantization": "QAT_Q4_0",
+        "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+        "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+        "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+        "device": "SM70"
+      },
+      "path": "tm02-dense-acquisition/gemma-4-12b/gemma-4-12b-it-qat-q4_0.gguf",
+      "layers": 49,
+      "tensorBytes": 6960054464,
+      "bos": 2,
+      "hybridKV": true,
+      "backend": "llama-server-sm70/v1",
+      "qualification": "NOT_QUALIFIED"
+    },
+    {
+      "id": "minicpm5-15b-a2.5b",
+      "identity": {
+        "architecture": "minicpm5_moe",
+        "ggufArchitecture": "minicpm5_moe",
+        "revision": "9f0e57b2c67d789c4d746ea10090653fa37886c9",
+        "modelSHA256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+        "bytes": 9115883936,
+        "quantization": "Q4_K_M",
+        "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+        "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+        "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+        "device": "SM70"
+      },
+      "path": "m153-minicpm5-q4/MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
+      "layers": 29,
+      "tensorBytes": 9110733696,
+      "bos": 0,
+      "hybridKV": false,
+      "backend": "llama-server-sm70/v1",
+      "qualification": "NOT_QUALIFIED"
+    }
+  ]
+}
