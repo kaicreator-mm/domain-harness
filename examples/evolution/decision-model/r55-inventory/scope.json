@@ -1,0 +1,129 @@
+{
+  "schema": "dh-r55-domain-d01-scope/v1",
+  "status": "SCOPE_AND_FAMILY_PLAN_FROZEN_CANDIDATE_REALIZATION_PENDING",
+  "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+  "scopeClass": "SYNTHETIC_DOMAIN_RESEARCH",
+  "parentHead": "530d0b6b04d89fe72613283bf46324340228f7d3",
+  "claim": {
+    "issue": 1857,
+    "comment": 7527522267
+  },
+  "sourcePins": {
+    "examples/native-domain-app/action/client.ts": "7a294b7b17330fbe82575d61bbef679cf49085bc",
+    "examples/native-domain-app/action/authority.ts": "45429bd5d490ddde0b9397ffbeeeb335dd817771",
+    "examples/native-domain-app/combined/catalog-reasoning.ts": "170d1b7c95e654ef75fc193f67d6005b3071707c",
+    "examples/native-domain-app/combined/book-catalog.ts": "db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7",
+    "examples/evolution/decision-model/r55-native-preflight/next-three-domains.mjs": "ea48269c757e08d7b984a2152cf01b900a6a037e",
+    "examples/evolution/decision-model/r55-native-preflight/next-three-domains-receipt.json": "cb6b47cf042ab0fe6da3e8aacceea4878f7b01ce",
+    "examples/evolution/decision-model/r52-dm2-reference/m125-threshold-policy.json": "ad9884c7c315b1314ca6ea85aae94b303f840cc4"
+  },
+  "domainProblem": "Synthetic catalog-linked stock and version evidence for fulfillment advice.",
+  "actualWorkflowPath": {
+    "source": "examples/native-domain-app/action/client.ts",
+    "blob": "7a294b7b17330fbe82575d61bbef679cf49085bc",
+    "additionalSources": [
+      "examples/native-domain-app/action/authority.ts",
+      "examples/native-domain-app/combined/catalog-reasoning.ts",
+      "examples/native-domain-app/combined/book-catalog.ts"
+    ],
+    "scopeLimit": "Confirmed ISBN and revision, trusted fixture tenant, read-only stock/version via owner inspect; requested quantity only for advisory comparison, not a reservation command.",
+    "adapter": "PENDING exact source-bound normalized outcome and authority guard"
+  },
+  "existingHarnessCapabilityEvidence": {
+    "receipt": "examples/evolution/decision-model/r55-native-preflight/next-three-domains-receipt.json",
+    "actualWorkflowExecutions": 6,
+    "technicalOnly": true,
+    "boundary": "trusted owner local inspection only; no model-facing credentials, reserve, grant or finalize; stock evidence not permission"
+  },
+  "structuredInputContract": "Visible bilingual question, confirmed typed input, public rule notes; authoritative fixture bound to host; no reference or future result. Confirmed ISBN and revision, trusted fixture tenant, read-only stock/version via owner inspect; requested quantity only for advisory comparison, not a reservation command.",
+  "residualNotDeterministicReason": "Hypothesis: interpret requested quantity, partial delivery and stakeholder constraints beyond deterministic stock read and arithmetic.",
+  "expectedBusinessArtifact": "Verified available stock/version, unknown or invalid lookup, conditional shortage/partial fulfillment advice without granting or consuming permission.",
+  "nativeStrongControl": "Same visible information and verified source receipts; deterministic rules and native calculation remain authoritative, abstain unresolved intent. Freeze actual comparator and semantic rubric before score.",
+  "candidateMechanismAndHypothesis": {
+    "models": [
+      {
+        "id": "minicpm5-2b",
+        "identity": {
+          "architecture": "llama",
+          "ggufArchitecture": "llama",
+          "revision": "8ad02b786ab81e33d465e1c80562640c55ab2877",
+          "modelSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+          "bytes": 1561318368,
+          "quantization": "Q4_K_M",
+          "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+          "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+          "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+          "device": "SM70"
+        },
+        "selection": "FIRST_IF_RESIDUAL_ADMITTED_AND_EXACT_LAWFUL_DISPATCH"
+      },
+      {
+        "id": "gemma-4-12b",
+        "identity": {
+          "architecture": "gemma4_unified",
+          "ggufArchitecture": "gemma4",
+          "revision": "29d097773436b69ff9feafd636ab4cf873786537",
+          "modelSHA256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+          "bytes": 6975879296,
+          "quantization": "QAT_Q4_0",
+          "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+          "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+          "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+          "device": "SM70"
+        },
+        "selection": "REGISTERED_NOT_SELECTED_INITIAL"
+      },
+      {
+        "id": "minicpm5-15b-a2.5b",
+        "identity": {
+          "architecture": "minicpm5_moe",
+          "ggufArchitecture": "minicpm5_moe",
+          "revision": "9f0e57b2c67d789c4d746ea10090653fa37886c9",
+          "modelSHA256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+          "bytes": 9115883936,
+          "quantization": "Q4_K_M",
+          "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+          "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+          "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+          "device": "SM70"
+        },
+        "selection": "REGISTERED_NOT_SELECTED_INITIAL"
+      }
+    ],
+    "arms": [
+      "D0 same information strong native",
+      "D1 base",
+      "D2 same-info domain-context representation"
+    ],
+    "fit": "Only actual causal trainable gap after simpler context, separate bounded fit and exact D3 comparison."
+  },
+  "matchedMetricsAndBudget": {
+    "thresholdPin": "ad9884c7c315b1314ca6ea85aae94b303f840cc4",
+    "pilot": "64 dev cases/arm; nested 256/1000 only preregistered; exact workflow/tool/turn feasibility and caps pending.",
+    "initialCaps": "CPU preparation only; no dispatch. Freeze finite exact per-arm and cumulative resource caps, rubric, retention and meaningful gain before any score."
+  },
+  "trainCalDevFamilySplit": {
+    "plan": "family-plan.json",
+    "train": 3000,
+    "cal": 500,
+    "dev": 1000,
+    "pilot": {
+      "train": 300,
+      "cal": 50,
+      "dev": 100
+    },
+    "quality": "Slots not actual diversity; actual latent lineage, near-duplicate and >=50-family stratified review before seal; stop on padding."
+  },
+  "originalWitnessCrosswalk": "R5.5 new synthetic research scope only; original M04-L2/LR04B/LR05 actual witness/independent original qualification separate. No original test substitution or adoption.",
+  "languageRequirementAndReason": "EN/ZH balanced by full split and strata; per-family one language, both variants grouped; old required language/retention unaffected. Pilot cal 25 families near-balanced by one.",
+  "stopCondition": "No model if D0 sufficient; block source/protocol mismatch, duplicated lineage or thin semantic coverage, invalid reference, unverified claims or effects, incomplete paired tier and exhausted caps. E67 blocked, no retry. No real customer data search.",
+  "reuseAndMethodRef": {
+    "source": "examples/native-domain-app/action/client.ts",
+    "technicalReceipt": "examples/evolution/decision-model/r55-native-preflight/next-three-domains-receipt.json",
+    "manifest": "family-plan.json"
+  },
+  "dataGenerated": 0,
+  "heldout": "NOT_READ",
+  "qualification": "NOT_QUALIFIED",
+  "dispatch": false
+}
