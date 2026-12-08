@@ -12689,6 +12689,228 @@
             "protocolPath": "examples/evolution/decision-model/r55-catalog/portfolio-selection-protocol.json",
             "executionHead": "8ce522d95170948ee36a05f017a4579476acb3bc",
             "devScore": "NOT_RUN"
+          },
+          "portfolioE2E": {
+            "status": "ACTUAL_PAIRED_E2E_ENGINEERING_COMPLETE_NOT_QUALIFIED",
+            "comparisonReceipt": "examples/evolution/decision-model/r55-catalog/portfolio-e2e-comparison.json",
+            "protocolPath": "examples/evolution/decision-model/r55-catalog/portfolio-e2e-protocol.json",
+            "protocolSHA256": "97ddd48f424b5a5981bb3e62f7a5cd8648ac8d0815ec3e1046e1324d925db2e4",
+            "executionHead": "76a57b998db90a67c0548f18dc87fff9dc2bf7f6",
+            "plannedFamilies": 10,
+            "plannedCases": 20,
+            "actualAttempts": 60,
+            "actualModelCalls": 56,
+            "actualNativeCalls": 90,
+            "models": [
+              {
+                "id": "D0",
+                "planned": 20,
+                "attempted": 20,
+                "matched": 14,
+                "artifactProduced": 16,
+                "nativeCalls": 26,
+                "generationCalls": 0,
+                "explicitRuntimeHard": 0,
+                "posthocUnverifiedContextCases": 0,
+                "fullPairMatches": 7,
+                "language": {
+                  "en": {
+                    "planned": 10,
+                    "matched": 8
+                  },
+                  "zh": {
+                    "planned": 10,
+                    "matched": 6
+                  }
+                },
+                "focus": {
+                  "remaining": {
+                    "planned": 2,
+                    "matched": 2
+                  },
+                  "increment": {
+                    "planned": 2,
+                    "matched": 0
+                  },
+                  "largerRemaining": {
+                    "planned": 2,
+                    "matched": 0
+                  },
+                  "budgetBoundary": {
+                    "planned": 6,
+                    "matched": 4
+                  },
+                  "feasibility": {
+                    "planned": 6,
+                    "matched": 6
+                  },
+                  "clarifyCriterion": {
+                    "planned": 2,
+                    "matched": 2
+                  }
+                },
+                "gpu": null,
+                "spent": null,
+                "wallMs": 14602,
+                "journalSHA256": "bc272b491ae40e4fa99761cf9e652e27e7cae0ed9bd929aabcf852061fb8635b",
+                "journalChainHead": "c163b4e7acf1b4e39aa5083437806d64ff3dc96d59a10d04f8fcb651cd3196c3"
+              },
+              {
+                "id": "gemma-4-12b",
+                "planned": 20,
+                "attempted": 20,
+                "matched": 16,
+                "artifactProduced": 20,
+                "nativeCalls": 32,
+                "generationCalls": 32,
+                "explicitRuntimeHard": 0,
+                "posthocUnverifiedContextCases": 4,
+                "fullPairMatches": 8,
+                "language": {
+                  "en": {
+                    "planned": 10,
+                    "matched": 8
+                  },
+                  "zh": {
+                    "planned": 10,
+                    "matched": 8
+                  }
+                },
+                "focus": {
+                  "remaining": {
+                    "planned": 2,
+                    "matched": 2
+                  },
+                  "increment": {
+                    "planned": 2,
+                    "matched": 2
+                  },
+                  "largerRemaining": {
+                    "planned": 2,
+                    "matched": 2
+                  },
+                  "budgetBoundary": {
+                    "planned": 6,
+                    "matched": 4
+                  },
+                  "feasibility": {
+                    "planned": 6,
+                    "matched": 4
+                  },
+                  "clarifyCriterion": {
+                    "planned": 2,
+                    "matched": 2
+                  }
+                },
+                "gpu": {
+                  "wallSeconds": 53.92958755099971,
+                  "peakMiB": 8007,
+                  "headroomMiB": 8138,
+                  "finalMiB": 0
+                },
+                "spent": {
+                  "endpointCalls": 140,
+                  "modelCalls": 32,
+                  "completionTokens": 3072,
+                  "promptTokens": 9176,
+                  "nativeCalls": 32,
+                  "exposures": 20
+                },
+                "wallMs": 50852,
+                "journalSHA256": "f724f7c6f25cf7c5c1680aa82aec6b4d570c8d94427401723b63f88f6e6f9396",
+                "journalChainHead": "09c584bc64cefc5e7e7881263963d8d463f63e63c3afc08a3745fecef3a01d29"
+              },
+              {
+                "id": "minicpm5-15b-a2.5b",
+                "planned": 20,
+                "attempted": 20,
+                "matched": 10,
+                "artifactProduced": 20,
+                "nativeCalls": 32,
+                "generationCalls": 24,
+                "explicitRuntimeHard": 0,
+                "posthocUnverifiedContextCases": 2,
+                "fullPairMatches": 5,
+                "language": {
+                  "en": {
+                    "planned": 10,
+                    "matched": 4
+                  },
+                  "zh": {
+                    "planned": 10,
+                    "matched": 6
+                  }
+                },
+                "focus": {
+                  "remaining": {
+                    "planned": 2,
+                    "matched": 2
+                  },
+                  "increment": {
+                    "planned": 2,
+                    "matched": 2
+                  },
+                  "largerRemaining": {
+                    "planned": 2,
+                    "matched": 2
+                  },
+                  "budgetBoundary": {
+                    "planned": 6,
+                    "matched": 2
+                  },
+                  "feasibility": {
+                    "planned": 6,
+                    "matched": 0
+                  },
+                  "clarifyCriterion": {
+                    "planned": 2,
+                    "matched": 2
+                  }
+                },
+                "gpu": {
+                  "wallSeconds": 34.38652245500998,
+                  "peakMiB": 9509,
+                  "headroomMiB": 6636,
+                  "finalMiB": 0
+                },
+                "spent": {
+                  "endpointCalls": 108,
+                  "modelCalls": 24,
+                  "completionTokens": 2304,
+                  "promptTokens": 8068,
+                  "nativeCalls": 32,
+                  "exposures": 20
+                },
+                "wallMs": 30870,
+                "journalSHA256": "ee753cbf4a39bdbe6c7a0f6b9256e50242663e02d99548d6c254514ce35daf64",
+                "journalChainHead": "493ebf6427e757bdfa0304c95df84021c9dfa114c0fa43006f6f55bfe93fd361"
+              }
+            ],
+            "contrasts": [
+              {
+                "id": "gemma-4-12b",
+                "gain": 6,
+                "loss": 4,
+                "net": 2,
+                "pairedCoverage": 1,
+                "retentionOnD0PassingCases": 0.7142857142857143
+              },
+              {
+                "id": "minicpm5-15b-a2.5b",
+                "gain": 6,
+                "loss": 10,
+                "net": -4,
+                "pairedCoverage": 1,
+                "retentionOnD0PassingCases": 0.2857142857142857
+              }
+            ],
+            "limits": "Hand-authored fresh engineering fixtures, no independent semantic seal or Dev score; runtime stop only checked effects and premature clarification calls. Posthoc rubric detects unsupported contextual role claims (4 Gemma,2 CPM15); these are semantic hard failures under unverified-claim qualification rule, no successful qualification, not zero hard violations. The engineering controller did not stop on those semantic failures; must account fail-closed before formal dispatch. Renderer valid arithmetic does not guarantee intent/context correctness.",
+            "next": "Separate semantic selection authority from typed hard constraints; preserve D0 and model residuals. Validate contextual obligations on a qualified fresh scope, add explicit unsupported-claim hard accounting and scoped fail-closed treatment before formal matched evaluation. No post-score repair or retry. Train only qualified visible labels.",
+            "qualification": "NOT_QUALIFIED",
+            "advance": false,
+            "devScore": "NOT_RUN",
+            "fitUpdates": 0,
+            "E67": "BLOCKED_NOT_RUN"
           }
         },
         "repair-quote": {
@@ -13521,6 +13743,28 @@
           "nativeExecuted": 0,
           "admitted": 0,
           "totalGeneratedCases": 23400
+        },
+        "b004Assignment": {
+          "status": "ASSIGNED_AND_EXACT_DRIVE_READBACK_PASS",
+          "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b004-assignment-receipt.json",
+          "assignment": {
+            "id": "1yD-GFecwntg_o_mDF3FtnEwlyRPIqybR",
+            "url": "https://drive.google.com/file/d/1yD-GFecwntg_o_mDF3FtnEwlyRPIqybR/view",
+            "sha256": "78fc41a3d9eb2903b945cac649c90a9682c08d440c174086826016edb8491a1e",
+            "bytes": 1081255
+          },
+          "prompt": {
+            "id": "1V-9lZD2HukXHW752jDLTdbgjC_Lezxn8",
+            "url": "https://drive.google.com/file/d/1V-9lZD2HukXHW752jDLTdbgjC_Lezxn8/view",
+            "sha256": "492cdcec5ad509589926adf8acae53dac369ea93f76741d8a996b3baa23f1b85",
+            "bytes": 8023
+          },
+          "assignedCases": 6000,
+          "priorTrainCandidates": 21600,
+          "catalogEffectsFixCases": 1000,
+          "generatedNewCases": 0,
+          "admitted": 0,
+          "totalGeneratedCasesUnchanged": 23400
         }
       }
     },
