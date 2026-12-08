@@ -70,7 +70,7 @@
       "prefix": "G12",
       "id": "gemma-4-12b",
       "role": "CAPACITY_DENSE",
-      "state": "ACQUISITION_RECOVERY_DISPATCHED_NOT_VERIFIED",
+      "state": "LAST_AUTHORIZED_ACQUISITION_ATTEMPT_STARTED",
       "profile": "Gemma4 unified; 40 SWA/8 global; tied output, softcap, QAT bridge"
     },
     {
@@ -327,7 +327,7 @@
       "priority": "P0",
       "exitEvidence": "Exact official revision, license, byte count, full file SHA256 and durable receipt; finite per-model budget and shared lock; fail/partial not success.",
       "model": "gemma-4-12b",
-      "state": "RECOVERY_DISPATCHED_NOT_VERIFIED",
+      "state": "LAST_AUTHORIZED_ACQUISITION_ATTEMPT_STARTED",
       "admission": "TECHNICAL_CONTRACT_ONLY",
       "terminalRouting": {
         "VERIFIED": "exact full SHA/size receipt",
@@ -694,7 +694,7 @@
       "when": "D02 RESIDUAL_ADMITTED or D0_SUFFICIENT native-only; explicit per-model terminal/skip; no wait for unrelated fit",
       "conditionalInputs": {
         "scope": "exact selected scope",
-        "whenResidual": "At least one exact A09 BASELINE_TERMINAL for the admitted scope and registered model set, OR all exact relevant registered candidates TECH_NO_GO. A single or subset NO_GO with others pending yields PARTIAL_TECH_NEGATIVE_ONLY, not X02 readiness or aggregate closure. Ignore foreign/mismatched evidence; contradictory current exact receipts fail closed.",
+        "whenResidual": "At least one exact A09 BASELINE_TERMINAL for the admitted scope and registered model set, OR all exact relevant registered candidates TECH_NO_GO. A single or subset NO_GO with others pending yields PARTIAL_TECH_NEGATIVE_ONLY, not X02 readiness or aggregate closure. Ignore foreign/mismatched evidence; contradictory current exact receipts fail closed. Current local technical state must agree with current exact terminal receipts: a baseline with non-PASS prerequisites/runtime, a NO_GO receipt with non-NO_GO current state, or PASS versus prerequisite NO_GO is a conflict; hold affected route, comparison and handoff until reconciled; historical or changed identity receipts require separate revalidation.",
         "whenNative": "D02 D0_SUFFICIENT and actual D0 receipt; no model prerequisite",
         "unknown": "BLOCKED, no release",
         "partial": "candidate-scoped report can publish; no aggregate completion"
@@ -804,7 +804,7 @@
   ],
   "dependencySemantics": {
     "default": "all required positive prerequisites, except explicit terminal evidence edges below; UNKNOWN/BLOCKED remains blocked only for affected scope; CPU partial assets can publish separately, never mark aggregate complete.",
-    "terminalEdges": "Explicit typed alternate routes override default positive-edge semantics only as documented. D02 D0_SUFFICIENT → business A09/B02 SKIPPED_NO_MODEL independent of A03; A03 TECH_NO_GO → A04/A06/A07/A08/A09/B02 scoped SKIPPED_TECH_NO_GO, no business score. For neutral technical fit route A06 negative or N/A, A07/A08 record evidence-linked skip unless alternative route separately justified. A10 requires explicit terminal receipts or lawful skips, but each stage publishes reusable experience immediately. X02 depends only on X01/D02 and conditional per-scope model evidence; X03 aggregate separately depends all A10; L02 no all-model barrier. Unknown remains blocked; no original required witness discharged by skips. If conflict, fail closed. A01/A02/applicable C02 exact NO_GO routes A03 TECH_NO_GO_TERMINAL without native execution, downstream explicit scoped skips; interruption/unreconciled or remaining budget is BLOCKED. Existing terminal TECH_PASS/TECH_NO_GO is never fresh dispatch. X02 uses exact registered model set and scope; subset NO_GO permits partial negative publication only.",
+    "terminalEdges": "Explicit typed alternate routes override default positive-edge semantics only as documented. D02 D0_SUFFICIENT → business A09/B02 SKIPPED_NO_MODEL independent of A03; A03 TECH_NO_GO → A04/A06/A07/A08/A09/B02 scoped SKIPPED_TECH_NO_GO, no business score. For neutral technical fit route A06 negative or N/A, A07/A08 record evidence-linked skip unless alternative route separately justified. A10 requires explicit terminal receipts or lawful skips, but each stage publishes reusable experience immediately. X02 depends only on X01/D02 and conditional per-scope model evidence; X03 aggregate separately depends all A10; L02 no all-model barrier. Unknown remains blocked; no original required witness discharged by skips. If conflict, fail closed. A01/A02/applicable C02 exact NO_GO routes A03 TECH_NO_GO_TERMINAL without native execution, downstream explicit scoped skips; interruption/unreconciled or remaining budget is BLOCKED. Existing terminal TECH_PASS/TECH_NO_GO is never fresh dispatch. X02 uses exact registered model set and scope; subset NO_GO permits partial negative publication only. Conflicting current technical/ business terminal claims for the same exact scope and model are BLOCKED_CONFLICT, never fresh dispatch or scoped comparison/qualification. Unrelated candidate evidence remains reusable under its own exact scope.",
     "resourceEdges": "No cross-model hard wait; single transfer lock (2B then Gemma existing job), one GPU lease with priority 2B→Gemma→needed MoE, CPU work concurrent; no GPU jobs interrupted. Existing #1859 remains paused."
   },
   "policyDelta": {
@@ -922,7 +922,32 @@
       "readbackJob": "job_01M99ZX76T00AFD3F1SJXSBQXV",
       "resumeJob": "job_01M99ZZGQH00545FDZ5AV8B9M5",
       "status": "DISPATCHED_NOT_TERMINAL",
-      "authority": "existing acquisition-only #1847/7495230756; preserve tail, verify prefix, conservative original whole response/841s charged; no GPU"
+      "authority": "existing acquisition-only #1847/7495230756; preserve tail, verify prefix, conservative original whole response/841s charged; no GPU",
+      "secondTerminal": {
+        "job": "job_01M99ZZGQH00545FDZ5AV8B9M5",
+        "gatewayExit": 255,
+        "readbackJob": "job_01M9A0WAFJ00P79S7XXBX01V5X",
+        "status": "PARTIAL_OR_FAILED",
+        "attempts": 2,
+        "networkBytes": 7445641344,
+        "wallSeconds": 970.6639583619999,
+        "persistedBytes": 1140850688,
+        "prefixSha256": "4134cee0cf411cd2bef252c394c7cd23453adfb601d685d3b262c50fe7bcbdfe",
+        "error": "BrokenPipeError: [Errno 32] Broken pipe"
+      },
+      "third": {
+        "launchJob": "job_01M9A0Y6AW00KFXSTH44E09011",
+        "launchExit": 0,
+        "pid": 53214,
+        "status": "ATTEMPT_STARTED_PREFIX_REHASHED",
+        "offset": 1140850688,
+        "remainingAttemptCount": 0,
+        "maxCumulativeNetworkBytes": 15000000000,
+        "projectedNetworkBytes": 13280669952,
+        "maxCumulativeWallSeconds": 7200,
+        "log": "/home/cc/.cache/domain-harness/v01110/tm02-dense-acquisition/gemma-4-12b/acquire-03.log",
+        "note": "Durable remote process with log independent of SSH output; launch EXIT0 not download completion. Existing authority only. No fourth attempt. Read actual terminal."
+      }
     }
   },
   "review": {
@@ -1075,6 +1100,18 @@
       {
         "name": "no activation",
         "pass": true
+      },
+      {
+        "name": "current conflict explicit",
+        "pass": true
+      },
+      {
+        "name": "third download within cumulative bytes",
+        "pass": true
+      },
+      {
+        "name": "original overlay topology unchanged",
+        "pass": true
       }
     ],
     "independent": "PENDING_TARGETED_RECHECK",
@@ -1091,7 +1128,13 @@
           "resolution": "Exact relevant model/scope comparison set, subset negative partial only, all NO_GO distinct, current pending dispatch and terminal no redispatch; candidate-specific real baseline handoff."
         }
       ],
-      "independent": "PENDING_TARGETED_RECHECK"
+      "independent": "PENDING_TARGETED_RECHECK",
+      "followup": {
+        "status": "BUILDER_REMEDIATION_PENDING_INDEPENDENT_ACCEPTANCE",
+        "reason": "Prior independent final verdict not published; local current technical versus baseline receipt conflict corrected. No claim of independent verification.",
+        "finding": "P1-02 conflict consistency",
+        "sourcePriorHead": "8d807def1f61972de3ef3a3cda5ba18ed5067ee9"
+      }
     }
   },
   "qualification": "NOT_QUALIFIED",
