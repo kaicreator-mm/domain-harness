@@ -10204,8 +10204,8 @@
         "G12-A10": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED_BUSINESS_PENDING",
         "CPM15-A02": "PASS_SCOPED_STATIC_PRECHECK",
         "CPM15-A03": "TECH_PASS_HISTORICAL_EXACT_CURRENT_REUSE",
-        "CPM15-A04": "PARTIAL_HISTORICAL_SHORT_LONG_PERF_NATIVE_TEMPLATE_EOG_PENDING",
-        "CPM15-A05": "PARTIAL_HISTORICAL_COMPILER_NEUTRAL_MASK_RECONCILIATION_PENDING",
+        "CPM15-A04": "PARTIAL_HISTORICAL_PERF_AND_VOCAB_TEMPLATE_WITNESS_SERVER_PARITY_PENDING",
+        "CPM15-A05": "TECH_PASS_SCOPED_NATIVE_VOCAB_NEUTRAL_COMPILER",
         "CPM15-A10": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED_BUSINESS_PENDING",
         "C03": "PARTIAL_EXECUTABLE_EXPERIENCE_REGISTRY_ACTUAL_TEST_PASS"
       },
@@ -10656,6 +10656,39 @@
         },
         "qualification": "NOT_QUALIFIED",
         "next": "Extend exact experience coverage and synthetic fourth-backend addition/replacement plus affected adapter regression rehearsal; domain lanes not gated by registry completion"
+      },
+      "cpm15NativeVocabCompiler": {
+        "status": "TECH_PASS_SCOPED_NATIVE_VOCAB_COMPILER",
+        "path": "examples/evolution/decision-model/model-processing/r54-cpm15-vocab/receipt.json",
+        "blob": "54d4531906db7fcbdf3f3a3cd70889ecc85f31f9",
+        "job": "job_01M9ARGXGH0079SZFC5SJFF5QF",
+        "readbackJob": "job_01M9ARJTKW00YQ8ATFA5ED6HSJ",
+        "exit": 0,
+        "readbackFiles": 23,
+        "rows": 6,
+        "trainTargets": 13,
+        "calTargets": 7,
+        "fixtureChecks": 19,
+        "eogIds": [
+          1,
+          130073
+        ],
+        "formattingTail": 220,
+        "sourceBlobs": {
+          "probe": "ae042e3d52272cfd20cbc50f12686ad5de95de0f",
+          "compiler": "2db8db4971408c4a0fe9fe6945df24526e723cab",
+          "sharedNeutral": "e270cbf17df7ec8cf9b254d1403ed12847fb6d33"
+        },
+        "templateSHA256": "cc945752db555d60949b16989df4ccfeb52a313d6b4b5c5229dd786e2e9fcf1c",
+        "scope": {
+          "A05": "TECH_PASS_SCOPED_NATIVE_VOCAB_NEUTRAL_COMPILER",
+          "A04": "PARTIAL_HISTORICAL_SHORT_LONG_PERF_AND_VOCAB_TEMPLATE_WITNESS_SERVER_PARITY_PENDING",
+          "A06": "PENDING_EXACT_NEUTRAL_ZERO_SCALE_RECONCILIATION",
+          "note": "Actual GGUF Jinja template rendering and native vocabulary-only tokenization; no native server-renderer or C++/HTTP parity claim. M158 4K generation retained, no repeat. A05 only neutral user/assistant no tools, no production domain compiler claim."
+        },
+        "qualification": "NOT_QUALIFIED",
+        "gpu": "NOT_RUN",
+        "next": "Use existing M165/M179 exact evidence to reconcile neutral zero-scale and historical server template parity; no repeat solely for data compilation."
       }
     },
     "nativeDependencyMutation": "NONE",
