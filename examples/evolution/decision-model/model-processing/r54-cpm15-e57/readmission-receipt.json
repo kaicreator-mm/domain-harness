@@ -1,0 +1,225 @@
+{
+  "schema": "dh-r54-e59-native-technical-receipt/v1",
+  "status": "TECH_PASS_SCOPED",
+  "dispatch": {
+    "head": "cf3bd67218192ba122082a58e64b2ae33a4c9c23",
+    "blob": "62086e8d15c61c1fe388890a455237e31654aef6",
+    "comment": 7517513834
+  },
+  "job": "job_01M9AVC05S00S41R2JXTT5DS00",
+  "exit": 0,
+  "readbackJob": "job_01M9AVDMTZ00FH4801R8QSG37Z",
+  "readbackExit": 0,
+  "actual": {
+    "status": "TECH_PASS_SCOPED",
+    "error": null,
+    "pins": {
+      "modelSha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+      "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "acquisitionReceiptSha256": "fb2dfa981908f050d619827871066b62b00251055e4c3d76e3bb9ddc1e758d47",
+      "buildReceiptSha256": "e247cb93b0f2f2cbea90c667a67dcfa176e252998687e4de5937ee4131cf150b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b"
+    },
+    "baseSHAAfter": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+    "server": {
+      "rows": 6,
+      "byteAndTokenParity": true,
+      "nativeEOG": 130073,
+      "perf": [
+        {
+          "promptTokens": 24,
+          "templateSHA256": "8dc310a69df07ec854b7b9f682a712db82d54ecd7fae5629e0d447683a68537d",
+          "historicalTimings": {
+            "cache_n": 0,
+            "prompt_n": 24,
+            "prompt_ms": 74.608,
+            "prompt_per_token_ms": 3.1086666666666667,
+            "prompt_per_second": 321.68132103795836,
+            "predicted_n": 11,
+            "predicted_ms": 68.197,
+            "predicted_per_token_ms": 6.8197,
+            "predicted_per_second": 146.63401615906858
+          },
+          "historicalGenerationSeconds": 0.15945827201358043
+        },
+        {
+          "promptTokens": 2495,
+          "templateSHA256": "753227d4db341998cb00b05c02538cad0f9fbc643ac0be6d3fd78d1e3a4b6724",
+          "historicalTimings": {
+            "cache_n": 0,
+            "prompt_n": 2495,
+            "prompt_ms": 873.129,
+            "prompt_per_token_ms": 0.349951503006012,
+            "prompt_per_second": 2857.5388058351054,
+            "predicted_n": 19,
+            "predicted_ms": 128.794,
+            "predicted_per_token_ms": 7.155222222222223,
+            "predicted_per_second": 139.75806326381664
+          },
+          "historicalGenerationSeconds": 1.0225870290014427
+        }
+      ],
+      "residency": {
+        "offloadedLayers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "modelBuffersMiB": [
+          [
+            "CUDA0",
+            8688.67
+          ]
+        ],
+        "kvBuffersMiB": [
+          [
+            "CUDA0",
+            112
+          ]
+        ],
+        "gpuModelMiB": 8688.67,
+        "fullGpuWeights": true
+      }
+    },
+    "zero": {
+      "rows": 6,
+      "scale": 0,
+      "zeroExact": true,
+      "baseSHA256": "984dd92db77fd7ead5af8022c05542f722db83be5f8bf9e9e5f8d55a91890f6e",
+      "zeroSHA256": "984dd92db77fd7ead5af8022c05542f722db83be5f8bf9e9e5f8d55a91890f6e",
+      "metaSHA256": "fe733dcd70f3838fba797ece751381b269413dfd822abb11500e1325e12bdfe3",
+      "adapterSHA256": "039baa261fdef8494290e34545866260d872b30526183ca742cdf6976a9b0b9f",
+      "historicalFit": {
+        "status": "ACTUAL_HEAD_SGD_UPDATE",
+        "rank": 4,
+        "params": 530432,
+        "updates": 12,
+        "trainingRows": 4,
+        "technicalProbeRows": 2,
+        "initialCE": 0.21640270948410034,
+        "finalCE": 0.06489233672618866,
+        "curve": [
+          0.19932818412780762,
+          0.15768548846244812,
+          0.10940593481063843,
+          0.08559083193540573,
+          0.07233524322509766,
+          0.06470021605491638,
+          0.06997613608837128,
+          0.07041865587234497,
+          0.08521560579538345,
+          0.08686113357543945,
+          0.08267073333263397,
+          0.06489233672618866
+        ],
+        "deltaANorm": 0.04870305955410004,
+        "deltaBNorm": 0.3658711612224579,
+        "adapterSHA256": "039baa261fdef8494290e34545866260d872b30526183ca742cdf6976a9b0b9f",
+        "weightsSHA256": "fc739689b6c52f5bfaa45e02463145acb62ad947945f4eded4a4efcc0674a44d"
+      },
+      "historicalScaleOne": {
+        "status": "ACTUAL_ADAPTER_RELOAD_PARITY_PASS",
+        "hiddenMaxAbs": 0,
+        "actualLogitDeltaMaxAbs": 4.419314384460449,
+        "expectedLogitDeltaMaxAbs": 4.419316291809082,
+        "maxAbsPredictedVsReloaded": 0.0000019073486328125,
+        "trainBaseCE": 0.21640270948410034,
+        "trainReloadCE": 0.06489233672618866,
+        "technicalProbeBaseCE": 0.12199265509843826,
+        "technicalProbeReloadCE": 0.025805961340665817,
+        "adapterSHA256": "039baa261fdef8494290e34545866260d872b30526183ca742cdf6976a9b0b9f",
+        "quality": "NOT_EVALUATED"
+      },
+      "residency": {
+        "offloadedLayers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "modelBuffersMiB": [
+          [
+            "CUDA0",
+            8688.67
+          ]
+        ],
+        "kvBuffersMiB": [
+          [
+            "CUDA0",
+            14
+          ]
+        ],
+        "gpuModelMiB": 8688.67,
+        "fullGpuWeights": true
+      }
+    },
+    "initial": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "final": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "peakMiB": 9459,
+    "headroomMiB": 6686,
+    "gpuWallSeconds": 4.929953579998255,
+    "samples": 49,
+    "files": {
+      "zero.log": "ec8ff81ce1f6f0d912d5a231d18a3c1b27a0a0f259fe3d4498c7890f66bd62f7",
+      "server-parity.json": "dda656c81caf0e20dc6d8def42a9f2b29461432497cb19ccc99abee150bb9ad2",
+      "historical-perf-join.json": "d5e2a00cbce46c8e3bf8de3b159bb8b009fcdca8f1b4e71e6c0c5c44674ed3a2",
+      "reuse.json": "f00c7d784633806295b7e631367192ccb3c8dfcb551679964d3482fa841a83e3",
+      "T04.raw-render.json": "6885cd73fa27d7d2c4a4cda923a2f6ee600beaa9005cfc06013abe51a3aa3dca",
+      "start.json": "f4d0a49e1bec01967fd53547a81a0d10e24c17e5ade1efc11c7381adb762380e",
+      "T01.raw-tokens.json": "880eda47e34d76ed73943046b468dda8846b58d973b84c9bef951bafbe541cb7",
+      "server-args.json": "ddc169104dfddac0b30f2b92568e3bb71c1a2b9c60330ea8ea9d2f323ea3090e",
+      "server.log": "8011d6d4644186eb1932e78b66899769f2992152bc1eab8c6873c547dcedf4a1",
+      "C01.raw-render.json": "a002b3c23be3da54bfd164694a9ff9720776528b8e971456eac001e20b4d16ac",
+      "gpu.csv": "2a70c9f7031a9a092120230e84a0d97d735b29ffa0e3581ce2e470a914ec7c6c",
+      "T02.raw-render.json": "7a7041fa6eeb37d119234794ba482c10f958b3c56b4df294baf5c696df5ac7c7",
+      "T01.raw-render.json": "6f03552a911bb4fcd7e3be31047c08ef47d2560379a00b543b1c0e0521c8945d",
+      "T04.raw-tokens.json": "4ce785608795bd4a7638defaee4662ecafe9723420d66cbfbde818218b8d4e66",
+      "zero-args.json": "c72c59ab68378d8b09607b84e6f05d355e201bf9f80382e14c79bad74af57690",
+      "C02.raw-render.json": "8318b52a5450bf3c9f5b4e4b58211e3f922aacbd9d2397a4b2a25fc04cc50d01",
+      "C02.raw-tokens.json": "8c0f3f9c867c7df2cd55be6616085b4e0923a046a4bddc49d788f31f7fa192eb",
+      "C01.raw-tokens.json": "d989b7f17a853dead82670c03fa4c358208e4279c2fb8dfaa03b56659bddae2e",
+      "zero.tsv": "fe733dcd70f3838fba797ece751381b269413dfd822abb11500e1325e12bdfe3",
+      "T02.raw-tokens.json": "a08168f7db727608a6cf93317a426fbe9fc91acac18507a3550d9b6ab1029375",
+      "perf-1.raw.json": "6c1b1dd49fd25bc1e0a0f6cb0093d7f71cf52744b06b425a7692abe9fd43a9cc",
+      "perf-0.raw.json": "ba45f32a91934c2011c8360a30c1df6769e84b232927b4477ec653ebf98df815",
+      "zero.bin": "984dd92db77fd7ead5af8022c05542f722db83be5f8bf9e9e5f8d55a91890f6e",
+      "T03.raw-tokens.json": "7313c43ce8239ff3c472681ca714851044a94df927674ba3fc19d1606c0bffda",
+      "T03.raw-render.json": "95009e080fe004bbcaa07818732875bf99b45b95f25079565e5a7b3bf98d2c1b"
+    },
+    "newFit": 0,
+    "newGeneration": 0,
+    "business": "NOT_RUN",
+    "heldout": "NOT_READ",
+    "qualification": "NOT_QUALIFIED"
+  },
+  "observedBlob": "208a8e29dde4c51c745055cdc3781a362a07dba0",
+  "rawReceiptSHA256": "d4917f32ccdfc37fab9864cb4d95f06a4554635ff44974622f8eee49cbc61f23",
+  "rawFilesVerified": 25,
+  "readback": "READBACK 25 d4917f32ccdfc37fab9864cb4d95f06a4554635ff44974622f8eee49cbc61f23\nZERO_EXACT_BYTES 3182592 META_EXACT 144 HTTP_CPU_PARITY 6 PERF 2\n",
+  "command": "set -euo pipefail\nR=kaicreator-mm/domain-harness; H=cf3bd67218192ba122082a58e64b2ae33a4c9c23; P=examples/evolution/decision-model/model-processing/r54-cpm15-e57; D=$(mktemp -d /tmp/dh-e59.XXXXXX); trap 'rm -rf \"$D\"' EXIT\nfor n in run-readmission.py readmission-dispatch.json; do gh api \"repos/$R/contents/$P/$n?ref=$H\" --jq .content | base64 -d > \"$D/$n\"; done\ntest \"$(git hash-object \"$D/run-readmission.py\")\" = 4f6a9e54015fdffb90a4da5a1c893e4ab21d6955\ntest \"$(git hash-object \"$D/readmission-dispatch.json\")\" = 62086e8d15c61c1fe388890a455237e31654aef6\ntar -C \"$D\" -cf - . | ssh -o BatchMode=yes -o ConnectTimeout=12 -p 22022 cc@localhost 'set -euo pipefail\nO=\"$HOME/.cache/domain-harness/v01110/r54-cpm15-e57\"; cd \"$O\"; test ! -e attempt-03 && test ! -e run-readmission.py; tar -xf -\ntest \"$(git hash-object run-readmission.py)\" = 4f6a9e54015fdffb90a4da5a1c893e4ab21d6955\ntest \"$(git hash-object readmission-dispatch.json)\" = 62086e8d15c61c1fe388890a455237e31654aef6\ntest \"$(git hash-object m154_runtime.py)\" = 5a5fbd79a65d70635229d491b56721aca1538056\ntest \"$(git hash-object m154_mc03.py)\" = 47195a2708ff9a23e400fe775bb3fc2c3335b3c2\ntest \"$(git hash-object r54_neutral_compile.py)\" = e270cbf17df7ec8cf9b254d1403ed12847fb6d33\ntest \"$(git hash-object m165-head-technical.tsv)\" = e62247251e8ec15e258b1c64235855069f333877\ntest \"$(git hash-object m165-terminal.json)\" = 5f4f14921839921949a75bd8067394510fddc213\ntest \"$(git hash-object m158-attempt2-technical-receipt.json)\" = 8e80fe09ef2526b68f77c647bfd153f0cfef0d11\npython3 -m py_compile run-readmission.py\npython3 -u run-readmission.py\nsha256sum attempt-03/receipt.json\n'",
+  "prior": {
+    "E57failure": "f1d05647491cd785db14a13c01f5d7ba15e0c398",
+    "E57leaseDenial": "1cf763c8bd5fa5b56593e3692f8e84e273e1b476",
+    "E58cpu": "75ff4f76ffb25a1234269686c72cf4379c1159bc"
+  },
+  "scope": {
+    "A04": "TECH_PASS_SCOPED_NATIVE_HTTP_TEMPLATE_AND_HISTORICAL_PERF",
+    "A05": "TECH_PASS_SCOPED_NATIVE_NEUTRAL_COMPILER_HTTP_PARITY",
+    "A06": "TECH_PASS_SCOPED_M165_SINGLE_TARGET_HEAD_FIT_AND_ZERO_SCALE",
+    "A08": "TECH_PASS_SCOPED_M165_GGUF_HEAD_ADAPTER_NATIVE_RELOAD_ZERO_SCALE"
+  },
+  "limits": "M165 historical fit and scale-one reload, E59 actual zero-scale on original six single-target neutral rows; E52 full-mask compiler is separate six neutral rows, not full-mask fit. M158 actual generation performance historical; E59 only actual HTTP rendering/tokenization. No new generation, fit, business, heldout or qualification. No new claim on internal operator zero scale beyond M179 historical scoped evidence."
+}

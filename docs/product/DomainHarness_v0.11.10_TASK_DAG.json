@@ -10204,15 +10204,17 @@
         "G12-A10": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED_BUSINESS_PENDING",
         "CPM15-A02": "PASS_SCOPED_STATIC_PRECHECK",
         "CPM15-A03": "TECH_PASS_HISTORICAL_EXACT_CURRENT_REUSE",
-        "CPM15-A04": "PARTIAL_NATIVE_COMMON_CHAT_AND_HISTORICAL_PERF_PASS_HTTP_ROUTE_PENDING",
-        "CPM15-A05": "TECH_PASS_SCOPED_NATIVE_VOCAB_NEUTRAL_COMPILER_WITH_NATIVE_COMMON_CHAT_PARITY",
+        "CPM15-A04": "TECH_PASS_SCOPED_NATIVE_HTTP_TEMPLATE_AND_HISTORICAL_PERF",
+        "CPM15-A05": "TECH_PASS_SCOPED_NATIVE_NEUTRAL_COMPILER_HTTP_PARITY",
         "CPM15-A10": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED_BUSINESS_PENDING",
         "C03": "PARTIAL_EXPANDED_EXPERIENCE_AND_MIGRATION_REGRESSION_PASS",
         "D01": "PARTIAL_FROZEN_THREE_STRUCTURED_NATIVE_CONTROL_SCOPES_REAL_RESIDUAL_PENDING",
         "D02": "PARTIAL_D0_SUFFICIENT_THREE_TESTED_STRUCTURED_ARTIFACTS_UNSTRUCTURED_RESIDUAL_UNKNOWN",
         "D03": "PARTIAL_ACTUAL_MATCHED_SDK_FIXTURE_PROTOCOL_PASS_REAL_MODEL_REFERENCE_COMPILER_PENDING",
         "C01": "PARTIAL_VERSIONED_PROFILE_PLANNING_AND_HISTORICAL_RECEIPT_ADAPTERS",
-        "L03": "PASS_FIRST_SCOPED_SYNTHETIC_ADDITION_REPLACEMENT_HISTORICAL_RECEIPT_REGRESSION"
+        "L03": "PASS_FIRST_SCOPED_SYNTHETIC_ADDITION_REPLACEMENT_HISTORICAL_RECEIPT_REGRESSION",
+        "CPM15-A06": "TECH_PASS_SCOPED_M165_SINGLE_TARGET_HEAD_FIT_AND_ZERO_SCALE",
+        "CPM15-A08": "TECH_PASS_SCOPED_M165_GGUF_HEAD_ADAPTER_NATIVE_RELOAD_ZERO_SCALE"
       },
       "cpm2A03": {
         "status": "TECH_PASS",
@@ -10883,21 +10885,32 @@
         "next": "Remaining actual HTTP endpoint and neutral M165 zero-scale only after fresh current readmission and shared lease. No automatic retry or repeat training."
       },
       "cpm15E59": {
-        "status": "CURRENT_LEASE_READMISSION_NOT_RUN",
-        "path": "examples/evolution/decision-model/model-processing/r54-cpm15-e57/readmission-dispatch.json",
-        "blob": "62086e8d15c61c1fe388890a455237e31654aef6",
-        "budget": {
-          "remainingGPUAttempts": 1,
-          "maxGPUWallSeconds": 120,
-          "cumulativeGPUAttempts": 2,
-          "cumulativeGPUWallCeiling": 240,
-          "builds": 0,
-          "serverLoads": 1,
-          "zeroCaptureLoads": 1,
-          "newGeneration": 0,
-          "newFitUpdates": 0,
-          "downloadBytes": 0
-        }
+        "status": "TECH_PASS_SCOPED",
+        "path": "examples/evolution/decision-model/model-processing/r54-cpm15-e57/readmission-receipt.json",
+        "blob": "7c6c1dc5e6242e636ac45d4af48049614aef4818",
+        "observedBlob": "208a8e29dde4c51c745055cdc3781a362a07dba0",
+        "job": "job_01M9AVC05S00S41R2JXTT5DS00",
+        "readbackJob": "job_01M9AVDMTZ00FH4801R8QSG37Z",
+        "exit": 0,
+        "rawFilesVerified": 25,
+        "zeroRows": 6,
+        "zeroExact": true,
+        "httpRows": 6,
+        "perfCounts": [
+          24,
+          2495
+        ],
+        "gpuWallSeconds": 4.929953579998255,
+        "peakMiB": 9459,
+        "headroomMiB": 6686,
+        "scope": {
+          "A04": "TECH_PASS_SCOPED_NATIVE_HTTP_TEMPLATE_AND_HISTORICAL_PERF",
+          "A05": "TECH_PASS_SCOPED_NATIVE_NEUTRAL_COMPILER_HTTP_PARITY",
+          "A06": "TECH_PASS_SCOPED_M165_SINGLE_TARGET_HEAD_FIT_AND_ZERO_SCALE",
+          "A08": "TECH_PASS_SCOPED_M165_GGUF_HEAD_ADAPTER_NATIVE_RELOAD_ZERO_SCALE"
+        },
+        "qualification": "NOT_QUALIFIED",
+        "next": "Update common profile/experience registry and recipe with exact scoped closure. Reconcile A07 historical internal evidence and actual model execution adapter interface; real residual admission independent."
       }
     },
     "nativeDependencyMutation": "NONE",
