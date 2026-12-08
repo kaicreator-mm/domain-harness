@@ -5567,7 +5567,7 @@
       "actualPostUpdate": 480,
       "modelProbabilityParity": 480,
       "coverage": 1,
-      "shiftRelativeGain": 0.000011829738587402289,
+      "shiftRelativeGain": 1.1829738587402289e-05,
       "shiftPositiveUtility": false,
       "retentionProxyPass": true,
       "retentionProxyExpectedLossIncrease": 0.02601207408553341,
@@ -10355,7 +10355,7 @@
           ],
           "adapterSHA256": "116443f075b28e8a2d20ac2d0dda4622f9f2c56278931281bf9638e3ef54a9cb",
           "zeroScaleExact": true,
-          "nativePredictionMaxAbs": 9.5367431640625e-7,
+          "nativePredictionMaxAbs": 9.5367431640625e-07,
           "baseUnchanged": true
         },
         "dispatch": "CLOSED_ON_PASS_NO_REDISPATCH",
@@ -10382,10 +10382,10 @@
             "zeroExact": true,
             "frozenSwiGLUExact": true,
             "nativeDeltaRMS": 0.0004395624855533242,
-            "predDeltaRMS": 0.00002363379462622106,
+            "predDeltaRMS": 2.363379462622106e-05,
             "relativeDeltaError": 1.0036461683881062,
             "deltaCosine": -0.04105515405535698,
-            "residualDeltaMaxError": 0.000003814697265625,
+            "residualDeltaMaxError": 3.814697265625e-06,
             "nativeTrainCE": [
               0.11936315894126892,
               0.1193123385310173
@@ -10420,7 +10420,7 @@
             "predDeltaRMS": 0.006260688416659832,
             "relativeDeltaError": 0.062267382968054806,
             "deltaCosine": 0.9980633854866028,
-            "residualDeltaMaxError": 0.000003814697265625,
+            "residualDeltaMaxError": 3.814697265625e-06,
             "nativeTrainCE": [
               0.11936315894126892,
               0.1142900362610817
@@ -11942,8 +11942,8 @@
           }
         },
         "repair-quote": {
-          "state": "D01_SCOPED_PREREGISTRATION_FROZEN_REALIZATION_PENDING",
-          "generatedTrain": 0,
+          "state": "D01_SCOPED_PREREGISTRATION_FROZEN_CANDIDATE_REALIZATION_STARTED",
+          "generatedTrain": 40,
           "generatedCal": 0,
           "generatedDev": 0,
           "independent": "NOT_AUTHORED_NOT_READ",
@@ -11954,11 +11954,24 @@
           "plannedDevelopmentCases": 4500,
           "plannedPilotCases": 450,
           "actualNativeTechnicalCalls": 8,
-          "dispatch": false
+          "dispatch": false,
+          "generatedFamilies": 20,
+          "sealedTrain": 0,
+          "actualNativeCandidateStatusChecks": 40,
+          "pilot01": {
+            "receiptPath": "examples/evolution/decision-model/r55-repair/pilot-01-native-check.json",
+            "status": "TECHNICAL_CANDIDATE_STATUS_CHECK_NOT_SEALED_OR_SCORED"
+          },
+          "pending": [
+            "semantic lineage audit and replacement if needed",
+            "remaining pilot realization",
+            "strong same-information D0 and protocol/receipt binding",
+            "finite exact model dispatch"
+          ]
         },
         "air-quality": {
-          "state": "D01_SCOPED_PREREGISTRATION_FROZEN_REALIZATION_PENDING",
-          "generatedTrain": 0,
+          "state": "D01_SCOPED_PREREGISTRATION_FROZEN_CANDIDATE_REALIZATION_STARTED",
+          "generatedTrain": 40,
           "generatedCal": 0,
           "generatedDev": 0,
           "independent": "NOT_AUTHORED_NOT_READ",
@@ -11969,7 +11982,20 @@
           "plannedDevelopmentCases": 4500,
           "plannedPilotCases": 450,
           "actualNativeTechnicalCalls": 8,
-          "dispatch": false
+          "dispatch": false,
+          "generatedFamilies": 20,
+          "sealedTrain": 0,
+          "actualNativeCandidateStatusChecks": 40,
+          "pilot01": {
+            "receiptPath": "examples/evolution/decision-model/r55-air/pilot-01-native-check.json",
+            "status": "TECHNICAL_CANDIDATE_STATUS_CHECK_NOT_SEALED_OR_SCORED"
+          },
+          "pending": [
+            "semantic lineage audit and replacement if needed",
+            "remaining pilot realization",
+            "strong same-information D0 and protocol/receipt binding",
+            "finite exact model dispatch"
+          ]
         },
         "water-hardness": {
           "state": "D01_PENDING",
@@ -11977,7 +12003,12 @@
           "generatedCal": 0,
           "generatedDev": 0,
           "independent": "NOT_AUTHORED_NOT_READ",
-          "actualModelCalls": 0
+          "actualModelCalls": 0,
+          "actualNativeTechnicalCalls": 7,
+          "technicalPreflight": {
+            "receiptPath": "examples/evolution/decision-model/r55-native-preflight/water-receipt.json",
+            "status": "TECHNICAL_SOURCE_CAPABILITY_NOT_D01_ADMISSION"
+          }
         },
         "workshop-planning": {
           "state": "D01_PENDING",
