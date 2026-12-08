@@ -10187,7 +10187,9 @@
         "G12-A01": "VERIFIED",
         "CPM15-A01": "VERIFIED",
         "CPM2-A02": "PASS_SCOPED_STATIC_PRECHECK",
-        "CPM2-A03": "TECH_PASS"
+        "CPM2-A03": "TECH_PASS",
+        "CPM2-A04": "BLOCKED_CONNECTIVITY_NO_GPU_ATTEMPT",
+        "CPM2-A05": "PARTIAL_FIXTURE_PASS_NATIVE_TOKENIZER_PENDING"
       },
       "cpm2A03": {
         "status": "TECH_PASS",
@@ -10211,6 +10213,26 @@
         ],
         "business": "NOT_RUN",
         "fit": "NOT_RUN"
+      },
+      "cpm2A04A05": {
+        "head": "7ed33ed5ce8ea83ad03537cd5c55c77f1ca79a8d",
+        "receiptBlob": "62256759c9a168e9fe9447de45aabb036b69bc24",
+        "path": "examples/evolution/decision-model/model-processing/r54-cpm2-a04-a05-partial.json",
+        "localTests": 19,
+        "localExitCode": 0,
+        "nativeCapture": "NOT_RUN",
+        "preflight": [
+          {
+            "job": "job_01M9A9Y6AM006TQFVKM8ZVWKBY",
+            "exitCode": 255
+          },
+          {
+            "job": "job_01M9A9Z4QN0046BP1GA7GV4D2N",
+            "exitCode": 255
+          }
+        ],
+        "newGPUAttempts": 0,
+        "fitUpdates": 0
       }
     },
     "nativeDependencyMutation": "NONE",
