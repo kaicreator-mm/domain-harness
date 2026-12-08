@@ -1,0 +1,212 @@
+{
+  "schema": "dh-cpu-transformer-block-receipt/v1",
+  "sourceHead": "c0234d27dc20e22eda98fc2f1e99157798dfb658",
+  "sourceBlob": "8d9e42fa49bef0bae206f66cedbb5537c3124a13",
+  "importedCoreBlob": "39e88b9d652df8c051895b34565061b067f120b8",
+  "execution": "ChatGPT local CPU container; Python 3.13.5; no connected compute host or GPU access",
+  "sourceIdentity": "Local executed source git hash-object equals GitHub blob",
+  "exitCode": 0,
+  "learningRate": 0.0002,
+  "results": {
+    "status": "PASS_SYNTHETIC_REFERENCE_ONLY",
+    "torch": "2.10.0+cpu",
+    "threads": 2,
+    "checks": [
+      "1024-window edge",
+      "SDPA reference None",
+      "SDPA reference 3",
+      "DENSE causal prefix",
+      "DENSE K factor gradcheck",
+      "GEMMA_SWA causal prefix",
+      "GEMMA_SWA K factor gradcheck",
+      "GEMMA_FULL causal prefix",
+      "GEMMA_FULL K factor gradcheck",
+      "full V rejected",
+      "unknown target rejected",
+      "invalid window rejected"
+    ],
+    "fits": [
+      {
+        "mode": "DENSE",
+        "hidden": 2048,
+        "ff": 6144,
+        "qHeads": 16,
+        "kvHeads": 2,
+        "headDim": 128,
+        "sequenceTokens": 6,
+        "window": null,
+        "rank": 4,
+        "baseElements": 47190016,
+        "trainableParams": 58368,
+        "targets": [
+          "k",
+          "o",
+          "down"
+        ],
+        "updates": 6,
+        "initialMSE": 0.00057991809444502,
+        "finalMSE": 0.000384612096240744,
+        "trainCurve": [
+          0.0005751912831328809,
+          0.0005577190895564854,
+          0.0005273086135275662,
+          0.000485570402815938,
+          0.00043611321598291397,
+          0.000384612096240744
+        ],
+        "calBefore": 0.0006353624048642814,
+        "calAfter": 0.0006311464821919799,
+        "kBGradientNorms": [
+          0.0001774837583070621,
+          0.00017336910241283476,
+          0.000341132894391194,
+          0.0005051199696026742,
+          0.0006124030333012342,
+          0.0006566013325937092
+        ],
+        "checkpointSHA256": "2ef6521b98f2af29b6148142ccb331d1e02c8bef5e036d432c306e2322924d3b",
+        "reloadMaxError": 0,
+        "fitSeconds": 0.5536189839999679
+      },
+      {
+        "mode": "GEMMA_SWA",
+        "hidden": 3840,
+        "ff": 15360,
+        "qHeads": 16,
+        "kvHeads": 8,
+        "headDim": 256,
+        "sequenceTokens": 6,
+        "window": 1024,
+        "rank": 4,
+        "baseElements": 224148993,
+        "trainableParams": 132096,
+        "targets": [
+          "k",
+          "o",
+          "down"
+        ],
+        "updates": 6,
+        "initialMSE": 0.0032036439515650272,
+        "finalMSE": 0.0009048671345226467,
+        "trainCurve": [
+          0.0029569275211542845,
+          0.002105621388182044,
+          0.0017047026194632053,
+          0.0016198494704440236,
+          0.0011102360440418124,
+          0.0009048671345226467
+        ],
+        "calBefore": 0.0171370767056942,
+        "calAfter": 0.017170684412121773,
+        "kBGradientNorms": [
+          0.02872251160442829,
+          0.026789356023073196,
+          0.046527814120054245,
+          0.06296937167644501,
+          0.09828175604343414,
+          0.047223735600709915
+        ],
+        "checkpointSHA256": "5b37d7a9115519087407a64f4fc40fd88b602c4452200ba74885f6a6e24e2d27",
+        "reloadMaxError": 0,
+        "fitSeconds": 2.6229649719998633
+      },
+      {
+        "mode": "GEMMA_FULL",
+        "hidden": 3840,
+        "ff": 15360,
+        "qHeads": 16,
+        "kvHeads": 1,
+        "headDim": 512,
+        "sequenceTokens": 6,
+        "window": null,
+        "rank": 4,
+        "baseElements": 241844225,
+        "trainableParams": 142336,
+        "targets": [
+          "k",
+          "o",
+          "down"
+        ],
+        "updates": 6,
+        "initialMSE": 0.013031350448727608,
+        "finalMSE": 0.005298865959048271,
+        "trainCurve": [
+          0.012472654692828655,
+          0.009946939535439014,
+          0.006405375432223082,
+          0.005627528764307499,
+          0.006213605869561434,
+          0.005298865959048271
+        ],
+        "calBefore": 0.002298900159075856,
+        "calAfter": 0.0022904148790985346,
+        "kBGradientNorms": [
+          0.08175256848335266,
+          0.0809699296951294,
+          0.20205377042293549,
+          0.19022443890571594,
+          0.22793172299861908,
+          0.3486136496067047
+        ],
+        "checkpointSHA256": "41c9fc0524e1a7f7869188c62a349dfa2935e8004ae887a8af56b286a4cad8d2",
+        "reloadMaxError": 0,
+        "fitSeconds": 2.8354906689999098
+      }
+    ],
+    "updates": 18,
+    "wallSeconds": 10.343619597000043,
+    "peakRSSMiB": 1255.078125,
+    "realModelUpdates": 0,
+    "gpu": "NOT_RUN",
+    "nativeParity": "NOT_RUN",
+    "qualification": "NOT_EVALUATED"
+  },
+  "priorAttempts": [
+    {
+      "sourceBlob": "6129fbc6a52ba8eaab7a6290624de46d7e6df5cb",
+      "learningRate": 0.001,
+      "exitCode": 1,
+      "error": "NO_TRAIN_GAIN",
+      "scope": "same neutral synthetic fixture",
+      "note": "First run failed, one diagnostic repeat printed curves; no threshold changes, no checkpoint selected from calibration.",
+      "diagnosticRepeatExit": 1,
+      "dense": {
+        "initial": 0.00057991809444502,
+        "curve": [
+          0.0005567822954617441,
+          0.0003428660857025534,
+          0.0003262005920987576,
+          0.00020048067381139845,
+          0.00014871484017930925,
+          0.00014701647160109133
+        ]
+      },
+      "gemmaSwa": {
+        "initial": 0.0032036439515650272,
+        "curve": [
+          0.002196368295699358,
+          0.03356947749853134,
+          0.00592609029263258,
+          0.012564072385430336,
+          0.012680910527706146,
+          0.006503717973828316
+        ]
+      },
+      "full": "NOT_REACHED"
+    }
+  ],
+  "experience": {
+    "id": "E30",
+    "method": "Implement shared FP32 reference block with explicit frequencies, causal/SWA masks, independent SDPA comparator, architecture-specific norms and activation, full shared K/V branch. Use actual tensor dimensions with synthetic frozen tensors and three internal rank4 targets. Learning rate 1e-3 oscillated in SWA; 2e-4 bounded retry improved training MSE in all three, but SWA calibration worsened slightly. Retain failure; no generalization claim.",
+    "limits": [
+      "Reference single block only; synthetic tensor weights, teacher and inputs; no native GGUF decode, quantization parity, complete model or real parameter updates.",
+      "Actual dimensions, six-token sequences; 1024 window boundary tested separately with mask, not full 1024-token actual-width forward.",
+      "RoPE table is synthetic explicit fixture, not native runtime export; no exact native RoPE or layer semantic parity.",
+      "Calibration is one synthetic six-token sequence; SWA MSE worsened; no business or retention claim.",
+      "PyTorch checkpoint reload in memory, not GGUF adapter export or native reload.",
+      "No R5.4 activation, GPU use, or qualification."
+    ]
+  },
+  "reviewedHead": "e5a59cce314d5da05dde38708b1d1e25681a3afd",
+  "integration": "Separate evidence branch, not merged"
+}
