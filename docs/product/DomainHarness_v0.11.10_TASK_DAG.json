@@ -10881,6 +10881,23 @@
         },
         "qualification": "NOT_QUALIFIED",
         "next": "Remaining actual HTTP endpoint and neutral M165 zero-scale only after fresh current readmission and shared lease. No automatic retry or repeat training."
+      },
+      "cpm15E59": {
+        "status": "CURRENT_LEASE_READMISSION_NOT_RUN",
+        "path": "examples/evolution/decision-model/model-processing/r54-cpm15-e57/readmission-dispatch.json",
+        "blob": "62086e8d15c61c1fe388890a455237e31654aef6",
+        "budget": {
+          "remainingGPUAttempts": 1,
+          "maxGPUWallSeconds": 120,
+          "cumulativeGPUAttempts": 2,
+          "cumulativeGPUWallCeiling": 240,
+          "builds": 0,
+          "serverLoads": 1,
+          "zeroCaptureLoads": 1,
+          "newGeneration": 0,
+          "newFitUpdates": 0,
+          "downloadBytes": 0
+        }
       }
     },
     "nativeDependencyMutation": "NONE",
