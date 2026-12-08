@@ -4,21 +4,19 @@ import {createHash} from "node:crypto";
 import {createRegistry,profileMigration,validateProfiles} from "./model-profile-registry.mjs";
 import {historicalAdapters} from "./historical-receipt-adapters.mjs";
 import {validateRegistry,migrationDiff} from "./experience-registry.mjs";
+import {loadCurrentExperience,bindExperienceProfiles,planExperienceMigration,queryCurrentExperience} from "./experience-consumer.mjs";
 const [receiptDir,out]=process.argv.slice(2);
 const load=n=>JSON.parse(readFileSync(new URL(n,import.meta.url)));
-const data=load("./model-profiles.json"),experience=load("./experience-registry.json"),contract=load("../../../../docs/product/DomainHarness_v0.11.10_TASK_DAG.json").r5_4DM2.experience;
+const data=load("./model-profiles.json"),experience=loadCurrentExperience(load("../../../../docs/product/DomainHarness_v0.11.10_TASK_DAG.json").r5_4DM2.experience),contract=load("../../../../docs/product/DomainHarness_v0.11.10_TASK_DAG.json").r5_4DM2.experience;
 const readRef=ref=>{const b=readFileSync(receiptDir+"/"+ref.blob);assert.equal(createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex"),ref.blob);return b};
 const receipts=Object.fromEntries(Object.entries(data.refs).map(([k,v])=>[k,JSON.parse(readRef(v))]));
 const rows=validateRegistry(experience,contract),checks=[];
 for(const e of rows)for(const ref of [...e.testAndEvidenceRefs,...e.implementationRef])readRef({...ref,blob:ref.digest});
 const profileById=new Map(data.profiles.map(p=>[p.id,p]));
 for(const p of data.profiles){const m=receipts.portfolio.models.find(x=>x.id===p.id);assert.equal(p.identity.modelSHA256,m.gguf.sha256);assert.equal(p.identity.revision,m.gguf.rev);assert.equal(p.identity.architecture,m.architecture);assert.equal(p.identity.bytes,m.gguf.bytes)}
-for(const e of rows){
- const p=profileById.get(e.modelAndRevision.id),pins=Object.fromEntries(e.dependenciesAndInvalidationRules.map(d=>[d.key,d.value]));
- for(const k of ["modelSHA256","revision","architecture","quantization","runtimeCommit","serverSHA256","linkageReceiptSHA256"])assert.equal(pins[k],p.identity[k],e.experienceId+":"+k);
- assert.equal(e.modelAndRevision.ggufRevision,p.identity.revision);
- assert.equal(e.confidenceAndScope.qualification,"NOT_QUALIFIED");
-}
+bindExperienceProfiles(experience,data);
+assert.equal(rows.length,19);
+assert(rows.every(e=>e.confidenceAndScope.qualification==="NOT_QUALIFIED"));
 const near=(a,b)=>assert(Math.abs(a-b)<=Math.max(1e-10,Math.abs(b)*1e-8),a+" vs "+b);
 const metric=id=>rows.find(e=>e.experienceId===id).actualOutcomeAndResourceCost;
 const cm=receipts["experience:d6612a4e038cd381ec685e5615c7dbbf636086ab"].actual,cn=receipts["experience:9fd11815c080b17e704ba9f253b0ec189843a7db"],cd=receipts["experience:059742eb20324dbe9a9a5cae27dd02d5dd1e7bdb"].actual;
@@ -73,10 +71,24 @@ const sourceChange=structuredClone(data);sourceChange.refs.moeCompiler.blob="a".
 test("compiler evidence change propagates",()=>{const x=profileMigration(data,sourceChange);assert.deepEqual(x[2].affected,["compiler","fit","reload","evaluation"]);assert(x.slice(0,2).every(y=>y.affected.length===0))});
 const shared=structuredClone(data);shared.refs.architecture.blob="a".repeat(40);
 test("shared architecture source change invalidates dependent stages",()=>{assert(profileMigration(data,shared).every(x=>x.affected.includes("inventory")&&!x.affected.includes("acquisition")))});
-const targets=Object.fromEntries(rows.map(e=>[e.experienceId,Object.fromEntries(e.dependenciesAndInvalidationRules.map(d=>[d.key,d.value]))]));
-for(const e of rows.filter(e=>e.modelAndRevision.id===replacement.profiles[0].id)){targets[e.experienceId].modelSHA256=replacement.profiles[0].identity.modelSHA256;targets[e.experienceId].revision=replacement.profiles[0].identity.revision}
-const ed=migrationDiff(experience,targets,contract);
-test("experience invalidation matches model replacement",()=>{assert.equal(ed.filter(x=>x.decision==="REVALIDATE_AFFECTED").length,3);assert(ed.filter(x=>x.decision==="REVALIDATE_AFFECTED").every(x=>x.experienceId.startsWith("CPM2-")));assert.equal(ed.filter(x=>x.decision==="EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT").length,8)});
+const ed=planExperienceMigration(experience,data,replacement,contract).rows;
+test("experience invalidation matches model replacement",()=>{assert.equal(ed.filter(x=>x.decision==="REVALIDATE_AFFECTED").length,5);assert(ed.filter(x=>x.decision==="REVALIDATE_AFFECTED").every(x=>rows.find(r=>r.experienceId===x.experienceId).modelAndRevision.id===replacement.profiles[0].id));assert.equal(ed.filter(x=>x.decision==="EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT").length,14)});
+test("shared protocol implementation change is isolated",()=>{const diff=planExperienceMigration(experience,data,data,contract,{"E65-SHARED":{implementationBlob:"changed"}});assert.equal(diff.authority,"NONE");assert.deepEqual(diff.rows.filter(x=>x.decision==="REVALIDATE_AFFECTED").map(x=>x.experienceId),["E65-SHARED"])});
+test("removed model records block instead of reusing stale pins",()=>{const next=structuredClone(data);next.profiles.shift();const d=planExperienceMigration(experience,data,next,contract).rows;assert.equal(d.filter(x=>x.decision==="BLOCKED_UNKNOWN_TARGET").length,5)});
+test("identity override cannot bypass profile migration",()=>assert.throws(()=>planExperienceMigration(experience,data,replacement,contract,{"CPM2-HEAD-001":{modelSHA256:data.profiles[0].identity.modelSHA256}}),/OVERRIDE_PIN/));
+test("unknown override record rejected",()=>assert.throws(()=>planExperienceMigration(experience,data,data,contract,{unknown:{}}),/UNKNOWN_RECORD/));
+test("shared record cannot pretend native evidence",()=>{const x=structuredClone(experience);x.entries.find(r=>r.experienceId==="E65-SHARED").evidenceLevel="NATIVE_TECH_ACTUAL";assert.throws(()=>bindExperienceProfiles(x,data),/SHARED_SCOPE/)});
+test("CPU compiler device not rewritten as GPU",()=>{const next=structuredClone(data);next.profiles[2].identity.device="OTHER_GPU";const d=planExperienceMigration(experience,data,next,contract).rows;assert.equal(d.find(x=>x.experienceId==="CPM15-VOCAB-001").decision,"EXACT_DEPENDENCIES_MATCH_REQUIRES_SCOPE_AUDIT");assert.equal(d.find(x=>x.experienceId==="CPM15-HEAD-001").decision,"REVALIDATE_AFFECTED")});
+test("default consumer finds E62 and E61",()=>{const r=rows.find(r=>r.experienceId==="E61-CPM2-BOS-NEG");assert.equal(queryCurrentExperience(r.lookup,contract).matches.length,2)});
+const extensionMetrics=rows.filter(r=>r.experienceId.startsWith("E6"));
+for(const r of extensionMetrics){
+ const ev=JSON.parse(readRef({...r.testAndEvidenceRefs[0],blob:r.testAndEvidenceRefs[0].digest}));
+ const m=r.actualOutcomeAndResourceCost;
+ if(r.experienceId.startsWith("E62-")){const x=ev.actual.rows.find(x=>x.modelId===r.modelAndRevision.id);assert.equal(m.generationCalls,x.calls);assert.deepEqual(m.usage,x.usage);assert.equal(m.neutralJSONShape,x.neutralJSONShape);near(m.loadSeconds,x.loadSeconds);near(m.generationSeconds,x.generationSeconds);near(m.sharedLeaseSeconds,ev.actual.gpuWallSeconds);near(m.sharedPeakMiB,ev.actual.peakMiB)}
+ else if(r.experienceId.startsWith("E61-")){assert.equal(m.generationCalls,ev.actual.actualCalls);near(m.gpuWallSeconds,ev.actual.gpuWallSeconds);near(m.peakMiB,ev.actual.peakMiB)}
+ else {const n=ev.tests??ev.execution?.tests??ev.execution?.pass??ev.finalJob?.tests;assert.equal(m.tests,n,r.experienceId);assert.equal(m.newModelCalls,0);assert.equal(m.actualSDKCalls,0);assert.equal(m.gpuAttempts,0);assert.equal(ev.actualModelCalls??ev.newModelCalls,0);assert.equal(ev.actualSDKCalls,0);assert.equal(ev.gpuAttempts,0)}
+ checks.push("source metrics:"+r.experienceId);
+}
 test("MoE/2B identical neutral token artifact but distinct base",()=>{assert.equal(receipts.cpm2Compiler.repair.actual.files["native-tokens.json"],vc.files["native-tokens.json"]);assert.notEqual(data.profiles[0].identity.modelSHA256,data.profiles[2].identity.modelSHA256)});
 test("E59 corrupted zero capture rejected",()=>{const x=structuredClone(receipts);x.moeE59.actual.zero.zeroSHA256="f".repeat(64);assert.throws(()=>registry.regress(data.profiles[2].id,x),/E59_NATIVE_PARITY/)});
 test("M172 negative cannot be promoted",()=>{const x=structuredClone(receipts);x.moeM172.metrics.m172.jointCorrect++;assert.throws(()=>registry.regress(data.profiles[2].id,x),/M172_NEGATIVE/)});
