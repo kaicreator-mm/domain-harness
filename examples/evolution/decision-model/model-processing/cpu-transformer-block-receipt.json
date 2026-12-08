@@ -208,5 +208,7 @@
     ]
   },
   "reviewedHead": "e5a59cce314d5da05dde38708b1d1e25681a3afd",
-  "integration": "Separate evidence branch, not merged"
+  "integration": "Separate evidence branch, not merged",
+  "localStdoutSha256": "35babfc4430e1a30c0427e8d6b24daa3f1eb08627fdfea8300ccc5a8926a1631",
+  "stdoutNote": "Structured results transcribed from local stdout, not byte-identical wrapper; raw stdout SHA256 recorded."
 }
