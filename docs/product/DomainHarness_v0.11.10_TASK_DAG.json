@@ -12158,7 +12158,7 @@
         },
         "transport-logistics": {
           "state": "D01_SCOPED_PREREGISTRATION_FROZEN_CANDIDATE_REALIZATION_STARTED",
-          "generatedTrain": 40,
+          "generatedTrain": 120,
           "generatedCal": 0,
           "generatedDev": 0,
           "independent": "NOT_AUTHORED_NOT_READ",
@@ -12174,9 +12174,9 @@
             "status": "TECHNICAL_SOURCE_CAPABILITY_NOT_D01_ADMISSION"
           },
           "dispatch": false,
-          "generatedFamilies": 20,
+          "generatedFamilies": 60,
           "sealedTrain": 0,
-          "actualNativeCandidateStatusChecks": 40,
+          "actualNativeCandidateStatusChecks": 120,
           "pilot01": {
             "receiptPath": "examples/evolution/decision-model/r55-transport/pilot-01-native-check.json",
             "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
@@ -12186,11 +12186,19 @@
             "semantic lineage audit and remaining pilot realization",
             "strong D0 and matched protocol",
             "finite exact model dispatch"
-          ]
+          ],
+          "pilot02": {
+            "receiptPath": "examples/evolution/decision-model/r55-transport/pilot-02-native-check.json",
+            "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
+            "exactPairCollisions": 0,
+            "mechanismClusters": 20,
+            "stressRegimes": 2,
+            "semanticIndependence": "NOT_ESTABLISHED"
+          }
         },
         "education-learning": {
           "state": "D01_SCOPED_PREREGISTRATION_FROZEN_CANDIDATE_REALIZATION_STARTED",
-          "generatedTrain": 40,
+          "generatedTrain": 120,
           "generatedCal": 0,
           "generatedDev": 0,
           "independent": "NOT_AUTHORED_NOT_READ",
@@ -12206,9 +12214,9 @@
             "status": "TECHNICAL_SOURCE_CAPABILITY_NOT_D01_ADMISSION"
           },
           "dispatch": false,
-          "generatedFamilies": 20,
+          "generatedFamilies": 60,
           "sealedTrain": 0,
-          "actualNativeCandidateStatusChecks": 40,
+          "actualNativeCandidateStatusChecks": 120,
           "pilot01": {
             "receiptPath": "examples/evolution/decision-model/r55-education/pilot-01-native-check.json",
             "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
@@ -12218,11 +12226,19 @@
             "semantic lineage audit and remaining pilot realization",
             "strong D0 and matched protocol",
             "finite exact model dispatch"
-          ]
+          ],
+          "pilot02": {
+            "receiptPath": "examples/evolution/decision-model/r55-education/pilot-02-native-check.json",
+            "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
+            "exactPairCollisions": 0,
+            "mechanismClusters": 20,
+            "stressRegimes": 2,
+            "semanticIndependence": "NOT_ESTABLISHED"
+          }
         },
         "customer-support": {
           "state": "D01_SCOPED_PREREGISTRATION_FROZEN_CANDIDATE_REALIZATION_STARTED",
-          "generatedTrain": 40,
+          "generatedTrain": 120,
           "generatedCal": 0,
           "generatedDev": 0,
           "independent": "NOT_AUTHORED_NOT_READ",
@@ -12238,9 +12254,9 @@
             "status": "TECHNICAL_SOURCE_CAPABILITY_NOT_D01_ADMISSION"
           },
           "dispatch": false,
-          "generatedFamilies": 20,
+          "generatedFamilies": 60,
           "sealedTrain": 0,
-          "actualNativeCandidateStatusChecks": 40,
+          "actualNativeCandidateStatusChecks": 120,
           "pilot01": {
             "receiptPath": "examples/evolution/decision-model/r55-support/pilot-01-native-check.json",
             "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
@@ -12250,11 +12266,19 @@
             "semantic lineage audit and remaining pilot realization",
             "strong D0 and matched protocol",
             "finite exact model dispatch"
-          ]
+          ],
+          "pilot02": {
+            "receiptPath": "examples/evolution/decision-model/r55-support/pilot-02-native-check.json",
+            "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
+            "exactPairCollisions": 0,
+            "mechanismClusters": 20,
+            "stressRegimes": 2,
+            "semanticIndependence": "NOT_ESTABLISHED"
+          }
         },
         "energy-monitoring": {
           "state": "D01_SCOPED_PREREGISTRATION_FROZEN_CANDIDATE_REALIZATION_STARTED",
-          "generatedTrain": 40,
+          "generatedTrain": 120,
           "generatedCal": 0,
           "generatedDev": 0,
           "independent": "NOT_AUTHORED_NOT_READ",
@@ -12270,9 +12294,9 @@
             "status": "TECHNICAL_SOURCE_CAPABILITY_NOT_D01_ADMISSION"
           },
           "dispatch": false,
-          "generatedFamilies": 20,
+          "generatedFamilies": 60,
           "sealedTrain": 0,
-          "actualNativeCandidateStatusChecks": 40,
+          "actualNativeCandidateStatusChecks": 120,
           "pilot01": {
             "receiptPath": "examples/evolution/decision-model/r55-energy/pilot-01-native-check.json",
             "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
@@ -12282,11 +12306,19 @@
             "semantic lineage audit and remaining pilot realization",
             "strong D0 and matched protocol",
             "finite exact model dispatch"
-          ]
+          ],
+          "pilot02": {
+            "receiptPath": "examples/evolution/decision-model/r55-energy/pilot-02-native-check.json",
+            "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
+            "exactPairCollisions": 0,
+            "mechanismClusters": 20,
+            "stressRegimes": 2,
+            "semanticIndependence": "NOT_ESTABLISHED"
+          }
         },
         "document-compliance": {
           "state": "D01_SCOPED_PREREGISTRATION_FROZEN_CANDIDATE_REALIZATION_STARTED",
-          "generatedTrain": 40,
+          "generatedTrain": 120,
           "generatedCal": 0,
           "generatedDev": 0,
           "independent": "NOT_AUTHORED_NOT_READ",
@@ -12302,9 +12334,9 @@
             "status": "TECHNICAL_SOURCE_CAPABILITY_NOT_D01_ADMISSION"
           },
           "dispatch": false,
-          "generatedFamilies": 20,
+          "generatedFamilies": 60,
           "sealedTrain": 0,
-          "actualNativeCandidateStatusChecks": 40,
+          "actualNativeCandidateStatusChecks": 120,
           "pilot01": {
             "receiptPath": "examples/evolution/decision-model/r55-compliance/pilot-01-native-check.json",
             "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
@@ -12314,7 +12346,15 @@
             "semantic lineage audit and remaining pilot realization",
             "strong D0 and matched protocol",
             "finite exact model dispatch"
-          ]
+          ],
+          "pilot02": {
+            "receiptPath": "examples/evolution/decision-model/r55-compliance/pilot-02-native-check.json",
+            "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
+            "exactPairCollisions": 0,
+            "mechanismClusters": 20,
+            "stressRegimes": 2,
+            "semanticIndependence": "NOT_ESTABLISHED"
+          }
         }
       },
       "first": "catalog D01 exact source and 14-field contract plus full family preregistration before pilot generation",

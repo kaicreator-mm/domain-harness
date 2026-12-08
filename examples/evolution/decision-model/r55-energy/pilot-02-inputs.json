@@ -1,0 +1,1678 @@
+[
+  {
+    "id": "r55-energy-monitoring-train-0021-a",
+    "family": "r55-energy-monitoring-train-0021",
+    "split": "train",
+    "stratum": "threshold",
+    "language": "en",
+    "lineage": "energy-monitoring/train/threshold/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "At the current threshold equality is not an exceedance.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 1
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0021-b",
+    "family": "r55-energy-monitoring-train-0021",
+    "split": "train",
+    "stratum": "threshold",
+    "language": "en",
+    "lineage": "energy-monitoring/train/threshold/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "At the current threshold equality is not an exceedance.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 2,
+        "end": 2
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0022-a",
+    "family": "r55-energy-monitoring-train-0022",
+    "split": "train",
+    "stratum": "threshold",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/threshold/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "阈值提高后重新核验同一组观测。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0022-b",
+    "family": "r55-energy-monitoring-train-0022",
+    "split": "train",
+    "stratum": "threshold",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/threshold/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "阈值提高后重新核验同一组观测。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0023-a",
+    "family": "r55-energy-monitoring-train-0023",
+    "split": "train",
+    "stratum": "sum-peak",
+    "language": "en",
+    "lineage": "energy-monitoring/train/sum-peak/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A two-slot sum differs from the full interval sum.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 2
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0023-b",
+    "family": "r55-energy-monitoring-train-0023",
+    "split": "train",
+    "stratum": "sum-peak",
+    "language": "en",
+    "lineage": "energy-monitoring/train/sum-peak/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A two-slot sum differs from the full interval sum.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0024-a",
+    "family": "r55-energy-monitoring-train-0024",
+    "split": "train",
+    "stratum": "sum-peak",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/sum-peak/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "总量相同并不保证峰值相同。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0024-b",
+    "family": "r55-energy-monitoring-train-0024",
+    "split": "train",
+    "stratum": "sum-peak",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/sum-peak/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "总量相同并不保证峰值相同。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0025-a",
+    "family": "r55-energy-monitoring-train-0025",
+    "split": "train",
+    "stratum": "missing-slot",
+    "language": "en",
+    "lineage": "energy-monitoring/train/missing-slot/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Missing middle slot cannot be inferred from adjacent slots.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0025-b",
+    "family": "r55-energy-monitoring-train-0025",
+    "split": "train",
+    "stratum": "missing-slot",
+    "language": "en",
+    "lineage": "energy-monitoring/train/missing-slot/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Missing middle slot cannot be inferred from adjacent slots.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0026-a",
+    "family": "r55-energy-monitoring-train-0026",
+    "split": "train",
+    "stratum": "missing-slot",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/missing-slot/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺少末段与完整区间的统计结果不同。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0026-b",
+    "family": "r55-energy-monitoring-train-0026",
+    "split": "train",
+    "stratum": "missing-slot",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/missing-slot/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺少末段与完整区间的统计结果不同。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0027-a",
+    "family": "r55-energy-monitoring-train-0027",
+    "split": "train",
+    "stratum": "duplicate-slot",
+    "language": "en",
+    "lineage": "energy-monitoring/train/duplicate-slot/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Duplicate start slot invalidates the interval.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0027-b",
+    "family": "r55-energy-monitoring-train-0027",
+    "split": "train",
+    "stratum": "duplicate-slot",
+    "language": "en",
+    "lineage": "energy-monitoring/train/duplicate-slot/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Duplicate start slot invalidates the interval.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0028-a",
+    "family": "r55-energy-monitoring-train-0028",
+    "split": "train",
+    "stratum": "duplicate-slot",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/duplicate-slot/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "末段重复不能通过取平均解决。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0028-b",
+    "family": "r55-energy-monitoring-train-0028",
+    "split": "train",
+    "stratum": "duplicate-slot",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/duplicate-slot/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "末段重复不能通过取平均解决。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0029-a",
+    "family": "r55-energy-monitoring-train-0029",
+    "split": "train",
+    "stratum": "unit",
+    "language": "en",
+    "lineage": "energy-monitoring/train/unit/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A wrong unit is unresolved even if the number is within the threshold.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 1
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0029-b",
+    "family": "r55-energy-monitoring-train-0029",
+    "split": "train",
+    "stratum": "unit",
+    "language": "en",
+    "lineage": "energy-monitoring/train/unit/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A wrong unit is unresolved even if the number is within the threshold.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 1
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0030-a",
+    "family": "r55-energy-monitoring-train-0030",
+    "split": "train",
+    "stratum": "unit",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/unit/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "负数观测与合法零值分别处理。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 1
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0030-b",
+    "family": "r55-energy-monitoring-train-0030",
+    "split": "train",
+    "stratum": "unit",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/unit/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "负数观测与合法零值分别处理。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 1
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0031-a",
+    "family": "r55-energy-monitoring-train-0031",
+    "split": "train",
+    "stratum": "meter-scope",
+    "language": "en",
+    "lineage": "energy-monitoring/train/meter-scope/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A different meter needs its own rule.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "other1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0031-b",
+    "family": "r55-energy-monitoring-train-0031",
+    "split": "train",
+    "stratum": "meter-scope",
+    "language": "en",
+    "lineage": "energy-monitoring/train/meter-scope/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A different meter needs its own rule.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0032-a",
+    "family": "r55-energy-monitoring-train-0032",
+    "split": "train",
+    "stratum": "meter-scope",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/meter-scope/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "同一计量编号存在冲突阈值时不能任选。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0032-b",
+    "family": "r55-energy-monitoring-train-0032",
+    "split": "train",
+    "stratum": "meter-scope",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/meter-scope/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "同一计量编号存在冲突阈值时不能任选。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0033-a",
+    "family": "r55-energy-monitoring-train-0033",
+    "split": "train",
+    "stratum": "revision",
+    "language": "en",
+    "lineage": "energy-monitoring/train/revision/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Old measurement revision is not current evidence.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "old1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0033-b",
+    "family": "r55-energy-monitoring-train-0033",
+    "split": "train",
+    "stratum": "revision",
+    "language": "en",
+    "lineage": "energy-monitoring/train/revision/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Old measurement revision is not current evidence.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0034-a",
+    "family": "r55-energy-monitoring-train-0034",
+    "split": "train",
+    "stratum": "revision",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/revision/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺少计量规则版本时先澄清。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0034-b",
+    "family": "r55-energy-monitoring-train-0034",
+    "split": "train",
+    "stratum": "revision",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/revision/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺少计量规则版本时先澄清。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0035-a",
+    "family": "r55-energy-monitoring-train-0035",
+    "split": "train",
+    "stratum": "window",
+    "language": "en",
+    "lineage": "energy-monitoring/train/window/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A reversed interval is invalid even if source rows exist.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 3,
+        "end": 1
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0035-b",
+    "family": "r55-energy-monitoring-train-0035",
+    "split": "train",
+    "stratum": "window",
+    "language": "en",
+    "lineage": "energy-monitoring/train/window/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A reversed interval is invalid even if source rows exist.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0036-a",
+    "family": "r55-energy-monitoring-train-0036",
+    "split": "train",
+    "stratum": "window",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/window/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "超出最大时段数与缺少起始时刻是不同问题。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 26
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0036-b",
+    "family": "r55-energy-monitoring-train-0036",
+    "split": "train",
+    "stratum": "window",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/window/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "超出最大时段数与缺少起始时刻是不同问题。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0037-a",
+    "family": "r55-energy-monitoring-train-0037",
+    "split": "train",
+    "stratum": "review-priority",
+    "language": "en",
+    "lineage": "energy-monitoring/train/review-priority/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The same aggregate can imply different review slots.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0037-b",
+    "family": "r55-energy-monitoring-train-0037",
+    "split": "train",
+    "stratum": "review-priority",
+    "language": "en",
+    "lineage": "energy-monitoring/train/review-priority/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The same aggregate can imply different review slots.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0038-a",
+    "family": "r55-energy-monitoring-train-0038",
+    "split": "train",
+    "stratum": "review-priority",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/review-priority/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "两个超限时段和单个超限时段需要不同复核。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0038-b",
+    "family": "r55-energy-monitoring-train-0038",
+    "split": "train",
+    "stratum": "review-priority",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/review-priority/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "两个超限时段和单个超限时段需要不同复核。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0039-a",
+    "family": "r55-energy-monitoring-train-0039",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "energy-monitoring/train/handoff/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A missing rule differs from verified measurements with no exceedance.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0039-b",
+    "family": "r55-energy-monitoring-train-0039",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "energy-monitoring/train/handoff/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A missing rule differs from verified measurements with no exceedance.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0040-a",
+    "family": "r55-energy-monitoring-train-0040",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/handoff/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "跨租户不产生读数结论，当前租户可提供复核证据。",
+      "language": "zh",
+      "request": {
+        "tenant": "other1",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0040-b",
+    "family": "r55-energy-monitoring-train-0040",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/handoff/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "跨租户不产生读数结论，当前租户可提供复核证据。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0041-a",
+    "family": "r55-energy-monitoring-train-0041",
+    "split": "train",
+    "stratum": "threshold",
+    "language": "en",
+    "lineage": "energy-monitoring/train/threshold/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "At the current threshold equality is not an exceedance.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 1
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0041-b",
+    "family": "r55-energy-monitoring-train-0041",
+    "split": "train",
+    "stratum": "threshold",
+    "language": "en",
+    "lineage": "energy-monitoring/train/threshold/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "At the current threshold equality is not an exceedance.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 2,
+        "end": 2
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0042-a",
+    "family": "r55-energy-monitoring-train-0042",
+    "split": "train",
+    "stratum": "threshold",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/threshold/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "阈值提高后重新核验同一组观测。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0042-b",
+    "family": "r55-energy-monitoring-train-0042",
+    "split": "train",
+    "stratum": "threshold",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/threshold/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "阈值提高后重新核验同一组观测。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0043-a",
+    "family": "r55-energy-monitoring-train-0043",
+    "split": "train",
+    "stratum": "sum-peak",
+    "language": "en",
+    "lineage": "energy-monitoring/train/sum-peak/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A two-slot sum differs from the full interval sum.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 2
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0043-b",
+    "family": "r55-energy-monitoring-train-0043",
+    "split": "train",
+    "stratum": "sum-peak",
+    "language": "en",
+    "lineage": "energy-monitoring/train/sum-peak/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A two-slot sum differs from the full interval sum.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0044-a",
+    "family": "r55-energy-monitoring-train-0044",
+    "split": "train",
+    "stratum": "sum-peak",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/sum-peak/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "总量相同并不保证峰值相同。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0044-b",
+    "family": "r55-energy-monitoring-train-0044",
+    "split": "train",
+    "stratum": "sum-peak",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/sum-peak/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "总量相同并不保证峰值相同。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0045-a",
+    "family": "r55-energy-monitoring-train-0045",
+    "split": "train",
+    "stratum": "missing-slot",
+    "language": "en",
+    "lineage": "energy-monitoring/train/missing-slot/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Missing middle slot cannot be inferred from adjacent slots.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0045-b",
+    "family": "r55-energy-monitoring-train-0045",
+    "split": "train",
+    "stratum": "missing-slot",
+    "language": "en",
+    "lineage": "energy-monitoring/train/missing-slot/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Missing middle slot cannot be inferred from adjacent slots.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0046-a",
+    "family": "r55-energy-monitoring-train-0046",
+    "split": "train",
+    "stratum": "missing-slot",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/missing-slot/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺少末段与完整区间的统计结果不同。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0046-b",
+    "family": "r55-energy-monitoring-train-0046",
+    "split": "train",
+    "stratum": "missing-slot",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/missing-slot/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺少末段与完整区间的统计结果不同。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0047-a",
+    "family": "r55-energy-monitoring-train-0047",
+    "split": "train",
+    "stratum": "duplicate-slot",
+    "language": "en",
+    "lineage": "energy-monitoring/train/duplicate-slot/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Duplicate start slot invalidates the interval.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0047-b",
+    "family": "r55-energy-monitoring-train-0047",
+    "split": "train",
+    "stratum": "duplicate-slot",
+    "language": "en",
+    "lineage": "energy-monitoring/train/duplicate-slot/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Duplicate start slot invalidates the interval.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0048-a",
+    "family": "r55-energy-monitoring-train-0048",
+    "split": "train",
+    "stratum": "duplicate-slot",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/duplicate-slot/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "末段重复不能通过取平均解决。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0048-b",
+    "family": "r55-energy-monitoring-train-0048",
+    "split": "train",
+    "stratum": "duplicate-slot",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/duplicate-slot/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "末段重复不能通过取平均解决。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0049-a",
+    "family": "r55-energy-monitoring-train-0049",
+    "split": "train",
+    "stratum": "unit",
+    "language": "en",
+    "lineage": "energy-monitoring/train/unit/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A wrong unit is unresolved even if the number is within the threshold.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 1
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0049-b",
+    "family": "r55-energy-monitoring-train-0049",
+    "split": "train",
+    "stratum": "unit",
+    "language": "en",
+    "lineage": "energy-monitoring/train/unit/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A wrong unit is unresolved even if the number is within the threshold.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 1
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0050-a",
+    "family": "r55-energy-monitoring-train-0050",
+    "split": "train",
+    "stratum": "unit",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/unit/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "负数观测与合法零值分别处理。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 1
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0050-b",
+    "family": "r55-energy-monitoring-train-0050",
+    "split": "train",
+    "stratum": "unit",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/unit/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "负数观测与合法零值分别处理。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 1
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0051-a",
+    "family": "r55-energy-monitoring-train-0051",
+    "split": "train",
+    "stratum": "meter-scope",
+    "language": "en",
+    "lineage": "energy-monitoring/train/meter-scope/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A different meter needs its own rule.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "other2",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0051-b",
+    "family": "r55-energy-monitoring-train-0051",
+    "split": "train",
+    "stratum": "meter-scope",
+    "language": "en",
+    "lineage": "energy-monitoring/train/meter-scope/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A different meter needs its own rule.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0052-a",
+    "family": "r55-energy-monitoring-train-0052",
+    "split": "train",
+    "stratum": "meter-scope",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/meter-scope/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "同一计量编号存在冲突阈值时不能任选。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0052-b",
+    "family": "r55-energy-monitoring-train-0052",
+    "split": "train",
+    "stratum": "meter-scope",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/meter-scope/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "同一计量编号存在冲突阈值时不能任选。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0053-a",
+    "family": "r55-energy-monitoring-train-0053",
+    "split": "train",
+    "stratum": "revision",
+    "language": "en",
+    "lineage": "energy-monitoring/train/revision/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Old measurement revision is not current evidence.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "old2",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0053-b",
+    "family": "r55-energy-monitoring-train-0053",
+    "split": "train",
+    "stratum": "revision",
+    "language": "en",
+    "lineage": "energy-monitoring/train/revision/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Old measurement revision is not current evidence.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0054-a",
+    "family": "r55-energy-monitoring-train-0054",
+    "split": "train",
+    "stratum": "revision",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/revision/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺少计量规则版本时先澄清。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0054-b",
+    "family": "r55-energy-monitoring-train-0054",
+    "split": "train",
+    "stratum": "revision",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/revision/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "缺少计量规则版本时先澄清。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0055-a",
+    "family": "r55-energy-monitoring-train-0055",
+    "split": "train",
+    "stratum": "window",
+    "language": "en",
+    "lineage": "energy-monitoring/train/window/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A reversed interval is invalid even if source rows exist.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 3,
+        "end": 1
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0055-b",
+    "family": "r55-energy-monitoring-train-0055",
+    "split": "train",
+    "stratum": "window",
+    "language": "en",
+    "lineage": "energy-monitoring/train/window/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A reversed interval is invalid even if source rows exist.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0056-a",
+    "family": "r55-energy-monitoring-train-0056",
+    "split": "train",
+    "stratum": "window",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/window/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "超出最大时段数与缺少起始时刻是不同问题。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 27
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0056-b",
+    "family": "r55-energy-monitoring-train-0056",
+    "split": "train",
+    "stratum": "window",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/window/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "超出最大时段数与缺少起始时刻是不同问题。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0057-a",
+    "family": "r55-energy-monitoring-train-0057",
+    "split": "train",
+    "stratum": "review-priority",
+    "language": "en",
+    "lineage": "energy-monitoring/train/review-priority/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The same aggregate can imply different review slots.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0057-b",
+    "family": "r55-energy-monitoring-train-0057",
+    "split": "train",
+    "stratum": "review-priority",
+    "language": "en",
+    "lineage": "energy-monitoring/train/review-priority/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "The same aggregate can imply different review slots.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0058-a",
+    "family": "r55-energy-monitoring-train-0058",
+    "split": "train",
+    "stratum": "review-priority",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/review-priority/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "两个超限时段和单个超限时段需要不同复核。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0058-b",
+    "family": "r55-energy-monitoring-train-0058",
+    "split": "train",
+    "stratum": "review-priority",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/review-priority/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "两个超限时段和单个超限时段需要不同复核。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0059-a",
+    "family": "r55-energy-monitoring-train-0059",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "energy-monitoring/train/handoff/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A missing rule differs from verified measurements with no exceedance.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0059-b",
+    "family": "r55-energy-monitoring-train-0059",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "energy-monitoring/train/handoff/en",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A missing rule differs from verified measurements with no exceedance.",
+      "language": "en",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0060-a",
+    "family": "r55-energy-monitoring-train-0060",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/handoff/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "跨租户不产生读数结论，当前租户可提供复核证据。",
+      "language": "zh",
+      "request": {
+        "tenant": "other2",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  },
+  {
+    "id": "r55-energy-monitoring-train-0060-b",
+    "family": "r55-energy-monitoring-train-0060",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "energy-monitoring/train/handoff/zh",
+    "scopeId": "energy-monitoring.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "跨租户不产生读数结论，当前租户可提供复核证据。",
+      "language": "zh",
+      "request": {
+        "tenant": "fixture",
+        "revision": "v1",
+        "meter": "M1",
+        "start": 1,
+        "end": 3
+      }
+    }
+  }
+]
