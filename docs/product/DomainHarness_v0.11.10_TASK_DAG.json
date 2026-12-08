@@ -11929,8 +11929,8 @@
           "pending": [
             "Shared mechanism adjudication and split seal",
             "Independent semantic assessment including two conditional handoff issues",
-            "Actual runtime integration with order-invariant compiler v2, current identity and preflight tokenization",
-            "Freeze finite cumulative resource and paired gain/retention criteria",
+            "Live runtime tokenizer/template binding and cumulative resource accounting; current assets verified read-only",
+            "Freeze finite cumulative caps and paired gain/retention criteria",
             "Actual D0 paired tier and residual admission before model dispatch"
           ],
           "sealedCal": 0,
@@ -11950,7 +11950,7 @@
             "dev64Unchanged": true
           },
           "matchedProtocol": {
-            "path": "examples/evolution/decision-model/r55-catalog/matched-protocol-draft-v2.json",
+            "path": "examples/evolution/decision-model/r55-catalog/matched-protocol-draft-v3.json",
             "status": "DRAFT_NOT_FROZEN_NOT_DISPATCHABLE"
           },
           "matchedContinuationTechnical": {
@@ -12030,6 +12030,22 @@
             "permutationChecks": 26,
             "negativeGuards": 158,
             "nativeCalls": 44,
+            "dispatch": false
+          },
+          "matchedRuntimeTechnicalV2": {
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/matched-runtime-technical-v2-receipt.json",
+            "positiveCases": 6,
+            "negativeGuards": 9,
+            "localHttpCalls": 15,
+            "nativeCalls": 8,
+            "mockTokenization": true,
+            "dispatch": false
+          },
+          "currentModelIdentity": {
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/current-cpm2-identity-readonly.json",
+            "status": "CURRENT_ASSET_IDENTITY_PASS_NOT_RUNTIME_DISPATCH",
+            "gpuLoads": 0,
+            "modelCalls": 0,
             "dispatch": false
           }
         },
