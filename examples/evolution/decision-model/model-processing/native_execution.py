@@ -43,12 +43,12 @@ class Registry:
   old={p["id"]:p for p in portfolio["profiles"]}
   for p in cfg["profiles"]:
    require(p["id"] not in self.profiles and p["id"] in old and p["identity"]==old[p["id"]]["identity"] and p["backend"]=="llama-server-sm70/v1" and p["qualification"]=="NOT_QUALIFIED","PROFILE")
-   require(p["layers"]>0 and p["tensorBytes"]>0 and p["bos"]>=0,"GEOMETRY")
+   require(p["layers"]>0 and p["tensorBytes"]>0 and p["bos"]>=0 and type(p["autoBos"]) is bool,"GEOMETRY")
    self.profiles[p["id"]]=p
  def resolve(self,id):
   require(id in self.profiles,"UNKNOWN_MODEL");return self.profiles[id]
 def admit(d,reg,cfg,portfolio):
- require(d["schema"]=="dh-r54-e61-neutral-execution/v1" and d["status"]=="CONTROLLER_CURRENT_BOUNDED_TECHNICAL_DISPATCH" and d["mode"]=="NEUTRAL_INTERFACE_ONLY","DISPATCH")
+ require(d["schema"]=="dh-r54-e61-correction/v1" and d["status"]=="CONTROLLER_CURRENT_BOUNDED_TECHNICAL_DISPATCH" and d["mode"]=="NEUTRAL_INTERFACE_ONLY","DISPATCH")
  require(d["configSHA256"]==digest(cfg) and d["portfolioSHA256"]==digest(portfolio),"DISPATCH_PIN")
  require(len(d["modelIds"])==len(set(d["modelIds"])) and d["modelIds"] and all(reg.resolve(i) for i in d["modelIds"]),"MODELS")
  b=d["budget"];require(b=={"gpuAttempts":1,"gpuWallSeconds":120,"serverLoads":len(d["modelIds"]),"generationCalls":len(d["modelIds"]),"maxTokensPerCall":64,"newFitUpdates":0,"downloadBytes":0,"builds":0},"BUDGET")
@@ -76,8 +76,8 @@ def health(proc,port):
   except (OSError,ValueError):pass
   time.sleep(.5)
  raise TimeoutError("HEALTH")
-def token_contract(auto,bare,bos):
- require(isinstance(auto,list) and isinstance(bare,list) and all(type(x) is int for x in auto+bare) and auto==[bos]+bare and auto.count(bos)==1,"BOS")
+def token_contract(auto,bare,bos,auto_bos):
+ require(isinstance(auto,list) and isinstance(bare,list) and all(type(x) is int for x in auto+bare) and type(auto_bos) is bool and auto==( [bos]+bare if auto_bos else bare ) and auto[0]==bos and auto.count(bos)==1,"BOS")
 def validate_response(z,ids,budget,ctx):
  u=z["usage"];a,b=u["prompt_tokens"],u["completion_tokens"]
  require(type(a)==type(b)==int and a==len(ids) and 0<b<=budget and a+b<=ctx,"TOKENS")
@@ -99,7 +99,8 @@ class NativeSession:
     rendered=post(port,"/apply-template",{"messages":self.request["messages"],"add_generation_prompt":True,"chat_template_kwargs":self.request["chat_template_kwargs"]})["prompt"]
     bare=post(port,"/tokenize",{"content":rendered,"add_special":False,"parse_special":True})["tokens"]
     auto=post(port,"/tokenize",{"content":rendered,"add_special":True,"parse_special":True})["tokens"]
-    save(self.out/"template.json",{"rendered":rendered,"bare":bare,"auto":auto});token_contract(auto,bare,self.p["bos"])
+    save(self.out/"template.json",{"rendered":rendered,"bare":bare,"auto":auto});token_contract(auto,bare,self.p["bos"],self.p["autoBos"])
+    current=log.read_text(errors="replace");require(set(re.findall(r"tokenizer\.ggml\.add_bos_token\s+bool\s*=\s*(true|false)",current))=={str(self.p["autoBos"]).lower()},"BOS_METADATA")
     require(len(auto)+self.request["max_tokens"]<=self.r["context"],"CONTEXT_BUDGET")
     require(self.calls==0,"CALL_BUDGET");self.calls+=1;st=time.monotonic();z=post(port,"/v1/chat/completions",self.request);wall=time.monotonic()-st
     save(self.out/"response.json",z);u,content=validate_response(z,auto,self.request["max_tokens"],self.r["context"])
@@ -109,8 +110,8 @@ class NativeSession:
   except ValueError:json_shape=False
   return {"modelId":self.p["id"],"identity":self.p["identity"],"status":"ACTUAL_NATIVE_CALL_PASS","calls":self.calls,"usage":u,"content":content,"neutralJSONShape":json_shape,"quality":"NOT_ASSESSED","loadSeconds":load,"generationSeconds":wall,"residency":a,"postUnload":end}
 def main():
- cfg=read(HERE/"native-execution-profiles.json");portfolio=read(HERE/"model-profiles.json");d=read(HERE/"execution-dispatch.json");reg=Registry(cfg,portfolio);b=admit(d,reg,cfg,portfolio)
- out=V/"r54-e61-common-execution";require(not out.exists(),"ATTEMPT_EXISTS");out.mkdir();save(out/"dispatch.json",d)
+ cfg=read(HERE/"native-execution-profiles.json");portfolio=read(HERE/"model-profiles.json");d=read(HERE/"execution-correction-dispatch.json");reg=Registry(cfg,portfolio);b=admit(d,reg,cfg,portfolio)
+ out=V/"r54-e61-common-execution-correction";require(not out.exists(),"ATTEMPT_EXISTS");out.mkdir();save(out/"dispatch.json",d)
  rows=[];err=None;assets={};consumed=0;wall=0;peak=None;margin=None;final=None;initial=None;session=None
  try:
   assets=verify(reg,d["modelIds"]);save(out/"verified-assets.json",assets)

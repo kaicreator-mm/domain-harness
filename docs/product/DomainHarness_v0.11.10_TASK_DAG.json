@@ -10211,11 +10211,12 @@
         "D01": "PARTIAL_FROZEN_THREE_STRUCTURED_NATIVE_CONTROL_SCOPES_REAL_RESIDUAL_PENDING",
         "D02": "PARTIAL_D0_SUFFICIENT_THREE_TESTED_STRUCTURED_ARTIFACTS_UNSTRUCTURED_RESIDUAL_UNKNOWN",
         "D03": "PARTIAL_ACTUAL_MATCHED_SDK_FIXTURE_PROTOCOL_PASS_REAL_MODEL_REFERENCE_COMPILER_PENDING",
-        "C01": "PARTIAL_THREE_SCOPED_TECHNICAL_PROFILES_HISTORICAL_ADAPTERS_ACTUAL_EXECUTION_PENDING",
+        "C01": "PARTIAL_NATIVE_EXECUTION_INTERFACE_IMPLEMENTED_CPU_CONTRACT_PASS_ACTUAL_CALL_PENDING_CORRECTION",
         "L03": "PASS_FIRST_SCOPED_SYNTHETIC_ADDITION_REPLACEMENT_HISTORICAL_RECEIPT_REGRESSION",
         "CPM15-A06": "TECH_PASS_SCOPED_M165_SINGLE_TARGET_HEAD_FIT_AND_ZERO_SCALE",
         "CPM15-A08": "TECH_PASS_SCOPED_M165_GGUF_HEAD_ADAPTER_NATIVE_RELOAD_ZERO_SCALE",
-        "CPM15-A07": "TECH_PASS_SCOPED_HISTORICAL_M175_M179_M180_INTERNAL_Q8_STE"
+        "CPM15-A07": "TECH_PASS_SCOPED_HISTORICAL_M175_M179_M180_INTERNAL_Q8_STE",
+        "C02": "PARTIAL_SHARED_NATIVE_EXECUTION_VALIDATORS_CPU_PASS"
       },
       "cpm2A03": {
         "status": "TECH_PASS",
@@ -10961,7 +10962,20 @@
         "actualCalls": 0,
         "gpuAttemptsConsumed": 1,
         "gpuWallSeconds": 1.240188838000904,
-        "diagnosis": "2B actual rendered <s>, bare==auto, exactly one BOS0, GGUF metadata add_bos=false. Shared code incorrectly assumed auto=[BOS]+bare for all. Fix profile-specific native insertion policy and require raw metadata and token equality; preserve failed attempt. No generation occurred; other models not loaded."
+        "diagnosis": "2B actual rendered <s>, bare==auto, exactly one BOS0, GGUF metadata add_bos=false. Shared code incorrectly assumed auto=[BOS]+bare for all. Fix profile-specific native insertion policy and require raw metadata and token equality; preserve failed attempt. No generation occurred; other models not loaded.",
+        "correction": {
+          "status": "PASS_CPU_CONTRACT_CORRECTION_GPU_PENDING",
+          "path": "examples/evolution/decision-model/model-processing/e61-cpu-correction-receipt.json",
+          "blob": "ddf7e009b599d78d27b450f015be24f8dce1dbf7",
+          "dispatchBlob": "1d70c5015ec3b901ca9fbdb2dc1a72eb9aae7b09",
+          "job": "job_01M9AXQRJ000K42YA40H5YGFT0",
+          "exit": 0,
+          "tests": 12,
+          "sourcePins": 7,
+          "sharedLease": "BUSY",
+          "actualGenerationCalls": 0,
+          "next": "Fresh current bounded corrective dispatch, exact source and nonblocking shared lease; no automatic retry."
+        }
       }
     },
     "nativeDependencyMutation": "NONE",

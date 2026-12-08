@@ -1,0 +1,62 @@
+{
+  "schema": "dh-r54-e61-correction/v1",
+  "status": "PENDING_FRESH_GPU_READMISSION_CPU_TEST_ONLY",
+  "mode": "NEUTRAL_INTERFACE_ONLY",
+  "sourceHead": "19f68d9410c4090436b488717f92d464d7c8073e",
+  "ownerActivation": 7509810406,
+  "configSHA256": "12d99bf7ceb78b9dfbd798c89f694b0d196d66331c0b151383c4fc07f7bf3aad",
+  "portfolioSHA256": "11fda0d50eff963c529fee2cd3a8ec3451ec8c16402a6555735690d179e36b00",
+  "modelIds": [
+    "minicpm5-2b",
+    "gemma-4-12b",
+    "minicpm5-15b-a2.5b"
+  ],
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Return a JSON object with one field named status and value ready. Do not add explanation."
+      }
+    ],
+    "temperature": 0,
+    "seed": 154,
+    "max_tokens": 64,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "budget": {
+    "gpuAttempts": 1,
+    "gpuWallSeconds": 120,
+    "serverLoads": 3,
+    "generationCalls": 3,
+    "maxTokensPerCall": 64,
+    "newFitUpdates": 0,
+    "downloadBytes": 0,
+    "builds": 0
+  },
+  "sourcePins": {
+    "native_execution.py": "252fe820c941459d6ac4d2dd1a1de49fedf78a88",
+    "test_native_execution.py": "a468acc63b35b163cdd560d37a0d9cd550010b75",
+    "native-execution-profiles.json": "096d03abcb6cda72cc33188bf0c2dcc76197eea2",
+    "model-profiles.json": "d2c96267583ddd45c24092f1c8a88cab3aafbe17",
+    "m154_runtime.py": "5a5fbd79a65d70635229d491b56721aca1538056",
+    "m154_mc03.py": "47195a2708ff9a23e400fe775bb3fc2c3335b3c2"
+  },
+  "question": "Can one parameterized execution adapter resolve three exact native models, verify actual model/runtime hashes, use a shared dual lease, invoke neutral generation and recover exact output, token counts, residency, and release without model-specific runner code?",
+  "pass": "12 CPU contract checks including explicit/auto BOS and pending dispatch rejection. Actual route blocked until separate current GPU readmission; intended remaining distinct correction budget must be authorized then; no automatic retry.",
+  "limits": "CPU tests only now. Budget describes proposed single corrective run, not granted GPU authorization. No new fit/business/heldout.",
+  "prior": {
+    "receipt": "6f2c6345df9cdd2e17143a7ee62c580aeda6869b",
+    "gpuAttemptsConsumed": 1,
+    "gpuWallSeconds": 1.240188838000904,
+    "actualCalls": 0
+  },
+  "snapshot": {
+    "job": "job_01M9AXPDHQ007N50GP3JW9XEHK",
+    "sharedLock": "BUSY",
+    "localLock": "AVAILABLE",
+    "usedMiB": 0
+  }
+}

@@ -1,6 +1,6 @@
 {
   "schema": "dh-native-execution-profiles/v1",
-  "sourceHead": "7a5407bb650ed8e22173b157224daccb2b341883",
+  "sourceHead": "19f68d9410c4090436b488717f92d464d7c8073e",
   "runtime": {
     "relativeDir": "m154-minicpm5-runtime",
     "server": "build-sm70/bin/llama-server",
@@ -31,7 +31,8 @@
       "bos": 0,
       "hybridKV": false,
       "backend": "llama-server-sm70/v1",
-      "qualification": "NOT_QUALIFIED"
+      "qualification": "NOT_QUALIFIED",
+      "autoBos": false
     },
     {
       "id": "gemma-4-12b",
@@ -53,7 +54,8 @@
       "bos": 2,
       "hybridKV": true,
       "backend": "llama-server-sm70/v1",
-      "qualification": "NOT_QUALIFIED"
+      "qualification": "NOT_QUALIFIED",
+      "autoBos": true
     },
     {
       "id": "minicpm5-15b-a2.5b",
@@ -75,7 +77,8 @@
       "bos": 0,
       "hybridKV": false,
       "backend": "llama-server-sm70/v1",
-      "qualification": "NOT_QUALIFIED"
+      "qualification": "NOT_QUALIFIED",
+      "autoBos": true
     }
   ]
 }

@@ -2,8 +2,10 @@ import copy,json,pathlib,unittest
 from native_execution import Registry,admit,audit,token_contract,validate_response,inside,HERE
 class Contract(unittest.TestCase):
  def setUp(self):
-  self.cfg=json.loads((HERE/"native-execution-profiles.json").read_bytes());self.port=json.loads((HERE/"model-profiles.json").read_bytes());self.d=json.loads((HERE/"execution-dispatch.json").read_bytes());self.r=Registry(self.cfg,self.port)
+  self.cfg=json.loads((HERE/"native-execution-profiles.json").read_bytes());self.port=json.loads((HERE/"model-profiles.json").read_bytes());self.d=json.loads((HERE/"execution-correction-dispatch.json").read_bytes());self.r=Registry(self.cfg,self.port);self.pending=copy.deepcopy(self.d);self.d["status"]="CONTROLLER_CURRENT_BOUNDED_TECHNICAL_DISPATCH"
  def test_real_profiles(self):self.assertEqual(len(self.r.profiles),3);admit(self.d,self.r,self.cfg,self.port)
+ def test_pending_dispatch(self):
+  with self.assertRaisesRegex(ValueError,"DISPATCH"):admit(self.pending,self.r,self.cfg,self.port)
  def test_unknown(self):
   with self.assertRaisesRegex(ValueError,"UNKNOWN_MODEL"):self.r.resolve("unknown")
  def test_pin(self):
@@ -19,8 +21,11 @@ class Contract(unittest.TestCase):
   x=copy.deepcopy(self.d);x["budget"]["generationCalls"]+=1
   with self.assertRaisesRegex(ValueError,"BUDGET"):admit(x,self.r,self.cfg,self.port)
  def test_bos(self):
-  token_contract([2,3],[3],2)
-  with self.assertRaisesRegex(ValueError,"BOS"):token_contract([2,2,3],[2,3],2)
+  token_contract([2,3],[3],2,True);token_contract([0,3],[0,3],0,False)
+  with self.assertRaisesRegex(ValueError,"BOS"):token_contract([2,2,3],[2,3],2,True)
+ def test_explicit_bos(self):
+  with self.assertRaisesRegex(ValueError,"BOS"):token_contract([0,3],[3],0,False)
+  with self.assertRaisesRegex(ValueError,"BOS"):token_contract([0,3],[0,3],0,True)
  def test_response(self):
   x={"usage":{"prompt_tokens":2,"completion_tokens":1},"choices":[{"message":{"content":"ok"}}]};validate_response(x,[0,3],64,4096);x["usage"]["prompt_tokens"]=3
   with self.assertRaisesRegex(ValueError,"TOKENS"):validate_response(x,[0,3],64,4096)
