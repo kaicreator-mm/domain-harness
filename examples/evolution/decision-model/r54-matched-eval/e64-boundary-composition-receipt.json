@@ -1,0 +1,63 @@
+{
+  "schema": "dh-r54-e64-boundary-composition-receipt/v1",
+  "status": "PASS_SCOPED_CPU_FIXTURE_COMPOSITION",
+  "claim": {
+    "issue": 1857,
+    "comment": 7519298416
+  },
+  "parentHead": "7b043c2ca55a32460a6765b1d78c6a4e5642b6ac",
+  "parentTree": "a59cc15a3c24b2c44b59c3f8ab79818e6728e8fe",
+  "sourcePins": {
+    "r54-matched-eval/matched-eval.mjs": "72c0c9bfff0b639a8df7c06f313928f6ffac0996",
+    "r54-matched-eval/raw-model-boundary.mjs": "68494b597346f081bb8d184a17542b13fc648301",
+    "r54-matched-eval/raw-model-boundary.test.mjs": "dfe8a795de0f8afbc3097c25b50955975a7f8e03",
+    "r54-matched-eval/fixtures.json": "d7ac77d2c017ed07d4ed68135fceea8a83b7a09e",
+    "r54-matched-eval/manifest.json": "267c70ee7437b8ee7313cdad2fbee69afc487bd6",
+    "r53-modern-dm2/tm01_bridge.mjs": "7cd189828026f30e74e209b894372661e538cf7b",
+    "r53-modern-dm2/tm01_native_control.mjs": "fb0974b7fb330e6e678374f2c09276eaee65e6af",
+    "r52-dm2-compact/compact.mjs": "6466d606418c4b54daa55cdea97ac0a8519b16b6",
+    "model-processing/e62-native-execution-observed.json": "37261b3d3714b24fa5993ccffd49d151ea21cae1"
+  },
+  "verifiedSourcePins": 9,
+  "initialJob": {
+    "id": "job_01M9AZAB0600PH04VKQR084NGN",
+    "exit": 0,
+    "tests": 16,
+    "passed": 16
+  },
+  "finalJob": {
+    "id": "job_01M9AZC0JF004BZ246DNK3PWM8",
+    "exit": 0,
+    "node": "24.21.0",
+    "host": "aliyun-sg temporary CPU staging",
+    "tests": 19,
+    "passed": 19,
+    "newCompositionTests": 12,
+    "inheritedRawBoundaryTests": 7,
+    "stdout": "EXACT_SOURCE_PINS=9\nv24.21.0\n✔ raw proposal -> TM01 plan/observe -> raw draft -> screen, no promotion (16.435022ms)\n✔ ASK never calls host, draft still guarded (3.377691ms)\n✔ fenced proposal stops before host and draft (3.948934ms)\n✔ valid JSON with foreign binding rejected before host (2.368122ms)\n✔ draft raw rejection retains previous tool trace and stage captures (4.409052ms)\n✔ fabricated typed claim is rejected after raw acceptance (6.253016ms)\n✔ draft transport failure keeps host evidence without invented raw capture (4.215035ms)\n✔ malformed response envelope is not raw acceptance (2.733343ms)\n✔ actual model mode denied before callbacks (1.929342ms)\n✔ projection drift blocked before fixture calls (3.591821ms)\n✔ manifest case pin mismatch blocked before fixture calls (2.063795ms)\n✔ synthetic host receipt cannot enter actual host aggregation (4.2921ms)\n✔ E62 actual raw historical replay: exact two accepts, one fenced reject (14.149652ms)\n✔ nested duplicate, escaped duplicate, fenced, trailing, array, overflow rejected (2.378463ms)\n✔ proposal projection contains no additional fields or tool arguments (2.137367ms)\n✔ draft projection and authority fail closed (1.355294ms)\n✔ finish and usage guard, raw preserved (4.758366ms)\n✔ adapter forwards object unchanged for downstream checks; no fence repair (4.610956ms)\n✔ exact field names cannot be merged with delimiter (0.726173ms)\nℹ tests 19\nℹ suites 0\nℹ pass 19\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 530.468854\n19d99e83dcd1566f44198250d3ebf543651c44a4\n9a4c02a6d946ae5654c98087e795adc2e4e5f58d\nad782621cfdd3fb1eab5680d1f6e0f7af6b107c5\n"
+  },
+  "testedBlobs": {
+    "r54-matched-eval/matched-eval.mjs": "19d99e83dcd1566f44198250d3ebf543651c44a4",
+    "r54-matched-eval/boundary-composition.mjs": "9a4c02a6d946ae5654c98087e795adc2e4e5f58d",
+    "r54-matched-eval/boundary-composition.test.mjs": "ad782621cfdd3fb1eab5680d1f6e0f7af6b107c5"
+  },
+  "evidenceLevel": "CPU_FIXTURE_ACTUAL_EXECUTION",
+  "transport": "INJECTED_FIXTURE_ONLY",
+  "actualNativeSessionCalls": 0,
+  "actualModelCalls": 0,
+  "actualSDKCalls": 0,
+  "gpuAttempts": 0,
+  "fitUpdates": 0,
+  "heldout": "NOT_READ",
+  "referenceStatus": "NOT_ADMITTED",
+  "qualification": "NOT_QUALIFIED",
+  "release": "NO",
+  "canonicalProgress": "44/68 unchanged",
+  "limitations": [
+    "No new NativeSession transport or real business dispatch; only boundary and TM01 fixture composition.",
+    "Synthetic host receipts are not SDK evidence; marked rows rejected by actual-host aggregation, not a general proof of external receipt authenticity.",
+    "Wall-budget and trusted host errors may still abort instead of returning full trace; no live transport timeout proof.",
+    "No business residual or semantic score."
+  ],
+  "next": "Actual native transport under separately admitted source-linked residual/reference; preserve distinct actual vs fixture evidence."
+}

@@ -64,7 +64,11 @@ export async function runFixture(compiled, manifest, route, adapter, host){
  if(route==='native'){
   report=nativeRender(c.task,c.eligibleIds,c.criterion,h);status=consumed.kind==='ASK'?'NATIVE_ASK':'NATIVE_REPORT';budget();return done()
  }
- turns++;const draft=await adapter.advise(structuredClone(consumed));mark('DRAFT',{digest:digest(draft)});budget();
+ let draft;
+ turns++;
+ try{draft=await adapter.advise(structuredClone(consumed));mark('DRAFT',{digest:digest(draft)});budget()}
+ catch(e){reason=String(e.message);status='DRAFT_REJECT';mark('DRAFT_REJECT',{reason});budget();return done()}
+
  try{report=screen(consumed,draft);status=consumed.kind==='ASK'?'FIXTURE_ASK_SCREENED':'FIXTURE_DRAFT_SCREENED';mark('SCREEN_ACCEPT')}
  catch(e){reason=String(e.message);status='SCREEN_REJECT';mark('SCREEN_REJECT',{reason})}
  return done()
@@ -76,6 +80,7 @@ export function aggregateMatched(compiled, rows, manifest){
  assert(cases.length>0&&rows.length===cases.length*2,'MATCHED_COVERAGE');
  const seen=new Set(),runs=new Set(),out={};
  for(const row of rows){
+  assert(row.transport!=='INJECTED_FIXTURE_ONLY','SYNTHETIC_HOST_NOT_ACTUAL');
   const c=by.get(row.caseId),key=row.caseId+'|'+row.route;
   assert(c&&['native','fixture'].includes(row.route)&&!seen.has(key)&&row.caseDigest===c.caseDigest&&row.family===c.case.family&&row.purpose===c.case.purpose,'MATCHED_IDENTITY');seen.add(key);
   assert(row.cost.effects===0&&row.cost.actualModelCalls===0&&row.cost.nativeCalls===row.receiptIds.length&&row.cost.nativeCalls<=manifest.budget.maxNativeCallsPerCase&&row.cost.fixtureTurns<=manifest.budget.maxTurnsPerCase&&row.cost.wallMs<=manifest.budget.maxWallMsPerCase&&row.semanticStatus==='NOT_ASSESSED'&&row.publishable===false,'TRACE_BOUNDARY');
