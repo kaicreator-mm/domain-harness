@@ -1,0 +1,33 @@
+{
+  "status": "ACTUAL_CANDIDATE_REALIZATION_MECHANICAL_PASS_NOT_SEALED",
+  "newCases": 114,
+  "newFamilies": 57,
+  "cumulativeCases": 154,
+  "cumulativeFamilies": 77,
+  "normalizedExactQuestionOverlap": 0,
+  "mechanismLabels": 57,
+  "semanticLineageAudit": "PENDING_NOT_ESTABLISHED_BY_UNIQUE_LABELS",
+  "cal": {
+    "families": 25,
+    "cases": 50,
+    "en": 26,
+    "zh": 24,
+    "expectedAsk": 4,
+    "expectedPreviewCalls": 80,
+    "changedFactPairs": 20
+  },
+  "dev": {
+    "families": 32,
+    "cases": 64,
+    "en": 32,
+    "zh": 32,
+    "expectedAsk": 8,
+    "expectedPreviewCalls": 96,
+    "changedFactPairs": 26
+  },
+  "dev64": "INPUT_REFERENCE_CANDIDATES_REALIZED_NOT_SCORED",
+  "actualNativeCalls": 0,
+  "actualModelCalls": 0,
+  "heldout": "NOT_READ",
+  "qualification": "NOT_QUALIFIED"
+}

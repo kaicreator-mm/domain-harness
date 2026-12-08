@@ -11914,10 +11914,10 @@
             "plannedPilotCases": 450
           },
           "generatedTrain": 40,
-          "generatedCal": 0,
-          "generatedDev": 0,
+          "generatedCal": 50,
+          "generatedDev": 64,
           "sealedTrain": 0,
-          "generatedFamilies": 20,
+          "generatedFamilies": 77,
           "independent": "NOT_AUTHORED_NOT_READ",
           "actualModelCalls": 0,
           "actualNativeCalls": 0,
@@ -11931,7 +11931,15 @@
             "full pilot realization",
             "actual strong D0 and protocol/receipt binding",
             "finite exact model dispatch"
-          ]
+          ],
+          "sealedCal": 0,
+          "sealedDev": 0,
+          "pilot02": {
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/pilot-02-receipt.json",
+            "job": "job_01M9B8RFAX00YFNQ1KSXC6HKJS",
+            "status": "ACTUAL_CANDIDATE_REALIZATION_MECHANICAL_PASS_NOT_SEALED",
+            "dev64": "REALIZED_NOT_SCORED"
+          }
         },
         "repair-quote": {
           "state": "D01_PENDING",
