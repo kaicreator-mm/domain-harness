@@ -11927,9 +11927,8 @@
             "status": "ACTUAL_CANDIDATE_DATA_GENERATED_SCHEMA_VALIDATED_NOT_SEALED"
           },
           "pending": [
-            "Adjudicate full pilot semantic lineage and held pairs",
-            "Complete business artifact reference/semantic assessor",
-            "D0 residual and exact finite model runtime dispatch"
+            "Shared goal/role/topology and independently assessed business artifact reference",
+            "Actual D0 residual and finite model runtime admission"
           ],
           "sealedCal": 0,
           "sealedDev": 0,
@@ -11940,10 +11939,10 @@
             "dev64": "REALIZED_NOT_SCORED"
           },
           "candidateReviewHold": {
-            "receiptPath": "examples/evolution/decision-model/r55-catalog/pilot-04-receipt.json",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/full-semantic-review-01.json",
             "excludedCases": 338,
-            "confirmedQuarantine": 2,
-            "temporaryHold": 336,
+            "confirmedQuarantine": 10,
+            "temporaryHold": 328,
             "remainingCases": 112,
             "dev64Unchanged": true
           },
@@ -11989,6 +11988,15 @@
             "exactTaskPairGroups": 4,
             "crossSplitRequestGroups": 3,
             "crossSplitQuestionGroups": 0,
+            "dispatch": false
+          },
+          "semanticReview": {
+            "status": "EXACT_COLLISION_ADJUDICATION_COMPLETE_MECHANISM_REVIEW_PENDING",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/full-semantic-review-01.json",
+            "exactDuplicateDispositions": 4,
+            "exactCrossRequestDispositions": 3,
+            "sharedMechanismGroups": 14,
+            "sharedTopologyGroups": 29,
             "dispatch": false
           }
         },
