@@ -10206,15 +10206,16 @@
         "CPM15-A03": "TECH_PASS_HISTORICAL_EXACT_CURRENT_REUSE",
         "CPM15-A04": "TECH_PASS_SCOPED_NATIVE_HTTP_TEMPLATE_AND_HISTORICAL_PERF",
         "CPM15-A05": "TECH_PASS_SCOPED_NATIVE_NEUTRAL_COMPILER_HTTP_PARITY",
-        "CPM15-A10": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED_BUSINESS_PENDING",
-        "C03": "PARTIAL_EXPANDED_EXPERIENCE_AND_MIGRATION_REGRESSION_PASS",
+        "CPM15-A10": "PARTIAL_TECHNICAL_RECIPE_CURRENT_BUSINESS_AND_C03_PENDING",
+        "C03": "PARTIAL_E59_AND_HISTORICAL_INTERNAL_EXPERIENCE_REGRESSION_PASS",
         "D01": "PARTIAL_FROZEN_THREE_STRUCTURED_NATIVE_CONTROL_SCOPES_REAL_RESIDUAL_PENDING",
         "D02": "PARTIAL_D0_SUFFICIENT_THREE_TESTED_STRUCTURED_ARTIFACTS_UNSTRUCTURED_RESIDUAL_UNKNOWN",
         "D03": "PARTIAL_ACTUAL_MATCHED_SDK_FIXTURE_PROTOCOL_PASS_REAL_MODEL_REFERENCE_COMPILER_PENDING",
-        "C01": "PARTIAL_VERSIONED_PROFILE_PLANNING_AND_HISTORICAL_RECEIPT_ADAPTERS",
+        "C01": "PARTIAL_THREE_SCOPED_TECHNICAL_PROFILES_HISTORICAL_ADAPTERS_ACTUAL_EXECUTION_PENDING",
         "L03": "PASS_FIRST_SCOPED_SYNTHETIC_ADDITION_REPLACEMENT_HISTORICAL_RECEIPT_REGRESSION",
         "CPM15-A06": "TECH_PASS_SCOPED_M165_SINGLE_TARGET_HEAD_FIT_AND_ZERO_SCALE",
-        "CPM15-A08": "TECH_PASS_SCOPED_M165_GGUF_HEAD_ADAPTER_NATIVE_RELOAD_ZERO_SCALE"
+        "CPM15-A08": "TECH_PASS_SCOPED_M165_GGUF_HEAD_ADAPTER_NATIVE_RELOAD_ZERO_SCALE",
+        "CPM15-A07": "TECH_PASS_SCOPED_HISTORICAL_M175_M179_M180_INTERNAL_Q8_STE"
       },
       "cpm2A03": {
         "status": "TECH_PASS",
@@ -10911,6 +10912,44 @@
         },
         "qualification": "NOT_QUALIFIED",
         "next": "Update common profile/experience registry and recipe with exact scoped closure. Reconcile A07 historical internal evidence and actual model execution adapter interface; real residual admission independent."
+      },
+      "cpm15TechnicalRecipe": {
+        "path": "examples/evolution/decision-model/model-processing/r54-cpm15-technical-recipe.md",
+        "blob": "96dbcb326472e3ddadb6b612208b13fd4c2d699a",
+        "status": "PARTIAL_TECHNICAL_RECIPE_CURRENT_BUSINESS_AND_C03_PENDING"
+      },
+      "e60TechnicalReconciliation": {
+        "status": "PASS_SCOPED_TECHNICAL_RECONCILIATION",
+        "sourceHead": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+        "path": "examples/evolution/decision-model/model-processing/e60-profile-receipt.json",
+        "blob": "59c82cff0e5ff9baebb6ba22b14c0ecc472d32be",
+        "resultsBlob": "b45f58f877c89ec5010c5b9a73d6079c74544188",
+        "files": {
+          "experience-registry.json": "67582ed195291bdbbb5a376156027ab90d61248e",
+          "model-profiles.json": "d2c96267583ddd45c24092f1c8a88cab3aafbe17",
+          "historical-receipt-adapters.mjs": "b346ff2220865bd87775212a57edfbe0ec22f20d",
+          "model-profile-registry.test.mjs": "4f6d6ed6246b638bba52dc9b892db453368e9e87",
+          "experience-registry.test.mjs": "3f0a6c5eb2a9d627832918143a55c1a4912d66fa",
+          "r54-cpm15-technical-recipe.md": "96dbcb326472e3ddadb6b612208b13fd4c2d699a",
+          "e60-profile-results.json": "b45f58f877c89ec5010c5b9a73d6079c74544188",
+          "e60-profile-receipt.json": "59c82cff0e5ff9baebb6ba22b14c0ecc472d32be",
+          "E60_EXPERIENCE.md": "9787df822a6066690ffef50013cfe6d6f6321977"
+        },
+        "job": "job_01M9AVPPQ900RJDV57QJ181Q61",
+        "exit": 0,
+        "sourceRefs": 43,
+        "experienceRecords": 11,
+        "profileChecks": 24,
+        "existingTests": 14,
+        "inheritedContractChecks": 70,
+        "scope": {
+          "A07": "TECH_PASS_SCOPED_HISTORICAL_M175_M179_M180_INTERNAL_Q8_STE",
+          "A10": "PARTIAL_TECHNICAL_RECIPE_CURRENT_BUSINESS_AND_C03_PENDING",
+          "C01": "PARTIAL_THREE_SCOPED_TECHNICAL_PROFILES_HISTORICAL_ADAPTERS_ACTUAL_EXECUTION_PENDING",
+          "C03": "PARTIAL_E59_AND_HISTORICAL_INTERNAL_EXPERIENCE_REGRESSION_PASS"
+        },
+        "qualification": "NOT_QUALIFIED",
+        "next": "Implement and validate actual model execution adapter shared interface; genuine business residual and reference remain independent gates. No repeat of completed technical experiments."
       }
     },
     "nativeDependencyMutation": "NONE",

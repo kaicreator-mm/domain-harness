@@ -30,7 +30,9 @@ export const historicalAdapters=[
   const q=r["experience:836547628c6217bc83de147f11ba1f695990d506"];
   need(q.prepare.parity.fp32.every(x=>!x.pass)&&q.prepare.parity.q8_ste.every(x=>x.pass)&&q.delta.repeatPass&&q.delta.rows.filter(x=>x.mode==="q8_ste").every(x=>x.pass),"Q8");
   pin(p,r.moeBranch.fit.base);need(r.moeBranch.fit.finals.length===3&&r.moeBranch.fit.finals.every(x=>x.zero.pass&&x.zero.max===0&&x.zero.routeExact&&x.parity),"HISTORICAL_BRANCH");
-  need(p.capabilities.fit.state==="PARTIAL_NEUTRAL_ZERO_SCALE_PENDING","NEUTRAL_NOT_PROMOTED");
-  return result(p,["runtime","native-vocab-only","head-fit-reload","quantized-forward-negative-and-positive","historical-branch-zero-not-neutral"])
+  const z=r.moeE59.actual;pin(p,z.pins);need(z.status==="TECH_PASS_SCOPED"&&z.baseSHAAfter===p.identity.modelSHA256&&z.server.byteAndTokenParity&&z.server.rows===6&&z.server.nativeEOG===130073&&z.zero.zeroExact&&z.zero.baseSHA256===z.zero.zeroSHA256&&z.zero.adapterSHA256===fit.fit.adapterSHA256&&z.newFit===0&&z.newGeneration===0,"E59_NATIVE_PARITY");
+  const n=r.moeM172,rep=r.moeM180.actual.reproduction;need(n.metrics.base.jointCorrect===n.metrics.m172.jointCorrect&&n.fit.receipt.fit.trainCE<n.fit.receipt.fit.baseTrainCE,"M172_NEGATIVE");need(rep.historicalOnly&&rep.routes.internal.parityPass&&rep.routes.internal.metricExact&&rep.newTrainingUpdates===0,"M180_REPRODUCTION");
+  need(["compiler","fit","reload"].every(k=>p.capabilities[k].state==="SCOPED_ACTUAL")&&p.capabilities.evaluation.state==="BLOCKED_REAL_RESIDUAL_AND_REFERENCE","SCOPED_ONLY");
+  return result(p,["runtime","native-http-compiler","head-fit-zero-reload","quantized-forward-negative-and-positive","historical-internal-and-negative-reproduction"])
  }}
 ];

@@ -8,7 +8,7 @@ const contract=JSON.parse(fs.readFileSync(new URL("../../../../docs/product/Doma
 const copy=x=>structuredClone(x);
 const pins=r=>Object.fromEntries(r.dependenciesAndInvalidationRules.map(d=>[d.key,d.value]));
 test("accepted base contract regression",()=>{const r=selfTest(contract);assert.equal(r.length,70);assert.ok(r.every(x=>x.pass));});
-test("actual source registry structure",()=>{assert.equal(validateRegistry(registry,contract).length,9);assert.ok(registry.entries.every(r=>r.confidenceAndScope.qualification==="NOT_QUALIFIED"));});
+test("actual source registry structure",()=>{assert.equal(validateRegistry(registry,contract).length,11);assert.ok(registry.entries.every(r=>r.confidenceAndScope.qualification==="NOT_QUALIFIED"));});
 test("positive and negative coexist under same query",()=>{const q=registry.entries[1].lookup;const r=lookupExperience(registry,q,contract);assert.equal(r.status,"CANDIDATES_REQUIRE_EXACT_SCOPE_AUDIT");assert.deepEqual(r.matches.map(x=>x.disposition).sort(),["NEGATIVE","POSITIVE"]);});
 test("different architectures remain isolated",()=>{const q=registry.entries[4].lookup;assert.ok(lookupExperience(registry,q,contract).matches.every(x=>x.record.modelAndRevision.id==="gemma-4-12b"));});
 test("missing query dimension fails closed",()=>{const q={...registry.entries[0].lookup};delete q.device;assert.equal(lookupExperience(registry,q,contract).status,"BLOCKED_UNKNOWN_QUERY");});

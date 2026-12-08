@@ -1,6 +1,6 @@
 {
   "schema": "dh-model-profiles/v1",
-  "sourceHead": "8e4832bc21e96bea348cbe2982a0db24bda6d808",
+  "sourceHead": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
   "refs": {
     "portfolio": {
       "commit": "8e4832bc21e96bea348cbe2982a0db24bda6d808",
@@ -101,6 +101,41 @@
       "commit": "d5daee06444ae2db2d65e26db3fbbf97653362c5",
       "path": "examples/evolution/decision-model/r53-modern-dm2/m175-terminal.json",
       "blob": "836547628c6217bc83de147f11ba1f695990d506"
+    },
+    "experience:7c6c1dc5e6242e636ac45d4af48049614aef4818": {
+      "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+      "path": "examples/evolution/decision-model/model-processing/r54-cpm15-e57/readmission-receipt.json",
+      "blob": "7c6c1dc5e6242e636ac45d4af48049614aef4818"
+    },
+    "experience:4ba3c772950c8e9ca620dcaa076295b51bf456f7": {
+      "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+      "path": "examples/evolution/decision-model/r53-modern-dm2/m172-terminal.json",
+      "blob": "4ba3c772950c8e9ca620dcaa076295b51bf456f7"
+    },
+    "experience:71c274dd82e293979252ddfa2c7a5f7bf0d2802d": {
+      "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+      "path": "examples/evolution/decision-model/r53-modern-dm2/m179-terminal.json",
+      "blob": "71c274dd82e293979252ddfa2c7a5f7bf0d2802d"
+    },
+    "experience:eaa1d61b4f456ab6a9a2651f2e0912444b70238e": {
+      "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+      "path": "examples/evolution/decision-model/r53-modern-dm2/m180-terminal.json",
+      "blob": "eaa1d61b4f456ab6a9a2651f2e0912444b70238e"
+    },
+    "moeE59": {
+      "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+      "path": "examples/evolution/decision-model/model-processing/r54-cpm15-e57/readmission-receipt.json",
+      "blob": "7c6c1dc5e6242e636ac45d4af48049614aef4818"
+    },
+    "moeM172": {
+      "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+      "path": "examples/evolution/decision-model/r53-modern-dm2/m172-terminal.json",
+      "blob": "4ba3c772950c8e9ca620dcaa076295b51bf456f7"
+    },
+    "moeM180": {
+      "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+      "path": "examples/evolution/decision-model/r53-modern-dm2/m180-terminal.json",
+      "blob": "eaa1d61b4f456ab6a9a2651f2e0912444b70238e"
     }
   },
   "profiles": [
@@ -275,23 +310,31 @@
           ]
         },
         "compiler": {
-          "state": "SCOPED_VOCAB_ONLY",
+          "state": "SCOPED_ACTUAL",
           "refs": [
-            "moeCompiler"
+            "moeCompiler",
+            "moeE59"
           ]
         },
         "fit": {
-          "state": "PARTIAL_NEUTRAL_ZERO_SCALE_PENDING",
+          "state": "SCOPED_ACTUAL",
           "refs": [
             "experience:5f4f14921839921949a75bd8067394510fddc213",
-            "experience:836547628c6217bc83de147f11ba1f695990d506"
+            "experience:836547628c6217bc83de147f11ba1f695990d506",
+            "moeE59",
+            "moeM172",
+            "moeBranch",
+            "moeM180"
           ]
         },
         "reload": {
-          "state": "PARTIAL_NEUTRAL_ZERO_SCALE_PENDING",
+          "state": "SCOPED_ACTUAL",
           "refs": [
             "experience:5f4f14921839921949a75bd8067394510fddc213",
-            "experience:836547628c6217bc83de147f11ba1f695990d506"
+            "experience:836547628c6217bc83de147f11ba1f695990d506",
+            "moeE59",
+            "moeBranch",
+            "moeM180"
           ]
         },
         "evaluation": {
@@ -302,5 +345,5 @@
       "qualification": "NOT_QUALIFIED"
     }
   ],
-  "limits": "Historical evidence only, no executable model dispatch authority. Native GGUF architecture is distinct from source model family. Model changes require affected stage review. No cross-model transfer of weights."
+  "limits": "Historical evidence only, no executable model dispatch authority. Native GGUF architecture is distinct from source model family. Model changes require affected stage review. No cross-model transfer of weights. MoE SCOPED_ACTUAL denotes M165 single-target head and historical M179 internal geometry only; not full-mask fit or business."
 }

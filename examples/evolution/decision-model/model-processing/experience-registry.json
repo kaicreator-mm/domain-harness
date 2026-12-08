@@ -1,7 +1,7 @@
 {
   "schema": "dh-r54-experience-registry/v1",
-  "status": "PARTIAL_EXPANDED_NATIVE_VOCAB_AND_MIGRATION_REGRESSION",
-  "sourceHead": "8e4832bc21e96bea348cbe2982a0db24bda6d808",
+  "status": "PARTIAL_E59_AND_HISTORICAL_INTERNAL_SCOPE_RECONCILED",
+  "sourceHead": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
   "entries": [
     {
       "experienceId": "CPM2-HEAD-001",
@@ -760,6 +760,12 @@
           "path": "examples/evolution/decision-model/r53-modern-dm2/m165-head-probe.cpp",
           "ref": "d5daee06444ae2db2d65e26db3fbbf97653362c5:examples/evolution/decision-model/r53-modern-dm2/m165-head-probe.cpp",
           "digest": "cafb0b7dd87bec12a0bbcdf1875d190e1b95fcec"
+        },
+        {
+          "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+          "path": "examples/evolution/decision-model/model-processing/r54-cpm15-e57/m165-head-zero.cpp",
+          "ref": "982ed1bf6498895113bae43c5e2565c69ae8ce02:examples/evolution/decision-model/model-processing/r54-cpm15-e57/m165-head-zero.cpp",
+          "digest": "e02d208221ab74ec5d7baca35da263fa212c9153"
         }
       ],
       "implementationRef": [
@@ -774,6 +780,12 @@
           "path": "examples/evolution/decision-model/r53-modern-dm2/m165-head-probe.cpp",
           "ref": "d5daee06444ae2db2d65e26db3fbbf97653362c5:examples/evolution/decision-model/r53-modern-dm2/m165-head-probe.cpp",
           "digest": "cafb0b7dd87bec12a0bbcdf1875d190e1b95fcec"
+        },
+        {
+          "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+          "path": "examples/evolution/decision-model/model-processing/r54-cpm15-e57/m165-head-zero.cpp",
+          "ref": "982ed1bf6498895113bae43c5e2565c69ae8ce02:examples/evolution/decision-model/model-processing/r54-cpm15-e57/m165-head-zero.cpp",
+          "digest": "e02d208221ab74ec5d7baca35da263fa212c9153"
         }
       ],
       "testAndEvidenceRefs": [
@@ -782,6 +794,13 @@
           "path": "examples/evolution/decision-model/r53-modern-dm2/m165-terminal.json",
           "ref": "d5daee06444ae2db2d65e26db3fbbf97653362c5:examples/evolution/decision-model/r53-modern-dm2/m165-terminal.json",
           "digest": "5f4f14921839921949a75bd8067394510fddc213",
+          "kind": "ACTUAL_NATIVE_RECEIPT"
+        },
+        {
+          "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+          "path": "examples/evolution/decision-model/model-processing/r54-cpm15-e57/readmission-receipt.json",
+          "ref": "982ed1bf6498895113bae43c5e2565c69ae8ce02:examples/evolution/decision-model/model-processing/r54-cpm15-e57/readmission-receipt.json",
+          "digest": "7c6c1dc5e6242e636ac45d4af48049614aef4818",
           "kind": "ACTUAL_NATIVE_RECEIPT"
         }
       ],
@@ -793,13 +812,17 @@
         ],
         "nativeMaxAbs": 0.0000019073486328125,
         "peakMiB": 9355,
-        "gpuSeconds": 4.840256311
+        "gpuSeconds": 4.840256311,
+        "zeroExact": true,
+        "zeroRows": 6,
+        "zeroLeaseSeconds": 4.929953579998255,
+        "zeroPeakMiB": 9459
       },
       "failureSignatureAndRecovery": {
         "signature": "None in M165.",
-        "recovery": "Revalidate exact neutral masks and zero-scale requirements before R5.4 A06 closure."
+        "recovery": "E59 verifies original adapter exact zero-scale; do not conflate M165 and E52 data."
       },
-      "applicabilityAndContraindications": "Historical only; no current A06 completion or business claim.",
+      "applicabilityAndContraindications": "M165 single-target neutral head fit and exact E59 zero-scale; not E52 full-mask fit or business.",
       "confidenceAndScope": {
         "scope": "M165-historical-neutral",
         "qualification": "NOT_QUALIFIED",
@@ -854,6 +877,14 @@
         {
           "key": "scope",
           "value": "M165-historical-neutral"
+        },
+        {
+          "key": "adapterSHA256",
+          "value": "039baa261fdef8494290e34545866260d872b30526183ca742cdf6976a9b0b9f"
+        },
+        {
+          "key": "zeroCaptureSHA256",
+          "value": "984dd92db77fd7ead5af8022c05542f722db83be5f8bf9e9e5f8d55a91890f6e"
         }
       ],
       "migrationRecipeAndRegressionFixtures": "Recheck changed pins, source and actual evidence; rerun affected operator/native parity only under separate bounded admission; retain negative results; never promote technical evidence to business qualification.",
@@ -1187,6 +1218,12 @@
           "path": "examples/evolution/decision-model/model-processing/r54-cpm15-vocab/r54_neutral_compile.py",
           "ref": "8e4832bc21e96bea348cbe2982a0db24bda6d808:examples/evolution/decision-model/model-processing/r54-cpm15-vocab/r54_neutral_compile.py",
           "digest": "e270cbf17df7ec8cf9b254d1403ed12847fb6d33"
+        },
+        {
+          "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+          "path": "examples/evolution/decision-model/model-processing/r54-cpm15-e57/run-readmission.py",
+          "ref": "982ed1bf6498895113bae43c5e2565c69ae8ce02:examples/evolution/decision-model/model-processing/r54-cpm15-e57/run-readmission.py",
+          "digest": "4f6a9e54015fdffb90a4da5a1c893e4ab21d6955"
         }
       ],
       "implementationRef": [
@@ -1207,6 +1244,12 @@
           "path": "examples/evolution/decision-model/model-processing/r54-cpm15-vocab/r54_neutral_compile.py",
           "ref": "8e4832bc21e96bea348cbe2982a0db24bda6d808:examples/evolution/decision-model/model-processing/r54-cpm15-vocab/r54_neutral_compile.py",
           "digest": "e270cbf17df7ec8cf9b254d1403ed12847fb6d33"
+        },
+        {
+          "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+          "path": "examples/evolution/decision-model/model-processing/r54-cpm15-e57/run-readmission.py",
+          "ref": "982ed1bf6498895113bae43c5e2565c69ae8ce02:examples/evolution/decision-model/model-processing/r54-cpm15-e57/run-readmission.py",
+          "digest": "4f6a9e54015fdffb90a4da5a1c893e4ab21d6955"
         }
       ],
       "testAndEvidenceRefs": [
@@ -1215,6 +1258,13 @@
           "path": "examples/evolution/decision-model/model-processing/r54-cpm15-vocab/receipt.json",
           "ref": "8e4832bc21e96bea348cbe2982a0db24bda6d808:examples/evolution/decision-model/model-processing/r54-cpm15-vocab/receipt.json",
           "digest": "54d4531906db7fcbdf3f3a3cd70889ecc85f31f9",
+          "kind": "ACTUAL_NATIVE_RECEIPT"
+        },
+        {
+          "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+          "path": "examples/evolution/decision-model/model-processing/r54-cpm15-e57/readmission-receipt.json",
+          "ref": "982ed1bf6498895113bae43c5e2565c69ae8ce02:examples/evolution/decision-model/model-processing/r54-cpm15-e57/readmission-receipt.json",
+          "digest": "7c6c1dc5e6242e636ac45d4af48049614aef4818",
           "kind": "ACTUAL_NATIVE_RECEIPT"
         }
       ],
@@ -1229,13 +1279,15 @@
           130073
         ],
         "readbackFiles": 23,
-        "gpu": "NOT_RUN"
+        "gpu": "NOT_RUN",
+        "httpRows": 6,
+        "httpParity": true
       },
       "failureSignatureAndRecovery": {
         "signature": "Pinned llama_model_params lacks use_mmap; gguf-py import path absent.",
-        "recovery": "Use pinned runtime gguf-py path, remove unsupported field; retain failures."
+        "recovery": "Use pinned runtime gguf-py path, remove unsupported field; retain failures. E57 raw bytes differ due to auto-BOS; E58 native library and E59 HTTP exact parity. CPU device describes original compiler only; HTTP witness on SM70."
       },
-      "applicabilityAndContraindications": "Neutral user/assistant mask only; no tool template or server parity, no trainability or business claims.",
+      "applicabilityAndContraindications": "E52 native vocab CPU and E59 native HTTP parity on six neutral rows; no tool template or business claim.",
       "confidenceAndScope": {
         "scope": "CPM15-A05-native-vocab-only",
         "qualification": "NOT_QUALIFIED",
@@ -1307,6 +1359,313 @@
         "quantization": "Q4_K_M",
         "device": "CPU_V100_HOST",
         "task": "neutral-assistant-mask"
+      }
+    },
+    {
+      "experienceId": "CPM15-SUBSPACE-NEG-001",
+      "schemaVersion": "dh-model-processing-experience/v1",
+      "type": "TRAINING_RECIPE",
+      "evidenceLevel": "NATIVE_TECH_ACTUAL",
+      "disposition": "NEGATIVE",
+      "modelAndRevision": {
+        "id": "minicpm5-15b-a2.5b",
+        "ggufRevision": "9f0e57b2c67d789c4d746ea10090653fa37886c9"
+      },
+      "runtimeAndHardwareIdentity": {
+        "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+        "device": "V100-SM70",
+        "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+        "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b"
+      },
+      "architectureAndTensorFingerprint": {
+        "architecture": "minicpm5_moe",
+        "modelSHA256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+        "operator": "internal-adaptation",
+        "geometry": "four-scalar-coefficients"
+      },
+      "operatorAndQuantization": {
+        "operator": "internal-adaptation",
+        "quantization": "Q4_K_M",
+        "method": "fixed-rank-one-finite-differences"
+      },
+      "problemAndTrigger": "Investigate whether internal adaptation improves typed decisions beyond head-only.",
+      "hypothesisAndAlternatives": "fixed-rank-one-finite-differences",
+      "decisionAndReason": "Actual internal finite-difference fit lowered CE but typed joint unchanged.",
+      "reusableAlgorithmOrRecipe": [
+        {
+          "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+          "path": "examples/evolution/decision-model/r53-modern-dm2/m172_eval.py",
+          "ref": "982ed1bf6498895113bae43c5e2565c69ae8ce02:examples/evolution/decision-model/r53-modern-dm2/m172_eval.py",
+          "digest": "967c33668e4eb6a802f6b7f7439e37a0484b385a"
+        }
+      ],
+      "implementationRef": [
+        {
+          "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+          "path": "examples/evolution/decision-model/r53-modern-dm2/m172_eval.py",
+          "ref": "982ed1bf6498895113bae43c5e2565c69ae8ce02:examples/evolution/decision-model/r53-modern-dm2/m172_eval.py",
+          "digest": "967c33668e4eb6a802f6b7f7439e37a0484b385a"
+        }
+      ],
+      "testAndEvidenceRefs": [
+        {
+          "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+          "path": "examples/evolution/decision-model/r53-modern-dm2/m172-terminal.json",
+          "ref": "982ed1bf6498895113bae43c5e2565c69ae8ce02:examples/evolution/decision-model/r53-modern-dm2/m172-terminal.json",
+          "digest": "4ba3c772950c8e9ca620dcaa076295b51bf456f7",
+          "kind": "ACTUAL_NATIVE_RECEIPT"
+        }
+      ],
+      "actualOutcomeAndResourceCost": {
+        "trainCE": [
+          0.501086691136,
+          0.47792187906
+        ],
+        "joint": [
+          3,
+          3
+        ],
+        "devRows": 6,
+        "acceptedSteps": 2
+      },
+      "failureSignatureAndRecovery": {
+        "signature": "CE decreased without typed joint improvement.",
+        "recovery": "Reuse within pinned geometry; do not repeat historical dev or extrapolate to fresh scope."
+      },
+      "applicabilityAndContraindications": "Negative for typed gain, not failure of training; fixed four scalars, synthetic same-author dev; no current domain admission.",
+      "confidenceAndScope": {
+        "scope": "M172-historical-synthetic-typed",
+        "qualification": "NOT_QUALIFIED",
+        "heldout": "NOT_READ",
+        "newBusinessAdmission": false
+      },
+      "dependenciesAndInvalidationRules": [
+        {
+          "key": "modelSHA256",
+          "value": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523"
+        },
+        {
+          "key": "revision",
+          "value": "9f0e57b2c67d789c4d746ea10090653fa37886c9"
+        },
+        {
+          "key": "architecture",
+          "value": "minicpm5_moe"
+        },
+        {
+          "key": "quantization",
+          "value": "Q4_K_M"
+        },
+        {
+          "key": "runtimeCommit",
+          "value": "e18d1b21505423004e48b85403e3c699407e97c1"
+        },
+        {
+          "key": "serverSHA256",
+          "value": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147"
+        },
+        {
+          "key": "linkageReceiptSHA256",
+          "value": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b"
+        },
+        {
+          "key": "device",
+          "value": "SM70"
+        },
+        {
+          "key": "operator",
+          "value": "internal-adaptation"
+        },
+        {
+          "key": "method",
+          "value": "fixed-rank-one-finite-differences"
+        },
+        {
+          "key": "geometry",
+          "value": "four-scalar-coefficients"
+        },
+        {
+          "key": "scope",
+          "value": "M172-historical-synthetic-typed"
+        }
+      ],
+      "migrationRecipeAndRegressionFixtures": "Recheck changed pins, source and actual evidence; rerun affected operator/native parity only under separate bounded admission; retain negative results; never promote technical evidence to business qualification.",
+      "lookup": {
+        "architecture": "minicpm5_moe",
+        "operator": "internal-adaptation",
+        "quantization": "Q4_K_M",
+        "device": "SM70",
+        "task": "historical-structured-technical"
+      }
+    },
+    {
+      "experienceId": "CPM15-INTERNAL-001",
+      "schemaVersion": "dh-model-processing-experience/v1",
+      "type": "TRAINING_RECIPE",
+      "evidenceLevel": "NATIVE_TECH_ACTUAL",
+      "disposition": "POSITIVE",
+      "modelAndRevision": {
+        "id": "minicpm5-15b-a2.5b",
+        "ggufRevision": "9f0e57b2c67d789c4d746ea10090653fa37886c9"
+      },
+      "runtimeAndHardwareIdentity": {
+        "runtimeCommit": "e18d1b21505423004e48b85403e3c699407e97c1",
+        "device": "V100-SM70",
+        "serverSHA256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+        "linkageReceiptSHA256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b"
+      },
+      "architectureAndTensorFingerprint": {
+        "architecture": "minicpm5_moe",
+        "modelSHA256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+        "operator": "internal-adaptation",
+        "geometry": "M179-final-block-branch-objective"
+      },
+      "operatorAndQuantization": {
+        "operator": "internal-adaptation",
+        "quantization": "Q4_K_M",
+        "method": "rank4-internal-Q8-STE"
+      },
+      "problemAndTrigger": "Investigate whether internal adaptation improves typed decisions beyond head-only.",
+      "hypothesisAndAlternatives": "rank4-internal-Q8-STE",
+      "decisionAndReason": "Native internal fit/reload/zero pass and historical reproduction; all three adapted arms tied.",
+      "reusableAlgorithmOrRecipe": [
+        {
+          "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+          "path": "examples/evolution/decision-model/r53-modern-dm2/m179_fit.py",
+          "ref": "982ed1bf6498895113bae43c5e2565c69ae8ce02:examples/evolution/decision-model/r53-modern-dm2/m179_fit.py",
+          "digest": "4425f78a3b84d5f65a836ec09986e30776d25499"
+        },
+        {
+          "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+          "path": "examples/evolution/decision-model/r53-modern-dm2/m179_score.py",
+          "ref": "982ed1bf6498895113bae43c5e2565c69ae8ce02:examples/evolution/decision-model/r53-modern-dm2/m179_score.py",
+          "digest": "62beb1b4d23cd170dcad1e227bd85442cda6367b"
+        },
+        {
+          "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+          "path": "examples/evolution/decision-model/r53-modern-dm2/m179-compile.mjs",
+          "ref": "982ed1bf6498895113bae43c5e2565c69ae8ce02:examples/evolution/decision-model/r53-modern-dm2/m179-compile.mjs",
+          "digest": "4e8e8a6a667e4e5a8a29659be63167d5b4355bdb"
+        }
+      ],
+      "implementationRef": [
+        {
+          "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+          "path": "examples/evolution/decision-model/r53-modern-dm2/m179_fit.py",
+          "ref": "982ed1bf6498895113bae43c5e2565c69ae8ce02:examples/evolution/decision-model/r53-modern-dm2/m179_fit.py",
+          "digest": "4425f78a3b84d5f65a836ec09986e30776d25499"
+        },
+        {
+          "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+          "path": "examples/evolution/decision-model/r53-modern-dm2/m179_score.py",
+          "ref": "982ed1bf6498895113bae43c5e2565c69ae8ce02:examples/evolution/decision-model/r53-modern-dm2/m179_score.py",
+          "digest": "62beb1b4d23cd170dcad1e227bd85442cda6367b"
+        },
+        {
+          "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+          "path": "examples/evolution/decision-model/r53-modern-dm2/m179-compile.mjs",
+          "ref": "982ed1bf6498895113bae43c5e2565c69ae8ce02:examples/evolution/decision-model/r53-modern-dm2/m179-compile.mjs",
+          "digest": "4e8e8a6a667e4e5a8a29659be63167d5b4355bdb"
+        }
+      ],
+      "testAndEvidenceRefs": [
+        {
+          "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+          "path": "examples/evolution/decision-model/r53-modern-dm2/m179-terminal.json",
+          "ref": "982ed1bf6498895113bae43c5e2565c69ae8ce02:examples/evolution/decision-model/r53-modern-dm2/m179-terminal.json",
+          "digest": "71c274dd82e293979252ddfa2c7a5f7bf0d2802d",
+          "kind": "ACTUAL_NATIVE_RECEIPT"
+        },
+        {
+          "commit": "982ed1bf6498895113bae43c5e2565c69ae8ce02",
+          "path": "examples/evolution/decision-model/r53-modern-dm2/m180-terminal.json",
+          "ref": "982ed1bf6498895113bae43c5e2565c69ae8ce02:examples/evolution/decision-model/r53-modern-dm2/m180-terminal.json",
+          "digest": "eaa1d61b4f456ab6a9a2651f2e0912444b70238e",
+          "kind": "ACTUAL_NATIVE_RECEIPT"
+        }
+      ],
+      "actualOutcomeAndResourceCost": {
+        "internalSteps": 2,
+        "allAccepted": 6,
+        "preflightRejected": 1,
+        "zeroExact": true,
+        "joint": [
+          9,
+          10
+        ],
+        "retention": 4,
+        "devRows": 12,
+        "replayMaxLogitError": 0.0314946174621582,
+        "replayMaxBranchScoreError": 0.0002148747444152832
+      },
+      "failureSignatureAndRecovery": {
+        "signature": "No superiority over head routes; one preflight rejected.",
+        "recovery": "Reuse within pinned geometry; do not repeat historical dev or extrapolate to fresh scope."
+      },
+      "applicabilityAndContraindications": "Historical synthetic same-author only; no superiority, no exact derivative, no general geometry or fresh business admission.",
+      "confidenceAndScope": {
+        "scope": "M179-historical-synthetic-internal",
+        "qualification": "NOT_QUALIFIED",
+        "heldout": "NOT_READ",
+        "newBusinessAdmission": false
+      },
+      "dependenciesAndInvalidationRules": [
+        {
+          "key": "modelSHA256",
+          "value": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523"
+        },
+        {
+          "key": "revision",
+          "value": "9f0e57b2c67d789c4d746ea10090653fa37886c9"
+        },
+        {
+          "key": "architecture",
+          "value": "minicpm5_moe"
+        },
+        {
+          "key": "quantization",
+          "value": "Q4_K_M"
+        },
+        {
+          "key": "runtimeCommit",
+          "value": "e18d1b21505423004e48b85403e3c699407e97c1"
+        },
+        {
+          "key": "serverSHA256",
+          "value": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147"
+        },
+        {
+          "key": "linkageReceiptSHA256",
+          "value": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b"
+        },
+        {
+          "key": "device",
+          "value": "SM70"
+        },
+        {
+          "key": "operator",
+          "value": "internal-adaptation"
+        },
+        {
+          "key": "method",
+          "value": "rank4-internal-Q8-STE"
+        },
+        {
+          "key": "geometry",
+          "value": "M179-final-block-branch-objective"
+        },
+        {
+          "key": "scope",
+          "value": "M179-historical-synthetic-internal"
+        }
+      ],
+      "migrationRecipeAndRegressionFixtures": "Recheck changed pins, source and actual evidence; rerun affected operator/native parity only under separate bounded admission; retain negative results; never promote technical evidence to business qualification.",
+      "lookup": {
+        "architecture": "minicpm5_moe",
+        "operator": "internal-adaptation",
+        "quantization": "Q4_K_M",
+        "device": "SM70",
+        "task": "historical-structured-technical"
       }
     }
   ]
