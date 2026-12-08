@@ -11913,11 +11913,11 @@
             "plannedDevelopmentCases": 4500,
             "plannedPilotCases": 450
           },
-          "generatedTrain": 40,
+          "generatedTrain": 300,
           "generatedCal": 50,
-          "generatedDev": 64,
+          "generatedDev": 100,
           "sealedTrain": 0,
-          "generatedFamilies": 77,
+          "generatedFamilies": 225,
           "independent": "NOT_AUTHORED_NOT_READ",
           "actualModelCalls": 0,
           "actualNativeCalls": 0,
@@ -11927,10 +11927,9 @@
             "status": "ACTUAL_CANDIDATE_DATA_GENERATED_SCHEMA_VALIDATED_NOT_SEALED"
           },
           "pending": [
-            "semantic diversity and split audit",
-            "full pilot realization",
-            "actual strong D0 and protocol/receipt binding",
-            "finite exact model dispatch"
+            "Adjudicate full pilot semantic lineage and held pairs",
+            "Complete business artifact reference/semantic assessor",
+            "D0 residual and exact finite model runtime dispatch"
           ],
           "sealedCal": 0,
           "sealedDev": 0,
@@ -11941,10 +11940,10 @@
             "dev64": "REALIZED_NOT_SCORED"
           },
           "candidateReviewHold": {
-            "receiptPath": "examples/evolution/decision-model/r55-catalog/pilot-03-train-receipt.json",
-            "excludedCases": 82,
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/pilot-04-receipt.json",
+            "excludedCases": 338,
             "confirmedQuarantine": 2,
-            "temporaryHold": 80,
+            "temporaryHold": 336,
             "remainingCases": 112,
             "dev64Unchanged": true
           },
@@ -11978,6 +11977,18 @@
             "nativeCalls": 8,
             "historicalIdentityMatched": true,
             "currentRuntimeVerified": false,
+            "dispatch": false
+          },
+          "actualNativeCandidateStatusChecks": 296,
+          "pilot04": {
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/pilot-04-receipt.json",
+            "status": "CANDIDATE_REVIEW_HOLD_NOT_SEALED",
+            "newCases": 256,
+            "actualHostExecutions": 256,
+            "actualNativeCalls": 416,
+            "exactTaskPairGroups": 4,
+            "crossSplitRequestGroups": 3,
+            "crossSplitQuestionGroups": 0,
             "dispatch": false
           }
         },
