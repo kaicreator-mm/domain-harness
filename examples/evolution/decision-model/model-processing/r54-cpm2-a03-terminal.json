@@ -1,0 +1,255 @@
+{
+  "schema": "dh-r54-cpm2-a03-terminal/v1",
+  "status": "TECH_PASS",
+  "scope": "NEUTRAL_NATIVE_TECH_ACTUAL_ONLY",
+  "activeHead": "b6ec094b6806c295358051100cc64240151b9de8",
+  "activeDag": "5447181e634785cd53a8cb0f9f4a0f71e5beeff9",
+  "ownerComment": 7509810406,
+  "dispatch": {
+    "head": "d94221d69caed2d314c164c9f83e8d27454a3115",
+    "blob": "4977bf579c4564a947de3e03d5dfea7d3567d164",
+    "issue": 1857,
+    "comment": 7509892406,
+    "sourceBlob": "1967dd42f4bf25832dacedb41239efaf45e053fb"
+  },
+  "executionJob": "job_01M9A9P7GY00ZABBAMS99C4NJF",
+  "exitCode": 0,
+  "readbackJob": "job_01M9A9Q9FD00B4M4AMCC383M5F",
+  "readbackExit": 0,
+  "rawPath": "/home/cc/.cache/domain-harness/v01110/r54-cpm2-a03/attempt-01",
+  "raw": {
+    "status": "PASS",
+    "receiptSHA256": "473490ec71b86450598b08b44494238200ba54923057798ced2645d3f0dea475",
+    "files": {
+      "args-1.json": {
+        "sha256": "b968d84b3666427df995245cf362c420ba7319a2370ac0db55f94c092413b46f",
+        "bytes": 754
+      },
+      "args-2.json": {
+        "sha256": "55ec9a4b2043799bbee8b6daed6bba6795ca88bd5e223481defd372379361515",
+        "bytes": 754
+      },
+      "gpu.csv": {
+        "sha256": "bb7b152498f641dc45d3b7a5933891dd23c4993584a1278b06f23c9701111c1e",
+        "bytes": 131
+      },
+      "probe-1.json": {
+        "sha256": "1341f9802dec4282526c13e2317cc2f86bdd318875b6709512077b9a1678b56e",
+        "bytes": 1105
+      },
+      "probe-2.json": {
+        "sha256": "149a54dfd50d49c87bbfebdc216d32fa3c8279f4c7753501dd3b21283927f166",
+        "bytes": 1112
+      },
+      "server-1.log": {
+        "sha256": "3eac77b723040de08a4c2bfcc38369e4a8215e0cebb21122d3fd1cea8f6eca66",
+        "bytes": 17447
+      },
+      "server-2.log": {
+        "sha256": "f8d8b5f9a68c02bc8e56fae548f0acd97518a06296c10cd44d09ba7439166812",
+        "bytes": 17556
+      },
+      "start.json": {
+        "sha256": "d7cb24ec54e99d5caf76dc0aa0151d49052765596d725b5ced335da6a488b5e8",
+        "bytes": 730
+      },
+      "technical-receipt.json": {
+        "sha256": "473490ec71b86450598b08b44494238200ba54923057798ced2645d3f0dea475",
+        "bytes": 4353
+      }
+    },
+    "outputs": [
+      "Confirmed.",
+      "Confirmed."
+    ]
+  },
+  "receipt": {
+    "schema": "dh-r54-cpm2-a03/v1",
+    "status": "TECH_PASS",
+    "attempt": 1,
+    "gpuWallSeconds": 2.9345804849999695,
+    "initial": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "final": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "peakMiB": 2223,
+    "headroomMiB": 13922,
+    "gpuSamples": 29,
+    "gpuCsvSha256": "bb7b152498f641dc45d3b7a5933891dd23c4993584a1278b06f23c9701111c1e",
+    "probes": [
+      {
+        "index": 1,
+        "loadSeconds": 1.0060470839998743,
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 24,
+          "total_tokens": 27,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "generationSeconds": 0.07359966999865719,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 24,
+          "prompt_ms": 50.842,
+          "prompt_per_token_ms": 2.1184166666666666,
+          "prompt_per_second": 472.0506667715668,
+          "predicted_n": 3,
+          "predicted_ms": 13.125,
+          "predicted_per_token_ms": 6.5625,
+          "predicted_per_second": 152.38095238095238
+        },
+        "residency": {
+          "offloadedLayers": [
+            [
+              "43",
+              "43"
+            ]
+          ],
+          "modelBuffersMiB": [
+            [
+              "CUDA0",
+              1484.08
+            ]
+          ],
+          "kvBuffersMiB": [
+            [
+              "CUDA0",
+              168
+            ]
+          ],
+          "computeBuffersMiB": [
+            [
+              "CUDA0",
+              157.01
+            ],
+            [
+              "CUDA_Host",
+              17.01
+            ]
+          ],
+          "gpuModelMiB": 1484.08,
+          "context": 4096,
+          "parallel": 1
+        },
+        "logSha256": "3eac77b723040de08a4c2bfcc38369e4a8215e0cebb21122d3fd1cea8f6eca66",
+        "probeSha256": "1341f9802dec4282526c13e2317cc2f86bdd318875b6709512077b9a1678b56e",
+        "postUnload": {
+          "name": "Tesla V100-SXM2-16GB",
+          "totalMiB": 16384,
+          "usedMiB": 0,
+          "freeMiB": 16145
+        }
+      },
+      {
+        "index": 2,
+        "loadSeconds": 1.0044150310004625,
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 2495,
+          "total_tokens": 2498,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "generationSeconds": 0.48622100300053717,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 2495,
+          "prompt_ms": 459.216,
+          "prompt_per_token_ms": 0.18405450901803608,
+          "prompt_per_second": 5433.173060172119,
+          "predicted_n": 3,
+          "predicted_ms": 15.492,
+          "predicted_per_token_ms": 7.746,
+          "predicted_per_second": 129.09888974954814
+        },
+        "residency": {
+          "offloadedLayers": [
+            [
+              "43",
+              "43"
+            ]
+          ],
+          "modelBuffersMiB": [
+            [
+              "CUDA0",
+              1484.08
+            ]
+          ],
+          "kvBuffersMiB": [
+            [
+              "CUDA0",
+              168
+            ]
+          ],
+          "computeBuffersMiB": [
+            [
+              "CUDA0",
+              157.01
+            ],
+            [
+              "CUDA_Host",
+              17.01
+            ]
+          ],
+          "gpuModelMiB": 1484.08,
+          "context": 4096,
+          "parallel": 1
+        },
+        "logSha256": "f8d8b5f9a68c02bc8e56fae548f0acd97518a06296c10cd44d09ba7439166812",
+        "probeSha256": "149a54dfd50d49c87bbfebdc216d32fa3c8279f4c7753501dd3b21283927f166",
+        "postUnload": {
+          "name": "Tesla V100-SXM2-16GB",
+          "totalMiB": 16384,
+          "usedMiB": 0,
+          "freeMiB": 16145
+        }
+      }
+    ],
+    "error": null,
+    "modelSha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+    "modelBytes": 1561318368,
+    "directorySha256": "66e55083fa5b479825c26712d1b2ec777ab07dcc4bd70c65857d186573d6c178",
+    "directorySource": "E24 actual inventory; whole file rehash matches",
+    "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+    "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+    "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+    "libraries": 22,
+    "business": "NOT_RUN",
+    "fit": "NOT_RUN",
+    "qualification": "NOT_QUALIFIED",
+    "heldout": "NOT_READ"
+  },
+  "budget": {
+    "attemptsConsumed": 1,
+    "maxAttempts": 2,
+    "gpuWallSecondsConsumed": 2.9345804849999695,
+    "maxGPUWallSeconds": 900,
+    "attemptWallLimit": 120,
+    "remainingDispatch": "CLOSED_ON_PASS_NO_REDISPATCH",
+    "newDownloadBytes": 0,
+    "newBuilds": 0,
+    "fitUpdates": 0
+  },
+  "experience": {
+    "id": "E35",
+    "evidenceLevel": "NATIVE_TECH_ACTUAL",
+    "method": "Reuse pinned SM70 runtime, exact full-weight identity, E24 inventory and E28 trace checks; require all GPU model/KV buffers, 43/43 layers, one slot at 4096 context, neutral short/long prompts, isolated unload/reload and actual sampled memory. Shared locks released; no repeated run on success.",
+    "result": "2/2 native prompts returned Confirmed., 24/2495 input tokens and 3 output tokens each; peak2223MiB, effective headroom13922MiB. Host compute staging 17.01MiB does not count as host model/KV weight offload.",
+    "limits": "Very short decode probes, throughput indicative only; no representative business latency/quality, actual full 4096-token input, adapter reload, hidden capture or training yet. C01/C02 full aggregates not complete; scoped A03 only.",
+    "next": "CPM2-A04 native template/resource behavior and A05 neutral tokenizer/compiler; then separately authorized A06 actual technical fit and A08 reload."
+  },
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "release": false
+}
