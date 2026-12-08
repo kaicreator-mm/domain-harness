@@ -1,0 +1,72 @@
+{
+  "schema": "dh-r54-technical-train-dispatch/v1",
+  "status": "AUTHORIZED_PENDING",
+  "scope": [
+    "CPM2-A06",
+    "CPM2-A08"
+  ],
+  "owner": 7509810406,
+  "activeHead": "79b8b323a8823814d088da34e34d838920298ddc",
+  "activeDag": "ead041477e3d9ca2b85bede297d80be98209b6c8",
+  "sourceHead": "8e5c7cf56c267b400441e45146bdcb2282e52227",
+  "sourceBlobs": {
+    "r54_head_fit.py": "465a3c02fecd65a3219b9cc3dc118ed876506a61",
+    "r54-head-reload.cpp": "05709226c892a61443a6ff7bd5dee0c8a0e0cce2",
+    "r54_native_2b.py": "1967dd42f4bf25832dacedb41239efaf45e053fb",
+    "r54_neutral_compile.py": "e270cbf17df7ec8cf9b254d1403ed12847fb6d33"
+  },
+  "model": {
+    "revision": "8ad02b786ab81e33d465e1c80562640c55ab2877",
+    "license": "apache-2.0",
+    "sha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+    "bytes": 1561318368,
+    "directorySHA256": "66e55083fa5b479825c26712d1b2ec777ab07dcc4bd70c65857d186573d6c178",
+    "target": "output.weight",
+    "shape": [
+      2048,
+      130560
+    ],
+    "quant": "Q6_K",
+    "independentOutput": true
+  },
+  "prerequisites": {
+    "A03": "TECH_PASS E35",
+    "A05": "TECH_PASS E37",
+    "captureHead": "5fe56dacf5f67d9c059a5e2c52f3579666d67de6",
+    "captureBlob": "0363340707d1827a8d6ae4b4d4b9a793e81d4663",
+    "captureSHA256": "d5dc3deee0e9219e0ee07f02ecd606a35c5ae419de1b3f3a8f69176142ba3947",
+    "compiledDigest": "31336ebb9d049d124767610109dc87636de72a6b164a35906681fca704d70d70",
+    "preflightJob": "job_01M9AB0EZR002FYQ6CAPSC9Q82 EXIT0"
+  },
+  "technicalQuestion": "Does actual frozen-head rank4 full-vocab CE adapter produce finite parameter updates, improve train CE, and reload on exact Q4 native base with zero-scale and predicted-delta parity?",
+  "trainability": {
+    "algorithm": "M165 inherited clipped SGD; seed165; fixed 12 updates; lrA .01 lrB .15, no selection by cal",
+    "trainPositions": 13,
+    "calPositions": 7,
+    "rank": 4,
+    "params": 530432,
+    "zeroDeltaInitialization": true,
+    "baseFrozen": true,
+    "source": "actual native captured states/logits, no base backprop",
+    "success": "finite gradients and nonzero A/B updates, train CE lower; native zero hidden <.02/logit <.08; fitted hidden <.02, delta>.01, prediction error < max(.08,.02*ref), native train CE lower; cal reported without threshold or selection, no business claim"
+  },
+  "budget": {
+    "maxFitAttempts": 1,
+    "maxFitUpdates": 12,
+    "maxBuildAttempts": 1,
+    "maxGPUAttempts": 1,
+    "maxGPUWallSeconds": 120,
+    "maxNativeReloads": 2,
+    "maxCapturePositionsPerReload": 20,
+    "maxContextTokens": 512,
+    "maxConcurrency": 1,
+    "minHeadroomMiB": 1024,
+    "maxNewDownloadBytes": 0,
+    "maxNewDataRows": 0,
+    "stop": "pass or blocked; no automatic retry; preserve actual partial fit",
+    "durablePath": "/home/cc/.cache/domain-harness/v01110/r54-cpm2-a06-a08/attempt-01"
+  },
+  "lease": "two exclusive existing locks; idle check; no preemption",
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ"
+}
