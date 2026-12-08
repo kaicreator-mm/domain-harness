@@ -10186,8 +10186,31 @@
         "CPM2-A01": "VERIFIED",
         "G12-A01": "VERIFIED",
         "CPM15-A01": "VERIFIED",
-        "CPM2-A02": "STATIC_PRECHECK_EVIDENCE_AVAILABLE",
-        "CPM2-A03": "PENDING_CURRENT_DISPATCH_AND_APPLICABLE_C02"
+        "CPM2-A02": "PASS_SCOPED_STATIC_PRECHECK",
+        "CPM2-A03": "TECH_PASS"
+      },
+      "cpm2A03": {
+        "status": "TECH_PASS",
+        "evidenceLevel": "NATIVE_TECH_ACTUAL",
+        "head": "af3ae6c77542a870c7fea9905db8c833325b8622",
+        "receiptBlob": "15adcd6188dc6b264a6f488ccac7a90411ac1bd0",
+        "path": "examples/evolution/decision-model/model-processing/r54-cpm2-a03-terminal.json",
+        "job": "job_01M9A9P7GY00ZABBAMS99C4NJF",
+        "exitCode": 0,
+        "rawReceiptSha256": "473490ec71b86450598b08b44494238200ba54923057798ced2645d3f0dea475",
+        "attempts": 1,
+        "gpuWallSeconds": 2.9345804849999695,
+        "peakMiB": 2223,
+        "headroomMiB": 13922,
+        "probes": 2,
+        "cleanUnload": true,
+        "dispatch": "CLOSED_ON_PASS_NO_REDISPATCH",
+        "next": [
+          "CPM2-A04",
+          "CPM2-A05"
+        ],
+        "business": "NOT_RUN",
+        "fit": "NOT_RUN"
       }
     },
     "nativeDependencyMutation": "NONE",
