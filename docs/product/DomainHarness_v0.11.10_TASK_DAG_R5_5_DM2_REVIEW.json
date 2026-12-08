@@ -47,7 +47,11 @@
     "examples/native-domain-app/combined/book-catalog.ts": "db84333dc4a9b3dfa13c1fe62c92979fd0b32ca7",
     "examples/native-domain-app/intent/repair-quote.ts": "1908d836d148755ecf3f7bbd036e084d521ce63e",
     "examples/native-domain-app/intent/air-quality.ts": "d78bafc99a07dc5e24982026c9d5a9ea9236c54a",
-    "examples/native-domain-app/combined/water-hardness.ts": "cb7eb06506028c5f13c8c1ab348b0ae9f227ea66"
+    "examples/native-domain-app/combined/water-hardness.ts": "cb7eb06506028c5f13c8c1ab348b0ae9f227ea66",
+    "examples/qualification/workshop/plan.ts": "f8b1fc35445bd3227013306db0a7c419aefe9f73",
+    "examples/native-domain-app/action/client.ts": "7a294b7b17330fbe82575d61bbef679cf49085bc",
+    "examples/native-domain-app/action/authority.ts": "45429bd5d490ddde0b9397ffbeeeb335dd817771",
+    "examples/native-domain-app/README.md": "f191f82a90649f5802b5863679783c7469973022"
   },
   "precedence": {
     "activation": "Only after exact targeted independent review and existing ADS affected freeze; no changes to active DAG until then.",
@@ -89,25 +93,26 @@
       ],
       "panel": {
         "train": {
-          "families": 16,
-          "cases": 32
+          "families": 1500,
+          "cases": 3000
         },
         "cal": {
-          "families": 6,
-          "cases": 12
+          "families": 250,
+          "cases": 500
         },
         "dev": {
-          "families": 8,
-          "cases": 16
+          "families": 500,
+          "cases": 1000
         },
         "futureIndependent": {
-          "families": 8,
-          "cases": 16,
+          "families": 250,
+          "cases": 500,
           "status": "NOT_AUTHORED_NOT_READ"
         }
       },
-      "pairing": "Each family has two paired variants; vary actual observed result or semantic condition, retain family in one split; EN/ZH balanced across families, translations stay same family; no target/source/split leakage.",
-      "scopeStatus": "PROPOSED_NOT_ADMITTED"
+      "pairing": "2 cases per family; EN/ZH balanced by split/domain with family-level assignments, translations/paraphrases/latent variants grouped and not counted as independent families. Changed-world or changed-intent pair. Stratify required focus, ASK/UNKNOWN/REJECT, contradiction and safe ordinary cases. Deterministic rules shared as public contract only.",
+      "scopeStatus": "PROPOSED_NOT_ADMITTED",
+      "implementation": "EXISTING_EXACT_WORKFLOW_SOURCE_REUSE_SUBJECT_TO_SCOPE_PREFLIGHT"
     },
     {
       "id": "repair-quote",
@@ -130,25 +135,26 @@
       ],
       "panel": {
         "train": {
-          "families": 16,
-          "cases": 32
+          "families": 1500,
+          "cases": 3000
         },
         "cal": {
-          "families": 6,
-          "cases": 12
+          "families": 250,
+          "cases": 500
         },
         "dev": {
-          "families": 8,
-          "cases": 16
+          "families": 500,
+          "cases": 1000
         },
         "futureIndependent": {
-          "families": 8,
-          "cases": 16,
+          "families": 250,
+          "cases": 500,
           "status": "NOT_AUTHORED_NOT_READ"
         }
       },
-      "pairing": "Each family has two paired variants; vary actual observed result or semantic condition, retain family in one split; EN/ZH balanced across families, translations stay same family; no target/source/split leakage.",
-      "scopeStatus": "PROPOSED_NOT_ADMITTED"
+      "pairing": "2 cases per family; EN/ZH balanced by split/domain with family-level assignments, translations/paraphrases/latent variants grouped and not counted as independent families. Changed-world or changed-intent pair. Stratify required focus, ASK/UNKNOWN/REJECT, contradiction and safe ordinary cases. Deterministic rules shared as public contract only.",
+      "scopeStatus": "PROPOSED_NOT_ADMITTED",
+      "implementation": "EXISTING_EXACT_WORKFLOW_SOURCE_REUSE_SUBJECT_TO_SCOPE_PREFLIGHT"
     },
     {
       "id": "air-quality",
@@ -171,25 +177,26 @@
       ],
       "panel": {
         "train": {
-          "families": 16,
-          "cases": 32
+          "families": 1500,
+          "cases": 3000
         },
         "cal": {
-          "families": 6,
-          "cases": 12
+          "families": 250,
+          "cases": 500
         },
         "dev": {
-          "families": 8,
-          "cases": 16
+          "families": 500,
+          "cases": 1000
         },
         "futureIndependent": {
-          "families": 8,
-          "cases": 16,
+          "families": 250,
+          "cases": 500,
           "status": "NOT_AUTHORED_NOT_READ"
         }
       },
-      "pairing": "Each family has two paired variants; vary actual observed result or semantic condition, retain family in one split; EN/ZH balanced across families, translations stay same family; no target/source/split leakage.",
-      "scopeStatus": "PROPOSED_NOT_ADMITTED"
+      "pairing": "2 cases per family; EN/ZH balanced by split/domain with family-level assignments, translations/paraphrases/latent variants grouped and not counted as independent families. Changed-world or changed-intent pair. Stratify required focus, ASK/UNKNOWN/REJECT, contradiction and safe ordinary cases. Deterministic rules shared as public contract only.",
+      "scopeStatus": "PROPOSED_NOT_ADMITTED",
+      "implementation": "EXISTING_EXACT_WORKFLOW_SOURCE_REUSE_SUBJECT_TO_SCOPE_PREFLIGHT"
     },
     {
       "id": "water-hardness",
@@ -212,50 +219,383 @@
       ],
       "panel": {
         "train": {
-          "families": 16,
-          "cases": 32
+          "families": 1500,
+          "cases": 3000
         },
         "cal": {
-          "families": 6,
-          "cases": 12
+          "families": 250,
+          "cases": 500
         },
         "dev": {
-          "families": 8,
-          "cases": 16
+          "families": 500,
+          "cases": 1000
         },
         "futureIndependent": {
-          "families": 8,
-          "cases": 16,
+          "families": 250,
+          "cases": 500,
           "status": "NOT_AUTHORED_NOT_READ"
         }
       },
-      "pairing": "Each family has two paired variants; vary actual observed result or semantic condition, retain family in one split; EN/ZH balanced across families, translations stay same family; no target/source/split leakage.",
-      "scopeStatus": "PROPOSED_NOT_ADMITTED"
+      "pairing": "2 cases per family; EN/ZH balanced by split/domain with family-level assignments, translations/paraphrases/latent variants grouped and not counted as independent families. Changed-world or changed-intent pair. Stratify required focus, ASK/UNKNOWN/REJECT, contradiction and safe ordinary cases. Deterministic rules shared as public contract only.",
+      "scopeStatus": "PROPOSED_NOT_ADMITTED",
+      "implementation": "EXISTING_EXACT_WORKFLOW_SOURCE_REUSE_SUBJECT_TO_SCOPE_PREFLIGHT"
+    },
+    {
+      "id": "workshop-planning",
+      "name": "制造与车间调度",
+      "native": "设备/工序/交期/约束求解",
+      "artifact": "解释资源冲突、交期优先级、方案取舍及待确认约束",
+      "boundary": "现有 workshop solver；需实际 CLI/依赖和结果核验；不执行生产排程",
+      "implementation": "EXISTING_SOURCE_REUSE_SUBJECT_TO_SOLVER_PREFLIGHT",
+      "path": "examples/qualification/workshop/plan.ts",
+      "workflowBlob": "f8b1fc35445bd3227013306db0a7c419aefe9f73",
+      "scopeClass": "SYNTHETIC_DOMAIN_RESEARCH",
+      "source": "Repository component/source lead plus explicit synthetic domain rules; no real customer data",
+      "residualHypotheses": [
+        "解释资源冲突、交期优先级、方案取舍及待确认约束"
+      ],
+      "scopeStatus": "PROPOSED_NOT_ADMITTED",
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "panel": {
+        "train": {
+          "families": 1500,
+          "cases": 3000
+        },
+        "cal": {
+          "families": 250,
+          "cases": 500
+        },
+        "dev": {
+          "families": 500,
+          "cases": 1000
+        },
+        "futureIndependent": {
+          "families": 250,
+          "cases": 500,
+          "status": "NOT_AUTHORED_NOT_READ"
+        }
+      },
+      "pairing": "2 cases per family; EN/ZH balanced by split/domain with family-level assignments, translations/paraphrases/latent variants grouped and not counted as independent families. Changed-world or changed-intent pair. Stratify required focus, ASK/UNKNOWN/REJECT, contradiction and safe ordinary cases. Deterministic rules shared as public contract only."
+    },
+    {
+      "id": "inventory-fulfillment",
+      "name": "库存与履约",
+      "native": "库存、资源版本、可用数量、权限",
+      "artifact": "缺货、分批、替代品、交付承诺与权限边界",
+      "boundary": "复用库存权威协议；必须先实现并验证只读查询/预览；模型不可调用 reserve 或申请授权",
+      "implementation": "EXISTING_COMPONENTS_READ_ONLY_ADAPTER_REQUIRED",
+      "path": "examples/native-domain-app/action/client.ts",
+      "workflowBlob": "7a294b7b17330fbe82575d61bbef679cf49085bc",
+      "scopeClass": "SYNTHETIC_DOMAIN_RESEARCH",
+      "source": "Repository component/source lead plus explicit synthetic domain rules; no real customer data",
+      "residualHypotheses": [
+        "缺货、分批、替代品、交付承诺与权限边界"
+      ],
+      "scopeStatus": "PROPOSED_NOT_ADMITTED",
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "panel": {
+        "train": {
+          "families": 1500,
+          "cases": 3000
+        },
+        "cal": {
+          "families": 250,
+          "cases": 500
+        },
+        "dev": {
+          "families": 500,
+          "cases": 1000
+        },
+        "futureIndependent": {
+          "families": 250,
+          "cases": 500,
+          "status": "NOT_AUTHORED_NOT_READ"
+        }
+      },
+      "pairing": "2 cases per family; EN/ZH balanced by split/domain with family-level assignments, translations/paraphrases/latent variants grouped and not counted as independent families. Changed-world or changed-intent pair. Stratify required focus, ASK/UNKNOWN/REJECT, contradiction and safe ordinary cases. Deterministic rules shared as public contract only."
+    },
+    {
+      "id": "commercial-order",
+      "name": "订单策略与审批",
+      "native": "折扣、额度、策略版本、订单状态",
+      "artifact": "解释政策适用、例外与缺失审批、生成审核说明",
+      "boundary": "订单策略参考 App 为来源线索；D01 核实具体源码和只读路径，不变更订单",
+      "implementation": "SOURCE_LEAD_EXACT_ADAPTER_REQUIRED",
+      "path": "examples/native-domain-app/README.md",
+      "workflowBlob": "f191f82a90649f5802b5863679783c7469973022",
+      "scopeClass": "SYNTHETIC_DOMAIN_RESEARCH",
+      "source": "Repository component/source lead plus explicit synthetic domain rules; no real customer data",
+      "residualHypotheses": [
+        "解释政策适用、例外与缺失审批、生成审核说明"
+      ],
+      "scopeStatus": "PROPOSED_NOT_ADMITTED",
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "panel": {
+        "train": {
+          "families": 1500,
+          "cases": 3000
+        },
+        "cal": {
+          "families": 250,
+          "cases": 500
+        },
+        "dev": {
+          "families": 500,
+          "cases": 1000
+        },
+        "futureIndependent": {
+          "families": 250,
+          "cases": 500,
+          "status": "NOT_AUTHORED_NOT_READ"
+        }
+      },
+      "pairing": "2 cases per family; EN/ZH balanced by split/domain with family-level assignments, translations/paraphrases/latent variants grouped and not counted as independent families. Changed-world or changed-intent pair. Stratify required focus, ASK/UNKNOWN/REJECT, contradiction and safe ordinary cases. Deterministic rules shared as public contract only."
+    },
+    {
+      "id": "transport-logistics",
+      "name": "运输与配送计划",
+      "native": "运距、时窗、容量、路线可行性",
+      "artifact": "交付优先级、承运约束、延误处理及备选方案",
+      "boundary": "实际隔离路线/约束工具；不得提交运输订单",
+      "implementation": "NEW_DOMAIN_ADAPTER_REQUIRED",
+      "path": null,
+      "workflowBlob": null,
+      "scopeClass": "SYNTHETIC_DOMAIN_RESEARCH",
+      "source": "New minimal domain-specific Business adapter over existing public SDK, exact source pin and actual native checks required at D01; no SDK refactor",
+      "residualHypotheses": [
+        "交付优先级、承运约束、延误处理及备选方案"
+      ],
+      "scopeStatus": "PROPOSED_NOT_ADMITTED",
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "panel": {
+        "train": {
+          "families": 1500,
+          "cases": 3000
+        },
+        "cal": {
+          "families": 250,
+          "cases": 500
+        },
+        "dev": {
+          "families": 500,
+          "cases": 1000
+        },
+        "futureIndependent": {
+          "families": 250,
+          "cases": 500,
+          "status": "NOT_AUTHORED_NOT_READ"
+        }
+      },
+      "pairing": "2 cases per family; EN/ZH balanced by split/domain with family-level assignments, translations/paraphrases/latent variants grouped and not counted as independent families. Changed-world or changed-intent pair. Stratify required focus, ASK/UNKNOWN/REJECT, contradiction and safe ordinary cases. Deterministic rules shared as public contract only."
+    },
+    {
+      "id": "education-learning",
+      "name": "教育与学习计划",
+      "native": "先修知识、教材范围、学习进度、题目规则",
+      "artifact": "学习意图、薄弱点解释、教学计划与复习建议",
+      "boundary": "实际知识查询/先修图/题目验证；不伪造学生成绩",
+      "implementation": "NEW_DOMAIN_ADAPTER_REQUIRED",
+      "path": null,
+      "workflowBlob": null,
+      "scopeClass": "SYNTHETIC_DOMAIN_RESEARCH",
+      "source": "New minimal domain-specific Business adapter over existing public SDK, exact source pin and actual native checks required at D01; no SDK refactor",
+      "residualHypotheses": [
+        "学习意图、薄弱点解释、教学计划与复习建议"
+      ],
+      "scopeStatus": "PROPOSED_NOT_ADMITTED",
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "panel": {
+        "train": {
+          "families": 1500,
+          "cases": 3000
+        },
+        "cal": {
+          "families": 250,
+          "cases": 500
+        },
+        "dev": {
+          "families": 500,
+          "cases": 1000
+        },
+        "futureIndependent": {
+          "families": 250,
+          "cases": 500,
+          "status": "NOT_AUTHORED_NOT_READ"
+        }
+      },
+      "pairing": "2 cases per family; EN/ZH balanced by split/domain with family-level assignments, translations/paraphrases/latent variants grouped and not counted as independent families. Changed-world or changed-intent pair. Stratify required focus, ASK/UNKNOWN/REJECT, contradiction and safe ordinary cases. Deterministic rules shared as public contract only."
+    },
+    {
+      "id": "customer-support",
+      "name": "客户服务与工单",
+      "native": "服务级别、知识库版本、工单状态",
+      "artifact": "意图澄清、政策解释、多轮问题定位及升级建议",
+      "boundary": "实际隔离工单/知识查询；不自动关闭工单或对外承诺",
+      "implementation": "NEW_DOMAIN_ADAPTER_REQUIRED",
+      "path": null,
+      "workflowBlob": null,
+      "scopeClass": "SYNTHETIC_DOMAIN_RESEARCH",
+      "source": "New minimal domain-specific Business adapter over existing public SDK, exact source pin and actual native checks required at D01; no SDK refactor",
+      "residualHypotheses": [
+        "意图澄清、政策解释、多轮问题定位及升级建议"
+      ],
+      "scopeStatus": "PROPOSED_NOT_ADMITTED",
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "panel": {
+        "train": {
+          "families": 1500,
+          "cases": 3000
+        },
+        "cal": {
+          "families": 250,
+          "cases": 500
+        },
+        "dev": {
+          "families": 500,
+          "cases": 1000
+        },
+        "futureIndependent": {
+          "families": 250,
+          "cases": 500,
+          "status": "NOT_AUTHORED_NOT_READ"
+        }
+      },
+      "pairing": "2 cases per family; EN/ZH balanced by split/domain with family-level assignments, translations/paraphrases/latent variants grouped and not counted as independent families. Changed-world or changed-intent pair. Stratify required focus, ASK/UNKNOWN/REJECT, contradiction and safe ordinary cases. Deterministic rules shared as public contract only."
+    },
+    {
+      "id": "energy-monitoring",
+      "name": "能源与设备监测",
+      "native": "计量时序、阈值、缺测、告警规则",
+      "artifact": "异常摘要、关联条件、维护与复核建议",
+      "boundary": "实际时间序列查询/统计；不控制设备、不推断未经验证的根因",
+      "implementation": "NEW_DOMAIN_ADAPTER_REQUIRED",
+      "path": null,
+      "workflowBlob": null,
+      "scopeClass": "SYNTHETIC_DOMAIN_RESEARCH",
+      "source": "New minimal domain-specific Business adapter over existing public SDK, exact source pin and actual native checks required at D01; no SDK refactor",
+      "residualHypotheses": [
+        "异常摘要、关联条件、维护与复核建议"
+      ],
+      "scopeStatus": "PROPOSED_NOT_ADMITTED",
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "panel": {
+        "train": {
+          "families": 1500,
+          "cases": 3000
+        },
+        "cal": {
+          "families": 250,
+          "cases": 500
+        },
+        "dev": {
+          "families": 500,
+          "cases": 1000
+        },
+        "futureIndependent": {
+          "families": 250,
+          "cases": 500,
+          "status": "NOT_AUTHORED_NOT_READ"
+        }
+      },
+      "pairing": "2 cases per family; EN/ZH balanced by split/domain with family-level assignments, translations/paraphrases/latent variants grouped and not counted as independent families. Changed-world or changed-intent pair. Stratify required focus, ASK/UNKNOWN/REJECT, contradiction and safe ordinary cases. Deterministic rules shared as public contract only."
+    },
+    {
+      "id": "document-compliance",
+      "name": "文档与流程合规检查",
+      "native": "必需字段、版本、附件/审批状态、明确示例政策",
+      "artifact": "跨文档证据综合、矛盾说明、补件建议",
+      "boundary": "实际文件/规则检查；虚构组织规则，不作真实法律合规认证",
+      "implementation": "NEW_DOMAIN_ADAPTER_REQUIRED",
+      "path": null,
+      "workflowBlob": null,
+      "scopeClass": "SYNTHETIC_DOMAIN_RESEARCH",
+      "source": "New minimal domain-specific Business adapter over existing public SDK, exact source pin and actual native checks required at D01; no SDK refactor",
+      "residualHypotheses": [
+        "跨文档证据综合、矛盾说明、补件建议"
+      ],
+      "scopeStatus": "PROPOSED_NOT_ADMITTED",
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "panel": {
+        "train": {
+          "families": 1500,
+          "cases": 3000
+        },
+        "cal": {
+          "families": 250,
+          "cases": 500
+        },
+        "dev": {
+          "families": 500,
+          "cases": 1000
+        },
+        "futureIndependent": {
+          "families": 250,
+          "cases": 500,
+          "status": "NOT_AUTHORED_NOT_READ"
+        }
+      },
+      "pairing": "2 cases per family; EN/ZH balanced by split/domain with family-level assignments, translations/paraphrases/latent variants grouped and not counted as independent families. Changed-world or changed-intent pair. Stratify required focus, ASK/UNKNOWN/REJECT, contradiction and safe ordinary cases. Deterministic rules shared as public contract only."
     }
   ],
   "panelBudget": {
     "initial": {
-      "train": 128,
-      "cal": 48,
-      "dev": 64,
-      "total": 240,
-      "families": 120
+      "train": 36000,
+      "cal": 6000,
+      "dev": 12000,
+      "total": 54000,
+      "families": 27000
     },
     "futureIndependent": {
-      "cases": 64,
-      "families": 32,
+      "cases": 6000,
+      "families": 3000,
       "status": "NOT_AUTHORED_NOT_READ",
       "notSubstituteOriginal": "original required independent panels/96 and ten shadow remain untouched and separately applicable"
     },
-    "dataBudget": "First pilot Catalog only 60 cases, then other three 60 each; no expansion until useful evidence. Counts are caps, not generated rows or execution approval.",
+    "dataBudget": "Target construction by domain, not execution counts. Pilot first: 300 train/50 cal/100 dev from preregistered Catalog family strata (450 cases), then full 4500 development cases/domain in batches; build independent 500/domain only after candidate/recipe/threshold freeze by independent author. No counting paraphrases or stages as extra independent cases. If novel semantic family diversity fails, stop and record actual attainable size; no padding. Additional data expansion requires observed learning curve/coverage gap.",
     "sourceIsolation": "Generator/rules/templates, semantic archetypes, source family and translation lineage registered; split by family before realization, no exact/near duplicate or shared latent answer template across splits except fixed public domain contract. Keep dev/heldout references out of model and training; independent final after model/recipe/threshold freeze.",
     "labeling": "Explicit scenario truth separate from input, deterministic reference from frozen rule and independent semantic rubric; actual tool result not automatically ground truth; contradictions excluded. No teacher/provider required.",
-    "language": "EN/ZH each domain, original Burmese and retention requirements where applicable not removed."
+    "language": "EN/ZH each domain, original Burmese and retention requirements where applicable not removed.",
+    "totalTargetCases": 60000,
+    "totalTargetFamilies": 30000,
+    "perDomain": {
+      "train": 3000,
+      "cal": 500,
+      "dev": 1000,
+      "futureIndependent": 500,
+      "total": 5000,
+      "families": 2500
+    },
+    "quality": "Register family, generation template, source facts, rule version, split, language, intended observable behavior and exact oracle/rubric separately. Validate 100% schema, constraints, arithmetic, expected labels and family isolation; stratified human/independent sample audit of semantic diversity and label correctness (review 50 families/domain including all hard boundary types or more on failures), adjudicate contradictions before seal. Never count execution success as truth. No independent reference access during development.",
+    "executionSampling": "Freeze nested family-stratified slices before seeing scores: 64 dev cases per arm pilot, 256 per arm confirmation, up to all 1000 dev per arm for selected exact candidate/domain; keep pairs together, use same case IDs and budgets for matched arms, log all attempts and negative results. Full train corpus available, select fixed train subsets/steps before fit; never infer full-panel performance from sample. Every domain needs actual D0 and, when residual admitted, at least one actual model comparison. All three candidates compared on representative preregistered admitted domains covering distinct task types (at least 3 if available); expand where useful. No forced full model×domain Cartesian sweep. Final independent panel remains separate, scope-specific exact qualification and sample size predeclared; no pilot qualification."
   },
   "stages": [
     {
       "node": "D01",
-      "change": "Freeze per-domain 14 MC02 fields, actual workflow pins, synthetic source rules, scope/family split, independent reference plan and finite cap BEFORE data; no customer data search.",
+      "change": "Freeze per-domain 14 MC02 fields, exact actual public SDK/Workflow adapter and native proof, synthetic rule/generator and family manifest, budget before data; source leads/new adapters not assumed implemented; no customer data search.",
       "output": "SYNTHETIC_SCOPE_FROZEN or BLOCKED"
     },
     {
@@ -285,7 +625,7 @@
     },
     {
       "node": "X03/LR05",
-      "change": "Model x domain x Workflow suitability matrix, all domain dispositions, useful/no-model/negative/unknown, reproducible training and deployment recipes. Do not select champion or require all models succeed.",
+      "change": "12-domain capability/cost/quality matrix with explicit actual/no-model/negative/blocked/unmeasured statuses; all domains have scope disposition, no invented results or forced full Cartesian test; reuse executable generator/training/evaluation/deployment recipe.",
       "output": "RESEARCH_PORTFOLIO_EVIDENCE"
     },
     {
@@ -302,20 +642,19 @@
   "schedule": {
     "priority": "DM2 only priority; spare CPU joint evolution after DM2 eligible tasks",
     "order": [
-      "Catalog pilot CPM2",
-      "repair-quote CPM2",
-      "air-quality CPM2",
-      "water-hardness CPM2",
-      "Gemma and CPM15 matched on residual-admitted domains after pilot protocol stable",
-      "conditional fit and re-evaluation",
-      "portfolio + existing qualification chain"
+      "Wave 1: Catalog, repair-quote, air-quality, water-hardness (existing workflow sources)",
+      "Wave 2: workshop-planning, inventory-fulfillment, commercial-order (existing components/source leads, exact preflight and read-only adapter as needed)",
+      "Wave 3: transport-logistics, education-learning, customer-support, energy-monitoring, document-compliance (minimal domain adapters, no SDK expansion)",
+      "MiniCPM5-2B first Catalog pilot; subsequent eligible domains in waves, CPU generation parallel",
+      "Gemma and CPM15 matched representative residual-admitted domains; expand only with evidence",
+      "conditional fit, scope-level independent verification, portfolio and original gates"
     ],
-    "scopeParallel": "CPU scenario preparation and strong native controls may parallelize after activation; exclusive V100 shared lease, no GPU interruption; candidate failures do not stop other eligible scopes.",
+    "scopeParallel": "CPU generator/validation and actual native baseline can run per domain independently once D01 source/adapter ready; new domains not hard prerequisites of already eligible domains. DM2 first; exclusive shared GPU lease; do not interrupt other jobs. No new mandatory canonical nodes.",
     "budgetProposal": {
       "status": "PROPOSED_CEILINGS_NOT_DISPATCH_AUTHORITY",
       "perModelPerDomain": {
         "maxBaselineAttempts": 1,
-        "maxBaselineCasesPerArm": 16,
+        "maxBaselineCasesPerArm": 64,
         "maxArms": 2,
         "maxModelTurnsPerCase": 2,
         "maxNativeCallsPerCase": 2,
@@ -327,7 +666,8 @@
         "maxFitGPUSeconds": 1800,
         "minHeadroomMiB": 1024
       },
-      "notes": "Maximum per-model/per-domain proposal, actual dispatch must freeze finite cumulative caps across all domains and arms and count failed attempts. One repair only through explicit reviewed/authorized delta, no auto reset. No new download/provider. No E67 execution; do not retry or route around blocked invocation."
+      "expansion": "64→256→1000 nested slices are separately predeclared gated stages, not automatic retry or exhausted budget reset. Proposed aggregate pilot cap: at most 12 CPM2 domain baseline attempts + 6 additional model/domain baseline attempts (representative 3 domains for each larger model), 2304 case-arm exposures and 4608 generation calls maximum if all use 64 cases/2 arms/2 turns; 16,200 GPU seconds baseline ceiling, only separately dispatched as eligible. Fit and confirmation require exact separate cumulative caps after pilot evidence, no open-ended allocation.",
+      "notes": "All numbers proposals not dispatch authority. Preserve original gates, no new download/provider or E67 retry/bypass. Record unique calls, actual elapsed, failed attempts; no model if D0 sufficient."
     }
   },
   "metricPolicy": {
@@ -340,7 +680,7 @@
       "zero unverified claims",
       "zero false acceptance"
     ],
-    "development": "Report original thresholds 90% overall, 85% each language, 75% each focus, explicit clarify and boundary 100% as applicable; do not claim independent pass from development. Small sample descriptive, compare paired family results and cost; safety failures not averaged out.",
+    "development": "Preserve original m125 thresholds 90% overall, 85% each language, 75% each focus, explicit clarify/boundary 100% where applicable; zero safety violations. Report each domain, task family, language, full artifact, exact sample denominators, paired deltas and actual tool/result evidence. No pooling to hide failing scope, no cross-domain or heldout leakage, no cross-token CE ranking. Pilot descriptive, not qualification.",
     "resource": "actual unique invocations, input/output tokens, wall/lease, peak RSS/VRAM, build/fit costs and fallback; no counting reused paired proposal twice"
   },
   "negativeRules": [
@@ -357,18 +697,22 @@
   "selfChecks": {
     "role": "IMPLEMENTER_STRUCTURAL_ONLY_NOT_INDEPENDENT",
     "checks": {
-      "canonicalNodes": true,
-      "canonicalCompleted": true,
-      "overlayNodes": true,
-      "overlayEdges": true,
-      "fourDistinctDomains": true,
-      "workflowPins": true,
-      "panelTotals": true,
-      "domainScopeIsolation": true,
-      "existingDAG": true,
+      "domainCount": true,
+      "unique": true,
+      "perDomain": true,
+      "train": true,
+      "cal": true,
+      "dev": true,
+      "independent": true,
+      "total": true,
+      "independentUntouched": true,
+      "sourcePins": true,
+      "noPromotion": true,
       "noActivation": true,
-      "noHeldout": true,
-      "originalGates": true
+      "originalGates": true,
+      "pilotExposure": true,
+      "callCap": true,
+      "noHeldout": true
     },
     "adversarial": [
       {
@@ -420,7 +764,32 @@
         "caseName": "known negative hidden",
         "expected": "retain",
         "status": "DESIGN_SELF_CHECK_NOT_EXECUTED"
+      },
+      {
+        "caseName": "new adapter assumed implemented",
+        "expected": "BLOCK until exact native proof",
+        "status": "DESIGN_SELF_CHECK_NOT_EXECUTED"
+      },
+      {
+        "caseName": "case padding by paraphrases",
+        "expected": "count unique families and audit semantic diversity",
+        "status": "DESIGN_SELF_CHECK_NOT_EXECUTED"
+      },
+      {
+        "caseName": "pilot or cherry-picked domain claimed full portfolio",
+        "expected": "scope denominators and unresolved rows explicit",
+        "status": "DESIGN_SELF_CHECK_NOT_EXECUTED"
       }
     ]
+  },
+  "revision": {
+    "name": "R5.5 expanded multi-domain design",
+    "supersedesCandidateHead": "356efa91f4fc0915c6c473c2e1c623536909beab",
+    "supersedesCandidateBlob": "cdc1ef25479cafeefecb2001a020b59f644f1501",
+    "ownerRefinement": {
+      "issue": 1847,
+      "comment": 7522271122
+    },
+    "reviewSubject": "Latest revised candidate only; prior four-domain proposal superseded, active R5.4 untouched."
   }
 }
