@@ -1,0 +1,41 @@
+{
+  "schema": "dh-r54-g12-a04-a05-dispatch/v1",
+  "status": "AUTHORIZED_PENDING",
+  "owner": 7509810406,
+  "activeHead": "79a348ca1fd31b7f1da168ec1dabdaba4d24d672",
+  "activeDag": "0f213bfd797fe3f35f6150bd1a9f6a1152d9184e",
+  "scope": [
+    "G12-A04",
+    "G12-A05"
+  ],
+  "sourceHead": "f2aac14bd913211113399b508678e0cb65fef069",
+  "sourceBlobs": {
+    "r54_gemma_a04_a05.py": "a6176fdc665daa73715bfecda06d13d3029ce474",
+    "r54-gemma-capture.cpp": "7feca9ab412e63c473542c1d770f39bd80de35d7",
+    "r54_gemma_compile.py": "2d10220c45b41e5fe65fa53718bc1bd5fab3731e",
+    "r54_native_gemma_bos.py": "e1ae54a7356efe974f6d54da8ea5f5bf95723b2c"
+  },
+  "prerequisites": {
+    "A03": "E42 TECH_PASS",
+    "A02": "PASS",
+    "C02": "applicable native runtime and compiler contract, aggregate partial",
+    "device": "job_01M9ADDSTD00XFMGEPK329VA1E idle snapshot",
+    "template": "job_01M9ADEMEQ00JWA0N5F8D94VFJ actual GGUF template inspection"
+  },
+  "question": "Native template/BOS/EOG and assistant-only capture of hidden/logits and last GEGLU, FFN output, attention residual and scaled layer output. Reuse E42 performance evidence instead of new generation. Preserve raw historical and generation templates, derive neutral continuation only with exact suffix and token parity.",
+  "budget": {
+    "maxBuilds": 1,
+    "maxGPUAttempts": 1,
+    "maxGPUWallSeconds": 180,
+    "maxNativeCaptures": 1,
+    "maxRows": 6,
+    "maxTargets": 96,
+    "maxContextTokens": 4096,
+    "maxFitUpdates": 0,
+    "maxNewDownloadBytes": 0,
+    "stop": "pass or blocked, no automatic retry"
+  },
+  "lease": "both existing exclusive locks, fresh idle",
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ"
+}
