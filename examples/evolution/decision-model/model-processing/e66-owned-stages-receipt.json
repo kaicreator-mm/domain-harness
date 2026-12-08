@@ -1,0 +1,51 @@
+{
+  "schema": "dh-r54-e66-owned-stages-receipt/v1",
+  "status": "PASS_SCOPED_CPU_OWNED_HTTP_FIXTURE",
+  "claim": {
+    "issue": 1857,
+    "comment": 7519608548
+  },
+  "parentHead": "9517de6577e52c62be7fc580254e1a858cb53c5c",
+  "parentTree": "f10e4ccdd909539e65d411a02a24103294f94505",
+  "sourcePins": {
+    "staged_transport.py": "fc9f0a397359e546f6871d98fd1b3ebc486c40da",
+    "native_execution.py": "252fe820c941459d6ac4d2dd1a1de49fedf78a88",
+    "m154_runtime.py": "5a5fbd79a65d70635229d491b56721aca1538056",
+    "m154_mc03.py": "47195a2708ff9a23e400fe775bb3fc2c3335b3c2",
+    "test_staged_transport.py": "60c1f54d24f8b034e365376e64474d316ad65ea9"
+  },
+  "testedBlobs": {
+    "owned_stages.py": "7fea5ebf620cea4c39b26a6528059042b1b94e7e",
+    "e66_http_fixture.py": "833209445f4371115890e9ca1a829bc69f11f3ec",
+    "test_owned_stages.py": "a1a826189a31a8396c5c6b2952732c7379290cd3"
+  },
+  "execution": {
+    "job": "job_01M9AZY3SW00SV3530KXM9Q25Q",
+    "exit": 0,
+    "python": "3.12.3",
+    "host": "aliyun-sg temporary CPU staging",
+    "tests": 19,
+    "pass": 19,
+    "newTests": 9,
+    "inheritedTests": 10,
+    "stdout": "EXACT_SOURCE_PINS=5\nPython 3.12.3\ntest_bad_bos_pre_generation (test_staged_transport.Tests.test_bad_bos_pre_generation) ... ok\ntest_context_pre_generation (test_staged_transport.Tests.test_context_pre_generation) ... ok\ntest_draft_first (test_staged_transport.Tests.test_draft_first) ... ok\ntest_duplicate_raw_envelope (test_staged_transport.Tests.test_duplicate_raw_envelope) ... ok\ntest_explicit_bos (test_staged_transport.Tests.test_explicit_bos) ... ok\ntest_http_timeout_preserves_attempt (test_staged_transport.Tests.test_http_timeout_preserves_attempt) ... ok\ntest_request_policy_pre_http (test_staged_transport.Tests.test_request_policy_pre_http) ... ok\ntest_total_usage (test_staged_transport.Tests.test_total_usage) ... ok\ntest_two_ordered_http_stages (test_staged_transport.Tests.test_two_ordered_http_stages) ... ok\ntest_usage_raw_retained_and_no_retry (test_staged_transport.Tests.test_usage_raw_retained_and_no_retry) ... ok\ntest_child_ignores_term (test_owned_stages.Lifecycle.test_child_ignores_term) ... ok\ntest_controller_error_preserves_first_stage (test_owned_stages.Lifecycle.test_controller_error_preserves_first_stage) ... ok\ntest_controller_stop_no_draft (test_owned_stages.Lifecycle.test_controller_stop_no_draft) ... ok\ntest_existing_timer_not_replaced (test_owned_stages.Lifecycle.test_existing_timer_not_replaced) ... ok\ntest_guard_consumes_same_budget (test_owned_stages.Lifecycle.test_guard_consumes_same_budget) ... ok\ntest_handler_restored (test_owned_stages.Lifecycle.test_handler_restored) ... ok\ntest_readiness_consumes_same_budget (test_owned_stages.Lifecycle.test_readiness_consumes_same_budget) ... ok\ntest_trickle_absolute_deadline (test_owned_stages.Lifecycle.test_trickle_absolute_deadline) ... ok\ntest_two_stage_owned_child_reaped (test_owned_stages.Lifecycle.test_two_stage_owned_child_reaped) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 8.431s\n\nOK\n7fea5ebf620cea4c39b26a6528059042b1b94e7e\n833209445f4371115890e9ca1a829bc69f11f3ec\na1a826189a31a8396c5c6b2952732c7379290cd3\n"
+  },
+  "evidenceLevel": "ACTUAL_CPU_SUBPROCESS_HTTP_FIXTURE",
+  "actualNativeSessionCalls": 0,
+  "actualModelCalls": 0,
+  "actualSDKCalls": 0,
+  "gpuAttempts": 0,
+  "fitUpdates": 0,
+  "reference": "NOT_ADMITTED",
+  "heldout": "NOT_READ",
+  "qualification": "NOT_QUALIFIED",
+  "release": "NO",
+  "canonicalProgress": "44/68 unchanged",
+  "limitations": [
+    "Fixture child only; no actual llama-server, GPU lease, real SDK, or NativeSession/TM01 wiring.",
+    "SIGALRM main-thread Linux work deadline; cleanup separate from work budget. Not a hard guarantee for uninterruptible native operations or a guard that catches the deadline exception.",
+    "Only direct child is reaped, not arbitrary process descendants. Controller must own and verify endpoint, executable, model assets, lease and guard; readiness alone does not prove endpoint identity.",
+    "No proof of crash-fsync durability or partial response recovery."
+  ],
+  "next": "Reuse owned lifecycle in actual NativeSession/TM01 integration under existing exact admission; establish source-linked residual/reference and real matched business evaluation."
+}
