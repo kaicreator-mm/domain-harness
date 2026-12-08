@@ -1,0 +1,235 @@
+{
+  "schema": "dh-r54-head-fit-terminal/v1",
+  "status": "TECH_PASS",
+  "scope": [
+    "CPM2-A06_HEAD_ONLY",
+    "CPM2-A08_HEAD_ADAPTER_ONLY"
+  ],
+  "activeHead": "79b8b323a8823814d088da34e34d838920298ddc",
+  "owner": 7509810406,
+  "dispatch": {
+    "head": "ca3f57bec0635191fc5d5978e30b2877cfe6562e",
+    "blob": "4cd99ea3a2676265891b20b2f5bc16c689bd6c25",
+    "comment": 7510460794
+  },
+  "sourceBlobs": {
+    "r54_head_fit.py": "465a3c02fecd65a3219b9cc3dc118ed876506a61",
+    "r54-head-reload.cpp": "05709226c892a61443a6ff7bd5dee0c8a0e0cce2",
+    "r54_native_2b.py": "1967dd42f4bf25832dacedb41239efaf45e053fb",
+    "r54_neutral_compile.py": "e270cbf17df7ec8cf9b254d1403ed12847fb6d33"
+  },
+  "executionJob": "job_01M9AB4BC100NF9N7MN1ETGB89",
+  "exitCode": 0,
+  "readbackJob": "job_01M9AB5MDJ00ANY1A2A4KFEJ77",
+  "readbackExit": 0,
+  "rawPath": "/home/cc/.cache/domain-harness/v01110/r54-cpm2-a06-a08/attempt-01",
+  "actual": {
+    "status": "TECH_PASS",
+    "fit": {
+      "status": "ACTUAL_HEAD_SGD_UPDATE",
+      "params": 530432,
+      "rank": 4,
+      "updates": 12,
+      "trainPositions": 13,
+      "calPositions": 7,
+      "initialCE": 0.11936315894126892,
+      "finalCE": 0.0022332933731377125,
+      "calBefore": 0.004819394554942846,
+      "calAfter": 0.001874289708212018,
+      "curve": [
+        0.11127984523773193,
+        0.09718001633882523,
+        0.06820449233055115,
+        0.0342993326485157,
+        0.013903483748435974,
+        0.007139813620597124,
+        0.0048940470442175865,
+        0.0038053670432418585,
+        0.003167170798406005,
+        0.0027486728504300117,
+        0.002453204710036516,
+        0.0022332933731377125
+      ],
+      "gradientNorms": [
+        [
+          0,
+          0.23411597311496735
+        ],
+        [
+          0.5928686261177063,
+          0.22618107497692108
+        ],
+        [
+          1.087646484375,
+          0.3042810261249542
+        ],
+        [
+          1.4622493982315063,
+          0.37366506457328796
+        ],
+        [
+          1.2939597368240356,
+          0.298051655292511
+        ],
+        [
+          0.7036553621292114,
+          0.16152264177799225
+        ],
+        [
+          0.38281121850013733,
+          0.09067544341087341
+        ],
+        [
+          0.2583581507205963,
+          0.062188297510147095
+        ],
+        [
+          0.1938890516757965,
+          0.04725151136517525
+        ],
+        [
+          0.1546960026025772,
+          0.03812672942876816
+        ],
+        [
+          0.12843239307403564,
+          0.032004568725824356
+        ],
+        [
+          0.1096472516655922,
+          0.027630088850855827
+        ]
+      ],
+      "deltaANorm": 0.05523134768009186,
+      "deltaBNorm": 0.2838711142539978,
+      "adapterSHA256": "116443f075b28e8a2d20ac2d0dda4622f9f2c56278931281bf9638e3ef54a9cb",
+      "weightsSHA256": "cebd461279dfc61f4d4d87e56acac3f2498f5794784684fa6be682fbee085fc0",
+      "cpuFitSeconds": 0.17508526299934601
+    },
+    "nativeParity": {
+      "zeroHiddenMaxAbs": 0,
+      "zeroLogitMaxAbs": 0,
+      "fittedHiddenMaxAbs": 0,
+      "actualLogitDeltaMaxAbs": 2.8843822479248047,
+      "expectedLogitDeltaMaxAbs": 2.8843822479248047,
+      "predictedReloadMaxAbs": 9.5367431640625e-7,
+      "nativeTrainBefore": 0.11936315894126892,
+      "nativeTrainAfter": 0.0022332933731377125,
+      "nativeCalBefore": 0.004819394554942846,
+      "nativeCalAfter": 0.001874289708212018,
+      "zeroResidency": {
+        "weights": [
+          [
+            "CUDA0",
+            1484.08
+          ]
+        ],
+        "kv": [
+          [
+            "CUDA0",
+            21
+          ]
+        ],
+        "scale": 0,
+        "logSHA256": "735e6fd116a9f50b6874601e268e361898d4d6fe694f31f4203d8d2e2b3800f5"
+      },
+      "fittedResidency": {
+        "weights": [
+          [
+            "CUDA0",
+            1484.08
+          ]
+        ],
+        "kv": [
+          [
+            "CUDA0",
+            21
+          ]
+        ],
+        "scale": 1,
+        "logSHA256": "01157ab67312b731bafd282df742c87cc30a35579f1e1afe692d3a3388f9af12"
+      }
+    },
+    "gpuWallSeconds": 1.86889458099904,
+    "initial": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "final": {
+      "name": "Tesla V100-SXM2-16GB",
+      "totalMiB": 16384,
+      "usedMiB": 0,
+      "freeMiB": 16145
+    },
+    "peakMiB": 2155,
+    "headroomMiB": 13990,
+    "samples": 18,
+    "error": null,
+    "pins": {
+      "modelSha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+      "modelBytes": 1561318368,
+      "directorySha256": "66e55083fa5b479825c26712d1b2ec777ab07dcc4bd70c65857d186573d6c178",
+      "directorySource": "E24 actual inventory; whole file rehash matches",
+      "serverSha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+      "sourceArchiveSha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+      "linkageReceiptSha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+      "libraries": 22
+    },
+    "baseSHAAfter": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+    "files": {
+      "zero.log": "735e6fd116a9f50b6874601e268e361898d4d6fe694f31f4203d8d2e2b3800f5",
+      "fit.json": "25d1ec84dbf20e134878dbf1930ce9fda5b7a31a4e94f56a52b4022c496fd37f",
+      "start.json": "8356b422e4d9838b4302bbee0a997fccb8bc5810c6b02bef6d0135e2bfc60e1a",
+      "gpu.csv": "890dcd0a5787d7f1db0b9c3a59982f64e01ce6e2ba95c1073592d656e573084e",
+      "zero-tokens.tsv": "de7dead42d740b6df090a18a2bac0e58879d0f63ab660c1fd5c3291530973149",
+      "fitted-tokens.tsv": "de7dead42d740b6df090a18a2bac0e58879d0f63ab660c1fd5c3291530973149",
+      "weights.npz": "cebd461279dfc61f4d4d87e56acac3f2498f5794784684fa6be682fbee085fc0",
+      "fitted.log": "01157ab67312b731bafd282df742c87cc30a35579f1e1afe692d3a3388f9af12",
+      "build.log": "2465ff9e06582a4d9da3f318092df5112d6d64de4e10b74fb7604c8c9112bf09",
+      "parity.json": "3e7301e3be0d4d83642a5c74d3bf0b222c6dfaa1e31473653436828a7b797b62",
+      "zero.tsv": "3df943d268fa9584855264b067d3fd9ddf7b0268612d77f7e0bf1171fcac1fcd",
+      "adapter.gguf": "116443f075b28e8a2d20ac2d0dda4622f9f2c56278931281bf9638e3ef54a9cb",
+      "fitted.bin": "84098b303b13e12524d3b06eb47406b7ee17a124eb8c4b615122a6c8dc5fe44d",
+      "fitted.tsv": "3df943d268fa9584855264b067d3fd9ddf7b0268612d77f7e0bf1171fcac1fcd",
+      "reload": "dc16e48a0c01bbba659d418d28cf9c5b879db3b7c4b24ef3f08eaee47d16e68a",
+      "zero.bin": "d5dc3deee0e9219e0ee07f02ecd606a35c5ae419de1b3f3a8f69176142ba3947"
+    },
+    "business": "NOT_RUN",
+    "qualification": "NOT_QUALIFIED",
+    "heldout": "NOT_READ"
+  },
+  "readback": {
+    "status": "PASS",
+    "receiptSHA256": "ab069da15a28ce2caf920949bf4176a767e3862d6528fa10b616fedbbc3ed305",
+    "filesVerified": 16,
+    "adapterBytes": 2122048,
+    "adapterSHA256": "116443f075b28e8a2d20ac2d0dda4622f9f2c56278931281bf9638e3ef54a9cb",
+    "ggufVersion": 3,
+    "tensorCount": 2,
+    "metadataCount": 4,
+    "baseUnchanged": true,
+    "zeroCaptureExactSHA": "d5dc3deee0e9219e0ee07f02ecd606a35c5ae419de1b3f3a8f69176142ba3947",
+    "cleanUnload": true
+  },
+  "budget": {
+    "fitAttempts": 1,
+    "fitUpdates": 12,
+    "builds": 1,
+    "gpuAttempts": 1,
+    "gpuWallSeconds": 1.86889458099904,
+    "nativeReloads": 2,
+    "closed": "PASS_NO_REDISPATCH"
+  },
+  "experience": {
+    "id": "E38",
+    "evidenceLevel": "NATIVE_TECH_ACTUAL",
+    "method": "Reuse M165 head CE/SGD on real E37 captured frozen states and full logits, exact 13 train/7 cal token positions, zero initialized B, no calibration-driven selection; use independent llama output tensor and pinned source GGUF writer. Native scale0 identical full capture bytes; scale1 hidden unchanged and predicted full logits match within 9.54e-7. Whole base rehashed after execution. Preserve adapter identity and exact target geometry; reuse algorithm not fitted weights for another model.",
+    "applicability": "Independent output.weight and compatible exact frozen hidden/head semantics. Not applicable by assumption to Gemma tied output or internal attention/FFN; requires separate native parity and technical gap.",
+    "limits": "Real adapter factors trained on actual frozen native states, CPU analytic gradient, no body weight update or GPU backprop. Six lexical neutral fixtures and very low baseline CE, no generalization or business gain. Native reload verified only output-head and captured positions; no autoregressive generation or representative retention yet. Artifact durable on V100, source/receipt GitHub, no binary publication. A07 remains distinct internal technical route if separately justified."
+  },
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "release": false
+}
