@@ -1,0 +1,40 @@
+{
+  "schema": "dh-r54-g12-a03-dispatch/v1",
+  "status": "AUTHORIZED_PENDING",
+  "owner": 7509810406,
+  "activeHead": "719aa83bded647b4f5a188dc604f387216762f29",
+  "activeDag": "1f3939259ca456857ba1a1713c3606d883fb7596",
+  "scope": "G12-A03",
+  "sourceHead": "6d371f60e335953629286700d0c4dde477de0c4f",
+  "sourceBlob": "95acc17bee01567dcd8742f58e883c502f2c9900",
+  "prerequisites": {
+    "A01": "VERIFIED E26/E34 full file SHA",
+    "A02": "PASS scoped E26/E27 actual directory and static source mapping, text only",
+    "C02": "Applicable runtime/acquisition/trace validators inherited E28/E34/E35/E37; global aggregate remains partial",
+    "device": "job_01M9ACTFEM00ZHH9R9WMRE872H EXIT0 idle snapshot"
+  },
+  "model": {
+    "id": "gemma-4-12b",
+    "revision": "29d097773436b69ff9feafd636ab4cf873786537",
+    "bytes": 6975879296,
+    "sha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+    "directorySHA256": "5a28aa34ca5fb7e9eefedbbe258614eef08088002f0dc3ddad424e0ad1ce391f",
+    "architecture": "gemma4",
+    "textOnly": true
+  },
+  "technicalQuestion": "Actual native pinned SM70 two load/generate/unload, full model/KV residency, 49/49 layers, hybrid SWA/full KV census, 4K ctx single slot, long >=2048 verified by tokenizer, nonempty output, >=1GiB effective headroom",
+  "budget": {
+    "maxGPUAttempts": 1,
+    "maxGPUWallSeconds": 180,
+    "maxNativeRequests": 2,
+    "maxCompletionTokens": 64,
+    "maxBuilds": 0,
+    "maxNewDownloads": 0,
+    "maxFitUpdates": 0,
+    "stop": "pass or blocked no auto retry",
+    "durablePath": "/home/cc/.cache/domain-harness/v01110/r54-g12-a03/attempt-01"
+  },
+  "lease": "both shared exclusive locks and fresh idle, no preemption",
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ"
+}
