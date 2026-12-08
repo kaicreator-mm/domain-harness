@@ -1,0 +1,33 @@
+{
+  "schema": "dh-r54-g12-a03-corrective-dispatch/v1",
+  "status": "AUTHORIZED_PENDING_CORRECTION",
+  "owner": 7509810406,
+  "activeHead": "719aa83bded647b4f5a188dc604f387216762f29",
+  "activeDag": "1f3939259ca456857ba1a1713c3606d883fb7596",
+  "sourceHead": "5a83d915c0a8c6e806dee753304010b782803ca5",
+  "sourceBlob": "e1ae54a7356efe974f6d54da8ea5f5bf95723b2c",
+  "prior": {
+    "head": "45e8f97383484f7c807ab5253c70f9ccfb127d00",
+    "blob": "93fd9166a89a82ab3637f4dcfbeeb50a40f2e386",
+    "actualGPUAttempts": 1,
+    "gpuWallSeconds": 3.1472855520005396,
+    "nativeRequests": 1,
+    "negative": "native 28 tokens vs 27 bare tokens; metadata auto BOS"
+  },
+  "change": "use both actual native tokenizer calls add_special=false and true, verify exact [2]+bare and actual usage equals true tokenizer length, not relax length; no other gate changes",
+  "budget": {
+    "additionalGPUAttempts": 1,
+    "additionalGPUWallSeconds": 180,
+    "additionalRequests": 2,
+    "cumulativeGPUAttempts": 2,
+    "cumulativeGPUWallCeiling": 360,
+    "cumulativeRequests": 3,
+    "additionalBuilds": 0,
+    "newDownloads": 0,
+    "fitUpdates": 0,
+    "stop": "pass or blocked no automatic retry"
+  },
+  "lease": "both shared locks and fresh idle",
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ"
+}
