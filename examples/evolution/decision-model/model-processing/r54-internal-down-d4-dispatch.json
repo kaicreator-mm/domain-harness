@@ -1,0 +1,67 @@
+{
+  "schema": "dh-r54-internal-down-corrective-dispatch/v1",
+  "status": "AUTHORIZED_PENDING_CORRECTION",
+  "scope": "CPM2-A07 last Dense FFN down",
+  "owner": 7509810406,
+  "activeHead": "d633b1f73419af9ea183ce897b04d56cbc9e174f",
+  "activeDag": "77c1ccafcbac2893a54806efd381443d1c4f6db5",
+  "sourceHead": "dee071ccba81ee097cb2f3f346bc7c3775d4cdc6",
+  "sourceBlobs": {
+    "r54_internal_down_d4.py": "bc4cf85f507f6f65a0c03584e7b16854e5089b7e",
+    "r54_head_delta_diagnostic.py": "9f6245d18af39bf55c8cbc2351de84689c9234d9",
+    "r54_head_fit.py": "465a3c02fecd65a3219b9cc3dc118ed876506a61",
+    "r54_native_2b.py": "1967dd42f4bf25832dacedb41239efaf45e053fb",
+    "r54_neutral_compile.py": "e270cbf17df7ec8cf9b254d1403ed12847fb6d33",
+    "mixed_quant_core.py": "7a1c59663fc0be80c7e592d57adbba71ff33b7a5",
+    "cpu_quant_adapter.py": "b9b2f5fd6a4fb0fcbc42104d8ce915be2fa8d4ec"
+  },
+  "prior": {
+    "receiptHead": "83168a3e1b4677d419eeffb9d65758f6f7f28df4",
+    "receiptBlob": "9fd11815c080b17e704ba9f253b0ec189843a7db",
+    "gpuLeaseSeconds": 14.077508636000857,
+    "fitUpdates": 8,
+    "builds": 1,
+    "nativeCaptures": 3
+  },
+  "diagnostic": {
+    "head": "e75c56ae96149cee08ec9d9edc3ba0ac2720eea7",
+    "blob": "f20f65a384deb85ab06c9f54cee1531501f4cd16",
+    "rawSHA256": "837a8b79b568d4e2830ff9bff8118153b5d2ba4354a24a46534106a6d74d6667",
+    "job": "job_01M9AC2NDX00ZD8NEC5NGPX4SH",
+    "readbackJob": "job_01M9AC56R1000E0X3ZQFACKS17",
+    "relativeDeltaErrorPredictedHidden": 0.004310042806517892
+  },
+  "technicalQuestion": "Does the D4 quantized forward plus identity STE backward yield an informative internal update passing original native delta parity gates?",
+  "trainability": {
+    "sameTarget": "blk.41.ffn_down.weight Q6_K",
+    "rank": 4,
+    "parameters": 32768,
+    "seed": 391,
+    "steps": 8,
+    "lrA": 0.002,
+    "lrB": 0.02,
+    "initialAStd": 0.01,
+    "initialBZero": true,
+    "changeReason": "D4 activation scale semantics supported by E40; initial A std .01 inherited M165, increased from .001 solely because prior signal below minimum. Two predeclared changes, not factorial isolation. No calibration selection.",
+    "data": "same 13train/7cal native positions; reuse exact base and compiled probe",
+    "gate": "unchanged E39: base norm max<.01, exact zero and frozen SwiGLU, delta RMS>=.001, relative<=.25, cosine>=.95, residual<=.05, native train CE lower; report cal; surrogate gradient only"
+  },
+  "budget": {
+    "additionalFitAttempts": 1,
+    "additionalFitUpdates": 8,
+    "additionalBuilds": 0,
+    "additionalGPUAttempts": 1,
+    "additionalGPUWallSeconds": 120,
+    "additionalNativeCaptures": 2,
+    "cumulativeFitAttempts": 2,
+    "cumulativeUpdates": 16,
+    "cumulativeGPUAttempts": 2,
+    "cumulativeGPUWallCeiling": 300,
+    "cumulativeBuilds": 1,
+    "cumulativeNativeCaptures": 5,
+    "stop": "pass or blocked; no further automatic retry"
+  },
+  "lease": "existing both exclusive locks and fresh idle; no preemption",
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ"
+}
