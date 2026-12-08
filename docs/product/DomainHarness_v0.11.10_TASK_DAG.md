@@ -1,3 +1,16 @@
+# R5.5 DM2 scoped activation — current precedence
+
+STATUS=ACTIVE_R5_5
+OWNER=#1847/7523491325
+REVIEW=#1847/7522954716 ACCEPT_SCOPED 0/0/0
+REVIEWED_HEAD=61a67226a0ca5dda4dc548b00a5a0c7ea4feb5b3
+
+[Owner freeze](DomainHarness_v0.11.10_R5_5_DM2_FREEZE.md) · [ADS admission](DomainHarness_v0.11.10_R5_5_DM2_ADS_ADMISSION.md) · [Exact reviewed R5.5 policy](DomainHarness_v0.11.10_TASK_DAG_R5_5_DM2_REVIEW.json)
+
+Canonical JSON r5_5DM2 governs new synthetic-domain research only. Existing R5.4 overlay retained for technical/original paths; real-source prerequisite superseded only in admitted synthetic scope. 12 domains, 60,000 target, 30,000 families, not generated. First Catalog D01 exact public SDK source, 14 MC02 fields and full family manifest before 450-case pilot. Actual D0, D03, model/tool consumption remain mandatory. Research consumer entry is non-authorizing; actual controller verification, exact finite dispatch and shared lease required. Original 68/114+2/44, DM2 10/17, 45/81 overlay, all original gates, DM1/DM3/#1859 pause unchanged. E67 BLOCKED_NOT_RUN, no retry/bypass. No qualification, heldout, adoption or release. Historical R5.4 text retained below.
+
+---
+
 # R5.4 DM2 scoped activation (current precedence)
 
 STATUS=ACTIVE_R5_4
