@@ -10204,8 +10204,8 @@
         "G12-A10": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED_BUSINESS_PENDING",
         "CPM15-A02": "PASS_SCOPED_STATIC_PRECHECK",
         "CPM15-A03": "TECH_PASS_HISTORICAL_EXACT_CURRENT_REUSE",
-        "CPM15-A04": "BLOCKED_TEMPLATE_BYTE_PARITY_ATTEMPT_REVIEW",
-        "CPM15-A05": "TECH_PASS_SCOPED_NATIVE_VOCAB_NEUTRAL_COMPILER",
+        "CPM15-A04": "PARTIAL_NATIVE_COMMON_CHAT_AND_HISTORICAL_PERF_PASS_HTTP_ROUTE_PENDING",
+        "CPM15-A05": "TECH_PASS_SCOPED_NATIVE_VOCAB_NEUTRAL_COMPILER_WITH_NATIVE_COMMON_CHAT_PARITY",
         "CPM15-A10": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED_BUSINESS_PENDING",
         "C03": "PARTIAL_EXPANDED_EXPERIENCE_AND_MIGRATION_REGRESSION_PASS",
         "D01": "PARTIAL_FROZEN_THREE_STRUCTURED_NATIVE_CONTROL_SCOPES_REAL_RESIDUAL_PENDING",
@@ -10858,20 +10858,29 @@
         }
       },
       "cpm15E58": {
-        "status": "CPU_NATIVE_CHAT_DISPATCH_NOT_RUN",
-        "path": "examples/evolution/decision-model/model-processing/r54-cpm15-e57/native-chat-dispatch.json",
-        "blob": "2f72de12905e8292b33cddb670c24ef58a264da7",
-        "budget": {
-          "isolatedBuilds": 1,
-          "executionAttempts": 1,
-          "buildTimeoutSeconds": 45,
-          "nativeTimeoutSeconds": 45,
-          "rows": 6,
-          "performanceCountChecks": 2,
-          "downloadBytes": 0,
-          "gpuAttempts": 0,
-          "fitUpdates": 0
-        }
+        "status": "PASS_SCOPED_NATIVE_COMMON_CHAT_VOCAB_ONLY",
+        "path": "examples/evolution/decision-model/model-processing/r54-cpm15-e57/native-chat-receipt.json",
+        "blob": "75ff4f76ffb25a1234269686c72cf4379c1159bc",
+        "observedBlob": "5221472ad3602fde0322e9e6155c68b14af66827",
+        "job": "job_01M9AV35NR007R7RGKPNZBC3TA",
+        "readbackJob": "job_01M9AV46H800RJE054CRD9YGW0",
+        "exit": 0,
+        "rows": 6,
+        "renderComparisons": 18,
+        "autoBareComparisons": 20,
+        "assistantTargets": 20,
+        "rawFilesVerified": 82,
+        "perfCounts": [
+          24,
+          2495
+        ],
+        "scope": {
+          "A04": "PARTIAL_NATIVE_COMMON_CHAT_AND_HISTORICAL_PERF_PASS_HTTP_ROUTE_PENDING",
+          "A05": "TECH_PASS_SCOPED_NATIVE_VOCAB_NEUTRAL_COMPILER_WITH_NATIVE_COMMON_CHAT_PARITY",
+          "A06A08": "M165_NEUTRAL_ZERO_SCALE_PENDING_SHARED_GPU_LEASE"
+        },
+        "qualification": "NOT_QUALIFIED",
+        "next": "Remaining actual HTTP endpoint and neutral M165 zero-scale only after fresh current readmission and shared lease. No automatic retry or repeat training."
       }
     },
     "nativeDependencyMutation": "NONE",
