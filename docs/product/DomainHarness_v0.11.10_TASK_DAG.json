@@ -10188,8 +10188,8 @@
         "CPM15-A01": "VERIFIED",
         "CPM2-A02": "PASS_SCOPED_STATIC_PRECHECK",
         "CPM2-A03": "TECH_PASS",
-        "CPM2-A04": "BLOCKED_CONNECTIVITY_NO_GPU_ATTEMPT",
-        "CPM2-A05": "PARTIAL_FIXTURE_PASS_NATIVE_TOKENIZER_PENDING"
+        "CPM2-A04": "TECH_PASS",
+        "CPM2-A05": "TECH_PASS_SCOPED_NATIVE_NEUTRAL_COMPILER"
       },
       "cpm2A03": {
         "status": "TECH_PASS",
@@ -10233,6 +10233,78 @@
         ],
         "newGPUAttempts": 0,
         "fitUpdates": 0
+      },
+      "cpm2A04A05Terminal": {
+        "head": "5fe56dacf5f67d9c059a5e2c52f3579666d67de6",
+        "receiptBlob": "0363340707d1827a8d6ae4b4d4b9a793e81d4663",
+        "path": "examples/evolution/decision-model/model-processing/r54-a04-a05-terminal.json",
+        "priorAttempt": {
+          "head": "691358a36e7706c8d21712e88bf92073d6ef17da",
+          "blob": "4d23914fe27e1289761b19ea253f83c595b63100",
+          "receipt": "63840fe73d9b0f32c515a71ecbe2af656e5d4009f87d6445684b3ad06776caff",
+          "job": "job_01M9AACP1J00YDTTCW9K95RR5J",
+          "exit": 1,
+          "negative": "long 2009<2048; raw template has trailing newline; capture not run",
+          "short": {
+            "id": "short",
+            "response": {
+              "choices": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "message": {
+                    "role": "assistant",
+                    "content": "1. Red\n2. Blue\n3. Green\n4. Yellow\n5. Black\n6. White\n7. Orange\n8. Purple\n9. Pink\n10. Brown\n11. Gray\n12. Cyan"
+                  }
+                }
+              ],
+              "created": 1796716526,
+              "model": "r54-cpm2",
+              "system_fingerprint": "b0-unknown",
+              "object": "chat.completion",
+              "usage": {
+                "completion_tokens": 48,
+                "prompt_tokens": 28,
+                "total_tokens": 76,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "id": "chatcmpl-Y9gtTje4MMTviOoelejH4LdNzu6XyHEt",
+              "timings": {
+                "cache_n": 0,
+                "prompt_n": 28,
+                "prompt_ms": 62.063,
+                "prompt_per_token_ms": 2.2165357142857145,
+                "prompt_per_second": 451.1544720687043,
+                "predicted_n": 48,
+                "predicted_ms": 252.656,
+                "predicted_per_token_ms": 5.375659574468085,
+                "predicted_per_second": 186.02368437717686
+              }
+            },
+            "wall": 0.3367223989989725,
+            "templateTokens": 28,
+            "templateSHA256": "db11597b3b315e162db33922fd615b2c03b44ef822806bee7c6ab08cb2e96aff"
+          }
+        },
+        "repairJob": "job_01M9AAH5GE00F23SRBYPDRWSKQ",
+        "readbackJob": "job_01M9AAJ2TF00Q4R68EEC4S3779",
+        "actual": {
+          "rows": 6,
+          "targets": 20,
+          "train": 13,
+          "cal": 7,
+          "compiledDigest": "31336ebb9d049d124767610109dc87636de72a6b164a35906681fca704d70d70",
+          "captureSHA256": "d5dc3deee0e9219e0ee07f02ecd606a35c5ae419de1b3f3a8f69176142ba3947",
+          "gpuWallSeconds": 5.290192489997935
+        },
+        "dispatch": "CLOSED_ON_PASS_NO_REDISPATCH",
+        "next": [
+          "CPM2-A06"
+        ],
+        "fit": "NOT_RUN",
+        "business": "NOT_RUN"
       }
     },
     "nativeDependencyMutation": "NONE",
