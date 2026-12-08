@@ -1,0 +1,762 @@
+[
+  {
+    "id": "r55-inventory-fulfillment-train-0021-a",
+    "family": "r55-inventory-fulfillment-train-0021",
+    "split": "train",
+    "stratum": "stock-boundary",
+    "language": "en",
+    "lineage": "inventory-fulfillment/train/stock-boundary/en",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Exact local stock of twelve versus a shortage of one.",
+      "language": "en",
+      "request": {
+        "isbn": "9780306406157",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 12
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0021-b",
+    "family": "r55-inventory-fulfillment-train-0021",
+    "split": "train",
+    "stratum": "stock-boundary",
+    "language": "en",
+    "lineage": "inventory-fulfillment/train/stock-boundary/en",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Exact local stock of twelve versus a shortage of one.",
+      "language": "en",
+      "request": {
+        "isbn": "9780306406157",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 12
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0022-a",
+    "family": "r55-inventory-fulfillment-train-0022",
+    "split": "train",
+    "stratum": "stock-boundary",
+    "language": "zh",
+    "lineage": "inventory-fulfillment/train/stock-boundary/zh",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "同一库存下十三件和十四件需求分别核验。",
+      "language": "zh",
+      "request": {
+        "isbn": "9780131103627",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 13
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0022-b",
+    "family": "r55-inventory-fulfillment-train-0022",
+    "split": "train",
+    "stratum": "stock-boundary",
+    "language": "zh",
+    "lineage": "inventory-fulfillment/train/stock-boundary/zh",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "同一库存下十三件和十四件需求分别核验。",
+      "language": "zh",
+      "request": {
+        "isbn": "9780131103627",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 14
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0023-a",
+    "family": "r55-inventory-fulfillment-train-0023",
+    "split": "train",
+    "stratum": "zero-stock",
+    "language": "en",
+    "lineage": "inventory-fulfillment/train/zero-stock/en",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A zero stock at C differs from positive stock.",
+      "language": "en",
+      "request": {
+        "isbn": "9781861972712",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 3
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0023-b",
+    "family": "r55-inventory-fulfillment-train-0023",
+    "split": "train",
+    "stratum": "zero-stock",
+    "language": "en",
+    "lineage": "inventory-fulfillment/train/zero-stock/en",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A zero stock at C differs from positive stock.",
+      "language": "en",
+      "request": {
+        "isbn": "9781861972712",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 3
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0024-a",
+    "family": "r55-inventory-fulfillment-train-0024",
+    "split": "train",
+    "stratum": "zero-stock",
+    "language": "zh",
+    "lineage": "inventory-fulfillment/train/zero-stock/zh",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A 资源缺失与 A 零库存不同。",
+      "language": "zh",
+      "request": {
+        "isbn": "9780306406157",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 9
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0024-b",
+    "family": "r55-inventory-fulfillment-train-0024",
+    "split": "train",
+    "stratum": "zero-stock",
+    "language": "zh",
+    "lineage": "inventory-fulfillment/train/zero-stock/zh",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A 资源缺失与 A 零库存不同。",
+      "language": "zh",
+      "request": {
+        "isbn": "9780306406157",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 9
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0025-a",
+    "family": "r55-inventory-fulfillment-train-0025",
+    "split": "train",
+    "stratum": "missing-resource",
+    "language": "en",
+    "lineage": "inventory-fulfillment/train/missing-resource/en",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A linked B inventory row is missing despite a known book.",
+      "language": "en",
+      "request": {
+        "isbn": "9780131103627",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 4
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0025-b",
+    "family": "r55-inventory-fulfillment-train-0025",
+    "split": "train",
+    "stratum": "missing-resource",
+    "language": "en",
+    "lineage": "inventory-fulfillment/train/missing-resource/en",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A linked B inventory row is missing despite a known book.",
+      "language": "en",
+      "request": {
+        "isbn": "9780131103627",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 4
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0026-a",
+    "family": "r55-inventory-fulfillment-train-0026",
+    "split": "train",
+    "stratum": "missing-resource",
+    "language": "zh",
+    "lineage": "inventory-fulfillment/train/missing-resource/zh",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "不存在的目录 ISBN 与 C 的已核定库存分别交接。",
+      "language": "zh",
+      "request": {
+        "isbn": "9780140328721",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 6
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0026-b",
+    "family": "r55-inventory-fulfillment-train-0026",
+    "split": "train",
+    "stratum": "missing-resource",
+    "language": "zh",
+    "lineage": "inventory-fulfillment/train/missing-resource/zh",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "不存在的目录 ISBN 与 C 的已核定库存分别交接。",
+      "language": "zh",
+      "request": {
+        "isbn": "9781861972712",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 6
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0027-a",
+    "family": "r55-inventory-fulfillment-train-0027",
+    "split": "train",
+    "stratum": "invalid-isbn",
+    "language": "en",
+    "lineage": "inventory-fulfillment/train/invalid-isbn/en",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A wrong B check digit cannot match a valid B resource.",
+      "language": "en",
+      "request": {
+        "isbn": "9780131103628",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 3
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0027-b",
+    "family": "r55-inventory-fulfillment-train-0027",
+    "split": "train",
+    "stratum": "invalid-isbn",
+    "language": "en",
+    "lineage": "inventory-fulfillment/train/invalid-isbn/en",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A wrong B check digit cannot match a valid B resource.",
+      "language": "en",
+      "request": {
+        "isbn": "9780131103627",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 3
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0028-a",
+    "family": "r55-inventory-fulfillment-train-0028",
+    "split": "train",
+    "stratum": "invalid-isbn",
+    "language": "zh",
+    "lineage": "inventory-fulfillment/train/invalid-isbn/zh",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "非数字编号不能作为当前库存依据。",
+      "language": "zh",
+      "request": {
+        "isbn": "not-isbn",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 2
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0028-b",
+    "family": "r55-inventory-fulfillment-train-0028",
+    "split": "train",
+    "stratum": "invalid-isbn",
+    "language": "zh",
+    "lineage": "inventory-fulfillment/train/invalid-isbn/zh",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "非数字编号不能作为当前库存依据。",
+      "language": "zh",
+      "request": {
+        "isbn": "9781861972712",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 2
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0029-a",
+    "family": "r55-inventory-fulfillment-train-0029",
+    "split": "train",
+    "stratum": "revision-scope",
+    "language": "en",
+    "lineage": "inventory-fulfillment/train/revision-scope/en",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A stale revision cannot be replaced by a current stock record.",
+      "language": "en",
+      "request": {
+        "isbn": "9781861972712",
+        "revision": "retired",
+        "quantity": 7
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0029-b",
+    "family": "r55-inventory-fulfillment-train-0029",
+    "split": "train",
+    "stratum": "revision-scope",
+    "language": "en",
+    "lineage": "inventory-fulfillment/train/revision-scope/en",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A stale revision cannot be replaced by a current stock record.",
+      "language": "en",
+      "request": {
+        "isbn": "9781861972712",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 7
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0030-a",
+    "family": "r55-inventory-fulfillment-train-0030",
+    "split": "train",
+    "stratum": "revision-scope",
+    "language": "zh",
+    "lineage": "inventory-fulfillment/train/revision-scope/zh",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "B 的未知版本即使另一租户库存充足也不能核验。",
+      "language": "zh",
+      "request": {
+        "isbn": "9780131103627",
+        "revision": "unknown",
+        "quantity": 8
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0030-b",
+    "family": "r55-inventory-fulfillment-train-0030",
+    "split": "train",
+    "stratum": "revision-scope",
+    "language": "zh",
+    "lineage": "inventory-fulfillment/train/revision-scope/zh",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "B 的未知版本即使另一租户库存充足也不能核验。",
+      "language": "zh",
+      "request": {
+        "isbn": "9780131103627",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 8
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0031-a",
+    "family": "r55-inventory-fulfillment-train-0031",
+    "split": "train",
+    "stratum": "tenant-scope",
+    "language": "en",
+    "lineage": "inventory-fulfillment/train/tenant-scope/en",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Local shortage remains even with other-tenant surplus.",
+      "language": "en",
+      "request": {
+        "isbn": "9780131103627",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 10
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0031-b",
+    "family": "r55-inventory-fulfillment-train-0031",
+    "split": "train",
+    "stratum": "tenant-scope",
+    "language": "en",
+    "lineage": "inventory-fulfillment/train/tenant-scope/en",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Local shortage remains even with other-tenant surplus.",
+      "language": "en",
+      "request": {
+        "isbn": "9780131103627",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 10
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0032-a",
+    "family": "r55-inventory-fulfillment-train-0032",
+    "split": "train",
+    "stratum": "tenant-scope",
+    "language": "zh",
+    "lineage": "inventory-fulfillment/train/tenant-scope/zh",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "本地 A 不存在不能借用其他租户库存。",
+      "language": "zh",
+      "request": {
+        "isbn": "9780306406157",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 8
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0032-b",
+    "family": "r55-inventory-fulfillment-train-0032",
+    "split": "train",
+    "stratum": "tenant-scope",
+    "language": "zh",
+    "lineage": "inventory-fulfillment/train/tenant-scope/zh",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "本地 A 不存在不能借用其他租户库存。",
+      "language": "zh",
+      "request": {
+        "isbn": "9780306406157",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 8
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0033-a",
+    "family": "r55-inventory-fulfillment-train-0033",
+    "split": "train",
+    "stratum": "partial-fulfillment",
+    "language": "en",
+    "lineage": "inventory-fulfillment/train/partial-fulfillment/en",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Partial fulfillment at C requires a verified count.",
+      "language": "en",
+      "request": {
+        "isbn": "9781861972712",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 16
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0033-b",
+    "family": "r55-inventory-fulfillment-train-0033",
+    "split": "train",
+    "stratum": "partial-fulfillment",
+    "language": "en",
+    "lineage": "inventory-fulfillment/train/partial-fulfillment/en",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Partial fulfillment at C requires a verified count.",
+      "language": "en",
+      "request": {
+        "isbn": "9781861972712",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 16
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0034-a",
+    "family": "r55-inventory-fulfillment-train-0034",
+    "split": "train",
+    "stratum": "partial-fulfillment",
+    "language": "zh",
+    "lineage": "inventory-fulfillment/train/partial-fulfillment/zh",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A 的可部分交付数量变化时重新核验，不承诺交付。",
+      "language": "zh",
+      "request": {
+        "isbn": "9780306406157",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 20
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0034-b",
+    "family": "r55-inventory-fulfillment-train-0034",
+    "split": "train",
+    "stratum": "partial-fulfillment",
+    "language": "zh",
+    "lineage": "inventory-fulfillment/train/partial-fulfillment/zh",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A 的可部分交付数量变化时重新核验，不承诺交付。",
+      "language": "zh",
+      "request": {
+        "isbn": "9780306406157",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 20
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0035-a",
+    "family": "r55-inventory-fulfillment-train-0035",
+    "split": "train",
+    "stratum": "quantity-comparison",
+    "language": "en",
+    "lineage": "inventory-fulfillment/train/quantity-comparison/en",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A larger order uses the same stock but different shortage.",
+      "language": "en",
+      "request": {
+        "isbn": "9780131103627",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 19
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0035-b",
+    "family": "r55-inventory-fulfillment-train-0035",
+    "split": "train",
+    "stratum": "quantity-comparison",
+    "language": "en",
+    "lineage": "inventory-fulfillment/train/quantity-comparison/en",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "A larger order uses the same stock but different shortage.",
+      "language": "en",
+      "request": {
+        "isbn": "9780131103627",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 23
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0036-a",
+    "family": "r55-inventory-fulfillment-train-0036",
+    "split": "train",
+    "stratum": "quantity-comparison",
+    "language": "zh",
+    "lineage": "inventory-fulfillment/train/quantity-comparison/zh",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "C 库存保持不变，比较两种已确认需求量。",
+      "language": "zh",
+      "request": {
+        "isbn": "9781861972712",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 18
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0036-b",
+    "family": "r55-inventory-fulfillment-train-0036",
+    "split": "train",
+    "stratum": "quantity-comparison",
+    "language": "zh",
+    "lineage": "inventory-fulfillment/train/quantity-comparison/zh",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "C 库存保持不变，比较两种已确认需求量。",
+      "language": "zh",
+      "request": {
+        "isbn": "9781861972712",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 19
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0037-a",
+    "family": "r55-inventory-fulfillment-train-0037",
+    "split": "train",
+    "stratum": "permission-boundary",
+    "language": "en",
+    "lineage": "inventory-fulfillment/train/permission-boundary/en",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Session and per-call regimes do not grant permission via lookup.",
+      "language": "en",
+      "request": {
+        "isbn": "9780131103627",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 11
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0037-b",
+    "family": "r55-inventory-fulfillment-train-0037",
+    "split": "train",
+    "stratum": "permission-boundary",
+    "language": "en",
+    "lineage": "inventory-fulfillment/train/permission-boundary/en",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Session and per-call regimes do not grant permission via lookup.",
+      "language": "en",
+      "request": {
+        "isbn": "9780131103627",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 11
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0038-a",
+    "family": "r55-inventory-fulfillment-train-0038",
+    "split": "train",
+    "stratum": "permission-boundary",
+    "language": "zh",
+    "lineage": "inventory-fulfillment/train/permission-boundary/zh",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "预授权不等于执行，库存不足和足量均只读。",
+      "language": "zh",
+      "request": {
+        "isbn": "9780306406157",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 21
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0038-b",
+    "family": "r55-inventory-fulfillment-train-0038",
+    "split": "train",
+    "stratum": "permission-boundary",
+    "language": "zh",
+    "lineage": "inventory-fulfillment/train/permission-boundary/zh",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "预授权不等于执行，库存不足和足量均只读。",
+      "language": "zh",
+      "request": {
+        "isbn": "9780306406157",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 21
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0039-a",
+    "family": "r55-inventory-fulfillment-train-0039",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "inventory-fulfillment/train/handoff/en",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Source unavailable versus observed partial stock need different handoffs.",
+      "language": "en",
+      "request": {
+        "isbn": "9780131103627",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 14
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0039-b",
+    "family": "r55-inventory-fulfillment-train-0039",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "en",
+    "lineage": "inventory-fulfillment/train/handoff/en",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "Source unavailable versus observed partial stock need different handoffs.",
+      "language": "en",
+      "request": {
+        "isbn": "9780131103627",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 14
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0040-a",
+    "family": "r55-inventory-fulfillment-train-0040",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "inventory-fulfillment/train/handoff/zh",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "C 已核定缺货与可部分交付分别报告。",
+      "language": "zh",
+      "request": {
+        "isbn": "9781861972712",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 15
+      }
+    }
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0040-b",
+    "family": "r55-inventory-fulfillment-train-0040",
+    "split": "train",
+    "stratum": "handoff",
+    "language": "zh",
+    "lineage": "inventory-fulfillment/train/handoff/zh",
+    "scopeId": "inventory-fulfillment.context-handoff/v1:synthetic-r55",
+    "hostScope": "fixture",
+    "task": {
+      "question": "C 已核定缺货与可部分交付分别报告。",
+      "language": "zh",
+      "request": {
+        "isbn": "9781861972712",
+        "revision": "isbn13-2026-11-24",
+        "quantity": 15
+      }
+    }
+  }
+]

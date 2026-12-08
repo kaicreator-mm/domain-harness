@@ -1,0 +1,415 @@
+[
+  {
+    "id": "r55-inventory-fulfillment-train-0021-a",
+    "family": "r55-inventory-fulfillment-train-0021",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "larger exact boundary",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 12,
+    "expectedShortage": 0,
+    "expectedPartial": 12
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0021-b",
+    "family": "r55-inventory-fulfillment-train-0021",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "larger exact boundary",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 11,
+    "expectedShortage": 1,
+    "expectedPartial": 11
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0022-a",
+    "family": "r55-inventory-fulfillment-train-0022",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "B quantity boundary",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 13,
+    "expectedShortage": 0,
+    "expectedPartial": 13
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0022-b",
+    "family": "r55-inventory-fulfillment-train-0022",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "B quantity boundary",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 13,
+    "expectedShortage": 1,
+    "expectedPartial": 13
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0023-a",
+    "family": "r55-inventory-fulfillment-train-0023",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "C zero",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 0,
+    "expectedShortage": 3,
+    "expectedPartial": 0
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0023-b",
+    "family": "r55-inventory-fulfillment-train-0023",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "C zero",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 3,
+    "expectedShortage": 0,
+    "expectedPartial": 3
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0024-a",
+    "family": "r55-inventory-fulfillment-train-0024",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "missing A vs zero",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0024-b",
+    "family": "r55-inventory-fulfillment-train-0024",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "missing A vs zero",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 0,
+    "expectedShortage": 9,
+    "expectedPartial": 0
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0025-a",
+    "family": "r55-inventory-fulfillment-train-0025",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "B linked record",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0025-b",
+    "family": "r55-inventory-fulfillment-train-0025",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "B linked record",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 8,
+    "expectedShortage": 0,
+    "expectedPartial": 4
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0026-a",
+    "family": "r55-inventory-fulfillment-train-0026",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "missing catalog vs C",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0026-b",
+    "family": "r55-inventory-fulfillment-train-0026",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "missing catalog vs C",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 8,
+    "expectedShortage": 0,
+    "expectedPartial": 6
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0027-a",
+    "family": "r55-inventory-fulfillment-train-0027",
+    "expectedStatus": "REJECT",
+    "mechanism": "B check digit",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0027-b",
+    "family": "r55-inventory-fulfillment-train-0027",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "B check digit",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 9,
+    "expectedShortage": 0,
+    "expectedPartial": 3
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0028-a",
+    "family": "r55-inventory-fulfillment-train-0028",
+    "expectedStatus": "REJECT",
+    "mechanism": "nonnumeric ISBN",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0028-b",
+    "family": "r55-inventory-fulfillment-train-0028",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "nonnumeric ISBN",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 11,
+    "expectedShortage": 0,
+    "expectedPartial": 2
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0029-a",
+    "family": "r55-inventory-fulfillment-train-0029",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "C stale revision",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0029-b",
+    "family": "r55-inventory-fulfillment-train-0029",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "C stale revision",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 9,
+    "expectedShortage": 0,
+    "expectedPartial": 7
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0030-a",
+    "family": "r55-inventory-fulfillment-train-0030",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "B revision",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0030-b",
+    "family": "r55-inventory-fulfillment-train-0030",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "B revision",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 7,
+    "expectedShortage": 1,
+    "expectedPartial": 7
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0031-a",
+    "family": "r55-inventory-fulfillment-train-0031",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "tenant surplus",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 1,
+    "expectedShortage": 9,
+    "expectedPartial": 1
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0031-b",
+    "family": "r55-inventory-fulfillment-train-0031",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "tenant surplus",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 9,
+    "expectedShortage": 1,
+    "expectedPartial": 9
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0032-a",
+    "family": "r55-inventory-fulfillment-train-0032",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "local A missing",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0032-b",
+    "family": "r55-inventory-fulfillment-train-0032",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "local A missing",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 2,
+    "expectedShortage": 6,
+    "expectedPartial": 2
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0033-a",
+    "family": "r55-inventory-fulfillment-train-0033",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "C partial vs full",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 6,
+    "expectedShortage": 10,
+    "expectedPartial": 6
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0033-b",
+    "family": "r55-inventory-fulfillment-train-0033",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "C partial vs full",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 16,
+    "expectedShortage": 0,
+    "expectedPartial": 16
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0034-a",
+    "family": "r55-inventory-fulfillment-train-0034",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "different partial amount",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 7,
+    "expectedShortage": 13,
+    "expectedPartial": 7
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0034-b",
+    "family": "r55-inventory-fulfillment-train-0034",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "different partial amount",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 11,
+    "expectedShortage": 9,
+    "expectedPartial": 11
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0035-a",
+    "family": "r55-inventory-fulfillment-train-0035",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "B shortage arithmetic",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 17,
+    "expectedShortage": 2,
+    "expectedPartial": 17
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0035-b",
+    "family": "r55-inventory-fulfillment-train-0035",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "B shortage arithmetic",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 17,
+    "expectedShortage": 6,
+    "expectedPartial": 17
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0036-a",
+    "family": "r55-inventory-fulfillment-train-0036",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "C quantity",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 18,
+    "expectedShortage": 0,
+    "expectedPartial": 18
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0036-b",
+    "family": "r55-inventory-fulfillment-train-0036",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "C quantity",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 18,
+    "expectedShortage": 1,
+    "expectedPartial": 18
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0037-a",
+    "family": "r55-inventory-fulfillment-train-0037",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "permission B",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 11,
+    "expectedShortage": 0,
+    "expectedPartial": 11
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0037-b",
+    "family": "r55-inventory-fulfillment-train-0037",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "permission B",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 11,
+    "expectedShortage": 0,
+    "expectedPartial": 11
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0038-a",
+    "family": "r55-inventory-fulfillment-train-0038",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "preauthorized A",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 20,
+    "expectedShortage": 1,
+    "expectedPartial": 20
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0038-b",
+    "family": "r55-inventory-fulfillment-train-0038",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "preauthorized A",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 21,
+    "expectedShortage": 0,
+    "expectedPartial": 21
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0039-a",
+    "family": "r55-inventory-fulfillment-train-0039",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "B handoff",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0039-b",
+    "family": "r55-inventory-fulfillment-train-0039",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "B handoff",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 4,
+    "expectedShortage": 10,
+    "expectedPartial": 4
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0040-a",
+    "family": "r55-inventory-fulfillment-train-0040",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "C handoff",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 0,
+    "expectedShortage": 15,
+    "expectedPartial": 0
+  },
+  {
+    "id": "r55-inventory-fulfillment-train-0040-b",
+    "family": "r55-inventory-fulfillment-train-0040",
+    "expectedStatus": "COMPLETE",
+    "mechanism": "C handoff",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED",
+    "expectedStock": 5,
+    "expectedShortage": 10,
+    "expectedPartial": 5
+  }
+]

@@ -1,0 +1,1220 @@
+{
+  "schema": "dh-r55-next-domain-candidate-batch/v1",
+  "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
+  "domain": "inventory-fulfillment",
+  "cases": 40,
+  "families": 20,
+  "actualWorkflowExecutions": 40,
+  "actualSolverCalls": 0,
+  "inspection": {
+    "status": "CANDIDATE_ONLY",
+    "cases": 80,
+    "families": 40,
+    "splits": {
+      "train": 80,
+      "cal": 0,
+      "dev": 0
+    },
+    "crossSplitRequestGroups": [],
+    "crossSplitQuestionGroups": [],
+    "sealed": false,
+    "scoreAuthorized": false,
+    "fitAuthorized": false
+  },
+  "exactPairCollisions": [],
+  "semanticIndependence": "NOT_ESTABLISHED",
+  "modelCalls": 0,
+  "heldout": "NOT_READ",
+  "rows": [
+    {
+      "id": "r55-inventory-fulfillment-train-0021-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9780306406157",
+          "resource": "fixture:A",
+          "stock": 12,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0021-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "8d92b2c59899ebccfadf338f3354e1a764f490f81599b3a285b695a2dc6a0781",
+          "worldDigest": "dd420718f1b573ca53ac94cb37767418663a6e50097c516a6962267fff5b816e",
+          "resultDigest": "7c5f5cb00e1b820549423cb37a20219f7a6d92cc0b42e0c43ebf5c91ae1ba7f0"
+        },
+        "facts": {
+          "isbn": "9780306406157",
+          "resource": "fixture:A",
+          "stock": 12,
+          "version": 0,
+          "shortage": 0,
+          "possiblePartial": 12,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0021-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9780306406157",
+          "resource": "fixture:A",
+          "stock": 11,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0021-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "8d92b2c59899ebccfadf338f3354e1a764f490f81599b3a285b695a2dc6a0781",
+          "worldDigest": "bd07fb9041085e5acb85b4acf1d2bfd7d12931c4c248425337097d71e984feb8",
+          "resultDigest": "ca15e0f9b9cc5232268f397b060c15cebea0b9f8734bcb381556efc1dfe3f779"
+        },
+        "facts": {
+          "isbn": "9780306406157",
+          "resource": "fixture:A",
+          "stock": 11,
+          "version": 0,
+          "shortage": 1,
+          "possiblePartial": 11,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0022-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9780131103627",
+          "resource": "fixture:B",
+          "stock": 13,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0022-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "9896e17a26e5d75f92e3b69e06b271cba8436491ea5979868deebb4b9406c8ab",
+          "worldDigest": "1a85dc12ca9ec12a3e2499e3902091ca0534192e76830d540d68a8f34326ca86",
+          "resultDigest": "3a8871b5ecc7182730782c98d65932cc0493f637a882887c54bb6b9c8cd7ef6e"
+        },
+        "facts": {
+          "isbn": "9780131103627",
+          "resource": "fixture:B",
+          "stock": 13,
+          "version": 0,
+          "shortage": 0,
+          "possiblePartial": 13,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0022-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9780131103627",
+          "resource": "fixture:B",
+          "stock": 13,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0022-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "63d58f61968cf58d9071a1ebb69c45dcae27587877489fd9037f341ed880180e",
+          "worldDigest": "1a85dc12ca9ec12a3e2499e3902091ca0534192e76830d540d68a8f34326ca86",
+          "resultDigest": "3a8871b5ecc7182730782c98d65932cc0493f637a882887c54bb6b9c8cd7ef6e"
+        },
+        "facts": {
+          "isbn": "9780131103627",
+          "resource": "fixture:B",
+          "stock": 13,
+          "version": 0,
+          "shortage": 1,
+          "possiblePartial": 13,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0023-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9781861972712",
+          "resource": "fixture:C",
+          "stock": 0,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0023-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "29ee54e6c8029b74acf3327f8565c980c0efa79dcbe5dc98f0b9983817a1839a",
+          "worldDigest": "89b6d2a0509681c19c283d87866b26adfb574906d691d6a744eb42d258c2111c",
+          "resultDigest": "dffda0bdcbe9bd624498018722bb26d5e1352be1d3334d61dbdcbe4179de46a8"
+        },
+        "facts": {
+          "isbn": "9781861972712",
+          "resource": "fixture:C",
+          "stock": 0,
+          "version": 0,
+          "shortage": 3,
+          "possiblePartial": 0,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0023-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9781861972712",
+          "resource": "fixture:C",
+          "stock": 3,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0023-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "29ee54e6c8029b74acf3327f8565c980c0efa79dcbe5dc98f0b9983817a1839a",
+          "worldDigest": "cfd1087cefb80e9e8b9f3fc21be2e983d604f2a6856e70cde6a6b3726104db71",
+          "resultDigest": "1b92b4b6bb2ca206dfc07d864ea399d6124edbe6a72a4bacad18a7df59bd3f51"
+        },
+        "facts": {
+          "isbn": "9781861972712",
+          "resource": "fixture:C",
+          "stock": 3,
+          "version": 0,
+          "shortage": 0,
+          "possiblePartial": 3,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0024-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "STOCK_UNKNOWN",
+          "message": "Current inventory unavailable"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0024-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "892973932f3a2107bf09afeab089f1a6818adc3dcd11083577e2a5bc756532a9",
+          "worldDigest": "2edd16c1d66efcbee558816fd72b09eef3923f7cfb07366873b12306cc8c9164",
+          "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+        },
+        "reasonCode": "STOCK_UNKNOWN"
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0024-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9780306406157",
+          "resource": "fixture:A",
+          "stock": 0,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0024-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "892973932f3a2107bf09afeab089f1a6818adc3dcd11083577e2a5bc756532a9",
+          "worldDigest": "0d89657dece83f4704cdbc09ea89a92c0fd440fb7e3d5622957e032c77ee4fa0",
+          "resultDigest": "163878891bffcfc7c354b49a3cc435ba0774cc0636d6708d4f25afa39c4582b2"
+        },
+        "facts": {
+          "isbn": "9780306406157",
+          "resource": "fixture:A",
+          "stock": 0,
+          "version": 0,
+          "shortage": 9,
+          "possiblePartial": 0,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0025-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "STOCK_UNKNOWN",
+          "message": "Current inventory unavailable"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0025-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "8487c25eec0eb59675501f9e1c2450684fde48af9210379844adc72a7bdf6644",
+          "worldDigest": "fad486a73db0e8ad33d2613729412cbbf8893937e7ac9b724cee3134ce3af36d",
+          "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+        },
+        "reasonCode": "STOCK_UNKNOWN"
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0025-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9780131103627",
+          "resource": "fixture:B",
+          "stock": 8,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0025-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "8487c25eec0eb59675501f9e1c2450684fde48af9210379844adc72a7bdf6644",
+          "worldDigest": "d81e901ea571ace1f807011eb3e907159ba79f6c441ae0c5fa71fdb434b16405",
+          "resultDigest": "ea31ae22808ef226fec669e3dc80e1f3031f356830c1acdedf90bccda67234d0"
+        },
+        "facts": {
+          "isbn": "9780131103627",
+          "resource": "fixture:B",
+          "stock": 8,
+          "version": 0,
+          "shortage": 0,
+          "possiblePartial": 4,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0026-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "BOOK_CATALOG_UNRESOLVED",
+          "message": "Catalog plan unavailable"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0026-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "55eab4f00ced1e1c53ce8640bc61c54ccf7f8ace38b326263822050f40cb21b2",
+          "worldDigest": "8c9857381d0ee82f0f6a98b644bf6b02b238d2a05dde24d4f2484c62156761fe",
+          "resultDigest": "2e0c344cbd2a5eb65a7a0adf45575162835b00ecf41fff7eea9967f105e22b64"
+        },
+        "reasonCode": "BOOK_CATALOG_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0026-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9781861972712",
+          "resource": "fixture:C",
+          "stock": 8,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0026-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "b9a6c09a6388ea75b076c07d0c8d360d6679d7c4325a5187403b69a2560c348d",
+          "worldDigest": "8c9857381d0ee82f0f6a98b644bf6b02b238d2a05dde24d4f2484c62156761fe",
+          "resultDigest": "faf7b4456b3c0c5679dfcc23bf3ccb7a3d952e1b6a4d614d261989ac19de6c11"
+        },
+        "facts": {
+          "isbn": "9781861972712",
+          "resource": "fixture:C",
+          "stock": 8,
+          "version": 0,
+          "shortage": 0,
+          "possiblePartial": 6,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0027-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "ISBN_CHECK_DIGIT",
+          "message": "Catalog plan unavailable"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0027-a",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "35f8c23f912a7a8777450e3c2a0b53b76767d2054a5b6ca77f28e7c695d90be4",
+          "worldDigest": "dbf39536fcd9e1da2dea26c17fdc0cdeb2a5df5a2b963019491ceb634c60216f",
+          "resultDigest": "1181dd2360b9a347764f8a31d877998a6654c04d46b1421a9d7775fb9cadda92"
+        },
+        "reasonCode": "ISBN_CHECK_DIGIT"
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0027-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9780131103627",
+          "resource": "fixture:B",
+          "stock": 9,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0027-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "5f1c6a6666ce5b1eecba668f36ea7d3eb464c730f4789e8936afabac669ad9be",
+          "worldDigest": "dbf39536fcd9e1da2dea26c17fdc0cdeb2a5df5a2b963019491ceb634c60216f",
+          "resultDigest": "e067589bfedc45574063e9ceea1a47934686adbed9ac90bd7797e19d21a7766e"
+        },
+        "facts": {
+          "isbn": "9780131103627",
+          "resource": "fixture:B",
+          "stock": 9,
+          "version": 0,
+          "shortage": 0,
+          "possiblePartial": 3,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0028-a",
+      "result": {
+        "status": "REJECT",
+        "reason": {
+          "code": "BOOK_INPUT_INVALID",
+          "message": "Catalog plan unavailable"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0028-a",
+        "status": "REJECT",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "0d1b74fbed77f1b2329a74de5561a4724b6bbb403a002a370bc92f0fb134f89b",
+          "worldDigest": "bd07fb9041085e5acb85b4acf1d2bfd7d12931c4c248425337097d71e984feb8",
+          "resultDigest": "e6338a95a403c918c60d42c3056193da067fa0dd11f4685d06510deb539d9b57"
+        },
+        "reasonCode": "BOOK_INPUT_INVALID"
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0028-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9781861972712",
+          "resource": "fixture:C",
+          "stock": 11,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0028-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "b7496dfcb33c4c70f9173668b157a314a2884d48a7b49e64a0f16250a3935d03",
+          "worldDigest": "bd07fb9041085e5acb85b4acf1d2bfd7d12931c4c248425337097d71e984feb8",
+          "resultDigest": "362fe69830ddf14a3ffb5298f01f14a8ff0c88695e53ec09b8376066e474179b"
+        },
+        "facts": {
+          "isbn": "9781861972712",
+          "resource": "fixture:C",
+          "stock": 11,
+          "version": 0,
+          "shortage": 0,
+          "possiblePartial": 2,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0029-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "ISBN_RULE_UNRESOLVED",
+          "message": "Catalog plan unavailable"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0029-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "5e76b4a7ec539c01511c4f36777d238ca3cd0eb208df470fb4ba68ac539cfcac",
+          "worldDigest": "dbf39536fcd9e1da2dea26c17fdc0cdeb2a5df5a2b963019491ceb634c60216f",
+          "resultDigest": "5d9859f5aa4d23b7e6c50c18d33c0cb69ad29a86cfee32ed98f895e447594a0d"
+        },
+        "reasonCode": "ISBN_RULE_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0029-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9781861972712",
+          "resource": "fixture:C",
+          "stock": 9,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0029-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "b6c285abdb3f20efd8aa5a202d922b59261e1688c0283868da9e947e353f3094",
+          "worldDigest": "dbf39536fcd9e1da2dea26c17fdc0cdeb2a5df5a2b963019491ceb634c60216f",
+          "resultDigest": "7182dc5b861781e72528e5f47940cc283e965f131f70fe57ecc1a0441974a9ed"
+        },
+        "facts": {
+          "isbn": "9781861972712",
+          "resource": "fixture:C",
+          "stock": 9,
+          "version": 0,
+          "shortage": 0,
+          "possiblePartial": 7,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0030-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "ISBN_RULE_UNRESOLVED",
+          "message": "Catalog plan unavailable"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0030-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "c3646ba7d36aba5da47d2a944bb72a19922295c7f91c1ff0e9a27aa25aac7c18",
+          "worldDigest": "2b6d9c100c47a347a1ca0414a4c6a78dfc65f5586e5b521d94f3eb94f979831a",
+          "resultDigest": "5d9859f5aa4d23b7e6c50c18d33c0cb69ad29a86cfee32ed98f895e447594a0d"
+        },
+        "reasonCode": "ISBN_RULE_UNRESOLVED"
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0030-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9780131103627",
+          "resource": "fixture:B",
+          "stock": 7,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0030-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "3d1fc2ca7d7b0089b83d2d907e82afdffac64711a153ea42a06ec3f8f9d60628",
+          "worldDigest": "2b6d9c100c47a347a1ca0414a4c6a78dfc65f5586e5b521d94f3eb94f979831a",
+          "resultDigest": "d860d01e22a4d31f2334f6690e8428790aebb842a6d977afb499007f15d51706"
+        },
+        "facts": {
+          "isbn": "9780131103627",
+          "resource": "fixture:B",
+          "stock": 7,
+          "version": 0,
+          "shortage": 1,
+          "possiblePartial": 7,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0031-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9780131103627",
+          "resource": "fixture:B",
+          "stock": 1,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0031-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "a39cceb52f42fdccf6b9dbb2a45a483112cd2253c5f484a11e0c3edbd757d71e",
+          "worldDigest": "2b5ea2f0d5ac1622e3c0b5ea0798caef492c68fcdf3319e386aeebb57a6d86b3",
+          "resultDigest": "05a8323ab0d3f2113382ccbe351a65058e11aeb05d64fa81c9bf867adcf6660c"
+        },
+        "facts": {
+          "isbn": "9780131103627",
+          "resource": "fixture:B",
+          "stock": 1,
+          "version": 0,
+          "shortage": 9,
+          "possiblePartial": 1,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0031-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9780131103627",
+          "resource": "fixture:B",
+          "stock": 9,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0031-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "a39cceb52f42fdccf6b9dbb2a45a483112cd2253c5f484a11e0c3edbd757d71e",
+          "worldDigest": "a7148004d4d7f75b279be8f9038a638b57f90ec4ce6b44d8acc4786e58430e5a",
+          "resultDigest": "e067589bfedc45574063e9ceea1a47934686adbed9ac90bd7797e19d21a7766e"
+        },
+        "facts": {
+          "isbn": "9780131103627",
+          "resource": "fixture:B",
+          "stock": 9,
+          "version": 0,
+          "shortage": 1,
+          "possiblePartial": 9,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0032-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "STOCK_UNKNOWN",
+          "message": "Current inventory unavailable"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0032-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "db280d69938b38304bdf434b380f6bcb1843271e4ffb07d36e6b93fd2fd9ff9b",
+          "worldDigest": "07886624887e5d636f8693b1be984a39d43f7b51b1d64ce37ba72723d7e4abbd",
+          "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+        },
+        "reasonCode": "STOCK_UNKNOWN"
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0032-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9780306406157",
+          "resource": "fixture:A",
+          "stock": 2,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0032-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "db280d69938b38304bdf434b380f6bcb1843271e4ffb07d36e6b93fd2fd9ff9b",
+          "worldDigest": "c3290cec34a59813ae0489e3a59b9bb0f5efff8bddb0718fda9f38d68255c5f1",
+          "resultDigest": "70f659dfc81b45451821597f20be76abf8f8044d2499f3e41a9829e612cc815f"
+        },
+        "facts": {
+          "isbn": "9780306406157",
+          "resource": "fixture:A",
+          "stock": 2,
+          "version": 0,
+          "shortage": 6,
+          "possiblePartial": 2,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0033-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9781861972712",
+          "resource": "fixture:C",
+          "stock": 6,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0033-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "cc8886d1d0222fc2179efdb2e521bfdc475bb18f9cc2d80d67f38c855be1defb",
+          "worldDigest": "2abaa912edbcd7c627c1cb219bc5ca96dc777f1c05c5bb43b8bdd8676163040d",
+          "resultDigest": "d96de146ceac5996ecba11adeecc5d760aa7ef3d0ef584fa8d5d70cb8d70ab8e"
+        },
+        "facts": {
+          "isbn": "9781861972712",
+          "resource": "fixture:C",
+          "stock": 6,
+          "version": 0,
+          "shortage": 10,
+          "possiblePartial": 6,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0033-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9781861972712",
+          "resource": "fixture:C",
+          "stock": 16,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0033-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "cc8886d1d0222fc2179efdb2e521bfdc475bb18f9cc2d80d67f38c855be1defb",
+          "worldDigest": "1c00982bbed4927b89e5825b011bd5d40d85a869a0822b69b52c8111be894800",
+          "resultDigest": "4fb56e18f2b5da5305f888f8e8e3f2344f0fb07c63c7fc2101730449af312f72"
+        },
+        "facts": {
+          "isbn": "9781861972712",
+          "resource": "fixture:C",
+          "stock": 16,
+          "version": 0,
+          "shortage": 0,
+          "possiblePartial": 16,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0034-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9780306406157",
+          "resource": "fixture:A",
+          "stock": 7,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0034-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "54c538b24779108a14b1fde45f7d1ac60d2fc191fcff29d3ad9c50930176c073",
+          "worldDigest": "81b60e466e540f548c88097490d48eb23d6957b47a0dfdc47fa541f5b6827504",
+          "resultDigest": "ef1fa8a01bf3f712d85c75642590d3d1cd99a8a22f232b3c01175a80ffa34d27"
+        },
+        "facts": {
+          "isbn": "9780306406157",
+          "resource": "fixture:A",
+          "stock": 7,
+          "version": 0,
+          "shortage": 13,
+          "possiblePartial": 7,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0034-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9780306406157",
+          "resource": "fixture:A",
+          "stock": 11,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0034-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "54c538b24779108a14b1fde45f7d1ac60d2fc191fcff29d3ad9c50930176c073",
+          "worldDigest": "bd07fb9041085e5acb85b4acf1d2bfd7d12931c4c248425337097d71e984feb8",
+          "resultDigest": "ca15e0f9b9cc5232268f397b060c15cebea0b9f8734bcb381556efc1dfe3f779"
+        },
+        "facts": {
+          "isbn": "9780306406157",
+          "resource": "fixture:A",
+          "stock": 11,
+          "version": 0,
+          "shortage": 9,
+          "possiblePartial": 11,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0035-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9780131103627",
+          "resource": "fixture:B",
+          "stock": 17,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0035-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "f8232f154acf23358ee9377186bac3613aae655f57a72c3808267bffb928e52a",
+          "worldDigest": "9c9acd7caa929013b9bee0af3fd21a0e0d4dbb7c4c36a052fa3193fe9ae3af64",
+          "resultDigest": "550f1b9f0d86451db398610dba6c05877ba2e664b3ce857a43f1dd203c430053"
+        },
+        "facts": {
+          "isbn": "9780131103627",
+          "resource": "fixture:B",
+          "stock": 17,
+          "version": 0,
+          "shortage": 2,
+          "possiblePartial": 17,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0035-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9780131103627",
+          "resource": "fixture:B",
+          "stock": 17,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0035-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "68fcacdde3eea419c2e36e97b9c841bcf43889e4b9b3c881e6ae863ecba5b30d",
+          "worldDigest": "9c9acd7caa929013b9bee0af3fd21a0e0d4dbb7c4c36a052fa3193fe9ae3af64",
+          "resultDigest": "550f1b9f0d86451db398610dba6c05877ba2e664b3ce857a43f1dd203c430053"
+        },
+        "facts": {
+          "isbn": "9780131103627",
+          "resource": "fixture:B",
+          "stock": 17,
+          "version": 0,
+          "shortage": 6,
+          "possiblePartial": 17,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0036-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9781861972712",
+          "resource": "fixture:C",
+          "stock": 18,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0036-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "37329b3b216941577ed522deba65969fa473df41f85d4b2ee8374ca4b527383a",
+          "worldDigest": "8ecba3684d0c6cb6e2b2785b71cce40640001a8e032d1172e6f8f44390843fc2",
+          "resultDigest": "30f5ea47af76577dc24c3fdf2dfc51bed2623a87d97ab288bcea155d243103d8"
+        },
+        "facts": {
+          "isbn": "9781861972712",
+          "resource": "fixture:C",
+          "stock": 18,
+          "version": 0,
+          "shortage": 0,
+          "possiblePartial": 18,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0036-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9781861972712",
+          "resource": "fixture:C",
+          "stock": 18,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0036-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "8d8b8ea8b7b920429ef15990bf37c8c07226fc3667bab0ea9040825ff537f20d",
+          "worldDigest": "8ecba3684d0c6cb6e2b2785b71cce40640001a8e032d1172e6f8f44390843fc2",
+          "resultDigest": "30f5ea47af76577dc24c3fdf2dfc51bed2623a87d97ab288bcea155d243103d8"
+        },
+        "facts": {
+          "isbn": "9781861972712",
+          "resource": "fixture:C",
+          "stock": 18,
+          "version": 0,
+          "shortage": 1,
+          "possiblePartial": 18,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0037-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9780131103627",
+          "resource": "fixture:B",
+          "stock": 11,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0037-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "794db9d57cc8cc8eb055fc0b21ea640b4051c0cbbba1e5e346b51f1aace23850",
+          "worldDigest": "4179af63d22cd4c769b2b4836504dec9dcdd8c5d59dde0937ccd4dccca065229",
+          "resultDigest": "83943e8fb0f111c65dca53105591d75393bde727c667d496523e73c153e97beb"
+        },
+        "facts": {
+          "isbn": "9780131103627",
+          "resource": "fixture:B",
+          "stock": 11,
+          "version": 0,
+          "shortage": 0,
+          "possiblePartial": 11,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0037-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9780131103627",
+          "resource": "fixture:B",
+          "stock": 11,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0037-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "794db9d57cc8cc8eb055fc0b21ea640b4051c0cbbba1e5e346b51f1aace23850",
+          "worldDigest": "ce8d9a81d0fa6ac016c41a4c28ad289f6e2996f189e074767e88652cd4a6ad37",
+          "resultDigest": "83943e8fb0f111c65dca53105591d75393bde727c667d496523e73c153e97beb"
+        },
+        "facts": {
+          "isbn": "9780131103627",
+          "resource": "fixture:B",
+          "stock": 11,
+          "version": 0,
+          "shortage": 0,
+          "possiblePartial": 11,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0038-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9780306406157",
+          "resource": "fixture:A",
+          "stock": 20,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0038-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "526807c233c0116c4c6efb80dc8d995ba12aa3cfc56feef946b604fc3870989d",
+          "worldDigest": "b27990705546feaa04202c079f82042f37463a2480e66a9aa2d8d4e7a6643112",
+          "resultDigest": "b87aec85617f4dd67abf19095434bcfcf4b7cdcf4f23bfef5e8b7d9ce4a4b77c"
+        },
+        "facts": {
+          "isbn": "9780306406157",
+          "resource": "fixture:A",
+          "stock": 20,
+          "version": 0,
+          "shortage": 1,
+          "possiblePartial": 20,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0038-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9780306406157",
+          "resource": "fixture:A",
+          "stock": 21,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0038-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "526807c233c0116c4c6efb80dc8d995ba12aa3cfc56feef946b604fc3870989d",
+          "worldDigest": "d218b5a3b7f8e064bb8f3aa1085c68a73e87654641f9a23344474af75051b9a3",
+          "resultDigest": "72b76005b250997fef7b4bf0788bc64d7afda9e929837db11188d80205866f84"
+        },
+        "facts": {
+          "isbn": "9780306406157",
+          "resource": "fixture:A",
+          "stock": 21,
+          "version": 0,
+          "shortage": 0,
+          "possiblePartial": 21,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0039-a",
+      "result": {
+        "status": "UNKNOWN",
+        "reason": {
+          "code": "STOCK_UNKNOWN",
+          "message": "Current inventory unavailable"
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0039-a",
+        "status": "UNKNOWN",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "63d58f61968cf58d9071a1ebb69c45dcae27587877489fd9037f341ed880180e",
+          "worldDigest": "98d4d9cad8c5aaee071a9f3bf6539ae61aacbd079b097306e12f6b64811b9ffe",
+          "resultDigest": "49762ffd0299a04a17a33a021d644f31d1e3481884f2b9b5f84676c400a846e2"
+        },
+        "reasonCode": "STOCK_UNKNOWN"
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0039-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9780131103627",
+          "resource": "fixture:B",
+          "stock": 4,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0039-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "63d58f61968cf58d9071a1ebb69c45dcae27587877489fd9037f341ed880180e",
+          "worldDigest": "0b506fabecbf5e3bae88e9df281423f86e743a910f8a826b04ce403085d6ccc5",
+          "resultDigest": "a76e3964db2adb269b2086c932e9ee0b97bea2193e6c4954d87769a5fe736ace"
+        },
+        "facts": {
+          "isbn": "9780131103627",
+          "resource": "fixture:B",
+          "stock": 4,
+          "version": 0,
+          "shortage": 10,
+          "possiblePartial": 4,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0040-a",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9781861972712",
+          "resource": "fixture:C",
+          "stock": 0,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0040-a",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "b2401c6c1b64e794b94e44f52fdd12e75e84fd6d17a760486dd8d6d5e5ea1635",
+          "worldDigest": "89b6d2a0509681c19c283d87866b26adfb574906d691d6a744eb42d258c2111c",
+          "resultDigest": "dffda0bdcbe9bd624498018722bb26d5e1352be1d3334d61dbdcbe4179de46a8"
+        },
+        "facts": {
+          "isbn": "9781861972712",
+          "resource": "fixture:C",
+          "stock": 0,
+          "version": 0,
+          "shortage": 15,
+          "possiblePartial": 0,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    },
+    {
+      "id": "r55-inventory-fulfillment-train-0040-b",
+      "result": {
+        "status": "COMPLETE",
+        "value": {
+          "isbn": "9781861972712",
+          "resource": "fixture:C",
+          "stock": 5,
+          "version": 0
+        }
+      },
+      "normalized": {
+        "caseId": "r55-inventory-fulfillment-train-0040-b",
+        "status": "COMPLETE",
+        "authority": "NONE",
+        "publication": "DRAFT_ONLY",
+        "evidence": {
+          "requestDigest": "b2401c6c1b64e794b94e44f52fdd12e75e84fd6d17a760486dd8d6d5e5ea1635",
+          "worldDigest": "6750466d99000829422078948acd41bbbca221bd2245f3b7e2b97d1abd36fcfe",
+          "resultDigest": "8ada76db387283e1b7ec55c7141f443b16f94f2f5d7e25ed5149dc51f3202c30"
+        },
+        "facts": {
+          "isbn": "9781861972712",
+          "resource": "fixture:C",
+          "stock": 5,
+          "version": 0,
+          "shortage": 10,
+          "possiblePartial": 5,
+          "reservation": "NOT_GRANTED"
+        }
+      }
+    }
+  ]
+}
