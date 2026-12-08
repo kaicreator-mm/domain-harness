@@ -1,0 +1,108 @@
+{
+  "schema": "dh-r54-real-model-runtime-readiness/v1",
+  "status": "STATIC_ASSETS_VERIFIED_GPU_IDLE_SNAPSHOT_DISPATCH_BLOCKED",
+  "reviewedHead": "e5a59cce314d5da05dde38708b1d1e25681a3afd",
+  "activeDAG": "R5.3",
+  "canonicalBlob": "a3cf0b2400339a431298c43aa4f932a7ca1b6872",
+  "review": {
+    "issue": 1861,
+    "latestComment": 7506745970,
+    "exactIndependentAcceptance": "NOT_POSTED",
+    "activation": "NOT_AUTHORIZED"
+  },
+  "device": {
+    "job": "job_01M9A79ST00092Y4YP66D7DAVH",
+    "name": "Tesla V100-SXM2-16GB",
+    "totalMiB": 16384,
+    "usedMiB": 0,
+    "freeMiB": 16145,
+    "utilizationPercent": 0,
+    "computeProcesses": 0,
+    "scope": "SNAPSHOT_NOT_RESERVATION"
+  },
+  "assets": {
+    "job": "job_01M9A7BHXT00PDS8GYFYDFHESJ",
+    "exitCode": 0,
+    "actual": [
+      {
+        "name": "minicpm5-2b",
+        "bytes": 1561318368,
+        "sha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+        "seconds": 2.6965954069983127,
+        "status": "PASS_READ_ONLY"
+      },
+      {
+        "name": "gemma-4-12b",
+        "bytes": 6975879296,
+        "sha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+        "seconds": 12.171528380000382,
+        "status": "PASS_READ_ONLY"
+      },
+      {
+        "name": "minicpm5-15b-a2.5b",
+        "bytes": 9115883936,
+        "sha256": "658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523",
+        "seconds": 16.148488692000683,
+        "status": "PASS_READ_ONLY"
+      },
+      {
+        "name": "llama-server",
+        "bytes": 16656,
+        "sha256": "b01c68df73e1d48b63e8f03c8ce161e47a256fff505ecf68909ba0be91a5f147",
+        "seconds": 0.0002195960005337838,
+        "status": "PASS_READ_ONLY"
+      },
+      {
+        "name": "runtime-source-archive",
+        "bytes": 39962391,
+        "sha256": "7fdf56c296e71e322b09c77b79f7d6a74ad7ada96ed3785a0f35377b8204916b",
+        "seconds": 0.06935432300087996,
+        "status": "PASS_READ_ONLY"
+      },
+      {
+        "name": "runtime-linkage-receipt",
+        "bytes": 3819,
+        "sha256": "e7bd050a6d486f2d325777ba2ce85356fbae6df624dee4f7917b9ea7a1ada75b",
+        "seconds": 0.0008006839998415671,
+        "status": "PASS_READ_ONLY"
+      }
+    ]
+  },
+  "linkage": {
+    "job": "job_01M9A7DDTE00XDSTVWGWP3V7GD",
+    "exitCode": 0,
+    "status": "STATIC_LINKAGE_PASS",
+    "libraries": 22,
+    "sharedLocksReadOnly": "AVAILABLE_AT_CHECK",
+    "exclusiveLease": "NOT_ACQUIRED",
+    "gpu": "NOT_RUN",
+    "fit": "NOT_RUN"
+  },
+  "pendingDispatch": {
+    "model": "minicpm5-2b",
+    "question": "Can the exact Q4 model load and generate with all weights and KV resident on SM70, at 4096 context, one slot, actual long prompt >=2048, and clean unload/reload?",
+    "proposedLimitsNotActive": {
+      "maxRuntimeBuildAttempts": 1,
+      "maxGPUAttempts": 2,
+      "maxGPUWallSeconds": 900,
+      "maxContextTokens": 4096,
+      "maxConcurrency": 1,
+      "minimumVramHeadroomBytes": 1073741824
+    },
+    "run": "NOT_DISPATCHED",
+    "remainingPrerequisites": [
+      "Exact independent verdict on R5.4 current reviewed HEAD and affected ADS activation, or a legitimate exact current R5.3 MC02 residual with authorized per-scope dispatch",
+      "Actual current finite dispatch contract and exclusive shared GPU lease acquired only during actual execution"
+    ],
+    "stop": "No cost-bearing work merely because device is idle. No old 15B budget transfer."
+  },
+  "experience": {
+    "id": "E34",
+    "method": "Reuse verified model artifacts and existing SM70 runtime; rehash full payloads, binary, archive, and all linked libraries before real dispatch. Separate instantaneous device availability from legal dispatch and exclusive lease. Avoid redundant CPU research when preparation complete."
+  },
+  "newGPU": "NOT_RUN",
+  "newFit": "NOT_RUN",
+  "qualification": "NOT_QUALIFIED",
+  "heldout": "NOT_READ",
+  "integration": "Evidence branch only"
+}
