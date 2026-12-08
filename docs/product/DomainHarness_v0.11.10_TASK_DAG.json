@@ -11927,8 +11927,11 @@
             "status": "ACTUAL_CANDIDATE_DATA_GENERATED_SCHEMA_VALIDATED_NOT_SEALED"
           },
           "pending": [
-            "Independent semantic assessment including two conditional handoff issues and shared mechanism review",
-            "D0 residual and finite actual model runtime admission"
+            "Shared mechanism adjudication and split seal",
+            "Independent semantic assessment including two conditional handoff issues",
+            "Actual runtime integration with order-invariant compiler v2, current identity and preflight tokenization",
+            "Freeze finite cumulative resource and paired gain/retention criteria",
+            "Actual D0 paired tier and residual admission before model dispatch"
           ],
           "sealedCal": 0,
           "sealedDev": 0,
@@ -11947,7 +11950,7 @@
             "dev64Unchanged": true
           },
           "matchedProtocol": {
-            "path": "examples/evolution/decision-model/r55-catalog/matched-protocol-draft.json",
+            "path": "examples/evolution/decision-model/r55-catalog/matched-protocol-draft-v2.json",
             "status": "DRAFT_NOT_FROZEN_NOT_DISPATCHABLE"
           },
           "matchedContinuationTechnical": {
@@ -12013,6 +12016,21 @@
             "negativeGuards": 127,
             "status": "TECHNICAL_ONLY_NOT_FROZEN",
             "dispatch": false
+          },
+          "candidateAdmission": {
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/portfolio-admission-receipt.json",
+            "held": 338,
+            "candidates": 112,
+            "status": "CANDIDATE_INSPECTION_ONLY_HOLDS_ENFORCED",
+            "dispatch": false
+          },
+          "matchedContinuationTechnicalV2": {
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/matched-continuation-v2-receipt.json",
+            "matched": 28,
+            "permutationChecks": 26,
+            "negativeGuards": 158,
+            "nativeCalls": 44,
+            "dispatch": false
           }
         },
         "repair-quote": {
@@ -12064,6 +12082,13 @@
             "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/portfolio-pair-disposition.json",
             "recommendedHoldCases": 16,
             "status": "IMPLEMENTER_OVERLAY_NOT_ADMISSION_ENFORCED",
+            "dispatch": false
+          },
+          "candidateAdmission": {
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/portfolio-admission-receipt.json",
+            "held": 16,
+            "candidates": 434,
+            "status": "CANDIDATE_INSPECTION_ONLY_HOLDS_ENFORCED",
             "dispatch": false
           }
         },
@@ -12314,6 +12339,13 @@
             "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/portfolio-pair-disposition.json",
             "recommendedHoldCases": 2,
             "status": "IMPLEMENTER_OVERLAY_NOT_ADMISSION_ENFORCED",
+            "dispatch": false
+          },
+          "candidateAdmission": {
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/portfolio-admission-receipt.json",
+            "held": 2,
+            "candidates": 448,
+            "status": "CANDIDATE_INSPECTION_ONLY_HOLDS_ENFORCED",
             "dispatch": false
           }
         },
