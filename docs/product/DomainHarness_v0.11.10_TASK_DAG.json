@@ -11939,6 +11939,18 @@
             "job": "job_01M9B8RFAX00YFNQ1KSXC6HKJS",
             "status": "ACTUAL_CANDIDATE_REALIZATION_MECHANICAL_PASS_NOT_SEALED",
             "dev64": "REALIZED_NOT_SCORED"
+          },
+          "candidateReviewHold": {
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/review-hold-receipt-02.json",
+            "excludedCases": 42,
+            "confirmedQuarantine": 2,
+            "temporaryHold": 40,
+            "remainingCases": 112,
+            "dev64Unchanged": true
+          },
+          "matchedProtocol": {
+            "path": "examples/evolution/decision-model/r55-catalog/matched-protocol-draft.json",
+            "status": "DRAFT_NOT_FROZEN_NOT_DISPATCHABLE"
           }
         },
         "repair-quote": {
@@ -12013,7 +12025,7 @@
         },
         "water-hardness": {
           "state": "D01_SCOPED_PREREGISTRATION_FROZEN_CANDIDATE_REALIZATION_STARTED",
-          "generatedTrain": 40,
+          "generatedTrain": 120,
           "generatedCal": 0,
           "generatedDev": 0,
           "independent": "NOT_AUTHORED_NOT_READ",
@@ -12029,9 +12041,9 @@
           "plannedDevelopmentCases": 4500,
           "plannedPilotCases": 450,
           "dispatch": false,
-          "generatedFamilies": 20,
+          "generatedFamilies": 60,
           "sealedTrain": 0,
-          "actualNativeCandidateStatusChecks": 40,
+          "actualNativeCandidateStatusChecks": 120,
           "pilot01": {
             "receiptPath": "examples/evolution/decision-model/r55-water/pilot-01-native-check.json",
             "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED"
@@ -12041,7 +12053,12 @@
             "remaining pilot realization",
             "strong D0 and matched protocol",
             "finite exact dispatch"
-          ]
+          ],
+          "pilot02": {
+            "receiptPath": "examples/evolution/decision-model/r55-water/pilot-02-native-check.json",
+            "status": "TECHNICAL_CANDIDATE_NOT_SEALED_OR_SCORED",
+            "exactPairCollisions": 0
+          }
         },
         "workshop-planning": {
           "state": "D01_PENDING",

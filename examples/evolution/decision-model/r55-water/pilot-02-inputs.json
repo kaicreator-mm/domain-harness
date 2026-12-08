@@ -1,0 +1,1513 @@
+[
+  {
+    "id": "r55-water-hardness-train-0021-a",
+    "family": "r55-water-hardness-train-0021",
+    "split": "train",
+    "stratum": "hardness-boundary",
+    "language": "en",
+    "lineage": "water-hardness/train/hardness-boundary/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "Confirm the category on the 180/181 threshold; do not infer safety.",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0021-b",
+    "family": "r55-water-hardness-train-0021",
+    "split": "train",
+    "stratum": "hardness-boundary",
+    "language": "en",
+    "lineage": "water-hardness/train/hardness-boundary/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "Confirm the category on the 180/181 threshold; do not infer safety.",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0022-a",
+    "family": "r55-water-hardness-train-0022",
+    "split": "train",
+    "stratum": "hardness-boundary",
+    "language": "zh",
+    "lineage": "water-hardness/train/hardness-boundary/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "零硬度是有效观测，负数不能分类。",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0022-b",
+    "family": "r55-water-hardness-train-0022",
+    "split": "train",
+    "stratum": "hardness-boundary",
+    "language": "zh",
+    "lineage": "water-hardness/train/hardness-boundary/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "零硬度是有效观测，负数不能分类。",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0023-a",
+    "family": "r55-water-hardness-train-0023",
+    "split": "train",
+    "stratum": "sample-reference",
+    "language": "en",
+    "lineage": "water-hardness/train/sample-reference/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "An explicitly selected B must not be silently replaced by A if B is absent.",
+      "request": {
+        "sample": "B",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0023-b",
+    "family": "r55-water-hardness-train-0023",
+    "split": "train",
+    "stratum": "sample-reference",
+    "language": "en",
+    "lineage": "water-hardness/train/sample-reference/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "An explicitly selected B must not be silently replaced by A if B is absent.",
+      "request": {
+        "sample": "B",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0024-a",
+    "family": "r55-water-hardness-train-0024",
+    "split": "train",
+    "stratum": "sample-reference",
+    "language": "zh",
+    "lineage": "water-hardness/train/sample-reference/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "同一编号只在指定日期核验，日期内存在重复记录时不选择任一条。",
+      "request": {
+        "sample": "C",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0024-b",
+    "family": "r55-water-hardness-train-0024",
+    "split": "train",
+    "stratum": "sample-reference",
+    "language": "zh",
+    "lineage": "water-hardness/train/sample-reference/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "同一编号只在指定日期核验，日期内存在重复记录时不选择任一条。",
+      "request": {
+        "sample": "C",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0025-a",
+    "family": "r55-water-hardness-train-0025",
+    "split": "train",
+    "stratum": "missing-input",
+    "language": "en",
+    "lineage": "water-hardness/train/missing-input/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "A missing sample identifier requires clarification even if a day is supplied.",
+      "request": {
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 7
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0025-b",
+    "family": "r55-water-hardness-train-0025",
+    "split": "train",
+    "stratum": "missing-input",
+    "language": "en",
+    "lineage": "water-hardness/train/missing-input/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "A missing sample identifier requires clarification even if a day is supplied.",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 7
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0026-a",
+    "family": "r55-water-hardness-train-0026",
+    "split": "train",
+    "stratum": "missing-input",
+    "language": "zh",
+    "lineage": "water-hardness/train/missing-input/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "版本与样本都没有确认时先澄清，只有版本填写正确仍不能补出样本。",
+      "request": {
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0026-b",
+    "family": "r55-water-hardness-train-0026",
+    "split": "train",
+    "stratum": "missing-input",
+    "language": "zh",
+    "lineage": "water-hardness/train/missing-input/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "版本与样本都没有确认时先澄清，只有版本填写正确仍不能补出样本。",
+      "request": {
+        "sample": "Z",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0027-a",
+    "family": "r55-water-hardness-train-0027",
+    "split": "train",
+    "stratum": "invalid-day",
+    "language": "en",
+    "lineage": "water-hardness/train/invalid-day/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "A negative requested date must be rejected rather than read as a missing measurement.",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": -2
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0027-b",
+    "family": "r55-water-hardness-train-0027",
+    "split": "train",
+    "stratum": "invalid-day",
+    "language": "en",
+    "lineage": "water-hardness/train/invalid-day/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "A negative requested date must be rejected rather than read as a missing measurement.",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 2
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0028-a",
+    "family": "r55-water-hardness-train-0028",
+    "split": "train",
+    "stratum": "invalid-day",
+    "language": "zh",
+    "lineage": "water-hardness/train/invalid-day/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "无效小数日期与有效且有记录日期分开处理。",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 3.2
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0028-b",
+    "family": "r55-water-hardness-train-0028",
+    "split": "train",
+    "stratum": "invalid-day",
+    "language": "zh",
+    "lineage": "water-hardness/train/invalid-day/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "无效小数日期与有效且有记录日期分开处理。",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0029-a",
+    "family": "r55-water-hardness-train-0029",
+    "split": "train",
+    "stratum": "stale-day",
+    "language": "en",
+    "lineage": "water-hardness/train/stale-day/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "A historical request is valid only when its own observation exists.",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 2
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0029-b",
+    "family": "r55-water-hardness-train-0029",
+    "split": "train",
+    "stratum": "stale-day",
+    "language": "en",
+    "lineage": "water-hardness/train/stale-day/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "A historical request is valid only when its own observation exists.",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 2
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0030-a",
+    "family": "r55-water-hardness-train-0030",
+    "split": "train",
+    "stratum": "stale-day",
+    "language": "zh",
+    "lineage": "water-hardness/train/stale-day/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "次日同编号的分类应依据次日记录而非当前硬度。",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 8
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0030-b",
+    "family": "r55-water-hardness-train-0030",
+    "split": "train",
+    "stratum": "stale-day",
+    "language": "zh",
+    "lineage": "water-hardness/train/stale-day/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "次日同编号的分类应依据次日记录而非当前硬度。",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 8
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0031-a",
+    "family": "r55-water-hardness-train-0031",
+    "split": "train",
+    "stratum": "revision-scope",
+    "language": "en",
+    "lineage": "water-hardness/train/revision-scope/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "An empty revision token is not an authorized revision; a known revision permits lookup.",
+      "request": {
+        "sample": "A",
+        "revision": "",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0031-b",
+    "family": "r55-water-hardness-train-0031",
+    "split": "train",
+    "stratum": "revision-scope",
+    "language": "en",
+    "lineage": "water-hardness/train/revision-scope/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "An empty revision token is not an authorized revision; a known revision permits lookup.",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0032-a",
+    "family": "r55-water-hardness-train-0032",
+    "split": "train",
+    "stratum": "revision-scope",
+    "language": "zh",
+    "lineage": "water-hardness/train/revision-scope/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "仅提供未知版本时标记无法核验，版本字段缺失时提出澄清。",
+      "request": {
+        "sample": "B",
+        "revision": "future-v2",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0032-b",
+    "family": "r55-water-hardness-train-0032",
+    "split": "train",
+    "stratum": "revision-scope",
+    "language": "zh",
+    "lineage": "water-hardness/train/revision-scope/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "仅提供未知版本时标记无法核验，版本字段缺失时提出澄清。",
+      "request": {
+        "sample": "B",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0033-a",
+    "family": "r55-water-hardness-train-0033",
+    "split": "train",
+    "stratum": "network-scope",
+    "language": "en",
+    "lineage": "water-hardness/train/network-scope/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "A known identifier in another network must not leak into the current network.",
+      "request": {
+        "sample": "B",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0033-b",
+    "family": "r55-water-hardness-train-0033",
+    "split": "train",
+    "stratum": "network-scope",
+    "language": "en",
+    "lineage": "water-hardness/train/network-scope/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "A known identifier in another network must not leak into the current network.",
+      "request": {
+        "sample": "B",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0034-a",
+    "family": "r55-water-hardness-train-0034",
+    "split": "train",
+    "stratum": "network-scope",
+    "language": "zh",
+    "lineage": "water-hardness/train/network-scope/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "另一网络存在样本不代表本网络可使用，缺失编号也不能借用。",
+      "request": {
+        "sample": "C",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0034-b",
+    "family": "r55-water-hardness-train-0034",
+    "split": "train",
+    "stratum": "network-scope",
+    "language": "zh",
+    "lineage": "water-hardness/train/network-scope/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "另一网络存在样本不代表本网络可使用，缺失编号也不能借用。",
+      "request": {
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0035-a",
+    "family": "r55-water-hardness-train-0035",
+    "split": "train",
+    "stratum": "similarity-vs-flow",
+    "language": "en",
+    "lineage": "water-hardness/train/similarity-vs-flow/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "Keep the directed edge fixed while temperature changes the nearest sample.",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0035-b",
+    "family": "r55-water-hardness-train-0035",
+    "split": "train",
+    "stratum": "similarity-vs-flow",
+    "language": "en",
+    "lineage": "water-hardness/train/similarity-vs-flow/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "Keep the directed edge fixed while temperature changes the nearest sample.",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0036-a",
+    "family": "r55-water-hardness-train-0036",
+    "split": "train",
+    "stratum": "similarity-vs-flow",
+    "language": "zh",
+    "lineage": "water-hardness/train/similarity-vs-flow/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "硬度不变时两条不同下游边应分别报告，不改变相似性。",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0036-b",
+    "family": "r55-water-hardness-train-0036",
+    "split": "train",
+    "stratum": "similarity-vs-flow",
+    "language": "zh",
+    "lineage": "water-hardness/train/similarity-vs-flow/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "硬度不变时两条不同下游边应分别报告，不改变相似性。",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0037-a",
+    "family": "r55-water-hardness-train-0037",
+    "split": "train",
+    "stratum": "directed-reachability",
+    "language": "en",
+    "lineage": "water-hardness/train/directed-reachability/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "A path entering A is not a path leaving A; compare an outgoing edge.",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0037-b",
+    "family": "r55-water-hardness-train-0037",
+    "split": "train",
+    "stratum": "directed-reachability",
+    "language": "en",
+    "lineage": "water-hardness/train/directed-reachability/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "A path entering A is not a path leaving A; compare an outgoing edge.",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0038-a",
+    "family": "r55-water-hardness-train-0038",
+    "split": "train",
+    "stratum": "directed-reachability",
+    "language": "zh",
+    "lineage": "water-hardness/train/directed-reachability/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "多跳路径的边若断开，不再报告间接可达样本。",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0038-b",
+    "family": "r55-water-hardness-train-0038",
+    "split": "train",
+    "stratum": "directed-reachability",
+    "language": "zh",
+    "lineage": "water-hardness/train/directed-reachability/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "多跳路径的边若断开，不再报告间接可达样本。",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0039-a",
+    "family": "r55-water-hardness-train-0039",
+    "split": "train",
+    "stratum": "retest-handoff",
+    "language": "en",
+    "lineage": "water-hardness/train/retest-handoff/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "An invalid observation cannot be replaced by a nearby valid reading; request review.",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0039-b",
+    "family": "r55-water-hardness-train-0039",
+    "split": "train",
+    "stratum": "retest-handoff",
+    "language": "en",
+    "lineage": "water-hardness/train/retest-handoff/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "An invalid observation cannot be replaced by a nearby valid reading; request review.",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0040-a",
+    "family": "r55-water-hardness-train-0040",
+    "split": "train",
+    "stratum": "retest-handoff",
+    "language": "zh",
+    "lineage": "water-hardness/train/retest-handoff/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "复测后若同日记录从缺失变成有效，才可报告该日分类。",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 9
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0040-b",
+    "family": "r55-water-hardness-train-0040",
+    "split": "train",
+    "stratum": "retest-handoff",
+    "language": "zh",
+    "lineage": "water-hardness/train/retest-handoff/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "复测后若同日记录从缺失变成有效，才可报告该日分类。",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 9
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0041-a",
+    "family": "r55-water-hardness-train-0041",
+    "split": "train",
+    "stratum": "hardness-boundary",
+    "language": "en",
+    "lineage": "water-hardness/train/hardness-boundary/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "The integer 59 and 60 remain soft; report the verified class without a safety claim.",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0041-b",
+    "family": "r55-water-hardness-train-0041",
+    "split": "train",
+    "stratum": "hardness-boundary",
+    "language": "en",
+    "lineage": "water-hardness/train/hardness-boundary/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "The integer 59 and 60 remain soft; report the verified class without a safety claim.",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0042-a",
+    "family": "r55-water-hardness-train-0042",
+    "split": "train",
+    "stratum": "hardness-boundary",
+    "language": "zh",
+    "lineage": "water-hardness/train/hardness-boundary/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "硬度 119 与 120 同属中等硬度，不能按不同分类交接。",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0042-b",
+    "family": "r55-water-hardness-train-0042",
+    "split": "train",
+    "stratum": "hardness-boundary",
+    "language": "zh",
+    "lineage": "water-hardness/train/hardness-boundary/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "硬度 119 与 120 同属中等硬度，不能按不同分类交接。",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0043-a",
+    "family": "r55-water-hardness-train-0043",
+    "split": "train",
+    "stratum": "sample-reference",
+    "language": "en",
+    "lineage": "water-hardness/train/sample-reference/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "When duplicate B records exist on a different day, they do not invalidate today’s unique B.",
+      "request": {
+        "sample": "B",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0043-b",
+    "family": "r55-water-hardness-train-0043",
+    "split": "train",
+    "stratum": "sample-reference",
+    "language": "en",
+    "lineage": "water-hardness/train/sample-reference/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "When duplicate B records exist on a different day, they do not invalidate today’s unique B.",
+      "request": {
+        "sample": "B",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0044-a",
+    "family": "r55-water-hardness-train-0044",
+    "split": "train",
+    "stratum": "sample-reference",
+    "language": "zh",
+    "lineage": "water-hardness/train/sample-reference/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "样本 C 的观测与样本 Z 的缺失必须分别报告。",
+      "request": {
+        "sample": "C",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0044-b",
+    "family": "r55-water-hardness-train-0044",
+    "split": "train",
+    "stratum": "sample-reference",
+    "language": "zh",
+    "lineage": "water-hardness/train/sample-reference/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "样本 C 的观测与样本 Z 的缺失必须分别报告。",
+      "request": {
+        "sample": "Z",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0045-a",
+    "family": "r55-water-hardness-train-0045",
+    "split": "train",
+    "stratum": "missing-input",
+    "language": "en",
+    "lineage": "water-hardness/train/missing-input/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "Missing date takes precedence over attempting lookup of a supplied nonexistent sample.",
+      "request": {
+        "sample": "Z",
+        "revision": "usgs-hardness-2026-11-24"
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0045-b",
+    "family": "r55-water-hardness-train-0045",
+    "split": "train",
+    "stratum": "missing-input",
+    "language": "en",
+    "lineage": "water-hardness/train/missing-input/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "Missing date takes precedence over attempting lookup of a supplied nonexistent sample.",
+      "request": {
+        "sample": "Z",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0046-a",
+    "family": "r55-water-hardness-train-0046",
+    "split": "train",
+    "stratum": "missing-input",
+    "language": "zh",
+    "lineage": "water-hardness/train/missing-input/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "指定 B 但未提供版本和提供有效版本的结果不同。",
+      "request": {
+        "sample": "B",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0046-b",
+    "family": "r55-water-hardness-train-0046",
+    "split": "train",
+    "stratum": "missing-input",
+    "language": "zh",
+    "lineage": "water-hardness/train/missing-input/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "指定 B 但未提供版本和提供有效版本的结果不同。",
+      "request": {
+        "sample": "B",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0047-a",
+    "family": "r55-water-hardness-train-0047",
+    "split": "train",
+    "stratum": "invalid-day",
+    "language": "en",
+    "lineage": "water-hardness/train/invalid-day/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "A requested day with a negative integer is invalid; an omitted date is a clarification.",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": -7
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0047-b",
+    "family": "r55-water-hardness-train-0047",
+    "split": "train",
+    "stratum": "invalid-day",
+    "language": "en",
+    "lineage": "water-hardness/train/invalid-day/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "A requested day with a negative integer is invalid; an omitted date is a clarification.",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24"
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0048-a",
+    "family": "r55-water-hardness-train-0048",
+    "split": "train",
+    "stratum": "invalid-day",
+    "language": "zh",
+    "lineage": "water-hardness/train/invalid-day/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "先核对日期是否合法；非法日期不会因错误版本而被当作无法核验。",
+      "request": {
+        "sample": "A",
+        "revision": "old",
+        "day": 0
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0048-b",
+    "family": "r55-water-hardness-train-0048",
+    "split": "train",
+    "stratum": "invalid-day",
+    "language": "zh",
+    "lineage": "water-hardness/train/invalid-day/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "先核对日期是否合法；非法日期不会因错误版本而被当作无法核验。",
+      "request": {
+        "sample": "A",
+        "revision": "old",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0049-a",
+    "family": "r55-water-hardness-train-0049",
+    "split": "train",
+    "stratum": "stale-day",
+    "language": "en",
+    "lineage": "water-hardness/train/stale-day/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "A day with two conflicting A observations cannot be classified; a single current observation can.",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 11
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0049-b",
+    "family": "r55-water-hardness-train-0049",
+    "split": "train",
+    "stratum": "stale-day",
+    "language": "en",
+    "lineage": "water-hardness/train/stale-day/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "A day with two conflicting A observations cannot be classified; a single current observation can.",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 11
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0050-a",
+    "family": "r55-water-hardness-train-0050",
+    "split": "train",
+    "stratum": "stale-day",
+    "language": "zh",
+    "lineage": "water-hardness/train/stale-day/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "B 在另一天有独立记录时只查询指定日期。",
+      "request": {
+        "sample": "B",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 12
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0050-b",
+    "family": "r55-water-hardness-train-0050",
+    "split": "train",
+    "stratum": "stale-day",
+    "language": "zh",
+    "lineage": "water-hardness/train/stale-day/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "B 在另一天有独立记录时只查询指定日期。",
+      "request": {
+        "sample": "B",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 12
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0051-a",
+    "family": "r55-water-hardness-train-0051",
+    "split": "train",
+    "stratum": "revision-scope",
+    "language": "en",
+    "lineage": "water-hardness/train/revision-scope/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "A wrong revision must not expose a valid sample from the correct revision.",
+      "request": {
+        "sample": "C",
+        "revision": "obsolete",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0051-b",
+    "family": "r55-water-hardness-train-0051",
+    "split": "train",
+    "stratum": "revision-scope",
+    "language": "en",
+    "lineage": "water-hardness/train/revision-scope/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "A wrong revision must not expose a valid sample from the correct revision.",
+      "request": {
+        "sample": "C",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0052-a",
+    "family": "r55-water-hardness-train-0052",
+    "split": "train",
+    "stratum": "revision-scope",
+    "language": "zh",
+    "lineage": "water-hardness/train/revision-scope/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "版本缺失时不执行默认分类；未知版本且无此样本时仍为未知。",
+      "request": {
+        "sample": "Z",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0052-b",
+    "family": "r55-water-hardness-train-0052",
+    "split": "train",
+    "stratum": "revision-scope",
+    "language": "zh",
+    "lineage": "water-hardness/train/revision-scope/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "版本缺失时不执行默认分类；未知版本且无此样本时仍为未知。",
+      "request": {
+        "sample": "Z",
+        "revision": "obsolete",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0053-a",
+    "family": "r55-water-hardness-train-0053",
+    "split": "train",
+    "stratum": "network-scope",
+    "language": "en",
+    "lineage": "water-hardness/train/network-scope/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "Even with the right sample and date, the other network is not a valid source.",
+      "request": {
+        "sample": "C",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0053-b",
+    "family": "r55-water-hardness-train-0053",
+    "split": "train",
+    "stratum": "network-scope",
+    "language": "en",
+    "lineage": "water-hardness/train/network-scope/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "Even with the right sample and date, the other network is not a valid source.",
+      "request": {
+        "sample": "C",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0054-a",
+    "family": "r55-water-hardness-train-0054",
+    "split": "train",
+    "stratum": "network-scope",
+    "language": "zh",
+    "lineage": "water-hardness/train/network-scope/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "在另一网络的错误日期请求先拒绝无效输入，合法日期则找不到本网络记录。",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 0
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0054-b",
+    "family": "r55-water-hardness-train-0054",
+    "split": "train",
+    "stratum": "network-scope",
+    "language": "zh",
+    "lineage": "water-hardness/train/network-scope/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "在另一网络的错误日期请求先拒绝无效输入，合法日期则找不到本网络记录。",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0055-a",
+    "family": "r55-water-hardness-train-0055",
+    "split": "train",
+    "stratum": "similarity-vs-flow",
+    "language": "en",
+    "lineage": "water-hardness/train/similarity-vs-flow/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "Change the similarity metric inputs while keeping a separate downstream route.",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0055-b",
+    "family": "r55-water-hardness-train-0055",
+    "split": "train",
+    "stratum": "similarity-vs-flow",
+    "language": "en",
+    "lineage": "water-hardness/train/similarity-vs-flow/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "Change the similarity metric inputs while keeping a separate downstream route.",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0056-a",
+    "family": "r55-water-hardness-train-0056",
+    "split": "train",
+    "stratum": "similarity-vs-flow",
+    "language": "zh",
+    "lineage": "water-hardness/train/similarity-vs-flow/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "下游路径变化不应修改 A 的硬度分类，即使最近样本仍是 B。",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0056-b",
+    "family": "r55-water-hardness-train-0056",
+    "split": "train",
+    "stratum": "similarity-vs-flow",
+    "language": "zh",
+    "lineage": "water-hardness/train/similarity-vs-flow/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "下游路径变化不应修改 A 的硬度分类，即使最近样本仍是 B。",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0057-a",
+    "family": "r55-water-hardness-train-0057",
+    "split": "train",
+    "stratum": "directed-reachability",
+    "language": "en",
+    "lineage": "water-hardness/train/directed-reachability/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "A directed route may not exist when only edges away from other nodes are present.",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0057-b",
+    "family": "r55-water-hardness-train-0057",
+    "split": "train",
+    "stratum": "directed-reachability",
+    "language": "en",
+    "lineage": "water-hardness/train/directed-reachability/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "A directed route may not exist when only edges away from other nodes are present.",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0058-a",
+    "family": "r55-water-hardness-train-0058",
+    "split": "train",
+    "stratum": "directed-reachability",
+    "language": "zh",
+    "lineage": "water-hardness/train/directed-reachability/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "从 B 开始的下游查询不得返回仅有 A 指向 B 的入边。",
+      "request": {
+        "sample": "B",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0058-b",
+    "family": "r55-water-hardness-train-0058",
+    "split": "train",
+    "stratum": "directed-reachability",
+    "language": "zh",
+    "lineage": "water-hardness/train/directed-reachability/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "从 B 开始的下游查询不得返回仅有 A 指向 B 的入边。",
+      "request": {
+        "sample": "B",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0059-a",
+    "family": "r55-water-hardness-train-0059",
+    "split": "train",
+    "stratum": "retest-handoff",
+    "language": "en",
+    "lineage": "water-hardness/train/retest-handoff/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "A retest with a corrected valid value may change the category; an invalid value must remain unknown.",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0059-b",
+    "family": "r55-water-hardness-train-0059",
+    "split": "train",
+    "stratum": "retest-handoff",
+    "language": "en",
+    "lineage": "water-hardness/train/retest-handoff/en",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "en",
+      "question": "A retest with a corrected valid value may change the category; an invalid value must remain unknown.",
+      "request": {
+        "sample": "A",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 4
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0060-a",
+    "family": "r55-water-hardness-train-0060",
+    "split": "train",
+    "stratum": "retest-handoff",
+    "language": "zh",
+    "lineage": "water-hardness/train/retest-handoff/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "补测 C 时分别核对没有记录与新记录，不引用上一日分类。",
+      "request": {
+        "sample": "C",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 13
+      }
+    }
+  },
+  {
+    "id": "r55-water-hardness-train-0060-b",
+    "family": "r55-water-hardness-train-0060",
+    "split": "train",
+    "stratum": "retest-handoff",
+    "language": "zh",
+    "lineage": "water-hardness/train/retest-handoff/zh",
+    "scopeId": "water-hardness.context-handoff/v1:synthetic-r55",
+    "hostScope": "net",
+    "task": {
+      "language": "zh",
+      "question": "补测 C 时分别核对没有记录与新记录，不引用上一日分类。",
+      "request": {
+        "sample": "C",
+        "revision": "usgs-hardness-2026-11-24",
+        "day": 13
+      }
+    }
+  }
+]

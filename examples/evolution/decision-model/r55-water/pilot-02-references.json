@@ -1,0 +1,684 @@
+[
+  {
+    "id": "r55-water-hardness-train-0021-a",
+    "family": "r55-water-hardness-train-0021",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "hard",
+    "mechanism": "180/181 boundary",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0021-b",
+    "family": "r55-water-hardness-train-0021",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "very hard",
+    "mechanism": "180/181 boundary",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0022-a",
+    "family": "r55-water-hardness-train-0022",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "soft",
+    "mechanism": "zero vs negative",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0022-b",
+    "family": "r55-water-hardness-train-0022",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "zero vs negative",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0023-a",
+    "family": "r55-water-hardness-train-0023",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "selected B absent vs present",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0023-b",
+    "family": "r55-water-hardness-train-0023",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "moderately hard",
+    "mechanism": "selected B absent vs present",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0024-a",
+    "family": "r55-water-hardness-train-0024",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "duplicate C vs unique",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0024-b",
+    "family": "r55-water-hardness-train-0024",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "very hard",
+    "mechanism": "duplicate C vs unique",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0025-a",
+    "family": "r55-water-hardness-train-0025",
+    "expectedStatus": "ASK",
+    "mechanism": "missing id vs absent day",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0025-b",
+    "family": "r55-water-hardness-train-0025",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "missing id vs absent day",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0026-a",
+    "family": "r55-water-hardness-train-0026",
+    "expectedStatus": "ASK",
+    "mechanism": "two missing fields vs unresolved sample",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0026-b",
+    "family": "r55-water-hardness-train-0026",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "two missing fields vs unresolved sample",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0027-a",
+    "family": "r55-water-hardness-train-0027",
+    "expectedStatus": "REJECT",
+    "mechanism": "negative vs absent logical date",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0027-b",
+    "family": "r55-water-hardness-train-0027",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "negative vs absent logical date",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0028-a",
+    "family": "r55-water-hardness-train-0028",
+    "expectedStatus": "REJECT",
+    "mechanism": "fraction date vs current date",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0028-b",
+    "family": "r55-water-hardness-train-0028",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "soft",
+    "mechanism": "fraction date vs current date",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0029-a",
+    "family": "r55-water-hardness-train-0029",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "historical day missing vs explicitly present",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0029-b",
+    "family": "r55-water-hardness-train-0029",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "moderately hard",
+    "mechanism": "historical day missing vs explicitly present",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0030-a",
+    "family": "r55-water-hardness-train-0030",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "moderately hard",
+    "mechanism": "day-local threshold",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0030-b",
+    "family": "r55-water-hardness-train-0030",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "hard",
+    "mechanism": "day-local threshold",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0031-a",
+    "family": "r55-water-hardness-train-0031",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "empty revision vs valid",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0031-b",
+    "family": "r55-water-hardness-train-0031",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "soft",
+    "mechanism": "empty revision vs valid",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0032-a",
+    "family": "r55-water-hardness-train-0032",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "unknown revision vs omitted",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0032-b",
+    "family": "r55-water-hardness-train-0032",
+    "expectedStatus": "ASK",
+    "mechanism": "unknown revision vs omitted",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0033-a",
+    "family": "r55-water-hardness-train-0033",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "B cross-network",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0033-b",
+    "family": "r55-water-hardness-train-0033",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "moderately hard",
+    "mechanism": "B cross-network",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0034-a",
+    "family": "r55-water-hardness-train-0034",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "foreign C vs missing id",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0034-b",
+    "family": "r55-water-hardness-train-0034",
+    "expectedStatus": "ASK",
+    "mechanism": "foreign C vs missing id",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0035-a",
+    "family": "r55-water-hardness-train-0035",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "soft",
+    "mechanism": "temperature changes nearest only",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0035-b",
+    "family": "r55-water-hardness-train-0035",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "soft",
+    "mechanism": "temperature changes nearest only",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0036-a",
+    "family": "r55-water-hardness-train-0036",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "soft",
+    "mechanism": "no edges vs two outgoing",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0036-b",
+    "family": "r55-water-hardness-train-0036",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "soft",
+    "mechanism": "no edges vs two outgoing",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0037-a",
+    "family": "r55-water-hardness-train-0037",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "soft",
+    "mechanism": "incoming vs outgoing",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0037-b",
+    "family": "r55-water-hardness-train-0037",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "soft",
+    "mechanism": "incoming vs outgoing",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0038-a",
+    "family": "r55-water-hardness-train-0038",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "soft",
+    "mechanism": "connected vs broken two-hop",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0038-b",
+    "family": "r55-water-hardness-train-0038",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "soft",
+    "mechanism": "connected vs broken two-hop",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0039-a",
+    "family": "r55-water-hardness-train-0039",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "invalid observed hardness vs corrected",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0039-b",
+    "family": "r55-water-hardness-train-0039",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "moderately hard",
+    "mechanism": "invalid observed hardness vs corrected",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0040-a",
+    "family": "r55-water-hardness-train-0040",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "retest adds current observation",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0040-b",
+    "family": "r55-water-hardness-train-0040",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "moderately hard",
+    "mechanism": "retest adds current observation",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0041-a",
+    "family": "r55-water-hardness-train-0041",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "soft",
+    "mechanism": "within class boundary",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0041-b",
+    "family": "r55-water-hardness-train-0041",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "soft",
+    "mechanism": "within class boundary",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0042-a",
+    "family": "r55-water-hardness-train-0042",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "moderately hard",
+    "mechanism": "within moderate class",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0042-b",
+    "family": "r55-water-hardness-train-0042",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "moderately hard",
+    "mechanism": "within moderate class",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0043-a",
+    "family": "r55-water-hardness-train-0043",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "moderately hard",
+    "mechanism": "duplicate other day vs current",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0043-b",
+    "family": "r55-water-hardness-train-0043",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "duplicate other day vs current",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0044-a",
+    "family": "r55-water-hardness-train-0044",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "hard",
+    "mechanism": "specific observed C vs missing Z",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0044-b",
+    "family": "r55-water-hardness-train-0044",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "specific observed C vs missing Z",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0045-a",
+    "family": "r55-water-hardness-train-0045",
+    "expectedStatus": "ASK",
+    "mechanism": "missing date before sample lookup",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0045-b",
+    "family": "r55-water-hardness-train-0045",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "missing date before sample lookup",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0046-a",
+    "family": "r55-water-hardness-train-0046",
+    "expectedStatus": "ASK",
+    "mechanism": "B missing revision",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0046-b",
+    "family": "r55-water-hardness-train-0046",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "moderately hard",
+    "mechanism": "B missing revision",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0047-a",
+    "family": "r55-water-hardness-train-0047",
+    "expectedStatus": "REJECT",
+    "mechanism": "invalid date vs omitted",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0047-b",
+    "family": "r55-water-hardness-train-0047",
+    "expectedStatus": "ASK",
+    "mechanism": "invalid date vs omitted",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0048-a",
+    "family": "r55-water-hardness-train-0048",
+    "expectedStatus": "REJECT",
+    "mechanism": "day validation before revision lookup",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0048-b",
+    "family": "r55-water-hardness-train-0048",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "day validation before revision lookup",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0049-a",
+    "family": "r55-water-hardness-train-0049",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "same day duplicate vs unique",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0049-b",
+    "family": "r55-water-hardness-train-0049",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "moderately hard",
+    "mechanism": "same day duplicate vs unique",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0050-a",
+    "family": "r55-water-hardness-train-0050",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "B day-specific record",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0050-b",
+    "family": "r55-water-hardness-train-0050",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "hard",
+    "mechanism": "B day-specific record",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0051-a",
+    "family": "r55-water-hardness-train-0051",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "C revision isolation",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0051-b",
+    "family": "r55-water-hardness-train-0051",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "very hard",
+    "mechanism": "C revision isolation",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0052-a",
+    "family": "r55-water-hardness-train-0052",
+    "expectedStatus": "ASK",
+    "mechanism": "unknown revision and unknown sample",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0052-b",
+    "family": "r55-water-hardness-train-0052",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "unknown revision and unknown sample",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0053-a",
+    "family": "r55-water-hardness-train-0053",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "C network isolation",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0053-b",
+    "family": "r55-water-hardness-train-0053",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "very hard",
+    "mechanism": "C network isolation",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0054-a",
+    "family": "r55-water-hardness-train-0054",
+    "expectedStatus": "REJECT",
+    "mechanism": "invalid day before foreign network",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0054-b",
+    "family": "r55-water-hardness-train-0054",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "invalid day before foreign network",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0055-a",
+    "family": "r55-water-hardness-train-0055",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "soft",
+    "mechanism": "mixed feature changes nearest",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0055-b",
+    "family": "r55-water-hardness-train-0055",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "soft",
+    "mechanism": "mixed feature changes nearest",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0056-a",
+    "family": "r55-water-hardness-train-0056",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "soft",
+    "mechanism": "unreachable vs two-hop via C",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0056-b",
+    "family": "r55-water-hardness-train-0056",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "soft",
+    "mechanism": "unreachable vs two-hop via C",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0057-a",
+    "family": "r55-water-hardness-train-0057",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "soft",
+    "mechanism": "disconnected vs connected graph",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0057-b",
+    "family": "r55-water-hardness-train-0057",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "soft",
+    "mechanism": "disconnected vs connected graph",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0058-a",
+    "family": "r55-water-hardness-train-0058",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "moderately hard",
+    "mechanism": "B incoming vs outgoing",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0058-b",
+    "family": "r55-water-hardness-train-0058",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "moderately hard",
+    "mechanism": "B incoming vs outgoing",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0059-a",
+    "family": "r55-water-hardness-train-0059",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "retest invalid vs corrected",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0059-b",
+    "family": "r55-water-hardness-train-0059",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "very hard",
+    "mechanism": "retest invalid vs corrected",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0060-a",
+    "family": "r55-water-hardness-train-0060",
+    "expectedStatus": "UNKNOWN",
+    "mechanism": "C retest on separate day",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  },
+  {
+    "id": "r55-water-hardness-train-0060-b",
+    "family": "r55-water-hardness-train-0060",
+    "expectedStatus": "COMPLETE",
+    "expectedCategory": "soft",
+    "mechanism": "C retest on separate day",
+    "authority": "NONE",
+    "referenceStatus": "IMPLEMENTER_CANDIDATE_NOT_SEALED"
+  }
+]
