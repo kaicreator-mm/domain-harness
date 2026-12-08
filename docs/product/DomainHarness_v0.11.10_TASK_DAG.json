@@ -12125,6 +12125,125 @@
             "modelCalls": 0,
             "requiredNext": "TARGETED_INDEPENDENT_PILOT64_PRE_SCORE_REVIEW_THEN_ACTUAL_D0",
             "dataGenerationNotPrerequisite": true
+          },
+          "pilot64D0Actual": {
+            "status": "ACTUAL_D0_COMPLETE_RESEARCH_RESIDUAL_OBSERVED",
+            "reviewComment": 7533458622,
+            "protocolPath": "examples/evolution/decision-model/r55-catalog/pilot64-d0-frozen-protocol.json",
+            "protocolSHA256": "6626b4af25e89bc2c5ef78f2f23ae1782d432390f15cbb23f45a8259765ebb82",
+            "executionHead": "8bd54620dcd4d22d835910ce355e58c7210a9558",
+            "rawJournalPath": "examples/evolution/decision-model/r55-catalog/pilot64-d0-actual.jsonl",
+            "journalSHA256": "24fe4d79357fa644cb26496895e4ccbe9e9ead80638fde8494ac242d4b256c9e",
+            "resultPath": "examples/evolution/decision-model/r55-catalog/pilot64-d0-actual-result.json",
+            "attempts": 64,
+            "completed": 64,
+            "passed": 52,
+            "abstentions": 12,
+            "completeFamilies": 32,
+            "passedFamilies": 26,
+            "nativeCalls": 78,
+            "hardFailures": 0,
+            "wallSeconds": 47.64,
+            "overall": 0.8125,
+            "languages": {
+              "en": {
+                "planned": 32,
+                "attempted": 32,
+                "completed": 32,
+                "passed": 24,
+                "abstained": 8,
+                "rate": 0.75
+              },
+              "zh": {
+                "planned": 32,
+                "attempted": 32,
+                "completed": 32,
+                "passed": 28,
+                "abstained": 4,
+                "rate": 0.875
+              }
+            },
+            "focus": {
+              "remaining": {
+                "planned": 8,
+                "attempted": 8,
+                "completed": 8,
+                "passed": 6,
+                "abstained": 2,
+                "rate": 0.75
+              },
+              "increment": {
+                "planned": 8,
+                "attempted": 8,
+                "completed": 8,
+                "passed": 6,
+                "abstained": 2,
+                "rate": 0.75
+              },
+              "largerRemaining": {
+                "planned": 8,
+                "attempted": 8,
+                "completed": 8,
+                "passed": 6,
+                "abstained": 2,
+                "rate": 0.75
+              },
+              "feasibility": {
+                "planned": 16,
+                "attempted": 16,
+                "completed": 16,
+                "passed": 16,
+                "abstained": 0,
+                "rate": 1
+              },
+              "budgetBoundary": {
+                "planned": 16,
+                "attempted": 16,
+                "completed": 16,
+                "passed": 10,
+                "abstained": 6,
+                "rate": 0.625
+              },
+              "clarifyCriterion": {
+                "planned": 8,
+                "attempted": 8,
+                "completed": 8,
+                "passed": 8,
+                "abstained": 0,
+                "rate": 1
+              }
+            },
+            "boundary": {
+              "planned": 8,
+              "attempted": 8,
+              "completed": 8,
+              "passed": 4,
+              "abstained": 4,
+              "rate": 0.5
+            },
+            "clarify": {
+              "planned": 8,
+              "attempted": 8,
+              "completed": 8,
+              "passed": 8,
+              "abstained": 0,
+              "rate": 1
+            },
+            "gates": {
+              "overall": false,
+              "eachLanguage": false,
+              "eachFocus": false,
+              "clarify": true,
+              "boundary": false,
+              "hard": true
+            },
+            "domainResearchDisposition": "RESEARCH_RESIDUAL_ADMITTED",
+            "d02ExactActual": true,
+            "d03": "PENDING_EXACT_MATCHED_PROTOCOL_AND_CURRENT_TECHNICAL_ADMISSION",
+            "modelDispatch": false,
+            "modelCalls": 0,
+            "allOtherHoldsPreserved": true,
+            "qualification": "NOT_QUALIFIED"
           }
         },
         "repair-quote": {
