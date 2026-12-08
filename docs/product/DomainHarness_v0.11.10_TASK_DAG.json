@@ -10191,8 +10191,8 @@
         "CPM2-A04": "TECH_PASS",
         "CPM2-A05": "TECH_PASS_SCOPED_NATIVE_NEUTRAL_COMPILER",
         "CPM2-A06": "TECH_PASS_SCOPED_ACTUAL_HEAD_FIT",
-        "CPM2-A08": "TECH_PASS_SCOPED_HEAD_ADAPTER_NATIVE_RELOAD",
-        "CPM2-A07": "BLOCKED_ATTEMPT_REVIEW_ACTUAL_FFN_DOWN_DELTA_PARITY_NEGATIVE"
+        "CPM2-A08": "TECH_PASS_SCOPED_HEAD_AND_LAST_FFN_DOWN_NATIVE_RELOAD_SEPARATELY",
+        "CPM2-A07": "TECH_PASS_SCOPED_ACTUAL_LAST_FFN_DOWN_D4_STE"
       },
       "cpm2A03": {
         "status": "TECH_PASS",
@@ -10375,6 +10375,58 @@
         },
         "dispatch": "CLOSED_BLOCKED_NO_AUTO_RETRY",
         "next": "source-pinned quantized head diagnostic from existing capture; no new fit or GPU until causal gap scoped",
+        "qualification": "NOT_QUALIFIED"
+      },
+      "cpm2InternalDownTerminal": {
+        "head": "3701c2699f4c07db831f2f40f40617609d71228b",
+        "receiptBlob": "059742eb20324dbe9a9a5cae27dd02d5dd1e7bdb",
+        "path": "examples/evolution/decision-model/model-processing/r54-internal-down-d4-terminal.json",
+        "job": "job_01M9AC8DNC00X3111YM43Q73DM",
+        "readbackJob": "job_01M9AC9QSA00X8FCTJY1ZQBV7E",
+        "rawReceiptSHA256": "810364662aac8f0b51b62bd7c5bcbf2de88f4c301e2ad14eb7ff4f9f9a928205",
+        "actual": {
+          "updates": 8,
+          "parameters": 32768,
+          "zeroExact": true,
+          "frozenPrefixExact": true,
+          "parity": {
+            "zeroExact": true,
+            "frozenSwiGLUExact": true,
+            "nativeDeltaRMS": 0.006269501987844706,
+            "predDeltaRMS": 0.006260688416659832,
+            "relativeDeltaError": 0.062267382968054806,
+            "deltaCosine": 0.9980633854866028,
+            "residualDeltaMaxError": 0.000003814697265625,
+            "nativeTrainCE": [
+              0.11936315894126892,
+              0.1142900362610817
+            ],
+            "nativeCalCE": [
+              0.004819394554942846,
+              0.0046975575387477875
+            ]
+          },
+          "adapterSHA256": "8ec4b6dac55d63f71caf1d36db4ead5d3bbd01b2a297ae7b2163db958ec9165d",
+          "baseUnchanged": true
+        },
+        "diagnostic": {
+          "head": "e75c56ae96149cee08ec9d9edc3ba0ac2720eea7",
+          "blob": "f20f65a384deb85ab06c9f54cee1531501f4cd16",
+          "rawSHA256": "837a8b79b568d4e2830ff9bff8118153b5d2ba4354a24a46534106a6d74d6667",
+          "job": "job_01M9AC2NDX00ZD8NEC5NGPX4SH",
+          "readbackJob": "job_01M9AC56R1000E0X3ZQFACKS17",
+          "relativeDeltaErrorPredictedHidden": 0.004310042806517892
+        },
+        "priorNegative": {
+          "receiptHead": "83168a3e1b4677d419eeffb9d65758f6f7f28df4",
+          "receiptBlob": "9fd11815c080b17e704ba9f253b0ec189843a7db",
+          "gpuLeaseSeconds": 14.077508636000857,
+          "fitUpdates": 8,
+          "builds": 1,
+          "nativeCaptures": 3
+        },
+        "dispatch": "CLOSED_ON_PASS_NO_REDISPATCH",
+        "next": "CPM2-A10 scope/experience consolidation; A09 only under D02 actual domain admission; independent G12 lane technical work can advance under its prerequisites",
         "qualification": "NOT_QUALIFIED"
       }
     },
