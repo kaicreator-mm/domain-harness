@@ -11899,12 +11899,39 @@
       "status": "ACTIVE_SCOPE_PREPARATION",
       "domains": {
         "catalog": {
-          "state": "D01_PENDING",
-          "generatedTrain": 0,
+          "state": "D01_SCOPED_PREREGISTRATION_FROZEN_CANDIDATE_REALIZATION_STARTED",
+          "scope": {
+            "commit": "1cd1fb296c6ad6e8c8f2df45e703b34041389b54",
+            "blob": "171e31a6c9df011004a6d2d55ddec81516a99087",
+            "path": "examples/evolution/decision-model/r55-catalog/scope.json"
+          },
+          "familyPlan": {
+            "commit": "1cd1fb296c6ad6e8c8f2df45e703b34041389b54",
+            "blob": "e52c8b33842e5578829afd7f9d38a56216d8c392",
+            "path": "examples/evolution/decision-model/r55-catalog/family-plan.json",
+            "plannedDevelopmentFamilies": 2250,
+            "plannedDevelopmentCases": 4500,
+            "plannedPilotCases": 450
+          },
+          "generatedTrain": 40,
           "generatedCal": 0,
           "generatedDev": 0,
+          "sealedTrain": 0,
+          "generatedFamilies": 20,
           "independent": "NOT_AUTHORED_NOT_READ",
-          "actualModelCalls": 0
+          "actualModelCalls": 0,
+          "actualNativeCalls": 0,
+          "pilot01": {
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/pilot-01-receipt.json",
+            "job": "job_01M9B89A6Z00N5AZM6MXGYQE2T",
+            "status": "ACTUAL_CANDIDATE_DATA_GENERATED_SCHEMA_VALIDATED_NOT_SEALED"
+          },
+          "pending": [
+            "semantic diversity and split audit",
+            "full pilot realization",
+            "actual strong D0 and protocol/receipt binding",
+            "finite exact model dispatch"
+          ]
         },
         "repair-quote": {
           "state": "D01_PENDING",
