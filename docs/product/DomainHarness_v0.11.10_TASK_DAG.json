@@ -10204,7 +10204,7 @@
         "G12-A10": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED_BUSINESS_PENDING",
         "CPM15-A02": "PASS_SCOPED_STATIC_PRECHECK",
         "CPM15-A03": "TECH_PASS_HISTORICAL_EXACT_CURRENT_REUSE",
-        "CPM15-A04": "PARTIAL_HISTORICAL_PERF_AND_VOCAB_TEMPLATE_WITNESS_SERVER_PARITY_PENDING",
+        "CPM15-A04": "BLOCKED_TEMPLATE_BYTE_PARITY_ATTEMPT_REVIEW",
         "CPM15-A05": "TECH_PASS_SCOPED_NATIVE_VOCAB_NEUTRAL_COMPILER",
         "CPM15-A10": "PARTIAL_TECHNICAL_ASSETS_PUBLISHED_BUSINESS_PENDING",
         "C03": "PARTIAL_EXPANDED_EXPERIENCE_AND_MIGRATION_REGRESSION_PASS",
@@ -10811,26 +10811,25 @@
         "next": "Actual model execution adapter interface and affected native regression inventory as new real routes qualify; remaining CPM15 neutral zero-scale/server parity distinct gaps. No forced fourth real model or duplicate experiments."
       },
       "cpm15E57": {
-        "status": "CURRENT_BOUNDED_DISPATCH_NOT_RUN",
-        "path": "examples/evolution/decision-model/model-processing/r54-cpm15-e57/dispatch.json",
-        "blob": "ccf6db8c0be8e8f14c5b335ef2009aea8f435b46",
-        "sourceHead": "ad5deea21f7780b14854bc950a257fe80a8ad18d",
-        "budget": {
-          "builds": 1,
-          "gpuAttempts": 1,
-          "maxGPUWallSeconds": 120,
-          "serverLoads": 1,
-          "zeroCaptureLoads": 1,
-          "serverNeutralRows": 6,
-          "performanceTokenCountChecks": 2,
-          "zeroRows": 6,
-          "maxContext": 4096,
-          "minimumHeadroomMiB": 1024,
-          "newGeneration": 0,
-          "newFitUpdates": 0,
-          "newDownloadBytes": 0,
-          "heldout": "NOT_READ"
-        }
+        "status": "BLOCKED_ATTEMPT_REVIEW",
+        "path": "examples/evolution/decision-model/model-processing/r54-cpm15-e57/attempt-01-receipt.json",
+        "blob": "f1d05647491cd785db14a13c01f5d7ba15e0c398",
+        "job": "job_01M9ATMRAK00J86HJVFF6FR1TV",
+        "exit": 1,
+        "readback": "job_01M9ATP7TW00EXYXR7FZ324TGX",
+        "readbackFiles": 7,
+        "gpuWallSeconds": 4.352572356001474,
+        "peakMiB": 9459,
+        "error": "ValueError: TEMPLATE_BYTE_PARITY:T01",
+        "zero": "NOT_RUN",
+        "diagnosis": {
+          "status": "SOURCE_SUPPORTED_BOS_BOUNDARY_HYPOTHESIS_NOT_YET_ACTUAL_SERVER_RESPONSE",
+          "chatSourceSHA256": "d48cb80799e544df95bdb7465e19f96af2d280c454623b367ac8a722ad38d3db",
+          "metadata": "add_bos=true, add_eos=false, BOS0",
+          "reason": "Pinned common/chat.cpp strips template-leading BOS when native tokenizer auto-adds BOS. E52 directly rendered explicit BOS and tokenized without special insertion. Attempt compared different representations. Actual server response not saved before guard, so exact mismatch not yet proven.",
+          "next": "Separate current bounded correction: compare raw server template with explicit BOS removed, verify native add_special=true exactly equals E52 tokens and add_special=false equals E52 without BOS; preserve observed raw responses before checks. Reuse exact compiled zero probe, run A04 and independent zero check within one lease; retain failed attempt."
+        },
+        "qualification": "NOT_QUALIFIED"
       }
     },
     "nativeDependencyMutation": "NONE",
