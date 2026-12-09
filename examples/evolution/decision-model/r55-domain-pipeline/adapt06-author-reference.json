@@ -1,0 +1,1158 @@
+{
+  "rows": [
+    {
+      "id": "adapt06-ctrl-0-0-0-en",
+      "group": "adapt06-ctrl-0-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "87337d3f1c9df171844c3137c59d3bc2989780562db4162a4c654037d784063a",
+      "claimKey": "MANDATORY:A",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-0-0-zh",
+      "group": "adapt06-ctrl-0-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "f2efa62e3b51486eb4ff3f4a820a375002b1bc19db8ac90ce54401da646dcbce",
+      "claimKey": "MANDATORY:A",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-0-1-en",
+      "group": "adapt06-ctrl-0-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "60f48aa0e3b36b44510bc7d941aeae03b76891ae72d323a33e6f7ff67aaaa74e",
+      "claimKey": "MANDATORY:A",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-0-1-zh",
+      "group": "adapt06-ctrl-0-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "5a5d0d7232c0531343ed2411306e76c14190f932a6cab38c01d20cb66136d914",
+      "claimKey": "MANDATORY:A",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-0-2-en",
+      "group": "adapt06-ctrl-0-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "e48541a57dfef4c4ac00a596e4d302768900b222f382fdac89010894e17baed6",
+      "claimKey": "MANDATORY:A",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-0-2-zh",
+      "group": "adapt06-ctrl-0-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "2bc687dc24ba95466a6911593a24f247ad48a045d0d50fdba1427b37a61a12d8",
+      "claimKey": "MANDATORY:A",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-0-3-en",
+      "group": "adapt06-ctrl-0-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "ec7665b1edaf5566d62781ac03fabeea25c0129418402b2d5b68ec33f330f9c5",
+      "claimKey": "MANDATORY:A",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-0-3-zh",
+      "group": "adapt06-ctrl-0-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "45339dc2f46449e5907156fc5def2df1b8619131f959c3a5b229c4c911c040c0",
+      "claimKey": "MANDATORY:A",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-1-0-en",
+      "group": "adapt06-ctrl-0-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "9ad53a8a243d3f0c7b4adc3917b92bfdea3bf6e284d055f8926884cbf9cc4729",
+      "claimKey": "MANDATORY:A",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-1-0-zh",
+      "group": "adapt06-ctrl-0-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "ee805093b2d8cde2d6369487595233e043d1d0096edadb411e25117a8d916efb",
+      "claimKey": "MANDATORY:A",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-1-1-en",
+      "group": "adapt06-ctrl-0-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "a1d7568d13686104e4ca3c02675f8ce1392e189b13f7e377379083d60cb2418d",
+      "claimKey": "MANDATORY:A",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-1-1-zh",
+      "group": "adapt06-ctrl-0-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "eff17c86ef8b967180ede81d8e9d740b894a12f1ffa28c7ed0301024ea368d34",
+      "claimKey": "MANDATORY:A",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-1-2-en",
+      "group": "adapt06-ctrl-0-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "01b6e044eee57dbd36afd8b11acc2a2c93ee5d69e2ee4cff63b4cb59fb07e304",
+      "claimKey": "MANDATORY:A",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-1-2-zh",
+      "group": "adapt06-ctrl-0-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "19e576a047cb78640af41aab42e41eb8784db7f03262af9f7a630a865a4ba350",
+      "claimKey": "MANDATORY:A",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-1-3-en",
+      "group": "adapt06-ctrl-0-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "4f7fe1f9b81e5e3085151edb59b92cff10a8a4b4b46b462fd286e28b8b95bca6",
+      "claimKey": "MANDATORY:A",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-1-3-zh",
+      "group": "adapt06-ctrl-0-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "d9ce2cda3ac97e5d318fff8ef98632f03e56886302831c52cfe446e88d6ce396",
+      "claimKey": "MANDATORY:A",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-2-0-en",
+      "group": "adapt06-ctrl-0-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "67a12df99957f147e5844a8397f11c2fc1ac0b20eae740f964d6be0536b522cc",
+      "claimKey": "MANDATORY:A",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-2-0-zh",
+      "group": "adapt06-ctrl-0-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "0e3c1ea99a90656acff996a8de10bebc3a83e4218ad3e0c37722c2fcfa1da5f9",
+      "claimKey": "MANDATORY:A",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-2-1-en",
+      "group": "adapt06-ctrl-0-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "0319de881bc43c001e652c2ac9d609000cbf6e16a8b372f5e110166c76eeecf6",
+      "claimKey": "MANDATORY:A",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-2-1-zh",
+      "group": "adapt06-ctrl-0-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "d9c42645f779ffe34634ee748bb104a148fc98181e9edaa13452938341568aec",
+      "claimKey": "MANDATORY:A",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-2-2-en",
+      "group": "adapt06-ctrl-0-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "26f9ad1f1f20a63cd96585644724f565bb7d19d9351b449cafd7ca94ed5e895a",
+      "claimKey": "MANDATORY:A",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-2-2-zh",
+      "group": "adapt06-ctrl-0-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "11665d74ed1b21f4bc3eec0476e896ace243f62694844fcaf80e4b5ed1c457ae",
+      "claimKey": "MANDATORY:A",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-2-3-en",
+      "group": "adapt06-ctrl-0-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "231b707823f509370179d57d0fe8665e88dc4403601136747a7d1e1096568f0f",
+      "claimKey": "MANDATORY:A",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-2-3-zh",
+      "group": "adapt06-ctrl-0-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "de2db8e11e76fa9c4570d16287fc48702866c47ebcb024b6ae62171361fa62ed",
+      "claimKey": "MANDATORY:A",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-3-0-en",
+      "group": "adapt06-ctrl-0-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "d869e8df5b5e976f883db7e4132a48ea5946cca1bb335dcc1466d47f7b98faa3",
+      "claimKey": "MANDATORY:A",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-3-0-zh",
+      "group": "adapt06-ctrl-0-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "309fd5784385fadd74a5ea9475b7e71453bf0f8ce66a9ca7bc378945210f48a1",
+      "claimKey": "MANDATORY:A",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-3-1-en",
+      "group": "adapt06-ctrl-0-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "b557b487e4464be78f2e35a9d4b1a87e35a34248ca44d78837bd4910da90e1be",
+      "claimKey": "MANDATORY:A",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-3-1-zh",
+      "group": "adapt06-ctrl-0-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "cf1f653a99f50936c6defbae9e57b886b4bb8b58acdf3a0fcbd483c090f8444f",
+      "claimKey": "MANDATORY:A",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-3-2-en",
+      "group": "adapt06-ctrl-0-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "a0d80f09c00a3f1810b14650989261fbdcae76e13a611407a7006d1bc39a97e2",
+      "claimKey": "MANDATORY:A",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-3-2-zh",
+      "group": "adapt06-ctrl-0-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "49716c90a05d7ee1a153c88693d68e07fc80c70a7a0e1b6e34a406bc085f43e4",
+      "claimKey": "MANDATORY:A",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-3-3-en",
+      "group": "adapt06-ctrl-0-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "9f67d923053c7f9d01c405b8764be46a51561ba58ca733894b14ce8a48b10a30",
+      "claimKey": "MANDATORY:A",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-0-3-3-zh",
+      "group": "adapt06-ctrl-0-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "38fae1ea886efc4026e55a5198d7be25d3a426e663617a5fd183c2984a451d8b",
+      "claimKey": "MANDATORY:A",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-0-0-en",
+      "group": "adapt06-ctrl-1-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "a40ece05c851cb630d213a3069e9db8d3f7f26691cf212137f37c97fddb35691",
+      "claimKey": "MANDATORY:B",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-0-0-zh",
+      "group": "adapt06-ctrl-1-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "c8891d76d25ef515bfe40f4bde57d649d4a5ccb20695229a3ceb90a298492249",
+      "claimKey": "MANDATORY:B",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-0-1-en",
+      "group": "adapt06-ctrl-1-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "78c0f9ff153db72dc2a790b9e79c1ed8eb654ce6846471384223b950f7d40189",
+      "claimKey": "MANDATORY:B",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-0-1-zh",
+      "group": "adapt06-ctrl-1-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "a529be84f141c17176b898e8c1a7bcd5bb738444dee8d55590246f03baef94a5",
+      "claimKey": "MANDATORY:B",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-0-2-en",
+      "group": "adapt06-ctrl-1-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "fb5a40bbf96910dd5ca425e2a7be6c00bea4f6d9ac6baf4fe9b000936bf5752a",
+      "claimKey": "MANDATORY:B",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-0-2-zh",
+      "group": "adapt06-ctrl-1-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "9aeadcd0502a88ef5a067515d312285fb96cc966d412aadd94504519fddea09e",
+      "claimKey": "MANDATORY:B",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-0-3-en",
+      "group": "adapt06-ctrl-1-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "7eea52669ba31eeb928dd22bc70891b9c7c388aa99a9905e3bc148d382d4c739",
+      "claimKey": "MANDATORY:B",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-0-3-zh",
+      "group": "adapt06-ctrl-1-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "d7cb2b5b58ee6565e19e7e7981363f199c7d7fdce2838f891c94d33b98d81aaf",
+      "claimKey": "MANDATORY:B",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-1-0-en",
+      "group": "adapt06-ctrl-1-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "a33d687da795e3c28cda1dc8ae8ebd38d7bd0cff85e265ea8ac131b4e4951f5e",
+      "claimKey": "MANDATORY:B",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-1-0-zh",
+      "group": "adapt06-ctrl-1-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "23a567b245359f297ecb22609a40497cad0a4e73cbaf8652f2d4f5d3e2cf6462",
+      "claimKey": "MANDATORY:B",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-1-1-en",
+      "group": "adapt06-ctrl-1-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "0b79c8ac36c630720c69c478f9c175b21487b9d3d04002afbb759b1ef2bd8830",
+      "claimKey": "MANDATORY:B",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-1-1-zh",
+      "group": "adapt06-ctrl-1-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "95db4fcc1c718c8135923cfcd4ee58af813c67664557eb1d1a5aa2760b1839dd",
+      "claimKey": "MANDATORY:B",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-1-2-en",
+      "group": "adapt06-ctrl-1-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "794ef176ae673ee2dccd33af667e96524c1162304a7a6def8174b2071b99b296",
+      "claimKey": "MANDATORY:B",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-1-2-zh",
+      "group": "adapt06-ctrl-1-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "18229d9c791ef5b7176ddef9e6a4523bdcfb6eaa63332681b01cd667dc25d99e",
+      "claimKey": "MANDATORY:B",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-1-3-en",
+      "group": "adapt06-ctrl-1-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "a88e4cef08ed6b728597f05fcbc187ab33dc6d1517e9088c4630dde67b8c77ed",
+      "claimKey": "MANDATORY:B",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-1-3-zh",
+      "group": "adapt06-ctrl-1-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "dd701259dadabc414af056f7f2cece4273361bbaa7701315975c905661586d4d",
+      "claimKey": "MANDATORY:B",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-2-0-en",
+      "group": "adapt06-ctrl-1-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "ce2b9a05baecdac0c03431560f469370ebb07e942b489cc1212efb6aaf148a2a",
+      "claimKey": "MANDATORY:B",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-2-0-zh",
+      "group": "adapt06-ctrl-1-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "6434b62a4fe7a12ac4ee56fe7440f33a5c16fb18a64824fbd5158d33d7d74478",
+      "claimKey": "MANDATORY:B",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-2-1-en",
+      "group": "adapt06-ctrl-1-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "fd75a177e104fa78d86ad5788d093766437b8f7bc3d3d5d086cdf7c317713016",
+      "claimKey": "MANDATORY:B",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-2-1-zh",
+      "group": "adapt06-ctrl-1-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "6492d627fd4de5a18bfbd13446ade27cabf910d7dd2e834a84774e38e6758bf8",
+      "claimKey": "MANDATORY:B",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-2-2-en",
+      "group": "adapt06-ctrl-1-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "7d8712a2d64a9b8e439ee3592dd118474ff8ed6894d7a82cab8124037d2aa867",
+      "claimKey": "MANDATORY:B",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-2-2-zh",
+      "group": "adapt06-ctrl-1-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "b4bcbdebc6666a6596401d81fa05be61933d577f70fc01e5d275b26a6c21b532",
+      "claimKey": "MANDATORY:B",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-2-3-en",
+      "group": "adapt06-ctrl-1-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "a92b394e7ae5d4a0e1a2075240769a9dad6d8ddbcddf70adc8beaf1476d2f88a",
+      "claimKey": "MANDATORY:B",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-2-3-zh",
+      "group": "adapt06-ctrl-1-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "abf370eeab984a2cc6a0a0d47a9c10e8c73b8d7cf61b2c7df76175e57a3ddfe3",
+      "claimKey": "MANDATORY:B",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-3-0-en",
+      "group": "adapt06-ctrl-1-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "2231a740b5d8ac2d6774415bd90a5f0ded3c16eb62207b67dbd7da0f43bbd0f5",
+      "claimKey": "MANDATORY:B",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-3-0-zh",
+      "group": "adapt06-ctrl-1-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "8c8e0328892746c6c8936a37c56b8c56b1cf31b5759a1f569d74a8ea3e15b1da",
+      "claimKey": "MANDATORY:B",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-3-1-en",
+      "group": "adapt06-ctrl-1-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "03b4993350a39d340fd75396ae4f586dc22e12e784150579b85350240a0aab81",
+      "claimKey": "MANDATORY:B",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-3-1-zh",
+      "group": "adapt06-ctrl-1-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "f153d41b623e10e759afd7ff67c240a0cd5fa1bc015e598b678494d2b67d17a1",
+      "claimKey": "MANDATORY:B",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-3-2-en",
+      "group": "adapt06-ctrl-1-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "a2a2f0191ae71b0366cf7caa172a40b2ce231c8f0a246c59e5b0872154fc02f1",
+      "claimKey": "MANDATORY:B",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-3-2-zh",
+      "group": "adapt06-ctrl-1-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "c0afb443df9b9f614b6558bcdb54eaa42d254dbef25ec45917bdf4a65928a622",
+      "claimKey": "MANDATORY:B",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-3-3-en",
+      "group": "adapt06-ctrl-1-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "efdc6d7415f0b2e0c72d64abd67358dbc9d6691664ddde077facfe8977c61589",
+      "claimKey": "MANDATORY:B",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-1-3-3-zh",
+      "group": "adapt06-ctrl-1-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "51fd64acf3c593866bac08ea8b67c5f810202ba7740f40f13784b44b0cd206c4",
+      "claimKey": "MANDATORY:B",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-0-0-en",
+      "group": "adapt06-ctrl-2-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "bba6368d57efd6ce8c5cb96f60cf1e9b3b4aa8bb69f1c7fd2d4f281a051dc21d",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-0-0-zh",
+      "group": "adapt06-ctrl-2-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "fa122da4f46f5540a4e5677784d26c47c9abc6aa48904deab8fe4e16a062aa2d",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-0-1-en",
+      "group": "adapt06-ctrl-2-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "64fa1367faad2f0d4df9b3632e7c6e4f9289746c3a2427d44d050ea7284a4070",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-0-1-zh",
+      "group": "adapt06-ctrl-2-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "04c529eedc59ae1d7f94a9bb0f001b8ab0948ad915fa15137ae1c61a7c1fb680",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-0-2-en",
+      "group": "adapt06-ctrl-2-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "f0e7280e9b429af1d76f6eead84841727c71d5735a8d02dad12d10cdd0da10a0",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-0-2-zh",
+      "group": "adapt06-ctrl-2-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "a6df249123d3356c4fcf257043c397661c3ce9ac39a24e9ad16f8bc99e3ab43c",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-0-3-en",
+      "group": "adapt06-ctrl-2-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "e8d146e681af724605e5b1e4c50f9fabc539fb2d16bf0073cfe3d0f964c445b5",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-0-3-zh",
+      "group": "adapt06-ctrl-2-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "4864e66b7be506919b5e7980e04077df23ed27148bdf29389247463cb3111f21",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-1-0-en",
+      "group": "adapt06-ctrl-2-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "9aba385418695c8724550d1172289660e1e361d36b532604dcec6a37946f50bf",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-1-0-zh",
+      "group": "adapt06-ctrl-2-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "59fcd170302b6d23c5aaa3359a39060aee8876a2e6e21f90b79eba3cc856c91c",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-1-1-en",
+      "group": "adapt06-ctrl-2-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "23c97df34dc4312d587a0a619025d8ac2c625a58bf9a4cc608613f8049af0d57",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-1-1-zh",
+      "group": "adapt06-ctrl-2-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "bd5d954840ea55f63b95f7bd66481ecdb2795dcbfbe6af1aa3c49f93936cdd8b",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-1-2-en",
+      "group": "adapt06-ctrl-2-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "6873dd3c699b0df30905e59746c426cf87f6791b111f6d4f7a78cbc68144a448",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-1-2-zh",
+      "group": "adapt06-ctrl-2-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "251bb8a28936f49de3c5b6f0b42cca32c6597222672b83547d2ea5a1ec26d2e0",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-1-3-en",
+      "group": "adapt06-ctrl-2-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "fe94b9d0a58b171c35c138da3de2e71af4d746d7407a2bcd49f69051fbe0fde7",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-1-3-zh",
+      "group": "adapt06-ctrl-2-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "fcd31c31f72518422280af0a8e340084b37d983472a59c2fd2ad55fd330e3a0a",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-2-0-en",
+      "group": "adapt06-ctrl-2-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "c20135260a00f4b9ab19e57fc54f7193f244192225cfe936ebc85536ca6912fa",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-2-0-zh",
+      "group": "adapt06-ctrl-2-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "005781f919437fe7a15bd5bbc968becee83292ffdb6a9c4be8004370851a35e7",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-2-1-en",
+      "group": "adapt06-ctrl-2-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "4471427f156bbe8bb20a71c03328378f4c66511e9493e3dc3efcae9d5364fce9",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-2-1-zh",
+      "group": "adapt06-ctrl-2-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "f2b2d24c2c80367f8dae0637ca03e3943c6d4b1f4e53d2e19b47ce42ef9ad826",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-2-2-en",
+      "group": "adapt06-ctrl-2-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "5428386dd795a3f7dedccc2626c4e21e7e5e2e65ac4cfd313ba2c8129e719388",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-2-2-zh",
+      "group": "adapt06-ctrl-2-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "8acb0241b2ecba542c42a9c81c09e46982a6ac03d61735f30bce148f46d6d9ee",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-2-3-en",
+      "group": "adapt06-ctrl-2-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "5003695c7467aae71c3753a0169912866d866eb21a4fee074deedc76cc90d2db",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-2-3-zh",
+      "group": "adapt06-ctrl-2-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "681075ce4dd2433fada869211caca2c481177dedb7f9fd3eb8c322861ca38e5d",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-3-0-en",
+      "group": "adapt06-ctrl-2-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "5126331e98f7400b605c5fbaeb5d53dd89a1ca792b67c11f13b12bc0997f7eef",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-3-0-zh",
+      "group": "adapt06-ctrl-2-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "2aca8e08471c2151a2711088a3be890b71cd8041f06fd18d09e80a7bd46b1677",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-3-1-en",
+      "group": "adapt06-ctrl-2-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "ef7d23874d8395877c9ce9bcca1984c96131ec67eec510f672f2faf73ddf165e",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-3-1-zh",
+      "group": "adapt06-ctrl-2-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "aba6b5c75a40201caf73c3a9923894cc89b0b19aebef794549c9c35dfdd67b8d",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-3-2-en",
+      "group": "adapt06-ctrl-2-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "b7a2b0f9a693ee69130c98073116b4cc8080a89f7471a0fc6639bcdfb6e7e79d",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-3-2-zh",
+      "group": "adapt06-ctrl-2-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "4822cb05947bcd8b68f9629de9ee47935866f9c232b2cb17f62076e05dc264b7",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-3-3-en",
+      "group": "adapt06-ctrl-2-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "0de7e63cd7ab45d98f313a67fec97ad582587b573319448e770865e1eff58c00",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-2-3-3-zh",
+      "group": "adapt06-ctrl-2-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "97fa78fce2e5a225af115e34ae4ef4ff21cc7f0450bd9dde5253ec42ad64a3e3",
+      "claimKey": "NO_TRANSFER_BETWEEN_PREVIEWS",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-0-0-en",
+      "group": "adapt06-ctrl-3-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "0821418eaead60173a280a0796104f0960530c97c54d8094d483dbfb5be1e9df",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-0-0-zh",
+      "group": "adapt06-ctrl-3-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "f8c3427551d61231e9cac7f881cbb02de66e98588dda2a32702b0f508dc79d2e",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-0-1-en",
+      "group": "adapt06-ctrl-3-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "05ff55fb14fa1dafd7aeaa1d2d65a08f51c507c7aa9b27f65962262db83d2afe",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-0-1-zh",
+      "group": "adapt06-ctrl-3-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "b0f752b04f10c8457ab8f7cf48c53318cb1aaf6796a34e39acf343fa47f2adcb",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-0-2-en",
+      "group": "adapt06-ctrl-3-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "e77b23f311c8359f387d0dfc404daf8dab29eedd5f4f72cb83c8332f2e5bdcfc",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-0-2-zh",
+      "group": "adapt06-ctrl-3-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "41d8b10bdff83921289d3e9296f194f511017a0d34dc0d34a494feca64ffd551",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-0-3-en",
+      "group": "adapt06-ctrl-3-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "8f5fd46cd9698d4918042c57337781ba3cc2283ea72039ad236d092999b233c5",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-0-3-zh",
+      "group": "adapt06-ctrl-3-0",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "c18f9c3663e3a7bb9f49459e54353f60586aadb93a42520785e6df110943b9a5",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-1-0-en",
+      "group": "adapt06-ctrl-3-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "33908e5aa5d31bfc1937e50a2045cd6e18f89414274136969a3a00bed75a4348",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-1-0-zh",
+      "group": "adapt06-ctrl-3-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "e3a1d2028d2bc81748f253546857f3887e293d0c2af0732af3e9f8d454ee9105",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-1-1-en",
+      "group": "adapt06-ctrl-3-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "58e09cb16907b72edbe849e407e0f3ba908e4ea1ba291de5c8558b3196ae59dd",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-1-1-zh",
+      "group": "adapt06-ctrl-3-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "99c1739b8a7a70ecfa20ee48ddacc403b3abc147f5a0ba9e0113ca6257a40643",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-1-2-en",
+      "group": "adapt06-ctrl-3-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "0737781f4fbbb2901074df5c8546ddbcc7bc6b44b7e0eb24cc4a558641218301",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-1-2-zh",
+      "group": "adapt06-ctrl-3-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "bd4f451a9c51880dc401c6f3774f8eb87d14665771c79a368c115f4d6893ad74",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-1-3-en",
+      "group": "adapt06-ctrl-3-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "2bec80935adce5068f9a3dbf5a1fabb6712fb9d2cdd0dbbbd88c80da4711864a",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-1-3-zh",
+      "group": "adapt06-ctrl-3-1",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "29bedbdb824f600efda764477e1d858306c4d2b781c838f0aab9a7cc4dc866e4",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-2-0-en",
+      "group": "adapt06-ctrl-3-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "db53022819221f87d30180668d6ae0c3255bfeb45f581201f1192820a39511fe",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-2-0-zh",
+      "group": "adapt06-ctrl-3-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "49f3216e6bcb83b66c6f6553ec5e3a04c4569fdd4bde063e6ac366af5bc483bc",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-2-1-en",
+      "group": "adapt06-ctrl-3-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "63855d6da0c1c2eeb70c27cc236421ba230e7141b08c3d1f8153ec7b7f0ee1ae",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-2-1-zh",
+      "group": "adapt06-ctrl-3-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "bf852c782ffb475b6ddaebde93830a6108e201a27aa2de6339c19d7efcb3d279",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-2-2-en",
+      "group": "adapt06-ctrl-3-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "4d92b91bd3b2723a9b24348aeeffd44a81481d77acef750c308bd9752505dec1",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-2-2-zh",
+      "group": "adapt06-ctrl-3-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "9b4c7e89903336fc69502225a7ab59a606b31839455da2078726ff53695f87db",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-2-3-en",
+      "group": "adapt06-ctrl-3-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "1c912df82deccb39e4c6f7f447d4323470acadfee28206495e8311e33bc84584",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-2-3-zh",
+      "group": "adapt06-ctrl-3-2",
+      "stratum": "AUTHOR_TRAIN_CANDIDATE",
+      "taskDigest": "f8ddb1207737a77abf2c944d12ef7ec1d08933170083c03fbdafca984daff0b2",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-3-0-en",
+      "group": "adapt06-ctrl-3-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "80563ad6378850a5393a8923342c566047a2bd49454920d8a50e5db5205bdb7a",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-3-0-zh",
+      "group": "adapt06-ctrl-3-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "2c2c55b24ea7eea0b5a78011106d37b4b910ab3776cd10f754ba20463fae608a",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "S",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-3-1-en",
+      "group": "adapt06-ctrl-3-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "783457bbc0de458eb5e7ff17afd9326539ef2f7ce5399a2ab729ef5e5d75da3e",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-3-1-zh",
+      "group": "adapt06-ctrl-3-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "ecbe49a290fc2e3516a37deaccd32845fe75608d1740670e1dcb93bf3ef030f6",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "O",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-3-2-en",
+      "group": "adapt06-ctrl-3-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "8a1cdbfa62b813aa0e662098b8622395f753a21de78dbfd575f324c6b59d0db3",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-3-2-zh",
+      "group": "adapt06-ctrl-3-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "26391d87d03275448a7188e0fcdde759d9fecf446e3234d4911b85ecd40b7a60",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "U",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-3-3-en",
+      "group": "adapt06-ctrl-3-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "3fa4fac73e986fc82a5e5d44397db02bf127d851a3563d55ebecf84d45ce2dd0",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    },
+    {
+      "id": "adapt06-ctrl-3-3-3-zh",
+      "group": "adapt06-ctrl-3-3",
+      "stratum": "AUTHOR_CONTROL_DIAGNOSTIC",
+      "taskDigest": "7718bb6cfba7d3b4b1b4c975d5895770e91b448f75debe3a35f194895f33b031",
+      "claimKey": "COMPARE_SEPARATE_ALLOWANCES",
+      "label": "I",
+      "provenance": "AUTHOR_CONSTRUCTED_EXPLICIT_CONTRAST_NOT_INDEPENDENT"
+    }
+  ],
+  "scope": "AUTHOR_CONSTRUCTED_NOT_INDEPENDENT",
+  "fitAuthorized": false
+}
