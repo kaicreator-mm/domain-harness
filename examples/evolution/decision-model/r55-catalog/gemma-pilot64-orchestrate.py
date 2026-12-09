@@ -1,7 +1,7 @@
 import subprocess,sys,json,pathlib,socket,select,time,os,hashlib,shlex
 b=pathlib.Path(sys.argv[1]);rundir=pathlib.Path(sys.argv[2]);head=sys.argv[3];modelId=sys.argv[4]
 ssh=['ssh','-o','BatchMode=yes','-o','ConnectTimeout=10','-o','ServerAliveInterval=5','-o','ServerAliveCountMax=3','-p','22022','cc@localhost']
-remote='/home/cc/.cache/domain-harness/v01110/r55-gemma-pilot64-'+modelId+'-02'
+remote='/home/cc/.cache/domain-harness/v01110/r55-gemma-pilot64-'+modelId+'-03'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 files={'gemma-pilot64-gpu-lease.py':b/'gemma-pilot64-gpu-lease.py','gemma-pilot64-protocol.json':b/'gemma-pilot64-protocol.json'}
 for name in ['native_execution.py','native-execution-profiles.json','model-profiles.json','m154_runtime.py','m154_mc03.py']:files[name]=b.parent/'model-processing'/name
