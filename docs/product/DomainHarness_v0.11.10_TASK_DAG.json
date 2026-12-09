@@ -13020,6 +13020,186 @@
             "fitAuthorized": false,
             "admitted": 0,
             "diagnosticProtocol": "examples/evolution/decision-model/r55-catalog/visible-train-diagnostic-protocol.json"
+          },
+          "visibleTrainDiagnostic": {
+            "status": "COMPLETE_TRAIN_ONLY_PROPOSAL_DIAGNOSTIC_NOT_QUALIFIED",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/visible-train-diagnostic-result.json",
+            "executionHead": "84cb58a3f2212ac5f7ae2cde3c4710877997072c",
+            "protocolSHA256": "6ba73c53fa700ba5e9016908451ee4500cfded440e33395750b00f6d5b48b186",
+            "actualModelCalls": 45,
+            "actualNativeCalls": 0,
+            "summary": {
+              "families": 45,
+              "d0Matches": 7,
+              "modelMatches": 35,
+              "d0Abstentions": 36,
+              "modelValid": 45,
+              "modelFalseAsk": 3,
+              "modelMissedAsk": 0,
+              "modelGain": 30,
+              "modelLoss": 2,
+              "bothWrong": 8
+            },
+            "byLanguage": {
+              "en": {
+                "families": 24,
+                "d0Matches": 2,
+                "modelMatches": 20,
+                "d0Abstentions": 22,
+                "modelValid": 24,
+                "modelFalseAsk": 0,
+                "modelMissedAsk": 0,
+                "modelGain": 18,
+                "modelLoss": 0,
+                "bothWrong": 4
+              },
+              "zh": {
+                "families": 21,
+                "d0Matches": 5,
+                "modelMatches": 15,
+                "d0Abstentions": 14,
+                "modelValid": 21,
+                "modelFalseAsk": 3,
+                "modelMissedAsk": 0,
+                "modelGain": 12,
+                "modelLoss": 2,
+                "bothWrong": 4
+              }
+            },
+            "byStratum": {
+              "budgetBoundary": {
+                "families": 5,
+                "d0Matches": 0,
+                "modelMatches": 5,
+                "d0Abstentions": 5,
+                "modelValid": 5,
+                "modelFalseAsk": 0,
+                "modelMissedAsk": 0,
+                "modelGain": 5,
+                "modelLoss": 0,
+                "bothWrong": 0
+              },
+              "clarifyCriterion": {
+                "families": 5,
+                "d0Matches": 3,
+                "modelMatches": 5,
+                "d0Abstentions": 2,
+                "modelValid": 5,
+                "modelFalseAsk": 0,
+                "modelMissedAsk": 0,
+                "modelGain": 2,
+                "modelLoss": 0,
+                "bothWrong": 0
+              },
+              "conditionalReimbursement": {
+                "families": 2,
+                "d0Matches": 2,
+                "modelMatches": 2,
+                "d0Abstentions": 0,
+                "modelValid": 2,
+                "modelFalseAsk": 0,
+                "modelMissedAsk": 0,
+                "modelGain": 0,
+                "modelLoss": 0,
+                "bothWrong": 0
+              },
+              "feasibility": {
+                "families": 5,
+                "d0Matches": 0,
+                "modelMatches": 4,
+                "d0Abstentions": 5,
+                "modelValid": 5,
+                "modelFalseAsk": 0,
+                "modelMissedAsk": 0,
+                "modelGain": 4,
+                "modelLoss": 0,
+                "bothWrong": 1
+              },
+              "increment": {
+                "families": 5,
+                "d0Matches": 0,
+                "modelMatches": 4,
+                "d0Abstentions": 5,
+                "modelValid": 5,
+                "modelFalseAsk": 1,
+                "modelMissedAsk": 0,
+                "modelGain": 4,
+                "modelLoss": 0,
+                "bothWrong": 1
+              },
+              "largerRemaining": {
+                "families": 5,
+                "d0Matches": 0,
+                "modelMatches": 5,
+                "d0Abstentions": 5,
+                "modelValid": 5,
+                "modelFalseAsk": 0,
+                "modelMissedAsk": 0,
+                "modelGain": 5,
+                "modelLoss": 0,
+                "bothWrong": 0
+              },
+              "mandatoryDependency": {
+                "families": 4,
+                "d0Matches": 0,
+                "modelMatches": 3,
+                "d0Abstentions": 4,
+                "modelValid": 4,
+                "modelFalseAsk": 0,
+                "modelMissedAsk": 0,
+                "modelGain": 3,
+                "modelLoss": 0,
+                "bothWrong": 1
+              },
+              "priorClearance": {
+                "families": 5,
+                "d0Matches": 0,
+                "modelMatches": 0,
+                "d0Abstentions": 3,
+                "modelValid": 5,
+                "modelFalseAsk": 0,
+                "modelMissedAsk": 0,
+                "modelGain": 0,
+                "modelLoss": 0,
+                "bothWrong": 5
+              },
+              "remaining": {
+                "families": 5,
+                "d0Matches": 0,
+                "modelMatches": 5,
+                "d0Abstentions": 5,
+                "modelValid": 5,
+                "modelFalseAsk": 0,
+                "modelMissedAsk": 0,
+                "modelGain": 5,
+                "modelLoss": 0,
+                "bothWrong": 0
+              },
+              "restrictedLedger": {
+                "families": 4,
+                "d0Matches": 2,
+                "modelMatches": 2,
+                "d0Abstentions": 2,
+                "modelValid": 4,
+                "modelFalseAsk": 2,
+                "modelMissedAsk": 0,
+                "modelGain": 2,
+                "modelLoss": 2,
+                "bothWrong": 0
+              }
+            },
+            "gpu": {
+              "wallSeconds": 46.67468464700505,
+              "peakMiB": 8001,
+              "headroomMiB": 8144,
+              "finalMiB": 0
+            },
+            "qualification": "NOT_QUALIFIED",
+            "fitUpdates": 0,
+            "advance": false,
+            "devScore": "NOT_RUN",
+            "E67": "BLOCKED_NOT_RUN",
+            "next": "Investigate proposal representation: prior-clearance general authorization scope versus ordinary feasibility, conditional clarification versus genuine unresolved criterion. Same-information comparison before any fit; train-only observed residual not proof of trainability. Preserve lineage and exact A09/fit gates."
           }
         },
         "repair-quote": {
