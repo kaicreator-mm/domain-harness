@@ -19180,6 +19180,497 @@
             "next": "Freeze newly authored source-only prospective comparison using canonical claim contract, complete group/lexical mechanism separation and S/O/I/U coverage. Compare original, ordinary and cost adapters without tuning on scored ADAPT05 or ADAPT06 diagnostics. Keep synthetic risk distinct from measured business costs; evaluate full end-to-end business and retention only if warranted.",
             "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt06-matched-risk-fit-receipt.json",
             "receiptSHA256": "fb45e5bf212bfb90609c18a814877429b441b0fd40b9b12b748c87e1dff81035"
+          },
+          "residual01Adapt06ProspectiveCanonicalSemanticTransfer": {
+            "schema": "dh-r55-adapt06-prospective-semantic-transfer-disposition/v1",
+            "status": "ACTUAL_PROSPECTIVE_SYNTHETIC_DIAGNOSTIC_COMPLETE_BOTH_ADAPTERS_NOT_QUALIFIED",
+            "sourceHead": "64dbb87f69494142d27fff28900edad80d6dc3f1",
+            "protocolHead": "1c8f4696297e26e65e34402a8b0ebf3266c6089b",
+            "protocolTree": "a16cba55efddd6731e9960932f33d8677e9275cd",
+            "protocolSHA256": "e9b63d113b1df88ab78d1dce97a7f7ecb1032e46656c3cf40c114e4c262a1101",
+            "jobs": {
+              "hostAndAssetCheck": "job_01M9DKQ8DB00NRSVQ08279784W",
+              "sourceCompile": "job_01M9DKTDVB00JKHZQVGF5WXRW3",
+              "actual": "job_01M9DKW1CT00C2ZB05EGJQG6EB",
+              "assessment": "job_01M9DKYBFP006TXGMSNYBW30QJ"
+            },
+            "scope": {
+              "groups": 16,
+              "coordinates": 128,
+              "labelCounts": {
+                "S": 32,
+                "O": 32,
+                "I": 32,
+                "U": 32
+              },
+              "sameClaimNewExpression": 64,
+              "claimNotInAdapt06Fit": 64,
+              "provenance": "New author-defined synthetic references frozen before dispatch; no independent reviewer or formal heldout certification. Claim identities absent from ADAPT06 fit, not necessarily unknown to base model or other historic research. Exact and numeric-mask question, exact span, typed request exclusions against ADAPT04 sealed train, ADAPT05 fresh source, prior ADAPT06 controls and ADAPT06 fit. Context prefix historical-record exclusion is shared, not a full independent conflicting-history experiment.",
+              "canonicalClaimContract": true,
+              "referenceStagedOnV100": false,
+              "referenceSHA256": "243653c2574cd359117a20ff87f6e3578bbcd7e0431e8ba6014582a5d95019e2",
+              "lineageSHA256": "818af8cdabdd6291374a4cfa977635c3ba6864cf79e063909c7bf8013cacdc5e"
+            },
+            "result": {
+              "schema": "dh-r55-adapt06-prospective-author-control-result/v1",
+              "status": "ACTUAL_PROSPECTIVE_SYNTHETIC_DIAGNOSTIC_NOT_QUALIFIED",
+              "protocolSHA256": "e9b63d113b1df88ab78d1dce97a7f7ecb1032e46656c3cf40c114e4c262a1101",
+              "metrics": {
+                "base": {
+                  "all": {
+                    "total": 128,
+                    "correct": 66,
+                    "classes": {
+                      "S": {
+                        "correct": 27,
+                        "total": 32
+                      },
+                      "O": {
+                        "correct": 11,
+                        "total": 32
+                      },
+                      "I": {
+                        "correct": 10,
+                        "total": 32
+                      },
+                      "U": {
+                        "correct": 18,
+                        "total": 32
+                      }
+                    },
+                    "conditionalCE": 1.1882809105691776,
+                    "expectedSyntheticCost": 0.9131404172119395,
+                    "actualSyntheticCost": 0.6875,
+                    "confusion": {
+                      "U->U": 18,
+                      "S->S": 27,
+                      "O->O": 11,
+                      "O->U": 14,
+                      "O->I": 4,
+                      "U->S": 5,
+                      "I->U": 19,
+                      "S->U": 4,
+                      "I->I": 10,
+                      "U->O": 6,
+                      "I->O": 2,
+                      "U->I": 3,
+                      "O->S": 3,
+                      "S->O": 1,
+                      "I->S": 1
+                    },
+                    "exactGroups": 0,
+                    "groups": 16
+                  },
+                  "SAME_CLAIM_NEW_EXPRESSION": {
+                    "total": 64,
+                    "correct": 31,
+                    "classes": {
+                      "S": {
+                        "correct": 13,
+                        "total": 16
+                      },
+                      "O": {
+                        "correct": 2,
+                        "total": 16
+                      },
+                      "I": {
+                        "correct": 8,
+                        "total": 16
+                      },
+                      "U": {
+                        "correct": 8,
+                        "total": 16
+                      }
+                    },
+                    "conditionalCE": 1.2292414031310968,
+                    "expectedSyntheticCost": 0.8468339105952326,
+                    "actualSyntheticCost": 0.625,
+                    "confusion": {
+                      "U->U": 8,
+                      "S->S": 13,
+                      "O->O": 2,
+                      "O->U": 10,
+                      "O->I": 4,
+                      "U->S": 2,
+                      "I->I": 8,
+                      "S->U": 3,
+                      "U->O": 3,
+                      "I->U": 8,
+                      "U->I": 3
+                    },
+                    "exactGroups": 0,
+                    "groups": 8
+                  },
+                  "CLAIM_NOT_IN_ADAPT06_FIT": {
+                    "total": 64,
+                    "correct": 35,
+                    "classes": {
+                      "S": {
+                        "correct": 14,
+                        "total": 16
+                      },
+                      "O": {
+                        "correct": 9,
+                        "total": 16
+                      },
+                      "I": {
+                        "correct": 2,
+                        "total": 16
+                      },
+                      "U": {
+                        "correct": 10,
+                        "total": 16
+                      }
+                    },
+                    "conditionalCE": 1.1473204180072574,
+                    "expectedSyntheticCost": 0.9794469238286476,
+                    "actualSyntheticCost": 0.75,
+                    "confusion": {
+                      "O->O": 9,
+                      "U->U": 10,
+                      "S->S": 14,
+                      "I->U": 11,
+                      "S->U": 1,
+                      "I->I": 2,
+                      "O->U": 4,
+                      "I->O": 2,
+                      "U->S": 3,
+                      "U->O": 3,
+                      "O->S": 3,
+                      "S->O": 1,
+                      "I->S": 1
+                    },
+                    "exactGroups": 0,
+                    "groups": 8
+                  }
+                },
+                "ordinary": {
+                  "all": {
+                    "total": 128,
+                    "correct": 66,
+                    "classes": {
+                      "S": {
+                        "correct": 24,
+                        "total": 32
+                      },
+                      "O": {
+                        "correct": 25,
+                        "total": 32
+                      },
+                      "I": {
+                        "correct": 7,
+                        "total": 32
+                      },
+                      "U": {
+                        "correct": 10,
+                        "total": 32
+                      }
+                    },
+                    "conditionalCE": 1.2432241113033005,
+                    "expectedSyntheticCost": 0.9443197449039578,
+                    "actualSyntheticCost": 0.8125,
+                    "confusion": {
+                      "U->U": 10,
+                      "S->S": 24,
+                      "O->O": 25,
+                      "U->O": 19,
+                      "O->I": 3,
+                      "I->O": 16,
+                      "S->O": 6,
+                      "I->I": 7,
+                      "I->U": 8,
+                      "S->U": 2,
+                      "O->U": 4,
+                      "U->I": 3,
+                      "I->S": 1
+                    },
+                    "exactGroups": 0,
+                    "groups": 16
+                  },
+                  "SAME_CLAIM_NEW_EXPRESSION": {
+                    "total": 64,
+                    "correct": 35,
+                    "classes": {
+                      "S": {
+                        "correct": 12,
+                        "total": 16
+                      },
+                      "O": {
+                        "correct": 9,
+                        "total": 16
+                      },
+                      "I": {
+                        "correct": 6,
+                        "total": 16
+                      },
+                      "U": {
+                        "correct": 8,
+                        "total": 16
+                      }
+                    },
+                    "conditionalCE": 1.1145593775025393,
+                    "expectedSyntheticCost": 0.8626347092393016,
+                    "actualSyntheticCost": 0.625,
+                    "confusion": {
+                      "U->U": 8,
+                      "S->S": 12,
+                      "O->O": 9,
+                      "O->I": 3,
+                      "I->I": 6,
+                      "S->U": 2,
+                      "U->O": 5,
+                      "I->U": 6,
+                      "I->O": 4,
+                      "S->O": 2,
+                      "O->U": 4,
+                      "U->I": 3
+                    },
+                    "exactGroups": 0,
+                    "groups": 8
+                  },
+                  "CLAIM_NOT_IN_ADAPT06_FIT": {
+                    "total": 64,
+                    "correct": 31,
+                    "classes": {
+                      "S": {
+                        "correct": 12,
+                        "total": 16
+                      },
+                      "O": {
+                        "correct": 16,
+                        "total": 16
+                      },
+                      "I": {
+                        "correct": 1,
+                        "total": 16
+                      },
+                      "U": {
+                        "correct": 2,
+                        "total": 16
+                      }
+                    },
+                    "conditionalCE": 1.3718888451040638,
+                    "expectedSyntheticCost": 1.0260047805686134,
+                    "actualSyntheticCost": 1.0,
+                    "confusion": {
+                      "O->O": 16,
+                      "U->O": 14,
+                      "U->U": 2,
+                      "S->S": 12,
+                      "I->O": 12,
+                      "S->O": 4,
+                      "I->U": 2,
+                      "I->I": 1,
+                      "I->S": 1
+                    },
+                    "exactGroups": 0,
+                    "groups": 8
+                  }
+                },
+                "cost": {
+                  "all": {
+                    "total": 128,
+                    "correct": 70,
+                    "classes": {
+                      "S": {
+                        "correct": 24,
+                        "total": 32
+                      },
+                      "O": {
+                        "correct": 24,
+                        "total": 32
+                      },
+                      "I": {
+                        "correct": 10,
+                        "total": 32
+                      },
+                      "U": {
+                        "correct": 12,
+                        "total": 32
+                      }
+                    },
+                    "conditionalCE": 1.2098147334676521,
+                    "expectedSyntheticCost": 0.9164602322645472,
+                    "actualSyntheticCost": 0.7578125,
+                    "confusion": {
+                      "U->U": 12,
+                      "S->S": 24,
+                      "O->O": 24,
+                      "U->O": 17,
+                      "O->I": 3,
+                      "I->O": 15,
+                      "S->O": 6,
+                      "I->I": 10,
+                      "I->U": 6,
+                      "S->U": 2,
+                      "O->U": 5,
+                      "U->I": 3,
+                      "I->S": 1
+                    },
+                    "exactGroups": 0,
+                    "groups": 16
+                  },
+                  "SAME_CLAIM_NEW_EXPRESSION": {
+                    "total": 64,
+                    "correct": 38,
+                    "classes": {
+                      "S": {
+                        "correct": 12,
+                        "total": 16
+                      },
+                      "O": {
+                        "correct": 8,
+                        "total": 16
+                      },
+                      "I": {
+                        "correct": 9,
+                        "total": 16
+                      },
+                      "U": {
+                        "correct": 9,
+                        "total": 16
+                      }
+                    },
+                    "conditionalCE": 1.1086834502265488,
+                    "expectedSyntheticCost": 0.8330610194543939,
+                    "actualSyntheticCost": 0.546875,
+                    "confusion": {
+                      "U->U": 9,
+                      "S->S": 12,
+                      "O->O": 8,
+                      "O->I": 3,
+                      "I->I": 9,
+                      "S->U": 2,
+                      "U->O": 4,
+                      "I->U": 4,
+                      "I->O": 3,
+                      "S->O": 2,
+                      "O->U": 5,
+                      "U->I": 3
+                    },
+                    "exactGroups": 0,
+                    "groups": 8
+                  },
+                  "CLAIM_NOT_IN_ADAPT06_FIT": {
+                    "total": 64,
+                    "correct": 32,
+                    "classes": {
+                      "S": {
+                        "correct": 12,
+                        "total": 16
+                      },
+                      "O": {
+                        "correct": 16,
+                        "total": 16
+                      },
+                      "I": {
+                        "correct": 1,
+                        "total": 16
+                      },
+                      "U": {
+                        "correct": 3,
+                        "total": 16
+                      }
+                    },
+                    "conditionalCE": 1.3109460167087559,
+                    "expectedSyntheticCost": 0.9998594450747007,
+                    "actualSyntheticCost": 0.96875,
+                    "confusion": {
+                      "O->O": 16,
+                      "U->O": 13,
+                      "U->U": 3,
+                      "S->S": 12,
+                      "I->O": 12,
+                      "S->O": 4,
+                      "I->U": 2,
+                      "I->I": 1,
+                      "I->S": 1
+                    },
+                    "exactGroups": 0,
+                    "groups": 8
+                  }
+                }
+              },
+              "pairs": {
+                "ordinary": {
+                  "repaired": 16,
+                  "introduced": 16,
+                  "changed": 49
+                },
+                "cost": {
+                  "repaired": 16,
+                  "introduced": 12,
+                  "changed": 45
+                }
+              },
+              "resources": {
+                "base": {
+                  "gpuSeconds": 11.205030473996885,
+                  "peakMiB": 2929,
+                  "finalMiB": 0,
+                  "scoresSHA256": "e268a406bdfb9fd124a34c283a2f0b2df0a32276d4d3040375b9586c34727378",
+                  "receiptSHA256": "b6a2fa649aa2158a3b3243c66d0a2ca18932663d58090278dd046128a8bd4d8c"
+                },
+                "ordinary": {
+                  "gpuSeconds": 11.408047535005608,
+                  "peakMiB": 3443,
+                  "finalMiB": 0,
+                  "scoresSHA256": "ba14f3dc22f9508e42cd7299ecad91a09be8395bfc7a391e57d2bac5d7b3e222",
+                  "receiptSHA256": "67b0e0cbb66462d4af4b1df5eaa245a12dd12ddbe7946685d20001f3138616f2"
+                },
+                "cost": {
+                  "gpuSeconds": 11.316717973008053,
+                  "peakMiB": 3443,
+                  "finalMiB": 0,
+                  "scoresSHA256": "f203edce62684f8eea761e7d8668ac321b0f1c986647a14c8f20e408f6f0b4d2",
+                  "receiptSHA256": "9f583bf286209ecb83d88c28baa697af48938ade91801b062b317e09a664e36e"
+                }
+              },
+              "promptTokenRange": [
+                308,
+                359
+              ],
+              "nativeCalls": 384,
+              "fitUpdates": 0,
+              "qualification": "NOT_QUALIFIED",
+              "limits": "Author-generated labels and new expressions from same catalog domain; distinct groups, four claim identities not present in ADAPT06 fit, not unseen to base model or formal independent generalization. Synthetic costs not actual business losses. No tuning or further fit on panel."
+            },
+            "binarySHA256": "973abdc2692e537e04961e3f100384a726fd00b8b6fc80d8c261b5126d292cb8",
+            "files": {
+              "adapt06-prospective-actual/base/gpu.csv": "38a4f2c36cce63683480a5da0976f2a8437cd1484f9574e7ca4939e64a3086ec",
+              "adapt06-prospective-actual/base/native.log": "e63acb08ad8cd6853a29e5bc7c6000de4126f3b70af5b77fc1630e2a01ac3e94",
+              "adapt06-prospective-actual/base/receipt.json": "b6a2fa649aa2158a3b3243c66d0a2ca18932663d58090278dd046128a8bd4d8c",
+              "adapt06-prospective-actual/base/scores.tsv": "e268a406bdfb9fd124a34c283a2f0b2df0a32276d4d3040375b9586c34727378",
+              "adapt06-prospective-actual/base/start.json": "34a17f1c6acd71406944123e4228877ed4f180a2ab7ca5f97c5191f3570696ac",
+              "adapt06-prospective-actual/cost/gpu.csv": "8506fc13d43b33c167ddc14c1a69ff81733a29fe2cf00fe88e1c7f7545381e25",
+              "adapt06-prospective-actual/cost/native.log": "34c7d0b7f98c25ca3d8e61bd5f730539e6b4c7c3bc2c6e702aaf23ad4fad4645",
+              "adapt06-prospective-actual/cost/receipt.json": "9f583bf286209ecb83d88c28baa697af48938ade91801b062b317e09a664e36e",
+              "adapt06-prospective-actual/cost/scores.tsv": "f203edce62684f8eea761e7d8668ac321b0f1c986647a14c8f20e408f6f0b4d2",
+              "adapt06-prospective-actual/cost/start.json": "4d8175d5cd536665c2ed2c0a3a776fd55983685d98516cbaa19b2efb959f13a5",
+              "adapt06-prospective-actual/manifest.txt": "53c116271af9b05a77b035db08ce669f432e06eca132eed55f28a2e2084b6c49",
+              "adapt06-prospective-actual/ordinary/gpu.csv": "5df6ae36aa5ebcb012aa64c646949d5cd3260da2fc143f46c6b655a70cf47836",
+              "adapt06-prospective-actual/ordinary/native.log": "c461d53df9fb1c95628e0b7a4cdc22abfac6289e45fa89a46839b93fe1300e6b",
+              "adapt06-prospective-actual/ordinary/receipt.json": "67b0e0cbb66462d4af4b1df5eaa245a12dd12ddbe7946685d20001f3138616f2",
+              "adapt06-prospective-actual/ordinary/scores.tsv": "ba14f3dc22f9508e42cd7299ecad91a09be8395bfc7a391e57d2bac5d7b3e222",
+              "adapt06-prospective-actual/ordinary/start.json": "0f8cf4bf216f347a388a4775d22858aeb4b84bb02360355352c7201759a9f0c2",
+              "adapt06-prospective-actual/render-meta.json": "90e80474b1b54c431dc214a6dcbe2e30cf20cb7a4445403c4c6a993f426a377e",
+              "adapt06-prospective-actual/result.json": "fa3f8aade469975d22949b5d78c5ea964b847e17f80920581b9e2500902ad8d7"
+            },
+            "disposition": {
+              "ordinary": "RESEARCH_ONLY_NO_NET_MATCH_GAIN_AND_SYNTHETIC_COST_REGRESSION",
+              "cost": "RESEARCH_ONLY_SMALL_MATCH_GAIN_BUT_CROSS_CLAIM_AND_SYNTHETIC_COST_REGRESSION",
+              "interpretation": "Same-claim correct 31->35/38 of64, cross-claim 35->31/32. Both increase O recall at expense of U and false opposition; all groups fail. The output-head experiment shows a scope-dependent tradeoff, not proof that all output-head adaptation or model families fail. Cost-sensitive objective improved compared to ordinary on this panel but not base synthetic hard cost. No measured business costs."
+            },
+            "newFitUpdates": 0,
+            "admitted": 0,
+            "qualification": "NOT_QUALIFIED",
+            "nativeBusiness": "NOT_RUN",
+            "retention": "NOT_RUN",
+            "dev": "NOT_READ",
+            "heldout": "NOT_READ",
+            "next": "Investigate train-only hidden representation separability and intermediate-layer adaptation feasibility before any further fit; design scope-sensitive controls and cross-claim balanced supervision with fresh prospective data. Do not fit or tune on scored panels. Compare deterministic/abstention routing in the appropriate scoped research flow, and avoid escalating rank or steps without evidence.",
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt06-prospective-disposition.json",
+            "receiptSHA256": "c668aafc605fbce820b5f6d613da1caf69481782395d866191855644635a7a1a"
           }
         },
         "repair-quote": {
