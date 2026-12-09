@@ -13307,6 +13307,24 @@
             "fitAuthorized": false,
             "admitted": 0,
             "fitDisposition": "examples/evolution/decision-model/r55-catalog/fit-readiness-disposition-01.md"
+          },
+          "gemmaPilot64Prelease": {
+            "status": "BLOCKED_PRELEASE_NO_GPU_ATTEMPT_CONSUMED",
+            "protocolPath": "examples/evolution/decision-model/r55-catalog/gemma-pilot64-protocol.json",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/gemma-pilot64-prelease-disposition.json",
+            "executionHead": "d9b0db02e858d036a8df50c30f947c7a9a018994",
+            "executionJob": "job_01M9C9AHQD00Y606QPS5YPFEE7",
+            "dispatchComment": 7537947592,
+            "protocolSHA256": "4de06f3ef358402f649ae1854447b93163050f9f7797cbe8df88d69cd73b9e7a",
+            "plannedCases": 64,
+            "plannedExposures": 128,
+            "gpuAttempts": 0,
+            "modelCalls": 0,
+            "devCasesExecuted": 0,
+            "baseUnchanged": true,
+            "technicalRegressionSuites": 6,
+            "qualification": "NOT_QUALIFIED",
+            "next": "Separate lawful shared-lease admission; no automatic retry, no fit or E67 bypass"
           }
         },
         "repair-quote": {
