@@ -19677,6 +19677,205 @@
             },
             "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt06-prospective-disposition.json",
             "receiptSHA256": "a7d2abbc124426af7e76ed181b09ad0868c73b876db34e80a3074bf3aeab159d"
+          },
+          "residual01Adapt07LightweightReadoutAndContextControlEntry": {
+            "schema": "dh-r55-adapt07-head-entry-receipt/v1",
+            "status": "READOUT_TECH_PASS_NEW_NATIVE_EVAL_RESOURCE_BLOCKED",
+            "sourceHead": "5085ddde4e8d5ba0fc475ee22971020b8176e274",
+            "headFreezeHead": "ccb3fbdfd463328b7c89aaa540108c43bc94daf1",
+            "evaluationProtocolHead": "ef966a1193b7ace9ffd5b6bb7a392ca767b8ea96",
+            "readoutTestHead": "ae0702b0b8d8722d05c442b2f45a03ba77e84629",
+            "headSHA256": "19acbc803f603755d76bc08c37a1ca31d5e6b10d7be24db471c28cc5cd2cd1cc",
+            "protocolSHA256": "a82ac8f0696aa40c2a0a482c80044a32c9751a768932ac4dad17ba0e7b42b56e",
+            "referenceSHA256": "ecd1e25c754bedf171fe60b806360fb413efd810711179bac60b8e3b4c207d90",
+            "nativeBinarySHA256": "a44924d6f1b628a0e957e8f62504a4e0e5bcf1f8d2221a2a06f5b6af48bf9ca6",
+            "jobs": {
+              "headFreeze": "job_01M9DMYS2H00QBYBCGFHXDAGQN",
+              "compileAndPreloadStop": "job_01M9DN1DMD006JREWFNJ24STB0",
+              "physicalResourceCheck": "job_01M9DN2E42000KKCXZWXDVM1R5",
+              "lexicalBaseline": "job_01M9DN3YGJ00Q13KN05WH0DC8J",
+              "readoutTest": "job_01M9DN5YMH00BQV39VWMKC9E7V",
+              "latestPhysicalCheck": "job_01M9DN6XV300E80P9K0WJ27JHY"
+            },
+            "previousCaptureEvidence": {
+              "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt07-layer-actual/probe-result.json",
+              "sha256": "9ebfe8968bd412d49bef7cfe10ca8bf1867ef73b35c8fc8dee25b43f631f95ff",
+              "archiveManifestSHA256": "4f087e67b5c6f67124912902b6a1f05eaea86f81781b0ddc792e5367907225e5"
+            },
+            "lexical": {
+              "schema": "dh-r55-adapt07-context-head-result/v1",
+              "scope": "AUTHOR_CONTROL_NOT_INDEPENDENT",
+              "headSHA256": "19acbc803f603755d76bc08c37a1ca31d5e6b10d7be24db471c28cc5cd2cd1cc",
+              "referenceSHA256": "ecd1e25c754bedf171fe60b806360fb413efd810711179bac60b8e3b4c207d90",
+              "lexicalBaseline": {
+                "all": {
+                  "correct": 19,
+                  "total": 64,
+                  "classes": {
+                    "S": {
+                      "correct": 2,
+                      "total": 16
+                    },
+                    "O": {
+                      "correct": 6,
+                      "total": 16
+                    },
+                    "I": {
+                      "correct": 8,
+                      "total": 16
+                    },
+                    "U": {
+                      "correct": 3,
+                      "total": 16
+                    }
+                  },
+                  "confusion": {
+                    "U->O": 9,
+                    "I->I": 8,
+                    "O->I": 8,
+                    "I->O": 7,
+                    "O->O": 6,
+                    "S->I": 8,
+                    "S->O": 6,
+                    "O->S": 2,
+                    "U->I": 3,
+                    "U->U": 3,
+                    "U->S": 1,
+                    "S->S": 2,
+                    "I->S": 1
+                  }
+                },
+                "families": {
+                  "CLAIM_ABSENT_FROM_FIT": {
+                    "correct": 10,
+                    "total": 32,
+                    "classes": {
+                      "S": {
+                        "correct": 2,
+                        "total": 8
+                      },
+                      "O": {
+                        "correct": 2,
+                        "total": 8
+                      },
+                      "I": {
+                        "correct": 4,
+                        "total": 8
+                      },
+                      "U": {
+                        "correct": 2,
+                        "total": 8
+                      }
+                    },
+                    "confusion": {
+                      "I->I": 4,
+                      "U->O": 3,
+                      "O->I": 4,
+                      "S->I": 4,
+                      "O->S": 2,
+                      "U->I": 2,
+                      "U->U": 2,
+                      "O->O": 2,
+                      "U->S": 1,
+                      "I->O": 3,
+                      "S->S": 2,
+                      "I->S": 1,
+                      "S->O": 2
+                    }
+                  },
+                  "FIT_CLAIM": {
+                    "correct": 9,
+                    "total": 32,
+                    "classes": {
+                      "S": {
+                        "correct": 0,
+                        "total": 8
+                      },
+                      "O": {
+                        "correct": 4,
+                        "total": 8
+                      },
+                      "I": {
+                        "correct": 4,
+                        "total": 8
+                      },
+                      "U": {
+                        "correct": 1,
+                        "total": 8
+                      }
+                    },
+                    "confusion": {
+                      "U->O": 6,
+                      "O->I": 4,
+                      "I->I": 4,
+                      "I->O": 4,
+                      "O->O": 4,
+                      "S->O": 4,
+                      "S->I": 4,
+                      "U->U": 1,
+                      "U->I": 1
+                    }
+                  }
+                },
+                "exactGroups": 0,
+                "polarityPairsBothCorrect": 0,
+                "polarityPairsDifferentPredictions": 0,
+                "polarityPairsTotal": 16
+              },
+              "identicalBagPolarityPairs": 16,
+              "modelCalls": 0,
+              "qualification": "NOT_QUALIFIED"
+            },
+            "readout": {
+              "status": "READOUT_TECH_PASS_TRAIN_REPLAY_ONLY",
+              "heads": {
+                "block29": {
+                  "rows": 96,
+                  "scalarCosineMaxError": 2.220446049250313e-16,
+                  "batchSingleParity": true,
+                  "invalidFeatureRejects": 4,
+                  "cpuHeadOnlyMeanBatchMs": 0.9101870900485665,
+                  "cpuHeadOnlyMeanPerRowMs": 0.009481115521339234
+                },
+                "final": {
+                  "rows": 96,
+                  "scalarCosineMaxError": 2.220446049250313e-16,
+                  "batchSingleParity": true,
+                  "invalidFeatureRejects": 4,
+                  "cpuHeadOnlyMeanBatchMs": 0.9357748500769958,
+                  "cpuHeadOnlyMeanPerRowMs": 0.00974765468830204
+                }
+              },
+              "badWeightHashRejected": true,
+              "qualification": "NOT_QUALIFIED",
+              "limits": "CPU timing only for precomputed features, no tokenization/base model/early-exit cost, train replay is not new evaluation."
+            },
+            "scope": {
+              "coordinates": 64,
+              "groups": 8,
+              "labelCounts": {
+                "S": 16,
+                "O": 16,
+                "I": 16,
+                "U": 16
+              },
+              "sameClaim": 32,
+              "otherClaim": 32,
+              "polarityPairs": 16,
+              "provenance": "New author-controlled synthetic context pairs; no formal independent reference. Heads frozen before panel creation."
+            },
+            "actual": {
+              "lastGPUUsedMiB": 11899,
+              "activeOtherGPUProcessMiB": 11896,
+              "modelLoadAttempts": 0,
+              "nativeEvaluationCalls": 0,
+              "newBaseModelFitUpdates": 0,
+              "earlyExitExecuted": false
+            },
+            "qualification": "NOT_QUALIFIED",
+            "next": "When physical GPU idle and resource admission available, run exact staged base arm once; score fixed Block29 and final readouts and native labels on identical captured features. No panel tuning. Early exit is separate actual graph and performance validation.",
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt07-head-entry-receipt.json",
+            "receiptSHA256": "b20dac01e74625882303c1590786b2eb75b76e084b564f367545579051cfb645"
           }
         },
         "repair-quote": {
