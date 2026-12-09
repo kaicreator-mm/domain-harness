@@ -346,3 +346,7 @@ python3 query.py verify
 ### ADAPT08 角色交换增量
 
 [R55-19](deltas/adapt08-role.json)：同证据交换声明的相关性控制、配对与绝对分类的区别，以及增加数据未带来额外收益的限定证据。累计33条经验、63处证据绑定；保持原始索引及先前增量不变。查询：`python3 query.py recommend R55-19`。
+
+### ADAPT08 多匹配与未决目标前瞻增量
+
+[R55-20](deltas/adapt08-frozen.json)：冻结分类头后实际验证多匹配、无匹配及目标未明确的机制，记录排序与绝对决策的区别、条件头迁移失败及三态相关性研究方向。累计34条经验、66处精确证据绑定；历史快照与先前增量保持不变。查询：`python3 query.py recommend R55-20`。
