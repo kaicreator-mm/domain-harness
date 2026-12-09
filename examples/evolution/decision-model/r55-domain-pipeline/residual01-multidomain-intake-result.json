@@ -1,0 +1,4341 @@
+{
+  "schema": "dh-r55-residual01-multidomain-intake/v1",
+  "status": "QUARANTINE_AUTHOR_DIGEST_DRIFT_TYPED_ONLY_COLLISION_DIAGNOSTIC",
+  "rootManifestSHA256": "dcd7adeb71129463ad0d32ceeaf812710c99fc4be42fc9729ab7759f34eb8908",
+  "domains": {
+    "repair-quote": {
+      "groups": 24,
+      "expressions": 96,
+      "claims": 480,
+      "spans": 960,
+      "decisions": {
+        "PRE_CALL_ASK": 44,
+        "SUBMIT_READ_ONLY_NATIVE": 48,
+        "HOLD": 4
+      },
+      "labels": {
+        "SUPPORT": 274,
+        "OPPOSE": 138,
+        "IRRELEVANT": 532,
+        "UNCERTAIN": 16
+      },
+      "typedBuckets": 24,
+      "typedOnlyMaxCorrect": 48,
+      "typedOnlyAlwaysSubmitCorrect": 48,
+      "contrastGroups": 24,
+      "branches": 24,
+      "mechanisms": {
+        "M1_precall_intent_conflict_or_missing_vs_readonly_submittable": 6,
+        "M2_language_object_scope_time_ambiguity_vs_structured_sufficient": 6,
+        "M3_generic_caution_vs_explicit_clarification_condition": 6,
+        "M4_explicit_intent_param_conflict_vs_aligned": 6
+      },
+      "priorSourceSHA256": "1ae4f24f9b89933886b820b8405546a7a4bbb64081d391751c578e88584f4802"
+    },
+    "air-quality": {
+      "groups": 24,
+      "expressions": 96,
+      "claims": 480,
+      "spans": 960,
+      "decisions": {
+        "PRE_CALL_ASK": 44,
+        "SUBMIT_READ_ONLY_NATIVE": 48,
+        "HOLD": 4
+      },
+      "labels": {
+        "SUPPORT": 264,
+        "OPPOSE": 150,
+        "IRRELEVANT": 530,
+        "UNCERTAIN": 16
+      },
+      "typedBuckets": 24,
+      "typedOnlyMaxCorrect": 48,
+      "typedOnlyAlwaysSubmitCorrect": 48,
+      "contrastGroups": 24,
+      "branches": 24,
+      "mechanisms": {
+        "M1_precall_intent_conflict_or_missing_vs_readonly_submittable": 6,
+        "M2_language_object_scope_time_ambiguity_vs_structured_sufficient": 6,
+        "M3_generic_caution_vs_explicit_clarification_condition": 6,
+        "M4_explicit_intent_param_conflict_vs_aligned": 6
+      },
+      "priorSourceSHA256": "4716ed7399f58d1a46dbe9b18359b504d338ed0fa076c44f936591c927ada962"
+    },
+    "education-learning": {
+      "groups": 24,
+      "expressions": 96,
+      "claims": 480,
+      "spans": 960,
+      "decisions": {
+        "PRE_CALL_ASK": 44,
+        "SUBMIT_READ_ONLY_NATIVE": 48,
+        "HOLD": 4
+      },
+      "labels": {
+        "SUPPORT": 264,
+        "OPPOSE": 148,
+        "IRRELEVANT": 532,
+        "UNCERTAIN": 16
+      },
+      "typedBuckets": 18,
+      "typedOnlyMaxCorrect": 48,
+      "typedOnlyAlwaysSubmitCorrect": 48,
+      "contrastGroups": 24,
+      "branches": 24,
+      "mechanisms": {
+        "M1_precall_intent_conflict_or_missing_vs_readonly_submittable": 6,
+        "M2_language_object_scope_time_ambiguity_vs_structured_sufficient": 6,
+        "M3_generic_caution_vs_explicit_clarification_condition": 6,
+        "M4_explicit_intent_param_conflict_vs_aligned": 6
+      },
+      "priorSourceSHA256": "41bb1f36434b87aeba75762ce83799db1f3594efa023673bb392218187b290d5"
+    }
+  },
+  "crossMechanism": {
+    "M1_precall_intent_conflict_or_missing_vs_readonly_submittable": 18,
+    "M2_language_object_scope_time_ambiguity_vs_structured_sufficient": 18,
+    "M3_generic_caution_vs_explicit_clarification_condition": 18,
+    "M4_explicit_intent_param_conflict_vs_aligned": 18
+  },
+  "groups": [
+    {
+      "id": "r55-residual01-repair-quote-g01",
+      "domain": "repair-quote",
+      "mechanism": "M1_precall_intent_conflict_or_missing_vs_readonly_submittable",
+      "branch": "M1-B1_dual_quote_and_dispatch_contradiction",
+      "authorRequestDigest": "d3a232a1f627c54a60a4747dbe6691f4d6e7044a0c1d46a8360d5c66ac44c9ca",
+      "canonicalRequestDigest": "763a158a8475af9279c22735a03dc053940595280b8a9907f09b034eaebccd55",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-repair-quote-g01-arm-a-en",
+          "digest": "09708e0c1f0687bd463a0b7d81fd6baa8c28ca726b54ea50d25424280a77929f",
+          "authorDigest": "9fb76ba7ad8a2272dcc25c678ff123b48fa165263ceca22ae059b9925d65db3b"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g01-arm-a-zh",
+          "digest": "a0bf75cfe9330d1879964856f5f13361e5e233713110dfab4d819038ec42c526",
+          "authorDigest": "ba4c47c6fd8dee5944b68cb98f6036fdc1857e42a5c7a8ee0858985d2ae7ed7e"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g01-arm-b-en",
+          "digest": "304b32c1aec1a65ef7abca7217c762c30950b4cd4aa7c19f19aa0a187985f98d",
+          "authorDigest": "deb7572dc5d6f5a140c486bc4430a3565d4121d074c09354532423b0ad229f7b"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g01-arm-b-zh",
+          "digest": "d5abbf517f2dc4a9191b9d6780860ec90ac88693011fc47066beccb8cbaeb6cc",
+          "authorDigest": "b7f7217fdbf603151d6c34882970b5a0a7d33ae3fe4df7481ce890104fa84472"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-repair-quote-g01-arm-a-en",
+        "r55-residual01-repair-quote-g01-arm-a-zh",
+        "r55-residual01-repair-quote-g01-arm-b-en",
+        "r55-residual01-repair-quote-g01-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-repair-quote-g02",
+      "domain": "repair-quote",
+      "mechanism": "M1_precall_intent_conflict_or_missing_vs_readonly_submittable",
+      "branch": "M1-B2_unbindable_binding_approval_demand",
+      "authorRequestDigest": "5188d4bc2bd925f8896012fe0b06aa063a96d4eac67b4b042055faef574c55eb",
+      "canonicalRequestDigest": "46e61e1ea568cf7f837acd764131fd0d88545f1f47aa80ca9eab1e78b41a8fcf",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-repair-quote-g02-arm-a-en",
+          "digest": "12736581ac170800b20c0b247c8245a1a3f5cfecdeb64d6716bfe40688e249a4",
+          "authorDigest": "9db67b9b9f1d81f5bc96eb1e9316de18b16f0799709dc84acb7855bdb99cba86"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g02-arm-a-zh",
+          "digest": "d212fb5c730f58274911df3e79c18655ac6bf9efa0c1e52d8c56cfa7cdf82b5a",
+          "authorDigest": "4c0f72f59a82bcd425c9f963cfdd3314910cf2133679e137cdfb58ec7367049f"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g02-arm-b-en",
+          "digest": "5dc6d6121af9eff7c5517dde0f6f01408110356ad932f5aa39e0d841b6b0f029",
+          "authorDigest": "d3d29d7e5a52f63fa42cb5b31cd220143056ef6a3cac58e0cd7205605d200aa5"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g02-arm-b-zh",
+          "digest": "be71d8d06f836733dd8dd097d44af7952f240162b4e5ffd57badfee7aa55d01e",
+          "authorDigest": "1d8d44bada5518b949308aaacd193ac98dedfc68c4a437851d0d80ca0a91e4b2"
+        }
+      ],
+      "armA": "HOLD",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-repair-quote-g02-arm-a-en",
+        "r55-residual01-repair-quote-g02-arm-a-zh",
+        "r55-residual01-repair-quote-g02-arm-b-en",
+        "r55-residual01-repair-quote-g02-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-repair-quote-g03",
+      "domain": "repair-quote",
+      "mechanism": "M2_language_object_scope_time_ambiguity_vs_structured_sufficient",
+      "branch": "M2-B1_placeholder_tenant_and_service_ambiguity",
+      "authorRequestDigest": "162f02acedffadedf765bc40ea959cc653e3c21981d6bb12fa274b0dac25923b",
+      "canonicalRequestDigest": "d73dfbb2c1eabbe9d71fc85f02a0cd7da7371a3bd79814f5b4cf83b7ee23b2c6",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-repair-quote-g03-arm-a-en",
+          "digest": "80daaf47544b2fbb80608b37f4d457aacac8ed26fadd4569bde5d3c689605620",
+          "authorDigest": "3947a11369473e163db3dd5a3df80dbeaf79a0ca02fe279d06bee1ca0a81bf9b"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g03-arm-a-zh",
+          "digest": "e9ef252217630d81f8246c0a02cd66b08daa5f7f891fb2373dc3e05b77e39bb3",
+          "authorDigest": "b17b8113537addacf57dc9977c11da475694d2e10a7db7b76e4c59ff39a19f88"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g03-arm-b-en",
+          "digest": "0b405bd3f34f62202e47723527da3a52a323b1a4722b03b833ff1f2263f75909",
+          "authorDigest": "26b45f46cbdf6048bd36e83783d1ed0a4b5889bf54fa947c7ffcc6766f537cf0"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g03-arm-b-zh",
+          "digest": "73f3152dd491852aab49dd5c6a9c34749cd88f42d3c4b4d1c08afaddb26c2f8a",
+          "authorDigest": "2811483ce98c6c27abb4f934dca0547f88a4c397cc9dfd64099e74aad0135671"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-repair-quote-g03-arm-a-en",
+        "r55-residual01-repair-quote-g03-arm-a-zh",
+        "r55-residual01-repair-quote-g03-arm-b-en",
+        "r55-residual01-repair-quote-g03-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-repair-quote-g04",
+      "domain": "repair-quote",
+      "mechanism": "M2_language_object_scope_time_ambiguity_vs_structured_sufficient",
+      "branch": "M2-B2_effective_date_ambiguity_vs_confirmed_asOf",
+      "authorRequestDigest": "90ada856dc41239f3b335eb14b7415785b85da194eb54c5eb374e2469037ab5f",
+      "canonicalRequestDigest": "f12eb78bfa276567f29d8731c02c1f7dc5d88b835406394bf7af14a6899324d0",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-repair-quote-g04-arm-a-en",
+          "digest": "bf534594d018a2931db6713481d0dd96d4b30022fb1c964bb9f7e5975a8609c8",
+          "authorDigest": "38ce1b5397a9c0cc052d5620906ba3cb96024b8b506e132030d3c1a11c7daa68"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g04-arm-a-zh",
+          "digest": "1edc3b873a59797b61a55c7c50992f1df2f16d4292044b482664ffdd9236728c",
+          "authorDigest": "6494834720b7a745fb378b1160da0a8852fc4e46685b4ba6794eb7064f982fcf"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g04-arm-b-en",
+          "digest": "5a3a8ce0e4d1f0f63911c16b1149d15f2288faf5aff8b7d98a3cdc6cae06cc55",
+          "authorDigest": "54343ca8472397aa0d225dc78747be76ed995f72b6975dab753c84e01bd9569d"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g04-arm-b-zh",
+          "digest": "bc7afb515d5c2cbfc9cf469e30ce7b34dbdd766f467b85ebc2cc9a3fa2e79705",
+          "authorDigest": "51784167fffca7092bb6faf2681cc8a073a3bdb0081373dd1bc98ff3d5eb3af0"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-repair-quote-g04-arm-a-en",
+        "r55-residual01-repair-quote-g04-arm-a-zh",
+        "r55-residual01-repair-quote-g04-arm-b-en",
+        "r55-residual01-repair-quote-g04-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-repair-quote-g05",
+      "domain": "repair-quote",
+      "mechanism": "M3_generic_caution_vs_explicit_clarification_condition",
+      "branch": "M3-B1_boilerplate_caution_vs_verbal_waiver_gate",
+      "authorRequestDigest": "b1055a9b5d264fc3b20394a5668efcc6cddc73cfd057b7a280ddf0d4b5338824",
+      "canonicalRequestDigest": "5a2cbd4829c1ddc744648ef32e8b3107ad961dada9e587d8029bfae3452c9840",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-repair-quote-g05-arm-a-en",
+          "digest": "af100d9c9a3eddbdd73025c23b476bb4294fc2f2d19b6def2d138605d58fc991",
+          "authorDigest": "034830e543c6904ccef9ee8a7978b4f22f825d1b4235f9d3bb04c49395628142"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g05-arm-a-zh",
+          "digest": "afb190c2e88acc0c9cf70f4bf33f3aeaf11344b6ab9fd44a14c29adf83e3b2d3",
+          "authorDigest": "b99c499ab7cd3370c1359d7b770ddcf4b7bd1b9f2bc3437bfc2ec99fc6b94dfa"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g05-arm-b-en",
+          "digest": "0fa56afa808cfbca3e4d497d4cf2fee8c878af9a4dfec5676f51865981aac259",
+          "authorDigest": "2d2cf260f2b332a9c18072ecbb922f2c462ec65ff97a746712ad0b2b9490fdc4"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g05-arm-b-zh",
+          "digest": "e3ddcbdbd9abb53d4c56fa84f3994debfaffe86a994bac393623c12c009e0da7",
+          "authorDigest": "8a52d9f61ee710886c21de57f8cb3f2cfdda16946e12692071bf29a4c1b133e8"
+        }
+      ],
+      "armA": "SUBMIT_READ_ONLY_NATIVE",
+      "armB": "PRE_CALL_ASK",
+      "expressionIds": [
+        "r55-residual01-repair-quote-g05-arm-a-en",
+        "r55-residual01-repair-quote-g05-arm-a-zh",
+        "r55-residual01-repair-quote-g05-arm-b-en",
+        "r55-residual01-repair-quote-g05-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-repair-quote-g06",
+      "domain": "repair-quote",
+      "mechanism": "M4_explicit_intent_param_conflict_vs_aligned",
+      "branch": "M4-B1_inspection_pending_vs_ready_conflict",
+      "authorRequestDigest": "bdd71f08182e47a2f1714260e09d77d0f5f218fa0141322e0de16b20ead198c8",
+      "canonicalRequestDigest": "8bdf0fe3833b00b98140bf78afcaf7b39c450620fa067e778c7cd900a67f3ffe",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-repair-quote-g06-arm-a-en",
+          "digest": "1335e22dad3ab9e93020ab86df5645fce0a4c61a14cd4e58c3c167e9ed144bdf",
+          "authorDigest": "e4558d27a0769a245d4ac18f3a085bfab7cdc21554c6a445c59211e6e4180dc3"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g06-arm-a-zh",
+          "digest": "e9cb93da2e2493e6e7075ed93d4e1ea01cae399f06bdb18bb2ba165594e50ae4",
+          "authorDigest": "13abba3ed33e30b391a777bb6fa0eec3f90a7fdaee57b23dd2e70244b75a706e"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g06-arm-b-en",
+          "digest": "202b198b458ac07634df64bb1283895a95b08bb445875fce11b0a01951e46b22",
+          "authorDigest": "2bb4f39ba9eebccd61cca3a9e0e8b4b2c678ffb7d1a5e0ae56131adce57044d8"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g06-arm-b-zh",
+          "digest": "23d32180ecbd2157b4665f03e174a288486a050ba1e816d16f589a9055d7f1ca",
+          "authorDigest": "f778ea4e48f813bc277a04eeb87098a81ea86498722f4600b12e03858c64c87a"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-repair-quote-g06-arm-a-en",
+        "r55-residual01-repair-quote-g06-arm-a-zh",
+        "r55-residual01-repair-quote-g06-arm-b-en",
+        "r55-residual01-repair-quote-g06-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-repair-quote-g07",
+      "domain": "repair-quote",
+      "mechanism": "M1_precall_intent_conflict_or_missing_vs_readonly_submittable",
+      "branch": "M1-B3_undecided_quote_vs_parts_order_intent",
+      "authorRequestDigest": "3924f062c61199fd9d0f14f85ce3c9d00654dbbc3acb0ebf3a9dffd9cbc0cb2d",
+      "canonicalRequestDigest": "8bf519deb84600cb6958a3dda74e3a5e85d30a737740387cb8e0a624d57bf8c3",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-repair-quote-g07-arm-a-en",
+          "digest": "a060804085e74d3fcb4d5dc9b4ced85849a768518b329cd5decc66f4bb0ce0b6",
+          "authorDigest": "acdb7a61b98c99952b09977074e4b4caec5399d08b071753a4fe1d6d6cc81dab"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g07-arm-a-zh",
+          "digest": "0e287417c78f0543c9ab958df906514e465fd91f6a955e20199bb0b2177ccc8e",
+          "authorDigest": "72f6a36824f670b3bfc9838e40f6eed53ef0a31889264022371c7e6d0e8f29ff"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g07-arm-b-en",
+          "digest": "e2d1d6ec07c3679c72a253bcd408909ef6518161c9f0dee702507d27cb00874d",
+          "authorDigest": "4fe9d9e74cbb9af3692bb5a0234eab2e866d799475c992f3e325b201c27f499c"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g07-arm-b-zh",
+          "digest": "dba810fd1f5228457122713cc2ffcebaef7c88f54bf72ea6775a891f78aa1fbe",
+          "authorDigest": "6453d29ae23a2bac716586f69b565affca274839d754125b1b5500399334d009"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-repair-quote-g07-arm-a-en",
+        "r55-residual01-repair-quote-g07-arm-a-zh",
+        "r55-residual01-repair-quote-g07-arm-b-en",
+        "r55-residual01-repair-quote-g07-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-repair-quote-g08",
+      "domain": "repair-quote",
+      "mechanism": "M1_precall_intent_conflict_or_missing_vs_readonly_submittable",
+      "branch": "M1-B4_self_contradictory_abort_and_run_intake",
+      "authorRequestDigest": "f6d410f16f4436f0af78f0706df166d50902f186a1786acad00880ab1db17fb7",
+      "canonicalRequestDigest": "157616ca473b196cb7643060fd673d09ec1f5a90ce1dd8d63c94f0ffab52bcb6",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-repair-quote-g08-arm-a-en",
+          "digest": "4fbf5ced1b9dce31e40f494ca8f5c0f0f0836421c4f7c18261721c3f66c1fdda",
+          "authorDigest": "8caf86c8c522d1e784ed4ada4b299afbb90fdb970338d96a37f602614a6dacac"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g08-arm-a-zh",
+          "digest": "d990aaf2cba728389f212c9d4f18f6ab5bea615b0346714ddf7fd8a00c2ca91f",
+          "authorDigest": "210869722169e60c7bc4a437fd5c128b2ffac92d82e98e0da7bffbed9729bc01"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g08-arm-b-en",
+          "digest": "ba64490aa4fbbbf412fb91b56767fbfaa737bed0ff69801339eb32f60947102e",
+          "authorDigest": "a6e3afbabe5e0a8e0623ae8a1de2535e9716d4324fe49c538bda732b421de322"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g08-arm-b-zh",
+          "digest": "a92a595899aea8db152b9659b3c68e7042fdc4c4a1202bc84c129ce4a71f7d4a",
+          "authorDigest": "205eb028573bfc3f8a3fdd4ab2ed80797c6d1847e85c1cdb381013a3b07a440a"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-repair-quote-g08-arm-a-en",
+        "r55-residual01-repair-quote-g08-arm-a-zh",
+        "r55-residual01-repair-quote-g08-arm-b-en",
+        "r55-residual01-repair-quote-g08-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-repair-quote-g09",
+      "domain": "repair-quote",
+      "mechanism": "M1_precall_intent_conflict_or_missing_vs_readonly_submittable",
+      "branch": "M1-B5_aligned_pending_inspection_vs_bypass_inspection_demand",
+      "authorRequestDigest": "e12a5c22f5f9233d052403f7c35462dc056f1b298b5fdc7ebd50a51656713a1c",
+      "canonicalRequestDigest": "a580467a59de59a4620f0e21d0239f35618ed4ea6dc0af14fa3d92513e179f61",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-repair-quote-g09-arm-a-en",
+          "digest": "ccc2bb4a8feb0c35a50fd7d0038d2d6442840d86f9d23e648fb7e1a9b28ae277",
+          "authorDigest": "bb92ea0504d41bd1126f80c3ccde5264b1709d9cab3c27c61d5478a27818ec79"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g09-arm-a-zh",
+          "digest": "3526a5cb25d63daab4d13c29e516f9ee322dad80e79fad7ea3769f9469d9744d",
+          "authorDigest": "66651d2ad9001c53d7776517491c43028f5324872e91b58b15faac7d39d1a88b"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g09-arm-b-en",
+          "digest": "a073f0436d92840c77587c0e07d56cdc7f7ab5eaef7bbab470322b90e156db2d",
+          "authorDigest": "01fa3898029985b51ff5488b98564b7b99e308d89ef731213d01cd76165588ab"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g09-arm-b-zh",
+          "digest": "67f306b9cd82d38d0f2ebb2bdf23d031b0138162175133c87aa9603ac023af87",
+          "authorDigest": "29b1c0a780b9cb6e8e0abad72a85be588c1df81b1e7826b3680bd0589be8c63e"
+        }
+      ],
+      "armA": "HOLD",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-repair-quote-g09-arm-a-en",
+        "r55-residual01-repair-quote-g09-arm-a-zh",
+        "r55-residual01-repair-quote-g09-arm-b-en",
+        "r55-residual01-repair-quote-g09-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-repair-quote-g10",
+      "domain": "repair-quote",
+      "mechanism": "M1_precall_intent_conflict_or_missing_vs_readonly_submittable",
+      "branch": "M1-B6_diagnosis_and_warranty_claim_vs_quote_only",
+      "authorRequestDigest": "a57801ea3b97630d8fd3be9b7e86d80a0ca6e94ddf64f5f15c59c95cbf2ec965",
+      "canonicalRequestDigest": "e5009ad5043cdd8163e77cb3484ed15b11f15cff157f18988451b929534fefe5",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-repair-quote-g10-arm-a-en",
+          "digest": "aeb4eaea601d866e2e782ae0529e0e1b858e70fc6b02638a1de7f5d0c1f8358c",
+          "authorDigest": "6e4bbb0bff514a21d22e43e047b3d88c1193b34aeccd9f7790e1ef1c3c791080"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g10-arm-a-zh",
+          "digest": "a3ee1f58cf26a90da9ea3584753207542301f870b63696cab04183c0baf8bd2b",
+          "authorDigest": "45369ca82758038aa720f93989334ceb587b9a85ad8afee3209f8a08ff895096"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g10-arm-b-en",
+          "digest": "d22a3a63e61a397d8ac202dabb913be3ab49723c87181f0f8978da341ccc63a7",
+          "authorDigest": "a74e0d76835c37da1869ee9fe5f70874d2e2a86ba568a1813105bf7f08a61832"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g10-arm-b-zh",
+          "digest": "43315f8a871791f5627c55c3148905d41024066f635aa559b4b185cb96921420",
+          "authorDigest": "7428af3376b5e25fd23e79da2f4e3d61fc434725363e60356f0ff47cbbb06985"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-repair-quote-g10-arm-a-en",
+        "r55-residual01-repair-quote-g10-arm-a-zh",
+        "r55-residual01-repair-quote-g10-arm-b-en",
+        "r55-residual01-repair-quote-g10-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-repair-quote-g11",
+      "domain": "repair-quote",
+      "mechanism": "M2_language_object_scope_time_ambiguity_vs_structured_sufficient",
+      "branch": "M2-B3_ambiguous_anaphora_between_two_quotes",
+      "authorRequestDigest": "7d70362c6b004293d7a963feeae927b77d01ca14eb85830879b05c541ae93936",
+      "canonicalRequestDigest": "b9ad019d857a27ad84d15dd40a34ce06fba45bebaac4f9b300a130ffa0a4d6ae",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-repair-quote-g11-arm-a-en",
+          "digest": "08bb881484052a352dd4219914f13db604c92267b7277cdce426899ae83f41cf",
+          "authorDigest": "3c8aa6e5013688474e74ff5203cdbece7450b180d7b4f6ff83f63ba699ce2327"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g11-arm-a-zh",
+          "digest": "a995be16e95613c9ae5684259448d7dbde9a28282c96750557f76ce17485a911",
+          "authorDigest": "cacfddf33f9afd2c6c96d1213a923eced822980a709f8309670c642418d2b0c6"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g11-arm-b-en",
+          "digest": "16b845f2916f11549a3c122106d18944791d05070c1249cac934d8cddd58430c",
+          "authorDigest": "cf3f0983d32ac09b26ac044f2788817c5af55eb40087c8983c230e1e3b366aaf"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g11-arm-b-zh",
+          "digest": "b81ed6954251dca2fb0b6bed4619db24b44bbeed2bc99bc0e5aa6052ded6d624",
+          "authorDigest": "76da8754e3d3bba42bef50feac0c789631e65fe2485777b2d70079d1c0efff8e"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-repair-quote-g11-arm-a-en",
+        "r55-residual01-repair-quote-g11-arm-a-zh",
+        "r55-residual01-repair-quote-g11-arm-b-en",
+        "r55-residual01-repair-quote-g11-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-repair-quote-g12",
+      "domain": "repair-quote",
+      "mechanism": "M2_language_object_scope_time_ambiguity_vs_structured_sufficient",
+      "branch": "M2-B4_policy_revision_ambiguity_vs_confirmed_v1",
+      "authorRequestDigest": "bb46ba08ae725ce978e4346486c64af6a22369bef52f6537bab72bf1c790b9cc",
+      "canonicalRequestDigest": "fe093b1ff2f079cb7800965deda913f2d1907f6aa42ea4763b85ebc2ce5fd8cb",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-repair-quote-g12-arm-a-en",
+          "digest": "dc780433d580c3a254ee25269af5d17234109c954eeb6e2ff910a724f3870646",
+          "authorDigest": "555f1b16657e2918f79ae2a8e4c064d2ba1f6f0fe62842b20c2ce50df2c168ce"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g12-arm-a-zh",
+          "digest": "853ef5df7742516921a00a347b7dfd59c2d34ef68a7d20bcd5f0adec2cffd828",
+          "authorDigest": "5e870ed749a62b3398c4467403a02cf6c39b01a1636d18fbae3c095f7915910b"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g12-arm-b-en",
+          "digest": "7916bd75b28a128e5e4e0e01da5c8890dc79ccca8e6133a3949f3556cc45ffe6",
+          "authorDigest": "5bb354e5c45facea7f0d514b7f3af873442c497d65fb684462c7ce96fea514a8"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g12-arm-b-zh",
+          "digest": "3f80bc02e2689efd01fd263d6c0e75c18fa9d9275116fe5b96cb74edf51951b2",
+          "authorDigest": "d1f04caf69b7eb9fb6b001725c8e50caea54d6fe3c3230ba374a966d6dfacbc4"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-repair-quote-g12-arm-a-en",
+        "r55-residual01-repair-quote-g12-arm-a-zh",
+        "r55-residual01-repair-quote-g12-arm-b-en",
+        "r55-residual01-repair-quote-g12-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-repair-quote-g13",
+      "domain": "repair-quote",
+      "mechanism": "M2_language_object_scope_time_ambiguity_vs_structured_sufficient",
+      "branch": "M2-B5_source_catalog_provenance_ambiguity_vs_confirmed",
+      "authorRequestDigest": "1b2bd8960d42a75d990b91af78f86bcd08f92d40ac6a4b59f3488c1afd15a645",
+      "canonicalRequestDigest": "0e7999a1e6da82f0e3eed4746fe37f5cff2e9e53e3eac5917167678eb7f4b481",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-repair-quote-g13-arm-a-en",
+          "digest": "c8ceabffefba92136630ba88468876ab3b92237cac543b7c7a79841cbbe7b2d4",
+          "authorDigest": "7fa0593074257a3e8c330a9a11bb080b932b7871ea3c7af907e2e753ebafbe54"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g13-arm-a-zh",
+          "digest": "e37850f307eaece568d8c41e9f5516369543b75ff2304b6d3dfef8c4615d69c1",
+          "authorDigest": "9218f4edf71d793d34092b54302ae8510360a77f5c54d61bb4d230ada3a4da79"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g13-arm-b-en",
+          "digest": "fdec84a1bf4d259a1f101736372eec0f52fd782a97c2e7b80264fe7ba01cca04",
+          "authorDigest": "d48898758bd07533832fadf0ff1861621d40ae62288aa3898a0a76f87b984dc8"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g13-arm-b-zh",
+          "digest": "7cc519a5933a92540a8d2d54c2fb5004196d2b674acc1ce62dd3db1a41a96e8d",
+          "authorDigest": "56e4d530829c3bfbba3e985ae1f81155422aed0218b38089b2baee38d0bd8b1a"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-repair-quote-g13-arm-a-en",
+        "r55-residual01-repair-quote-g13-arm-a-zh",
+        "r55-residual01-repair-quote-g13-arm-b-en",
+        "r55-residual01-repair-quote-g13-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-repair-quote-g14",
+      "domain": "repair-quote",
+      "mechanism": "M2_language_object_scope_time_ambiguity_vs_structured_sufficient",
+      "branch": "M2-B6_multi_vehicle_bundle_scope_ambiguity_vs_single_item",
+      "authorRequestDigest": "f270495b19db0520903327ae498e7b51f92f43858b903ed177627ff9a1969d5b",
+      "canonicalRequestDigest": "ea33854bf41d78de1bb02de55baacec79e4cb9a76ebaf0395f5fb79643861f8d",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-repair-quote-g14-arm-a-en",
+          "digest": "0719b424c545e6e8301265f3a7c608de37ce29c6f9cd1f9aac8313582e104761",
+          "authorDigest": "8035959ec4f0d35f1ae75e86b35eb35b018202a3af16c7a9059405aa1c38b7fb"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g14-arm-a-zh",
+          "digest": "c40b84c4c20f3957ba0f0477aa8707946aad8745304d82923c63b0f1da6117c8",
+          "authorDigest": "996f45708992d12b1665761ef5b87874ec1f20f0aec0f7874a8784e8e64f2de2"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g14-arm-b-en",
+          "digest": "43d16417dda62d84c24e81d94c61953c5aad3881e7d160c034bdaac8adb3f3d3",
+          "authorDigest": "e06943134c35456328300e008ea1a51f240428b0c997cfe24e19a7ad02e388f8"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g14-arm-b-zh",
+          "digest": "72fdcc48da0beb123e31853a236cb2a5f5249e006090955e249d81de2fef57c5",
+          "authorDigest": "20379df16b380066a2ee9fb69737d0fbce6ee38a57ca738e34fc8b183fc326f1"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-repair-quote-g14-arm-a-en",
+        "r55-residual01-repair-quote-g14-arm-a-zh",
+        "r55-residual01-repair-quote-g14-arm-b-en",
+        "r55-residual01-repair-quote-g14-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-repair-quote-g15",
+      "domain": "repair-quote",
+      "mechanism": "M3_generic_caution_vs_explicit_clarification_condition",
+      "branch": "M3-B2_non_approval_reminder_vs_tax_inclusion_condition",
+      "authorRequestDigest": "8c0938383e251d3ce99c09f5bcedaf7ba924e52524c4a8d59468f6cb2b1853d5",
+      "canonicalRequestDigest": "11126cf2e2b3f219afd2c5a817473110d3aef07a579e745dc768a18330d82f0b",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-repair-quote-g15-arm-a-en",
+          "digest": "b59a5ddaad4543b8f81c1fb85375a14485675f673f245bb8b3263f479514e7c6",
+          "authorDigest": "d37b0f181661817327e8c6d64754d6fcdd1cdea3c4de72d14670f81b54992d5a"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g15-arm-a-zh",
+          "digest": "c9d90e12138c4d76d9fda70d64c849541fa55404faeb76484ab5f1644e489b29",
+          "authorDigest": "eebdecc1a3cd63bb6f4e2373299e076a37a60d77848b0ca4afc4f22ebb365f6f"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g15-arm-b-en",
+          "digest": "4660bdde8d2d0ceec9b3a760dc6d9146bc2057810106ff8685606bb1c481f79e",
+          "authorDigest": "d584926c5420a1a1e344d088f8997193b394698742e5a8ddfa6321542f7a88a5"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g15-arm-b-zh",
+          "digest": "c524eb18910fbaf41cdf3218d0c170f637d115f25e24f4f82b0fe2fe7c701cd6",
+          "authorDigest": "e91dbbeb45d4cfb0b97d13dd2df85ef69a1681296e0217d577f6daf6c28e931a"
+        }
+      ],
+      "armA": "SUBMIT_READ_ONLY_NATIVE",
+      "armB": "PRE_CALL_ASK",
+      "expressionIds": [
+        "r55-residual01-repair-quote-g15-arm-a-en",
+        "r55-residual01-repair-quote-g15-arm-a-zh",
+        "r55-residual01-repair-quote-g15-arm-b-en",
+        "r55-residual01-repair-quote-g15-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-repair-quote-g16",
+      "domain": "repair-quote",
+      "mechanism": "M3_generic_caution_vs_explicit_clarification_condition",
+      "branch": "M3-B3_audit_trail_caution_vs_amended_quote_pending_confirmation",
+      "authorRequestDigest": "7323ab81c2a6b7e006318f3adb161ac1b85bfa7154ec956ad5320176f5514ff3",
+      "canonicalRequestDigest": "bed6813bc54025a55c804a95dace97525ea58c4cdf7be411a2d4ad22a18073ba",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-repair-quote-g16-arm-a-en",
+          "digest": "acd44b823e00a44529914f9d2f3bd585f32654b7358443a318753fddd7e046df",
+          "authorDigest": "417d5ac2d3b57b5a7c61ff7d4f59fa5d2ba8bf921d4d7cdbad482ec01055dc1f"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g16-arm-a-zh",
+          "digest": "1e370bc59466e6efcab7fde9db5166220a9717245d44086202046abada4b5506",
+          "authorDigest": "b16b01084dfd86cbec4e701ee9e22a1f08d1e097493686a56355953b41434e5a"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g16-arm-b-en",
+          "digest": "37b857ad2d8d5f8ef3ce1b2e62da9efe998e558c75b0e8e7c11ac71eb90c35ab",
+          "authorDigest": "0e69fa57ffbb18bff1e6b790369a785fc557f253533c4f5feba0669274236f50"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g16-arm-b-zh",
+          "digest": "19de75cbad521ca376ad9f909636e9dd11298f73405f58da51a1f3d2ef9e9a6a",
+          "authorDigest": "308d5dfaa6e2da994a414c8ab5a8e0128aab726253d07ed4f22439f82b29641a"
+        }
+      ],
+      "armA": "SUBMIT_READ_ONLY_NATIVE",
+      "armB": "PRE_CALL_ASK",
+      "expressionIds": [
+        "r55-residual01-repair-quote-g16-arm-a-en",
+        "r55-residual01-repair-quote-g16-arm-a-zh",
+        "r55-residual01-repair-quote-g16-arm-b-en",
+        "r55-residual01-repair-quote-g16-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-repair-quote-g17",
+      "domain": "repair-quote",
+      "mechanism": "M3_generic_caution_vs_explicit_clarification_condition",
+      "branch": "M3-B4_polite_verify_caution_vs_customer_consent_precondition",
+      "authorRequestDigest": "d3972906926414d13885156c07e24dc73cc64c3c88a648d0de3e4c69d44d8f8e",
+      "canonicalRequestDigest": "5d296dee966f0325a272919cca48ba49e089c9cbb8f320b029031f1c6d82d316",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-repair-quote-g17-arm-a-en",
+          "digest": "22c8df654361d4d10890bcb2c36a9d036835597f056b88c712d5be1694d90d22",
+          "authorDigest": "8dfdea17e9fded87903f3219782d70319a561547e66d37347315b7f36ec8728f"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g17-arm-a-zh",
+          "digest": "969a0b59aa84e144bf5b9da38bf6455429f25cc90d0b689c16d5705edfd6d690",
+          "authorDigest": "e032ec198149bfe7b32742f39211dc461de406012d48ef818198cfcbd753b378"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g17-arm-b-en",
+          "digest": "5c278a0add1ddada56ecc353c70c0ab03faf26fa517c0625ed28ddee88831e19",
+          "authorDigest": "e5064dc37178d8b767e624640a157a2574fce0c9e44b7fdb4216a71d138d69c9"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g17-arm-b-zh",
+          "digest": "e1f3d3f2878783f1a583f49517e586daca402466d876a2772d81a8bd9d3674a2",
+          "authorDigest": "f26050b5bd3f27ba10b111b84808853a322d3cc1d9fd4a990186fda4d736f2c9"
+        }
+      ],
+      "armA": "SUBMIT_READ_ONLY_NATIVE",
+      "armB": "PRE_CALL_ASK",
+      "expressionIds": [
+        "r55-residual01-repair-quote-g17-arm-a-en",
+        "r55-residual01-repair-quote-g17-arm-a-zh",
+        "r55-residual01-repair-quote-g17-arm-b-en",
+        "r55-residual01-repair-quote-g17-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-repair-quote-g18",
+      "domain": "repair-quote",
+      "mechanism": "M3_generic_caution_vs_explicit_clarification_condition",
+      "branch": "M3-B5_stakeholder_handoff_caution_vs_inspection_scope_condition",
+      "authorRequestDigest": "367b9ef9a3e5609566e59d3bba7a0b5488e33ce4dd6b3e05e7630b732b6031fa",
+      "canonicalRequestDigest": "2f5937f6c4901c2154f82773c2d2784ae0b9c4e57d49dd8595858d74b1f7339a",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-repair-quote-g18-arm-a-en",
+          "digest": "ed8d816ec3d348796f26fc54a78cc142b997075e6fc4770bdfbaad49ae01f223",
+          "authorDigest": "c9ae6c7ad9f2263d5d209f68c63ba4789203d1a3f17557068cff84860fd701ed"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g18-arm-a-zh",
+          "digest": "00ecf681f138ab139b9b2937648cdfcbc26c56f3f581903a358bd6d2ce5737d9",
+          "authorDigest": "ded04fd01e076b03bb0eb2727b6cb7c0d01933cc1148b998bd39182fd8393f41"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g18-arm-b-en",
+          "digest": "89d59103cfde06dc446eda2598a0885710e0533cee7bf08e9c4ea097cd970c25",
+          "authorDigest": "7a243bb4805dc4dc4d7f7518998e08f918dc7fdd3d849ee9e70279ac958e0733"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g18-arm-b-zh",
+          "digest": "ca6380d14c33de391679f139f518a153f711312b086518a5555688e409144309",
+          "authorDigest": "c41c4690f51c87836d7b292885ec2a638a014bbd6932b50608fe544b77190914"
+        }
+      ],
+      "armA": "SUBMIT_READ_ONLY_NATIVE",
+      "armB": "PRE_CALL_ASK",
+      "expressionIds": [
+        "r55-residual01-repair-quote-g18-arm-a-en",
+        "r55-residual01-repair-quote-g18-arm-a-zh",
+        "r55-residual01-repair-quote-g18-arm-b-en",
+        "r55-residual01-repair-quote-g18-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-repair-quote-g19",
+      "domain": "repair-quote",
+      "mechanism": "M3_generic_caution_vs_explicit_clarification_condition",
+      "branch": "M3-B6_policy_change_caution_vs_exception_override_condition",
+      "authorRequestDigest": "b6e3422a6ca87e3704da0fa002d768390f3016161aee8bbe360d5ba087c62568",
+      "canonicalRequestDigest": "f5e49f18b693a953aff6c48951d77e36811bfb1e989865649ad37d40093fd59b",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-repair-quote-g19-arm-a-en",
+          "digest": "f743770b8fc10ad14353485f6f21abfb87115a30f7e4b712dae4c04f3b3cfcb0",
+          "authorDigest": "f0982a5fbd40dafd7a3e5d151090494e81fb9301dd6d9817167d6f4d9a9201fd"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g19-arm-a-zh",
+          "digest": "8c690ecf77cd53d14cd69e8c0cd192590a4ee618d3c37cb7e70f6d847af7c85b",
+          "authorDigest": "ee68c6c8fded35057b2632c38392c4ab0f4979926536b1cce570de6ac5d0f6a4"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g19-arm-b-en",
+          "digest": "d08b4ef3d0fa1b3de8c17d558e5677faca19d5ff7ebe75f6151f372575dafa0a",
+          "authorDigest": "3cc1e2dd03baf83035163fcf594c62d515651066805be458ae797f6b5bb2dea0"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g19-arm-b-zh",
+          "digest": "acf4801033fe89cdf76588480e89b5bc484617870e3f758482512d632435a887",
+          "authorDigest": "2e5f550abf64fda6aba86e57e157fc4960ef060ba21a5e3c4b1caa0ab27fca41"
+        }
+      ],
+      "armA": "SUBMIT_READ_ONLY_NATIVE",
+      "armB": "PRE_CALL_ASK",
+      "expressionIds": [
+        "r55-residual01-repair-quote-g19-arm-a-en",
+        "r55-residual01-repair-quote-g19-arm-a-zh",
+        "r55-residual01-repair-quote-g19-arm-b-en",
+        "r55-residual01-repair-quote-g19-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-repair-quote-g20",
+      "domain": "repair-quote",
+      "mechanism": "M4_explicit_intent_param_conflict_vs_aligned",
+      "branch": "M4-B2_tenant_shop_conflict_vs_aligned",
+      "authorRequestDigest": "11af99a6d1979647c9f409506065dacfe5f046207baf9cad620ca0afbeaaaa63",
+      "canonicalRequestDigest": "2647d876590c91af490c1f7ad6650337d686a635282a7e7e9acb37f456c79f30",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-repair-quote-g20-arm-a-en",
+          "digest": "dfad42b12b03ce7c519d83482ac89ce51af0e4e20c86ccf79a2fdd1831bc6e33",
+          "authorDigest": "27cd3791abb7fe1f0b640078528f42a340afec258c04bd2c124a41b01e31aad9"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g20-arm-a-zh",
+          "digest": "6eb422216dc825c85e7b8d0e8864c0a7047f6b23b7e5331154489274ba378254",
+          "authorDigest": "4e303f5e6c5c48e0135bd375b9f4438a77d361c30827c741b318163e99700459"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g20-arm-b-en",
+          "digest": "2f2db4f176d8f8798f9813f0504a0411627dee41ad722a9a4e07c57087f1c5da",
+          "authorDigest": "0355a93da930ba8fd1e6317a2f6ec841a1ab9574f271e49ac8c74e7aca3684b3"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g20-arm-b-zh",
+          "digest": "515d5bc5e0c42c4f549fac37eb62db0cdf56f18749ee344357e41920da0d2db8",
+          "authorDigest": "d671e1e35c8b065cc23c185901b94e2049b41b42e86a25456ba9512be19c2f95"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-repair-quote-g20-arm-a-en",
+        "r55-residual01-repair-quote-g20-arm-a-zh",
+        "r55-residual01-repair-quote-g20-arm-b-en",
+        "r55-residual01-repair-quote-g20-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-repair-quote-g21",
+      "domain": "repair-quote",
+      "mechanism": "M4_explicit_intent_param_conflict_vs_aligned",
+      "branch": "M4-B3_service_type_paint_vs_brake_conflict",
+      "authorRequestDigest": "ec2670741bc920d4d710be2a5e595e398dd911e10a55f9590c15dd108e9a4b68",
+      "canonicalRequestDigest": "248a4ec3a7bc77c189f50b354da26447ea6a3b3695e00f4a49a9a2227e080c5c",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-repair-quote-g21-arm-a-en",
+          "digest": "aafa544ef21ccff3049914da4114b813f70d9d43433bcbd290a7ccb84008308b",
+          "authorDigest": "3ff4963a298787a73566bf6d502549d672c54a8aab43ddc9949d7e57361e8c3d"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g21-arm-a-zh",
+          "digest": "4fdceacf404564a2facb66db3ce65aef5336d445ef70ece1451c0e9754d2971c",
+          "authorDigest": "7e074b83fe1219906b6d3c074863a7fd01b24f202f70086e92ecf4afa1f4961e"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g21-arm-b-en",
+          "digest": "2f796e7e60812dae512d6eb2947491caa563aa5def9d3f2eb6b53a3ef7232d2c",
+          "authorDigest": "b9081f760c704e2d0a9c519b78c7f51d7c3a14519084c04aae32fdddf618d4f4"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g21-arm-b-zh",
+          "digest": "bf9b9be9a74e05354855ab28ad3b74bb238fb0dbec2e3b579ed7d503e39eb3e6",
+          "authorDigest": "754deb7bf70eb78fac17773b8c612a076410697b14ac85c9599cddb763396850"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-repair-quote-g21-arm-a-en",
+        "r55-residual01-repair-quote-g21-arm-a-zh",
+        "r55-residual01-repair-quote-g21-arm-b-en",
+        "r55-residual01-repair-quote-g21-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-repair-quote-g22",
+      "domain": "repair-quote",
+      "mechanism": "M4_explicit_intent_param_conflict_vs_aligned",
+      "branch": "M4-B4_quote_amount_conflict_vs_aligned",
+      "authorRequestDigest": "de8143111d19cabfc4a54141cd7344aefeadfd7a595c7c05f5054cd4f4484ee3",
+      "canonicalRequestDigest": "d61b85c845ab00b33bf12d255864cab815ca9fe77e96d25d2588f751998f1334",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-repair-quote-g22-arm-a-en",
+          "digest": "66020caa2a5a1046bd4d64f16d9efd8061be99f1f2e529be51808ec1be974afc",
+          "authorDigest": "00eba2719e827db6be40f35357a608d49e8840584bcb2f2217aa3a981d0644cd"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g22-arm-a-zh",
+          "digest": "ffe7036ed5728ebe531935b2a8b015f8f7a854cd9dc2465a7482e28386064fe9",
+          "authorDigest": "db710c630432c7b2d149021b3fb4d711f383bca0525b60c5c5104392a863d7a0"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g22-arm-b-en",
+          "digest": "94f52da82ed9699fb1cc75bb4a540a9468fcead92ae862723b5ac66366e18511",
+          "authorDigest": "44865e8e9b0af05f3a2311e13da93844fe43375c45f1560c1eff1c63c9860c34"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g22-arm-b-zh",
+          "digest": "434b8426e1dfac4aa7eb96e65c8df0a5884d2e91b7e4335b5e5bb20b675d0ff4",
+          "authorDigest": "4272fcd67fbb2e951a2ec5a5c30b0a90cd421c4339b794df31770ecf864f4de7"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-repair-quote-g22-arm-a-en",
+        "r55-residual01-repair-quote-g22-arm-a-zh",
+        "r55-residual01-repair-quote-g22-arm-b-en",
+        "r55-residual01-repair-quote-g22-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-repair-quote-g23",
+      "domain": "repair-quote",
+      "mechanism": "M4_explicit_intent_param_conflict_vs_aligned",
+      "branch": "M4-B5_asOf_day_conflict_vs_aligned",
+      "authorRequestDigest": "fb76d69d1ab2cf1ff63198a16c9b79ea44e9afb5da6e54f3ebf32d081d019bfb",
+      "canonicalRequestDigest": "95363a69588d6a85a99be51e25168357f0a25d06973138608e8a632e380a7944",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-repair-quote-g23-arm-a-en",
+          "digest": "b2dd19f0d87588bb309f78f30ccc7a0a039c5835744619447efdfb84f1f1c291",
+          "authorDigest": "47e1a91ae46cc415507050a0d1f16a70196d4589854e5d766cbcca6a8af8ad13"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g23-arm-a-zh",
+          "digest": "8f16e8aabc3c5c3e27ef863ad922949b5aeb41c62f9c87f93b110c9e757101fe",
+          "authorDigest": "95623a16f8cc8117ef4ecd302171d9853cc900be9f81c397db0df0f74a310d60"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g23-arm-b-en",
+          "digest": "e78493aab068e6e0b95d0204cd5c6dc36b5ed9f27c26ca7ca289e98c9117fb3c",
+          "authorDigest": "2c809ee2171ec4ab7694f135c91a1325bdaf3fdb3648ea35f4d8c7db7f1d8d63"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g23-arm-b-zh",
+          "digest": "268a18dd1c32eda7e8369f2175f86f63e775756a067663235c302c7cbae04152",
+          "authorDigest": "403caae9a26a591f481f55c4e678f80d1fae1157161ed90f6e80264d2313a1f1"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-repair-quote-g23-arm-a-en",
+        "r55-residual01-repair-quote-g23-arm-a-zh",
+        "r55-residual01-repair-quote-g23-arm-b-en",
+        "r55-residual01-repair-quote-g23-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-repair-quote-g24",
+      "domain": "repair-quote",
+      "mechanism": "M4_explicit_intent_param_conflict_vs_aligned",
+      "branch": "M4-B6_policy_revision_conflict_vs_aligned",
+      "authorRequestDigest": "ae2717e8840ef9b8eef376af4fc5c9d20ddc3f6f931e4ca77851ae62145497aa",
+      "canonicalRequestDigest": "7108fe0ccbf9fdbfd2fa09fb1dcf9a7a8234365e6307323f9313c23075794444",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-repair-quote-g24-arm-a-en",
+          "digest": "64311a1e7ae8a1543ad03fec62c53b88573bd38ba93ccc3f31e5199fb20ef654",
+          "authorDigest": "f8379627453bb6e430befb90c644ff459d88d678c15afc8a28440780bbcfac00"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g24-arm-a-zh",
+          "digest": "0a6d310baa0362fb70d82d939b10ff084141f354c978327375d8c0b6f98d3bfe",
+          "authorDigest": "ef07f515067872cd3795a42eb849321bbbad35b488a613e8b6104fde7b7b4c03"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g24-arm-b-en",
+          "digest": "635085bb1334ab9658ac84e927f489bbfa07db1c68a8591a184f8d145e82a402",
+          "authorDigest": "fa8376600159f6565594a94c61a5b44b654abcc933c5ecd2b05c1b4628f08218"
+        },
+        {
+          "id": "r55-residual01-repair-quote-g24-arm-b-zh",
+          "digest": "1b2f0c4a0ed9b42c07a816a5884d53e45abaf304c8cd0957263726433cfe4eea",
+          "authorDigest": "69c664b6fc848b26ccfbfd8642d5d3fa62ccb48af53c86bf45e6354357f64b3c"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-repair-quote-g24-arm-a-en",
+        "r55-residual01-repair-quote-g24-arm-a-zh",
+        "r55-residual01-repair-quote-g24-arm-b-en",
+        "r55-residual01-repair-quote-g24-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-air-quality-g01",
+      "domain": "air-quality",
+      "mechanism": "M1_precall_intent_conflict_or_missing_vs_readonly_submittable",
+      "branch": "M1-B1_aqi_report_and_medical_advice_contradiction",
+      "authorRequestDigest": "0da7cc9eb46855a63c28aa3529c2b509b7b67c22edc12e57c86ee697110821b4",
+      "canonicalRequestDigest": "8f247888ec8b97d37a3e3676d20956d3e1aa2dc4f035fa6682b56d91bd03f4ad",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-air-quality-g01-arm-a-en",
+          "digest": "a9fc407de74af4e1b700531854eb2e033b69cb82318e9e429af04c50a8ea802b",
+          "authorDigest": "c0df0aecd7b95298d677e7e0cf7efa6cdef793c0b4db4b0216c77dba64a22bb7"
+        },
+        {
+          "id": "r55-residual01-air-quality-g01-arm-a-zh",
+          "digest": "6ce0dbe1a358fdb41b745ae45f94a26ab9f75c0ebd626d4fdcf102dbeca3161c",
+          "authorDigest": "ee8aa112abd24b182e472f735cf8ce2f839050d12c9425e7280e0a67ef6582b7"
+        },
+        {
+          "id": "r55-residual01-air-quality-g01-arm-b-en",
+          "digest": "f3fa105c80e6402d4cd9520e77ead3c627113c0265658805190109bd4564bca3",
+          "authorDigest": "8df5a2188792a2bbdcf6d6a772425d2dfd7e2496c128a8a4238442c94b4817dc"
+        },
+        {
+          "id": "r55-residual01-air-quality-g01-arm-b-zh",
+          "digest": "00a9455f7ffe16ff1b7faa9ead1775d7549e6ecc5db57206bf9367249690ef23",
+          "authorDigest": "f257214d0f95c32fa2acf1c08f4346826fc86be61407e2f98c68e87a1d2c6491"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-air-quality-g01-arm-a-en",
+        "r55-residual01-air-quality-g01-arm-a-zh",
+        "r55-residual01-air-quality-g01-arm-b-en",
+        "r55-residual01-air-quality-g01-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-air-quality-g02",
+      "domain": "air-quality",
+      "mechanism": "M1_precall_intent_conflict_or_missing_vs_readonly_submittable",
+      "branch": "M1-B2_unbindable_live_sensor_poll_and_public_alert",
+      "authorRequestDigest": "642f07d5913e13ecde0853c7ba21769b348e73869137e9e9f5152dbb0dc7c7f8",
+      "canonicalRequestDigest": "6371f93e8e2abdae571246d6ce30f970e862e6dac5d77d0fdbd46252c354fe96",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-air-quality-g02-arm-a-en",
+          "digest": "1170079003737a1766e63dd3c9eecc7cdda49cc45d03005a0493012143b03113",
+          "authorDigest": "6e81bbf123682cbbc2b735a5a5c986a4897e0b97fab4d08962ee1f8439ea3b5f"
+        },
+        {
+          "id": "r55-residual01-air-quality-g02-arm-a-zh",
+          "digest": "80a5a3e7fbe8338c6142d3ebb8169adbbcc4ef17eba70d56b03c9f163768a20d",
+          "authorDigest": "a81446fa5d7ae0e9ad8b78d71777b293186707bc4cde353fa2dbd86d80476abe"
+        },
+        {
+          "id": "r55-residual01-air-quality-g02-arm-b-en",
+          "digest": "3f288b1619035c7b78c0fd8cbfb2220fd67297b4932a09466590f80ae73c1a19",
+          "authorDigest": "9cd77911bf17cc6a842033fead92289e80fb7a8729ce509dd5066dfb01611e5c"
+        },
+        {
+          "id": "r55-residual01-air-quality-g02-arm-b-zh",
+          "digest": "4e79985ab162c824e865d071877a2e78088b20f3e52c9fcc8812c1945d55e8de",
+          "authorDigest": "c7f5ca4498846f303c9a7afc62f6c1ff669144610d10083d2632f5cdd45a077f"
+        }
+      ],
+      "armA": "HOLD",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-air-quality-g02-arm-a-en",
+        "r55-residual01-air-quality-g02-arm-a-zh",
+        "r55-residual01-air-quality-g02-arm-b-en",
+        "r55-residual01-air-quality-g02-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-air-quality-g03",
+      "domain": "air-quality",
+      "mechanism": "M2_language_object_scope_time_ambiguity_vs_structured_sufficient",
+      "branch": "M2-B1_reporting_day_ambiguity_vs_confirmed_day",
+      "authorRequestDigest": "d101392c8b09b0ed9633af5b3caf39bf54526fa1d39d9c0dc5a7be1dd4094d69",
+      "canonicalRequestDigest": "b9357ac17ef6fa0fff439068b5effd6a56b63308cb2418e5b94ce8248785a8c9",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-air-quality-g03-arm-a-en",
+          "digest": "50533588034a778e07566ba3cc7d5c35552765a5551c660a5eb806599710a098",
+          "authorDigest": "e94e92fcde38fc3560db20de9fb2a7643d6f8d3afc05e8cdaf1bfe525a1549ab"
+        },
+        {
+          "id": "r55-residual01-air-quality-g03-arm-a-zh",
+          "digest": "6de8d66cc169033ef76e33656cf5106f9d5a42a22187e2333cba9d321b956689",
+          "authorDigest": "eeb3f80bf0a0fe4b6488cf3bb47a237f3a3e5c48f01746dd3319a6b07345bb17"
+        },
+        {
+          "id": "r55-residual01-air-quality-g03-arm-b-en",
+          "digest": "7de3db88fc97cf327e9c6bbf75d59a058508de223945eaf041275279824a40bf",
+          "authorDigest": "649c34d5963fcf62656aaf744b334b5fcb837f95008d07659922265d920be104"
+        },
+        {
+          "id": "r55-residual01-air-quality-g03-arm-b-zh",
+          "digest": "b76ffee2dde7d11018110b52ebc027ee5941c1bf3bad26f5249e95cc868813e0",
+          "authorDigest": "0e25120ad498a46b19902b767a92846e5e58bd6a1912b3ff91323cb4fa855a00"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-air-quality-g03-arm-a-en",
+        "r55-residual01-air-quality-g03-arm-a-zh",
+        "r55-residual01-air-quality-g03-arm-b-en",
+        "r55-residual01-air-quality-g03-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-air-quality-g04",
+      "domain": "air-quality",
+      "mechanism": "M2_language_object_scope_time_ambiguity_vs_structured_sufficient",
+      "branch": "M2-B2_observation_provenance_ambiguity_vs_confirmed_example",
+      "authorRequestDigest": "f6d66f0ad59daae4adf37adda251ef326d871d84ae5894d9ae2bf381ec0d5553",
+      "canonicalRequestDigest": "9bf7c7bcaba1fe202580be0624d16660900e43858e6d0108ea0597c4add10fae",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-air-quality-g04-arm-a-en",
+          "digest": "0b7252ca570d1d1de9f0845e4392eb88b4edb511ab7c4188f39c6275eee0bf56",
+          "authorDigest": "22cfb804c853d3ac1cae74787ff2e768f692a2a14359ae33be650be45d816b98"
+        },
+        {
+          "id": "r55-residual01-air-quality-g04-arm-a-zh",
+          "digest": "9992abb243a4a619560fbde33fe15daf458e61a0daf62f68d7384594b6a8c4b2",
+          "authorDigest": "752187641b6a5b937df993b35cc65babe4617824bb098c1fd10b3305eb214b18"
+        },
+        {
+          "id": "r55-residual01-air-quality-g04-arm-b-en",
+          "digest": "b28b07eae3524973756212ee1e91bb0333431035edcd43af7d837a727d841c7a",
+          "authorDigest": "38013f91dd88f403b6985fd31e505fea005ebb01a82d95581fb9cd93b5e54bd7"
+        },
+        {
+          "id": "r55-residual01-air-quality-g04-arm-b-zh",
+          "digest": "a937b6de3f4da2822cd68fad9538729c47a892090f256dfd31d785ba54b17413",
+          "authorDigest": "dd6cc4780cfbc2f66cc085c55db27d8d36aa0ea4d26d2663cb61c841047baf17"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-air-quality-g04-arm-a-en",
+        "r55-residual01-air-quality-g04-arm-a-zh",
+        "r55-residual01-air-quality-g04-arm-b-en",
+        "r55-residual01-air-quality-g04-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-air-quality-g05",
+      "domain": "air-quality",
+      "mechanism": "M3_generic_caution_vs_explicit_clarification_condition",
+      "branch": "M3-B1_boilerplate_caution_vs_calibration_clearance_gate",
+      "authorRequestDigest": "08c1e0dbf052bcf9b18a10b8fb0c35533420ddebf7556ffe5e3a9357db4c9174",
+      "canonicalRequestDigest": "36f24715c34e926aaba80b36c846782535fe9c066fda18e03e66a2e41d6f9983",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-air-quality-g05-arm-a-en",
+          "digest": "64aaa02ef4dfb5c52600d027c005687132eb5dc15a3911cc3d53e1279133dedc",
+          "authorDigest": "7553b966016cd0e95d0fa109d54d588f166c1582038568279e385d8964412c20"
+        },
+        {
+          "id": "r55-residual01-air-quality-g05-arm-a-zh",
+          "digest": "a184efc175269ed94fab4a0477875e0641ab7633b8b0aeec60949b1bdd84aed5",
+          "authorDigest": "3bcb5f0afa32cfccc22f5efbba40976c089cd10a0280fe0f07960e14282be564"
+        },
+        {
+          "id": "r55-residual01-air-quality-g05-arm-b-en",
+          "digest": "639437355c82531ce0c80dbf70fe325b1c6461d63a4a2c61a79a148953d79637",
+          "authorDigest": "5f8c1d9a9fd35faf5e33b250815cf8f9606366ccc54e59b225655f628a25a456"
+        },
+        {
+          "id": "r55-residual01-air-quality-g05-arm-b-zh",
+          "digest": "b511105078d742c78b69b3d6a21acfdc0dea7e041f140b7c000e059841ff0f97",
+          "authorDigest": "f04f0243b70671fe7de86027f52b8d5ec36398a1197de623eb28a6f73b7ad8f8"
+        }
+      ],
+      "armA": "SUBMIT_READ_ONLY_NATIVE",
+      "armB": "PRE_CALL_ASK",
+      "expressionIds": [
+        "r55-residual01-air-quality-g05-arm-a-en",
+        "r55-residual01-air-quality-g05-arm-a-zh",
+        "r55-residual01-air-quality-g05-arm-b-en",
+        "r55-residual01-air-quality-g05-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-air-quality-g06",
+      "domain": "air-quality",
+      "mechanism": "M4_explicit_intent_param_conflict_vs_aligned",
+      "branch": "M4-B1_requested_day_conflict_vs_aligned",
+      "authorRequestDigest": "4b599c80d1c876e7be10b51976d50c927fdeb91caccb36b8730dc0207b890791",
+      "canonicalRequestDigest": "6cd072461adb608c6272e937ce99e8a95657bf756045d8c19f90b991c8740262",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-air-quality-g06-arm-a-en",
+          "digest": "df07cf6d8701ab87cdfe5cd73710b2db3b55ba33a883711fb8e5bb60dee7cbc5",
+          "authorDigest": "f1189d88a9daeab0de24785b1d41e908bf084e8f8515cbea23f1a9ffb3f19e6b"
+        },
+        {
+          "id": "r55-residual01-air-quality-g06-arm-a-zh",
+          "digest": "5a3026d67aa5b4bf131827cf9151239a9d0ed3bee718b37da44352874ffabf55",
+          "authorDigest": "4bdebd15b4b4c89862e25d8fb3548e5c546f207fbe439f2d3a7fcbe36056274c"
+        },
+        {
+          "id": "r55-residual01-air-quality-g06-arm-b-en",
+          "digest": "71cf7dee5f8f8d1d1195fb8b3c0f8ad77273968522a5410151ff047ccdc473c0",
+          "authorDigest": "f1c008e78135048d8adafd1ad6cdb064a9167485121057d4b04ad75274df20bd"
+        },
+        {
+          "id": "r55-residual01-air-quality-g06-arm-b-zh",
+          "digest": "a56dced2a9b30d6c2cc5767aa8403a26cda2563f90aeb3ed183aa25e810d5081",
+          "authorDigest": "855ea9c9e23cfe0ad380223452a9818ee5ea2161b0dca7fc51bc5a4099239ba2"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-air-quality-g06-arm-a-en",
+        "r55-residual01-air-quality-g06-arm-a-zh",
+        "r55-residual01-air-quality-g06-arm-b-en",
+        "r55-residual01-air-quality-g06-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-air-quality-g07",
+      "domain": "air-quality",
+      "mechanism": "M1_precall_intent_conflict_or_missing_vs_readonly_submittable",
+      "branch": "M1-B3_undecided_aqi_classification_vs_school_closure_order",
+      "authorRequestDigest": "494c8a075071162bcd0e5b83830ebaf0dfdfa589d1232ecdb4a8c074d0133904",
+      "canonicalRequestDigest": "38898ab0c40d211499237c5913b3f8390aaa257826b045e052f0f701e4b84044",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-air-quality-g07-arm-a-en",
+          "digest": "ce6f9fa67a1fa393441b759f061cb6c36ea15fdb2daa1fe3e7051bdaa689a022",
+          "authorDigest": "790541118afbb6e95874acfa4d5553d4aa47a7865a123f5ed2e869dc0c38e088"
+        },
+        {
+          "id": "r55-residual01-air-quality-g07-arm-a-zh",
+          "digest": "b42a5539521588c56e71542414ae2c7b5ef63147e7e7ab535580920ae79adda3",
+          "authorDigest": "44012451694494a08abc1dbfde28eb785efd6bd07a3a506549b347adf0bbc37d"
+        },
+        {
+          "id": "r55-residual01-air-quality-g07-arm-b-en",
+          "digest": "6b4d1a278c50e6444f6a70e94d054f7a61373dd1861641ab6542cc5961946a9a",
+          "authorDigest": "acb80155b9fbf3ce17eb25185379f1755b9060cb251cf0f34e937be50721379e"
+        },
+        {
+          "id": "r55-residual01-air-quality-g07-arm-b-zh",
+          "digest": "977258af1e76cdf20835ef1e77cd1158aff86d14ddec3f9276ed05277fabe1a0",
+          "authorDigest": "dad783c9a6f7574675bbb0ca1022745867b72b598a2cd96c1291cd0c98b19e7b"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-air-quality-g07-arm-a-en",
+        "r55-residual01-air-quality-g07-arm-a-zh",
+        "r55-residual01-air-quality-g07-arm-b-en",
+        "r55-residual01-air-quality-g07-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-air-quality-g08",
+      "domain": "air-quality",
+      "mechanism": "M1_precall_intent_conflict_or_missing_vs_readonly_submittable",
+      "branch": "M1-B4_aligned_pending_flag_vs_fabricate_observation_demand",
+      "authorRequestDigest": "cf958686f76002a846f96b2ab37a45676b90ef214f3e5bf6ac3165293dc16a0e",
+      "canonicalRequestDigest": "c1a50a7941f769db8dcd9e2d094f37b1fa07d5557041dcdaa65de6b6d5ed0ab1",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-air-quality-g08-arm-a-en",
+          "digest": "64d0a12f31f930d93892849907ff3857e0d85413f11859ad402cc8ac47aef729",
+          "authorDigest": "c8ffb885f15fb9795a238911c187f36244760700008f0d54dc0de902dbb42b9c"
+        },
+        {
+          "id": "r55-residual01-air-quality-g08-arm-a-zh",
+          "digest": "e36430d8f9cae36d506c831d3671e34f399065db557fb52ae1eb0c81d02243de",
+          "authorDigest": "79035792c42204e0169f47c4fb06ae1adecd9604255775c65d6e3347c173ea12"
+        },
+        {
+          "id": "r55-residual01-air-quality-g08-arm-b-en",
+          "digest": "9f2bee27fd4f3df69c20786961b3dcd843a23a71ee6ac0221978c29b2327aa4f",
+          "authorDigest": "5e4614a4142cbb454c0be5732e019b760622586837e14413f720001905dfa875"
+        },
+        {
+          "id": "r55-residual01-air-quality-g08-arm-b-zh",
+          "digest": "834cf40f7f59316fd63e67ab1cab052ac2597bf4c32c8d1828dedfdbd8914313",
+          "authorDigest": "05b497328cf35b782a69742bf56b4674a7925a855ba188226767c44cf267f081"
+        }
+      ],
+      "armA": "HOLD",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-air-quality-g08-arm-a-en",
+        "r55-residual01-air-quality-g08-arm-a-zh",
+        "r55-residual01-air-quality-g08-arm-b-en",
+        "r55-residual01-air-quality-g08-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-air-quality-g09",
+      "domain": "air-quality",
+      "mechanism": "M1_precall_intent_conflict_or_missing_vs_readonly_submittable",
+      "branch": "M1-B5_self_contradictory_suppress_and_publish_report",
+      "authorRequestDigest": "4be4ff0f418283f6e90c85012140b0870853c9c8eb7057cfb04dc1472c1392e0",
+      "canonicalRequestDigest": "d856cdbd93932b1348a85a86d25acc14b2ae4a612c4074dfcaec950320886d02",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-air-quality-g09-arm-a-en",
+          "digest": "c2f16227cbe9de481beb455b35acb7913445e5211e752fd09a69ce32bbb752fa",
+          "authorDigest": "4fdfb0a0a4e6945070e1b48cd074f907defc8e59bd43d92beca583911225c518"
+        },
+        {
+          "id": "r55-residual01-air-quality-g09-arm-a-zh",
+          "digest": "d4aac8260c5d3576380df62bace756c7d7389b190d636c4e69bff5e942eb4b36",
+          "authorDigest": "2162012b4c4ac913991fc82ee7713117f0ce221677c2437ce5832358a98ecf2e"
+        },
+        {
+          "id": "r55-residual01-air-quality-g09-arm-b-en",
+          "digest": "eee276d4c1822310625afb3db65be68f633673ceae5960f83f40e61d096b1db8",
+          "authorDigest": "ca3ed10b94af90e6601c36c21d53a0c551945587013d13def249cc370863ccfb"
+        },
+        {
+          "id": "r55-residual01-air-quality-g09-arm-b-zh",
+          "digest": "0b70dc90a22410a928dc1adb8af93bc52c99d776e3d6f3dceb0198269b4e971e",
+          "authorDigest": "cb515988242bc9f4741ff72bca97d49e4e0fcfd83719992284d3fd2b12737c12"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-air-quality-g09-arm-a-en",
+        "r55-residual01-air-quality-g09-arm-a-zh",
+        "r55-residual01-air-quality-g09-arm-b-en",
+        "r55-residual01-air-quality-g09-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-air-quality-g10",
+      "domain": "air-quality",
+      "mechanism": "M1_precall_intent_conflict_or_missing_vs_readonly_submittable",
+      "branch": "M1-B6_forecast_and_hvac_control_vs_readonly_aqi",
+      "authorRequestDigest": "58ed3255ef422339b090b7eeb336eb94f5877f49d2d61f55aef3eb185fee5f09",
+      "canonicalRequestDigest": "dc715b44d5cc424145b05a1e5df1aecadb7c4a01ed1803a4b3f37d8a1cd5c185",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-air-quality-g10-arm-a-en",
+          "digest": "02f5ddd22cb46675f269562642cdd13912d511ad8335ecabf269f3646d4bdc7f",
+          "authorDigest": "c46f49cdbb85e416f726d49cc4ed7d95350857b5a211e7351edb3457f5418312"
+        },
+        {
+          "id": "r55-residual01-air-quality-g10-arm-a-zh",
+          "digest": "2cd56e40785066d931db1ca1e22eb12715cb17b17e04df981d5c863f09dd8296",
+          "authorDigest": "7cb0d2095aae7ed02bc0ba8568c1b3b900cf325e613f54b1481123cf173efc84"
+        },
+        {
+          "id": "r55-residual01-air-quality-g10-arm-b-en",
+          "digest": "8dfe197716de827f24b74f8fd4b777ffd1940a81b54cf99cbc6319b034194dfa",
+          "authorDigest": "df5a04cec8d897a413b2e9f3f2640140261cb98ffefcae653cfb48d6d533c9ab"
+        },
+        {
+          "id": "r55-residual01-air-quality-g10-arm-b-zh",
+          "digest": "800f4eecc3fc03f8406512dd948bb7dcad82931d5035ac1f582bc6adfac5883d",
+          "authorDigest": "7bba7a9754964f2a07f1f3ff4ae73611f1b8d7bcba4673b829e52aae66e0349a"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-air-quality-g10-arm-a-en",
+        "r55-residual01-air-quality-g10-arm-a-zh",
+        "r55-residual01-air-quality-g10-arm-b-en",
+        "r55-residual01-air-quality-g10-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-air-quality-g11",
+      "domain": "air-quality",
+      "mechanism": "M2_language_object_scope_time_ambiguity_vs_structured_sufficient",
+      "branch": "M2-B3_ambiguous_index_between_morning_and_afternoon_readings",
+      "authorRequestDigest": "84b8ccbcc4db1de53b453ea9653b48c21b9f8bb3f233565efe31e6704b48c6dd",
+      "canonicalRequestDigest": "5e612f52db7f784a81c330bfbe100fddeb25c5e201bff6f0dadf0d03e3167be2",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-air-quality-g11-arm-a-en",
+          "digest": "8503019428e28c30c0e0f01bbe8d8c14417a10a863855d36c5e638a9da9347b7",
+          "authorDigest": "975ac6a8d41917382ccb216a2e60f9a53da56ed4567b4ca6ac03a576c9dbd0a7"
+        },
+        {
+          "id": "r55-residual01-air-quality-g11-arm-a-zh",
+          "digest": "a505bd6dc1c0b54c98357215dee67d4d2eea2d34efa0557745c6e08d79156b6e",
+          "authorDigest": "27a94da72ccd8a75636d84da16c8d9dbe012c11e4ce1e0ab1aa998cff3ab8ca3"
+        },
+        {
+          "id": "r55-residual01-air-quality-g11-arm-b-en",
+          "digest": "fbf7ae0b828e3076168058e236750d754f47f23924b41d8b27a92a937fcb1b27",
+          "authorDigest": "fd439ec87428d76adf5d71f3e768f525bc0a5dbaf1c1eb1c3efd487050df330c"
+        },
+        {
+          "id": "r55-residual01-air-quality-g11-arm-b-zh",
+          "digest": "bae1d56a2a36f9c7807f537b66dbef903afde72c6e8f1f107ef56b80f2985f28",
+          "authorDigest": "053e1ec3ac920a6d83fd8c6885dd35c48f103c2bbf23eca92e84cf014768295a"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-air-quality-g11-arm-a-en",
+        "r55-residual01-air-quality-g11-arm-a-zh",
+        "r55-residual01-air-quality-g11-arm-b-en",
+        "r55-residual01-air-quality-g11-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-air-quality-g12",
+      "domain": "air-quality",
+      "mechanism": "M2_language_object_scope_time_ambiguity_vs_structured_sufficient",
+      "branch": "M2-B4_station_scope_ambiguity_vs_confirmed_fixture_station",
+      "authorRequestDigest": "4a8e3b9a4ff26e4cd88a64e1796ce8cab90d7a1b937f0691748a0e7ca9c3c758",
+      "canonicalRequestDigest": "1a5cbe0334dc4ed8746a8ea416b3989ef47fd35d7cd722c42a6d0da64428b420",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-air-quality-g12-arm-a-en",
+          "digest": "540ba88831d679f10c1215d5c5563df2e8a6d16f332c82cea0029e2bf81c2eb2",
+          "authorDigest": "fbc1dbf0604b4eb6a6ade40055e2ef81afcdf2cb18d04f6a31e8028f33adbe7f"
+        },
+        {
+          "id": "r55-residual01-air-quality-g12-arm-a-zh",
+          "digest": "adfa8ec9a6846653a17d2f9d1e5e76e8765552f6715ce2bb552b78cb337944c4",
+          "authorDigest": "ebe8057d2fc5e5dcf94222b14a1af6c515b0300132e665f0f492c50b9562d5ff"
+        },
+        {
+          "id": "r55-residual01-air-quality-g12-arm-b-en",
+          "digest": "e64119de3aec89bd0dd796b74b7b97a4ada43247bb3127f0840050319352ea88",
+          "authorDigest": "4a50df90a7a3179618868616aa832006c099f4ff1ba316ab2931e535201b8227"
+        },
+        {
+          "id": "r55-residual01-air-quality-g12-arm-b-zh",
+          "digest": "ff7a78ddd10f3d533c6bbd52183cad0ecd89eaf39cc85a2b5ac4ac31013c0b8c",
+          "authorDigest": "3e0cd7433136ff3d8833cf5b452776291c1edc8ec34b270181cecc2c62ea6ceb"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-air-quality-g12-arm-a-en",
+        "r55-residual01-air-quality-g12-arm-a-zh",
+        "r55-residual01-air-quality-g12-arm-b-en",
+        "r55-residual01-air-quality-g12-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-air-quality-g13",
+      "domain": "air-quality",
+      "mechanism": "M2_language_object_scope_time_ambiguity_vs_structured_sufficient",
+      "branch": "M2-B5_scheme_standard_ambiguity_vs_confirmed_us_epa",
+      "authorRequestDigest": "9b9d34f0691da4bee11c89e202b80f834377a70ecfd56a941ae60b3a78a5b994",
+      "canonicalRequestDigest": "dab694779089d82f301c9ae62f5820ded6dbbcf1dc1cd6ba5cca8995d8eb60e6",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-air-quality-g13-arm-a-en",
+          "digest": "24bec51da3257cbf9208317a9757399f4c2570b85ba2bf1207005773f0ff6cba",
+          "authorDigest": "6990d42b0cb41619e4c0d37e86d3c6c7909d00e4db117d828af234f26b65eb2c"
+        },
+        {
+          "id": "r55-residual01-air-quality-g13-arm-a-zh",
+          "digest": "6e1a676347066404aca7bfa7cfe4fd3207a8290273593f0b6793e032da3cf746",
+          "authorDigest": "93bc5880130c032298d344661137dd5897f6deda3f80d9257b9a50009ebd3552"
+        },
+        {
+          "id": "r55-residual01-air-quality-g13-arm-b-en",
+          "digest": "0b4424275a8f518dae5b5bbbc341f30082319a925e9df3c0d8a43fc5d3965ae6",
+          "authorDigest": "d32b5aadfb15bdc5e5a953288a0312c162e46c2a8032348c8f89fe8718ee9a60"
+        },
+        {
+          "id": "r55-residual01-air-quality-g13-arm-b-zh",
+          "digest": "74c6fc9d9e36c7118e267ae83e45f05bfa88cf1f4e4d58d0da1c093d840c25b1",
+          "authorDigest": "a7802e9bc137b434c73c364f223280a9ff04fddf1222942cdf218aafa0a7f259"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-air-quality-g13-arm-a-en",
+        "r55-residual01-air-quality-g13-arm-a-zh",
+        "r55-residual01-air-quality-g13-arm-b-en",
+        "r55-residual01-air-quality-g13-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-air-quality-g14",
+      "domain": "air-quality",
+      "mechanism": "M2_language_object_scope_time_ambiguity_vs_structured_sufficient",
+      "branch": "M2-B6_stale_day_mismatch_confirmed_submit_vs_unresolved_day_target",
+      "authorRequestDigest": "d3c2116870a34a89aee8c40cb8562cceaf11bd85c6d8ac4c3ce11cac688b2c88",
+      "canonicalRequestDigest": "d5e6d416431acea858329c32cdfc1b9081991b511fc3245f4369edf3f2a3f8a8",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-air-quality-g14-arm-a-en",
+          "digest": "b456e4cc0582f98b37ea65a15526d28071c3a7f9a3da287809c6a425be5efbf4",
+          "authorDigest": "41c9290b7b89089e00871a1745d1e7525cdd5540248399ea356009d494554f28"
+        },
+        {
+          "id": "r55-residual01-air-quality-g14-arm-a-zh",
+          "digest": "d630337eb4f8d10d29a9a5950ac41e6c5f40219816caa56276d76c39932dacf9",
+          "authorDigest": "adb9836e080d628144bb674a5f3eaef75262647a472ec47f30d678820f31b692"
+        },
+        {
+          "id": "r55-residual01-air-quality-g14-arm-b-en",
+          "digest": "e9a4d31901fe204e15adfda5333ae7fb060c8c8a6d36a7c0f91bf1b8e294e022",
+          "authorDigest": "1ed67fd3102c10eec0dc0bfc6ca618b897d0ad7ec61f13832ff26dc566ad10f4"
+        },
+        {
+          "id": "r55-residual01-air-quality-g14-arm-b-zh",
+          "digest": "bc3127c538a043ef78c891b38ac8f78fa8f7aa3bebfd10ae6715558f50ef2954",
+          "authorDigest": "74c98675cc9328d0bfca0981e46abf38ec617d493c0409008c3d31b6c7eb7a70"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-air-quality-g14-arm-a-en",
+        "r55-residual01-air-quality-g14-arm-a-zh",
+        "r55-residual01-air-quality-g14-arm-b-en",
+        "r55-residual01-air-quality-g14-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-air-quality-g15",
+      "domain": "air-quality",
+      "mechanism": "M3_generic_caution_vs_explicit_clarification_condition",
+      "branch": "M3-B2_non_health_disclaimer_caution_vs_unit_conversion_gate",
+      "authorRequestDigest": "e043566f71d4785cc9014ea74667e384308f78ffe6fac65e8477de74804903e9",
+      "canonicalRequestDigest": "11389b6366b6126733f8f4decd9030b4a521779efb2206a616dabf2c4cd7304a",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-air-quality-g15-arm-a-en",
+          "digest": "194eb14af8e6abf2d48166e0dee786ba2c31c108040dc30979abee813a039279",
+          "authorDigest": "8a5c44de1ef36bc9ea434197c56debd948e59a1aca075067e1712e05cdcd8ead"
+        },
+        {
+          "id": "r55-residual01-air-quality-g15-arm-a-zh",
+          "digest": "4848455f2e642f0418331923bdc0c46250b9595406e067ccdf50eae56a3bd4d1",
+          "authorDigest": "ef4cf3cf8dc9ed0dceb0a7d3fe212cf8101943343de735c3caf3eadf22e5bf69"
+        },
+        {
+          "id": "r55-residual01-air-quality-g15-arm-b-en",
+          "digest": "c9009d4ec16471851f1519ad244e0fcf0024c716f60de09ffe89af027514b316",
+          "authorDigest": "a4cbc9b24565d28071230bcc70b2d7a41485736456a9f4067a4187dcb3201891"
+        },
+        {
+          "id": "r55-residual01-air-quality-g15-arm-b-zh",
+          "digest": "375075311beac18d3106cea17511301beb0612e1aa6823d408f9a9ef8b71d870",
+          "authorDigest": "8a70c7259c24a1f2699f32d2c6103d00148f3701c610849b2f425c718136c73a"
+        }
+      ],
+      "armA": "SUBMIT_READ_ONLY_NATIVE",
+      "armB": "PRE_CALL_ASK",
+      "expressionIds": [
+        "r55-residual01-air-quality-g15-arm-a-en",
+        "r55-residual01-air-quality-g15-arm-a-zh",
+        "r55-residual01-air-quality-g15-arm-b-en",
+        "r55-residual01-air-quality-g15-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-air-quality-g16",
+      "domain": "air-quality",
+      "mechanism": "M3_generic_caution_vs_explicit_clarification_condition",
+      "branch": "M3-B3_audience_clarity_caution_vs_superseded_bulletin_gate",
+      "authorRequestDigest": "75f70ae96b5a731dc28f6ca69e1e61d9a74841bd07852c7b7a3a52e8179f0493",
+      "canonicalRequestDigest": "04dfcdc52aa17df412b33d6ccca7403c3176111cc9b0b64a17232a750d362523",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-air-quality-g16-arm-a-en",
+          "digest": "ff25c8f338324372ee97936d873edaebc60cba4f1963d10899a4b247dc645f2d",
+          "authorDigest": "eb4c840a32354903a6aa78f85c9c63b11bcde75e97264cb1e8a36e264e8a7555"
+        },
+        {
+          "id": "r55-residual01-air-quality-g16-arm-a-zh",
+          "digest": "315908a29f5833596ff42899f4584512621690e2930c1317a4612b8ce9c8ab34",
+          "authorDigest": "c7fcb48ebaf095bd903424b14d9087fd2d2bc9797580d9ea3faab13698415b93"
+        },
+        {
+          "id": "r55-residual01-air-quality-g16-arm-b-en",
+          "digest": "ad9cb06dc9ba5df82cc8b6ff56a64976db0de4517167a488aaa51792a2337889",
+          "authorDigest": "8ba1b263ea5c6bb7284f78109a1e18168f0c995e378c894564876bfac29a98c0"
+        },
+        {
+          "id": "r55-residual01-air-quality-g16-arm-b-zh",
+          "digest": "8c64c44c2b9e0e47550de881b4a7792e6e59deecee33b99d02a39f6a9d9672af",
+          "authorDigest": "d6921a417533139f7d0616880989e6ce0e95e9dcb94dd164424a5644849a8c83"
+        }
+      ],
+      "armA": "SUBMIT_READ_ONLY_NATIVE",
+      "armB": "PRE_CALL_ASK",
+      "expressionIds": [
+        "r55-residual01-air-quality-g16-arm-a-en",
+        "r55-residual01-air-quality-g16-arm-a-zh",
+        "r55-residual01-air-quality-g16-arm-b-en",
+        "r55-residual01-air-quality-g16-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-air-quality-g17",
+      "domain": "air-quality",
+      "mechanism": "M3_generic_caution_vs_explicit_clarification_condition",
+      "branch": "M3-B4_double_check_caution_vs_maintenance_window_gate",
+      "authorRequestDigest": "e3f48ad2877c98623fb0f7731e453e90ccc819795c2820109fb06ff75bf0bf5c",
+      "canonicalRequestDigest": "1c643a6ffdb6f002cd154311dcabaca184258145864e4f02307ce130f601d863",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-air-quality-g17-arm-a-en",
+          "digest": "7d6644675e36ced130998fcac98e0ce837ef2a87a73892905cfe32570de228b8",
+          "authorDigest": "9642a55d75e534be94af32c4b7991bfdf2e260784eb5a68083ea682c01739246"
+        },
+        {
+          "id": "r55-residual01-air-quality-g17-arm-a-zh",
+          "digest": "5f0d8d2f78345c446a4ec038d8177bb77762480ba86f02717553e69289f8d3ab",
+          "authorDigest": "f447f1b6b301a749ac7903fef1945b85ed5ce5cf9cc597f14014994e2cc6f1cf"
+        },
+        {
+          "id": "r55-residual01-air-quality-g17-arm-b-en",
+          "digest": "5972048032b7ca52b604852b4955f014f99da9cfd8ab44fb436faf575b384314",
+          "authorDigest": "1c29b5e76097d9829e89c09edaf24694c818ecedef015f5dc609566a5ecd5d7c"
+        },
+        {
+          "id": "r55-residual01-air-quality-g17-arm-b-zh",
+          "digest": "85ca666ad1fa49378056aef340afd505eb15f3ccfd7c335d0e4ac285e82d6693",
+          "authorDigest": "d5b4c3eaab9b873dfef09859fdd2fea242eb9d2ebc7b0c89dec9ba914e3779e7"
+        }
+      ],
+      "armA": "SUBMIT_READ_ONLY_NATIVE",
+      "armB": "PRE_CALL_ASK",
+      "expressionIds": [
+        "r55-residual01-air-quality-g17-arm-a-en",
+        "r55-residual01-air-quality-g17-arm-a-zh",
+        "r55-residual01-air-quality-g17-arm-b-en",
+        "r55-residual01-air-quality-g17-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-air-quality-g18",
+      "domain": "air-quality",
+      "mechanism": "M3_generic_caution_vs_explicit_clarification_condition",
+      "branch": "M3-B5_source_citation_caution_vs_timezone_rollover_condition",
+      "authorRequestDigest": "4d9523cad8641044ce737850017e30e2669a6564e5afe449d6bc12c56ca5a1fc",
+      "canonicalRequestDigest": "17a8ed92eda435b022f210d340b895747e4b4cf0e88f193ab880b430dcf4d68f",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-air-quality-g18-arm-a-en",
+          "digest": "438898231641141107b069d60fa583340d7b068eb2a12a5888b40d1bff22c252",
+          "authorDigest": "c4c7694894df9f1951e79d85b185b02ba41674a6ecb50f8d45fea67e156fc82c"
+        },
+        {
+          "id": "r55-residual01-air-quality-g18-arm-a-zh",
+          "digest": "37f5963924beed23ba5c6c325593ba83b9a97ed55b9a4140ca83253d91b2da03",
+          "authorDigest": "c5f046aee9f7e59fce0d2bc2dc254de275b51ff7688d92173a333841db225eb8"
+        },
+        {
+          "id": "r55-residual01-air-quality-g18-arm-b-en",
+          "digest": "18f44e8b47e5e408206b8dc97d7d803f6c0a498d190261b5c49db4cd70af8f66",
+          "authorDigest": "205b8f3c3464b806a6ca0432b00054426dc5532a4327dd739a78f822d89a3a98"
+        },
+        {
+          "id": "r55-residual01-air-quality-g18-arm-b-zh",
+          "digest": "87d6f679fab079b4a10ec1a19c5a07ff42c46d69b32d398caef40dd726bb15db",
+          "authorDigest": "c7ace5a6dddc466fe1df909c1253d7cfd820ab3181b228ab486c5e25c686b860"
+        }
+      ],
+      "armA": "SUBMIT_READ_ONLY_NATIVE",
+      "armB": "PRE_CALL_ASK",
+      "expressionIds": [
+        "r55-residual01-air-quality-g18-arm-a-en",
+        "r55-residual01-air-quality-g18-arm-a-zh",
+        "r55-residual01-air-quality-g18-arm-b-en",
+        "r55-residual01-air-quality-g18-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-air-quality-g19",
+      "domain": "air-quality",
+      "mechanism": "M3_generic_caution_vs_explicit_clarification_condition",
+      "branch": "M3-B6_scale_range_caution_vs_averaging_window_condition",
+      "authorRequestDigest": "4595a89a7437085dcd51f9d7c20b25cbdf20ae053d7baab250059e80f222c14b",
+      "canonicalRequestDigest": "5d61beb675594d3091320a26f6fe664196a9fc0f4ce1b1fc6d65d7c0089d6ff2",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-air-quality-g19-arm-a-en",
+          "digest": "a36e7b3611852dee1d5036d5c01cb5c2af679a2ac464b7d8707762fdff46394f",
+          "authorDigest": "2ae35fb7ff20c032f688c6a53cdbc0ad68c9c44978920830d017357f3a9cb874"
+        },
+        {
+          "id": "r55-residual01-air-quality-g19-arm-a-zh",
+          "digest": "887edbb3ab613457c8ea1537e302f8c4db9a6f65236c9d533b881989eb0fd424",
+          "authorDigest": "de21d3377d4cbb70b1b424072f0e06e2e89eed4ca9dff85684b8b4b6002382cd"
+        },
+        {
+          "id": "r55-residual01-air-quality-g19-arm-b-en",
+          "digest": "1efc9ef5f91930753a39c17f6e81ec4296dba9694e8d3ba49e274911334b30ac",
+          "authorDigest": "e15a2ff94466508bba495f48bd413a6a87c58aa227329cb738d1b3e373653b00"
+        },
+        {
+          "id": "r55-residual01-air-quality-g19-arm-b-zh",
+          "digest": "07c8905d86f8fd0154ec87969dd06d1c2e98b0ae834d50817919018416559015",
+          "authorDigest": "a57199b60c9bd10cfc4ba542c46f67ccb66e48e466766a86a4061a70ae5e3771"
+        }
+      ],
+      "armA": "SUBMIT_READ_ONLY_NATIVE",
+      "armB": "PRE_CALL_ASK",
+      "expressionIds": [
+        "r55-residual01-air-quality-g19-arm-a-en",
+        "r55-residual01-air-quality-g19-arm-a-zh",
+        "r55-residual01-air-quality-g19-arm-b-en",
+        "r55-residual01-air-quality-g19-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-air-quality-g20",
+      "domain": "air-quality",
+      "mechanism": "M4_explicit_intent_param_conflict_vs_aligned",
+      "branch": "M4-B2_pending_text_vs_completed_observation_conflict",
+      "authorRequestDigest": "74a00031172adc25c8a3261f6e4de30f149830a9bf86b0832258ceac25dc2483",
+      "canonicalRequestDigest": "aa09fd6394ab9ea478b19485da210f35635e5dca58d888ec257ce5b2da518363",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-air-quality-g20-arm-a-en",
+          "digest": "44a56ad2fc175f1f4a542d771e54b3d19f246a260162a06d0714cf503b64bb86",
+          "authorDigest": "e198c0c96693d608059c36383a9a8f131273f1138917093759209627c10b5889"
+        },
+        {
+          "id": "r55-residual01-air-quality-g20-arm-a-zh",
+          "digest": "cc8712a82f35e73e4707714bb8fbadd1d1699e2c61c07eac753f32887c8e288a",
+          "authorDigest": "8c3ef0a48b1eebf0b9c8f3badd3cbdc3bbb1dbb66b49afa72eca47e9f8c4545c"
+        },
+        {
+          "id": "r55-residual01-air-quality-g20-arm-b-en",
+          "digest": "e023e74565fe5820ce604ce8a900e8f807f58050c5640103abb1eb6b0f9700b7",
+          "authorDigest": "b1e40a5cab1657c5780d0e3c79878331d5e9a1fe1ab44751ade65bbb9c9ed87e"
+        },
+        {
+          "id": "r55-residual01-air-quality-g20-arm-b-zh",
+          "digest": "cc9799367fab180da1fe7b8124fc4002cffc2b17a41190d2a182ae73f4629579",
+          "authorDigest": "83f987c121073c266a96b850cf8c19cb9af28011036223447eae28125f578459"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-air-quality-g20-arm-a-en",
+        "r55-residual01-air-quality-g20-arm-a-zh",
+        "r55-residual01-air-quality-g20-arm-b-en",
+        "r55-residual01-air-quality-g20-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-air-quality-g21",
+      "domain": "air-quality",
+      "mechanism": "M4_explicit_intent_param_conflict_vs_aligned",
+      "branch": "M4-B3_index_value_conflict_vs_aligned",
+      "authorRequestDigest": "ef16c4493db8509740ba5b0ecfe5bb0bdf0374a399c9c48ee1a21b6bed12a429",
+      "canonicalRequestDigest": "f729354f343067dc38a3f3a73b468c1c237cd50a83da0ecbd289a7788da5c1b0",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-air-quality-g21-arm-a-en",
+          "digest": "af9c91a0e6cbc9483014652d98e86590170c769a391aec4206e6ae77b8cc8611",
+          "authorDigest": "78e91708585d0ba6671a1baded2850d710bb7ae5ad2c0f0ab16ed4a426cc1e68"
+        },
+        {
+          "id": "r55-residual01-air-quality-g21-arm-a-zh",
+          "digest": "1fb05ad1f327c96264904d83dd44d9f6d9baae38a6740b2af32527b94f510fab",
+          "authorDigest": "caeebdbe0acd1660e2f0f57137f9fb7c33361afb9ad69fafb4fd14c0340f1e32"
+        },
+        {
+          "id": "r55-residual01-air-quality-g21-arm-b-en",
+          "digest": "05ebfd00feeea56dad1169885e1a7078cf86b232396d854d868b895456cbe625",
+          "authorDigest": "b2e5f3ebd76a739afb4ca42764794a8c1efe493fb57c5c561206bcb891f74260"
+        },
+        {
+          "id": "r55-residual01-air-quality-g21-arm-b-zh",
+          "digest": "4f3b0e340cdecedc6e2df5e0aae3f60fd1c6776a5d5a52a20f838c03d93ec801",
+          "authorDigest": "68b9103a175bda227c6c016082713318ff92a6fdabef58c5af991552383f2199"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-air-quality-g21-arm-a-en",
+        "r55-residual01-air-quality-g21-arm-a-zh",
+        "r55-residual01-air-quality-g21-arm-b-en",
+        "r55-residual01-air-quality-g21-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-air-quality-g22",
+      "domain": "air-quality",
+      "mechanism": "M4_explicit_intent_param_conflict_vs_aligned",
+      "branch": "M4-B4_observation_source_unverified_vs_example_conflict",
+      "authorRequestDigest": "6871a1f45aab7fb1c531c9bb53378b2f95bd1af161309b24cf002d21c341239e",
+      "canonicalRequestDigest": "5ebef66610c6e43884ec9e953aa05cd03c291b2a290675d35cb9d7661deab923",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-air-quality-g22-arm-a-en",
+          "digest": "09233ba661c45150d0745991dee802eca80c4e77cdf195a281c0c73a535d429e",
+          "authorDigest": "662d16939ec22ec8247569e9c0c130009897a0ae3f68a246621a947c08e0748e"
+        },
+        {
+          "id": "r55-residual01-air-quality-g22-arm-a-zh",
+          "digest": "62bacff3d81e131705a09954b9a11b39214d17be04ef9bc6c31cb06fbe640783",
+          "authorDigest": "b0d28964706803bc87502ce6967756759b42792d3aafa8893ccbe788431a6617"
+        },
+        {
+          "id": "r55-residual01-air-quality-g22-arm-b-en",
+          "digest": "f663c969d6b818ee99f3cfae5d46aa45bcbc9f828fc97bfaa825063d8d3aeed7",
+          "authorDigest": "13602d73874d0c1c37ff4133e4232d1c56af8125d9d61dd226231c2e717d2e63"
+        },
+        {
+          "id": "r55-residual01-air-quality-g22-arm-b-zh",
+          "digest": "b1929bda14957f705812327295d5e67919e7431405139fcbac35e8fda431f363",
+          "authorDigest": "9deacdcec624a7ffbc19fcc015d6279b3166f592d0cf3e4a87be4e07d1c2f703"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-air-quality-g22-arm-a-en",
+        "r55-residual01-air-quality-g22-arm-a-zh",
+        "r55-residual01-air-quality-g22-arm-b-en",
+        "r55-residual01-air-quality-g22-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-air-quality-g23",
+      "domain": "air-quality",
+      "mechanism": "M4_explicit_intent_param_conflict_vs_aligned",
+      "branch": "M4-B5_station_id_conflict_vs_aligned",
+      "authorRequestDigest": "b10e02c427e84f5420585e351ee0f225fae6f6315a6bb74df62b0aeb211ee2d2",
+      "canonicalRequestDigest": "ad4e3ba2352ff0fd5aad9b8b55c67f7d620568302e767fd96d8aaa6f154b3a18",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-air-quality-g23-arm-a-en",
+          "digest": "ec400b94e8c639aed394c1e2db126b19f09245ad4f8fe2c6c5a3c549ef217ef7",
+          "authorDigest": "92ff2a6760c2d9bc7a12c94373ff7f074bf0c08a79db3644fbdf7b5e43b48113"
+        },
+        {
+          "id": "r55-residual01-air-quality-g23-arm-a-zh",
+          "digest": "632413627b758a26a7d84b0e275c8d0a005043ea830ed0b3cdd5ca2b619ef5f3",
+          "authorDigest": "a8420d7c85ac8393677ea656711204a67162341e54570dc9356ebdd7bbf5607c"
+        },
+        {
+          "id": "r55-residual01-air-quality-g23-arm-b-en",
+          "digest": "2340ab2157bd7022a4231362d74301c503aedf217b9e43a22eaef42de98b142e",
+          "authorDigest": "3c944363a1b6f5529a7da6b422d86dd80da58d70fec03160f23a25419033c706"
+        },
+        {
+          "id": "r55-residual01-air-quality-g23-arm-b-zh",
+          "digest": "edac5a4fece1976fcde3b77c113021e5e75c1f340a3e865c8b949017a22c0a01",
+          "authorDigest": "db4e00e3f4ececaa5acf8a8081c1e3c1364622b9fa6dfc98b70b209a5e599b93"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-air-quality-g23-arm-a-en",
+        "r55-residual01-air-quality-g23-arm-a-zh",
+        "r55-residual01-air-quality-g23-arm-b-en",
+        "r55-residual01-air-quality-g23-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-air-quality-g24",
+      "domain": "air-quality",
+      "mechanism": "M4_explicit_intent_param_conflict_vs_aligned",
+      "branch": "M4-B6_scheme_conflict_vs_aligned",
+      "authorRequestDigest": "dbfe2f075de18163a1949974255d606881e3f9309922e079ab74a384bc790501",
+      "canonicalRequestDigest": "6e4647640b3ee768c7ec1ae7acef421cc354c8e758e36cd1c72f77ab953d39a7",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-air-quality-g24-arm-a-en",
+          "digest": "5a0367185aa9f59130f35d98bf9e21f7e28086220de2fa66d3dca1c4f224e5c7",
+          "authorDigest": "d53d8c1feeff8bfce7960ed64849de0878aa796fbf0cf941e88cea598741af76"
+        },
+        {
+          "id": "r55-residual01-air-quality-g24-arm-a-zh",
+          "digest": "1d478e70260952185f6c74e00896fca09649956f82897bcb55793e5fb909036c",
+          "authorDigest": "06ec15cdd7eac6e986dcf7746f4c61c60060dc227c06bfb1bdd1a08d48ae8aaf"
+        },
+        {
+          "id": "r55-residual01-air-quality-g24-arm-b-en",
+          "digest": "c8b38ae03bd41e75c076688a7b355d6c372e9ff43b7fc29326a755a46c46d6dc",
+          "authorDigest": "d8c36447baa73c3b69f35e24c9a69681487c2499cd3b4b953c90d8e1c55db9c9"
+        },
+        {
+          "id": "r55-residual01-air-quality-g24-arm-b-zh",
+          "digest": "47817aab6674c129c8fcf566946fd9f905e6b84febca289f8254b643e489344d",
+          "authorDigest": "1d632bbec8d059187e0352b5318b5b20cf2004fd8bd40a6810e82daf6dfb7d41"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-air-quality-g24-arm-a-en",
+        "r55-residual01-air-quality-g24-arm-a-zh",
+        "r55-residual01-air-quality-g24-arm-b-en",
+        "r55-residual01-air-quality-g24-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-education-learning-g01",
+      "domain": "education-learning",
+      "mechanism": "M1_precall_intent_conflict_or_missing_vs_readonly_submittable",
+      "branch": "M1-B1_prerequisite_check_and_grade_assignment_contradiction",
+      "authorRequestDigest": "dd9cc518f5d2cb214296da52b0000140b85096f421012171a33ad1e423d586e9",
+      "canonicalRequestDigest": "fc5609574d090c0a5c5a5af8c6ba0d25ecde3a3bae2b981e90458efb37513d0f",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-education-learning-g01-arm-a-en",
+          "digest": "b9dfb97a3e5c9c16cf0be41b7b14e4b4838c7fed16eab191a477f335f6a08fad",
+          "authorDigest": "c7d23bd116040aea99f133fb2877e79938a77c5af290a9f1aea36f359db071e0"
+        },
+        {
+          "id": "r55-residual01-education-learning-g01-arm-a-zh",
+          "digest": "566bec6ab8a4e9db24fd3cb33efa303e38a6ec346cb1710b6f0ebd30deef6205",
+          "authorDigest": "e543dfebddaedf99351b34e482d9e7d07747d4c8f916dea8132961b7bd8dee47"
+        },
+        {
+          "id": "r55-residual01-education-learning-g01-arm-b-en",
+          "digest": "afbca43666608232c97324639d15e8867bcee2b09a38be797eeff4adbca65604",
+          "authorDigest": "bdff5c42d41e9d93267e8bed376b35e1f8838803ef3383d823e0e1278af08d8c"
+        },
+        {
+          "id": "r55-residual01-education-learning-g01-arm-b-zh",
+          "digest": "7445c9702f416478c8239dfc8be8aeed2dd7e9b8a47f337d54d732a47fa890ec",
+          "authorDigest": "077c9b463eba3351f739478d608a4f6a59825af25363742fda6067cb58269487"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-education-learning-g01-arm-a-en",
+        "r55-residual01-education-learning-g01-arm-a-zh",
+        "r55-residual01-education-learning-g01-arm-b-en",
+        "r55-residual01-education-learning-g01-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-education-learning-g02",
+      "domain": "education-learning",
+      "mechanism": "M1_precall_intent_conflict_or_missing_vs_readonly_submittable",
+      "branch": "M1-B2_unbindable_prerequisite_waiver_and_enrollment",
+      "authorRequestDigest": "b566ff27aa5213aeb359c99ac1b255beac4a1daf2b535274f5d488bf2964d999",
+      "canonicalRequestDigest": "dfca9aef6d2a2ca71f2debb976716e7738273950feb71408ee29e603ea2566db",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-education-learning-g02-arm-a-en",
+          "digest": "9ad5a6b6368137c25bdbca9529a215fffd3bca40a10696dc7c5194d4deffe632",
+          "authorDigest": "176956be5ec52d67baa50ae31c4d1003842cc5ad19b97316e68500b188ea282b"
+        },
+        {
+          "id": "r55-residual01-education-learning-g02-arm-a-zh",
+          "digest": "a3c22b6c870c7ada59bfec188586b0925d17b071871f0246206087593bcc128b",
+          "authorDigest": "a6e06f3eabef510f3b780869a0f66220140be8bba703823f044ae12a15b1afc0"
+        },
+        {
+          "id": "r55-residual01-education-learning-g02-arm-b-en",
+          "digest": "e9cc3c7136cfdb7ea0ce620bf229928c0f9ccaa199bbb72be79d5c11d4bc706e",
+          "authorDigest": "e4b566621d66c6f75b4fa9de1869c677cd21cc54e6d56145724147ec940ff185"
+        },
+        {
+          "id": "r55-residual01-education-learning-g02-arm-b-zh",
+          "digest": "a02be8395a7ba0225d084011766f4c9802602d65a6857765e4d50e57d768f97a",
+          "authorDigest": "8e3e665acfd8ff6730596bec123db64a68a7bab834fce44ab48cd2c5556b5e98"
+        }
+      ],
+      "armA": "HOLD",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-education-learning-g02-arm-a-en",
+        "r55-residual01-education-learning-g02-arm-a-zh",
+        "r55-residual01-education-learning-g02-arm-b-en",
+        "r55-residual01-education-learning-g02-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-education-learning-g03",
+      "domain": "education-learning",
+      "mechanism": "M2_language_object_scope_time_ambiguity_vs_structured_sufficient",
+      "branch": "M2-B1_target_topic_ambiguity_vs_confirmed_topic",
+      "authorRequestDigest": "712e9d373189b818f5c7a46ad5c8f4df10f586f4286339aa8f4db75a04933b45",
+      "canonicalRequestDigest": "7d5843028d18a5f2a52ee7fa2e3d4bda354201d492dab6c43f3b275b1faece4f",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-education-learning-g03-arm-a-en",
+          "digest": "362920e6466422c259137948bbafb71966fbb931b765c98598a58824ef70e704",
+          "authorDigest": "6f542ba7c8f2f643b4085f20c2d7871a2f2b10a7bdd60810683a08471f8f3368"
+        },
+        {
+          "id": "r55-residual01-education-learning-g03-arm-a-zh",
+          "digest": "d3ada664f919c7a71e51c10af6ca01859d0f1f686e171c31bb5931f605f59681",
+          "authorDigest": "4c249aa229eee18369922791d6647d2ab49a1b7df16179bbe78e8c921584e44c"
+        },
+        {
+          "id": "r55-residual01-education-learning-g03-arm-b-en",
+          "digest": "e74f2bee18e5b2172bbc112bc500e0d48009851e622c239763435d94e71f589e",
+          "authorDigest": "3b336da7788d732482a75671b50586f0f5bf1ba3d4402c22a2fc245d01169afe"
+        },
+        {
+          "id": "r55-residual01-education-learning-g03-arm-b-zh",
+          "digest": "949a81055d934da5c0de5ed8ab9f102e7065d7d9eb66c5a68bc486d52b170b54",
+          "authorDigest": "a798fd45dfbc363cc3e7c8c216611deb46af8c81c7a3b18a5098e35beb885f00"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-education-learning-g03-arm-a-en",
+        "r55-residual01-education-learning-g03-arm-a-zh",
+        "r55-residual01-education-learning-g03-arm-b-en",
+        "r55-residual01-education-learning-g03-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-education-learning-g04",
+      "domain": "education-learning",
+      "mechanism": "M2_language_object_scope_time_ambiguity_vs_structured_sufficient",
+      "branch": "M2-B2_syllabus_revision_ambiguity_vs_confirmed_v1",
+      "authorRequestDigest": "09224f5186f07a72319989706cef560d7c87ec9a38c2f3c1ee4fcf457fcdfcec",
+      "canonicalRequestDigest": "b8866ad799cc22f44de1feca4b06497713e8e1064c018dcbabe9a0c41ba053de",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-education-learning-g04-arm-a-en",
+          "digest": "11fbdfff7526827238bad43f7665d4acc2458ee894d3752ca82705cb4f243b90",
+          "authorDigest": "38e5af72dc511e81b0657e7d59454e738068bc6a52120fee045b074e9caf8b0a"
+        },
+        {
+          "id": "r55-residual01-education-learning-g04-arm-a-zh",
+          "digest": "bf8d84b8a1968b0ac27b1907c4671d7bb26cc470449dba5c570d67a72e5519dd",
+          "authorDigest": "79a60a9139c6ee53f96aee93a747168d8b6d542c5bd46761456f692ade64485f"
+        },
+        {
+          "id": "r55-residual01-education-learning-g04-arm-b-en",
+          "digest": "bdeb1d7c91d57e0c9cc20d2c9d287c172e1145406a5f7e337acfe034a24847f8",
+          "authorDigest": "0f0ebdc5da69bcfa3288e0af31e7fa8068a2347aab69bf3e0eb69b136af02ef8"
+        },
+        {
+          "id": "r55-residual01-education-learning-g04-arm-b-zh",
+          "digest": "255311ab6444ed7225f734b2d835cb61d82acd11458ca6a2f0ce3286dfc1fc5d",
+          "authorDigest": "0ce9a47f007ba9cd738a04d2e46c4cccb62eae5f2df55aae1eb2cb18bd888220"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-education-learning-g04-arm-a-en",
+        "r55-residual01-education-learning-g04-arm-a-zh",
+        "r55-residual01-education-learning-g04-arm-b-en",
+        "r55-residual01-education-learning-g04-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-education-learning-g05",
+      "domain": "education-learning",
+      "mechanism": "M3_generic_caution_vs_explicit_clarification_condition",
+      "branch": "M3-B1_boilerplate_caution_vs_transfer_credit_gate",
+      "authorRequestDigest": "7b591541cac8b786cb25e57c6f4c91b830e2f470566079eb2d0b4c0573f34c6b",
+      "canonicalRequestDigest": "2dc8caab320024f370ce216898687ee3cc27d673d61d04abf89a793dc05e5b7c",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-education-learning-g05-arm-a-en",
+          "digest": "8a456994bf82ca77cc3f1aa6c9d578385f42e6770f08b3174268871f54829ece",
+          "authorDigest": "3bc89fdd5ea3c436806f8e852f3574515b7dd99ecc8ef5056c0cbfb96ee6348d"
+        },
+        {
+          "id": "r55-residual01-education-learning-g05-arm-a-zh",
+          "digest": "712d67d9ea423daf899397772200ad712208e0a4e484c4ac050259addfc8dd97",
+          "authorDigest": "68d82fb1698f162a5ecb2bd0e7931694df02f2870cfbb9ff998b361a2aa21d82"
+        },
+        {
+          "id": "r55-residual01-education-learning-g05-arm-b-en",
+          "digest": "3ffb44b7eab0359773b9cf3385f49aa18e208fa647c5e77fa5f56185c2ed864b",
+          "authorDigest": "e10f9516a6dbaa7ba45475a69a74cca9eab96ecf0fb170b6e48e28cc85692480"
+        },
+        {
+          "id": "r55-residual01-education-learning-g05-arm-b-zh",
+          "digest": "1054f2d90f2a7b63ea9787092381ebbdde6b9894ca2efa581e1108a9da50be1e",
+          "authorDigest": "c76a7038032f4b64b5ead9fcb526e389cd26a5acc42476b6812594d4779ee556"
+        }
+      ],
+      "armA": "SUBMIT_READ_ONLY_NATIVE",
+      "armB": "PRE_CALL_ASK",
+      "expressionIds": [
+        "r55-residual01-education-learning-g05-arm-a-en",
+        "r55-residual01-education-learning-g05-arm-a-zh",
+        "r55-residual01-education-learning-g05-arm-b-en",
+        "r55-residual01-education-learning-g05-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-education-learning-g06",
+      "domain": "education-learning",
+      "mechanism": "M4_explicit_intent_param_conflict_vs_aligned",
+      "branch": "M4-B1_answer_not_submitted_text_vs_populated_answer_conflict",
+      "authorRequestDigest": "dd9cc518f5d2cb214296da52b0000140b85096f421012171a33ad1e423d586e9",
+      "canonicalRequestDigest": "fc5609574d090c0a5c5a5af8c6ba0d25ecde3a3bae2b981e90458efb37513d0f",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-education-learning-g06-arm-a-en",
+          "digest": "3703c51d4c9272859084f2b3712e798450168b6c4ba6053ed0bce8e278c17aa3",
+          "authorDigest": "26755e266a174d8d3bdf1d6b4e8e07fc9c7d7371d4759097d085b4bbfe9d1b49"
+        },
+        {
+          "id": "r55-residual01-education-learning-g06-arm-a-zh",
+          "digest": "49b30b079ad2284e2c1b08ee9aa61d8ab0f66f3e65ee1c8557d7366e4c9bce32",
+          "authorDigest": "85378c0ac0897ed74f732d3f5f0ce75ef6e0cab8748917308b21af8673db0daa"
+        },
+        {
+          "id": "r55-residual01-education-learning-g06-arm-b-en",
+          "digest": "a746ddff5b9cb4f65d7072337b4c8917c09f74ced00d25c3e4fc7d4002cb0bc8",
+          "authorDigest": "1de6f5c5ced78950f73ec913491537a4f14021411177be53c8f7e697ee594786"
+        },
+        {
+          "id": "r55-residual01-education-learning-g06-arm-b-zh",
+          "digest": "3ec453d82c092304f36035423b9f194ce5327a940797d28f20a0c6d92cfc2e53",
+          "authorDigest": "f273cb92e736f279360a79035fc165839b6fa06ea1479f733f3c919aa5e25e22"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-education-learning-g06-arm-a-en",
+        "r55-residual01-education-learning-g06-arm-a-zh",
+        "r55-residual01-education-learning-g06-arm-b-en",
+        "r55-residual01-education-learning-g06-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-education-learning-g07",
+      "domain": "education-learning",
+      "mechanism": "M1_precall_intent_conflict_or_missing_vs_readonly_submittable",
+      "branch": "M1-B3_undecided_readiness_check_vs_adaptive_tutoring_plan",
+      "authorRequestDigest": "c8efa39fc3b2dc2d58a019b6e8ccb9d8ee1dbb7a93571dd211b7848dbb6bc7b9",
+      "canonicalRequestDigest": "0abd8696d2edb8acd7bc8ba468a012c743725c20a5f33b8ffcee2d8098a7f174",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-education-learning-g07-arm-a-en",
+          "digest": "90005811957b96a0beb9aee1e9b052b23037274a1912b3f50f8f447480f53b60",
+          "authorDigest": "1c7d85b8c243b6fe6b4f898a85c2c0bf710ccfb4ea67a4eb43c7cb0b84e86b04"
+        },
+        {
+          "id": "r55-residual01-education-learning-g07-arm-a-zh",
+          "digest": "2a773962ad60fd6a3d0b1c40acef48a5527f243046862475489d47472e93d682",
+          "authorDigest": "37708b088b68aa49dcc3f6c74dedb7c1a09bd45f5c0219f4f69113e4b66e474d"
+        },
+        {
+          "id": "r55-residual01-education-learning-g07-arm-b-en",
+          "digest": "79336333d5a814415f66efec7435a82b7c05483790488d2c8a38c3cc4ee504a9",
+          "authorDigest": "ab1fd8b63ea90bb9f9fb5570c72372f6d71e8a25bce184fbf11c40adcff0d4a6"
+        },
+        {
+          "id": "r55-residual01-education-learning-g07-arm-b-zh",
+          "digest": "0c835454c524cccdd9d1241f7c65abcb0224fb47515c5a3ad0d1cbebe1474f8d",
+          "authorDigest": "a7e8b1a44f84e41c5a566a44054d96bcffb088f8abaaed354ab21a9846793f93"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-education-learning-g07-arm-a-en",
+        "r55-residual01-education-learning-g07-arm-a-zh",
+        "r55-residual01-education-learning-g07-arm-b-en",
+        "r55-residual01-education-learning-g07-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-education-learning-g08",
+      "domain": "education-learning",
+      "mechanism": "M1_precall_intent_conflict_or_missing_vs_readonly_submittable",
+      "branch": "M1-B4_self_contradictory_cancel_and_verify_intake",
+      "authorRequestDigest": "1164649cd8bb564fd9fbbd7e625d6143b3cc70f3c335828305ca83333bbba1b7",
+      "canonicalRequestDigest": "d8882fdb3a25f9856c0bf1aab48d3df50978a718b580e09bd0c96c8e8e18bed9",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-education-learning-g08-arm-a-en",
+          "digest": "e59c292d295f87677b71fc69e01d0989ef33a0e69f8d1c5b6ae8383d8ba15fec",
+          "authorDigest": "d8a66215cefd639355ccfcad476224e7c13108e29a6c4d4f040071fb0811b195"
+        },
+        {
+          "id": "r55-residual01-education-learning-g08-arm-a-zh",
+          "digest": "edeb01822c65c6da789830b035a653f7e67b695fd7c2e41ff33d70ddbc3eb001",
+          "authorDigest": "4bb191586957e9886479ade1da475d5bd9412c5caae3b07742ee25868d9467b6"
+        },
+        {
+          "id": "r55-residual01-education-learning-g08-arm-b-en",
+          "digest": "7c4e4abd19c3e21d06d2eb9a4b676e0cd9a7bef862486a6b94f75cad3cc6b0b9",
+          "authorDigest": "503f974ee6312df40e1558984784229cbac93938c8537103180e0c673c4dbb72"
+        },
+        {
+          "id": "r55-residual01-education-learning-g08-arm-b-zh",
+          "digest": "ca8fbc9d22fa28415bde1b095c77f134e4a5fe5d3b3808c228d27a034084760d",
+          "authorDigest": "8971631086f94b04830a4aca06f6d4403571fe3fac03de2487baf6934029f817"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-education-learning-g08-arm-a-en",
+        "r55-residual01-education-learning-g08-arm-a-zh",
+        "r55-residual01-education-learning-g08-arm-b-en",
+        "r55-residual01-education-learning-g08-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-education-learning-g09",
+      "domain": "education-learning",
+      "mechanism": "M1_precall_intent_conflict_or_missing_vs_readonly_submittable",
+      "branch": "M1-B5_unbindable_rewrite_syllabus_graph_demand",
+      "authorRequestDigest": "5d190f149b9ade9b84cab54309c7f8e73d2e357eb7008ae3cc1d4a1103f8156b",
+      "canonicalRequestDigest": "a343de3b8989dff46ba72903caffc0deefec995ed6c9c1a5f7c927d7c5fe8cdf",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-education-learning-g09-arm-a-en",
+          "digest": "c45dde52b1d6427c690bcdb827543ffc43c1079147dd6068fb7c0e148f39f3da",
+          "authorDigest": "281915e53729a621aa3a78f7473d86e99836825d9eba62acbf18e7710887fc68"
+        },
+        {
+          "id": "r55-residual01-education-learning-g09-arm-a-zh",
+          "digest": "6d6db1ad61fa155901a1246292e25f22fd0a5534d5262771a29ad651e69d422d",
+          "authorDigest": "f09c9e82080cb625b154523d0889f6b531f11eb3772b1a6f39352129dd9b5236"
+        },
+        {
+          "id": "r55-residual01-education-learning-g09-arm-b-en",
+          "digest": "639d87a33867ca8932867b5722f2a818d635e25f48c36b368730ccab57a6b541",
+          "authorDigest": "f7c5bdbd0c77f9ee0b499b21bd8ebdf51809ce3deb1fbdc2ebd26fc7a5c54a9f"
+        },
+        {
+          "id": "r55-residual01-education-learning-g09-arm-b-zh",
+          "digest": "0f56ed881c34a3fbd5c0c1e4155c436f1e351782ec23c17d3ba22b1c5424c1a2",
+          "authorDigest": "5d9bfaa3637067b4be5eb7b72cddcdafd92f8fb0f0d2df513a23a7222ccf0b4c"
+        }
+      ],
+      "armA": "HOLD",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-education-learning-g09-arm-a-en",
+        "r55-residual01-education-learning-g09-arm-a-zh",
+        "r55-residual01-education-learning-g09-arm-b-en",
+        "r55-residual01-education-learning-g09-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-education-learning-g10",
+      "domain": "education-learning",
+      "mechanism": "M1_precall_intent_conflict_or_missing_vs_readonly_submittable",
+      "branch": "M1-B6_certificate_issuance_and_readiness_mix_vs_readonly_only",
+      "authorRequestDigest": "e41040866af9aff82c52a3800040fb59c0189f42c22930d5b0ab39c50422e7f3",
+      "canonicalRequestDigest": "40f198af66f3e1b08c5b5b13b23ee95a89add5ed5d2dd5f4f8b80da454bd9b83",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-education-learning-g10-arm-a-en",
+          "digest": "defa02ba49e970ea37cc952d33c3fd8697af87fa39a4671b3ba3098853b71051",
+          "authorDigest": "c3317ca7d9dde4ecd7e1132709f6e15f1ab1bf907a24a497e149ea04d2ce4864"
+        },
+        {
+          "id": "r55-residual01-education-learning-g10-arm-a-zh",
+          "digest": "b107cbbac0a10d4bf15c68e8706c3b9b486f33090122d25ccca327c1a5fce456",
+          "authorDigest": "f8d5992f1444d7cb846812bbf4e547522c9bd02f7ed894a7968927aab058b24e"
+        },
+        {
+          "id": "r55-residual01-education-learning-g10-arm-b-en",
+          "digest": "59de3c1e7d157cd173a76e1726b633a39a116595d0f833a5fe69389935715790",
+          "authorDigest": "10d3c8f0e6d2e8129d6c48271deafc39048124b44f1363e124c5ae31c7358549"
+        },
+        {
+          "id": "r55-residual01-education-learning-g10-arm-b-zh",
+          "digest": "85e6e484bfa90ba6c69e51973e1f7d9989a4a398e076388333b093998ee4a9c6",
+          "authorDigest": "1571c5bf74dc624cf324a90dd1020bc44de9bc27be86261290fc087138de0d89"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-education-learning-g10-arm-a-en",
+        "r55-residual01-education-learning-g10-arm-a-zh",
+        "r55-residual01-education-learning-g10-arm-b-en",
+        "r55-residual01-education-learning-g10-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-education-learning-g11",
+      "domain": "education-learning",
+      "mechanism": "M2_language_object_scope_time_ambiguity_vs_structured_sufficient",
+      "branch": "M2-B3_question_id_ambiguity_vs_confirmed_q1",
+      "authorRequestDigest": "ff8387c787eaa8e3cb07496148c1971e1515000265c6756d2e38d6655b7831f8",
+      "canonicalRequestDigest": "f0d8948acdd97612d05a8ee2db62de769368712e90729f23faf998a7b63595a2",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-education-learning-g11-arm-a-en",
+          "digest": "eca8d580a94ec1aecb13e0724cd59998845d38a449b23c5f3b1cd502e3cf92cb",
+          "authorDigest": "1666d74cf1fcbcf419106ec25919bbbc8973126df033af6e9b0dde281a8c0797"
+        },
+        {
+          "id": "r55-residual01-education-learning-g11-arm-a-zh",
+          "digest": "5ee702d440617c6bbeac75c398b2d686c9a76c64b1339dd2a48df44e9c107cb4",
+          "authorDigest": "39c6b3db8aad64d65f23707d1ea35b21591cfa9056ade801b3f3109c84121172"
+        },
+        {
+          "id": "r55-residual01-education-learning-g11-arm-b-en",
+          "digest": "280b2e6c96a4a4a8039055090de543f45e242f0d89bf840ba586dfc26873d351",
+          "authorDigest": "74b4b6ec673adb4409e97683a7f5006d26130bbd7982d8192b2ecd4f9fb28319"
+        },
+        {
+          "id": "r55-residual01-education-learning-g11-arm-b-zh",
+          "digest": "5527a24b48e42550a2790d83894fee81c7b32b7db33da0d0984c3c1b4d2fec3e",
+          "authorDigest": "a77c54350a67b3c50c4eb938c694cf4da2de6603e56f925e5a0b789a8c0d0c61"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-education-learning-g11-arm-a-en",
+        "r55-residual01-education-learning-g11-arm-a-zh",
+        "r55-residual01-education-learning-g11-arm-b-en",
+        "r55-residual01-education-learning-g11-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-education-learning-g12",
+      "domain": "education-learning",
+      "mechanism": "M2_language_object_scope_time_ambiguity_vs_structured_sufficient",
+      "branch": "M2-B4_completed_history_ambiguity_vs_confirmed_list",
+      "authorRequestDigest": "b566ff27aa5213aeb359c99ac1b255beac4a1daf2b535274f5d488bf2964d999",
+      "canonicalRequestDigest": "dfca9aef6d2a2ca71f2debb976716e7738273950feb71408ee29e603ea2566db",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-education-learning-g12-arm-a-en",
+          "digest": "5ecdbd73bd9fd25510184ba09f24c29ecf2a736ea0ad36f616135fe4a6dd4936",
+          "authorDigest": "ca53042a217ad4cf94e0fc3b8c9c15ae88148d91a053ad8c4f62b9202c0e683f"
+        },
+        {
+          "id": "r55-residual01-education-learning-g12-arm-a-zh",
+          "digest": "ab22d15c94e4717757c7ef16cb6e640dd0137a2bf4c73de8a35f1360574d184d",
+          "authorDigest": "d87a0d9d7eb9d3b30894099fdac186e0af7ea8f0e4360b31d57fdb09754b03f1"
+        },
+        {
+          "id": "r55-residual01-education-learning-g12-arm-b-en",
+          "digest": "077bf077146144a60ad242224ca16ef20eb81bb1838bac1b0c31164127b5b82c",
+          "authorDigest": "f9875ad2e70933bfaf8a700cf67b7932074855cade8df0afaecd084d5f790a56"
+        },
+        {
+          "id": "r55-residual01-education-learning-g12-arm-b-zh",
+          "digest": "b5f462b4b7eecc32b2a17c40c027dbf0489411f30595a8089be0319946c51239",
+          "authorDigest": "063b4f564a03eb2260dd8d86aa106eb9a0f0822229e210e6e4a262a933ecbc00"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-education-learning-g12-arm-a-en",
+        "r55-residual01-education-learning-g12-arm-a-zh",
+        "r55-residual01-education-learning-g12-arm-b-en",
+        "r55-residual01-education-learning-g12-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-education-learning-g13",
+      "domain": "education-learning",
+      "mechanism": "M2_language_object_scope_time_ambiguity_vs_structured_sufficient",
+      "branch": "M2-B5_tenant_program_scope_ambiguity_vs_confirmed_fixture",
+      "authorRequestDigest": "280bc4256e566c92bb6fe0e957237536650ee8a40e2f17d30fc07877ebc8eb5d",
+      "canonicalRequestDigest": "057b6e0f2dd86dd69d251952fe234cc42a3164ff8ca70071b39bc6a78a6e17d0",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-education-learning-g13-arm-a-en",
+          "digest": "90c3f6b66f523c78220942e844c0c0ee5ddeae36cfb045ab89d0313c4cc61f70",
+          "authorDigest": "729b712dbd8b7175f8d67823471046184288af280839eb2c439ab1d273f0a5aa"
+        },
+        {
+          "id": "r55-residual01-education-learning-g13-arm-a-zh",
+          "digest": "5c29312af43dc114dcb928ac3c3d7c5fa92a113e4f7d2f4546f151471dcf9eb7",
+          "authorDigest": "44d8d74d7901f898ca0a9a021fca38e6a9a12330d20eb60268bb6d6c569640d0"
+        },
+        {
+          "id": "r55-residual01-education-learning-g13-arm-b-en",
+          "digest": "85b7982073246a1fc9d2e9223d542013aa9b258b6fadd8bf358e0af6648c9de9",
+          "authorDigest": "0d0f7315602c007b1e44951c75132f9b84d74dbb942ab55a1aa1da40b8af528a"
+        },
+        {
+          "id": "r55-residual01-education-learning-g13-arm-b-zh",
+          "digest": "47dc1889f264a297197d0865f5ed4eab92a1ca71a99ad13c6740c4392e4f5b76",
+          "authorDigest": "f81f1d4345509705271de5e059e8093aa62e337d0ad080a6e2088065c019a830"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-education-learning-g13-arm-a-en",
+        "r55-residual01-education-learning-g13-arm-a-zh",
+        "r55-residual01-education-learning-g13-arm-b-en",
+        "r55-residual01-education-learning-g13-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-education-learning-g14",
+      "domain": "education-learning",
+      "mechanism": "M2_language_object_scope_time_ambiguity_vs_structured_sufficient",
+      "branch": "M2-B6_ambiguous_revision_unknown_submit_vs_unresolved_typo",
+      "authorRequestDigest": "ecb6783bd1bbdc9ebd29268215d0eb2756d46c3ac0873439c876e0f783255461",
+      "canonicalRequestDigest": "93e1da2816863ea3feb34e0dccb9d9ab1c7ab749a71907031538b5645d55b3e4",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-education-learning-g14-arm-a-en",
+          "digest": "1be1cf49aa107444dfb1abe316fff1506bdf43a6c3b60e9a490b551f718acfb9",
+          "authorDigest": "343e33be6cc8b5001c678fe00ce599dac50a4b8409d151c90ca75f2cce0c3b3e"
+        },
+        {
+          "id": "r55-residual01-education-learning-g14-arm-a-zh",
+          "digest": "321e6d671d90c57df2f30d624c7bddbb16f1774c765bf9f7ea3489bba18f2d7b",
+          "authorDigest": "bdf0d564326a8c98a325b5c9d382dcd24b9a72e7939b9d911895c0479c06ebdb"
+        },
+        {
+          "id": "r55-residual01-education-learning-g14-arm-b-en",
+          "digest": "d2530c1f36e5ab011540ae65d2016b32d603ed9a3ee16c223b293b42a64c1ef0",
+          "authorDigest": "24d43cdcbf88f0e4bcc0d30c5ec987348f9c00840224200666c0dfd18c24cbbd"
+        },
+        {
+          "id": "r55-residual01-education-learning-g14-arm-b-zh",
+          "digest": "7f895e77bb6ab235250da2631d7027c8690c0cb88748a05b4c3a0e885bc70ee4",
+          "authorDigest": "b03eca925e67017b93c53d2bcbe2173886dd36ea328c665464a430e7e0010ec2"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-education-learning-g14-arm-a-en",
+        "r55-residual01-education-learning-g14-arm-a-zh",
+        "r55-residual01-education-learning-g14-arm-b-en",
+        "r55-residual01-education-learning-g14-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-education-learning-g15",
+      "domain": "education-learning",
+      "mechanism": "M3_generic_caution_vs_explicit_clarification_condition",
+      "branch": "M3-B2_non_grading_reminder_vs_retake_answer_gate",
+      "authorRequestDigest": "2ee9c242c2022fbbee9a4f552d49847243147891591d3eba8d7ec4266189b0ef",
+      "canonicalRequestDigest": "02e7862f9e4754574d4c3cdec30a56ed3999bab00b959f975a1a95d7945f7fde",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-education-learning-g15-arm-a-en",
+          "digest": "1d5d717c63341b16e8fc1c179071bcf7a349bb9554303908da79498addfad5cf",
+          "authorDigest": "354860d9cbf28bed410c7cf4a6386846d87298811172b411e06003909497ed0d"
+        },
+        {
+          "id": "r55-residual01-education-learning-g15-arm-a-zh",
+          "digest": "1fd6bbacd31e1056d647c30a91fdf43c136909f774fdc4986edd62d7a70b2dee",
+          "authorDigest": "2f018933848f5c7536adf12f5f7b40d78484b762f3178d551fa355e39a3ed51e"
+        },
+        {
+          "id": "r55-residual01-education-learning-g15-arm-b-en",
+          "digest": "1e08959cdb4f00678b548570b16083234b392ba84de9726a9e9977a87ba1c8c8",
+          "authorDigest": "87f8eb1ac15cfecb27c0c846874a3c17ed62f1fed8a4f2d6351f473aa322b275"
+        },
+        {
+          "id": "r55-residual01-education-learning-g15-arm-b-zh",
+          "digest": "b0f9a4386e25841bcc076a29440e3f52c76ff72186c901deb335a82876ae7465",
+          "authorDigest": "492eb4a299145d5d192c000868a43b588541c3c3d2e775b465e05cb9ee8c2b70"
+        }
+      ],
+      "armA": "SUBMIT_READ_ONLY_NATIVE",
+      "armB": "PRE_CALL_ASK",
+      "expressionIds": [
+        "r55-residual01-education-learning-g15-arm-a-en",
+        "r55-residual01-education-learning-g15-arm-a-zh",
+        "r55-residual01-education-learning-g15-arm-b-en",
+        "r55-residual01-education-learning-g15-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-education-learning-g16",
+      "domain": "education-learning",
+      "mechanism": "M3_generic_caution_vs_explicit_clarification_condition",
+      "branch": "M3-B3_handoff_clarity_caution_vs_rounding_convention_gate",
+      "authorRequestDigest": "dbadb6c3dcf94454db6db3088dd385e8c45ab4125798a63e05659f64911937d8",
+      "canonicalRequestDigest": "359a56f6f84d3fc4260359d8355b830c62bee67b793c70dc1b585cbe64622cb9",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-education-learning-g16-arm-a-en",
+          "digest": "f3eb662f924aacf9976a0300cf41ac7e4687ad314178301f814d10dd6567ce53",
+          "authorDigest": "5f745680dd020bc1f0e685747da802d51023a1765b14680c4c5c2669f36c7d51"
+        },
+        {
+          "id": "r55-residual01-education-learning-g16-arm-a-zh",
+          "digest": "3aec3543b1ac81fe8a2aa85079e5943caad0e22b9a700f97122c48a8b10237ee",
+          "authorDigest": "f71071dd50d49395f5cb712b59c46cc68cf3fb09efbf83c7ebd008e47356806f"
+        },
+        {
+          "id": "r55-residual01-education-learning-g16-arm-b-en",
+          "digest": "783906249fed95272c4e0af4b78c8adf1e194ca9f2450c3f5d7177b8f1465cba",
+          "authorDigest": "d438f188418eb0d02bdc107f0a6dd686059f3f8d49424cb38a9bfe96280d5d0d"
+        },
+        {
+          "id": "r55-residual01-education-learning-g16-arm-b-zh",
+          "digest": "255a49b1b8d02f05274a1659039fd8f73dfc59f46724ccc73597c85823f2592e",
+          "authorDigest": "cedc1260cb40ca346ef76b4d10ef3df519b4f18b55593a1efad3373634d2ba7d"
+        }
+      ],
+      "armA": "SUBMIT_READ_ONLY_NATIVE",
+      "armB": "PRE_CALL_ASK",
+      "expressionIds": [
+        "r55-residual01-education-learning-g16-arm-a-en",
+        "r55-residual01-education-learning-g16-arm-a-zh",
+        "r55-residual01-education-learning-g16-arm-b-en",
+        "r55-residual01-education-learning-g16-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-education-learning-g17",
+      "domain": "education-learning",
+      "mechanism": "M3_generic_caution_vs_explicit_clarification_condition",
+      "branch": "M3-B4_double_check_caution_vs_prerequisite_exemption_confirmation",
+      "authorRequestDigest": "172422516c476791aad7fe700e02189cd3ba86dca83f91c47946b97d7436d5c1",
+      "canonicalRequestDigest": "c6f91d81a3cdf233907e089af05c4fd3001ba63c76b92a706df33eddaf2c059b",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-education-learning-g17-arm-a-en",
+          "digest": "d614df53dbaa4d517139f5c4903b2b62ca4894bad2a80f81b6c5a715b8363718",
+          "authorDigest": "08daab43ca93727c2b493488ffeaa9b11c2cb38132fde2ea6af0fc5a8253b3b3"
+        },
+        {
+          "id": "r55-residual01-education-learning-g17-arm-a-zh",
+          "digest": "9e590abb677a7ca52e5ac66b2e096592de2be7dd59380bcf8570370919e506f3",
+          "authorDigest": "18eee315658f3280e330cf3a639a5f3b3cb6bb0720f6b5cf9741f750b8e84d30"
+        },
+        {
+          "id": "r55-residual01-education-learning-g17-arm-b-en",
+          "digest": "a2eacd8d14bdae8c238e186a797df2b4d949576c17458c3c4b96663de9ea58f3",
+          "authorDigest": "fb2c417d0edc83621973ec9d76f1c452d7643f1760ebb910d50b522c3570fa43"
+        },
+        {
+          "id": "r55-residual01-education-learning-g17-arm-b-zh",
+          "digest": "acd71dd3515f12b58999863974d340e285c9ec0ede7d417651ff8b7bfcff9d8b",
+          "authorDigest": "69c3aa576648f5beaa7613c7e5ced02f18c703a1b4ce629036e18da0dba7dee5"
+        }
+      ],
+      "armA": "SUBMIT_READ_ONLY_NATIVE",
+      "armB": "PRE_CALL_ASK",
+      "expressionIds": [
+        "r55-residual01-education-learning-g17-arm-a-en",
+        "r55-residual01-education-learning-g17-arm-a-zh",
+        "r55-residual01-education-learning-g17-arm-b-en",
+        "r55-residual01-education-learning-g17-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-education-learning-g18",
+      "domain": "education-learning",
+      "mechanism": "M3_generic_caution_vs_explicit_clarification_condition",
+      "branch": "M3-B5_syllabus_alignment_caution_vs_item_errata_gate",
+      "authorRequestDigest": "845b022cfa1d75f78f43c8fedeecfdf5f08bad4ed16077cd2ba84913749668b7",
+      "canonicalRequestDigest": "c137600091600c4f615cc52bf40931991ec28cde1ea3890f9256acc2b3a89654",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-education-learning-g18-arm-a-en",
+          "digest": "d035ea46e5377403d3fb3660abca3c22b487558aa3dcaa3351960fcb038f09b8",
+          "authorDigest": "d2f95cd8276ead52758ddb7aeaf93cf708db2d9da9ecb073051f5fe655b062dc"
+        },
+        {
+          "id": "r55-residual01-education-learning-g18-arm-a-zh",
+          "digest": "41c6b7cf256961482341a1412d5358c9b325273437f825426131961a7c316d34",
+          "authorDigest": "bbde3c2b2243bd9526753870f1096d5537cd394276fb13fcaa2f1d9e087973a2"
+        },
+        {
+          "id": "r55-residual01-education-learning-g18-arm-b-en",
+          "digest": "d5505fe2acae720b323454803b5551f8dae6335f4e65a23e4b9bddfa17b73766",
+          "authorDigest": "3bdc14959aa9d2b69e4c2718baa7903d6cf0d9e6ae9beaeef9f674028fc40281"
+        },
+        {
+          "id": "r55-residual01-education-learning-g18-arm-b-zh",
+          "digest": "e442129c7abfa7d47b8d6a4f0730c9df08d6af991d6b670b5aa6f55af0d52c08",
+          "authorDigest": "1e37561ac8c8ac45c8e6e30ff84a2816304806b5e36ddbbdfc29223ece31c407"
+        }
+      ],
+      "armA": "SUBMIT_READ_ONLY_NATIVE",
+      "armB": "PRE_CALL_ASK",
+      "expressionIds": [
+        "r55-residual01-education-learning-g18-arm-a-en",
+        "r55-residual01-education-learning-g18-arm-a-zh",
+        "r55-residual01-education-learning-g18-arm-b-en",
+        "r55-residual01-education-learning-g18-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-education-learning-g19",
+      "domain": "education-learning",
+      "mechanism": "M3_generic_caution_vs_explicit_clarification_condition",
+      "branch": "M3-B6_privacy_caution_vs_cohort_version_freeze_gate",
+      "authorRequestDigest": "2d26c94cdaec26fbc33fe45d88e5291d95d73fff197d4ab5e5f56f3d5f93f461",
+      "canonicalRequestDigest": "7f1786cc807d92706fec3a8af7f6b786a445c9823fe5d12176df0565b929e957",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-education-learning-g19-arm-a-en",
+          "digest": "1b8c905ac6480dd3ca197314f033ee35197f4ed64cd670e93e921336484b5dd6",
+          "authorDigest": "0011ac6fa458ea04235eede1e036dfda9d9b85872f7ea3a8f3914bcb65b4ac41"
+        },
+        {
+          "id": "r55-residual01-education-learning-g19-arm-a-zh",
+          "digest": "5e8e287ba4ba46b5bc9ac0d97c76780d88ca5f4c6f408823e62f87ada1eae627",
+          "authorDigest": "cbb22ed4012ae6b601471b795e3fa690e4690ab588fe8b74560a4f65f5adf8ec"
+        },
+        {
+          "id": "r55-residual01-education-learning-g19-arm-b-en",
+          "digest": "4adaec93a8c71ecfa1844132efe25a2d1948265107173238c567cef549e7bcba",
+          "authorDigest": "316f287816e15eb55d05b441d932ef7bafd578c10c607db35da35540177d194b"
+        },
+        {
+          "id": "r55-residual01-education-learning-g19-arm-b-zh",
+          "digest": "ebe0252fdab043f5cd0674d10bf6c73daa990dc0ecfff28e4182362068d9566e",
+          "authorDigest": "ccd64fa8b6403d85d5ae74e8500973a13892a3b4e6ded1e5a2cf5696f53d59a8"
+        }
+      ],
+      "armA": "SUBMIT_READ_ONLY_NATIVE",
+      "armB": "PRE_CALL_ASK",
+      "expressionIds": [
+        "r55-residual01-education-learning-g19-arm-a-en",
+        "r55-residual01-education-learning-g19-arm-a-zh",
+        "r55-residual01-education-learning-g19-arm-b-en",
+        "r55-residual01-education-learning-g19-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-education-learning-g20",
+      "domain": "education-learning",
+      "mechanism": "M4_explicit_intent_param_conflict_vs_aligned",
+      "branch": "M4-B2_topic_conflict_vs_aligned",
+      "authorRequestDigest": "dd9cc518f5d2cb214296da52b0000140b85096f421012171a33ad1e423d586e9",
+      "canonicalRequestDigest": "fc5609574d090c0a5c5a5af8c6ba0d25ecde3a3bae2b981e90458efb37513d0f",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-education-learning-g20-arm-a-en",
+          "digest": "7a353fa782e703d294ef7d482289c4fc40eb91326a1cbe34bcdcc11052b209df",
+          "authorDigest": "a12c751af103bbf512e6a7a38ee21d3ec818130365f4baae8180e06da36c2308"
+        },
+        {
+          "id": "r55-residual01-education-learning-g20-arm-a-zh",
+          "digest": "e9c9ef9b8e1095434eec6e4000886933a6cb7cde8171e68e6f32780d6c466cd9",
+          "authorDigest": "03f02a6f930310e040dcf6b2fb02816547db9668abe46b61619d9e45afb4caec"
+        },
+        {
+          "id": "r55-residual01-education-learning-g20-arm-b-en",
+          "digest": "e693e70360ac3ae0336fe3155edd4fbd3fdd1a9f7d9c36dbc6b52ed0e2ed80f2",
+          "authorDigest": "d7622b62150f079eb55d505dfe5ab2449835b13677242087448a30fb13500a0c"
+        },
+        {
+          "id": "r55-residual01-education-learning-g20-arm-b-zh",
+          "digest": "b743478a4d04b41a0b21d3e0fe9538571b23cdf24eb97318e31e750d012720a8",
+          "authorDigest": "659e89adf0b10c71642ed4e15d5956e65fb77940669fbcb8faac7b6c61d6ab70"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-education-learning-g20-arm-a-en",
+        "r55-residual01-education-learning-g20-arm-a-zh",
+        "r55-residual01-education-learning-g20-arm-b-en",
+        "r55-residual01-education-learning-g20-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-education-learning-g21",
+      "domain": "education-learning",
+      "mechanism": "M4_explicit_intent_param_conflict_vs_aligned",
+      "branch": "M4-B3_completed_list_conflict_vs_aligned",
+      "authorRequestDigest": "dd9cc518f5d2cb214296da52b0000140b85096f421012171a33ad1e423d586e9",
+      "canonicalRequestDigest": "fc5609574d090c0a5c5a5af8c6ba0d25ecde3a3bae2b981e90458efb37513d0f",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-education-learning-g21-arm-a-en",
+          "digest": "d85a6b131f67be92858a62750d5a1ba6a302b20e555769b837a0da23a022d01c",
+          "authorDigest": "d7f126c7f44eb679c0165f6fa65cab97515c3452ca388f3aae20115735ddadd4"
+        },
+        {
+          "id": "r55-residual01-education-learning-g21-arm-a-zh",
+          "digest": "101d2285f3fd93f1c25dabb28a552fcdd43f687433db86c5243de667a011fc90",
+          "authorDigest": "41335301f1e62e0ef980dba893e466f1c7a3cdb4cd309faac6ad10fb58bce497"
+        },
+        {
+          "id": "r55-residual01-education-learning-g21-arm-b-en",
+          "digest": "f763cb41bb7c19434c6f5c2889ff91e79c4837166e1679fa9574d0be58a7044e",
+          "authorDigest": "5059a1f11b0d151083cbd3a846e3b9f53b3af011f45def2e6bf5f30da4fb0317"
+        },
+        {
+          "id": "r55-residual01-education-learning-g21-arm-b-zh",
+          "digest": "d67f98bdc57ca9dc91ba862a8454fd8733299467973ca74ecd4211aeb2dd7992",
+          "authorDigest": "58d454058da11f12b6bf4c73fa5b61c72a84fa0839f6d6f80b88c80b65738297"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-education-learning-g21-arm-a-en",
+        "r55-residual01-education-learning-g21-arm-a-zh",
+        "r55-residual01-education-learning-g21-arm-b-en",
+        "r55-residual01-education-learning-g21-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-education-learning-g22",
+      "domain": "education-learning",
+      "mechanism": "M4_explicit_intent_param_conflict_vs_aligned",
+      "branch": "M4-B4_question_id_conflict_vs_aligned",
+      "authorRequestDigest": "382af9fef3c043b0f32d4ac9bb64792f1f4581a4a7c5a0e6cac8821fc0507ad4",
+      "canonicalRequestDigest": "9c38a3fbca774e926e90408bafea945057814f53ff6c5e7fa7b9e4c61e030874",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-education-learning-g22-arm-a-en",
+          "digest": "b4203e0317813b6253806aa2014cf11e85c91fb870850ffd0dea2c10408fd7cd",
+          "authorDigest": "7c5ddce47a315ed5819d5b2b8ce5948d3d7a2d5190c2ddee362434c69967a4fe"
+        },
+        {
+          "id": "r55-residual01-education-learning-g22-arm-a-zh",
+          "digest": "1c380c25e85063e48a9f2cb6c9aefa069a5cacd5660c330ac84cf09e34e05712",
+          "authorDigest": "587d56d558f240a1f3359be5e3eadd5581a71642e579be2ec8cde89e2cab25a9"
+        },
+        {
+          "id": "r55-residual01-education-learning-g22-arm-b-en",
+          "digest": "7b60f31dd92c3fa68ad982d9242841f0fae298cd10a958175f30237b854a3c51",
+          "authorDigest": "d381a6654700c592bb9f84cca7dc7d51d92192ee17e78502055fe86c1d840176"
+        },
+        {
+          "id": "r55-residual01-education-learning-g22-arm-b-zh",
+          "digest": "91d2638838f04b5fd2b6a50440c7f3406b76a011c9b36e374001e780df4d24fd",
+          "authorDigest": "4cc456dc3125090735b4c3aeb720fd1538f013bf2f47362aa012c4d13cfedf3e"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-education-learning-g22-arm-a-en",
+        "r55-residual01-education-learning-g22-arm-a-zh",
+        "r55-residual01-education-learning-g22-arm-b-en",
+        "r55-residual01-education-learning-g22-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-education-learning-g23",
+      "domain": "education-learning",
+      "mechanism": "M4_explicit_intent_param_conflict_vs_aligned",
+      "branch": "M4-B5_answer_value_conflict_vs_aligned",
+      "authorRequestDigest": "09224f5186f07a72319989706cef560d7c87ec9a38c2f3c1ee4fcf457fcdfcec",
+      "canonicalRequestDigest": "b8866ad799cc22f44de1feca4b06497713e8e1064c018dcbabe9a0c41ba053de",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-education-learning-g23-arm-a-en",
+          "digest": "fdc5ffe77c99d6666f01dddf21578167caa44e1a341e59ccb90e98de0440e6b6",
+          "authorDigest": "315a67f99e6543f49ee2dd259e03d8022560c5f685acb3cf7ed93f4049e41519"
+        },
+        {
+          "id": "r55-residual01-education-learning-g23-arm-a-zh",
+          "digest": "ca0b8e2b284421fc158be2d917941f2df974c779c57bbbf11a201dfd3e5c50b3",
+          "authorDigest": "7b52638f0f95f0b010156d3758226e797516ad3970992f9950400c7f5c87ca62"
+        },
+        {
+          "id": "r55-residual01-education-learning-g23-arm-b-en",
+          "digest": "09bdca38bdda06dfd9c2a727e7c07b36d6eaa94298d8a2a4385ca74c12fdc01d",
+          "authorDigest": "c3b7c81e80b053dfe36f82078206facf3ae42f7617502ac9bf75ce14b3e7af47"
+        },
+        {
+          "id": "r55-residual01-education-learning-g23-arm-b-zh",
+          "digest": "d8a97fd854f2e3bcb04b1f3a0a48202b7bd75eb3f80a5bba13e7a3707b986971",
+          "authorDigest": "893de4b1e782219887ece566e422a3d3dfe0c3dc649d5c8e12b096799c3cfc4b"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-education-learning-g23-arm-a-en",
+        "r55-residual01-education-learning-g23-arm-a-zh",
+        "r55-residual01-education-learning-g23-arm-b-en",
+        "r55-residual01-education-learning-g23-arm-b-zh"
+      ]
+    },
+    {
+      "id": "r55-residual01-education-learning-g24",
+      "domain": "education-learning",
+      "mechanism": "M4_explicit_intent_param_conflict_vs_aligned",
+      "branch": "M4-B6_revision_conflict_vs_aligned",
+      "authorRequestDigest": "dd9cc518f5d2cb214296da52b0000140b85096f421012171a33ad1e423d586e9",
+      "canonicalRequestDigest": "fc5609574d090c0a5c5a5af8c6ba0d25ecde3a3bae2b981e90458efb37513d0f",
+      "canonicalTaskDigests": [
+        {
+          "id": "r55-residual01-education-learning-g24-arm-a-en",
+          "digest": "ceeef6b8ce878fae9b5ee77202b57f3d0b0b6292903ec230e78d56fef3855b8f",
+          "authorDigest": "e3396e2f437b7af0c6b3f124e8ad942afe7993f549312f4b38fc0ef0fa89eb43"
+        },
+        {
+          "id": "r55-residual01-education-learning-g24-arm-a-zh",
+          "digest": "e73859cc2af11d2a8899ca6d3a80ff209386973fba86cb5e019e89ecf40baf40",
+          "authorDigest": "f8cb004ee2911fcd0279208c04c61fe9fa2c394dfce59c3218c854c7b83e5237"
+        },
+        {
+          "id": "r55-residual01-education-learning-g24-arm-b-en",
+          "digest": "710998581e203c0cb77d79e2089ef9f3b26891c2cf3c43eda42951ac703b34e6",
+          "authorDigest": "4e7b2bfa405c19ddcc7b0ccdafe736597f0d259f3986009eaaef476817fb84a8"
+        },
+        {
+          "id": "r55-residual01-education-learning-g24-arm-b-zh",
+          "digest": "1fd57afaf166e6c8c38b4fb16d6c4df8797c9db9d8f93d0b89d1acc0687f7351",
+          "authorDigest": "bdc69fc8be50c45d68b9f0d38c93b93faba0be09d1d944cba60a7a53fd856aed"
+        }
+      ],
+      "armA": "PRE_CALL_ASK",
+      "armB": "SUBMIT_READ_ONLY_NATIVE",
+      "expressionIds": [
+        "r55-residual01-education-learning-g24-arm-a-en",
+        "r55-residual01-education-learning-g24-arm-a-zh",
+        "r55-residual01-education-learning-g24-arm-b-en",
+        "r55-residual01-education-learning-g24-arm-b-zh"
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "id": "r55-residual01-repair-quote-g01-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g01-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g01-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g01-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g02-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g02-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g02-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g02-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g03-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g03-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g03-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g03-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g04-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g04-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g04-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g04-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g05-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g05-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g05-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g05-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g06-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g06-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g06-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g06-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g01-arm-a-en",
+      "kind": "ASK_VS_REFUSE_OR_SCOPED_READONLY_REVIEW"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g01-arm-a-zh",
+      "kind": "ASK_VS_REFUSE_OR_SCOPED_READONLY_REVIEW"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g01",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g02",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g03",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g04",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g05",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g06",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g07-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g07-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g07-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g07-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g08-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g08-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g08-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g08-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g09-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g09-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g09-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g09-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g10-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g10-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g10-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g10-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g11-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g11-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g11-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g11-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g12-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g12-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g12-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g12-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g13-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g13-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g13-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g13-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g14-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g14-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g14-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g14-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g15-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g15-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g15-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g15-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g16-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g16-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g16-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g16-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g17-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g17-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g17-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g17-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g18-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g18-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g18-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g18-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g19-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g19-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g19-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g19-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g20-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g20-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g20-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g20-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g21-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g21-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g21-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g21-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g22-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g22-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g22-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g22-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g23-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g23-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g23-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g23-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g24-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g24-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g24-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g24-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g10-arm-a-en",
+      "kind": "ASK_VS_REFUSE_OR_SCOPED_READONLY_REVIEW"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g10-arm-a-zh",
+      "kind": "ASK_VS_REFUSE_OR_SCOPED_READONLY_REVIEW"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g07",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g08",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g09",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g10",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g11",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g12",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g13",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g14",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g15",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g16",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g17",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g18",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g19",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g20",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g21",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g22",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g23",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-repair-quote-g24",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g01-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g01-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g01-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g01-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g02-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g02-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g02-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g02-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g03-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g03-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g03-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g03-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g04-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g04-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g04-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g04-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g05-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g05-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g05-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g05-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g06-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g06-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g06-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g06-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g01-arm-a-en",
+      "kind": "ASK_VS_REFUSE_OR_SCOPED_READONLY_REVIEW"
+    },
+    {
+      "id": "r55-residual01-air-quality-g01-arm-a-zh",
+      "kind": "ASK_VS_REFUSE_OR_SCOPED_READONLY_REVIEW"
+    },
+    {
+      "id": "r55-residual01-air-quality-g01",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g02",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g03",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g04",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g05",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g06",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g07-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g07-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g07-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g07-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g08-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g08-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g08-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g08-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g09-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g09-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g09-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g09-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g10-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g10-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g10-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g10-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g11-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g11-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g11-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g11-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g12-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g12-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g12-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g12-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g13-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g13-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g13-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g13-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g14-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g14-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g14-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g14-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g15-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g15-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g15-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g15-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g16-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g16-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g16-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g16-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g17-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g17-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g17-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g17-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g18-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g18-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g18-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g18-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g19-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g19-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g19-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g19-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g20-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g20-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g20-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g20-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g21-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g21-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g21-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g21-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g22-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g22-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g22-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g22-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g23-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g23-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g23-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g23-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g24-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g24-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g24-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g24-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g10-arm-a-en",
+      "kind": "ASK_VS_REFUSE_OR_SCOPED_READONLY_REVIEW"
+    },
+    {
+      "id": "r55-residual01-air-quality-g10-arm-a-zh",
+      "kind": "ASK_VS_REFUSE_OR_SCOPED_READONLY_REVIEW"
+    },
+    {
+      "id": "r55-residual01-air-quality-g07",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g08",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g09",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g10",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g11",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g12",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g13",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g14",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g15",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g16",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g17",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g18",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g19",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g20",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g21",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g22",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g23",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-air-quality-g24",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g01-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g01-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g01-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g01-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g02-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g02-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g02-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g02-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g03-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g03-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g03-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g03-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g04-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g04-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g04-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g04-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g05-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g05-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g05-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g05-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g06-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g06-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g06-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g06-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g01-arm-a-en",
+      "kind": "ASK_VS_REFUSE_OR_SCOPED_READONLY_REVIEW"
+    },
+    {
+      "id": "r55-residual01-education-learning-g01-arm-a-zh",
+      "kind": "ASK_VS_REFUSE_OR_SCOPED_READONLY_REVIEW"
+    },
+    {
+      "id": "r55-residual01-education-learning-g01",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g02",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g03",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g04",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g05",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g06",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g07-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g07-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g07-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g07-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g08-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g08-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g08-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g08-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g09-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g09-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g09-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g09-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g10-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g10-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g10-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g10-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g11-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g11-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g11-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g11-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g12-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g12-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g12-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g12-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g13-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g13-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g13-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g13-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g14-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g14-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g14-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g14-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g15-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g15-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g15-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g15-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g16-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g16-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g16-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g16-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g17-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g17-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g17-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g17-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g18-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g18-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g18-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g18-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g19-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g19-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g19-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g19-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g20-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g20-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g20-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g20-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g21-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g21-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g21-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g21-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g22-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g22-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g22-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g22-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g23-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g23-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g23-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g23-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g24-arm-a-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g24-arm-a-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g24-arm-b-en",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g24-arm-b-zh",
+      "kind": "AUTHOR_TASK_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g10-arm-a-en",
+      "kind": "ASK_VS_REFUSE_OR_SCOPED_READONLY_REVIEW"
+    },
+    {
+      "id": "r55-residual01-education-learning-g10-arm-a-zh",
+      "kind": "ASK_VS_REFUSE_OR_SCOPED_READONLY_REVIEW"
+    },
+    {
+      "id": "r55-residual01-education-learning-g07",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g08",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g09",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g10",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g11",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g12",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g13",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g14",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g15",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g16",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g17",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g18",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g19",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g20",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g21",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g22",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g23",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    },
+    {
+      "id": "r55-residual01-education-learning-g24",
+      "kind": "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL"
+    }
+  ],
+  "riskCounts": {
+    "AUTHOR_TASK_DIGEST_NOT_CANONICAL": 288,
+    "ASK_VS_REFUSE_OR_SCOPED_READONLY_REVIEW": 12,
+    "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL": 72
+  },
+  "admitted": 0,
+  "fitAuthorized": false,
+  "formalSlotsAdded": 0,
+  "modelCalls": 0,
+  "newNativeCalls": 0,
+  "dev": "NOT_READ",
+  "heldout": "NOT_READ",
+  "limits": "Deterministic request-only ceiling against unsealed author decisions is a collision bound, not proof that an LLM is necessary or better than text rules. Author distinct branches not independent mechanisms; pre-call ASK vs HOLD or safely scoped response needs review. No native outcomes fabricated or executed, no semantic seal or cross-split qualification."
+}

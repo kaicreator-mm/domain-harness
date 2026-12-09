@@ -14887,6 +14887,39 @@
             "dev": "NOT_READ",
             "heldout": "NOT_READ",
             "next": "Independent semantic qualification of actual atomic contrasts and grouped mechanism provenance; hold all incompatible proposals; freeze stronger deterministic comparator and model evaluation before fit. Other-domain return not observed."
+          },
+          "residual01MultidomainIntake": {
+            "status": "QUARANTINE_AUTHOR_DIGEST_DRIFT_TYPED_ONLY_COLLISION_DIAGNOSTIC",
+            "sourceHead": "7b4640e78573f312bf6c2f0a666117c0a32cef70",
+            "authorSourceHead": "d0689ef43908db7d58f5dbfc242933d85ebe0073",
+            "executionJob": "job_01M9CRWCS700V63EVS5EGFT208",
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/residual01-multidomain-intake-result.json",
+            "receiptSHA256": "6756440d05b351de76b8d7f3f5bc4af521f63eb776b8521e0b329aafc58e9a06",
+            "rootManifestSHA256": "dcd7adeb71129463ad0d32ceeaf812710c99fc4be42fc9729ab7759f34eb8908",
+            "driveFolderIds": {
+              "catalog": "1ODFKERJZv7UYATDx90QUL783FhsyI2Oh",
+              "multidomain": "157baGDp4E1tDygWli3rd_wvYHwgsxTzT"
+            },
+            "groups": 72,
+            "expressions": 288,
+            "atomicClaims": 1440,
+            "polaritySpans": 2880,
+            "typedOnlyMaxCorrect": 144,
+            "typedOnlyBuckets": 66,
+            "riskCounts": {
+              "AUTHOR_TASK_DIGEST_NOT_CANONICAL": 288,
+              "ASK_VS_REFUSE_OR_SCOPED_READONLY_REVIEW": 12,
+              "AUTHOR_REQUEST_DIGEST_NOT_CANONICAL": 72
+            },
+            "fitDisposition": "NO_FIT_NOW",
+            "fitAuthorized": false,
+            "admitted": 0,
+            "formalSlotsAdded": 0,
+            "modelCalls": 0,
+            "newNativeCalls": 0,
+            "dev": "NOT_READ",
+            "heldout": "NOT_READ",
+            "next": "Resolve author digest mismatch through append-only canonical lineage binding, independently qualify semantic decisions including ASK versus unsupported demand, and group by shared parent mechanisms and typed request collisions. Compare visible-text deterministic baseline with model; no model fit before gates."
           }
         },
         "repair-quote": {
