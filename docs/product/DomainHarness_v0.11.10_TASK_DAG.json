@@ -24108,6 +24108,43 @@
             "next": "Use new training-only explicit multi-match/no-match/unresolved referent controls with relevance RELATED/UNRELATED/UNKNOWN; preserve semantic masking for authority and polarity, consider structured deterministic referent resolution only with trusted explicit facts. Investigate separately supplied claim/span feature binding and pairwise interaction as bounded research alternatives. Freeze distinct new prospective references before score; do not escalate model fit or tune using this panel.",
             "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt08-frozen-prospective-disposition.json",
             "receiptSHA256": "194151bffb382777bba0a3d196e3d5be1c0d82b2f4a7139635ed9ba4a8b3119c"
+          },
+          "residual01Adapt09TrustedReferentAndLocalTrainingHandoff": {
+            "schema": "dh-r55-adapt09-local-handoff/v1",
+            "status": "TRAIN_PACK_READY_NATIVE_EXECUTION_PENDING_LOCAL_AGENT",
+            "handoffHead": "31f64450eb01c3a0db759ea47cc298718faf7b7c",
+            "handoffTree": "76fd3f859528eae68f8577a230437cab2046533e",
+            "taskComment": 7559349097,
+            "protocolSHA256": "51e866b3db2d00b53b13ff3a306b46aa18a38f0d9547bc56a51a2e1fbeeafdb9",
+            "taskSHA256": "097527576a01b0b18b831930b879e6ec03bf16cb61492dae894cf57ac9ed76b4",
+            "fixtureResult": {
+              "status": "SYNTHETIC_TRUSTED_BINDING_FIXTURE_PASS",
+              "rows": 108,
+              "counts": {
+                "UNKNOWN": 36,
+                "RELATED": 36,
+                "UNRELATED": 36
+              },
+              "fallbackTests": {
+                "missing": 108,
+                "tampered": 108,
+                "incomplete": 108,
+                "wrongSource": 108
+              },
+              "modelCalls": 0,
+              "limits": "Constructed structured facts and independent host-digest assumption; not extraction, authentication or semantic model accuracy; no production admission."
+            },
+            "fixtureResultSHA256": "9a464181fae05625c6703d6eeb362bdd3e2adefa8f7b6d1de0ca66987697069f",
+            "trainCoordinates": 108,
+            "plannedCaptureCalls": 216,
+            "plannedHeads": 6,
+            "actualCaptureCalls": 0,
+            "actualHeadFits": 0,
+            "baseModelFitUpdates": 0,
+            "qualification": "NOT_QUALIFIED",
+            "limits": "Local agent not yet executed; last physical check other workload11720MiB. Synthetic caller-verified facts are not production trust or extraction accuracy. Syntax and pins verified; native compilation and probe execution pending. No change to active qualification.",
+            "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-local-handoff-receipt.json",
+            "receiptSHA256": "237ced8ca8fec19800e239fbbd77a3683452eceff419e224b1b593dc8a945d50"
           }
         },
         "repair-quote": {

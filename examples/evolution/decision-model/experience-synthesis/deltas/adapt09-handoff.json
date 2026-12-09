@@ -1,0 +1,40 @@
+{
+  "schema": "dh-methodology-delta/v1",
+  "scope": "Append-only historical synthesis; no execution authorization or qualification.",
+  "records": [
+    {
+      "id": "R55-21",
+      "version": "R5.5",
+      "topic": "ADAPT09 可信身份绑定与低成本本地训练分工",
+      "trigger": "二元相关性不能表达未决目标，多匹配失败且 GPU 暂被其他任务占用",
+      "observedEvidenceSummary": "108条新三态训练控制；合成可信结构化绑定108/108，缺失、篡改、不完整、来源错配各108次全部转交DM2。已冻结216次原生捕获与6个监督头的本地任务包，尚无实际模型捕获或训练结果。",
+      "method": "可信宿主提供精确来源绑定时由DM0确定性处理；缺少验证事实时转交DM2。将固定数据、执行协议、训练配方及证据归档交给低成本执行Agent，研究假设、资格与独立审核分离。",
+      "applicability": "当前Catalog三类声明、合成假设可信事实；固定配方的可重复监督训练",
+      "contraindications": "哈希不证明来源可信，合成fixture不是文本提取准确率。执行Agent不得自授权、自验收、修改冻结参考或训练已评分面板；任务包就绪不是训练完成。",
+      "action": "按#1857精确任务包执行216次捕获及6头训练，GPU忙时仅做CPU工作，完成后提交独立结果PR供复核。",
+      "evidenceRefs": [
+        {
+          "sourceHead": "31f64450eb01c3a0db759ea47cc298718faf7b7c",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-referent-result.json",
+          "sha256": "9a464181fae05625c6703d6eeb362bdd3e2adefa8f7b6d1de0ca66987697069f"
+        },
+        {
+          "sourceHead": "31f64450eb01c3a0db759ea47cc298718faf7b7c",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-local-agent-task.md",
+          "sha256": "097527576a01b0b18b831930b879e6ec03bf16cb61492dae894cf57ac9ed76b4"
+        },
+        {
+          "sourceHead": "31f64450eb01c3a0db759ea47cc298718faf7b7c",
+          "path": "examples/evolution/decision-model/r55-domain-pipeline/adapt09-tristate-protocol.json",
+          "sha256": "51e866b3db2d00b53b13ff3a306b46aa18a38f0d9547bc56a51a2e1fbeeafdb9"
+        }
+      ],
+      "status": "HISTORICAL_SYNTHESIS_REQUIRES_SCOPE_AUDIT",
+      "authorization": "NONE",
+      "invalidation": [
+        "source/receipt identity changed",
+        "trust binding, model, supervision, runtime, hardware or budget changed"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "dh-r55-adapt09-local-handoff/v1",
+  "status": "TRAIN_PACK_READY_NATIVE_EXECUTION_PENDING_LOCAL_AGENT",
+  "handoffHead": "31f64450eb01c3a0db759ea47cc298718faf7b7c",
+  "handoffTree": "76fd3f859528eae68f8577a230437cab2046533e",
+  "taskComment": 7559349097,
+  "protocolSHA256": "51e866b3db2d00b53b13ff3a306b46aa18a38f0d9547bc56a51a2e1fbeeafdb9",
+  "taskSHA256": "097527576a01b0b18b831930b879e6ec03bf16cb61492dae894cf57ac9ed76b4",
+  "fixtureResult": {
+    "status": "SYNTHETIC_TRUSTED_BINDING_FIXTURE_PASS",
+    "rows": 108,
+    "counts": {
+      "UNKNOWN": 36,
+      "RELATED": 36,
+      "UNRELATED": 36
+    },
+    "fallbackTests": {
+      "missing": 108,
+      "tampered": 108,
+      "incomplete": 108,
+      "wrongSource": 108
+    },
+    "modelCalls": 0,
+    "limits": "Constructed structured facts and independent host-digest assumption; not extraction, authentication or semantic model accuracy; no production admission."
+  },
+  "fixtureResultSHA256": "9a464181fae05625c6703d6eeb362bdd3e2adefa8f7b6d1de0ca66987697069f",
+  "trainCoordinates": 108,
+  "plannedCaptureCalls": 216,
+  "plannedHeads": 6,
+  "actualCaptureCalls": 0,
+  "actualHeadFits": 0,
+  "baseModelFitUpdates": 0,
+  "qualification": "NOT_QUALIFIED",
+  "limits": "Local agent not yet executed; last physical check other workload11720MiB. Synthetic caller-verified facts are not production trust or extraction accuracy. Syntax and pins verified; native compilation and probe execution pending. No change to active qualification."
+}
