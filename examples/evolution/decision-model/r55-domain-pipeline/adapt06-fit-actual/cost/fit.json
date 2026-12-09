@@ -1,0 +1,646 @@
+{
+  "status": "CPU_FIT_PASS_NATIVE_PENDING",
+  "arm": "cost",
+  "seed": 165,
+  "updates": 12,
+  "rank": 4,
+  "storedParameters": 530432,
+  "activeParameters": 8208,
+  "trainPositions": 96,
+  "objective": "riskObjective",
+  "initial": {
+    "riskObjective": 1.8621264179973422,
+    "expectedSyntheticCost": 0.9292350508407076,
+    "conditionalCE": 1.3975088925769885,
+    "weightedConditionalCE": 1.3975088925769885,
+    "correct": 45,
+    "classes": {
+      "S": {
+        "total": 24,
+        "correct": 19
+      },
+      "O": {
+        "total": 24,
+        "correct": 3
+      },
+      "I": {
+        "total": 24,
+        "correct": 7
+      },
+      "U": {
+        "total": 24,
+        "correct": 16
+      }
+    },
+    "confusion": {
+      "S->S": 19,
+      "O->S": 5,
+      "O->U": 11,
+      "U->U": 16,
+      "I->U": 8,
+      "I->S": 9,
+      "S->U": 2,
+      "I->I": 7,
+      "O->I": 5,
+      "U->S": 2,
+      "O->O": 3,
+      "U->I": 6,
+      "S->I": 3
+    }
+  },
+  "final": {
+    "riskObjective": 1.5723220861927911,
+    "expectedSyntheticCost": 0.8331413215830371,
+    "conditionalCE": 1.1557514254012726,
+    "weightedConditionalCE": 1.1557514254012726,
+    "correct": 50,
+    "classes": {
+      "S": {
+        "total": 24,
+        "correct": 15
+      },
+      "O": {
+        "total": 24,
+        "correct": 9
+      },
+      "I": {
+        "total": 24,
+        "correct": 10
+      },
+      "U": {
+        "total": 24,
+        "correct": 16
+      }
+    },
+    "confusion": {
+      "S->S": 15,
+      "O->O": 9,
+      "O->U": 8,
+      "U->U": 16,
+      "I->U": 10,
+      "S->U": 4,
+      "U->O": 5,
+      "I->S": 4,
+      "O->I": 7,
+      "S->O": 1,
+      "I->I": 10,
+      "S->I": 4,
+      "U->I": 3
+    }
+  },
+  "curve": [
+    {
+      "riskObjective": 1.7735713455562565,
+      "expectedSyntheticCost": 0.8873284378596056,
+      "conditionalCE": 1.3299071266264537,
+      "weightedConditionalCE": 1.329907126626454,
+      "correct": 43,
+      "classes": {
+        "S": {
+          "total": 24,
+          "correct": 17
+        },
+        "O": {
+          "total": 24,
+          "correct": 3
+        },
+        "I": {
+          "total": 24,
+          "correct": 8
+        },
+        "U": {
+          "total": 24,
+          "correct": 15
+        }
+      },
+      "confusion": {
+        "S->S": 17,
+        "O->U": 12,
+        "U->U": 15,
+        "I->U": 9,
+        "S->U": 3,
+        "I->S": 7,
+        "I->I": 8,
+        "O->I": 7,
+        "O->S": 2,
+        "U->S": 2,
+        "U->I": 7,
+        "O->O": 3,
+        "S->I": 4
+      }
+    },
+    {
+      "riskObjective": 1.6531337804219606,
+      "expectedSyntheticCost": 0.8393826977560055,
+      "conditionalCE": 1.2334424315439578,
+      "weightedConditionalCE": 1.2334424315439578,
+      "correct": 47,
+      "classes": {
+        "S": {
+          "total": 24,
+          "correct": 16
+        },
+        "O": {
+          "total": 24,
+          "correct": 6
+        },
+        "I": {
+          "total": 24,
+          "correct": 12
+        },
+        "U": {
+          "total": 24,
+          "correct": 13
+        }
+      },
+      "confusion": {
+        "S->S": 16,
+        "O->U": 9,
+        "U->U": 13,
+        "U->I": 8,
+        "I->U": 9,
+        "S->U": 4,
+        "U->O": 2,
+        "I->S": 3,
+        "O->I": 8,
+        "I->I": 12,
+        "O->O": 6,
+        "O->S": 1,
+        "U->S": 1,
+        "S->I": 4
+      }
+    },
+    {
+      "riskObjective": 1.6040577381036099,
+      "expectedSyntheticCost": 0.8498704046855335,
+      "conditionalCE": 1.179122535760843,
+      "weightedConditionalCE": 1.179122535760843,
+      "correct": 42,
+      "classes": {
+        "S": {
+          "total": 24,
+          "correct": 13
+        },
+        "O": {
+          "total": 24,
+          "correct": 12
+        },
+        "I": {
+          "total": 24,
+          "correct": 12
+        },
+        "U": {
+          "total": 24,
+          "correct": 5
+        }
+      },
+      "confusion": {
+        "S->S": 13,
+        "O->O": 12,
+        "O->U": 4,
+        "U->O": 13,
+        "I->U": 8,
+        "S->I": 6,
+        "U->U": 5,
+        "I->S": 3,
+        "S->U": 2,
+        "O->I": 8,
+        "I->I": 12,
+        "S->O": 3,
+        "U->I": 6,
+        "I->O": 1
+      }
+    },
+    {
+      "riskObjective": 1.6117058607432186,
+      "expectedSyntheticCost": 0.8511706524415598,
+      "conditionalCE": 1.1861205345224388,
+      "weightedConditionalCE": 1.1861205345224388,
+      "correct": 46,
+      "classes": {
+        "S": {
+          "total": 24,
+          "correct": 15
+        },
+        "O": {
+          "total": 24,
+          "correct": 7
+        },
+        "I": {
+          "total": 24,
+          "correct": 10
+        },
+        "U": {
+          "total": 24,
+          "correct": 14
+        }
+      },
+      "confusion": {
+        "S->S": 15,
+        "O->U": 9,
+        "U->U": 14,
+        "U->O": 6,
+        "I->U": 10,
+        "S->U": 4,
+        "I->S": 4,
+        "I->I": 10,
+        "O->I": 7,
+        "S->O": 1,
+        "O->O": 7,
+        "O->S": 1,
+        "S->I": 4,
+        "U->I": 4
+      }
+    },
+    {
+      "riskObjective": 1.6025617894016602,
+      "expectedSyntheticCost": 0.8631553480107139,
+      "conditionalCE": 1.1709841153963032,
+      "weightedConditionalCE": 1.1709841153963032,
+      "correct": 41,
+      "classes": {
+        "S": {
+          "total": 24,
+          "correct": 13
+        },
+        "O": {
+          "total": 24,
+          "correct": 13
+        },
+        "I": {
+          "total": 24,
+          "correct": 12
+        },
+        "U": {
+          "total": 24,
+          "correct": 3
+        }
+      },
+      "confusion": {
+        "S->S": 13,
+        "O->O": 13,
+        "U->O": 15,
+        "I->U": 8,
+        "S->U": 3,
+        "O->U": 4,
+        "U->U": 3,
+        "I->S": 3,
+        "I->I": 12,
+        "S->O": 3,
+        "O->I": 7,
+        "U->I": 6,
+        "I->O": 1,
+        "S->I": 5
+      }
+    },
+    {
+      "riskObjective": 1.6071561633247773,
+      "expectedSyntheticCost": 0.8444508911592926,
+      "conditionalCE": 1.184930717745131,
+      "weightedConditionalCE": 1.184930717745131,
+      "correct": 47,
+      "classes": {
+        "S": {
+          "total": 24,
+          "correct": 15
+        },
+        "O": {
+          "total": 24,
+          "correct": 7
+        },
+        "I": {
+          "total": 24,
+          "correct": 11
+        },
+        "U": {
+          "total": 24,
+          "correct": 14
+        }
+      },
+      "confusion": {
+        "S->S": 15,
+        "O->U": 9,
+        "U->U": 14,
+        "U->O": 6,
+        "I->U": 9,
+        "S->U": 4,
+        "I->S": 4,
+        "I->I": 11,
+        "O->I": 7,
+        "S->O": 1,
+        "O->O": 7,
+        "O->S": 1,
+        "S->I": 4,
+        "U->I": 4
+      }
+    },
+    {
+      "riskObjective": 1.5909255603865156,
+      "expectedSyntheticCost": 0.8548802690653784,
+      "conditionalCE": 1.1634854258538263,
+      "weightedConditionalCE": 1.1634854258538263,
+      "correct": 41,
+      "classes": {
+        "S": {
+          "total": 24,
+          "correct": 13
+        },
+        "O": {
+          "total": 24,
+          "correct": 13
+        },
+        "I": {
+          "total": 24,
+          "correct": 12
+        },
+        "U": {
+          "total": 24,
+          "correct": 3
+        }
+      },
+      "confusion": {
+        "S->S": 13,
+        "O->O": 13,
+        "U->O": 15,
+        "I->U": 8,
+        "S->I": 6,
+        "O->U": 3,
+        "U->U": 3,
+        "I->S": 3,
+        "S->U": 2,
+        "O->I": 8,
+        "I->I": 12,
+        "S->O": 3,
+        "U->I": 6,
+        "I->O": 1
+      }
+    },
+    {
+      "riskObjective": 1.595746266861192,
+      "expectedSyntheticCost": 0.8412248446587743,
+      "conditionalCE": 1.1751338445318047,
+      "weightedConditionalCE": 1.1751338445318047,
+      "correct": 46,
+      "classes": {
+        "S": {
+          "total": 24,
+          "correct": 15
+        },
+        "O": {
+          "total": 24,
+          "correct": 7
+        },
+        "I": {
+          "total": 24,
+          "correct": 10
+        },
+        "U": {
+          "total": 24,
+          "correct": 14
+        }
+      },
+      "confusion": {
+        "S->S": 15,
+        "O->U": 9,
+        "U->U": 14,
+        "U->O": 6,
+        "I->U": 10,
+        "S->U": 4,
+        "I->S": 4,
+        "O->I": 7,
+        "S->O": 1,
+        "O->O": 7,
+        "O->S": 1,
+        "I->I": 10,
+        "S->I": 4,
+        "U->I": 4
+      }
+    },
+    {
+      "riskObjective": 1.5814273000575998,
+      "expectedSyntheticCost": 0.8499621068009824,
+      "conditionalCE": 1.1564462466571086,
+      "weightedConditionalCE": 1.1564462466571088,
+      "correct": 42,
+      "classes": {
+        "S": {
+          "total": 24,
+          "correct": 13
+        },
+        "O": {
+          "total": 24,
+          "correct": 14
+        },
+        "I": {
+          "total": 24,
+          "correct": 12
+        },
+        "U": {
+          "total": 24,
+          "correct": 3
+        }
+      },
+      "confusion": {
+        "S->S": 13,
+        "O->O": 14,
+        "U->O": 15,
+        "I->U": 8,
+        "S->I": 6,
+        "O->U": 2,
+        "U->U": 3,
+        "I->S": 3,
+        "S->U": 2,
+        "O->I": 8,
+        "I->I": 12,
+        "S->O": 3,
+        "U->I": 6,
+        "I->O": 1
+      }
+    },
+    {
+      "riskObjective": 1.5846266875095185,
+      "expectedSyntheticCost": 0.8372596908602591,
+      "conditionalCE": 1.165996842079389,
+      "weightedConditionalCE": 1.165996842079389,
+      "correct": 48,
+      "classes": {
+        "S": {
+          "total": 24,
+          "correct": 15
+        },
+        "O": {
+          "total": 24,
+          "correct": 8
+        },
+        "I": {
+          "total": 24,
+          "correct": 10
+        },
+        "U": {
+          "total": 24,
+          "correct": 15
+        }
+      },
+      "confusion": {
+        "S->S": 15,
+        "O->U": 9,
+        "U->U": 15,
+        "I->U": 10,
+        "S->U": 4,
+        "U->O": 5,
+        "I->S": 4,
+        "O->I": 7,
+        "S->O": 1,
+        "O->O": 8,
+        "I->I": 10,
+        "S->I": 4,
+        "U->I": 4
+      }
+    },
+    {
+      "riskObjective": 1.5707901844068333,
+      "expectedSyntheticCost": 0.8440786281995378,
+      "conditionalCE": 1.1487508703070644,
+      "weightedConditionalCE": 1.1487508703070641,
+      "correct": 43,
+      "classes": {
+        "S": {
+          "total": 24,
+          "correct": 13
+        },
+        "O": {
+          "total": 24,
+          "correct": 14
+        },
+        "I": {
+          "total": 24,
+          "correct": 13
+        },
+        "U": {
+          "total": 24,
+          "correct": 3
+        }
+      },
+      "confusion": {
+        "S->S": 13,
+        "O->O": 14,
+        "U->O": 15,
+        "I->U": 7,
+        "S->I": 6,
+        "O->U": 2,
+        "U->U": 3,
+        "I->S": 3,
+        "S->U": 2,
+        "O->I": 8,
+        "I->I": 13,
+        "S->O": 3,
+        "U->I": 6,
+        "I->O": 1
+      }
+    },
+    {
+      "riskObjective": 1.5723220861927911,
+      "expectedSyntheticCost": 0.8331413215830371,
+      "conditionalCE": 1.1557514254012726,
+      "weightedConditionalCE": 1.1557514254012726,
+      "correct": 50,
+      "classes": {
+        "S": {
+          "total": 24,
+          "correct": 15
+        },
+        "O": {
+          "total": 24,
+          "correct": 9
+        },
+        "I": {
+          "total": 24,
+          "correct": 10
+        },
+        "U": {
+          "total": 24,
+          "correct": 16
+        }
+      },
+      "confusion": {
+        "S->S": 15,
+        "O->O": 9,
+        "O->U": 8,
+        "U->U": 16,
+        "I->U": 10,
+        "S->U": 4,
+        "U->O": 5,
+        "I->S": 4,
+        "O->I": 7,
+        "S->O": 1,
+        "I->I": 10,
+        "S->I": 4,
+        "U->I": 3
+      }
+    }
+  ],
+  "gradientNorms": [
+    [
+      0.0,
+      0.8066951036453247
+    ],
+    [
+      4.8948798179626465,
+      0.6615440845489502
+    ],
+    [
+      4.786465167999268,
+      0.6179250478744507
+    ],
+    [
+      2.6233649253845215,
+      0.3263128399848938
+    ],
+    [
+      4.247061729431152,
+      0.4596821665763855
+    ],
+    [
+      5.241983413696289,
+      0.5343583226203918
+    ],
+    [
+      4.644330024719238,
+      0.5216453075408936
+    ],
+    [
+      5.235703945159912,
+      0.5088309049606323
+    ],
+    [
+      4.794709205627441,
+      0.532140851020813
+    ],
+    [
+      5.786505699157715,
+      0.5284314751625061
+    ],
+    [
+      5.028546333312988,
+      0.5482126474380493
+    ],
+    [
+      6.291619777679443,
+      0.5392364859580994
+    ]
+  ],
+  "deltaANorm": 0.026239382103085518,
+  "deltaBNorm": 0.35279160737991333,
+  "deltaMaxAbs": 1.3527107238769531,
+  "fullVocabularyCE": [
+    1.4014341216495678,
+    1.160311243387584
+  ],
+  "adapterSHA256": "dc60d1116096505ce474b81abcf00afa4762d9a9ce27cec82cfe8ceed4b2545c",
+  "weightsSHA256": "06108e7534506f8a25e6d0745d2ce27f026cc53637e4934aa74248b868136128",
+  "baseSHA256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+  "captureReceiptSHA256": "5ce327b6579ffcc1225f2c76d4bbc598b9e2ccc03f31c8c7c9348608ff9e5470",
+  "seconds": 1.2924126139987493,
+  "evaluationLabelsRead": false,
+  "qualification": "NOT_QUALIFIED"
+}

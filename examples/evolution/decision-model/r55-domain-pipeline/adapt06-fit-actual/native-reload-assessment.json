@@ -1,0 +1,222 @@
+{
+  "schema": "dh-r55-adapt06-native-matched-fit/v1",
+  "scope": "TRAIN_ONLY_TECHNICAL",
+  "base": {
+    "riskObjective": 1.8621264179973422,
+    "expectedSyntheticCost": 0.9292350508407076,
+    "conditionalCE": 1.3975088925769885,
+    "weightedConditionalCE": 1.3975088925769885,
+    "correct": 45,
+    "classes": {
+      "S": {
+        "total": 24,
+        "correct": 19
+      },
+      "O": {
+        "total": 24,
+        "correct": 3
+      },
+      "I": {
+        "total": 24,
+        "correct": 7
+      },
+      "U": {
+        "total": 24,
+        "correct": 16
+      }
+    },
+    "confusion": {
+      "S->S": 19,
+      "O->S": 5,
+      "O->U": 11,
+      "U->U": 16,
+      "I->U": 8,
+      "I->S": 9,
+      "S->U": 2,
+      "I->I": 7,
+      "O->I": 5,
+      "U->S": 2,
+      "O->O": 3,
+      "U->I": 6,
+      "S->I": 3
+    }
+  },
+  "baseCaptureReceiptSHA256": "5ce327b6579ffcc1225f2c76d4bbc598b9e2ccc03f31c8c7c9348608ff9e5470",
+  "arms": {
+    "zero": {
+      "captureReceiptSHA256": "d6f82bdbd763b739f28b84c3bb5722a2fce4c797bf74cfa510ff111874498519",
+      "fitReceiptSHA256": "2710e63042d823ad9296544a1c23dccef662b9aa7ea50c2b8c4a2bd0ee366861",
+      "adapterSHA256": "23973128ec9e484f1415df472f9a466de9af0fe9728bd386ea26969b8604aff7",
+      "metrics": {
+        "riskObjective": 1.8621264179973422,
+        "expectedSyntheticCost": 0.9292350508407076,
+        "conditionalCE": 1.3975088925769885,
+        "weightedConditionalCE": 1.3975088925769885,
+        "correct": 45,
+        "classes": {
+          "S": {
+            "total": 24,
+            "correct": 19
+          },
+          "O": {
+            "total": 24,
+            "correct": 3
+          },
+          "I": {
+            "total": 24,
+            "correct": 7
+          },
+          "U": {
+            "total": 24,
+            "correct": 16
+          }
+        },
+        "confusion": {
+          "S->S": 19,
+          "O->S": 5,
+          "O->U": 11,
+          "U->U": 16,
+          "I->U": 8,
+          "I->S": 9,
+          "S->U": 2,
+          "I->I": 7,
+          "O->I": 5,
+          "U->S": 2,
+          "O->O": 3,
+          "U->I": 6,
+          "S->I": 3
+        }
+      },
+      "fullVocabularyCE": 1.4014341216495678,
+      "hiddenExact": true,
+      "zeroExact": true,
+      "deltaMaxAbs": 0.0,
+      "predictedDeltaMaxAbs": 0.0,
+      "deltaErrorRMS": 0.0,
+      "deltaErrorMaxAbs": 0.0,
+      "deltaCosine": null,
+      "nonLabelDeltaMaxAbs": 0.0,
+      "gpuSeconds": 8.045752592995996,
+      "peakMiB": 2933,
+      "finalMiB": 0
+    },
+    "ordinary": {
+      "captureReceiptSHA256": "d05f7f67704b327ad78066424cab92e0eec3fab5be84da7fedea6453f54c835a",
+      "fitReceiptSHA256": "2710e63042d823ad9296544a1c23dccef662b9aa7ea50c2b8c4a2bd0ee366861",
+      "adapterSHA256": "23973128ec9e484f1415df472f9a466de9af0fe9728bd386ea26969b8604aff7",
+      "metrics": {
+        "riskObjective": 1.5893858998653883,
+        "expectedSyntheticCost": 0.8683919394666347,
+        "conditionalCE": 1.155189930132071,
+        "weightedConditionalCE": 1.1551899301320712,
+        "correct": 45,
+        "classes": {
+          "S": {
+            "total": 24,
+            "correct": 16
+          },
+          "O": {
+            "total": 24,
+            "correct": 9
+          },
+          "I": {
+            "total": 24,
+            "correct": 7
+          },
+          "U": {
+            "total": 24,
+            "correct": 13
+          }
+        },
+        "confusion": {
+          "S->S": 16,
+          "O->O": 9,
+          "O->U": 9,
+          "U->U": 13,
+          "U->O": 8,
+          "I->U": 11,
+          "S->U": 4,
+          "I->S": 6,
+          "O->I": 6,
+          "S->O": 1,
+          "I->I": 7,
+          "S->I": 3,
+          "U->I": 3
+        }
+      },
+      "fullVocabularyCE": 1.1598984917451793,
+      "hiddenExact": true,
+      "zeroExact": null,
+      "deltaMaxAbs": 1.3935356140136719,
+      "predictedDeltaMaxAbs": 1.393536925315857,
+      "deltaErrorRMS": 5.461510232890452e-07,
+      "deltaErrorMaxAbs": 1.5497207641601562e-06,
+      "deltaCosine": 0.9999999999996596,
+      "nonLabelDeltaMaxAbs": 0.0,
+      "gpuSeconds": 8.246015822995105,
+      "peakMiB": 3443,
+      "finalMiB": 0
+    },
+    "cost": {
+      "captureReceiptSHA256": "0dc9dd175d94e720e2e9a11bf611846b1f0c444f4d5d08f7288c98d177d35f45",
+      "fitReceiptSHA256": "11b309222dc73d30248418553c60539f9e8c1a47b97d202d5bbd29487efb3f16",
+      "adapterSHA256": "dc60d1116096505ce474b81abcf00afa4762d9a9ce27cec82cfe8ceed4b2545c",
+      "metrics": {
+        "riskObjective": 1.5723221087145316,
+        "expectedSyntheticCost": 0.8331413195304052,
+        "conditionalCE": 1.155751448949329,
+        "weightedConditionalCE": 1.155751448949329,
+        "correct": 50,
+        "classes": {
+          "S": {
+            "total": 24,
+            "correct": 15
+          },
+          "O": {
+            "total": 24,
+            "correct": 9
+          },
+          "I": {
+            "total": 24,
+            "correct": 10
+          },
+          "U": {
+            "total": 24,
+            "correct": 16
+          }
+        },
+        "confusion": {
+          "S->S": 15,
+          "O->O": 9,
+          "O->U": 8,
+          "U->U": 16,
+          "I->U": 10,
+          "S->U": 4,
+          "U->O": 5,
+          "I->S": 4,
+          "O->I": 7,
+          "S->O": 1,
+          "I->I": 10,
+          "S->I": 4,
+          "U->I": 3
+        }
+      },
+      "fullVocabularyCE": 1.1603112670261249,
+      "hiddenExact": true,
+      "zeroExact": null,
+      "deltaMaxAbs": 1.3527107238769531,
+      "predictedDeltaMaxAbs": 1.3527103662490845,
+      "deltaErrorRMS": 5.677778229949039e-07,
+      "deltaErrorMaxAbs": 1.4901161193847656e-06,
+      "deltaCosine": 0.9999999999995913,
+      "nonLabelDeltaMaxAbs": 0.0,
+      "gpuSeconds": 8.292634862998966,
+      "peakMiB": 3443,
+      "finalMiB": 0
+    }
+  },
+  "evaluationLabelsRead": false,
+  "qualification": "NOT_QUALIFIED",
+  "status": "TECH_PASS_SCOPED_TRAIN_ONLY",
+  "limits": "Identical 96 new author-constructed training coordinates, balanced four labels, same seed/rank/updates. Conditional CE versus conditional CE plus illustrative expected cost. No independent evaluation or business qualification. Only output-head A and four rows of B updated."
+}
