@@ -1,0 +1,33 @@
+{
+  "schema": "dh-r55-adapt07-train-only-layer-probe/v1",
+  "sourceHead": "363bc6b285a9c4dfda1bd588abd60c69f2416124",
+  "scope": "TRAIN_ONLY_REPRESENTATION_DIAGNOSTIC",
+  "pins": {
+    "adapt07-layer-capture.cpp": "1eeba3b3a43b713068e5bd6e2d68fc279eff1eca93a8a2d5ffba3369d0dc746c",
+    "adapt07-layer-run.py": "785b5d9c1bd95745acc3ce8c32d085af18c51143c75daf12d0dabe7794ede0bf",
+    "adapt06-fit-train.json": "2b1ec9213533fa0358ab8cab27054861733b16c38f379b9e0852f34f4e3b4ff0"
+  },
+  "manifestSHA256": "ec3bd32a82ace53d8b9ed7c21dfe6229d6ddfae00245283d5a0757d414cb88d6",
+  "renderMetaSHA256": "0bc58821fecdf40b2061b2e546e8c2b61641479f4ec71caf23cc9067c8b24bb7",
+  "priorCaptureSHA256": "fcf15507f45042fad2429e45bd4d92052e7703823450c9f5d639547a20960dc8",
+  "layers": [
+    5,
+    11,
+    17,
+    23,
+    29,
+    35,
+    41
+  ],
+  "rows": 96,
+  "groups": 12,
+  "classes": {
+    "S": 24,
+    "O": 24,
+    "I": 24,
+    "U": 24
+  },
+  "probe": "Leave-one-causal-group-out and leave-one-claim-out; fixed nearest centroid with train-only centering, L2 normalization, no tuning; same 96 training rows only. Report all layers, no winner promotion.",
+  "fitAuthorized": false,
+  "qualification": "NOT_QUALIFIED"
+}
