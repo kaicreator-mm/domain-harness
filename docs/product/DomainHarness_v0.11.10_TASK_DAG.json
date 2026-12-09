@@ -12995,6 +12995,19 @@
             "qualification": "NOT_QUALIFIED",
             "advance": false,
             "admitted": 0
+          },
+          "visibleTrainReviewPanel": {
+            "status": "CANDIDATE_ONLY_INDEPENDENT_SEMANTIC_AUDIT_REQUIRED",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/train-visible-review-panel.json",
+            "reviewTask": "examples/evolution/decision-model/r55-catalog/train-visible-review-task.md",
+            "sourceManifestSHA256": "6945587770cf9ce1a3e46e4fd2a253bb368752a304fc75abdb50c47b70a252b6",
+            "reviewFamilies": 50,
+            "reviewCases": 100,
+            "visibleExamples": 50,
+            "fitAuthorized": false,
+            "semanticCertified": false,
+            "admitted": 0,
+            "requiredNext": "EXACT_SCOPED_INDEPENDENT_SEMANTIC_AUDIT"
           }
         },
         "repair-quote": {
@@ -13987,6 +14000,82 @@
           "semanticCertified": false,
           "admitted": 0,
           "newBusinessCases": 0
+        },
+        "b005NativeElevenDomains": {
+          "status": "ACTUAL_NATIVE_REPLAY_11_DOMAINS_MATCH_NOT_SEALED",
+          "executionJob": "job_01M9C2VPA0007XSZ1D64S2C4PZ",
+          "cases": 5500,
+          "matched": 5500,
+          "completed": [
+            {
+              "domain": "catalog",
+              "receipt": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b005-catalog-native-replay.json",
+              "matched": 500,
+              "factsOnly": true
+            },
+            {
+              "domain": "transport-logistics",
+              "receipt": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b005-native-transport-logistics.json",
+              "matched": 500
+            },
+            {
+              "domain": "energy-monitoring",
+              "receipt": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b005-native-energy-monitoring.json",
+              "matched": 500
+            },
+            {
+              "domain": "education-learning",
+              "receipt": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b005-native-education-learning.json",
+              "matched": 500
+            },
+            {
+              "domain": "customer-support",
+              "receipt": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b005-native-customer-support.json",
+              "matched": 500
+            },
+            {
+              "domain": "document-compliance",
+              "receipt": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b005-native-document-compliance.json",
+              "matched": 500
+            },
+            {
+              "domain": "repair-quote",
+              "receipt": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b005-native-repair-quote.json",
+              "matched": 500
+            },
+            {
+              "domain": "air-quality",
+              "receipt": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b005-native-air-quality.json",
+              "matched": 500
+            },
+            {
+              "domain": "water-hardness",
+              "receipt": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b005-native-water-hardness.json",
+              "matched": 500
+            },
+            {
+              "domain": "commercial-order",
+              "receipt": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b005-native-commercial-order.json",
+              "matched": 500
+            },
+            {
+              "domain": "inventory-fulfillment",
+              "receipt": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b005-native-inventory-fulfillment.json",
+              "matched": 500
+            }
+          ],
+          "workshop": "NOT_REPORTED_COMPLETE_AT_THIS_CHECK",
+          "admitted": 0
+        },
+        "b003CleanFamilyDisposition": {
+          "status": "FAMILY_LEVEL_HOLD_CANDIDATE_ONLY",
+          "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-b003-clean-family-disposition.json",
+          "cases": 6000,
+          "heldFamilies": 292,
+          "heldCases": 584,
+          "remainingReviewCases": 5416,
+          "proposalConflictCases": 104,
+          "admitted": 0
         }
       }
     },
