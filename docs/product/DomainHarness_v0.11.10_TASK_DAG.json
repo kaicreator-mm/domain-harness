@@ -14327,6 +14327,25 @@
             "advance": false,
             "limits": "New B006 train family IDs, not independent heldout, latent template overlap unresolved; same unchanged prompt/menu/grounding implementation. Context labels author candidates only. Post-decision candidate coverage not runtime repair. No parameter update, Dev or qualification.",
             "next": "Stop same-template narrow lexical expansion. Candidate author witness coverage 21/36 confirms contract grounding limitation beyond model label agreement. Obtain source-bound multi-clause span/role/negation/lineage candidate supervision within existing TRAIN-QA-01, then evaluate generalizable evidence selection and separate residuals. No Dev-driven fitting."
+          },
+          "trainRoleConflictQuarantine": {
+            "status": "SOURCE_BOUND_HOLD_REGISTER_NOT_SEMANTIC_SEAL",
+            "sourceHead": "34e4682b45faa68dbf5d730ec15017ff292143c6",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/train-role-conflict-quarantine.json",
+            "receiptSHA256": "574edd877865c575e3e046cd14898d6ed85ec18f961626b6537d0a23ebd2b554",
+            "casesScreened": 1200,
+            "familiesScreened": 600,
+            "holdCases": 184,
+            "holdFamilies": 92,
+            "counts": {
+              "HOLD_GENERAL_AUTH_SCOPE_REVIEW": 60,
+              "HOLD_MANDATORY_CONFLICT": 16,
+              "HOLD_REIMBURSEMENT_SCOPE_REVIEW": 16
+            },
+            "fitAuthorized": false,
+            "admitted": 0,
+            "limits": "Targeted exact template triage only. Nonflagged cases are not certified. Reimbursement flags are review risks not proven contradictions. General authorization requires scope review, not an error count. Preserve all original labels; no Dev or heldout access.",
+            "delivery": "TRAIN-QA-01 directory not found; existing assignment only"
           }
         },
         "repair-quote": {
