@@ -455,18 +455,15 @@
   "binarySHA256": "973abdc2692e537e04961e3f100384a726fd00b8b6fc80d8c261b5126d292cb8",
   "files": {
     "adapt06-prospective-actual/base/gpu.csv": "38a4f2c36cce63683480a5da0976f2a8437cd1484f9574e7ca4939e64a3086ec",
-    "adapt06-prospective-actual/base/native.log": "e63acb08ad8cd6853a29e5bc7c6000de4126f3b70af5b77fc1630e2a01ac3e94",
     "adapt06-prospective-actual/base/receipt.json": "b6a2fa649aa2158a3b3243c66d0a2ca18932663d58090278dd046128a8bd4d8c",
     "adapt06-prospective-actual/base/scores.tsv": "e268a406bdfb9fd124a34c283a2f0b2df0a32276d4d3040375b9586c34727378",
     "adapt06-prospective-actual/base/start.json": "34a17f1c6acd71406944123e4228877ed4f180a2ab7ca5f97c5191f3570696ac",
     "adapt06-prospective-actual/cost/gpu.csv": "8506fc13d43b33c167ddc14c1a69ff81733a29fe2cf00fe88e1c7f7545381e25",
-    "adapt06-prospective-actual/cost/native.log": "34c7d0b7f98c25ca3d8e61bd5f730539e6b4c7c3bc2c6e702aaf23ad4fad4645",
     "adapt06-prospective-actual/cost/receipt.json": "9f583bf286209ecb83d88c28baa697af48938ade91801b062b317e09a664e36e",
     "adapt06-prospective-actual/cost/scores.tsv": "f203edce62684f8eea761e7d8668ac321b0f1c986647a14c8f20e408f6f0b4d2",
     "adapt06-prospective-actual/cost/start.json": "4d8175d5cd536665c2ed2c0a3a776fd55983685d98516cbaa19b2efb959f13a5",
     "adapt06-prospective-actual/manifest.txt": "53c116271af9b05a77b035db08ce669f432e06eca132eed55f28a2e2084b6c49",
     "adapt06-prospective-actual/ordinary/gpu.csv": "5df6ae36aa5ebcb012aa64c646949d5cd3260da2fc143f46c6b655a70cf47836",
-    "adapt06-prospective-actual/ordinary/native.log": "c461d53df9fb1c95628e0b7a4cdc22abfac6289e45fa89a46839b93fe1300e6b",
     "adapt06-prospective-actual/ordinary/receipt.json": "67b0e0cbb66462d4af4b1df5eaa245a12dd12ddbe7946685d20001f3138616f2",
     "adapt06-prospective-actual/ordinary/scores.tsv": "ba14f3dc22f9508e42cd7299ecad91a09be8395bfc7a391e57d2bac5d7b3e222",
     "adapt06-prospective-actual/ordinary/start.json": "0f8cf4bf216f347a388a4775d22858aeb4b84bb02360355352c7201759a9f0c2",
@@ -485,5 +482,14 @@
   "retention": "NOT_RUN",
   "dev": "NOT_READ",
   "heldout": "NOT_READ",
-  "next": "Investigate train-only hidden representation separability and intermediate-layer adaptation feasibility before any further fit; design scope-sensitive controls and cross-claim balanced supervision with fresh prospective data. Do not fit or tune on scored panels. Compare deterministic/abstention routing in the appropriate scoped research flow, and avoid escalating rank or steps without evidence."
+  "next": "Investigate train-only hidden representation separability and intermediate-layer adaptation feasibility before any further fit; design scope-sensitive controls and cross-claim balanced supervision with fresh prospective data. Do not fit or tune on scored panels. Compare deterministic/abstention routing in the appropriate scoped research flow, and avoid escalating rank or steps without evidence.",
+  "archive": {
+    "path": "DomainHarness/0.11.10/R5.5/diagnostics/adapt06-prospective-01",
+    "readbackVerified": true,
+    "logs": {
+      "base": "e63acb08ad8cd6853a29e5bc7c6000de4126f3b70af5b77fc1630e2a01ac3e94",
+      "ordinary": "c461d53df9fb1c95628e0b7a4cdc22abfac6289e45fa89a46839b93fe1300e6b",
+      "cost": "34c7d0b7f98c25ca3d8e61bd5f730539e6b4c7c3bc2c6e702aaf23ad4fad4645"
+    }
+  }
 }
