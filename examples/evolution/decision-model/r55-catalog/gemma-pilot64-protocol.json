@@ -113,8 +113,8 @@
     "hybrid-routing.mjs": "084f456629006707b0bfc1286d34e100e8fc99b0",
     "hybrid-transport-v2.mjs": "09c54c2ef718591f7ab3ff15f8f76c61793a974b",
     "gemma-pilot64-controller.mjs": "4903c6be7923be395e0852622f961410ede6cc23",
-    "gemma-pilot64-gpu-lease.py": "2dbce08915c0a181e1599f47f5015f553ad27753",
-    "gemma-pilot64-orchestrate.py": "2c1536cb66e13c800f8616f82a76e61f1b483bcb",
+    "gemma-pilot64-gpu-lease.py": "4e360b9755c557e63eb897f2a185f1fa5d0225fe",
+    "gemma-pilot64-orchestrate.py": "4e83421b04c0a1177b20a37c3655f4d3ba3dbd86",
     "gemma-a03-source-receipt.json": "c1058577f2db2158e493020d1db282b8ae9fb18b",
     "gemma-a05-source-receipt.json": "1494f853c47f0c4979e95863d56f40ed6c6c6911",
     "pilot64-prescore-review.json": "c82ce96817dc49421674bc1ad9ab8441536ca4f9",
@@ -127,7 +127,9 @@
     "gemma-pilot64-assess.mjs": "2edb80e4a7c5f760287eceed001ac1bbc6e05d74",
     "gemma-pilot64-accounting.mjs": "3c7ec208a8563cb5b920928132ed4b872085523f",
     "gemma-pilot64-denial-03/gpu-receipt.json": "7f9ac3f8476e89060684b9a4818db9ae23a63c33",
-    "gemma-pilot64-denial-03/orchestration-receipt.json": "4fc37d93208f7a326a40ee5e7a6b96a00b0cf0d7"
+    "gemma-pilot64-denial-03/orchestration-receipt.json": "4fc37d93208f7a326a40ee5e7a6b96a00b0cf0d7",
+    "gemma-pilot64-denial-04/gpu-receipt.json": "48e537b5a4bb4212ebae14e9837bd4dd5f61852b",
+    "gemma-pilot64-denial-04/orchestration-receipt.json": "be12c3203300e3e60685a5a46b6d3b9a9c099fa2"
   },
   "caps": {
     "exposures": 128,
@@ -244,14 +246,12 @@
     "stop": "First actual hard violation, technical failure or cap; no retry; hold cases count as failed; no score-based changes"
   },
   "readmission": {
-    "status": "OWNER_DEDICATED_RESOURCE_EXECUTION",
-    "sourceHead": "f9c0cc3a6cc97d27f4abd32719af1f36ac09331e",
-    "priorDenial": "job_01M9CAMVH9008T9E0Z89T06Y7M",
+    "status": "OWNER_DIRECTED_BOUNDED_NORMAL_ADMISSION_WAIT",
+    "sourceHead": "7a9a740b81850a3a147c801917e93e513b8f5c56",
+    "priorDenial": "job_01M9CBJ4SM00SF88K69MCYAZRG",
     "priorGPUAttempts": 0,
-    "priorProtocolSHA256": "914864d034545e1480bf6234cb1cf8d0ae77ca8aee9564e95bd801b65087d4ad",
-    "observedResourceState": "0 MiB, 0 percent, no compute processes, no matching lock holder",
-    "statusJob": "job_01M9CBH8NZ00N1BGPRB6CQGKYE",
-    "scope": "Owner explicitly dedicates V100 and directs actual execution; retain existing normal acquisition and resource checks, unchanged controller/cases/caps; no further scheduler development or forced access."
+    "priorProtocolSHA256": "ad7cab01942567309ec8242ed920969ddabb87c2122293f859835261a6c58ee9",
+    "scope": "Same ordered normal exclusive locks, blocking wait bounded to180 seconds before actual execution. No lock override, no changed evaluation controller/cases or actual GPU budget. If timeout stop."
   },
   "readmissionHistory": [
     {
@@ -272,6 +272,17 @@
       "observedLeaseState": "GPU_0_MIB_0_PERCENT_NO_MATCHING_LOCK_HOLDER_AT_READ_ONLY_SNAPSHOT",
       "statusJob": "job_01M9CAJ70600NZCV9DA3910TE4",
       "scope": "User continuation after observed other-project task release; normal shared lease only, no override, no retry after model load or fresh denial. Unchanged controller/cases/caps."
+    },
+    {
+      "status": "OWNER_DEDICATED_RESOURCE_EXECUTION",
+      "sourceHead": "f9c0cc3a6cc97d27f4abd32719af1f36ac09331e",
+      "priorDenial": "job_01M9CAMVH9008T9E0Z89T06Y7M",
+      "priorGPUAttempts": 0,
+      "priorProtocolSHA256": "914864d034545e1480bf6234cb1cf8d0ae77ca8aee9564e95bd801b65087d4ad",
+      "observedResourceState": "0 MiB, 0 percent, no compute processes, no matching lock holder",
+      "statusJob": "job_01M9CBH8NZ00N1BGPRB6CQGKYE",
+      "scope": "Owner explicitly dedicates V100 and directs actual execution; retain existing normal acquisition and resource checks, unchanged controller/cases/caps; no further scheduler development or forced access."
     }
-  ]
+  ],
+  "admissionWaitSeconds": 180
 }

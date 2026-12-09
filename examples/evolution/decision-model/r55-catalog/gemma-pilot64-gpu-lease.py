@@ -1,6 +1,6 @@
 """R5.5 A09 exact single lease server for the bounded Catalog matched pilot.
 No legacy E67 dispatch; no model downloads, fit, or server reuse."""
-import sys,pathlib,json,os,signal,subprocess,socket,time,select,hashlib
+import sys,pathlib,json,os,signal,subprocess,socket,time,select,hashlib,contextlib,fcntl
 from native_execution import Registry,verify,audit,health,read,require,TOOLCHAIN,sha,lease,idle,headroom,stop
 here=pathlib.Path(__file__).parent
 out=pathlib.Path(sys.argv[1]);port=int(sys.argv[2]);protocol=read(pathlib.Path(sys.argv[3]))
@@ -12,9 +12,24 @@ def save(name,obj):
  (out/name).write_text(json.dumps(obj,indent=2)+'\n')
 def interrupt(*a):raise TimeoutError('LEASE_DEADLINE_OR_SIGNAL')
 for sig in [signal.SIGTERM,signal.SIGINT,signal.SIGHUP,signal.SIGALRM]:signal.signal(sig,interrupt)
+@contextlib.contextmanager
+def queued_admission():
+ # Normal exclusive acquisition of the same ordered locks; no overrides.
+ # Admission wait is outside the model execution budget and bounded by alarm.
+ started=time.monotonic()
+ with contextlib.ExitStack() as stack:
+  signal.alarm(protocol['admissionWaitSeconds'])
+  try:
+   for path in [pathlib.Path.home()/'.cache/v100-shared-lease/lease.lock',pathlib.Path.home()/'.cache/domain-harness/v100-smoke.lock']:
+    f=stack.enter_context(path.open('a'))
+    fcntl.flock(f,fcntl.LOCK_EX)
+   initial=idle()
+  finally:signal.alarm(0)
+  save('admission.json',{'waitSeconds':time.monotonic()-started,'normalExclusiveAcquisition':True})
+  yield initial
 status='BLOCKED';err=None;consumed=0;wall=None;final=None;initial=None;peak=None;margin=None;residency=None
 try:
- with lease() as initial:
+ with queued_admission() as initial:
   start=time.monotonic();consumed=1
   save('start.json',{'protocolSHA256':sha(pathlib.Path(sys.argv[3])),'initial':initial,'identity':p['identity']})
   # Leave cleanup allowance inside lease cap.

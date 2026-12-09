@@ -1,7 +1,7 @@
 import subprocess,sys,json,pathlib,socket,select,time,os,hashlib,shlex
 b=pathlib.Path(sys.argv[1]);rundir=pathlib.Path(sys.argv[2]);head=sys.argv[3];modelId=sys.argv[4]
 ssh=['ssh','-o','BatchMode=yes','-o','ConnectTimeout=10','-o','ServerAliveInterval=5','-o','ServerAliveCountMax=3','-p','22022','cc@localhost']
-remote='/home/cc/.cache/domain-harness/v01110/r55-gemma-pilot64-'+modelId+'-04'
+remote='/home/cc/.cache/domain-harness/v01110/r55-gemma-pilot64-'+modelId+'-05'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 files={'gemma-pilot64-gpu-lease.py':b/'gemma-pilot64-gpu-lease.py','gemma-pilot64-protocol.json':b/'gemma-pilot64-protocol.json'}
 for name in ['native_execution.py','native-execution-profiles.json','model-profiles.json','m154_runtime.py','m154_mc03.py']:files[name]=b.parent/'model-processing'/name
@@ -19,7 +19,7 @@ err=(rundir/'ssh-stderr.log').open('wb')
 proc=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=err,text=False,bufsize=0)
 ready=None;err_reason=None;controller_exit=None;lines=[]
 try:
- deadline=time.monotonic()+65
+ deadline=time.monotonic()+245
  while time.monotonic()<deadline:
   rs,_,_=select.select([proc.stdout],[],[],1)
   if not rs:
@@ -45,13 +45,13 @@ finally:
  for line in proc.stdout.read().decode(errors='replace').splitlines():lines.append(line+'\n');print(line,flush=True)
  err.close()
  (rundir/'gpu-control.log').write_text(''.join(lines))
-for n in ['gpu-receipt.json','start.json','args.json','gpu.csv','server.log']:
+for n in ['gpu-receipt.json','admission.json','start.json','args.json','gpu.csv','server.log']:
  try:
   data=subprocess.check_output(ssh+['cat '+shlex.quote(remote+'/'+n)],timeout=20);(rundir/n).write_bytes(data)
  except Exception as e: print('READBACK',n,str(e),flush=True)
 receipt=json.loads((rundir/'gpu-receipt.json').read_text()) if (rundir/'gpu-receipt.json').exists() else None
 if receipt:
- for n in ['start.json','args.json','gpu.csv','server.log']:
+ for n in ['admission.json','start.json','args.json','gpu.csv','server.log']:
   if n in receipt['files']:assert sha(rundir/n)==receipt['files'][n]
 result={'controllerExit':controller_exit,'leaseExit':proc.returncode,'error':err_reason,'remoteAttempt':remote,'stagedSHA256':expected,'receipt':receipt,'journalExists':(rundir/'gemma-pilot64-actual.jsonl').is_file()}
 (rundir/'orchestration-receipt.json').write_text(json.dumps(result,indent=2)+'\n')
