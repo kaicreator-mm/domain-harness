@@ -1,0 +1,29 @@
+{
+  "schema": "dh-r55-adapt05-nonfit-diagnostic/v1",
+  "scope": "TRAIN_POOL_NONFIT_DIAGNOSTIC",
+  "sourceHead": "26717d3c61c6ec666dd8dab1f506ab5893474c79",
+  "pins": {
+    "adapt05-nonfit-native.cpp": "ce2d46086ce1ee48efa2a56bb9cb2dfe744f2d3bca8125bf9890db3c6a455f84",
+    "adapt05-nonfit-render.py": "fbded9b322feb7273f5591ebd4a29c71ea5e4800483995485d1f4c4548100b65",
+    "adapt05-nonfit-run.py": "0acbda75981a9ffeb71f0cc908b2a826457eb14f84845cb84454765e270f1685",
+    "adapt05-nonfit-visible.json": "e0c5f9f09082932cc4fbe74e0149fdd05b46c0004c74d805014e5ddd0dfa303e"
+  },
+  "referenceSHA256": "296c4ad3deaf36825b74e2bc9f0985131e8327787c8dd14f9404771f864845f2",
+  "arms": [
+    "base",
+    "unweighted",
+    "weighted"
+  ],
+  "adapters": {
+    "unweighted": "9ad87ad584b307940bfd22f804b52e15713c7eceeeee5d394f7a1ddd72ecd8d6",
+    "weighted": "30d0e130b7ee27bec1673878e47a11764c8cf7f54e0ef0b32cbc3a982bf2ce3c"
+  },
+  "rowsPerArm": 240,
+  "gpuSecondsCapPerArm": 120,
+  "loadsPerArm": 1,
+  "retry": 0,
+  "freshEvaluationAuthorized": false,
+  "fitAuthorized": false,
+  "qualification": "NOT_QUALIFIED",
+  "limits": "Known train pool labels, not used in the eight-expression parameter fit; distinct generator seed namespace, same parent mechanisms. Diagnostic only. No fresh blind reference or inference."
+}
