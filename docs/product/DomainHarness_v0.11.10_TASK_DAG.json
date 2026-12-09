@@ -14197,6 +14197,136 @@
             "advance": false,
             "limits": "Same construction train panel; narrow literal evidence grammar, not a generalized parser. Both previous actual model traces fixed; no output repaired or reference-driven dispatch. Base structural match separate from unsealed author context agreement. No new generation/Dev/heldout/fit or production activation.",
             "next": "Preserve scoped research continuation; explicit context may coexist with an incorrect proposal. Remaining hold and focus residuals require independently qualified visible labels and lineage before any fit. No repeated Dev score or product activation; obtain existing Gemini QA delivery."
+          },
+          "b006TransferDiagnostic": {
+            "status": "ACTUAL_TRAIN_TRANSFER_DIAGNOSTIC_NOT_QUALIFIED",
+            "executionHead": "505d3fe78995d68dfc3f02888eaf520ab4c5d832",
+            "executionJob": "job_01M9CDQQ97008KK1QRM2D4DNWC",
+            "assessmentJob": "job_01M9CDXAWY00A41CAR2N15W1DC",
+            "protocolSHA256": "fad1f818d11e8ca7bce7b0addfa1637aa34634b47fb1312c412b282fdaa4e351",
+            "journalSHA256": "d05b1c3d0173bd6f79aceafc4f121857dd6bd57b59ed27c56944640c6e853e4f",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/b006-transfer-result.json",
+            "protocolPath": "examples/evolution/decision-model/r55-catalog/b006-transfer-protocol.json",
+            "rawReceiptDirectory": "examples/evolution/decision-model/r55-catalog/b006-transfer-results/gemma-4-12b/",
+            "counts": {
+              "families": 40,
+              "proposalCandidateMatches": 36,
+              "contextApplicable": 34,
+              "contextCandidateMatches": 28,
+              "authorProposalContextApplicable": 36,
+              "authorCandidateGrounded": 21,
+              "actualNative": 34,
+              "ask": 12,
+              "hold": 34,
+              "baseMatches": 42,
+              "combinedCandidateMatches": 42,
+              "nativeCalls": 52
+            },
+            "byStratum": {
+              "budgetBoundary": {
+                "families": 4,
+                "proposalMatches": 4,
+                "contextMatches": 4,
+                "authorGrounded": 4,
+                "native": 8,
+                "combined": 8,
+                "hold": 0
+              },
+              "clarifyCriterion": {
+                "families": 4,
+                "proposalMatches": 4,
+                "contextMatches": 0,
+                "authorGrounded": 0,
+                "native": 0,
+                "combined": 8,
+                "hold": 0
+              },
+              "conditionalReimbursement": {
+                "families": 4,
+                "proposalMatches": 4,
+                "contextMatches": 4,
+                "authorGrounded": 1,
+                "native": 2,
+                "combined": 2,
+                "hold": 6
+              },
+              "feasibility": {
+                "families": 4,
+                "proposalMatches": 4,
+                "contextMatches": 4,
+                "authorGrounded": 1,
+                "native": 2,
+                "combined": 2,
+                "hold": 6
+              },
+              "increment": {
+                "families": 4,
+                "proposalMatches": 4,
+                "contextMatches": 3,
+                "authorGrounded": 3,
+                "native": 6,
+                "combined": 6,
+                "hold": 2
+              },
+              "largerRemaining": {
+                "families": 4,
+                "proposalMatches": 4,
+                "contextMatches": 2,
+                "authorGrounded": 4,
+                "native": 4,
+                "combined": 4,
+                "hold": 4
+              },
+              "mandatoryDependency": {
+                "families": 4,
+                "proposalMatches": 2,
+                "contextMatches": 3,
+                "authorGrounded": 1,
+                "native": 2,
+                "combined": 2,
+                "hold": 4
+              },
+              "priorClearance": {
+                "families": 4,
+                "proposalMatches": 2,
+                "contextMatches": 0,
+                "authorGrounded": 2,
+                "native": 0,
+                "combined": 0,
+                "hold": 6
+              },
+              "remaining": {
+                "families": 4,
+                "proposalMatches": 4,
+                "contextMatches": 4,
+                "authorGrounded": 4,
+                "native": 8,
+                "combined": 8,
+                "hold": 0
+              },
+              "restrictedLedger": {
+                "families": 4,
+                "proposalMatches": 4,
+                "contextMatches": 4,
+                "authorGrounded": 1,
+                "native": 2,
+                "combined": 2,
+                "hold": 6
+              }
+            },
+            "gpu": {
+              "wallSeconds": 83.56764878499962,
+              "peakMiB": 8001,
+              "finalMiB": 0
+            },
+            "actualGenerations": 74,
+            "fitUpdates": 0,
+            "fitAuthorized": false,
+            "admitted": 0,
+            "qualification": "NOT_QUALIFIED",
+            "advance": false,
+            "limits": "New B006 train family IDs, not independent heldout, latent template overlap unresolved; same unchanged prompt/menu/grounding implementation. Context labels author candidates only. Post-decision candidate coverage not runtime repair. No parameter update, Dev or qualification.",
+            "next": "Stop same-template narrow lexical expansion. Candidate author witness coverage 21/36 confirms contract grounding limitation beyond model label agreement. Obtain source-bound multi-clause span/role/negation/lineage candidate supervision within existing TRAIN-QA-01, then evaluate generalizable evidence selection and separate residuals. No Dev-driven fitting."
           }
         },
         "repair-quote": {
