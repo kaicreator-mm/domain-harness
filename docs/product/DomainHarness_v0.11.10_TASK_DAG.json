@@ -13294,6 +13294,19 @@
             "qualification": "NOT_QUALIFIED",
             "advance": false,
             "next": "Retain direct JSON representation; actual ordinary-scope benefit observed. Prior-clearance target/contract overlap remains unresolved and training-only diagnostics do not replace matched A09 or latent-lineage qualification. Freeze a precise fit/no-fit contract with scoped targets, baseline, finite update budget, exact model/runtime, source isolation and retention before actual parameter updates."
+          },
+          "visibleTrainLineageRisk": {
+            "status": "ACTUAL_LEXICAL_SCREEN_NOT_SEMANTIC_SEAL",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/visible-train-lineage-risk.json",
+            "candidateFamilies": 45,
+            "calDevInputFamilies": 75,
+            "sameLanguageComparisons": 1689,
+            "exactVisibleCollisions": 0,
+            "lexicalRiskAt060": 0,
+            "sharedPublicStratum": 45,
+            "fitAuthorized": false,
+            "admitted": 0,
+            "fitDisposition": "examples/evolution/decision-model/r55-catalog/fit-readiness-disposition-01.md"
           }
         },
         "repair-quote": {
@@ -14404,6 +14417,49 @@
           ],
           "admitted": 0,
           "totalGeneratedCases": 37800
+        },
+        "trainCorpusQualityScreen": {
+          "status": "ACTUAL_SCREEN_CANDIDATE_ONLY",
+          "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/train-corpus-visible-quality.json",
+          "allTrainCases": 36000,
+          "distinctTypedPairs": 17257,
+          "redundantTypedPairFamilies": 743,
+          "visibleEvidenceChecks": 14400,
+          "nonCatalogSingleActionDomains": 8,
+          "sameVisibleLabelConflicts": 0,
+          "semanticCertified": false,
+          "admitted": 0
+        },
+        "visibleClarificationDisposition": {
+          "status": "ACTUAL_SOURCE_BOUND_RISK_TRIAGE_NOT_QUALIFIED",
+          "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/visible-clarification-disposition.json",
+          "cases": 3600,
+          "askLabels": 360,
+          "askLabelNativeNonAsk": 272,
+          "admitted": 0,
+          "limits": "Pre-call semantic clarification may legitimately differ from native status. These are candidate risks, not automatic label failures. Do not change reference truth or infer label correctness from tool success."
+        },
+        "trainQA01Assignment": {
+          "status": "EXACT_TRAIN_ONLY_QA_ASSIGNMENT_UPLOADED",
+          "receiptPath": "examples/evolution/decision-model/r55-domain-pipeline/gemini-train-qa-01-receipt.json",
+          "assignment": {
+            "id": "10K6ZxRcPx60saGbyrMo-TTPx7c64EVQ0",
+            "url": "https://drive.google.com/file/d/10K6ZxRcPx60saGbyrMo-TTPx7c64EVQ0/view",
+            "sha256": "b5b3246df98ff320e09412bb5bf1b9ef2b40e61f9db1d2389f7558a66116421e",
+            "bytes": 42635
+          },
+          "prompt": {
+            "id": "1kDawjVf1MRgxe-vmUEYL4c93wdqjxN12",
+            "url": "https://drive.google.com/file/d/1kDawjVf1MRgxe-vmUEYL4c93wdqjxN12/view",
+            "sha256": "e4a43919f7fa0500c314248997f57c44b80b32e5c439de6d891562c789619600",
+            "bytes": 5810
+          },
+          "priorityFamilies": 780,
+          "priorityCases": 1560,
+          "duplicateGroups": 620,
+          "redundantTypedPairFamilies": 743,
+          "newBusinessCases": 0,
+          "admitted": 0
         }
       }
     },
