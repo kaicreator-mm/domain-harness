@@ -14543,6 +14543,36 @@
             "advance": false,
             "limits": "Same previously observed B006 train families, fixed proposal and claim. Ordered polarity vector and deterministic aggregation; prompt and grammar changed together, no pure weight effect. Structural binding only. Prior candidate labels and known witness overlaps are not independent semantic truth. No semantic acceptance, native dispatch, Dev/heldout or training.",
             "next": "Structural consistency recovered but opposition recall risk remains: only one OPPOSE and zero UNCERTAIN, two supported claims disagree with prior unsealed candidate labels, all-known-range overlap drops5 to2 of6. No semantic superiority claim. Prioritize source-only independently reviewed polarity/role/negation supervision. No automatic rerun, status correction, production dispatch or fit."
+          },
+          "polaritySourceSupervisionCandidates": {
+            "status": "PARTIAL_AUTHOR_CANDIDATE_NOT_ADMITTED",
+            "sourceHead": "45ccc94e8834903aae5951243fc89385a321f604",
+            "constructionJob": "job_01M9CM434J00ZD04M8Y7SSQHXT",
+            "candidatePath": "examples/evolution/decision-model/r55-catalog/polarity-supervision-candidates.json",
+            "candidateSHA256": "0d9b9153cc53c118cbca91384de5b2e7548fd6dfdba4f3e4350a6c8c0095d042",
+            "receiptPath": "examples/evolution/decision-model/r55-catalog/polarity-supervision-candidate-receipt.json",
+            "reviewTask": "examples/evolution/decision-model/r55-catalog/polarity-supervision-independent-review-task.md",
+            "counts": {
+              "sourceCases": 240,
+              "sourceFamilies": 120,
+              "matchedFamilies": 120,
+              "unmatchedFamilies": 0,
+              "claims": 240,
+              "explicitConflictFamilies": 16,
+              "templateGroups": 12,
+              "spans": 866,
+              "candidateSupport": 172,
+              "candidateOppose": 172,
+              "unreviewedSpans": 522
+            },
+            "knownEvidenceAggregates": {
+              "SUPPORTED": 104,
+              "UNRESOLVED": 104,
+              "CONFLICT": 32
+            },
+            "fitAuthorized": false,
+            "admitted": 0,
+            "limits": "Existing source-only train cases; two hypothesis claims per family, not new source cases. Known literal witness ranges only, unknown spans unlabelled. Template groups are coarse observed patterns, not independent lineage or isolation proof. Existing HOLD retained; no full label qualification, no Dev/heldout, no model results or posterior read."
           }
         },
         "repair-quote": {
